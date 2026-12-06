@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**320 of 1194 perks live (26%), 874 waiting.**
+**323 of 1194 perks live (27%), 871 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -79,7 +79,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | skating | 0 | 5 | 5 |
 | odd | smuggling | 0 | 5 | 5 |
 | odd | social | 0 | 5 | 5 |
-| odd | spellshock | 0 | 5 | 5 |
 | odd | stargazing | 0 | 5 | 5 |
 | odd | tax_evasion | 0 | 5 | 5 |
 | odd | teaching | 0 | 5 | 5 |
@@ -115,6 +114,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | intimidation | 2 | 5 | 5 |
 | odd | napping | 2 | 5 | 5 |
 | odd | snowball_fights | 2 | 5 | 5 |
+| odd | spellshock | 2 | 5 | 5 |
 | odd | vampire | 6 | 15 | 15 |
 | odd | vandalism | 2 | 5 | 5 |
 | odd | afterglow | 3 | 5 | 5 |
@@ -162,8 +162,8 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | settle | fishing | 14 | 14 | 14 |
 | super | artisan | 3 | 7 | 7 |
 | super | industrialist | 3 | 7 | 7 |
-| super | magic | 5 | 7 | 7 |
 | super | combat | 6 | 7 | 7 |
+| super | magic | 6 | 7 | 7 |
 | super | architect | 3 | 3 | 3 |
 | super | collector | 3 | 3 | 3 |
 | super | criminal | 3 | 3 | 3 |
