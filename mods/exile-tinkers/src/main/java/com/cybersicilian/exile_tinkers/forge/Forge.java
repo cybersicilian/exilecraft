@@ -65,6 +65,15 @@ public final class Forge {
             BLOCK_ENTITIES.register("workpiece",
                     () -> BlockEntityType.Builder.of(WorkpieceBlockEntity::new, WORKPIECE.get()).build(null));
 
+    /**
+     * The Act 1 anvil, forging tier 1 (#2410): the pack's own, standing in for the vanilla anvil, which is retired.
+     * It forges only; repair, renaming and combining are at the Tinkers worktable.
+     */
+    public static final DeferredBlock<SteelAnvilBlock> IRON_ANVIL = BLOCKS.registerBlock("iron_anvil",
+            SteelAnvilBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops()
+                    .strength(5.0F, 1200.0F).sound(SoundType.ANVIL).pushReaction(PushReaction.BLOCK));
+    public static final DeferredItem<BlockItem> IRON_ANVIL_ITEM = ITEMS.registerSimpleBlockItem(IRON_ANVIL);
+
     /** The Act 4 anvil, needed to work steel (Materials tab). Made like the vanilla anvil, from steel. */
     public static final DeferredBlock<SteelAnvilBlock> STEEL_ANVIL = BLOCKS.registerBlock("steel_anvil",
             SteelAnvilBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops()
@@ -94,6 +103,7 @@ public final class Forge {
 
     private static void fillTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().equals(TAB)) {
+            event.accept(IRON_ANVIL_ITEM.get());
             event.accept(STEEL_ANVIL_ITEM.get());
         }
     }

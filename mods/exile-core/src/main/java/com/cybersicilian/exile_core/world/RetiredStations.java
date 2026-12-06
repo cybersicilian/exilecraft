@@ -24,7 +24,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * Vanilla workstations the pack cuts but the world still places: village and ruin furnaces
  * (docs/progression/vanilla-rework.md s1-2), village smokers (the smoking station smokes, #2409), stonecutters and
  * looms (Chipped's tables do their work, #2411, #2413), cartography tables (a desk is the survey desk, #2414), grindstones and fletching tables (salvage and arrows on an
- * assembly bench, #2415) and the brewing stands of churches, igloos and End ships
+ * assembly bench, #2415), anvils and smithing tables (the pack's iron anvil forges; repair, renaming and trims are
+ * Tinkers', #2410) and the brewing stands of churches, igloos and End ships
  * (brewing is Exile Core alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
  * ({@code mixin.RetiredFurnaceMixin}, {@code mixin.RetiredBrewingStandMixin}, so a funnel can't feed one either), and
  * using one shows where the work went. A station is retired by its block tag, so another mod's variant joins by tag.
@@ -58,6 +59,14 @@ public final class RetiredStations {
     public static final TagKey<Block> FLETCHING = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_fletching_tables"));
 
+    /** Anvils that never open again: the iron anvil forges, the Tinkers tables repair, rename and combine (#2410). */
+    public static final TagKey<Block> ANVILS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_anvils"));
+
+    /** Smithing tables that never open again: trims and upgrades are Tinkers modifiers at the Tinker Station (#2410). */
+    public static final TagKey<Block> SMITHING = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_smithing_tables"));
+
     /** A retired kind: its blocks, and the stations that do its work now (shown as a cue). */
     private record Retired(TagKey<Block> blocks, Supplier<List<ItemLike>> where) {}
 
@@ -70,13 +79,20 @@ public final class RetiredStations {
             new Retired(LOOMS, () -> named("chipped", "loom_table")),
             new Retired(CARTOGRAPHY, () -> named("handcrafted", "oak_desk")),
             new Retired(GRINDSTONES, () -> named("tconstruct", "tinker_station")),
-            new Retired(FLETCHING, () -> named("tconstruct", "tinker_station")));
+            new Retired(FLETCHING, () -> named("tconstruct", "tinker_station")),
+            new Retired(ANVILS, () -> both(named("exile_tinkers", "iron_anvil"), named("tconstruct", "modifier_worktable"))),
+            new Retired(SMITHING, () -> named("tconstruct", "tinker_station")));
 
     private RetiredStations() {}
 
     /** The item of that id, or nothing when its mod isn't loaded (then the kind is not retired: nothing does its work). */
     private static List<ItemLike> named(String ns, String path) {
         return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(ns, path)).map(i -> List.<ItemLike>of(i)).orElse(List.of());
+    }
+
+    /** Both lists, or nothing when either is missing (half a hint points nowhere useful). */
+    private static List<ItemLike> both(List<ItemLike> a, List<ItemLike> b) {
+        return a.isEmpty() || b.isEmpty() ? List.of() : java.util.stream.Stream.concat(a.stream(), b.stream()).toList();
     }
 
     /** The smoking station where Let's Do Smoker is loaded, else the Cook's table. */

@@ -11,7 +11,7 @@
     "ae2:dense_energy_cell": "ae2:energy_cell",
     "ae2:entropy_manipulator": "create:encased_fan",
     "ae2:fluid_p2p_tunnel": "create:fluid_pipe",
-    "ae2:name_press": "minecraft:anvil",
+    "ae2:name_press": "tconstruct:tinker_station",
     "ae2:sky_stone_tank": "create:fluid_tank",
     "ae2:smooth_sky_stone_chest": "ae2:sky_stone_chest",
     "ae2:vibration_chamber": "ae2:energy_acceptor",

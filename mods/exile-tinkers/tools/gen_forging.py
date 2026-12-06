@@ -122,7 +122,7 @@ HEAT_SOURCES = [
 
 ANVILS = [
     {"blocks": "#exile_tinkers:forging/stone_anvils", "tier": 0, "cap": "plain"},
-    {"blocks": "#minecraft:anvil", "tier": 1},
+    {"blocks": "exile_tinkers:iron_anvil", "tier": 1},
     {"blocks": "exile_tinkers:steel_anvil", "tier": 2},
 ]
 

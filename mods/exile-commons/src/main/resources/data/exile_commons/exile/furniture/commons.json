@@ -1,13 +1,7 @@
 {
-  "#minecraft:anvil": {
+  "exile_tinkers:iron_anvil": {
     "category": "anvil",
     "value": 4,
-    "room": "workshop",
-    "act": 0
-  },
-  "minecraft:smithing_table": {
-    "category": "tool_rack",
-    "value": 2,
     "room": "workshop",
     "act": 0
   },

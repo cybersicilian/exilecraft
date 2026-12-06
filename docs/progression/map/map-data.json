@@ -31642,10 +31642,12 @@
     "also": null
    },
    "6": {
-    "verb": "Bring the Delver home: freed from the Ancient City, the Act 6 resident moves into a town, maps the echo caverns and repairs sculk gadgets.",
-    "materials": [],
+    "verb": "Bring the Delver home: found bound in the first Ancient City you enter, freed once the Warden falls, he moves into a town, charts the next Ancient City for coin and sells sculk parts.",
+    "materials": [
+     "echo shard"
+    ],
     "gate": "The Warden",
-    "status": "designed",
+    "status": "built",
     "issue": "#1074",
     "also": null
    },
@@ -31848,12 +31850,10 @@
     "also": null
    },
    "6": {
-    "verb": "Keep your hearing: a long stay near sculk muffles sound and footsteps, and amethyst-tuned ear-cups restore it.",
-    "materials": [
-     "amethyst"
-    ],
+    "verb": "Read the Otherside's floor: past the Ancient City's portal, sculk jaws bite from the ground, gloomy geysers erupt and tendrils grab, so you learn which ground is safe before you cross it.",
+    "materials": [],
     "gate": "The Warden; the Ancient City and the Otherside",
-    "status": "designed",
+    "status": "built",
     "issue": "#1079",
     "also": null
    },
@@ -32198,13 +32198,13 @@
    "mods": 261
   },
   "ledger": {
-   "rows": 23933,
+   "rows": 23934,
    "byChange": {
-    "keep": 11084,
+    "keep": 11082,
     "loot": 529,
-    "cut": 5647,
+    "cut": 5651,
     "hide": 2327,
-    "hook": 553,
+    "hook": 552,
     "merge": 952,
     "retag": 50,
     "recipe": 1703,
@@ -32214,8 +32214,8 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2133,
-     "hook": 74,
+     "keep": 2131,
+     "hook": 73,
      "merge": 243,
      "hide": 410,
      "recipe": 398,
@@ -32224,7 +32224,7 @@
      "retag": 13,
      "gate": 71,
      "config": 4,
-     "cut": 1
+     "cut": 5
     },
     "2": {
      "loot": 67,
@@ -32525,7 +32525,7 @@
      "8": 3
     },
     "gear": {
-     "1": 174,
+     "1": 175,
      "0": 312,
      "4": 87,
      "8": 43,

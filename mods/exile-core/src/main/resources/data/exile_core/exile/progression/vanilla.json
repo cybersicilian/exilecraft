@@ -322,10 +322,7 @@
     {
       "id": "minecraft:anvil",
       "act": 1,
-      "change": "hook",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "cut"
     },
     {
       "id": "minecraft:apple",
@@ -1870,10 +1867,7 @@
     {
       "id": "minecraft:chipped_anvil",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "cut"
     },
     {
       "id": "minecraft:chiseled_bookshelf",
@@ -2711,10 +2705,7 @@
     {
       "id": "minecraft:damaged_anvil",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "cut"
     },
     {
       "id": "minecraft:dandelion",
@@ -8320,10 +8311,7 @@
     {
       "id": "minecraft:smithing_table",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "cut"
     },
     {
       "id": "minecraft:smithing_template",

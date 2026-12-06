@@ -1,8 +1,10 @@
 {
   "values": [
     "minecraft:crafting_table",
-    "minecraft:smithing_table",
-    "#minecraft:anvil",
+    {
+      "id": "exile_tinkers:iron_anvil",
+      "required": false
+    },
     "minecraft:loom",
     "minecraft:stonecutter",
     "minecraft:composter",

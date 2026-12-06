@@ -2640,6 +2640,13 @@
       "skill": "smithing"
     },
     {
+      "id": "exile_tinkers:iron_anvil",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
       "id": "exile_tinkers:kelpweave_blade",
       "act": 1,
       "change": "keep",
@@ -3388,7 +3395,7 @@
       "id": "minecraft:bolt_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:bow",
@@ -3419,7 +3426,7 @@
       "id": "minecraft:coast_armor_trim_smithing_template",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:crossbow",
@@ -3480,7 +3487,7 @@
       "id": "minecraft:dune_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:elytra",
@@ -3491,7 +3498,7 @@
       "id": "minecraft:eye_armor_trim_smithing_template",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:fishing_rod",
@@ -3507,7 +3514,7 @@
       "id": "minecraft:flow_armor_trim_smithing_template",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:golden_axe",
@@ -3563,7 +3570,7 @@
       "id": "minecraft:host_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:iron_axe",
@@ -3699,25 +3706,25 @@
       "id": "minecraft:raiser_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:rib_armor_trim_smithing_template",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:sentry_armor_trim_smithing_template",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:shaper_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:shears",
@@ -3733,13 +3740,13 @@
       "id": "minecraft:silence_armor_trim_smithing_template",
       "act": 6,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:snout_armor_trim_smithing_template",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:spectral_arrow",
@@ -3750,7 +3757,7 @@
       "id": "minecraft:spire_armor_trim_smithing_template",
       "act": 8,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:stone_axe",
@@ -3781,7 +3788,7 @@
       "id": "minecraft:tide_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:tipped_arrow",
@@ -3802,25 +3809,25 @@
       "id": "minecraft:vex_armor_trim_smithing_template",
       "act": 2,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:ward_armor_trim_smithing_template",
       "act": 6,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:wayfinder_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:wild_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:wolf_armor",

@@ -140,6 +140,7 @@
   "exile_tinkers.grindstone.apart": "It comes apart into its parts.",
   "exile_tinkers.grindstone.apart_broken": "It comes apart. The broken head is lost.",
   "block.exile_tinkers.workpiece": "Workpiece",
+  "block.exile_tinkers.iron_anvil": "Iron Anvil",
   "block.exile_tinkers.steel_anvil": "Steel Anvil",
   "exile_tinkers.forging.tooltip.working_heat": "Working temperature: %1$s °C",
   "exile_tinkers.forging.tooltip.heat": "%1$s °C",

@@ -37526,6 +37526,10 @@
       "required": false
     },
     {
+      "id": "minecraft:anvil",
+      "required": false
+    },
+    {
       "id": "minecraft:armadillo_spawn_egg",
       "required": false
     },
@@ -37626,6 +37630,10 @@
       "required": false
     },
     {
+      "id": "minecraft:chipped_anvil",
+      "required": false
+    },
+    {
       "id": "minecraft:cod_spawn_egg",
       "required": false
     },
@@ -37659,6 +37667,10 @@
     },
     {
       "id": "minecraft:crossbow",
+      "required": false
+    },
+    {
+      "id": "minecraft:damaged_anvil",
       "required": false
     },
     {
@@ -38147,6 +38159,10 @@
     },
     {
       "id": "minecraft:slime_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:smithing_table",
       "required": false
     },
     {
