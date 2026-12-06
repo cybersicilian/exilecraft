@@ -1137,6 +1137,12 @@
       "change": "cut"
     },
     {
+      "id": "exile_compat:multiblock_plan",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:acacia_crafting_stump",
       "act": 1,
       "change": "keep"
