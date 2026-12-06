@@ -254,6 +254,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.CompanionPerks.init();   // Riding Bond, Petting Pack Leader and Emotional Support (#2421)
         com.cybersicilian.exile_core.skills.WaterPerks.init();   // Undertow, Pop the Cork, Tremor (#2421)
         com.cybersicilian.exile_core.skills.FarmPerks.init();   // Farming: Shake the Tree (#2421)
+        com.cybersicilian.exile_core.skills.FireworkPerks.init();   // Pyrotechnics: Scatter, Homing Rocket (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

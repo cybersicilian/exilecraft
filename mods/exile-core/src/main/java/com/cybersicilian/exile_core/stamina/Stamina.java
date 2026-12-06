@@ -54,6 +54,11 @@ public final class Stamina {
      * every other move still spend through {@link #spend}.
      */
     public static final String PACE_SETTER = "agility.pace_setter";
+    /** Self Awareness: Last Reserves (once a day a dry bar gets a quarter back), Steady Breathing (regen half a second sooner). */
+    public static final String LAST_RESERVES = "self_awareness.last_reserves", STEADY_BREATHING = "self_awareness.steady_breathing";
+    static final float RESERVE_SHARE = 0.25F;
+    static final int STEADY_SOONER = 10;
+    private static final String RESERVES_DAY = "exile_last_reserves";
     private static final float SYNC_STEP = 1.0F;
 
     public static final GameRules.Key<GameRules.BooleanValue> RULE = GameRules.register("exileStamina",
@@ -173,10 +178,20 @@ public final class Stamina {
         meter.lastSpend = now(player);
         if (value > 0.0F && meter.value == 0.0F && !(player instanceof FakePlayer)) {
             com.cybersicilian.exile_core.data.ActXpTable.award(player, com.cybersicilian.exile_core.skills.Senses.WINDED, null, 0);   // Self Awareness
+            if (ExileSkills.has(player, LAST_RESERVES) && lastReservesToday(player)) meter.value = max(player) * RESERVE_SHARE;
         }
         if (meter.value == 0.0F && !overreaches(player)) player.setSprinting(false);
         sync(player, !enough, false);
         return enough;
+    }
+
+    /** Whether today's Last Reserves is still to come; marks it taken. */
+    private static boolean lastReservesToday(ServerPlayer player) {
+        long day = player.level().getDayTime() / 24000L;
+        var data = player.getPersistentData();
+        if (data.contains(RESERVES_DAY) && data.getLong(RESERVES_DAY) == day) return false;
+        data.putLong(RESERVES_DAY, day);
+        return true;
     }
 
     /** The Overreach feat: sprint on past an empty bar. */
@@ -266,7 +281,8 @@ public final class Stamina {
                             : SPRINT_PER_SECOND * (float) (1 - ExileSkills.bonus(player, "sprinting.stamina_spent_sprinting"))) / TICKS_PER_SECOND);
                 }
             } else if (!FlawVerbs.tight(player)
-                    && now(player) - meter.lastSpend >= REGEN_DELAY_TICKS * (Characters.has(player, FlawVerbs.SHORT_BREATH) ? 2 : 1)) {
+                    && now(player) - meter.lastSpend >= REGEN_DELAY_TICKS * (Characters.has(player, FlawVerbs.SHORT_BREATH) ? 2 : 1)
+                            - (ExileSkills.has(player, STEADY_BREATHING) ? STEADY_SOONER : 0)) {
                 float food = ExileXp.of(player).calories().fraction() < LOW_CALORIES ? LOW_CALORIE_REGEN_FACTOR : 1.0F;
                 food *= com.cybersicilian.exile_core.skills.passive.PassiveWork.staminaRegen(player);   // Bushcraft, Hitchhiking
                 float paced = 1.0F + (float) ExileSkills.bonus(player, "self_awareness.stamina_regained");   // Self Awareness: up to +25%

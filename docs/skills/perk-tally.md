@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**358 of 1194 perks live (29%), 836 waiting.**
+**362 of 1194 perks live (30%), 832 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -64,11 +64,9 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | preserving | 0 | 5 | 5 |
 | odd | programming | 0 | 5 | 5 |
 | odd | property | 0 | 5 | 5 |
-| odd | pyrotechnics | 0 | 5 | 5 |
 | odd | reading | 0 | 5 | 5 |
 | odd | salvage | 0 | 5 | 5 |
 | odd | seed_spitting | 0 | 5 | 5 |
-| odd | self_awareness | 0 | 5 | 5 |
 | odd | skating | 0 | 5 | 5 |
 | odd | smuggling | 0 | 5 | 5 |
 | odd | social | 0 | 5 | 5 |
@@ -107,7 +105,9 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | improvised_armour | 2 | 5 | 5 |
 | odd | intimidation | 2 | 5 | 5 |
 | odd | napping | 2 | 5 | 5 |
+| odd | pyrotechnics | 2 | 5 | 5 |
 | odd | riding | 2 | 5 | 5 |
+| odd | self_awareness | 2 | 5 | 5 |
 | odd | snowball_fights | 2 | 5 | 5 |
 | odd | spellshock | 2 | 5 | 5 |
 | odd | vampire | 6 | 15 | 15 |
