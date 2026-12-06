@@ -123,6 +123,26 @@ Wilderness's `PlaceDiscovery`; Ian, 2026-12-02).
 - **Limits**: a building with an open doorway isn't enclosed, so only the village, landmark or capital plan names it. A
   player's unlocked building with no claimed bed in a town's ground reads as the town's.
 
+## The room you stand in (room panel)
+
+Ian, 2026-12-06: "that 'interior room' display that tells you what room you're in, what capabilities it has, who owns it".
+Inside any closed room a Dusk card stands top left: the room's type, whose it is, and one line per thing the room does
+or lacks, each with an item icon. It opens in full when you walk in or the room changes, and after seven seconds folds
+to the name and a row of icons with their figures (icon + figure first, words when it opens). Hidden with the HUD,
+behind a screen and under F3.
+
+- **Server**: `house/RoomCards` looks once a second per player, with the same guards as `Buildings` (a roof overhead,
+  closed in, never loads a chunk, rules typing only), keeps the answer while you stay in the room, and sends
+  `house/RoomCard` only when it changes.
+- **Owner**: whoever rents the room (`HouseData` leases; yours says the days left), else the building's owner line from
+  `Buildings` (home, lock holder, a `Landlord` such as a Commons town), else nobody.
+- **Facts**: `house/RoomFacts` is the extension point; any mod registers a `Source` that reads the scanned
+  `RoomSummary` and adds `RoomCard.Fact`s. Core's (`house/CoreRoomFacts`): your own home room's quality, the Realtor's
+  grade and its lacks; the room's climate and how it keeps food (cellar, icebox, cold room); a grow room's lamps; a
+  clean room's verdict when it has a filter; each workshop domain's table and appliances; beds. Every line is read
+  from the system that already judges it; the card has no rules of its own.
+- **Client**: `house/client/RoomPanel`.
+
 ## For other mods
 
 A mod names who owns a building with `Buildings.landlord`, or whole buildings it knows with `Buildings.known`.

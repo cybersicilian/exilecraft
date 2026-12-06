@@ -66,6 +66,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.fire.client.FuelTooltip.init();
         com.cybersicilian.exile_core.measure.client.MeasureClient.init(modBus);   // part-full buckets' bar and figure
         com.cybersicilian.exile_core.house.client.FurnitureTooltip.init();
+        com.cybersicilian.exile_core.house.client.RoomPanel.init(modBus);   // the room you stand in, top left
         com.cybersicilian.exile_core.skills.FishRelease.initClient();
         if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
             com.cybersicilian.exile_core.compat.client.CuriosCompat.init();

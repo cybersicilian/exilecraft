@@ -65,6 +65,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.cue.Cue.init(modBus);
         com.cybersicilian.exile_core.house.Houses.init();
         com.cybersicilian.exile_core.house.Buildings.init();   // what building you stand in and whose, for the location tag
+        com.cybersicilian.exile_core.house.RoomCards.init();   // the room you stand in, its owner and uses, for the room panel
         com.cybersicilian.exile_core.house.Sleep.init();
         com.cybersicilian.exile_core.body.Grime.init(modBus);
         com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);

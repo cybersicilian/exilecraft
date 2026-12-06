@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.house;
 
 import com.cybersicilian.exile.rules.BlockGrid;
 import com.cybersicilian.exile.rules.BuildingRules;
-import com.cybersicilian.exile.rules.FurnitureSpec;
 import com.cybersicilian.exile.rules.HouseScan;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomScan;
@@ -11,7 +10,7 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.SleeperRegister;
 import com.cybersicilian.exile_core.lockpick.LockRecord;
 import com.cybersicilian.exile_core.lockpick.Locks;
-import com.cybersicilian.exile_core.world.LevelBlockGrid;
+import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import com.cybersicilian.exile_core.world.RoomSummaries;
 import com.mojang.authlib.GameProfile;
 import java.util.ArrayList;
@@ -52,7 +51,7 @@ public final class Buildings {
     /** How far a player moves before a place in no building is asked about again. */
     private static final int NOWHERE_REACH = 3;
     /** How far walls and a ceiling may stand from the player. */
-    private static final int REACH = 48;
+    static final int REACH = 48;
 
     /** @param key which building, never 0; what and owner are the lines shown */
     public record Building(long key, Component what, Component owner) {}
@@ -123,7 +122,7 @@ public final class Buildings {
                 return b;
             }
         }
-        LoadedGrid grid = new LoadedGrid(level, new LevelBlockGrid(level));
+        LoadedBlockGrid grid = new LoadedBlockGrid(level);
         if (last != null && last.house != null && last.dimension == level.dimension()
                 && grid.kind(feet.getX(), feet.getY(), feet.getZ()) == BlockGrid.Kind.DOOR) return last.building;   // in its doorway
         House house = house(p, level, grid, feet, now);
@@ -133,7 +132,7 @@ public final class Buildings {
         return b;
     }
 
-    private static House house(ServerPlayer p, ServerLevel level, LoadedGrid grid, BlockPos feet, long now) {
+    private static House house(ServerPlayer p, ServerLevel level, LoadedBlockGrid grid, BlockPos feet, long now) {
         List<House> kept = HOUSES.computeIfAbsent(level.dimension(), d -> new ArrayList<>());
         kept.removeIf(h -> h.until <= now);
         for (House h : kept) if (h.holds(feet)) return h;
@@ -158,7 +157,7 @@ public final class Buildings {
         return h;
     }
 
-    private static boolean open(BlockGrid grid, Pos p) { return grid.kind(p.x(), p.y(), p.z()) == BlockGrid.Kind.OPEN; }
+    static boolean open(BlockGrid grid, Pos p) { return grid.kind(p.x(), p.y(), p.z()) == BlockGrid.Kind.OPEN; }
 
     private static Building describe(ServerPlayer p, ServerLevel level, House h) {
         HouseData.House home = home(p, level, h.interior);
@@ -203,7 +202,7 @@ public final class Buildings {
     }
 
     /** A character's name, awake or asleep, an account's, or that of someone standing in the level. */
-    private static Optional<Component> name(ServerLevel level, UUID id) {
+    static Optional<Component> name(ServerLevel level, UUID id) {
         MinecraftServer server = level.getServer();
         ServerPlayer awake = Characters.awake(server, id);
         if (awake != null) return Optional.of(Component.literal(Characters.name(awake)));
@@ -217,21 +216,4 @@ public final class Buildings {
     }
 
     private static Pos pos(BlockPos p) { return new Pos(p.getX(), p.getY(), p.getZ()); }
-
-    /** A level's grid that never loads a chunk: what isn't loaded is open, so a room reaching into it isn't enclosed. */
-    private record LoadedGrid(ServerLevel level, LevelBlockGrid grid) implements BlockGrid {
-        private boolean loaded(int x, int z) { return level.getChunkSource().getChunkNow(x >> 4, z >> 4) != null; }
-
-        @Override
-        public Kind kind(int x, int y, int z) { return loaded(x, z) ? grid.kind(x, y, z) : Kind.OPEN; }
-
-        @Override
-        public FurnitureSpec furniture(int x, int y, int z) { return loaded(x, z) ? grid.furniture(x, y, z) : null; }
-
-        @Override
-        public boolean unworked(int x, int y, int z) { return loaded(x, z) && grid.unworked(x, y, z); }
-
-        @Override
-        public Step step(int x, int y, int z) { return loaded(x, z) ? grid.step(x, y, z) : Step.NONE; }
-    }
 }
