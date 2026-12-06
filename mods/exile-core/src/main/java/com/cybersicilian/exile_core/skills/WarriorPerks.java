@@ -40,7 +40,7 @@ import org.joml.Vector3f;
 /**
  * Warrior's perks, by the weapon's kind ({@link CombatEvents#meleeKind}: blades, blunt weapons, polearms): each hangs on
  * a hit, a kill, a shield block or a right-click that already happens. Swordsaint, Drop Strike, Sunder, Earthsplitter
- * and Mounted wait in perk_status/deferred.json for the systems they need.
+ * and Mounted are in {@link WarriorMoves}.
  */
 public final class WarriorPerks {
     public static final String WHET = "warrior.whet", FLOURISH = "warrior.flourish", RIPOSTE = "warrior.riposte",

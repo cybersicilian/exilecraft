@@ -279,6 +279,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.SensePerks.init();   // Gossan, Clay Nose, Geode Sense, Nose for It, Light Fingers (#2421)
         com.cybersicilian.exile_core.skills.HandfulPerks.init();   // Bulk Deal, Gold Standard, Molt, Dirty Fighting, Window Work (#2421)
         com.cybersicilian.exile_core.skills.OddmentPerks.init();   // Jury Rig, Cutting, Brain Freeze, Coffee Run (#2421)
+        com.cybersicilian.exile_core.skills.WarriorMoves.init();   // Sunder, Drop Strike, Earthsplitter, Swordsaint, Mounted, Stink Bomb (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

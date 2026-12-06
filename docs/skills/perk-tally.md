@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**494 of 1194 perks live (41%), 700 waiting.**
+**500 of 1194 perks live (41%), 694 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -16,9 +16,9 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | fight | performance | 7 | 15 | 15 |
 | fight | warding | 9 | 15 | 15 |
 | fight | throwing | 10 | 15 | 15 |
-| fight | warrior | 16 | 21 | 21 |
 | fight | archery | 12 | 15 | 15 |
 | fight | sentinel | 18 | 21 | 21 |
+| fight | warrior | 21 | 21 | 21 |
 | make | gunsmithing | 0 | 15 | 15 |
 | make | smithing | 0 | 21 | 21 |
 | make | cooking | 1 | 15 | 15 |
@@ -99,7 +99,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | social | 2 | 5 | 5 |
 | odd | spellshock | 2 | 5 | 5 |
 | odd | trapfinding | 2 | 5 | 5 |
-| odd | waste_management | 2 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
 | odd | clumsiness | 3 | 5 | 5 |
 | odd | corrosion | 3 | 5 | 5 |
@@ -113,6 +112,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | rustling | 3 | 5 | 5 |
 | odd | sprinting | 3 | 5 | 5 |
 | odd | vandalism | 3 | 5 | 5 |
+| odd | waste_management | 3 | 5 | 5 |
 | odd | vampire | 11 | 15 | 15 |
 | odd | allergies | 4 | 5 | 5 |
 | odd | antivenom | 4 | 5 | 5 |
