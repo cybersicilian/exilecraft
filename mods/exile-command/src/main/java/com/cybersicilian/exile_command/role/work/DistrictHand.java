@@ -74,12 +74,50 @@ public final class DistrictHand extends Work {
         super(mob);
     }
 
+    /**
+     * Where a district hand hired onto {@code target} is paid from (#2465): beside the district's in crate (a Work Crate
+     * chalked "in" on its ground), else beside the ground clicked, where they wait unpaid until one stands. Empty when
+     * {@code target} is no district a hand can work.
+     */
+    public static Optional<BlockPos> hiring(ServerLevel level, BlockPos target) {
+        if (!ModList.get().isLoaded("exile_commons")) return Optional.empty();
+        Optional<Districts.District> d = CommonsDistricts.at(level, target);
+        if (d.isEmpty() || !CRAFTS.containsKey(d.get().kind)) return Optional.empty();
+        BlockPos[] crate = {null};
+        d.get().cells.forEach((x, z) -> {
+            if (crate[0] != null || !level.hasChunkAt(new BlockPos(x, 0, z))) return;
+            BlockPos p = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).below();
+            if (com.cybersicilian.exile_command.compat.CoreWork.loaded() && com.cybersicilian.exile_command.compat.CoreWork.isInCrate(level, p)) crate[0] = p;
+        });
+        return Optional.of(crate[0] != null ? crate[0].above() : target.immutable());
+    }
+
+    /** The district a hired hand was put on (a WORK order on its ground), if they are one. */
+    private Optional<Districts.District> hiredOn(ServerLevel level) {
+        return com.cybersicilian.exile_command.role.Roles.station(mob).flatMap(spot -> CommonsDistricts.at(level, spot))
+                .filter(d -> CRAFTS.containsKey(d.kind));
+    }
+
     @Override
     public boolean find() {
         if (!ModList.get().isLoaded("exile_commons")) return false;
         ServerLevel level = (ServerLevel) mob.level();
         if (!CommonsRoles.workPhase(level, mob)) return false;
-        Optional<DistrictKind> kind = CommonsRoles.profession(mob).map(TRADES::get);
+        Optional<Districts.District> hired = hiredOn(level);
+        if (hired.isPresent()) {      // paid before the day's work, as a station hand is
+            switch (CommonsRoles.payday(level, mob)) {
+                case UNPAID -> {
+                    idle = Task.UNPAID;
+                    return false;
+                }
+                case LEFT -> {
+                    com.cybersicilian.exile_command.role.Roles.unassign(mob);
+                    return false;
+                }
+                case WORK -> { }
+            }
+        }
+        Optional<DistrictKind> kind = hired.<DistrictKind>map(d -> d.kind).or(() -> CommonsRoles.profession(mob).map(TRADES::get));
         Craft c = kind.map(CRAFTS::get).orElse(null);
         if (c == null) return false;
         for (int n = later.size(); n > 0; n--) {
@@ -89,8 +127,8 @@ public final class DistrictHand extends Work {
         if (level.getGameTime() < quietUntil) return false;
         int tradeLevel = tradeLevel(level);
         BlockPos stores = stores(level);
-        List<Districts.District> mine = CommonsDistricts.all(level, mob.blockPosition(), kind.get()).stream()
-                .sorted(Comparator.comparingDouble(this::distance)).toList();
+        List<Districts.District> mine = hired.isPresent() ? List.of(hired.get())
+                : CommonsDistricts.all(level, mob.blockPosition(), kind.get()).stream().sorted(Comparator.comparingDouble(this::distance)).toList();
         idle = Task.IDLE;
         for (Districts.District d : mine) {
             Optional<DistrictJob> next = c.planner().next(level, d, tradeLevel, mob.blockPosition(), stores);

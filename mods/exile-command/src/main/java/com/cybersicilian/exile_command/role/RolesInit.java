@@ -15,6 +15,7 @@ public final class RolesInit {
             e.register(StationHandGameTest.class);
             e.register(CrateHaulGameTest.class);
             e.register(WoodlotGameTest.class);
+            e.register(HiredDistrictGameTest.class);
             e.register(FieldGameTest.class);
             e.register(MineGameTest.class);
             e.register(PastureGameTest.class);

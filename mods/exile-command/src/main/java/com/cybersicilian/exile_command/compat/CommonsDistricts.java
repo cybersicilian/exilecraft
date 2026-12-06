@@ -32,6 +32,12 @@ public final class CommonsDistricts {
                 .map(t -> t.districts.all().stream().filter(d -> d.kind == kind).toList()).orElse(java.util.List.of());
     }
 
+    /** The district a cell belongs to in the town standing there: its owner, else a road crossing it. */
+    public static Optional<Districts.District> at(ServerLevel level, BlockPos pos) {
+        return SettlementData.get(level.getServer()).townAt(level, pos).flatMap(t -> t.districts.owner(pos.getX(), pos.getZ())
+                .or(() -> t.districts.at(pos.getX(), pos.getZ()).stream().findFirst()));
+    }
+
     /** Every town in this level, as its district book and hall. */
     public static java.util.List<Book> towns(ServerLevel level) {
         java.util.List<Book> out = new java.util.ArrayList<>();

@@ -59,6 +59,13 @@ final class DistrictTray {
         this.screen = screen;
     }
 
+    /** With the tray out and no peg picked, whether {@code pos} is district ground: a right-click there hires hands (#2465). */
+    boolean hires(BlockPos pos) {
+        if (!open || picked != null) return false;
+        for (Shown s : book) if (s.kind() != DistrictKind.STOCKPILE && s.cells().contains(pos.getX(), pos.getZ())) return true;
+        return false;
+    }
+
     void drop() {
         picked = null;
         dragFrom = null;
