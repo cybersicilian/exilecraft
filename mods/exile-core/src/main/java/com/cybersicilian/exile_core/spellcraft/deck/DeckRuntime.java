@@ -30,6 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.PlayLevelSoundEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -54,6 +55,8 @@ public final class DeckRuntime {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(DeckRuntime::joined);
+        NeoForge.EVENT_BUS.addListener((PlayLevelSoundEvent.AtPosition e) -> hush(e));
+        NeoForge.EVENT_BUS.addListener((PlayLevelSoundEvent.AtEntity e) -> hush(e));
         Follows.init();
         Logic.init();
         LogicCardWriting.init();
@@ -199,8 +202,28 @@ public final class DeckRuntime {
 
     // ------------------------------------------------------------------ walking a shot
 
+    /** Quiet Casting: a caster with it walks every shot (follow-ups too) with the sounds it makes left unplayed. */
+    public static final String QUIET_CASTING = "channeling.quiet_casting";
+    /** Above zero while a quiet caster's shot is being walked; casts run on the server thread, start to end. */
+    private static int quiet;
+
+    /** Drops a sound made while a quiet cast is walked: the cast, its payloads' own cast sounds, the shots leaving. */
+    private static void hush(PlayLevelSoundEvent e) {
+        if (quiet > 0) e.setCanceled(true);
+    }
+
     /** Sends {@code shot} out from {@code from}; returns every projectile it spawned now. */
     static List<Projectile> walk(Cast c, Shot shot, Origin from, float strength) {
+        boolean hushed = quiet > 0 || com.cybersicilian.exile_core.skills.ExileSkills.has(c.caster(), QUIET_CASTING);
+        if (hushed) quiet++;
+        try {
+            return walkShot(c, shot, from, strength);
+        } finally {
+            if (hushed) quiet--;
+        }
+    }
+
+    private static List<Projectile> walkShot(Cast c, Shot shot, Origin from, float strength) {
         List<Projectile> out = new ArrayList<>();
         switch (shot) {
             case Shot.Leaf l -> {

@@ -19,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -27,12 +28,14 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
- * Mining's hand perks: Stone Stairs (crouch-dig a step down), Clean Break (stone comes out cut) and Tap Test (knock on
- * stone and listen). Tunneler, Dust Mask and Stoneheart live in {@link SettlePerks}; the survey and Ultimine perks wait
+ * Mining's hand perks: Stone Stairs (crouch-dig a step down), Clean Break (stone comes out cut), Tap Test (knock on
+ * stone and listen) and Masonry's Hollow Knock (knock on a built stone wall for the rooms behind it). Pebble Drop is in
+ * {@link ThrownStones}. Tunneler, Dust Mask and Stoneheart live in {@link SettlePerks}; the survey and Ultimine perks wait
  * in perk_status/deferred.json.
  */
 public final class MiningPerks {
-    public static final String STONE_STAIRS = "mining.stone_stairs", CLEAN_BREAK = "mining.clean_break", TAP_TEST = "mining.tap_test";
+    public static final String STONE_STAIRS = "mining.stone_stairs", CLEAN_BREAK = "mining.clean_break", TAP_TEST = "mining.tap_test",
+            HOLLOW_KNOCK = "masonry.hollow_knock";
     /** How deep a knock carries into the rock. */
     static final int TAP_DEPTH = 6, TAP_EVERY = 10;
     /** What Clean Break turns rubble into, where the name alone doesn't say (see {@link #cut}). */
@@ -101,7 +104,13 @@ public final class MiningPerks {
                 || !p.isCrouching() || !p.getMainHandItem().isEmpty() || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
         BlockPos pos = e.getPos();
-        if (!stone(level.getBlockState(pos)) || !ExileSkills.has(p, TAP_TEST)) return;
+        BlockState knocked = level.getBlockState(pos);
+        // Tap Test reads natural rock for ore and caves; Hollow Knock reads built stone (anything that rings like stone
+        // on a note block) for the rooms and passages behind it, never for ore.
+        boolean tap = stone(knocked) && ExileSkills.has(p, TAP_TEST);
+        boolean hollow = !tap && !stone(knocked) && knocked.instrument() == NoteBlockInstrument.BASEDRUM
+                && ExileSkills.has(p, HOLLOW_KNOCK);
+        if (!tap && !hollow) return;
         long now = level.getGameTime();
         Long last = LAST_TAP.get(p);
         if (last != null && now - last < TAP_EVERY) return;
@@ -112,7 +121,7 @@ public final class MiningPerks {
         for (int d = 1; d <= TAP_DEPTH; d++) {
             BlockState s = level.getBlockState(pos.relative(in, d));
             float near = 2.0F - 1.2F * (d - 1) / (TAP_DEPTH - 1);
-            if (s.is(Tags.Blocks.ORES)) { sound = SoundEvents.NOTE_BLOCK_BELL.value(); pitch = near; break; }
+            if (tap && s.is(Tags.Blocks.ORES)) { sound = SoundEvents.NOTE_BLOCK_BELL.value(); pitch = near; break; }
             if (s.isAir()) { sound = SoundEvents.NOTE_BLOCK_BASEDRUM.value(); pitch = near * 0.6F; break; }
         }
         level.playSound(null, pos, sound, SoundSource.PLAYERS, 0.9F, pitch);
