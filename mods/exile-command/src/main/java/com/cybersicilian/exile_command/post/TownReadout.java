@@ -21,7 +21,7 @@ import net.neoforged.fml.ModList;
  * The town layer's readout (#2440): every work station round the post, with the hand working it and how it stands
  * (worked, short of inputs, idle), and from Commons the town's typed rooms and figures. Stations are found by a scan
  * round the post ({@link #REACH} across, {@link #HEIGHT} up and down), kept for {@link #KEEP} ticks per post; the hands
- * are the units near the post that a WORK order put on a station.
+ * are the units near the post that a WORK order put on a station, or that work it for their own trade (#2467).
  */
 public final class TownReadout {
     static final int REACH = 32, HEIGHT = 8, KEEP = 200;
@@ -41,9 +41,12 @@ public final class TownReadout {
     public static TownView view(ServerLevel level, BlockPos post, int reach, List<PathfinderMob> near) {
         Map<BlockPos, PathfinderMob> hands = new HashMap<>();
         for (PathfinderMob m : near) Roles.station(m).ifPresent(at -> hands.putIfAbsent(at, m));
+        Map<java.util.UUID, PathfinderMob> byId = new HashMap<>();
+        for (PathfinderMob m : near) byId.put(m.getUUID(), m);
         List<TownView.Station> stations = new ArrayList<>();
         for (BlockPos at : stations(level, post, reach)) {
-            PathfinderMob hand = hands.get(at);
+            PathfinderMob hand = hands.get(at);   // a WORK order's hand, else a tradesperson at their own trade (#2467)
+            if (hand == null) hand = com.cybersicilian.exile_command.role.work.TradeStations.holder(level, at).map(byId::get).orElse(null);
             TownView.State state = hand == null ? TownView.State.IDLE
                     : Roles.task(hand) == Task.WAITING_FOR_MATERIALS ? TownView.State.SHORT : TownView.State.WORKED;
             stations.add(new TownView.Station(at, hand == null ? -1 : hand.getId(), state));

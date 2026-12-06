@@ -95,6 +95,13 @@ public final class TradeStations {
         return last != null && now >= last && now - last < DAY;
     }
 
+    /** Who holds the station at {@code at} for their own trade now (the post's town layer, #2440), if anyone. */
+    public static Optional<UUID> holder(ServerLevel level, BlockPos at) {
+        Claim c = CLAIMS.get(at);
+        long now = level.getGameTime();
+        return c != null && now >= c.tick() && now - c.tick() <= HOLD ? Optional.of(c.holder()) : Optional.empty();
+    }
+
     /** Lets go of a station (it is gone, or its holder stopped). */
     static void release(BlockPos station, PathfinderMob mob) {
         Claim c = CLAIMS.get(station);
