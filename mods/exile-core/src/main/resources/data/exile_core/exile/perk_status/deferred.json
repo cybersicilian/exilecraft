@@ -4,7 +4,6 @@
   "agility.windrunner": "the pack has no air dash: ParCool's dodge is off for Monster Expansion's roll (#1818)",
   "agility/climber": "climbing ropes, chimneys and stone faces is client movement ParCool doesn't offer: a climb mixin, with the perk sent in AgilitySync.perks (#1818)",
   "agility/acrobat": "rolls and dodges are Monster Expansion's roll; these hook exile-compat's OneDodge (#1818)",
-  "artisan.mend_in_passing": "a finished piece at a station doesn't reach the held tool yet (#2233)",
   "artisan.off_the_bench": "townsfolk don't yet watch a station or bid on a finished piece (#2233)",
   "artisan.offcuts": "needs a table of each station's scraps and the Artisan skill that uses them (#2233)",
   "artisan.left_to_set": "stations don't yet keep a half-done piece to finish unattended (#2233)",

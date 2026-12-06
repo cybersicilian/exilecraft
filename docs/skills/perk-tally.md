@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**450 of 1194 perks live (37%), 744 waiting.**
+**454 of 1194 perks live (38%), 740 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -36,7 +36,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | curating | 0 | 5 | 5 |
 | odd | cybernetics | 0 | 5 | 5 |
 | odd | dyeing | 0 | 5 | 5 |
-| odd | eating | 0 | 5 | 5 |
 | odd | fencing | 0 | 5 | 5 |
 | odd | fermentation | 0 | 5 | 5 |
 | odd | forgery | 0 | 5 | 5 |
@@ -76,11 +75,10 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bounty_hunting | 1 | 5 | 5 |
 | odd | burglary | 1 | 5 | 5 |
 | odd | carousing | 1 | 5 | 5 |
-| odd | deep_breaths | 1 | 5 | 5 |
 | odd | digging | 1 | 5 | 5 |
 | odd | disguise | 1 | 5 | 5 |
 | odd | doing_time | 1 | 5 | 5 |
-| odd | firemaking | 1 | 5 | 5 |
+| odd | eating | 1 | 5 | 5 |
 | odd | getting_lost | 1 | 5 | 5 |
 | odd | hats | 1 | 5 | 5 |
 | odd | hosting | 1 | 5 | 5 |
@@ -95,7 +93,9 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | trapfinding | 1 | 5 | 5 |
 | odd | bribery | 2 | 5 | 5 |
 | odd | corrosion | 2 | 5 | 5 |
+| odd | deep_breaths | 2 | 5 | 5 |
 | odd | dodging | 2 | 5 | 5 |
+| odd | firemaking | 2 | 5 | 5 |
 | odd | intimidation | 2 | 5 | 5 |
 | odd | napping | 2 | 5 | 5 |
 | odd | pyrotechnics | 2 | 5 | 5 |
@@ -160,8 +160,8 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | settle | hunting | 5 | 15 | 15 |
 | settle | mining | 7 | 21 | 21 |
 | settle | fishing | 14 | 14 | 14 |
-| super | artisan | 3 | 7 | 7 |
 | super | industrialist | 3 | 7 | 7 |
+| super | artisan | 4 | 7 | 7 |
 | super | magic | 6 | 7 | 7 |
 | super | architect | 3 | 3 | 3 |
 | super | collector | 3 | 3 | 3 |
