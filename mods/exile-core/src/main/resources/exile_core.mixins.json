@@ -118,6 +118,7 @@
     "world.WorldgenErrorMixin",
     "world.StructureRewriteMixin",
     "world.StructurePieceRewriteMixin",
+    "world.TemplateMarkerRewriteMixin",
     "world.EntitySectionsAccess",
     "world.EntityStorageAccess",
     "paint.ChunkBlockChangePaintMixin",
