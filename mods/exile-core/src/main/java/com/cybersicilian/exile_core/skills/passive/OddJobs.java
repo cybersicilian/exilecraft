@@ -23,6 +23,7 @@ public final class OddJobs {
     /** Bird Feeding: a wild bird you feed may drop a feather. */
     public static void fedBird(ServerPlayer p, Entity bird) {
         if (p.getRandom().nextDouble() < ExileSkills.bonus(p, "bird_feeding.feathers")) bird.spawnAtLocation(Items.FEATHER);
+        com.cybersicilian.exile_core.skills.QuirkPerks.fedBird(p, bird);   // Trinket
     }
 
     /** Hugging: the one you hug gets back a share of the health they're missing. */
@@ -44,10 +45,11 @@ public final class OddJobs {
     }
 
     /** Allergies: whether the pollen's sneeze comes at all (a trained nose sneezes less). */
-    public static boolean sneezes(ServerPlayer p) { return p.getRandom().nextDouble() >= ExileSkills.bonus(p, "allergies.sneezes"); }
+    public static boolean sneezes(ServerPlayer p) { return !com.cybersicilian.exile_core.skills.QuirkPerks.honeyed(p) && p.getRandom().nextDouble() >= ExileSkills.bonus(p, "allergies.sneezes"); }
 
     /** Allergies: a sneeze shoves whatever stands just in front of you. */
     public static void sneezed(ServerPlayer p) {
+        com.cybersicilian.exile_core.skills.QuirkPerks.sneezed(p);   // Snot Rocket, Sneeze of Doom
         double shove = ExileSkills.bonus(p, "allergies.sneeze_knockback");
         if (shove <= 0) return;
         Vec3 look = p.getLookAngle().multiply(1, 0, 1).normalize();

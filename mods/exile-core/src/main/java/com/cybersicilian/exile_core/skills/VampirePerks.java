@@ -57,6 +57,7 @@ public final class VampirePerks {
      */
     public static void fed(ServerPlayer p, LivingEntity target, float damage, float heal, Predicate<LivingEntity> drinkable) {
         target.getPersistentData().putUUID(FED_BY, p.getUUID());
+        QuirkPerks.drunkFrom(p, target);   // Rotproof's Sour Blood
         if (!ExileSkills.has(p, SANGUINE_TIDE)) return;
         for (LivingEntity other : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(TIDE),
                 o -> o != target && o != p && drinkable.test(o))) {

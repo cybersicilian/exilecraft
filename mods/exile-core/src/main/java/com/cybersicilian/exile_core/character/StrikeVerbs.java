@@ -144,6 +144,7 @@ final class StrikeVerbs {
     /** Sneak and an empty hand used at nothing: a breath, or a blink. */
     private void gesture(ServerPlayer p) {
         com.cybersicilian.exile_core.skills.StormPerks.clap(p, InteractionHand.MAIN_HAND);   // Thunderclap: checks its own storm and perk
+        com.cybersicilian.exile_core.skills.QuirkPerks.spit(p);   // Spit It Out: checks its own poison and perk
         if (poised(p, InteractionHand.MAIN_HAND, BREATH)) breathe(p);
         else if (p.isAlive() && !p.isSpectator() && poised(p, InteractionHand.MAIN_HAND, PeopleVerbs.BLINK)) PeopleVerbs.blink(p);
     }
@@ -152,7 +153,8 @@ final class StrikeVerbs {
     @SubscribeEvent
     public void onUseNothing(PlayerInteractEvent.RightClickEmpty e) {
         boolean stormClap = e.getHand() == InteractionHand.MAIN_HAND && e.getEntity().isSecondaryUseActive()
-                && e.getEntity().getMainHandItem().isEmpty() && e.getEntity().level().isThundering();   // Storm Chasing's Thunderclap
+                && e.getEntity().getMainHandItem().isEmpty()
+                && (e.getEntity().level().isThundering() || e.getEntity().hasEffect(net.minecraft.world.effect.MobEffects.POISON));   // Thunderclap, Spit It Out
         if (stormClap || poised(e.getEntity(), e.getHand(), BREATH) || poised(e.getEntity(), e.getHand(), PeopleVerbs.BLINK)) PacketDistributor.sendToServer(new Breathe());
     }
 
