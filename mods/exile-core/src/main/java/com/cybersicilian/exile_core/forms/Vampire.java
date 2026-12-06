@@ -81,7 +81,9 @@ public final class Vampire {
         boolean wasThirsty = thirsty(p);
         s.lastFed = now;
         target.hurt(p.damageSources().playerAttack(p), FEED_DAMAGE);
-        p.heal(FEED_HEAL * (float) (1 + ExileSkills.bonus(p, "vampire.feed_heal")));
+        float heal = FEED_HEAL * (float) (1 + ExileSkills.bonus(p, "vampire.feed_heal"));
+        p.heal(heal);
+        com.cybersicilian.exile_core.skills.VampirePerks.fed(p, target, FEED_DAMAGE, heal, Vampire::drinkable);   // Hemorrhage, Sanguine Tide (#2421)
         if (wasThirsty) {   // the thirst's own weakness lifts at once; anything else's runs its course
             p.removeEffect(MobEffects.WEAKNESS);
             p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
