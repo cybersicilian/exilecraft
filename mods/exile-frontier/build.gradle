@@ -65,6 +65,8 @@ neoForge {
 
 // The GameTest server keeps its world between runs, so the second run found the Keeper already fallen and the
 // Archivist gone (#1022). It gets a world of its own (runServer's run/world is left alone), wiped before each run.
+// The wipe waits for the GameTest slot: game-slot.init.gradle takes it in an onlyIf, ahead of this doFirst, so a run
+// queued behind another in this checkout leaves the running world alone (#1750).
 neoForge.runs.gameTestServer.programArguments.addAll '--world', 'gametestworld'
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     doFirst { delete file('run/gametestworld') }

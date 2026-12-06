@@ -53,6 +53,7 @@ NOT_LIMBS: dict[str, dict[str, str]] = {
     "ooze_regent": {"femur": "a bone adrift in its gel, flotsam it carries, not a limb of its own"},
     "sapper_leviathan": {"tail_wire": "the bronze wire sewing its tail's mouth shut, which bursts in Dissonant (unseam)"},
     "vohr_ym_terat": {"right_claws": "the scythe hand's grip on the haft: the blade breaks, the hand holding it does not"},
+    "selenarch": {"leg_fl": "its legs wound and limp but never break: a stump on a quadruped this size would end the charge, the verb's window", "leg_fr": "its legs wound and limp but never break: a stump on a quadruped this size would end the charge, the verb's window", "leg_bl": "its legs wound and limp but never break: a stump on a quadruped this size would end the charge, the verb's window", "leg_br": "its legs wound and limp but never break: a stump on a quadruped this size would end the charge, the verb's window", "tail": "a stub of fleece, not a limb the fight breaks"},
 }
 # model: limb gaps held open under an issue: listed as todo, not failed. The issue says what is wanted.
 LATER: dict[str, dict[str, str]] = {}

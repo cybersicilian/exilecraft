@@ -129,6 +129,7 @@ public final class DeckRuntime {
         ItemStack vessel = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(vessel.getItem())) return InteractionResultHolder.fail(vessel);
         if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.success(vessel);
+        if (sp.isShiftKeyDown() && com.cybersicilian.exile_core.skills.ExileSkills.has(sp, CUT_THE_DECK)) return cutTheDeck(sp, vessel);
         Played r = play(sp, vessel, stats);
         if (r.outcome() == Outcome.BEYOND) return InteractionResultHolder.fail(vessel);
         player.getCooldowns().addCooldown(vessel.getItem(),
@@ -154,7 +155,22 @@ public final class DeckRuntime {
         store(wand, stacks);
         Cast c = new Cast(p, laid, spent, stats.binding().burn(), stats.shaft().spread());
         int fired = walk(c, shot, Origin.caster(p), 1f).size();
+        // Reprise: the cast that empties the deck goes off a second time, free.
+        if (cast.recharge() && com.cybersicilian.exile_core.skills.ExileSkills.has(p, REPRISE)) fired += walk(c, shot, Origin.caster(p), 1f).size();
         return new Played(Outcome.CAST, fired, cast.recharge());
+    }
+
+    /** Channeling's Spellwright perks read here: Cut the Deck (sneak-use) and Reprise (the last cast again, free). */
+    public static final String CUT_THE_DECK = "channeling.cut_the_deck", REPRISE = "channeling.reprise";
+
+    /** Cut the Deck: a sneak-use turns the wand's deck back to its first card, without casting. */
+    private static InteractionResultHolder<ItemStack> cutTheDeck(ServerPlayer p, ItemStack wand) {
+        DeckItems.State st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
+        wand.set(DeckItems.STATE.get(), new DeckItems.State(0, st.cycle(), st.seed()));
+        p.getCooldowns().addCooldown(wand.getItem(), 10);
+        p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN,
+                net.minecraft.sounds.SoundSource.PLAYERS, 0.8F, 1.2F);
+        return InteractionResultHolder.consume(wand);
     }
 
     /**

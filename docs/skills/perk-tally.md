@@ -5,16 +5,16 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**179 of 1194 perks live (14%), 1015 waiting.**
+**186 of 1194 perks live (15%), 1008 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
 | fight | archery | 0 | 15 | 15 |
-| fight | channeling | 0 | 21 | 21 |
 | fight | gunnery | 0 | 15 | 15 |
 | fight | performance | 0 | 15 | 15 |
 | fight | summoning | 0 | 15 | 15 |
 | fight | warding | 0 | 15 | 15 |
+| fight | channeling | 2 | 21 | 21 |
 | fight | siegecraft | 2 | 15 | 15 |
 | fight | throwing | 3 | 15 | 15 |
 | fight | sentinel | 14 | 21 | 21 |
@@ -161,9 +161,9 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | settle | mining | 6 | 21 | 21 |
 | settle | fishing | 14 | 14 | 14 |
 | super | artisan | 3 | 7 | 7 |
-| super | combat | 3 | 7 | 7 |
 | super | industrialist | 3 | 7 | 7 |
-| super | magic | 3 | 7 | 7 |
+| super | magic | 5 | 7 | 7 |
+| super | combat | 6 | 7 | 7 |
 | super | architect | 3 | 3 | 3 |
 | super | collector | 3 | 3 | 3 |
 | super | criminal | 3 | 3 | 3 |
