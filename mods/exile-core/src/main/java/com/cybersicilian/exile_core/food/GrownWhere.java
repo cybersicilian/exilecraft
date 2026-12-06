@@ -89,9 +89,24 @@ public final class GrownWhere extends LootModifier {
             Toxins.Load l = load(in);
             if (!l.clean()) for (int i = 0; i < Math.max(1, in.getCount()); i++) loads.add(l);
         }
-        if (loads.isEmpty()) return;
-        Toxins.Load load = Toxins.Load.dish(loads, dish.getCount());
-        if (!load.clean()) dish.set(ExileFood.TOXINS.get(), Toxins.Load.worse(load(dish), load));
+        if (!loads.isEmpty()) carry(dish, Toxins.Load.dish(loads, 1));
+    }
+
+    /** The load of {@code ingredients} taken in all (one per item), for a station that cooks later. */
+    public static Toxins.Load total(Iterable<ItemStack> ingredients) {
+        Toxins.Load sum = Toxins.Load.NONE;
+        for (ItemStack in : ingredients) {
+            Toxins.Load l = load(in);
+            for (int i = 0; !l.clean() && i < Math.max(1, in.getCount()); i++) sum = sum.plus(l);
+        }
+        return sum;
+    }
+
+    /** Stamps {@code dish} with a recipe's whole ingredient load {@code total}, shared over the dish stack's count. */
+    public static void carry(ItemStack dish, Toxins.Load total) {
+        if (total.clean() || dish.isEmpty() || FoodStacks.food(dish) == null) return;
+        Toxins.Load load = Toxins.Load.dish(java.util.List.of(total), dish.getCount());
+        dish.set(ExileFood.TOXINS.get(), Toxins.Load.worse(load(dish), load));
     }
 
     @Override
