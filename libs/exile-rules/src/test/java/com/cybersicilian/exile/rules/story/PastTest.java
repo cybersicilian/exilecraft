@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.rules.story;
 
 import com.cybersicilian.exile.rules.realm.model.Site;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -21,7 +22,9 @@ class PastTest {
                 assertEquals(site.builder(), origin.builder());
                 assertTrue(origin.made().turn() <= world.turn() - age * StoryWorld.TURNS_A_YEAR);
                 assertTrue(event.turn() >= world.turn() - age * StoryWorld.TURNS_A_YEAR);
-                assertEquals(origin.id(), event.head().site().orElseThrow());
+                assertTrue(event.head().site().filter(origin.id()::equals).isPresent()
+                        || event instanceof RealmEvent.SiteFell fall && fall.site().equals(origin.id()));
+                assertTrue(origin.fell().map(f -> event.turn() <= f.by().turn()).orElse(true));
                 assertTrue(world.event(fact.get().originEvent()).isPresent());
             }
         }
