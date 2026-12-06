@@ -56,6 +56,11 @@ public final class CoreWork {
         return Workables.is(level, pos);
     }
 
+    /** The skill the station at {@code pos} trains ("smithing" at a forge), when a station stands there and trains one. */
+    public static Optional<String> stationSkill(ServerLevel level, BlockPos pos) {
+        return Workables.at(level, pos).flatMap(Workable::skill).map(Skill::id);
+    }
+
     /**
      * What one step came to: what the roster shows, the ticks until the next step ({@code pause}), whether the worker swung at it,
      * the skill its stroke trained, and what the station was short of (for the cue over the in crate).

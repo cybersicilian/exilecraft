@@ -29,7 +29,7 @@ public final class RoleGameTest {
     }
 
     @SuppressWarnings("unchecked")
-    static EntityType<TownspersonEntity> townsperson() {
+    public static EntityType<TownspersonEntity> townsperson() {
         return (EntityType<TownspersonEntity>) BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("exile_commons:townsperson"));
     }
 
@@ -67,7 +67,7 @@ public final class RoleGameTest {
         TownspersonEntity smith = person(h, new BlockPos(4, 1, 2), "smith");
         TownspersonEntity nobody = person(h, new BlockPos(6, 1, 2), null);
         if (Roles.role(builder) != RoleKind.MENDER) h.fail("a builder should start as a mender, not " + Roles.role(builder));
-        if (Roles.role(smith) != RoleKind.GUARD) h.fail("a smith should start as a guard");
+        if (Roles.role(smith) != RoleKind.WORKER) h.fail("a smith should start as a worker at their trade's station (#2467)");
         if (Roles.role(nobody) != RoleKind.CIVILIAN) h.fail("no job should be a civilian");
         if (Roles.role(h.spawn(EntityType.IRON_GOLEM, new BlockPos(8, 1, 2))) != RoleKind.GUARD) h.fail("golems guard");
         Roles.set(builder, RoleKind.HAULER);
@@ -206,7 +206,7 @@ public final class RoleGameTest {
     @GameTest(template = "field", timeoutTicks = 300)
     public static void aGuardFightsWhatItSees(GameTestHelper h) {
         floor(h);
-        person(h, new BlockPos(2, 1, 2), "smith");
+        Roles.set(person(h, new BlockPos(2, 1, 2), "smith"), RoleKind.GUARD);
         Husk husk = h.spawn(EntityType.HUSK, new BlockPos(8, 1, 8));
         husk.setNoAi(true);
         float full = husk.getHealth();

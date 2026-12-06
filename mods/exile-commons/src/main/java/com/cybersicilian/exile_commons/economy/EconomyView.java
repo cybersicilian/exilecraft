@@ -169,6 +169,11 @@ public final class EconomyView {
         o.addProperty("purses", purses);
         o.addProperty("wages", wages);
         o.add("people", people);
+        // Trades worked in the world today (#2467): the database makes no figure for their people either.
+        JsonArray real = new JsonArray();
+        s.people.stream().map(p -> p.profession).filter(java.util.Objects::nonNull).distinct().sorted()
+                .filter(trade -> Settlement.REAL_WORK.test(s, trade)).forEach(real::add);
+        o.add("realWork", real);
         return o;
     }
 

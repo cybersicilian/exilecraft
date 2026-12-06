@@ -169,7 +169,11 @@ behind it. Ian wants that as small as it can be, and tied to real stations and g
 world; then `Settlement.REAL_WORK` (Command `role/work/RealWork`) drops its daily figure and its goods reach the stores
 as items, which the market counts. "Worked" means a hand finished a job on the district today or yesterday, or the
 district lies unloaded with a rate from its loaded days (D10 yields it). Anyone hired onto a station (the WORK order)
-already makes no figure. Station trades and the database economy are part 2 (#2467).
+already makes no figure. Station trades and the database economy are part 2 (#2467), landed 2026-12-06: a station
+tradesperson nobody hired works a station of their town whose skill is their trade's (`role/work/TradeStations`,
+default role `worker` in `command_roles/townsperson.json`), and a real stroke there today stops the trade's figure;
+each town sends its worked trades as `realWork`, and the database's seed gives their people no trade. Builder,
+mechanic, scribe and butcher keep their duty roles (mender, medic, hauler), so their figures go on unless hired.
 
 | Trade | Good | Now | Real when / why abstract |
 |---|---|---|---|

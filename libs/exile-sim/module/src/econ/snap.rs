@@ -72,6 +72,9 @@ pub struct Town {
     /// The town's local month and swing (`LocalSeason`); none from a game that doesn't send them.
     pub month: Option<i32>,
     pub swing: Option<f64>,
+    /// Trades the game works in the world (#2467: a worked district, a worked station): their people make no
+    /// abstract figure here, their goods reaching the market as items. Empty from a game that doesn't send it.
+    pub real_work: Vec<String>,
 }
 
 #[derive(Deserialize, Default)]

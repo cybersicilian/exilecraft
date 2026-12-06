@@ -20,7 +20,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Real work replaces abstract output (#2453): a farmer in a town whose field real hands worked today makes no daily
- * grain figure; in a town whose field nobody has worked, the farmer keeps the figure (never leave a hole).
+ * grain figure; in a town whose field nobody has worked, the farmer keeps the figure (never leave a hole). A smith who
+ * worked their town's smithy today (#2467) makes no abstract ingots; a town whose smith worked none keeps the figure.
  */
 @GameTestHolder(ExileCommand.MODID)
 @PrefixGameTestTemplate(false)
@@ -66,6 +67,33 @@ public final class RealWorkGameTest {
         double real = grain(h, "Tilledby", true), figure = grain(h, "Fallowby", false);
         h.assertTrue(real == 0, "a town whose field was worked should make no abstract grain, made " + real);
         h.assertTrue(figure > 0, "a town whose field nobody worked should keep the farmer's figure, made " + figure);
+        h.succeed();
+    }
+
+    /** A town with a workshop, one smith and ore and fuel in its market; {@code worked}: a smith did real work at a forge. */
+    private static double ingots(GameTestHelper h, String name, boolean worked) {
+        BlockPos c = h.absolutePos(new BlockPos(6, 1, 6));
+        SettlementData.Town town = SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), c, name);
+        Settlement s = town.settlement;
+        s.people.clear();
+        Townsperson p = new Townsperson(UUID.randomUUID(), null);
+        p.profession = "smith";
+        s.people.add(p);
+        s.rooms.put(RoomType.WORKSHOP, 1);
+        s.market.addStock("ore", 50);
+        s.market.addStock("fuel", 50);
+        if (worked) {
+            PathfinderMob smith = h.spawn(com.cybersicilian.exile_command.role.RoleGameTest.townsperson(), new BlockPos(6, 1, 6));
+            TradeStations.worked(h.getLevel(), smith, c.east(2), town.center, "smith");
+        }
+        return s.step(DailyTick.goods, DailyTick.professions, UUID::randomUUID, Optional::empty).produced().getOrDefault("ingots", 0.0);
+    }
+
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aWorkedSmithyReplacesTheSmithsIngotFigure(GameTestHelper h) {
+        double real = ingots(h, "Anvilby", true), figure = ingots(h, "Coldforge", false);
+        h.assertTrue(real == 0, "a town whose smith worked the smithy should make no abstract ingots, made " + real);
+        h.assertTrue(figure > 0, "a town whose smith worked no station should keep the figure, made " + figure);
         h.succeed();
     }
 }

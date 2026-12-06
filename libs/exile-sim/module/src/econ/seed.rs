@@ -133,8 +133,10 @@ fn people(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
         ctx.db.econ_person().world().filter(w).map(|p| (p.person.clone(), p)).collect();
     for t in &s.towns {
         for p in &t.people {
+            // A trade the game works in the world makes no figure here (#2467): an empty trade makes nothing.
+            let trade = p.trade.clone().filter(|tr| !t.real_work.contains(tr)).unwrap_or_default();
             let row = EconPerson {
-                id: 0, world: w, town: t.id.clone(), person: p.id.clone(), trade: p.trade.clone().unwrap_or_default(),
+                id: 0, world: w, town: t.id.clone(), person: p.id.clone(), trade,
                 specialist: p.specialist.clone().unwrap_or_default(), child: p.child, level: p.level.max(1),
                 offset: p.offset, purse: p.purse, wage: p.wage, mood: p.mood, needs_met: p.needs_met.unwrap_or(-1.0),
                 wants_met: p.wants_met.unwrap_or(-1.0), fed: -1.0,
