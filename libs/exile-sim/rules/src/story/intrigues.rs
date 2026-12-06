@@ -5,7 +5,7 @@
 
 use super::director::Config;
 use super::hooks::{Casting, hook, r, seat_town, third};
-use super::model::{ArcShape, Archetype, HookKind, Lead, Role};
+use super::model::{ArcShape, Archetype, Hook, HookKind, Lead, Role};
 use super::refs::Ref;
 use super::world::StoryWorld;
 use crate::realm::event::{Event, RealmEvent};
@@ -86,4 +86,14 @@ fn lead(w: &StoryWorld, p: &Plot, hit: bool, cause: &RealmEvent, kind: HookKind,
         shapes: vec![ArcShape::Investigation, ArcShape::Betrayal],
         weight: base + w.recency(cause.head.turn),
     });
+}
+
+/// Whether the plot a hook cites is still afoot in the realm: not yet come to light, and its plotter not dead with it.
+pub(super) fn still_secret(h: &Hook, w: &StoryWorld) -> bool {
+    let id = w.event(h.event).and_then(|e| match &e.what {
+        Event::PlotHatched { plot } => Some(plot.id),
+        Event::PlotStruck { plot } => Some(*plot),
+        _ => None,
+    });
+    id.is_some_and(|id| w.s.plots.contains_key(&id))
 }

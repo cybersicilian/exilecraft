@@ -56,8 +56,18 @@ public final class StoryGolden {
         }
     }
 
-    @SuppressWarnings("unchecked")
+    /** What one golden prints at a cut, from the story world there. A writer may keep what it saw at earlier cuts. */
+    interface CutWriter {
+        Map<String, Object> at(int turn, StoryWorld w, TurnConfig c);
+    }
+
     static String render(String name) throws IOException {
+        return render(name, StoryGolden::cut);
+    }
+
+    /** Runs a realm golden's history and prints {@code writer}'s line at each of its cuts. */
+    @SuppressWarnings("unchecked")
+    static String render(String name, CutWriter writer) throws IOException {
         StringBuilder b = new StringBuilder();
         try (BufferedReader in = new BufferedReader(new InputStreamReader(
                 new GZIPInputStream(Files.newInputStream(REALM.resolve(name + ".jsonl.gz"))), StandardCharsets.UTF_8))) {
@@ -79,7 +89,7 @@ public final class StoryGolden {
                 Map<String, Object> after = new LinkedHashMap<>((Map<String, Object>) t.get("after"));
                 after.put("lands", RealmCodec.encode(world0).get("lands"));
                 StoryWorld w = new StoryWorld(s, RealmCodec.decodeWorld(after), c, all);
-                cuts.add(cut(((Number) t.get("turn")).intValue(), w, c));
+                cuts.add(writer.at(((Number) t.get("turn")).intValue(), w, c));
             }
             for (Map<String, Object> m : cuts) b.append(Json.write(m)).append('\n');
         }

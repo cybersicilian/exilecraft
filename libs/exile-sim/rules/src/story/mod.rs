@@ -5,10 +5,14 @@
 //!
 //! [`pace`] is the one pace over people's doings (the Java's `Pacing`), held to traces the Java prints (`tests/pace.rs`).
 //!
-//! Not ported yet: adapting open questlines to the world as it changes (`Adapt`), events and letters (`Storyteller`,
+//! [`adapt`] reads open questlines against the world as it changes (the Java's `Adapt`), held to the Java's
+//! adaptations at the same cuts (`tests/adapt.rs`).
+//!
+//! Not ported yet: events and letters (`Storyteller`,
 //! `Happenings`, `Circle`), ties and renown (`Bonds`, `Rivalries`, `Passings`), delves and the facts' wording. The Java
 //! is still the truth for those.
 
+pub mod adapt;
 mod arcs;
 mod build;
 pub mod checks;
