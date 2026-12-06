@@ -8,6 +8,8 @@
     "ToolBuildingRecipeMixin",
     "IronsModifierMenuMixin",
     "AlloyingModuleMixin",
+    "FuelUpgradesMixin",
+    "HeaterUpgradesMixin",
     "FurLinedFreezeMixin"
   ],
   "client": [

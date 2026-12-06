@@ -46,6 +46,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String QUARK = "com.cybersicilian.exile_core.mixin.compat.quark.";
     private static final String APOTHIC = "com.cybersicilian.exile_core.mixin.compat.apothic.";
     private static final String IE = "com.cybersicilian.exile_core.mixin.compat.ie.";
+    private static final String TFMG = "com.cybersicilian.exile_core.mixin.compat.tfmg.";
 
     private static final String SERENE_SEASONS = "com.cybersicilian.exile_core.mixin.compat.sereneseasons.";
     private static final String DYNAMIC_TREES = "com.cybersicilian.exile_core.mixin.compat.dynamictrees.";
@@ -77,6 +78,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(QUARK)) return loaded("quark");
         if (mixinClassName.startsWith(APOTHIC)) return loaded("apothic_enchanting");
         if (mixinClassName.startsWith(IE)) return loaded("immersiveengineering");
+        if (mixinClassName.startsWith(TFMG)) return loaded("tfmg");
         if (mixinClassName.startsWith(SERENE_SEASONS)) return loaded("sereneseasons");
         if (mixinClassName.startsWith(DYNAMIC_TREES)) return loaded("dynamictrees") && loaded("sereneseasons");
         return true;

@@ -50,6 +50,7 @@
     "cif.FishingNetTrapMixin",
     "ie.FurnaceHandlerUpgradesMixin",
     "ie.SampleDrillUpgradesMixin",
+    "tfmg.TfmgTimerUpgradesMixin",
     "create.RotationPropagatorMixin",
     "create.KineticStressMixin",
     "create.SmartTickerMixin",
