@@ -217,6 +217,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.MishapPerks.init();   // Falling, Bomb Squad, Cursed, Getting Ambushed perks (#2421)
         com.cybersicilian.exile_core.skills.GritPerks.init();   // Haymaker, Witching Hour, Last Legs perks (#2421)
         com.cybersicilian.exile_core.skills.LastStandPerks.init();   // Live to Run Again, Not Today (#2421)
+        com.cybersicilian.exile_core.skills.StreetPerks.init();   // Breaststroke, Bad Omen, Brick, Scritches (#2421)
         com.cybersicilian.exile_core.skills.ThrownStones.init();   // a dropped stone: Pebble Drop, Distraction (#2421)
         com.cybersicilian.exile_core.skills.LichPerks.init();   // Lich: Chill Touch (#2421)
         com.cybersicilian.exile_core.skills.ResiliencePerks.init();   // Resilience: Callus (#2421)
