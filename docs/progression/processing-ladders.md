@@ -60,9 +60,11 @@ Only the idea of the tool suite is taken: **a crafting tool is a verb**, used on
 - **Wear:**
   - On a work surface, a tool wears by one for each finished piece (`Worker.use`: Tinkers' own damage for a Tinkers
     tool).
-  - In a grid recipe, a tool should come back worn instead of used up. That needs a recipe type that returns the tool
-    damaged ([#2334](https://github.com/cybersicilian/exilecraft/issues/2334)). Until it lands, no grid recipe takes a craft tool, apart from those that are
-    meant to use one up: the crank sawmill's own recipe takes a saw as its blade.
+  - In a grid recipe, a tool comes back worn by one instead of used up: recipe type `exile_core:tool_shapeless`
+    (`crafting/ToolShapelessRecipe`, [#2334](https://github.com/cybersicilian/exilecraft/issues/2334)) hands back every ingredient in `#exile_core:tools`
+    (the verb tags join it; shears too) through the item's own damage, so a Tinkers tool breaks to a broken tool. It
+    works in every grid, Create's crafter and AE2 included. Recipes on it: `exile_core:sawn_sticks` (a plank and a
+    saw, four sticks). The crank sawmill's own recipe still takes a saw as its blade, used up on purpose.
 
 | Tool | Call | Verb | Item | Act | Where it works |
 | --- | --- | --- | --- | --- | --- |

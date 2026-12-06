@@ -120,6 +120,9 @@ public final class CraftingRegistry {
     /** {@code exile_core:shaped}: shaped recipes up to 6x6 ({@link GridShapedRecipe}). */
     public static final DeferredHolder<RecipeSerializer<?>, GridShapedRecipe.Serializer> GRID_SHAPED =
             SERIALIZERS.register("shaped", GridShapedRecipe.Serializer::new);
+    /** {@code exile_core:tool_shapeless}: a shapeless recipe that hands its craft tools back worn ({@link ToolShapelessRecipe}, #2334). */
+    public static final DeferredHolder<RecipeSerializer<?>, ToolShapelessRecipe.Serializer> TOOL_SHAPELESS =
+            SERIALIZERS.register("tool_shapeless", ToolShapelessRecipe.Serializer::new);
 
     public static void init(IEventBus modBus) {
         // patterns up to the biggest grid: vanilla's own 3x3 menus still match only what fits them
