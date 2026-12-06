@@ -165,6 +165,27 @@ behind it. Ian wants that as small as it can be, and tied to real stations and g
 3. What stays abstract is what the world has no block for, kept in the table with a reason each.
 4. While unloaded, the town yields what its real work made on its last loaded days (D10), never more than its inputs.
 
+**Every trade, real or abstract** (#2453, part 1 built, not compiled). A trade is *real* while the town works it in the
+world; then `Settlement.REAL_WORK` (Command `role/work/RealWork`) drops its daily figure and its goods reach the stores
+as items, which the market counts. "Worked" means a hand finished a job on the district today or yesterday, or the
+district lies unloaded with a rate from its loaded days (D10 yields it). Anyone hired onto a station (the WORK order)
+already makes no figure. Station trades and the database economy are part 2 (#2467).
+
+| Trade | Good | Now | Real when / why abstract |
+|---|---|---|---|
+| woodcutter | timber | real with a woodlot | woodlot worked (D2) |
+| farmer | grain | real with a field | field worked (D3) |
+| miner | ore | real with a pit | pit worked (D1) |
+| shepherd | wool | real with a pasture | pasture worked (D7) |
+| cook, butcher, salter, preserver | meals, meat, salt, stores | figure unless hired | kitchen stations through `StationHand` (#2467) |
+| smith, toolsmith, armorer, weaponsmith, mechanic | ingots, tools, parts | figure unless hired | forge, anvil and Create stations (#2467) |
+| builder, fletcher, tailor, dyer, glassblower | furniture, arrow parts, cloth, dyes, glass | figure unless hired | workshop stations (#2467) |
+| scribe, cartographer, cleric, brewer | paper, deeds, flasks, drink | figure unless hired | study, shrine and tavern stations (#2467) |
+| mason | stone | abstract | masons pave roads (D4), which yield nothing; pit stone comes through miners |
+| fisher | fish | abstract | no fishery district or station yet |
+| gardener | produce | abstract | no garden district; a field grows crops, not the garden's produce |
+| hunter | hides | abstract | hunting has no block: game is wild |
+
 ## 10. Issues (filed 2026-12-06)
 
 Tracking: [#2441](https://github.com/cybersicilian/exilecraft/issues/2441).

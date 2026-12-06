@@ -40,6 +40,8 @@ public final class DistrictYields extends SavedData {
     /** Goods owed to a town (its hall's key) whose stores were unloaded at the day's turn. */
     private final Map<Long, Map<String, Long>> owed = new HashMap<>();
     private long day = -1;
+    /** The last day a hand finished a job on each district (#2453: real work replaces the trade's figure). */
+    private final Map<String, Long> lastWorked = new HashMap<>();
     /** Who worked each district today (not saved: the roster's live count). */
     private final Map<String, java.util.Set<java.util.UUID>> workers = new HashMap<>();
 
@@ -59,6 +61,8 @@ public final class DistrictYields extends SavedData {
     static void record(ServerLevel level, BlockPos hall, Districts.District d, DistrictJob job, java.util.UUID worker) {
         DistrictYields book = get(level);
         book.workers.computeIfAbsent(key(hall, d), k -> new java.util.HashSet<>()).add(worker);
+        book.lastWorked.put(key(hall, d), level.getDayTime() / 24000L);
+        book.setDirty();
         if (job.units == 0 || !RENEWS.containsKey(d.kind)) return;
         book.tally(hall, d).record(job.units, job.made);
         book.setDirty();
@@ -70,6 +74,21 @@ public final class DistrictYields extends SavedData {
         String k = key(hall, d);
         DistrictYield.Tally t = book.tallies.get(k);
         return new long[] {book.workers.getOrDefault(k, java.util.Set.of()).size(), t == null ? 0 : t.today()};
+    }
+
+    /**
+     * Whether a town's district of this kind is worked for real (#2453): a hand finished a job there today or
+     * yesterday, or it lies unloaded with a rate from its loaded days, which D10 gives into the stores. A district
+     * nobody works is no reason to drop the trade's figure (never leave a hole).
+     */
+    static boolean worked(ServerLevel level, BlockPos hall, Districts.District d) {
+        DistrictYields book = get(level);
+        String k = key(hall, d);
+        long today = level.getDayTime() / 24000L;
+        if (book.lastWorked.getOrDefault(k, Long.MIN_VALUE / 2) >= today - 1) return true;
+        int[] m = d.cells.middle();
+        DistrictYield.Tally t = book.tallies.get(k);
+        return t != null && t.rate() > 0 && !level.shouldTickBlocksAt(new BlockPos(m[0], 0, m[1]));
     }
 
     /** Once a day per level: close every district's day. */
@@ -141,6 +160,9 @@ public final class DistrictYields extends SavedData {
         CompoundTag debts = new CompoundTag();
         owed.forEach((hall, g) -> { if (!g.isEmpty()) debts.put(Long.toString(hall), goods(g)); });
         tag.put("owed", debts);
+        CompoundTag worked = new CompoundTag();
+        lastWorked.forEach(worked::putLong);
+        tag.put("worked", worked);
         return tag;
     }
 
@@ -169,6 +191,7 @@ public final class DistrictYields extends SavedData {
         CompoundTag debts = tag.getCompound("owed");
         Set<String> halls = debts.getAllKeys();
         for (String h : halls) book.owed.put(Long.parseLong(h), goods(debts.getCompound(h)));
+        book.lastWorked.putAll(goods(tag.getCompound("worked")));
         return book;
     }
 }

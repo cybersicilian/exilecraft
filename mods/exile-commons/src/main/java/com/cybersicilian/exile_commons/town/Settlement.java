@@ -145,6 +145,13 @@ public final class Settlement {
     /** Whether the economy's database runs a town's making, eating, buying and wages (Commons `EconomyLink`). */
     public static java.util.function.Predicate<Settlement> SIMULATED = s -> false;
 
+    /**
+     * Whether the town works a trade in the world (#2453, docs/plans/districts.md § 9): its district is worked by real
+     * hands, whose goods reach the stores as items, so the trade makes no abstract figure. Exile Command answers it;
+     * without Command every trade keeps its figure.
+     */
+    public static java.util.function.BiPredicate<Settlement, String> REAL_WORK = (s, trade) -> false;
+
     /** Everything that happened in one daily step. */
     public record DayReport(Map<String, Double> produced, double fedFraction, int foodVariety,
                             Optional<UUID> newcomer, Optional<UUID> migrant, Tier tier, boolean tierChanged) {
@@ -224,8 +231,8 @@ public final class Settlement {
                 continue; // a hired hand works their station, not their trade
             }
             Profession job = professions.get(p.profession);
-            if (job == null) {
-                continue;
+            if (job == null || REAL_WORK.test(this, p.profession)) {
+                continue; // no such trade, or the town works it in the world: its goods come as items
             }
             int used = seats.merge(job.workRoom().name(), 1, Integer::sum);
             if (used > rooms.getOrDefault(job.workRoom(), 0) * WORKERS_PER_ROOM) {
