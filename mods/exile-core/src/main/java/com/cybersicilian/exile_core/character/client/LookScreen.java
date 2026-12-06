@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.character.client;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
 import com.cybersicilian.exile_core.character.CharacterNet;
+import com.cybersicilian.exile_core.client.perf.CoversWorld;
 import java.util.Map;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
@@ -12,7 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Edits only the awake character's look; closing leaves it unchanged. */
-final class LookScreen extends Screen {
+final class LookScreen extends Screen implements CoversWorld {
     private final CharacterNet.LookView view;
     private final Draft draft;
     private final LookPage look;

@@ -12,6 +12,7 @@ import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.character.Folk;
 import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.Line;
+import com.cybersicilian.exile_core.client.perf.CoversWorld;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.Util;
@@ -34,7 +35,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * with the name. Everything starts filled in, so Wake works from any page; Next walks the pages in order, and Roll all
  * draws a whole sleeper at random.
  */
-final class CreationScreen extends Screen {
+final class CreationScreen extends Screen implements CoversWorld {
     static final int LEATHER_DARK = 0xFF1E120A;
     private static final int MARGIN = 20, GUTTER = 10, TAB_H = 16;
     /** A hover tooltip's inks, light enough for its dark card, and how wide it folds. */
