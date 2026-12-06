@@ -75,8 +75,8 @@ Each is one issue, already written. Act order, so the soft curve fills from the 
 | 6 | Survive | ~~Sculk muffling and ear-cups~~ cut by Ian 2026-12-06; the cell is the Otherside's own hazards (sculk jaws, gloomy geysers, tendrils) | #1079 |
 | 6 | Settle | The Delver, freed from the Ancient City, moves into a town (the first resident of the per-act pattern). **Built 2026-12-06** (`exile_frontier/delver`), not compiled or booted | #1074 |
 | 6 | Store | The listening shelf: ask for an item, and the chest in range that holds it chimes and glows. **Built 2026-12-06** (`storage/nearby/ListeningShelfBlock`), not compiled or booted | #1589 |
-| 7 | Fight | Starsteel gear draws its trait from the mana bar | #934 |
-| 7 | Power | The ruby rod as every laser's gain medium, sapphire glass as its window | #1516 |
+| 7 | Fight | Starsteel gear draws its trait from the mana bar. **Built 2026-12-06** (Resonant, `exile_tinkers` `ResonantModifier`, `ResonantGameTest`; starsteel cast over a Nether Star), not compiled or booted | #934 |
+| 7 | Power | The ruby rod as every laser's gain medium, sapphire glass as its window. **Blocked** on the gems themselves (#1517) and the lapidary wheel (#683): no ruby or sapphire exists yet | #1516 |
 | 9 | all | One push: the Moon (#943), carbide and airframe (#1080), sealed rooms (#1075), the vacuum seal (#942), implants (#558), the three hangar engines with their own summons (#563), whose cores build the Stellar Cannon's frame; the Selenarch's Lodestar opens Act 10 (#2290) | |
 
 Act 6 is the trough (41 rows per level against 94 and 48 beside it), so its three cells are the ones to watch in

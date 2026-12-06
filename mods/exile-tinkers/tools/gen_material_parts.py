@@ -1,5 +1,5 @@
 """Part textures for our own Tinkers metals (#144, #766, #991, #1073): Bellbronze, Scorchsteel, Botania's three, the
-Undergarden's three, adamant and Enderite on the pack's ramps.
+Undergarden's three, adamant, starsteel and Enderite on the pack's ramps.
 
 Run from the repo root: python3 mods/exile-tinkers/tools/gen_material_parts.py [jar] [--check]
 
@@ -45,6 +45,9 @@ PALETTES = {
     "forgotten": R["forgotten_metal"],
     # Oritech's adamant (#934): Hardbite, a mining head only, so no armour sprites
     "adamant": R["adamant"],
+    # Starsteel (#934), Act 7: steel cast over a Nether Star, Resonant on heads, grips and bow limbs; no armour
+    # sprites (the trait is a melee verb). Steel's cool greys running up to a star-white highlight.
+    "starsteel": R["starsteel"],
     # Enderite (#1073), Act 8: Displace on heads, grips and bow limbs, so no armour sprites
     "enderite": R["enderite"],
     # Cinderite (#1337), Act 5: Slagcutter, a cutting head for Foundry stone, so no armour sprites
@@ -59,7 +62,8 @@ PALETTES = {
 RECOLOURED = {"pig_iron": R["cast_iron"]}
 # materials without armour stats skip Tinkers' armour bases, and their render info names the stats they support
 TOOL_ONLY = {"utherium": ["head", "handle", "binding", "limb"], "adamant": ["head", "handle", "binding"],
-             "enderite": ["head", "handle", "binding", "limb", "grip"], "cinderite": ["head", "handle", "binding"]}
+             "enderite": ["head", "handle", "binding", "limb", "grip"], "cinderite": ["head", "handle", "binding"],
+             "starsteel": ["head", "handle", "binding", "limb", "grip"]}
 ARMOUR = ("/tool/armor/", "/plate/", "/travelers/")
 TEMPLATE = "_tconstruct_copper.png"   # the parts Tinkers recolours for a metal
 

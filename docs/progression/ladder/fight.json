@@ -240,9 +240,9 @@
         "exile_tinkers:modifiers",
         "tconstruct:tools"
       ],
-      "status": "designed",
+      "status": "built",
       "issue": "#934",
-      "notes": "Starsteel and adamant as Tinkers materials are #934; Withering from the skull is #928 (the modifier exists). The Stone warden construct and Storm coil sentry are #629 and #543; wireless resupply #543."
+      "notes": "Adamant is a Tinkers material with Hardbite (7e1af84c); starsteel is one with Resonant (#934, 6 Dec 2026): 720 mB of molten steel cast over a Nether Star in a basin makes eight ingots, and a full swing spends 10 mana for a half-damage echo as magic, through armour (exile_tinkers ResonantModifier, ResonantGameTest). Withering from the skull is #928 (the modifier exists). The Stone warden construct and Storm coil sentry are #629 and #543; wireless resupply #543."
     },
     "8": {
       "verb": "Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights.",

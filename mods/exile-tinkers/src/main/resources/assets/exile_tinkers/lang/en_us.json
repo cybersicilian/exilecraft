@@ -653,5 +653,15 @@
   "modifier.exile_tinkers.bright.description": "On a wand or staff: its bolts light the blocks they pass for a moment.",
   "modifier.exile_tinkers.unstable": "Unstable",
   "modifier.exile_tinkers.unstable.flavor": "Grown in shards",
-  "modifier.exile_tinkers.unstable.description": "On a wand or staff: the deck plays in a new random order each time round."
+  "modifier.exile_tinkers.unstable.description": "On a wand or staff: the deck plays in a new random order each time round.",
+  "fluid.exile_tinkers.molten_starsteel": "Molten Starsteel",
+  "fluid.exile_tinkers.flowing_molten_starsteel": "Flowing Molten Starsteel",
+  "block.exile_tinkers.molten_starsteel_fluid": "Molten Starsteel",
+  "item.exile_tinkers.molten_starsteel_bucket": "Molten Starsteel Bucket",
+  "item.exile_tinkers.starsteel_ingot": "Starsteel Ingot",
+  "material.exile_tinkers.starsteel": "Starsteel",
+  "material.exile_tinkers.starsteel.flavor": "Steel poured over a Nether Star",
+  "modifier.exile_tinkers.resonant": "Resonant",
+  "modifier.exile_tinkers.resonant.flavor": "It rings through plate",
+  "modifier.exile_tinkers.resonant.description": "A full swing spends 10 mana and strikes again for half its damage as magic, which armour does not stop."
 }

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/starsteel"
+    }
+  ],
+  "type": "tconstruct:casting_basin",
+  "cooling_time": 225,
+  "fluid": {
+    "amount": 810,
+    "tag": "c:molten_starsteel"
+  },
+  "result": {
+    "tag": "c:storage_blocks/starsteel"
+  }
+}

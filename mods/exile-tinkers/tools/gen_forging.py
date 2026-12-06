@@ -59,6 +59,10 @@ METALS = {
     # Oritech's adamant (#934), Act 7: hot-worked at a seething blaze on the steel anvil, like cobalt.
     "adamant": dict(tag="c:ingots/adamant", material="exile_tinkers:adamant", work_temp=1500, anvil=2,
                     treatment="hot_work"),
+    # Starsteel (#934), Act 7: steel cast over a Nether Star; "quench and temper" (the materials table), so it takes
+    # steel's quench at a seething blaze's heat on the steel anvil.
+    "starsteel": dict(tag="c:ingots/starsteel", material="exile_tinkers:starsteel", work_temp=1500, anvil=2,
+                      treatment="quench", quench_in=["exile_tinkers:water", "exile_tinkers:brine"]),
     # Enderite (#1073), Act 8: Exile Wilderness's outer-End metal, hot-worked at a seething blaze on the steel anvil.
     "enderite": dict(tag="c:ingots/enderite", material="exile_tinkers:enderite", work_temp=1500, anvil=2,
                      treatment="hot_work"),
@@ -69,7 +73,7 @@ NO_ROW = {
     "brass": "casts cleanly; not a Tinkers material in the pack",
     "platinum": "Tinkers' platinum has no tool stats (catalysts and coins, not gear)",
     "netherite": "no Tinkers material in this Tinkers build; add a hot-worked row (1500 °C, steel anvil) with one",
-    "verdigris alloy, starsteel": "no ingot in the pack yet (#934); rows come with them",
+    "verdigris alloy": "no ingot in the pack yet (#934); its row comes with it",
     "duratium, engine bronze, gunmetal, drill carbide": "machine metals, not gear (material roles, #404)",
     "nickel, energite, biosteel, prometheum": "machine metals, not gear",
 }

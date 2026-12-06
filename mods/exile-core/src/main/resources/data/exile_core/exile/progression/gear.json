@@ -3045,6 +3045,12 @@
       "station": "tconstruct:tinker_station"
     },
     {
+      "id": "exile_tinkers:starsteel_ingot",
+      "act": 7,
+      "change": "keep",
+      "station": "tconstruct:casting_basin"
+    },
+    {
       "id": "exile_tinkers:steel_anvil",
       "act": 4,
       "change": "keep",

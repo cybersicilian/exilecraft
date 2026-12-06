@@ -73,3 +73,15 @@ bizzare, rifts erupting everywhere, etc." Direction page: [eldritch-end.md](eldr
   per world), freed by talking to him after the Warden falls (`boss/warden`), arrives on `rescued/delver`. "Maps the
   echo caverns" became the Chart verb (an explorer map to the nearest uncharted Ancient City, 400 copper, once a day);
   "repairs sculk gadgets" became sculk wares, since nothing in the pack wears sculk gadgets out.
+
+- **Starsteel (#934), default applied.** Steel cast over a Nether Star: 720 mB of molten steel poured on a star in a
+  casting basin, the star used up, eight ingots (one Wither, a set of gear). Its trait is **Resonant**, the gear end of
+  the Resonance chain: a fully charged hit draws 10 mana from the bar and strikes again for half its damage as magic,
+  which armour does not stop; a part-empty bar gives that part of the echo. Manasteel pays wear from mana and
+  terrasteel throws a beam, so the three stay apart. Parts: head, handle, binding, limb, grip (no armour: a melee
+  verb). Forged at 1500 C and quenched like steel. The ingot sprite is a recolour placeholder until a ChatGPT draft is
+  fitted (docs/sprite-style.md). Numbers are tuned in play.
+- **The ruby rod and sapphire glass (#1516) wait for the gems.** No ruby or sapphire exists yet (#1517), nor the wheel
+  that grinds the rod (#683). When they land: the rod joins the laser arm's recipe, and sapphire glass takes the place
+  of plain glass in `#oritech:laser_passthrough`, so a beam cuts ordinary glass and only a sapphire window lets it into
+  a sealed room. This changes laser-power call 5 ("glass lets it through"); overturn it if plain glass should stay.
