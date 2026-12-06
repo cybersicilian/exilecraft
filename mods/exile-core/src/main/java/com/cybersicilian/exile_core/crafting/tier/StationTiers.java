@@ -23,6 +23,8 @@ import net.minecraft.world.level.Level;
  */
 public final class StationTiers {
     static final int KEEP_TICKS = 40;
+    /** The part kind a formed machine beside a station counts as: {@code formed:<multiblock id>} (#2396). */
+    public static final String FORMED = "formed:";
 
     /** A station's reading: its ladder, the highest tier its block can reach, and the tier its room carries now. */
     public record Standing(StationLadder ladder, int blockRank, int built, boolean workroom) {
@@ -69,6 +71,18 @@ public final class StationTiers {
         int blockRank = ladder.blockRank(station.toString());
         Workshop.Layout room = WorkshopScanner.room(level, pos, ladder.domain());
         boolean workroom = blockRank > 1 && Workrooms.dedicated(level, pos, ladder.family());
-        return Optional.of(new Standing(ladder, blockRank, ladder.built(blockRank, room.kinds(), workroom), workroom));
+        java.util.Set<String> kinds = new java.util.HashSet<>(room.kinds());
+        kinds.addAll(formedBeside(level, pos));
+        return Optional.of(new Standing(ladder, blockRank, ladder.built(blockRank, kinds, workroom), workroom));
+    }
+
+    /** The formed machines the station at {@code pos} stands in or touches (a block away, corners too), as part kinds. */
+    static java.util.Set<String> formedBeside(Level level, BlockPos pos) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) {
+            com.cybersicilian.exile_core.multiblock.form.FormedParts.master(level, p)
+                    .ifPresent(m -> out.add(FORMED + m.definition()));
+        }
+        return out;
     }
 }

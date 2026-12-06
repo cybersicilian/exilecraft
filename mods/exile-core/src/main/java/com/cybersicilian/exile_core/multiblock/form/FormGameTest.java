@@ -85,6 +85,54 @@ public final class FormGameTest {
         });
     }
 
+    /**
+     * A formed machine as a station tier (#2396): a test ladder of a lectern, the lectern again, then the machine formed
+     * beside it. The lectern beside the unformed frame stands at tier 2; struck and formed, at tier 3.
+     */
+    @GameTest(template = "empty", batch = "exile_form_tier")
+    public static void aFormedMachineBesideAStationIsItsTier(GameTestHelper h) {
+        forEachMachine(h, f -> {
+            BlockPos station = beside(h, f);
+            h.setBlock(station, Blocks.LECTERN);
+            ResourceLocation lectern = ResourceLocation.withDefaultNamespace("lectern");
+            String family = "form_test_" + f.id().getPath();
+            com.cybersicilian.exile_core.crafting.tier.StationLadders.INSTANCE.put(
+                    com.cybersicilian.exile_core.crafting.tier.StationLadders.parse(family, com.google.gson.JsonParser.parseString(
+                            "{\"domain\": \"form_test\", \"tiers\": [{\"station\": \"minecraft:lectern\", \"skill\": \"smithing\"},"
+                            + " {\"station\": \"minecraft:lectern\", \"skill\": \"smithing\", \"act\": 1},"
+                            + " {\"formed\": \"" + f.id() + "\", \"skill\": \"smithing\", \"act\": 2}]}").getAsJsonObject()));
+            try {
+                h.assertTrue(built(h, station, lectern) == 2, f.id() + ": beside the unformed frame the lectern is tier "
+                        + built(h, station, lectern));
+                h.assertTrue(strike(h, f) == FormService.Outcome.FORMED, f.id() + ": a complete frame did not form");
+                h.assertTrue(built(h, station, lectern) == 3, f.id() + ": beside the formed machine the lectern is tier "
+                        + built(h, station, lectern));
+            } finally {
+                com.cybersicilian.exile_core.crafting.tier.StationLadders.INSTANCE.drop(family);
+                h.setBlock(station, Blocks.AIR);
+            }
+        });
+    }
+
+    /** The tier the station at {@code at} stands at now, 0 with no ladder. */
+    private static int built(GameTestHelper h, BlockPos at, ResourceLocation station) {
+        BlockPos abs = h.absolutePos(at);
+        com.cybersicilian.exile_core.crafting.tier.StationTiers.forget(h.getLevel(), abs);
+        return com.cybersicilian.exile_core.crafting.tier.StationTiers.at(h.getLevel(), abs, station)
+                .map(com.cybersicilian.exile_core.crafting.tier.StationTiers.Standing::built).orElse(0);
+    }
+
+    /** An empty cell touching the frame, outside it. */
+    private static BlockPos beside(GameTestHelper h, Frame f) {
+        for (BlockPos p : f.placed().keySet()) {
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+                BlockPos n = p.relative(d);
+                if (n.getY() >= 1 && n.getX() >= 0 && n.getZ() >= 0 && !f.placed().containsKey(n) && h.getBlockState(n).isAir()) return n;
+            }
+        }
+        throw new IllegalStateException(f.id() + ": no empty cell beside the frame");
+    }
+
     /** Strikes with the hammer, or past the tool test when this runtime has no hammer item (a Core run without Tinkers). */
     private static FormService.Outcome strike(GameTestHelper h, Frame f) {
         Player player = h.makeMockPlayer(GameType.SURVIVAL);

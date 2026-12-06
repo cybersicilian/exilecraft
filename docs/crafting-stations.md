@@ -137,6 +137,8 @@ by hand already (Exile Tinkers). The ladder sets what each tier adds.
 | 3 | With a quench trough | 5 | Smithing 50 | n/a | Superior | a quench trough | Quench as a step; the grade cap rises |
 | 4 | Trip-hammer forge (multiblock) | 7 | Smithing 75 | n/a | Masterwork | a Create trip hammer, a blast-furnace feed | Rotation strikes for you |
 
+The ladder is `exile/station_ladders/smithy.json` (#2396): tier 1 on the vanilla anvil until #2410 (the forge's stone anvils are a tag of plain stone), tiers 2-4 on the steel anvil, tier 3 with a quench trough beside it (`exile_core:workshop/smithy/quench`, a water cauldron for now), tier 4 with the trip-hammer forge formed beside it. A ladder tier written `"formed": "<multiblock>"` stands when that machine is formed touching the station (`StationTiers.formedBeside`, part kind `formed:<id>`); unformed, the station falls back a tier. The forge doesn't read the ladder yet (#2132).
+
 ### Lab: Chemist's bench ([#2133](https://github.com/cybersicilian/exilecraft/issues/2133))
 
 Skill: Chemistry. Workroom: the **lab**. Already appliance-based (docs/workshops.md); the tiers give the room a grade
