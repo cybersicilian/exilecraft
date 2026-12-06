@@ -2,11 +2,18 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.house.Houses;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -32,15 +39,20 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *       minute).</li>
  *   <li><b>Hosting's Doorbell</b>: when another player walks into your home, a bell rings for you wherever you are in
  *       its world.</li>
+ *   <li><b>Construction's Creaky Boards</b>: the board floors of your home creak under any foot but yours: a creak
+ *       only you hear, from where someone (or something) walks, wherever you are in its world.</li>
  * </ul>
  */
 public final class MannersPerks {
-    public static final String BELCH = "carousing.belch", DOFF = "hats.doff", DOORBELL = "hosting.doorbell";
-    static final double CHICKENS = 6, BOSS_RANGE = 16;
+    public static final String BELCH = "carousing.belch", DOFF = "hats.doff", DOORBELL = "hosting.doorbell",
+            CREAKY = "construction.creaky_boards";
+    static final double CHICKENS = 6, BOSS_RANGE = 16, CREAK_NEAR = 48;
     static final int LOOK = 60, DOFF_EVERY = 1200;
 
     /** Doorbell: for each host, who was inside their home at the last check. */
     private static final Map<UUID, Set<UUID>> INSIDE = new ConcurrentHashMap<>();
+    /** Creaky Boards: for each host, where each walker last stood. */
+    private static final Map<UUID, Map<UUID, BlockPos>> STEPS = new ConcurrentHashMap<>();
 
     private MannersPerks() {}
 
@@ -48,7 +60,10 @@ public final class MannersPerks {
         NeoForge.EVENT_BUS.addListener(MannersPerks::onDrink);
         NeoForge.EVENT_BUS.addListener(MannersPerks::onEquip);
         NeoForge.EVENT_BUS.addListener(MannersPerks::onTick);
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> INSIDE.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+            INSIDE.remove(e.getEntity().getUUID());
+            STEPS.remove(e.getEntity().getUUID());
+        });
     }
 
     /** Belch. */
@@ -78,10 +93,11 @@ public final class MannersPerks {
         }
     }
 
-    /** Doorbell: a host's check, every two seconds. */
+    /** Doorbell: a host's check, every two seconds; Creaky Boards, every second. */
     private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer host) || host.tickCount % 40 != 0 || !NicheActs.real(host)
-                || !Houses.homeHere(host) || !ExileSkills.has(host, DOORBELL)) return;
+        if (!(e.getEntity() instanceof ServerPlayer host) || host.tickCount % 20 != 0 || !NicheActs.real(host) || !Houses.homeHere(host)) return;
+        if (ExileSkills.has(host, CREAKY)) creak(host);
+        if (host.tickCount % 40 != 0 || !ExileSkills.has(host, DOORBELL)) return;
         Set<UUID> was = INSIDE.computeIfAbsent(host.getUUID(), k -> ConcurrentHashMap.newKeySet());
         Set<UUID> now = ConcurrentHashMap.newKeySet();
         for (Player other : host.level().players()) {
@@ -92,5 +108,22 @@ public final class MannersPerks {
             }
         }
         INSIDE.put(host.getUUID(), now);
+    }
+
+    /** Creaky Boards: anyone else walking on boards inside the home (players anywhere in the world, creatures near). */
+    private static void creak(ServerPlayer host) {
+        Map<UUID, BlockPos> steps = STEPS.computeIfAbsent(host.getUUID(), k -> new ConcurrentHashMap<>());
+        if (steps.size() > 256) steps.clear();
+        List<LivingEntity> walkers = new ArrayList<>(host.level().players());
+        walkers.addAll(host.level().getEntitiesOfClass(Mob.class, host.getBoundingBox().inflate(CREAK_NEAR)));
+        for (LivingEntity w : walkers) {
+            if (w == host || w.isSpectator() || !w.onGround()) continue;
+            BlockPos under = w.getBlockPosBelowThatAffectsMyMovement();
+            BlockPos was = steps.put(w.getUUID(), under.immutable());
+            if (under.equals(was) || was == null) continue;
+            if (!host.level().getBlockState(under).is(BlockTags.PLANKS) || !Houses.inHome(host, under)) continue;
+            host.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WOOD_STEP), SoundSource.BLOCKS,
+                    w.getX(), w.getY(), w.getZ(), 0.7F, 0.6F, host.getRandom().nextLong()));
+        }
     }
 }
