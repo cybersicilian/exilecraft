@@ -483,23 +483,23 @@ aether,aether:blue_gummy_swet,Blue Gummy Swet,item,5,The Aether: the glowstone p
 aether,aether:golden_gummy_swet,Golden Gummy Swet,item,5,The Aether: the glowstone portal carries only players who have killed the Gale Orrery (Exile Core dimension lock),,,,config,config,,"Core food table; healing_gummy_swets off, so they feed"
 aether,aether:candy_cane,Candy Cane,item,5,None: only a kill with the cut Candy Cane Sword gave it,,,,merge,datapack,create_confectionery:candy_cane,"Rules 1 and 9 (#1403): the same sweet twice, and this one had no source. Nothing makes or drops it but a kill with the Candy Cane Sword (CandyCaneSwordItem, 1.5.10 jar), which is cut; the present gives gingerbread men. Create Confectionery's candy cane is the pack's, and Macaw's red candy cane block takes it (ingredient_swaps/loose_wild.json). Its food row in foods/aether.json is dead"
 aether,aether:gingerbread_man,Gingerbread Man,item,5,The Aether: the glowstone portal carries only players who have killed the Gale Orrery (Exile Core dimension lock),,,,keep,none,,Core food table
-aether,mob:aether:aerbunny,Aerbunny,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:aerwhale,Aerwhale,mob,5,The Aether; level band 36-45,,,,loot,datapack,,"verb: drops ambergris (#1237), half the echolocator with the cachalot's tooth; drops: no gear"
-aether,mob:aether:flying_cow,Flying Cow,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:phyg,Phyg,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:sheepuff,Sheepuff,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:moa,Moa,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:aechor_plant,Aechor Plant,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:blue_swet,Blue Swet,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:golden_swet,Golden Swet,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:cockatrice,Cockatrice,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:whirlwind,Whirlwind,mob,5,The Aether; level band 36-45,,,,loot,datapack,,"verb: weather hazard: lifts and throws whoever it touches, and spits finds from aether:selectors/whirlwind_junk (PassiveWhirlwind); drops: no gear"
-aether,mob:aether:evil_whirlwind,Evil Whirlwind,mob,5,The Aether; level band 36-45,,,,loot,datapack,,"verb: weather hazard: lifts and throws whoever it touches, and spits finds and creepers from aether:selectors/evil_whirlwind_junk (EvilWhirlwind); drops: no gear"
-aether,mob:aether:zephyr,Zephyr,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:sentry,Sentry,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:mimic,Mimic,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:valkyrie,Valkyrie,mob,6,The Aether; level band 45-55,,,,loot,datapack,,drops: no gear
-aether,mob:aether:fire_minion,Fire Minion,mob,7,The Aether; level band 55-65,,,,loot,datapack,,drops: no gear
+aether,mob:aether:aerbunny,Aerbunny,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:aerwhale,Aerwhale,mob,5,The Aether; level band 360-450,,,,loot,datapack,,"verb: drops ambergris (#1237), half the echolocator with the cachalot's tooth; drops: no gear"
+aether,mob:aether:flying_cow,Flying Cow,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:phyg,Phyg,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:sheepuff,Sheepuff,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:moa,Moa,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:aechor_plant,Aechor Plant,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:blue_swet,Blue Swet,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:golden_swet,Golden Swet,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:cockatrice,Cockatrice,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:whirlwind,Whirlwind,mob,5,The Aether; level band 360-450,,,,loot,datapack,,"verb: weather hazard: lifts and throws whoever it touches, and spits finds from aether:selectors/whirlwind_junk (PassiveWhirlwind); drops: no gear"
+aether,mob:aether:evil_whirlwind,Evil Whirlwind,mob,5,The Aether; level band 360-450,,,,loot,datapack,,"verb: weather hazard: lifts and throws whoever it touches, and spits finds and creepers from aether:selectors/evil_whirlwind_junk (EvilWhirlwind); drops: no gear"
+aether,mob:aether:zephyr,Zephyr,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:sentry,Sentry,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:mimic,Mimic,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:valkyrie,Valkyrie,mob,6,The Aether; level band 450-550,,,,loot,datapack,,drops: no gear
+aether,mob:aether:fire_minion,Fire Minion,mob,7,The Aether; level band 550-650,,,,loot,datapack,,drops: no gear
 aether,mob:aether:slider,Slider,boss,5,"bronze dungeon; side boss beside rung 5, level 40 (band 36-45)",,,,loot,datapack,,"Side boss, its own fight scaled for four; a plan to the boss BRIEF is #635"
 aether,mob:aether:valkyrie_queen,Valkyrie Queen,boss,6,"silver dungeon; ten Victory Medals; side boss beside rung 6, level 50 (band 45-55)",,,,loot,datapack,,"Side boss, its own fight scaled for four; a plan to the boss BRIEF is #635"
 aether,mob:aether:sun_spirit,Sun Spirit,boss,7,"gold dungeon; side boss beside rung 7, level 60 (band 55-65)",,,,loot,datapack,,"Side boss, its own fight scaled for four; a plan to the boss BRIEF is #635"
@@ -518,10 +518,10 @@ integrated_aether,integrated_aether:*,Integrated Aether items,item,7,The Meridia
 integrated_aether,integrated_aether:hour_of_winds,Hour Of Winds,item,6,A Keeper's wing of the Meridian Observatory,,,,keep,none,,Opens its wing's vault
 integrated_aether,integrated_aether:hour_of_tides,Hour Of Tides,item,6,A Keeper's wing of the Meridian Observatory,,,,keep,none,,Opens its wing's vault
 integrated_aether,integrated_aether:hour_of_suns,Hour Of Suns,item,7,A Keeper's wing of the Meridian Observatory,,,,keep,none,,Opens its wing's vault
-integrated_aether,mob:integrated_aether:keeper_of_winds,Keeper Of Winds,miniboss,6,Meridian Observatory trial spawners; level band 45-55,,,,loot,datapack,,"verb: guardian: not its own entity type but a named Bogged, Breeze, Blaze or Valkyrie from the Meridian Observatory's trial spawners, which pay integrated_aether:spawners/meridian/keeper (victory medals); Vault keepers (the Meridian's drops the Meridian Key); plans #635"
-integrated_aether,mob:integrated_aether:keeper_of_tides,Keeper Of Tides,miniboss,6,Meridian Observatory trial spawners; level band 45-55,,,,loot,datapack,,"verb: guardian: not its own entity type but a named Bogged, Breeze, Blaze or Valkyrie from the Meridian Observatory's trial spawners, which pay integrated_aether:spawners/meridian/keeper (victory medals); Vault keepers (the Meridian's drops the Meridian Key); plans #635"
-integrated_aether,mob:integrated_aether:keeper_of_suns,Keeper Of Suns,miniboss,7,Meridian Observatory trial spawners; level band 55-65,,,,loot,datapack,,"verb: guardian: not its own entity type but a named Bogged, Breeze, Blaze or Valkyrie from the Meridian Observatory's trial spawners, which pay integrated_aether:spawners/meridian/keeper (victory medals); Vault keepers (the Meridian's drops the Meridian Key); plans #635"
-integrated_aether,mob:integrated_aether:keeper_of_meridian,Keeper Of Meridian,miniboss,7,Meridian Observatory trial spawners; level band 55-65,,,,loot,datapack,,"verb: guardian: not its own entity type but a named Bogged, Breeze, Blaze or Valkyrie from the Meridian Observatory's trial spawners, which pay integrated_aether:spawners/meridian/keeper (victory medals); Vault keepers (the Meridian's drops the Meridian Key); plans #635"
+integrated_aether,mob:integrated_aether:keeper_of_winds,Keeper Of Winds,miniboss,6,Meridian Observatory trial spawners; level band 450-550,,,,loot,datapack,,"verb: guardian: not its own entity type but a named Bogged, Breeze, Blaze or Valkyrie from the Meridian Observatory's trial spawners, which pay integrated_aether:spawners/meridian/keeper (victory medals); Vault keepers (the Meridian's drops the Meridian Key); plans #635"
+integrated_aether,mob:integrated_aether:keeper_of_tides,Keeper Of Tides,miniboss,6,Meridian Observatory trial spawners; level band 450-550,,,,loot,datapack,,"verb: guardian: not its own entity type but a named Bogged, Breeze, Blaze or Valkyrie from the Meridian Observatory's trial spawners, which pay integrated_aether:spawners/meridian/keeper (victory medals); Vault keepers (the Meridian's drops the Meridian Key); plans #635"
+integrated_aether,mob:integrated_aether:keeper_of_suns,Keeper Of Suns,miniboss,7,Meridian Observatory trial spawners; level band 550-650,,,,loot,datapack,,"verb: guardian: not its own entity type but a named Bogged, Breeze, Blaze or Valkyrie from the Meridian Observatory's trial spawners, which pay integrated_aether:spawners/meridian/keeper (victory medals); Vault keepers (the Meridian's drops the Meridian Key); plans #635"
+integrated_aether,mob:integrated_aether:keeper_of_meridian,Keeper Of Meridian,miniboss,7,Meridian Observatory trial spawners; level band 550-650,,,,loot,datapack,,"verb: guardian: not its own entity type but a named Bogged, Breeze, Blaze or Valkyrie from the Meridian Observatory's trial spawners, which pay integrated_aether:spawners/meridian/keeper (victory medals); Vault keepers (the Meridian's drops the Meridian Key); plans #635"
 integrated_aether,structure:integrated_aether:meridian_observatory,Meridian Observatory,structure,7,The Aether; found by the maps in silver and gold dungeon chests,,,,loot,datapack,,
 integrated_aether,structure:integrated_aether:moa_roost,Moa Roost,structure,5,The Aether surface,,,,loot,datapack,,Outposts
 integrated_aether,structure:integrated_aether:skyroot_waystation,Skyroot Waystation,structure,5,The Aether surface,,,,loot,datapack,,Outposts

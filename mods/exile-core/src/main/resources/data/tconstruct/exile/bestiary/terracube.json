@@ -2,7 +2,7 @@
   "entity": "tconstruct:terracube",
   "kind": "monster",
   "act": 0,
-  "level": 2,
+  "level": 20,
   "habitat": [
     "tconstruct:clay_island",
     "#minecraft:is_overworld"

@@ -67,8 +67,8 @@ final class MobTally {
 
     private static String key(LivingEntity mob, ServerPlayer p) {
         int yours = ExileXp.of(p).level(CombatEvents.heldSkill(p));
-        int level = MobLevels.levelOf(mob).orElse(yours);
-        return BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()) + "|" + level + "|" + Scaling.actForLevel(yours);
+        int level = MobLevels.levelOf(mob).orElse(Scaling.levelOfSkill(yours));
+        return BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()) + "|" + level + "|" + Scaling.actForLevel(Scaling.levelOfSkill(yours));
     }
 
     private static Bucket bucket(LivingEntity mob, ServerPlayer p) {

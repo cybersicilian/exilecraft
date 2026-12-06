@@ -2,7 +2,7 @@
   "entity": "alexsmobs:farseer",
   "kind": "monster",
   "act": 6,
-  "level": 60,
+  "level": 600,
   "habitat": [
     "minecraft:overworld"
   ],

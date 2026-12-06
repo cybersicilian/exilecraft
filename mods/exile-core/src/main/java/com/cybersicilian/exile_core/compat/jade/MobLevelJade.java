@@ -98,7 +98,7 @@ public final class MobLevelJade implements IWailaPlugin {
             OptionalInt level = MobLevels.levelOf(accessor.getEntity());
             if (level.isEmpty()) return null;
             int yours = ExileXp.of(p).level(CombatEvents.heldSkill(p));
-            return new Sight(level.getAsInt(), LevelGap.read(level.getAsInt(), yours));
+            return new Sight(level.getAsInt(), LevelGap.readForSkill(level.getAsInt(), yours));
         }
 
         @Override

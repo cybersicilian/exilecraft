@@ -45,16 +45,16 @@ public final class MobLevelGameTest {
 
         ServerPlayer player = MockPlayers.join(helper, "leveller");
         try {
-            banded.getPersistentData().putInt(MobLevels.TAG, 50);
+            banded.getPersistentData().putInt(MobLevels.TAG, 500);
             plain.getPersistentData().remove(MobLevels.TAG);
             int skill = ExileXp.of(player).level(Skill.ARCHERY);
-            helper.assertTrue(MobLevels.of(banded, player, Skill.ARCHERY) == 50, "the tag is the level");
+            helper.assertTrue(MobLevels.of(banded, player, Skill.ARCHERY) == 500, "the tag is the level");
             boolean plainUnbanded = MobLevelTable.INSTANCE.bandFor(plain, helper.getLevel(), pos).isEmpty();
             if (plainUnbanded) {
-                helper.assertTrue(MobLevels.of(plain, player, Skill.ARCHERY) == skill, "an unbanded creature counts as your level");
+                helper.assertTrue(MobLevels.of(plain, player, Skill.ARCHERY) == com.cybersicilian.exile.rules.Scaling.levelOfSkill(skill), "an unbanded creature counts as your level");
             }
             double gap = SkillRules.levelGapFactor(MobLevels.of(banded, player, Skill.ARCHERY), skill);
-            helper.assertTrue(gap > 1, "a level 50 monster pays more XP than one at your level: x" + gap);
+            helper.assertTrue(gap > 1, "a level 500 monster pays more XP than one at your level: x" + gap);
             banded.discard();
             plain.discard();
             helper.succeed();

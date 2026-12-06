@@ -43,10 +43,11 @@ public final class SkillRules {
 
     /**
      * Combat XP by level gap: monsters below your weapon skill's level give less and less, monsters above give more.
-     * At the same level the factor is 1.
+     * At the same level the factor is 1. The monster's level is on the 1 to 999 scale and the skill's on 1 to 99, so the
+     * gap is read on the skill's scale: the monster's level over {@link Scaling#SKILL_SCALE} (#1835).
      */
     public static double levelGapFactor(int monsterLevel, int skillLevel) {
-        double f = 1.0 + LEVEL_GAP_STEP * (monsterLevel - skillLevel);
+        double f = 1.0 + LEVEL_GAP_STEP * (monsterLevel / (double) Scaling.SKILL_SCALE - skillLevel);
         return Math.max(LEVEL_GAP_MIN, Math.min(LEVEL_GAP_MAX, f));
     }
 }

@@ -2,7 +2,7 @@
   "entity": "alexsmobs:soul_vulture",
   "kind": "monster",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "minecraft:soul_sand_valley"
   ],

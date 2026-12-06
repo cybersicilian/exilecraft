@@ -2,7 +2,7 @@
   "entity": "exile_frontier:kaplan",
   "kind": "boss",
   "act": 10,
-  "level": 95,
+  "level": 950,
   "habitat": ["exile_wilderness:core"],
   "drops": "exile_frontier:entities/kaplan",
   "weaknesses": ["cold"],

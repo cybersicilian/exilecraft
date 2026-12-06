@@ -2,7 +2,7 @@
   "entity": "minetorio:overmind",
   "kind": "boss",
   "act": 8,
-  "level": 65,
+  "level": 650,
   "habitat": [
     "minetorio:biter_dimension",
     "minecraft:overworld"

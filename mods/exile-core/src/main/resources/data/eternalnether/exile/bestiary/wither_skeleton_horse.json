@@ -2,7 +2,7 @@
   "entity": "eternalnether:wither_skeleton_horse",
   "kind": "creature",
   "act": 4,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "eternalnether:catacomb"
   ],

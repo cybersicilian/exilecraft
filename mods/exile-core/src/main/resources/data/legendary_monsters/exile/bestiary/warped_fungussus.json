@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:warped_fungussus",
   "kind": "boss",
   "act": 4,
-  "level": 28,
+  "level": 280,
   "habitat": [
     "legendary_monsters:warped_fungussus_nest"
   ],

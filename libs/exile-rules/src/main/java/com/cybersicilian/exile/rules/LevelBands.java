@@ -5,7 +5,7 @@ import java.util.Optional;
 import java.util.function.Predicate;
 
 /**
- * Where a monster's level comes from (Content design spec: one level 1 to 100, from where it spawns). A band maps
+ * Where a monster's level comes from (Content design spec: one level, 1 to 999 since #1835, from where it spawns). A band maps
  * one place key to a level range. The place comes first (Ian's card, 2026-12-06; docs/progression/balance.md § 5): a
  * biome band, then the globe ring the creature stands in, then its dimension, and only where no place names it, the
  * creature's own band. A structure is a floor on top of that: inside a dungeon the level is at least the dungeon's
@@ -21,7 +21,7 @@ public final class LevelBands {
     /** One band: a key in its scope ("aether:silver_dungeon", "#minecraft:is_ocean") and a level range. */
     public record Band(Scope scope, String key, int min, int max) {
         public Band {
-            if (min < 1 || max > 100 || min > max) throw new IllegalArgumentException("level band " + min + "-" + max);
+            if (min < 1 || max > Scaling.MAX_LEVEL || min > max) throw new IllegalArgumentException("level band " + min + "-" + max);
         }
 
         /** The act's band (Scaling.ACT_BANDS), for data that names an act instead of numbers. */

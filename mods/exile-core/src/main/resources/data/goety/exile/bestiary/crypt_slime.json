@@ -2,7 +2,7 @@
   "entity": "goety:crypt_slime",
   "kind": "monster",
   "act": 5,
-  "level": 42,
+  "level": 420,
   "habitat": [
     "goety:crypt",
     "goety:crypt_boss",

@@ -2,7 +2,7 @@
   "entity": "eternalnether:wither_skeleton_knight",
   "kind": "monster",
   "act": 4,
-  "level": 34,
+  "level": 340,
   "habitat": [
     "eternalnether:catacomb",
     "minecraft:fortress",

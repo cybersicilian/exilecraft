@@ -2,7 +2,7 @@
   "entity": "endermanoverhaul:end_enderman",
   "kind": "monster",
   "act": 8,
-  "level": 80,
+  "level": 800,
   "habitat": [
     "#endermanoverhaul:end_spawns"
   ],

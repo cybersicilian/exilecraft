@@ -2,7 +2,7 @@
   "entity": "goety:wartling",
   "kind": "creature",
   "act": 3,
-  "level": 15,
+  "level": 150,
   "habitat": [
     "minecraft:overworld"
   ],

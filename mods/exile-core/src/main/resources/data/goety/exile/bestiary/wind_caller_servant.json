@@ -2,7 +2,7 @@
   "entity": "goety:wind_caller_servant",
   "kind": "creature",
   "act": 5,
-  "level": 25,
+  "level": 250,
   "habitat": [
     "minecraft:overworld"
   ],

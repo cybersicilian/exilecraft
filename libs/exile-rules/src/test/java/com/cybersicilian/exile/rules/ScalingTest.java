@@ -10,16 +10,18 @@ class ScalingTest {
     @Test
     void monsterCurveMatchesTheSpec() {
         assertEquals(1.0, Scaling.monsterMultiplier(1, cfg));
-        assertEquals(6.9, Scaling.monsterMultiplier(45, cfg), 0.2);
-        assertEquals(78.0, Scaling.monsterMultiplier(100, cfg), 1.0);
+        // The old 1-100 curve, stretched over 1-999 (#1835): level 441 is the old 45, 991 the old 100.
+        assertEquals(6.9, Scaling.monsterMultiplier(441, cfg), 0.2);
+        assertEquals(78.0, Scaling.monsterMultiplier(991, cfg), 1.0);
+        assertTrue(Scaling.monsterMultiplier(999, cfg) > Scaling.monsterMultiplier(991, cfg));
     }
 
     @Test
     void rarityGates() {
-        assertEquals(Scaling.Rarity.COMMON, Scaling.maxRarity(4));
-        assertEquals(Scaling.Rarity.UNCOMMON, Scaling.maxRarity(5));
-        assertEquals(Scaling.Rarity.EPIC, Scaling.maxRarity(40));
-        assertEquals(Scaling.Rarity.ANCIENT, Scaling.maxRarity(100));
+        assertEquals(Scaling.Rarity.COMMON, Scaling.maxRarity(49));
+        assertEquals(Scaling.Rarity.UNCOMMON, Scaling.maxRarity(50));
+        assertEquals(Scaling.Rarity.EPIC, Scaling.maxRarity(400));
+        assertEquals(Scaling.Rarity.ANCIENT, Scaling.maxRarity(999));
     }
 
     @Test
@@ -51,11 +53,15 @@ class ScalingTest {
     }
 
     @Test
-    void actBandsCoverOneToHundred() {
+    void actBandsCoverTheScale() {
         assertEquals(0, Scaling.actForLevel(1));
-        assertEquals(4, Scaling.actForLevel(30));
-        assertEquals(10, Scaling.actForLevel(90));
-        assertEquals(10, Scaling.actForLevel(100));
+        assertEquals(4, Scaling.actForLevel(300));
+        assertEquals(10, Scaling.actForLevel(900));
+        assertEquals(10, Scaling.actForLevel(999));
+        assertEquals(Scaling.MAX_LEVEL, Scaling.ACT_BANDS[10][1]);
+        assertEquals(1, Scaling.levelOfSkill(0));
+        assertEquals(340, Scaling.levelOfSkill(34));
+        assertEquals(990, Scaling.levelOfSkill(99));
         assertEquals(11, Scaling.ACT_BANDS.length);
     }
 

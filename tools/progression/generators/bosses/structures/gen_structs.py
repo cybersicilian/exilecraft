@@ -27,7 +27,7 @@ INV = json.load(open(os.path.join(HERE, "inventory.json")))
 RINGS = json.load(open(os.path.join(A.repo, "mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/overworld.json")))
 RNAME = [r["name"] for r in RINGS["rings"]]
 RING_ACT = {0: 0, 1: 1, 2: 3, 3: 5, 4: 7}
-BAND = {0: "1-5", 1: "5-12", 2: "12-20", 3: "20-28", 4: "28-36", 5: "36-45", 6: "45-55", 7: "55-65", 8: "65-75", 9: "75-85", 10: "85-100"}
+BAND = {0: "1-50", 1: "50-120", 2: "120-200", 3: "200-280", 4: "280-360", 5: "360-450", 6: "450-550", 7: "550-650", 8: "650-750", 9: "750-850", 10: "850-999"}
 
 # ----------------------------------------------------------------------------------------------- item acts (progression)
 PROG = {}

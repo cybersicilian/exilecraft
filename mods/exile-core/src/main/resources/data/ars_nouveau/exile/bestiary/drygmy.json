@@ -2,7 +2,7 @@
   "entity": "ars_nouveau:drygmy",
   "kind": "creature",
   "act": 7,
-  "level": 35,
+  "level": 350,
   "habitat": [
     "ars_nouveau:archwood_forest",
     "#minecraft:is_overworld"

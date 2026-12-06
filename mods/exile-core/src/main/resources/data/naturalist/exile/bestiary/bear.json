@@ -2,7 +2,7 @@
   "entity": "naturalist:bear",
   "kind": "creature",
   "act": 1,
-  "level": 10,
+  "level": 100,
   "habitat": [
     "#minecraft:is_forest",
     "#minecraft:is_taiga"

@@ -113,7 +113,7 @@ public final class WerewolfPerks {
                 || !(m instanceof net.minecraft.world.entity.monster.Enemy) || m.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)
                 || !Werewolf.beast(p) || !ExileSkills.has(p, APEX)) return;
         var skill = com.cybersicilian.exile.rules.Skill.byId("werewolf").orElse(null);
-        if (skill == null || com.cybersicilian.exile_core.event.MobLevels.of(m, p, skill) >= ExileSkills.level(p, skill)) return;
+        if (skill == null || com.cybersicilian.exile_core.event.MobLevels.of(m, p, skill) >= com.cybersicilian.exile.rules.Scaling.levelOfSkill(ExileSkills.level(p, skill))) return;
         e.setCanceled(true);
         var away = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(m, 12, 4, p.position());
         if (away != null) m.getNavigation().moveTo(away.x, away.y, away.z, 1.2);

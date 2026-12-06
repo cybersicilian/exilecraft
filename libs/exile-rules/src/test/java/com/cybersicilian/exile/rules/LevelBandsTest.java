@@ -53,8 +53,8 @@ class LevelBandsTest {
     @Test
     void anActNamesItsBand() {
         Band b = Band.ofAct(Scope.BIOME, "#minecraft:is_ocean", 5);
-        assertEquals(36, b.min());
-        assertEquals(45, b.max());
+        assertEquals(360, b.min());
+        assertEquals(450, b.max());
     }
 
     @Test

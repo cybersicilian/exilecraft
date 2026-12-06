@@ -2,7 +2,7 @@
   "entity": "exile_frontier:vohr_ym_terat",
   "kind": "boss",
   "act": 9,
-  "level": 84,
+  "level": 840,
   "habitat": ["minecraft:overworld"],
   "drops": "exile_frontier:entities/vohr_ym_terat",
   "weaknesses": ["blunt"],

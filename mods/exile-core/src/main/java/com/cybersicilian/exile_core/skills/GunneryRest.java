@@ -64,7 +64,7 @@ public final class GunneryRest {
         if (e.isCanceled() || !(e.getSource().getDirectEntity() instanceof Projectile shot) || !shot.getTags().contains(AIMED_TAG)
                 || !(shot.getOwner() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob foe) || foe.getTarget() != null
                 || foe.getType().is(Tags.EntityTypes.BOSSES)) return;
-        if (MobLevels.of(foe, p, Skill.GUNNERY) >= ExileSkills.level(p, Skill.GUNNERY)) return;
+        if (MobLevels.of(foe, p, Skill.GUNNERY) >= com.cybersicilian.exile.rules.Scaling.levelOfSkill(ExileSkills.level(p, Skill.GUNNERY))) return;
         e.setAmount(Math.max(e.getAmount(), foe.getHealth() + foe.getAbsorptionAmount() + 1));
     }
 }

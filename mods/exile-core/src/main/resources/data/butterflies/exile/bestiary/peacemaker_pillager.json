@@ -2,7 +2,7 @@
   "entity": "butterflies:peacemaker_pillager",
   "kind": "monster",
   "act": 1,
-  "level": 10,
+  "level": 100,
   "habitat": [
     "minecraft:overworld"
   ],

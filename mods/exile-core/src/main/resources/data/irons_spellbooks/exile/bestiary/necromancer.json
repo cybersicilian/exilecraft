@@ -2,7 +2,7 @@
   "entity": "irons_spellbooks:necromancer",
   "kind": "monster",
   "act": 5,
-  "level": 42,
+  "level": 420,
   "habitat": [
     "irons_spellbooks:catacombs"
   ],

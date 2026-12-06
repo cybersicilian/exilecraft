@@ -50,8 +50,8 @@ LEDGER, MATRIX, MOVES = os.path.join(DOC, "ledger"), os.path.join(DOC, "matrix")
 KEYS = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile/recipe_skills/pacing")
 DATAPACKS = os.path.join(ROOT, "datapacks")
 RING_FILE = os.path.join(ROOT, "mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/structures.json")
-# Exile Core's Scaling.ACT_BANDS; the fauna family writes single-number bands as act * 10
-ACT_BANDS = [(1, 5), (5, 12), (12, 20), (20, 28), (28, 36), (36, 45), (45, 55), (55, 65), (65, 75), (75, 85), (85, 100)]
+# Exile Core's Scaling.ACT_BANDS; the fauna family writes single-number bands as act * 100 (to 999, #1835)
+ACT_BANDS = [(1, 50), (50, 120), (120, 200), (200, 280), (280, 360), (360, 450), (450, 550), (550, 650), (650, 750), (750, 850), (850, 999)]
 ACTS = range(11)
 HIDDEN = {"cut", "hide", "merge"}
 COSMETIC_FAMILIES = {"decor", "weathering"}
@@ -112,7 +112,7 @@ def repace(row, move, levels, to=None):
         gate = re.sub(rf"\b{skill} {old_level}\b", f"{skill} {levels[to]}", gate)
     a, b = ACT_BANDS[old_act], ACT_BANDS[to]
     gate = re.sub(rf"\blevel band {a[0]}-{a[1]}\b", f"level band {b[0]}-{b[1]}", gate)
-    gate = re.sub(rf"\blevel band {max(1, old_act * 10)}\b(?!-)", f"level band {max(1, to * 10)}", gate)
+    gate = re.sub(rf"\blevel band {min(999, max(1, old_act * 100))}\b(?!-)", f"level band {min(999, max(1, to * 100))}", gate)
     new["gate"] = gate
     tag = f"paced: {move['id']}"
     if tag not in row.get("notes", ""):

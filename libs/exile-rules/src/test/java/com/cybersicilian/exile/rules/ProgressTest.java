@@ -179,9 +179,9 @@ class ProgressTest {
         assertEquals(0.5, FlatBonus.scale(40, 10), 1e-9, "bonus levels count below 99 too");
         assertEquals(0.5, FlatBonus.scale(50, -5), 1e-9, "a negative bonus is none");
         assertEquals(0.25, FlatBonus.at(0.5, 50), 1e-9);
-        assertEquals(1.0, SkillRules.levelGapFactor(30, 30));
-        assertTrue(SkillRules.levelGapFactor(5, 60) < 0.2);
-        assertTrue(SkillRules.levelGapFactor(60, 40) > 1.5);
+        assertEquals(1.0, SkillRules.levelGapFactor(300, 30));
+        assertTrue(SkillRules.levelGapFactor(50, 60) < 0.2);
+        assertTrue(SkillRules.levelGapFactor(600, 40) > 1.5);
         Progress q = new Progress();
         q.grantLevel(Skill.TRADE);
         assertEquals(2, q.level(Skill.TRADE));

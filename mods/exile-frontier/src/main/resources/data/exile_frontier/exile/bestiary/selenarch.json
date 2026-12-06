@@ -2,7 +2,7 @@
   "entity": "exile_frontier:selenarch",
   "kind": "boss",
   "act": 9,
-  "level": 84,
+  "level": 840,
   "habitat": ["rocketnautics:moon"],
   "drops": "exile_frontier:entities/selenarch",
   "weaknesses": ["blunt"],

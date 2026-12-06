@@ -2,7 +2,7 @@
   "entity": "alexsmobs:dropbear",
   "kind": "monster",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "minecraft:nether_wastes"
   ],

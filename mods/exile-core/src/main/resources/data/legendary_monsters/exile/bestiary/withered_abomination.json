@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:withered_abomination",
   "kind": "boss",
   "act": 6,
-  "level": 45,
+  "level": 450,
   "habitat": [
     "legendary_monsters:soul_fortress_remains"
   ],

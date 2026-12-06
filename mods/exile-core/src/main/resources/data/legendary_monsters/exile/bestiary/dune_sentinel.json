@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:dune_sentinel",
   "kind": "boss",
   "act": 3,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "legendary_monsters:ruined_pyramid"
   ],

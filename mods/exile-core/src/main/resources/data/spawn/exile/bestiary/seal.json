@@ -2,7 +2,7 @@
   "entity": "spawn:seal",
   "kind": "creature",
   "act": 2,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "minecraft:frozen_ocean",
     "minecraft:deep_frozen_ocean",

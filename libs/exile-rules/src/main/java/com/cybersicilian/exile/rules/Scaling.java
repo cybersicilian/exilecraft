@@ -3,15 +3,28 @@ package com.cybersicilian.exile.rules;
 /** Level scaling, rarity gates and boss health (design bible: Content design spec). */
 public final class Scaling {
     public enum Rarity {
-        COMMON(1), UNCOMMON(5), RARE(20), EPIC(36), MYTHIC(55), ANCIENT(75);
+        COMMON(1), UNCOMMON(50), RARE(200), EPIC(360), MYTHIC(550), ANCIENT(750);
         public final int minLevel;
         Rarity(int minLevel) { this.minLevel = minLevel; }
     }
 
-    /** The act level bands, Acts 0..10 (index = act): {min, max}. Act 10 runs 85-100 since #568 folded Act 11 into it. */
+    /** The top of the one level scale mobs, items, places and the character share (Ian's card, 2026-12-06; #1835). */
+    public static final int MAX_LEVEL = 999;
+    /** A skill level (1 to 99) reads on the level scale times this: skill 36 stands with level 360 foes. */
+    public static final int SKILL_SCALE = 10;
+
+    /**
+     * The act level bands, Acts 0..10 (index = act): {min, max}, on the 1 to 999 scale (#1835: the old 1-100 bands times
+     * ten, lining up with the globe's ring_levels). Act 10 runs 850-999 since #568 folded Act 11 into it.
+     */
     public static final int[][] ACT_BANDS = {
-            {1, 5}, {5, 12}, {12, 20}, {20, 28}, {28, 36}, {36, 45}, {45, 55}, {55, 65}, {65, 75}, {75, 85}, {85, 100}
+            {1, 50}, {50, 120}, {120, 200}, {200, 280}, {280, 360}, {360, 450}, {450, 550}, {550, 650}, {650, 750}, {750, 850}, {850, 999}
     };
+
+    /** Where a skill level (1 to 99) stands on the level scale: times {@link #SKILL_SCALE}, at least 1. */
+    public static int levelOfSkill(int skill) {
+        return Math.max(1, Math.min(MAX_LEVEL, skill * SKILL_SCALE));
+    }
 
     /** Vanilla's ceiling on {@code generic.max_health}: anything above it is clamped down to it. */
     public static final double VANILLA_MAX_HEALTH = 1024.0;
@@ -26,9 +39,9 @@ public final class Scaling {
 
     private Scaling() {}
 
-    /** Monster health and damage multiplier over vanilla: growth^(level - 1). */
+    /** Monster health and damage multiplier over vanilla: growth per {@link #SKILL_SCALE} levels, growth^((level - 1) / 10). */
     public static double monsterMultiplier(int level, RulesConfig cfg) {
-        return Math.pow(cfg.monsterGrowth(), Math.max(0, level - 1));
+        return Math.pow(cfg.monsterGrowth(), Math.max(0, level - 1) / (double) SKILL_SCALE);
     }
 
     /** The highest rarity allowed at an item level. */

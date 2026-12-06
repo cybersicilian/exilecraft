@@ -2,7 +2,7 @@
   "entity": "exile_scp:carbuncle",
   "kind": "monster",
   "act": 1,
-  "level": 15,
+  "level": 150,
   "habitat": [
     "#minecraft:is_overworld"
   ],

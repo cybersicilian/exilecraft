@@ -19,6 +19,11 @@ public final class LevelGap {
 
     private LevelGap() {}
 
+    /** The creature's level read against the looker's weapon skill (1 to 99), placed on the level scale. */
+    public static Read readForSkill(int creatureLevel, int skill) {
+        return read(creatureLevel, Scaling.levelOfSkill(skill));
+    }
+
     /** The act band a level falls in: the first band whose top reaches it (bands share their edges). */
     public static int band(int level) {
         int[][] bands = Scaling.ACT_BANDS;
@@ -26,7 +31,7 @@ public final class LevelGap {
         return bands.length - 1;
     }
 
-    /** The creature's level read against the looker's. */
+    /** The creature's level read against the looker's, both on the 1 to 999 scale. */
     public static Read read(int creatureLevel, int yourLevel) {
         int gap = band(creatureLevel) - band(yourLevel);
         if (gap < 0) return Read.BELOW;

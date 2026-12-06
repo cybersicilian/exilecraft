@@ -2,7 +2,7 @@
   "entity": "goety:muck_wraith",
   "kind": "monster",
   "act": 5,
-  "level": 42,
+  "level": 420,
   "habitat": [
     "#c:is_swamp",
     "twilightforest:swamp",

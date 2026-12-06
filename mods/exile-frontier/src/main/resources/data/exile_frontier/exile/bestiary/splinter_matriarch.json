@@ -2,7 +2,7 @@
   "entity": "exile_frontier:splinter_matriarch",
   "kind": "boss",
   "act": 2,
-  "level": 12,
+  "level": 120,
   "habitat": ["minecraft:overworld"],
   "drops": "exile_frontier:entities/splinter_matriarch",
   "weaknesses": ["blunt", "ranged"],
