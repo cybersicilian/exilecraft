@@ -36,8 +36,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Sentinel's perks: the shield, plate armour, and standing between a foe and an ally. "Plate" is armour worth
- * {@link #PLATE} points or more (a full iron suit); an ally is a party member or your own tamed animal. Shield Up,
- * Dead Weight, Heavy Frame, Iron Grip, Drag to Safety, Interpose and Thin Line wait in perk_status/deferred.json.
+ * {@link #PLATE} points or more (a full iron suit); an ally is a party member or your own tamed animal.
+ * Interpose, Thin Line, Drag to Safety and Dead Weight are in {@link SentinelGuard}; Shield Up, Heavy Frame and Iron Grip
+ * wait in perk_status/deferred.json.
  */
 public final class SentinelPerks {
     public static final String SHIELD_REST = "sentinel.shield_rest", LOCK_SHIELDS = "sentinel.lock_shields", BASH = "sentinel.bash",
