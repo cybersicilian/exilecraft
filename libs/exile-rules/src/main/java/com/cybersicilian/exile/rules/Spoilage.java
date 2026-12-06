@@ -63,13 +63,7 @@ public final class Spoilage {
 
         public boolean neverSpoils() { return freshDays <= 0 && rotDays <= 0; }
 
-        /** As {@link #leaveStorage(long, long, Storage)}, at an explicit rate (perks such as Root Cellar change it). */
-    public static long leaveStorage(long batchDay, long daysStored, double rate) {
-        if (rate > 1.0) return batchDay - (long) Math.floor(daysStored * (rate - 1.0));
-        return batchDay + (long) Math.floor(daysStored * (1.0 - Math.max(0, rate)));
-    }
-
-    /** Preserving multiplies the days a food lasts (salting x3, smoking or drying x4, pickling x6). */
+        /** Preserving multiplies the days a food lasts (salting x3, smoking or drying x4, pickling x6). */
         public Shelf times(double factor) {
             if (neverSpoils()) return this;
             if (Double.isInfinite(factor)) return NEVER;

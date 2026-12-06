@@ -164,9 +164,16 @@ public final class ExileHints {
         fire(player, trigger, blockMatcher(state), 1, HintTip.Where.titled(state.getBlock().getName()));
     }
 
-    /** The same, for a block at {@code pos}: a tooltip hint it fires stands over that block. */
+    /**
+     * The same, for a block at {@code pos}: a tooltip hint it fires stands over that block. A block of a formed machine
+     * also answers {@code formed:<definition>} (#2457), so a hint can name one machine rather than every formed part.
+     */
     public static void fire(ServerPlayer player, String trigger, BlockState state, BlockPos pos) {
-        fire(player, trigger, blockMatcher(state), 1, HintTip.Where.of(state, pos));
+        Predicate<String> matches = blockMatcher(state);
+        String formed = com.cybersicilian.exile_core.multiblock.form.FormedParts.master(player.level(), pos)
+                .map(m -> "formed:" + m.definition()).orElse(null);
+        if (formed != null) matches = matches.or(m -> m.startsWith("formed:") && HintBook.glob(m, formed));
+        fire(player, trigger, matches, 1, HintTip.Where.of(state, pos));
     }
 
     static Predicate<String> blockMatcher(BlockState state) {

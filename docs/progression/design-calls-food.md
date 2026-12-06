@@ -122,8 +122,9 @@ slice, the larder, is built (#706). Calls made by default (README rule 10); Ian'
 23. **Lye: no food job of its own.** Lye (potassium hydroxide, the leaching tub, #1120) keeps its job, soap. The
     pack has no olives, and the one pretzel is an Act 4 kitchen dish, so lye-cured olives and pretzels would be new
     content for no gap. Nixtamal is real chemistry with slaked lime (calcium hydroxide, also the leaching tub's, Act
-    0), not lye: the lean form is one recipe change, Cultural Delights' corn dough taking slaked lime (masa), proposed
-    rather than built. Neither preserves food, so #980's preserving verbs are salt, the cure and pickling (and
+    0), not lye: the lean form is one recipe change, Cultural Delights' corn dough taking slaked lime (masa). Built
+    2026-12-06 as the default (#2457): `data/culturaldelights/recipe/corn_dough.json` in Exile Core adds
+    `chemlib:calcium_hydroxide_dust` to the three corn and the water; deleting that file restores the plain dough. Neither preserves food, so #980's preserving verbs are salt, the cure and pickling (and
     saltpeter, if Ian takes 22).
 24. **Farmed crops stop out of season (Ian's card, 2026-12-06, #2390 item 3).** Serene Seasons'
     `out_of_season_crop_behavior = 1` in `pack/config/sereneseasons/fertility.toml`: a farmed crop out of its season

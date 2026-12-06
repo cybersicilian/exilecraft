@@ -54,6 +54,12 @@
     "text": "exile_core.hint.process.larder",
     "tooltip": true
   },
+  "curing_chamber": {
+    "trigger": "look",
+    "match": "formed:exile_core:curing_chamber",
+    "text": "exile_core.hint.process.curing_chamber",
+    "tooltip": true
+  },
   "workshop_table": {
     "trigger": "look",
     "match": "exile_core:chemists_bench",
