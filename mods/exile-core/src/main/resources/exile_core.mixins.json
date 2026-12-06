@@ -7,6 +7,8 @@
     "AnimalAteMixin",
     "ChickenLayMixin",
     "SheepRegrowMixin",
+    "WoolyCowRegrowMixin",
+    "DuckLayMixin",
     "AdvancementFilterMixin",
     "ItemStackBrokenMixin",
     "ItemStackWearMixin",

@@ -18,10 +18,12 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.MushroomCow;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -37,7 +39,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * when it takes its breeding food, at an Animal Feeding Trough (its SelfFeedGoal calls {@code setInLove(null)}) or from
  * a hand ({@code Animal.mobInteract} calls {@code setInLove(player)}); {@code AnimalAteMixin} records the day on the
  * {@link #LAST_FED} attachment. The gates: milking here (a {@link #PAILS} pail on an animal in {@link #MILKED}),
- * {@code ChickenLayMixin} for eggs and {@code SheepRegrowMixin} for wool. An unfed animal refuses the bucket with its
+ * {@code ChickenLayMixin} and {@code DuckLayMixin} for eggs, {@code SheepRegrowMixin} and {@code WoolyCowRegrowMixin} for
+ * wool, and a bowl on a mooshroom for stew. An unfed animal refuses the bucket with its
  * own call and a snort; a hen skips the egg; a sheep grazes without regrowing. Fed animals behave as vanilla.
  * {@link #init} is the one line ExileFood calls.
  */
@@ -83,9 +86,10 @@ public final class Livestock {
      * and plays the milking sound to the milker, which vanilla leaves to the client's guess, only when it milked.
      */
     private static void onInteract(PlayerInteractEvent.EntityInteract e) {
-        if (!(e.getTarget() instanceof Animal animal) || animal.isBaby() || !animal.getType().is(MILKED)) return;
+        if (!(e.getTarget() instanceof Animal animal) || animal.isBaby()) return;
         ItemStack held = e.getItemStack();
-        if (!held.is(PAILS)) return;
+        boolean stew = animal instanceof MushroomCow && held.is(Items.BOWL);   // mooshroom stew is milked too (#2461)
+        if (!stew && !(held.is(PAILS) && animal.getType().is(MILKED))) return;
         e.setCanceled(true);
         if (e.getLevel().isClientSide()) {
             e.setCancellationResult(InteractionResult.SUCCESS);
@@ -102,7 +106,7 @@ public final class Livestock {
         e.setCancellationResult(milked);
         if (!milked.consumesAction() || !(player instanceof ServerPlayer sp)) return;
         CriteriaTriggers.PLAYER_INTERACTED_WITH_ENTITY.trigger(sp, before, animal);
-        if (!(sp instanceof FakePlayer)) sp.playNotifySound(milkSound(animal), SoundSource.PLAYERS, 1.0f, 1.0f);
+        if (!(sp instanceof FakePlayer)) sp.playNotifySound(stew ? SoundEvents.MOOSHROOM_MILK : milkSound(animal), SoundSource.PLAYERS, 1.0f, 1.0f);
     }
 
     /** An unfed animal turns the bucket away: its own call and a snort at its muzzle. */
