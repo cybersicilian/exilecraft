@@ -61,6 +61,10 @@ SWATCH = {"brass": "gilt_brass", "gold": "gilt_brass", "bellbronze": "bell_bronz
 SWATCH.update({"soot_cloth": "soot_wool", "soot_rag": "frayed_rag", "collier_leather": "worn_leather",
                "peat": "packed_earth", "char_hide": "charred_skin", "horn": "claw_horn", "fired_clay": "fired_clay",
                "deepslate": "felted_wool"})
+# The Selenarch (plan 26): pitted anorthosite fleece, slate hide, glossy impact glass, mare basalt hooves.
+BASE.update({'anorthosite': 0.62, 'hide': 0.45, 'impact_glass': 0.38, 'mare_basalt': 0.42})
+CALM.update({'impact_glass': 0.35})
+SWATCH.update({'anorthosite': 'hewn_stone', 'hide': 'felted_wool', 'mare_basalt': 'slag_crust'})
 LIFT = {"top": 0.10, "bottom": -0.24, "north": 0.0, "east": -0.03, "west": -0.07, "south": -0.10}
 UPRIGHT = ("north", "east", "west", "south")
 

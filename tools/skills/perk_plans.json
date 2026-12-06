@@ -384,9 +384,6 @@
  "channeling.close_quarters": {
   "impl": "Spell projectile spawn: snap aim onto a target within 3 blocks."
  },
- "channeling.cut_the_deck": {
-  "impl": "Wand item use on a sneaking player: reset the deck pointer."
- },
  "channeling.echo": {
   "impl": "Spell hit event on bolt spells: spawn a second bolt to the nearest other target."
  },
@@ -413,9 +410,6 @@
  },
  "channeling.quiet_casting": {
   "impl": "Spell cast event: skip the cast sound and the game-event vibration that alerts mobs."
- },
- "channeling.reprise": {
-  "impl": "Wand deck-empty event: recast the last card at no mana."
  },
  "channeling.rune_strike": {
   "impl": "LivingDamageEvent from the player: cast the readied spell at the target."
@@ -494,15 +488,6 @@
  },
  "combat.hot_swap": {
   "impl": "Hotbar slot change handler: preserve the attack strength ticker."
- },
- "combat.reprisal": {
-  "impl": "Block/dodge/parry events set a timed flag; the next hit of another kind ignores block and dodge."
- },
- "combat.scrapper": {
-  "impl": "Extend the kind classifier in the weapon-kind hit handler to fists, tools and thrown things."
- },
- "combat.shake_it_off": {
-  "impl": "Hotbar slot change: remove the stagger effects on the player."
  },
  "commanding.double_time": {
   "mismatch": "Code raises the walking pace to the spot by 30%."
@@ -1842,17 +1827,11 @@
  "lying.word_of_honour": {
   "impl": "Court weighing: add your testimony as the weight of one witness."
  },
- "magic.counterspell": {
-  "impl": "On a player's hit of a mob that is charging a spell (casting state), cancel the cast."
- },
  "magic.fine_print": {
   "impl": "Tooltip hook for those items showing the full effect and drawback lines for holders."
  },
  "magic.prickle": {
   "impl": "On a spell cast event (spell damage or cast hook) within 16 blocks send a directional cue to holders."
- },
- "magic.shed": {
-  "impl": "Player tick on crouch over a non-flammable bare block: remove one harmful effect, rationed per 1200 ticks."
  },
  "magic.steal_blessing": {
   "mismatch": "It only works together with Unbind: the code takes the effect only when Unbind strips it."

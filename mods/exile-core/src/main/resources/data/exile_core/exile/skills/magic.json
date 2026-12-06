@@ -106,8 +106,8 @@
           "name": "Shed",
           "text": "sneak a moment on bare ground and one bad effect on you drains into it, once a minute",
           "level": 25,
-          "needs": "bare ground",
-          "how": "Crouch on bare ground; one bad effect drains into it, once a minute."
+          "needs": "",
+          "how": "Crouch still on bare earth, sand or stone for two seconds: one harmful effect drains away, once a minute."
         },
         {
           "id": "unbind",
@@ -123,7 +123,7 @@
           "text": "strike a caster while it readies a spell and the spell fizzles",
           "level": 65,
           "needs": "",
-          "how": "Strike a caster while it readies a spell and the spell fizzles."
+          "how": "Hit an evoker or illusioner while it raises its arms to cast, and the spell fizzles."
         },
         {
           "id": "steal_blessing",
