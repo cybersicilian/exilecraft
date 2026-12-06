@@ -236,7 +236,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.TidyPerks.init();   // Dust Off (#2421)
         com.cybersicilian.exile_core.skills.MannersPerks.init();   // Belch, Doff, Doorbell (#2421)
         com.cybersicilian.exile_core.skills.ThrownStones.init();   // a dropped stone: Pebble Drop, Distraction (#2421)
-        com.cybersicilian.exile_core.skills.LichPerks.init();   // Lich: Chill Touch (#2421)
+        com.cybersicilian.exile_core.skills.LichPerks.init();   // Lich: Chill Touch, necromancy, dread (#2421)
         com.cybersicilian.exile_core.skills.ResiliencePerks.init();   // Resilience: Callus (#2421)
         com.cybersicilian.exile_core.skills.FirePerks.init();   // on fire: Pat It Out, Flare, Stop Drop and Roll (#2421)
         com.cybersicilian.exile_core.skills.OddJobPerks.init();   // Strong Stomach, Shiny (#2421)
@@ -263,6 +263,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.WardPerks.init();   // Warding: Second Breath, Sanctuary, Last Stand (#2421)
         com.cybersicilian.exile_core.skills.ArmsPerks.init();   // Summoning Baton Mark, Swap, Salvage; Gunnery Suppress, Through and Through, Shell Shock; Counter Battery (#2421)
         com.cybersicilian.exile_core.skills.ArcheryMarks.init();   // Archery: Hunter's Mark, Split Shot, Net Arrows (#2421)
+        com.cybersicilian.exile_core.skills.Servants.init();   // the raised dead and thralls (#2421)
+        com.cybersicilian.exile_core.skills.LichSouls.init();   // Lich: Reap, Soul Lantern, Soul Shield, Soul Storm (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

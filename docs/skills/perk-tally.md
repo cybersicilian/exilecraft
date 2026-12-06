@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**412 of 1194 perks live (34%), 782 waiting.**
+**430 of 1194 perks live (36%), 764 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -72,7 +72,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | undertaking | 0 | 5 | 5 |
 | odd | waste_management | 0 | 5 | 5 |
 | odd | watchkeeping | 0 | 5 | 5 |
-| odd | lich | 2 | 15 | 15 |
 | odd | bird_feeding | 1 | 5 | 5 |
 | odd | bounty_hunting | 1 | 5 | 5 |
 | odd | burglary | 1 | 5 | 5 |
@@ -104,7 +103,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | self_awareness | 2 | 5 | 5 |
 | odd | snowball_fights | 2 | 5 | 5 |
 | odd | spellshock | 2 | 5 | 5 |
-| odd | vampire | 6 | 15 | 15 |
 | odd | vandalism | 2 | 5 | 5 |
 | odd | afterglow | 3 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
@@ -123,6 +121,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | sprinting | 3 | 5 | 5 |
 | odd | under_pressure | 3 | 5 | 5 |
 | odd | werewolf | 9 | 15 | 15 |
+| odd | vampire | 11 | 15 | 15 |
 | odd | allergies | 4 | 5 | 5 |
 | odd | antivenom | 4 | 5 | 5 |
 | odd | bomb_squad | 4 | 5 | 5 |
@@ -139,6 +138,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | commanding | 5 | 5 | 5 |
 | odd | falling | 5 | 5 | 5 |
 | odd | history | 5 | 5 | 5 |
+| odd | lich | 15 | 15 | 15 |
 | odd | linguistics | 5 | 5 | 5 |
 | odd | lockpicking | 5 | 5 | 5 |
 | odd | looting | 5 | 5 | 5 |
