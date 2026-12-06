@@ -137,6 +137,7 @@ public final class Bestiary {
         SpawnRange range = WorldRange.current();
         List<BestiaryView.Page> pages = new ArrayList<>();
         int unstudied = 0;
+        int yours = com.cybersicilian.exile_core.data.ExileXp.of(p).level(com.cybersicilian.exile_core.event.CombatEvents.heldSkill(p));
         Predicate<String> known = id -> studies(p).count(ResourceLocation.parse(id)) > 0;
         Predicate<String> here = id -> BestiaryBook.get(ResourceLocation.parse(id)).filter(e -> range.canSpawn(e.entity(), e.habitat())).isPresent();
         for (Map.Entry<ResourceLocation, BestiaryEntry> e : BestiaryBook.all().entrySet()) {
@@ -152,6 +153,7 @@ public final class Bestiary {
             List<String> eats = Diet.known(entry, studies(p), entry.stageReached(count, fill, one) >= entry.stages().size());
             pages.add(new BestiaryView.Page(e.getKey().toString(), entry.kind().id(), StudyTrack.of(entry, count, fill, one),
                     BestiaryView.mask(shown), shown.contains(Field.LEVEL) ? entry.level() : 0,
+                    com.cybersicilian.exile.rules.LevelGap.read(entry.level(), yours).ordinal(),
                     body ? base(e.getKey(), Attributes.MAX_HEALTH) : 0, body ? base(e.getKey(), Attributes.ATTACK_DAMAGE) : 0,
                     body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? entry.habitat() : List.of(),
                     shown.contains(Field.DROPS) ? BestiaryDrops.of(p.server, entry.drops()) : List.of(),

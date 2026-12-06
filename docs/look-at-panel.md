@@ -11,6 +11,10 @@ Jade on" (DESIGN-CALLS.md, under UI), which kept the panel as an out-of-characte
 - **Always:** the name and icon of what you look at, the break bar, and the lines Exile Core and a few container mods
   add (frames, stands, drawers, framed blocks, graves, lecterns and the like). Nobody needs a skill to see that a chest
   is a chest.
+- **A creature's level** (#2475, `compat/jade/MobLevelJade`): skull pips under its name against the level of the
+  combat skill you hold (`CombatEvents.heldSkill`), by act band (`LevelGap`): one grey below your band, one white on
+  it, two yellow a band above, three red two or more, then the level as a small figure. Nothing for a creature no
+  level band names.
 - **Creative and Spectator:** every line, including the mod's name, which Survival never shows (Ian's card).
 - **A skill line:** read when any one skill listed for it is at its level. Health is read by Hunting, Husbandry,
   Warrior, Archery or Sentinel at 10; a crop's growth by Farming or Gardening at 5 or Foraging at 10; a furnace's fuel

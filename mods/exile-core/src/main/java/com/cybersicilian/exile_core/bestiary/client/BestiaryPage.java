@@ -252,8 +252,8 @@ public final class BestiaryPage {
         TaxonTooltips.systema().taxon(p.entity()).filter(t -> p.shows(Field.TAXON)).ifPresent(t ->
                 LedgerInk.text(g, font, Component.literal(t.toString()).withStyle(ChatFormatting.ITALIC), x, top + 13, FADED));
         MutableComponent kind = tr("bestiary.kind." + p.kind());
-        if (p.shows(Field.LEVEL)) kind.append(", ").append(tr("bestiary.level", p.level()));
         LedgerInk.right(g, font, kind.getString(), x1, top + 1, FADED);
+        if (p.shows(Field.LEVEL)) levelPips(g, font, p, x1 - font.width(kind) - 3, top, hot);
         int fx = x1;
         if (p.armour() > 0) fx = figure(g, font, p.armour(), fx, top + 12, "hud/armor_full", hot, "bestiary.armour");
         if (p.damage() > 0) {
@@ -265,6 +265,18 @@ public final class BestiaryPage {
         }
         if (p.health() > 0) figure(g, font, p.health(), fx, top + 12, "hud/heart/full", hot, "bestiary.health");
         g.fill(x, top + 23, x1, top + 24, PAPER_EDGE);
+    }
+
+    /**
+     * The level against yours as skull pips ending at {@code x1} (#2475, {@link com.cybersicilian.exile.rules.LevelGap}):
+     * grey below your band, white on it, yellow a band above, red two or more; the level shows on hover.
+     */
+    private static void levelPips(GuiGraphics g, Font font, Page p, int x1, int top, Hot hot) {
+        var read = com.cybersicilian.exile.rules.LevelGap.Read.values()[Math.max(0, Math.min(3, p.read()))];
+        ResourceLocation pip = com.cybersicilian.exile_core.combat.LevelPips.sprite(read);
+        int x = x1 - read.pips * 9;
+        for (int i = 0; i < read.pips; i++) g.blitSprite(pip, x + i * 9, top + 1, 8, 8);
+        hot.add(x, top, read.pips * 9, 10, null, List.of(tr("bestiary.level", p.level())));
     }
 
     /** A vanilla icon and its figure, right-aligned at {@code x1}; returns the next one's right edge. */

@@ -80,10 +80,15 @@ public final class CombatEvents {
      * the combat skill of what they hold: a gun Gunnery, a bow Archery, a weapon its class, anything else Warrior.
      */
     public static void shareKill(ServerPlayer member, net.minecraft.world.entity.LivingEntity dead, double share) {
-        ItemStack held = member.getMainHandItem();
+        award(member, dead, heldSkill(member), dead.getMaxHealth() * XP_PER_DAMAGE * share);
+    }
+
+    /** The combat skill of what a player holds: a gun Gunnery, a bow Archery, a weapon its class, anything else Warrior. */
+    public static Skill heldSkill(ServerPlayer player) {
+        ItemStack held = player.getMainHandItem();
         Skill skill = held.is(GUNS) ? Skill.GUNNERY
                 : held.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem ? Skill.ARCHERY : classOf(held);
-        award(member, dead, skill == null ? Skill.WARRIOR : skill, dead.getMaxHealth() * XP_PER_DAMAGE * share);
+        return skill == null ? Skill.WARRIOR : skill;
     }
 
     private static void award(ServerPlayer player, Entity other, Skill skill, double xp) {

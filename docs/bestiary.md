@@ -159,7 +159,7 @@ The client gets only the creatures the player has studied by name; the rest of t
 
 | Part | Field | What it is |
 | --- | --- | --- |
-| Title | `name`, `taxon`, `level`, `health` | The name and Latin name, the kind and level, and icons with figures for health, attack damage and armour |
+| Title | `name`, `taxon`, `level`, `health` | The name and Latin name, the kind, the level as skull pips against yours (grey below your band, white on it, yellow a band above, red two or more; the number on hover, #2475), and icons with figures for health, attack damage and armour |
 | Unlock track | | One segment per stage (`StudyTrack` in `libs/exile-rules`), the one being filled part full, with the studies it has and needs; on hover, what each stage reveals |
 | Sketch | `sketch`, `weaknesses`, `resistances` | The model in pencil, with a harm icon per weakness and per resistance called out from it (`tools/textures/stat_icons.py` draws `ledger/harm/<kind>`) |
 | Size | `size` | The creature beside you, on one scale, against a ruler in blocks |
