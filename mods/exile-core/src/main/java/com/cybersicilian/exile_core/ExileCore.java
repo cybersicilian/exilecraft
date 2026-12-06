@@ -271,6 +271,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.TrackPerks.init();   // Hunting: Spoor; Archery: Smoke Arrows (#2421)
         com.cybersicilian.exile_core.skills.HandyPerks.init();   // Pie Face, Tame the Blaze, Blow It Back, Mend in Passing (#2421)
         com.cybersicilian.exile_core.skills.ArcheryDraw.init();   // Archery: Deadeye, Barrage (#2421)
+        com.cybersicilian.exile_core.skills.CompanyPerks.init();   // Toast, Pied Piper, Pass It On (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

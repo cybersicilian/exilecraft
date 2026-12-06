@@ -73,7 +73,7 @@ public final class OddVerbs {
     static final double MARK_RANGE = 48, PUFF_REACH = 4, DEAD_WATCH = 24;
     /** A biome's base temperature above which a Floekin overheats: deserts, savannas and badlands. */
     static final float HOT = 1.0f;
-    static final TagKey<EntityType<?>> VERMIN = TagKey.create(Registries.ENTITY_TYPE,
+    public static final TagKey<EntityType<?>> VERMIN = TagKey.create(Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath("exile_core", "vermin"));
 
     private record Mark(UUID target, long until) {}
