@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**465 of 1194 perks live (38%), 729 waiting.**
+**472 of 1194 perks live (39%), 722 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -89,9 +89,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | trapfinding | 1 | 5 | 5 |
 | odd | bribery | 2 | 5 | 5 |
 | odd | carousing | 2 | 5 | 5 |
-| odd | corrosion | 2 | 5 | 5 |
 | odd | deep_breaths | 2 | 5 | 5 |
-| odd | dodging | 2 | 5 | 5 |
 | odd | firemaking | 2 | 5 | 5 |
 | odd | gliding | 2 | 5 | 5 |
 | odd | hats | 2 | 5 | 5 |
@@ -102,10 +100,10 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | self_awareness | 2 | 5 | 5 |
 | odd | snowball_fights | 2 | 5 | 5 |
 | odd | spellshock | 2 | 5 | 5 |
-| odd | afterglow | 3 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
 | odd | bartering | 3 | 5 | 5 |
 | odd | clumsiness | 3 | 5 | 5 |
+| odd | corrosion | 3 | 5 | 5 |
 | odd | fasting | 3 | 5 | 5 |
 | odd | grounding | 3 | 5 | 5 |
 | odd | improvised_armour | 3 | 5 | 5 |
@@ -114,7 +112,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | petting | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
 | odd | pyrotechnics | 3 | 5 | 5 |
-| odd | resilience | 3 | 5 | 5 |
 | odd | rustling | 3 | 5 | 5 |
 | odd | shivering | 3 | 5 | 5 |
 | odd | sprinting | 3 | 5 | 5 |
@@ -130,11 +127,14 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | hugging | 4 | 5 | 5 |
 | odd | last_legs | 4 | 5 | 5 |
 | odd | licking | 4 | 5 | 5 |
+| odd | resilience | 4 | 5 | 5 |
 | odd | spelunking | 4 | 5 | 5 |
 | odd | swimming | 4 | 5 | 5 |
+| odd | afterglow | 5 | 5 | 5 |
 | odd | bravery | 5 | 5 | 5 |
 | odd | commanding | 5 | 5 | 5 |
 | odd | cursed | 5 | 5 | 5 |
+| odd | dodging | 5 | 5 | 5 |
 | odd | falling | 5 | 5 | 5 |
 | odd | history | 5 | 5 | 5 |
 | odd | lich | 15 | 15 | 15 |
