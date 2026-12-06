@@ -52,7 +52,7 @@
         {
           "id": "commissary",
           "name": "Commissary",
-          "text": "buy food and a pillow from the jailer",
+          "text": "buy bread from the jailer",
           "level": 5,
           "needs": "coins",
           "how": "While serving a sentence, talk to the jailer to buy food."

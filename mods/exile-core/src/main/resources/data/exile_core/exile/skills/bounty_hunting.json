@@ -74,7 +74,7 @@
         {
           "id": "no_escape",
           "name": "No Escape",
-          "text": "a named foe you've hit can't flee the fight",
+          "text": "a named raid leader you've hit can't escape for a minute when the raid ends",
           "level": 65,
           "needs": "",
           "how": "Hit a named raid leader; for a minute it cannot escape when the raid ends."

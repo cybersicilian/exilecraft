@@ -73,7 +73,7 @@
         {
           "id": "share_the_spoils",
           "name": "Share the Spoils",
-          "text": "a search rolls once more for each groupmate within 8 blocks, each roll to its own player",
+          "text": "a search rolls once more for each teammate within 8 blocks, each roll to its own player",
           "level": 65,
           "needs": "a group",
           "how": "Search a fallen foe with groupmates within 8 blocks; each gets a roll of their own."

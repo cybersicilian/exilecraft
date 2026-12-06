@@ -61,10 +61,10 @@
         {
           "id": "stealth_strike",
           "name": "Stealth Strike",
-          "text": "a throw at full Stealth spends it, and its head material adds its own effect",
+          "text": "a thrown hit at full Stealth spends it for double damage",
           "level": 40,
           "needs": "a thrown weapon",
-          "how": "Throw at full Stealth to spend it for a stronger throw."
+          "how": "Hit with a throw at full Stealth: it spends the meter for double damage."
         },
         {
           "id": "poisoner",
@@ -80,7 +80,7 @@
           "text": "a stealth-strike kill hides you and refills Stealth",
           "level": 90,
           "needs": "a thrown weapon",
-          "how": "Kill with a stealth strike to vanish and refill Stealth."
+          "how": "Kill with a stealth strike (within half a second of it): you vanish for 3 s and Stealth refills."
         }
       ]
     },

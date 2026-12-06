@@ -52,7 +52,7 @@
         {
           "id": "first_in",
           "name": "First In",
-          "text": "your first blow on an unhurt foe with twice your health draws it to you and staggers it",
+          "text": "your first blow on an unhurt boss, or a foe with twice your health, draws it to you and staggers it",
           "level": 5,
           "needs": "a weapon",
           "how": "Land your first blow on an unhurt foe with twice your health to draw it and stagger it."
@@ -76,7 +76,7 @@
         {
           "id": "lead_by_example",
           "name": "Lead by Example",
-          "text": "hit a foe with twice your health and allies within 8 blocks see as steadily as you do for 10 seconds",
+          "text": "hit a foe with twice your health and allies within 8 blocks shrug off screen shake and fear for 10 seconds",
           "level": 65,
           "needs": "a weapon",
           "how": "Hit a foe with twice your health and allies within 8 blocks see as steadily as you do for 10 seconds."
@@ -84,7 +84,7 @@
         {
           "id": "don_t_look_away",
           "name": "Don't Look Away",
-          "text": "a foe with twice your health can't heal for 5 seconds after you hit it",
+          "text": "a foe with twice your health can't heal while your last hit on it still counts (5 seconds)",
           "level": 90,
           "needs": "a weapon",
           "how": "Hit a foe with twice your health and it cannot heal for 5 seconds."

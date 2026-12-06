@@ -4295,7 +4295,7 @@
  },
  "throwing.stealth_strike": {
   "needs": "a thrown weapon",
-  "how": "Throw at full Stealth to spend it for a stronger throw."
+  "how": "Hit with a throw at full Stealth: it spends the meter for double damage."
  },
  "throwing.storm_of_blades": {
   "needs": "a bandolier of knives",
@@ -4319,7 +4319,7 @@
  },
  "throwing.vanish": {
   "needs": "a thrown weapon",
-  "how": "Kill with a stealth strike to vanish and refill Stealth."
+  "how": "Kill with a stealth strike (within half a second of it): you vanish for 3 s and Stealth refills."
  },
  "throwing.volley_throw": {
   "needs": "a throwing spear",

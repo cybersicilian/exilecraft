@@ -73,7 +73,7 @@
         {
           "id": "restless_help",
           "name": "Restless Help",
-          "text": "a grave you rob at night raises its occupant to fight beside you for a minute",
+          "text": "the first robbing of a grave at night may raise its occupant (one in three) to fight beside you for a minute",
           "level": 65,
           "needs": "a crypt grave",
           "how": "Rob a grave at night and its dead may rise to fight beside you for a minute."

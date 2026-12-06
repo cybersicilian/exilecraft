@@ -124,7 +124,7 @@
         {
           "id": "clean_kill",
           "name": "Clean Kill",
-          "text": "a kill on an unaware animal is instant and spoils nothing",
+          "text": "a blow on an unhurt animal that isn't after you kills it at once",
           "level": 65,
           "needs": "",
           "how": "Hit an unhurt animal that isn't after you and it dies at once."

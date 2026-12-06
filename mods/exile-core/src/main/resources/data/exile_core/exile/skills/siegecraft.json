@@ -100,7 +100,7 @@
         {
           "id": "fuse_lore",
           "name": "Fuse Lore",
-          "text": "set a charge's delay, or wire it to a trigger",
+          "text": "a charge thrown while crouching burns a half-length fuse",
           "level": 25,
           "needs": "a charge",
           "how": "Crouch and throw a charge to give it a half-length fuse."

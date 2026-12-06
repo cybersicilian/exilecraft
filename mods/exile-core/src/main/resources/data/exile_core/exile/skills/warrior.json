@@ -52,7 +52,7 @@
         {
           "id": "flourish",
           "name": "Flourish",
-          "text": "a kill with a blade makes the foes near you falter for a moment",
+          "text": "a blade kill staggers hostile foes within 6 blocks for 1.5 seconds",
           "level": 10,
           "needs": "a sword or other blade",
           "how": "Kill a foe with a blade: foes within six blocks falter for a moment."
@@ -76,7 +76,7 @@
         {
           "id": "cleave",
           "name": "Cleave",
-          "text": "hits strike a second target",
+          "text": "a blade or blunt hit also strikes the nearest other foe within 2.5 blocks for half",
           "level": 40,
           "needs": "a blade or a blunt weapon",
           "how": "Hit a foe: the nearest other foe beside it takes half the blow."
@@ -84,7 +84,7 @@
         {
           "id": "execution",
           "name": "Execution",
-          "text": "finish a staggered foe with a takedown",
+          "text": "a staggered foe at a quarter health or less dies to any melee hit",
           "level": 65,
           "needs": "",
           "how": "Hit a staggered foe at a quarter health or less and it dies."
@@ -106,7 +106,7 @@
         {
           "id": "knock_loose",
           "name": "Knock Loose",
-          "text": "a blunt blow can knock what a foe holds out of its hands",
+          "text": "a blunt blow has a 15% chance to knock what an armed foe holds out of its hands",
           "level": 5,
           "needs": "a hammer, mace or club",
           "how": "Hit an armed foe with a blunt weapon: sometimes it drops what it holds."
@@ -146,7 +146,7 @@
         {
           "id": "shatter",
           "name": "Shatter",
-          "text": "shields break",
+          "text": "a blunt blow on a raised shield cracks it by a quarter of its durability and drops its guard",
           "level": 65,
           "needs": "a hammer, mace or club",
           "how": "Hit a foe behind its shield with a blunt weapon to crack the shield and drop its guard."
@@ -168,7 +168,7 @@
         {
           "id": "keep_back",
           "name": "Keep Back",
-          "text": "a spear's hit pushes a foe back to the spear's length",
+          "text": "a polearm hit shoves a foe back",
           "level": 5,
           "needs": "a spear or other polearm",
           "how": "Hit a foe with a polearm and it is pushed back out of reach."
@@ -176,7 +176,7 @@
         {
           "id": "pole_vault",
           "name": "Pole Vault",
-          "text": "sprint and plant a spear to vault a one-block wall or gap",
+          "text": "sprint and right-click lower ground ahead with a polearm to vault forward",
           "level": 10,
           "needs": "a spear or other polearm",
           "how": "Sprint and right-click the ground ahead with a polearm to vault forward."
@@ -184,7 +184,7 @@
         {
           "id": "brace",
           "name": "Brace",
-          "text": "set a spear against a charge",
+          "text": "crouched with a polearm, a foe that strikes you takes half the blow back and is thrown back",
           "level": 15,
           "needs": "a spear or other polearm",
           "how": "Crouch with a polearm in hand: a foe that strikes you takes half the blow and is thrown back."
@@ -208,7 +208,7 @@
         {
           "id": "charge",
           "name": "Charge",
-          "text": "a running thrust that carries you through the line",
+          "text": "a sprinting polearm hit deals half again the damage and shoves the foe",
           "level": 65,
           "needs": "a spear or other polearm",
           "how": "Sprint into a foe and hit it with a polearm for half again the damage and a shove."
@@ -216,7 +216,7 @@
         {
           "id": "dragoon",
           "name": "Dragoon",
-          "text": "a leaping strike from above",
+          "text": "a polearm hit while falling two blocks or more deals double, and half of it hurts the foes beside",
           "level": 90,
           "needs": "a spear or other polearm",
           "how": "Hit a foe while falling from two blocks or more: double damage, and foes around it are hurt too."

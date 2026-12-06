@@ -160,7 +160,7 @@
         {
           "id": "cold_water",
           "name": "Cold Water",
-          "text": "fish through ice",
+          "text": "the permafrost hook chills the water so cold-water fish bite",
           "level": 40,
           "needs": "a fishing rod and a permafrost hook",
           "how": "Clip the permafrost hook on your rod and cast: it chills the water so cold-water fish bite."

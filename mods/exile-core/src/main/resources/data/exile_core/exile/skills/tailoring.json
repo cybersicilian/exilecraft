@@ -123,7 +123,7 @@
         {
           "id": "quivers",
           "name": "Quivers",
-          "text": "a quiver that sorts arrows by type, so you switch without a menu",
+          "text": "one more ammo slot of each kind (arrows, rockets, bullets), up to three",
           "level": 40,
           "needs": "an ammo slot (always worn)",
           "how": "Works by itself: it opens one more ammo slot for arrows, rockets and bullets."
@@ -169,7 +169,7 @@
         {
           "id": "pouches",
           "name": "Pouches",
-          "text": "belt pouches that hold flasks or ammo outside the bag, and sewn pockets: your second row of your own (+9 slots)",
+          "text": "sewn pockets: your second row of your own (+9 slots), and one more ammo slot of each kind",
           "level": 40,
           "grants": {
             "inventory.rows": 1
@@ -188,7 +188,7 @@
         {
           "id": "expedition_kit",
           "name": "Expedition Kit",
-          "text": "one bundle that unfolds into tent, bedroll and campfire, and deep pockets: your third row of your own (+9 slots)",
+          "text": "deep pockets: your third row of your own (+9 slots)",
           "level": 90,
           "grants": {
             "inventory.rows": 1

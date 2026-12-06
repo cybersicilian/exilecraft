@@ -84,7 +84,7 @@
         {
           "id": "field_repair",
           "name": "Field Repair",
-          "text": "wrench a machine that over-speed or a gear conflict broke back onto its spot, no new part needed",
+          "text": "wrench a machine that over-speed or a gear conflict broke back onto its spot, using its own dropped parts",
           "level": 25,
           "needs": "a wrench in your main hand",
           "how": "Wrench the empty spot where a machine popped off, with its dropped parts on the ground or in your pack."
@@ -92,7 +92,7 @@
         {
           "id": "overclock",
           "name": "Overclock",
-          "text": "one machine you wrench off-handed runs past Create's speed limit without breaking, for twice its stress",
+          "text": "one machine at a time, marked with an off-hand wrench, runs past Create's speed limit without breaking, for twice its stress",
           "level": 40,
           "needs": "a wrench in your off hand, main hand empty",
           "how": "Right-click a spinning machine with the wrench in your off hand to mark it; click again to clear."

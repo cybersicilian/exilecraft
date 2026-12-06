@@ -30,9 +30,6 @@
  "agility.ghost_step": {
   "impl": "Dash action: disable entity collision with mobs for its duration."
  },
- "agility.kick_off": {
-  "mismatch": "Code opens only the wall kick; nothing kicks off a foe as the text says."
- },
  "agility.ledge_catch": {
   "impl": "Player tick while falling: detect a ledge in reach and start the hang action."
  },
@@ -270,23 +267,11 @@
  "bounty_hunting.manacles": {
   "impl": "A cuffs item that sets a bound flag (no teleport, no flee) on a pinned or downed named foe."
  },
- "bounty_hunting.no_escape": {
-  "mismatch": "Code only stops a pinned named raid leader from escaping when the raid ends (RaidManager); it does not stop an ordinary flee mid-fight."
- },
  "bounty_hunting.retainer": {
   "impl": "Weekly settlement tick: pay coin to holders with cleared-bounty standing in that town (merchant_coins)."
  },
  "bounty_hunting.stakeout": {
   "impl": "Dusk tick near a camp road with the holder idle for a time: spawn or release the camp captain onto the road."
- },
- "bravery.don_t_look_away": {
-  "mismatch": "Code blocks healing while you hold the kill credit on a hostile foe; no timer is set by the perk."
- },
- "bravery.first_in": {
-  "mismatch": "Code also counts bosses as daunting foes."
- },
- "bravery.lead_by_example": {
-  "mismatch": "Code only steadies their screen shake and fear; it does not touch their sight otherwise."
  },
  "bribery.bought": {
   "impl": "Talk option on an owned guard captain: reroute patrol targets for a time."
@@ -462,20 +447,8 @@
  "coaching.told_you_so": {
   "impl": "Marked-foe attachment; on damage to an ally from it, grant adrenaline (the pack's adrenaline resource) to both."
  },
- "collector.eye_for_it": {
-  "mismatch": "Only dropped item entities glow, and only for kinds you have never picked up; not items in the world or chests."
- },
- "combat.change_of_hands": {
-  "mismatch": "Kind is a sword, blunt weapon, spear, spell, bow, thrown weapon or gun; fists and tools do not count yet."
- },
  "combat.hot_swap": {
   "impl": "Hotbar slot change handler: preserve the attack strength ticker."
- },
- "commanding.double_time": {
-  "mismatch": "Code raises the walking pace to the spot by 30%."
- },
- "commanding.not_today": {
-  "mismatch": "Code spares the unit once every five minutes, per unit."
  },
  "construction.arches": {
   "impl": "Waive the unsupported-span check for arch and vault block shapes placed by a holder."
@@ -498,9 +471,6 @@
  "construction.dry_stone": {
   "impl": "Mark dry-stone walls by builder; exempt them from the room damp and crack-decay ticks."
  },
- "construction.fine_work": {
-  "mismatch": "The code only grants the grid ring; furniture keeping its value when moved is not read from this perk."
- },
  "construction.good_draw": {
   "impl": "In the pollution/smoke room scan, skip smoke from fireplaces whose builder holds the node and that have a chimney path.",
   "note": "2026-12-06: no rule fills a room with fireplace smoke yet (the smoke exposure source is machines only: tags/block/exposure/smoke.json), so there is nothing for the perk to lift; build room smoke first or retarget."
@@ -510,9 +480,6 @@
  },
  "construction.heirloom": {
   "impl": "In the room furniture-value scan (furniture/ room score), double the best single piece when the room's builder holds the node."
- },
- "construction.joinery": {
-  "mismatch": "The code only grants the 2x2 inventory crafting grid; nailless furniture and lifting furniture whole are not read from this perk."
  },
  "construction.lamplighter": {
   "impl": "A timer block or tag on lamps (dusk tick toggles LIT), recipe or placement gated on the node."
@@ -706,9 +673,6 @@
  "doing_time.cellmate": {
   "impl": "Talk option on jail NPC: hand out a rumour."
  },
- "doing_time.commissary": {
-  "mismatch": "Code sells one loaf for coin through the bars; there is no pillow."
- },
  "doing_time.connections": {
   "impl": "Release event: post a fence job to the town's board."
  },
@@ -826,9 +790,6 @@
  "engineering.factory_mind": {
   "impl": "Ledger Plan chapter: unlock the production chain view on the perk."
  },
- "engineering.field_repair": {
-  "mismatch": "Needs the machine's own dropped parts (on the ground within 4 blocks or in your pack); it does not make parts for free."
- },
  "engineering.freewheel": {
   "impl": "Machine block entity tick: with a freewheel flag, keep progress running for a few ticks after speed drops to zero and finish the current piece."
  },
@@ -849,9 +810,6 @@
  },
  "engineering.logic": {
   "impl": "Wiring block gate capacity: raise the cap per block for owners with the perk."
- },
- "engineering.overclock": {
-  "mismatch": "Only one machine at a time can be marked; the mark clears when you mark another."
  },
  "engineering.plumb_line": {
   "impl": "Client render of multiblock ghost when holding a piece; gate on the perk."
@@ -1032,9 +990,6 @@
  },
  "firemaking.tame_the_blaze": {
   "impl": "Use action aimed at a fire block: mark it as non-spreading."
- },
- "fishing.cold_water": {
-  "mismatch": "Code only lets you clip the permafrost hook on; the text says fish through ice."
  },
  "foraging.bark_tan": {
   "impl": "Tanning recipe: accept bark as the tanning agent."
@@ -1248,9 +1203,6 @@
  },
  "grave_robbing.fill_it_in": {
   "impl": "Block place event on robbed grave: restore state flag and skip crime report."
- },
- "grave_robbing.restless_help": {
-  "mismatch": "The dead only wake on a chance (one in three, less with skill bonus) the first time you rob that grave, so it doesn't always rise."
  },
  "grounding.arc": {
   "impl": "On shock damage to the holder, halve it and hurt the nearest hostile mob for the same amount."
@@ -1468,9 +1420,6 @@
  "hunting.bounty": {
   "impl": "Town quest generator: bounty posts on dangerous mobs near a town."
  },
- "hunting.clean_kill": {
-  "mismatch": "Code makes the blow a sure kill; nothing there keeps the drops unspoiled."
- },
  "hunting.field_dressing": {
   "impl": "Use action with a knife on a corpse: raise the hide grade."
  },
@@ -1527,9 +1476,6 @@
  },
  "husbandry.rotational_grazing": {
   "impl": "Animal tick on grass: apply a bonemeal-like growth and night soil to the block under the grazing animal, owner holds the node."
- },
- "husbandry.smoker": {
-  "mismatch": "Code stops bees targeting you, but no smoke item, hive or smoker is needed; text speaks of calming a hive."
  },
  "husbandry.swarm_calling": {
   "impl": "Interact on a beehive: spawn a new colony (bees plus a nest item) and reduce the original's occupants."
@@ -1620,9 +1566,6 @@
  },
  "intimidation.good_cop": {
   "impl": "Witness talk: an ally's kind approach within a window doubles the effect."
- },
- "intimidation.knuckle_crack": {
-  "mismatch": "Code adds a fixed dark-threat bonus when you threaten in the dark; no stated limit."
  },
  "intimidation.leave_town": {
   "impl": "Witness threat result: mark the witness absent for seven days."
@@ -1720,9 +1663,6 @@
  "licking.toad_lick": {
   "impl": "Interact on a frog entity with empty hand: apply glow-to-holder vision for hostiles for a few seconds."
  },
- "linguistics.fair_speech": {
-  "mismatch": "Code only checks that you speak the tongue fluently; the dislike halving is applied elsewhere."
- },
  "logging.coppicing": {
   "impl": "Random tick on a stump block with owner perk: regrow a trunk."
  },
@@ -1792,9 +1732,6 @@
  "logistics.sealed": {
   "impl": "Package item: store addressee UUID and block open for others."
  },
- "looting.share_the_spoils": {
-  "mismatch": "Code needs you on a scoreboard team and groupmates allied to you; the text says any groupmate within 8 blocks."
- },
  "lying.lost_my_way": {
   "impl": "Trespass response: guard escorts rather than arrests."
  },
@@ -1815,9 +1752,6 @@
  },
  "magic.prickle": {
   "impl": "On a spell cast event (spell damage or cast hook) within 16 blocks send a directional cue to holders."
- },
- "magic.steal_blessing": {
-  "mismatch": "It only works together with Unbind: the code takes the effect only when Unbind strips it."
  },
  "masonry.hollow_knock": {
   "impl": "Left-click on stone: play a sound by what lies behind."
@@ -2428,9 +2362,6 @@
  "siegecraft.field_of_fire": {
   "impl": "Turret item held render: draw the reach ring."
  },
- "siegecraft.fuse_lore": {
-  "mismatch": "Code only halves the fuse of a crouch-thrown charge; it does not set a chosen delay or wire a trigger."
- },
  "siegecraft.killzone": {
   "impl": "Zone marker: restrict turret and sentry targeting to the marked area during a raid."
  },
@@ -2741,20 +2672,11 @@
  "tailoring.dye_vats": {
   "impl": "Dye vat interaction on placed blocks and cloth: recolour in place."
  },
- "tailoring.expedition_kit": {
-  "mismatch": "Only the extra pack row is wired; the tent, bedroll and campfire bundle is not."
- },
  "tailoring.hidebound": {
   "impl": "Leather craft: read the studied beast's trait list and apply one to the result."
  },
  "tailoring.patterns": {
   "impl": "Decor style registry: register patterned cloth as a style; loom recipe gate."
- },
- "tailoring.pouches": {
-  "mismatch": "Code opens one extra ammo slot per kind and a pack row; flask pouches are not seen."
- },
- "tailoring.quivers": {
-  "mismatch": "Code adds an extra ammo slot of each kind (arrows, bullets), up to three; it does not sort arrows by type."
  },
  "tailoring.resonant_weave": {
   "impl": "Loom recipe with thread: results have a rune/coating slot."
@@ -2825,9 +2747,6 @@
  "throwing.ricochet": {
   "impl": "Projectile impact handler: retarget a nearby foe once."
  },
- "throwing.stealth_strike": {
-  "mismatch": "The meter hooks exist, but no thrown-weapon code spends the meter yet, so the throw does nothing extra."
- },
  "throwing.storm_of_blades": {
   "impl": "Bandolier item action with a per-fight cooldown: spawn knives toward targets in a cone."
  },
@@ -2842,9 +2761,6 @@
  },
  "throwing.twin_throw": {
   "impl": "Throw action: second knife from the off hand when both hands hold knives."
- },
- "throwing.vanish": {
-  "mismatch": "The hide and refill hooks exist, but nothing calls them after a stealth-strike kill yet."
  },
  "throwing.volley_throw": {
   "impl": "Throw action: spawn a second projectile at a spread when the perk is held."
@@ -3053,44 +2969,14 @@
  "warding.warded_rest": {
   "impl": "Sleep end event in a warded room: heal one limb injury."
  },
- "warrior.brace": {
-  "mismatch": "Code reflects half the blow's damage and knocks the striker back; it works whether or not a charge is involved."
- },
- "warrior.charge": {
-  "mismatch": "Code gives +50% damage and knockback while sprinting and keeps you sprinting; it does not carry you through the line."
- },
- "warrior.cleave": {
-  "mismatch": "Code covers blades and blunt weapons only, not spears; the second target takes half damage within 2.5 blocks."
- },
- "warrior.dragoon": {
-  "mismatch": "Code needs a fall of two blocks or more and doubles the blow, with half hitting foes beside it; no ledge or leap is checked."
- },
  "warrior.drop_strike": {
   "impl": "Extend fall-attack checks to wall slides and ledge drops in the melee hit event."
  },
  "warrior.earthsplitter": {
   "impl": "Blunt hit/right-click smash that raycasts a line of block damage and particles."
  },
- "warrior.execution": {
-  "mismatch": "Code needs the foe slowed to a crawl (staggered) and under 25% health; any melee hit then kills it."
- },
- "warrior.flourish": {
-  "mismatch": "Code staggers hostiles (or mobs hunting you) within 6 blocks for 1.5 seconds."
- },
- "warrior.keep_back": {
-  "mismatch": "Code adds a fixed shove, not a push to exactly the spear's length."
- },
- "warrior.knock_loose": {
-  "mismatch": "Code: 15% chance per hit, only for mobs with an item in hand."
- },
  "warrior.mounted": {
   "impl": "Remove any mounted-attack penalty; apply the Warrior bonuses while the player is passenger."
- },
- "warrior.pole_vault": {
-  "mismatch": "Code requires a block lower than your feet; a short cooldown follows."
- },
- "warrior.shatter": {
-  "mismatch": "Code damages the shield by a quarter of its durability and disables it, rather than always breaking it."
  },
  "warrior.sunder": {
   "impl": "On blunt hit, flag armour pieces as sundered (a component) so they cannot repair."

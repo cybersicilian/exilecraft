@@ -49,7 +49,7 @@
         {
           "id": "double_time",
           "name": "Double Time",
-          "text": "units you send to a spot run there",
+          "text": "units you send to a spot go there 30% faster",
           "level": 5,
           "needs": "units under your orders",
           "how": "Send a unit to a spot and it runs there."
@@ -81,7 +81,7 @@
         {
           "id": "not_today",
           "name": "Not Today",
-          "text": "once every five minutes, a unit under your orders that would die is left at one heart",
+          "text": "once every five minutes for each unit, a unit under your orders that would die is left at one heart",
           "level": 90,
           "needs": "units under your orders",
           "how": "Works by itself: a unit that would die is left at one heart, once every five minutes."

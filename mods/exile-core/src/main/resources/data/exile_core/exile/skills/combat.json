@@ -96,7 +96,7 @@
         {
           "id": "change_of_hands",
           "name": "Change of Hands",
-          "text": "the first blow you land on a foe with a second kind of weapon staggers it",
+          "text": "the first blow you land on a foe with a second kind of weapon (blade, blunt, spear, spell, bow, throw or gun) staggers it",
           "level": 15,
           "needs": "two kinds of weapon",
           "how": "Hit a foe with one kind of weapon, then another: the first blow with the second staggers it."

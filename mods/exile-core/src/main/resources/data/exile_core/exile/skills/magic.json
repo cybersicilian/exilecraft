@@ -128,7 +128,7 @@
         {
           "id": "steal_blessing",
           "name": "Steal Blessing",
-          "text": "the effect your spell strips becomes yours, for up to 30 seconds",
+          "text": "the good effect your Unbind strips becomes yours, for up to 30 seconds",
           "level": 90,
           "needs": "a spell",
           "how": "Hit a foe with a spell; the good effect it strips becomes yours for up to 30 seconds."
