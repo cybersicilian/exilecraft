@@ -106,6 +106,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.vanity.Vanity.init(modBus);
         com.cybersicilian.exile_core.resist.Resistances.init(modBus);   // what clothes and armour resist (docs/resistances.md)
         com.cybersicilian.exile_core.paint.Paints.init(modBus);   // paint on any placed block (#1555)
+        com.cybersicilian.exile_core.artefact.Artefacts.init(modBus);   // one-per-server weapons (#2485)
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.artefact.client.ArtefactTooltip.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemTextClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemSubtitles.init();
@@ -223,6 +225,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.MovePerks.init();   // Pounce, Bounce, Barge, Kick Up Dust, Distraction, Trail Gone Cold (#2421)
         com.cybersicilian.exile_core.skills.NightPerks.init();   // Phantom Bait, Zombie Walk, Frostbite, Frosted Breath, Deep Dweller (#2421)
         com.cybersicilian.exile_core.skills.WildPerks.init();   // Eye of the Storm, Static, Gills, Wolf Kin, Hamstring, Bull, Warning Shot (#2421)
+        com.cybersicilian.exile_core.skills.HazardPerks.init();   // Overload, Arc, Splash Back, Pitted, Forged, Trailblazer, Venomous, Wash It Off, Hot Touch (#2421)
         com.cybersicilian.exile_core.skills.ThrownStones.init();   // a dropped stone: Pebble Drop, Distraction (#2421)
         com.cybersicilian.exile_core.skills.LichPerks.init();   // Lich: Chill Touch (#2421)
         com.cybersicilian.exile_core.skills.ResiliencePerks.init();   // Resilience: Callus (#2421)
