@@ -351,8 +351,6 @@
   "message.exile_legends.rhev.intro.1": "Mystical supplies! Sundries! Touch nothing, buy everything!",
   "message.exile_legends.rhev.intro.2": "Welcome to the Emporium! Best door you've ever opened. Don't argue.",
   "message.exile_legends.rhev.intro.3": "You've met me now. Lucky you. Lucky me. Wallet out.",
-  "message.exile_legends.delve.enter": "You climb down into the dark.",
-  "message.exile_legends.delve.leave": "You climb back out.",
   "commands.exile_legends.delve.none": "This world has no delves: it was made without a history.",
   "commands.exile_legends.delve.count": "%s delves:",
   "commands.exile_legends.delve.row": "Site %s: %s, %s, at %s %s, %s rooms, %s",

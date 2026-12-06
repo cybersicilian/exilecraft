@@ -3,14 +3,15 @@ package com.cybersicilian.exile_core.greenhouse;
 import com.cybersicilian.exile.rules.Greenhouse;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -40,7 +41,11 @@ final class GreenhouseBehaviour implements FormedBehaviour {
         int energy = FuelTable.energy(stack);
         long now = level.getGameTime(), until = m.data().getLong(BURNS_UNTIL);
         if (energy <= 0 || until - now >= Greenhouse.MAX_BURN_TICKS) {
-            player.displayClientMessage(Component.translatable(energy <= 0 ? "exile_core.pottery.kiln.wont_burn" : "exile_core.greenhouse.stove_full"), true);
+            // Won't burn: the knock. Stoked full: a full fuel dial (docs/feedback.md).
+            if (player instanceof ServerPlayer server) {
+                if (energy <= 0) Cue.no(server, hit.getBlockPos());
+                else Cue.glance(server, hit.getBlockPos(), Cue.Gauge.FUEL, 1.0, stack);
+            }
             return ItemInteractionResult.CONSUME;
         }
         stoke(m, level, Greenhouse.stoke(now, until, Greenhouse.burnTicks(energy, beds(m))));

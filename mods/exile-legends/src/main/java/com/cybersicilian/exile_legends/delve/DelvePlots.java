@@ -9,12 +9,13 @@ import java.util.OptionalInt;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.RelativeMovement;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -90,7 +91,7 @@ public final class DelvePlots {
         DelveLayout.Cell in = layout.get().entrance();
         player.teleportTo(interior, origin.getX() + in.x() + 0.5, origin.getY() + in.y(), origin.getZ() + in.z() + 0.5,
                 Set.<RelativeMovement>of(), 0F, 0F);   // yaw 0 faces +z, inward
-        player.sendSystemMessage(Component.translatable("message.exile_legends.delve.enter"));
+        climbed(player);
         return true;
     }
 
@@ -122,7 +123,12 @@ public final class DelvePlots {
             }
             player.teleportTo(home, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.<RelativeMovement>of(), player.getYRot(), 0F);
         }
-        player.sendSystemMessage(Component.translatable("message.exile_legends.delve.leave"));
+        climbed(player);
+    }
+
+    /** Going down or coming up is heard where the player arrives; no chat line (docs/feedback.md). */
+    private static void climbed(ServerPlayer player) {
+        player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.LADDER_STEP, SoundSource.PLAYERS, 1.0F, 0.8F);
     }
 
     /** The delve whose plot holds {@code pos}, in the delves dimension. */
