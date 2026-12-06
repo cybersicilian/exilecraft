@@ -11,8 +11,8 @@ datapacks/exile-progression/data/ (re-runnable; it owns every file it lists in f
   - ring floors: a biome tag of the structure's own biomes from its floor ring outward, and the structure pointed at
     it, for every structure whose fight or loot belongs past the ring its biomes would first put it in;
   - the loot tables tools/progression/structure_loot.py leaves alone (it grades every chest, pot, archaeology and
-    spawner table by the ring the chest stands in, D&T's 19 new minecraft: paths too): mob equipment emptied, as the
-    vanilla family does; keys, special items and mob drops by gen_loot.py's rules at their structure's act (no
+    spawner table by the ring the chest stands in, D&T's 19 new minecraft: paths too): mob equipment is left to
+    scrub_gear_loot.py (Tinkers builds), as the vanilla family's is; keys, special items and mob drops by gen_loot.py's rules at their structure's act (no
     vanilla gear, emeralds to coins at 100 copper each, no XP bottles, enchantments stripped), written only when they change;
   - docs/progression/ledger/bosses.csv: the nova_structures rows (replaced in place).
 How an act is found: a structure's earliest ring (mods/exile-wilderness/.../rings/overworld.json) by its biomes, its
@@ -321,10 +321,9 @@ def write_loot(jar, tact, tsrc):
         if SL.is_structure_table(path, tbl):  # chests, pots, archaeology, spawners: structure_loot.py grades them by ring
             stats["left to structure_loot.py"] += 1
             continue
-        if path.startswith("equipment/"):
-            out = {"_comment": CMT + "mob equipment emptied: no vanilla gear (rule 6), as the vanilla family does for "
-                               "trial chambers.", "type": tbl.get("type", "minecraft:equipment"), "pools": []}
-            stats["equipment emptied"] += 1
+        if path.startswith("equipment/"):  # mob gear: scrub_gear_loot.py rebuilds it as Tinkers builds (#145)
+            stats["equipment left to scrub_gear_loot.py"] += 1
+            continue
         else:
             ctx = G.Ctx(a, tid)
             new = G.rewrite_table(tbl, ctx)
@@ -403,7 +402,7 @@ def ledger(pol, tact, stats):
     row(item=f"loot:{NS}:*", name="Dungeons and Taverns chests, vaults, pots, archaeology, keys and mob gear", kind="loot",
         act="0", gate="by the ring or dimension each chest stands in", change="loot", mechanism="datapack",
         notes="chests, pots, archaeology and trial spawners graded by ring by tools/progression/structure_loot.py; "
-              f"fit_dungeons_and_taverns.py empties the mob equipment and rewrites keys and mob drops ({n} tables)")
+              f"fit_dungeons_and_taverns.py rewrites keys and mob drops ({n} tables)")
     row(item="loot:minecraft:chests/illager_mansion/*", name="Dungeons and Taverns' new minecraft: tables (manor, its "
         "fortress pieces, jungle and swamp houses, ruins)", kind="loot", act="1", gate="by the ring each chest stands in",
         change="loot", mechanism="datapack", notes="19 new paths, none colliding with the vanilla family's tables; "

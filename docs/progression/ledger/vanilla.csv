@@ -784,7 +784,7 @@ minecraft,loot:minecraft:chests/*,Structure chests,loot,0,"Act of where each is 
 minecraft,loot:minecraft:entities/*,Mob drops,loot,0,"Zombie and husk iron becomes copper, witch glowstone goes, emeralds become coins; coins for player kills come from Commons' CoinDrops",,,,loot,datapack,,
 minecraft,loot:minecraft:gameplay/*,Gameplay loot,loot,0,"Fishing, bartering and hero gifts lose gear, enchanted books and brewed potions",,,,loot,datapack,,
 minecraft,loot:minecraft:archaeology/*,Archaeology,loot,0,"Emeralds become coins; diamonds become lapis (deserts, act 3); hoes and axes become casts",,,,loot,datapack,,
-minecraft,loot:minecraft:equipment/*,Trial chamber equipment,loot,0,Emptied: no vanilla armor or weapons; the gear family's bridge equips Tinkers builds,,,,loot,datapack,,
+minecraft,loot:minecraft:equipment/*,Trial chamber equipment,loot,0,Tinkers builds: scrub_gear_loot.py rebuilds the swords and armor (bows stay for the AI),,,,loot,datapack,,
 minecraft,loot:minecraft:spawners/*,Trial spawner drops,loot,0,Brewed potions removed,,,,loot,datapack,,
 minecraft,loot:minecraft:dispensers/*,Trial dispensers,loot,0,Brewed potions removed,,,,loot,datapack,,
 minecraft,loot:minecraft:pots/*,Trial pots,loot,0,Emeralds and diamonds become coins and act 3 materials,,,,loot,datapack,,

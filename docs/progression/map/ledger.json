@@ -22635,7 +22635,7 @@
 ["vanilla","loot:minecraft:entities/*","Mob drops","loot",0,"Zombie and husk iron becomes copper, witch glowstone goes, emeralds become coins; coins for player kills come from Commons' CoinDrops","loot","","","",""],
 ["vanilla","loot:minecraft:gameplay/*","Gameplay loot","loot",0,"Fishing, bartering and hero gifts lose gear, enchanted books and brewed potions","loot","","","",""],
 ["vanilla","loot:minecraft:archaeology/*","Archaeology","loot",0,"Emeralds become coins; diamonds become lapis (deserts, act 3); hoes and axes become casts","loot","","","",""],
-["vanilla","loot:minecraft:equipment/*","Trial chamber equipment","loot",0,"Emptied: no vanilla armor or weapons; the gear family's bridge equips Tinkers builds","loot","","","",""],
+["vanilla","loot:minecraft:equipment/*","Trial chamber equipment","loot",0,"Tinkers builds: scrub_gear_loot.py rebuilds the swords and armor (bows stay for the AI)","loot","","","",""],
 ["vanilla","loot:minecraft:spawners/*","Trial spawner drops","loot",0,"Brewed potions removed","loot","","","",""],
 ["vanilla","loot:minecraft:dispensers/*","Trial dispensers","loot",0,"Brewed potions removed","loot","","","",""],
 ["vanilla","loot:minecraft:pots/*","Trial pots","loot",0,"Emeralds and diamonds become coins and act 3 materials","loot","","","",""],
