@@ -230,6 +230,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.BruntPerks.init();   // Still Standing, Pass It On, Relay, Ride Down (#2421)
         com.cybersicilian.exile_core.skills.LieLowPerks.init();   // Cling, Snow Angel, Impale, Rain Dance (#2421)
         com.cybersicilian.exile_core.skills.ChasePerks.init();   // Not the Fastest, Waiting Game (#2421)
+        com.cybersicilian.exile_core.skills.WerewolfPerks.init();   // beast shape: Claws, Shrug It Off, Moonlit Mending, Undying Beast (#2421)
         com.cybersicilian.exile_core.skills.ThrownStones.init();   // a dropped stone: Pebble Drop, Distraction (#2421)
         com.cybersicilian.exile_core.skills.LichPerks.init();   // Lich: Chill Touch (#2421)
         com.cybersicilian.exile_core.skills.ResiliencePerks.init();   // Resilience: Callus (#2421)
