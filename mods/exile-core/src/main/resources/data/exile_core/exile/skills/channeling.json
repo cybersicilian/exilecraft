@@ -171,8 +171,8 @@
           "name": "Cut the Deck",
           "text": "sneak-use a wand to cut its deck back to the first card",
           "level": 5,
-          "needs": "a wand",
-          "how": "Crouch and use a wand to cut its deck back to the first card."
+          "needs": "a wand or staff",
+          "how": "Crouch and use your wand: its deck turns back to the first card, without casting."
         },
         {
           "id": "trade_cards",
@@ -211,8 +211,8 @@
           "name": "Reprise",
           "text": "when a deck runs out, its last card casts once more for free",
           "level": 65,
-          "needs": "a wand",
-          "how": "Works by itself: when a deck runs out, its last card casts once more for free."
+          "needs": "a wand or staff",
+          "how": "Works by itself: the cast that empties a wand's deck goes off a second time, free."
         },
         {
           "id": "grand_deck",

@@ -91,7 +91,7 @@
           "text": "switch weapons and a stagger or daze on you ends at once",
           "level": 10,
           "needs": "",
-          "how": "Switch weapons to end a stagger or daze on you at once."
+          "how": "Switch to another hotbar slot while staggered or dazed to throw it off at once."
         },
         {
           "id": "change_of_hands",
@@ -107,7 +107,7 @@
           "text": "a fist, a tool or a thrown thing counts as a kind of weapon for Change of Hands, Rout and Master at Arms",
           "level": 25,
           "needs": "",
-          "how": "Hit with a fist, a tool or a thrown thing and it counts as a kind of weapon."
+          "how": "Works by itself: a bare fist, a tool or a thrown thing counts as its own weapon kind on a foe."
         },
         {
           "id": "rout",
@@ -122,8 +122,8 @@
           "name": "Reprisal",
           "text": "block, dodge or parry a blow and your next blow with another kind of weapon can't be blocked or dodged",
           "level": 65,
-          "needs": "another kind of weapon",
-          "how": "Block, dodge or parry, then land a blow with a different kind of weapon that cannot be blocked or dodged."
+          "needs": "a shield",
+          "how": "Block a blow with your shield, then within five seconds strike with another weapon kind: no shield stops it."
         },
         {
           "id": "master_at_arms",

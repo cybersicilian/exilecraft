@@ -596,8 +596,8 @@
   "how": "Cast a spell at a foe within 3 blocks and it can't miss."
  },
  "channeling.cut_the_deck": {
-  "needs": "a wand",
-  "how": "Crouch and use a wand to cut its deck back to the first card."
+  "needs": "a wand or staff",
+  "how": "Crouch and use your wand: its deck turns back to the first card, without casting."
  },
  "channeling.echo": {
   "needs": "a staff, wand or tome",
@@ -636,8 +636,8 @@
   "how": "Works by itself: your casts make no sound foes can hear."
  },
  "channeling.reprise": {
-  "needs": "a wand",
-  "how": "Works by itself: when a deck runs out, its last card casts once more for free."
+  "needs": "a wand or staff",
+  "how": "Works by itself: the cast that empties a wand's deck goes off a second time, free."
  },
  "channeling.rune_strike": {
   "needs": "a melee weapon and a spell held ready",
@@ -768,8 +768,8 @@
   "how": "Hit one foe with a third kind of weapon to go through its armour."
  },
  "combat.reprisal": {
-  "needs": "another kind of weapon",
-  "how": "Block, dodge or parry, then land a blow with a different kind of weapon that cannot be blocked or dodged."
+  "needs": "a shield",
+  "how": "Block a blow with your shield, then within five seconds strike with another weapon kind: no shield stops it."
  },
  "combat.rout": {
   "needs": "two kinds of weapon",
@@ -777,11 +777,11 @@
  },
  "combat.scrapper": {
   "needs": "",
-  "how": "Hit with a fist, a tool or a thrown thing and it counts as a kind of weapon."
+  "how": "Works by itself: a bare fist, a tool or a thrown thing counts as its own weapon kind on a foe."
  },
  "combat.shake_it_off": {
   "needs": "",
-  "how": "Switch weapons to end a stagger or daze on you at once."
+  "how": "Switch to another hotbar slot while staggered or dazed to throw it off at once."
  },
  "commanding.double_time": {
   "needs": "units under your orders",
@@ -2796,7 +2796,7 @@
  },
  "magic.counterspell": {
   "needs": "",
-  "how": "Strike a caster while it readies a spell and the spell fizzles."
+  "how": "Hit an evoker or illusioner while it raises its arms to cast, and the spell fizzles."
  },
  "magic.fine_print": {
   "needs": "a brew, scroll or enchanted item",
@@ -2807,8 +2807,8 @@
   "how": "Works by itself: your skin prickles when a spell is cast within 16 blocks, and you feel which way."
  },
  "magic.shed": {
-  "needs": "bare ground",
-  "how": "Crouch on bare ground; one bad effect drains into it, once a minute."
+  "needs": "",
+  "how": "Crouch still on bare earth, sand or stone for two seconds: one harmful effect drains away, once a minute."
  },
  "magic.steal_blessing": {
   "needs": "a spell",
