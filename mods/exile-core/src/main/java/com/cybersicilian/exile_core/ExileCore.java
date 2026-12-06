@@ -228,6 +228,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.HazardPerks.init();   // Overload, Arc, Splash Back, Pitted, Forged, Trailblazer, Venomous, Wash It Off, Hot Touch (#2421)
         com.cybersicilian.exile_core.skills.KnockaboutPerks.init();   // Drain, Mole, Hexed Ground, Clang (#2421)
         com.cybersicilian.exile_core.skills.BruntPerks.init();   // Still Standing, Pass It On, Relay, Ride Down (#2421)
+        com.cybersicilian.exile_core.skills.LieLowPerks.init();   // Cling, Snow Angel, Impale, Rain Dance (#2421)
         com.cybersicilian.exile_core.skills.ThrownStones.init();   // a dropped stone: Pebble Drop, Distraction (#2421)
         com.cybersicilian.exile_core.skills.LichPerks.init();   // Lich: Chill Touch (#2421)
         com.cybersicilian.exile_core.skills.ResiliencePerks.init();   // Resilience: Callus (#2421)
