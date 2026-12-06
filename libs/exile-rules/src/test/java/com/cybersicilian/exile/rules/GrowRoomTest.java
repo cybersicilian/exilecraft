@@ -43,6 +43,21 @@ class GrowRoomTest {
     }
 
     @org.junit.jupiter.api.Test
+    void inVacuumAnAirlockedRoomGrowsAndAThirdDoorStopsIt() {
+        // #1075: the Moon is sunlit but airless, so a crop needs SEALED, the clean room's own test (two doors at most).
+        Place moon = new Place(false, 15, false, true);
+        assertEquals(Set.of(Test.SEALED), GrowRoom.needs(moon, SPEC));
+        Set<Test> needs = GrowRoom.needs(moon, SPEC);
+        assertTrue(GrowRoom.judge(room(true, 16, 0, 2, Map.of("stone", 60)), needs, SPEC, CLEAN).passes(), "an airlock");
+        assertEquals(Optional.of(Test.SEALED), GrowRoom.judge(room(true, 16, 0, 3, Map.of("stone", 60)), needs, SPEC, CLEAN).failed(),
+                "a third door");
+        assertEquals(Optional.of(Test.SEALED), GrowRoom.judge(room(false, 16, 0, 0, Map.of()), needs, SPEC, CLEAN).failed(), "open");
+        assertTrue(CleanRoom.sealed(room(true, 16, 0, 2, Map.of("stone", 60)), CLEAN));
+        assertFalse(CleanRoom.sealed(room(true, 16, 0, 3, Map.of("stone", 60)), CLEAN), "the home rule reads the same test");
+        assertEquals(Set.of(Test.LIT, Test.SEALED), GrowRoom.needs(new Place(false, 4, false, true), SPEC), "a dark moon cave");
+    }
+
+    @org.junit.jupiter.api.Test
     void unlitRoomFailsLitAndEnoughLampsPass() {
         Set<Test> lit = EnumSet.of(Test.LIT);
         Verdict dark = GrowRoom.judge(room(16, 0), lit, SPEC, CLEAN);

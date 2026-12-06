@@ -49,8 +49,11 @@ public final class GrowRoom {
      * @param sunless   a sunless place (the Otherside, the End): the sky never lights it
      * @param skyLight  sky light at the crop, 0-15, without the time of day
      * @param offSeason the crop is out of its season here
+     * @param vacuum    an airless place (the Moon, orbit, #1075): a crop grows only in a sealed room
      */
-    public record Place(boolean sunless, int skyLight, boolean offSeason) {}
+    public record Place(boolean sunless, int skyLight, boolean offSeason, boolean vacuum) {
+        public Place(boolean sunless, int skyLight, boolean offSeason) { this(sunless, skyLight, offSeason, false); }
+    }
 
     /**
      * @param failed      the first needed test the room fails; empty when it passes all it needs
@@ -63,10 +66,14 @@ public final class GrowRoom {
         public boolean passes() { return failed.isEmpty(); }
     }
 
-    /** The tests a crop in {@code place} needs: LIT wherever the sky fails it (sunless, dark or out of season). */
+    /**
+     * The tests a crop in {@code place} needs: LIT wherever the sky fails it (sunless, dark or out of season), SEALED
+     * wherever there is no air (#1075).
+     */
     public static Set<Test> needs(Place place, Spec spec) {
         Set<Test> out = EnumSet.noneOf(Test.class);
         if (skyFails(place, spec)) out.add(Test.LIT);
+        if (place.vacuum()) out.add(Test.SEALED);
         return out;
     }
 

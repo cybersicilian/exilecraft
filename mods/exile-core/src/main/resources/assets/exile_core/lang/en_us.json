@@ -1229,6 +1229,7 @@
   "exile_core.ledger.home_none": "Place a bed in a walled room with a door and sleep in it, and the house around it becomes your home. Townsfolk's beds, and houses that came with a bed, don't count. A room rented at an inn does.",
   "exile_core.ledger.home_draughty": "Your bed's room isn't enclosed. Close it with walls, a roof and a door.",
   "exile_core.ledger.lack.not_enclosed": "Not enclosed",
+  "exile_core.ledger.lack.unsealed": "Not sealed: in vacuum a room needs two doors at most, an airlock",
   "exile_core.ledger.lack.too_small": "Too small",
   "exile_core.ledger.lack.too_big": "Too big",
   "exile_core.ledger.lack.too_low": "Ceiling too low",

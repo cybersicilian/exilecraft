@@ -122,6 +122,9 @@ public final class Houses {
         }
     }
 
+    /** A room's lack in vacuum: enclosed, but not behind an airlock (the clean room's SEALED test, #1075). */
+    public static final String UNSEALED = "unsealed";
+
     public static Scanned scan(ServerLevel level, BlockPos start, long lastChangeMs) {
         LevelBlockGrid grid = new LevelBlockGrid(level);
         HouseScan.House house = HouseScan.scan(grid, new Pos(start.getX(), start.getY(), start.getZ()),
@@ -129,6 +132,7 @@ public final class Houses {
         if (!house.valid()) return Scanned.NONE;
         int[] b = house.bounds();
         String dim = level.dimension().location().toString();
+        boolean airless = com.cybersicilian.exile_core.world.GrowRooms.vacuum(level);
         RoomTyper typer = ExileServices.roomTyper();
         List<RoomSummary> summaries = new ArrayList<>();
         List<HouseData.Room> rooms = new ArrayList<>();
@@ -148,6 +152,11 @@ public final class Houses {
             boolean bed = room.furniture().stream().anyMatch(p -> p.spec().category().equals("bed"));
             RoomScore counted = RoomScore.of(room, 0);
             List<String> problems = HomeScore.problems(room);
+            if (airless && problems.isEmpty() && !com.cybersicilian.exile.rules.CleanRoom.sealed(summary,
+                    com.cybersicilian.exile_core.world.CleanRooms.INSTANCE.spec())) {
+                problems = new ArrayList<>(problems);
+                problems.add(UNSEALED);   // in vacuum a room is lived in only behind an airlock (#1075)
+            }
             double score = problems.isEmpty() ? counted.total() : 0;
             Pos s = room.interior().iterator().next();
             rooms.add(new HouseData.Room(new BlockPos(s.x(), s.y(), s.z()), typed.type(), typed.source(), score,

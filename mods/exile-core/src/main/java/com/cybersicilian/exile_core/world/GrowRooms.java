@@ -81,6 +81,9 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
     private volatile Spec spec = Spec.DEFAULT;
     private volatile Set<ResourceLocation> sunless = Set.of(
             ResourceLocation.fromNamespaceAndPath("deeperdarker", "otherside"), ResourceLocation.withDefaultNamespace("the_end"));
+    /** Airless places (#1075): a crop grows only in a sealed room, and a home scores only when sealed. */
+    private volatile Set<ResourceLocation> vacuum = Set.of(
+            ResourceLocation.fromNamespaceAndPath("rocketnautics", "moon"), ResourceLocation.fromNamespaceAndPath("rocketnautics", "deep_space"));
     private volatile Map<Test, Item> shows = Map.of(Test.LIT, Items.GLOWSTONE);
     private final Map<Key, Cached> cache = new LinkedHashMap<>(64, 0.75f, true) {
         @Override protected boolean removeEldestEntry(Map.Entry<Key, Cached> e) { return size() > 512; }
@@ -99,18 +102,23 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
     /** Is {@code level} a sunless place (the data's {@code sunless} list)? */
     public static boolean sunless(Level level) { return INSTANCE.sunless.contains(level.dimension().location()); }
 
+    /** Is {@code level} airless (the data's {@code vacuum} list, #1075)? */
+    public static boolean vacuum(Level level) { return INSTANCE.vacuum.contains(level.dimension().location()); }
+
     /** Where the crop at {@code pos} stands, as the sky sees it (in season: Serene Seasons gates that on its own). */
     public static Place place(Level level, BlockPos pos) {
-        return new Place(sunless(level), level.getBrightness(LightLayer.SKY, pos), false);
+        return new Place(sunless(level), level.getBrightness(LightLayer.SKY, pos), false, vacuum(level));
     }
 
     /**
-     * Does the room hold back the crop at {@code crop} (on farmland)? Only where the sky fails it; plants of the dark
-     * never. When it does and the verdict is fresh, the players near see the ghost of what the room lacks.
+     * Does the room hold back the crop at {@code crop} (on farmland)? Only where the sky fails it (plants of the dark
+     * never) or the air does (a vacuum: every crop, unless sealed, #1075). When it does and the verdict is fresh, the players near see the ghost of what the room lacks.
      */
     public static boolean holds(ServerLevel level, BlockPos crop, BlockState state) {
-        if (state.is(SUNLESS_CROPS)) return false;
-        Set<Test> needs = GrowRoom.needs(place(level, crop), INSTANCE.spec);
+        Place here = place(level, crop);
+        if (state.is(SUNLESS_CROPS) && !here.vacuum()) return false;   // plants of the dark still need air
+        Set<Test> needs = GrowRoom.needs(here, INSTANCE.spec);
+        if (state.is(SUNLESS_CROPS)) needs.remove(Test.LIT);
         if (needs.isEmpty()) return false;
         Cached c = INSTANCE.cached(level, crop, needs);
         if (c.verdict.passes()) return false;
@@ -203,6 +211,10 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
                 Set<ResourceLocation> dims = new HashSet<>();
                 GsonHelper.getAsJsonArray(o, "sunless").forEach(d -> dims.add(ResourceLocation.parse(d.getAsString())));
                 sunless = Set.copyOf(dims);
+                Set<ResourceLocation> airless = new HashSet<>();
+                GsonHelper.getAsJsonArray(o, "vacuum", new com.google.gson.JsonArray())
+                        .forEach(d -> airless.add(ResourceLocation.parse(d.getAsString())));
+                vacuum = Set.copyOf(airless);
                 Map<Test, Item> s = new EnumMap<>(Test.class);
                 JsonObject sh = GsonHelper.getAsJsonObject(o, "shows", new JsonObject());
                 for (Test t : Test.values()) {

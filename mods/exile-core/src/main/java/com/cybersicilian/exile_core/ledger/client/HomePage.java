@@ -30,7 +30,8 @@ final class HomePage {
     /** What each lack looks like: a small sketch of the thing, struck through in red ink. */
     private static final Map<String, Item> LACK = Map.of(
             "no_light", Items.LANTERN, "no_door", Items.OAK_DOOR, "too_low", Items.LADDER,
-            "too_small", Items.OAK_PLANKS, "too_big", Items.STONE_BRICKS, "not_enclosed", Items.GLASS_PANE);
+            "too_small", Items.OAK_PLANKS, "too_big", Items.STONE_BRICKS, "not_enclosed", Items.GLASS_PANE,
+            "unsealed", Items.IRON_DOOR);
 
     static final int ROW_H = 11, BED_RED = 0xFFA83030, GREEN_INK = 0xFF3E7A34;
     private static final int HEARTHS = 30, FIGURE = 34, MIN_PLAN = 90;
