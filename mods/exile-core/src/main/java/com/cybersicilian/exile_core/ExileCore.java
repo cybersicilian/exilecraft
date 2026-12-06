@@ -261,6 +261,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.FieldPerks.init();   // Hoglin Calm, Brute Respect, Hide in the Herd, Hush, Disaster Magnet, Trip, Packed Snow, Dew Trap (#2421)
         com.cybersicilian.exile_core.skills.HornPerks.init();   // Performance songs by goat horn call (#2421)
         com.cybersicilian.exile_core.skills.WardPerks.init();   // Warding: Second Breath, Sanctuary, Last Stand (#2421)
+        com.cybersicilian.exile_core.skills.ArmsPerks.init();   // Summoning Baton Mark, Swap, Salvage; Gunnery Suppress, Through and Through, Shell Shock; Counter Battery (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

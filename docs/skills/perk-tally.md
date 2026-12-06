@@ -5,15 +5,15 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**402 of 1194 perks live (33%), 792 waiting.**
+**409 of 1194 perks live (34%), 785 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
-| fight | summoning | 0 | 15 | 15 |
-| fight | gunnery | 2 | 15 | 15 |
-| fight | siegecraft | 2 | 15 | 15 |
+| fight | siegecraft | 3 | 15 | 15 |
+| fight | summoning | 3 | 15 | 15 |
 | fight | channeling | 5 | 21 | 21 |
 | fight | warding | 4 | 15 | 15 |
+| fight | gunnery | 5 | 15 | 15 |
 | fight | archery | 6 | 15 | 15 |
 | fight | performance | 7 | 15 | 15 |
 | fight | throwing | 9 | 15 | 15 |
