@@ -127,7 +127,7 @@ Skill: Arcana. Workroom: the **study**. Today the Arcana bench is a 3x3 grid; th
 
 ### Smithy: anvil to trip hammer ([#2132](https://github.com/cybersicilian/exilecraft/issues/2132), with #1186)
 
-The vanilla anvils and smithing table are retired (#2410, Ian's cards 2026-12-06): the iron anvil (Act 1, forging tier 1) and steel anvil (Act 4, tier 2) are the forge's; repair and renaming are Tinkers' own at its tables, which cost no XP; trims are Tinkers modifiers at the Tinker Station.
+The vanilla anvils and smithing table are retired (#2410, Ian's cards 2026-12-06): the iron anvil (Act 1, forging tier 1) and steel anvil (Act 4, tier 2) are the forge's; repair and renaming are Tinkers' own at its tables, which cost no XP (a loot name tag is written on a sign instead: write the name, then sneak-use the tag on it, `world/NameTagWriting`, #2481); trims are Tinkers modifiers at the Tinker Station.
 
 Skill: Smithing. Workroom: the **smithy**, a room of its own (Ian's card, #1186). No grid: the forge's anvil, grindstone, vise and assembly bench are worked
 by hand already (Exile Tinkers). The ladder sets what each tier adds.

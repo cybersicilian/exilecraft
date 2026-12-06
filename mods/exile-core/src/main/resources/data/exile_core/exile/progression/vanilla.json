@@ -5942,7 +5942,8 @@
     {
       "id": "minecraft:name_tag",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "station": "minecraft:oak_sign"
     },
     {
       "id": "minecraft:nausea",

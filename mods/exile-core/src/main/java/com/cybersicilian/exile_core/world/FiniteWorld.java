@@ -52,6 +52,7 @@ public final class FiniteWorld {
         DrySpawners.init();
         NeverSpawns.init();
         RetiredStations.init();
+        NameTagWriting.init();   // a name tag takes a sign's writing (#2481)
         TableSides.init();
         DropFreeBuild.init();
         SaltLicks.init();

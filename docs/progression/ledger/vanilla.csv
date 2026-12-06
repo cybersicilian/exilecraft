@@ -451,7 +451,7 @@ exile_core,exile_core:sextant,Sextant,item,3,"A spyglass on a brass frame, a sil
 exile_core,exile_core:resonance_theodolite,Resonance Theodolite,item,6,"A diamond lens and a resonance cell on a brass mount with electrum contacts, on a wooden tripod, at the engineering bench",exile:engineering_bench,exploration,38,keep,none,,"verb: carried, it opens the drawn map's ore and level layer (ore regions in surveyed land, area monster levels) at Exploration 50 (tag exile_core:survey/theodolite, #1191). Diamond for the precise lens, electrum for the Resonance contacts (material roles); also a resonance trade good"
 exile_core,exile_core:star_chart,Star Chart,item,8,"Paper inked with legendary ink, glow ink for the stars and dragon's breath (after the Ender Dragon, Act 8), at the workbench",exile:workbench,exploration,55,keep,none,,"verb: carried, it opens the drawn map's sky layer (the Starfall craters, the Reaches' entrances) at Exploration 70 (tag exile_core:survey/star_chart, #1191)"
 minecraft,minecraft:lead,Lead,item,0,String and a slime ball,exile:workbench,farming,1,keep,none,,
-minecraft,minecraft:name_tag,Name Tag,item,0,Loot only,,,,keep,none,,
+minecraft,minecraft:name_tag,Name Tag,item,0,Loot only,minecraft:oak_sign,,,keep,core-hook,,written by sneak-using it on a sign that bears the name (world/NameTagWriting; no anvil since #2410)
 minecraft,minecraft:saddle,Saddle,item,0,"Leather, cordage and a stick (Exile Core's recipe), or loot; riding is the Act 0-1 vehicle",,,,keep,none,,
 minecraft,minecraft:carrot_on_a_stick,Carrot on a Stick,item,0,A rod from #c:tools/fishing_rod (Tinkers' rod) and a carrot,exile:workbench,farming,1,recipe,datapack,,The vanilla rod is cut (gear)
 minecraft,minecraft:stick,Stick,item,0,Planks,,,,keep,none,,

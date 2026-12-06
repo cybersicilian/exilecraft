@@ -30883,7 +30883,7 @@
      "diamond"
     ],
     "gate": "the Wither (fortress altar; Wither: Reincarnated's phased fight); Smithing 46",
-    "status": "designed",
+    "status": "built",
     "issue": "#934",
     "also": null
    },
@@ -31537,7 +31537,8 @@
        "oritech:machines"
       ],
       "status": "designed",
-      "issue": "#1516"
+      "issue": "#1516",
+      "notes": "Blocked (6 Dec 2026): no ruby or sapphire exists in the pack yet; they come with the gem roster (#1517) and the lapidary wheel that grinds the rod (#683). Default for when they land: the ruby rod joins the laser arm's recipe, and sapphire glass replaces #c:glass_blocks and #c:glass_panes in #oritech:laser_passthrough, so a beam cuts ordinary glass and only a sapphire window lets it into a sealed room (as real high-power lasers use sapphire windows)."
      }
     ]
    },
@@ -32198,9 +32199,9 @@
    "mods": 261
   },
   "ledger": {
-   "rows": 23934,
+   "rows": 23935,
    "byChange": {
-    "keep": 11082,
+    "keep": 11083,
     "loot": 529,
     "cut": 5651,
     "hide": 2327,
@@ -32318,7 +32319,7 @@
      "config": 1
     },
     "7": {
-     "keep": 394,
+     "keep": 395,
      "loot": 35,
      "hide": 136,
      "recipe": 96,
@@ -32533,7 +32534,7 @@
      "2": 49,
      "5": 49,
      "6": 20,
-     "7": 9,
+     "7": 10,
      "9": 22,
      "10": 1
     },
