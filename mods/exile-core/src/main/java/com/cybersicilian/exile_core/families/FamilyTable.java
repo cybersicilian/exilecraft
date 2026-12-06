@@ -17,8 +17,8 @@ import net.neoforged.fml.ModList;
 
 /**
  * Checks declared members against the actual loaded item registry and its resolved tags. Members and tags of mods that
- * aren't loaded are skipped (#343, #546), so Core's own GameTest run checks only what it loads; `c:` tags are always
- * checked, and a loaded mod's missing item or tag is still a gap.
+ * aren't loaded are skipped (#343, #546), so Core's own GameTest run checks only what it loads; so is a member whose
+ * {@code "requires"} mod isn't loaded. `c:` tags are always checked, and a loaded mod's missing item or tag is still a gap.
  */
 public final class FamilyTable extends SimpleJsonResourceReloadListener {
     public static final FamilyTable INSTANCE = new FamilyTable();
@@ -77,6 +77,8 @@ public final class FamilyTable extends SimpleJsonResourceReloadListener {
         if (!member.has("item")) return;
         ResourceLocation id = ResourceLocation.parse(member.get("item").getAsString());
         if (!present(id)) return; // its mod isn't here
+        // ours, but only made with another mod (a Dynamic Trees seed whose family is only_if_loaded it, #1764)
+        if (member.has("requires") && !ModList.get().isLoaded(member.get("requires").getAsString())) return;
         if (!BuiltInRegistries.ITEM.containsKey(id)) {
             gaps.add(prefix + ": missing item " + id);
             return;
