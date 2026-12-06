@@ -21,6 +21,7 @@ These are the calls that came out of merging the ten roadmap sessions into one s
 |---|---|---|
 | Satiscraftory's lane belts under the one-belt call | Cut as blocks, replaced by the belt bodies (#2392) and drives (belt-power.md), all fitted in place. | Keep the lane belt as a Create-compatible long-haul block |
 | MineTorio's bots | Keep flying delivery and repair. They meet the belt at Create depots. | Bots cut; Create covers it all |
+| MineTorio's five logistic chests (#2388) | **Cut.** A Create depot is the bots' end: a filtered depot requests, an unfiltered one provides. No MineTorio chest network sits beside the belts (strategy § 3). Rows cut 2026-12-06. | Keep the chests: Create funnels already reach them |
 | Boss material against the age's core material | Two jobs: the core material is the age's working metal, the boss material is a trophy with its own verb, and both have rows in `material-roles.md`. | The boss material is the core material |
 | Java or Rust for the simulation rules | A rule that runs while the world is unloaded is Rust on SpacetimeDB. A Java twin stays only where the game needs it in-process, and the golden fixtures are the contract. Sim core rules on edge cases. | Java stays canonical |
 | Who owns invasions | Progression decides which act gets which invasion. Defence owns when and how they arrive, the alarm and the battle report. The dungeons Director only reads arrivals. | One owner for all of it |

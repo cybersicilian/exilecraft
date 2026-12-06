@@ -2539,11 +2539,6 @@
      "what": "nickel plates in the constructor, merger and grid interface"
     },
     {
-     "to": "satiscraftory:lanes",
-     "via": "material",
-     "what": "titanium plates in the lane belt Mk3 (Act 9)"
-    },
-    {
      "to": "minetorio:dimension",
      "via": "material",
      "what": "nickel and silicon in the gate"
@@ -3516,9 +3511,24 @@
      "what": "belts, funnels and pipes reach through the shell's ports"
     },
     {
+     "to": "exile_core:belt_pulleys",
+     "via": "host",
+     "what": "fitted to a Create belt in place of an end pulley"
+    },
+    {
      "to": "manifold:container",
      "via": "carry",
      "what": "Create funnels, chutes and belts move items in and out"
+    },
+    {
+     "to": "manifold:machines",
+     "via": "carry",
+     "what": "inputs and outputs on Create belts, funnels and arms at its ports (#2369)"
+    },
+    {
+     "to": "satiscraftory:miner",
+     "via": "carry",
+     "what": "its output leaves through Create funnels, belts and arms at its ports (#2369)"
     }
    ]
   },
@@ -10168,11 +10178,6 @@
      "to": "satiscraftory:power",
      "via": "hook",
      "what": "the engine's power grid"
-    },
-    {
-     "to": "satiscraftory:lanes",
-     "via": "hook",
-     "what": "lanes are engine components"
     }
    ]
   },
@@ -15512,6 +15517,11 @@
      "what": "iron sheet in corrugated metal, copper nuggets in the copper light (Act 1)"
     },
     {
+     "to": "exile_core:belt_pulleys",
+     "via": "material",
+     "what": "brass and Create's casing"
+    },
+    {
      "to": "exile_tinkers:modifiers",
      "via": "material",
      "what": "brass in the bandolier and opening shot modifiers; brass and iron sheets in the steampunk and heavy looks"
@@ -17966,7 +17976,7 @@
    "name": "Research: labs, kits and the tech tree",
    "pillar": "make",
    "act": 1,
-   "role": "A lab is an engine consumer that eats one kit per act (brass, Shardglass, gearwork, foundry, echo, star, seal, orbit) from lanes or containers, reading technologies in MineTorio's JSON format; progress is world-wide.",
+   "role": "A lab is an engine consumer that eats one kit per act (brass, Shardglass, gearwork, foundry, echo, star, seal, orbit) from Create belts or containers, reading technologies in MineTorio's JSON format; progress is world-wide.",
    "gap": "#1145",
    "takes": [
     {
@@ -19196,7 +19206,7 @@
     {
      "to": "satiscraftory:power",
      "via": "material",
-     "what": "TFMG's rebar (#c:rods/steel) in the power pole and the miner; rubber on the lane belt Mk2"
+     "what": "TFMG's rebar (#c:rods/steel) in the power pole and the miner"
     },
     {
      "to": "minetorio:turrets",
@@ -20498,11 +20508,6 @@
      "to": "satiscraftory:power",
      "via": "gate",
      "what": "placed with the build gun for Act 6 materials"
-    },
-    {
-     "to": "satiscraftory:lanes",
-     "via": "gate",
-     "what": "placed with the build gun for Act 7-9 materials"
     }
    ]
   },
@@ -20949,7 +20954,7 @@
     {
      "to": "satiscraftory:miner",
      "via": "material",
-     "what": "steel plates in the miner, the biomass burner and the lane belt Mk1"
+     "what": "steel plates in the miner and the biomass burner"
     },
     {
      "to": "minetorio:floors",
@@ -22489,6 +22494,11 @@
      "what": "FE from the first electricity"
     },
     {
+     "to": "exile_core:belt_pulleys",
+     "via": "power",
+     "what": "the drive pulley's wire (Act 3)"
+    },
+    {
      "to": "manifold:grid_interface",
      "via": "part",
      "what": "a capacitor and copper wire"
@@ -22889,6 +22899,48 @@
      "what": "a Create item vault (Act 3)",
      "known": true,
      "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "exile_core:belt_pulleys",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "The one belt's grades: drive pulley, beam pulley, Lumen Lens",
+   "pillar": "store",
+   "act": 3,
+   "role": "Graded upgrades on Create's belt, up the power ladder (docs/plans/one-belt.md, #2369): the drive pulley drives a belt from a wire with speed control (Act 3), the beam pulley from a laser where no wire reaches (Act 7), the Lumen Lens carries anything through open space (Act 9).",
+   "gap": "#2383",
+   "takes": [
+    {
+     "from": "create:logistics",
+     "via": "host",
+     "what": "fitted to a Create belt in place of an end pulley",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:processing",
+     "via": "material",
+     "what": "brass and Create's casing",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "createaddition:power",
+     "via": "power",
+     "what": "the drive pulley's wire (Act 3)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:machines",
+     "via": "power",
+     "what": "the beam pulley's laser and the Lumen Lens's superconductor (Acts 7-9)",
+     "known": true,
+     "optional": true
     }
    ],
    "feeds": []
@@ -27191,11 +27243,6 @@
      "to": "manifold:machines",
      "via": "carry",
      "what": "inputs from a container"
-    },
-    {
-     "to": "satiscraftory:lanes",
-     "via": "carry",
-     "what": "items from a container"
     }
    ]
   },
@@ -27341,7 +27388,14 @@
     {
      "from": "alloyed:alloys",
      "via": "material",
-     "what": "steel plates in the miner, the biomass burner and the lane belt Mk1",
+     "what": "steel plates in the miner and the biomass burner",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:logistics",
+     "via": "carry",
+     "what": "its output leaves through Create funnels, belts and arms at its ports (#2369)",
      "known": true,
      "optional": false
     }
@@ -27349,11 +27403,6 @@
    "feeds": [
     {
      "to": "manifold:container",
-     "via": "carry",
-     "what": "a miner's output"
-    },
-    {
-     "to": "satiscraftory:lanes",
      "via": "carry",
      "what": "a miner's output"
     }
@@ -27408,7 +27457,7 @@
     {
      "from": "tfmg:industry",
      "via": "material",
-     "what": "TFMG's rebar (#c:rods/steel) in the power pole and the miner; rubber on the lane belt Mk2",
+     "what": "TFMG's rebar (#c:rods/steel) in the power pole and the miner",
      "known": true,
      "optional": false
     }
@@ -28101,9 +28150,9 @@
      "optional": false
     },
     {
-     "from": "satiscraftory:lanes",
+     "from": "create:logistics",
      "via": "carry",
-     "what": "inputs and outputs on lane belts",
+     "what": "inputs and outputs on Create belts, funnels and arms at its ports (#2369)",
      "known": true,
      "optional": false
     },
@@ -28122,13 +28171,7 @@
      "optional": false
     }
    ],
-   "feeds": [
-    {
-     "to": "satiscraftory:lanes",
-     "via": "carry",
-     "what": "a constructor's output"
-    }
-   ]
+   "feeds": []
   },
   {
    "id": "merequester:requester",
@@ -28501,9 +28544,9 @@
      "what": "an Enderic Laser's beam of 100 FE/t gives Superheated (Act 7, #1344)"
     },
     {
-     "to": "satiscraftory:lanes",
-     "via": "material",
-     "what": "plastic in every lane belt"
+     "to": "exile_core:belt_pulleys",
+     "via": "power",
+     "what": "the beam pulley's laser and the Lumen Lens's superconductor (Acts 7-9)"
     },
     {
      "to": "minetorio:capsules",
@@ -28773,75 +28816,6 @@
     }
    ],
    "feeds": []
-  },
-  {
-   "id": "satiscraftory:lanes",
-   "family": "factory-sim",
-   "mod": "satiscraftory",
-   "modName": "Satiscraftory",
-   "name": "Lane belts Mk1-3, splitters and mergers",
-   "pillar": "store",
-   "act": 7,
-   "role": "Simulated long-haul throughput from Act 7 (Create's belts before): two lanes at a measured rate that keep moving while unloaded; Manifold's splitters and mergers route them.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "manifold:engine",
-     "via": "hook",
-     "what": "lanes are engine components",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "satiscraftory:build_gun",
-     "via": "gate",
-     "what": "placed with the build gun for Act 7-9 materials",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "oritech:machines",
-     "via": "material",
-     "what": "plastic in every lane belt",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "satiscraftory:miner",
-     "via": "carry",
-     "what": "a miner's output",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "manifold:machines",
-     "via": "carry",
-     "what": "a constructor's output",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "manifold:container",
-     "via": "carry",
-     "what": "items from a container",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "chemlib:elements",
-     "via": "material",
-     "what": "titanium plates in the lane belt Mk3 (Act 9)",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "manifold:machines",
-     "via": "carry",
-     "what": "inputs and outputs on lane belts"
-    }
-   ]
   },
   {
    "id": "tlc:castle",
@@ -32204,7 +32178,7 @@
  "stats": {
   "matrix": {
    "subsystems": 515,
-   "links": 1777,
+   "links": 1775,
    "mods": 261
   },
   "ledger": {
@@ -32212,12 +32186,12 @@
    "byChange": {
     "keep": 11085,
     "loot": 529,
-    "cut": 5634,
+    "cut": 5644,
     "hide": 2327,
     "hook": 554,
     "merge": 952,
     "retag": 50,
-    "recipe": 1713,
+    "recipe": 1703,
     "config": 86,
     "gate": 836,
     "worldgen": 166
@@ -32276,7 +32250,7 @@
     "8": {
      "loot": 26,
      "keep": 426,
-     "recipe": 55,
+     "recipe": 54,
      "gate": 149,
      "hide": 139,
      "worldgen": 23,
@@ -32287,7 +32261,7 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5616
+     "cut": 5626
     },
     "0": {
      "hide": 1097,
@@ -32319,7 +32293,7 @@
      "keep": 304,
      "retag": 1,
      "loot": 31,
-     "recipe": 50,
+     "recipe": 45,
      "worldgen": 7,
      "hide": 7,
      "gate": 22,
@@ -32331,7 +32305,7 @@
      "keep": 394,
      "loot": 35,
      "hide": 136,
-     "recipe": 99,
+     "recipe": 96,
      "worldgen": 4,
      "gate": 48,
      "config": 1,
@@ -32343,7 +32317,7 @@
     "9": {
      "hook": 66,
      "keep": 173,
-     "recipe": 44,
+     "recipe": 43,
      "retag": 1,
      "hide": 42,
      "gate": 142,
@@ -32478,15 +32452,15 @@
      "4": 1
     },
     "factory-sim": {
-     "7": 52,
+     "7": 49,
      "4": 18,
      "1": 20,
-     "6": 34,
+     "6": 29,
      "3": 24,
      "0": 10,
      "5": 15,
-     "8": 5,
-     "9": 3,
+     "8": 4,
+     "9": 2,
      "2": 1
     },
     "fauna": {

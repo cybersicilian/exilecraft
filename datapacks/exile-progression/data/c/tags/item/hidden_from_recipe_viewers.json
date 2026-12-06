@@ -34646,6 +34646,10 @@
       "required": false
     },
     {
+      "id": "manifold:merger",
+      "required": false
+    },
+    {
       "id": "manifold:multiblock_filler",
       "required": false
     },
@@ -34659,6 +34663,10 @@
     },
     {
       "id": "manifold:producer",
+      "required": false
+    },
+    {
+      "id": "manifold:splitter",
       "required": false
     },
     {
@@ -38883,6 +38891,26 @@
     },
     {
       "id": "minetorio:locomotive",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_active_provider",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_buffer",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_passive_provider",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_requester",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_storage",
       "required": false
     },
     {
@@ -50335,6 +50363,18 @@
     },
     {
       "id": "rusticdelight:wild_cotton",
+      "required": false
+    },
+    {
+      "id": "satiscraftory:belt_mk1",
+      "required": false
+    },
+    {
+      "id": "satiscraftory:belt_mk2",
+      "required": false
+    },
+    {
+      "id": "satiscraftory:belt_mk3",
       "required": false
     },
     {

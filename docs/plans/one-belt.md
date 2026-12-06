@@ -67,6 +67,11 @@ plus the blocks themselves: the drive pulley (#2383), the beam pulley (#2386) an
 Each row below says what changes and why. The generated views (`cuts.md`, `map/ledger.json` and `map/map-data.json`)
 are rebuilt from the CSVs afterwards. The new rows land when their blocks do.
 
+**Moved 2026-12-06 (#2388):** every row below is in `ledger/factory-sim.csv` as planned, the matrix's
+`satiscraftory:lanes` node is retired (the constructor and container trade on Create belts; the three grades are
+Exile Core's `belt_pulleys` node, owned by #2383), and the views are rebuilt. The `exile_core` pulley and lens rows
+still land with their blocks.
+
 ### Satiscraftory's lane belts are cut; the three grades take their place
 
 | Row (`ledger/factory-sim.csv`) | Now | Plan |
