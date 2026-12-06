@@ -304,4 +304,19 @@ class SpellcraftRulesTest {
         Casting.Charges empty = new Casting.Charges(0, 2);
         assertThrows(IllegalStateException.class, empty::use);
     }
+
+    @Test
+    void foundWandsRollByAct() {
+        assertEquals(0, Vessel.foundRarity(1));
+        assertEquals(1, Vessel.foundRarity(2));
+        assertEquals(2, Vessel.foundRarity(5));
+        assertEquals(3, Vessel.foundRarity(8));
+        assertEquals(4, Vessel.foundRarity(11));
+        Vessel.Stats wand = new Vessel.Stats(new Vessel.Crystal(3, 1, java.util.Set.of()), new Vessel.Shaft(10, 2f),
+                new Vessel.Binding(35, 1f), false, false);
+        for (int r = -5; r < 20; r++) {
+            int n = Vessel.foundCount(wand, r);
+            assertTrue(n >= 1 && n <= 3, "count " + n + " for roll " + r);
+        }
+    }
 }

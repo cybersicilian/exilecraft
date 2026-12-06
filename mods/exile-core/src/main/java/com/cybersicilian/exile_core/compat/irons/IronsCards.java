@@ -78,6 +78,21 @@ public final class IronsCards implements CardSource {
     @Override
     public boolean found(ItemStack card) { return true; }
 
+    /** A scroll of a random enabled spell, at the lowest level of a rarity it has, no rarer than {@code highestRarity}. */
+    @Override
+    public Optional<ItemStack> roll(net.minecraft.util.RandomSource random, int highestRarity) {
+        java.util.List<AbstractSpell> spells = SpellRegistry.getEnabledSpells().stream()
+                .filter(s -> s.getMinRarity() <= highestRarity).toList();
+        if (spells.isEmpty()) return Optional.empty();
+        AbstractSpell spell = spells.get(random.nextInt(spells.size()));
+        int top = Math.min(highestRarity, spell.getMaxRarity());
+        int rarity = spell.getMinRarity() + random.nextInt(top - spell.getMinRarity() + 1);
+        int level = spell.getMinLevelForRarity(SpellRarity.values()[rarity]);
+        ItemStack s = new ItemStack(io.redspace.ironsspellbooks.registries.ItemRegistry.SCROLL.get());
+        ISpellContainer.set(s, ISpellContainer.createScrollContainer(spell, level, s));
+        return Optional.of(s);
+    }
+
     @Override
     public boolean fire(ServerPlayer caster, ItemStack card, Origin origin) {
         Optional<SpellData> d = scrollSpell(card);

@@ -47,6 +47,22 @@ public final class VesselGameTest {
         else h.succeed();
     }
 
+    /**
+     * A found wand (#2403) is dealt its deck once: the mark comes off, and what was dealt fits the crystal (Iron's is
+     * absent on this server, so the deck may be empty; with it, the cards are the crystal's schools).
+     */
+    @GameTest(template = "empty")
+    public static void aFoundWandIsDealtItsDeckOnce(GameTestHelper h) {
+        ItemStack wand = build(false, "exile_tinkers:starglass", "tconstruct:wood", "tconstruct:string");
+        wand.set(Vessels.FOUND_DECK.get(), net.minecraft.util.Unit.INSTANCE);
+        net.minecraft.server.level.ServerPlayer finder = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
+        Vessels.rollDeck(wand, finder);
+        h.assertFalse(wand.has(Vessels.FOUND_DECK.get()), "the found mark comes off");
+        int dealt = com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.cards(wand).size();
+        h.assertTrue(dealt <= Vessels.stats(wand, false).crystal().capacity(), "dealt " + dealt + " fits the crystal");
+        h.succeed();
+    }
+
     private static ItemStack build(boolean staff, String... materials) {
         List<MaterialVariant> parts = new ArrayList<>();
         for (String m : materials) parts.add(MaterialVariant.of(MaterialVariantId.parse(m)));

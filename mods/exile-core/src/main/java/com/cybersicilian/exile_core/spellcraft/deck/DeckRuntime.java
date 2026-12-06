@@ -111,6 +111,24 @@ public final class DeckRuntime {
         return out;
     }
 
+    /**
+     * A found wand's deck (#2403): up to {@code count} cards rolled from the mods' sources at the act's rarity
+     * ({@link Vessel#foundRarity}), each kept only where {@code wand} would accept it laid there ({@link Vessel#accepts}),
+     * so a school crystal holds only its school's spells. May come back short, or empty with no source loaded.
+     */
+    public static List<ItemStack> roll(Vessel.Stats wand, int act, net.minecraft.util.RandomSource random, int count) {
+        List<ItemStack> out = new ArrayList<>();
+        List<Card> laid = new ArrayList<>();
+        for (int tries = 0; out.size() < count && tries < count * 8 && !SOURCES.isEmpty(); tries++) {
+            Optional<ItemStack> s = SOURCES.get(random.nextInt(SOURCES.size())).roll(random, Vessel.foundRarity(act));
+            Optional<Card> c = s.flatMap(DeckRuntime::card);
+            if (c.isEmpty() || Vessel.accepts(wand, laid, c.get(), act, false).isPresent()) continue;
+            laid.add(c.get());
+            out.add(s.get());
+        }
+        return out;
+    }
+
     /** Lays {@code cards} on {@code wand}, in order, replacing what was there. */
     public static void store(ItemStack wand, List<ItemStack> cards) {
         wand.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(cards));

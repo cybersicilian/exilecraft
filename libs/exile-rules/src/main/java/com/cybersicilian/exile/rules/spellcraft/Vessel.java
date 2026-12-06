@@ -92,6 +92,23 @@ public final class Vessel {
     }
 
     /** Charged casts open at this Channeling level (docs/progression/spellcraft.md § 4). */
+    /**
+     * A found wand's cards (#2403): the highest Iron's rarity a card rolled into it may have in an act, banded as
+     * Apotheosis' world tiers (Haven 0-1 common, Frontier 2-3 uncommon, Ascent 4-5 rare, Summit 6-8 epic, then legendary).
+     */
+    public static int foundRarity(int act) {
+        if (act <= 1) return 0;
+        if (act <= 3) return 1;
+        if (act <= 5) return 2;
+        return act <= 8 ? 3 : 4;
+    }
+
+    /** How many cards a found wand is rolled with: one, plus {@code roll} (any int) up to the crystal's capacity. */
+    public static int foundCount(Stats wand, int roll) {
+        int cap = Math.max(1, wand.crystal().capacity());
+        return 1 + Math.floorMod(roll, cap);
+    }
+
     public static final int CHARGE_FROM = 45;
     /** Channeling levels per further second of charge a staff can hold, and the most it ever holds. */
     public static final int CHARGE_STEP = 20, CHARGE_MOST = 3;

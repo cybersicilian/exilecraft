@@ -35,4 +35,12 @@ public interface CardSource {
      * mod casts from the caster's eyes goes off there, flying or not.
      */
     default boolean placesItself() { return false; }
+
+    /**
+     * A card of this mod rolled at random for a found wand (#2403), its spell no rarer than {@code highestRarity}
+     * ({@code Vessel.foundRarity}); empty when the source rolls none.
+     */
+    default java.util.Optional<ItemStack> roll(net.minecraft.util.RandomSource random, int highestRarity) {
+        return java.util.Optional.empty();
+    }
 }

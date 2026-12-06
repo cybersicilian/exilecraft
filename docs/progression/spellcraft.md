@@ -227,6 +227,8 @@ lets you edit anywhere (Noita's shrine perk).
 rarity, affixes), with a deck already in them rolled from the act's cards. A found wand is a gamble and a lesson:
 play it, or unravel it to learn what's on it.
 
+Built (#2403): `exile_tinkers_wand` and `_staff` affix loot entries (all five world tiers, Haven included) carry `exile_tinkers:found_deck`; its first tick in a player's inventory deals it one card up to its crystal's capacity (`Vessels.rollDeck`), each an Iron's scroll no rarer than the act allows (`Vessel.foundRarity`: common in acts 0-1, uncommon 2-3, rare 4-5, epic 6-8, then legendary) and only what the crystal would take laid. Ars glyphs aren't rolled yet. For affixes the bridge counts a vessel a melee weapon, as the quarterstaff, until a vessel category exists.
+
 **The other vessels:**
 
 | Vessel | Holds | How it casts |

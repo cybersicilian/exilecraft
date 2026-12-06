@@ -2,12 +2,20 @@ package com.cybersicilian.exile_tinkers.vessel;
 
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_core.progress.Acts;
+import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
+import com.mojang.serialization.Codec;
 import java.util.List;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Unit;
 import java.util.function.Consumer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import slimeknights.tconstruct.library.materials.IMaterialRegistry;
@@ -31,6 +39,16 @@ public final class Vessels {
     private Vessels() {}
 
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileTinkers.MODID);
+    private static final DeferredRegister.DataComponents COMPONENTS =
+            DeferredRegister.createDataComponents(net.minecraft.core.registries.Registries.DATA_COMPONENT_TYPE, ExileTinkers.MODID);
+
+    /**
+     * A found vessel not yet dealt its deck (#2403): Apotheosis' affix loot entries carry it, and the first tick in a
+     * player's inventory rolls the deck from that player's act ({@link #rollDeck}) and takes the mark off.
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> FOUND_DECK =
+            COMPONENTS.registerComponentType("found_deck",
+                    b -> b.persistent(Codec.unit(Unit.INSTANCE)).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 
     public static final DeferredItem<ToolPartItem> FOCUS_CRYSTAL = part("focus_crystal", VesselStats.Crystal.ID);
     public static final DeferredItem<ToolPartItem> WAND_SHAFT = part("wand_shaft", VesselStats.Shaft.ID);
@@ -50,6 +68,7 @@ public final class Vessels {
 
     public static void register(IEventBus modBus) {
         ITEMS.register(modBus);
+        COMPONENTS.register(modBus);
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() ->
                 VesselStats.TYPES.forEach(MaterialRegistry.getInstance()::registerStatType)));
     }
@@ -59,6 +78,18 @@ public final class Vessels {
         PARTS.forEach(p -> p.get().addVariants(out, ""));
         ToolBuildHandler.addVariants(out, WAND.get(), "");
         ToolBuildHandler.addVariants(out, STAFF.get(), "");
+    }
+
+    /**
+     * Deals a found vessel its deck (#2403): one card up to its crystal's capacity, rolled at {@code finder}'s act, then
+     * the {@link #FOUND_DECK} mark comes off whatever was dealt (a deck may come back short, or empty without Iron's).
+     */
+    public static void rollDeck(ItemStack stack, ServerPlayer finder) {
+        stack.remove(FOUND_DECK.get());
+        if (!DeckRuntime.cards(stack).isEmpty()) return;
+        Vessel.Stats s = stats(stack, stack.getItem() instanceof VesselItem v && v.staff());
+        int act = Acts.of(finder);
+        DeckRuntime.store(stack, DeckRuntime.roll(s, act, finder.getRandom(), Vessel.foundCount(s, finder.getRandom().nextInt())));
     }
 
     /**

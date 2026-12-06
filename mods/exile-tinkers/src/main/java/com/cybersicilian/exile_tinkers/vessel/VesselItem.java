@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
@@ -80,6 +81,13 @@ public final class VesselItem extends ModifiableItem {
         Vessel.Stats s = stats(stack);
         int cap = Vessel.chargeCap(ExileSkills.level(p, Skill.CHANNELING));
         DeckRuntime.use(p, p.getUsedItemHand(), s, Vessel.chargeLevels(s, HOLD - timeLeft, cap));
+    }
+
+    /** A found vessel is dealt its deck on its first tick in a player's inventory (#2403). */
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(stack, level, entity, slot, selected);
+        if (entity instanceof ServerPlayer p && stack.has(Vessels.FOUND_DECK.get())) Vessels.rollDeck(stack, p);
     }
 
     @Override
