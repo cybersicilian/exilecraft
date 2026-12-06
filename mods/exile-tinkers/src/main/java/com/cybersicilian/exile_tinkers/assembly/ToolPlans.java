@@ -34,7 +34,8 @@ import slimeknights.tconstruct.library.tools.part.IToolPart;
  * Which things a set of laid parts makes: the bench's catalogue, the plans of every registered {@link PlanSource}.
  * The first source is Tinkers' own tool-building recipes ({@link #TINKERS}), so the pack's recipe removals and gates
  * hold: a tool whose recipe is gone can't be put together by hand either. Only recipes that are parts alone and make
- * one tool count ({@link #byHand}); armor, arrows and shuriken stay at the Tinker Station.
+ * one tool count ({@link #byHand}); armor and shuriken stay at the Tinker Station, and arrows have their own plan
+ * ({@code station.ArrowPlans}, #2415).
  */
 public final class ToolPlans {
     private static final List<PlanSource> SOURCES = new CopyOnWriteArrayList<>();

@@ -56,6 +56,7 @@ public final class Assembly {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         ToolPlans.register(TrimPlans.INSTANCE);
+        ToolPlans.register(com.cybersicilian.exile_tinkers.station.ArrowPlans.INSTANCE);
         // High: before the Tinker Station (or a stump) takes the sneak-use.
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, AssemblyEvents::onRightClickBlock);
     }

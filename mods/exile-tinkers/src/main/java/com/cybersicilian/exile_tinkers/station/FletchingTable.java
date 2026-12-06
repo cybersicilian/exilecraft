@@ -151,7 +151,7 @@ public final class FletchingTable {
     };
 
     /** Whether a stack is this part, of a material the part can be made of. */
-    private static boolean fits(IToolPart part, ItemStack stack) {
+    static boolean fits(IToolPart part, ItemStack stack) {
         return stack.is(part.asItem()) && part.canUseMaterial(IMaterialItem.getMaterialFromStack(stack).getId());
     }
 
@@ -216,7 +216,7 @@ public final class FletchingTable {
         return materials;
     }
 
-    private static ItemStack arrows(IModifiable arrow, List<MaterialVariant> materials) {
+    static ItemStack arrows(IModifiable arrow, List<MaterialVariant> materials) {
         ItemStack arrows = ToolBuildHandler.buildItemFromMaterials(arrow, new MaterialNBT(materials));
         arrows.setCount(ARROWS_PER_SET);
         return arrows;
