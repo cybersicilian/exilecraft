@@ -1,0 +1,51 @@
+{
+  "name": "Delver",
+  "order": 65,
+  "arrival": {
+    "flag": "rescued/delver",
+    "kind": "flag"
+  },
+  "work_block": "minecraft:cartography_table",
+  "slim": false,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.delver.greet.1",
+      "exile_frontier.delver.greet.2",
+      "exile_frontier.delver.greet.3"
+    ]
+  },
+  "bound": {
+    "structure": "minecraft:ancient_city",
+    "hook": "exile_frontier:free_captive"
+  },
+  "goods": [],
+  "likes": [
+    "cartographer",
+    "exile_frontier:wayfinder"
+  ],
+  "dislikes": [
+    "#c:is_swamp"
+  ],
+  "wares": [
+    {
+      "item": "minecraft:sculk_sensor",
+      "count": 1,
+      "copper": 300
+    },
+    {
+      "item": "minecraft:recovery_compass",
+      "count": 1,
+      "copper": 900
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "count": 1,
+      "copper": 400
+    }
+  ],
+  "verb": {
+    "id": "exile_frontier:chart",
+    "copper": 400
+  }
+}

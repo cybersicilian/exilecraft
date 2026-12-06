@@ -63,3 +63,13 @@ bizzare, rifts erupting everywhere, etc." Direction page: [eldritch-end.md](eldr
 5. **The world itself changes in Act 10: all four** (multi-select). The sky breaks, scars stay, gravity and shape go
    wrong near rifts, and sound goes wrong. #2379 (scars are part of #2377). This is a look, not a new sky-event
    roster, so call 4's strike on sky events stands.
+
+## Calls of 2026-12-06
+
+- **Sculk muffling (#1079): cut** (Ian, by card: "Cut it; do the Delver"). The ear-cups go with it. Act 6's survive cell is
+  the Otherside's own hazards as Deeper and Darker ships them (sculk jaws, gloomy geysers, tendrils); Sculk Muffler
+  stays out of the pack.
+- **The Delver (#1074)** is built on the Mechanist's pattern: bound in the first Ancient City a player enters (once
+  per world), freed by talking to him after the Warden falls (`boss/warden`), arrives on `rescued/delver`. "Maps the
+  echo caverns" became the Chart verb (an explorer map to the nearest uncharted Ancient City, 400 copper, once a day);
+  "repairs sculk gadgets" became sculk wares, since nothing in the pack wears sculk gadgets out.

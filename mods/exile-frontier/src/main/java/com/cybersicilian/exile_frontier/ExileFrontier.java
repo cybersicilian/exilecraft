@@ -53,15 +53,18 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.world.PortalLockoutGameTest.class);
             e.register(com.cybersicilian.exile_frontier.foundry.FoundryGameTest.class);
             e.register(com.cybersicilian.exile_frontier.ziggurat.ZigguratGameTest.class);
+            e.register(com.cybersicilian.exile_frontier.delver.DelverGameTest.class);
         });
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);
         TownspersonEntity.setBoundInteraction(com.cybersicilian.exile_frontier.foundry.BoundCaptives::interact);
+        com.cybersicilian.exile_commons.resident.verbs.Verbs.register("exile_frontier:chart", new com.cybersicilian.exile_frontier.delver.ChartDeep());
         com.cybersicilian.exile_commons.world.DailyTick.setArrivalFlagPredicate(
                 (level, flag) -> com.cybersicilian.exile_frontier.foundry.FoundryData.get(level.getServer()).hasFlag(flag));
         NeoForge.EVENT_BUS.register(NetherPortalLockout.class);
         NeoForge.EVENT_BUS.register(CutDrops.class);
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.delver.DelverCaptive.class);
         NeoForge.EVENT_BUS.register(DescentDrop.class);
         NeoForge.EVENT_BUS.register(FoundrySpawns.class);
         NeoForge.EVENT_BUS.register(FoundryStone.class);

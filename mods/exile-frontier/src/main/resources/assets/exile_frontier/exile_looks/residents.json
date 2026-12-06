@@ -540,6 +540,27 @@
      }
     ]
    }
+  },
+  "exile_frontier:delver": {
+   "look": {
+    "tone": "porcelain",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "cropped",
+      "colour": "grey"
+     },
+     "beard": {
+      "part": "full"
+     },
+     "scar": {
+      "part": "brow"
+     },
+     "outfit": {
+      "part": "miner"
+     }
+    }
+   }
   }
  }
 }

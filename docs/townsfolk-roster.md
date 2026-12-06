@@ -92,10 +92,11 @@ data in `mods/exile-frontier/src/main/resources/data/exile_frontier/exile/townsf
 | Arcanist | Wizard | someone in town holds an Iron's scroll (stand-in for the Splinter Matriarch's fall) | 2 | Sells Iron's inks, rarer down the ladder (legendary after the Wither) | in; arrival #724 |
 | Zoologist | Zoologist | the town has a museum room and someone in town holds a jar or cage | 2 | Sells jars and cages for terrariums; buys critters | in (`exile_commons:buy_critters`), arrives on the museum |
 | Hexer | Witch Doctor | any Goety boss falls (`killed/goety`) | 5 | Sells the dark wand, focus bag and first foci | in |
+| Delver | (none) | found bound in the first Ancient City entered; freed once the Warden falls (`rescued/delver`, #1074) | 6 | Charts the next uncharted Ancient City for coin, once a day; sells sculk sensors, recovery compasses and echo shards | in, unbooted (`exile_frontier:chart`) |
 
 Ian kept all seven proposed specialists (2026-11-29). Arrival order (`order`): Wayfinder 0, Angler 5, Peddler 10,
 Realtor 12, Sapper 15, Mender 20, Herbalist 25, Archivist 30, Arcanist 35, Mechanist 40, Zoologist 45, Builder 50, Gunsmith 60,
-Hexer 70. Commons now keeps its own boss flags: any `#c:bosses` creature a player kills sets `killed/<mod>` and
+Delver 65, Hexer 70. Commons now keeps its own boss flags: any `#c:bosses` creature a player kills sets `killed/<mod>` and
 `killed/<mod>:<creature>` (Goety's bosses were added to the tag), so a specialist or ware can wait on any mod's boss.
 
 ## Defaults applied (DESIGN-CALLS)
