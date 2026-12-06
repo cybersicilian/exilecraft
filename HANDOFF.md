@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-05: **Structure overhaul, step 1** ([#602](https://github.com/cybersicilian/exilecraft/issues/602); e9732e2a): every palette fallback and every `Blocks.X` the Wilderness and Frontier builders place is now a block the ledger keeps. Eight cut fallbacks really were placed in the capitals. The Foundry's cut copper bulbs are now an ochre froglight (`FoundryBuilder.LAMP`). `tools/decor/check_decor_palettes.py` fails on any regression. Next on #602: the third-party `decor_swap` processor and the tour, per [docs/progression/structure-overhaul-602.md](docs/progression/structure-overhaul-602.md).
+
 2026-12-02: **Sprites to the style guide** ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)): items, skill and perk icons, Tinkers tools, layered and larger sprites redrawn (to 766b4bb8); not pushed, built or seen. What stayed and why is on the issue.
 
 2026-12-02: **Great and elder redwoods pay Logging once per tree** ([#71](https://github.com/cybersicilian/exilecraft/issues/71); bb9fca93; Core `event/GiantTrees`; DESIGN-CALLS § "Giant trees pay per tree"). The grove had never generated under Terralith; it and the three other TerraBlender swap biomes are now palette-only, and Lens finds a grove at (3011, 1465) on seed 2027. Shots still to take (triage). Nine unrelated Core GameTests fail: [#1805](https://github.com/cybersicilian/exilecraft/issues/1805).
@@ -98,6 +100,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
 - Agents: [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) small (boots as HANDOFF allows): see the marks (Angler, Builder, reeve, shops) change in a client, and the two-column talk box ([#1810](https://github.com/cybersicilian/exilecraft/issues/1810)); done when both are seen right.
+- Agents: [#602](https://github.com/cybersicilian/exilecraft/issues/602) large: the third-party `decor_swap` processor (prove the hook on one jigsaw and one non-jigsaw template in a boot first), then the Exile Lens tour of every structure; done when #602's criteria and docs/progression/structure-overhaul-602.md steps 2 to 4 are met.
 - Human (Ian): [#79](https://github.com/cybersicilian/exilecraft/issues/79) small: on the server host with `TYPESAFE_API_KEY`, run `java -cp exile_core-<version>.jar com.cybersicilian.exile.rules.judge.JevLiveCheck --probe-rejection` (mods/exile-core/README.md); done when it prints PASS. Blocked until a server host is chosen.
 - Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk; level up, #1816); agents fix what he reports.
 - Human (Ian): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: open the Bestiary in the playtest (no tours); done when the page, notes, filters, traits and folds look right.
