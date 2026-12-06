@@ -1126,6 +1126,8 @@
   "exile_core.hint.first_tool_head": "A tool head needs a handle and (except for a knife blade) a binding: two cordage, string or vines. To whittle a handle, sneak-use a stick on top of a block to lay it, then hold use with a knife blade and sweep it across. Two patterns over two planks make a Tinker Station, where you join them.",
   "exile_core.keeps_state.tip": "Keeps what was worked into it.",
   "block.exile_core.hide_sack": "Hide Sack",
+  "item.exile_core.parts_pouch": "Parts Pouch",
+  "item.exile_core.parts_pouch.fullness": "%s/%s",
   "tag.item.exile_core.cordage": "Cordage",
   "tag.item.exile_core.hides": "Hides",
   "tag.item.exile_core.pottery.clay": "Clay",

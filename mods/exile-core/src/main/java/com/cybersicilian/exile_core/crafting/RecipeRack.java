@@ -340,8 +340,8 @@ public final class RecipeRack {
      * The player's own inventory, then the station's own shelf, then every container within the station's reach (grown by the storage ladder,
      * {@code NearbyReach}) and, at a stump or workbench in a carpenter's shop, every shelf of the shop
      * ({@link StationRooms}: the carpenter's shop, #1187; the Arcana study, #1185), each once (a double chest once), then the
-     * packs of pack animals within it, then the stockpiles there, top layer first (#270): the same storage
-     * {@code NearbyStorage} reads, so there is one craft-from-nearby rule.
+     * packs of pack animals within it, then the stockpiles there, top layer first (#270), then the parts pouches lying in
+     * any of those: the same storage {@code NearbyStorage} reads, so there is one craft-from-nearby rule.
      */
     static List<IItemHandler> sources(ServerPlayer player, Level level, BlockPos pos) {
         net.minecraft.resources.ResourceLocation station = level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity be
@@ -371,7 +371,8 @@ public final class RecipeRack {
         BlockPos min = pos.offset(-reach, -reach, -reach), max = pos.offset(reach, reach, reach);
         out.addAll(PackAnimals.handlers(level, min, max));
         out.add(StockpileCells.in(level, min, max));
-        return out;
+        // Parts pouches, carried or lying in any of these, give their screws and gems up too (Ian, 2026-12-06).
+        return com.cybersicilian.exile_core.storage.pouch.Pouches.withPouches(out);
     }
 
     private static void account(ItemStack s, StackedContents have, Set<Item> present) {

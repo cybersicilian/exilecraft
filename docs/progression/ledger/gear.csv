@@ -200,6 +200,7 @@ exile_core,exile_core:tconstruct_skyroot_crafting_stump,Skyroot Crafting Stump (
 exile_core,exile_core:basket,Basket,item,0,"Sticks and cordage on the stump, or woven withies",,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:bow_drill,Bow Drill,item,0,Sticks and cordage on the stump; lights a campfire,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:hide_sack,Hide Sack,item,0,A hide and cordage on the stump,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:parts_pouch,Parts Pouch,item,0,A hide and cordage on the stump,,,,keep,none,,Holds 512 small items (screws gems nuggets); vanilla bundle code; draws into craft-from-nearby from a chest (#2338)
 exile_core,exile_core:raw_hide,Raw Hide,item,0,Four rabbit hides on the stump,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:barked_hide,Barked Hide,item,0,A raw hide packed with two bark strips on the stump; tans into leather,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:pelt,Pelt,item,0,"A player's kill of a pelted beast (#exile_core:pelted): on a coin flip, every kill from Hunting 99",,hunting,,keep,core-hook,,"#1236: names its species. A raw hide (barked and dried into leather), or rubbed with salt on the stump and dried whole on a drying rack into a pelt rug"

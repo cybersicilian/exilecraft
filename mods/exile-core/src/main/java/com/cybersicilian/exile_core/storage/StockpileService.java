@@ -191,7 +191,8 @@ public final class StockpileService implements StockpileAccess {
             if (h != null) out.add(h);
         }
         out.addAll(PackAnimals.handlers(level, min, max));
-        return out;
+        // Parts pouches lying in them are stores too, so crafting draws the screws out of a pouch in a chest.
+        return com.cybersicilian.exile_core.storage.pouch.Pouches.withPouches(out);
     }
 
     /** The store a block entity at {@code p} is, or null: an items-only container, or a remote store's far storage. */
@@ -290,12 +291,20 @@ public final class StockpileService implements StockpileAccess {
         for (BlockPos p : blockEntitiesIn(level, a, b)) {
             IItemHandler h = container(level, p);
             if (h == null) continue;
-            for (int i = 0; i < h.getSlots(); i++) {
-                ItemStack st = h.getStackInSlot(i);
-                if (!st.isEmpty() && filter.test(st)) return Optional.of(p.immutable());
+            if (holds(h, filter)) return Optional.of(p.immutable());
+            for (IItemHandler pouch : com.cybersicilian.exile_core.storage.pouch.Pouches.inside(h)) {
+                if (holds(pouch, filter)) return Optional.of(p.immutable());
             }
         }
         return Optional.empty();
+    }
+
+    private static boolean holds(IItemHandler h, Predicate<ItemStack> filter) {
+        for (int i = 0; i < h.getSlots(); i++) {
+            ItemStack st = h.getStackInSlot(i);
+            if (!st.isEmpty() && filter.test(st)) return true;
+        }
+        return false;
     }
 
     @Override

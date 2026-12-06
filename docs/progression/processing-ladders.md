@@ -6,7 +6,7 @@ sawmill factories for example for increased throughput. Thus, we should implemen
 
 This doc sets out, for each raw resource, a ladder of ways to process it. Each rung is more physical and handles more
 than the one before, and each changes **how the work is set up**, not only how fast it goes. It also covers the hand
-tools that work those rungs (the GregTech-style tool suite) and the parts bin. The calls are in
+tools that work those rungs (the GregTech-style tool suite) and the parts pouch. The calls are in
 [design-calls-processing.md](design-calls-processing.md). The station ladders in
 [docs/crafting-stations.md](../crafting-stations.md) are the other half: they tier the artisan stations (joinery,
 kitchen, smithy, textile, lab). These ladders tier the raw processing that feeds those stations.
@@ -163,22 +163,25 @@ The textile station ladder ([#2135](https://github.com/cybersicilian/exilecraft/
 Textile) already runs from hand loom to spinning wheel by crank to power loom on rotation. No second ladder is made. If
 fibre needs a preparation rung (retting and breaking flax or hemp before spinning), it goes on #2135.
 
-## The parts bin
+## The parts pouch
 
-The question is whether a block that sorts and serves plates, rods, screws, gears and wires earns its place. It does,
-if its verb is one no storage in the pack has: **file by form**.
+Ian, 2026-12-06, replacing the parts bin he had kept by card the day before: "reuse bundles code for parts pouches,
+and when crafting, craft from bundles inside of storage. We won't use vanilla bundles", then "let's just have one
+pouch, and it should hold up to 512 'small items' like screws, gemstones, etc."
 
-- **The block:** a cabinet of small labelled drawers, one for each component *form* (`#c:plates`, `#c:rods`,
-  `#c:wires`, `#c:gears`, screws and bolts, springs, nuggets).
-- **What it does:** tip a mixed sack or crate of parts into it, and every piece goes to its form's drawer, whatever its
-  metal. Each drawer holds several materials of one form, and its face shows the form's icon (icons before words).
-- **Why it is not Storage Drawers:** a drawer there holds one item. Here a drawer holds one form in many materials,
-  which is how a GregTech workshop's parts pile up.
-- **Serving:** it is ordinary storage to `StockpileAccess`, so craft-from-nearby, the stations' parts trays and Create
-  logistics draw from it. It serves no other way, because craft-from-nearby already does that job (rule 1).
-- **When:** Act 1, when the press and rolling mill start making plates and rods.
+- **The item:** one Parts Pouch (`exile_core:parts_pouch`), vanilla's bundle with a different fill rule. It holds up
+  to 512 small items of any mix, counted by item, where a bundle holds 64 by weight. Right-click puts in and takes out
+  as a bundle does, and use tips it out. The tooltip grid, saved form and drop-when-destroyed are the bundle's own
+  (`BUNDLE_CONTENTS`). Vanilla's bundle stays hidden.
+- **What fits:** `#exile_core:small_items`: `#c:gems`, `#c:nuggets`, and the screws, bolts, rivets and springs the
+  metal stock ladder makes (#2337) as `#c:screws`, `#c:bolts`, `#c:rivets`, `#c:springs`. A pouch never holds a pouch.
+- **Serving:** a pouch carried, or lying in a chest, crate, basket or a pack animal's pack, is storage of its own
+  (`storage/pouch/Pouches`). Craft-from-nearby (`RecipeRack.sources`), workshop stations (`WorkshopScanner.sources`),
+  the nearby panel and `StockpileAccess` (towns, porters) all read and draw from it, so the screws come straight out
+  of the pouch in the chest by the bench.
+- **When:** Act 0, from hide and cordage at the stump, since gems and nuggets turn up from the start.
 
-Ian's card, 2026-12-05: build it ([#2338](https://github.com/cybersicilian/exilecraft/issues/2338)).
+The parts bin's *file by form* cabinet is dropped; the pouch does its job with less ([#2338](https://github.com/cybersicilian/exilecraft/issues/2338)).
 
 ## Tracking
 

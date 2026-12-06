@@ -236,27 +236,28 @@ public final class NearbyStorage {
             if (!s.is(StorageRules.ITEMS_ONLY)) continue;
             if (s.hasProperty(BlockStateProperties.CHEST_TYPE) && s.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT) continue;
             IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, bp.immutable(), null);
-            if (h == null) continue;
-            for (int i = 0; i < h.getSlots(); i++) {
-                ItemStack st = h.getStackInSlot(i);
-                if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) {
-                    if (seen.add(bp.immutable())) out.add(bp.immutable());
-                    break;
-                }
-            }
+            if (h != null && holdsAny(h, items) && seen.add(bp.immutable())) out.add(bp.immutable());
         }
         // Pack animals light up where they stand.
         for (PackAnimals.MobileStorage storage : PackAnimals.mobileStorage(level, min, max)) {
             if (out.size() >= MAX_FOUND) break;
-            IItemHandler h = storage.handler();
-            for (int i = 0; i < h.getSlots(); i++) {
-                ItemStack st = h.getStackInSlot(i);
-                if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) {
-                    if (seen.add(storage.entity().blockPosition())) out.add(storage.entity().blockPosition());
-                    break;
-                }
-            }
+            if (holdsAny(storage.handler(), items) && seen.add(storage.entity().blockPosition())) out.add(storage.entity().blockPosition());
         }
         return out;
+    }
+
+    /** Whether {@code h}, or a parts pouch lying in it, holds any of {@code items}. */
+    private static boolean holdsAny(IItemHandler h, Set<ResourceLocation> items) {
+        if (slotsHold(h, items)) return true;
+        for (IItemHandler pouch : com.cybersicilian.exile_core.storage.pouch.Pouches.inside(h)) if (slotsHold(pouch, items)) return true;
+        return false;
+    }
+
+    private static boolean slotsHold(IItemHandler h, Set<ResourceLocation> items) {
+        for (int i = 0; i < h.getSlots(); i++) {
+            ItemStack st = h.getStackInSlot(i);
+            if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) return true;
+        }
+        return false;
     }
 }

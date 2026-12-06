@@ -37,6 +37,11 @@ public final class StorageClient {
             e.registerBlockEntityRenderer(StockpileRegistry.PILE_BE.get(), PileRenderer::new);
             e.registerBlockEntityRenderer(StorageRegistry.STORAGE_BOX_BE.get(), GearRackRenderer::new);   // draws racks only
         });
+        // The parts pouch swaps to its filled model as vanilla's bundle does, by count out of 512.
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() ->
+                net.minecraft.client.renderer.item.ItemProperties.register(StorageRegistry.PARTS_POUCH.get(),
+                        net.minecraft.resources.ResourceLocation.withDefaultNamespace("filled"),
+                        (stack, level, entity, seed) -> com.cybersicilian.exile_core.storage.pouch.PartsPouchItem.fullness(stack))));
         RopeGuide.init();
         NeoForge.EVENT_BUS.addListener(StorageClient::drawLocks);
         NeoForge.EVENT_BUS.addListener(StorageClient::hover);

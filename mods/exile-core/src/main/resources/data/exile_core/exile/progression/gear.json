@@ -1879,6 +1879,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:parts_pouch",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:hunt_banner",
       "act": 0,
       "change": "hide"

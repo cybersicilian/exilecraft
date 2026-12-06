@@ -127,7 +127,7 @@ public final class WorkshopScanner {
 
     /**
      * Where ingredients come from: the worker's inventory first, then the <i>in</i> Work Crates touching the table
-     * ({@code table}, #1160), then the workshop's storage.
+     * ({@code table}, #1160), then the workshop's storage, then the parts pouches lying in any of those.
      */
     public static List<IItemHandler> sources(Level level, Workshop.Layout workshop, @Nullable Player worker, @Nullable BlockPos table) {
         List<IItemHandler> out = new ArrayList<>();
@@ -139,6 +139,6 @@ public final class WorkshopScanner {
             IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, new BlockPos(p.x(), p.y(), p.z()), null);
             if (h != null) out.add(h);
         }
-        return out;
+        return com.cybersicilian.exile_core.storage.pouch.Pouches.withPouches(out);   // and the parts pouches in any of them
     }
 }

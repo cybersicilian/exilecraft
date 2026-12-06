@@ -63,13 +63,12 @@ are recorded under § Ian's answers.
     - It is a formed factory on the multiblocks session's form step (call 16).
 11. **Fibre has no second ladder.** The textile station ladder (#2135) already runs from the hand loom to the power
     loom. Grain's crank rung is the quern ([#169](https://github.com/cybersicilian/exilecraft/issues/169)).
-12. **The parts bin's verb is *file by form*.** *Ian's card.*
-    - It is a cabinet of small drawers, one for each component form (plates, rods, wires, gears, screws, springs,
-      nuggets), each holding any material of its form. A mixed sack tipped in is sorted by form.
-    - It is ordinary storage to craft-from-nearby, the trays and Create, and serves nothing else, because
-      craft-from-nearby already does that job.
-    - It differs from Storage Drawers, where a drawer holds one item.
-    - Ian's card: build it (#2338).
+12. **The parts bin became one parts pouch** (Ian, 2026-12-06, superseding his 2026-12-05 card for the bin).
+    - Vanilla's bundle code, filled by count: up to 512 small items (`#exile_core:small_items`: gems, nuggets,
+      screws, bolts, rivets, springs) of any mix. One pouch, not a pouch per kind.
+    - A pouch carried or lying in any storage is storage too: crafting, workshops, the nearby panel and
+      `StockpileAccess` draw from it. Vanilla's bundle stays hidden.
+    - The *file by form* cabinet is dropped (#2338). Design: processing-ladders.md § The parts pouch.
 13. **The sprites are one set.** A single ChatGPT draft (`tools/textures/tinkers_tool_drafts/craft_raw.png`) draws the
     saw, file, wire cutters and screwdriver, so that a set is drawn whole (docs/sprite-style.md). The saw is fitted
     now. The second draft was kept because its saw teeth are bigger. At 16 px the teeth show only as a stepped edge,
@@ -113,7 +112,7 @@ are recorded under § Ian's answers.
 | [#2335](https://github.com/cybersicilian/exilecraft/issues/2335) | Stone ladder: the banker and the crank stone saw |
 | [#2336](https://github.com/cybersicilian/exilecraft/issues/2336) | Ore dressing ladder: spalling, the rocker box, the crank stamp mill |
 | [#2337](https://github.com/cybersicilian/exilecraft/issues/2337) | Metal stock ladder: hand plates, wire and screws, the crank drawing bench |
-| [#2338](https://github.com/cybersicilian/exilecraft/issues/2338) | Parts bin (file by form), kept by Ian |
+| [#2338](https://github.com/cybersicilian/exilecraft/issues/2338) | Parts pouch (bundle code, 512 small items, crafts from storage); replaced the parts bin |
 | [#2339](https://github.com/cybersicilian/exilecraft/issues/2339) | Sawhorse and crank sawmill: block art, and the GameTests and in-game check |
 
 ## Ian's answers
@@ -125,5 +124,7 @@ Ian, 2026-12-05, by card:
    [#2333](https://github.com/cybersicilian/exilecraft/issues/2333). The screwdriver no longer folds into the wrench.
 3. **Parts bin:** build it, with the verb *file by form*
    ([#2338](https://github.com/cybersicilian/exilecraft/issues/2338)).
+   Superseded 2026-12-06 by one parts pouch on vanilla's bundle code, 512 small items, drawn on by crafting from
+   storage (call 12).
 4. **Next ladder:** metal stock ([#2337](https://github.com/cybersicilian/exilecraft/issues/2337)): hand plates, wire
    and screws, and the crank drawing bench.

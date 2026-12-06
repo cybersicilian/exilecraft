@@ -69,6 +69,10 @@ public final class StorageRegistry {
     public static final Supplier<BlockEntityType<StockpileStakeBlockEntity>> STAKE_BE = BLOCK_ENTITIES.register("stockpile_stake",
             () -> BlockEntityType.Builder.of(StockpileStakeBlockEntity::new, STAKE.get()).build(null));
 
+    // --- the parts pouch: vanilla's bundle, filled by count with up to 512 small items (Ian, 2026-12-06) ---
+    public static final DeferredItem<com.cybersicilian.exile_core.storage.pouch.PartsPouchItem> PARTS_POUCH =
+            ITEMS.registerItem("parts_pouch", com.cybersicilian.exile_core.storage.pouch.PartsPouchItem::new);
+
     // --- item storage ---
     public static final DeferredBlock<StorageBoxBlock> BASKET = BLOCKS.registerBlock("basket",
             p -> new StorageBoxBlock(1, 3, false, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.8f)
@@ -179,7 +183,10 @@ public final class StorageRegistry {
         modBus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STORAGE_BOX_BE.get(), (be, side) -> new InvWrapper(be)));
         modBus.addListener(StorageRegistry::creativeTabs);
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(GearRackGameTest.class));
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
+            e.register(GearRackGameTest.class);
+            e.register(com.cybersicilian.exile_core.storage.pouch.PouchGameTest.class);
+        });
 
         NeoForge.EVENT_BUS.register(new StorageEvents());
         NeoForge.EVENT_BUS.addListener(SetDown::onRightClickBlock);
@@ -202,5 +209,6 @@ public final class StorageRegistry {
             e.accept(BREW_SHELF_ITEM);
             e.accept(BOUND_CHEST_ITEM);
         }
+        if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(PARTS_POUCH);
     }
 }
