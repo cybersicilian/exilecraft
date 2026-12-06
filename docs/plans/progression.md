@@ -27,7 +27,7 @@ the pacing check counts verbs and families, not rows (#2371).
 | 3 | Electric | Mossback Engine | overhead lines (transmission) | 1,080 | 154 | 0 (brews by machine, #1082, built 2026-12-06, unbooted) |
 | 4 | Steel | Foundry Keeper | frogport (routing) | 879 | 110 | 0 |
 | 5 | Alloy | Regent, Orrery | timetable (coordination) | 756 | 94 | settle: towns by rail (#29) |
-| 6 | Echo | Warden | excavator (prospecting) | **325** | **41** | settle (#1074), store (#1589), survive (#1079) |
+| 6 | Echo | Warden | excavator (prospecting) | **325** | **41** | settle (#1074), survive (#1079); store built 2026-12-06 (#1589) |
 | 7 | Silicon | Wither | clean room (purity) | 428 | 48 | fight (#934), power (#1516) |
 | 8 | Void | Ender Dragon | autocraft (recursion) | 545 | 54 | 0 |
 | 9 | Orbital | Selenarch (Moon, #2290) | rocket (life support) | 350 | 35 | explore (#943), fight (#563), magic (#558), make (#1080), settle (#1075), survive (#942) |
@@ -74,7 +74,7 @@ Each is one issue, already written. Act order, so the soft curve fills from the 
 | 5 | Settle | Two towns joined by rail share cargo and migrants | #29 |
 | 6 | Survive | Sculk muffling, answered by amethyst ear-cups (kept as an existing plan, not a rule: hazards are no longer one per act) | #1079 |
 | 6 | Settle | The Delver, freed from the Ancient City, moves into a town (the first resident of the per-act pattern) | #1074 |
-| 6 | Store | The listening shelf: ask for an item, and the chest in range that holds it chimes and glows | #1589 |
+| 6 | Store | The listening shelf: ask for an item, and the chest in range that holds it chimes and glows. **Built 2026-12-06** (`storage/nearby/ListeningShelfBlock`), not compiled or booted | #1589 |
 | 7 | Fight | Starsteel gear draws its trait from the mana bar | #934 |
 | 7 | Power | The ruby rod as every laser's gain medium, sapphire glass as its window | #1516 |
 | 9 | all | One push: the Moon (#943), carbide and airframe (#1080), sealed rooms (#1075), the vacuum seal (#942), implants (#558), the three hangar engines with their own summons (#563), whose cores build the Stellar Cannon's frame; the Selenarch's Lodestar opens Act 10 (#2290) | |

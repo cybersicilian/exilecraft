@@ -127,6 +127,12 @@ public final class StorageRegistry {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.5f, 6.0f).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> BOUND_CHEST_ITEM = ITEMS.registerSimpleBlockItem(BOUND_CHEST);
 
+    /** The listening shelf (#1589): asked for an item, the stores within 32 blocks holding it answer. Act 6, the Warden. */
+    public static final DeferredBlock<com.cybersicilian.exile_core.storage.nearby.ListeningShelfBlock> LISTENING_SHELF =
+            BLOCKS.registerBlock("listening_shelf", com.cybersicilian.exile_core.storage.nearby.ListeningShelfBlock::new,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(1.5f).sound(SoundType.SCULK_SENSOR));
+    public static final DeferredItem<BlockItem> LISTENING_SHELF_ITEM = ITEMS.registerSimpleBlockItem(LISTENING_SHELF);
+
     /** {@code #exile_core:racks/<kind>}: what a gear rack holds. */
     public static TagKey<Item> rackTag(String kind) {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "racks/" + kind));
@@ -208,6 +214,7 @@ public final class StorageRegistry {
             e.accept(ARMOUR_RACK_ITEM);
             e.accept(BREW_SHELF_ITEM);
             e.accept(BOUND_CHEST_ITEM);
+            e.accept(LISTENING_SHELF_ITEM);
         }
         if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(PARTS_POUCH);
     }

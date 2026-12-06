@@ -156,5 +156,11 @@
     "match": "exile_tinkers:gunsmith_vise",
     "text": "exile_core.hint.process.vise",
     "tooltip": true
+  },
+  "listening_shelf": {
+    "trigger": "look",
+    "match": "exile_core:listening_shelf",
+    "text": "exile_core.hint.process.listening_shelf",
+    "tooltip": true
   }
 }
