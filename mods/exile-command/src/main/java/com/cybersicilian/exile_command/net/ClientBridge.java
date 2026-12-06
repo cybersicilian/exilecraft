@@ -28,6 +28,10 @@ final class ClientBridge {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.UnitBook.squads(msg);
     }
 
+    static void districts(DistrictNetwork.Book msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.DistrictBridge.received(msg);
+    }
+
     static void spots(CommandNetwork.PlanSpots msg) {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.UnitBook.spots(msg);
     }

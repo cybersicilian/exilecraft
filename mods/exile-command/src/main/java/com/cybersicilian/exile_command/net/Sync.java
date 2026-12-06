@@ -50,6 +50,7 @@ public final class Sync {
         Map<Sessions.Session, CommandNetwork.SquadList> squads = new HashMap<>(); // nor do the town's squads
         Map<Sessions.Session, CommandNetwork.PlanSpots> plans = new HashMap<>(); // nor what is planned round the post
         Map<Sessions.Session, DefenceView> defence = new HashMap<>(); // nor the town's alarm and prep list
+        Map<Sessions.Session, DistrictNetwork.Book> districts = new HashMap<>(); // nor its districts (#2442)
         open.forEach((id, s) -> {
             ServerPlayer p = server.getPlayerList().getPlayer(id);
             if (p == null || p.level().dimension() != s.dimension()) return;
@@ -69,6 +70,7 @@ public final class Sync {
                         top(Repairs.missing(level, k.post(), k.range())), Planning.palette(level, k.post()))));
                 PacketDistributor.sendToPlayer(p, plans.computeIfAbsent(s, k -> new CommandNetwork.PlanSpots(
                         Planning.spots(level, k.post(), k.range()))));
+                PacketDistributor.sendToPlayer(p, districts.computeIfAbsent(s, k -> DistrictNetwork.list(level, k.post())));
                 PacketDistributor.sendToPlayer(p, squads.computeIfAbsent(s, k -> SquadSync.list(level, SquadTowns.key(level, k.post()))));
                 PacketDistributor.sendToPlayer(p, defence.computeIfAbsent(s, k -> Readout.view(level, k, near)).forCommander(level, p.getUUID()));
             }

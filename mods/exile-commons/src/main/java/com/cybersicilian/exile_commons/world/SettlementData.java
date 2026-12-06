@@ -52,6 +52,8 @@ public final class SettlementData extends SavedData {
         @javax.annotation.Nullable public BlockPos marketHall;
         /** A spot inside the town's tavern, as the last room survey found it, or null. */
         @javax.annotation.Nullable public BlockPos tavern;
+        /** The districts painted from the Command Post (#2442). */
+        public final com.cybersicilian.exile.rules.district.Districts districts = new com.cybersicilian.exile.rules.district.Districts();
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
@@ -431,6 +433,7 @@ public final class SettlementData extends SavedData {
             folk.add(ft);
         });
         tag.put("folk", folk);
+        if (!t.districts.all().isEmpty()) tag.put("districts", com.cybersicilian.exile_commons.town.TownDistricts.save(t.districts));
         return tag;
     }
 
@@ -479,6 +482,7 @@ public final class SettlementData extends SavedData {
             CompoundTag ft = (CompoundTag) f;
             s.folk.add(new com.cybersicilian.exile.rules.character.Folk.Share(ft.getString("species"), ft.getInt("percent")));
         }
+        com.cybersicilian.exile_commons.town.TownDistricts.load(tag.getList("districts", Tag.TAG_COMPOUND), t.districts);
         return t;
     }
 
