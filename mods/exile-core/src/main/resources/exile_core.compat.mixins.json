@@ -32,6 +32,7 @@
     "goety.DarkAltarSoulsMixin",
     "vitae.AnimaBodyBarMixin",
     "botania.ManaItemHandlerBodyBarMixin",
+    "apothic.ArcanaBenchMenuMixin",
     "ars.ApparatusActMixin",
     "ars.ScribeActMixin",
     "ars.RitualActMixin",

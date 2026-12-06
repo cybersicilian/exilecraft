@@ -3818,7 +3818,15 @@
       "required": false
     },
     {
+      "id": "apothic_enchanting:apothic_enchanting_table",
+      "required": false
+    },
+    {
       "id": "apothic_enchanting:inert_trident",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:raven_enchanting_table",
       "required": false
     },
     {
@@ -37707,6 +37715,10 @@
     },
     {
       "id": "minecraft:elytra",
+      "required": false
+    },
+    {
+      "id": "minecraft:enchanting_table",
       "required": false
     },
     {

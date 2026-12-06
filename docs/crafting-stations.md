@@ -116,7 +116,7 @@ multiblock (docs/workshops.md).
 
 ### Arcana: the bench to the observatory ([#2130](https://github.com/cybersicilian/exilecraft/issues/2130))
 
-Skill: Arcana. Workroom: the **study**. Today the Arcana bench is a 3x3 grid; the study is a room (#1185).
+Skill: Arcana. Workroom: the **study**. Today the Arcana bench is a 3x3 grid; the study is a room (#1185). It is also where enchanting happens (#2416): use the bench with lapis and it opens Apothic Enchanting's screen, reading the bookshelves around the bench as a table would. The vanilla and Apothic enchanting tables are cut.
 
 | Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |

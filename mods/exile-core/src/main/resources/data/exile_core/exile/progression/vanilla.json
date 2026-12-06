@@ -3414,11 +3414,8 @@
     },
     {
       "id": "minecraft:enchanting_table",
-      "act": 6,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 38,
-      "station": "exile:arcana_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:end_crystal",

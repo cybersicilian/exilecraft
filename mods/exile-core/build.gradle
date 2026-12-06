@@ -210,6 +210,9 @@ dependencies {
     // ModernFix 5.28.0 (project nmDcB62a, version bxqTIGhS; LGPL-3.0): its client integration API, so swinging doors wrap
     // their models as ModernFix bakes them on demand (client/motion/SwingModelsOnDemand, #1047). Same as pack/mods/modernfix.pw.toml.
     compileOnly 'maven.modrinth:nmDcB62a:bxqTIGhS'
+    // Apothic Enchanting (project pL8MtgqY, version JAQJkLJ1, as exile-tinkers): the Arcana bench opens its enchanting
+    // menu (compat/apothic, #2416), behind ModList and CompatMixinPlugin.
+    compileOnly 'maven.modrinth:pL8MtgqY:JAQJkLJ1'
     // Serene Seasons 10.1.0.9 (project e0bNACJD, version pHEgQQUE; ARR): the season, for wildfire's drying (compat/sereneseasons).
     // GlitchCore 2.1.0.2 (project s3dmwKy5, version S2TfWrZR; as pack/mods/glitchcore.pw.toml) is what its config classes extend.
     compileOnly 'maven.modrinth:e0bNACJD:pHEgQQUE'

@@ -510,11 +510,8 @@
     },
     {
       "id": "apothic_enchanting:apothic_enchanting_table",
-      "act": 3,
-      "change": "recipe",
-      "skill": "arcana",
-      "level": 15,
-      "station": "exile:arcana_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apothic_enchanting:basic_bookshelf",
@@ -835,11 +832,8 @@
     },
     {
       "id": "apothic_enchanting:raven_enchanting_table",
-      "act": 3,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 15,
-      "station": "exile:arcana_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apothic_enchanting:reforging_table",
