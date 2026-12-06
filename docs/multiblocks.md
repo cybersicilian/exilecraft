@@ -99,8 +99,9 @@ skipped). The MineTorio side is `exile-compat` `plan/`: `PlanBlueprints` writes 
 charcoal, ledger row in `gear.csv`), its page kept in the stack's custom data so a client draws the preview without the
 definitions; `client/PlanPreview` hands the page to MineTorio's tooltip preview; `PlanGameTest` (`-PwithMinetorio`).
 A pattern with no key for its controller cell names the controller block in `properties.plan.controller` (the
-storehouse and factory hall). Left for later: a page picker with copy as blueprint code instead of sneak-use to turn pages
-([#2429](https://github.com/cybersicilian/exilecraft/issues/2429)), and the plan's own sprite (it borrows MineTorio's
+storehouse and factory hall). Use in the air opens the page picker (`client/PlanPicker`, `PlanNetwork`, #2429, not
+compiled): a searchable table of every page (name, act, size, blocks) beside MineTorio's preview; a click turns the
+plan; "Copy as blueprint code" puts the page's MineTorio import string on the clipboard. Left for later: the plan's own sprite (it borrows MineTorio's
 blueprint picture, [#2430](https://github.com/cybersicilian/exilecraft/issues/2430)).
 
 ## Block by block
