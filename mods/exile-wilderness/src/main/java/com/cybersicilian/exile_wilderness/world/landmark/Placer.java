@@ -193,7 +193,7 @@ public final class Placer {
     public void set(int x, int y, int z, BlockState s) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            level.setBlock(p, s, 2);
+            level.setBlock(p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(s), 2);   // a vanilla work block becomes the pack's station (#2417)
         }
     }
 
@@ -277,7 +277,7 @@ public final class Placer {
     public void decor(ResourceLocation style, String role, int x, int y, int z, Direction localFacing, RandomSource rnd, BlockState fallback) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            level.setBlock(p, decor(style, role, localFacing, rnd, fallback), 2);
+            level.setBlock(p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(decor(style, role, localFacing, rnd, fallback)), 2);
         }
     }
 

@@ -192,7 +192,7 @@ public final class FoundryBuilder {
         // and the chunk logs a failed block entity load when it saves (#93). A live block entity is removed by
         // setBlock as usual.
         ((ChunkAccessAccessor) level.getChunkAt(pos)).exileFrontier$pendingBlockEntities().remove(pos);
-        level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+        level.setBlock(pos, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(state), Block.UPDATE_CLIENTS);   // pack stations, never vanilla work blocks (#2417)
     }
 
     void set(int x, int y, int z, Block block) {

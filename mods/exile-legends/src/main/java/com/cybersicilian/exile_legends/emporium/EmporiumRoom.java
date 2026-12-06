@@ -101,7 +101,7 @@ final class EmporiumRoom {
         for (int[] c : new int[][] {{-W, -D}, {W, -D}, {-W, D}, {W, D}}) {
             level.setBlock(new BlockPos(c[0], TOP - 1, c[1]), Blocks.COBWEB.defaultBlockState(), 2);
         }
-        level.setBlock(new BlockPos(-W, FLOOR + 1, 2), Blocks.CAULDRON.defaultBlockState(), 2);
+        level.setBlock(new BlockPos(-W, FLOOR + 1, 2), com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(Blocks.CAULDRON.defaultBlockState()), 2);   // #2417
         level.setBlock(new BlockPos(W, FLOOR + 1, 1), Blocks.DECORATED_POT.defaultBlockState(), 2);
         level.setBlock(new BlockPos(W, FLOOR + 1, -1), Blocks.POTTED_DEAD_BUSH.defaultBlockState(), 2);
         level.setBlock(new BlockPos(-W, FLOOR + 1, -1), Blocks.LECTERN.defaultBlockState(), 2);
