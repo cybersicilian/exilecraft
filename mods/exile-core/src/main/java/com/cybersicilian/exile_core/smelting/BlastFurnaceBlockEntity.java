@@ -4,7 +4,10 @@ import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.FACING;
 import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.HEAT;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.pottery.BlastRules;
+import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -49,6 +52,10 @@ import net.neoforged.neoforge.items.IItemHandler;
  * <p>A worker runs it through the same verbs ({@link Workable.Station}, docs/station-work.md, #692): fuel and ore in
  * from its supply as a chute would charge it, the bellows pumped whenever the blast has room for another pump while
  * there is ore in, and the metal tapped one stack at a time.
+ *
+ * <p>Upgrades standing against the shaft or hearth count as on any machine (#2405, {@link MachineUpgrades}, Act 1
+ * quality): speed shortens each smelt, efficiency burns less fuel under blast, capacity takes a bigger charge, yield
+ * sometimes taps an extra metal.
  */
 @KeepsState.Exempt("A worksite: breaking the hearth drops its charge, fuel is spent, metal is dropped.")
 public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Station {
@@ -60,6 +67,10 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     private final List<ItemStack> metal = new ArrayList<>();
     private int fuel, blast, work, height;
     private double celsius = BlastRules.AMBIENT;
+    /** The upgrades on the shaft and hearth, read at each scan. */
+    private UpgradeSearch.Result ups = UpgradeSearch.Result.NONE;
+    /** Fuel burned under blast, carried as a fraction so an efficiency upgrade can burn part of a unit a tick. */
+    private double burnDebt;
     private final IItemHandler handler = new Handler();
 
     public BlastFurnaceBlockEntity(BlockPos pos, BlockState state) {
@@ -81,8 +92,18 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     Chamber.Scan scan() {
         Chamber.Scan s = BlastFurnaceBlock.scan(level, worldPosition);
         height = s.formed() ? s.box().sizeY() : 0;
+        if (level instanceof net.minecraft.server.level.ServerLevel sl) {
+            Chamber.Box b = s.formed() ? s.box() : null;
+            UpgradeSearch.Result now = b == null ? UpgradeSearch.Result.NONE : MachineUpgrades.read(sl,
+                    MachineUpgrades.shell(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ()), MachineUpgrades.DEFAULT_SLOTS, 1);
+            MachineUpgrades.mark(sl, ups, now);
+            ups = now;
+        }
         return s;
     }
+
+    /** What the upgrades on the shaft and hearth do to this furnace (none until it is scanned). */
+    public UpgradeStats upgrades() { return ups.stats(); }
 
     // --- taking in what falls down the shaft ------------------------------------------------------------------
 
@@ -114,7 +135,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
             return n;
         }
         if (KilnRecipes.metal(level, s).isEmpty()) return 0;
-        int n = Math.min(s.getCount(), BlastRules.capacity(height) - charged());
+        int n = Math.min(s.getCount(), upgrades().scaled(BlastRules.capacity(height)) - charged());
         if (n > 0 && !simulate) {
             add(charge, s.copyWithCount(n));
             changed();
@@ -231,13 +252,19 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         if (t % 10 == 0) be.takeFalling();
         boolean blowing = be.blast > 0 && be.fuel > 0 && be.formed();
         if (be.blast > 0) be.blast--;
-        if (blowing) be.fuel = Math.max(0, be.fuel - BlastRules.BURN_PER_TICK);
+        if (blowing) {
+            be.burnDebt += BlastRules.BURN_PER_TICK * be.upgrades().fuel();
+            int burn = (int) be.burnDebt;
+            be.burnDebt -= burn;
+            be.fuel = Math.max(0, be.fuel - burn);
+        }
         else if (be.fuel > 0 && be.celsius > BlastRules.AMBIENT && t % 4 == 0) be.fuel--;
         be.celsius = BlastRules.step(be.celsius, blowing, be.fuel > 0);
         if (BlastRules.smelting(be.celsius) && !be.charge.isEmpty()) {
             be.work += BlastRules.parallel(be.height);
-            while (be.work >= BlastRules.SMELT_TICKS && !be.charge.isEmpty()) {
-                be.work -= BlastRules.SMELT_TICKS;
+            int smelt = be.upgrades().ticks(BlastRules.SMELT_TICKS);
+            while (be.work >= smelt && !be.charge.isEmpty()) {
+                be.work -= smelt;
                 be.smeltOne();
             }
         } else if (be.charge.isEmpty()) {
@@ -253,7 +280,10 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         ItemStack out = KilnRecipes.metal(level, ore);
         ore.shrink(1);
         if (ore.isEmpty()) charge.remove(0);
-        if (!out.isEmpty()) add(metal, out);
+        if (!out.isEmpty()) {
+            if (upgrades().yield() > 0 && level.random.nextDouble() < upgrades().yield()) out.grow(1);   // a yield upgrade's extra
+            add(metal, out);
+        }
         changed();
     }
 

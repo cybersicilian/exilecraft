@@ -51,6 +51,16 @@ public final class MachineUpgrades {
         });
     }
 
+    /**
+     * The cells of a box from (x0, y0, z0) to (x1, y1, z1) grown by one on every side: a chamber machine's inside and
+     * its walls (a built kiln, a bloomery's shaft), so an upgrade stands against the walls.
+     */
+    public static List<BlockPos> shell(int x0, int y0, int z0, int x1, int y1, int z1) {
+        List<BlockPos> out = new ArrayList<>();
+        for (int x = x0 - 1; x <= x1 + 1; x++) for (int y = y0 - 1; y <= y1 + 1; y++) for (int z = z0 - 1; z <= z1 + 1; z++) out.add(new BlockPos(x, y, z));
+        return out;
+    }
+
     /** Lights the upgrades that count and dims the ones that stopped counting (Oritech's {@code addon_used}). */
     public static void mark(ServerLevel level, Result before, Result now) {
         Set<Pos> on = new HashSet<>();
