@@ -70,7 +70,7 @@ public final class ProgressGameTest {
             h.fail("No loaded node is met by carrying plain items alone");
             return;
         }
-        // a logged-in player: picking items up sends to the client (carry load), which a bare body has no connection for
+        // a logged-in player: a bare body has no connection for the packets this path sends (#1764)
         ServerPlayer p = MockPlayers.join(h, "progress_carry");
         p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(1, 2, 1)));
         earnAfter(p, node);

@@ -71,6 +71,18 @@ public final class Sleepers {
         CharacterNet.showFace(p, true);
     }
 
+    /** Wakes a body waiting for its creation screen as a made character with an empty sheet (Characters.premade). */
+    static void premade(ServerPlayer p) {
+        CharacterData d = p.getData(Characters.DATA);
+        if (d.created) return;
+        d.created = true;
+        AWAITING.remove(p.getUUID());
+        roster(p).put(Characters.summary(p, System.currentTimeMillis()));
+        SleeperRegister.get(p.getServer()).setDirty();
+        p.syncData(Characters.DATA);
+        Characters.reapply(p);
+    }
+
     static void onLogout(ServerPlayer p) {
         AWAITING.remove(p.getUUID());
         Roster roster = SleeperRegister.get(p.getServer()).find(p.getUUID());

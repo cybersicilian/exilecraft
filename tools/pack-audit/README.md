@@ -12,7 +12,7 @@ A member with none of these is a gap. `check.py` exits 1 on any gap and lists th
 
 `python3 tools/pack-audit/family_fill.py [--index DIR] [--write]` fills unlisted members from the content index by each family's naming rules (in the script; `{v}` is the variant, `#tag`, `@data`, `%recipe` and `ec:` rules are described in its docstring), skipping hidden items and never touching a member that is already filled, cut or open. After adding a variant or after new content lands, run it, then `check.py --index`, and decide what is left: cut it with a reason (and a line in `docs/progression/DESIGN-CALLS.md` when it is a real choice) or open it on an issue. Do not invent item ids to turn the audit green.
 
-FamilyGameTest (`./gradlew :exile-core:runGameTestServer`, full pack for full proof) checks the listed items and tags of loaded mods in the real registries after reload; cut, open and non-item members have nothing to check there. The source audit also checks a small set of known forbidden whole-mod alternatives and the Frontier/Commons duplication; it does not prove recipes, reachable items or every redundancy row.
+FamilyGameTest (`./gradlew :exile-core:runGameTestServer`, full pack for full proof) checks the listed items and tags of loaded mods in the real registries after reload (a member with `"requires": "<modid>"`, such as a Dynamic Trees seed whose family is `only_if_loaded` that mod, is skipped when the mod is absent); cut, open and non-item members have nothing to check there. The source audit also checks a small set of known forbidden whole-mod alternatives and the Frontier/Commons duplication; it does not prove recipes, reachable items or every redundancy row.
 
 ## Source audits
 

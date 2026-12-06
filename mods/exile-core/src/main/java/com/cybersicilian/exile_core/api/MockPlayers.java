@@ -45,8 +45,8 @@ public final class MockPlayers {
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);
         NetworkRegistry.configureMockConnection(connection);
-        Characters.premade(player);   // else it waits in the creation pod, immune to harm (#1764)
         server.getPlayerList().placeNewPlayer(connection, player, cookie);
+        Characters.premade(player);   // else it waits in the creation pod, immune to harm (#1764)
         player.setGameMode(GameType.SURVIVAL);
         return player;
     }

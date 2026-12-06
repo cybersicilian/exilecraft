@@ -164,8 +164,11 @@ public final class Characters {
     /** Whether the character is made; until then the body waits (immune to harm) for the creation screen. */
     public static boolean created(Player p) { return p.getData(DATA).created; }
 
-    /** Marks the body as a made character (no species, flaws or feats), so it skips the creation pod: test players. */
-    public static void premade(Player p) { p.getData(DATA).created = true; }
+    /**
+     * Makes a logged-in body that waits in the creation pod a made character (no species, flaws or feats), as if its
+     * sheet were done: test players. Call it after login, since the change syncs to the player's client.
+     */
+    public static void premade(ServerPlayer p) { Sleepers.premade(p); }
 
     /** The character's name: its own, or the account's for a body not yet named. */
     public static String name(Player p) {
