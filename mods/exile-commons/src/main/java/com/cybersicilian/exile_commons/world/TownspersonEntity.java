@@ -353,7 +353,10 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
                 default -> conditions.add(new ServiceGate.LedgerObjective("unknown_service_gate"));
             }
         }
-        return ServiceGate.firstUnmet(conditions, context);
+        Optional<ServiceGate.Condition> unmet = ServiceGate.firstUnmet(conditions, context);
+        if (unmet.isPresent() && player instanceof net.minecraft.server.level.ServerPlayer sp && com.cybersicilian.exile_core.skills.TradePerks
+                .waives(sp, getUUID(), unmet.get() instanceof ServiceGate.MinRelationship)) return Optional.empty();   // Trade's Beloved, Persuade (#2421)
+        return unmet;
     }
 
     // Merchant: the shop this person keeps (TownShop). Offers are priced afresh for each visit and held while it lasts.
