@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**301 of 1194 perks live (25%), 893 waiting.**
+**303 of 1194 perks live (25%), 891 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -16,7 +16,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | fight | siegecraft | 2 | 15 | 15 |
 | fight | channeling | 4 | 21 | 21 |
 | fight | throwing | 4 | 15 | 15 |
-| fight | archery | 5 | 15 | 15 |
+| fight | archery | 6 | 15 | 15 |
 | fight | sentinel | 14 | 21 | 21 |
 | fight | warrior | 16 | 21 | 21 |
 | make | enchanting | 0 | 15 | 15 |
@@ -111,7 +111,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | snowball_fights | 1 | 5 | 5 |
 | odd | trapfinding | 1 | 5 | 5 |
 | odd | under_pressure | 1 | 5 | 5 |
-| odd | afterglow | 2 | 5 | 5 |
 | odd | bribery | 2 | 5 | 5 |
 | odd | corrosion | 2 | 5 | 5 |
 | odd | grounding | 2 | 5 | 5 |
@@ -120,6 +119,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | napping | 2 | 5 | 5 |
 | odd | resilience | 2 | 5 | 5 |
 | odd | vandalism | 2 | 5 | 5 |
+| odd | afterglow | 3 | 5 | 5 |
 | odd | antivenom | 3 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
 | odd | cursed | 3 | 5 | 5 |

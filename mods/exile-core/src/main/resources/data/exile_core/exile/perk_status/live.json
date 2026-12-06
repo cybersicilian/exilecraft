@@ -2,6 +2,7 @@
  "_doc": "Perk nodes that act in play; written by tools/skills/check_perks.py --write.",
  "live": [
   "afterglow.hot_touch",
+  "afterglow.take_their_dose",
   "afterglow.wash_it_off",
   "agility.kick_off",
   "agility.pace_setter",
@@ -19,6 +20,7 @@
   "arcana.pick_early",
   "arcana.resonant_soul",
   "arcana.tingle",
+  "archery.hold_breath",
   "archery.piercing",
   "archery.rain",
   "archery.snare_arrows",

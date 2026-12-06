@@ -17,11 +17,24 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /**
  * An empty hand used on someone or something (#2421): Deep Breaths' Share a Breath (clear a choking ally's lungs),
  * Under Pressure's Pass the Air (give an ally underwater half your breath), Antivenom's Suck It Out (take an ally's
- * poison into yourself) and Bomb Squad's Hot Potato (pick up a primed TNT and throw it, its fuse still burning).
+ * poison into yourself), Afterglow's Take Their Dose (half an irradiated ally's dose becomes yours) and Bomb Squad's Hot Potato (pick up a primed TNT and throw it, its fuse still burning).
  */
 public final class TouchPerks {
     public static final String SHARE_A_BREATH = "deep_breaths.share_a_breath", PASS_THE_AIR = "under_pressure.pass_the_air",
-            SUCK_IT_OUT = "antivenom.suck_it_out", HOT_POTATO = "bomb_squad.hot_potato";
+            SUCK_IT_OUT = "antivenom.suck_it_out", HOT_POTATO = "bomb_squad.hot_potato",
+            TAKE_THEIR_DOSE = "afterglow.take_their_dose";
+    /** Take Their Dose: half the radiation an ally has built up (not a sickness that has set in) moves to you. */
+    private static boolean takeDose(ServerPlayer p, Player ally) {
+        if (!(ally instanceof ServerPlayer other) || !ExileSkills.has(p, TAKE_THEIR_DOSE)) return false;
+        var theirs = com.cybersicilian.exile_core.body.ExileBody.data(other).sicknesses();
+        double half = theirs.exposure(com.cybersicilian.exile.rules.body.Sickness.RADIATION_SICKNESS) / 2;
+        if (half <= 0) return false;
+        theirs.ease(com.cybersicilian.exile.rules.body.Sickness.RADIATION_SICKNESS, half, 0);
+        com.cybersicilian.exile_core.body.ExileBody.expose(p, com.cybersicilian.exile.rules.body.Sickness.RADIATION_SICKNESS, half);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 0.5F);
+        return true;
+    }
+
     /** Hot Potato: how hard the TNT is thrown along your look. */
     static final double THROW = 1.1;
 
@@ -36,7 +49,7 @@ public final class TouchPerks {
                 || !NicheActs.real(p)) return;
         boolean done = switch (e.getTarget()) {
             case PrimedTnt tnt -> hotPotato(p, tnt);
-            case Player ally -> breathe(p, ally) || suckOut(p, ally);
+            case Player ally -> breathe(p, ally) || suckOut(p, ally) || takeDose(p, ally);
             default -> false;
         };
         if (done) {
@@ -70,6 +83,18 @@ public final class TouchPerks {
         ally.removeEffect(MobEffects.POISON);
         p.addEffect(new MobEffectInstance(MobEffects.POISON, poison.getDuration(), poison.getAmplifier()));
         p.level().playSound(null, p.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6F, 0.6F);
+        return true;
+    }
+
+    /** Take Their Dose: half the radiation an ally has built up (not a sickness that has set in) moves to you. */
+    private static boolean takeDose(ServerPlayer p, Player ally) {
+        if (!(ally instanceof ServerPlayer other) || !ExileSkills.has(p, TAKE_THEIR_DOSE)) return false;
+        var theirs = com.cybersicilian.exile_core.body.ExileBody.data(other).sicknesses();
+        double half = theirs.exposure(com.cybersicilian.exile.rules.body.Sickness.RADIATION_SICKNESS) / 2;
+        if (half <= 0) return false;
+        theirs.ease(com.cybersicilian.exile.rules.body.Sickness.RADIATION_SICKNESS, half, 0);
+        com.cybersicilian.exile_core.body.ExileBody.expose(p, com.cybersicilian.exile.rules.body.Sickness.RADIATION_SICKNESS, half);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 0.5F);
         return true;
     }
 
