@@ -272,6 +272,23 @@ public final class FoodEvents {
         }
     }
 
+    /**
+     * A meal crafted from tainted ingredients carries their load (#2456); the grid still holds them when this fires.
+     * Recipes that keep the ingredient itself (salting) already copy it.
+     */
+    @SubscribeEvent
+    public void onCraftedCarry(PlayerEvent.ItemCraftedEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer)) return;
+        ItemStack out = event.getCrafting();
+        if (out.has(ExileFood.TOXINS.get()) || FoodStacks.food(out) == null) return;
+        java.util.List<ItemStack> in = new java.util.ArrayList<>();
+        for (int i = 0; i < event.getInventory().getContainerSize(); i++) {
+            ItemStack s = event.getInventory().getItem(i);
+            if (!s.isEmpty()) in.add(s.copyWithCount(1));
+        }
+        GrownWhere.carry(out, in);
+    }
+
     /** Taking cooked food out of a furnace or smoker is cooking it. */
     @SubscribeEvent
     public void onSmelted(PlayerEvent.ItemSmeltedEvent event) {

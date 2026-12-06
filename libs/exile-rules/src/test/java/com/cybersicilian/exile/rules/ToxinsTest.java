@@ -82,4 +82,13 @@ class ToxinsTest {
         assertFalse(GrowRoom.judge(null, GrowRoom.CLEAN_AIR, GrowRoom.Spec.DEFAULT, GrowRoomTest.CLEAN).passes(),
                 "an open field is no greenhouse");
     }
+
+    @org.junit.jupiter.api.Test
+    void aDishCarriesItsIngredientsLoadSharedOverWhatItMakes() {
+        Toxins.Load potato = new Toxins.Load(3, 2);
+        java.util.List<Toxins.Load> in = java.util.List.of(potato, potato, Toxins.Load.NONE);
+        org.junit.jupiter.api.Assertions.assertEquals(new Toxins.Load(6, 4), Toxins.Load.dish(in, 1));
+        org.junit.jupiter.api.Assertions.assertEquals(new Toxins.Load(2, 2), Toxins.Load.dish(in, 3), "rounded up");
+        org.junit.jupiter.api.Assertions.assertTrue(Toxins.Load.dish(java.util.List.of(Toxins.Load.NONE), 2).clean());
+    }
 }

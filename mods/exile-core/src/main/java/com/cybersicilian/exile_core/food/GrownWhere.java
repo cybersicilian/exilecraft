@@ -78,6 +78,22 @@ public final class GrownWhere extends LootModifier {
         return l == null ? Toxins.Load.NONE : l;
     }
 
+    /**
+     * Stamps {@code dish} with what its {@code ingredients} carried (#2456, {@link Toxins.Load#dish}): each ingredient
+     * stack counts once per item, shared over the dish stack's count. A clean meal stays unstamped.
+     */
+    public static void carry(ItemStack dish, Iterable<ItemStack> ingredients) {
+        if (dish.isEmpty() || FoodStacks.food(dish) == null) return;
+        java.util.List<Toxins.Load> loads = new java.util.ArrayList<>();
+        for (ItemStack in : ingredients) {
+            Toxins.Load l = load(in);
+            if (!l.clean()) for (int i = 0; i < Math.max(1, in.getCount()); i++) loads.add(l);
+        }
+        if (loads.isEmpty()) return;
+        Toxins.Load load = Toxins.Load.dish(loads, dish.getCount());
+        if (!load.clean()) dish.set(ExileFood.TOXINS.get(), Toxins.Load.worse(load(dish), load));
+    }
+
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
         BlockState state = context.getParamOrNull(LootContextParams.BLOCK_STATE);

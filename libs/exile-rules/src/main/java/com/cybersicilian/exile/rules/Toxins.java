@@ -34,6 +34,17 @@ public final class Toxins {
         /** Two loads together: what eating adds to a body (#981). */
         public Load plus(Load o) { return new Load(mercury + o.mercury, arsenic + o.arsenic); }
 
+        /**
+         * A dish made from tainted ingredients (#2456): their loads added up (one per ingredient item) and shared over
+         * the {@code dishes} the recipe makes, rounded up, so cooking never washes metal out.
+         */
+        public static Load dish(java.util.List<Load> ingredients, int dishes) {
+            int hg = 0, as = 0;
+            for (Load l : ingredients) { hg += l.mercury; as += l.arsenic; }
+            int n = Math.max(1, dishes);
+            return new Load((hg + n - 1) / n, (as + n - 1) / n);
+        }
+
         /** Two tainted stacks merged: the higher of each metal, so a merge never makes food safer. */
         public static Load worse(Load a, Load b) {
             return new Load(Math.max(a.mercury, b.mercury), Math.max(a.arsenic, b.arsenic));
