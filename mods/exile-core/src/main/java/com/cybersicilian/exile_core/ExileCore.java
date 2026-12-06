@@ -222,6 +222,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.RestPerks.init();   // Break Fast, Light Feet, Walk It Off, Cannonball, Catnap, Well Rested (#2421)
         com.cybersicilian.exile_core.skills.MovePerks.init();   // Pounce, Bounce, Barge, Kick Up Dust, Distraction, Trail Gone Cold (#2421)
         com.cybersicilian.exile_core.skills.NightPerks.init();   // Phantom Bait, Zombie Walk, Frostbite, Frosted Breath, Deep Dweller (#2421)
+        com.cybersicilian.exile_core.skills.WildPerks.init();   // Eye of the Storm, Static, Gills, Wolf Kin, Hamstring, Bull, Warning Shot (#2421)
         com.cybersicilian.exile_core.skills.ThrownStones.init();   // a dropped stone: Pebble Drop, Distraction (#2421)
         com.cybersicilian.exile_core.skills.LichPerks.init();   // Lich: Chill Touch (#2421)
         com.cybersicilian.exile_core.skills.ResiliencePerks.init();   // Resilience: Callus (#2421)

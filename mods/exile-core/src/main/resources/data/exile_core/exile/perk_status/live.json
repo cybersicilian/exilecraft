@@ -133,6 +133,7 @@
   "insomnia.witching_hour",
   "insomnia.zombie_walk",
   "intimidation.knuckle_crack",
+  "intimidation.warning_shot",
   "jumping.bounce",
   "jumping.pounce",
   "last_legs.bad_omen",
@@ -234,10 +235,13 @@
   "standing_still.coiled",
   "standing_still.immovable_object",
   "standing_still.steady",
+  "storm_chasing.eye_of_the_storm",
+  "storm_chasing.static",
   "survivor.camp_cure",
   "survivor.left_for_dead",
   "survivor.too_stubborn",
   "swimming.breaststroke",
+  "swimming.gills",
   "swimming.lungful",
   "tailoring.expedition_kit",
   "tailoring.glider",
@@ -251,6 +255,7 @@
   "vampire.fade",
   "vampire.shadow_walk",
   "vandalism.brick_through_the_window",
+  "vandalism.bull_in_a_china_shop",
   "warrior.bleed",
   "warrior.brace",
   "warrior.charge",
@@ -269,6 +274,8 @@
   "warrior.whet",
   "wayfarer.fellow_travellers",
   "wayfarer.hit_the_ground_running",
-  "wayfarer.safe_passage"
+  "wayfarer.safe_passage",
+  "werewolf.hamstring",
+  "werewolf.wolf_kin"
  ]
 }
