@@ -29,6 +29,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Fasting's Break Fast</b>: the first meal after a whole day without one knits every limb.</li>
  *   <li><b>Fasting's Light on Your Feet</b>: while you're hungry (a quarter of your calories or less) you jump higher
  *       and falls hurt half as much.</li>
+ *   <li><b>Fasting's Hollow</b>: while you're hungry, creatures that hunt by scent (wolves, foxes, bears, hoglins) can't
+ *       take you as their mark, unless you've hurt them.</li>
  *   <li><b>Falling's Walk It Off</b>: for a minute after a fall hurts you, every second you walk knits a little.</li>
  *   <li><b>Falling's Cannonball</b>: dropping 8 blocks or more into water throws it out: fires within 3 blocks go out
  *       and the foes there are soaked and slowed.</li>
@@ -40,7 +42,11 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class RestPerks {
     public static final String BREAK_FAST = "fasting.break_fast", LIGHT_FEET = "fasting.light_on_your_feet",
             WALK_IT_OFF = "falling.walk_it_off", CANNONBALL = "falling.cannonball", CATNAP = "napping.catnap",
-            WELL_RESTED = "napping.well_rested";
+            WELL_RESTED = "napping.well_rested", HOLLOW = "fasting.hollow";
+    /** Hollow: creatures that hunt by scent (entity tag {@code exile_core:hunts_by_scent}). */
+    static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> SCENT = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ENTITY_TYPE,
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(com.cybersicilian.exile_core.ExileCore.MODID, "hunts_by_scent"));
     static final String KEY = "exile_rest";
     /** Break Fast: a whole day without a meal (ticks). */
     static final long FAST = 24000;
@@ -66,6 +72,7 @@ public final class RestPerks {
         NeoForge.EVENT_BUS.addListener(RestPerks::onTick);
         NeoForge.EVENT_BUS.addListener(RestPerks::onBed);
         NeoForge.EVENT_BUS.addListener(RestPerks::onWake);
+        NeoForge.EVENT_BUS.addListener(RestPerks::onScent);
     }
 
     private static CompoundTag data(ServerPlayer p) {
@@ -142,5 +149,11 @@ public final class RestPerks {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.wakeImmediately() || !NicheActs.real(p)) return;
         boolean home = p.getSleepingPos().map(bed -> Houses.isHomeBed(p.serverLevel(), bed)).orElse(false);
         if (home && ExileSkills.has(p, WELL_RESTED)) p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, MORNING, 0));
+    }
+
+    /** Hollow: a scent hunter loses a hungry player it hasn't been hurt by. */
+    private static void onScent(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent e) {
+        if (e.getNewAboutToBeSetTarget() instanceof ServerPlayer p && e.getEntity().getType().is(SCENT)
+                && e.getEntity().getLastHurtByMob() != p && NicheActs.real(p) && hungry(p) && ExileSkills.has(p, HOLLOW)) e.setCanceled(true);
     }
 }

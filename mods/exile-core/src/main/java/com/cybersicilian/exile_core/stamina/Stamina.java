@@ -38,6 +38,8 @@ public final class Stamina {
     public static final float SPRINT_PER_SECOND = 8.0F;
     public static final float SWIM_PER_SECOND = 8.0F;
     public static final float JUMP_COST = 5.0F;
+    /** Jumping's Hop to It: a jump costs no stamina. */
+    public static final String HOP_TO_IT = "jumping.hop_to_it";
     public static final float MELEE_COST = 4.0F;
     public static final float REGEN_PER_SECOND = 20.0F;
     public static final int REGEN_DELAY_TICKS = 20;
@@ -109,7 +111,7 @@ public final class Stamina {
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener(Stamina::tick);
         game.addListener((LivingEvent.LivingJumpEvent e) -> {
-            if (e.getEntity() instanceof ServerPlayer player) spend(player, JUMP_COST);
+            if (e.getEntity() instanceof ServerPlayer player && !ExileSkills.has(player, HOP_TO_IT)) spend(player, JUMP_COST);   // Jumping's Hop to It (#2421)
         });
         game.addListener((AttackEntityEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer player) melee(player);

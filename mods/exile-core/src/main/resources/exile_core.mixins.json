@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AnimalAteMixin",
+    "SoftFeetMixin",
     "ChickenLayMixin",
     "SheepRegrowMixin",
     "WoolyCowRegrowMixin",
