@@ -1,0 +1,207 @@
+# Combat balance and the difficulty curve
+
+Plan started 2026-12-06 (Ian: "let's start planning out game balance and progression balance especially as mobs get
+more difficult"). This is the plan and its defaults. Ian's calls are in [DESIGN-CALLS.md](DESIGN-CALLS.md) § Combat balance; the open
+work is on the issues in § Order of work.
+
+## Where things stand today
+
+What the pack already has, checked in code on 2026-12-06:
+
+| Piece | Where | What it does | Gap |
+|---|---|---|---|
+| Mob level 1 to 100 | `exile_core/event/MobLevels`, `MobLevelTable`, `data/exile_core/exile/mob_levels/` | Stamps `exile_core:level` on spawn from bands (entity, structure, biome, dimension; most specific wins). 200 bands: about 195 by entity from the ledger, plus `aether.json` | **The level changes no stats.** It only scales skill XP (`SkillRules.levelGapFactor`, ±5% a level, 0.1x to 2x). Places have almost no bands: the Nether, Undergarden, Core, Welkin, Moon and Reaches are unbanded |
+| Act bands | `Scaling.ACT_BANDS`, copied in `tools/progression/pacing.py` | Act 0 is 1-5, Act 5 is 36-45, Act 10 is 85-100 | Moves to 1-999 (Ian's card, 2026-12-06; § The level scale) |
+| Monster growth | `Scaling.monsterMultiplier`, `RulesConfig.monsterGrowth = 1.045` | 1.045^(level-1): x1.5 an act, x78 at 100, for health and damage alike | **Never called.** And one factor for both is wrong (see the health/damage split below) |
+| Boss party scaling | `PartyScaling`, `Scaling.partyHealthFactor` | Health x(1 + 0.75(n-1)): x3.25 for four | Bosses only; ordinary mobs don't scale with the party |
+| Boss fairness | `boss/AttackDirector` | Tell cap, landing spacing, per-player grace | "Damage as a share of on-band health" is still owed: it needs the yardstick below |
+| Boss telemetry | `/exile trial`, `exile-trials/fights/` | Ian plays bosses immortal and feeds fight JSON to an assistant | Bosses only |
+| Elites | Apotheosis world tiers, `exile_tinkers/bridge/WorldTiers` | Tier follows the player's act (Haven 0-1 ... Pinnacle 9-11): affixed elites and loot | Tuned by Apotheosis defaults, not against our acts |
+| Resistances | `Resists`, [resistances.md](../resistances.md) | DCSS pips on worn things | "First pass: no balancing". Few mobs deal typed harm yet, so pips rarely matter |
+| Mob stats | each mod's own | Mowzie's, Alex's Mobs, Aether, Variants&Ventures, Enderman Overhaul, ... all ship their own numbers | Nothing ties a mod's numbers to the act it sits in. A level 60 mob from one mod can be weaker than a level 10 mob from another |
+
+So the pack labels difficulty but doesn't make it. The plan below makes the label true, then makes difficulty rise
+through what mobs *do*, not only their numbers.
+
+## Done looks like
+
+1. A table, generated from data, of every hostile mob's health and damage against the on-band player of its act, with
+   no mob outside its role's target window (a check in `tools/progression/`, like `check_ladder.py`).
+2. In game, a mob's level means something you can feel and see: on its look-at card, and in how many hits it takes and
+   how hard it hits.
+3. Every act brings at least two new threat verbs, each with two or more answers from that act's kit
+   (rule 13, many roads).
+
+## The level scale: 1 to 999
+
+**Ian's card (2026-12-06): mob levels run 1 to 999**, the character level's scale (#1835). The globe's area rings
+already use it (`ring_levels` in `exile_wilderness/geography/overworld.json`: Wake 1-60, settling 60-180, frontier
+180-350, hardlands 350-550, outlands 550-800, beyond 800-999), so a mob's level, a place's recommended level and the
+character level become one number a player can compare at a glance.
+
+Agent defaults (rule 10), changeable in one table:
+
+| Act | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mob levels | 1-50 | 50-120 | 120-200 | 200-280 | 280-360 | 360-450 | 450-550 | 550-650 | 650-750 | 750-850 | 850-999 |
+
+- The old bands times ten, so every band, ledger row and rarity gate (5/20/36/55/75 become 50/200/360/550/750) moves
+  by one rule, and the rings line up: the Wake is Acts 0-1, the frontier Acts 3-4, the outlands Acts 7-9.
+- **The XP gap rule keeps working:** it compares a weapon skill (1-99) with the mob's level divided by ten, at the same
+  ±5% a step and 0.1x to 2x clamp.
+- `LevelBands.Band` accepts up to 999; `Scaling.ACT_BANDS` stays the one source and `pacing.py` reads it instead of a
+  copy.
+- Within a band, a level is a fine step (about 1% harder each level at the steep curve), so one level more never
+  matters and fifty always does.
+
+## The method: a yardstick, then budgets
+
+Balance from first principles has one denominator: **the on-band player**, the kit a player of that act can be
+expected to have. Every mob, elite and boss is then a budget in that player's units (hits to kill, hits to die), so
+the numbers stay right when the player side changes.
+
+### 1. The yardstick (one row per act)
+
+Computed by a tool from the data the pack already holds, never typed by hand:
+
+| Column | From |
+|---|---|
+| Damage per hit and per second, by archetype (melee, ranged, magic, summoning) | Tinkers material stats for the act's head/limb materials ([ladder.md](ladder.md)), plus the act's usual modifiers, plus the skill's flat bonus at the band's middle level ([passives.md](passives.md)) |
+| Effective health | Hearts (base, species, passives), armour and toughness from the act's Tinkers armour materials, after vanilla's armour formula |
+| Resistance pips | The act's armour materials and clothes (`material_resists`, `resistances.json`) |
+| Healing per minute | Food, brews, Warding at the act |
+
+Output: `docs/progression/balance/yardstick.json` and a generated table here. Tool: `tools/progression/yardstick.py`.
+
+### 2. Budgets by role, rising steeply
+
+A mob's role is how it threatens you; its level picks the act's yardstick. The windows below are **Act 0's**.
+
+**The curve rises steeply (Ian's card, 2026-12-06).** An on-band fight gets about 25% harder each act, split evenly:
+hits to kill and the hit's share each grow x1.118 an act, so by Act 10 both are about x3. An Act 10 common takes 9-15
+on-band hits and each of its hits takes a quarter to a third of you. Two caps keep it fair: a common's or skirmisher's
+hit never passes 35% of on-band health, and a bruiser's 50%; past a cap, the rest of the rise goes into hits to kill.
+The late game asks for preparation (pips, the right weapon for the foe, broken limbs), which is where the verbs below
+come in.
+
+| Role | Hits to kill it (on-band melee, Act 0) | Its hit, as a share of on-band effective health (Act 0) | Notes |
+|---|---|---|---|
+| Swarm (rats, imps, slimes' children) | 1-2 | 3-5% | Danger is in numbers |
+| Common (zombie cousins, biome creepers) | 3-5 | 8-12% | You survive about ten of its hits |
+| Bruiser (fallen knights, mutants) | 8-12 | 15-20% | Slow, telegraphed |
+| Skirmisher (fast, ranged) | 2-4 | 6-10% | Hard to pin, not to kill |
+| Elite (Apotheosis affixed) | x2-3 its base role | x1.25 | Plus one affix verb |
+| Mid-boss | 30-60 s solo | 20-30% big hits, telegraphed | Party-scaled like bosses |
+| Boss | 3-6 min solo | 30-45% big hits, 5-10% chip | AttackDirector already holds the fairness rules |
+
+A creeper's blast is its own row: up to 50% on band, never a one-shot at full health on band.
+
+### 3. Split health from damage
+
+One growth factor for both breaks the game: armour in vanilla's formula tops out at 80% reduction, and hearts barely
+grow, so mob damage x78 at level 100 one-shots any kit. The budgets above fix this by construction: **health follows the
+player's damage**, which grows a lot (Tinkers materials, modifiers, skill bonuses), and **damage follows the player's
+effective health**, which grows little. Expect roughly x30-80 health and x4-8 damage across the whole game; the tool
+reports the real figures. `monsterGrowth` becomes two values (or goes away, replaced by the yardstick).
+
+### 4. Normalise each mob to its band, keeping its shape
+
+On spawn, Exile Core already stamps the level (`MobLevels.onSpawn`). It then also sets the mob's max health, attack
+damage and armour so they land in its role's window at that level. **The mob's own ratio stays**: a mod's glass cannon
+stays a glass cannon, only its totals move. Per-entity data, generated, so no mob gets bespoke code:
+
+```json
+{ "entity": "variantsandventures:gelid", "role": "common", "damage_type": "cold" }
+```
+
+The generator reads each mob's native attributes (dumped once from a booted server, `/exile balance dump`) and writes
+the multipliers; the spawn hook only applies them. Bosses keep their hand-tuned numbers and use the yardstick only for
+the AttackDirector's "share of on-band health".
+
+### 5. Where a level comes from: the place
+
+A mob's level comes from **where it stands**, then from what it is: biome, structure and dimension bands first, the
+entity band as a fallback. Never from the player's act: the world stays a map you read (soft gates, README rule 12),
+and walking a level 20 kit into a level 50 cave should be a warning, not a matched fight. Bands owed:
+
+- Dimensions: Undergarden, Nether, Core, Welkin, Moon, each Reach.
+- Structures: every dungeon on the ledger already has an act; give each a band.
+- The globe: distance from the Wake and latitude bands on the overworld (the poles and the far side harder), so
+  wandering out is its own soft gate. Ties to [globe.md](../globe.md).
+
+Within a band, depth or a structure's floor can add a few levels (the Ziggurat already runs Act 3 to past Act 10).
+
+### 6. Show the level
+
+The look-at card (Jade) and the bestiary show the level against yours: white on band, yellow a band above, red two or
+more, grey below (icons before words: a skull pip count, not text). A red mob is the soft gate made visible.
+
+## Rising difficulty: verbs, not numbers
+
+Numbers keep an on-band fight steady. What makes the game harder as acts rise is what mobs **do**. Each act adds
+threat verbs, and each threat has two or more answers in that act's kit (combat-classes ladder, resistances, tools).
+First draft, to be filled against the bestiary:
+
+| Act | New threat verbs | Answers in that act's kit |
+|---|---|---|
+| 0 | Melee rush; night; packs of wolves | Shield, spear reach, fire, walls |
+| 1 | Ranged foes (Verdant skeletons); poison | Cover, shields, Poison pips, antidote brews |
+| 2 | Undead that rise again; flyers | Silver (undead bane), sling and bow, roofs |
+| 3 | Elemental harm (frost, shock) in its biomes; water foes | Resistance pips, bronze, the electric line's wards |
+| 4 | Armour that shrugs blunt or edge (the mace dents, the pick pierces); breachers that dig | Weapon choice by foe, obsidian walls, turrets |
+| 5 | Casters that buff and summon; heat zones | Weighted pommel breaks casts, Fire pips, cobalt |
+| 6 | Hunters by sound; darkness | Hushed (echo), light, sneaking |
+| 7 | Withering and decay; swarms that drain | Decay pips, silver wards, area weapons |
+| 8 | Teleporters and displacers; void falls | Displace, anchors, slow fall |
+| 9 | Siege: walkers and drills against your base | Siegecraft, turrets, Create defences |
+| 10 | The Reaches: each one's own harm, stacked | Full pip sets, Reach foci |
+
+The **limb system** (`PartedMob`, Monster Expansion parts) is the main lever here: a later mob's armoured part, its
+weak spot, a limb you can break to stop one attack. It rewards skill over stats, which is the fairness rule the bosses
+already follow.
+
+**Apotheosis elites:** keep world tiers on the act, but tune each tier's elite chance and affix list so an elite's
+affix is one of that act's verbs (no Act 2 elite that teleports).
+
+## Multiplayer
+
+The pack is mostly played in groups. Bosses already scale health x(1 + 0.75(n-1)). **Ordinary mobs scale both ways
+(Ian's card, 2026-12-06): more of them and tougher.** Per extra player within 48 blocks, counted at spawn and capped
+at four players, defaults: spawn groups +35%, health +25% (x1.75 for four), elite chance +5 points. Damage is not
+scaled: the hit-share caps hold whatever the party size. Counted at spawn, so a solo player meeting a mob after the
+party leaves still faces the party's mob; that is the price of the place being shared.
+
+## Death and recovery
+
+Felt difficulty is half the cost of losing. Today: full inventory and half the purse into a GraveStone grave. This plan
+doesn't change it, but the budgets assume a death costs a trip back, not the kit. If deaths feel too cheap at high acts,
+the lever is the grave's place (harder bands), not harsher penalties.
+
+## Tools and checks
+
+| Tool | What it does | Status |
+|---|---|---|
+| `/exile balance dump` | Writes every registered living entity's native attributes to JSON, once per mod change | to build |
+| `tools/progression/yardstick.py` | The on-band player per act, from Tinkers, armour, passives and resistances data | to build |
+| `tools/progression/mob_budgets.py` | Joins the dump, the bands and roles; writes the per-entity multipliers and the hits matrix (player act x mob level), and fails on any mob outside its window | to build |
+| Field telemetry | `/exile trial` extended to ordinary fights: hits taken and dealt per mob, by act, into `exile-trials/fights/` | to build |
+
+## Order of work
+
+Ian's calls (2026-12-06): levels 1 to 999, steep rise, place-first levels, normalise every mob, party scales numbers and toughness.
+The verb side (one affix table, later forms add a behaviour, armour bars, provocation) is proposed in
+[mobs-for-scaling](../inspiration/2026-12-06-mobs-for-scaling.md) and waits on its calls (#2472); this doc owns the numbers.
+
+| # | Step | Issue |
+|---|---|---|
+| 1 | The yardstick: the on-band player per act (the riskiest unknown: what the player side really grows by) | [#2255](https://github.com/cybersicilian/exilecraft/issues/2255) |
+| 2 | Levels to 999: bands times ten, `LevelBands` to 999, XP gap on level / 10 | [#1835](https://github.com/cybersicilian/exilecraft/issues/1835) |
+| 3 | Attribute dump, a role per hostile mob, the budget check, the spawn-time normaliser | [#2250](https://github.com/cybersicilian/exilecraft/issues/2250) |
+| 4 | Place bands: dimensions, structures, globe rings | [#2474](https://github.com/cybersicilian/exilecraft/issues/2474) |
+| 5 | The level shown on the look-at card and in the bestiary | [#2475](https://github.com/cybersicilian/exilecraft/issues/2475) |
+| 6 | Party scaling for ordinary mobs | [#2476](https://github.com/cybersicilian/exilecraft/issues/2476) |
+| 7 | Threat verbs per act and Apotheosis elite tuning | [#2472](https://github.com/cybersicilian/exilecraft/issues/2472) |
+| 8 | Telemetry for ordinary fights, then a playtest | [#2477](https://github.com/cybersicilian/exilecraft/issues/2477) |
+| - | Resistances balanced once mobs deal typed harm | [#1800](https://github.com/cybersicilian/exilecraft/issues/1800) |
+
+Nothing here has been built or booted yet.

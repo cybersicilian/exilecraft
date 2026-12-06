@@ -7603,3 +7603,22 @@ spellcraft.md names an obsidian shaft for Heatsink and raw Resonium for Unstable
 vessel stats. Defaults: **Heatsink** goes on the scorched stone shaft (the Foundry's fired stone, the nearest to
 obsidian among shaft materials), **Unstable** on the shardglass crystal ("grown in shards"; it had no trait). Copper,
 silver and starglass take theirs as written. Swap either by moving one perStat line in its material's traits file.
+
+## Combat balance and the difficulty curve (2026-12-06, Ian's cards)
+
+Plan in [balance.md](balance.md). Four cards:
+
+1. **Curve: steep rise.** An on-band fight gets about 25% harder each act (hits to kill and hit share each x1.118 an
+   act, about x3 by Act 10), on top of new threat verbs each act. Agent caps for fairness: a common's hit never passes
+   35% of on-band health, a bruiser's 50%; past them the rise goes into hits to kill. Options were gentle (~10%),
+   steady, steep.
+2. **A mob's level comes from the place first** (biome, structure, dimension, globe distance), the entity band as a
+   fallback, never the player's act. Options were place first, mob type only, follow the player.
+3. **Normalise every hostile mob** to its role's window at its level on spawn, keeping its own health/damage ratio.
+   Options were normalise all, outliers only, a flat 1.045^level multiplier.
+4. **Party scaling for ordinary mobs: more of them and tougher** (Ian's own answer; the options offered one or the
+   other). Agent defaults: per extra player within 48 blocks, capped at four, groups +35%, health +25%, elite chance
+   +5 points; damage unscaled.
+5. **Mob levels run 1 to 999** (#1835, confirmed by card; the option was keeping 1-100). Agent defaults: act bands
+   are the old ones times ten (Act 0 1-50 ... Act 10 850-999), lining up with the globe's `ring_levels`; rarity gates
+   move with them; the XP gap compares a weapon skill with the mob's level divided by ten.
