@@ -61,7 +61,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | `naturalist:ant*` Ant hill and ants | item | 1 | Jungle and savanna ant hills |  | none | Obtainable from Act 1; made of pack materials, no vanilla gear. |
 | `naturalist:music_disc_*` Music discs | item | 1 | Loot |  | none | Obtainable from Act 1; made of pack materials, no vanilla gear. |
 | `naturalist:scorpion_poison_gland` Scorpion Poison Gland | item | 1 | Scorpions |  | none; Melts to 500 mB of Tinkers venom (venombone: poison); alchemy: toxic | Obtainable from Act 1; made of pack materials, no vanilla gear. |
-| `mob:naturalist:mammoth` Mammoth | mob | 2 | Found in snowy; level band 20 |  | none; Scientific name Mammuthus primigenius | Obtainable from Act 2; made of pack materials, no vanilla gear. |
+| `mob:naturalist:mammoth` Mammoth | mob | 2 | Found in snowy; level band 20 |  | none; Scientific name Mammuthus primigenius; Naturalist 2.0.7 inherits the elephant pack: tame a calf with five cakes, fit an adult with a chest, sneak-use to open 25 cargo slots (#1715; in-game verification pending) | Obtainable from Act 2; made of pack materials, no vanilla gear. |
 | `mob:naturalist:vulture` Vulture | mob | 3 | Found in badlands; level band 30 |  | none; Scientific name Cathartes aura | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 | `mob:naturalist:giant_isopod` Giant Isopod, `mob:naturalist:whale` Whale | mob | 3 | Found in deep ocean; level band 30 |  | none | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 | `mob:naturalist:desert_scorpion` Desert Scorpion, `mob:naturalist:lizard` Lizard | mob | 3 | Found in desert; level band 30 |  | none | Obtainable from Act 3; made of pack materials, no vanilla gear. |

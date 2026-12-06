@@ -67,6 +67,8 @@ def load() -> dict:
     station_act: dict[str, int] = {}
     for f in glob.glob(os.path.join(ROOT, LADDERS, "*.json")):
         for t in json.load(open(f, encoding="utf-8")).get("tiers", []):
+            if "station" not in t or "act" not in t:
+                continue
             sid = t["station"].replace("exile_core:", "exile:")
             station_act[sid] = min(station_act.get(sid, 99), t["act"])
     for r in rows:  # a station that is itself a ledger part arrives at that part's act

@@ -17,7 +17,7 @@ Not cited by the ladder or problems.json.
 ## Automated checks
 
 - CI: `build.py --check` (row format, the map), `check_ladder.py --check` (ladder `by` refs), `recipe_rules.py check` (cut and recipe rows), `packwiz_hash.py --check`.
-- GameTests (own tree, or naming `exile_command:`): `AlarmGameTest`, `CommandGameTest`, `CommandingGameTest`, `CrateHaulGameTest`, `MenderGameTest`, `PlanGameTest`, `RoleGameTest`, `RtsGameTest`, `SquadGameTest`, `StationHandGameTest`, `SyncCostGameTest`.
+- GameTests (own tree, or naming `exile_command:`): `AlarmGameTest`, `CommandGameTest`, `CommandingGameTest`, `CrateHaulGameTest`, `FieldGameTest`, `GuardPostGameTest`, `HiredDistrictGameTest`, `MenderGameTest`, `MineGameTest`, `PastureGameTest`, `PegGameTest`, `PlanGameTest`, `RealWorkGameTest`, `RoadGameTest`, `RoleGameTest`, `RtsGameTest`, `SquadGameTest`, `StationHandGameTest`, `SyncCostGameTest`, `TownReadoutGameTest`, `TurretFeedGameTest`, `WoodlotGameTest`, `ZoningGameTest`.
 - Not in CI: `regen.sh --check` (pacing, holes, bench, duplicate recipes, roles), the boot test.
 
 ## Balance flags

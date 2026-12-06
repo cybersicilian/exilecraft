@@ -566,7 +566,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 |---|---|---|
 | Create: Protection Pixel | Modrinth has 1.20.1 only | Out unless a CurseForge 1.21.1 build turns up; its armor would be reshaped to Tinkers anyway |
 | Create: Overdrive | Only modpacks by that name on Modrinth (no addon) | Out until the addon is identified |
-| Destroy, Northstar, Interactive, Steam 'n' Rails official, Dynamic Village, Blazing Hot | 1.20.1 only (design doc) | Out unless ported |
+| Destroy, Interactive, Steam 'n' Rails official, Dynamic Village | 1.20.1 only (design doc) | Out unless ported |
 | Debugify | Modrinth's 1.21.1 builds are Fabric only (Forge builds stop before 1.21) | Out (asked for 2026-11-29). It patches vanilla bugs from Mojira; no NeoForge port exists to take its place |
 | Euphonium | Its NeoForge build is a Fabric jar that needs Sinytra Connector and Forgified Fabric API | Port it natively and let it replace AmbientSounds (Ian, 2026-11-29, [#612](https://github.com/cybersicilian/exilecraft/issues/612)) |
 | Exordium | Modrinth's 1.21.1 builds are Fabric only | Out (asked for 2026-11-29) until a NeoForge port appears |
@@ -576,6 +576,17 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | Biomancy | Forge 1.20.1 only (Modrinth), MIT | Out as a mod (Ian, 2026-11-29): its ideas (flesh machines, bio-mutation) fold into Exile: SCP instead of a port (#757) |
 | Convenient Name Tags | Fabric only, stops at 1.20.1 (Apache-2.0) | Asked for 2026-11-29: renaming a name tag from the hand becomes an Exile Core feature (#897) |
 | Trackwork | Forge 1.18.2 and 1.20.1 only, and built on Valkyrien Skies 2, which the pack doesn't use | Out (asked for 2026-11-29): Create Aeronautics bundles Offroad (wheels and suspension on Sable), which does the job |
+
+## Has a NeoForge 1.21.1 build now, not taken
+
+Once listed as 1.20.1 only; the 5 Dec capability audit (`docs/plans/mod-capabilities-1205.md`, #2372) found NeoForge 1.21.1 builds. None is in the pack.
+
+| Mod | Build | Verdict |
+|---|---|---|
+| Northstar Redux | NeoForge 1.21.1 | Skip: a second space spine beside Cosmonautics and CelesTech (rule 1) |
+| Create: Vintage Improvements (unofficial port) | 1.6.5 | Consider only its helve hammer and lathe for the factory rungs; the port's contents are unverified |
+| Create: Blazing Hot | NeoForge 1.21.1 | Not taken; would need a ledger pass against the heat sources the pack already has before it comes in |
+| Bosses of Mass Destruction | 1.3.3 (Forge port) | Consider as side bosses by ring; its XP drops would be turned off (no XP rule) |
 
 ## Not added on purpose
 

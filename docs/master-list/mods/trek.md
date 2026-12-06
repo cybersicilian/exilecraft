@@ -58,7 +58,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `loot:trek:*` Trek chests, vaults, keys and archaeolo… | loot | 0 | per structure (Acts 0-5) |  | datapack; 89 tables rewritten by the pack's loot rules at their structure's act; mob equipment emptied | Drops only as stated (datapack), not before Act 0. |
+| `loot:trek:*` Trek chests, vaults, keys and archaeolo… | loot | 0 | per structure (Acts 0-5) |  | datapack; 89 tables rewritten by the pack's loot rules at their structure's act; mob equipment by scrub_gear_loot.py as Tinkers builds | Drops only as stated (datapack), not before Act 0. |
 | `structure:trek:overworld/*` Trek's overworld structures | structure | 1 | Wherever their biome is; rarer ones hold later loot |  | datapack; On trial (#573): Act 1 tables, rare Act 2, very rare Act 3; each goes through the adoption tour (#158) | Drops only as stated (datapack), not before Act 1. |
 | `structure:trek:nether/*` Trek's Nether structures | structure | 4 | The Nether (Act 4) |  | datapack | Drops only as stated (datapack), not before Act 4. |
 | `structure:trek:end/*` Trek's End structures | structure | 7 | The End (Act 7) |  | datapack | Drops only as stated (datapack), not before Act 7. |

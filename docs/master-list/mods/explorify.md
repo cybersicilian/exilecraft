@@ -41,7 +41,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `loot:explorify:*` Explorify chests, vaults, keys and arch… | loot | 0 | per structure (Acts 0-1) |  | datapack; 3 tables rewritten by the pack's loot rules at their structure's act; mob equipment emptied | Drops only as stated (datapack), not before Act 0. |
+| `loot:explorify:*` Explorify chests, vaults, keys and arch… | loot | 0 | per structure (Acts 0-1) |  | datapack; 3 tables rewritten by the pack's loot rules at their structure's act; mob equipment by scrub_gear_loot.py as Tinkers builds | Drops only as stated (datapack), not before Act 0. |
 
 ### cut (9)
 

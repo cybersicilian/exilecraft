@@ -18,7 +18,7 @@ Not cited by the ladder or problems.json.
 ## Automated checks
 
 - CI: `build.py --check` (row format, the map), `check_ladder.py --check` (ladder `by` refs), `recipe_rules.py check` (cut and recipe rows), `packwiz_hash.py --check`.
-- GameTests (own tree, or naming `exile_wilderness:`): `CountryRockGameTest`, `DyePlantsGameTest`, `GlobeGameTest`, `LandformSiteGameTest`, `SapTappingGameTest`, `ShadeMossGameTest`, `WaysideGameTest`, `WelkinGameTest`, `WildCreaturesGameTest`, `WildMushroomGameTest`.
+- GameTests (own tree, or naming `exile_wilderness:`): `CountryRockGameTest`, `DyePlantsGameTest`, `GlobeGameTest`, `LandformSiteGameTest`, `SapTappingGameTest`, `ShadeMossGameTest`, `TemplateSiteGameTest`, `WaysideGameTest`, `WelkinGameTest`, `WildCreaturesGameTest`, `WildMushroomGameTest`.
 - Not in CI: `regen.sh --check` (pacing, holes, bench, duplicate recipes, roles), the boot test.
 
 ## Balance flags
