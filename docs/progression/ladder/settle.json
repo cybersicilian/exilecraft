@@ -110,9 +110,9 @@
         "rocketnautics:space",
         "exile_core:home"
       ],
-      "status": "designed",
+      "status": "wired",
       "issue": "#1075",
-      "notes": "The Magnum ward torch (keeps natural spawns off a whole base) is the act's other Settle piece."
+      "notes": "Wired 2026-12-06 (f2fc49a1, unbuilt): GrowRoom adds SEALED in vacuum (grow_room.json vacuum list), Houses.scan marks an unsealed room 'unsealed'. A barn needs no rule of its own: its animals live in the same sealed room. The Magnum ward torch (keeps natural spawns off a whole base) is the act's other Settle piece."
     },
     "10": {
       "verb": "Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear.",
