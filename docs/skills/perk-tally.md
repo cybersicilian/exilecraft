@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**207 of 1194 perks live (17%), 987 waiting.**
+**215 of 1194 perks live (18%), 979 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -67,7 +67,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | hosting | 0 | 5 | 5 |
 | odd | hugging | 0 | 5 | 5 |
 | odd | hydrology | 0 | 5 | 5 |
-| odd | improvised_armour | 0 | 5 | 5 |
 | odd | improvised_weapons | 0 | 5 | 5 |
 | odd | insomnia | 0 | 5 | 5 |
 | odd | jumping | 0 | 5 | 5 |
@@ -81,7 +80,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | navigation | 0 | 5 | 5 |
 | odd | observation | 0 | 5 | 5 |
 | odd | overachiever | 0 | 5 | 5 |
-| odd | pest_control | 0 | 5 | 5 |
 | odd | petting | 0 | 5 | 5 |
 | odd | photography | 0 | 5 | 5 |
 | odd | pottery | 0 | 5 | 5 |
@@ -102,19 +100,15 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | shivering | 0 | 5 | 5 |
 | odd | skating | 0 | 5 | 5 |
 | odd | smuggling | 0 | 5 | 5 |
-| odd | snowball_fights | 0 | 5 | 5 |
 | odd | social | 0 | 5 | 5 |
 | odd | spellshock | 0 | 5 | 5 |
-| odd | spelunking | 0 | 5 | 5 |
 | odd | sprinting | 0 | 5 | 5 |
 | odd | standing_still | 0 | 5 | 5 |
 | odd | stargazing | 0 | 5 | 5 |
 | odd | storm_chasing | 0 | 5 | 5 |
-| odd | swimming | 0 | 5 | 5 |
 | odd | tax_evasion | 0 | 5 | 5 |
 | odd | teaching | 0 | 5 | 5 |
 | odd | tidying | 0 | 5 | 5 |
-| odd | trapfinding | 0 | 5 | 5 |
 | odd | under_pressure | 0 | 5 | 5 |
 | odd | undertaking | 0 | 5 | 5 |
 | odd | vandalism | 0 | 5 | 5 |
@@ -131,16 +125,22 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | doing_time | 1 | 5 | 5 |
 | odd | fasting | 1 | 5 | 5 |
 | odd | firemaking | 1 | 5 | 5 |
+| odd | improvised_armour | 1 | 5 | 5 |
 | odd | intimidation | 1 | 5 | 5 |
 | odd | masonry | 1 | 5 | 5 |
+| odd | pest_control | 1 | 5 | 5 |
 | odd | resilience | 1 | 5 | 5 |
-| odd | rotproof | 1 | 5 | 5 |
 | odd | sneaking | 1 | 5 | 5 |
+| odd | snowball_fights | 1 | 5 | 5 |
+| odd | spelunking | 1 | 5 | 5 |
+| odd | swimming | 1 | 5 | 5 |
+| odd | trapfinding | 1 | 5 | 5 |
 | odd | bomb_squad | 2 | 5 | 5 |
 | odd | bribery | 2 | 5 | 5 |
 | odd | emberskin | 2 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
+| odd | rotproof | 3 | 5 | 5 |
 | odd | grave_robbing | 4 | 5 | 5 |
 | odd | bravery | 5 | 5 | 5 |
 | odd | commanding | 5 | 5 | 5 |
