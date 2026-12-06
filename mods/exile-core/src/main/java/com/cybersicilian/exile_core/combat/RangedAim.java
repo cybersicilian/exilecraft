@@ -10,6 +10,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
@@ -23,8 +24,9 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 public final class RangedAim {
     private RangedAim() {}
 
-    public static void init() {
+    public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, RangedAim::onJoin);
+        AimSync.init(modBus);   // the levels the client's crosshair sway reads (#2473)
     }
 
     private static void onJoin(EntityJoinLevelEvent e) {
