@@ -22,6 +22,7 @@ public final class RolesInit {
         });
         game.addListener((AddReloadListenerEvent e) -> e.addListener(RoleDefaults.INSTANCE));
         game.addListener(RoleGoal::onJoin);
+        game.addListener(com.cybersicilian.exile_command.role.work.DistrictYields::onLevelTick);
         game.addListener(DamageHooks::onDetonate);
         game.addListener(DamageHooks::onPlace);
     }

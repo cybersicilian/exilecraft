@@ -46,6 +46,7 @@ final class Felling {
         final List<BlockPos> logs;
         final String species;
         private final BlockPos stores;
+        private boolean chopped;
 
         Job(BlockPos stump, List<BlockPos> logs, String species, BlockPos stores) {
             this.stump = stump;
@@ -61,9 +62,12 @@ final class Felling {
         Stroke stroke(ServerLevel level, net.minecraft.world.entity.PathfinderMob hand) {
             for (BlockPos log : logs) {
                 if (!level.getBlockState(log).is(BlockTags.LOGS)) continue;
+                made(new net.minecraft.world.item.ItemStack(level.getBlockState(log).getBlock().asItem()));
                 level.destroyBlock(log, true, hand);
+                chopped = true;
                 return Stroke.MORE;
             }
+            if (chopped && units == 0) units = 1;      // the tree is down
             return Stroke.NONE;
         }
 
@@ -73,10 +77,24 @@ final class Felling {
         }
     }
 
+    /** The grown trees standing in the woodlot (its ground, for the unloaded yield, D10). */
+    static long grown(ServerLevel level, Districts.District lot) {
+        List<WoodlotPlan.Tree> trees = new ArrayList<>();
+        scan(level, lot, BlockPos.ZERO, trees, new HashMap<>());
+        return trees.stream().filter(WoodlotPlan.Tree::grown).count();
+    }
+
     /** The next tree the woodlot's plan fells, for a woodcutter of trade level {@code level} at {@code from}. */
     static Optional<DistrictJob> next(ServerLevel level, Districts.District lot, int tradeLevel, BlockPos from, BlockPos stores) {
         List<WoodlotPlan.Tree> trees = new ArrayList<>();
         Map<WoodlotPlan.Tree, Job> jobs = new HashMap<>();
+        scan(level, lot, stores, trees, jobs);
+        return WoodlotPlan.fell(trees, tradeLevel, from.getX(), from.getZ()).stream().<DistrictJob>map(jobs::get).findFirst();
+    }
+
+    /** Reads the woodlot's trees (young ones as saplings) into {@code trees}, with a felling job for each grown one. */
+    private static void scan(ServerLevel level, Districts.District lot, BlockPos stores, List<WoodlotPlan.Tree> trees,
+                             Map<WoodlotPlan.Tree, Job> jobs) {
         Set<BlockPos> seen = new HashSet<>();
         lot.cells.forEach((x, z) -> {
             BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
@@ -100,7 +118,6 @@ final class Felling {
             logs.sort(Comparator.comparingInt(BlockPos::getY).reversed());
             jobs.put(t, new Job(base, logs, species, stores));
         });
-        return WoodlotPlan.fell(trees, tradeLevel, from.getX(), from.getZ()).stream().<DistrictJob>map(jobs::get).findFirst();
     }
 
     /** Follows the logs joined to {@code base} into {@code logs}; true if leaves that grew there touch them. */

@@ -60,6 +60,9 @@ public final class DistrictHand extends Work {
     private Task task = Task.WORKING, idle = Task.IDLE;
     @Nullable private DistrictJob job;
     @Nullable private Craft craft;
+    /** The district the job is on, and its town's hall: where the job's work is tallied (D10). */
+    @Nullable private Districts.District district;
+    @Nullable private BlockPos hall;
     @Nullable private BlockPos toolbox;
     private final ArrayDeque<DistrictJob> later = new ArrayDeque<>();
     private long quietUntil;
@@ -99,6 +102,8 @@ public final class DistrictHand extends Work {
                 continue;
             }
             job = next.get();
+            district = d;
+            hall = CommonsRoles.townCenter(level, mob.blockPosition()).orElse(null);
             job.begin(level, mob);
             worked = false;
             craft = c;
@@ -146,10 +151,19 @@ public final class DistrictHand extends Work {
         }
         if (s == DistrictJob.Stroke.MORE) return true;
         if (!worked) quietUntil = level.getGameTime() + RESCAN;
-        job.end(level, mob);
+        finish(level);
         if (!job.settled(level) && later.size() < LATER) later.add(job);
         job = null;
         return false;
+    }
+
+    /** Ends the job in hand: its gate shuts, and its work is tallied for the district's unloaded yield. */
+    private void finish(ServerLevel level) {
+        if (job == null) return;
+        job.end(level, mob);
+        if (district != null && hall != null) DistrictYields.record(level, hall, district, job);
+        job.units = 0;
+        job.made.clear();
     }
 
     private BlockPos stores(ServerLevel level) {
@@ -165,7 +179,7 @@ public final class DistrictHand extends Work {
             mob.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         }
         super.stop();
-        if (job != null) job.end((ServerLevel) mob.level(), mob);
+        if (job != null) finish((ServerLevel) mob.level());
         job = null;
         task = Task.WORKING;
         wait = 0;

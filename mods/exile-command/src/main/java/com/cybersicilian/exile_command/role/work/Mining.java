@@ -86,6 +86,16 @@ final class Mining {
         return todo.isEmpty() ? Optional.empty() : Optional.of(new Pit(mine, top, todo, stores));
     }
 
+    /** How many of the pit's blocks are still to dig (its ground, for the unloaded yield, D10). */
+    static long remaining(ServerLevel level, Districts.District mine) {
+        int[] box = box(mine);
+        if (box[0] > box[2]) return 0;
+        int top = top(level, box);
+        long n = 0;
+        for (PitPlan.Step s : PitPlan.plan(box[0], box[1], box[2], box[3], DEPTH)) if (!s.ramp() && diggable(level, pos(top, s))) n++;
+        return n;
+    }
+
     /** A block still to dig: standing, breakable, not a block entity nor under one. */
     static boolean diggable(ServerLevel level, BlockPos p) {
         BlockState s = level.getBlockState(p);
@@ -132,7 +142,11 @@ final class Mining {
             List<ItemStack> drops = s.getFluidState().isEmpty() ? Block.getDrops(s, level, p, null, hand, tool) : List.of();
             level.removeBlock(p, false);
             Optional<BlockPos> out = DistrictStock.outCrate(level, mine);
-            for (ItemStack d : drops) DistrictStock.output(level, out, p, d);
+            units++;
+            for (ItemStack d : drops) {
+                made(d);
+                DistrictStock.output(level, out, p, d);
+            }
             seal(level, p);
             return true;
         }

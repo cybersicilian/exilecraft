@@ -9,6 +9,16 @@ import net.minecraft.world.entity.PathfinderMob;
  * fell, a round of a field. Each kind's planner makes them (D2 {@link Felling}, D3 {@link Farming}).
  */
 abstract class DistrictJob {
+    /** The work done, in the district's own units (a tree, a cell, a block, a head), for its yield tally (D10). */
+    long units;
+    /** The goods that work gave, by item id. */
+    final java.util.Map<String, Long> made = new java.util.HashMap<>();
+
+    /** Counts goods the work gave. */
+    void made(net.minecraft.world.item.ItemStack stack) {
+        if (!stack.isEmpty()) made.merge(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), (long) stack.getCount(), Long::sum);
+    }
+
     /** What a stroke did: worked with more to do, worked and finished, found nothing left, or must walk on first. */
     enum Stroke { MORE, LAST, NONE, WALK }
 

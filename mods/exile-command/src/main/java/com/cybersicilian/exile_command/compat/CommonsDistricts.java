@@ -32,6 +32,16 @@ public final class CommonsDistricts {
                 .map(t -> t.districts.all().stream().filter(d -> d.kind == kind).toList()).orElse(java.util.List.of());
     }
 
+    /** Every town in this level, as its district book and hall. */
+    public static java.util.List<Book> towns(ServerLevel level) {
+        java.util.List<Book> out = new java.util.ArrayList<>();
+        String dim = level.dimension().location().toString();
+        for (SettlementData.Town t : SettlementData.get(level.getServer()).towns()) {
+            if (t.dimension.equals(dim)) out.add(new Book(t.districts, t.center));
+        }
+        return out;
+    }
+
     /** The surface town roads are paved with (Macaw's cobblestone paving, else a dirt path). */
     public static net.minecraft.world.level.block.state.BlockState roadSurface() {
         return com.cybersicilian.exile_commons.world.RoadWorks.surface();

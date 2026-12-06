@@ -210,7 +210,11 @@ final class Herding {
                 }
                 if (a.distanceToSqr(hand) > 9) return Stroke.WALK;     // it wandered off: walk up to it first
                 next++;
-                if (act(level, pasture, a, t.act(), hand)) return next < tasks.size() || outside != null ? Stroke.MORE : Stroke.LAST;
+                if (act(level, pasture, a, t.act(), hand)) {
+                    units++;
+                    if (t.act() == PasturePlan.Act.MILK) made(new ItemStack(Items.MILK_BUCKET));
+                    return next < tasks.size() || outside != null ? Stroke.MORE : Stroke.LAST;
+                }
             }
             return outside != null && inPen(hand) ? Stroke.WALK : Stroke.NONE;    // leave the pen, then the gate shuts
         }

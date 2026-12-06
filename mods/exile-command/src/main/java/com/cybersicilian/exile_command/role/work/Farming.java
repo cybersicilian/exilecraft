@@ -144,7 +144,11 @@ final class Farming {
                 }
             }
             Optional<BlockPos> out = DistrictStock.outCrate(level, field);
-            for (ItemStack d : drops) if (!d.isEmpty()) DistrictStock.output(level, out, spot, d);
+            units++;
+            for (ItemStack d : drops) {
+                made(d);
+                if (!d.isEmpty()) DistrictStock.output(level, out, spot, d);
+            }
             if (!resown) sowFromStock(level, spot);
         }
 
