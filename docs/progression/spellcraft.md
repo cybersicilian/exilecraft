@@ -395,7 +395,7 @@ Each slice is checked by itself and can be cut without breaking the others. The 
 3. Cards and the deck runtime, on a plain test wand. Built (#552); tomes holding cards as pages are #735.
 4. Wands and staves in Exile Tinkers, the bench worktop, found wands in loot (#736). Wands and staves are built
    (2026-12-05): see Status. Staff charge landed (#2399; Ars cards take no Empowered yet). Left: material traits (#2401), found wands (#2403), cast metal
-   parts (#2395), the bench worktop (#1518), non-projectile cards moved (#2398).
+   parts (#2395), the bench worktop (#1518).
 5. Stains and reactions, then the Flask card.
 6. Casting feel: concentration, dual-cast, fallen stars.
 7. Mastery: marks and ranks, then the Apprentice verbs; the rest in waves; traditions.
@@ -451,8 +451,9 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
   goes off three times at a third of the damage (the damage adapters read `DeckRuntime.strength`); Echo copies.
   Projectiles a card spawns are caught as they join the level, moved to the card's origin and followed by `Follows`:
   Trigger goes off where the carrier hits (NeoForge's impact event, Ars' own hit event), Timer a beat (10 ticks) on,
-  Expiry where it ends; a spell with no projectile reaches what the line of sight strikes within 32 blocks. A
-  non-projectile Iron's spell set off at another point still goes off at the caster. The vessels are Exile
+  Expiry where it ends; a spell with no projectile reaches what the line of sight strikes within 32 blocks.  A
+  card whose mod casts from the caster's eyes (Iron's) goes off at another point with the caster stood in there for the
+  cast and put back after (`deck/StandIn`, #2398), so a cone or a burst set off by a Trigger goes off where it hit. The vessels are Exile
   Tinkers' **wand** and **staff** (`vessel/Vessels`, #736): a focus crystal, a wand shaft and a wand binding from the
   Part Builder, whose materials carry three stat types (`vessel/VesselStats`) written by
   `mods/exile-tinkers/tools/vessel_stats.py`. A shaft takes any handle material (cast delay from its melee speed,

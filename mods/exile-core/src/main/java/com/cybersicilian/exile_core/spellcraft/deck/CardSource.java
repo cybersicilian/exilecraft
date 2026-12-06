@@ -28,4 +28,11 @@ public interface CardSource {
      * a spent card).
      */
     boolean fire(ServerPlayer caster, ItemStack card, Origin origin);
+
+    /**
+     * Whether {@link #fire} puts a card off at another point by itself (Ars resolves on the origin's target). When it
+     * doesn't, the runtime stands the caster in at the point for the cast ({@code StandIn}, #2398), so whatever the
+     * mod casts from the caster's eyes goes off there, flying or not.
+     */
+    default boolean placesItself() { return false; }
 }

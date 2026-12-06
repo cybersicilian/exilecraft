@@ -72,6 +72,10 @@ public final class ArsCards implements CardSource {
         return sentence(card).map(ArsCards::card);
     }
 
+    /** Ars sends a projectile from the caster (the runtime moves it) and resolves anything else on the origin's target. */
+    @Override
+    public boolean placesItself() { return true; }
+
     @Override
     public boolean fire(ServerPlayer caster, ItemStack card, Origin origin) {
         Optional<Spell> spell = sentence(card);

@@ -307,16 +307,19 @@ public final class DeckRuntime {
         firing = strength;
         burning = c.burn();
         empowering = c.empowered();
+        // A source that casts from the caster's eyes (Iron's) goes off at another point with the caster stood in there.
+        StandIn back = !from.atCaster() && !src.get().placesItself() ? StandIn.at(p, from) : null;
         try {
             if (!src.get().fire(p, card, from)) fizzles++;
         } finally {
+            if (back != null) back.restore(p);
             catching = outerCatch;
             catchingFor = outerFor;
             firing = outerStrength;
             burning = outerBurn;
             empowering = outerEmpowered;
         }
-        if (!from.atCaster()) relocate(caught, Origin.caster(p), from);
+        if (!from.atCaster() && back == null) relocate(caught, Origin.caster(p), from);
         if (strength != 1f) caught.forEach(pr -> STRENGTH.put(pr, strength));
         return caught;
     }
