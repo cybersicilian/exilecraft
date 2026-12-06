@@ -209,7 +209,8 @@ charge: each second is a free Empowered on the next card, up to the staff's char
 Magic tab's charged casts at Channeling 45). The cap comes from Channeling (`Vessel.chargeCap`, #2399): none before 45, one second
 there, two at 65, three at 85 and up. A staff is drawn on use like a bow and casts when let go; a tap casts plain, and
 sneak-use still cuts the deck. The Empowered levels are free: an Iron's card goes off that many levels higher (to the
-spell's highest) at its own level's cost. Ars cards don't take them yet. There is no wand mana: every card draws on the one bar.
+spell's highest) at its own level's cost, and an Ars card gets that many Amplifies after its first effect, their mana
+taken back off (#2460). A staff needs both hands: with anything in the other hand it neither draws nor casts. There is no wand mana: every card draws on the one bar.
 
 Each material also keeps one **trait**, a verb ([material-roles.md](material-roles.md)). Examples: a copper shaft is
 *Conductive* (lightning chains once more), a silver binding *Hallowed* (holy words burn the undead), an obsidian shaft

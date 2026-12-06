@@ -28,7 +28,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 /**
  * A wand or a staff (#736): a Tinkers tool that casts its deck. Use plays the next cast with the stats its parts give
  * ({@link Vessels#stats}); right-click a card onto it in the inventory, near an Arcana bench, to lay it (Exile Core's
- * {@link DeckLaying}). A staff charges while held (#2399). A broken vessel does not cast.
+ * {@link DeckLaying}). A staff charges while held (#2399) and needs both hands (#2460). A broken vessel does not cast.
  */
 public final class VesselItem extends ModifiableItem {
     private final boolean staff;
@@ -43,6 +43,12 @@ public final class VesselItem extends ModifiableItem {
     /** This vessel's casting stats, from its parts. */
     public Vessel.Stats stats(ItemStack stack) { return Vessels.stats(stack, staff); }
 
+    /** A staff is held in two hands (#2460): it neither casts nor draws while the other hand holds anything. */
+    static boolean bothHandsFree(Player player, InteractionHand hand) {
+        InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        return player.getItemInHand(other).isEmpty();
+    }
+
     /** How long a staff may be held drawn: as a bow, longer than anyone holds it. */
     static final int HOLD = 72000;
 
@@ -55,6 +61,10 @@ public final class VesselItem extends ModifiableItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (ToolStack.from(stack).isBroken()) return InteractionResultHolder.fail(stack);
+        if (staff && !bothHandsFree(player, hand)) {
+            if (player instanceof ServerPlayer sp) com.cybersicilian.exile_core.cue.Cue.no(sp);
+            return InteractionResultHolder.fail(stack);
+        }
         if (!staff || player.isShiftKeyDown()) return DeckRuntime.use(player, hand, stats(stack));
         if (player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
         player.startUsingItem(hand);
@@ -78,6 +88,7 @@ public final class VesselItem extends ModifiableItem {
             return;
         }
         if (!(entity instanceof ServerPlayer p) || ToolStack.from(stack).isBroken()) return;
+        if (!bothHandsFree(p, p.getUsedItemHand())) return;
         Vessel.Stats s = stats(stack);
         int cap = Vessel.chargeCap(ExileSkills.level(p, Skill.CHANNELING));
         DeckRuntime.use(p, p.getUsedItemHand(), s, Vessel.chargeLevels(s, HOLD - timeLeft, cap));

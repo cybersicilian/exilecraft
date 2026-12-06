@@ -133,6 +133,16 @@ public final class SpellcraftGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void aChargedStaffCastsLevelsHigherForFree(GameTestHelper helper) {
+        if (!skipped(helper, IRONS)) IronsDeckChecks.aChargedStaffCastsLevelsHigherForFree(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void arsChargedCardAmplifiesForFree(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, ARS)) ArsDeckChecks.arsChargedCardAmplifiesForFree(helper);
+    }
+
+    @GameTest(template = "empty")
     public static void arsCirclesAndATwinWand(GameTestHelper helper) {
         if (!skipped(helper, IRONS, ARS)) ArsDeckChecks.arsCirclesAndATwinWand(helper);
     }

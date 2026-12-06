@@ -37,9 +37,14 @@ public final class IronsDeckChecks {
      */
     private static final java.util.Map<java.util.UUID, List<String>> CAST = new java.util.HashMap<>();
 
+    /** The level of each caster's last Iron's cast, after all listeners (#2460). */
+    private static final java.util.Map<java.util.UUID, Integer> LEVEL = new java.util.HashMap<>();
+
     static {
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (SpellOnCastEvent e) ->
-                CAST.computeIfAbsent(e.getEntity().getUUID(), k -> new ArrayList<>()).add(e.getSpellId()));
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (SpellOnCastEvent e) -> {
+            CAST.computeIfAbsent(e.getEntity().getUUID(), k -> new ArrayList<>()).add(e.getSpellId());
+            LEVEL.put(e.getEntity().getUUID(), e.getSpellLevel());
+        });
     }
 
     private static void clear(ServerPlayer p) { CAST.remove(p.getUUID()); }
@@ -174,6 +179,26 @@ public final class IronsDeckChecks {
         float burned = spentOn(p, wand(scroll(bolt, 1)), half);
         expectTrue(Math.abs(burned - Vessel.burned(0.5f, full)) < 0.01f,
                 "a 0.5 burn halved the cost, rounded up: " + burned + " of " + full);
+        h.succeed();
+    }
+
+    /**
+     * A charged staff (#2399, #2460): two free Empowered levels (two seconds held at Channeling 70, where the cap is 2)
+     * cast a level-1 Firebolt at level 3, for what level 1 costs.
+     */
+    public static void aChargedStaffCastsLevelsHigherForFree(GameTestHelper h) {
+        ServerPlayer p = caster(h, "spellcraft-charge");
+        AbstractSpell bolt = SpellRegistry.FIREBOLT_SPELL.get();
+        int empowered = Vessel.chargeLevels(DeckRuntime.TEST_WAND, 40, Vessel.chargeCap(70));
+        expect(2, empowered, "two seconds held at Channeling 70");
+        fill(p);
+        float before = Spellcraft.body().mana(p);
+        DeckRuntime.Played r = DeckRuntime.play(p, wand(scroll(bolt, 1)), DeckRuntime.TEST_WAND, empowered);
+        expectTrue(r.outcome() == DeckRuntime.Outcome.CAST, "the staff cast: " + r);
+        expect(Math.min(bolt.getMaxLevel(), 3), LEVEL.getOrDefault(p.getUUID(), 0), "the level Firebolt went off at");
+        float charged = before - Spellcraft.body().mana(p);
+        float plain = spentOn(p, wand(scroll(bolt, 1)), DeckRuntime.TEST_WAND);
+        expectTrue(Math.abs(charged - plain) < 0.01f, "the charge was free: " + charged + " against " + plain);
         h.succeed();
     }
 
