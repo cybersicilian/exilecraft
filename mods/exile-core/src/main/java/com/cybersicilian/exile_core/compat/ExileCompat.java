@@ -122,6 +122,7 @@ public final class ExileCompat {
         }
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.irons.IronsMana.MODID)) {
             com.cybersicilian.exile_core.compat.irons.IronsMana.init();
+            com.cybersicilian.exile_core.compat.irons.ManaSkin.init();   // Channeling's Mana Skin (#2421)
         }
         if (resonance && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.ars.SourceJars.init(modBus);
         if (resonance && mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarFaces.init(modBus);

@@ -217,6 +217,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.FirePerks.init();   // on fire: Pat It Out, Flare, Stop Drop and Roll (#2421)
         com.cybersicilian.exile_core.skills.OddJobPerks.init();   // Strong Stomach, Shiny (#2421)
         com.cybersicilian.exile_core.skills.BodyPerks.init();   // Lungful, Already Dead, Bleed It Out (#2421)
+        com.cybersicilian.exile_core.skills.EngineeringPerks.init();   // Insulation (#2421)
         com.cybersicilian.exile_core.skills.KnackPerks.init();   // Cut Loose, Stalactite Drop, Swatter, Down the Collar (#2421)
         com.cybersicilian.exile_core.skills.TouchPerks.init();   // empty hand on an ally or TNT: breath, poison, Hot Potato (#2421)
         com.cybersicilian.exile_core.skills.StealthPerks.init();   // Quiet Gate, In Character, Play Dead (#2421)
