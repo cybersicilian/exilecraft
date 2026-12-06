@@ -192,9 +192,10 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         noPhysics = true;
     }
 
+    /** Solo max health 1000: the low end of its act's boss window in docs/progression/balance/yardstick.md (solo, 3-6 minutes at 40% uptime; Ian, 2026-12-06), before party scaling. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 320.0)
+                .add(Attributes.MAX_HEALTH, 1000.0)
                 .add(Attributes.ARMOR, 6.0)
                 .add(Attributes.FOLLOW_RANGE, 64.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)

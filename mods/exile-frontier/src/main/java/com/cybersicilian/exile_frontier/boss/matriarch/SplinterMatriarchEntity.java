@@ -119,10 +119,10 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         super(type, level, BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_12, 16.0);
     }
 
-    /** Rung 2: a little over the Tolling Ring's 320, before party and level scaling. */
+    /** Rung 2: a little over the Tolling Ring's 1000, at the low end of Act 2's boss window in docs/progression/balance/yardstick.md (solo, 3-6 minutes at 40% uptime; Ian, 2026-12-06). */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 360.0)
+                .add(Attributes.MAX_HEALTH, 1150.0)
                 .add(Attributes.ARMOR, 4.0)
                 .add(Attributes.FOLLOW_RANGE, 48.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)

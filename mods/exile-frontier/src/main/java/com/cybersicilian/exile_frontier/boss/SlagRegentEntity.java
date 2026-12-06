@@ -491,9 +491,10 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         playSound(SoundEvents.ANVIL_LAND, 0.35F, 0.4F);
     }
 
+    /** Solo max health 2400: the low end of its act's boss window in docs/progression/balance/yardstick.md (solo, 3-6 minutes at 40% uptime; Ian, 2026-12-06), before party scaling. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1400.0)
+                .add(Attributes.MAX_HEALTH, 2400.0)
                 .add(Attributes.ARMOR, CRUST_ARMOR)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.ATTACK_DAMAGE, 16.0)

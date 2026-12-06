@@ -1365,94 +1365,789 @@
       }
     }
   ],
+  "target": [
+    {
+      "act": 0,
+      "dps": 9.1,
+      "effective_health": 20.9,
+      "dps_now": 9.14,
+      "effective_health_now": 20.9,
+      "damage_gap": 1.0,
+      "health_gap": 1.0,
+      "budgets": {
+        "swarm": {
+          "health": [
+            5.7,
+            11.4
+          ],
+          "raw_damage": [
+            0.6,
+            1.0
+          ]
+        },
+        "common": {
+          "health": [
+            17.1,
+            28.5
+          ],
+          "raw_damage": [
+            1.7,
+            2.5
+          ]
+        },
+        "skirmisher": {
+          "health": [
+            11.4,
+            22.8
+          ],
+          "raw_damage": [
+            1.3,
+            2.1
+          ]
+        },
+        "bruiser": {
+          "health": [
+            45.6,
+            68.4
+          ],
+          "raw_damage": [
+            3.1,
+            4.2
+          ]
+        },
+        "mid_boss": {
+          "health_solo": [
+            165,
+            329
+          ]
+        },
+        "boss": {
+          "health_solo": [
+            658,
+            1316
+          ]
+        }
+      }
+    },
+    {
+      "act": 1,
+      "dps": 12.3,
+      "effective_health": 25.1,
+      "dps_now": 12.14,
+      "effective_health_now": 33.3,
+      "damage_gap": 0.98,
+      "health_gap": 1.33,
+      "budgets": {
+        "swarm": {
+          "health": [
+            8.6,
+            17.2
+          ],
+          "raw_damage": [
+            0.8,
+            1.4
+          ]
+        },
+        "common": {
+          "health": [
+            25.8,
+            43.0
+          ],
+          "raw_damage": [
+            2.2,
+            3.4
+          ]
+        },
+        "skirmisher": {
+          "health": [
+            17.2,
+            34.4
+          ],
+          "raw_damage": [
+            1.7,
+            2.8
+          ]
+        },
+        "bruiser": {
+          "health": [
+            68.8,
+            103.2
+          ],
+          "raw_damage": [
+            4.2,
+            5.6
+          ]
+        },
+        "mid_boss": {
+          "health_solo": [
+            248,
+            497
+          ]
+        },
+        "boss": {
+          "health_solo": [
+            993,
+            1986
+          ]
+        }
+      }
+    },
+    {
+      "act": 2,
+      "dps": 16.7,
+      "effective_health": 30.1,
+      "dps_now": 12.56,
+      "effective_health_now": 33.3,
+      "damage_gap": 0.75,
+      "health_gap": 1.11,
+      "budgets": {
+        "swarm": {
+          "health": [
+            13.0,
+            26.0
+          ],
+          "raw_damage": [
+            1.1,
+            1.9
+          ]
+        },
+        "common": {
+          "health": [
+            39.0,
+            64.9
+          ],
+          "raw_damage": [
+            3.0,
+            4.5
+          ]
+        },
+        "skirmisher": {
+          "health": [
+            26.0,
+            51.9
+          ],
+          "raw_damage": [
+            2.3,
+            3.8
+          ]
+        },
+        "bruiser": {
+          "health": [
+            103.9,
+            155.8
+          ],
+          "raw_damage": [
+            5.6,
+            7.5
+          ]
+        },
+        "mid_boss": {
+          "health_solo": [
+            375,
+            750
+          ]
+        },
+        "boss": {
+          "health_solo": [
+            1499,
+            2998
+          ]
+        }
+      }
+    },
+    {
+      "act": 3,
+      "dps": 22.5,
+      "effective_health": 36.1,
+      "dps_now": 12.99,
+      "effective_health_now": 40.0,
+      "damage_gap": 0.58,
+      "health_gap": 1.11,
+      "budgets": {
+        "swarm": {
+          "health": [
+            19.6,
+            39.2
+          ],
+          "raw_damage": [
+            1.5,
+            2.5
+          ]
+        },
+        "common": {
+          "health": [
+            58.8,
+            98.0
+          ],
+          "raw_damage": [
+            4.0,
+            6.0
+          ]
+        },
+        "skirmisher": {
+          "health": [
+            39.2,
+            78.4
+          ],
+          "raw_damage": [
+            3.0,
+            5.0
+          ]
+        },
+        "bruiser": {
+          "health": [
+            156.8,
+            235.2
+          ],
+          "raw_damage": [
+            7.6,
+            10.1
+          ]
+        },
+        "mid_boss": {
+          "health_solo": [
+            566,
+            1131
+          ]
+        },
+        "boss": {
+          "health_solo": [
+            2263,
+            4525
+          ]
+        }
+      }
+    },
+    {
+      "act": 4,
+      "dps": 30.4,
+      "effective_health": 43.3,
+      "dps_now": 14.67,
+      "effective_health_now": 43.5,
+      "damage_gap": 0.48,
+      "health_gap": 1.0,
+      "budgets": {
+        "swarm": {
+          "health": [
+            29.6,
+            59.2
+          ],
+          "raw_damage": [
+            2.0,
+            3.4
+          ]
+        },
+        "common": {
+          "health": [
+            88.7,
+            147.9
+          ],
+          "raw_damage": [
+            5.4,
+            8.1
+          ]
+        },
+        "skirmisher": {
+          "health": [
+            59.2,
+            118.3
+          ],
+          "raw_damage": [
+            4.1,
+            6.8
+          ]
+        },
+        "bruiser": {
+          "health": [
+            236.6,
+            354.9
+          ],
+          "raw_damage": [
+            10.1,
+            13.5
+          ]
+        },
+        "mid_boss": {
+          "health_solo": [
+            854,
+            1707
+          ]
+        },
+        "boss": {
+          "health_solo": [
+            3415,
+            6830
+          ]
+        }
+      }
+    },
+    {
+      "act": 5,
+      "dps": 41.0,
+      "effective_health": 51.9,
+      "dps_now": 16.34,
+      "effective_health_now": 63.6,
+      "damage_gap": 0.4,
+      "health_gap": 1.22,
+      "budgets": {
+        "swarm": {
+          "health": [
+            44.6,
+            89.3
+          ],
+          "raw_damage": [
+            2.7,
+            4.5
+          ]
+        },
+        "common": {
+          "health": [
+            133.9,
+            223.2
+          ],
+          "raw_damage": [
+            7.3,
+            10.9
+          ]
+        },
+        "skirmisher": {
+          "health": [
+            89.3,
+            178.6
+          ],
+          "raw_damage": [
+            5.4,
+            9.1
+          ]
+        },
+        "bruiser": {
+          "health": [
+            357.1,
+            535.7
+          ],
+          "raw_damage": [
+            13.6,
+            18.1
+          ]
+        },
+        "mid_boss": {
+          "health_solo": [
+            1289,
+            2577
+          ]
+        },
+        "boss": {
+          "health_solo": [
+            5154,
+            10308
+          ]
+        }
+      }
+    },
+    {
+      "act": 6,
+      "dps": 55.3,
+      "effective_health": 62.3,
+      "dps_now": 17.17,
+      "effective_health_now": 63.6,
+      "damage_gap": 0.31,
+      "health_gap": 1.02,
+      "budgets": {
+        "swarm": {
+          "health": [
+            67.4,
+            134.8
+          ],
+          "raw_damage": [
+            3.7,
+            6.1
+          ]
+        },
+        "common": {
+          "health": [
+            202.1,
+            336.9
+          ],
+          "raw_damage": [
+            9.7,
+            14.6
+          ]
+        },
+        "skirmisher": {
+          "health": [
+            134.8,
+            269.5
+          ],
+          "raw_damage": [
+            7.3,
+            12.2
+          ]
+        },
+        "bruiser": {
+          "health": [
+            539.0,
+            808.6
+          ],
+          "raw_damage": [
+            18.3,
+            24.3
+          ]
+        },
+        "mid_boss": {
+          "health_solo": [
+            1945,
+            3890
+          ]
+        },
+        "boss": {
+          "health_solo": [
+            7779,
+            15558
+          ]
+        }
+      }
+    },
+    {
+      "act": 7,
+      "dps": 74.7,
+      "effective_health": 74.8,
+      "dps_now": 18.02,
+      "effective_health_now": 63.6,
+      "damage_gap": 0.24,
+      "health_gap": 0.85,
+      "budgets": {
+        "swarm": {
+          "health": [
+            101.7,
+            203.4
+          ],
+          "raw_damage": [
+            4.9,
+            8.2
+          ]
+        },
+        "common": {
+          "health": [
+            305.1,
+            508.5
+          ],
+          "raw_damage": [
+            13.1,
+            19.6
+          ]
+        },
+        "skirmisher": {
+          "health": [
+            203.4,
+            406.8
+          ],
+          "raw_damage": [
+            9.8,
+            16.3
+          ]
+        },
+        "bruiser": {
+          "health": [
+            813.6,
+            1220.4
+          ],
+          "raw_damage": [
+            24.5,
+            32.7
+          ]
+        },
+        "mid_boss": {
+          "health_solo": [
+            2935,
+            5871
+          ]
+        },
+        "boss": {
+          "health_solo": [
+            11741,
+            23482
+          ]
+        }
+      }
+    },
+    {
+      "act": 8,
+      "dps": 100.8,
+      "effective_health": 89.8,
+      "dps_now": 18.99,
+      "effective_health_now": 63.6,
+      "damage_gap": 0.19,
+      "health_gap": 0.71,
+      "budgets": {
+        "swarm": {
+          "health": [
+            153.5,
+            307.0
+          ],
+          "raw_damage": [
+            6.6,
+            11.0
+          ]
+        },
+        "common": {
+          "health": [
+            460.5,
+            767.4
+          ],
+          "raw_damage": [
+            17.5,
+            26.3
+          ]
+        },
+        "skirmisher": {
+          "health": [
+            307.0,
+            614.0
+          ],
+          "raw_damage": [
+            13.1,
+            21.9
+          ]
+        },
+        "bruiser": {
+          "health": [
+            1227.9,
+            1841.9
+          ],
+          "raw_damage": [
+            32.9,
+            43.8
+          ]
+        },
+        "mid_boss": {
+          "health_solo": [
+            4430,
+            8860
+          ]
+        },
+        "boss": {
+          "health_solo": [
+            17721,
+            35442
+          ]
+        }
+      }
+    },
+    {
+      "act": 9,
+      "dps": 136.1,
+      "effective_health": 107.7,
+      "dps_now": 20.79,
+      "effective_health_now": 71.4,
+      "damage_gap": 0.15,
+      "health_gap": 0.66,
+      "budgets": {
+        "swarm": {
+          "health": [
+            231.7,
+            463.3
+          ],
+          "raw_damage": [
+            8.8,
+            14.7
+          ]
+        },
+        "common": {
+          "health": [
+            695.0,
+            1158.3
+          ],
+          "raw_damage": [
+            23.5,
+            35.3
+          ]
+        },
+        "skirmisher": {
+          "health": [
+            463.3,
+            926.6
+          ],
+          "raw_damage": [
+            17.6,
+            29.4
+          ]
+        },
+        "bruiser": {
+          "health": [
+            1853.3,
+            3034.4
+          ],
+          "raw_damage": [
+            44.1,
+            53.9
+          ]
+        },
+        "mid_boss": {
+          "health_solo": [
+            6687,
+            13373
+          ]
+        },
+        "boss": {
+          "health_solo": [
+            26746,
+            53492
+          ]
+        }
+      }
+    },
+    {
+      "act": 10,
+      "dps": 183.8,
+      "effective_health": 129.3,
+      "dps_now": 21.96,
+      "effective_health_now": 71.4,
+      "damage_gap": 0.12,
+      "health_gap": 0.55,
+      "budgets": {
+        "swarm": {
+          "health": [
+            349.6,
+            699.3
+          ],
+          "raw_damage": [
+            11.8,
+            19.7
+          ]
+        },
+        "common": {
+          "health": [
+            1048.9,
+            1828.7
+          ],
+          "raw_damage": [
+            31.5,
+            45.2
+          ]
+        },
+        "skirmisher": {
+          "health": [
+            699.3,
+            1398.6
+          ],
+          "raw_damage": [
+            23.7,
+            39.4
+          ]
+        },
+        "bruiser": {
+          "health": [
+            2797.2,
+            5120.2
+          ],
+          "raw_damage": [
+            59.2,
+            64.6
+          ]
+        },
+        "mid_boss": {
+          "health_solo": [
+            10092,
+            20184
+          ]
+        },
+        "boss": {
+          "health_solo": [
+            40368,
+            80735
+          ]
+        }
+      }
+    }
+  ],
   "bosses": [
     {
       "boss": "TollingRing",
       "act": 1,
-      "health": 320.0,
+      "health": 1000.0,
       "window": [
         977,
         1954
       ],
-      "share_of_low": 0.33,
-      "verdict": "low"
+      "share_of_low": 1.02,
+      "verdict": "ok"
     },
     {
       "boss": "SplinterMatriarch",
       "act": 2,
-      "health": 360.0,
+      "health": 1150.0,
       "window": [
         1130,
         2261
       ],
-      "share_of_low": 0.32,
-      "verdict": "low"
+      "share_of_low": 1.02,
+      "verdict": "ok"
     },
     {
       "boss": "FoundryKeeper",
       "act": 4,
-      "health": 900.0,
+      "health": 1650.0,
       "window": [
         1650,
         3300
       ],
-      "share_of_low": 0.55,
-      "verdict": "low"
+      "share_of_low": 1.0,
+      "verdict": "ok"
     },
     {
       "boss": "SlagRegent",
       "act": 5,
-      "health": 1400.0,
+      "health": 2400.0,
       "window": [
         2055,
         4110
       ],
-      "share_of_low": 0.68,
-      "verdict": "low"
+      "share_of_low": 1.17,
+      "verdict": "ok"
     },
     {
       "boss": "GaleOrrery",
       "act": 5,
-      "health": 480.0,
+      "health": 2100.0,
       "window": [
         2055,
         4110
       ],
-      "share_of_low": 0.23,
-      "verdict": "low"
+      "share_of_low": 1.02,
+      "verdict": "ok"
     },
     {
       "boss": "Selenarch",
       "act": 9,
-      "health": 3000.0,
+      "health": 4500.0,
       "window": [
         4085,
         8169
       ],
-      "share_of_low": 0.73,
-      "verdict": "low"
+      "share_of_low": 1.1,
+      "verdict": "ok"
     },
     {
       "boss": "VohrYmTerat",
       "act": 9,
-      "health": 2400.0,
+      "health": 4100.0,
       "window": [
         4085,
         8169
       ],
-      "share_of_low": 0.59,
-      "verdict": "low"
+      "share_of_low": 1.0,
+      "verdict": "ok"
     },
     {
       "boss": "Kaplan",
       "act": 10,
-      "health": 4800.0,
+      "health": 4850.0,
       "window": [
         4824,
         9647
       ],
-      "share_of_low": 1.0,
-      "verdict": "low"
+      "share_of_low": 1.01,
+      "verdict": "ok"
     }
   ]
 }

@@ -7623,3 +7623,10 @@ Plan in [balance.md](balance.md). Four cards:
 5. **Mob levels run 1 to 999** (#1835, confirmed by card; the option was keeping 1-100). Agent defaults: act bands
    are the old ones times ten (Act 0 1-50 ... Act 10 850-999), lining up with the globe's `ring_levels`; rarity gates
    move with them; the XP gap compares a weapon skill with the mob's level divided by ten.
+6. **Raise boss health** (Ian's card, over shortening the early windows). Every built boss goes to the low end of its
+   act's solo window in yardstick.md: Tolling Ring 320 to 1000, Matriarch 360 to 1150, Keeper 900 to 1650, Regent
+   1400 to 2400, Orrery 480 to 2100, Vohr 2400 to 4100, Selenarch 3000 to 4500, Kaplan 4800 to 4850.
+7. **Progression rises over the tiers, like Terraria's** (Ian: "we need content and progression to span and increase
+   over tiers, much like Terraria's"). README rule 2 now says numbers rise too; a tier that is only numbers is still
+   cut. Agent defaults for the target road: x1.35 player damage and x1.2 effective health an act from Act 0's kit
+   (`budgets.json` `target`). Mobs and bosses follow the target only as each act's gear reaches it (#2482).

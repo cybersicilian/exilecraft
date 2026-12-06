@@ -5,6 +5,8 @@
   "rise_per_act": 1.118,
   "_reference_hit": "the raw hit armour sets are compared on, and uptime is the share of a boss fight spent landing hits (dodging, phases, tells)",
   "reference_hit": 10.0,
+  "_target": "Ian, 2026-12-06: content and progression span and increase over tiers, much like Terraria's. The on-band player the gear ladder must reach: Act 0's measured kit times these per act (x20 damage and x6 effective health by Act 10; Terraria's road is about x30 damage and x5-8 health). Budgets are written both against today's kit and against this target.",
+  "target": {"damage_per_act": 1.35, "effective_health_per_act": 1.2},
   "roles": {
     "swarm":      {"hits": [1, 2],  "share": [0.03, 0.05], "cap": 0.35},
     "common":     {"hits": [3, 5],  "share": [0.08, 0.12], "cap": 0.35},

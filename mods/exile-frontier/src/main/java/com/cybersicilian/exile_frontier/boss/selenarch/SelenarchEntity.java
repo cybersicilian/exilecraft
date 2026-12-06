@@ -96,12 +96,12 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
     }
 
     /**
-     * Act 9's closer, level 84: more than Vohr Ym Terat's 2400, before party and level scaling. Its attack damage is the
+     * Act 9's closer, level 84: more than Vohr Ym Terat's 4100, inside Act 9's boss window in docs/progression/balance/yardstick.md (solo, 3-6 minutes at 40% uptime; Ian, 2026-12-06), before party scaling. Its attack damage is the
      * Charge's blow, the unit its other attacks are weighed in. Knockback resistance is 0: {@link Heft} sets it.
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 3000.0)
+                .add(Attributes.MAX_HEALTH, 4500.0)
                 .add(Attributes.ARMOR, 12.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.FOLLOW_RANGE, 64.0)

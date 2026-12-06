@@ -38,21 +38,42 @@ takes the role's hits and lands the role's share of 20 health. Ranges are the ro
 | 9 | 33-66 / 6.5-9.8 | 99-165 / 14.0-18.7 | 66-132 / 11.3-16.5 | 264-432 / 21.8-25.0 | 1021-2042 | 4085-8169 |
 | 10 | 38-77 / 7.1-10.7 | 115-200 / 15.2-19.6 | 77-153 / 12.3-17.8 | 306-561 / 23.6-25.0 | 1206-2412 | 4824-9647 |
 
+## The target: a Terraria-shaped road
+
+Ian, 2026-12-06: content and progression span and increase over tiers, much like Terraria's. The target player
+is Act 0's kit grown by `budgets.json`'s target factors; the gap is today's kit over the target (1.00 is on the
+road, 0.50 means the act's gear owes twice the figure). Budgets below are against the target player: mobs and
+bosses move to them as each act's gear reaches its row.
+
+| Act | DPS now / target | Gap | Effective health now / target | Gap | Common health / dmg (target) | Bruiser health / dmg (target) | Boss health solo (target) |
+|---|---|---|---|---|---|---|---|
+| 0 | 9.1 / 9.1 | 1.00 | 21 / 21 | 1.00 | 17-28 / 1.7-2.5 | 46-68 / 3.1-4.2 | 658-1316 |
+| 1 | 12.1 / 12.3 | 0.98 | 33 / 25 | 1.33 | 26-43 / 2.2-3.4 | 69-103 / 4.2-5.6 | 993-1986 |
+| 2 | 12.6 / 16.7 | 0.75 | 33 / 30 | 1.11 | 39-65 / 3.0-4.5 | 104-156 / 5.6-7.5 | 1499-2998 |
+| 3 | 13.0 / 22.5 | 0.58 | 40 / 36 | 1.11 | 59-98 / 4.0-6.0 | 157-235 / 7.6-10.1 | 2263-4525 |
+| 4 | 14.7 / 30.4 | 0.48 | 44 / 43 | 1.00 | 89-148 / 5.4-8.1 | 237-355 / 10.1-13.5 | 3415-6830 |
+| 5 | 16.3 / 41.0 | 0.40 | 64 / 52 | 1.22 | 134-223 / 7.3-10.9 | 357-536 / 13.6-18.1 | 5154-10308 |
+| 6 | 17.2 / 55.3 | 0.31 | 64 / 62 | 1.02 | 202-337 / 9.7-14.6 | 539-809 / 18.3-24.3 | 7779-15558 |
+| 7 | 18.0 / 74.7 | 0.24 | 64 / 75 | 0.85 | 305-508 / 13.1-19.6 | 814-1220 / 24.5-32.7 | 11741-23482 |
+| 8 | 19.0 / 100.8 | 0.19 | 64 / 90 | 0.71 | 460-767 / 17.5-26.3 | 1228-1842 / 32.9-43.8 | 17721-35442 |
+| 9 | 20.8 / 136.1 | 0.15 | 71 / 108 | 0.66 | 695-1158 / 23.5-35.3 | 1853-3034 / 44.1-53.9 | 26746-53492 |
+| 10 | 22.0 / 183.8 | 0.12 | 71 / 129 | 0.55 | 1049-1829 / 31.5-45.2 | 2797-5120 / 59.2-64.6 | 40368-80735 |
+
 ## Bosses against their window
 
 Solo max health from each boss's entity class (party scaling multiplies it in play). A flag is a question for
 the boss's trial, not a verdict: weak spots, part breaks and modifiers raise real damage above the plain sword.
 
-| Boss | Act | Health | Window (solo) | Of the low end | Verdict |
-|---|---|---|---|---|---|
-| TollingRing | 1 | 320 | 977-1954 | 0.33 | low |
-| SplinterMatriarch | 2 | 360 | 1130-2261 | 0.32 | low |
-| FoundryKeeper | 4 | 900 | 1650-3300 | 0.55 | low |
-| SlagRegent | 5 | 1400 | 2055-4110 | 0.68 | low |
-| GaleOrrery | 5 | 480 | 2055-4110 | 0.23 | low |
-| Selenarch | 9 | 3000 | 4085-8169 | 0.73 | low |
-| VohrYmTerat | 9 | 2400 | 4085-8169 | 0.59 | low |
-| Kaplan | 10 | 4800 | 4824-9647 | 1.00 | low |
+| Boss | Act | Health | Window today (solo) | Of the low end | Verdict | Target window (solo) |
+|---|---|---|---|---|---|---|
+| TollingRing | 1 | 1000 | 977-1954 | 1.02 | ok | 993-1986 |
+| SplinterMatriarch | 2 | 1150 | 1130-2261 | 1.02 | ok | 1499-2998 |
+| FoundryKeeper | 4 | 1650 | 1650-3300 | 1.00 | ok | 3415-6830 |
+| SlagRegent | 5 | 2400 | 2055-4110 | 1.17 | ok | 5154-10308 |
+| GaleOrrery | 5 | 2100 | 2055-4110 | 1.02 | ok | 5154-10308 |
+| Selenarch | 9 | 4500 | 4085-8169 | 1.10 | ok | 26746-53492 |
+| VohrYmTerat | 9 | 4100 | 4085-8169 | 1.00 | ok | 26746-53492 |
+| Kaplan | 10 | 4850 | 4824-9647 | 1.01 | ok | 40368-80735 |
 
 Vanilla for comparison: a zombie has 20 health and hits for 3 (Normal); an iron golem 100 and 7-21.
 

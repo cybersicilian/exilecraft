@@ -89,6 +89,18 @@ turns each role's budget into a mob's max health and raw damage. What it found:
   low end, the Tolling Ring and Matriarch at a third, Kaplan just at it. Either early boss fights are meant to be
   shorter than 3 minutes, or they need more health: a call for Ian, checked by trials (#2077).
 
+**Bosses raised (Ian, 2026-12-06: "Raise boss health").** Each built boss's solo health is now at or just above
+the low end of today's window: Tolling Ring 1000, Splinter Matriarch 1150, Foundry Keeper 1650, Slag Regent 2400,
+Gale Orrery 2100, Vohr Ym Terat 4100, Selenarch 4500, Kaplan 4850. Phases, splits and parts read shares of max
+health, so their beats are unchanged. The Orrery's planets keep their 36.
+
+**Rising over the tiers, like Terraria (Ian, 2026-12-06).** Content and progression must span and increase over the
+tiers. The yardstick's target road grows Act 0's kit by x1.35 damage and x1.2 effective health an act (about x20 and
+x6 by Act 10; Terraria's road is about x30 and x5-8), and writes each role's budget against it. Today's kit falls off
+the road from Act 2 (damage gap 0.75) to Act 10 (0.12). The gear ladder has to climb to it
+([#2482](https://github.com/cybersicilian/exilecraft/issues/2482)); mobs and bosses move to the target column act by
+act as each act's gear reaches its row, never before, so no fight is set for gear that doesn't exist yet.
+
 Owed columns ([#2480](https://github.com/cybersicilian/exilecraft/issues/2480)): modifiers and affixes, ranged, magic, summoning, healing, hearts.
 
 ### 2. Budgets by role, rising steeply

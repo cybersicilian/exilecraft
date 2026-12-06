@@ -105,12 +105,12 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
     }
 
     /**
-     * Act 9, level 84: the Slag Regent's 1400 and more, before party and level scaling. Her attack damage is the reap's
+     * Act 9, level 84: the low end of Act 9's boss window in docs/progression/balance/yardstick.md (solo, 3-6 minutes at 40% uptime; Ian, 2026-12-06), before party scaling. Her attack damage is the reap's
      * blow, the unit her other attacks are weighed in ({@link VohrAttacks}).
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 2400.0)
+                .add(Attributes.MAX_HEALTH, 4100.0)
                 .add(Attributes.ARMOR, 10.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.FOLLOW_RANGE, 48.0)

@@ -243,8 +243,9 @@ in time, the Hour lands and the Ring goes back to the toll/Hush bar with its shi
   6 for six or more (every cracked bell breaks at phase 2; Dissonant's phase 3 then breaks the two whole bells, 3
   and 7, which crack open on the glow layer first). Bell health is ×(1 + 0.375
   × (players − 1)). Ring health is the pack's ×(1 + 0.75 × (players − 1)).
-- Health: 480 for one player, 1560 for four, 3000 for eight. That starts from four players at about 16 damage a
-  second together, 100 seconds of exposed time and on-band Act 1 Tinkers gear. A GameTest with scripted damage
+- Health: 1000 for one player, 3250 for four, 6250 for eight (2026-12-06, Ian: raise bosses to the yardstick's
+  window, [yardstick.md](../progression/balance/yardstick.md)). The first figure, 480, started from four players at
+  about 16 damage a second together and 100 seconds of exposed time; the window asks 3-6 minutes solo at 40% uptime. A GameTest with scripted damage
   checks it before playtest tunes it.
 
 ## The memorable moment
@@ -397,7 +398,7 @@ and `claude/frontier-playtest-9` (`TollingRingGameTest`, `TestPlayers`). This pl
   - The first toll gets 40 ticks; the 70/50 periods stay.
   - Replaces `bellsRinging()` (any bell within 48 blocks) with the Ring's own list of bell UUIDs.
   - `ECHO_TICKS` goes from 13 to 16. Hollow's `lateBy` gets the hold and release (event 73).
-  - Health goes from 320 to 480 before scaling. `ATTACK_DAMAGE` is unused and goes.
+  - Health goes from 320 to 1000 before scaling (the yardstick's low end, 2026-12-06). `ATTACK_DAMAGE` is unused and goes.
 - `TollingBellEntity`: hum, lunge, rest, Sympathy and chord behaviours replace its contact hit. It keeps its
   owner's UUID, and no longer expires while the owner is awake.
 - `TollingRingBells` becomes `TollingRingGeometry`: bell vertex positions, part offsets turned by the ring's

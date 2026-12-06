@@ -145,6 +145,9 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
    are reviewed under #1137.
 2. **Verbs, not numbers.** A later tier must bring a new verb, trait or place. Pure stat-tier items (a +1 tier of the
    same machine with bigger numbers only) are cut or merged, or the ledger records the verb that justifies them.
+   Numbers still rise with the tiers (Ian, 2026-12-06: "content and progression [should] span and increase over
+   tiers, much like Terraria's"): each act's gear brings its verb *and* reaches its act's row of the target road in
+   [balance/yardstick.md](balance/yardstick.md). The rule cuts a tier that is only numbers, not numbers that rise.
 3. **Logical completion and congruency.** A variant exists across every family it belongs to; siblings share tags,
    fuel, compost, food, ore and tool behaviour (`data/exile_core/exile/congruency/pack.json`). Fix gaps with tags.
 4. **Skeuomorphic first.** In-world surfaces over menus; menus only with a reason (AE2, Tinkers, Apotheosis, Chipped

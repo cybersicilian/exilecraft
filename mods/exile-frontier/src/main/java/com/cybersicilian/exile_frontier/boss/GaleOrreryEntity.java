@@ -327,9 +327,10 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         builder.define(VANE_DIP, 0.0F);
     }
 
+    /** Solo max health 2100: the low end of its act's boss window in docs/progression/balance/yardstick.md (solo, 3-6 minutes at 40% uptime; Ian, 2026-12-06), before party scaling. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 480.0)
+                .add(Attributes.MAX_HEALTH, 2100.0)
                 .add(Attributes.ARMOR, 8.0)
                 .add(Attributes.FOLLOW_RANGE, 80.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)

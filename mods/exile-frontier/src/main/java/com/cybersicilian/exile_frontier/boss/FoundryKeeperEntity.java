@@ -222,9 +222,10 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     }
     // End of Parts.
 
+    /** Solo max health 1650: the low end of its act's boss window in docs/progression/balance/yardstick.md (solo, 3-6 minutes at 40% uptime; Ian, 2026-12-06), before party scaling. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 900.0)
+                .add(Attributes.MAX_HEALTH, 1650.0)
                 .add(Attributes.ARMOR, 10.0)
                 .add(Attributes.ATTACK_DAMAGE, 12.0)
                 .add(Attributes.ATTACK_KNOCKBACK, 1.5)
