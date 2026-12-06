@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -23,7 +24,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 /**
  * A crate per wood (#165, #1025): every {@code <wood>_crate}, vanilla's and the pack woods' generated ones, places as a
  * storage box that holds items, is in the storage tags, drops by its loot table, and has its recipe exactly when its
- * planks exist (the pack woods' recipes sit behind neoforge:item_exists).
+ * planks exist (the pack woods' recipes sit behind neoforge:item_exists, Exile Wilderness's behind mod_loaded).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -31,6 +32,8 @@ public final class CrateGameTest {
     private static final BlockPos AT = new BlockPos(1, 1, 1);
     private static final List<TagKey<Block>> TAGS = List.of(BlockTags.MINEABLE_WITH_AXE, tag(ExileCore.MODID, "items_only"),
             tag(ExileCore.MODID, "workshop/storage"), tag("exile", "carry/light"));
+
+    private static final String WILDERNESS = "exile_wilderness";   // where the non-vanilla StorageRegistry.WOODS grow
 
     private CrateGameTest() {}
 
@@ -60,12 +63,21 @@ public final class CrateGameTest {
         helper.setBlock(AT, Blocks.AIR);
         int pack = PackWoodCrates.IDS.size();
         if (StorageRegistry.CRATES.size() != StorageRegistry.WOODS.size() + pack) faults.add("crates registered: " + StorageRegistry.CRATES.size());
-        if (crafted < StorageRegistry.WOODS.size() - 1) faults.add("only " + crafted + " crate recipes loaded");
+        for (String wood : StorageRegistry.WOODS) {   // vanilla's woods always; Exile Wilderness's only with it (#1764)
+            boolean planks = BuiltInRegistries.ITEM.containsKey(ResourceLocation.withDefaultNamespace(wood + "_planks"))
+                    || BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath(WILDERNESS, wood + "_planks"));
+            boolean recipe = server.getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, wood + "_crate")).isPresent();
+            if (planks != recipe) faults.add(wood + "_crate " + (planks ? "has no recipe" : "has a recipe without its planks"));
+        }
         for (String id : PackWoodCrates.IDS) {
             if (!StorageRegistry.CRATE_ITEMS.get(id).get().equals(StorageRegistry.CRATES.get(id).get().asItem())) faults.add(id + "_crate has no item");
         }
         ExileCore.LOGGER.info("Crates: {} registered, {} with a recipe (pack woods present here)", StorageRegistry.CRATES.size(), crafted);
-        if (faults.isEmpty()) helper.succeed();
-        else helper.fail(faults.size() + " crate faults: " + String.join("; ", faults.stream().limit(8).toList()));
+        if (faults.isEmpty()) {
+            helper.succeed();
+            return;
+        }
+        ExileCore.LOGGER.error("Crate faults: {}", faults);   // the failure shows the first eight
+        helper.fail(faults.size() + " crate faults: " + String.join("; ", faults.stream().limit(8).toList()));
     }
 }

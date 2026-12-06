@@ -164,6 +164,9 @@ public final class Characters {
     /** Whether the character is made; until then the body waits (immune to harm) for the creation screen. */
     public static boolean created(Player p) { return p.getData(DATA).created; }
 
+    /** Marks the body as a made character (no species, flaws or feats), so it skips the creation pod: test players. */
+    public static void premade(Player p) { p.getData(DATA).created = true; }
+
     /** The character's name: its own, or the account's for a body not yet named. */
     public static String name(Player p) {
         String n = p.getData(DATA).name;

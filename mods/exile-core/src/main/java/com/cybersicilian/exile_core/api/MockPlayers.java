@@ -7,6 +7,7 @@ import java.util.UUID;
 import java.util.function.Supplier;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -27,7 +28,8 @@ import org.jetbrains.annotations.Nullable;
  * attachment sync) throws "Payload ... may not be sent to the client!". These players join the same way but over a
  * connection set up as a fully compatible NeoForge client ({@link NetworkRegistry#configureMockConnection}), so they
  * are listed in the player list, fire login events and take every payload. Unlike a FakePlayer they are real
- * {@link ServerPlayer}s in {@code PlayerList.players}, so rules that read listed players see them.
+ * {@link ServerPlayer}s in {@code PlayerList.players}, so rules that read listed players see them. Each wakes as a
+ * made character with no species, flaws or feats, not a body waiting in the creation pod.
  *
  * <p>Call {@link #leave} when the test ends: a player left in the list outlives the test.
  */
@@ -43,6 +45,7 @@ public final class MockPlayers {
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);
         NetworkRegistry.configureMockConnection(connection);
+        Characters.premade(player);   // else it waits in the creation pod, immune to harm (#1764)
         server.getPlayerList().placeNewPlayer(connection, player, cookie);
         player.setGameMode(GameType.SURVIVAL);
         return player;

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.progress;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -64,12 +65,14 @@ public final class ProgressGameTest {
 
     @GameTest(template = "empty")
     public static void carryingANodesItemsEarnsIt(GameTestHelper h) {
-        ServerPlayer p = player(h);
         AdvancementHolder node = find(h, ProgressTriggers.HOLDING.get());
         if (node == null) {
             h.fail("No loaded node is met by carrying plain items alone");
             return;
         }
+        // a logged-in player: picking items up sends to the client (carry load), which a bare body has no connection for
+        ServerPlayer p = MockPlayers.join(h, "progress_carry");
+        p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(1, 2, 1)));
         earnAfter(p, node);
         for (Criterion<?> c : node.value().criteria().values()) {
             if (!(c.triggerInstance() instanceof MatchTrigger.Instance i)) continue;
@@ -78,7 +81,9 @@ public final class ProgressGameTest {
         }
         ProgressTriggers.read(p);
         h.runAfterDelay(2, () -> {
-            if (Progress.has(p, node.id())) h.succeed();
+            boolean earned = Progress.has(p, node.id());
+            MockPlayers.leave(p);
+            if (earned) h.succeed();
             else h.fail("Carrying its items didn't earn " + node.id());
         });
     }
