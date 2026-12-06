@@ -11,6 +11,7 @@
     "smith": "guard",
     "scribe": "medic",
     "cook": "civilian",
-    "woodcutter": "district"
+    "woodcutter": "district",
+    "shepherd": "district"
   }
 }

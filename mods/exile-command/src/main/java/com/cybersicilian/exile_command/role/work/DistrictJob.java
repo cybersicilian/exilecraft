@@ -9,14 +9,22 @@ import net.minecraft.world.entity.PathfinderMob;
  * fell, a round of a field. Each kind's planner makes them (D2 {@link Felling}, D3 {@link Farming}).
  */
 abstract class DistrictJob {
-    /** What a stroke did: worked with more to do, worked and finished, or found nothing left. */
-    enum Stroke { MORE, LAST, NONE }
+    /** What a stroke did: worked with more to do, worked and finished, found nothing left, or must walk on first. */
+    enum Stroke { MORE, LAST, NONE, WALK }
 
     /** Where the hand stands for the next stroke. */
     abstract BlockPos at();
 
     /** One stroke with the tool in hand; the hand's tool wears and its trade trains on MORE and LAST. */
     abstract Stroke stroke(ServerLevel level, PathfinderMob hand);
+
+    /** Called when the hand takes the job up (a pasture's gate opens). */
+    void begin(ServerLevel level, PathfinderMob hand) {
+    }
+
+    /** Called when the job ends for any reason (the gate shuts behind the hand). */
+    void end(ServerLevel level, PathfinderMob hand) {
+    }
 
     /** Something the job could not finish (a stump with no sapling yet); tried again later until it says true. */
     boolean settled(ServerLevel level) {
