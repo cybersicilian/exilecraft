@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.crafting.tier;
 
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
+import net.minecraft.server.level.ServerLevel;
 import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile.rules.station.StationLadder;
 import com.cybersicilian.exile.rules.station.StationTier;
@@ -26,9 +29,18 @@ public final class StationTiers {
     /** The part kind a formed machine beside a station counts as: {@code formed:<multiblock id>} (#2396). */
     public static final String FORMED = "formed:";
 
-    /** A station's reading: its ladder, the highest tier its block can reach, and the tier its room carries now. */
-    public record Standing(StationLadder ladder, int blockRank, int built, boolean workroom) {
+    /**
+     * A station's reading: its ladder, the highest tier its block can reach, the tier its room carries now, and the
+     * machine upgrades standing against the station block (#2406; the room grows, so only the station is the footprint).
+     */
+    public record Standing(StationLadder ladder, int blockRank, int built, boolean workroom, UpgradeStats upgrades) {
         public StationTier tier() { return ladder.tier(built); }
+
+        /** Strokes a set of {@code units} takes here: capacity upgrades raise the units a stroke works, speed cuts strokes. */
+        public int strokes(int units) {
+            int per = Math.max(1, (int) Math.floor(tier().unitsPerStroke() * upgrades.capacity()));
+            return upgrades.ticks(Math.max(1, (units + per - 1) / per));
+        }
 
         /** The tier {@code player} works it at: no higher than their act allows (creative: as built). */
         public int usable(ServerPlayer player) {
@@ -73,7 +85,11 @@ public final class StationTiers {
         boolean workroom = blockRank > 1 && Workrooms.dedicated(level, pos, ladder.family());
         java.util.Set<String> kinds = new java.util.HashSet<>(room.kinds());
         kinds.addAll(formedBeside(level, pos));
-        return Optional.of(new Standing(ladder, blockRank, ladder.built(blockRank, kinds, workroom), workroom));
+        int built = ladder.built(blockRank, kinds, workroom);
+        UpgradeStats ups = level instanceof ServerLevel sl
+                ? MachineUpgrades.read(sl, java.util.List.of(pos.immutable()), MachineUpgrades.DEFAULT_SLOTS, ladder.tier(built).act()).stats()
+                : UpgradeStats.NONE;
+        return Optional.of(new Standing(ladder, blockRank, built, workroom, ups));
     }
 
     /** The formed machines the station at {@code pos} stands in or touches (a block away, corners too), as part kinds. */

@@ -230,7 +230,7 @@ final class TrayWork {
 
     /** Strokes the set for {@code fit} takes at the tier the station stands at. */
     static int strokesFor(CraftingStumpBlockEntity be, Fit fit) {
-        return TierWork.standing(be).map(s -> s.ladder().strokes(s.built(), fit.units())).orElse(1);
+        return TierWork.standing(be).map(s -> s.strokes(fit.units())).orElse(1);
     }
 
     /** One stroke's sound and chips; returns the strokes on this set so far. */

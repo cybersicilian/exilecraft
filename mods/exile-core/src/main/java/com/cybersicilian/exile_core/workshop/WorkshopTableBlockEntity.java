@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.SkillRules;
@@ -144,7 +145,10 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         double seconds = Workshop.workSeconds(r.seconds(), w, d.speedPerKind(), d.minTimeFactor())
                 * Workshop.timeFactor(w, r.needs(), d.boosts());
         if (player.isPresent() && r.perk(WorkshopRecipes.Perk.HALF_TIME, id -> ExileSkills.has(player.get(), id))) seconds /= 2;
-        double smoke = r.smoke() * Workshop.smokeFactor(w, r.needs(), d.boosts())
+        // Upgrades standing against the table (#2406; the room grows, so the table alone is the footprint).
+        var ups = MachineUpgrades.read(sl, List.of(worldPosition), MachineUpgrades.DEFAULT_SLOTS, 1).stats();
+        seconds *= ups.workTime();
+        double smoke = r.smoke() * ups.fuel() * Workshop.smokeFactor(w, r.needs(), d.boosts())
                 * (player.isPresent() && r.perk(WorkshopRecipes.Perk.HALF_SMOKE, id -> ExileSkills.has(player.get(), id)) ? 0.5 : 1);
         if (smoke > 0) PollutionData.get(sl).add(ChunkPos.asLong(worldPosition), smoke);
         Batch b = new Batch(r.id(), d.id(), worldPosition, Characters.idOf(who.body()), (int) Math.ceil(seconds * 20));
