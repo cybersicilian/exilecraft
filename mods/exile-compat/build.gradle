@@ -119,6 +119,10 @@ dependencies {
     // sampling (electricity.CameraTextures, mixin/electricity, #1265).
     compileOnly 'curse.maven:create-advanced-electricity-1743391:9482843'
     compileOnly "maven.modrinth:numismatics:${numismatics_version}"
+    // MineTorio beta.112 (CurseForge 1771001, file 9862268: the jar pack/mods/minetorio.pw.toml pins), compiled against for
+    // multiblock plans (plan/, #2376): its blueprint tag, stamping, ghosts and tooltip preview. In the dev run only with
+    // -PwithMinetorio (runs PlanGameTest).
+    compileOnly 'curse.maven:minetorio-1771001:9862268'
     // Curios API, for the Terra Curio Demon Heart guard (terracurio.DemonHeartSlotGuardMixin)
     compileOnly "maven.modrinth:curios:9.6.1+1.21.1"
     compileOnly "maven.modrinth:create:${create_version}"
@@ -149,6 +153,10 @@ dependencies {
     // CC: Tweaked 1.122.0 (Modrinth gu7yAYhd, version 2jhB1Ii4: the file pack/mods/cc-tweaked.pw.toml pins), in the dev run
     // only with -PwithCC (runs TabsOnDemandGameTest, #968). The two mixins name its classes by string: no compile dependency.
     if (project.hasProperty('withCC')) localRuntime 'maven.modrinth:gu7yAYhd:2jhB1Ii4'
+    if (project.hasProperty('withMinetorio')) {
+        localRuntime project(':exile-core')
+        localRuntime 'curse.maven:minetorio-1771001:9862268'
+    }
     // In the dev run only with -PwithNumismatics (runs NumismaticsGameTest), so the Sable patches' runs stay as they were.
     if (project.hasProperty('withNumismatics')) {
         localRuntime project(':exile-core')

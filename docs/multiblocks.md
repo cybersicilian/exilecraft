@@ -91,6 +91,18 @@ fills by hand or that construction robots fill. Exile writes no viewer of its ow
 4. **Unfinished frames** still get the cue kit's `want` ghosts (step 2 above). The plan is the way to get the whole
    shape in advance; the ghosts are for frames the player started without one.
 
+**Where the code is** (#2376, built 2026-12-05). The layout rule is pure and tested: `exile-rules`
+`multiblock/plan/BlockPlan` (the pattern at rotation 0, one block per cell counted from the box's corner; open keys
+left out; each key's block chosen by what the builder carries, else the first allowed; blocks this game lacks
+skipped). The MineTorio side is `exile-compat` `plan/`: `PlanBlueprints` writes MineTorio's unpacked blueprint tag
+(`Size`, `Facing` north, `Blocks`) and stamps it; `PlanItem` is the plan (`exile_compat:multiblock_plan`, paper and
+charcoal, ledger row in `gear.csv`), its page kept in the stack's custom data so a client draws the preview without the
+definitions; `client/PlanPreview` hands the page to MineTorio's tooltip preview; `PlanGameTest` (`-PwithMinetorio`).
+A pattern with no key for its controller cell names the controller block in `properties.plan.controller` (the
+storehouse and factory hall). Left for later: a page picker with copy as blueprint code instead of sneak-use to turn pages
+([#2429](https://github.com/cybersicilian/exilecraft/issues/2429)), and the plan's own sprite (it borrows MineTorio's
+blueprint picture, [#2430](https://github.com/cybersicilian/exilecraft/issues/2430)).
+
 ## Block by block
 
 Recommendation key: **One block** stays a single block. **Room** stays a workshop room (hub and what touches it).
