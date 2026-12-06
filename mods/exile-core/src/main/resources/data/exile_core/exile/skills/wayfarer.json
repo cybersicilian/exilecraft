@@ -88,19 +88,25 @@
           "id": "hit_the_ground_running",
           "name": "Hit the Ground Running",
           "text": "land from more than 4 blocks up and you are off at a run for 4 seconds",
-          "level": 15
+          "level": 15,
+          "needs": "",
+          "how": "Works by itself: land from more than 4 blocks up and you run for 4 seconds."
         },
         {
           "id": "safe_passage",
           "name": "Safe Passage",
           "text": "while you ride, sail or glide, hostiles more than 16 blocks off take no notice of you",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Ride, sail or glide and hostiles more than 16 blocks off take no notice of you."
         },
         {
           "id": "fellow_travellers",
           "name": "Fellow Travellers",
           "text": "Safe Passage covers everyone within 16 blocks of you, on foot or not",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: a traveller with Safe Passage within 16 blocks of you covers you too."
         }
       ]
     }

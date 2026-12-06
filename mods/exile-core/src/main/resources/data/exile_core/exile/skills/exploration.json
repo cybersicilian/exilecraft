@@ -66,31 +66,41 @@
           "id": "triangulate",
           "name": "Triangulate",
           "text": "sight a far landmark and pin it on the map without walking there",
-          "level": 5
+          "level": 5,
+          "needs": "a map and a spyglass",
+          "how": "Sight a far landmark through the spyglass to pin it on your map."
         },
         {
           "id": "contour",
           "name": "Contour",
           "text": "the map shows heights",
-          "level": 25
+          "level": 25,
+          "needs": "a map",
+          "how": "Works by itself: your maps show heights."
         },
         {
           "id": "core_samples",
           "name": "Core Samples",
           "text": "drill a sample that shows the rock layers beneath you",
-          "level": 40
+          "level": 40,
+          "needs": "a drill",
+          "how": "Use a drill on the ground to see the rock layers beneath you."
         },
         {
           "id": "star_reader",
           "name": "Star Reader",
           "text": "the night sky shows nearby structures",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Look at the night sky to see nearby structures."
         },
         {
           "id": "cartographer_royal",
           "name": "Cartographer Royal",
           "text": "map a whole region from a high point",
-          "level": 90
+          "level": 90,
+          "needs": "a map",
+          "how": "Use a map from a high point to chart a whole region."
         }
       ]
     },
@@ -102,31 +112,41 @@
           "id": "field_sketch",
           "name": "Field Sketch",
           "text": "sketch a creature from a distance without it noticing",
-          "level": 5
+          "level": 5,
+          "needs": "a sketching kit",
+          "how": "Sketch a creature from a distance without it noticing."
         },
         {
           "id": "field_notes",
           "name": "Field Notes",
           "text": "weaknesses show at stage 2",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: a studied creature's weaknesses show at stage 2."
         },
         {
           "id": "naturalist",
           "name": "Naturalist",
           "text": "species habitats appear on the map",
-          "level": 40
+          "level": 40,
+          "needs": "a map",
+          "how": "Works by itself: species habitats appear on your map."
         },
         {
           "id": "monster_lore",
           "name": "Monster Lore",
           "text": "a studied creature's next attack is telegraphed",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a studied creature's next attack is telegraphed."
         },
         {
           "id": "calls_and_lures",
           "name": "Calls and Lures",
           "text": "craft a call that brings a studied creature to you",
-          "level": 90
+          "level": 90,
+          "needs": "a call",
+          "how": "Use a call to bring a studied creature to you."
         }
       ]
     },
@@ -138,31 +158,41 @@
           "id": "blaze_trail",
           "name": "Blaze Trail",
           "text": "mark trees and stones into a trail that shows on everyone's map",
-          "level": 5
+          "level": 5,
+          "needs": "a blade or chalk",
+          "how": "Mark a tree or stone to lay a trail that everyone sees on their map."
         },
         {
           "id": "map_sense",
           "name": "Map Sense",
           "text": "a map's modifiers show before you run it",
-          "level": 25
+          "level": 25,
+          "needs": "a map to run",
+          "how": "Works by itself: a map's modifiers show before you run it."
         },
         {
           "id": "echo_runner",
           "name": "Echo Runner",
           "text": "map runs reveal hidden side rooms",
-          "level": 40
+          "level": 40,
+          "needs": "a map to run",
+          "how": "Works by itself: map runs reveal hidden side rooms."
         },
         {
           "id": "atlas_keeper",
           "name": "Atlas Keeper",
           "text": "copy maps for free",
-          "level": 65
+          "level": 65,
+          "needs": "a map and an atlas",
+          "how": "Copy a map at no cost."
         },
         {
           "id": "worldwalker",
           "name": "Worldwalker",
           "text": "the map device opens one more portal for your group",
-          "level": 90
+          "level": 90,
+          "needs": "the map device",
+          "how": "Works by itself: the map device opens one more portal for your group."
         }
       ]
     }

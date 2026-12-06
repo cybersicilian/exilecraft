@@ -34,6 +34,8 @@ public final class AlarmBook extends SavedData {
         @Nullable BlockPos muster;
         /** Game time a hostile was last seen in the town during a battle; calm counts from it. */
         long lastHostile;
+        /** The town's last battle, as {@link Battles} tallied it. */
+        @Nullable Battles.Report last;
 
         public Alarm.State state() {
             return state;
@@ -50,6 +52,10 @@ public final class AlarmBook extends SavedData {
         /** The bell that last rang, where the guards hold in battle. */
         public Optional<BlockPos> muster() {
             return Optional.ofNullable(muster);
+        }
+
+        public Optional<Battles.Report> last() {
+            return Optional.ofNullable(last);
         }
     }
 
@@ -98,6 +104,7 @@ public final class AlarmBook extends SavedData {
             c.putBoolean("heralded", e.heralded);
             if (e.rally != null) c.putLong("rally", e.rally.asLong());
             if (e.muster != null) c.putLong("muster", e.muster.asLong());
+            if (e.last != null) c.put("last", e.last.save());
             list.add(c);
         });
         tag.put("towns", list);
@@ -118,6 +125,7 @@ public final class AlarmBook extends SavedData {
             e.heralded = c.getBoolean("heralded");
             if (c.contains("rally")) e.rally = BlockPos.of(c.getLong("rally"));
             if (c.contains("muster")) e.muster = BlockPos.of(c.getLong("muster"));
+            if (c.contains("last")) e.last = Battles.Report.load(c.getCompound("last"));
         }
         for (long p : tag.getLongArray("bells")) b.bells.add(p);
         return b;

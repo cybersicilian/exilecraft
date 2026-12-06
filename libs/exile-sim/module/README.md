@@ -14,8 +14,9 @@ tables, reducers and views over [rules](../rules/README.md). Not part of the Gra
 | `create_world(name, spec)` | Only for an admitted caller once a gate is set; at most 8 worlds an identity and a 64 KB spec. A world of the caller's, its lands and founders; its history then runs in slices of 8 seasons (`run_slice`, which only the scheduler can call). The same name again changes nothing |
 | `open(world, turn)` | Puts the ledger back to a turn a save is at, up to 8 seasons back. Older than that is refused |
 | `do_deed(world, id, act)` | What a player did, for the next season. An id counts once |
-| `turn(world, turn, report)` | Turns the next season, on the towns reported or on the rules' own. A turn already taken counts once |
+| `turn(world, turn, report)` | Turns the next season, on the towns reported or on the rules' own. A report `{"economy": name, "lands": {town: land}, "near": [town]}` turns it on the economy's own towns in those lands (#1845, `towns.rs`). A turn already taken counts once |
 | `look(world, from, to)` | Puts up to 400 past seasons in the caller's `my_seasons` |
+| `speak(contract)` | Refused, with what to update, when this module does not serve the game's contract. The public `sim_contract` row holds the contract and every system (`contract.rs`, the rules crate's `simcore::contract`) |
 
 Tables are private. The views `my_worlds`, `my_ledgers` and `my_seasons` show an identity its own worlds and nothing of
 anyone else's. A season is one row, its events as JSON. Every refusal is a reducer error (HTTP 530 and the reason).

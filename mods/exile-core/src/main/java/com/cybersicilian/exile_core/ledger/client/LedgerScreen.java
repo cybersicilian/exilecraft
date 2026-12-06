@@ -30,6 +30,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
@@ -63,6 +64,8 @@ public final class LedgerScreen extends Screen {
 
     /** A column's width plus the 6 its pages keep as margin, set by each layout; 142 was the old book page. */
     private static int pageW = 142;
+    /** How wide a tooltip line runs before it folds, in screen pixels. */
+    private static final int TIP_W = 220;
 
     /** The width of a page's column plus 6: pages write in {@code pageW() - 6} ({@link LedgerCtx#w()}). */
     public static int pageW() { return pageW; }
@@ -264,8 +267,19 @@ public final class LedgerScreen extends Screen {
         g.pose().scale(k, k, 1f);
         List<Component> tip = ledger(g, (int) (mouseX / k), (int) (mouseY / k));
         g.pose().popPose();
-        if (tip != null && !tip.isEmpty()) g.renderComponentTooltip(font, tip, mouseX, mouseY);
+        if (tip != null && !tip.isEmpty()) g.renderTooltip(font, wrapTip(tip), mouseX, mouseY);
         else if (things() != null && !book.hover((int) (mouseX / k), (int) (mouseY / k))) things().tip(g, font, mouseX / k, mouseY / k, mouseX, mouseY);
+    }
+
+    /** A tooltip's lines folded at {@link #TIP_W}, so a page's explanations can live in its tooltips (#1412). */
+    private List<FormattedCharSequence> wrapTip(List<Component> tip) {
+        List<FormattedCharSequence> out = new ArrayList<>();
+        for (Component line : tip) {
+            List<FormattedCharSequence> split = font.split(line, TIP_W);
+            if (split.isEmpty()) out.add(FormattedCharSequence.EMPTY);
+            else out.addAll(split);
+        }
+        return out;
     }
 
     /** Draws the book and the open page, and returns the tooltip under the mouse (drawn afterwards, unscaled). */

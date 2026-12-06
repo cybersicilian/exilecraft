@@ -5,9 +5,14 @@
 //! taking so much a tick from some stores and giving so much to others. A stage replays by Manifold's `LineReplay`
 //! rules: per step it runs only as many ticks as its scarcest input or fullest output allows; whole goods (items, mB)
 //! carry their fractions between steps, so 0.05 a tick is one a second at any step size; energy moves exactly.
-//! Loading any piece hands the line back with its stores as they stand. Pure and deterministic.
+//! Create belts (the one belt at every act, #2369) run in the line too, graded up the power ladder ([`belt`]).
+//! Loading any piece hands the line back with its stores and belts as they stand. Pure and deterministic.
 
 use serde::{Deserialize, Serialize};
+
+#[path = "factory_belt.rs"]
+pub mod belt;
+pub use belt::{Belt, Body, Drive, Grade, Lane, Parcel};
 
 /// Ticks a step covers, as Manifold's measured clock.
 pub const STEP_TICKS: i64 = 20;
@@ -47,13 +52,16 @@ pub struct Stage {
     pub running: f64,
 }
 
-/// A line: its stages in Manifold's tick order (downstream first), its stores, and its clock.
+/// A line: its stages in Manifold's tick order (downstream first), its stores, its Create belts, and its clock.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Line {
     pub id: String,
     pub time: i64,
     pub stages: Vec<Stage>,
     pub stores: Vec<Store>,
+    /// Absent in a line handed over before belts were modelled: none.
+    #[serde(default)]
+    pub belts: Vec<Belt>,
 }
 
 /// Whether a measured stage may replay at all (`LineReplay.adaptable`): it must give something, and matter never comes
@@ -76,11 +84,14 @@ impl Line {
             st.stock.resize(st.takes.len(), 0.0);
             st.credit.resize(st.gives.len(), 0.0);
         }
-        Ok(())
+        self.belts.iter().try_for_each(|b| b.check(&self.stores))
     }
 
-    /// One step of `dt` ticks for every stage, in order.
+    /// One step of `dt` ticks: every belt moves and hands on its stacks, then every stage runs, in order.
     pub fn step(&mut self, dt: i64) {
+        for b in &mut self.belts {
+            b.step(&mut self.stores, dt);
+        }
         for i in 0..self.stages.len() {
             let mut st = std::mem::replace(&mut self.stages[i], placeholder());
             st.running = if adaptable(&st, &self.stores) { replay(&mut st, &mut self.stores, dt) / dt.max(1) as f64 } else { 0.0 };

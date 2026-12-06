@@ -48,8 +48,10 @@ public final class ExileCore {
         com.cybersicilian.exile_core.pottery.PotteryRegistry.init(modBus);
         com.cybersicilian.exile_core.cosmetics.HeadMugs.init(modBus);
         com.cybersicilian.exile_core.work.WorkRegistry.init(modBus);
+        com.cybersicilian.exile_core.lumber.LumberRegistry.init(modBus);
         com.cybersicilian.exile_core.rockhound.Specimens.init(modBus);
         com.cybersicilian.exile_core.skills.ChestFinds.init(modBus);
+        com.cybersicilian.exile_core.skills.SkillLevels.init(modBus);   // bonus skill levels from gear, past 99
         com.cybersicilian.exile_core.smelting.SmeltingRegistry.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.client.motion.MotionClient.init(modBus, container);
@@ -204,6 +206,10 @@ public final class ExileCore {
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);
         com.cybersicilian.exile_core.event.MobLevels.init(game);
         com.cybersicilian.exile_core.skills.PerkUses.init();
+        com.cybersicilian.exile_core.skills.WarriorPerks.init();   // Warrior perks by weapon kind (#98)
+        com.cybersicilian.exile_core.skills.SentinelPerks.init();   // Sentinel perks: shield, plate, guarding (#98)
+        com.cybersicilian.exile_core.skills.MiningPerks.init();   // Mining hand perks: stairs, cut stone, tap test (#98)
+        com.cybersicilian.exile_core.skills.LoggingPerks.init();  // Logging hand perks: bark, timber, limbing (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

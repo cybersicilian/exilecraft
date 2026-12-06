@@ -43,31 +43,41 @@
           "id": "star_bearing",
           "name": "Star Bearing",
           "text": "at night under open sky, the card shows its cardinals without a compass",
-          "level": 5
+          "level": 5,
+          "needs": "a compass",
+          "how": "Works by itself: at night under open sky, the card shows its cardinals without a compass."
         },
         {
           "id": "waymark",
           "name": "Waymark",
           "text": "sneak and use a compass on a block to pin your own pip on the card, one at a time",
-          "level": 25
+          "level": 25,
+          "needs": "a compass",
+          "how": "Crouch and use a compass on a block to pin your own pip on the card."
         },
         {
           "id": "back_bearing",
           "name": "Back-Bearing",
           "text": "where you last went down shows on the card",
-          "level": 40
+          "level": 40,
+          "needs": "a compass",
+          "how": "Works by itself: where you last went down shows on the card."
         },
         {
           "id": "homeward",
           "name": "Homeward",
           "text": "your bed shows on the card wherever you are in its world",
-          "level": 65
+          "level": 65,
+          "needs": "a compass",
+          "how": "Works by itself: your bed shows on the card wherever you are in its world."
         },
         {
           "id": "lead_the_way",
           "name": "Lead the Way",
           "text": "party members near you read the card as well as you do",
-          "level": 90
+          "level": 90,
+          "needs": "a compass",
+          "how": "Works by itself: party members near you read the card as well as you do."
         }
       ]
     }

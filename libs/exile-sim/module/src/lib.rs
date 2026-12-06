@@ -3,9 +3,11 @@
 //! that identity can read or change its history: those tables are private and the views show a caller its own rows.
 //! The rules are `exile-sim-rules`; here are only rows, who may write them, and when.
 
+mod contract;
 mod econ;
 mod rows;
 mod sim;
+mod towns;
 
 use rows::{Admitted, Deed, Gate, Ground, Ledger, Season, Slice, World};
 use rows::{admitted, deed, gate, ground, ledger, ledger__view, season, season__view, slice, world, world__view};
@@ -177,8 +179,9 @@ pub fn do_deed(ctx: &ReducerContext, world: u64, id: String, act: String) -> Res
     Ok(())
 }
 
-/// One season, to `turn`, on the towns the game reports (the rules' own stand-in towns when `report` is empty). Then
-/// the season's events are the ones shown. The same turn again only shows them again.
+/// One season, to `turn`, on the towns the game reports (the rules' own stand-in towns when `report` is empty), or on
+/// the economy's towns when the report names an economy (`towns`). Then the season's events are the ones shown. The
+/// same turn again only shows them again.
 #[reducer]
 pub fn turn(ctx: &ReducerContext, world: u64, turn: i32, report: String) -> Result<(), String> {
     let mut w = made(ctx, world)?;
@@ -190,13 +193,20 @@ pub fn turn(ctx: &ReducerContext, world: u64, turn: i32, report: String) -> Resu
     if turn != w.turn + 1 {
         return Err(format!("the ledger is at turn {}, so {turn} is not next", w.turn));
     }
-    let report: Option<Report> = if report.is_empty() { None } else { Some(parse("report", &report)?) };
     let mut acts = vec![];
     for d in ctx.db.deed().by_turn().filter((w.id, w.turn)) {
         acts.push(parse::<Act>("deed", &d.act)?);
     }
     let mut sim = read(ctx, &w)?;
-    let events = sim.live(report, acts)?;
+    let events = if towns::on_economy(&report) {
+        // The sim core's own towns: the economy's rows, in the lands the game names (#1845).
+        // An economy not (yet) in this database turns on the stand-ins alone, as before, rather than stall the realm.
+        let held = towns::held(ctx, &parse("economy report", &report)?).unwrap_or_default();
+        sim.on_economy(&held, acts)?
+    } else {
+        let report: Option<Report> = if report.is_empty() { None } else { Some(parse("report", &report)?) };
+        sim.live(report, acts)?
+    };
     w.turn = sim.turn();
     ctx.db.season().insert(Season { id: 0, world: w.id, turn: w.turn, events });
     write(ctx, &w, &sim);

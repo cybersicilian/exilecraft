@@ -1137,6 +1137,12 @@
       "change": "cut"
     },
     {
+      "id": "exile_compat:multiblock_plan",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:acacia_crafting_stump",
       "act": 1,
       "change": "keep"
@@ -1641,6 +1647,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:crank_sawmill",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:crimson_crafting_stump",
       "act": 4,
       "change": "keep"
@@ -1909,6 +1920,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:larder",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:leaching_tub",
       "act": 0,
       "change": "keep",
@@ -2162,6 +2178,11 @@
     },
     {
       "id": "exile_core:salt_pan",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:sawhorse",
       "act": 0,
       "change": "keep"
     },
@@ -2946,6 +2967,14 @@
       "act": 1,
       "change": "keep",
       "skill": "smithing",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:saw",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
       "level": 1,
       "station": "exile_tinkers:assembly"
     },

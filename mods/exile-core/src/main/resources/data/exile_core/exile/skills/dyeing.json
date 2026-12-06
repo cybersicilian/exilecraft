@@ -45,31 +45,41 @@
           "id": "wash_out",
           "name": "Wash Out",
           "text": "wash anything dyed back to its base colour in a cauldron",
-          "level": 5
+          "level": 5,
+          "needs": "a cauldron",
+          "how": "Wash a dyed item in a cauldron to return it to its base colour."
         },
         {
           "id": "dip",
           "name": "Dip",
           "text": "dye a whole stack at once",
-          "level": 25
+          "level": 25,
+          "needs": "a dye vat",
+          "how": "Dip a whole stack at once."
         },
         {
           "id": "banner_mark",
           "name": "Banner Mark",
           "text": "a banner you design flies as your group's mark, and allies see it on their maps",
-          "level": 40
+          "level": 40,
+          "needs": "a banner",
+          "how": "Design a banner; it flies as your group's mark and allies see it on their maps."
         },
         {
           "id": "camouflage",
           "name": "Camouflage",
           "text": "cloth dyed to a biome's colours hides you a little there",
-          "level": 65
+          "level": 65,
+          "needs": "cloth dyed to the biome",
+          "how": "Wear cloth dyed to a biome's colours to be hidden a little there."
         },
         {
           "id": "colourfast",
           "name": "Colourfast",
           "text": "gear you dye keeps its colour through every repair and reforge",
-          "level": 90
+          "level": 90,
+          "needs": "dyed gear",
+          "how": "Works by itself: gear you dye keeps its colour through every repair and reforge."
         }
       ]
     }

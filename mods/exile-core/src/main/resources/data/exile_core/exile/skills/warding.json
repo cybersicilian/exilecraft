@@ -51,31 +51,41 @@
           "id": "radiance",
           "name": "Radiance",
           "text": "bolts that hit a foe mend allies near it",
-          "level": 5
+          "level": 5,
+          "needs": "a bolt spell",
+          "how": "Hit a foe with a bolt and allies near it mend."
         },
         {
           "id": "soothe",
           "name": "Soothe",
           "text": "a heal calms an ally's Resonance-sickness hallucinations for a while",
-          "level": 25
+          "level": 25,
+          "needs": "a healing spell",
+          "how": "Heal an ally to calm their hallucinations for a while."
         },
         {
           "id": "triage",
           "name": "Triage",
           "text": "see allies' limb health through walls",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: you see allies' limb health through walls."
         },
         {
           "id": "lifeline",
           "name": "Lifeline",
           "text": "link to one ally, and damage past half their health splits with you",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Link to one ally; damage past half their health splits with you."
         },
         {
           "id": "rekindle",
           "name": "Rekindle",
           "text": "raise a downed ally once a fight",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Raise a downed ally once a fight."
         }
       ]
     },
@@ -87,31 +97,41 @@
           "id": "aegis_ward",
           "name": "Aegis Ward",
           "text": "shield an ally's limb against its next hit",
-          "level": 5
+          "level": 5,
+          "needs": "a ward spell",
+          "how": "Ward an ally's limb to take its next hit."
         },
         {
           "id": "threshold",
           "name": "Threshold",
           "text": "ward a doorway so hostiles can't pass while you hold it",
-          "level": 25
+          "level": 25,
+          "needs": "a ward spell",
+          "how": "Ward a doorway so hostiles can't pass while you hold it."
         },
         {
           "id": "spell_ward",
           "name": "Spell Ward",
           "text": "a ward on an ally takes the next spell that hits them",
-          "level": 40
+          "level": 40,
+          "needs": "a ward spell",
+          "how": "Ward an ally; it takes the next spell that hits them."
         },
         {
           "id": "warded_rest",
           "name": "Warded Rest",
           "text": "allies who sleep in a room you warded wake with one injury healed",
-          "level": 65
+          "level": 65,
+          "needs": "a bed in a warded room",
+          "how": "Ward a room; allies who sleep there wake with one injury healed."
         },
         {
           "id": "sanctuary",
           "name": "Sanctuary",
           "text": "once a fight, for ten seconds no ally within six blocks drops below one heart",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Once a fight, no ally within six blocks drops below one heart for ten seconds."
         }
       ]
     },
@@ -123,31 +143,41 @@
           "id": "tourniquet",
           "name": "Tourniquet",
           "text": "stop a limb's bleeding yourself",
-          "level": 5
+          "level": 5,
+          "needs": "bandage",
+          "how": "Use a bandage on a bleeding limb of your own."
         },
         {
           "id": "splint_self",
           "name": "Splint Self",
           "text": "splint your own broken limb",
-          "level": 25
+          "level": 25,
+          "needs": "a splint",
+          "how": "Use a splint on your own broken limb."
         },
         {
           "id": "second_breath",
           "name": "Second Breath",
           "text": "you can't be killed outright from above half health",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: you can't be killed outright from above half health."
         },
         {
           "id": "field_surgeon",
           "name": "Field Surgeon",
           "text": "treat allies' limbs",
-          "level": 65
+          "level": 65,
+          "needs": "a medical kit",
+          "how": "Treat an ally's limbs."
         },
         {
           "id": "last_stand",
           "name": "Last Stand",
           "text": "at near-zero torso health, a few seconds of immunity, once a fight",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: at near-zero torso health you get a few seconds of immunity, once a fight."
         }
       ]
     }

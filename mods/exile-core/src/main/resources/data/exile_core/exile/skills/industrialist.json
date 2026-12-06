@@ -73,43 +73,57 @@
           "id": "grinding_gears",
           "name": "Grinding Gears",
           "text": "you hear a machine within 32 blocks grind to a stop, and which way it is",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: you hear a machine within 32 blocks stop, and which way it is."
         },
         {
           "id": "lockout",
           "name": "Lockout",
           "text": "tag a machine and it stops for everyone but you until you take the tag off",
-          "level": 10
+          "level": 10,
+          "needs": "a tag",
+          "how": "Tag a machine; it stops for everyone but you until you remove the tag."
         },
         {
           "id": "hard_hat",
           "name": "Hard Hat",
           "text": "falling blocks and moving machinery never hurt you",
-          "level": 15
+          "level": 15,
+          "needs": "",
+          "how": "Works by itself: falling blocks and moving machinery never hurt you."
         },
         {
           "id": "spoil_heap",
           "name": "Spoil Heap",
           "text": "stone and dirt you dig never fill your pack; they pile in a heap where you stand",
-          "level": 25
+          "level": 25,
+          "needs": "a digging tool",
+          "how": "Works by itself: stone and dirt you dig pile in a heap where you stand instead of your pack."
         },
         {
           "id": "straight_in_the_bin",
           "name": "Straight in the Bin",
           "text": "stand on a container and what you break goes into it",
-          "level": 40
+          "level": 40,
+          "needs": "a container under your feet",
+          "how": "Stand on a chest or other container and break blocks; their drops go into it."
         },
         {
           "id": "tailings",
           "name": "Tailings",
           "text": "what you mine, fell or strip leaves a trace dust the Chemist's bench refines into its elements",
-          "level": 65
+          "level": 65,
+          "needs": "a digging tool",
+          "how": "Works by itself: what you mine, fell or strip leaves a trace dust."
         },
         {
           "id": "controlled_blast",
           "name": "Controlled Blast",
           "text": "blasts within 16 blocks of you never break machines or containers, or the goods lying about",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: blasts within 16 blocks of you spare machines, containers and goods lying about."
         }
       ]
     }

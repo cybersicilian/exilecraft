@@ -13,6 +13,7 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.factions.FactionHooks;
 import com.cybersicilian.exile_legends.pace.TownPace;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
+import com.cybersicilian.exile_legends.raids.defence.BandMuster;
 import com.cybersicilian.exile_legends.raids.roles.RaiderRoles;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import com.mojang.brigadier.CommandDispatcher;
@@ -163,8 +164,8 @@ public final class RaidManager {
         if (data.active != null) return Optional.of(Component.translatable("commands.exile_legends.raid.busy"));
         ServerLevel level = level(server, town.dimension);
         if (level == null) return Optional.of(Component.translatable("commands.exile_legends.raid.no_level"));
-        BlockPos muster = muster(level, town.center);
-        if (muster == null) return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
+        BlockPos drawn = muster(level, town.center);
+        if (drawn == null) return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
         Settlement s = town.settlement;
         ThreatPressure.TownThreat threat = threat(level, town);
         int act = act(level, town.center);
@@ -194,6 +195,8 @@ public final class RaidManager {
         Optional<RaidForce> force = RaidsInit.Forces.INSTANCE.get(leader.force);
         double pressure = RaidDirector.pressure(threat, TownPace.PACE, TownPace.get(server).tension(s.id));
         List<RaidRole> roles = RaidDirector.band(RaidDirector.bandSize(pressure), leader.trick);
+        BlockPos weak = BandMuster.weakSide(level, town.center, roles, MUSTER, RNG); // the least-ready side (#1911)
+        BlockPos muster = weak != null ? weak : drawn;
         RaidData.Active raid = new RaidData.Active(UUID.randomUUID(), leader.id, s.id, town.dimension,
                 town.center.getX(), town.center.getY(), town.center.getZ());
         raid.startDay = day;
@@ -218,6 +221,7 @@ public final class RaidManager {
         }
         raid.bandTotal = raid.band.size();
         data.active = raid;
+        BandMuster.arrived(level, raid, town.center, muster, roles); // the post reads its side; the town goes to battle
         TownPace.get(server).blow(s.id, Blow.RAID, raid.id.toString());
         data.setDirty();
 
@@ -393,6 +397,7 @@ public final class RaidManager {
         }
         data.active = null;
         data.setDirty();
+        BandMuster.gone(level, raid.town); // the town's posts stand down
     }
 
     private static void vanish(ServerLevel level, Entity e) {

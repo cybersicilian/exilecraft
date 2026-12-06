@@ -5,9 +5,11 @@ import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile.rules.defence.Readiness;
 import com.cybersicilian.exile_command.net.CommandNetwork;
 import com.cybersicilian.exile_command.net.DefenceView;
+import com.cybersicilian.exile_command.post.Battles;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -26,10 +28,13 @@ import org.lwjgl.glfw.GLFW;
  * alert, battle; battle rings the bell nearest the post) and the rally banner (click it, then the ground or a roof;
  * right-click takes the rally point up). Below, one row for each thing the town still lacks against what is coming,
  * ranked: the answer's icon, the icons of the roles it answers, how many lack it, and the side to look at. Rows already
- * answered come last, ticked. Click a row to look at its spot; words wait on hover.
+ * answered come last, ticked. Click a row to look at its spot. Under the rows stands the battle report (#1924 lane):
+ * the fight under way, else the town's last, as foes felled (and by whom: players, units, the town's works), the town's
+ * own lost and how long it ran. Words wait on hover.
  */
 final class PrepList {
-    private static final int WIDTH = 104, PEGS = 20, ROW = 18, PAD = 3, MAX_ROWS = 10, Y = 36;
+    private static final int WIDTH = 104, PEGS = 20, ROW = 18, PAD = 3, MAX_ROWS = 10, Y = 36, BATTLE_ROWS = 2;
+    private static final int BATTLE_BG = 0xC0281818, LIVE = 0xFFFF4040;
     private static final int BG = 0xB0101418, HEAD_BG = 0xD0202830, TEXT = 0xFFE8E8E8, DIM = 0xFF808080, TICK = 0xFF55DD55,
             HOVER = 0x30FFFFFF;
     private static final int[] LAMPS = {0xFF55CC55, 0xFFFFB030, 0xFFFF4040};
@@ -53,8 +58,17 @@ final class PrepList {
         return all.subList(0, Math.min(MAX_ROWS, all.size()));
     }
 
+    /** Where the battle report's two rows begin, under the prep rows. */
+    private int battleY() {
+        return Y + PEGS + lines().size() * ROW + PAD;
+    }
+
+    private int bottom() {
+        return battleY() + (UnitBook.defence().battle().isPresent() ? BATTLE_ROWS * ROW : 0);
+    }
+
     boolean contains(double x, double y) {
-        return x >= x0() && x < x0() + WIDTH && y >= Y && y < Y + PEGS + lines().size() * ROW + PAD;
+        return x >= x0() && x < x0() + WIDTH && y >= Y && y < bottom();
     }
 
     private int pegAt(double x, double y) {
@@ -142,14 +156,43 @@ final class PrepList {
         if (v.rally().isEmpty()) g.fill(bx + 12, Y + 2, bx + 16, Y + 6, LAMPS[1]); // no rally point yet: a marker on the peg
         if (v.heralded()) g.renderItem(new ItemStack(Items.GOAT_HORN), x + PAD + HERALD * 18, Y + 2);
         for (int i = 0; i < lines.size(); i++) row(g, font, v, lines.get(i), x, Y + PEGS + i * ROW, rowAt(mouseX, mouseY) == i);
+        v.battle().ifPresent(b -> battle(g, font, b, x, battleY()));
         if (placingRally) {
             g.drawCenteredString(font, Component.translatable("prep.exile_command.placing_rally"), screen.width / 2, screen.height / 2 + 24, 0xFFFFD27F);
         }
         tooltip(g, font, v, lines, mouseX, mouseY);
     }
 
+    /** The battle report's two rows: felled, lost and how long; then who felled them. */
+    private static void battle(GuiGraphics g, Font font, Battles.Report b, int x, int y) {
+        g.fill(x, y, x + WIDTH, y + BATTLE_ROWS * ROW, BATTLE_BG);
+        g.renderItem(new ItemStack(Items.IRON_SWORD), x + PAD, y + 1);
+        g.drawString(font, Integer.toString(b.felled()), x + 22, y + 5, TEXT);
+        g.renderItem(new ItemStack(Items.SKELETON_SKULL), x + 40, y + 1);
+        g.drawString(font, Integer.toString(b.lost()), x + 58, y + 5, b.lost() > 0 ? LIVE : TEXT);
+        String time = minutes(b.ticks());
+        g.drawString(font, time, x + WIDTH - PAD - font.width(time), y + 5, TEXT);
+        if (b.running() && Util.getMillis() / 500 % 2 == 0) g.fill(x + WIDTH - 3, y + 1, x + WIDTH - 1, y + 3, LIVE);
+        int y2 = y + ROW;
+        by(g, font, new ItemStack(Items.PLAYER_HEAD), b.byPlayers(), x + PAD, y2);
+        by(g, font, new ItemStack(Items.IRON_HELMET), b.byUnits(), x + PAD + 34, y2);
+        by(g, font, DefenceIcons.turret(), b.byWorks(),
+                x + PAD + 68, y2);
+    }
+
+    private static void by(GuiGraphics g, Font font, ItemStack icon, int n, int x, int y) {
+        DefenceIcons.small(g, icon, x, y + 4);
+        g.drawString(font, Integer.toString(n), x + 11, y + 5, n > 0 ? TEXT : DIM);
+    }
+
+    /** "45s" under a minute, else whole minutes. */
+    private static String minutes(long ticks) {
+        long s = ticks / 20;
+        return s < 60 ? s + "s" : s / 60 + "m";
+    }
+
     /** A round lamp, lit when the alarm stands there. */
-    private static void lamp(GuiGraphics g, int x, int y, int color, boolean lit) {
+    static void lamp(GuiGraphics g, int x, int y, int color, boolean lit) {
         int c = lit ? color : (color & 0x00FFFFFF) | 0x50000000;
         g.fill(x + 3, y, x + 11, y + 14, c);
         g.fill(x, y + 3, x + 14, y + 11, c);
@@ -170,7 +213,7 @@ final class PrepList {
         if (l.met()) tick(g, x + WIDTH - 12, y + 5);
     }
 
-    private static void tick(GuiGraphics g, int x, int y) {
+    static void tick(GuiGraphics g, int x, int y) {
         for (int i = 0; i < 3; i++) g.fill(x + i, y + 4 + i, x + i + 1, y + 5 + i, TICK);
         for (int i = 0; i < 6; i++) g.fill(x + 3 + i, y + 6 - i, x + 4 + i, y + 7 - i, TICK);
     }
@@ -193,6 +236,11 @@ final class PrepList {
                     : Component.translatable("prep.exile_command.line." + key, l.count() == Readiness.UNREAD ? "?" : l.count()));
             if (!l.roles().isEmpty()) tip.add(Component.translatable("prep.exile_command.against", roles(l.roles())));
             if (l.stretch() >= 0) tip.add(Component.translatable("prep.exile_command.look", DefenceLayer.point(v, l.stretch())));
+        } else if (v.battle().isPresent() && mouseX >= x0() && mouseX < x0() + WIDTH && mouseY >= battleY() && mouseY < bottom()) {
+            Battles.Report b = v.battle().get();
+            tip.add(Component.translatable(b.running() ? "prep.exile_command.battle.running" : "prep.exile_command.battle.last",
+                    b.felled(), b.lost(), minutes(b.ticks())));
+            tip.add(Component.translatable("prep.exile_command.battle.by", b.byPlayers(), b.byUnits(), b.byWorks()));
         }
         if (!tip.isEmpty()) g.renderComponentTooltip(font, tip, mouseX, mouseY);
     }

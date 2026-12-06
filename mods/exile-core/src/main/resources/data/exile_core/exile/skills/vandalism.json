@@ -45,31 +45,41 @@
           "id": "brick_through_the_window",
           "name": "Brick Through the Window",
           "text": "a thrown rock or egg shatters glass loudly and draws mobs there",
-          "level": 5
+          "level": 5,
+          "needs": "a rock or egg",
+          "how": "Throw a rock or egg at glass to shatter it loudly and draw mobs there."
         },
         {
           "id": "tip_over",
           "name": "Tip Over",
           "text": "shove a bookshelf, barrel or crate onto a foe to pin it",
-          "level": 25
+          "level": 25,
+          "needs": "a bookshelf, barrel or crate",
+          "how": "Shove a bookshelf, barrel or crate onto a foe to pin it."
         },
         {
           "id": "tag",
           "name": "Tag",
           "text": "paint a mark on any wall that only your group sees, as a waypoint",
-          "level": 40
+          "level": 40,
+          "needs": "paint",
+          "how": "Paint a mark on any wall that only your group sees, as a waypoint."
         },
         {
           "id": "demolition_derby",
           "name": "Demolition Derby",
           "text": "a mount or cart you drive smashes crates and fences",
-          "level": 65
+          "level": 65,
+          "needs": "a mount or cart",
+          "how": "Works by itself: a mount or cart you drive smashes crates and fences."
         },
         {
           "id": "bull_in_a_china_shop",
           "name": "Bull in a China Shop",
           "text": "sprint through a room and every pot and pane you touch breaks, each one healing you a little",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Sprint through a room and every pot and pane you touch breaks, healing you a little."
         }
       ]
     }

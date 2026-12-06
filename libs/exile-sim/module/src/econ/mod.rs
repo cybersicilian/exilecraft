@@ -8,27 +8,25 @@
 
 mod clock;
 mod factory;
-mod rows;
+pub(crate) mod rows;
 mod seed;
 mod snap;
 
 use exile_sim_rules::econ::life::{self, DAY_TICKS, SLICE};
+use exile_sim_rules::simcore::clock::{Move, Pace, TICKS_PER_SECOND};
 use factory::factory_line;
 use rows::*;
 use serde::Deserialize;
 use spacetimedb::{ReducerContext, ScheduleAt, Table, TimeDuration, reducer};
 use std::collections::BTreeMap;
 
-/// Game ticks a second, and how long the clock runs on from the game's last heartbeat before the world stands still.
-const TICKS_PER_SECOND: i64 = 20;
-const HEARTBEAT_SECONDS: i64 = 60;
-/// Most a world catches up in one run of the clock (after the night is slept through, say); the rest follows.
-const CATCH_UP: i64 = 2 * DAY_TICKS;
-/// A step back in the game's time larger than this is a time change (`/time set`), not drift: the clock jumps to it.
-const WARP: i64 = 1_200;
+/// How the economy's time follows the game's: the sim core's one clock model (`simcore::clock`), tested there.
+const PACE: Pace = Pace::ECONOMY;
+const _: () = assert!(PACE.slice == SLICE, "the clock runs in the rules' slices");
 
 #[reducer(init)]
 pub fn init(ctx: &ReducerContext) {
+    crate::contract::publish(ctx);
     start_clock(ctx);
 }
 
@@ -55,7 +53,7 @@ pub fn econ_push(ctx: &ReducerContext, name: String, snapshot: String) -> Result
     let key = key(ctx, &name);
     let w = match ctx.db.econ_world().key().find(&key) {
         Some(w) => ctx.db.econ_world().id().update(EconWorld {
-            sample: s.sample, price_level: s.price_level, game_time: time, heard_at: ctx.timestamp,
+            sample: s.sample, price_level: s.price_level, game_time: beat(ctx, &w, time), heard_at: ctx.timestamp,
             pushed_at: ctx.timestamp, ..w
         }),
         None => {
@@ -72,12 +70,22 @@ pub fn econ_push(ctx: &ReducerContext, name: String, snapshot: String) -> Result
     Ok(())
 }
 
-/// The game's clock: its overworld day time now. Sent every half minute while the game runs.
+/// The game's clock: its overworld day time now. Sent every half minute while the game runs. It only moves the
+/// world's time on (a night slept through); a game behind the world was off, and the world kept going without it.
 #[reducer]
 pub fn econ_beat(ctx: &ReducerContext, name: String, time: i64) -> Result<(), String> {
     let w = ctx.db.econ_world().key().find(key(ctx, &name)).ok_or("no such world")?;
-    ctx.db.econ_world().id().update(EconWorld { game_time: time, heard_at: ctx.timestamp, ..w });
+    ctx.db.econ_world().id().update(EconWorld { game_time: beat(ctx, &w, time), heard_at: ctx.timestamp, ..w });
     Ok(())
+}
+
+/// The heartbeat to keep when the game says its time is `time` (`Pace::beat`).
+fn beat(ctx: &ReducerContext, w: &EconWorld, time: i64) -> i64 {
+    PACE.beat(w.game_time, since(ctx, w), time)
+}
+
+fn since(ctx: &ReducerContext, w: &EconWorld) -> i64 {
+    ctx.timestamp.duration_since(w.heard_at).map_or(0, |d| d.as_millis() as i64)
 }
 
 /// What the game's players changed in a town since its last read: units of a good in its stores, coin in its treasury
@@ -116,6 +124,18 @@ pub fn econ_sync(ctx: &ReducerContext, name: String, deltas: String) -> Result<(
     Ok(())
 }
 
+/// Cargo a caravan lost on the road in the game (#2212): robbed or killed by a player who met it, or sold off its cart.
+/// Taken off its load by the rules' `life::lose`; it arrives with what is left. One already in is past losing.
+#[reducer]
+pub fn econ_lose(ctx: &ReducerContext, name: String, caravan: u64, cargo: f64) -> Result<(), String> {
+    let w = ctx.db.econ_world().key().find(key(ctx, &name)).ok_or("no such world")?;
+    let c = ctx.db.econ_caravan().id().find(caravan).filter(|c| c.world == w.id).ok_or("no such caravan")?;
+    if !c.arrived {
+        ctx.db.econ_caravan().id().update(EconCaravan { cargo: life::lose(c.cargo, cargo), ..c });
+    }
+    Ok(())
+}
+
 /// Takes the caller's world of that name off the database.
 #[reducer]
 pub fn econ_forget(ctx: &ReducerContext, name: String) -> Result<(), String> {
@@ -142,17 +162,17 @@ pub fn econ_tick(ctx: &ReducerContext, _clock: EconClock) -> Result<(), String> 
     if ctx.sender() != ctx.database_identity() {
         return Err("only the schedule runs the economy".into());
     }
+    crate::contract::publish(ctx); // a module published over an older one finds its contract here
     let worlds: Vec<EconWorld> = ctx.db.econ_world().iter().collect();
     for w in worlds {
-        let Some(now) = game_now(ctx, &w) else { continue };
-        if now < w.time - WARP {
-            ctx.db.econ_world().id().update(EconWorld { time: now.div_euclid(SLICE) * SLICE, ..w });
-            continue;
-        }
-        let to = now.min(w.time + CATCH_UP);
-        if to < w.time + SLICE {
-            continue;
-        }
+        let to = match PACE.next(w.time, game_now(ctx, &w)) {
+            Move::Stand => continue,
+            Move::Jump(t) => {
+                ctx.db.econ_world().id().update(EconWorld { time: t, ..w });
+                continue;
+            }
+            Move::Run(to) => to,
+        };
         let mut loaded = clock::load(ctx, &w);
         let report = life::advance(&mut loaded.world, to);
         let time = loaded.world.time;
@@ -164,14 +184,11 @@ pub fn econ_tick(ctx: &ReducerContext, _clock: EconClock) -> Result<(), String> 
     Ok(())
 }
 
-/// The game's time now: a sample world's own clock, else the last heartbeat run on at the game's pace, for a minute.
+/// The world's time now: a sample world's own clock, else the last heartbeat run on at the game's pace, whether or
+/// not the game is still there (Ian, 2026-12-05: time and seasons go on while nobody plays).
 fn game_now(ctx: &ReducerContext, w: &EconWorld) -> Option<i64> {
     if w.sample {
         return Some(w.time + SLICE);
     }
-    let since = ctx.timestamp.duration_since(w.heard_at).map_or(0, |d| d.as_millis() as i64);
-    if since > HEARTBEAT_SECONDS * 1_000 {
-        return None; // the game is off: its world stands still
-    }
-    Some(w.game_time + since * TICKS_PER_SECOND / 1_000)
+    PACE.now(w.game_time, since(ctx, w))
 }

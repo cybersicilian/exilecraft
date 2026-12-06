@@ -45,31 +45,41 @@
           "id": "just_in_case",
           "name": "Just in Case",
           "text": "once a day, pull one item you've stockpiled at home out of your bag, wherever you are",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Once a day, pull one item you've stockpiled at home out of your bag."
         },
         {
           "id": "bulk_lot",
           "name": "Bulk Lot",
           "text": "a pile of a thousand of one thing sells to a merchant as one lot",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Sell a pile of a thousand of one thing to a merchant as one lot."
         },
         {
           "id": "guard_dog",
           "name": "Guard Dog",
           "text": "a tamed animal that sleeps by your hoard bites whoever takes from it",
-          "level": 40
+          "level": 40,
+          "needs": "a tamed animal",
+          "how": "Let a tamed animal sleep by your hoard and it bites whoever takes from it."
         },
         {
           "id": "jealous",
           "name": "Jealous",
           "text": "you know when anyone takes from your hoard, and who",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: you know when anyone takes from your hoard, and who."
         },
         {
           "id": "hoard_glare",
           "name": "Hoard Glare",
           "text": "hostiles that see your hoard go for it, so it works as bait",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: hostiles that see your hoard go for it."
         }
       ]
     }

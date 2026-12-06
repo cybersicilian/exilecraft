@@ -237,7 +237,12 @@ public enum CompatPatch {
      * Weave reads; it now does so only while a Sky Weave was drawn in the last second ({@code ars.SkyWeaveSky}, FPS
      * pass of 2 Dec, #1393).
      */
-    ARS_SKY_PASS_ON_DEMAND(Set.of("SkyPassGateMixin", "SkyWeaveDrawnMixin"), Set.of(), Mods.ARS_NOUVEAU);
+    ARS_SKY_PASS_ON_DEMAND(Set.of("SkyPassGateMixin", "SkyWeaveDrawnMixin"), Set.of(), Mods.ARS_NOUVEAU),
+    /**
+     * No fast travel on Via Romana: its signposts no longer warp, and the server drops warp requests (Ian, 2026-12-05);
+     * travel between towns is Exile Commons' coaches ({@code viaromana.SignWarpOffMixin}, {@code ServerWarpOffMixin}).
+     */
+    VIA_ROMANA_NO_WARP(Set.of("SignWarpOffMixin", "ServerWarpOffMixin"), Set.of(), Mods.VIA_ROMANA);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -296,6 +301,7 @@ public enum CompatPatch {
         public static final String ARS_NOUVEAU = "ars_nouveau";
         public static final String BUTTERFLIES = "butterflies";
         public static final String SNOW_UNDER_TREES = "snowundertrees";
+        public static final String VIA_ROMANA = "via_romana";
         public static final String SERENE_SEASONS = "sereneseasons";
         public static final String ENHANCED_CELESTIALS = "enhancedcelestials2core";
         public static final String WITHER_REINCARNATED = "witherreincarnated";

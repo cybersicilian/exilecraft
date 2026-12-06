@@ -7,9 +7,12 @@ dungeon because a war razed it; a questline starts because a real person with a 
 here is a fixed list: every room and every thing in it cites the event that put it there (lore-generation rule 4), and
 every quest objective inside it is met in a room the plan names.
 
-Status: the pure rules run end to end and are tested (2026-12-05). The game does not build delves yet, and questlines
-are not played yet: those links are filed below. Epics: Exile AI [#1649](https://github.com/cybersicilian/exilecraft/issues/1649),
-places from lore [#1677](https://github.com/cybersicilian/exilecraft/issues/1677).
+Status (2026-12-05): the pure rules run end to end and are tested. The game now plans every delve at world creation,
+keeps it with the world, and builds its interior in its own dimension on first entry (Exile Legends `delve`: a trapdoor
+at the site, or `/legends delve enter <site>`). Questlines are not played yet, the shell above ground and the Exile
+Portals window are not built, and the risen dead and grave goods are planned but not placed: those links are filed
+below. Epics: Exile AI [#1649](https://github.com/cybersicilian/exilecraft/issues/1649), places from lore
+[#1677](https://github.com/cybersicilian/exilecraft/issues/1677).
 
 ## The pipeline
 
@@ -30,7 +33,7 @@ history event ─▶ site ─▶ delve (rooms, contents) ─▶ questline hooks 
 | 6 | **Director pacing** | At most two new questlines per realm a season; per player one event a day, quiet after loud, a sign before every strike; the town's tension holds trouble back | `story/Director`, `Pacing`, `Storyteller`, `EventBudget` | Built and tested (#1718, #1698); not wired in play |
 | 7 | **The letter** | A friend whose house holds the lead writes and asks; going opens the questline; each reply names its price | `story/Happenings` (`ASK`), `Letter` | Rules built and tested (#1698); letters in play are #1698's third step |
 | 8 | **Play** | Objectives tested by the server, the Journal, atlas pins, the party | Exile Legends | Not built ([#1660](https://github.com/cybersicilian/exilecraft/issues/1660)) |
-| 9 | **The delve in the world** | The delve laid out at the site's spot when its chunk generates: shell by kind and culture, rooms by the plan, graves, stones, heirlooms and the beast placed | Exile Wilderness (`template_site` exists, #2262); interiors in their own dimension through Exile Portals windows | Not built ([#1677](https://github.com/cybersicilian/exilecraft/issues/1677), [#2344](https://github.com/cybersicilian/exilecraft/issues/2344)) |
+| 9 | **The delve in the world** | The delve laid out at the site's spot when its chunk generates: shell by kind and culture, rooms by the plan, graves, stones, heirlooms and the beast placed | `story/delve/Layouts` (seeded layout), Exile Legends `delve` (`DelvePlans`, `DelveData`, `DelvePlots`, `DelveBuilder`, `DelveMouths`); shells: Exile Wilderness `template_site` (#2262) | **Interiors built 2026-12-05** in `exile_legends:delves`, entered by a trapdoor at the site; shell and portal window not built ([#1677](https://github.com/cybersicilian/exilecraft/issues/1677), [#2344](https://github.com/cybersicilian/exilecraft/issues/2344)) |
 | 10 | **Deeds back** | What players did becomes history; next season's hooks read it | `story` `Deed`, world turn | Not built ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662)) |
 
 Link 3 was the gap: the history knew where its ruins were and the director sent players to them, but nothing said what
@@ -106,6 +109,35 @@ left, 16 razed by one, 2 asked for by a friend's letter):
 6. Anchors: READ the ruin -> room 1 STORY; RECOVER the crown -> room 2 HOARD
 ```
 
+## In the game (Exile Legends `delve`)
+
+- **Planned at creation.** The history's events are not kept once the world is made, so `DelvePlans` plans every delve
+  in `RealmLore.flesh` while they are in hand and keeps each as a `DelvePlanned` in `DelveData`
+  (`exile_legends_delves`): the plan, the site's spot, the names of its dead, one plain line per event its story room
+  tells, its risen dead (`Restless`) and its goods (`Goods`).
+- **Laid out by seed.** `Layouts.lay(delve, worldSeed)` gives each room a box, each passage a walkable corridor (stairs at
+  most one block a step) and each content a floor cell, the same for the same world and site (`StoryLayoutTest`).
+- **Built on first entry.** Each site has a 256-block cell in `exile_legends:delves`; `DelveBuilder` lays its rooms and
+  corridors in the palette of its shell and builders (`DelvePalette`), weathers them by decay, dresses each scar, and
+  places headstones carved with the dead's names, a lectern with the telling as a book, the hoard's chest and the lair.
+- **Entered at the site.** A trapdoor stands at the site's spot when its chunk loads; using it goes in, and sneak-using
+  the entrance inside comes back out. Ops have `/legends delve list|info|enter|leave`.
+
+## The story in Skald
+
+Ian, 2026-12-05: "we can use our quest writing dialect as well to help flesh out a story, narrative, characters, etc. in
+the dungeon". A delve's story is a Skald quest ([quest-script.md](quest-script.md)) cast from the plan, so the writer
+(#1656) and the checker work on it as on any questline. `tools/skald/samples/delve.skald` is the shape, and it passes
+`bun src/cli.ts check`:
+
+- **Cast from the delve**: the place, the story room's keeper, the event that felled it, the risen dead, the hoard's
+  heirloom and the dead's living kin (the last two optional, guarded with `when cast`).
+- **A beat per room**: the threshold shows its scar (a scene), the story room tells (a journal entry), the burial room
+  wakes the dead (their talk, by wrath).
+- **Two roads**: lay the dead to rest (their kin's house remembers it) or fight through and plunder (the heirloom is
+  yours, the kin's house holds it against you).
+- Every cue is a lang key with named roles, so text only says what the ledger holds (lore-generation rule 4).
+
 ## Rules it keeps
 
 - **Text says only what happened** (lore-generation rule 4): no content without an event.
@@ -153,3 +185,4 @@ session owns arrivals, #2287); its battle reports are an input for deeds (#1662)
 - [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) Live beasts at their lairs: the den's beast.
 - [#1662](https://github.com/cybersicilian/exilecraft/issues/1662) Deeds back into the world turn.
 - [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) Letters answered in play.
+- [#2391](https://github.com/cybersicilian/exilecraft/issues/2391) A delve's story as a Skald quest cast from its plan.

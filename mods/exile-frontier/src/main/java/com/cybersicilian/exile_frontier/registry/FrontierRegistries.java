@@ -26,6 +26,9 @@ import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlock;
 import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlockEntity;
 import com.cybersicilian.exile_frontier.boss.vohr.CharonsObolItem;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity;
+import com.cybersicilian.exile_frontier.boss.selenarch.AirLureItem;
+import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity;
+import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchSlab;
 import com.cybersicilian.exile_frontier.foundry.CaretakerEntity;
 import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
 import com.cybersicilian.exile_frontier.foundry.DescentGateBlock;
@@ -106,6 +109,14 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<VohrYmTeratEntity>> VOHR_YM_TERAT = ENTITIES.register("vohr_ym_terat",
             () -> EntityType.Builder.<VohrYmTeratEntity>of(VohrYmTeratEntity::new, MobCategory.MONSTER)
                     .sized(1.6F, 6.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":vohr_ym_terat"));
+    // The Selenarch, Weightless Juggernaut (Act 9's Moon boss, docs/bosses/26-selenarch.md): a ram nine blocks at the
+    // shoulder, its plates and horns carried as parts, and the regolith slab it flings off its horns.
+    public static final DeferredHolder<EntityType<?>, EntityType<SelenarchEntity>> SELENARCH = ENTITIES.register("selenarch",
+            () -> EntityType.Builder.<SelenarchEntity>of(SelenarchEntity::new, MobCategory.MONSTER)
+                    .sized(4.5F, 9.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":selenarch"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SelenarchSlab>> SELENARCH_SLAB = ENTITIES.register("selenarch_slab",
+            () -> EntityType.Builder.<SelenarchSlab>of(SelenarchSlab::new, MobCategory.MISC)
+                    .sized(1.2F, 0.6F).fireImmune().clientTrackingRange(10).updateInterval(5).build(ExileFrontier.MOD_ID + ":selenarch_slab"));
     // Kaplan, Lieutenant of Einhar (Act 10, the Core's keep, docs/bosses/23-kaplan.md): 38 blocks tall, and the keys
     // pinning the bays of the Span under him.
     public static final DeferredHolder<EntityType<?>, EntityType<KaplanEntity>> KAPLAN = ENTITIES.register("kaplan",
@@ -397,6 +408,15 @@ public final class FrontierRegistries {
     public static final Supplier<SoundEvent> CARETAKER_CREAK = sound("entity.caretaker.creak");
     public static final Supplier<SoundEvent> CARETAKER_STEAM = sound("entity.caretaker.steam");
 
+    /** The Selenarch's sounds, as a suit carries them through the ground (docs/bosses/26-selenarch.md § Sound). */
+    public static final Supplier<SoundEvent> SELENARCH_RISE = sound("entity.selenarch.rise");
+    public static final Supplier<SoundEvent> SELENARCH_CHARGE = sound("entity.selenarch.charge");
+    public static final Supplier<SoundEvent> SELENARCH_SKID = sound("entity.selenarch.skid");
+    public static final Supplier<SoundEvent> SELENARCH_FALL = sound("entity.selenarch.fall");
+    public static final Supplier<SoundEvent> SELENARCH_LAND = sound("entity.selenarch.land");
+    public static final Supplier<SoundEvent> SELENARCH_RING = sound("entity.selenarch.ring");
+    public static final Supplier<SoundEvent> SELENARCH_DEATH = sound("entity.selenarch.death");
+
     private static Supplier<SoundEvent> sound(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ExileFrontier.id(name)));
     }
@@ -483,6 +503,21 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> VOHR_YM_TERAT_SPAWN_EGG = ITEMS.registerItem("vohr_ym_terat_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(VOHR_YM_TERAT, 0xf4f4fa, 0xd4a637, p),
             new Item.Properties());
+    // The Selenarch: its summon, its boss core, its material and its spawn egg.
+    /** A sealed canister of air: opened on the Shelf's tether stone, it calls the Selenarch (26-selenarch.md § Summon). */
+    public static final DeferredItem<Item> AIR_LURE = ITEMS.registerItem("air_lure", AirLureItem::new,
+            new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    /** The Selenarch's boss core, the star fragment it guarded. It opens Act 10: it points to the four Reach stars. */
+    public static final DeferredItem<Item> LODESTAR = ITEMS.registerItem("lodestar", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+    /** Moonhorn, the Selenarch's material. Exile Tinkers turns it into a head and plating, Unmoored; until then it is plain. */
+    public static final DeferredItem<Item> MOONHORN = ITEMS.registerItem("moonhorn", LoreItem::new, new Item.Properties());
+    /** A ringed horn off the Selenarch, the Starwatch's calendar in its rings (its trophy). */
+    public static final DeferredItem<Item> RINGED_HORN = ITEMS.registerItem("ringed_horn", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> SELENARCH_SPAWN_EGG = ITEMS.registerItem("selenarch_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SELENARCH, 0xd9d4c7, 0x1f4b4f, p),
+            new Item.Properties());
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
@@ -495,8 +530,9 @@ public final class FrontierRegistries {
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 out.accept(SPLINTER_MATRIARCH_SPAWN_EGG.get());
                 List.of(CHARONS_OBOL, VOHR_YM_TERAT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                List.of(AIR_LURE, LODESTAR, MOONHORN, RINGED_HORN, SELENARCH_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 // An omen for each boss with a summon clip (docs/bosses/README.md § Boss omens).
-                List.of(TOLLING_RING, FOUNDRY_KEEPER, SLAG_REGENT, GALE_ORRERY, VOHR_YM_TERAT)
+                List.of(TOLLING_RING, FOUNDRY_KEEPER, SLAG_REGENT, GALE_ORRERY, VOHR_YM_TERAT, SELENARCH)
                         .forEach(b -> out.accept(BossOmenBlock.stack(b.get())));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
                 GEODE_ITEMS.forEach(i -> out.accept(i.get()));

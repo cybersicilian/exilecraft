@@ -61,6 +61,7 @@
     "exile_core:bamboo_crate",
     "exile_core:crimson_crate",
     "exile_core:warped_crate",
+    "#exile_core:fruit_wood_crates",
     "#exile_core:pack_wood_crates",
     {
       "id": "culturaldelights:beanstalk_cabinet",

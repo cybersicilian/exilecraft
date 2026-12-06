@@ -135,5 +135,19 @@
   "raid_role.exile_command.arsonist": "Fire-throwers",
   "raid_role.exile_command.lander": "Landers",
   "raid_role.exile_command.erupter": "Erupters",
-  "raid_role.exile_command.bombard": "Bombards"
+  "raid_role.exile_command.bombard": "Bombards",
+  "prep.exile_command.battle.running": "Battle under way: %s foes felled, %s of ours lost, %s so far",
+  "prep.exile_command.battle.last": "Last battle: %s foes felled, %s of ours lost, %s long",
+  "prep.exile_command.battle.by": "Felled by players %s, by units %s, by turrets, traps and fire %s",
+  "turret_card.exile_command.rounds": "%s rounds in the containers touching it. Click to look at it",
+  "turret_card.exile_command.rounds_unknown": "Rounds not counted for this turret. Click to look at it",
+  "turret_card.exile_command.priority.raiders": "Shoots invaders first. Click for the next choice, right-click for the last",
+  "turret_card.exile_command.priority.nearest": "Shoots the nearest foe first. Click for the next choice, right-click for the last",
+  "turret_card.exile_command.priority.fliers": "Shoots fliers first. Click for the next choice, right-click for the last",
+  "turret_card.exile_command.priority.strongest": "Shoots the foe with the most health first. Click for the next choice, right-click for the last",
+  "turret_card.exile_command.firing": "Firing. Click to hold fire",
+  "turret_card.exile_command.stood_down": "Holding fire. Click to fire again",
+  "turret_card.exile_command.fed": "Haulers keep its crate stocked from the stores. Click to stop",
+  "turret_card.exile_command.not_fed": "Haulers leave its crate alone. Click to have them keep it stocked",
+  "turret_card.exile_command.no_card": "This turret can't be set from the post"
 }

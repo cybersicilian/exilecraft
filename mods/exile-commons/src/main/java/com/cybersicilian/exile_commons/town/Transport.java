@@ -57,6 +57,8 @@ public final class Transport {
 
     /** One link between two towns, possibly still being built. */
     public static final class Link {
+        public static final int NO_HEIGHT = Integer.MIN_VALUE;
+        public static final long NO_SIGN = Long.MIN_VALUE;
         public final UUID a;
         public final UUID b;
         /** Path length in blocks (from the world glue's path finder). */
@@ -73,6 +75,14 @@ public final class Transport {
         public final java.util.BitSet paved = new java.util.BitSet();
         /** The finished road is charted as a Via Romana road, with a signpost at each town. */
         public boolean charted;
+        /**
+         * Ground height at each route point, read while its chunk was loaded (paving, or a pass that found it loaded);
+         * {@link #NO_HEIGHT} where unread. A road is charted from these, so neither end need be loaded with the other.
+         */
+        public int[] heights;
+        /** The signposts at town a's and town b's ends (packed block positions), or {@link #NO_SIGN}. */
+        public long signA = NO_SIGN;
+        public long signB = NO_SIGN;
         /**
          * A realm road: town b feeds town a on the way to their realm's capital ({@code world/TownRealms}). Built
          * whatever its length, from town a outward, and in range the whole way once it is a road.

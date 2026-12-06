@@ -30,6 +30,24 @@
     "text": "exile_core.hint.process.prep_table",
     "tooltip": true
   },
+  "feeding_trough": {
+    "trigger": "look",
+    "match": "animal_feeding_trough:feeding_trough",
+    "text": "exile_core.hint.process.feeding_trough",
+    "tooltip": true
+  },
+  "grow_room": {
+    "trigger": "exile_core:grow_room",
+    "match": "*",
+    "text": "exile_core.hint.process.grow_room",
+    "tooltip": true
+  },
+  "larder": {
+    "trigger": "look",
+    "match": "exile_core:larder",
+    "text": "exile_core.hint.process.larder",
+    "tooltip": true
+  },
   "workshop_table": {
     "trigger": "look",
     "match": "exile_core:chemists_bench",
@@ -38,8 +56,15 @@
   },
   "appliance": {
     "trigger": "look",
-    "match": "exile_core:leaching_tub|exile_core:roasting_hearth|exile_core:retort|exile_core:cupel_hearth",
+    "match": "exile_core:leaching_tub|exile_core:roasting_hearth|exile_core:retort|exile_core:cupel_hearth|exile_core:electrolysis_cell",
     "text": "exile_core.hint.process.appliance",
+    "tooltip": true
+  },
+  "flame_test": {
+    "trigger": "look",
+    "match": "#exile_core:workshop/lab/hearth",
+    "text": "exile_core.hint.process.flame_test",
+    "order": 1,
     "tooltip": true
   },
   "cooks_table": {

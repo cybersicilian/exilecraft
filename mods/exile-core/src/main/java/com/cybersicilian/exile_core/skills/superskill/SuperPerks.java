@@ -23,6 +23,7 @@ public final class SuperPerks {
     public static void init(IEventBus game) {
         game.register(new Truce());
         game.register(new FightPerks());
+        game.register(new MomentPerks());
         game.register(new WildPerks());
         game.register(new WorkPerks());
         game.register(new FolkPerks());

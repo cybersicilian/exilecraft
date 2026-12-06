@@ -25,6 +25,7 @@ fn line(fuel: f64) -> Line {
             stage("miner", &[(1, 200.0)], &[(2, 0.05)]),
             stage("burner", &[(0, 0.01)], &[(1, 400.0)]),
         ],
+        belts: vec![],
     };
     l.check().unwrap();
     l
@@ -32,7 +33,7 @@ fn line(fuel: f64) -> Line {
 
 #[test]
 fn fractions_carry_so_a_slow_rate_is_exact_at_any_step() {
-    let mut a = Line { id: "a".into(), time: 0, stores: vec![store("in", "ore", 1e9, 1e9, true), store("out", "ore", 0.0, 1e9, true)], stages: vec![stage("s", &[(0, 0.05)], &[(1, 0.05)])] };
+    let mut a = Line { id: "a".into(), time: 0, stores: vec![store("in", "ore", 1e9, 1e9, true), store("out", "ore", 0.0, 1e9, true)], stages: vec![stage("s", &[(0, 0.05)], &[(1, 0.05)])], belts: vec![] };
     a.check().unwrap();
     let mut b = a.clone();
     a.advance(2_000);
@@ -46,7 +47,7 @@ fn fractions_carry_so_a_slow_rate_is_exact_at_any_step() {
 
 #[test]
 fn a_stage_runs_only_as_far_as_its_scarcest_input() {
-    let mut l = Line { id: "l".into(), time: 0, stores: vec![store("a", "ore", 10.0, 100.0, true), store("b", "fuel", 1_000.0, 1e9, true), store("out", "ingot", 0.0, 1e9, true)], stages: vec![stage("s", &[(0, 1.0), (1, 1.0)], &[(2, 1.0)])] };
+    let mut l = Line { id: "l".into(), time: 0, stores: vec![store("a", "ore", 10.0, 100.0, true), store("b", "fuel", 1_000.0, 1e9, true), store("out", "ingot", 0.0, 1e9, true)], stages: vec![stage("s", &[(0, 1.0), (1, 1.0)], &[(2, 1.0)])], belts: vec![] };
     l.check().unwrap();
     l.advance(20);
     assert_eq!(l.stores[2].amount, 10.0, "ten ore make ten ingots, not twenty");
@@ -56,7 +57,7 @@ fn a_stage_runs_only_as_far_as_its_scarcest_input() {
 
 #[test]
 fn a_full_output_stops_the_stage() {
-    let mut l = Line { id: "l".into(), time: 0, stores: vec![store("in", "ore", 100.0, 100.0, true), store("belt", "ore", 0.0, 4.0, true)], stages: vec![stage("s", &[(0, 1.0)], &[(1, 1.0)])] };
+    let mut l = Line { id: "l".into(), time: 0, stores: vec![store("in", "ore", 100.0, 100.0, true), store("belt", "ore", 0.0, 4.0, true)], stages: vec![stage("s", &[(0, 1.0)], &[(1, 1.0)])], belts: vec![] };
     l.check().unwrap();
     l.advance(200);
     assert_eq!(l.stores[1].amount, 4.0);
@@ -65,7 +66,7 @@ fn a_full_output_stops_the_stage() {
 
 #[test]
 fn matter_never_comes_from_nothing() {
-    let mut l = Line { id: "l".into(), time: 0, stores: vec![store("chest", "iron", 0.0, 1e9, true)], stages: vec![stage("leak", &[], &[(0, 1.0)])] };
+    let mut l = Line { id: "l".into(), time: 0, stores: vec![store("chest", "iron", 0.0, 1e9, true)], stages: vec![stage("leak", &[], &[(0, 1.0)])], belts: vec![] };
     l.check().unwrap();
     l.advance(200);
     assert_eq!(l.stores[0].amount, 0.0);
@@ -97,6 +98,6 @@ fn one_long_call_or_many_short_ones_agree_within_a_step() {
 
 #[test]
 fn a_flow_to_a_missing_store_is_refused() {
-    let mut l = Line { id: "l".into(), time: 0, stores: vec![], stages: vec![stage("s", &[(3, 1.0)], &[])] };
+    let mut l = Line { id: "l".into(), time: 0, stores: vec![], stages: vec![stage("s", &[(3, 1.0)], &[])], belts: vec![] };
     assert!(l.check().is_err());
 }

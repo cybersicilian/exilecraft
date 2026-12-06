@@ -43,11 +43,15 @@ import net.neoforged.neoforge.items.wrapper.PlayerInvWrapper;
  * <p>The world around an appliance adds conditions (docs/workshops-in-the-world.md, #1159), kinds starting with
  * {@code @} that only boosts read: {@value #WATER} when it touches water or a filled water cauldron, and
  * {@code @heat/<rung>} for a burning one, at its {@link HeatLevel} ({@code @heat/fire} for a plain lit fire).
+ *
+ * <p>An electric appliance (the electrolysis cell, #2294) whose wire covers a tick of its draw also counts as kind
+ * {@value #POWER}, so a recipe can ask for current the way it asks for a fire.
  */
 public final class WorkshopScanner {
     public static final String STORAGE = "storage";
     public static final String COUNTER = "counter";
     public static final String HEAT = "heat";
+    public static final String POWER = "power";
     public static final String WATER = Workshop.CONDITION + "water";
 
     private static final Map<String, TagKey<Block>> APPLIANCES = new ConcurrentHashMap<>();
@@ -77,6 +81,7 @@ public final class WorkshopScanner {
                 k.add(HEAT);
                 k.add(Workshop.CONDITION + "heat/" + Heat.at(level, cursor).orElse(HeatLevel.FIRE).id());
             }
+            if (level.getBlockEntity(cursor) instanceof ApplianceBlockEntity a && a.powered()) k.add(POWER);
             if (wet(level, cursor)) k.add(WATER);
             return k;
         }, maxBlocks);

@@ -9982,10 +9982,6 @@
       "required": false
     },
     {
-      "id": "chemlib:chlorine_bucket",
-      "required": false
-    },
-    {
       "id": "chemlib:chromium",
       "required": false
     },
@@ -10491,10 +10487,6 @@
     },
     {
       "id": "chemlib:hydrogen",
-      "required": false
-    },
-    {
-      "id": "chemlib:hydrogen_bucket",
       "required": false
     },
     {
@@ -11174,10 +11166,6 @@
       "required": false
     },
     {
-      "id": "chemlib:oxygen_bucket",
-      "required": false
-    },
-    {
       "id": "chemlib:palladium",
       "required": false
     },
@@ -11715,10 +11703,6 @@
     },
     {
       "id": "chemlib:sodium_hydroxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:sodium_hydroxide_dust",
       "required": false
     },
     {
@@ -14619,10 +14603,6 @@
     },
     {
       "id": "create_enchantment_industry:experience_hatch",
-      "required": false
-    },
-    {
-      "id": "create_enchantment_industry:experience_lantern",
       "required": false
     },
     {

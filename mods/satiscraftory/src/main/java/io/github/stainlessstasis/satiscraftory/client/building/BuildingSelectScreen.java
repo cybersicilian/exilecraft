@@ -3,11 +3,13 @@ package io.github.stainlessstasis.satiscraftory.client.building;
 import io.github.stainlessstasis.manifold.client.multiblock.gui.MultiblockPreviewPanel;
 import io.github.stainlessstasis.manifold.client.util.GuiRenderUtils;
 import io.github.stainlessstasis.manifold.client.util.ScreenUtils;
+import io.github.stainlessstasis.manifold.client.util.SearchLine;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.building.BuildingCatalog;
 import io.github.stainlessstasis.satiscraftory.building.BuildingCategory;
 import io.github.stainlessstasis.satiscraftory.network.serverbound.SelectBuildingPacket;
 import io.github.stainlessstasis.satiscraftory.progression.TierUnlocks;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -19,6 +21,11 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Picks a building to place: category tabs over a grid, and a search line under the tabs that finds a building by its
+ * name (#1752). The tabs stay the filter by kind: while searching, a tab with no match is dimmed, and when the open tab
+ * has none the menu turns to the first that has.
+ */
 public class BuildingSelectScreen extends Screen {
     private static final int PANEL_BG = 0xF0101010;
     private static final int TAB_BG = 0xFF2A2A2A;
@@ -47,6 +54,8 @@ public class BuildingSelectScreen extends Screen {
     private BuildingCategory selectedCategory = BuildingCategory.values()[0];
     private int scrollOffset = 0;
     private BuildingCatalog.@Nullable BuildingEntry hoveredBuildingEntry = null;
+    private final SearchLine<BuildingCatalog.BuildingEntry> search =
+            new SearchLine<>(Minecraft.getInstance().font, BuildingSelectScreen::words, this::searchChanged);
 
     public BuildingSelectScreen() {
         super(Component.translatable(Satiscraftory.MODID+".build_menu.title"));
@@ -60,9 +69,32 @@ public class BuildingSelectScreen extends Screen {
         panelY = (this.height - panelHeight) / 2;
 
         gridX = panelX + 8;
-        gridY = panelY + TAB_HEIGHT + 8;
+        gridY = panelY + TAB_HEIGHT + 8 + SearchLine.ROW;
         gridWidth = panelWidth - PREVIEW_PANEL_WIDTH - 16;
-        gridHeight = panelHeight - TAB_HEIGHT - 16;
+        gridHeight = panelHeight - TAB_HEIGHT - 16 - SearchLine.ROW;
+    }
+
+    /** The buildings of {@code category} the search keeps: what the grid draws and scrolls over. */
+    private List<BuildingCatalog.BuildingEntry> shown(BuildingCategory category) {
+        return search.kept(BuildingCatalog.byCategory(category));
+    }
+
+    /** What a building is found by: its name and its category's. */
+    private static String words(BuildingCatalog.BuildingEntry entry) {
+        return entry.blockItem().getDescription().getString() + " " + entry.category().displayName().getString();
+    }
+
+    /** New words: back to the top, and to the first tab with a match when the open one has none. */
+    private void searchChanged() {
+        scrollOffset = 0;
+        hoveredBuildingEntry = null;
+        if (!shown(selectedCategory).isEmpty()) return;
+        for (BuildingCategory category : BuildingCategory.values()) {
+            if (!shown(category).isEmpty()) {
+                selectedCategory = category;
+                return;
+            }
+        }
     }
 
     @Override
@@ -73,6 +105,7 @@ public class BuildingSelectScreen extends Screen {
         graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, PANEL_BG);
 
         renderTabs(graphics, mouseX, mouseY);
+        search.draw(graphics, this.font, gridX, gridY - SearchLine.ROW, gridWidth);
         renderGrid(graphics, mouseX, mouseY);
         renderPreviewPanel(graphics);
 
@@ -93,13 +126,15 @@ public class BuildingSelectScreen extends Screen {
 
             int bg = isSelected ? TAB_BG_SELECTED : (isHovered ? GRID_CELL_BG_HOVER : TAB_BG);
             graphics.fill(tabX, panelY, tabX + tabWidth, panelY + TAB_HEIGHT, bg);
-            GuiRenderUtils.scaledCenteredText(graphics, this.font, category.displayName(), tabX + tabWidth / 2, panelY + 7, TEXT_COLOR, 0.8f);
+            int ink = search.active() && shown(category).isEmpty() ? TEXT_COLOR_DIM : TEXT_COLOR;
+            GuiRenderUtils.scaledCenteredText(graphics, this.font, category.displayName(), tabX + tabWidth / 2, panelY + 7, ink, 0.8f);
         }
     }
 
     private void renderGrid(GuiGraphics graphics, int mouseX, int mouseY) {
-        List<BuildingCatalog.BuildingEntry> entries = BuildingCatalog.byCategory(selectedCategory);
+        List<BuildingCatalog.BuildingEntry> entries = shown(selectedCategory);
         hoveredBuildingEntry = null;
+        if (entries.isEmpty() && search.active()) search.drawNoneFound(graphics, this.font, gridX + gridWidth / 2, gridY + 8);
 
         graphics.enableScissor(gridX, gridY, gridX + gridWidth, gridY + gridHeight);
 
@@ -175,6 +210,7 @@ public class BuildingSelectScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && search.clicked(mouseX, mouseY)) return true;
         if (button == 0) {
             BuildingCategory[] categories = BuildingCategory.values();
             int tabWidth = gridWidth / categories.length;
@@ -199,7 +235,7 @@ public class BuildingSelectScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (ScreenUtils.isInside(mouseX, mouseY, gridX, gridY, gridWidth, gridHeight)) {
-            int rows = (int) Math.ceil(BuildingCatalog.byCategory(selectedCategory).size() / (double) GRID_COLUMNS);
+            int rows = (int) Math.ceil(shown(selectedCategory).size() / (double) GRID_COLUMNS);
             int contentHeight = rows * (CELL_SIZE + CELL_PADDING);
             int maxScroll = Math.max(0, contentHeight - gridHeight);
 
@@ -216,6 +252,17 @@ public class BuildingSelectScreen extends Screen {
         }
         PacketDistributor.sendToServer(new SelectBuildingPacket(entry.id()));
         this.onClose();
+    }
+
+    /** Keys go to the search line first: Ctrl/Cmd+F goes to it, and typing never closes the menu. */
+    @Override
+    public boolean keyPressed(int key, int scan, int modifiers) {
+        return search.keyPressed(key, scan, modifiers) || super.keyPressed(key, scan, modifiers);
+    }
+
+    @Override
+    public boolean charTyped(char ch, int modifiers) {
+        return search.charTyped(ch, modifiers) || super.charTyped(ch, modifiers);
     }
 
     @Override

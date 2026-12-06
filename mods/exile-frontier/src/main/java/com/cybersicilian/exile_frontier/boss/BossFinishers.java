@@ -88,7 +88,9 @@ final class BossFinishers {
                                 at.x, at.y + 1.2, at.z, 16, 0.3, 0.4, 0.3, 0.1);
                         sound(level, at, SoundEvents.WOOL_PLACE, 2.0F, 0.6F); // her silk, then her bite
                         sound(level, at, SoundEvents.AMETHYST_CLUSTER_BREAK, 3.0F, 0.6F);
-                    }));
+                    }),
+            // Hoof-Pinned: it rears and grinds them under a forehoof; any push that moves it skids the hoof off.
+            "selenarch", com.cybersicilian.exile_frontier.boss.selenarch.SelenarchFinisher.SPEC);
 
     static @Nullable Spec of(EntityType<?> type) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);

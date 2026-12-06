@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.defence.Front;
 import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile_command.post.Alarms;
 import com.cybersicilian.exile_command.post.Defences;
+import com.cybersicilian.exile_legends.raids.RaidData;
 import com.cybersicilian.exile_legends.raids.RaidManager;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionManager;
@@ -84,12 +85,21 @@ public final class CommandDefence {
             side = 0; // the first wave comes from the herald's side
             named = roles(data.herald.roles());
             heralded = true;
+        } else {
+            // A nightly band at the town (#1946): its muster bearing is the side, its roles the ones named.
+            RaidData.Active band = RaidData.get(level.getServer()).active;
+            if (band != null && band.town.equals(town) && !Double.isNaN(band.musterAngle)) {
+                first = band.musterAngle;
+                side = 0;
+                named = BandMuster.roles(band);
+            }
         }
         List<BlockPos> turrets = WallSurvey.turrets(level, center);
+        List<BlockPos> guns = WallSurvey.armed(level, turrets); // a dry turret holds nobody off (#1924)
         List<Front> fronts = new ArrayList<>(Approach.SIDES);
         List<Integer> barriers = new ArrayList<>(Approach.SIDES);
         for (int s = 0; s < Approach.SIDES; s++) {
-            EdgeWalk.Reach r = WallSurvey.reach(level, center, Approach.angle(first, s), turrets);
+            EdgeWalk.Reach r = WallSurvey.reach(level, center, Approach.angle(first, s), guns);
             fronts.add(r.front());
             barriers.add(r.at());
         }

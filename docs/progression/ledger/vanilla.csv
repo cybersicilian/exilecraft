@@ -429,7 +429,7 @@ minecraft,minecraft:vault,Vault,block,3,Trial chambers only; opened with a trial
 minecraft,minecraft:bucket,Bucket,item,1,Iron (Act 1),exile:forge,smithing,5,keep,none,,
 minecraft,minecraft:water_bucket,Water Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
 minecraft,minecraft:lava_bucket,Lava Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
-minecraft,minecraft:milk_bucket,Milk Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,Fills the alchemy cauldron's milk base (#1082)
+minecraft,minecraft:milk_bucket,Milk Bucket,item,1,"A bucket (or Meadow wooden bucket) from a cow, goat or sheep that ate today at a trough or from a hand (#2357)",,,,keep,none,,Fills the alchemy cauldron's milk base (#1082)
 minecraft,minecraft:powder_snow_bucket,Powder Snow Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
 minecraft,minecraft:cod_bucket,Cod Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
 minecraft,minecraft:salmon_bucket,Salmon Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
@@ -467,7 +467,7 @@ minecraft,minecraft:firework_rocket,Firework Rocket,item,1,Paper and gunpowder,e
 minecraft,minecraft:firework_star,Firework Star,item,1,Gunpowder and a dye,exile:alchemy_bench,alchemy,5,keep,none,,"verb: alchemy reagent that carries the brew toward the fire quarter and up (gen_alchemy.py); four land on starfire, its second road beside the fire charge (#1415)"
 minecraft,minecraft:fire_charge,Fire Charge,item,4,"Blaze powder, coal and gunpowder",exile:alchemy_bench,alchemy,22,keep,none,,
 minecraft,minecraft:snowball,Snowball,item,0,Snow,,,,keep,none,,
-minecraft,minecraft:egg,Egg,item,0,Chickens,,farming,1,keep,none,,
+minecraft,minecraft:egg,Egg,item,0,Hens that ate today at a trough or from a hand (#2357),,farming,1,keep,none,,
 minecraft,minecraft:bone_meal,Bone Meal,item,0,Bones; phosphorus for the soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:sugar,Sugar,item,0,Sugar cane,exile:kitchen,cooking,1,keep,none,,"Honey droplets and brown sugar sweeten as #exile_core:sweeteners; speed, chemistry and sugar-as-material recipes stay sugar (#1666)"
 minecraft,minecraft:potion,Potion (water bottle),item,0,A glass bottle of water; brewed potions are not made,,,,keep,none,,"Kept for the water bottle (mud, concrete); brewed effects are Exile Core flasks"

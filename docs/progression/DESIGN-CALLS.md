@@ -4759,6 +4759,8 @@ as well that traders follow." Calls made with defaults:
    fast-travel only between signposts a charted road joins. A town's finished road is charted onto the same network
    with a signpost at each town, so town roads are fast-travel roads too. A road a player charts between two towns
    becomes those towns' road at once: building the road for them is one way to link two towns (many roads).
+   *Superseded 2026-12-05 (Ian): no fast travel by sign; a town road's signpost is a coach stop instead
+   (design-calls-towns.md, call 3).*
 3. **Roads are laid where you can see them.** Builders pave the link's route three blocks wide with Macaw's
    cobblestone paving (stone, which they already pay for), only over soil, sand and gravel, in loaded chunks; gaps
    fill when their chunks load. Routes are straight lines between town centres for now (#1463).
@@ -4766,6 +4768,7 @@ as well that traders follow." Calls made with defaults:
    instead of the straight line.
 5. **Charting map at the survey desk, Exploration 5, Act 1**, with the vanilla map it is made from. The warp block
    stays creative-only; Traveller's Fatigue is the cost of a fast travel.
+   *Superseded 2026-12-05: with the sign warp off, Traveller's Fatigue goes unused; a coach costs a fare.*
 
 ## Starfire's second road: the firework star (#1415; 2026-12-01)
 
@@ -7541,3 +7544,54 @@ Ian: "Emergent dungeons and questlines." Every storied site the history leaves i
    plan with seeded variation. Issue #2344.
 3. **Builders: template shell, code rooms** (recommended). Shells are templates per shell and culture
    (`template_site`, structures from models); rooms are laid in code from the plan.
+
+## Multiblock plans (2026-12-05, Ian's card)
+
+Ian: "we do need a standard way to go ahead and actually start facilitating multiblock management - some sort of
+blueprint viewer (ooh, can we use minetorio's blueprint system?)". The full text is in `docs/multiblocks.md` § "Plans:
+one viewer for every multiblock". Issue #2376.
+
+1. **MineTorio's blueprints are the viewer and the builder.** An adapter in `exile-compat` turns each definition in
+   `exile/multiblocks/` (with #2298's sized templates) into a MineTorio blueprint. Players get its 3D preview, its list
+   of blocks needed and its ghosts. Exile writes no viewer of its own, and MineTorio's jar is not changed.
+2. **Plans from Act 1** (by card). A read-only plan book, one page per multiblock (and per size), made from paper and
+   charcoal at the workbench (default). It places ghosts that the player builds by hand, so the Act 1 kiln and bloomery
+   can be planned. Capturing and editing layouts and robot building stay at Act 6 with MineTorio's blueprint (#1336).
+3. **Defaults:** each tag key becomes the tag member the player carries the most of, or the tag's first member if
+   they carry none. A page copies out as a blueprint code for Act 6 books and the library. The cue kit's `want` ghosts
+   still serve frames started without a plan.
+
+## Liquid Resonance is harvested and made (2026-12-05, Ian)
+
+Tracked in #2387.
+
+Ian: "liquid xp should be a harvestable and producible good, and this is actually one form of 'infinite' I'm fine with
+ahead of act 7". The pack's liquid XP is Liquid Resonance (CEI's `create_enchantment_industry:experience`, R7 and
+R10). Until now it was made (the interim mixer recipe, the garden, the blood altar) but never harvested: no XP orb
+spawns (rule 8) and the Experience Lantern was cut. Calls made, defaults applied:
+
+1. **Rule 5 gets a second exception, for the fluid only.** Liquid Resonance may come from an endless source before
+   Act 7, as the cobblestone generator does. Nothing else loosens: a kill room's drops, infinite water and lava, ore
+   generators and duplicators keep their Act 7 gate. Later passes must not cut the lantern or the berry recipe as
+   "infinite before Act 7" (README rule 5 names them).
+2. **Harvest: the Experience Lantern, back at Act 3.** Options were (a) CEI's lantern fed by Core; (b) the mechanical
+   grindstone as a mob grinder (CEI 2.4.2's grindstone only hurts a player who touches it, so it would be a new
+   machine); (c) turn CEI's deployer and crushing-wheel XP back on (they drop experience nuggets, which are cut).
+   Applied (a): no orb joins the level, and Exile Core (`compat/resonance/ExperienceLanterns`, from
+   `event/VanillaXpRemoval`) pours what the orb carried into the nearest lantern within 8 blocks, 1 mB a point (CEI's
+   rate), then the next lantern; with none in reach it is lost as before. Every XP event feeds it: a kill, a mined
+   ore, a smelt, breeding, fishing. Players still never gain or spend vanilla XP. Recipe: resonium dust over glass over
+   a copper casing (CEI's took an experience block and a sponge, both gone), Engineering 15. The Experience Hatch stays
+   cut (it drained player XP). GameTest `ExperienceLanternGameTest`.
+3. **Produce: Resonance Berries in the heated mixer.** 4 Resonance Berries (Ars' sourceberry, an Act 0 bush) make
+   50 mB, with no water (water is finite, `docs/worldgen.md`). Options were berries, or making the amethyst + lapis
+   recipe renewable; berries won because they are a crop the player already grows, so a berry patch is the endless
+   source the exception allows.
+   The amethyst + lapis recipe stays until Resonium refining replaces it (#81).
+4. **A good.** The Liquid Resonance bucket joins the `resonance_goods` commodity, so towns buy and sell it.
+
+## Vanilla work blocks out, every multiblock upgraded (2026-12-05, Ian's cards)
+
+Recorded in [design-calls-upgrades.md](design-calls-upgrades.md): cut all 14 vanilla work blocks and move their
+verbs; per-act upgrade grades with Oritech's addons as Act 7 (an exception to rule 2, for upgrades only); every
+multiblock family on Oritech's model; rework a structure rather than shrink a multiblock.

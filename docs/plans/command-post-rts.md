@@ -39,6 +39,8 @@ on 2026-12-02.
 | The building tab: the town's stockpiles and rooms in the post | #753 | Doc | Folded into phase 6 |
 | **Alarm and rally** (phase 2, #1922): the town's alarm (peace, alert, battle) and rally point, the lamps and banner peg in the view, the alarm bell | rules `command/Alarm`; `post/Alarms`, `AlarmBook`, `AlarmBellBlock`; `role/RoleGoal`, `work/*`; Legends `raids/defence/CommandDefence` and `InvasionManager` hooks | Compiled. Reachable after the next build | JUnit `AlarmTest` passes outside Gradle. `AlarmGameTest` hasn't been run |
 | **Prep list and weak points** (phase 5, #1908): what the raiders read, shown as arcs and icons over the town, and the ranked list of what the town lacks | rules `defence/Readiness`; `post/Defences` (the hook Legends fills), `post/Readout`, `net/DefenceView`; `client/DefenceLayer`, `PrepList`, `DefenceIcons` | Compiled. Reachable after the next build | JUnit `ReadinessTest` passes outside Gradle. Legends `PostSurveyGameTest` hasn't been run |
+| **Turret cards and feeding** (phase 4, #1924): click a turret for its card (priority, hold fire, fed); haulers keep fed turrets' crates in rounds; a dry turret is no gun to the survey | rules `Turrets.Priority`; Core `defense/TurretBlockEntity.Settings`; `client/TurretCard`, `compat/CoreTurrets`, `role/work/Hauler`; Legends `WallSurvey.armed` | Compiled 2026-12-05 | `TurretsTest` passes; `TurretFeedGameTest` written, not run |
+| **Battle report** (#2307): foes felled by players, units and the town's works, the town's lost, how long; live in battle, kept after | `post/Battles`, `AlarmBook`, `client/PrepList` | Compiled 2026-12-05 | `CommandingGameTest` checks it, not run |
 
 ## 2. What Commons offers the post
 
@@ -59,8 +61,8 @@ on 2026-12-02.
 ## 3. Defence: options and management
 
 Each option keeps to one verb, reuses what exists and costs real materials. Where a player can already do it by hand,
-the post is one road among several: build by hand, plan it from the post, or let MineTorio's robots do it where #1336
-keeps them.
+the post is one road among several: build by hand, plan it from the post, or let MineTorio's construction robots build
+it from a blueprint (Ian kept blueprints, #1336).
 
 | Option | Verb | How it works | Reuses | Phase |
 | --- | --- | --- | --- | --- |
@@ -204,6 +206,7 @@ Only choices that are his. Each has a default.
 | 3 | Anno-style classes for residents (labourer, freeholder, burgher) whose met needs advance them? | (a) no, the town tier and each worker's trade level are the advancement; (b) yes, in the NPC lane's `Townsperson` | **(a)**. It is lean and already built. (b) would be a second economy of needs |
 | 4 | Alarm states: does the herald set them? | (a) the herald sets alert, the first wave sets battle, victory or dawn sets peace, and a commander can override; (b) commanders only | **(a)**. Fewer clicks, and players still get the last word |
 | 5 | Do plans hold their blocks in the stores so nobody else takes them? | (a) no, first come first served; (b) yes, planned blocks are set aside | **(a)**. The town line already says what is lacking |
+| 6 | Formation shapes for a move order | (a) keep the square a move spreads into and the shield wall's line; (b) add a line and a column, stepped from a peg in the view | **Ian, 2026-12-05:** neither. Draw the formation freehand in the view and it snaps to a shape (line, arc, ring, wedge, column) or stays freehand, one slot per unit. [#2366](https://github.com/cybersicilian/exilecraft/issues/2366) |
 
 Decided by sensible default and recorded here, not asked:
 
@@ -247,6 +250,12 @@ Decided by sensible default and recorded here, not asked:
 - Where: Core `defense/TurretBlockEntity`; Command `client/TurretCard`, `work/Hauler`; Legends `WallSurvey`.
 - Done when: the three GameTests in §8 phase 4 pass.
 
+- Built 2026-12-05: priorities invaders, nearest, fliers, strongest (exile-rules `Turrets.Priority`, JUnit); hold fire;
+  fed (a new turret is fed). The card is drawn over the clicked turret on a thread (`client/TurretCard`). Haulers top a
+  fed turret's first touching container from 32 up to 64 rounds before any work crate. `WallSurvey.armed` drops dry Core
+  turrets from the raiders' gun count. GameTests: `TurretFeedGameTest` (fed and unfed), `WallSurveyGameTest` (a dry
+  turret is no gun); "fliers first shoots a phantom before a zombie" is covered by `TurretsTest`, not a GameTest.
+
 **C5. The prep list and the weak-points layer** [#1908](https://github.com/cybersicilian/exilecraft/issues/1908) (same issue as tower-defence P3)
 - What: after a herald, a ranked list in the post and a layer on the map, both from the fronts the muster reads.
 - Where: rules `defence/Readiness`; Command `client/WeakPointsLayer`, `client/PrepList`; one packet.
@@ -282,3 +291,71 @@ Nothing this round needs another session's file. For later phases:
   keep levels (C8).
 - **Legends `raids/invasion/InvasionManager`**: done 2026-12-03 (the herald sets alert, each wave battle, the end and a
   lapsed herald peace). The nightly bands (`RaidManager`) don't move the alarm yet.
+
+## 12. The whole loop, checked (2026-12-05)
+
+Ian, 2026-12-05: "Round out base defense and rts components." Every promise in this plan, its sibling
+[tower-defence-deepening.md](tower-defence-deepening.md), [invasions-and-defense.md](../invasions-and-defense.md),
+[invasions-and-command.md](../invasions-and-command.md), [ammo-and-turrets.md](../ammo-and-turrets.md) and
+[warfare.md](../warfare.md), checked against the code on 2026-12-05 and set against the loop: threats arrive, the
+town builds its defences, the post commands its people, and the post shows what came of it. **Landed** means built
+this round and compiled through `tools/game-slot/build.py`; the GameTests named are written, not run (Ian runs them).
+
+| Loop step | Piece | Promised in | State | Issue |
+| --- | --- | --- | --- | --- |
+| Threats | Invasions: herald, waves, bar, leaders, six rosters | invasions-and-command §1, invasions-and-defense | Reachable | #557 (rosters 2-13) |
+| Threats | Raider roles on any mob, shared with the bands | tower-defence P1 | Reachable (GameTests unrun) | #1906 closed; bombards in #1913 |
+| Threats | The muster reads the walls; the herald names the roles | tower-defence P0 | Reachable (GameTests unrun) | #1929 |
+| Threats | **Nightly bands muster on the town's least-ready side** (a biter band where the fewest guns reach) | tower-defence P6 | **Landed**: exile-rules `Approach.weakest` (JUnit in `MusterTest`), Legends `raids/defence/BandMuster` | #1911 (the robots' share of the repair list is still open) |
+| Threats | **Nightly bands move the alarm**: the horn sets battle, the band gone stands the town down | §11 here ("bands don't move the alarm yet") | **Landed**: `BandMuster.arrived`/`gone` from `RaidManager`; the band's bearing and roles reach the post's survey (`RaidData.Active.musterAngle`, `roles`) | #1946 item 1, #1911 |
+| Threats | Realm sieges played on screen | tower-defence P5 | Doc; needs the CK3 lane's trigger | #1910 |
+| Threats | War engines (bombards) and crews | tower-defence P8 | Doc | #1913 |
+| Defences | Walls planned from the post, raised from the stores | §5 | Reachable (in-client unverified) | #1930 |
+| Defences | Doors, stairs, fences and turrets in plans | C1 | Doc | #1921 |
+| Defences | Coping, listening drum, bound chest, alarm bell | tower-defence P2, #556 | Reachable | #1907 |
+| Defences | Pitch arrows, storm lens, damper, spotter's glass | invasions-and-defense § New pieces | Doc | #556 |
+| Defences | Killing grounds (traps on a stretch) and lures (a rung bell turns the next wave) | tower-defence P7 | Doc | #1912 |
+| Defences | Turrets: arrow, coin, CBC fire control | ammo-and-turrets | Reachable | #477 (CBC pack run), #478 (gun turret) |
+| Defences | **Turret cards**: whom it shoots first (invaders, nearest, fliers, strongest), hold fire, fed or not | C4 | **Landed**: exile-rules `Turrets.Priority` (JUnit), Core `TurretBlockEntity.Settings` (saved, travels on the item), Command `client/TurretCard`, `SetTurret` | #1924 |
+| Defences | **Ammo supply**: haulers keep a fed turret's crate in rounds from the stores, before any work crate; a new turret is fed | C4, ammo-and-turrets | **Landed**: `role/work/Hauler` (FEED trip), `compat/CoreTurrets`; `TurretFeedGameTest` | #1924 |
+| Defences | **A dry turret is no gun** to the raiders' survey | tower-defence §3 gap, C4 | **Landed**: Legends `WallSurvey.armed`; `WallSurveyGameTest` extended | #1924 |
+| Defences | Superb Warfare towers don't read the ammo stores | warfare.md, Known limits | Known limit, kept (they run on FE or shells by hand) | #610 |
+| Defences | MineTorio robots and menders share one repair list | tower-defence P6 | Doc; Ian's #1336 calls are all answered (robots repair and build blueprints), so nothing blocks it | #1911 |
+| Command | Selection, orders, attack-move, patrol, stances, volley, shield wall, squads with upkeep | invasions-and-command § RTS | Reachable | — |
+| Command | Alarm (peace, alert, battle), rally point, the bell | C2 | Reachable | #1922 closed |
+| Command | Guard posts and patrol routes saved with the town | C3 | Doc | #1923 |
+| Command | Formations: a square for a move, a line for the shield wall; drawn formations next | invasions-and-command | Reachable; Ian chose freehand drawing that snaps to shapes (§9, call 6) | #2366 |
+| Command | Fog on rough terrain; the town's land growing | invasions-and-command | Doc | #523, #524 |
+| Results | Kill bar, Chronicle lines, victory flag | invasions-and-command §1 | Reachable | — |
+| Results | Prep list and weak-points layer | C5 | Reachable | #1908 closed |
+| Results | The listening drum counts as the sappers' answer; sea walls, floors and sorties read (not "?") | #1946 items 2 and 3 | Doc | #1946 |
+| Results | **Battle report**: foes felled (by players, units, the town's works), the town's own lost, how long; live in battle, kept after | new this round | **Landed**: `post/Battles`, `PrepList` strip; `CommandingGameTest` checks it | #2307 |
+| Results | Aftermath: standard-bearer, war banner, sack into relief, bigger repeats | tower-defence P4 | Doc | #1909 |
+| Results | Town page and chain readout | C6 | Doc | #753 |
+| Upkeep | Buildings as plans; trade orders from the post | C7, C8 | Doc; C8 blocked on the CK3 lane's API | #1925, #1926 |
+
+**How the landed pieces play.**
+
+- **Turret cards.** In the post's view, click a turret (no unit in front of it) and its card stands over it on a
+  thread: the turret with its rounds (red when dry; click looks at it), whom it shoots first (click steps on,
+  right-click steps back: invaders, nearest, fliers, strongest), its lamp (lit while it fires; click to hold fire) and
+  the feed barrel (ticked while haulers keep it stocked). Esc or a click elsewhere shuts it. A turret another mod made
+  shows its card greyed. The server checks the commander sees the turret from the post, like every order.
+- **Feeding.** A fed turret with fewer than 32 rounds in reach has the first container touching it topped up to 64
+  by the nearest hauler, with the round it already holds most of, else any round it takes from the stores. Under an
+  alert or a battle haulers do this before anything else, since it is one of their crates. If the only rounds in reach
+  were the crate's own (it stands among the stores), the hauler puts them back and leaves it a minute.
+- **Bands.** A band's leader and raiders muster 48 blocks out on the side their roles pull hardest toward (the same
+  pull an invasion's later waves use), else on the side they drew. The horn puts the town's posts at battle, and the
+  band's end steps them down (to alert while a herald's word stands).
+- **The battle report.** Two rows under the prep list: a sword and the foes felled, a skull and the town's lost, the
+  time (a red blink while it runs); then a head, a helmet and a turret with who felled how many. It starts when the
+  alarm goes to battle and is kept when it steps down; a restart mid-battle starts a fresh count at the next death.
+
+**Decided by sensible default this round** (recorded here, not asked): a new turret is fed (fewer clicks); a card
+travels with the turret's item; the raiders' survey counts other mods' turrets as guns, since it can't count their
+rounds; the battle report counts any hostile or invader felled in the town, not only those of an invasion.
+
+**Ian's cards, 2026-12-05.** Next pieces: all four, in this order: guard posts (#1923), killing grounds and lures
+(#1912), the aftermath (#1909), doors and turrets in plans (#1921). Formations: drawn freehand, snapped to shapes
+(#2366). Player sieges: off screen for now. MineTorio robots: blueprints back, as already built (#1336).

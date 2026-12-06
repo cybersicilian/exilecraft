@@ -2,6 +2,7 @@
 //! on-screen since the last turn, shocks and player orders.
 
 use super::ids::{HouseId, LandId, TownId, WarId};
+use super::model::Sex;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
@@ -211,6 +212,30 @@ pub enum OrderKind {
     /// The target is a holding.
     Declare,
     HoldPeace,
+    /// Works a forged claim on a holding in reach; the target is a holding.
+    Fabricate,
+    /// A murder plot; the target is a person.
+    Scheme,
+    /// A theft; the target is an heirloom.
+    Steal,
+}
+
+/// A company as the game has it this season (docs/companies.md, docs/plans/ck3-layer.md): its key, the land its seat
+/// town stands on, and its members. Someone in no house is a company of one (`c:` and the character id). A company
+/// left out of a report that names any has disbanded.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CompanyView {
+    pub company: String,
+    pub seat: Option<LandId>,
+    pub members: Vec<Member>,
+}
+
+/// One character. The leader holds the company's titles; with none reported, its first member does.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Member {
+    pub character: String,
+    pub sex: Sex,
+    pub leader: bool,
 }
 
 /// A player house's choice, in place of the AI's. A player house with no order does nothing in those steps.
@@ -230,12 +255,16 @@ pub struct WorldView {
     pub fought: Vec<SiegeOutcome>,
     pub shocks: Vec<Shock>,
     pub orders: Vec<PlayerOrder>,
+    /// Players' companies; left off the wire while empty, as the Java does.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub companies: Vec<CompanyView>,
 }
 
 impl WorldView {
-    /// Next season's world: new towns and ties, and nothing fought, fallen or ordered yet.
+    /// Next season's world: new towns and ties, the same companies, and nothing fought, fallen or ordered yet.
     pub fn with_towns(&self, towns: Vec<TownView>, ties: Vec<TieView>) -> WorldView {
-        WorldView { lands: self.lands.clone(), towns, ties, fought: vec![], shocks: vec![], orders: vec![] }
+        let companies = self.companies.clone();
+        WorldView { lands: self.lands.clone(), towns, ties, fought: vec![], shocks: vec![], orders: vec![], companies }
     }
 
     /// Refuses a world the rules cannot run on.

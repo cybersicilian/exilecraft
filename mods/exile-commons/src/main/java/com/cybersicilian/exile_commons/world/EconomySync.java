@@ -93,11 +93,11 @@ final class EconomySync {
         }
     }
 
-    private static UUID id(Object o) {
+    static UUID id(Object o) {
         return UUID.fromString(String.valueOf(o));
     }
 
-    private static Number num(Object o) {
+    static Number num(Object o) {
         return o instanceof Number n ? n : Double.parseDouble(String.valueOf(o));
     }
 }

@@ -46,6 +46,7 @@ BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery
 BOSSES["ooze_regent"] = ["ooze_regent", "gel_cork"]
 BOSSES["vohr_ym_terat"] = ["vohr_ym_terat"]
 BOSSES["concord_engine"] = ["concord_engine"]  # the three Act 9 hangar engines coupled (plan 25)
+BOSSES["selenarch"] = ["selenarch"]  # Act 9's own boss on the Moon (plan 26)
 # model: its other skins, the same UVs painted with materials swapped (``<model>_<variant>.png`` and its glowmask), for a
 # boss whose look follows where it rose: the Ooze Regent and its corks in earth slime on an earth slime island.
 VARIANTS: dict[str, dict[str, dict[str, str]]] = {"ooze_regent": {"earth": {"sky_slime": "earth_slime"}},
@@ -98,6 +99,8 @@ CRACKS["ooze_regent"] = {"zones": ["nucleus"], "origins": ["crown"]}
 # The mask (her weak spot), the spike, the blade and her left forearm (it throws the spike, #2095) crack by their own
 # hits; her motley from the chest down.
 CRACKS["vohr_ym_terat"] = {"zones": ["mask", "spike", "blade", "left_forearm", "left_shin", "right_shin"], "origins": ["bodice", "waist", "right_arm", "left_leg"]}
+# The Selenarch's eight fleece plates (a fall breaks one) and two horns crack by their own hits; its hide, wounded.
+CRACKS["selenarch"] = {"zones": ["plate_1", "plate_2", "plate_3", "plate_4", "plate_5", "plate_6", "plate_7", "plate_8", "horn_l", "horn_r"], "origins": ["body", "neck", "leg_fl", "leg_br"]}
 # The heart, the kingpin, the bit and the card crack by their own hits; the deck, torso and jacquard with the body. As
 # on the Walker and the Abbot, a shin snaps at the knee and a forearm at the elbow.
 CRACKS["concord_engine"] = {"zones": ["heart", "w_kingpin", "a_bit", "l_card", "a_arm_l_fore", "a_arm_r_fore"]

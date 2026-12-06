@@ -76,7 +76,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
      * fresh: no player in this world has kept it yet.
      */
     public record Card(String key, String kind, String id, String name, String text, String skill,
-                       boolean fresh) {
+                       boolean fresh, com.cybersicilian.exile_core.skills.PerkGuide.Guide guide) {
         public boolean attribute() { return "attribute".equals(kind); }
     }
 
@@ -84,9 +84,10 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
      * One of a skill's perks. known: taken, or dealt and passed over (glimpsed); a perk not known comes without its
      * name and text and is drawn as a silhouette. branch: the row it sits in. level: the skill level it needs.
      * open: not known yet, but a level-up may deal it now (its level reached, the perk before it taken).
+     * guide: what it needs, how to use it and whether it acts yet (a known perk's only).
      */
     public record PerkLine(String id, String name, String text, boolean taken, boolean known, String branch, int level,
-                           boolean open) {}
+                           boolean open, com.cybersicilian.exile_core.skills.PerkGuide.Guide guide) {}
 
     /**
      * over and group: the superskill it nests under (null for none, or a superskill itself) and its group's name there.
@@ -198,6 +199,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 ct.putString("text", shown.text());
                 ct.putString("skill", shown.skill() == null ? "" : shown.skill().id());
                 ct.putBoolean("fresh", shown.card().kind() != Draft.Kind.ATTRIBUTE && !census.contains(key));
+                if (shown.card().kind() == Draft.Kind.PERK) com.cybersicilian.exile_core.skills.PerkGuide.put(ct, shown.card().id());
                 offer.add(ct);
             });
         }
@@ -263,6 +265,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                     boolean taken = p.has(n.id());
                     boolean known = taken || p.seen().contains(new Draft.Card(Draft.Kind.PERK, n.id()).key());
                     CompoundTag pt = known ? line(n.id(), n.name(), n.text(), taken) : line(n.id(), "", "", false);
+                    if (known) com.cybersicilian.exile_core.skills.PerkGuide.put(pt, n.id());
                     pt.putBoolean("known", known);
                     pt.putString("branch", n.branch());
                     pt.putInt("level", n.level());
@@ -474,7 +477,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             for (int j = 0; j < pl.size(); j++) {
                 CompoundTag pt = pl.getCompound(j);
                 perks.add(new PerkLine(pt.getString("id"), pt.getString("name"), pt.getString("text"), pt.getBoolean("taken"),
-                        pt.getBoolean("known"), pt.getString("branch"), pt.getInt("level"), pt.getBoolean("open")));
+                        pt.getBoolean("known"), pt.getString("branch"), pt.getInt("level"), pt.getBoolean("open"),
+                        com.cybersicilian.exile_core.skills.PerkGuide.read(pt)));
             }
             skills.add(new SkillPage(s, over, k.getString("group"), k.getInt("level"), k.getLong("xp"), k.getLong("from"), k.getLong("to"),
                     k.getInt("legendary"), k.getBoolean("can_legendary"), k.getString("trained_by"),
@@ -486,7 +490,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         for (int i = 0; i < ol.size(); i++) {
             CompoundTag o = ol.getCompound(i);
             offer.add(new Card(o.getString("key"), o.getString("kind"), o.getString("id"), o.getString("name"),
-                    o.getString("text"), o.getString("skill"), o.getBoolean("fresh")));
+                    o.getString("text"), o.getString("skill"), o.getBoolean("fresh"),
+                    com.cybersicilian.exile_core.skills.PerkGuide.read(o)));
         }
 
         List<FeatLine> feats = new ArrayList<>();

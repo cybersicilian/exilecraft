@@ -58,31 +58,41 @@
           "id": "glow_smear",
           "name": "Glow Smear",
           "text": "rub glow lichen on a wall as a lasting trail mark",
-          "level": 5
+          "level": 5,
+          "needs": "glow lichen",
+          "how": "Rub glow lichen on a wall to leave a lasting trail mark."
         },
         {
           "id": "cave_ears",
           "name": "Cave Ears",
           "text": "hear water and lava moving behind the walls, and where",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: you hear water and lava moving behind the walls, and where."
         },
         {
           "id": "stalactite_drop",
           "name": "Stalactite Drop",
           "text": "strike pointed dripstone and it falls where you look",
-          "level": 40
+          "level": 40,
+          "needs": "pointed dripstone",
+          "how": "Strike pointed dripstone and it falls where you look."
         },
         {
           "id": "cave_in",
           "name": "Cave-In",
           "text": "strike a gravel or sand ceiling and all of it comes down on whatever is below",
-          "level": 65
+          "level": 65,
+          "needs": "gravel or sand above",
+          "how": "Strike a gravel or sand ceiling and all of it comes down on what is below."
         },
         {
           "id": "deep_dweller",
           "name": "Deep Dweller",
           "text": "in total darkness, hostiles can't see you beyond 4 blocks",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: in total darkness, hostiles can't see you beyond 4 blocks."
         }
       ]
     }

@@ -45,31 +45,41 @@
           "id": "pick_clean",
           "name": "Pick Clean",
           "text": "stripping a shipwreck or ruin gives up its nails, hinges and fittings",
-          "level": 5
+          "level": 5,
+          "needs": "a crowbar or tool",
+          "how": "Strip a shipwreck or ruin to get its nails, hinges and fittings."
         },
         {
           "id": "sort_the_scrap",
           "name": "Sort the Scrap",
           "text": "salvage sorts itself by metal as it comes off",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: salvage sorts itself by metal as it comes off."
         },
         {
           "id": "jury_rig",
           "name": "Jury Rig",
           "text": "a broken tool works one more time when you need it",
-          "level": 40
+          "level": 40,
+          "needs": "a broken tool",
+          "how": "Use a broken tool one more time when you need it."
         },
         {
           "id": "parts_catalogue",
           "name": "Parts Catalogue",
           "text": "the Ledger lists every part you've salvaged and what it fits",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Open the Ledger to see every part you have salvaged and what it fits."
         },
         {
           "id": "rebuilt",
           "name": "Rebuilt",
           "text": "a machine you salvaged can be rebuilt from its own parts, nothing new needed",
-          "level": 90
+          "level": 90,
+          "needs": "a salvaged machine",
+          "how": "Rebuild a machine you salvaged from its own parts, nothing new needed."
         }
       ]
     }

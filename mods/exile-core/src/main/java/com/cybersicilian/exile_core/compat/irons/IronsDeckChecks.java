@@ -21,7 +21,6 @@ import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.registries.ItemRegistry;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -63,7 +62,7 @@ public final class IronsDeckChecks {
     }
 
     /** A roomy test vessel: ten cards fit, for the nested deck below. */
-    private static final Vessel.Stats ROOMY = new Vessel.Stats(new Vessel.Crystal(12, 1, Optional.empty()),
+    private static final Vessel.Stats ROOMY = new Vessel.Stats(new Vessel.Crystal(12, 1, java.util.Set.of()),
             DeckRuntime.TEST_WAND.shaft(), DeckRuntime.TEST_WAND.binding(), false, false);
 
     /**
@@ -159,6 +158,32 @@ public final class IronsDeckChecks {
             }
         }
         h.succeed();
+    }
+
+    /**
+     * A binding's burn (#736): Firebolt from a full-burn wand costs what Iron's charges; from a vessel whose binding
+     * burns 0.5 it costs half of that, rounded up.
+     */
+    public static void aHalfBurnHalvesACardsResonance(GameTestHelper h) {
+        ServerPlayer p = caster(h, "spellcraft-burn");
+        AbstractSpell bolt = SpellRegistry.FIREBOLT_SPELL.get();
+        Vessel.Stats half = new Vessel.Stats(DeckRuntime.TEST_WAND.crystal(), DeckRuntime.TEST_WAND.shaft(),
+                new Vessel.Binding(DeckRuntime.TEST_WAND.binding().recharge(), 0.5f), false, false);
+        float full = spentOn(p, wand(scroll(bolt, 1)), DeckRuntime.TEST_WAND);
+        expectTrue(full > 0, "Firebolt from a full-burn wand drew on the bar: " + full);
+        float burned = spentOn(p, wand(scroll(bolt, 1)), half);
+        expectTrue(Math.abs(burned - Vessel.burned(0.5f, full)) < 0.01f,
+                "a 0.5 burn halved the cost, rounded up: " + burned + " of " + full);
+        h.succeed();
+    }
+
+    /** The Resonance one cast of {@code w} with {@code stats} took off a full bar. */
+    private static float spentOn(ServerPlayer p, ItemStack w, Vessel.Stats stats) {
+        fill(p);
+        float before = Spellcraft.body().mana(p);
+        DeckRuntime.Played r = DeckRuntime.play(p, w, stats);
+        expectTrue(r.outcome() == DeckRuntime.Outcome.CAST, "the wand cast: " + r);
+        return before - Spellcraft.body().mana(p);
     }
 
     /** Timer, Firebolt, Icicle: Firebolt goes off now, and Icicle a beat later, from where the bolt has flown. */

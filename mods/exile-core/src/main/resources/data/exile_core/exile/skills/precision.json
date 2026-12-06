@@ -43,31 +43,41 @@
           "id": "rule_of_thumb",
           "name": "Rule of Thumb",
           "text": "sneak and look at a block to read how many blocks away it is",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and look at a block to read how many blocks away it is."
         },
         {
           "id": "exact_change",
           "name": "Exact Change",
           "text": "a merchant's price is never rounded in their favour",
-          "level": 25
+          "level": 25,
+          "needs": "a merchant",
+          "how": "Works by itself: a merchant's price is never rounded in their favour."
         },
         {
           "id": "measure_twice",
           "name": "Measure Twice",
           "text": "a brew or a chemist's batch wastes 10% less",
-          "level": 40
+          "level": 40,
+          "needs": "a brew or a chemist's batch",
+          "how": "Works by itself: a brew or a chemist's batch wastes 10% less."
         },
         {
           "id": "dead_reckoning",
           "name": "Dead Reckoning",
           "text": "the instrument roll keeps your last fix for a minute after the sky closes",
-          "level": 65
+          "level": 65,
+          "needs": "an instrument",
+          "how": "Works by itself: the instrument roll keeps your last fix for a minute after the sky closes."
         },
         {
           "id": "hairline",
           "name": "Hairline",
           "text": "a hit that leaves a foe with under 2% of its health finishes it",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: a hit that leaves a foe under 2% of its health finishes it."
         }
       ]
     }

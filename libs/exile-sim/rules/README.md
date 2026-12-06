@@ -1,7 +1,7 @@
 # exile-sim-rules
 
 The world simulation's rules in Rust ([docs/spacetime.md](../../../docs/spacetime.md), [#1754](https://github.com/cybersicilian/exilecraft/issues/1754)):
-the realms so far, ported from `libs/exile-rules`' `realm` package. A snapshot and a world in, events out. It knows
+the realms, ported from `libs/exile-rules`' `realm` package, the economy and factory lines, and the sim core they share. A snapshot and a world in, events out. It knows
 nothing of SpacetimeDB, Minecraft, files or clocks, so it builds for wasm32 and any host can use it.
 
 Not part of the Gradle build. Homebrew's own Rust has no Wasm target:
@@ -19,6 +19,12 @@ Not part of the Gradle build. Homebrew's own Rust has no Wasm target:
 | `realm::index`, `realm::calc` | Lookups over one frozen state |
 | `realm::config`, `realm::people`, `realm::world` | What the rules read: tuning, peoples and beasts as data, the lands and towns |
 | `dice` | Every roll, a counter hash |
+| `simcore` | What every system shares ([docs/spacetime.md § The sim core](../../../docs/spacetime.md)): one clock model, the determinism harness (any cut of time, a trip through rows, a second run), the contract with the game, and the realm's towns from the economy's |
+| `econ`, `factory` | The economy's townsfolk and caravans, and factory lines nobody is near |
+
+A new system goes in as a `simcore::harness::Stepper`, passes the harness in `simcore/tests.rs`, and gets a row in
+`simcore::contract::SYSTEMS`. Rows are JSON text, so serde_json's `float_roundtrip` stays on; maths goes through
+`libm` (a test fails otherwise).
 
 ## The Java is the truth until #1756
 

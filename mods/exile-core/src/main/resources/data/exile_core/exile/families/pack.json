@@ -1976,7 +1976,8 @@
               "item": "beachparty:palm_leaves"
             },
             "sapling": {
-              "item": "exile_core:palm_seed"
+              "item": "exile_core:palm_seed",
+              "requires": "beachparty"
             },
             "crafting_stump": {
               "item": "exile_core:palm_crafting_stump",
@@ -2624,7 +2625,8 @@
               "item": "bloomingnature:fan_palm_leaves"
             },
             "sapling": {
-              "item": "exile_core:fan_palm_seed"
+              "item": "exile_core:fan_palm_seed",
+              "requires": "bloomingnature"
             },
             "crafting_stump": {
               "item": "exile_core:fan_palm_crafting_stump",
@@ -3352,7 +3354,8 @@
               "item": "expandeddelight:cinnamon_leaves"
             },
             "sapling": {
-              "item": "exile_core:cinnamon_seed"
+              "item": "exile_core:cinnamon_seed",
+              "requires": "expandeddelight"
             },
             "crafting_stump": {
               "item": "exile_core:cinnamon_crafting_stump",
@@ -3534,7 +3537,8 @@
               "item": "garnished:sepia_pressure_plate"
             },
             "sapling": {
-              "item": "exile_core:sepia_seed"
+              "item": "exile_core:sepia_seed",
+              "requires": "garnished"
             },
             "crafting_stump": {
               "item": "exile_core:sepia_crafting_stump",
@@ -4602,7 +4606,8 @@
               "item": "tconstruct:bloodshroom_pressure_plate"
             },
             "sapling": {
-              "item": "exile_core:bloodshroom_seed"
+              "item": "exile_core:bloodshroom_seed",
+              "requires": "tconstruct"
             },
             "crafting_stump": {
               "item": "exile_core:bloodshroom_crafting_stump",
@@ -4679,7 +4684,8 @@
               "item": "tconstruct:enderbark_pressure_plate"
             },
             "sapling": {
-              "item": "exile_core:enderbark_seed"
+              "item": "exile_core:enderbark_seed",
+              "requires": "tconstruct"
             },
             "crafting_stump": {
               "item": "exile_core:enderbark_crafting_stump",
@@ -4756,7 +4762,8 @@
               "item": "tconstruct:greenheart_pressure_plate"
             },
             "sapling": {
-              "item": "exile_core:greenheart_seed"
+              "item": "exile_core:greenheart_seed",
+              "requires": "tconstruct"
             },
             "crafting_stump": {
               "item": "exile_core:greenheart_crafting_stump",
@@ -9679,10 +9686,12 @@
               "open": "#1830"
             },
             "plant": {
-              "item": "exile_core:mango_seed"
+              "item": "exile_core:mango_seed",
+              "requires": "exile_wilderness"
             },
             "gene_line": {
-              "item": "exile_core:wild_mango_seed"
+              "item": "exile_core:wild_mango_seed",
+              "requires": "fruitsdelight"
             }
           }
         },

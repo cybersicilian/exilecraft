@@ -51,3 +51,21 @@ proposal is in `docs/multiblocks.md`. By card:
 9. **One hammer** (default, design-calls-strategy-1205.md): the GregTech suite's hammer is the Engineer's Hammer,
    and it forms multiblocks from Act 1.
 10. **The food session's larder and curing chamber** use the form step too.
+11. **Any hammer forms; the Engineer's Hammer is cut** (Ian: "let's just make it any hammer, and then get rid of the
+    engineer's hammer"). This replaces call 3 and the one-hammer default (call 9): `#exile_core:forming_hammers` takes
+    every hammer tag, and IE's kept multiblocks form with any hammer through `compat/ie/AnyHammerForms`.
+12. **Greenhouse** (Ian: "can we also add a greenhouse multiblock for better crop growing mechanisms?"; by card): Act 3,
+    one ladder whose rungs are parts of the same greenhouse (lamps at Act 6, sealed and clean at Act 7) up to the
+    Hydroponic Bay at Acts 8-9, shared with the food session's #2359. The Simple Greenhouses trial (#872) is kept, to
+    compare. Issue #2381.
+13. **Form contract** (agents' calls while building #2298): cells keyed only `any` or `air` are interior and never
+    replaced (a greenhouse's beds); a definition's `"keep"` keys are left exactly as they are, so an existing machine's
+    block entity (the kiln's hatch, the bloomery's hearth) keeps running inside its formed shell; old shape scans read
+    a formed wall through `FormedParts.originalState`.
+14. **Light through formed cells** (agents' call): a formed cell lets light through when the block it was did (glass,
+    trapdoors, campfires) and stops it otherwise, so a greenhouse roof still lights its beds and a kiln wall still
+    keeps the dark in.
+15. **Trip-hammer forge shape** (agents' call while building #2299): the anvil stands in front of the frame as a real
+    anvil, so hand smithing (lay, pick the part, strike, lift) runs unchanged. The Create shaft is the controller, a
+    campfire or blaze burner the hearth, and Create's encased fan the bellows (Supplementaries' bellows is cut). The
+    arm strikes once per cam turn while a smith stands within 5 blocks, and that smith gets the grade and the XP.

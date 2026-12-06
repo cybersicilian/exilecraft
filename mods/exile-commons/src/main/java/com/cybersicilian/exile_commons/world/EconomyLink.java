@@ -93,6 +93,7 @@ public final class EconomyLink {
         lastSent = 0;
         RUN.clear();
         BASE.clear();
+        Caravans.clear();
         if (l != null) l.close();
     }
 
@@ -125,7 +126,8 @@ public final class EconomyLink {
                         : l.call("econ_beat", List.of(name, time)).refusal();
                 if (!refused.isEmpty()) throw new IOException(refused);
                 lastSent = hash;
-                Map<UUID, EconomySync.Figures> sim = read(l, key(l.token(), name));
+                Caravans.send(l, name);   // cargo lost on the road (#2212)
+                Map<UUID, EconomySync.Figures> sim = read(l, key(l.token(), name), time);
                 server.execute(() -> take(data, sim, captured));
                 warned = false;
             } catch (IOException | RuntimeException ex) {
@@ -156,11 +158,13 @@ public final class EconomyLink {
         BASE.clear();
     }
 
-    private static Map<UUID, EconomySync.Figures> read(SpacetimeLink l, String key) throws IOException {
+    /** The towns' figures, and the caravans on the move with their times on the game's clock ({@code time} sent). */
+    private static Map<UUID, EconomySync.Figures> read(SpacetimeLink l, String key, long time) throws IOException {
         List<Map<String, Object>> worlds = l.rows("econ_world WHERE key = '" + key.replace("'", "''") + "'");
         if (worlds.isEmpty()) return Map.of();
         Object w = worlds.get(0).get("id");
         String mine = " WHERE world = " + (w instanceof Number n ? n.longValue() : w);
+        Caravans.read(l.rows("econ_caravan" + mine), EconomySync.num(worlds.get(0).get("time")).longValue() - time);
         return EconomySync.read(l.rows("econ_town" + mine), l.rows("econ_market" + mine), l.rows("econ_person" + mine));
     }
 

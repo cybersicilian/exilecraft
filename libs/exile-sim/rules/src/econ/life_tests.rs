@@ -134,6 +134,33 @@ fn caravans_take_the_road_and_arrive_later() {
 }
 
 #[test]
+fn a_caravan_robbed_on_the_road_delivers_what_is_left() {
+    let a = place(town(0, 1_000, &[("grain", 400.0)]), vec![]);
+    let mut buyer = town(1, 1_000, &[]);
+    buyer.uses.insert("grain".into(), 10.0);
+    let mut w = world(vec![a, place(buyer, vec![])]);
+    w.places[0].town.uses.insert("grain".into(), 10.0);
+    let road = Road { a: 0, b: 1, cargo_per_day: 8.0, loss: 0.0, open: true, toll_permille: 0 };
+    w.routes.push(Route { road, length: 1_500.0, pace: 0.15, owed: [0, 0] });
+    let r = advance(&mut w, SLICE);
+    let sent = r.sent[0].cargo;
+    assert!(sent > 3.0);
+    w.caravans[0].cargo = lose(w.caravans[0].cargo, 3.0);
+    let r = advance(&mut w, 10_000);
+    assert_eq!(r.arrived[0].cargo, sent - 3.0);
+    assert_eq!(w.places[1].town.stock("grain"), sent - 3.0, "the buyer's stores get what is left");
+}
+
+#[test]
+fn a_loss_never_goes_below_nothing_or_adds() {
+    assert_eq!(lose(5.0, 2.5), 2.5);
+    assert_eq!(lose(5.0, 8.0), 0.0, "all of it, no more");
+    assert_eq!(lose(5.0, -2.0), 5.0, "a negative loss adds nothing");
+    assert_eq!(lose(5.0, f64::NAN), 5.0);
+    assert_eq!(lose(0.0, 1.0), 0.0);
+}
+
+#[test]
 fn one_call_or_many_ends_the_same() {
     let mut cook = person("c", "cook", 10);
     cook.appetite.insert("ale".into(), Portion { per_day: 1.0, kind: Kind::Want });

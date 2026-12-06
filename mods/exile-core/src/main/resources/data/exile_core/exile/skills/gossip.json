@@ -45,31 +45,41 @@
           "id": "eavesdrop",
           "name": "Eavesdrop",
           "text": "stand near two townsfolk talking and hear their news",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Stand near two townsfolk talking to hear their news."
         },
         {
           "id": "name_drop",
           "name": "Name Drop",
           "text": "mention a townsfolk who likes you and the listener warms to you",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Mention a townsperson who likes you and the listener warms to you."
         },
         {
           "id": "tall_tales",
           "name": "Tall Tales",
           "text": "tell a quest-giver about a boss you beat and they offer more",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Tell a quest-giver about a boss you beat and they offer more."
         },
         {
           "id": "snitch",
           "name": "Snitch",
           "text": "report a raider camp to a town guard and the guards march on it",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Report a raider camp to a town guard and the guards march on it."
         },
         {
           "id": "spin_doctor",
           "name": "Spin Doctor",
           "text": "once a week, talk a town out of a grudge against you",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Once a week, talk a town out of its grudge against you."
         }
       ]
     }

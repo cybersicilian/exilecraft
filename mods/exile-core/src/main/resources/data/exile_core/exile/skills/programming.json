@@ -46,31 +46,41 @@
           "id": "rubber_duck",
           "name": "Rubber Duck",
           "text": "talk a program through to an Animatronic and it points at the wrong line",
-          "level": 5
+          "level": 5,
+          "needs": "an animatronic",
+          "how": "Talk a program through to an animatronic and it points at the wrong line."
         },
         {
           "id": "watchdog",
           "name": "Watchdog",
           "text": "a program of yours that crashes restarts itself once",
-          "level": 25
+          "level": 25,
+          "needs": "a program",
+          "how": "Works by itself: a program of yours that crashes restarts itself once."
         },
         {
           "id": "turtle_recall",
           "name": "Turtle Recall",
           "text": "call your turtles home from wherever they are, with what they carry",
-          "level": 40
+          "level": 40,
+          "needs": "a turtle",
+          "how": "Call your turtles home from wherever they are, with what they carry."
         },
         {
           "id": "puppet_show",
           "name": "Puppet Show",
           "text": "an Animatronic running your program performs, and townsfolk gather to watch and like you for it",
-          "level": 65
+          "level": 65,
+          "needs": "an animatronic running your program",
+          "how": "Run a program on an animatronic and townsfolk gather to watch and like you for it."
         },
         {
           "id": "remote_hands",
           "name": "Remote Hands",
           "text": "once a day, take a turtle's view and drive it yourself for a minute",
-          "level": 90
+          "level": 90,
+          "needs": "a turtle",
+          "how": "Once a day, take a turtle's view and drive it yourself for a minute."
         }
       ]
     }

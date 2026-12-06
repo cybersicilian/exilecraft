@@ -45,31 +45,41 @@
           "id": "nothing_to_see",
           "name": "Nothing to See",
           "text": "a guard's search of you is quick and looks less hard",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: a guard's search of you is quick and looks less hard."
         },
         {
           "id": "rum_run",
           "name": "Rum Run",
           "text": "by boat at night, no port guard stops you",
-          "level": 25
+          "level": 25,
+          "needs": "a boat",
+          "how": "Sail by night and no port guard stops you."
         },
         {
           "id": "mule",
           "name": "Mule",
           "text": "a pack animal's load is never searched",
-          "level": 40
+          "level": 40,
+          "needs": "a pack animal",
+          "how": "Works by itself: a pack animal's load is never searched."
         },
         {
           "id": "dead_drop",
           "name": "Dead Drop",
           "text": "leave contraband at a marked spot and the fence's runner pays you by morning",
-          "level": 65
+          "level": 65,
+          "needs": "contraband",
+          "how": "Leave contraband at a marked spot and the fence's runner pays you by morning."
         },
         {
           "id": "smuggler_s_cove",
           "name": "Smuggler's Cove",
           "text": "a cellar or sea cave you build counts as a market for contraband",
-          "level": 90
+          "level": 90,
+          "needs": "a cellar or sea cave",
+          "how": "Build a cellar or sea cave and it counts as a market for contraband."
         }
       ]
     }

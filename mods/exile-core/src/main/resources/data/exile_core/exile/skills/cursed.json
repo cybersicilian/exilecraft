@@ -58,31 +58,41 @@
           "id": "bad_luck_charm",
           "name": "Bad Luck Charm",
           "text": "a foe that hits you may drop its weapon",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: a foe that hits you may drop its weapon."
         },
         {
           "id": "pass_it_on",
           "name": "Pass It On",
           "text": "hand a cursed item to a friend and its binding lets go of you",
-          "level": 25
+          "level": 25,
+          "needs": "a cursed item and a friend",
+          "how": "Hand a cursed item to a friend; its binding lets go of you."
         },
         {
           "id": "hexed_ground",
           "name": "Hexed Ground",
           "text": "stand still a moment and the block under you is cursed: foes that step on it stumble",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Stand still a moment; the block under you is cursed and foes that step on it stumble."
         },
         {
           "id": "mirror_curse",
           "name": "Mirror Curse",
           "text": "a curse cast on you rebounds on its caster",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a curse cast on you rebounds on its caster."
         },
         {
           "id": "thirteen",
           "name": "Thirteen",
           "text": "every thirteenth hit you take, the misfortune lands on the attacker instead",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: every thirteenth hit you take, the attacker suffers it instead."
         }
       ]
     }

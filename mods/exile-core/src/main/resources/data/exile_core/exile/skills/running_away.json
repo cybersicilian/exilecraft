@@ -60,31 +60,41 @@
           "id": "distraction",
           "name": "Distraction",
           "text": "throw any item and a mob chasing you stops to sniff it",
-          "level": 5
+          "level": 5,
+          "needs": "an item",
+          "how": "Throw any item and a mob chasing you stops to sniff it."
         },
         {
           "id": "play_dead",
           "name": "Play Dead",
           "text": "lie still and animals and undead lose interest",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Lie still and animals and undead lose interest."
         },
         {
           "id": "scream",
           "name": "Scream",
           "text": "a shriek that calls guards, golems and allies to you",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Let out a shriek that calls guards, golems and allies to you."
         },
         {
           "id": "not_the_fastest",
           "name": "Not the Fastest",
           "text": "pass an ally and whatever chases you picks them instead",
-          "level": 65
+          "level": 65,
+          "needs": "an ally",
+          "how": "Pass an ally and whatever chases you picks them instead."
         },
         {
           "id": "live_to_run_again",
           "name": "Live to Run Again",
           "text": "once a day, the hit that would down you while you flee misses",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: once a day, the hit that would down you while you flee misses."
         }
       ]
     }

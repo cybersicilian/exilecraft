@@ -50,31 +50,41 @@
           "id": "quick_hands",
           "name": "Quick Hands",
           "text": "a search takes half the time",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and hold right-click with an empty hand on a fallen body; the search takes half the time."
         },
         {
           "id": "keys_and_notes",
           "name": "Keys and Notes",
           "text": "a fallen captain always carries a map to a hostile camp",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Search a fallen captain; it carries a map to a hostile camp."
         },
         {
           "id": "ammo_belt",
           "name": "Ammo Belt",
           "text": "ammunition you find tops up the quiver or pouch slot already holding it",
-          "level": 40
+          "level": 40,
+          "needs": "a quiver or pouch holding ammunition",
+          "how": "Search a body; ammunition found tops up the quiver or pouch slot already holding it."
         },
         {
           "id": "share_the_spoils",
           "name": "Share the Spoils",
           "text": "a search rolls once more for each groupmate within 8 blocks, each roll to its own player",
-          "level": 65
+          "level": 65,
+          "needs": "a group",
+          "how": "Search a fallen foe with groupmates within 8 blocks; each gets a roll of their own."
         },
         {
           "id": "vulture",
           "name": "Vulture",
           "text": "the first body after each fight gives its best roll",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Search the first body after each fight; it gives its best roll."
         }
       ]
     }

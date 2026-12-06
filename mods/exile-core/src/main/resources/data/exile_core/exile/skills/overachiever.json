@@ -43,31 +43,41 @@
           "id": "humblebrag",
           "name": "Humblebrag",
           "text": "townsfolk who see you work a skill at 99 like you more",
-          "level": 5
+          "level": 5,
+          "needs": "a skill at 99",
+          "how": "Works by itself: townsfolk who see you work a skill at 99 like you more."
         },
         {
           "id": "study_group",
           "name": "Study Group",
           "text": "a party member near you trains your skills at 99 10% faster",
-          "level": 25
+          "level": 25,
+          "needs": "a party member nearby",
+          "how": "Works by itself: a party member near you trains your skills at 99 10% faster."
         },
         {
           "id": "muscle_memory",
           "name": "Muscle Memory",
           "text": "tools used for a skill at 99 wear 15% slower",
-          "level": 40
+          "level": 40,
+          "needs": "a tool used for a skill at 99",
+          "how": "Works by itself: tools used for a skill at 99 wear 15% slower."
         },
         {
           "id": "no_days_off",
           "name": "No Days Off",
           "text": "hunger and thirst drop 10% slower while you train a skill at 99",
-          "level": 65
+          "level": 65,
+          "needs": "a skill at 99",
+          "how": "Works by itself: hunger and thirst drop 10% slower while you train a skill at 99."
         },
         {
           "id": "encore",
           "name": "Encore",
           "text": "a skill you make Legendary keeps one of its perks",
-          "level": 90
+          "level": 90,
+          "needs": "a Legendary skill",
+          "how": "Works by itself: a skill you make Legendary keeps one of its perks."
         }
       ]
     }

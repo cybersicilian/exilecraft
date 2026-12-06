@@ -1,0 +1,338 @@
+//! The last step: players in the realm records (docs/plans/ck3-layer.md). The game reports its companies each season;
+//! this step gives each a house and each character a person in it, moves characters who changed company, hands a
+//! house's titles to its leader, ends houses whose company disbanded, and charters a free barony on wild land where a
+//! company's seat town stands. Then it reads the orders only players give: fabricate a claim, scheme a murder, steal an
+//! heirloom, each with the motives an NPC's plot needs. It runs last, so in a world without players no other step's
+//! salt or ids move.
+
+use super::ctx::{Ctx, sal};
+use super::plots;
+use crate::dice;
+use crate::realm::event::{Cause, Event};
+use crate::realm::ids::{ArtifactId, CultureId, HoldingId, HouseId, LandId, PersonId, PlotId};
+use crate::realm::index::Index;
+use crate::realm::model::{
+    ClaimKind, CompanyHouse, GrudgeTag, Holding, House, Method, Motive, Person, Plot, PlotKind, Rank, Seat,
+};
+use crate::realm::world::{CompanyView, OrderKind};
+use std::collections::{BTreeMap, BTreeSet};
+
+/// A character comes into the records this many seasons past coming of age.
+const SEATED_PAST_ADULT: i32 = 8;
+/// Seasons a house waits between forged claims.
+const FORGE_GAP: i32 = 4;
+/// Chance a forgery is found out and the wronged house swears a grudge, permille.
+const FORGE_FOUND_PERMILLE: i32 = 250;
+/// How hot a forgery's grudge runs.
+const FORGE_HEAT: i32 = 40;
+
+pub fn run(x: &mut Ctx) {
+    let ix = x.ix;
+    let mut house: BTreeMap<String, HouseId> = BTreeMap::new();
+    for c in ix.s.companies.values().filter(|c| ix.house(c.house).living()) {
+        house.insert(c.company.clone(), c.house);
+    }
+    let mut seat: BTreeMap<String, PersonId> = ix.s.seats.values().map(|s| (s.character.clone(), s.person)).collect();
+    let mut cultures: BTreeMap<HouseId, CultureId> = BTreeMap::new();
+    let mut leader: BTreeMap<HouseId, PersonId> = BTreeMap::new();
+    let mut seats: BTreeMap<HouseId, LandId> = BTreeMap::new();
+    let mut raised: Vec<CompanyHouse> = vec![];
+    for cv in &ix.w.companies {
+        if cv.members.is_empty() || house.contains_key(&cv.company) {
+            continue;
+        }
+        let id = x.new_id();
+        let culture = culture(ix, cv);
+        let banner_seed = dice::hash(x.c.seed, id, x.turn, x.step as i32);
+        let h = House {
+            id: HouseId::new(id),
+            culture: culture.clone(),
+            name_key: "company".into(),
+            banner_seed,
+            player: true,
+            founded_turn: x.turn,
+            ended_turn: 0,
+        };
+        let head = x.head(10, cv.seat.unwrap_or(LandId::NONE), &[], &[h.id.l()]);
+        x.emit(head, Event::CompanyRaised { house: h.clone(), company: cv.company.clone() });
+        house.insert(cv.company.clone(), h.id);
+        cultures.insert(h.id, culture);
+        raised.push(CompanyHouse { company: cv.company.clone(), house: h.id });
+    }
+    let mut done: BTreeSet<&str> = BTreeSet::new();
+    for cv in &ix.w.companies {
+        let Some(&to) = house.get(&cv.company) else { continue };
+        if let Some(l) = cv.seat {
+            seats.insert(to, l);
+        }
+        let at = cv.seat.unwrap_or(LandId::NONE);
+        for m in &cv.members {
+            if !done.insert(m.character.as_str()) {
+                continue;
+            }
+            let p = match seat.get(&m.character) {
+                None => {
+                    let p = PersonId::new(x.new_id());
+                    let person = Person {
+                        id: p,
+                        house: to,
+                        given: String::new(),
+                        ordinal: 1,
+                        born_turn: x.turn - x.t.adult_turns - SEATED_PAST_ADULT,
+                        died_turn: 0,
+                        sex: m.sex,
+                        mother: None,
+                        father: None,
+                        spouse: None,
+                        traits: BTreeSet::new(),
+                        deeds: vec![],
+                        epithet_key: None,
+                    };
+                    let head = x.head(5, at, &[], &[p.l(), to.l()]);
+                    let seat_row = Seat { character: m.character.clone(), person: p };
+                    x.emit(head, Event::PlayerSeated { seat: seat_row, person });
+                    seat.insert(m.character.clone(), p);
+                    p
+                }
+                Some(&p) => {
+                    let Some(was) = ix.person(p).filter(|q| q.alive()) else { continue };
+                    if was.house != to {
+                        let head = x.head(10, at, &[], &[p.l(), was.house.l(), to.l()]);
+                        x.emit(head, Event::HouseJoined { person: p, from: was.house, to });
+                    }
+                    p
+                }
+            };
+            if m.leader || !leader.contains_key(&to) {
+                leader.insert(to, p);
+            }
+        }
+    }
+    titles(x, &leader);
+    if !ix.w.companies.is_empty() {
+        let reported: BTreeSet<&str> = ix.w.companies.iter().map(|c| c.company.as_str()).collect();
+        for c in ix.s.companies.values() {
+            if reported.contains(c.company.as_str()) || !ix.house(c.house).living() {
+                continue;
+            }
+            let head = x.head(10, LandId::NONE, &[], &[c.house.l()]);
+            x.emit(head, Event::HouseEnded { house: c.house });
+        }
+    }
+    charters(x, &leader, &seats, &cultures, raised);
+    orders(x, &leader, &seats);
+}
+
+/// The culture of the realm the seat stands in, else the first landed people's.
+fn culture(ix: &Index, cv: &CompanyView) -> CultureId {
+    if let Some(b) = cv.seat.and_then(|l| ix.barony(l)) {
+        return b.culture.clone();
+    }
+    let all = &ix.c.cultures;
+    let pick = all.values().find(|c| c.landed).or_else(|| all.values().next()).expect("a people");
+    pick.id.clone()
+}
+
+/// A title held by a player's character who no longer leads its house goes to the house's leader.
+fn titles(x: &mut Ctx, leader: &BTreeMap<HouseId, PersonId>) {
+    let ix = x.ix;
+    for h in ix.s.holdings.values() {
+        let Some(holder) = h.holder.filter(|p| ix.seated(*p)) else { continue };
+        let Some(from) = ix.person(holder) else { continue };
+        let Some(&to) = leader.get(&from.house) else { continue };
+        if to == from.id {
+            continue;
+        }
+        let head = x.head(sal(20, h.rank), ix.seat(h), &[], &[to.l(), h.id.l()]);
+        x.emit(
+            head,
+            Event::HeirSucceeded {
+                holding: h.id,
+                from: Some(from.id),
+                from_house: from.house,
+                heir: to,
+                heir_house: from.house,
+                legitimacy: h.legitimacy,
+                via_marriage: false,
+                house_head: false,
+            },
+        );
+    }
+}
+
+/// Wild land under a company's seat town becomes a free barony its leader holds.
+fn charters(
+    x: &mut Ctx,
+    leader: &BTreeMap<HouseId, PersonId>,
+    seats: &BTreeMap<HouseId, LandId>,
+    cultures: &BTreeMap<HouseId, CultureId>,
+    raised: Vec<CompanyHouse>,
+) {
+    let ix = x.ix;
+    let mut links: BTreeMap<String, CompanyHouse> = ix.s.companies.clone();
+    links.extend(raised.into_iter().map(|c| (c.company.clone(), c)));
+    let mut taken = BTreeSet::new();
+    for c in links.values() {
+        let (Some(&land), Some(&p)) = (seats.get(&c.house), leader.get(&c.house)) else { continue };
+        if ix.barony(land).is_some() || !taken.insert(land) || !ix.w.lands.iter().any(|l| l.id == land) {
+            continue;
+        }
+        let culture = cultures.get(&c.house).cloned().unwrap_or_else(|| ix.house(c.house).culture.clone());
+        let barony = Holding {
+            id: HoldingId::new(x.new_id()),
+            rank: Rank::Barony,
+            lands: vec![land],
+            liege: None,
+            holder: Some(p),
+            culture,
+            opinion: 0,
+            low_seasons: 0,
+            tithe_rate_permille: 0,
+            legitimacy: 100,
+            chartered: true,
+            outgrow_seasons: 0,
+        };
+        let head = x.head(sal(30, Rank::Barony), land, &[], &[p.l(), c.house.l()]);
+        x.emit(head, Event::Chartered { barony });
+    }
+}
+
+// --- orders only players give ---
+
+fn orders(x: &mut Ctx, leader: &BTreeMap<HouseId, PersonId>, seats: &BTreeMap<HouseId, LandId>) {
+    let ix = x.ix;
+    let mut once = BTreeSet::new();
+    for o in &ix.w.orders {
+        let h = ix.s.houses.get(&o.house);
+        if !h.is_some_and(|h| h.living() && h.player) || !once.insert((o.house, o.kind as i32)) {
+            continue;
+        }
+        match o.kind {
+            OrderKind::Fabricate => fabricate(x, o.house, HoldingId::new(o.target), seats.get(&o.house).copied()),
+            OrderKind::Scheme => scheme(x, o.house, plotter(ix, o.house, leader), PersonId::new(o.target)),
+            OrderKind::Steal => steal(x, o.house, plotter(ix, o.house, leader), ArtifactId::new(o.target)),
+            _ => {}
+        }
+    }
+}
+
+fn plotter<'a>(ix: &Index<'a>, h: HouseId, leader: &BTreeMap<HouseId, PersonId>) -> Option<&'a Person> {
+    let who = match leader.get(&h) {
+        Some(p) => ix.person(*p),
+        None => ix.ruler(h),
+    };
+    who.filter(|q| q.alive() && !ix.s.plots.values().any(|pl| pl.plotter == q.id && !pl.struck()))
+}
+
+/// A forged claim on a holding in reach of the house's seat; found out, the holder's house swears a grudge.
+fn fabricate(x: &mut Ctx, h: HouseId, on: HoldingId, company_seat: Option<LandId>) {
+    let ix = x.ix;
+    let Some(g) = ix.holding(on) else { return };
+    if ix.house_of(ix.top(g)) == Some(h) || ix.house_of(g) == Some(h) {
+        return;
+    }
+    let recent = |c: &&crate::realm::model::Claim| c.kind == ClaimKind::Forged && c.since_turn > x.turn - FORGE_GAP;
+    if ix.s.claims.values().filter(|c| c.house == h).any(|c| c.on == on || recent(&c)) {
+        return;
+    }
+    let Some(home) = ix.realm(h).map(|r| ix.seat(r)).or(company_seat) else { return };
+    if ix.geo.hops(home, ix.seat(g)) > x.t.reach_hops {
+        return;
+    }
+    let made = x.claim(h, on, ClaimKind::Forged, 1, None);
+    if let Some(wronged) = ix.house_of(g)
+        && x.chance(on.l(), 1, FORGE_FOUND_PERMILLE)
+    {
+        x.grudge(wronged, h, GrudgeTag::Betrayed, FORGE_HEAT, None, made, ix.seat(g));
+    }
+}
+
+/// A murder plot, for a claim the house holds on one of the victim's titles or a hot grudge on the victim's house.
+fn scheme(x: &mut Ctx, h: HouseId, plotter: Option<&Person>, victim: PersonId) {
+    let ix = x.ix;
+    let (Some(plotter), Some(v)) = (plotter, ix.person(victim)) else { return };
+    if !v.alive() || v.house == h || !ix.house(v.house).living() {
+        return;
+    }
+    if ix.s.plots.values().any(|p| p.victim == Some(victim)) {
+        return;
+    }
+    let held = ix.held_by(victim);
+    let claim = ix.s.claims.values().find(|c| c.house == h && held.iter().any(|t| t.id == c.on));
+    let (motive, why) = match claim {
+        Some(c) => (Motive::Claim, c.cause),
+        None => match hot(ix, h, v.house) {
+            Some(cause) => (Motive::Grudge, cause),
+            None => return,
+        },
+    };
+    let ways = [Method::Blades, Method::Poison, Method::Knife];
+    let method = ways[x.pick(h.l(), 2, ways.len())];
+    hatch(x, plotter, h, v.house, PlotKind::Murder, method, motive, (Some(victim), None), why);
+}
+
+/// A theft of an heirloom the house's forebear made, or one held by a house it bears a hot grudge.
+fn steal(x: &mut Ctx, h: HouseId, plotter: Option<&Person>, prize: ArtifactId) {
+    let ix = x.ix;
+    let (Some(plotter), Some(a)) = (plotter, ix.s.artifacts.get(&prize)) else { return };
+    let Some(from) = a.holder.filter(|f| *f != h) else { return };
+    if !ix.house(from).living() || ix.s.plots.values().any(|p| p.prize == Some(prize)) {
+        return;
+    }
+    let forebear = match ix.person(a.maker) {
+        Some(m) => m.house == h,
+        None => ix.s.lineages.get(&a.maker).is_some_and(|l| l.house == h),
+    };
+    let why = match forebear {
+        true => Some(a.life.first().copied().unwrap_or(Cause::GENESIS)),
+        false => hot(ix, h, from),
+    };
+    let Some(why) = why else { return };
+    let motive = if forebear { Motive::Heirloom } else { Motive::Grudge };
+    hatch(x, plotter, h, from, PlotKind::Theft, Method::Hand, motive, (None, Some(prize)), why);
+}
+
+/// The cause of the hottest grudge the house bears `against` (the eldest among equals), if hot enough for a plot.
+fn hot(ix: &Index, h: HouseId, against: HouseId) -> Option<Cause> {
+    let mut best: Option<(i32, Cause)> = None;
+    for g in ix.s.grudges.values().filter(|g| g.holder == h && g.against == against && g.heat >= plots::GRUDGE_HEAT) {
+        if best.is_none_or(|(heat, _)| g.heat > heat) {
+            best = Some((g.heat, g.cause));
+        }
+    }
+    best.map(|(_, c)| c)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn hatch(
+    x: &mut Ctx,
+    plotter: &Person,
+    h: HouseId,
+    against: HouseId,
+    kind: PlotKind,
+    method: Method,
+    motive: Motive,
+    (victim, prize): (Option<PersonId>, Option<ArtifactId>),
+    why: Cause,
+) {
+    let ripe = x.turn + plots::RIPE_MIN + x.pick(plotter.id.l(), 6, plots::RIPE_SPREAD) as i32;
+    let plot = Plot {
+        id: PlotId::new(x.new_id()),
+        kind,
+        method,
+        motive,
+        plotter: plotter.id,
+        house: h,
+        against,
+        victim,
+        prize,
+        start_turn: x.turn,
+        ripe_turn: ripe,
+        sign: None,
+        sign_turn: 0,
+        struck_turn: 0,
+        cause: why,
+    };
+    let head = x.head(0, plots::home(x.ix, against), &[why], &[plotter.id.l(), against.l()]);
+    x.emit(head, Event::PlotHatched { plot });
+}

@@ -50,31 +50,41 @@
           "id": "double_time",
           "name": "Double Time",
           "text": "units you send to a spot run there",
-          "level": 5
+          "level": 5,
+          "needs": "units under your orders",
+          "how": "Send a unit to a spot and it runs there."
         },
         {
           "id": "steady_ranks",
           "name": "Steady Ranks",
           "text": "units under your orders can't be knocked back",
-          "level": 25
+          "level": 25,
+          "needs": "units under your orders",
+          "how": "Works by itself: units under your orders cannot be knocked back."
         },
         {
           "id": "pay_parade",
           "name": "Pay Parade",
           "text": "on a payday you spend at their town's post, squads take a quarter less pay",
-          "level": 40
+          "level": 40,
+          "needs": "a town's Command Post",
+          "how": "Works by itself: be at a town's Command Post on payday and its squads take a quarter less pay."
         },
         {
           "id": "second_wind",
           "name": "Second Wind",
           "text": "a unit under your orders that kills a foe heals two hearts",
-          "level": 65
+          "level": 65,
+          "needs": "units under your orders",
+          "how": "Works by itself: a unit under your orders that kills a foe heals two hearts."
         },
         {
           "id": "not_today",
           "name": "Not Today",
           "text": "once every five minutes, a unit under your orders that would die is left at one heart",
-          "level": 90
+          "level": 90,
+          "needs": "units under your orders",
+          "how": "Works by itself: a unit that would die is left at one heart, once every five minutes."
         }
       ]
     }

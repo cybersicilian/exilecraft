@@ -1,7 +1,9 @@
 package com.cybersicilian.exile.rules.spellcraft;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * A wand or staff's casting stats, from its three Tinkers parts (Noita's wand stats; docs/progression/spellcraft.md,
@@ -12,10 +14,14 @@ import java.util.Optional;
 public final class Vessel {
     private Vessel() {}
 
-    /** The crystal's stats: slots, cards per cast, and its school (empty for a school-less crystal). */
-    public record Crystal(int capacity, int draw, Optional<School> school) {
+    /**
+     * The crystal's stats: slots, cards per cast, and the schools it takes (empty for a school-less crystal, which
+     * takes every school). A Starglass crystal takes lightning and evocation, Act 1's two schools.
+     */
+    public record Crystal(int capacity, int draw, Set<School> schools) {
         public Crystal {
             if (capacity < 1 || draw < 1 || draw > capacity) throw new IllegalArgumentException("bad crystal");
+            schools = schools.isEmpty() ? Set.of() : Set.copyOf(EnumSet.copyOf(schools));
         }
     }
 
@@ -36,6 +42,22 @@ public final class Vessel {
     /** A whole wand. {@code staff}: two-handed, can charge. {@code shuffle}: an Unstable material in it. */
     public record Stats(Crystal crystal, Shaft shaft, Binding binding, boolean staff, boolean shuffle) {}
 
+    /** A staff holds this many times its crystal's slots: the long deck in two hands. */
+    public static final int STAFF_CAPACITY = 2;
+    /** A staff casts this much slower than a wand of the same shaft. */
+    public static final float STAFF_DELAY = 1.5f;
+
+    /**
+     * A vessel from its three parts: a wand takes them as they are; a staff holds {@link #STAFF_CAPACITY} times the
+     * crystal's slots (the same draw) and waits {@link #STAFF_DELAY} times the shaft's delay between casts.
+     */
+    public static Stats assemble(Crystal crystal, Shaft shaft, Binding binding, boolean staff, boolean shuffle) {
+        if (!staff) return new Stats(crystal, shaft, binding, false, shuffle);
+        Crystal c = new Crystal(crystal.capacity() * STAFF_CAPACITY, crystal.draw(), crystal.schools());
+        Shaft s = new Shaft(Math.round(shaft.castDelay() * STAFF_DELAY), shaft.spread());
+        return new Stats(c, s, binding, true, shuffle);
+    }
+
     /** Why a card can't go on a wand. */
     public enum Refusal { FULL, WRONG_SCHOOL, NOT_YET }
 
@@ -47,16 +69,21 @@ public final class Vessel {
         if (laid.size() >= wand.crystal().capacity()) return Optional.of(Refusal.FULL);
         if (card instanceof DeckCard d && d.openAct() > act) return Optional.of(Refusal.NOT_YET);
         if (card instanceof LogicCard l && l.openAct() > act) return Optional.of(Refusal.NOT_YET);
-        if (card instanceof Card.Payload p && !hollowSeal && wand.crystal().school().isPresent()) {
-            School s = wand.crystal().school().get();
-            if (p.schools().stream().anyMatch(x -> x != s)) return Optional.of(Refusal.WRONG_SCHOOL);
+        Set<School> takes = wand.crystal().schools();
+        if (card instanceof Card.Payload p && !hollowSeal && !takes.isEmpty()) {
+            if (p.schools().stream().anyMatch(x -> !takes.contains(x))) return Optional.of(Refusal.WRONG_SCHOOL);
         }
         return Optional.empty();
     }
 
     /** The Resonance a payload costs from this wand: its own cost, times the binding's burn, rounded up. */
     public static int cost(Stats wand, int baseCost) {
-        return (int) Math.ceil(Math.max(0, baseCost) * wand.binding().burn());
+        return burned(wand.binding().burn(), baseCost);
+    }
+
+    /** A cost at {@code burn}: the cost times the burn, rounded up (a burn of 1 changes nothing). */
+    public static int burned(float burn, double baseCost) {
+        return (int) Math.ceil(Math.max(0, baseCost) * burn - 1e-6);
     }
 
     /** The deck this wand plays, with the card fused into its crystal (if any). */

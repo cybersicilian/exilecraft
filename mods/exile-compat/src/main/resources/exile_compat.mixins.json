@@ -46,7 +46,9 @@
     "enhancedcelestials.LunarEventMemoMixin",
     "witherreincarnated.AvoidEntityGoalAccess",
     "witherreincarnated.AvoidWitherGateMixin",
-    "curios.ItemKeyCacheMixin"
+    "curios.ItemKeyCacheMixin",
+    "viaromana.SignWarpOffMixin",
+    "viaromana.ServerWarpOffMixin"
   ],
   "client": [
     "weather2.LeafColorMixin",

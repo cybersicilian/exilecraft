@@ -54,31 +54,41 @@
           "id": "soft_target",
           "name": "Soft Target",
           "text": "land on a mob and it takes the fall",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Land on a mob and it takes the fall."
         },
         {
           "id": "spring_heels",
           "name": "Spring Heels",
           "text": "beds, hay, wool and slime bounce you most of the way back up",
-          "level": 25
+          "level": 25,
+          "needs": "a bed, hay, wool or slime",
+          "how": "Land on a bed, hay bale, wool or slime to bounce most of the way back up."
         },
         {
           "id": "cannonball",
           "name": "Cannonball",
           "text": "landing in water throws it out, putting out fires and soaking foes within 3 blocks",
-          "level": 40
+          "level": 40,
+          "needs": "water",
+          "how": "Land in water: it throws out, puts fires out and soaks foes within 3 blocks."
         },
         {
           "id": "walk_it_off",
           "name": "Walk It Off",
           "text": "a limb hurt in a fall heals while you keep walking",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a limb hurt in a fall heals while you keep walking."
         },
         {
           "id": "comet",
           "name": "Comet",
           "text": "from 30 blocks up with nothing in hand, you land in a crater and throw foes clear",
-          "level": 90
+          "level": 90,
+          "needs": "an empty hand",
+          "how": "Fall from 30 blocks up with an empty hand to land in a crater and throw foes clear."
         }
       ]
     }

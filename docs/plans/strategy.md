@@ -29,16 +29,16 @@ An act is complete when each slot below is filled by something no earlier act ha
 
 | Act | Signature (kind) | Core material: its verb | New process | Boss: body verb | Resident | Invasion | Logistics grade |
 |---|---|---|---|---|---|---|---|
-| 0 | water wheel (siting) | copper: carries power | casting | none (Ian) | | | by hand, Create belt |
-| 1 | brass (combining) | brass: precision | alloying | Tolling Ring: off the ground on the beat | | | Create belt, funnels |
-| 2 | steam engine (balancing) | silver: wards and mirrors (from galena by cupel) | cupellation | Splinter Matriarch: unstring her | | | belt tunnels, brass funnels |
-| 3 | overhead lines (transmission) | neodymium: polarity | electrolysis (**partial**, #2294) | Mossback Engine: lead its burrow into the piers | | | arms, chutes |
-| 4 | frogport (routing) | steel: quench and temper | heat treatment | Foundry Keeper: quench it | | | packages, frogports |
+| 0 | water wheel (siting) | copper: carries power | casting | none (Ian) | | | kelp belt on a shaft |
+| 1 | brass (combining) | brass: precision | alloying | Tolling Ring: off the ground on the beat | | | kelp belt, funnels |
+| 2 | steam engine (balancing) | silver: wards and mirrors (from galena by cupel) | cupellation | Splinter Matriarch: unstring her | | | brass-laced belt, brass tunnels |
+| 3 | overhead lines (transmission) | neodymium: polarity | electrolysis (**partial**, #2294) | Mossback Engine: lead its burrow into the piers | | | drive pulley (wire, speed control), arms |
+| 4 | frogport (routing) | steel: quench and temper | heat treatment | Foundry Keeper: quench it | | | steel-mesh belt, packages, frogports |
 | 5 | timetable (coordination) | netherite: upgrade in place | upgrading in place | Slag Regent + Gale Orrery (both required) | | Cinder Host | trains, cargo stations |
 | 6 | bucket wheel (prospecting) | echo shard: hushed | prospecting | Warden, reworked: pass the noise | Delver (#1074) | | listening shelf (#1589) |
-| 7 | clean room (purity) | silicon: logic | printing | Wither, reworked: settle the tithe | (#13) | Smog Night (default) | belt Mk1 fitted to Create belts (§ 3) |
-| 8 | autocraft (recursion) | platinum: catalysts | collision | Ender Dragon, reworked: haul it down | (#13) | Eclipse (#2287) | AE2 + Factory Gauge (Ian, § 2), belt Mk2 |
-| 9 | crewed rocket (life support) | tungsten: carbide | sintering (**missing**, #1080) | **Selenarch**: drive it over the edge (#2290) | (#13) | second wave (#2287) | belt Mk3, sealed hulls |
+| 7 | clean room (purity) | silicon: logic | printing | Wither, reworked: settle the tithe | (#13) | Smog Night (default) | sealed belt, beam pulley |
+| 8 | autocraft (recursion) | platinum: catalysts | collision | Ender Dragon, reworked: haul it down | (#13) | Eclipse (#2287) | AE2 (dearer) + Factory Gauge (Ian, § 2) |
+| 9 | crewed rocket (life support) | tungsten: carbide | sintering (**missing**, #1080) | **Selenarch**: drive it over the edge (#2290) | (#13) | second wave (#2287) | the Lumen (hard light), sealed hulls |
 | 10 | Starlit Lens (synthesis) | *frozen until the Reach redraft (#2286)* | *frozen* | Hollow Star (#2296) | *frozen* | | |
 
 **Rules for the frame:**
@@ -63,11 +63,33 @@ Ian: "I'd also like create's belts to underpin satiscraftory / minetorio / item 
 Before today: Create belts carried Acts 0-6 and Satiscraftory's lane belts took over at Act 7. MineTorio's belts and inserters were already cut.
 
 From today, Create's mechanical belt is the one belt at every act. Default calls (#2369; Ian can overturn any):
-- **Satiscraftory's lane belts are cut as blocks.** Their Mk1-3 grades become upgrades fitted to a Create belt in place: a casing or roller kit at Acts 7, 8 and 9. This keeps the belt marks Ian kept as each act's grade ("Automation tiers stay"), on the one belt, and follows "automation upgrades in place". The lane belt's long-haul verb (simulated on the engine while unloaded) carries over to the graded Create belt.
+- **Satiscraftory's lane belts are cut as blocks.** The tiers below replace them, all fitted to a Create belt in place.
+
+Ian, later the same day: "there should perhaps be a few tiers of create belts to really orchestrate that as the primary mechanism of item transport. I don't necessarily want to use item transport pipes, but AE2 can help facilitate that as well, though AE2 should also be more expensive."
+
+Item pipes are already cut across the pack: Oritech's, CelesTech's tubes, Quark's, and IE's chutes. A belt now has two axes. Both are fitted in place, so the belt keeps its length, its items, and the funnels, tunnels and arms along it.
+
+| Act | Body: what it carries ([#2392](https://github.com/cybersicilian/exilecraft/issues/2392), Ian by card: 4 tiers) | Drive: how it runs ([belt-power.md](belt-power.md)) |
+|---|---|---|
+| 0 | **Kelp belt**: carries in a line, up to 64 RPM, one item at a time | shaft (rotation) |
+| 2 | **Brass-laced**: up to 128 RPM, and splits along tunnels stay even (balancing) | |
+| 3 | | **Mk1 drive pulley**: runs from a wire; a signal sets its speed (#2383) |
+| 4 | **Steel mesh**: up to 256 RPM, carries full stacks and packages (routing), and takes hot ingots straight from the forge | |
+| 7 | **Sealed**: cargo stays clean, so it can feed a clean room (purity) | **Mk2 beam pulley**: runs from a laser beam, with no wire, through glass (#2386) |
+| 9 | **The Lumen** (Ian's hard-light conveyance; he named it "lumen"): a lens fed by a beam projects solid light. It replaces the body and carries items, creatures, fluids and gases through open air or vacuum. | beam into the lens |
+
+The drive runs a belt up to its body's cap. The RPM caps are starting numbers to tune in play.
+
+**AE2 helps, and costs more** ([#2394](https://github.com/cybersicilian/exilecraft/issues/2394), Ian by card):
+- **Pricier parts:** cables, buses, terminals and cells move to big-grid recipes with Act 7 materials. Cable costs per block.
+- **Strict channels:** 8 per cable and 32 per dense cable.
+- **Running cost:** each device has an idle power draw, so a large network needs its own power plant.
+
+Its item movers stay at Act 7. AE2 is storage and recursion, and it hands items onto belts through interfaces and packagers, never as a pipe network that replaces them.
 - **Satiscraftory's machines take from and give to Create belts.** Miners, constructors and the rest use their ports on Create belts, funnels and arms; they have no second item network.
 - **MineTorio's bots meet the belt at depots.** The roboport network keeps its own job, flying delivery and repair (#1335). It loads from and unloads onto Create depots and belts, never a MineTorio chest network beside them.
 - **Packages, frogports and trains stay Create's** (Acts 4-5), and AE2 is storage and recursion (Acts 7-8). One mod per job: belts are Create's.
-- **The factory engine that runs unloaded factories (#1143) has to model Create belts.** This is the riskiest piece, so it goes first: a spike that runs one graded belt unloaded.
+- **The factory engine that runs unloaded factories (#1143) has to model Create belts**, each with its body cap and its drive. This is the riskiest piece, so it goes first: the belt spike (#2369).
 
 ## 4. Where the sessions collide, and the default ruling
 

@@ -45,31 +45,41 @@
           "id": "pinned",
           "name": "Pinned",
           "text": "a bug or butterfly set in a frame keeps forever",
-          "level": 5
+          "level": 5,
+          "needs": "a frame",
+          "how": "Set a bug or butterfly in a frame; it keeps forever."
         },
         {
           "id": "diorama",
           "name": "Diorama",
           "text": "a terrarium dressed with its critter's own blocks shows it moving and calling in its habitat",
-          "level": 25
+          "level": 25,
+          "needs": "a terrarium and its critter's blocks",
+          "how": "Dress a terrarium with the critter's own blocks to see it move and call."
         },
         {
           "id": "loan",
           "name": "Loan",
           "text": "lend a piece to a friend's collection and it counts for you both",
-          "level": 40
+          "level": 40,
+          "needs": "a piece in your collection",
+          "how": "Lend a piece to a friend's collection; it counts for you both."
         },
         {
           "id": "provenance",
           "name": "Provenance",
           "text": "a piece remembers who found it, where and when",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a piece remembers who found it, where and when."
         },
         {
           "id": "museum",
           "name": "Museum",
           "text": "a room full of displays counts as a museum, a room type the judge names",
-          "level": 90
+          "level": 90,
+          "needs": "displays in a room",
+          "how": "Fill a room with displays and it counts as a museum."
         }
       ]
     }

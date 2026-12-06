@@ -44,9 +44,10 @@ public final class CoreStores {
         return present() ? ExileServices.stockpiles().locateNear(level, near, radius, filter) : Optional.empty();
     }
 
-    /** Whether the turret at {@code pos} is one of Core's with nothing to fire in the containers touching it (#1908). */
-    public static boolean dryTurret(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
-        return present() && com.cybersicilian.exile_core.defense.TurretBlock.rounds(level, pos) == 0;
+    /** Puts a stack into the container at {@code crate} (a fed turret's, #1924); returns what didn't fit, all of it if none. */
+    public static ItemStack feed(Level level, BlockPos crate, ItemStack stack) {
+        net.neoforged.neoforge.items.IItemHandler h = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, crate, null);
+        return h == null ? stack : net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(h, stack, false);
     }
 
     /** Stores a stack within {@code radius}; returns what didn't fit (all of it without Core). */

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.SkillXpTable;
+import com.cybersicilian.exile_core.skills.LoggingPerks;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Set;
@@ -44,6 +45,7 @@ final class DynamicTreesCompat {
         if (a == null || !a.trains(Skill.LOGGING)) return;
         int rest = branchesAbove(event.getLevel(), event.getPos());
         if (rest <= 0) return;
+        LoggingPerks.felled(player, event.getPos(), rest);
         ExileXp.of(player).calories().drain(a.calories() * rest);
         ExileXp.award(player, Skill.LOGGING, a.xp() * rest);
     }

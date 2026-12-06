@@ -43,31 +43,41 @@
           "id": "warm_welcome",
           "name": "Warm Welcome",
           "text": "someone who joins your party gets your map markers",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: someone who joins your party gets your map markers."
         },
         {
           "id": "watch_your_back",
           "name": "Watch Your Back",
           "text": "a foe that hits a party member near you glows for you for five seconds",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: a foe that hits a party member near you glows for you for five seconds."
         },
         {
           "id": "pass_it_over",
           "name": "Pass It Over",
           "text": "an item you throw toward a party member within 16 blocks lands in their hands",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Throw an item toward a party member within 16 blocks and it lands in their hands."
         },
         {
           "id": "tag_team",
           "name": "Tag Team",
           "text": "a foe a party member hit in the last two seconds takes 10% more from you",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a foe a party member hit in the last two seconds takes 10% more from you."
         },
         {
           "id": "never_alone",
           "name": "Never Alone",
           "text": "once a day, going down with a party member near brings you back up with a third of your health",
-          "level": 90
+          "level": 90,
+          "needs": "a party member nearby",
+          "how": "Works by itself: once a day, going down with a party member near brings you back with a third of your health."
         }
       ]
     }

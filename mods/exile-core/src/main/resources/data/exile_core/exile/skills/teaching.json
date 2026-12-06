@@ -45,31 +45,41 @@
           "id": "patience",
           "name": "Patience",
           "text": "a friend who fails near you keeps the ingredients",
-          "level": 5
+          "level": 5,
+          "needs": "a friend",
+          "how": "Works by itself: a friend who fails near you keeps the ingredients."
         },
         {
           "id": "pop_quiz",
           "name": "Pop Quiz",
           "text": "quiz a friend on a skill, and you each glimpse one of its perk cards",
-          "level": 25
+          "level": 25,
+          "needs": "a friend",
+          "how": "Quiz a friend on a skill and you each glimpse one of its perk cards."
         },
         {
           "id": "hands_on",
           "name": "Hands-On",
           "text": "guide a friend's hand, and for one action your level sets the result instead of theirs",
-          "level": 40
+          "level": 40,
+          "needs": "a friend",
+          "how": "Guide a friend's hand and for one action your level sets the result."
         },
         {
           "id": "field_trip",
           "name": "Field Trip",
           "text": "lead friends to a place tied to a skill, a forge or a reef, and each learns what it's good for",
-          "level": 65
+          "level": 65,
+          "needs": "friends",
+          "how": "Lead friends to a place tied to a skill and each learns what it's good for."
         },
         {
           "id": "legacy",
           "name": "Legacy",
           "text": "when you make a skill Legendary, your apprentice is dealt its capstone as a card",
-          "level": 90
+          "level": 90,
+          "needs": "an apprentice",
+          "how": "Make a skill Legendary and your apprentice is dealt its capstone as a card."
         }
       ]
     }

@@ -56,31 +56,41 @@
           "id": "barrel_roll",
           "name": "Barrel Roll",
           "text": "roll mid-glide to dodge projectiles",
-          "level": 5
+          "level": 5,
+          "needs": "wings",
+          "how": "Roll mid-glide to dodge projectiles."
         },
         {
           "id": "strafe",
           "name": "Strafe",
           "text": "shoot or throw while gliding, at full aim",
-          "level": 25
+          "level": 25,
+          "needs": "wings and a bow or thrown weapon",
+          "how": "Shoot or throw while gliding at full aim."
         },
         {
           "id": "dive_bomb",
           "name": "Dive Bomb",
           "text": "in a steep dive, what you let go of lands where you aim",
-          "level": 40
+          "level": 40,
+          "needs": "wings",
+          "how": "Dive steeply and what you let go of lands where you aim."
         },
         {
           "id": "slipstream",
           "name": "Slipstream",
           "text": "glide behind an ally and spend nothing",
-          "level": 65
+          "level": 65,
+          "needs": "wings",
+          "how": "Glide behind an ally and spend nothing."
         },
         {
           "id": "flying_v",
           "name": "Flying V",
           "text": "allies gliding behind you match your speed",
-          "level": 90
+          "level": 90,
+          "needs": "wings",
+          "how": "Works by itself: allies gliding behind you match your speed."
         }
       ]
     }
