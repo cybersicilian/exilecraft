@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**285 of 1194 perks live (23%), 909 waiting.**
+**289 of 1194 perks live (24%), 905 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -38,7 +38,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | coaching | 0 | 5 | 5 |
 | odd | curating | 0 | 5 | 5 |
 | odd | cybernetics | 0 | 5 | 5 |
-| odd | digging | 0 | 5 | 5 |
 | odd | dodging | 0 | 5 | 5 |
 | odd | dyeing | 0 | 5 | 5 |
 | odd | eating | 0 | 5 | 5 |
@@ -90,7 +89,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | undertaking | 0 | 5 | 5 |
 | odd | waste_management | 0 | 5 | 5 |
 | odd | watchkeeping | 0 | 5 | 5 |
-| odd | lich | 1 | 15 | 15 |
+| odd | lich | 2 | 15 | 15 |
 | odd | vampire | 2 | 15 | 15 |
 | odd | werewolf | 2 | 15 | 15 |
 | odd | bartering | 1 | 5 | 5 |
@@ -98,11 +97,11 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | burglary | 1 | 5 | 5 |
 | odd | clumsiness | 1 | 5 | 5 |
 | odd | deep_breaths | 1 | 5 | 5 |
+| odd | digging | 1 | 5 | 5 |
 | odd | disguise | 1 | 5 | 5 |
 | odd | doing_time | 1 | 5 | 5 |
 | odd | firemaking | 1 | 5 | 5 |
 | odd | getting_lost | 1 | 5 | 5 |
-| odd | improvised_armour | 1 | 5 | 5 |
 | odd | improvised_weapons | 1 | 5 | 5 |
 | odd | masonry | 1 | 5 | 5 |
 | odd | pest_control | 1 | 5 | 5 |
@@ -117,9 +116,9 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | afterglow | 2 | 5 | 5 |
 | odd | bribery | 2 | 5 | 5 |
 | odd | corrosion | 2 | 5 | 5 |
-| odd | cursed | 2 | 5 | 5 |
 | odd | fasting | 2 | 5 | 5 |
 | odd | grounding | 2 | 5 | 5 |
+| odd | improvised_armour | 2 | 5 | 5 |
 | odd | intimidation | 2 | 5 | 5 |
 | odd | jumping | 2 | 5 | 5 |
 | odd | napping | 2 | 5 | 5 |
@@ -129,6 +128,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | vandalism | 2 | 5 | 5 |
 | odd | antivenom | 3 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
+| odd | cursed | 3 | 5 | 5 |
 | odd | getting_ambushed | 3 | 5 | 5 |
 | odd | insomnia | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
