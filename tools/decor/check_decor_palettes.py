@@ -1,8 +1,8 @@
 """Checks the landmark decor palettes (data/*/exile/decor_palettes/*.json, #602).
 
 Fails when an entry names a block the generated progression ledger cuts, hides or merges (what the pack itself loads,
-not one sheet of it), when a role has no fallback, or a fallback is neither vanilla nor Exile Core's (the palette
-loader's own mod, so always present). With --blocks
+not one sheet of it), when a role has no fallback, a fallback is neither vanilla nor Exile Core's (the palette
+loader's own mod, so always present), or a standing block (UPRIGHT) names no facing. With --blocks
 (tools/decor/block_ids.py's JSON from the pack's jars; our own mods' blockstates are read from the checkout) it also
 fails on ids no jar registers and on state properties the block doesn't have. Every {wood} template is tried over WOODS
 for the ledger check, since builders may pick another wood. Fallbacks get the ledger check too: a role whose other
@@ -28,6 +28,11 @@ PLACED_OK = {
     'minecraft:bedrock': 'the layer seams of the globe, worldgen not decor',
 }
 BUILDERS = ('mods/exile-wilderness/src/main/java', 'mods/exile-frontier/src/main/java')
+# Blocks that stand on their base but have a six-way facing. The builders turn an entry's facing to the room unless it
+# names one (DecorPalettes.state), which lays these on their side, so each entry must say "facing" itself.
+UPRIGHT = {'supplementaries:hourglass', 'create:desk_bell', 'ars_nouveau:arcane_pedestal', 'alexscaves:bone_nodule',
+           'minecraft:lightning_rod', 'minecraft:end_rod', 'minecraft:amethyst_cluster', 'minecraft:large_amethyst_bud',
+           'minecraft:medium_amethyst_bud', 'minecraft:small_amethyst_bud', 'tconstruct:sky_slime_crystal_cluster'}
 WOODS = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'bamboo', 'crimson', 'warped']
 
 
@@ -82,6 +87,8 @@ def main(argv):
                 errors.append(f'{name}: role {role} has no fallback')
             for e in entries:
                 t = e['block']
+                if fill(t, vars_) in UPRIGHT and 'facing' not in e.get('state', {}):
+                    errors.append(f'{name}: {role} places {t} with no facing, so it is laid on its side')
                 if e.get('fallback') and not fill(t, vars_).startswith(ALWAYS):
                     errors.append(f'{name}: {role} fallback {t} is neither vanilla nor exile_core')
                 for wood in (WOODS if '{wood}' in t else [None]):

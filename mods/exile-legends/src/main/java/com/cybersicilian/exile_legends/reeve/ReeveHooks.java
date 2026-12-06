@@ -126,6 +126,8 @@ public final class ReeveHooks implements TownEvents.Listener {
             page.add(Component.translatable("exile_legends.relief.head", s.name));
             for (Ask a : relief) page.add(Component.literal("- ").append(line(a, today, shift)));
         }
+        // The watch's wanted notices, the town's own and its courts' warrants (docs/crime/realm.md): posted with or without a reeve.
+        page.addAll(com.cybersicilian.exile_commons.law.watch.WantedNotices.lines(level, s.id));
         if (!ReeveRules.hasReeve(s)) {
             if (page.isEmpty()) Cue.no(sp, pos);
             else Cue.read(sp, page);

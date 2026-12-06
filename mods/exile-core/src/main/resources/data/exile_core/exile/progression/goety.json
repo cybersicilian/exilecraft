@@ -8080,10 +8080,10 @@
     },
     {
       "id": "goety:sonic_boom_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {

@@ -38,6 +38,8 @@ public final class Folk {
     public Breaks.Breaking breaking;
     /** Times they took the road to another town; an entity saved before the last one is stale. */
     public int moves;
+    /** What they know players' characters did, first-hand or heard ({@link WordHooks}); replaced, never edited. */
+    public List<com.cybersicilian.exile.rules.folk.Word> words = List.of();
 
     public Folk(UUID id, UUID town, String name) {
         this.id = id;

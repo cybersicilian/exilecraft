@@ -1704,7 +1704,7 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
          LivingEntity finalTarget = pTarget;
          if (pTarget instanceof AbstractLargeMonster<?, ?> parentMonster) {
             finalTarget = this.findBestReachablePart(parentMonster);
-         } else if (pTarget instanceof LargeMonsterPartEntity part) {
+         } else if (pTarget instanceof LargeMonsterPartEntity<?> part) {
             AbstractLargeMonster<?, ?> parentMonster = part.parent;
             if (part.getY() >= parentMonster.getY() + 4.0) {
                finalTarget = this.findBestReachablePart(parentMonster);

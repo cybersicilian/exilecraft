@@ -13,9 +13,23 @@
     "exile_core:clothes/apron",
     "exile_core:clothes/poncho",
     "exile_core:clothes/shawl",
-    "exile_core:clothes/scarf",
     "exile_core:clothes/bandolier",
     "exile_core:clothes/tabard",
-    "exile_core:clothes/fur_mantle"
+    "exile_core:clothes/fur_mantle",
+    "exile_core:clothes/sweater",
+    "exile_core:clothes/cardigan",
+    "exile_core:clothes/frock_coat",
+    "exile_core:clothes/duster",
+    "exile_core:clothes/greatcoat",
+    "exile_core:clothes/fur_coat",
+    "exile_core:clothes/oilskin_coat",
+    "exile_core:clothes/lab_coat",
+    "exile_core:clothes/gambeson",
+    "exile_core:clothes/corset",
+    "exile_core:clothes/cassock",
+    "exile_core:clothes/wrap_robe",
+    "exile_core:clothes/dress",
+    "exile_core:clothes/gown",
+    "exile_core:clothes/sleeveless_tunic"
   ]
 }

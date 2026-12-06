@@ -131,6 +131,11 @@ In peacetime the post is where the town is run from:
   row to look at that unit; click its role to change it (shift-select rows to change several at once). Above the
   table: how many units are idle, working or sheltering, how many repairs are waiting, and what the stores lack
   for them.
+- **The plan table** (2026-12-02, [plans/command-post-rts.md](plans/command-post-rts.md)): C lays a tray of the
+  blocks the stores near the post hold. Pick one and drag on the ground to plan a wall up to 6 high; shift-drag
+  clears plans. The town's builders (menders) raise plans after repairs, each block fetched from the stores near
+  it, and the roster shows them Building. Plans are saved with the world and shared by every commander, and they
+  show as gold outlines in the view. A plan the stores can't meet waits, and the town line lists what it lacks.
 - **The usual RTS controls**: squads (Ctrl+number to make or refill, the number to select, again to look; see
   "From Villager Recruits" below), shift to
   queue waypoints, attack-move, patrol, stances (aggressive, defensive, passive), select the next idle unit, select

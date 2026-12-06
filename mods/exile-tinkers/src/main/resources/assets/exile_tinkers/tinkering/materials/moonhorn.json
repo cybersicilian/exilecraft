@@ -1,0 +1,24 @@
+{
+  "color": "FFE3DCC2",
+  "fallbacks": [
+    "bone",
+    "metal"
+  ],
+  "generator": {
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": {
+          "000": "FF0E1D20",
+          "063": "FF1D3B3E",
+          "102": "FF4A6763",
+          "140": "FFB3AB92",
+          "178": "FFCFC6A8",
+          "216": "FFE3DCC2",
+          "255": "FFF5F1E2"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 3
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "exile_core:font/script/vessan.png",
+   "ascent": 7,
+   "height": 8,
+   "chars": [
+    "gGsSnNmMhHkKlLtT",
+    "vVbBdDrRyY01234",
+    "56789.,:;!?-'\"()",
+    "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+   ]
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

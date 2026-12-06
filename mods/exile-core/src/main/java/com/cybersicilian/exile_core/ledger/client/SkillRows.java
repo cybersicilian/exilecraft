@@ -28,9 +28,22 @@ public final class SkillRows {
         long amount, until;
         int level;
         float fraction, shown;
-        boolean levelled;
+        boolean levelled, held;
+        /** The row's words and their widths, set out again only when a gain changes them (#1880). */
+        String name, levelText, gainedText;
+        int levelW, gainedW, laidW = -1;
 
         Row(Skill skill) { this.skill = skill; }
+
+        void lay(Font font, int left, int right) {
+            if (laidW == right - left) return;
+            levelText = Integer.toString(level);
+            gainedText = "+" + amount;
+            levelW = font.width(levelText);
+            gainedW = font.width(gainedText);
+            name = font.plainSubstrByWidth(SkillPages.skillName(skill).getString(), right - levelW - 4 - left);
+            laidW = right - left;
+        }
     }
 
     private static final List<Row> ROWS = new ArrayList<>();
@@ -51,6 +64,8 @@ public final class SkillRows {
         row.level = g.level();
         row.fraction = g.fraction();
         row.levelled |= g.leveled();
+        row.held = g.held();
+        row.laidW = -1;
         row.until = now + (row.levelled ? LEVEL_MS : SHOW_MS);
     }
 
@@ -77,12 +92,11 @@ public final class SkillRows {
         LedgerHud.skillIcon(g, r.skill, x + 4, y + 3, ICON);
         g.setColor(1f, 1f, 1f, 1f);
         int left = x + ICON + 8, right = x + W - 4;
-        String level = Integer.toString(r.level), gained = "+" + r.amount;
-        int levelX = right - font.width(level), gainedX = right - font.width(gained);
-        g.drawString(font, font.plainSubstrByWidth(SkillPages.skillName(r.skill).getString(), levelX - 4 - left), left, y + 3,
-                DuskArt.argb(Dusk.TEXT, a), true);
-        g.drawString(font, level, levelX, y + 3, DuskArt.argb(r.levelled ? Dusk.GILT_HI : Dusk.HEADING, a), true);
-        g.drawString(font, gained, gainedX, y + 12, DuskArt.argb(Dusk.GILT_HI, a), true);
+        r.lay(font, left, right);
+        int levelX = right - r.levelW, gainedX = right - r.gainedW;
+        g.drawString(font, r.name, left, y + 3, DuskArt.argb(Dusk.TEXT, a), true);
+        g.drawString(font, r.levelText, levelX, y + 3, DuskArt.argb(r.levelled ? Dusk.GILT_HI : Dusk.HEADING, a), true);
+        g.drawString(font, r.gainedText, gainedX, y + 12, DuskArt.argb(r.held ? Dusk.MUTED : Dusk.GILT_HI, a), true);   // held: in the band's cache
         int barW = gainedX - 4 - left;
         g.fill(left - 1, y + 14, left + barW + 1, y + 19, DuskArt.argb(Dusk.EDGE, a * 190 / 255));
         g.fill(left, y + 15, left + Math.round(barW * Mth.clamp(r.shown, 0f, 1f)), y + 18,

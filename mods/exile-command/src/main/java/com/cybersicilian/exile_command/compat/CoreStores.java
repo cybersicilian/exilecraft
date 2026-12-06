@@ -44,6 +44,12 @@ public final class CoreStores {
         return present() ? ExileServices.stockpiles().locateNear(level, near, radius, filter) : Optional.empty();
     }
 
+    /** Puts a stack into the container at {@code crate} (a fed turret's, #1924); returns what didn't fit, all of it if none. */
+    public static ItemStack feed(Level level, BlockPos crate, ItemStack stack) {
+        net.neoforged.neoforge.items.IItemHandler h = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, crate, null);
+        return h == null ? stack : net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(h, stack, false);
+    }
+
     /** Stores a stack within {@code radius}; returns what didn't fit (all of it without Core). */
     public static ItemStack put(Level level, BlockPos near, int radius, ItemStack stack) {
         return present() ? ExileServices.stockpiles().putNear(level, near, radius, stack, false) : stack;

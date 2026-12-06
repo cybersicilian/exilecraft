@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/clothes/coin_purse",
+    "layer1": "exile_core:item/clothes/coin_purse_trim"
+  }
+}

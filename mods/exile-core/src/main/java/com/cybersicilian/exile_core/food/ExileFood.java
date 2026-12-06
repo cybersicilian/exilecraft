@@ -47,6 +47,13 @@ public final class ExileFood {
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
 
+    static final DeferredRegister<net.minecraft.world.level.storage.loot.functions.LootItemFunctionType<?>> LOOT_FUNCTIONS =
+            DeferredRegister.create(Registries.LOOT_FUNCTION_TYPE, ExileCore.MODID);
+    /** {@code exile_core:spoil}: loot food aged to a stage of spoilage ({@link SpoilLoot}). */
+    public static final DeferredHolder<net.minecraft.world.level.storage.loot.functions.LootItemFunctionType<?>,
+            net.minecraft.world.level.storage.loot.functions.LootItemFunctionType<SpoilLoot>> SPOIL_LOOT =
+            LOOT_FUNCTIONS.register("spoil", () -> new net.minecraft.world.level.storage.loot.functions.LootItemFunctionType<>(SpoilLoot.CODEC));
+
     /** A food stack's batch day, grade and cook level. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<FoodStamp>> STAMP =
             COMPONENTS.registerComponentType("food_stamp",
@@ -56,6 +63,11 @@ public final class ExileFood {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<FluidBatch>> FLUID_BATCH =
             COMPONENTS.registerComponentType("fluid_batch",
                     b -> b.persistent(FluidBatch.CODEC).networkSynchronized(FluidBatch.STREAM_CODEC));
+
+    /** A salted cut cured on a larder (#706): keeps {@link com.cybersicilian.exile.rules.Curing#KEEPS} times as long, safe raw. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.util.Unit>> CURED =
+            COMPONENTS.registerComponentType("cured", b -> b.persistent(com.mojang.serialization.Codec.unit(net.minecraft.util.Unit.INSTANCE))
+                    .networkSynchronized(net.minecraft.network.codec.StreamCodec.unit(net.minecraft.util.Unit.INSTANCE)));
 
     /** The food system's player state; kept through death like PlayerData. */
     public static final Supplier<AttachmentType<FoodState>> STATE =
@@ -76,12 +88,23 @@ public final class ExileFood {
     public static final DeferredItem<Item> SPICE_MIX = ITEMS.registerSimpleItem("spice_mix", new Item.Properties());
 
     public static final DeferredBlock<CooksTableBlock> COOKS_TABLE = BLOCKS.registerBlock("cooks_table", CooksTableBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> COOKS_TABLE_ITEM = ITEMS.registerSimpleBlockItem(COOKS_TABLE);
 
     @SuppressWarnings("DataFlowIssue")
     public static final Supplier<BlockEntityType<CooksTableBlockEntity>> COOKS_TABLE_BE = BLOCK_ENTITIES.register("cooks_table",
             () -> BlockEntityType.Builder.of(CooksTableBlockEntity::new, COOKS_TABLE.get()).build(null));
+
+    /** The larder (#706, docs/food-systems.md): four hooks where salted cuts cure in a cool room. */
+    public static final DeferredBlock<com.cybersicilian.exile_core.food.larder.LarderBlock> LARDER = BLOCKS.registerBlock("larder",
+            com.cybersicilian.exile_core.food.larder.LarderBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> LARDER_ITEM = ITEMS.registerSimpleBlockItem(LARDER);
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final Supplier<BlockEntityType<com.cybersicilian.exile_core.food.larder.LarderBlockEntity>> LARDER_BE =
+            BLOCK_ENTITIES.register("larder", () -> BlockEntityType.Builder.of(
+                    com.cybersicilian.exile_core.food.larder.LarderBlockEntity::new, LARDER.get()).build(null));
 
     private ExileFood() {}
 
@@ -91,10 +114,15 @@ public final class ExileFood {
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
+        LOOT_FUNCTIONS.register(modBus);
         com.cybersicilian.exile_core.food.campfire.CampfireRegistry.init(modBus);
         Beverages.init(modBus);
+        com.cybersicilian.exile_core.food.husbandry.Livestock.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(COOKS_TABLE_ITEM.get());
+            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+                e.accept(COOKS_TABLE_ITEM.get());
+                e.accept(LARDER_ITEM.get());
+            }
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 e.accept(ROT.get());
                 e.accept(SPICE_MIX.get());

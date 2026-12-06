@@ -1,6 +1,7 @@
 {
   "skill": "naturalist",
   "area": "super",
+  "importance": 2,
   "discovered": "New skill: Naturalist. The outdoors has noticed you.",
   "trained_by": "training any skill under it",
   "stations": "None",
@@ -48,7 +49,8 @@
     {
       "stat": "naturalist.learning",
       "at99": 0.25,
-      "text": "Naturalist skills train faster"
+      "text": "Naturalist skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -78,19 +80,25 @@
           "id": "soft_hooves",
           "name": "Soft Hooves",
           "text": "an animal you ride or lead takes no harm from falls",
-          "level": 15
+          "level": 15,
+          "needs": "an animal to ride or lead",
+          "how": "Works by itself: an animal you ride or lead takes no fall damage."
         },
         {
           "id": "mend_beast",
           "name": "Mend Beast",
           "text": "feed a hurt animal what it eats and it is whole again",
-          "level": 50
+          "level": 40,
+          "needs": "food the animal eats",
+          "how": "Feed a hurt animal its own food and it is whole again."
         },
         {
           "id": "rise_up",
           "name": "Rise Up",
           "text": "when a foe hurts you, every wolf, bear, bee and other beast that fights within 16 blocks turns on it",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: when a foe hurts you, beasts that fight within 16 blocks turn on it."
         }
       ]
     }

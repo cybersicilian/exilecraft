@@ -1,6 +1,7 @@
 {
   "skill": "history",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: History. Those who fail to learn from it are the reason you have so much to read.",
   "trained_by": "visiting the sites of past events, witnessing new ones, and reading chronicles, memorials, journals and letters",
   "stations": "None",
@@ -12,7 +13,8 @@
     {
       "stat": "history.reach",
       "at99": 1.0,
-      "text": "distance you learn a place's past from"
+      "text": "distance you learn a place's past from",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,41 @@
           "id": "ground_sense",
           "name": "Ground Sense",
           "text": "a place's past reaches you from twice as far off",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: walk into a new area and a place's past reaches you from twice as far."
         },
         {
           "id": "oral_history",
           "name": "Oral History",
           "text": "once a day, a townsperson you ask for news tells you one thing that happened round their town",
-          "level": 30
+          "level": 25,
+          "needs": "a townsperson",
+          "how": "Ask a townsperson for news; once a day each tells you one thing that happened near their town."
         },
         {
           "id": "annalist",
           "name": "Annalist",
           "text": "a day's reading of the Chronicle takes in twice as many lines",
-          "level": 50
+          "level": 40,
+          "needs": "the Chronicle",
+          "how": "Read the Chronicle; one day's reading takes in twice as many lines."
         },
         {
           "id": "cold_trail",
           "name": "Cold Trail",
           "text": "the timeline shows how far off, and which way, what you have only glimpsed lies",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Open the history page in the Ledger to see how far off, and which way, a glimpsed happening lies."
         },
         {
           "id": "lecture",
           "name": "Lecture",
           "text": "players within 16 blocks learn what you learn. They did not ask",
-          "level": 90
+          "level": 90,
+          "needs": "other players nearby",
+          "how": "Works by itself: whatever you learn about the past, players within 16 blocks learn too."
         }
       ]
     }

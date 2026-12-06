@@ -260,11 +260,8 @@
     },
     {
       "id": "minetorio:biter_frame",
-      "act": 7,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:biter_spawner",
@@ -491,11 +488,8 @@
     },
     {
       "id": "minetorio:dimension_gate",
-      "act": 7,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:dimensional_converter",
@@ -704,8 +698,8 @@
     },
     {
       "id": "minetorio:gate_frame",
-      "act": 7,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minetorio:ghost",

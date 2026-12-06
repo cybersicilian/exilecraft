@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#exile:sneak_use",
+      "required": false
+    }
+  ]
+}

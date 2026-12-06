@@ -62,9 +62,9 @@ public final class Wars {
         if (!cu.landed() || cu.aggression() <= 0 || x.order(h, PlayerOrder.Kind.HOLD_PEACE).isPresent()) return;
         List<Goal> goals = new ArrayList<>();
         if (x.player(h)) {
-            x.order(h, PlayerOrder.Kind.DECLARE).map(o -> ix.holding(new HoldingId(o.target()))).ifPresent(g -> ix.houseOf(ix.top(g)).ifPresent(d ->
-                    goals.add(new Goal(g, d, War.Casus.CLAIM, 0, Cause.GENESIS))));
-            goals.forEach(g -> declare(x, h, g.defender(), g.goal(), g.casus(), null));
+            x.order(h, PlayerOrder.Kind.DECLARE).map(o -> ix.holding(new HoldingId(o.target())))
+                    .flatMap(g -> pressed(x, h, realm, g))
+                    .ifPresent(g -> declare(x, h, g.defender(), g.goal(), g.casus(), g.cause()));
             return;
         }
         for (Claim c : ix.s.claims()) {
@@ -108,6 +108,26 @@ public final class Wars {
         busy.add(h);
         busy.add(best.defender());
         declare(x, h, best.defender(), best.goal(), best.casus(), best.cause());
+    }
+
+    /**
+     * What a player house's declaration presses (docs/plans/ck3-layer.md): what any house's would, a claim on the goal
+     * (its strongest), else, in reach, a conquering people's or a hated neighbour's land. Without one there is no war.
+     */
+    private static Optional<Goal> pressed(Ctx x, HouseId h, Holding realm, Holding g) {
+        Index ix = x.ix;
+        if (g == null) return Optional.empty();
+        Optional<HouseId> d = ix.houseOf(ix.top(g)).filter(o -> !o.equals(h));
+        if (d.isEmpty()) return Optional.empty();
+        Claim best = null;
+        for (Claim c : ix.s.claims()) {
+            if (c.house().equals(h) && c.on().equals(g.id()) && (best == null || c.strength() > best.strength())) best = c;
+        }
+        if (best != null) return Optional.of(new Goal(g, d.get(), War.Casus.CLAIM, best.strength(), best.cause()));
+        if (reach(ix, realm, g) > x.t.reachHops()) return Optional.empty();
+        if (ix.cultureOf(h).conquest()) return Optional.of(new Goal(g, d.get(), War.Casus.CONQUEST, 0, null));
+        if (x.rel().tie(h, d.get()) <= -40) return Optional.of(new Goal(g, d.get(), War.Casus.HOSTILITY, 0, null));
+        return Optional.empty();
     }
 
     /** Neither the same house, nor allied, nor under truce. */

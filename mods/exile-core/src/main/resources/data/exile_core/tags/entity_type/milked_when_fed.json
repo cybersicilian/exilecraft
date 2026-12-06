@@ -1,0 +1,18 @@
+{
+  "_comment": "Husbandry (#2357): a milking pail (exile_core:milking_pails) milks these only on a day they ate at a trough or from a hand (food/husbandry/Livestock). Sheep: Meadow milks them with its wooden bucket.",
+  "replace": false,
+  "values": [
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:goat",
+    "minecraft:sheep",
+    {
+      "id": "meadow:water_buffalo",
+      "required": false
+    },
+    {
+      "id": "meadow:wooly_cow",
+      "required": false
+    }
+  ]
+}

@@ -29,23 +29,127 @@
         "count": 1
       }
     },
-    "after": {
+    "after:exile_frontier:shards_and_steam/bellbronze": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/bellbronze",
-          "exile_frontier:shards_and_steam/precision",
-          "exile_frontier:shards_and_steam/steam",
-          "exile_frontier:shards_and_steam/arm",
-          "exile_frontier:shards_and_steam/ejector",
-          "exile_frontier:shards_and_steam/battery",
-          "exile_frontier:shards_and_steam/grey_metals",
-          "exile_frontier:shards_and_steam/deep_map",
-          "exile_frontier:shards_and_steam/heart_of_the_sea",
-          "exile_frontier:shards_and_steam/feast",
-          "exile_frontier:shards_and_steam/quicksilver",
-          "exile_frontier:shards_and_steam/tome",
-          "exile_frontier:shards_and_steam/ward_ring",
+          "exile_frontier:shards_and_steam/bellbronze"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/precision": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/precision"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/steam": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/steam"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/arm": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/arm"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/ejector": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/ejector"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/battery": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/battery"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/grey_metals": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/grey_metals"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/deep_map": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/deep_map"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/heart_of_the_sea": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/heart_of_the_sea"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/feast": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/feast"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/quicksilver": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/quicksilver"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/tome": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/tome"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/ward_ring": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/ward_ring"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:shards_and_steam/crossbow": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:shards_and_steam/crossbow"
         ],
         "any": false
@@ -57,7 +161,46 @@
       "c0"
     ],
     [
-      "after"
+      "after:exile_frontier:shards_and_steam/bellbronze"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/precision"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/steam"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/arm"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/ejector"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/battery"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/grey_metals"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/deep_map"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/heart_of_the_sea"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/feast"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/quicksilver"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/tome"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/ward_ring"
+    ],
+    [
+      "after:exile_frontier:shards_and_steam/crossbow"
     ]
   ]
 }

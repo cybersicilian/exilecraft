@@ -36,6 +36,7 @@ player opens a tactical view and directs their townspeople anywhere the post can
   | Ctrl+1-9 / 1-9 | Make or refill the town's squad N from the selection / select squad N in sight (twice quickly: look at it) |
   | Right click an in crate | With one squad selected: that Work Crate (chalked "in") becomes the squad's supply |
   | . / Ctrl+A | Select the next idle unit and look at it / select every unit in sight |
+  | Left click a turret | Its card (#1924), over the turret: rounds in reach, whom it shoots first (click steps on, right-click back: invaders, nearest, fliers, strongest), its lamp (click to hold fire) and the feed barrel (click: haulers keep its crate in rounds or leave it). Esc shuts it |
   | Tab | The roster |
   | Esc | Cancel an armed A, P, F or B, else leave |
 

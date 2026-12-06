@@ -30,6 +30,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
@@ -41,7 +42,7 @@ import org.lwjgl.glfw.GLFW;
  * book on 2026-12-01 (#1503: too many bookmarks, text spilling off the pages, too much prose). A page shows only once it
  * has something on it (Skills once you train one, Fish once you land one, and so on), so an early Ledger
  * is short. The Tree opens the advancement tree, where progression is recorded ({@code docs/progression/advancements.md}).
- * The game's settings are the last chapter ({@link SettingsPages}), and the pause menu's Options opens on them. The
+ * The game's settings are the last chapter ({@link SettingsPages}), and the pause menu's and title screen's Options open on them. The
  * scroll wheel, the arrow keys and the pages' lower corners step through the pages.
  *
  * <p>The book is laid out on a canvas of about {@link #CANVAS_W} x {@link #CANVAS_H} at any GUI scale, drawn in whole
@@ -63,6 +64,8 @@ public final class LedgerScreen extends Screen {
 
     /** A column's width plus the 6 its pages keep as margin, set by each layout; 142 was the old book page. */
     private static int pageW = 142;
+    /** How wide a tooltip line runs before it folds, in screen pixels. */
+    private static final int TIP_W = 220;
 
     /** The width of a page's column plus 6: pages write in {@code pageW() - 6} ({@link LedgerCtx#w()}). */
     public static int pageW() { return pageW; }
@@ -84,13 +87,14 @@ public final class LedgerScreen extends Screen {
     /** The pages in the order they turn, each in its chapter. */
     enum Spread {
         DIARY(Chapter.DIARY), TREE(Chapter.DIARY),
-        SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF),
+        SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF),
         HOME(Chapter.HOME), MEALS(Chapter.HOME),
         SKILLS(Chapter.SKILLS),
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
         BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE),
         CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT),
-        SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), KEYS(Chapter.SETTINGS), CHAT(Chapter.SETTINGS), COMFORT(Chapter.SETTINGS);
+        SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), VIDEO(Chapter.SETTINGS), PACKS(Chapter.SETTINGS), KEYS(Chapter.SETTINGS),
+        CHAT(Chapter.SETTINGS), COMFORT(Chapter.SETTINGS), EXTRAS(Chapter.SETTINGS), GAME(Chapter.SETTINGS);
 
         final Chapter chapter;
 
@@ -215,14 +219,19 @@ public final class LedgerScreen extends Screen {
     @Override
     public boolean isPauseScreen() { return parent instanceof PauseScreen; }   // from the pause menu the game stays paused
 
-    /** The world dims behind the Ledger; the game keeps running unless it came from the pause menu. */
+    /** The world dims behind the Ledger (the title screen's panorama, opened from there); the game keeps running unless it came from the pause menu. */
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        if (minecraft != null && minecraft.level == null) renderPanorama(g, partialTick);
         g.fill(0, 0, width, height, 0xB0100A06);
     }
 
+    /** No world yet (opened from the title screen): only the settings are written in the book. */
+    private boolean settingsOnly() { return minecraft == null || minecraft.player == null; }
+
     @Override
     public void onClose() {
+        settings.closed();
         if (spread.settings()) lastSettings = spread;
         else lastSpread = spread;
         if (parent != null && minecraft != null) minecraft.setScreen(parent);
@@ -258,8 +267,19 @@ public final class LedgerScreen extends Screen {
         g.pose().scale(k, k, 1f);
         List<Component> tip = ledger(g, (int) (mouseX / k), (int) (mouseY / k));
         g.pose().popPose();
-        if (tip != null && !tip.isEmpty()) g.renderComponentTooltip(font, tip, mouseX, mouseY);
+        if (tip != null && !tip.isEmpty()) g.renderTooltip(font, wrapTip(tip), mouseX, mouseY);
         else if (things() != null && !book.hover((int) (mouseX / k), (int) (mouseY / k))) things().tip(g, font, mouseX / k, mouseY / k, mouseX, mouseY);
+    }
+
+    /** A tooltip's lines folded at {@link #TIP_W}, so a page's explanations can live in its tooltips (#1412). */
+    private List<FormattedCharSequence> wrapTip(List<Component> tip) {
+        List<FormattedCharSequence> out = new ArrayList<>();
+        for (Component line : tip) {
+            List<FormattedCharSequence> split = font.split(line, TIP_W);
+            if (split.isEmpty()) out.add(FormattedCharSequence.EMPTY);
+            else out.addAll(split);
+        }
+        return out;
     }
 
     /** Draws the book and the open page, and returns the tooltip under the mouse (drawn afterwards, unscaled). */
@@ -286,6 +306,7 @@ public final class LedgerScreen extends Screen {
             case MEALS -> MealsPage.draw(c);
             case HOME -> HomePage.draw(c);
             case BODY -> BodyPage.draw(c);
+            case COMPANY -> CompanySpread.draw(c);
             case PLACES -> logPages.places(c);
             case FISHING -> logPages.fishing(c);
             case CATALOGUE, RECIPES, PLAN -> things().draw(c);
@@ -297,7 +318,7 @@ public final class LedgerScreen extends Screen {
             case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case HERBARIUM -> herbarium.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
-            case SOUND, SIGHT, KEYS, CHAT, COMFORT -> settings.draw(c, spread);
+            case SOUND, SIGHT, VIDEO, PACKS, KEYS, CHAT, COMFORT, EXTRAS, GAME -> settings.draw(c, spread);
             case TREE -> { }
         }
         g.disableScissor();
@@ -357,14 +378,13 @@ public final class LedgerScreen extends Screen {
     /** Whether a page shows: the open one always, the rest once there is something on them. */
     boolean shown(Spread s) {
         if (s == spread || s.settings()) return true;
+        if (settingsOnly()) return false;
         if (s.things()) return s != Spread.RECIPES || RecipesPage.any();
         if (view == null) return s.chapter.ordinal() <= Chapter.HOME.ordinal();
         return switch (s) {
             case SKILLS -> !view.skills().isEmpty();
             case PLACES -> !view.places().isEmpty();
-            case BESTIARY -> !view.bestiary().pages().isEmpty();
-            case HERBARIUM -> !view.specimens().pages(Specimen.Book.HERBARIUM).isEmpty();
-            case LAPIDARY -> !view.specimens().pages(Specimen.Book.LAPIDARY).isEmpty();
+            // the Bestiary, Herbarium and Lapidary always show: empty, they say how to fill them
             case FISHING -> !FishingPage.latest.caught().isEmpty();
             case LIBRARY -> !view.library().isEmpty();
             case HISTORY -> !HistoryPage.latest.rows().isEmpty();

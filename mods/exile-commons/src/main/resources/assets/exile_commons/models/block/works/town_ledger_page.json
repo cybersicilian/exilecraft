@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/timber", "parchment": "exile_core:block/works/parchment"},
+  "elements": [
+    {"from": [8, 13, 3], "to": [13, 13.25, 11], "faces": {"north": {"uv": [3, 2.75, 8, 3.0], "texture": "#parchment"}, "south": {"uv": [8, 2.75, 13, 3.0], "texture": "#parchment"}, "west": {"uv": [3, 2.75, 11, 3.0], "texture": "#parchment"}, "east": {"uv": [5, 2.75, 13, 3.0], "texture": "#parchment"}, "up": {"uv": [8, 3, 13, 11], "texture": "#parchment"}, "down": {"uv": [8, 5, 13, 13], "texture": "#parchment"}}, "rotation": {"angle": -22.5, "axis": "x", "origin": [8.0, 10.0, 8.0]}}
+  ]
+}

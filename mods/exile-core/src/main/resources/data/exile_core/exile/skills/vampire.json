@@ -1,6 +1,7 @@
 {
   "skill": "vampire",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Vampire. Avoid mirrors, garlic and noon.",
   "trained_by": "feeding and killing as a vampire",
   "stations": "None",
@@ -12,7 +13,8 @@
     {
       "stat": "vampire.feed_heal",
       "at99": 1.0,
-      "text": "health from each feed"
+      "text": "health from each feed",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,41 @@
           "id": "mesmerize",
           "name": "Mesmerize",
           "text": "a creature you hold in your gaze stops and stares",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Hold a creature in your gaze; it stops and stares."
         },
         {
           "id": "enthrall",
           "name": "Enthrall",
           "text": "a creature you've fed from follows you as a thrall until dawn",
-          "level": 30
+          "level": 25,
+          "needs": "a creature you have fed from",
+          "how": "Works by itself: a creature you've fed from follows you as a thrall until dawn."
         },
         {
           "id": "blood_bond",
           "name": "Blood Bond",
           "text": "a thrall you feed from stays bound through the day",
-          "level": 50
+          "level": 40,
+          "needs": "a thrall",
+          "how": "Feed from a thrall; it stays bound through the day."
         },
         {
           "id": "command",
           "name": "Command",
           "text": "your thralls attack whatever you strike",
-          "level": 70
+          "level": 65,
+          "needs": "your thralls",
+          "how": "Works by itself: your thralls attack whatever you strike."
         },
         {
           "id": "master_of_the_house",
           "name": "Master of the House",
           "text": "thralls keep your home: they guard it while you're away",
-          "level": 90
+          "level": 90,
+          "needs": "your home and your thralls",
+          "how": "Works by itself: thralls guard your home while you are away."
         }
       ]
     },
@@ -78,31 +90,41 @@
           "id": "blood_sense",
           "name": "Blood Sense",
           "text": "see how wounded every creature with blood is",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: you see how wounded every creature with blood is."
         },
         {
           "id": "crimson_lash",
           "name": "Crimson Lash",
           "text": "feed from a few steps away, through a lash of blood",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Use the feed action on a creature a few steps away."
         },
         {
           "id": "blood_ward",
           "name": "Blood Ward",
           "text": "spend health to raise a shield of blood",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Spend health to raise a shield of blood."
         },
         {
           "id": "hemorrhage",
           "name": "Hemorrhage",
           "text": "a creature you've fed from bleeds when you strike it",
-          "level": 70
+          "level": 65,
+          "needs": "a creature you've fed from",
+          "how": "Works by itself: a creature you've fed from bleeds when you strike it."
         },
         {
           "id": "sanguine_tide",
           "name": "Sanguine Tide",
           "text": "one feed drinks from every creature around you",
-          "level": 90
+          "level": 90,
+          "needs": "creatures nearby",
+          "how": "Feed once to drink from every creature around you."
         }
       ]
     },
@@ -114,31 +136,60 @@
           "id": "shadow_walk",
           "name": "Shadow Walk",
           "text": "in darkness, creatures don't see you until you're close",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: in darkness, creatures do not notice you until you are close.",
+          "effects": [
+            {
+              "kind": "unseen",
+              "value": 0.8,
+              "when": [
+                "dark"
+              ]
+            }
+          ]
         },
         {
           "id": "wall_crawl",
           "name": "Wall Crawl",
           "text": "at night, cling to walls and climb them",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "At night, move into a wall and climb it."
         },
         {
           "id": "shroud",
           "name": "Shroud",
           "text": "under a hat or hood the sun only weakens you",
-          "level": 50
+          "level": 40,
+          "needs": "a hat or hood",
+          "how": "Works by itself: wearing a hat or hood, the sun only weakens you instead of burning you."
         },
         {
           "id": "fade",
           "name": "Fade",
           "text": "stand still in shadow and you can't be seen",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: stand still in shadow and you cannot be seen.",
+          "effects": [
+            {
+              "kind": "unseen",
+              "value": 1.0,
+              "when": [
+                "still",
+                "dark"
+              ]
+            }
+          ]
         },
         {
           "id": "lord_of_night",
           "name": "Lord of Night",
           "text": "at night you stay unseen until you strike",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: at night you stay unseen until you strike."
         }
       ]
     }

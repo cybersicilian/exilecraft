@@ -1,0 +1,65 @@
+{
+ "_doc": "Kaplan's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"), the floor's for slice 1 of his fight (#1942): the embers his Felling Stroke draws its lane in, sawdust shaken from a creaking bay's sills, char flakes off a bay as it falls into the lava, iron chips off a cracking key, and the lava's sparks when he goes down. Each is exile_frontier:kaplan/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/kaplan/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/kaplan.particles.txt and written by tools/textures/boss_particles.py. His look (#2067) adds the coal his vents cough and his fire rains, the cinders and ash his clamp and axe shed, and the four smokes the group reads his phase by (docs/bosses/23-kaplan.md, Smoke is the phase). Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["kaplan"],
+ "particles": {
+  "ember": {
+   "_doc": "A live ember lying on the deck where the axe will fall: it glows, shrinks and goes out.",
+   "frames": 3, "pick": "age", "life": [12, 20], "size": [0.08, 0.12], "friction": 0.9, "gravity": 0.0, "glow": true
+  },
+  "sawdust": {
+   "_doc": "Dust and grit shaken out of a creaking bay's sills, sifting down into the Pit.",
+   "frames": 2, "pick": "random", "life": [30, 50], "size": [0.05, 0.08], "friction": 0.98, "gravity": 0.01,
+   "jitter": 0.01
+  },
+  "char_flake": {
+   "_doc": "A flake of charred oak off a falling bay, an ember at its edge, tumbling down to the lava.",
+   "frames": 2, "pick": "random", "life": [30, 60], "size": [0.08, 0.14], "friction": 0.97, "gravity": 0.03,
+   "spin": 0.2
+  },
+  "iron_chip": {
+   "_doc": "A chip of iron struck off a key's wedge.",
+   "frames": 2, "pick": "random", "life": [8, 14], "size": [0.04, 0.06], "friction": 0.9, "gravity": 0.06,
+   "collide": true
+  },
+  "lava_spark": {
+   "_doc": "A spark thrown up the Pit when he goes down into the lava: white hot, cooling to red as it falls.",
+   "frames": 3, "pick": "age", "life": [20, 40], "size": [0.08, 0.14], "friction": 0.98, "gravity": 0.04, "glow": true,
+   "far": true
+  },
+  "coal": {
+   "_doc": "A live coal coughed from a vent or rained down by the open fire: black, glowing at its cracks, tumbling.",
+   "frames": 2, "pick": "random", "life": [30, 50], "size": [0.12, 0.2], "friction": 0.98, "gravity": 0.05,
+   "spin": 0.15, "glow": true, "collide": true, "far": true
+  },
+  "cinder": {
+   "_doc": "A spark off the clamp's vents or the axe's hot edge: white-orange, cooling to red, then out.",
+   "frames": 3, "pick": "age", "life": [10, 22], "size": [0.04, 0.07], "friction": 0.94, "gravity": 0.01,
+   "jitter": 0.01, "glow": true
+  },
+  "ash": {
+   "_doc": "A grey flake of ash off the clamp's earth or his charred hide, drifting down slowly.",
+   "frames": 2, "pick": "random", "life": [40, 70], "size": [0.05, 0.09], "friction": 0.97, "gravity": 0.006,
+   "spin": 0.1, "jitter": 0.008
+  },
+  "smoke_white": {
+   "_doc": "Phase 1's smoke, the stack still steaming: white, rolling up from the vents and thinning.",
+   "frames": 4, "pick": "age", "life": [30, 50], "size": [0.3, 0.5], "scale": [0.8, 1.3, 1.8], "alpha": [0.8, 0.6, 0],
+   "friction": 0.93, "gravity": -0.004, "spin": 0.04, "far": true
+  },
+  "smoke_yellow": {
+   "_doc": "Phase 2's smoke, the burn drawing hot: a sulphurous yellow.",
+   "frames": 4, "pick": "age", "life": [30, 50], "size": [0.3, 0.5], "scale": [0.8, 1.3, 1.8], "alpha": [0.85, 0.65,
+   0], "friction": 0.93, "gravity": -0.005, "spin": 0.04, "far": true
+  },
+  "smoke_blue": {
+   "_doc": "Phase 3's smoke, the burn nearly done: thin and blue, half there.",
+   "frames": 4, "pick": "age", "life": [30, 50], "size": [0.25, 0.4], "scale": [0.8, 1.3, 1.8], "alpha": [0.5, 0.35,
+   0], "friction": 0.93, "gravity": -0.005, "spin": 0.04, "far": true
+  },
+  "smoke_brown": {
+   "_doc": "Flared (a stoker tipped in): heavy brown-black smoke, rolling low before it rises.",
+   "frames": 4, "pick": "age", "life": [30, 50], "size": [0.35, 0.55], "scale": [0.8, 1.3, 1.8], "alpha": [0.95, 0.8,
+   0], "friction": 0.93, "gravity": -0.003, "spin": 0.04, "far": true
+  }
+ }
+}

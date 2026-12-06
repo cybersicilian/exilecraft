@@ -23,6 +23,8 @@ final class FakeLedger implements SimWire {
     final Map<String, Fault> faults = new HashMap<>();
     final Map<Integer, List<String>> deedsOf = new TreeMap<>();
     final Map<String, Integer> deeds = new LinkedHashMap<>();
+    /** The report each season was turned on, as sent. */
+    final Map<Integer, String> reportOf = new TreeMap<>();
     private final TreeMap<Integer, RealmState> states = new TreeMap<>();
     int worlds;
     int turn;
@@ -70,6 +72,7 @@ final class FakeLedger implements SimWire {
                         if (t == at) read.add(id);
                     });
                     deedsOf.put(to, read);
+                    reportOf.put(to, (String) args.get(2));
                     states.put(to, Apply.fold(states.get(turn), List.of()));
                     turn = to;
                 }

@@ -26,9 +26,11 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The apothecary (#1184): the room joins by tag around the cauldron (the bench, and storage through it); a remembered
- * brew repeated at the cauldron takes its makings off a shelf in the room, not one outside it, and the bottled repeat
- * pays Alchemy XP; herbs a drying rack in the room dried pay Alchemy XP when taken, herbs hung up dry or a rack out of
+ * The apothecary (#1184), with the Alchemy bench as its hub (Ian, 2026-12-03): the room joins by tag (the bench, and
+ * storage through it); a remembered brew repeated at the cauldron takes its makings off a shelf in the room, not one
+ * outside it nor one in a room without the bench, and the bottled repeat pays Alchemy XP; the bench's rack lists the
+ * remembered brew and a pick brews it in the room's cauldron off the shelf; a brew held at the bench takes its finish
+ * off the shelf; herbs a drying rack in the room dried pay Alchemy XP when taken, herbs hung up dry or a rack out of
  * the room pay nothing. The rack case needs Twilight Forest ({@code -PwithTwilight}); without it, it logs and passes.
  */
 @GameTestHolder(ExileCore.MODID)
@@ -86,7 +88,9 @@ public final class ApothecaryGameTest {
 
         h.setBlock(POT.east(), Blocks.BARREL);
         ((Container) h.getBlockEntity(POT.east())).setItem(0, new ItemStack(f.item(), f.n()));
-        h.assertTrue(be.repeat(p, f.card()) == null, "the cauldron reaches the shelf touching it");
+        h.assertTrue(be.repeat(p, f.card()) != null, "without the Alchemy bench the room lends nothing");
+        h.setBlock(POT.south(), AlchemyRegistry.BENCH.get());
+        h.assertTrue(be.repeat(p, f.card()) == null, "with the bench, the cauldron reaches the shelf touching it");
         h.assertTrue(((Container) h.getBlockEntity(POT.east())).getItem(0).isEmpty(), "the makings came off the shelf");
         // a repeat pays a recipe card's share, often under one XP: what it earns may wait in the carry
         double before = trained(p);
@@ -106,6 +110,7 @@ public final class ApothecaryGameTest {
         }
         ServerPlayer p = apothecary(h, "exile_apothecary_rack");
         pot(h, p);
+        h.setBlock(POT.south(), AlchemyRegistry.BENCH.get());
         h.setBlock(POT.east(), rack);
         h.setBlock(POT.west(3), rack);   // a rack out of the room
         ItemStack dried = dry(h, new ItemStack(Items.FERN));
@@ -118,6 +123,61 @@ public final class ApothecaryGameTest {
         long before = ExileXp.of(p).xp(Skill.ALCHEMY);
         h.assertTrue(Apothecary.rackTaken(p, h.getLevel(), in, DryingRackTakes.dried(dried)), "the room's rack pays");
         h.assertTrue(ExileXp.of(p).xp(Skill.ALCHEMY) > before, "herbs dried in the apothecary train Alchemy");
+        MockPlayers.leave(p);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theBenchRepeatsARememberedBrewOffTheShelf(GameTestHelper h) {
+        RememberedBrewsGameTest.Found f = RememberedBrewsGameTest.find();
+        ServerPlayer p = apothecary(h, "exile_apothecary_bench");
+        AlchemistCauldronBlockEntity be = pot(h, p);
+        RememberedBrews.of(p).remember(f.card(), 1.0);
+        String key = RememberedBrews.of(p).all().get(0).key();
+        BlockPos bench = h.absolutePos(POT.south());
+        h.setBlock(POT.south(), AlchemyRegistry.BENCH.get());
+        h.assertTrue(h.getBlockEntity(POT.south()) instanceof AlchemyBenchBlockEntity, "the bench hosts the rack");
+        var room = Apothecary.room(h.getLevel(), bench);
+        h.assertTrue(ApothecaryBench.missing(room).size() >= 1, "a bench beside a lone cauldron still wants a chest");
+
+        h.setBlock(POT.east(), Blocks.BARREL);
+        ((Container) h.getBlockEntity(POT.east())).setItem(0, new ItemStack(f.item(), f.n()));
+        room = Apothecary.room(h.getLevel(), bench);
+        var cards = ApothecaryBench.brewCards(p, ApothecaryBench.fresh(ApothecaryBench.pots(h.getLevel(), room)),
+                Apothecary.shelvesOf(h.getLevel(), room));
+        h.assertTrue(cards.size() == 1 && cards.get(0).ready(), "the bench lists the remembered brew, lit: " + cards);
+        h.assertTrue(cards.get(0).recipe().equals(ApothecaryBench.brewId(key)), "its card names the brew");
+
+        ApothecaryBench.pick(p, bench, cards.get(0).recipe(), false);
+        h.assertFalse(be.fresh(), "the pick brewed it in the room's cauldron");
+        h.assertTrue(((Container) h.getBlockEntity(POT.east())).getItem(0).isEmpty(), "the makings came off the shelf");
+        MockPlayers.leave(p);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theBenchFinishesABrewOffTheShelf(GameTestHelper h) {
+        RememberedBrewsGameTest.Found f = RememberedBrewsGameTest.find();
+        ServerPlayer p = apothecary(h, "exile_apothecary_finish");
+        AlchemistCauldronBlockEntity be = pot(h, p);
+        h.setBlock(POT.south(), AlchemyRegistry.BENCH.get());
+        p.getInventory().add(new ItemStack(f.item(), f.n()));
+        h.assertTrue(be.repeat(p, f.card()) == null, "the brew repeats from the pack");
+        ItemStack vial = be.bottle(p);
+        h.assertFalse(vial.isEmpty(), "it bottles");
+        p.getInventory().clearContent();
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, vial);
+
+        com.cybersicilian.exile.rules.alchemy.AlchemyFinish sealed = com.cybersicilian.exile.rules.alchemy.AlchemyFinish.SEALED;
+        ItemStack[] wax = ApothecaryBench.stacks(AlchemyTables.finishes().getOrDefault(sealed, java.util.List.of()));
+        h.assertTrue(wax.length > 0, "the sealed finish has an ingredient");
+        h.setBlock(POT.east(), Blocks.BARREL);   // touches the cauldron, so the bench's room has it
+        ((Container) h.getBlockEntity(POT.east())).setItem(0, wax[0].copyWithCount(1));
+        ApothecaryBench.pickFinish(p, h.absolutePos(POT.south()), "sealed");
+        h.assertTrue(((Container) h.getBlockEntity(POT.east())).getItem(0).isEmpty(), "the finisher came off the shelf");
+        boolean sealedOne = p.getInventory().items.stream().anyMatch(s -> BrewItem.brew(s) != null
+                && BrewItem.brew(s).finishList().contains(sealed));
+        h.assertTrue(sealedOne, "a vial took the sealed finish");
         MockPlayers.leave(p);
         h.succeed();
     }

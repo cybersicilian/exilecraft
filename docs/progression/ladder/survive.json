@@ -109,7 +109,7 @@
         "oritech:reactor",
         "exile_core:body"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#938",
       "notes": "The dose rule and exposure row landed (#875); the lead-lining GameTest is owed. Geiger counter #1033, cure #1037."
     },

@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.trade.TownTrade;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Relationship;
@@ -36,7 +37,9 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
  * Travelling merchants' world glue: {@link MerchantRules} decides, this moves goods and coin between a merchant's
  * purse, their pack and the towns' markets. A merchant is always on exactly one {@link Traveler} leg, a road leg or a
  * stay at a square ({@link Traveler#isStay}), so {@link RoadsManager}'s walker machinery shows them either way; when a
- * leg ends, the next one starts here. They replace vanilla's wandering trader.
+ * leg ends, the next one starts here. They replace vanilla's wandering trader. They obey the realms' law on the roads
+ * ({@link TownTrade#law()}, #1914): no leg along a shut road, and the toll on what they sell where they arrive, paid
+ * from the purse to the town the goods entered, as Commons' daily trade pays it.
  */
 final class MerchantCircuits {
     /** Off for a pack that wants vanilla's wandering trader and its llamas back. */
@@ -123,15 +126,16 @@ final class MerchantCircuits {
         double now = RoadsManager.now(server);
         towns.setDirty();
         if (!t.isStay()) {
-            Map<String, Integer> left = sell(m, s, t.cargo);
+            Sold sold = sell(m, s, t.cargo);
+            payToll(towns, m, t, sold);
             arrived(server, m, t, escorts, s);
             m.reached(here.id(), here.name(), now + MerchantRules.STAY_DAYS);
-            return Optional.of(stay(m, here, now, left));
+            return Optional.of(stay(m, here, now, sold.left()));
         }
         // What players sold them at the square goes to the town first; then a fresh load for the road.
-        Map<String, Integer> pack = sell(m, s, t.cargo);
+        Map<String, Integer> pack = sell(m, s, t.cargo).left();
         List<RoadPlanner.LinkView> links = RoadLinks.source.links(towns);
-        Optional<MerchantRules.Plan> plan = MerchantRules.next(m, here, views.values(), links);
+        Optional<MerchantRules.Plan> plan = MerchantRules.next(m, here, views.values(), links, law(towns));
         if (plan.isEmpty()) {
             m.stayUntil = now + MerchantRules.STAY_DAYS;
             return Optional.of(stay(m, here, now, pack));
@@ -159,20 +163,57 @@ final class MerchantCircuits {
         return got;
     }
 
-    /** Sells the pack to the town at its prices; returns what it would not take. */
-    private static Map<String, Integer> sell(Merchant m, Settlement s, Map<String, Integer> pack) {
+    /** What a sale to a town left in the pack, and the units and coin it made. */
+    private record Sold(Map<String, Integer> left, int units, long coins) {
+    }
+
+    /** Sells the pack to the town at its prices; the coin goes to the purse. */
+    private static Sold sell(Merchant m, Settlement s, Map<String, Integer> pack) {
         Map<String, Integer> left = new HashMap<>();
-        pack.forEach((id, n) -> {
-            Optional<Commodity> c = DailyTick.goods.get(id);
+        int units = 0;
+        long coins = 0;
+        for (Map.Entry<String, Integer> e : pack.entrySet()) {
+            Optional<Commodity> c = DailyTick.goods.get(e.getKey());
             int sold = 0;
             if (c.isPresent()) {
-                Market.Trade trade = s.market.sellToTown(c.get(), n, s.target(c.get()), 1.0);
+                Market.Trade trade = s.market.sellToTown(c.get(), e.getValue(), s.target(c.get()), 1.0);
                 m.purse += trade.coins();
+                coins += trade.coins();
                 sold = trade.units();
             }
-            if (n - sold > 0) left.put(id, n - sold);
+            units += sold;
+            if (e.getValue() - sold > 0) left.put(e.getKey(), e.getValue() - sold);
+        }
+        return new Sold(left, units, coins);
+    }
+
+    /** The realms' law between two linked towns, as merchants obey it. */
+    static MerchantRules.Law law(SettlementData towns) {
+        return (from, to) -> terms(towns, from, to)
+                .map(t -> t.open() ? new MerchantRules.Way(true, t.tollPermille()) : MerchantRules.Way.SHUT)
+                .orElse(MerchantRules.Way.FREE);
+    }
+
+    /** Commons' terms for goods from one town into another today; empty when either town is gone. */
+    private static Optional<TownTrade.Terms> terms(SettlementData towns, UUID from, UUID to) {
+        Optional<SettlementData.Town> a = towns.town(from), b = towns.town(to);
+        if (a.isEmpty() || b.isEmpty()) return Optional.empty();
+        return Optional.of(TownTrade.law().terms(stall(a.get()), stall(b.get())));
+    }
+
+    private static TownTrade.Stall stall(SettlementData.Town t) {
+        return new TownTrade.Stall(t.settlement.id, t.settlement.market, t.settlement::target);
+    }
+
+    /** The toll on what a road leg sold where it arrived, from the purse to the town the goods entered. */
+    private static void payToll(SettlementData towns, Merchant m, Traveler t, Sold sold) {
+        terms(towns, t.from, t.to).filter(TownTrade.Terms::open).ifPresent(terms -> {
+            long milli = terms.tollPerUnit() * 1000L * sold.units() + sold.coins() * terms.tollPermille();
+            long toll = Math.min(m.purse, Math.ceilDiv(milli, 1000));
+            if (toll <= 0) return;
+            m.purse -= toll;
+            terms.keeper().addTreasury(toll);
         });
-        return left;
     }
 
     private static void arrived(MinecraftServer server, Merchant m, Traveler t, List<UUID> escorts, Settlement s) {

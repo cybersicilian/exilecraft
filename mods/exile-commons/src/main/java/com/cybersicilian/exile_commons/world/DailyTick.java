@@ -65,6 +65,7 @@ public final class DailyTick {
                 spawnPending(l, data, town);
                 if (server.getTickCount() % 1200 == 0) {
                     TownRooms.refresh(l, town);
+                    TownVehicles.stock(l, town); // carts and barrows in the town yard
                     data.setDirty();
                 }
             });
@@ -89,6 +90,7 @@ public final class DailyTick {
         for (SettlementData.Town town : data.towns()) {
             Optional<ServerLevel> world = level(server, town.dimension);
             world.ifPresent(l -> {
+                town.settlement.season = com.cybersicilian.exile_core.sky.LocalSeasons.at(l, town.center);
                 town.settlement.guards = guards(l, town);
                 MarketHalls.check(l, data, town);
                 com.cybersicilian.exile_commons.resident.CoreArrivals.survey(l, town);
@@ -118,6 +120,7 @@ public final class DailyTick {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) see(data, p, day);
         var report = data.economy().day(params, data.census(goods.all(), params.holdDays()), day);
         com.cybersicilian.exile_commons.economy.Market.setPriceLevel(report.level());
+        EconomyExport.write(server, data, day); // the web view's snapshot (docs/economy.md)
         if (Math.abs(report.inflation()) >= 0.005) {
             ExileCommons.LOG.info("Price level {} ({}{}% today; money {}, demand {})",
                     String.format(java.util.Locale.ROOT, "%.3f", report.level()), report.inflation() >= 0 ? "+" : "",
@@ -180,6 +183,7 @@ public final class DailyTick {
                 entity.setHome(town.center);
                 entity.setOutfit(person.profession);
                 entity.setChild(person.isChild(town.settlement.day));
+                entity.setSpecies(TownFolk.species(level.getServer(), town, person));
             }
             entity.setUUID(person.id);
             entity.moveTo(town.center.getX() + 0.5, town.center.getY(), town.center.getZ() + 0.5, 0, 0);
@@ -197,6 +201,7 @@ public final class DailyTick {
             if (level.getEntity(person.id) instanceof TownspersonEntity entity) {
                 entity.setOutfit(person.profession);
                 entity.setChild(person.isChild(town.settlement.day)); // comes of age at dawn
+                entity.setSpecies(TownFolk.species(level.getServer(), town, person));
             }
         }
     }

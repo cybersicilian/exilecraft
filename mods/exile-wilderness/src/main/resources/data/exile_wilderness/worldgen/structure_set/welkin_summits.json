@@ -1,8 +1,30 @@
 {
-  "_comment": "Every chunk of the Welkin is a candidate (spacing 1): a summit landmark stands only in the chunk that owns a summit (LandmarkStructure 'summit', SummitSite), so each great peak gets one. The storm-watch is tried first on most summits and needs a broad one; the cairn takes the rest.",
+  "_comment": "Every chunk of the Welkin is a candidate (spacing 1): a summit landmark stands only in the chunk that owns a summit (LandmarkStructure 'summit', SummitSite), so each great peak gets one. One kind is drawn by weight; if its summit test fails (the storm-watch needs a broad summit, the lost expedition one at 600 or higher) the next is drawn from the rest. The storm-watch keeps the heaviest weight so the Orrery has its posts.",
   "structures": [
-    { "structure": "exile_wilderness:storm_watch", "weight": 3 },
-    { "structure": "exile_wilderness:summit_cairn", "weight": 1 }
+    {
+      "structure": "exile_wilderness:storm_watch",
+      "weight": 6
+    },
+    {
+      "structure": "exile_wilderness:lost_expedition",
+      "weight": 3
+    },
+    {
+      "structure": "exile_wilderness:summit_cairn",
+      "weight": 2
+    },
+    {
+      "structure": "exile_wilderness:signal_beacon",
+      "weight": 2
+    },
+    {
+      "structure": "exile_wilderness:eyrie",
+      "weight": 2
+    },
+    {
+      "structure": "exile_wilderness:trig_station",
+      "weight": 2
+    }
   ],
   "placement": {
     "type": "minecraft:random_spread",

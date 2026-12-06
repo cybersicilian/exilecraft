@@ -12,6 +12,8 @@ pub enum ClaimKind {
     Marriage,
     Lost,
     DeJure,
+    /// Worked up by a player house's FABRICATE order.
+    Forged,
 }
 
 /// A house's remembered right to a holding: a reason for war. Strength 1..3.

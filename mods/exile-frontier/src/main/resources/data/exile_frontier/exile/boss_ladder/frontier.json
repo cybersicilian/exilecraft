@@ -13,10 +13,12 @@
     { "act": 9, "entity": "exile_frontier:siege_loom" },
     { "act": 9, "entity": "exile_frontier:cannon_walker" },
     { "act": 9, "entity": "exile_frontier:drill_abbot" },
+    { "act": 9, "entity": "exile_frontier:selenarch" },
     { "act": 10, "entity": "exile_frontier:escapement" },
     { "act": 10, "entity": "exile_frontier:crucible_wyrm" },
     { "act": 10, "entity": "exile_frontier:arc_tyrant" },
     { "act": 10, "entity": "exile_frontier:prism_choir" },
+    { "act": 10, "entity": "exile_frontier:kaplan" },
     { "act": 10, "entity": "exile_frontier:hollow_star" }
   ]
 }

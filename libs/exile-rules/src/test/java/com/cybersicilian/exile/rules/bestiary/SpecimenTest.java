@@ -34,6 +34,21 @@ class SpecimenTest {
     }
 
     @Test
+    void grassAndShrubsGoUnlabelledUntilStudied() {
+        Specimen grass = new Specimen("exile_herbarium:poa_pratensis", Kind.WILD, "Poa pratensis", 0,
+                List.of("Plantae", "Poa", "Poa pratensis"), 0, List.of("minecraft:short_grass"), "");
+        Specimen bush = new Specimen("exile_herbarium:artemisia_tridentata", Kind.SHRUB, "Artemisia tridentata", 0,
+                List.of("Plantae", "Artemisia", "Artemisia tridentata"), 0, List.of("minecraft:dead_bush"), "");
+        List<Specimen> all = List.of(OAK, grass, bush, RUBY);
+        assertEquals(Set.of("Poa pratensis", "Artemisia tridentata"), Specimen.unlearned(all, s -> s.track(0, 0, false)),
+                "trees and gems wear their names; grass and shrubs wait");
+        assertEquals(Set.of("Artemisia tridentata"), Specimen.unlearned(all, s -> s.track(s == grass ? 2 : 1, 0, false)),
+                "the name comes with the page's lineage stage, not its first study");
+        assertTrue(Specimen.unlearned(all, s -> s.track(1, 0, true)).isEmpty(), "one study fills a page at the skill's 99");
+        assertFalse(Kind.FLOWER.namedByStudy() || Kind.TREE.namedByStudy() || Kind.GEM.namedByStudy());
+    }
+
+    @Test
     void onlyAMineralHasAHardness() {
         assertFalse(Specimen.shown(OAK.track(10, 0, false)).contains(Field.SIZE));
         assertTrue(Specimen.shown(RUBY.track(2, 0, false)).contains(Field.SIZE));

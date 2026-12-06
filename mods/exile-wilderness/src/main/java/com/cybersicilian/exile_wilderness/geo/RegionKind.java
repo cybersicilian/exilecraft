@@ -7,9 +7,10 @@ import java.util.Map;
 
 /**
  * What a region is, read off its terrain: a sea (or, by its shape, a bay, a strait or the open deeps: SeaShape), a
- * coast, a mountain range, fells (high rough ground), snowfields, barrens, marsh, a river vale, a forest tract, or open
- * downs. The id is the voice form a region's name uses; "on" is the word a landmark title uses for standing there
- * ("The Observatory on the Greywether Fells").
+ * coast, a mountain range, fells (high, open ground: moor and upland), snowfields, barrens, marsh, a river vale, a
+ * forest tract, hills (rolling ground, not high), or open downs. The id is the voice form a region's name uses (and
+ * part of its owner key in the NameBook, so it never changes); "on" is the word a landmark title uses for standing
+ * there ("Observatory on Greywether Moor"); the label is the plain word the Ledger shows.
  */
 public enum RegionKind {
     /** Water among land, open on several sides: "the Marl Sea", "Rush Water". */
@@ -22,12 +23,15 @@ public enum RegionKind {
     DEEPS("deeps", "on", "Open sea"),
     COAST("coast", "on", "Coast"),
     RANGE("range", "in", "Mountains"),
-    FELLS("fells", "on", "Fells"),
+    /** High, open ground: "Greywether Moor", "Sedge Tops", "High Caereth". The Ledger calls it uplands. */
+    FELLS("fells", "on", "Uplands"),
     SNOWFIELD("snowfield", "in", "Snowfield"),
     WASTE("waste", "in", "Barrens"),
     MARSH("marsh", "in", "Marsh"),
     VALE("vale", "in", "Vale"),
     WOOD("wood", "in", "Forest"),
+    /** Rolling ground with real rise and fall that is not high: "Ash Knolls", "Rowan Howes". */
+    HILLS("hills", "in", "Hills"),
     DOWNS("downs", "on", "Downs");
 
     public final String id;
@@ -52,8 +56,10 @@ public enum RegionKind {
 
     /**
      * The kind from a region's samples (a sea comes out as SEA; its shape is read after, by SeaShape). Order matters:
-     * water first (a sea or a coast is what you see), then height
-     * (a range or fells), then the climate's ground (snow, dry, marsh), then rivers (a vale), then cover.
+     * water first (a sea or a coast is what you see), then mountains, then the climate's ground (snow, dry, marsh),
+     * then high ground, which is fells only where it is open (a wooded height is a forest, a river cut through it a
+     * vale), then rivers, then cover, then rolling ground (hills), and downs for the rest. Relief alone never makes
+     * fells: on hilly ground it made most of the land fells (Ian, 2026-12-04: "Why are so many places named Fells?").
      */
     public static RegionKind classify(List<Sample> samples, int seaLevel) {
         if (samples.isEmpty()) {
@@ -96,16 +102,18 @@ public enum RegionKind {
         if (count.getOrDefault(Ground.MARSH, 0) / n >= 0.3) {
             return MARSH;
         }
-        if (mean >= seaLevel + 45 || relief >= 60) {
-            return FELLS;
+        boolean river = count.getOrDefault(Ground.RIVER, 0) / n >= 0.06;
+        boolean wooded = count.getOrDefault(Ground.WOOD, 0) / n >= 0.45;
+        if (mean >= seaLevel + 45) {
+            return wooded ? WOOD : river ? VALE : FELLS;
         }
-        if (count.getOrDefault(Ground.RIVER, 0) / n >= 0.06) {
+        if (river) {
             return VALE;
         }
-        if (count.getOrDefault(Ground.WOOD, 0) / n >= 0.45) {
+        if (wooded) {
             return WOOD;
         }
-        return DOWNS;
+        return relief >= 60 ? HILLS : DOWNS;
     }
 
     /** One probe of a region: where, how high, and what ground. */

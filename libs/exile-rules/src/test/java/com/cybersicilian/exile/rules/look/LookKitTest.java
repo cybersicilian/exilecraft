@@ -158,6 +158,36 @@ class LookKitTest {
     }
 
     @Test
+    void aSofterPartIsCutRoundFirmerOnes() {
+        Layers none = new Layers("", List.of());
+        LookKit.Worn hair = new LookKit.Worn("hair", "c:hair/afro", none, 1);
+        LookKit.Worn ears = new LookKit.Worn("ears", "c:ears/fin", none, 6);
+        LookKit.Worn horns = new LookKit.Worn("horns", "c:horns/ram", none, 7);
+        LookKit.Worn plates = new LookKit.Worn("hide", "c:plates", none);
+        List<LookKit.Worn> drawn = List.of(hair, ears, horns, plates);
+        assertEquals(List.of("c:ears/fin", "c:horns/ram"), LookKit.around(hair, drawn));
+        assertEquals(List.of("c:horns/ram"), LookKit.around(ears, drawn));
+        assertEquals(List.of(), LookKit.around(horns, drawn), "the firmest is cut by nothing");
+        assertEquals(List.of(), LookKit.around(plates, drawn), "a slot with no firmness is never cut");
+    }
+
+    @Test
+    void aPhysiqueMultipliesTheSpeciesBuild() {
+        Build stocky = new Build(Build.Scale.ONE, new Build.Scale(1.2f, 1.05f, 1.2f), Build.Scale.ONE, new Build.Scale(1.1f, 0.95f, 1.1f));
+        Build broad = new Build(Build.Scale.ONE, new Build.Scale(1.5f, 1, 1), Build.Scale.ONE, Build.Scale.ONE);
+        LookKit kit = KIT.merge(new LookKit(List.of(), Map.of(), List.of(slot("physique", "", "", false, 30, 0)),
+                List.of(new LookKit.Part("stocky", "Stocky", "physique", List.of(), List.of(), null, stocky)), "",
+                List.of(new Form("mosskin", broad, Map.of(), List.of()))));
+        Appearance plain = human();
+        assertEquals(Build.HUMAN, kit.build("human", plain));
+        assertEquals(broad, kit.build("mosskin", plain));
+        Appearance built = plain.with("physique", new Pick("stocky", ""));
+        assertEquals(stocky, kit.build("human", built));
+        assertEquals(1.8f, kit.build("mosskin", built).body().x(), 1e-5f, "a physique multiplies the species' own build");
+        assertEquals(broad, kit.build("mosskin", Appearance.OWN), "the own skin keeps the species' build");
+    }
+
+    @Test
     void appearanceShape() {
         assertTrue(Appearance.OWN.wellFormed());
         assertFalse(new Appearance(false, false, "", "", Map.of()).wellFormed(), "a built look needs a body");

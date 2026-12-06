@@ -40,6 +40,11 @@ pub struct RealmState {
     #[serde(with = "sorted")]
     pub plots: BTreeMap<PlotId, Plot>,
     pub de_jure: DeJure,
+    /// Players' characters and companies (docs/plans/ck3-layer.md); left off the wire while empty, as the Java does.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty", with = "sorted")]
+    pub seats: BTreeMap<String, Seat>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty", with = "sorted")]
+    pub companies: BTreeMap<String, CompanyHouse>,
 }
 
 impl RealmState {

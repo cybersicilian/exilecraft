@@ -139,7 +139,7 @@ def cap(L, S, s):
 
 
 def wide_brim(L, S, s):
-    crown_of(L, "cloth", s, 3, band="dark_leather")
+    crown_of(L, "cloth", s, 3, band="second")
     S.cube("head", (-4, -10.6, -4), (8, 3, 8), "cloth", s, grow=(0.3, 0, 0.3), **SOFT, paint=lambda l, b: _dent(l, b))
     brim(S, -6.2, 14, "cloth", s + 1, lambda x, y: 0 <= x < 14 and 0 <= y < 14 and x + y >= 2 and (13 - x) + y >= 2
          and x + (13 - y) >= 2 and (13 - x) + (13 - y) >= 2)
@@ -184,7 +184,7 @@ def _hatband(L: Layer, box: Box):
     x0, y0, W, H = box.band()
     for x in range(W):
         for y in (H - 3, H - 2):
-            L.put(x0 + x, y0 + y, "dark_leather", 2 + (y == H - 3))
+            L.put(x0 + x, y0 + y, "second", 2 + (y == H - 3))
         L.shift(x0 + x, y0, 1)
     fx, fy, _, _ = box.face("left")
     L.put(fx + 1, fy + H - 3, "brass", 4)
@@ -277,11 +277,24 @@ def _gem(L: Layer, box: Box):
         L.put(fx + x, fy + y, "glass", sh)
 
 
+def head_strap(S: Shape, row: int, mat: str, seed: int, front=False, temples=False, rows=1, **kw):
+    """A strap `rows` tall round the head from its `row` (0 the crown's, 7 the chin's), as thin boxes just over the skin's overlay:
+    the sides and the back (and the front, `front`), or only the temples (`temples`, a pair of spectacles' arms). It hugs
+    any head, bald, narrow or wide, where a row painted on a face piece's shell (WornMesh.Fit.FACE) stands clear of it to
+    pass over a hat; like any box it is cut round ears and horns."""
+    y, look = -8 + row, kw or {"shades": (1, 2), "weights": (1, 2)}
+    across, along = (-0.2, -0.25, -0.35), (-0.35, -0.25, -0.2)   # 0.3 thick and 0.5 tall, 4.75 to 5.05 out
+    side = S.cube("head", (-5.4, y, -5), (1, rows, 6 if temples else 10), mat, seed, grow=along, **look)
+    S.cube("head", (4.4, y, -5), (1, rows, 6 if temples else 10), mat, seed, like=side, grow=along)
+    if temples:
+        return
+    back = S.cube("head", (-5, y, 4.4), (10, rows, 1), mat, seed + 1, grow=across, **look)
+    if front:
+        S.cube("head", (-5, y, -5.4), (10, rows, 1), mat, seed + 1, like=back, grow=across)
+
+
 def spectacles_(L, S, s):
-    for side in ("right", "left"):
-        x0, y0, w, _ = HAT.face(side)
-        for f in range(6):
-            L.put(x0 + (w - 1 - f if side == "right" else f), y0 + 3, "brass", 2)
+    head_strap(S, 3, "brass", s + 1, temples=True, **METAL)
     S.pair(HEADS, (-4, -5, -5.5), (4, 3, 1), mat="brass", seed=s, grow=(-0.1, 0, -0.2), **METAL, paint=_rim)
 
 
@@ -294,11 +307,7 @@ def _rim(L: Layer, box: Box):
 
 
 def eyepatch(L, S, s):
-    for x, y in ((4, 3), (3, 2), (2, 2), (1, 1), (0, 1), (7, 4)):
-        L.front(HAT, x, y, "soot", 1)
-    x0, y0, W, _ = HAT.band()
-    for x in list(range(0, 8)) + list(range(16, 32)):
-        L.put(x0 + x, y0 + (1 if x < 8 or x >= 24 else 4 - (x - 16) // 3), "soot", 1)
+    head_strap(S, 3, "soot", s + 1, front=True)
     S.cube("head", (1, -5.2, -5.1), (2, 3, 1), "soot", s, grow=(0.3, 0, -0.1), shades=(1, 2), weights=(1, 2))
 
 

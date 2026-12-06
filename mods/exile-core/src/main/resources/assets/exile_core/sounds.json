@@ -38,5 +38,69 @@
         "pitch": 1.4
       }
     ]
+  },
+  "music.s09": {
+    "sounds": [
+      {
+        "name": "exile_frontier:music/s09_the_descent",
+        "stream": true
+      }
+    ]
+  },
+  "music.f02": {
+    "sounds": [
+      {
+        "name": "exile_frontier:music/f02_the_wake_hall",
+        "stream": true
+      }
+    ]
+  },
+  "music.s05": {
+    "sounds": [
+      {
+        "name": "exile_frontier:music/s05_the_keepers_floor",
+        "stream": true
+      }
+    ]
+  },
+  "music.s06": {
+    "sounds": [
+      {
+        "name": "exile_frontier:music/s06_the_warders_cells",
+        "stream": true
+      }
+    ]
+  },
+  "music.s07": {
+    "sounds": [
+      {
+        "name": "exile_frontier:music/s07_the_pouring_floors",
+        "stream": true
+      }
+    ]
+  },
+  "music.s08": {
+    "sounds": [
+      {
+        "name": "exile_frontier:music/s08_where_the_note_was_kept",
+        "stream": true
+      }
+    ]
+  },
+  "music.s03": {
+    "sounds": [
+      {
+        "name": "exile_frontier:music/s03_the_sunken_foundry",
+        "stream": true
+      }
+    ]
+  },
+  "music.b06": {
+    "sounds": [
+      {
+        "name": "exile_frontier:music/b06_the_foundry_keeper",
+        "stream": true
+      }
+    ]
   }
 }

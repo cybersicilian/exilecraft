@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.mixin.AbstractCookingRecipeAccess;
+import com.cybersicilian.exile_core.mixin.SingleItemRecipeAccess;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -37,8 +39,9 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  *
  * <p>The table is data, {@code data/<ns>/exile/ingredient_swaps/*.json}:
  * <pre>{ "swaps": { "minecraft:piston": "create:mechanical_piston", "minecraft:crafting_table": "#exile_core:crafting_stumps" } }</pre>
- * A value starting with {@code #} is an item tag. An entry whose either side isn't registered is skipped. Recipes
- * whose ingredient list is a copy are untouched (logged); those need their own override.
+ * A value starting with {@code #} is an item tag. An entry whose either side isn't registered is skipped. Stonecutting
+ * and cooking recipes, whose ingredient list is a copy, are re-pointed on their field (#1624); another mod's recipe
+ * whose list is a copy is untouched (logged) and needs its own override.
  */
 public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
     public static final IngredientSwaps INSTANCE = new IngredientSwaps();
@@ -89,6 +92,30 @@ public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
         return Arrays.stream(items).allMatch(s -> s.is(first)) ? first : null;
     }
 
+    /**
+     * Sets slot {@code i} of a recipe to {@code to}; false when it didn't land. Stonecutting and cooking recipes hand
+     * out a fresh list on every call, so a set on the list lands on a copy: their one ingredient is set on the field
+     * instead (#1624). Other mods' one-ingredient recipes that copy still need an override.
+     */
+    private static boolean put(Recipe<?> recipe, NonNullList<Ingredient> list, int i, Ingredient to) {
+        try {
+            list.set(i, to);
+            if (holds(recipe, i, to)) return true;
+            if (i != 0) return false;
+            if (recipe instanceof SingleItemRecipeAccess one) one.exile$setIngredient(to);
+            else if (recipe instanceof AbstractCookingRecipeAccess cooked) cooked.exile$setIngredient(to);
+            else return false;
+            return holds(recipe, i, to);
+        } catch (RuntimeException ex) {
+            return false;
+        }
+    }
+
+    private static boolean holds(Recipe<?> recipe, int i, Ingredient to) {
+        NonNullList<Ingredient> now = recipe.getIngredients();
+        return i < now.size() && now.get(i) == to;
+    }
+
     static void rewrite(MinecraftServer server) {
         Map<Item, String> table = INSTANCE.swaps;
         IngredientRoles roles = IngredientRoles.INSTANCE;
@@ -110,18 +137,9 @@ public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
                 Ingredient to = cut != null ? resolved.computeIfAbsent(cut, c -> target(table.get(c)))
                         : role != null ? Ingredient.of(role.to()) : null;
                 if (to == null) continue;
-                boolean set;
-                try {
-                    list.set(i, to);
-                    // Stonecutting, smelting and other single-ingredient recipes hand out a fresh list on every call,
-                    // so the set above lands on a copy: look again before counting it (#1624).
-                    NonNullList<Ingredient> after = recipe.getIngredients();
-                    set = i < after.size() && after.get(i) == to;
-                } catch (RuntimeException ex) {
-                    set = false;
-                }
+                boolean set = put(recipe, list, i, to);
                 if (role != null) {
-                    roles.landed(role, set);   // a role's one-ingredient recipes wait for #1624; check_roles.py lists them
+                    roles.landed(role, set);   // check_roles.py lists the slots a role can't reach
                 } else if (set) {
                     changed++;
                 } else {

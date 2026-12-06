@@ -80,6 +80,14 @@ public final class SpeechRenderer {
     /** Lays the lines out onto book pages (no line split across pages) and opens them. */
     static void read(Words.Read r) {
         Minecraft mc = Minecraft.getInstance();
+        if (r.sheet()) {
+            List<Component> lines = new ArrayList<>();
+            for (int n = 0; n < r.lines().size(); n++) {
+                lines.add(n < r.from() ? r.lines().get(n) : TongueText.of(r.lines().get(n), r.heard()));
+            }
+            mc.setScreen(new LetterScreen(lines));
+            return;
+        }
         List<Component> pages = new ArrayList<>();
         MutableComponent page = null;
         int used = 0;

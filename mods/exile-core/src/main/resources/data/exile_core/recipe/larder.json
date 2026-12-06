@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LL",
+    "BB"
+  ],
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "B": {
+      "tag": "c:bones"
+    }
+  },
+  "result": {
+    "id": "exile_core:larder",
+    "count": 1
+  }
+}

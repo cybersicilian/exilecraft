@@ -1,8 +1,10 @@
 # The Siege Loom
 
+> **Superseded (2026-12-03).** Ian found the old Act 9 trio flat and, by his cards, replaced it with a new one: this rung is now the Sapper Leviathan, [13-sapper-leviathan.md](13-sapper-leviathan.md). This plan and its model stay only until the Concord Engine is re-planned (#2074) and the old assets are retired (see the README roster).
+
 **Rung / act / level band:** rung 9 (second wave, any order with the Cannon Walker and the Drill Abbot) / Act 9 /
 monster level 80 (band 75 to 85). **Fight:** 4 minutes target (3 for a skilled group, 5 for a scraping win), 2 phases
-(3 in Dissonant). **Status:** new (only the name existed; no issue yet).
+(3 in Dissonant). **Status:** new (#563); model, skin and clips built (GeckoLib, 2026-12-03), no fight code yet.
 **Signature verb:** edit its pattern: plug the holes in each punched card it hangs before the reader takes it up,
 choosing what it weaves, and feed it a blank to jam it.
 **Lever (a condition, #1130):** a hole is plugged when something fills it before the reader takes the card up; it
@@ -110,6 +112,17 @@ target, heddle eyes, the shuttle's strips, the warp sheet, the floor grooves whe
  ||_____:_____:_____:_____:_____:_____:_____:_____:_____:_____||  floor, grooves under each warp thread
  <---------------------------- 25 blocks ---------------------------->
 ```
+
+**Built 2026-12-03** on the GeckoLib pipeline ([README § Building a boss's look](README.md#building-a-bosss-look-geckolib-2026-12-03)): the rig is `tools/textures/boss_drafts/siege_loom_rig.py`,
+its clips, springs and effects `siege_loom_moves.py`; `bosses.py --only siege_loom` bakes them into Exile Frontier (`geo/entity/siege_loom.geo.json`, `animations/entity/siege_loom.animation.json`, `textures/entity/siege_loom.png` with its `_glowmask` and `_cracks`). It is one GeckoLib model rather than the
+`HierarchicalModel` above, so the hurtbox parts can ride its bones (Monster Expansion's parts). The bones follow the
+table with these changes. The beam is two girders (`girder_l` / `girder_r`), each hinged at its truck, so the death
+sags the middle. The jacquard, the hoist `chain_0..3` and the `card` (`hole_0..25`, `plug_0..25`) ride a `trolley` on
+the girder's top flange, and the `carriage` hangs under it. The reed has 21 dents. Clips: `idle`, `roll`, `pick_l` /
+`pick_r` / `pick_both`, `beat`, `card_drop`, `card_read`, `shed`, `drop_box`, `misread`, `curtain`, `cast_off`,
+`split`, `summon`, `death`. **The game's model still owes** (`SiegeLoomGeoModel`): each `hole_n` shown when `CARD`
+has it punched and each `plug_n` when `PLUGGED` has it; the trolley slid on x by `CARRIAGE_Z`; `twin_trolley` hidden
+until the split. The shuttle's and the darning mite's models are not built yet (#2075).
 
 ## Animations
 

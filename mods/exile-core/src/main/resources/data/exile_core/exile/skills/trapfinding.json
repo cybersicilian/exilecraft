@@ -1,6 +1,7 @@
 {
   "skill": "trapfinding",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Trapfinding. Most people learn this one exactly once.",
   "trained_by": "setting off or disarming traps in structures",
   "stations": "None",
@@ -11,13 +12,12 @@
   "bonuses": [
     {
       "stat": "trapfinding.trap_damage",
-      "at99": 0.5,
-      "text": "less trap damage"
-    },
-    {
-      "stat": "trapfinding.loot_trapped_chests",
-      "at99": 0.3,
-      "text": "loot from trapped chests"
+      "at99": 0.45,
+      "text": "less harm from traps",
+      "kind": "harm",
+      "when": [
+        "trap"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +47,41 @@
           "id": "ten_foot_pole",
           "name": "Ten-Foot Pole",
           "text": "poke the floor ahead with a stick to set traps off from range",
-          "level": 15
+          "level": 5,
+          "needs": "a stick",
+          "how": "Poke the floor ahead with a stick to set traps off from range."
         },
         {
           "id": "stepping_stones",
           "name": "Stepping Stones",
           "text": "you know which blocks of a trapped floor are safe",
-          "level": 30
+          "level": 25,
+          "needs": "a trapped floor",
+          "how": "Works by itself: you know which blocks of a trapped floor are safe."
         },
         {
           "id": "light_fingers",
           "name": "Light Fingers",
           "text": "open a trapped chest without setting it off",
-          "level": 50
+          "level": 40,
+          "needs": "a trapped chest",
+          "how": "Open a trapped chest without setting it off."
         },
         {
           "id": "cut_loose",
           "name": "Cut Loose",
           "text": "break out of webs, nets and snares in one swing",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Break out of webs, nets and snares in one swing."
         },
         {
           "id": "dungeon_sense",
           "name": "Dungeon Sense",
           "text": "stepping into a structure, you know how many traps it holds",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: stepping into a structure, you know how many traps it holds."
         }
       ]
     }

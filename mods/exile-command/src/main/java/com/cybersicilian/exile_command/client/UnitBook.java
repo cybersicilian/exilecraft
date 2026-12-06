@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.client;
 
 import com.cybersicilian.exile_command.net.CommandNetwork;
+import com.cybersicilian.exile_command.net.DefenceView;
 import com.cybersicilian.exile_command.net.SquadView;
 import com.cybersicilian.exile_command.net.UnitState;
 import com.cybersicilian.exile_command.role.RoleKind;
@@ -13,6 +14,7 @@ import java.util.UUID;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 
@@ -33,11 +35,17 @@ public final class UnitBook {
     /** Roles set from this view that the server hasn't confirmed yet, with when each stops overriding. */
     private static final Map<Integer, Pending> PENDING = new HashMap<>();
     private static final Map<Integer, Long> ALERTS = new LinkedHashMap<>();
-    private static int repairs;
+    private static int repairs, planned;
     private static Map<ResourceLocation, Integer> lacking = Map.of();
+    /** The plannable blocks the stores near the post hold, most first: the plan table's palette. */
+    private static Map<ResourceLocation, Integer> palette = Map.of();
+    /** The planned spots round the post, for the view's outlines. */
+    private static List<BlockPos> spots = List.of();
     /** The town's squads, by number (#1049). */
     private static List<SquadView> squads = List.of();
     private static long lastSound;
+    /** The town's alarm, rally point, weak points and prep list (#1908, #1922). */
+    private static DefenceView defence = DefenceView.NONE;
 
     private UnitBook() {
     }
@@ -69,7 +77,14 @@ public final class UnitBook {
     public static void town(CommandNetwork.Town msg) {
         if (!TacticalView.active) return;
         repairs = msg.repairs();
-        lacking = Map.copyOf(msg.lacking());
+        planned = msg.planned();
+        lacking = java.util.Collections.unmodifiableMap(new LinkedHashMap<>(msg.lacking()));
+        palette = java.util.Collections.unmodifiableMap(new LinkedHashMap<>(msg.palette()));
+    }
+
+    public static void spots(CommandNetwork.PlanSpots msg) {
+        if (!TacticalView.active) return;
+        spots = msg.spots().stream().map(BlockPos::of).toList();
     }
 
     public static void squads(CommandNetwork.SquadList msg) {
@@ -92,6 +107,20 @@ public final class UnitBook {
         return Optional.empty();
     }
 
+    /** The defence readout; a rising alarm sounds once for the commander. */
+    public static void defence(DefenceView msg) {
+        if (!TacticalView.active) return;
+        if (msg.state().ordinal() > defence.state().ordinal()) {
+            float pitch = msg.state() == com.cybersicilian.exile.rules.command.Alarm.State.BATTLE ? 0.5F : 0.7F;
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BELL.value(), pitch, 0.6F));
+        }
+        defence = msg;
+    }
+
+    static DefenceView defence() {
+        return defence;
+    }
+
     public static void alert(CommandNetwork.Alert msg) {
         if (!TacticalView.active) return;
         long now = Util.getMillis();
@@ -107,8 +136,12 @@ public final class UnitBook {
         PENDING.clear();
         ALERTS.clear();
         repairs = 0;
+        planned = 0;
         lacking = Map.of();
+        palette = Map.of();
+        spots = List.of();
         squads = List.of();
+        defence = DefenceView.NONE;
     }
 
     static Optional<UnitState> state(int id) {
@@ -128,5 +161,17 @@ public final class UnitBook {
 
     static Map<ResourceLocation, Integer> lacking() {
         return lacking;
+    }
+
+    static int planned() {
+        return planned;
+    }
+
+    static Map<ResourceLocation, Integer> palette() {
+        return palette;
+    }
+
+    static List<BlockPos> spots() {
+        return spots;
     }
 }

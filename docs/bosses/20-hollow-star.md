@@ -22,9 +22,10 @@ full in the dark it made. It doesn't fight to win. It fights to keep what it has
 
 ## Summon and arena
 
-**The call.** The four keys go into the Stellar Cannon's chargers. The Cannon fires when all four Reach gates run at
+**The call.** The four keys go into the Stellar Cannon's chargers, on the crown of the gun whose bore is the south
+pole's Rising ([../stellar-cannon.md](../stellar-cannon.md)). The Cannon fires when all four Reach gates run at
 full output in the same minute (the Acts 5+ mechanics draft, pending verdicts on #533). The shot opens a rift above
-the Cannon for one night. The group crosses the approach, which is drifting rubble where placed blocks crumble after
+the muzzle for one night, and the dead of the Vigil go up with it as ash. The group crosses the approach, which is drifting rubble where placed blocks crumble after
 100 ticks and Hollow motes drain Resonance. They come out on the **Landing**. The fight starts when a player steps
 off the Landing, or 600 ticks after the first player arrives, so nobody gets left behind.
 
@@ -32,7 +33,7 @@ off the Landing, or 600 ticks after the first player arrives, so nobody gets lef
 
 | Feature | Where | Size | What it is |
 | --- | --- | --- | --- |
-| The Landing | x −7..7, z −7..7 | 15×15 | A slab of overworld stone and scorched Cannon brass torn through with the shot. The **Homeward Ring** (radius 5, the four key lamps on its rim) is where stars are delivered in phases 1 and 2 |
+| The Landing | x −7..7, z −7..7 | 15×15 | A slab of the Cannon's crown, deepslate and scorched verdigris copper, torn through with the shot. The **Homeward Ring** (radius 5, the four key lamps on its rim) is where stars are delivered in phases 1 and 2 |
 | The field | x −24..24, z 9..52 | 14 islands | Rubble islands topped at y 0, 7-13 blocks across, with gaps of 2-4 blocks (all sprint-jumpable). Each has two raised outcrops 3-6 high and 3×3 to 5×5 on top, at least 7 blocks apart. Every point on the field is within 4 blocks of an outcrop |
 | The Star (phase 1) | x −12..12, y 2..26, z 56..80 | 24-block cube | Its front face (toward the Landing) is the **awake face** |
 | The Star (phase 3) | opens into a cross: centre x −12..12 z 48..72; front petal z 24..48; side petals x ±12..36; back petal z 72..96 | 24×24 arms at y 2..3 | The Star becomes the floor. The second Homeward Ring (radius 4) sits at the front petal's tip, z 27 |

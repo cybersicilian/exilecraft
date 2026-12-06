@@ -2459,7 +2459,7 @@
     {
       "id": "create:electron_tube",
       "act": 2,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 10,
       "station": "exile:workbench"
@@ -4913,10 +4913,10 @@
     },
     {
       "id": "create:schedule",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:workbench"
     },
     {

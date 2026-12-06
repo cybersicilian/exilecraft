@@ -122,10 +122,27 @@
           "weight": 10
         },
         {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 17.0,
+                "min": 10.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:amethyst_shard",
+          "quality": 1,
+          "weight": 12
+        },
+        {
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
           "expand": true,
-          "weight": 12,
+          "weight": 15,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -141,14 +158,14 @@
           "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
-          "weight": 15,
+          "weight": 8,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 10,
-                "max": 17
+                "min": 14,
+                "max": 20
               }
             }
           ]
@@ -171,22 +188,6 @@
         {
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
-          "expand": true,
-          "weight": 8,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 14,
-                "max": 20
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -210,8 +211,9 @@
           "weight": 3
         },
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true,
           "weight": 6,
           "functions": [
             {
@@ -225,38 +227,6 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 5
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
-          "expand": true,
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 5
-              }
-            }
-          ]
-        },
-        {
           "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "weight": 2,
@@ -510,13 +480,14 @@
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
           "expand": true,
+          "weight": 2,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
+                "min": 2,
+                "max": 5
               }
             }
           ]
@@ -525,13 +496,14 @@
           "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
+          "weight": 2,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
+                "min": 2,
+                "max": 5
               }
             }
           ]
@@ -642,6 +614,35 @@
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
           "expand": true,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 6,
           "functions": [
             {
@@ -656,6 +657,18 @@
         },
         {
           "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
           "weight": 4,
@@ -669,18 +682,6 @@
         {
           "type": "minecraft:item",
           "name": "create:andesite_alloy",
-          "weight": 4,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
           "weight": 3,
           "functions": [
             {
@@ -710,7 +711,7 @@
       "entries": [
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/copper",
+          "name": "c:nuggets/copper",
           "expand": true
         }
       ],

@@ -1,6 +1,7 @@
 {
   "skill": "recovery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Recovery. You sat down and got better. Doctors hate this.",
   "trained_by": "health you get back",
   "stations": "None",
@@ -11,8 +12,9 @@
   "bonuses": [
     {
       "stat": "recovery.healing",
-      "at99": 0.25,
-      "text": "healing"
+      "at99": 0.4,
+      "text": "healing",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,41 @@
           "id": "put_your_feet_up",
           "name": "Put Your Feet Up",
           "text": "sitting by a fire mends you slowly",
-          "level": 15
+          "level": 5,
+          "needs": "a campfire",
+          "how": "Sit by a fire to mend slowly."
         },
         {
           "id": "scab_over",
           "name": "Scab Over",
           "text": "bleeding stops sooner when you stand still",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: bleeding stops sooner when you stand still."
         },
         {
           "id": "walk_it_off",
           "name": "Walk It Off",
           "text": "a hurt leg mends as you walk",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: a hurt leg mends as you walk."
         },
         {
           "id": "warm_blood",
           "name": "Warm Blood",
           "text": "you mend in the cold",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: you mend in the cold."
         },
         {
           "id": "back_for_more",
           "name": "Back for More",
           "text": "the first time you're whole again after a fight, your stamina fills",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: the first time you're whole again after a fight, your stamina fills."
         }
       ]
     }

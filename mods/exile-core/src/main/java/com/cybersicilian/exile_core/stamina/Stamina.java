@@ -169,6 +169,9 @@ public final class Stamina {
         boolean enough = value >= cost;
         meter.value = Math.max(0.0F, value - cost);
         meter.lastSpend = now(player);
+        if (value > 0.0F && meter.value == 0.0F && !(player instanceof FakePlayer)) {
+            com.cybersicilian.exile_core.data.ActXpTable.award(player, com.cybersicilian.exile_core.skills.Senses.WINDED, null, 0);   // Self Awareness
+        }
         if (meter.value == 0.0F && !overreaches(player)) player.setSprinting(false);
         sync(player, !enough, false);
         return enough;
@@ -184,7 +187,8 @@ public final class Stamina {
     }
 
     private static float costFactor(ServerPlayer player) {
-        return (float) Math.clamp(1.0 - ExileSkills.bonus(player, "agility.stamina_cost"), 0.0, 1.0);
+        return (float) Math.clamp(1.0 - ExileSkills.bonus(player, "agility.stamina_cost"), 0.0, 1.0)
+                * com.cybersicilian.exile_core.skills.passive.PassiveWork.staminaCost(player);   // stamina passives (Fasting, Coaching…)
     }
 
     /** Used at the sprint transition as well as each tick; remote client players are not our meter. */
@@ -214,6 +218,13 @@ public final class Stamina {
         meter.lastMelee = now;
         for (Predicate<ServerPlayer> free : FREE_SWINGS) if (free.test(player)) return;
         spend(player, MELEE_COST);
+    }
+
+    /** Gives back some stamina, never past the maximum (a lick of salt, Licking). */
+    public static void restore(ServerPlayer player, float amount) {
+        if (!enabled(player) || amount <= 0) return;
+        meter(player).value = Math.min(max(player), meter(player).value + amount);
+        sync(player, false, false);
     }
 
     /** Fills the meter to its maximum (the second-wind flask's kill, #718). */
@@ -255,7 +266,9 @@ public final class Stamina {
             } else if (!FlawVerbs.tight(player)
                     && now(player) - meter.lastSpend >= REGEN_DELAY_TICKS * (Characters.has(player, FlawVerbs.SHORT_BREATH) ? 2 : 1)) {
                 float food = ExileXp.of(player).calories().fraction() < LOW_CALORIES ? LOW_CALORIE_REGEN_FACTOR : 1.0F;
-                meter.value = Math.min(max, meter.value + REGEN_PER_SECOND / TICKS_PER_SECOND * food);
+                food *= com.cybersicilian.exile_core.skills.passive.PassiveWork.staminaRegen(player);   // Bushcraft, Hitchhiking
+                float paced = 1.0F + (float) ExileSkills.bonus(player, "self_awareness.stamina_regained");   // Self Awareness: up to +25%
+                meter.value = Math.min(max, meter.value + REGEN_PER_SECOND / TICKS_PER_SECOND * food * paced);
             }
         }
         sync(player, false, false);

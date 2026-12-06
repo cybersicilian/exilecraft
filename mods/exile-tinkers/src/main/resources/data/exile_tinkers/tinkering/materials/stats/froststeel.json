@@ -24,6 +24,14 @@
       "durability": 600,
       "velocity": 0.05
     },
-    "tconstruct:maille": {}
+    "tconstruct:maille": {},
+    "exile_tinkers:shaft": {
+      "cast_delay": 10,
+      "spread": 1.5
+    },
+    "exile_tinkers:vessel_binding": {
+      "recharge": 25,
+      "burn": 0.8
+    }
   }
 }

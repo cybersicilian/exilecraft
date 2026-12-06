@@ -75,6 +75,17 @@ public final class CombatEvents {
         if (from != null && from != p) award(p, from, Skill.SENTINEL, event.getAmount() * SENTINEL_XP_PER_DAMAGE);
     }
 
+    /**
+     * A party member near a kill earns {@code share} of the foe's health in XP (docs/companies.md § The party), in
+     * the combat skill of what they hold: a gun Gunnery, a bow Archery, a weapon its class, anything else Warrior.
+     */
+    public static void shareKill(ServerPlayer member, net.minecraft.world.entity.LivingEntity dead, double share) {
+        ItemStack held = member.getMainHandItem();
+        Skill skill = held.is(GUNS) ? Skill.GUNNERY
+                : held.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem ? Skill.ARCHERY : classOf(held);
+        award(member, dead, skill == null ? Skill.WARRIOR : skill, dead.getMaxHealth() * XP_PER_DAMAGE * share);
+    }
+
     private static void award(ServerPlayer player, Entity other, Skill skill, double xp) {
         double gap = SkillRules.levelGapFactor(MobLevels.of(other, player, skill), ExileXp.of(player).level(skill));
         ExileXp.award(player, skill, xp * gap);

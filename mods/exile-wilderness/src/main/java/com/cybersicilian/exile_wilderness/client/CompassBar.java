@@ -1,10 +1,16 @@
 package com.cybersicilian.exile_wilderness.client;
 
+import com.cybersicilian.exile.rules.sense.Fidelity;
 import com.cybersicilian.exile.rules.survey.Readings.Instrument;
 import com.cybersicilian.exile.rules.world.Geo;
+import com.cybersicilian.exile_core.api.WantedStars;
 import com.cybersicilian.exile_core.geo.GeoFrames;
 import com.cybersicilian.exile_core.geo.GeoText;
+import com.cybersicilian.exile_core.skills.Senses;
 import com.cybersicilian.exile_core.survey.Survey;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskBanner;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.places.PlaceSync;
 import net.minecraft.client.DeltaTracker;
@@ -12,17 +18,28 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * The compass bar: needs a compass, carried or worn (Ian, 2026-12-02: "needs a compass, place names do show up
  * regardless, and a gps gets you coordinates"). A thin gilt line across the top of the screen shows which way you face, as a compass card unrolled (the dusk look,
  * 2026-12-02). Cardinals are letters (north in red, as on the needle), the points between are ticks, and the places you
- * have found nearby (villages, landmarks) and the Foundry are pips along it, fading toward the ends. Under it, the location tag names the region
+ * have found nearby (villages, landmarks) and the Foundry are pips along it, fading toward the ends. Under it, the location banner names the region
  * you're in and the river or lake you're standing in; it shows for a few seconds when you arrive somewhere, then fades
- * (Ian, 2026-12-01: "it should show briefly"), compass or not. A GPS writes your coordinates under the line. Outside the overworld the card swings about, as a compass does there,
- * and marks nothing.
+ * (Ian, 2026-12-01: "it should show briefly"), compass or not. It is a {@link DuskBanner}, the level-up banners' look and
+ * their animation (Ian, 2026-12-02: "Location banners should look like the level up banners"). A GPS writes your
+ * coordinates under the line. Outside the overworld the card swings about, as a compass does there, and marks nothing.
+ * How much the card tells you grows with Navigation ({@link Fidelity}, docs/progression/skills-niche-12.md; Ian,
+ * 2026-12-03): untrained it shows the four cardinals and drifts a little; at 20 the half-points and the places you have
+ * found; at 45 it holds steady with a tick every 15 degrees; at 70 a near place's pip is brighter than a far one; at 99
+ * it holds north in every world.
  *
  * Words on the HUD are against the pack's rule (docs/feedback.md); the location tag is Ian's exception (2026-11-29).
  */
@@ -32,14 +49,18 @@ public final class CompassBar {
     private static final int WIDTH = 182; // the hotbar's width
     private static final int HEIGHT = 11;
     private static final float SPAN = 100; // degrees from the centre to either end
+    /** How far the server marks found places (PlaceDiscovery's range, before Navigation widens it): far pips dim from here. */
+    private static final double REACH = 1024;
     private static final String[] POINTS = {"N", "", "E", "", "S", "", "W", ""};
     private static final int LINE = 9; // the gilt line's place, under the letters
     private static final int SHADE = 0x0A0705;
     private static final int GILT = 0xC9A45A;
     private static final int GOLD = 0xFFF0D58E;
     private static final int TAG = 0xFFEADFB8;
-    private static final int WATER = 0xFF9CC4E4;
-    private static final int BY = 0xFFB8B0A0;
+    /** The wanted stars' red. */
+    private static final int WANTED = 0xD8503C;
+    /** A party member's blue (RGB), on the bar and the minimap. */
+    static final int ALLY = 0x6FB0E8;
     /** How long the tag shows on arriving somewhere, and how long it takes to fade. */
     private static final long BRIEF_MS = 4000;
     private static final long FADE_MS = 1500;
@@ -66,7 +87,7 @@ public final class CompassBar {
         }
         float fade = brief();
         if (fade > 0) {
-            tag(g, mc.font, PlaceSync.current(), cx, y, fade);
+            DuskBanner.standing(tag(g, mc.font, PlaceSync.current(), player, cx, y + DuskBanner.CROWN, fade));
         }
     }
 
@@ -85,9 +106,12 @@ public final class CompassBar {
     /** The unrolled card. */
     private static void bar(GuiGraphics g, Minecraft mc, LocalPlayer player, DeltaTracker delta, int x0, int y0) {
         float facing = Mth.wrapDegrees(player.getViewYRot(delta.getGameTimeDeltaPartialTick(true)) + 180); // 0 = north
-        if (!mc.level.dimensionType().natural()) {
-            long t = mc.level.getGameTime();
+        int nav = Senses.navigation();
+        long t = mc.level.getGameTime();
+        if (!mc.level.dimensionType().natural() && !Fidelity.holdsNorth(nav)) {
             facing += (float) (Math.sin(t * 0.05) * 140 + Math.sin(t * 0.13) * 60); // no north here
+        } else {
+            facing += Fidelity.drift(nav) * (float) (Math.sin(t * 0.021) * 0.7 + Math.sin(t * 0.057) * 0.3); // an unpractised eye
         }
         int line = y0 + LINE;
         g.fill(x0, line + 1, x0 + WIDTH, line + 2, 0x78 << 24 | SHADE);
@@ -97,7 +121,7 @@ public final class CompassBar {
         Font font = mc.font;
         for (int deg = 0; deg < 360; deg += 15) {
             float rel = Mth.wrapDegrees(deg - facing);
-            if (Math.abs(rel) > SPAN) {
+            if (Math.abs(rel) > SPAN || deg % Fidelity.tickEvery(nav) != 0) {
                 continue;
             }
             int x = column(x0, rel);
@@ -112,7 +136,7 @@ public final class CompassBar {
             }
         }
         PlaceSync here = PlaceSync.current();
-        for (PlaceSync.Mark m : here.marks()) {
+        for (PlaceSync.Mark m : Fidelity.placesShown(nav) ? here.marks() : List.<PlaceSync.Mark>of()) {
             double dx = m.x() + 0.5 - player.getX();
             double dz = m.z() + 0.5 - player.getZ();
             if (dx * dx + dz * dz < 64) {
@@ -120,7 +144,19 @@ public final class CompassBar {
             }
             float rel = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(dx, -dz)) - facing);
             if (Math.abs(rel) <= SPAN) {
-                pip(g, column(x0, rel), y0 + HEIGHT / 2 - 1, m.kind(), fade(rel));
+                pip(g, column(x0, rel), y0 + HEIGHT / 2 - 1, m.kind(), Math.round(fade(rel) * Fidelity.nearness(nav, Math.sqrt(dx * dx + dz * dz), REACH)));
+            }
+        }
+        // Party members (Exile Core's companies, docs/companies.md): a small blue figure where each stands.
+        for (com.cybersicilian.exile_core.company.CompanyNet.Mark m : com.cybersicilian.exile_core.company.client.CompanyClient.marks()) {
+            double dx = m.x() - player.getX();
+            double dz = m.z() - player.getZ();
+            if (dx * dx + dz * dz < 16) {
+                continue; // beside you
+            }
+            float rel = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(dx, -dz)) - facing);
+            if (Math.abs(rel) <= SPAN) {
+                pip(g, column(x0, rel), y0 + HEIGHT / 2 - 1, "ally", fade(rel));
             }
         }
         // The lubber mark: where you face, a gold diamond on the line.
@@ -131,63 +167,95 @@ public final class CompassBar {
 
     /** How much of the tag shows (1 full, 0 none): a few seconds after arriving somewhere, then fading. */
     private static float brief() {
-        long since = System.currentTimeMillis() - PlaceSync.arrivedAt();
+        long since = System.currentTimeMillis() - Math.max(PlaceSync.arrivedAt(), WantedStars.changedAt());   // new stars show it again
         return since < BRIEF_MS ? 1f : Math.max(0f, 1f - (since - BRIEF_MS) / (float) FADE_MS);
     }
 
     /**
-     * The location tag, innermost place first: the building you stand in, the village or landmark (if any) or else the
-     * region, and beneath it, smaller, whose the building is, what it all lies in and the water you're on, and for a few seconds after the name
-     * changes, who discovered it first on the server. It brightens for a moment when a name changes; fade (1 = full)
-     * dims it all as it goes.
+     * The location banner, innermost place first: the building you stand in, the village or landmark (if any) or else
+     * the region, and beneath it, smaller, whose the building is, what it all lies in and the water you're on, and for a
+     * few seconds after the name changes, who discovered it first on the server. Its emblem says what the heading names.
+     * The banner plays in when you arrive; a name that changes while it shows settles in afresh. Fade (1 = full) is its
+     * going. Returns its bottom.
      */
-    private static void tag(GuiGraphics g, Font font, PlaceSync here, int cx, int y, float fade) {
+    private static int tag(GuiGraphics g, Font font, PlaceSync here, LocalPlayer player, int cx, int y, float fade) {
         PlaceSync.Building in = here.building();
         String top = !in.none() ? in.what().getString() : !here.place().isEmpty() ? here.place() : here.region();
         if (top.isEmpty()) {
-            return;
+            return y;
         }
-        String under = String.join(" \u00b7 ", java.util.stream.Stream.of(in.none() ? "" : here.place(),
+        String under = String.join(" \u00b7 ", Stream.of(in.none() ? "" : here.place(),
                         in.none() && here.place().isEmpty() ? "" : here.region(), here.water())
                 .filter(s -> !s.isEmpty()).toList());
-        long since = System.currentTimeMillis() - PlaceSync.changedAt();
-        float bright = since < 600 ? since / 600f : since < 6000 ? 1f : Math.max(0.7f, 1f - (since - 6000) / 3000f);
-        int alpha = Math.max(8, (int) (bright * fade * 255)) << 24;
-        g.drawString(font, top, cx - font.width(top) / 2, y, alpha | (TAG & 0xFFFFFF), true);
-        int line = y + 10;
+        long now = System.currentTimeMillis();
+        long since = now - PlaceSync.changedAt();
+        List<DuskBanner.Line> lines = new ArrayList<>();
         if (!in.none()) {
-            small(g, font, in.owner().getString(), cx, line, alpha | (TAG & 0xFFFFFF));
-            line += 8;
+            lines.add(new DuskBanner.Line(in.owner(), Dusk.TEXT, true));
         }
-        if (!under.isEmpty()) {
-            small(g, font, under, cx, line, alpha | (WATER & 0xFFFFFF));
-            line += 8;
-        }
+        lines.add(new DuskBanner.Line(Component.literal(under), Dusk.TEXT, true));
         if (!here.by().isEmpty() && since < 9000) { // who found it first, while the name is fresh
-            String by = net.minecraft.network.chat.Component.translatable("exile_wilderness.discovered_by", here.by()).getString();
-            small(g, font, by, cx, line, alpha | (BY & 0xFFFFFF));
+            lines.add(new DuskBanner.Line(Component.translatable("exile_wilderness.discovered_by", here.by()), Dusk.MUTED, true));
         }
+        int stars = WantedStars.stars();
+        if (stars > 0) { // how wanted you are here, GTA style (docs/crime/realm.md): red stars, the rest hollow
+            lines.add(new DuskBanner.Line(Component.literal("\u2605".repeat(stars) + "\u2606".repeat(WantedStars.MOST - stars)), WANTED, false));
+        }
+        String kind = !in.none() ? "village" : here.place().isEmpty() ? "region" : nearest(here, player);
+        DuskBanner.Banner banner = new DuskBanner.Banner(emblem(kind), Component.literal(top), lines, false);
+        long age = now - PlaceSync.arrivedAt();
+        return DuskBanner.draw(g, font, banner, cx, y, age, Math.min(age, since), fade);
     }
 
-    /** A centred line of the tag's small print. */
-    private static void small(GuiGraphics g, Font font, String text, int cx, int y, int argb) {
-        g.pose().pushPose();
-        g.pose().translate(cx, y, 0);
-        g.pose().scale(0.75f, 0.75f, 1);
-        g.drawString(font, text, -font.width(text) / 2, 0, argb, true);
-        g.pose().popPose();
+    /** The kind of the found place nearest you (the one you're in), a landmark if none is near. */
+    private static String nearest(PlaceSync here, LocalPlayer player) {
+        return here.marks().stream()
+                .filter(m -> !"foundry".equals(m.kind()) || player.distanceToSqr(m.x() + 0.5, player.getY(), m.z() + 0.5) < 256 * 256)
+                .min(Comparator.comparingDouble(m -> player.distanceToSqr(m.x() + 0.5, player.getY(), m.z() + 0.5)))
+                .map(PlaceSync.Mark::kind).orElse("landmark");
     }
 
-    /** A place's pip on the card: a little house for a village, a diamond for a landmark, a gold star for the Foundry. */
+    /** The banner's emblem: the place's pip, twice its size, in a dark diamond; a compass needle for a region. */
+    private static DuskBanner.Emblem emblem(String kind) {
+        return (g, cx, cy, a) -> {
+            DuskArt.diamond(g, cx, cy, 9, DuskArt.argb(Dusk.EDGE, a));
+            g.pose().pushPose();
+            g.pose().translate(cx - 0.5f, cy - 0.5f, 0);
+            g.pose().scale(2, 2, 1);
+            pip(g, 0, 0, kind, a);
+            g.pose().popPose();
+        };
+    }
+
+    /**
+     * A place's pip on the card: a little house for a village, a diamond for a landmark, a gold star for the Foundry, a
+     * blue figure for a party member, and
+     * (on the location banner) a compass needle, north in red, for a region.
+     */
     private static void pip(GuiGraphics g, int x, int y, String kind, int alpha) {
         int a = alpha << 24;
         switch (kind) {
+            case "region" -> {
+                int north = a | 0xE05A48, south = a | 0xF0E8D8;
+                g.fill(x, y - 3, x + 1, y - 1, north);
+                g.fill(x - 1, y - 1, x + 2, y, north);
+                g.fill(x - 1, y, x + 2, y + 1, a | (GOLD & 0xFFFFFF));
+                g.fill(x - 1, y + 1, x + 2, y + 2, south);
+                g.fill(x, y + 2, x + 1, y + 4, south);
+            }
             case "village" -> {
                 int c = a | 0x8FD06A;
                 g.fill(x, y - 3, x + 1, y - 2, c);
                 g.fill(x - 1, y - 2, x + 2, y - 1, c);
                 g.fill(x - 2, y - 1, x + 3, y, c);
                 g.fill(x - 1, y, x + 2, y + 3, c);
+            }
+            case "ally" -> {
+                int c = a | ALLY;
+                g.fill(x, y - 3, x + 1, y - 2, c);
+                g.fill(x - 1, y - 1, x + 2, y + 2, c);
+                g.fill(x - 1, y + 2, x, y + 4, c);
+                g.fill(x + 1, y + 2, x + 2, y + 4, c);
             }
             case "foundry" -> {
                 int c = a | (GOLD & 0xFFFFFF);

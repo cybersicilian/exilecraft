@@ -1,10 +1,8 @@
 {
   "variants": {
-    "powered=false": {
-      "model": "exile_core:block/fire_control"
-    },
-    "powered=true": {
-      "model": "exile_core:block/fire_control_on"
-    }
+    "facing=north": {"model": "exile_core:block/fire_control"},
+    "facing=east": {"model": "exile_core:block/fire_control", "y": 90},
+    "facing=south": {"model": "exile_core:block/fire_control", "y": 180},
+    "facing=west": {"model": "exile_core:block/fire_control", "y": 270}
   }
 }

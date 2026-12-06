@@ -1,6 +1,7 @@
 {
   "skill": "jumping",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Jumping. You left the ground. It was temporary.",
   "trained_by": "jumps that clear three blocks or land you a block higher",
   "stations": "None",
@@ -12,7 +13,8 @@
     {
       "stat": "jumping.jump_height",
       "at99": 0.15,
-      "text": "jump height"
+      "text": "jump height",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,41 @@
           "id": "hop_to_it",
           "name": "Hop To It",
           "text": "jumping costs no stamina",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: jumping costs no stamina."
         },
         {
           "id": "ledge_vault",
           "name": "Ledge Vault",
           "text": "jump at a ledge and you pull yourself onto it",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Jump at a ledge to pull yourself onto it."
         },
         {
           "id": "bounce",
           "name": "Bounce",
           "text": "land on a foe and you bounce off it",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Land on a foe to bounce off it."
         },
         {
           "id": "wall_kick",
           "name": "Wall Kick",
           "text": "jump off a wall you face",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Jump off a wall you face."
         },
         {
           "id": "pounce",
           "name": "Pounce",
           "text": "jump onto a foe from above and it's knocked down",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Jump onto a foe from above to knock it down."
         }
       ]
     }

@@ -23,6 +23,11 @@ culture (docs/naming.md) or the tongue's own `sounds`.
 | Umvuthi (`umvuthi`) | the Umvuthana | Umvuthana | |
 | Cinderspeech (`cinder`) | piglins and brutes | Piglin | Hollowtongue |
 | Between-speech (`between`) | endermen, spirits | Endling | |
+| Urun (`urun`) | nobody now: the order's old speech, cut on stones, posts and bells | | the Order's Cant, Vigil |
+
+Urun is a real language with its own grammar ([urun.md](urun.md)). Its texts are written in it by `tools/urun`,
+each word with the word of ours it stands for (`rukut|oak`), so a reader sees the words they know in Urun's own order
+and the rest as cut. Any tongue can be written that way.
 
 A new one is a file: `name`, `people` (a faction id), `culture` or `sounds`, `species` and `cultures` born to it,
 `speakers` (entity ids), `kin`, `mutters` (lang keys).

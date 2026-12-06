@@ -1,6 +1,7 @@
 {
   "skill": "napping",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Napping. Finally, something you're naturally gifted at.",
   "trained_by": "sleeping through the night, and sitting down for a while",
   "stations": "None",
@@ -10,14 +11,10 @@
   },
   "bonuses": [
     {
-      "stat": "napping.limb_healing_asleep",
-      "at99": 0.3,
-      "text": "limb healing while asleep"
-    },
-    {
-      "stat": "napping.calories_burned_overnight",
-      "at99": 0.2,
-      "text": "less calories burned overnight"
+      "stat": "napping.rested",
+      "at99": 0.5,
+      "text": "of your missing health back after a night's sleep",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +44,41 @@
           "id": "catnap",
           "name": "Catnap",
           "text": "a daytime lie-down in any bed heals limbs",
-          "level": 15
+          "level": 5,
+          "needs": "a bed",
+          "how": "Lie down in any bed in the daytime to heal limbs."
         },
         {
           "id": "sleep_talk",
           "name": "Sleep Talk",
           "text": "wake knowing what a townsfolk under the same roof dreamed: a want or a rumour",
-          "level": 30
+          "level": 25,
+          "needs": "a bed under the same roof as townsfolk",
+          "how": "Sleep and wake knowing what a townsperson under the same roof dreamed."
         },
         {
           "id": "well_rested",
           "name": "Well Rested",
           "text": "waking at home gives a morning buff for work",
-          "level": 50
+          "level": 40,
+          "needs": "your home bed",
+          "how": "Wake at home for a morning buff for work."
         },
         {
           "id": "early_bird",
           "name": "Early Bird",
           "text": "you wake on your own just before a raid or invasion",
-          "level": 70
+          "level": 65,
+          "needs": "a bed",
+          "how": "Works by itself: you wake on your own just before a raid or invasion."
         },
         {
           "id": "dream_walk",
           "name": "Dream Walk",
           "text": "once a night, look out from your bed as a ghost and see 32 blocks around it",
-          "level": 90
+          "level": 90,
+          "needs": "a bed",
+          "how": "Once a night, lie in bed and look out as a ghost 32 blocks around it."
         }
       ]
     }

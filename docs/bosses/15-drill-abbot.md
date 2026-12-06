@@ -1,8 +1,11 @@
 # The Drill Abbot
 
+> **Superseded (2026-12-03).** Ian found the old Act 9 trio flat and, by his cards, replaced it with a new one: this rung is now the Iron Harrier, [15-iron-harrier.md](15-iron-harrier.md). This plan and its model stay only until the Concord Engine is re-planned (#2074) and the old assets are retired (see the README roster).
+
 **Rung / act / level band:** rung 9 (second wave, any order with the Siege Loom and the Cannon Walker) / Act 9 /
 levels 75–85. **Fight:** 4 minutes (3.5 for a skilled group, 5 for a scraping win), 2 phases (3 in Dissonant).
-**Status:** new.
+**Status:** new (#563); model, skin and clips built (GeckoLib, 2026-12-03) with its Lay-brother's, no fight code
+yet.
 **Signature verb:** dig in: the spoil deck is the one arena floor on the ladder built to be dug, so cut a trench down
 to the plate across the Abbot's Undercut; the plume breaks into the open trench, the drill stalls in the floor, and
 the gearbox opens.
@@ -125,6 +128,16 @@ the drill spins (a second glow texture switched on by the synced `SPINNING` flag
 
 **Lay-brother** (the add, below): 24 px tall. Robe 10×16×8, hood 8×8×8 with a 2×2×1 glow eye, one roller 8×4×6 under
 the robe, a hand drill arm 4×4×10 ending in a 4/3/2 px stepped bit. 64×64 texture, same palette.
+
+**Built 2026-12-03** on the GeckoLib pipeline ([README § Building a boss's look](README.md#building-a-bosss-look-geckolib-2026-12-03)): the rig is `tools/textures/boss_drafts/drill_abbot_rig.py`
+(it writes the Lay-brother too), its clips, springs, hangs and effects `drill_abbot_moves.py`; `bosses.py --only drill_abbot` bakes them into Exile Frontier (`geo/entity/drill_abbot.geo.json`, `animations/entity/drill_abbot.animation.json`, `textures/entity/drill_abbot.png` with its `_glowmask` and `_cracks`),
+and `lay_brother`'s beside it. The right hand never leaves the drill's grip (the moves solve the arm to it), and the
+censer's chain is six pendulums (`hangs`), so it trails every lurch. Clips: `idle`, `roll`, `mark`, `spin_up`,
+`spin`, `charge`, `undercut`, `stall`, `tear_free`, `tread_pivot`, `spoil_throw`, `censer_raise`, `censer_sweep`,
+`descent`, `burrow`, `surface`, `summon`, `death`; the Lay-brother's `idle`, `walk`, `tamp`, `drill`, `death`. **The
+game's model still owes** (`DrillAbbotGeoModel`): the cleats (`tread_*_top` / `_bottom`) slid by the distance rolled,
+modulo their 6 px spacing; `bit_flutes` lit only while the bit spins; `arm_l`'s chain and censer hidden until phase 2;
+the `lantern` aimed at its target.
 
 ## Animations
 

@@ -1,0 +1,9 @@
+{
+  "epoch": 3,
+  "note": "The hive (2026-12-03, docs/globe.md § Burrows): the Outlands' burrows lead down into MineTorio's biter world, now the globe's layer at 1:2, whose floor turns from bedrock to mantle seam over the Undergarden.",
+  "dimensions": ["minecraft:overworld", "minetorio:biter_dimension"],
+  "replay": [
+    "exile_wilderness:layer_seams",
+    { "feature": "exile_wilderness:burrow", "max_inhabited_ticks": 6000 }
+  ]
+}

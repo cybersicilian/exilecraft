@@ -1,0 +1,11 @@
+{
+  "_comment": "Drunkenness and its morning after: Carousing's effect time (docs/progression/passives.md).",
+  "replace": false,
+  "values": [
+    "minecraft:nausea",
+    {
+      "id": "brewinandchewin:tipsy",
+      "required": false
+    }
+  ]
+}

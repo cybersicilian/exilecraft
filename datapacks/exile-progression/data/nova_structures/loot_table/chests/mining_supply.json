@@ -73,22 +73,6 @@
           "name": "minecraft:gunpowder"
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
-          "expand": true,
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 10
-              }
-            }
-          ]
-        },
-        {
           "type": "minecraft:item",
           "weight": 15,
           "functions": [
@@ -105,8 +89,9 @@
           "name": "minecraft:torch"
         },
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true,
           "weight": 15,
           "functions": [
             {

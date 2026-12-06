@@ -11,7 +11,9 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BooleanSupplier;
 
@@ -106,6 +108,17 @@ class SimClientTest {
         assertEquals(List.of("a"), ledger.deedsOf.get(5));
         assertEquals(List.of(), ledger.deedsOf.get(6));
         assertEquals(SimService.State.LIVE, c.status().state());
+    }
+
+    @Test
+    void aSeasonOnTheEconomySendsOnlyItsNameTheLandsAndWhoIsNear() {
+        SimClient c = made();
+        c.turn(new SimService.EconomyReport("Coral", Map.of("b-town", 22, "a-town", 7), Set.of("b-town")));
+        until(c, () -> seasons.contains(5));
+        assertEquals("{\"economy\":\"Coral\",\"lands\":{\"a-town\":7,\"b-town\":22},\"near\":[\"b-town\"]}",
+                ledger.reportOf.get(5));
+        turn(c);
+        assertEquals("", ledger.reportOf.get(6), "a plain season still sends no report");
     }
 
     @Test

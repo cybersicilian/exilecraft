@@ -30,7 +30,8 @@ public final class FoodStacks {
     /** The food profile of a stack, or null when it is not food. */
     public static Food food(ItemStack stack) {
         if (stack.isEmpty()) return null;
-        return FoodTable.INSTANCE.forStack(stack, stack.get(DataComponents.FOOD));
+        Food f = FoodTable.INSTANCE.forStack(stack, stack.get(DataComponents.FOOD));
+        return f != null && stack.has(ExileFood.CURED.get()) ? com.cybersicilian.exile.rules.Curing.cured(f) : f;
     }
 
     /** A food's shelf at the world's pace (docs/pacing.md): the food table's days times the pace's shelf life. */
@@ -41,9 +42,10 @@ public final class FoodStacks {
     /** Salt ({@code Pelts.SALTED}, from {@code SaltRecipe}) keeps a food this many times as long. */
     public static final double SALT_KEEPS = 3;
 
-    /** The shelf of this stack: its food's, lengthened when it is salted. */
+    /** The shelf of this stack: its food's, lengthened when it is cured (the larder) or salted. */
     public static Spoilage.Shelf shelf(ItemStack stack, Food f) {
         Spoilage.Shelf s = shelf(f);
+        if (s.rots() && stack.has(ExileFood.CURED.get())) return com.cybersicilian.exile.rules.Curing.curedShelf(s);
         if (!s.rots() || !stack.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) return s;
         return new Spoilage.Shelf(s.freshDays() * SALT_KEEPS, s.rotDays() * SALT_KEEPS, true);
     }

@@ -85,7 +85,9 @@ public final class OthersBeds {
             Pos p = room.interior().iterator().next();
             if (livedIn(level, new BlockPos(p.x(), p.y(), p.z()))) return true;
         }
-        return who != null && ExileServices.crimes().ownerOf(level, bed).filter(o -> !Characters.is(who, o)).isPresent();
+        // A housemate's building is the house's: a member may make a home in it (docs/companies.md § The house).
+        return who != null && ExileServices.crimes().ownerOf(level, bed)
+                .filter(o -> !Characters.is(who, o) && !com.cybersicilian.exile_core.company.Fellows.housemate(who, o)).isPresent();
     }
 
     /** Whether a townsperson sleeps in the bed's room, so it can't be claimed now. */

@@ -43,6 +43,7 @@ final class Vitals {
             for (Shock sh : ix.w.shocks()) {
                 if (sh.kind() != Shock.Kind.STARFALL || !sh.covers(seat)) continue;
                 PersonId p = h.holder().get();
+                if (ix.seated(p)) continue;
                 if (x.roll(h.id().v(), 7) * 1000 < sh.severity() && dying.add(p.v())) {
                     Head head = x.head(60, seat, p.v(), h.id().v());
                     x.emit(new PersonDied(crypt(x, ix.person(p).house(), head), p, Death.STARFALL));
@@ -50,7 +51,7 @@ final class Vitals {
             }
         }
         for (Person p : ix.s.people()) {
-            if (!p.alive() || dying.contains(p.id().v())) continue;
+            if (!p.alive() || dying.contains(p.id().v()) || ix.seated(p.id())) continue;
             double q = Power.deathChance(p.age(x.turn));
             LandId home = home(ix, p.house());
             int plague = 0;

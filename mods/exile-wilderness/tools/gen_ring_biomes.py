@@ -11,7 +11,8 @@ our own, so the global feature order stays acyclic (#199). Its ground comes from
 in the last step, not a surface rule. Landforms reuse the microbiomes' feature (#503). Trees are Dynamic Trees'
 (exile-core trees/exile_core/world_gen/default.json). Writes biomes, features, tags, spawn modifiers, lang and the Lens
 tour `ring-biomes`. Also writes the ring biomes' own blocks' resources (RingBlocks): Blackmoss Fen peat (#1708), its
-model, loot, tags, lang and slow-fuel burn time; its texture is tools/textures/designs_rings.py's.
+model, loot, tags, lang and slow-fuel burn time; its texture is tools/textures/designs_rings.py's. Stonewood Barrens
+petrified trunks (#1711): the family is tools/textures/blockdata.py's, the trunks and the heart's specimen are here.
 """
 import json
 import pathlib
@@ -103,6 +104,23 @@ def trees(name, configured, sapling, rarity):
         {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR"},
         {"type": "minecraft:block_predicate_filter", "predicate": {
             "type": "minecraft:would_survive", "state": {"Name": mc(sapling), "Properties": {"stage": "0"}}}},
+        {"type": "minecraft:biome"}])
+
+
+def column(name, layers, count):
+    """Standing columns (vanilla block_column) of (height, block) layers from the ground up, `count` per chunk where
+    the ground is solid: the Barrens' petrified trunks. A column cut short by something overhead loses its top."""
+    w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": "minecraft:block_column", "config": {
+        "direction": "up", "prioritize_tip": False,
+        "allowed_placement": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+        "layers": [{"height": span(h), "provider": one(b)} for h, b in layers]}})
+    return placed(name, i(name), [
+        {"type": "minecraft:count", "count": span(count)}, {"type": "minecraft:in_square"},
+        {"type": "minecraft:surface_water_depth_filter", "max_water_depth": 0},
+        {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR"},
+        {"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:all_of", "predicates": [
+            {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+            {"type": "minecraft:solid", "offset": [0, -1, 0]}]}},
         {"type": "minecraft:biome"}])
 
 
@@ -256,10 +274,16 @@ biome("tusk_steppe", "Tusk Steppe", "hardlands", "snowy_plains", "snowy_plains",
 biome("stonewood_barrens", "Stonewood Barrens", "outlands", "wooded_badlands", "wooded_badlands", 1.6, 0.0,
       {"grass_color": 0xA89060, "foliage_color": 0x9E8458, "sky": 0x9AAFD2},
       drop=["trees_badlands", "patch_sugar_cane_badlands", "patch_pumpkin", "patch_cactus_decorated"],
+      # After the ground, so the trunks stand on it (#1711): standing trunks with a heart a block or two up, and
+      # fallen ones broken into rounds, a heart now and then where the stone shows opal.
       add={TOP: [ground("barrens_ground", "stonewood_barrens",
                         [layer(patches(1662, "coarse_dirt", "red_sand", "coarse_dirt"), 1), layer("red_sandstone", 2)],
                         strata=(40, 3, [("orange_terracotta", 3), ("white_terracotta", 1), ("terracotta", 2),
-                                        ("red_terracotta", 2), ("light_gray_terracotta", 1), ("yellow_terracotta", 1)]))]},
+                                        ("red_terracotta", 2), ("light_gray_terracotta", 1), ("yellow_terracotta", 1)])),
+                 column("petrified_trunk", [((0, 1), i("petrified_log")), (1, i("petrified_heart")),
+                                            ((1, 4), i("petrified_log"))], (0, 2)),
+                 landform("petrified_deadfall", 4, shape="log", radius=(3, 6), height=(1, 2),
+                          body=one(i("petrified_log")), inner=one(i("petrified_heart")), inner_chance=0.04)]},
       creatures=[mob("minecraft:armadillo", 4, 1, 2)],
       mods={"naturalist": [mob("naturalist:vulture", 4, 1, 2), mob("naturalist:lizard", 6, 1, 2)]},
       tags=["c:is_badlands", "minecraft:is_badlands", "c:is_plateau", "c:is_dry/overworld", "c:is_hot/overworld"],
@@ -286,6 +310,16 @@ FUELS = ROOT / "data/neoforge/data_maps/item/furnace_fuels.json"
 fuels = json.loads(FUELS.read_text()) if FUELS.exists() else {"replace": False, "values": {}}
 fuels["values"][i("peat")] = {"burn_time": PEAT_BURN}
 w("data/neoforge/data_maps/item/furnace_fuels.json", fuels)
+
+# Petrified wood (#1711): the family's blocks and recipes are tools/textures/blockdata.py's (families.json
+# "petrified_wood"). Here: the heart's specimen. Breaking a trunk's heart with a pick can give agate's rough stone,
+# the geode nodule (Exile Core rockhounding, #315; docs/progression/gems.json); opal has no item yet (#1711 follow-up).
+merge_tag("block", f"{NS}:petrified_hearts", [i("petrified_heart")])
+w(f"data/{NS}/exile/specimens/stonewood.json", {
+    "_note": "Stonewood Barrens (#1711, Exile Core rockhound/SpecimenTable): the heart of a petrified trunk, broken "
+             "with a pick, can give a specimen. Only worldgen places a heart, and Silk Touch gives the plain log, so "
+             "each heart rolls once. Generated by tools/gen_ring_biomes.py.",
+    "exile_core:geode_nodule": {"in": f"#{NS}:petrified_hearts", "chance": 0.5, "xp": 30}})
 
 w(f"data/{NS}/tags/worldgen/biome/dense_fog.json", {"_comment": (
     "Biomes whose fog closes in (#1713, docs/biomes.md: the Fogwood's fog is its colour and distance, nothing else): "

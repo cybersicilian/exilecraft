@@ -61,7 +61,7 @@ cgs,cgs:nailgun,Nailgun,item,3,"a barrel, lock and stock (Exile Tinkers) on the 
 cgs,cgs:gatling,Gatling,item,4,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with a CGS steam engine and a belt",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats written into ntgl:weapon_component; recipe off
 cgs,cgs:blazegun,Blazegun,item,4,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with a blaze burner and a precision mechanism",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats written into ntgl:weapon_component; recipe off
 cgs,cgs:launcher,Launcher,item,5,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with a precision mechanism and a cobalt ingot",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats written into ntgl:weapon_component; recipe off
-cgs,cgs:frag_grenade,Frag Grenade,item,3,"brass and iron plates, gunpowder",exile:workbench,,,keep,none,,
+cgs,cgs:frag_grenade,Frag Grenade,item,-,cut,,,,cut,datapack,exile_core:clay_grenade,"one grenade: Exile Core's clay grenade, Act 1 (docs/explosives.md)"
 cgs,cgs:flintlock,Flintlock,item,-,none,,,,cut,datapack,irons_artifice:flintlock,one job each (docs/guns-and-brewing.md)
 cgs,cgs:revolver,Revolver,item,-,none,,,,cut,datapack,irons_artifice:blackpowder_revolver,one job each (docs/guns-and-brewing.md)
 cgs,cgs:shotgun,Shotgun,item,-,none,,,,cut,datapack,irons_artifice:blunderbuss,one job each (docs/guns-and-brewing.md)

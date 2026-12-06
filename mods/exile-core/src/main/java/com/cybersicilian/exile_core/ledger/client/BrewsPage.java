@@ -79,7 +79,7 @@ final class BrewsPage {
             hot.add(lx + 10, y - 1, pageW() - 16, 10, () -> selected = r.key(), null);
         }
         search.scroll().arrows(g, font, lx, bottom - 9, per, hot);
-        recipe(g, font, open, rx, top, hot, send);
+        recipe(g, font, open, rx, top, bottom, hot, send);
     }
 
     /** Marked or not, and the base it is brewed on. */
@@ -104,21 +104,37 @@ final class BrewsPage {
 
     private static Component salt(String id) { return Component.translatable("item.exile_core." + id.substring(id.indexOf(':') + 1)); }
 
-    /** The right page: what the brew makes, on what, how true it landed, its makings, and what you can do with it. */
-    private static void recipe(GuiGraphics g, Font font, AlchemyMemory.Recipe r, int x, int y, Hot hot,
+    /**
+     * The right page, one line each: what the brew makes, its base with how true it landed, its makings, and what you
+     * can do with it. Makings past the page fold into a "+N more" line whose tooltip names them (#1412).
+     */
+    private static void recipe(GuiGraphics g, Font font, AlchemyMemory.Recipe r, int x, int y, int bottom, Hot hot,
                                BiConsumer<Ledger.Action, String> send) {
-        y = wrap(g, font, name(r), x, y, INK) + 2;
-        ink(g, font, Component.translatable("exile_core.alchemy.card_base", base(r.mapId())), x, y, FADED);
-        y += 10;
-        ink(g, font, tr("accuracy", Math.round(r.accuracy() * 100)), x, y, FADED);
+        int w = pageW() - 6;
+        Component name = name(r);
+        ink(g, font, Component.literal(font.plainSubstrByWidth(name.getString(), w)), x, y, INK);
+        if (font.width(name) > w) hot.add(x, y - 1, w, 10, null, List.of(name));
+        y += 11;
+        String accuracy = Math.round(r.accuracy() * 100) + "%";
+        String onBase = Component.translatable("exile_core.alchemy.card_base", base(r.mapId())).getString();
+        ink(g, font, Component.literal(font.plainSubstrByWidth(onBase, w - font.width(accuracy) - 4)), x, y, FADED);
+        g.drawString(font, accuracy, x + w - font.width(accuracy), y, FADED, false);
+        hot.add(x + w - font.width(accuracy), y - 1, font.width(accuracy), 10, null, List.of(tr("accuracy", Math.round(r.accuracy() * 100))));
         y += 14;
         ink(g, font, tr("makings"), x, y, INK);
         y += 10;
-        for (Map.Entry<String, Integer> e : r.card().ingredients().entrySet()) {
-            y = making(g, font, ingredient(e.getKey()), e.getValue(), x, y);
-        }
-        for (Map.Entry<String, Integer> e : r.card().salts().entrySet()) {
-            y = making(g, font, salt(e.getKey()), e.getValue(), x, y);
+        List<Map.Entry<Component, Integer>> makings = new ArrayList<>();
+        r.card().ingredients().forEach((id, n) -> makings.add(Map.entry(ingredient(id), n)));
+        r.card().salts().forEach((id, n) -> makings.add(Map.entry(salt(id), n)));
+        int room = Math.max(1, (bottom - 3 * 11 - 6 - y) / 10);
+        int shown = makings.size() <= room ? makings.size() : room - 1;
+        for (int i = 0; i < shown; i++) y = making(g, font, makings.get(i).getKey(), makings.get(i).getValue(), x, y);
+        if (shown < makings.size()) {
+            List<Component> rest = makings.subList(shown, makings.size()).stream()
+                    .map(e -> (Component) Component.literal(e.getKey().getString() + " ×" + e.getValue())).toList();
+            ink(g, font, tr("more", rest.size()), x, y, FADED);
+            hot.add(x, y - 1, w, 10, null, rest);
+            y += 10;
         }
         y += 6;
         y = action(g, font, hot, tr(r.bookmarked() ? "unbookmark" : "bookmark"), tr("bookmark_tip"), x, y,

@@ -79,7 +79,7 @@ create,create:rose_quartz_block,,block,4,Rose quartz,exile:masonry_table,constru
 create,create:rose_quartz_tiles,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: rose-quartz-sheet
 create,create:small_rose_quartz_tiles,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: rose-quartz-sheet
 create,create:rose_quartz_lamp,,block,4,"Rose quartz, zinc, redstone",exile:workbench,engineering,22,keep,none,,Furniture (lamp); paced: material-acts
-create,create:electron_tube,,item,2,Polished rose quartz and iron sheet,exile:workbench,engineering,10,keep,none,,paced: material-acts
+create,create:electron_tube,,item,2,"Glass pane, copper wire and iron sheet; or polished rose quartz (Act 4) and iron sheet",exile:workbench,engineering,10,recipe,datapack,,paced: material-acts; the glass tube is the Act 2 road (#1896)
 create,create:transmitter,,item,1,"Copper sheet, lightning rod, redstone",exile:workbench,engineering,5,keep,none,,
 create,create:precision_mechanism,,item,2,Sequenced assembly on gold sheet (gold is Act 2),create:deployer,engineering,10,keep,none,,"Gates arms, steam engines and speed controllers to Act 2: a new verb at the gold act"
 create,create:incomplete_precision_mechanism,,item,2,Sequenced assembly,create:deployer,engineering,10,keep,none,,
@@ -261,7 +261,7 @@ create,create:track_observer,Train Observer,block,5,"Engineering 30; train casin
 create,create:controls,Train Controls,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,ring 5 recipe (#700)
 create,create:small_bogey,,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
 create,create:large_bogey,,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
-create,create:schedule,Train Schedule,item,4,Engineering 22; obsidian sheet and paper,exile:workbench,engineering,22,keep,none,,
+create,create:schedule,Train Schedule,item,5,Engineering 30; obsidian sheet and paper,exile:workbench,engineering,30,keep,none,,paced: train-schedule
 create,create:fake_track,,block,4,Internal,,,,hide,datapack,,
 create,create:packager,Packager,block,4,"Engineering 22; cardboard, iron, redstone and steel",exile:workbench,engineering,22,gate,datapack,,Steel added so package logistics open at Act 4 (storage ladder); ring 4 recipe (#700)
 create,create:repackager,,block,4,Engineering 22; from a packager,exile:workbench,engineering,22,keep,none,,
