@@ -281,7 +281,7 @@ naturalist,mob:naturalist:jungle_scorpion,Jungle Scorpion,mob,3,Found in jungle;
 naturalist,mob:naturalist:komodo_dragon,Komodo Dragon,mob,3,Found in jungle; level band 30 (spawn removed),,,,worldgen,datapack,"alexsmobs:komodo_dragon (venomous spit, tameable)",Duplicate animal; Varanus komodoensis. Page kept for eggs and kin
 naturalist,mob:naturalist:lion,Lion,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Panthera leo
 naturalist,mob:naturalist:lizard,Lizard,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Pogona vitticeps
-naturalist,mob:naturalist:mammoth,Mammoth,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Mammuthus primigenius
+naturalist,mob:naturalist:mammoth,Mammoth,mob,2,Found in snowy; level band 20,,,,keep,none,,"Scientific name Mammuthus primigenius; Naturalist 2.0.7 inherits the elephant pack: tame a calf with five cakes, fit an adult with a chest, sneak-use to open 25 cargo slots (#1715; in-game verification pending)"
 naturalist,mob:naturalist:mole,Mole,mob,0,Found in plains; level band 1,,,,keep,none,,Scientific name Talpa europaea
 naturalist,mob:naturalist:ostrich,Ostrich,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Struthio camelus
 naturalist,mob:naturalist:piranha,Piranha,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Pygocentrus nattereri
