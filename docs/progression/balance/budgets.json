@@ -1,0 +1,38 @@
+{
+  "_note": "Inputs to tools/progression/yardstick.py (docs/progression/balance.md). Role windows are Act 0's, as [low, high]; each act multiplies hits and share by rise_per_act. Caps hold on band only (Ian, 2026-12-06).",
+  "base_health": 20.0,
+  "player_base_attack": 1.0,
+  "rise_per_act": 1.118,
+  "_reference_hit": "the raw hit armour sets are compared on, and uptime is the share of a boss fight spent landing hits (dodging, phases, tells)",
+  "reference_hit": 10.0,
+  "roles": {
+    "swarm":      {"hits": [1, 2],  "share": [0.03, 0.05], "cap": 0.35},
+    "common":     {"hits": [3, 5],  "share": [0.08, 0.12], "cap": 0.35},
+    "skirmisher": {"hits": [2, 4],  "share": [0.06, 0.10], "cap": 0.35},
+    "bruiser":    {"hits": [8, 12], "share": [0.15, 0.20], "cap": 0.50}
+  },
+  "fights": {
+    "mid_boss": {"seconds": [30, 60],   "uptime": 0.6, "big_share": [0.20, 0.30]},
+    "boss":     {"seconds": [180, 360], "uptime": 0.4, "big_share": [0.30, 0.45]}
+  },
+  "_bosses": "Frontier bosses by entity class and act; their solo max health is read from the class's MAX_HEALTH line",
+  "bosses": {
+    "TollingRingEntity": 1, "SplinterMatriarchEntity": 2, "FoundryKeeperEntity": 4, "SlagRegentEntity": 5,
+    "GaleOrreryEntity": 5, "SelenarchEntity": 9, "VohrYmTeratEntity": 9, "KaplanEntity": 10
+  },
+  "_aliases": "role-table names that are not Tinkers ids, mapped to the Tinkers material the pack uses for them",
+  "aliases": {
+    "stone": "rock",
+    "cordage": "rawhide",
+    "hides and leather": "leather",
+    "cast iron": "pig_iron",
+    "queen's slime, cinderslime": "queens_slime",
+    "forgotten metal": "forgotten"
+  },
+  "_extra": "Tinkers materials the fight ladder opens in an act that the role table does not list",
+  "extra": {
+    "1": ["slimesteel"]
+  },
+  "_travelers_acts": "acts whose armour is traveler's (hide) gear: plating at 0.75 scale, as its tool definition has it",
+  "travelers_acts": [0]
+}

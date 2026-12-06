@@ -71,7 +71,25 @@ Computed by a tool from the data the pack already holds, never typed by hand:
 | Resistance pips | The act's armour materials and clothes (`material_resists`, `resistances.json`) |
 | Healing per minute | Food, brews, Warding at the act |
 
-Output: `docs/progression/balance/yardstick.json` and a generated table here. Tool: `tools/progression/yardstick.py`.
+Built 2026-12-06 (#2255): `python3 tools/progression/yardstick.py` writes
+[balance/yardstick.json](balance/yardstick.json) and the table [balance/yardstick.md](balance/yardstick.md), from
+[balance/budgets.json](balance/budgets.json) (role windows, the rise, aliases, the boss list); `--check` says whether
+they are current. It needs the Neo Tinkers jar in the Gradle cache (any exile-tinkers compile fetches it), so it is
+not in CI. It counts the best sword and plate set the role table opens by each act, at the act's skill level, and
+turns each role's budget into a mob's max health and raw damage. What it found:
+
+- **The player's damage grows only about x2.4 from Act 0 to Act 10** (plain sword DPS 9 to 22), and almost all of it
+  by Act 5: no Tinkers material opens after manyullyn until moonhorn in Act 9. Acts 6 to 8 add nothing to a sword.
+- **Armour stops at Act 5** (fiery plate, 20 armour), and Act 9's moonhorn adds only toughness. Vanilla's formula
+  then lets about 30% of a hit land, so mob damage from Act 5 on reaches you almost one-for-one.
+- So, on the plain kit, mob health across the game spans about x7 (a common: 17-28 at Act 0, 115-200 at Act 10), and
+  raw damage about x7. The steep curve has to come from modifiers, affixes and verbs, or from a gear ladder for
+  Acts 6-8 and 10 (prefabs and the later metals are not Tinkers materials yet).
+- **Every built boss is under its solo window** (3-6 minutes at 40% uptime): the Gale Orrery at a quarter of the
+  low end, the Tolling Ring and Matriarch at a third, Kaplan just at it. Either early boss fights are meant to be
+  shorter than 3 minutes, or they need more health: a call for Ian, checked by trials (#2077).
+
+Owed columns ([#2480](https://github.com/cybersicilian/exilecraft/issues/2480)): modifiers and affixes, ranged, magic, summoning, healing, hearts.
 
 ### 2. Budgets by role, rising steeply
 
@@ -81,6 +99,10 @@ A mob's role is how it threatens you; its level picks the act's yardstick. The w
 hits to kill and the hit's share each grow x1.118 an act, so by Act 10 both are about x3. An Act 10 common takes 9-15
 on-band hits and each of its hits takes a quarter to a third of you. Two caps keep it fair: a common's or skirmisher's
 hit never passes 35% of on-band health, and a bruiser's 50%; past a cap, the rest of the rise goes into hits to kill.
+**The caps hold only on band** (Ian, 2026-12-06: mobs "can absolutely deal more than 35% / 50% damage if they're
+massively out of difficulty"). A mob above your band hits by its own level's numbers against your kit, so a mob two
+or more acts up can take most of your health or kill you in one blow: that is the soft gate, and its red level mark
+is the warning.
 The late game asks for preparation (pips, the right weapon for the foe, broken limbs), which is where the verbs below
 come in.
 
@@ -168,7 +190,7 @@ affix is one of that act's verbs (no Act 2 elite that teleports).
 The pack is mostly played in groups. Bosses already scale health x(1 + 0.75(n-1)). **Ordinary mobs scale both ways
 (Ian's card, 2026-12-06): more of them and tougher.** Per extra player within 48 blocks, counted at spawn and capped
 at four players, defaults: spawn groups +35%, health +25% (x1.75 for four), elite chance +5 points. Damage is not
-scaled: the hit-share caps hold whatever the party size. Counted at spawn, so a solo player meeting a mob after the
+scaled: the on-band hit-share caps hold whatever the party size. Counted at spawn, so a solo player meeting a mob after the
 party leaves still faces the party's mob; that is the price of the place being shared.
 
 ## Death and recovery

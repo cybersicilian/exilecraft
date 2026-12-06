@@ -7610,7 +7610,8 @@ Plan in [balance.md](balance.md). Four cards:
 
 1. **Curve: steep rise.** An on-band fight gets about 25% harder each act (hits to kill and hit share each x1.118 an
    act, about x3 by Act 10), on top of new threat verbs each act. Agent caps for fairness: a common's hit never passes
-   35% of on-band health, a bruiser's 50%; past them the rise goes into hits to kill. Options were gentle (~10%),
+   35% of on-band health, a bruiser's 50%; past them the rise goes into hits to kill. The caps hold on band only (Ian,
+   2026-12-06): a mob massively above your level may hit far harder, up to a one-shot. Options were gentle (~10%),
    steady, steep.
 2. **A mob's level comes from the place first** (biome, structure, dimension, globe distance), the entity band as a
    fallback, never the player's act. Options were place first, mob type only, follow the player.
