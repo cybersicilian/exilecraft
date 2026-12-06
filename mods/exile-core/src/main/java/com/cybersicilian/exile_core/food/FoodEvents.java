@@ -145,7 +145,8 @@ public final class FoodEvents {
             return;
         }
         boolean exerting = player.isSprinting() || player.isSwimming();
-        data.calories().drain(PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0)));
+        data.calories().drain(PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0))
+                * com.cybersicilian.exile_core.skills.Overachiever.appetite(player));   // No Days Off (#2421)
 
         // The vanilla food level is a gauge only: 1..20, never 0, so vanilla's own starvation never runs.
         FoodData vanilla = player.getFoodData();

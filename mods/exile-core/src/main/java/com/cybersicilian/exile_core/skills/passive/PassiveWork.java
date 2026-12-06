@@ -145,7 +145,8 @@ public final class PassiveWork {
         if (amount <= 0 || !NicheActs.real(user)) return amount;
         ServerPlayer p = (ServerPlayer) user;
         double skip = Math.min(Passives.MOST, Passives.own(p, Kind.WEAR,
-                pv -> pv.items() != null && pv.items().test(stack.getItemHolder()), Cue.Hit.NONE));
+                pv -> pv.items() != null && pv.items().test(stack.getItemHolder()), Cue.Hit.NONE)
+                + com.cybersicilian.exile_core.skills.Overachiever.spareWear(p));   // Muscle Memory (#2421)
         if (skip <= 0) return amount;
         int kept = amount;
         for (int i = 0; i < amount; i++) if (p.getRandom().nextDouble() < skip) kept--;
