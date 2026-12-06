@@ -106,10 +106,12 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   the height being tried instead is further off wherever one hides a y (Tectonic's mountain ridges, a noise with
   `y_scale` 1): on BC2027, `/exile_wilderness drainage bench` found 187 of 1,500 heights different, and over 300 cells
   the plain read 2.3 blocks from the real ground on average (97 at worst) against the cached read's 0.8 (17 at worst,
-  0.7 low on average), at a fortieth of the time. The ground is found from the full final density (a coarse scan of the smooth density, then 8-block steps
-  and a bisection): the smooth density alone, which vanilla's aquifers read, strayed 16 blocks on average and 70 at
-  worst from this pack's ground (Tectonic, the Boundary Seas' coast), leaving streams in the air or buried. Rain is
-  the climate's humidity.
+  0.7 low on average), at a fortieth of the time. The ground is found from the full final density (a coarse scan of
+  the smooth density, then its value on the noise cells' corners, with the top block where the line between two
+  corners crosses zero, as chunk fill interpolates a cell; #1619: bisecting the point density read about a block low):
+  the smooth density alone, which vanilla's aquifers read, strayed 16 blocks on average and 70 at worst from this
+  pack's ground (Tectonic, the Boundary Seas' coast), leaving streams in the air or buried. Rain is the climate's
+  humidity.
   A priority-flood from the sea past the land's circle gives every cell the water top it would stand at with every
   basin filled, and the neighbour toward the sea over the lowest pass. Every cell drains to the sea that way.
 - **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (12) cells of
