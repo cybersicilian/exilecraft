@@ -1,6 +1,7 @@
 {
   "skill": "sprinting",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Sprinting. Running, but with commitment.",
   "trained_by": "distance sprinted",
   "stations": "None",
@@ -11,8 +12,9 @@
   "bonuses": [
     {
       "stat": "sprinting.stamina_spent_sprinting",
-      "at99": 0.25,
-      "text": "less stamina spent sprinting"
+      "at99": 0.6,
+      "text": "less stamina spent sprinting",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,41 @@
           "id": "corner",
           "name": "Corner",
           "text": "turn at a sprint without slowing",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Turn at a sprint without slowing."
         },
         {
           "id": "barge",
           "name": "Barge",
           "text": "sprint into a foe and it's shoved aside",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Sprint into a foe to shove it aside."
         },
         {
           "id": "kick_up_dust",
           "name": "Kick Up Dust",
           "text": "start a sprint and foes behind you lose sight of you for a second",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Start a sprint; foes behind you lose sight of you for a second."
         },
         {
           "id": "slide",
           "name": "Slide",
           "text": "crouch at a sprint to slide under a low gap",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Crouch at a sprint to slide under a low gap."
         },
         {
           "id": "relay",
           "name": "Relay",
           "text": "an ally you sprint past runs as fast as you for ten seconds",
-          "level": 90
+          "level": 90,
+          "needs": "an ally",
+          "how": "Sprint past an ally; they run as fast as you for ten seconds."
         }
       ]
     }

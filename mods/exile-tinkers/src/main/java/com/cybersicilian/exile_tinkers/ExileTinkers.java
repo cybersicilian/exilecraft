@@ -29,6 +29,7 @@ public final class ExileTinkers {
     public ExileTinkers(IEventBus modBus, ModContainer container) {
         TinkersItems.register(modBus);
         com.cybersicilian.exile_tinkers.classtools.ClassTools.register(modBus);   // the class tools' verbs (#542)
+        com.cybersicilian.exile_tinkers.vessel.Vessels.register(modBus);   // wands and staves (#736)
         com.cybersicilian.exile_tinkers.act0.Act0.register(modBus);
         com.cybersicilian.exile_tinkers.forge.Forge.register(modBus);
         com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
@@ -36,6 +37,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.vise.Vise.register(modBus);
         com.cybersicilian.exile_tinkers.look.Looks.register(modBus);
         com.cybersicilian.exile_tinkers.prefab.Prefabs.register(modBus);
+        com.cybersicilian.exile_tinkers.prefab.LegendaryLoot.register(modBus);
         com.cybersicilian.exile_tinkers.resist.MaterialResists.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoldPour.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoltenMetals.register(modBus);
@@ -51,6 +53,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.DisplaceModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Hushed.register();
         com.cybersicilian.exile_tinkers.modifier.WreckingModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Shrouded.register();
         com.cybersicilian.exile_tinkers.modifier.SonicWard.register();
         com.cybersicilian.exile_tinkers.station.Worktops.register();

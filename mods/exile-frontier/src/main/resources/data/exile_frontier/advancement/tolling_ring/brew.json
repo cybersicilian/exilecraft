@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/stove",
+  "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
       "id": "exile_core:draught"

@@ -1,6 +1,7 @@
 {
   "skill": "archery",
   "area": "fight",
+  "importance": 2,
   "trained_by": "fighting with bows and crossbows",
   "stations": "None",
   "root": {
@@ -11,12 +12,14 @@
     {
       "stat": "archery.damage",
       "at99": 0.5,
-      "text": "bow damage"
+      "text": "bow damage",
+      "kind": "custom"
     },
     {
       "stat": "archery.draw_speed",
       "at99": 0.3,
-      "text": "draw speed"
+      "text": "draw speed",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +45,41 @@
           "id": "hold_breath",
           "name": "Hold Breath",
           "text": "hold steady while fully drawn",
-          "level": 15
+          "level": 5,
+          "needs": "a bow or crossbow",
+          "how": "Draw fully and hold; your aim steadies."
         },
         {
           "id": "weak_spot",
           "name": "Weak Spot",
           "text": "headshots crit",
-          "level": 30
+          "level": 25,
+          "needs": "a bow or crossbow",
+          "how": "Shoot a foe in the head for a critical hit."
         },
         {
           "id": "arc_shot",
           "name": "Arc Shot",
           "text": "the arrow's path shows while you draw",
-          "level": 50
+          "level": 40,
+          "needs": "a bow",
+          "how": "Draw a bow and the arrow's path shows."
         },
         {
           "id": "piercing",
           "name": "Piercing",
           "text": "arrows pierce one",
-          "level": 70
+          "level": 65,
+          "needs": "a bow",
+          "how": "Works by itself: your arrows pass through one foe."
         },
         {
           "id": "deadeye",
           "name": "Deadeye",
           "text": "time slows while fully drawn",
-          "level": 90
+          "level": 90,
+          "needs": "a bow",
+          "how": "Draw fully and time slows."
         }
       ]
     },
@@ -78,31 +91,41 @@
           "id": "quick_draw",
           "name": "Quick Draw",
           "text": "fire while sprinting",
-          "level": 15
+          "level": 5,
+          "needs": "a bow",
+          "how": "Fire a bow while sprinting."
         },
         {
           "id": "split_shot",
           "name": "Split Shot",
           "text": "loose at two marked targets at once",
-          "level": 30
+          "level": 25,
+          "needs": "a bow",
+          "how": "Mark two targets, then loose one arrow at both."
         },
         {
           "id": "rain",
           "name": "Rain",
           "text": "arrows fired upward fall as a volley",
-          "level": 50
+          "level": 40,
+          "needs": "a bow",
+          "how": "Shoot upward; the arrow falls as a volley."
         },
         {
           "id": "barrage",
           "name": "Barrage",
           "text": "hold to fire repeatedly",
-          "level": 70
+          "level": 65,
+          "needs": "a bow",
+          "how": "Hold the use button to loose arrows over and over."
         },
         {
           "id": "stormfront",
           "name": "Stormfront",
           "text": "Rain arrows carry your coating",
-          "level": 90
+          "level": 90,
+          "needs": "a bow and a coated arrow",
+          "how": "Works by itself: Rain volleys carry your arrow's coating."
         }
       ]
     },
@@ -114,31 +137,41 @@
           "id": "snare_arrows",
           "name": "Snare Arrows",
           "text": "slow on hit",
-          "level": 15
+          "level": 5,
+          "needs": "a bow",
+          "how": "Works by itself: arrows slow what they hit."
         },
         {
           "id": "tripwire",
           "name": "Tripwire",
           "text": "craft tripwire traps",
-          "level": 30
+          "level": 25,
+          "needs": "string and a hook",
+          "how": "Craft tripwire traps."
         },
         {
           "id": "smoke_arrows",
           "name": "Smoke Arrows",
           "text": "a cloud that blocks sight",
-          "level": 50
+          "level": 40,
+          "needs": "a bow and a smoke arrow",
+          "how": "Shoot a smoke arrow to leave a cloud that blocks sight."
         },
         {
           "id": "net_arrows",
           "name": "Net Arrows",
           "text": "ground flyers",
-          "level": 70
+          "level": 65,
+          "needs": "a bow and a net arrow",
+          "how": "Shoot a net arrow to bring a flyer down."
         },
         {
           "id": "hunter_s_mark",
           "name": "Hunter's Mark",
           "text": "everyone in your group sees a marked target through walls",
-          "level": 90
+          "level": 90,
+          "needs": "a bow",
+          "how": "Mark a target; your group sees it through walls."
         }
       ]
     }

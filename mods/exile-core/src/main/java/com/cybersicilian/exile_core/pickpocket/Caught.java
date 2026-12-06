@@ -53,6 +53,20 @@ record Caught(boolean byMark, List<UUID> witnesses) {
         return new Caught(byMark, List.copyOf(seen));
     }
 
+    /**
+     * The chance {@link #judge} would find nobody catching a lift now: the same watchers and the same odds, as one
+     * figure ({@link PickpocketRules#cleanChance}).
+     */
+    static double clean(ServerLevel level, ServerPlayer p, LivingEntity v, int skill) {
+        Sight sight = ExileServices.sight();
+        double mark = Shadowing.blind(p, v, level.getGameTime()) ? 0 : sight.noticed(v, p);
+        List<Double> others = new ArrayList<>();
+        for (LivingEntity e : sight.witnesses(level, p, WITNESS_RADIUS)) {
+            if (e != v && !(e instanceof Player)) others.add(sight.noticed(e, p));
+        }
+        return PickpocketRules.cleanChance(mark, others, skill);
+    }
+
     /** What follows: Innocent Face, the report, the grudge, the mark's cry. */
     void follow(ServerLevel level, ServerPlayer p, LivingEntity v, boolean plant, long value) {
         if (witnesses.isEmpty()) return;

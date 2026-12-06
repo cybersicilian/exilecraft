@@ -1,0 +1,40 @@
+{
+ "_doc": "The Iron Harrier's own particles (#2079): the ornithopter's matter, apart from the Foreman's steam and the Leviathan's spoil. Feathers of engine soot, threads off a rent sail, steel-white sparks off its beak, bomb smoke and the flak burst, dust under its beats, and Dissonant's blue afterburner flame. Each is exile_frontier:iron_harrier/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/iron_harrier/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/iron_harrier.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["iron_harrier"],
+ "particles": {
+  "soot": {
+   "_doc": "Engine soot from its vents and its horn: a dark feather of smoke that thins as it trails.",
+   "frames": 4, "pick": "age", "life": [16, 28], "size": [0.12, 0.24], "scale": [0.7, 1.1, 1.5],
+   "alpha": [0.9, 0.6, 0], "gravity": -0.002, "friction": 0.9
+  },
+  "thread": {
+   "_doc": "A loose thread of sailcloth off a rent panel, curling as it drifts down.",
+   "frames": 3, "pick": "random", "life": [30, 50], "size": [0.06, 0.1], "gravity": 0.004, "friction": 0.96,
+   "spin": 0.15
+  },
+  "spark": {
+   "_doc": "Steel on stone or iron: a white spark off its beak or talons that forks and dies gold.",
+   "frames": 4, "pick": "age", "life": [6, 12], "size": [0.05, 0.09], "gravity": 0.03, "friction": 0.9, "glow": true
+  },
+  "smoke": {
+   "_doc": "Bomb smoke: a grey billow out of the open bay, and after each burst.",
+   "frames": 4, "pick": "age", "life": [20, 34], "size": [0.2, 0.34], "scale": [0.6, 1.2, 1.7],
+   "alpha": [0.9, 0.7, 0], "gravity": -0.004, "friction": 0.9
+  },
+  "dust": {
+   "_doc": "Sand and dust kicked up under a downbeat or a crash: a pale billow that rolls out.",
+   "frames": 4, "pick": "age", "life": [18, 30], "size": [0.2, 0.35], "scale": [0.6, 1.3, 1.8],
+   "alpha": [0.9, 0.6, 0], "gravity": 0.001, "friction": 0.86
+  },
+  "flame": {
+   "_doc": "Dissonant's afterburner: a white heart that burns blue and tears away behind it.",
+   "frames": 4, "pick": "age", "life": [6, 12], "size": [0.14, 0.22], "scale": [0.8, 1.3, 1.6], "alpha": [1, 0.9, 0],
+   "friction": 0.88, "glow": true
+  },
+  "flak": {
+   "_doc": "A bomb's burst: an orange flash that opens into a ring of dark smoke, seen far off.",
+   "frames": 4, "pick": "age", "life": [8, 12], "size": [0.6, 0.8], "scale": [0.6, 1.4, 1.8], "alpha": [1, 0.8, 0],
+   "glow": true, "far": true
+  }
+ }
+}

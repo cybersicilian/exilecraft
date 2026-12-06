@@ -10,6 +10,7 @@ import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.role.Roles;
+import com.cybersicilian.exile_command.skill.Commanding;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -42,7 +43,7 @@ public final class Orders {
 
     /**
      * Orders the units with these entity ids. Units that can't be ordered (not commandable, not this player's,
-     * out of range or out of sight) are skipped; an order whose target is out of sight orders nobody. With
+     * out of range or out of sight, unless Commanding's Runners carries the order to them) are skipped; an order whose target is out of sight orders nobody. With
      * {@code queue}, a MOVE or ATTACK_MOVE is added after a unit's current waypoints instead of replacing them.
      * STANCE sets {@code stance} on each unit's order (a unit with none holds where it stands). Returns how many
      * units took the order.
@@ -125,7 +126,9 @@ public final class Orders {
         List<PathfinderMob> units = new ArrayList<>();
         for (int id : ids) {
             Entity e = level.getEntity(id);
-            if (e != null && Sight.commandable(e, player) && look.sees(level, e)) units.add((PathfinderMob) e);
+            if (e != null && Sight.commandable(e, player) && (look.sees(level, e) || Commanding.runners(player, look, e))) {
+                units.add((PathfinderMob) e);
+            }
         }
         return units;
     }

@@ -23,12 +23,15 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /**
  * Selling and bartering at the shop counter ({@link ShopCounter}). The client moves goods on and off the counter,
  * sells it (or one stack straight from the inventory), and asks for quotes: what the merchant pays for each stack
- * in the inventory and on the counter, and which are market goods. Quotes come from the server because prices do
- * (town markets, {@link ShopValues}).
+ * in the inventory and on the counter, and which are market goods or marked goods this merchant turns away. Quotes
+ * come from the server because prices do (town markets, {@link ShopValues}).
  */
 public final class CounterTrade {
-    /** Quote kinds: the merchant won't buy it, buys it, or it's a market good (privileged). */
-    public static final byte NONE = 0, BUYS = 1, MARKET = 2;
+    /**
+     * Quote kinds: the merchant won't buy it, buys it, it's a market good (privileged), or it bears an owner's mark and
+     * this is an honest merchant ({@link ShopValues#refuses}: only a fence buys it).
+     */
+    public static final byte NONE = 0, BUYS = 1, MARKET = 2, MARKED = 3;
     /** Quotes cover menu slots 3 to 47: the inventory, then the counter. */
     public static final int QUOTED = 45, FIRST_QUOTED = 3;
 
@@ -138,6 +141,7 @@ public final class CounterTrade {
         Slot from = m.getSlot(slot);
         if (!from.hasItem()) return;
         if (isInventory(slot)) {
+            if (ShopValues.refuses(p, m, from.getItem())) ShopValues.refused(p, from.getItem());
             from.set(((SimpleContainer) ShopCounter.of(m)).addItem(from.getItem().copy()));
         } else if (ShopCounter.isCounter(slot)) {
             ItemStack s = from.getItem().copy();
@@ -219,9 +223,10 @@ public final class CounterTrade {
         for (int i = 0; i < QUOTED; i++) {
             int slot = FIRST_QUOTED + i;
             if (slot >= m.slots.size()) break;
-            Optional<ShopValues.Quote> q = ShopValues.quote(p, m, m.getSlot(slot).getItem());
+            ItemStack stack = m.getSlot(slot).getItem();
+            Optional<ShopValues.Quote> q = ShopValues.quote(p, m, stack);
             copper[i] = q.map(ShopValues.Quote::copper).orElse(0L);
-            kind[i] = q.isEmpty() ? NONE : q.get().market() ? MARKET : BUYS;
+            kind[i] = q.isPresent() ? q.get().market() ? MARKET : BUYS : ShopValues.refuses(p, m, stack) ? MARKED : NONE;
         }
         ToClient.send(p, new Quotes(m.containerId, copper, kind));
     }

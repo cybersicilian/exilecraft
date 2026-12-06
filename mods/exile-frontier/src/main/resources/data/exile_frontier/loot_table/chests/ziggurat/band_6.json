@@ -128,6 +128,117 @@
           "weight": 3
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.03
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:divine_helmet",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 4
+                  }
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:leather"
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:divine_chestplate",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 4
+                  }
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:leather"
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:divine_leggings",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 4
+                  }
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:leather"
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:divine_boots",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "tier": {
+                    "min": 2,
+                    "max": 4
+                  }
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:leather"
+                }
+              ]
+            },
+            {
+              "function": "exile_tinkers:legendary_grade"
+            }
+          ]
+        }
+      ]
     }
   ],
   "random_sequence": "exile_frontier:chests/ziggurat/band_6"

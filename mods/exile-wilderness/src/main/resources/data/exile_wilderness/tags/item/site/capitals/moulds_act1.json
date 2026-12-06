@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "exile_core:axe_head_mould",
+      "required": false
+    },
+    {
+      "id": "exile_core:blade_mould",
+      "required": false
+    },
+    {
+      "id": "exile_core:ingot_mould",
+      "required": false
+    },
+    {
+      "id": "exile_core:pick_head_mould",
+      "required": false
+    },
+    {
+      "id": "tconstruct:pattern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_brick",
+      "required": false
+    }
+  ]
+}

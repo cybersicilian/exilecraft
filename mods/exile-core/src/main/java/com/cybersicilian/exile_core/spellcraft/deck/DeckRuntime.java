@@ -21,6 +21,9 @@ import java.util.WeakHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
@@ -46,7 +49,7 @@ public final class DeckRuntime {
     private static final float FAN_DEGREES = 30;
 
     /** The test wand: six slots, one card per cast, a short delay, a full burn and no school (Building order 3). */
-    public static final Vessel.Stats TEST_WAND = new Vessel.Stats(new Vessel.Crystal(6, 1, Optional.empty()),
+    public static final Vessel.Stats TEST_WAND = new Vessel.Stats(new Vessel.Crystal(6, 1, Set.of()),
             new Vessel.Shaft(8, 0), new Vessel.Binding(20, 1f), false, false);
 
     public static void init() {
@@ -118,6 +121,21 @@ public final class DeckRuntime {
     /** The outcome, how many payloads went off now (follow-ups go off later), and whether the wand now recharges. */
     public record Played(Outcome outcome, int fired, boolean recharge) {}
 
+    /**
+     * A vessel item's use (the test wand, Exile Tinkers' wand and staff): plays the next cast of the held vessel's
+     * deck, then cools the item down for its shaft's cast delay, or its binding's recharge when the deck ran out.
+     */
+    public static InteractionResultHolder<ItemStack> use(Player player, InteractionHand hand, Vessel.Stats stats) {
+        ItemStack vessel = player.getItemInHand(hand);
+        if (player.getCooldowns().isOnCooldown(vessel.getItem())) return InteractionResultHolder.fail(vessel);
+        if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.success(vessel);
+        Played r = play(sp, vessel, stats);
+        if (r.outcome() == Outcome.BEYOND) return InteractionResultHolder.fail(vessel);
+        player.getCooldowns().addCooldown(vessel.getItem(),
+                r.recharge() ? stats.binding().recharge() : stats.shaft().castDelay());
+        return InteractionResultHolder.consume(vessel);
+    }
+
     /** One use of {@code wand} by {@code p}: draws, gates, pays charges, fires, and moves the deck on. */
     public static Played play(ServerPlayer p, ItemStack wand, Vessel.Stats stats) {
         List<ItemStack> stacks = cards(wand);
@@ -134,12 +152,17 @@ public final class DeckRuntime {
         }
         Set<Card.Payload> spent = spendCharges(p, laid, shot);
         store(wand, stacks);
-        int fired = walk(new Cast(p, laid, spent), shot, Origin.caster(p), 1f).size();
+        Cast c = new Cast(p, laid, spent, stats.binding().burn(), stats.shaft().spread());
+        int fired = walk(c, shot, Origin.caster(p), 1f).size();
         return new Played(Outcome.CAST, fired, cast.recharge());
     }
 
-    /** One cast in flight: who, the cards, and the found cards that had no charge left. */
-    record Cast(ServerPlayer caster, Laid laid, Set<Card.Payload> spent) {}
+    /**
+     * One cast in flight: who, the cards, the found cards that had no charge left, and the vessel's burn (the share of
+     * each card's Resonance it costs) and spread (degrees off true, each shot). Follow-ups keep both: a Trigger's
+     * card costs what its wand's binding says, however late it goes off.
+     */
+    record Cast(ServerPlayer caster, Laid laid, Set<Card.Payload> spent, float burn, float spread) {}
 
     /** Takes a charge from every found card in the shot; returns the ones that had none left (they fizzle). */
     private static Set<Card.Payload> spendCharges(ServerPlayer p, Laid laid, Shot shot) {
@@ -166,7 +189,7 @@ public final class DeckRuntime {
         switch (shot) {
             case Shot.Leaf l -> {
                 ItemStack s = c.laid().stacks().get(l.card());
-                if (s != null && !c.spent().contains(l.card())) out.addAll(fire(c.caster(), s, from, strength));
+                if (s != null && !c.spent().contains(l.card())) out.addAll(fire(c, s, spread(c, from), strength));
             }
             case Shot.Together t -> t.shots().forEach(x -> out.addAll(walk(c, x, from, strength)));
             case Shot.Fanned f -> {
@@ -199,27 +222,42 @@ public final class DeckRuntime {
     /** A divided cast's strength, for its spells' damage: on projectiles it spawned, and while it is being fired. */
     private static final Map<Entity, Float> STRENGTH = new WeakHashMap<>();
     private static float firing = 1f;
+    /** The burn of the vessel whose card is being fired, 1 when none is. */
+    private static float burning = 1f;
     /** How many cards have fizzled since the server started: a Repeat stops when one of its plays fizzles. */
     private static int fizzles;
 
     static int fizzles() { return fizzles; }
 
-    private static List<Projectile> fire(ServerPlayer p, ItemStack card, Origin from, float strength) {
+    /** {@code from} turned a random amount within the vessel's spread, each way: a shaft's aim, shot by shot. */
+    private static Origin spread(Cast c, Origin from) {
+        if (c.spread() <= 0) return from;
+        var rnd = c.caster().getRandom();
+        float yaw = (float) Math.toRadians((rnd.nextFloat() * 2 - 1) * c.spread());
+        float pitch = (float) Math.toRadians((rnd.nextFloat() * 2 - 1) * c.spread());
+        return from.aimed(from.dir().xRot(pitch).yRot(yaw).normalize());
+    }
+
+    private static List<Projectile> fire(Cast c, ItemStack card, Origin from, float strength) {
+        ServerPlayer p = c.caster();
         Optional<CardSource> src = sourceOf(card);
         if (src.isEmpty()) return List.of();
         List<Projectile> caught = new ArrayList<>();
         List<Projectile> outerCatch = catching;
         ServerPlayer outerFor = catchingFor;
         float outerStrength = firing;
+        float outerBurn = burning;
         catching = caught;
         catchingFor = p;
         firing = strength;
+        burning = c.burn();
         try {
             if (!src.get().fire(p, card, from)) fizzles++;
         } finally {
             catching = outerCatch;
             catchingFor = outerFor;
             firing = outerStrength;
+            burning = outerBurn;
         }
         if (!from.atCaster()) relocate(caught, Origin.caster(p), from);
         if (strength != 1f) caught.forEach(pr -> STRENGTH.put(pr, strength));
@@ -258,6 +296,13 @@ public final class DeckRuntime {
      * The strength a spell's damage goes out at: a third for each of a Divide's three casts, 1 otherwise. Damage
      * adapters pass the hit's direct entity (the projectile, or the caster for an instant spell).
      */
+    /**
+     * The share of its Resonance the card being fired costs: the vessel's binding burn while a deck card goes off, 1
+     * otherwise. Each mod's cost hook multiplies by it (Ars' cost event; Iron's cards settle the difference after the
+     * cast, {@code compat/irons/IronsCards}).
+     */
+    public static float burn() { return burning; }
+
     public static float strength(Entity direct) {
         Float s = direct == null ? null : STRENGTH.get(direct);
         return s != null ? s : firing;

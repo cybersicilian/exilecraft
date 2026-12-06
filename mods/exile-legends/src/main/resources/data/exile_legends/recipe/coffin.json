@@ -2,11 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PPP",
+    "SSS",
     "P P",
-    "PPP"
+    "SSS"
   ],
   "key": {
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    },
     "P": {
       "tag": "minecraft:planks"
     }

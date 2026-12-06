@@ -27,7 +27,7 @@ public final class StorehouseRegistry {
 
     public static final DeferredBlock<StorehouseControllerBlock> CONTROLLER = BLOCKS.registerBlock("storehouse_controller",
             StorehouseControllerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f)
-                    .sound(SoundType.WOOD).ignitedByLava());
+                    .sound(SoundType.WOOD).ignitedByLava().noOcclusion());
     public static final DeferredItem<BlockItem> CONTROLLER_ITEM = ITEMS.registerSimpleBlockItem(CONTROLLER);
     public static final Supplier<BlockEntityType<StorehouseControllerBlockEntity>> CONTROLLER_BE = BLOCK_ENTITIES.register("storehouse_controller",
             () -> BlockEntityType.Builder.of(StorehouseControllerBlockEntity::new, CONTROLLER.get()).build(null));

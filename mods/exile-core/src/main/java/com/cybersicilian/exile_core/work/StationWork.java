@@ -80,6 +80,12 @@ public final class StationWork {
     }
 
     private static Result stroke(ServerLevel level, BlockPos pos, Workable w, Step.Stroke stroke, Worker who, IItemHandler supply) {
+        Result r = strike(level, pos, w, stroke, who, supply);
+        if (r.outcome() == Outcome.STRUCK) Watchers.struck(level, pos, w.skill(), who); // watching teaches
+        return r;
+    }
+
+    private static Result strike(ServerLevel level, BlockPos pos, Workable w, Step.Stroke stroke, Worker who, IItemHandler supply) {
         if (stroke.needsNoTool()) {
             return Result.of(w.stroke(level, pos, ItemStack.EMPTY, who) ? Outcome.STRUCK : Outcome.BLOCKED, stroke);
         }

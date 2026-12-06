@@ -170,6 +170,8 @@ public final class FoundryGameTest {
             CaretakerEntity caretaker = found.get(0);
             caretaker.hurt(level.damageSources().generic(), 100.0F);
             helper.assertTrue(caretaker.getHealth() == caretaker.getMaxHealth(), "the Caretaker was hurt");
+            helper.assertTrue(com.cybersicilian.exile_core.cue.Dialogues.exists(CaretakerEntity.TALK),
+                    "the Caretaker's dialogue tree didn't load (see the log for its problems)");
             for (CryoData.Pod pod : cryo.pods()) {
                 Path path = caretaker.getNavigation().createPath(pod.at().relative(pod.out(), 3), 1);
                 helper.assertTrue(path != null && path.canReach(), "the Caretaker can't walk to the pod at " + pod.at());

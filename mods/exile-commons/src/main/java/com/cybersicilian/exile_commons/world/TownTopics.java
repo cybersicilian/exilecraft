@@ -17,7 +17,8 @@ import net.minecraft.world.entity.Entity;
 
 /**
  * What else there is to talk about in a townsperson's box (#1810): their trade, the neighbours, the weather and hour,
- * advice. Other mods add theirs with {@link #register}. Lines are lang keys {@code exile_commons.topic.<topic>.<n>}
+ * advice. Other mods add theirs with {@link #register}; one may hold the box for a while ({@link Provider#holds}), as a
+ * witness does with what they saw (docs/crime/talk.md). Lines are lang keys {@code exile_commons.topic.<topic>.<n>}
  * (a trade's work line is {@code exile_commons.topic.work.<trade>.<n>}), counted in {@link TopicLines}.
  */
 public final class TownTopics {
@@ -28,16 +29,45 @@ public final class TownTopics {
         boolean handles(String option);
 
         Optional<Component> answer(ServerPlayer player, TownspersonEntity e, String option);
+
+        /**
+         * A line that takes the whole box (a witness's accusation, a guard stopping you): while it is there the box
+         * opens on it and shows only this provider's options, with Close. None by default.
+         */
+        default Optional<Component> holds(ServerPlayer player, TownspersonEntity e) {
+            return Optional.empty();
+        }
     }
+
+    /** The provider holding a box ({@link Provider#holds}) and the line it opens on. */
+    record Held(Provider provider, Component line) {}
+
+    /** Who a townsperson is in the town ledger, for providers outside this package. */
+    public record Speaker(SettlementData.Town town, Townsperson person) {}
 
     static final String PREFIX = "topic.";
     static final List<String> TOPICS = List.of("trade", "neighbours", "weather", "advice");
-    private static final List<Provider> PROVIDERS = new CopyOnWriteArrayList<>();
+    /** Replies only some characters can make come first ({@link TaggedTalk}); other mods' providers follow. */
+    private static final List<Provider> PROVIDERS = new CopyOnWriteArrayList<>(List.of(TaggedTalk.PROVIDER));
 
     private TownTopics() {}
 
     public static void register(Provider provider) {
         PROVIDERS.add(provider);
+    }
+
+    /** {@code e}'s town and ledger entry; empty for someone who lives in no town. */
+    public static Optional<Speaker> speaker(ServerLevel level, TownspersonEntity e) {
+        return e.talkTown(level).flatMap(t -> t.settlement.person(e.getUUID()).map(p -> new Speaker(t, p)));
+    }
+
+    /** The first provider that holds {@code e}'s box for {@code player} now, if any. */
+    static Optional<Held> held(ServerPlayer player, TownspersonEntity e) {
+        for (Provider p : PROVIDERS) {
+            Optional<Component> line = p.holds(player, e);
+            if (line.isPresent()) return Optional.of(new Held(p, line.get()));
+        }
+        return Optional.empty();
     }
 
     static List<Talk.Option> options(ServerPlayer player, TownspersonEntity e) {

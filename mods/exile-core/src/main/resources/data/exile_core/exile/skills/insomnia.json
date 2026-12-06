@@ -1,6 +1,7 @@
 {
   "skill": "insomnia",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Insomnia. Sleep is for people with fewer skills.",
   "trained_by": "staying up all night, more for each night in a row",
   "stations": "None",
@@ -10,14 +11,14 @@
   },
   "bonuses": [
     {
-      "stat": "insomnia.tiredness_lost_sleep",
-      "at99": 0.5,
-      "text": "less tiredness from lost sleep"
-    },
-    {
       "stat": "insomnia.movement_speed_night",
       "at99": 0.3,
-      "text": "movement speed at night"
+      "text": "movement speed at night",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "night"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +48,41 @@
           "id": "coffee_run",
           "name": "Coffee Run",
           "text": "a coffee wipes out a night's tiredness at once",
-          "level": 15
+          "level": 5,
+          "needs": "a coffee",
+          "how": "Drink a coffee to wipe out a night's tiredness at once."
         },
         {
           "id": "phantom_bait",
           "name": "Phantom Bait",
           "text": "phantoms come for you on purpose, and drop more membrane",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: phantoms come for you on purpose, and drop more membrane."
         },
         {
           "id": "zombie_walk",
           "name": "Zombie Walk",
           "text": "after two sleepless nights, zombies take you for one of their own",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: after two sleepless nights, zombies take you for one of their own."
         },
         {
           "id": "witching_hour",
           "name": "Witching Hour",
           "text": "at three in the morning, your hits are criticals for a minute",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: at three in the morning, your hits are criticals for a minute."
         },
         {
           "id": "up_all_night",
           "name": "Up All Night",
           "text": "workers you've hired keep working through the night while you're awake",
-          "level": 90
+          "level": 90,
+          "needs": "workers you hired",
+          "how": "Works by itself: workers you've hired keep working through the night while you're awake."
         }
       ]
     }

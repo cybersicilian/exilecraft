@@ -1,0 +1,83 @@
+{
+  "schema": "curve.receipt/1",
+  "toolchain": {
+    "curve": "2.0.40+curve.1",
+    "runtime": "bun 1.3.12",
+    "sources_sha256": "54ded4d2b285067c7c271edfe94221319647df0f5c360392d328190066a8da67",
+    "kernel": {
+      "lean": "4.34.0",
+      "source_sha256": "ad130b4f3d7822c144cfbcb1380e65893e076342fc8b4ea8325502f6d70da01f"
+    }
+  },
+  "mode": "verified_build",
+  "entry": {
+    "path": "PROOF.curve",
+    "sha256": "091bae59e3eb5459e34100a8677cc90b4b69f7bb8a357e16d257fdd67d94e814",
+    "bytes": 6110
+  },
+  "sources": [
+    {
+      "path": "LAWS.curve",
+      "sha256": "e2d3207c41b37666aace54547f1381e5111d3b78d4ee32dbeb76ca400938e4d1",
+      "bytes": 1755
+    },
+    {
+      "path": "ir.curve",
+      "sha256": "44d0fec745b9523930633eba13237ec7e18d3f85ab6f89c7ba460392650f012e",
+      "bytes": 3017
+    }
+  ],
+  "selected_exports": [
+    "ir:ends",
+    "ir:eval",
+    "ir:patch_ask"
+  ],
+  "checks": [
+    {
+      "engine": "curve-checker",
+      "outcome": "pass"
+    },
+    {
+      "engine": "curvett",
+      "outcome": "pass"
+    }
+  ],
+  "result": "verified",
+  "laws": [
+    {
+      "name": "LAWS.commute",
+      "result": "verified"
+    },
+    {
+      "name": "LAWS.de_morgan",
+      "result": "verified"
+    },
+    {
+      "name": "LAWS.learn_keeps",
+      "result": "verified"
+    },
+    {
+      "name": "LAWS.neg_neg",
+      "result": "verified"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "skald.mjs",
+      "sha256": "0b1c4113985051b6ee43a9b6544ccefa373f67589ab166262ead3eb4ad3aaaf8",
+      "bytes": 16716,
+      "kind": "module",
+      "exports": [
+        "ir:ends",
+        "ir:eval",
+        "ir:patch_ask"
+      ]
+    },
+    {
+      "path": "skald.d.mts",
+      "sha256": "3972719de7bc5e7d1bfba47a27e8c714166dd2aa05a791661ce15d57f4997e5e",
+      "bytes": 985,
+      "kind": "declarations"
+    }
+  ]
+}

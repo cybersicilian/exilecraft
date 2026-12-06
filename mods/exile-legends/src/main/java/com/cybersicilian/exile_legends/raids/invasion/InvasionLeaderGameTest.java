@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_legends.ExileLegends;
 import java.util.List;
 import java.util.Optional;
@@ -62,7 +63,7 @@ public final class InvasionLeaderGameTest {
         float base = (float) m.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
         if (Math.abs(m.getMaxHealth() - base * 2) > 0.01F) helper.fail("a leader's health should be raised x2");
         if (!InvasionLeader.leader(m) || m.getCustomName() == null) helper.fail("a leader is marked and named");
-        ServerPlayer watcher = helper.makeMockServerPlayerInLevel();
+        ServerPlayer watcher = MockPlayers.join(helper, "leader_watcher");
         Player p = helper.makeMockPlayer(GameType.SURVIVAL);
         InvasionData.Active a = active(m, 0, m.blockPosition());
         ServerLevel level = helper.getLevel();
@@ -85,6 +86,7 @@ public final class InvasionLeaderGameTest {
             if (p.getHealth() >= before) helper.fail("grace ends after two seconds");
             m.discard();
             InvasionLeader.clear();
+            MockPlayers.leave(watcher);
             helper.succeed();
         });
     }

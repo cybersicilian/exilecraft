@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/pantry_act1",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/rations_act1",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/drinks_act1",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "_doc": "Backgrounds (docs/characters.md): two skills at level 5 (none listed: drawn at random), a kit handed over at creation, one boon (exile/feats; none listed: two drawn at random) and one flaw (characters/flaws.json). Kept by hand. A kit is item stacks, components and all (kit.StarterKits); an item with no components comes as its maker makes it, of \"materials\" where they fit. Listed in the sheet's order, by group.",
+  "_doc": "Backgrounds, the creation sheet's classes (docs/characters.md): two skills at level 5 (none listed: drawn at random), a kit handed over at creation, one boon (exile/feats; none listed: two drawn at random) and one flaw (characters/flaws.json). Kept by hand. A kit is item stacks, components and all (kit.StarterKits); an item with no components comes as its maker makes it, of \"materials\" where they fit. Listed in the sheet's order, by group.",
   "backgrounds": [
     {
       "id": "sellsword", "name": "Sellsword", "group": "warrior", "head_start": ["warrior", "sentinel"],
@@ -56,6 +56,15 @@
       "flaw": "squeamish", "flaw_text": "Squeamish. Killing an animal up close leaves you sick and weak for 10 seconds."
     },
     {
+      "id": "bounty_hunter", "name": "Bounty hunter", "group": "warrior", "head_start": ["bounty_hunting", "looting"],
+      "kit_text": "a flint sword and cordage",
+      "kit": [
+        {"id": "tconstruct:sword", "count": 1, "materials": ["tconstruct:flint"]},
+        {"id": "exile_tinkers:cordage", "count": 6}],
+      "boon": "marked",
+      "flaw": "old_wound", "flaw_text": "Old wound. Rain and snow make you limp."
+    },
+    {
       "id": "chorister", "name": "Chorister", "group": "zealot", "head_start": ["performance", "warding"],
       "kit_text": "a flute",
       "kit": [
@@ -90,6 +99,15 @@
         {"id": "exile_core:bandage", "count": 1},
         {"id": "exile_core:herb_tea", "count": 2}],
       "boon": "light_sleeper",
+      "flaw": "afraid_of_the_dark", "flaw_text": "Afraid of the dark. In near darkness you are slow and weak."
+    },
+    {
+      "id": "penitent", "name": "Penitent", "group": "zealot", "head_start": ["fasting", "bravery"],
+      "kit_text": "candles and herb tea",
+      "kit": [
+        {"id": "minecraft:candle", "count": 3},
+        {"id": "exile_core:herb_tea", "count": 2}],
+      "boon": "ward_of_faith",
       "flaw": "afraid_of_the_dark", "flaw_text": "Afraid of the dark. In near darkness you are slow and weak."
     },
     {
@@ -233,6 +251,16 @@
       "flaw": "sickly", "flaw_text": "Sickly. Wounds get infected and bad food sickens you twice as fast."
     },
     {
+      "id": "caravan_guard", "name": "Caravan guard", "group": "adventurer", "head_start": ["caravaneering", "navigation"],
+      "kit_text": "a compass, a lead and bread",
+      "kit": [
+        {"id": "minecraft:compass", "count": 1},
+        {"id": "minecraft:lead", "count": 1},
+        {"id": "minecraft:bread", "count": 3}],
+      "boon": "road_hardened",
+      "flaw": "rootless", "flaw_text": "Rootless. Your bed brings you back once. Sleep in it again before the next death."
+    },
+    {
       "id": "smith_s_apprentice", "name": "Smith's apprentice", "group": "trade", "head_start": ["smithing", "mining"],
       "kit_text": "raw copper, charcoal and a pick-head mould",
       "kit": [
@@ -270,6 +298,87 @@
         {"id": "minecraft:amethyst_shard", "count": 3}],
       "boon": "magpie",
       "flaw": "glass_bones", "flaw_text": "Glass bones. A fall that hurts you leaves you slow for a minute."
+    },
+    {
+      "id": "beekeeper", "name": "Beekeeper", "group": "trade", "head_start": ["gardening", "allergies"],
+      "kit_text": "four glass bottles and a campfire",
+      "kit": [
+        {"id": "minecraft:glass_bottle", "count": 4},
+        {"id": "minecraft:campfire", "count": 1}],
+      "boon": "stingproof",
+      "flaw": "jumpy", "flaw_text": "Jumpy. Every few minutes you hear a foe that isn't there."
+    },
+    {
+      "id": "burglar", "name": "Burglar", "group": "rogue", "head_start": ["burglary", "sneaking"],
+      "kit_text": "three lockpicks and a flint dagger",
+      "kit": [
+        {"id": "exile_core:lockpick", "count": 3},
+        {"id": "tconstruct:dagger", "count": 1, "materials": ["tconstruct:flint"]}],
+      "boon": "cats_feet",
+      "flaw": "notorious", "flaw_text": "Notorious. Townsfolk start 20 points warier of you."
+    },
+    {
+      "id": "smuggler", "name": "Smuggler", "group": "rogue", "head_start": ["smuggling", "helm"],
+      "kit_text": "a boat and cordage",
+      "kit": [
+        {"id": "minecraft:oak_boat", "count": 1},
+        {"id": "exile_tinkers:cordage", "count": 6}],
+      "boon": "wader",
+      "flaw": "claustrophobic", "flaw_text": "Claustrophobic. Your stamina doesn't refill in tunnels less than 3 blocks wide."
+    },
+    {
+      "id": "con_artist", "name": "Con artist", "group": "rogue", "head_start": ["lying", "forgery"],
+      "kit_text": "a book and quill and a sheaf of paper",
+      "kit": [
+        {"id": "minecraft:writable_book", "count": 1},
+        {"id": "minecraft:paper", "count": 8}],
+      "boon": "silver_tongue",
+      "flaw": "squeamish", "flaw_text": "Squeamish. Killing an animal up close leaves you sick and weak for 10 seconds."
+    },
+    {
+      "id": "highwayman", "name": "Highwayman", "group": "rogue", "head_start": ["highway_robbery", "riding"],
+      "kit_text": "a flint sword and a lead",
+      "kit": [
+        {"id": "tconstruct:sword", "count": 1, "materials": ["tconstruct:flint"]},
+        {"id": "minecraft:lead", "count": 1}],
+      "boon": "quick_draw",
+      "flaw": "heavy_footed", "flaw_text": "Heavy-footed. Foes notice you from half again as far."
+    },
+    {
+      "id": "stuntman", "name": "Stuntman", "group": "oddball", "head_start": ["falling", "jumping"],
+      "kit_text": "a water bucket and two hay bales",
+      "kit": [
+        {"id": "minecraft:water_bucket", "count": 1},
+        {"id": "minecraft:hay_block", "count": 2}],
+      "boon": "hard_headed",
+      "flaw": "glass_bones", "flaw_text": "Glass bones. A fall that hurts you leaves you slow for a minute."
+    },
+    {
+      "id": "gourmand", "name": "Gourmand", "group": "oddball", "head_start": ["eating", "licking"],
+      "kit_text": "a cake and four loaves of bread",
+      "kit": [
+        {"id": "minecraft:cake", "count": 1},
+        {"id": "minecraft:bread", "count": 4}],
+      "boon": "always_room",
+      "flaw": "picky_eater", "flaw_text": "Picky eater. You won't eat the same food twice in a row."
+    },
+    {
+      "id": "layabout", "name": "Layabout", "group": "oddball", "head_start": ["napping", "standing_still"],
+      "kit_text": "a sleeping bag and herb tea",
+      "kit": [
+        {"id": "camping:sleeping_bag_brown", "count": 1},
+        {"id": "exile_core:herb_tea", "count": 2}],
+      "boon": "idle_mending",
+      "flaw": "soft_hands", "flaw_text": "Soft hands. A minute of digging or chopping blisters your hands. You work at half speed until they rest 20 seconds."
+    },
+    {
+      "id": "ratcatcher", "name": "Ratcatcher", "group": "oddball", "head_start": ["pest_control", "trapfinding"],
+      "kit_text": "a flint dagger and torches",
+      "kit": [
+        {"id": "tconstruct:dagger", "count": 1, "materials": ["tconstruct:flint"]},
+        {"id": "minecraft:torch", "count": 8}],
+      "boon": "terrier",
+      "flaw": "sickly", "flaw_text": "Sickly. Wounds get infected and bad food sickens you twice as fast."
     }
   ]
 }

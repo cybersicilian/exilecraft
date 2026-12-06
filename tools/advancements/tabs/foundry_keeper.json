@@ -6,6 +6,15 @@
   "description": "The Keeper is scrap and the Foundry's heart is cold. Below it, the way to the heat.",
   "icon": "exile_frontier:keepers_crucible",
   "background": "exile_core:textures/gui/advancements/backgrounds/foundry_keeper.png",
+  "signature": {
+    "node": "frogport",
+    "type": "routing",
+    "challenge": "Things go where they are addressed, not where you carry them: a packager labels a box and a frogport down the chain catches it.",
+    "keystones": [
+      "create:packager",
+      "create:package_frogport"
+    ]
+  },
   "nodes": {
     "gearwork_heart": {
       "pillar": "fight",
@@ -26,7 +35,7 @@
     "sealed_door": {
       "pillar": "explore",
       "hidden": true,
-      "icon": "exile_frontier:descent_gate",
+      "icon": "exile_frontier:chiseled_foundry_stone",
       "title": "The sealed stair",
       "description": "Under the Wake Hall the stair goes down and down, and stops at a door cast shut. The Foundry stone won't take a pick.",
       "criteria": [
@@ -91,7 +100,11 @@
           "match": "create:package_frogport"
         }
       ],
-      "parent": "packager"
+      "parent": "packager",
+      "frame": "challenge",
+      "after": [
+        "packager"
+      ]
     },
     "pylons": {
       "pillar": "power",

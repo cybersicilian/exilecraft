@@ -16,15 +16,19 @@ public final class ExileSkills {
 
     public static int level(ServerPlayer p, Skill s) { return progress(p).level(s); }
 
+    /** Bonus levels from gear in a skill: they feed its flat bonus only, never perks, gates or XP. */
+    public static int bonusLevels(ServerPlayer p, Skill s) { return SkillLevels.of(p, s); }
+
     /**
-     * A flat bonus, e.g. {@code bonus(p, "mining.dig_speed")} is 0.5 at Mining 99 (+50%). The level alone sets it.
-     * Stats are listed in each skill's table file.
+     * A flat bonus, e.g. {@code bonus(p, "mining.dig_speed")} is 0.5 at Mining 99 (+50%). The level sets it, plus any
+     * bonus levels the player's gear gives ({@link SkillLevels}), which carry it on past the 99 figure. Stats are
+     * listed in each skill's table file.
      */
     public static double bonus(ServerPlayer p, String stat) {
         int dot = stat.indexOf('.');
         Skill s = dot < 0 ? null : Skill.byId(stat.substring(0, dot)).orElse(null);
         if (s == null) return 0;
-        return SkillTable.at99(stat) * progress(p).flatBonusScale(s);
+        return SkillTable.at99(stat) * progress(p).flatBonusScale(s, SkillLevels.of(p, s));
     }
 
     /** Whether the player has taken a perk node, e.g. "mining.tap_test" (kept from a level-up draft). */

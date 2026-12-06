@@ -2,9 +2,9 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -66,11 +66,12 @@ public class StormLensItem extends Item {
         orrery.moveTo(rod.getX() + 0.5, rod.getY() + 14.0, rod.getZ() + 0.5, 0.0F, 0.0F);
         orrery.setTarget(player);
         server.addFreshEntity(orrery);
+        orrery.reveal(); // its reveal scene and theme, cut to its summon clip (docs/score-and-scenes.md)
         server.playSound(null, rod, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 4.0F, 0.6F);
         server.playSound(null, rod, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 3.0F, 0.5F);
-        server.sendParticles(ParticleTypes.ELECTRIC_SPARK, rod.getX() + 0.5, rod.getY() + 1.0, rod.getZ() + 0.5,
+        server.sendParticles(BossParticles.of("gale_orrery").get("static"), rod.getX() + 0.5, rod.getY() + 1.0, rod.getZ() + 0.5,
                 40, 0.3, 1.0, 0.3, 0.2);
-        server.sendParticles(ParticleTypes.CLOUD, rod.getX() + 0.5, rod.getY() + 14.0, rod.getZ() + 0.5,
+        server.sendParticles(BossParticles.of("gale_orrery").get("stormcloud"), rod.getX() + 0.5, rod.getY() + 14.0, rod.getZ() + 0.5,
                 80, 3.0, 1.0, 3.0, 0.05);
         server.getServer().getPlayerList().broadcastSystemMessage(
                 Component.translatable("exile_frontier.boss.gale_orrery.summoned"), false);

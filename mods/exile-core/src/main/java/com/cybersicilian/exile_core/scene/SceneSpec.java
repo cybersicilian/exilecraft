@@ -9,15 +9,17 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * One scene, as read from {@code data/<ns>/exile/scenes/<id>.json} on the server and from the play packet on the
  * client (both parse the same text). Times are ticks, or beats of {@code bpm} when {@code "clock": "beats"}.
  * <pre>{
  *   "length": 200, "clock": "ticks",
- *   "letterbox": {"in": 15, "out": 15},     // or false
+ *   "letterbox": {"in": 15, "out": 15, "style": "thin"},  // "intro" for a boss's reveal; or false
  *   "skippable": true, "clip": true, "needs_sky": false,
  *   "seen": 60,                              // a seen scene plays only this long; 0 skips it; absent plays it whole
  *   "track": [{"t": 0, "eye": true},
@@ -26,12 +28,19 @@ import net.minecraft.util.GsonHelper;
  *   "frost": [{"t": 0, "from": 1, "to": 0, "length": 40}],
  *   "cues": [{"t": 0, "sound": "exile_core:music.f02", "music": true},
  *            {"t": 10, "sound": "minecraft:block.bell.use", "at": "anchor", "source": "blocks"},
- *            {"t": 20, "card": "exile_core.scene.card.example", "length": 80}]
+ *            {"t": 20, "card": "exile_core.scene.card.example", "under": "exile_core.scene.card.example.under",
+ *             "length": 80}]
  * }</pre>
  * Points are in the scene's frame: x right, y up, z forward from the anchor ({@code docs/score-and-scenes.md}).
  */
-public record SceneSpec(int length, double barIn, double barOut, boolean letterbox, boolean skippable, boolean clip,
-        boolean needsSky, int seenLength, CameraTrack track, Ramp black, Ramp frost, List<Cue> cues) {
+public record SceneSpec(int length, double barIn, double barOut, boolean letterbox, Bars bars, boolean skippable,
+        boolean clip, boolean needsSky, int seenLength, CameraTrack track, Ramp black, Ramp frost, List<Cue> cues) {
+
+    /**
+     * How the letterbox looks: the thin bars every cinematic shares, with names standing on the lower one; or a boss's
+     * intro, thick bars with its name stamped in large across the lower one's edge and its epithet in the bar.
+     */
+    public enum Bars { THIN, INTRO }
 
     /** No short form: a seen scene plays whole. */
     public static final int ALWAYS_WHOLE = -1;
@@ -48,8 +57,11 @@ public record SceneSpec(int length, double barIn, double barOut, boolean letterb
     public record Sound(int tick, ResourceLocation sound, float volume, float pitch, boolean music, boolean atAnchor,
             String source) implements Cue {}
 
-    /** A name in the lower letterbox bar (a lang key), for {@code length} ticks. Names only: no narration. */
-    public record Card(int tick, String key, int length) implements Cue {}
+    /**
+     * A name in the lower letterbox bar (a lang key), for {@code length} ticks, with an optional smaller line under it
+     * (a lang key too: a boss's epithet, a place's realm). Names and titles only: no narration.
+     */
+    public record Card(int tick, String key, @Nullable String under, int length) implements Cue {}
 
     public static SceneSpec parse(JsonObject o) {
         double unit = "beats".equals(GsonHelper.getAsString(o, "clock", "ticks"))
@@ -58,14 +70,16 @@ public record SceneSpec(int length, double barIn, double barOut, boolean letterb
         if (length <= 0) throw new IllegalArgumentException("length must be positive");
         boolean letterbox = true;
         double in = 15, out = 15;
+        Bars bars = Bars.THIN;
         JsonElement lb = o.get("letterbox");
         if (lb != null && lb.isJsonPrimitive()) letterbox = lb.getAsBoolean();
         else if (lb != null && lb.isJsonObject()) {
             in = GsonHelper.getAsDouble(lb.getAsJsonObject(), "in", 15) * unit;
             out = GsonHelper.getAsDouble(lb.getAsJsonObject(), "out", 15) * unit;
+            bars = Bars.valueOf(GsonHelper.getAsString(lb.getAsJsonObject(), "style", "thin").toUpperCase(Locale.ROOT));
         }
         int seen = o.has("seen") ? ticks(GsonHelper.getAsDouble(o, "seen"), unit) : ALWAYS_WHOLE;
-        return new SceneSpec(length, in, out, letterbox, GsonHelper.getAsBoolean(o, "skippable", true),
+        return new SceneSpec(length, in, out, letterbox, bars, GsonHelper.getAsBoolean(o, "skippable", true),
                 GsonHelper.getAsBoolean(o, "clip", true), GsonHelper.getAsBoolean(o, "needs_sky", false),
                 seen, track(GsonHelper.getAsJsonArray(o, "track", new JsonArray()), unit),
                 ramp(GsonHelper.getAsJsonArray(o, "black", new JsonArray()), unit),
@@ -112,7 +126,8 @@ public record SceneSpec(int length, double barIn, double barOut, boolean letterb
                         GsonHelper.getAsBoolean(c, "music", false), "anchor".equals(GsonHelper.getAsString(c, "at", "ui")),
                         GsonHelper.getAsString(c, "source", "master")));
             } else if (c.has("card")) {
-                out.add(new Card(t, GsonHelper.getAsString(c, "card"), ticks(GsonHelper.getAsDouble(c, "length", 80), unit)));
+                out.add(new Card(t, GsonHelper.getAsString(c, "card"), GsonHelper.getAsString(c, "under", null),
+                        ticks(GsonHelper.getAsDouble(c, "length", 80), unit)));
             } else {
                 throw new IllegalArgumentException("a cue needs \"sound\" or \"card\": " + c);
             }

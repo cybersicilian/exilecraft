@@ -161,12 +161,10 @@ public final class StockpileGameTest {
 
     private static void plantPosts(GameTestHelper h, FakePlayer p) {
         hold(p, new ItemStack(Items.STICK, CORNERS.size()));
-        p.setShiftKeyDown(true);
-        for (BlockPos c : CORNERS) {
+        for (BlockPos c : CORNERS) {   // a plain use plants a post; a sneak-use lays the stick to whittle
             use(h, p, c.below());
             h.assertBlockPresent(StockpileRegistry.STICK_POST.get(), c);
         }
-        p.setShiftKeyDown(false);
         if (!p.getMainHandItem().isEmpty()) throw new GameTestAssertException("planting should use one stick per post");
     }
 

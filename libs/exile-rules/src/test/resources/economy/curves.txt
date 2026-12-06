@@ -1,0 +1,26 @@
+# Shared cases for the economy curves (docs/economy.md). Read by libs/exile-rules EconomyCurvesTest and
+# libs/exile-sim/rules econ tests, so Commons and the off-screen rules price and demand alike.
+# price <stock> <target> <multiplier>   |   demand <need|want> <ratio> <share>
+price 10 10 1.0
+price 0 10 4.0
+price 5 10 1.515716566510398
+price 20 10 0.6597539553864471
+price 10000 10 0.25
+price 3 0 0.25
+price 1 40 4.0
+price 40 1 0.25
+price 7.5 12 1.3257816069359947
+demand need 0.25 1.0
+demand need 0.5 1.0
+demand need 1.0 1.0
+demand need 2.0 0.9012504626108302
+demand need 4.0 0.8122523963562356
+demand need 0.8 1.0
+demand need 1.7 0.9234909882386977
+demand want 0.25 1.5
+demand want 0.5 1.5
+demand want 1.0 1.0
+demand want 2.0 0.5
+demand want 4.0 0.25
+demand want 0.8 1.25
+demand want 1.7 0.5882352941176471

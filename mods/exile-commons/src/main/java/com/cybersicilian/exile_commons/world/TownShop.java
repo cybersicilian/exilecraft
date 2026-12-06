@@ -47,7 +47,8 @@ import net.minecraft.world.item.trading.MerchantOffers;
 /**
  * Townspeople keep shop for their trade (Ian, 2026-11-29): a worker sells their trade's product out of the town's
  * stock and buys the inputs it uses with the town's treasury, at the town market's prices in pack coins
- * ({@link ShopLots}). Goods their town is too small to trade in are not offered. The offers are vanilla
+ * ({@link ShopLots}). What anyone sells is priced by their mood, as their Happiness line says (#1801). Goods their
+ * town is too small to trade in are not offered. The offers are vanilla
  * {@link MerchantOffer}s, so a townsperson's own trade window (Exile Core's shop), Fuzs' Trading Post and anything
  * else that trades with a {@link net.minecraft.world.item.trading.Merchant} all see the same shop. A specialist also
  * keeps their own shop: the town goods they deal in and their wares ({@link ResidentDefinition.Ware}).
@@ -105,12 +106,12 @@ public final class TownShop {
 
     public static Stall open(ServerLevel level, UUID person, @Nullable Player customer) {
         Stall stall = Stall.empty(level.getGameTime());
-        double markup = markup(customer);
         Optional<SettlementData.Town> town = townOf(level, person);
         if (town.isEmpty()) return stall;
         Settlement s = town.get().settlement;
         Townsperson p = s.person(person).orElse(null);
         if (p == null || closed(level, town.get(), p)) return stall;
+        double markup = markup(customer) * Mood.priceFactor(p.needs.mood());   // their mood moves their prices (#1801)
         TownStock.refresh(level, town.get());   // the market's stock is what the town's storage holds
         if (p.isSpecialist()) specialistShop(level, town.get(), p, stall, markup);
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
@@ -215,18 +216,17 @@ public final class TownShop {
 
     /**
      * A specialist's own shop, Terraria style: the town goods they deal in (from its stock), then their wares, each
-     * opened by its progression flag, restocked at dawn and priced by the seller's mood, then the rewards of the
-     * commissions the town has done for them.
+     * opened by its progression flag and restocked at dawn, then the rewards of the commissions the town has done for
+     * them. {@code price} is this customer's markup with the seller's mood already in it.
      */
     private static void specialistShop(ServerLevel level, SettlementData.Town town, Townsperson p, Stall stall,
-                                       double markup) {
+                                       double price) {
         ResourceLocation id = ResourceLocation.tryParse(p.specialist);
         ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
         if (def == null) return;
         Settlement s = town.settlement;
-        def.goods().forEach(commodity -> offer(stall, s, commodity, ShopLots.Side.SELLS, markup));
+        def.goods().forEach(commodity -> offer(stall, s, commodity, ShopLots.Side.SELLS, price));
         town.rollWares(s.day);
-        double price = Mood.priceFactor(p.needs.mood()) * markup;
         List<ResidentDefinition.Ware> wares = def.wares();
         for (int i = 0; i < wares.size(); i++) {
             ResidentDefinition.Ware ware = wares.get(i);
@@ -311,7 +311,8 @@ public final class TownShop {
         Item item = goods(commodity).orElseThrow();
         int stack = item.getDefaultMaxStackSize();
         Optional<ShopLots.Lot> lot = side == ShopLots.Side.SELLS
-                ? ShopLots.sells(s.market, c, s.target(c), stack, markup)
+                ? ShopLots.sells(s.market, c, s.target(c), stack, markup,
+                        com.cybersicilian.exile_commons.economy.TownWants.reserve(s, c))
                 : ShopLots.buys(s.market, c, s.target(c), stack);
         lot.ifPresent(l -> {
             MerchantOffer o = offerFor(l, item);

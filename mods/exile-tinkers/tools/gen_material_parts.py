@@ -49,6 +49,9 @@ PALETTES = {
     "enderite": R["enderite"],
     # Cinderite (#1337), Act 5: Slagcutter, a cutting head for Foundry stone, so no armour sprites
     "cinderite": R["cinderite"],
+    # Moonhorn (#2290), Act 9, the Selenarch's horn: Unmoored on heads, bow limbs and armour plating; the anorthosite
+    # plate's pale cream with the impact glass's black-teal at the edges
+    "moonhorn": R["moonhorn"],
 }
 # Tinkers' own materials the pack recolours in place (#934): pig iron is the pack's cast iron (gear ledger: pig iron
 # merged into #c:ingots/cast_iron), so its parts are cast iron's graphite grey, not Tinkers' pink. These overwrite

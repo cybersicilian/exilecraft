@@ -1,0 +1,20 @@
+{
+  "_doc": "R reveal of the Tolling Ring (docs/score-and-scenes.md, R), on B01's clock: 138 bpm, 4/4, 16 beats. Anchored at the Ring as it hangs over the fork, z toward the players: the camera starts low behind them looking up, its first toll lands on bar 2's downbeat (the signature sound), its name on bar 3's, and a hard cut back on beat 16, where the fight starts.",
+  "clock": "beats", "bpm": 138,
+  "length": 16,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "seen": 6,
+  "track": [
+    {"t": 0,  "pos": [2, -4.5, 16], "look": [0, 0, 0]},
+    {"t": 4,  "pos": [-4, -4, 11],  "look": [0, 0, 0], "fov": 0.95},
+    {"t": 8,  "pos": [-6, -3, 6],   "look": [0, 0.5, 0], "fov": 0.9},
+    {"t": 15, "pos": [-3, -3.5, 5], "look": [0, 0.3, 0], "fov": 0.88},
+    {"t": 16, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 4, "sound": "minecraft:block.bell.use", "at": "anchor", "source": "hostile", "volume": 2.0, "pitch": 0.5},
+    {"t": 4, "sound": "minecraft:block.bell.resonate", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.5},
+    {"t": 8, "card": "entity.exile_frontier.tolling_ring", "under": "entity.exile_frontier.tolling_ring.epithet", "length": 8},
+    {"t": 12, "sound": "minecraft:block.bell.use", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.6}
+  ]
+}

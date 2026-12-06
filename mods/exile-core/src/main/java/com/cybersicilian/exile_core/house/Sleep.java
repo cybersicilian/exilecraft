@@ -63,8 +63,11 @@ public final class Sleep {
     }
 
     static boolean sleptAtHome(ServerPlayer player, BlockPos at) {
-        HouseData.House h = HouseData.get(player.server).of(Characters.id(player));
-        return h != null && h.bed != null && h.bed.distManhattan(at) <= 1
-                && player.level().dimension().location().toString().equals(h.dimension);
+        HouseData data = HouseData.get(player.server);
+        String dim = player.level().dimension().location().toString();
+        HouseData.House h = data.of(Characters.id(player));
+        if (h != null && h.bed != null && h.bed.distManhattan(at) <= 1 && dim.equals(h.dimension)) return true;
+        // A night in a housemate's home is a night at home (docs/companies.md § The house).
+        return data.ownerAt(dim, at).filter(o -> com.cybersicilian.exile_core.company.Fellows.housemate(player, o)).isPresent();
     }
 }

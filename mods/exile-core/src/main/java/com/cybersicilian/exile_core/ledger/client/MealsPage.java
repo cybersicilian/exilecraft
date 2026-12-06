@@ -10,9 +10,15 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RESONANT;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.mult;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.num;
 
+import com.cybersicilian.exile.rules.FoodTier;
+import com.cybersicilian.exile.rules.Tastes;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.food.FoodEvents;
 import com.cybersicilian.exile_core.ledger.LedgerView;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -22,13 +28,16 @@ import net.minecraft.world.item.Items;
 
 /**
  * The Meals page: calories and the four nutrients on the left with a good table's effects still on you, and on the
- * right the reckoning (meals x home = all skill XP) set out as a sum, with the meals behind it.
+ * right the reckoning (meals x home = all skill XP) set out as a sum, with the meals behind it. A meal the diner's
+ * species relishes or can't stomach (#1791) carries a small mark, its figure on hover.
  */
 final class MealsPage {
     private MealsPage() {}
 
     static final int[] NUTRIENT_COLOURS = {0xFFC8862A, 0xFFA83A2A, 0xFFD8B43A, 0xFF5A8A2A};
     static final String[] NUTRIENTS = {"carbs", "protein", "fat", "vitamins"};
+    /** The taste marks' ink: a relished meal's green, a disliked one's red. */
+    static final int RELISH_INK = 0xFF4A7A2A;
 
     static void draw(LedgerCtx c) {
         LedgerView.Meals m = c.view().meals();
@@ -86,16 +95,41 @@ final class MealsPage {
             c.wrap(tr("no_meals"), x, y, FADED);
             return;
         }
+        String species = viewerSpecies();
         for (LedgerView.MealLine meal : m.recent()) {
             if (y > c.bottom() - 16) break;
-            Item item = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(meal.food()));
+            ResourceLocation id = ResourceLocation.tryParse(meal.food());
+            Item item = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
             ItemStack stack = item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
             if (!stack.isEmpty()) c.g().renderItem(stack, x, y - 3);
             String name = stack.isEmpty() ? meal.food() : stack.getHoverName().getString();
-            c.g().drawString(c.font(), c.font().plainSubstrByWidth(name, w() - 60), x + 19, y + 1, INK, false);
-            c.right(num(meal.calories()) + " Cal", x + w() - 2, y + 1, FADED);
-            c.hot().add(x, y - 3, w(), 16, null, List.of(Component.literal(name), tr("tier." + meal.tier())));
+            c.g().drawString(c.font(), c.font().plainSubstrByWidth(name, w() - 68), x + 19, y + 1, INK, false);
+            String cal = num(meal.calories()) + " Cal";
+            c.right(cal, x + w() - 2, y + 1, FADED);
+            List<Component> tip = new ArrayList<>(List.of(Component.literal(name), tr("tier." + meal.tier())));
+            Tastes.Taste taste = FoodEvents.Palates.taste(species, stack, FoodTier.byId(meal.tier()).orElse(FoodTier.RAW));
+            if (taste != Tastes.Taste.PLAIN) {
+                tasteMark(c, taste, x + w() - 2 - c.font().width(cal) - 8, y + 3);
+                tip.add(tr("taste." + taste.id(), mult(taste.factor())));
+            }
+            c.hot().add(x, y - 3, w(), 16, null, tip);
             y += 17;
+        }
+    }
+
+    /** The species of whoever reads the Ledger: tastes are theirs. "" before a body is made. */
+    private static String viewerSpecies() {
+        var player = Minecraft.getInstance().player;
+        return player == null ? "" : player.getData(Characters.DATA).species();
+    }
+
+    /** A small inked triangle: pointing up for a relished meal, down for one the diner can't stomach. */
+    private static void tasteMark(LedgerCtx c, Tastes.Taste taste, int x, int y) {
+        boolean up = taste == Tastes.Taste.RELISH;
+        int ink = up ? RELISH_INK : RED_INK;
+        for (int row = 0; row < 3; row++) {
+            int half = up ? row : 2 - row;   // 1, 3 and 5 pixels wide
+            c.g().fill(x + 2 - half, y + row, x + 3 + half, y + row + 1, ink);
         }
     }
 

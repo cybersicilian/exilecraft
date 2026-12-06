@@ -7,12 +7,17 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
-/** The client half of lockpicking (#1431): opens and feeds {@link LockPickScreen}, and plays what the pick feels. */
+/**
+ * The client half of lockpicking (#1431): opens and feeds {@link LockPickScreen} and plays what the pick feels; starts
+ * the client's view of locks ({@link LockSightClient}) and the padlocks drawn on them ({@link PadlockRenderer}, #1449).
+ */
 public final class LockPickClient {
     private LockPickClient() {}
 
     public static void init() {
         LockPicking.onView = LockPickClient::onView;
+        LockSightClient.init();
+        PadlockRenderer.init();
     }
 
     private static void onView(LockPicking.View v) {

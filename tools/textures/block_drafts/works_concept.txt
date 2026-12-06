@@ -1,0 +1,20 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./concept.png in the current directory and stop. Do not write code to draw it.
+
+A concept sheet of 16 Minecraft block models, 4 columns by 4 rows, one in the middle of each equal cell, all seen from the same three-quarter angle (front-left corner, slightly from above), on a flat plain mid-grey background. Each is ONE Minecraft block (one cubic metre) built only from square boxes at right angles on a 16x16x16 voxel grid, with 16x16 pixel-art textures in vanilla Minecraft's style (like the vanilla lectern, grindstone, smithing table, stonecutter, barrel). Simple, bold, few parts, readable from far away; warm wood, dark iron, copper and brass; light from the top left. No words, letters, labels, grid lines, characters or ground shadows.
+Left to right, top to bottom:
+1 a market stall: a wooden counter with a red and cream striped cloth awning on two posts, two small heaps of goods on the counter;
+2 a trading post: a desk-high counter with a brass balance scale, a strapped crate and a rolled map on top;
+3 a town charter stand: a sloped wooden reading stand holding a big parchment with a red wax seal and two ribbons;
+4 a town ledger desk: a sloped desk with a thick open book, an ink pot and a quill;
+5 a cook's table: a sturdy butcher-block table with a lower shelf of pots, a chopping board, a knife and a hanging ladle;
+6 an arrow turret: a wooden tripod base and turntable with a big mounted crossbow and an iron shield plate;
+7 a coin turret: a copper tripod base with a short brass cannon and a hopper full of coins on top;
+8 a fire control: an iron pedestal console with a round brass sight, two dials and a lever;
+9 an arrow rack: an open wooden rack holding upright bundles of arrows, fletchings up;
+10 an ammunition crate: a low green wooden crate, lid half open, brass cartridges in rows inside;
+11 a munitions rack: an iron frame on skids holding three stacked cannon shells;
+12 a breaker box: a grey metal cabinet with a big red lever handle, porcelain fuses and thick cable stubs;
+13 an electric heater: a low copper base with glowing orange coils in a round ceramic dish under an iron grille;
+14 a vent cap: an iron pressure cap bolted on a stone collar, with a wheel valve and a gauge;
+15 a storehouse controller: a clerk's lectern made of spruce with a big abacus, hanging keys and tally tags;
+16 a work crate: an open-topped wooden tote with rope handles and a chalk arrow painted on the front.

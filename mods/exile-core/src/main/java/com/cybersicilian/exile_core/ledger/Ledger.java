@@ -82,10 +82,13 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server to client: XP just given to a skill, with the multiplier it was given at, for the HUD ticker. */
-    /** A skill gain, by skill id and area, so a client learns a data skill (a niche one) from its first gain. */
-    public record Gain(String skill, String area, long amount, int level, float fraction, float multiplier, boolean leveled)
-            implements CustomPacketPayload {
+    /**
+     * Server to client: XP just given to a skill, with the multiplier it was given at, for the HUD ticker; by skill id
+     * and area, so a client learns a data skill (a niche one) from its first gain. {@code held}: the XP went to the
+     * party rubber band's cache instead (docs/companies.md), and the ticker shows it muted.
+     */
+    public record Gain(String skill, String area, long amount, int level, float fraction, float multiplier, boolean leveled,
+            boolean held) implements CustomPacketPayload {
         public static final Type<Gain> TYPE = new Type<>(id("ledger_gain"));
         public static final StreamCodec<FriendlyByteBuf, Gain> CODEC = StreamCodec.of(
                 (buf, g) -> {
@@ -96,9 +99,10 @@ public final class Ledger {
                     buf.writeFloat(g.fraction);
                     buf.writeFloat(g.multiplier);
                     buf.writeBoolean(g.leveled);
+                    buf.writeBoolean(g.held);
                 },
                 buf -> new Gain(buf.readUtf(), buf.readUtf(), buf.readVarLong(), buf.readVarInt(), buf.readFloat(),
-                        buf.readFloat(), buf.readBoolean()));
+                        buf.readFloat(), buf.readBoolean(), buf.readBoolean()));
 
         /** The skill gained, registered on this side if it is new here. */
         public Skill skillOf() { return Skill.of(skill, Skill.Area.byId(area)); }
@@ -211,13 +215,22 @@ public final class Ledger {
 
     /** Called by {@link ExileXp} after every award that gave something. */
     public static void gained(ServerPlayer player, Skill skill, long amount, boolean leveled) {
+        gain(player, skill, amount, leveled, false);
+    }
+
+    /** Called by {@link ExileXp} when the party's rubber band held an award: the ticker shows it muted. */
+    public static void held(ServerPlayer player, Skill skill, long amount) {
+        if (amount > 0) gain(player, skill, amount, false, true);
+    }
+
+    private static void gain(ServerPlayer player, Skill skill, long amount, boolean leveled, boolean held) {
         PlayerData d = ExileXp.of(player);
         long xp = d.xp(skill);
         int level = com.cybersicilian.exile.rules.XpCurve.levelForXp(xp);
         long from = com.cybersicilian.exile.rules.XpCurve.xpForLevel(level);
         long to = level >= com.cybersicilian.exile.rules.XpCurve.MAX_LEVEL ? from : com.cybersicilian.exile.rules.XpCurve.xpForLevel(level + 1);
         float fraction = to == from ? 1f : (float) (xp - from) / (to - from);
-        ToClient.send(player, new Gain(skill.id(), skill.area().id(), amount, level, fraction, (float) d.multiplier(), leveled));
+        ToClient.send(player, new Gain(skill.id(), skill.area().id(), amount, level, fraction, (float) d.multiplier(), leveled, held));
         if (leveled) syncHud(player, false);
     }
 

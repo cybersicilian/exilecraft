@@ -1,6 +1,7 @@
 {
   "skill": "spellshock",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Spellshock. Hit by enough spells to tell them apart by smell.",
   "trained_by": "spell, harming potion and Resonance harm you live through",
   "stations": "None",
@@ -11,8 +12,9 @@
   "bonuses": [
     {
       "stat": "spellshock.arcane_harm",
-      "at99": 0.4,
-      "text": "less arcane harm"
+      "at99": 0.45,
+      "text": "less arcane harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,41 @@
           "id": "hold_the_thought",
           "name": "Hold the Thought",
           "text": "a spell that hits you can't break yours",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: a spell that hits you can't break yours."
         },
         {
           "id": "read_it",
           "name": "Read It",
           "text": "you see the name of a spell that hits you",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: you see the name of a spell that hits you."
         },
         {
           "id": "drink_it_in",
           "name": "Drink It In",
           "text": "a spell you survive gives back a little mana",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: a spell you survive gives back a little mana."
         },
         {
           "id": "return_to_sender",
           "name": "Return to Sender",
           "text": "a spell that just misses you turns on its caster",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a spell that just misses you turns on its caster."
         },
         {
           "id": "dead_air",
           "name": "Dead Air",
           "text": "for two seconds after a spell hits you, no other can",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: for two seconds after a spell hits you, no other can."
         }
       ]
     }

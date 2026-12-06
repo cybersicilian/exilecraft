@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "createframed:light_gray_stained_framed_glass_pane"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "quark:blocks/light_gray_framed_glass_pane"
+}

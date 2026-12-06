@@ -42,6 +42,7 @@ public final class StockpileView {
         for (StockpilePayloads.Entry e : entries) used += e.count();
         ToClient.send(player, new StockpilePayloads.View(post, used,
                 area.capacity() * StockpileData.get(level).perCell(area), area.height(), StockpileData.get(level).cap(area), entries));
+        com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_core:board", "tally", com.cybersicilian.exile_core.hints.HintTip.Where.of(level.getBlockState(post), post));
     }
 
     static void take(ServerPlayer player, StockpilePayloads.Take msg) {

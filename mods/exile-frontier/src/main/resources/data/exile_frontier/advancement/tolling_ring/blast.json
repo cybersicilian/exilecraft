@@ -5,7 +5,7 @@
       "modid": "exile_core"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/smeltery",
+  "parent": "exile_frontier:tolling_ring/heat",
   "display": {
     "icon": {
       "id": "exile_core:blast_furnace"
@@ -16,7 +16,7 @@
     "description": {
       "translate": "exile_frontier.adv.tolling_ring.blast.desc"
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": false
@@ -29,11 +29,21 @@
         "match": "exile_core:blast_furnace",
         "count": 1
       }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:iron_ingot",
+        "count": 1
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "c1"
     ]
   ]
 }

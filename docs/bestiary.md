@@ -133,8 +133,15 @@ The client gets only the creatures the player has studied by name; the rest of t
   creature is `studies_per_kill` studies (default 1); the sketching kit (use on a creature in sight, within
   `sketch_reach`) is one study without killing, then `sketch_cooldown_ticks`, and wears out (64 uses).
 - **Catching** a critter whole is one study too (#414): an item in `#exile_core:critter_catchers` (Supplementaries'
-  jar and cage, the water bucket for fish, axolotls and tadpoles) used on a creature that is then taken, not killed
-  (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
+  jar and cage, the water bucket for fish, axolotls and tadpoles, Bok's butterfly nets) used on a creature that is
+  then taken, not killed (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
+- **The butterfly net catches every critter** (Ian, 2026-12-02; `critters/CritterNet`): an empty net in
+  `#exile_core:critter_nets` swung at any creature whose page is `kind: critter` takes it whole. Bok's own
+  butterflies still go into Bok's per-species nets (the net's own catch goes first); anything else becomes
+  `exile_core:netted_critter`, Bok's full net holding the creature as it was saved. Using it lets the critter go
+  ahead of you and gives the empty net back; with a jar, cage or water bucket in the other hand the critter goes
+  straight into it (one study, not two). A plain net burns on a creature that doesn't burn (Bok's burnt net); a net
+  in `#exile_core:fireproof_critter_nets` holds it. Someone else's tamed critter can't be netted.
 - **Foods are found by offering them** (`bestiary/Diet`): a creature's foods are the items it breeds on
   or follows (read with its traits). A player learns one by using it on the creature or when the creature comes to it
   in hand; each new one is a study, so a page can be filled by husbandry. The page shows the known foods and a `?` for
@@ -241,6 +248,11 @@ lineage and notes are the Bestiary's (`StudyInk`, `PlateNotes`, `PlateInk`), and
   crop's stages, its items, the cut gem, the plant in a pot); the Mohs scale, with what it scratches on hover; where it is
   found; its items, which a click opens in the Ledger's recipes; the habit, over icons for what it is good for (eaten, composted, burned,
   what it does set as a gem and how it is grown) and the skill it feeds; what else grows in the same places; the account.
+- **Grass and shrubs go unlabelled until studied** (Ian, 2026-12-04): a page of kind `wild` (grass, ferns, vines, moss)
+  or `shrub` shows its Latin line on Jade's panel and the item's tooltip only once the player's page has reached its
+  lineage stage (`Specimen.Kind.namedByStudy`, `bestiary/PlantLatin`, which sends each player the names they have yet
+  to learn on joining, on a reload and when such a study reaches a new stage). Trees, flowers, crops, fungi, water
+  plants and minerals wear their names from the start.
 - **Tables** (`tools/bestiary/`): `flora.csv` (`ids`, `name`, `kind`, `taxon`, `found`; one page for a taxon),
   `minerals.csv` (a gem's blanks come from `docs/progression/gems.json`), `cabinet.csv` (`id`, `habits`, `account`) and
   `cabinet_notes.csv` (`of`, `part`, `term`, `note`; `of` is a page, or a genus, family, class or kind for a note they

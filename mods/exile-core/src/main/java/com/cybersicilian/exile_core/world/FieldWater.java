@@ -57,6 +57,17 @@ public final class FieldWater {
     static void init() {
         NeoForge.EVENT_BUS.addListener(FieldWater::onPre);
         NeoForge.EVENT_BUS.addListener(FieldWater::onPost);
+        NeoForge.EVENT_BUS.addListener(FieldWater::onHarvest);
+        GrowRooms.init();
+    }
+
+    /** A ripe crop taken by hand from a field kept watered in a dry place trains Hydrology (#2145). */
+    private static void onHarvest(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel level)) return;
+        BlockState state = e.getState();
+        if (!(state.getBlock() instanceof net.minecraft.world.level.block.CropBlock crop) || !crop.isMaxAge(state)) return;
+        if (fieldAt(level, e.getPos(), state) == Irrigation.Field.WATERED)
+            com.cybersicilian.exile_core.event.HandActs.fieldHarvested(e.getPlayer());
     }
 
     /** What the rule makes of the crop at {@code crop}, or null when it is not standing on farmland. */
@@ -73,7 +84,7 @@ public final class FieldWater {
         if (!(e.getLevel() instanceof ServerLevel level) || e.getResult() == CropGrowEvent.Pre.Result.DO_NOT_GROW) return;
         // One roll for the world's pace (every crop) times irrigation's share (crops on farmland), docs/pacing.md.
         Irrigation.Field field = fieldAt(level, e.getPos(), e.getState());
-        if (field != null && frostHolds(level, e.getPos(), e.getState())) {
+        if (field != null && (GrowRooms.holds(level, e.getPos(), e.getState()) || frostHolds(level, e.getPos(), e.getState()))) {
             e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
             return;
         }
@@ -92,6 +103,8 @@ public final class FieldWater {
         if (state.is(FROST_HARDY) || ExileServices.cropTraits().frostHardy(level, crop, state)) return false;
         if (com.cybersicilian.exile_core.heat.Heat.kindled(level, crop)) return false;   // a kindle drinker beside it (#1029)
         if (RoomClimate.read(RoomClimate.Effects.NONE, RoomClimates.outdoor(level, crop), RoomClimates.sunNow(level)).cropsGrow()) return false;
+        var held = com.cybersicilian.exile_core.greenhouse.Greenhouses.climate(level, crop);   // a formed greenhouse (#2381)
+        if (held.isPresent()) return !held.get().cropsGrow();
         return !RoomClimates.nearby(level, crop, false).cropsGrow();
     }
 

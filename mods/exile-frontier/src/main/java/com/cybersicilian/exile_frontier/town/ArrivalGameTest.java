@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import java.util.List;
 import java.util.Objects;
@@ -48,7 +49,7 @@ public final class ArrivalGameTest {
             if (c.food()) town.settlement.market.addStock(c.id(), 500);
         }
         // A listed player in town: the "holding" rule reads only listed players' level, position and inventory.
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ServerPlayer player = MockPlayers.join(helper, "arrival");
         player.teleportTo(center.getX() + 0.5, center.getY(), center.getZ() + 0.5);
         player.getInventory().clearContent();
 
@@ -60,7 +61,7 @@ public final class ArrivalGameTest {
         player.getInventory().clearContent();
         player.getInventory().add(new ItemStack(Items.POTION));
         String mender = dawn(server, data, town, day);
-        server.getPlayerList().remove(player);
+        MockPlayers.leave(player);
 
         check(helper, EXPECTED.get(0), wayfinder);
         check(helper, EXPECTED.get(1), peddler);

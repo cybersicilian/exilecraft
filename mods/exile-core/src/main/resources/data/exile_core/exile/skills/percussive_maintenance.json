@@ -1,6 +1,7 @@
 {
   "skill": "percussive_maintenance",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Percussive Maintenance. Have you tried hitting it?",
   "trained_by": "hitting broken Create machines back into place",
   "stations": "None",
@@ -12,12 +13,14 @@
     {
       "stat": "percussive_maintenance.chance_thump_works",
       "at99": 0.3,
-      "text": "chance a thump works"
+      "text": "chance a thump works",
+      "kind": "custom"
     },
     {
       "stat": "percussive_maintenance.hurt_hand_thump",
       "at99": 0.5,
-      "text": "less hurt to your hand when a thump misses"
+      "text": "less hurt to your hand when a thump misses",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +50,41 @@
           "id": "rattle_test",
           "name": "Rattle Test",
           "text": "hit a machine to hear how near Create's speed limit it runs",
-          "level": 15
+          "level": 5,
+          "needs": "an empty hand or a blunt weapon",
+          "how": "Hit a working machine to hear how near its speed limit it runs."
         },
         {
           "id": "jiggle_the_handle",
           "name": "Jiggle the Handle",
           "text": "a thump settles a machine whose speed keeps flicking, so Create won't pop it for that",
-          "level": 30
+          "level": 25,
+          "needs": "an empty hand or a blunt weapon",
+          "how": "Hit a machine whose speed keeps flicking to settle it."
         },
         {
           "id": "sympathetic_tap",
           "name": "Sympathetic Tap",
           "text": "a thump puts back every machine that broke around the spot you hit",
-          "level": 50
+          "level": 40,
+          "needs": "an empty hand or a blunt weapon",
+          "how": "Hit a block beside a broken machine to put back every one that broke near it."
         },
         {
           "id": "spite_fix",
           "name": "Spite Fix",
           "text": "a machine that broke twice in a day always takes a thump",
-          "level": 70
+          "level": 65,
+          "needs": "an empty hand or a blunt weapon",
+          "how": "Hit beside a machine that broke twice in a day and it always goes back."
         },
         {
           "id": "hammer_time",
           "name": "Hammer Time",
           "text": "a thump with a blunt weapon always works",
-          "level": 90
+          "level": 90,
+          "needs": "a blunt weapon",
+          "how": "Hit beside a broken machine with a blunt weapon and it always goes back."
         }
       ]
     }

@@ -15,6 +15,7 @@ import java.util.function.Predicate;
  * so a later mod can swap a generic line for its own (Frontier's "Iteration 2" stands in for Core's first death).
  */
 public final class HintBook {
+    private static final Comparator<Hint> ORDER = Comparator.comparingInt(Hint::order).thenComparing(Hint::id);
     private final Map<String, List<Hint>> byTrigger = new LinkedHashMap<>();
     private final Map<String, Hint> byId = new LinkedHashMap<>();
     private final int size;
@@ -29,9 +30,24 @@ public final class HintBook {
             byId.put(h.id(), h);
             n++;
         }
-        Comparator<Hint> order = Comparator.comparingInt(Hint::order).thenComparing(Hint::id);
-        byTrigger.values().forEach(l -> l.sort(order));
+        byTrigger.values().forEach(l -> l.sort(ORDER));
         size = n;
+    }
+
+    /**
+     * The cards a thing can call back (Ian, 2026-12-03: "we need some way to bring up tooltips of blocks we're looking
+     * at again"): every tooltip hint of these triggers whose match passes {@code matches}, seen or not, in order. A hint
+     * with no match is about no thing in particular, so it is left out.
+     */
+    public List<Hint> cards(Collection<String> triggers, Predicate<String> matches) {
+        List<Hint> out = new ArrayList<>();
+        for (String t : triggers) {
+            for (Hint h : byTrigger.getOrDefault(t, List.of())) {
+                if (h.tooltip() && h.match() != null && anyOf(h.match(), matches)) out.add(h);
+            }
+        }
+        out.sort(ORDER);
+        return out;
     }
 
     public static HintBook empty() { return new HintBook(List.of()); }

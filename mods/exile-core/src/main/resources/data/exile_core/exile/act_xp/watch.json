@@ -1,0 +1,5 @@
+{
+  "_comment": "The watch (docs/crime/watch.md, #1427; Doing Time #1501), fired by Exile Commons law/watch/Jail. Serving a sentence: the level is the in-game hours served (50 real seconds each), so longer sentences train more. Breaking out: once per escape. Bribing, threatening or lying to a guard trains as it does with a witness (talk.json).",
+  "exile_commons:serve_time": { "skill": "doing_time", "xp": 4, "per_level": 3 },
+  "exile_commons:break_out": { "skill": "doing_time", "xp": 10 }
+}

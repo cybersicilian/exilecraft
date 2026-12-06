@@ -1,6 +1,7 @@
 {
   "skill": "sneaking",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Sneaking. Nobody saw that. Possibly including you.",
   "trained_by": "moving at a crouch in sight of hostiles that aren't after you",
   "stations": "None",
@@ -11,8 +12,9 @@
   "bonuses": [
     {
       "stat": "sneaking.sight_range_hostiles",
-      "at99": 0.3,
-      "text": "less sight range of hostiles while sneaking"
+      "at99": 0.4,
+      "text": "less sight range of hostiles while sneaking",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,31 +44,41 @@
           "id": "soft_feet",
           "name": "Soft Feet",
           "text": "sneaking, you set off no pressure plates or tripwires",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: while sneaking you set off no pressure plates or tripwires."
         },
         {
           "id": "distraction",
           "name": "Distraction",
           "text": "throw a stone and heads turn to it",
-          "level": 30
+          "level": 25,
+          "needs": "a stone",
+          "how": "Throw a stone and heads turn to it."
         },
         {
           "id": "cling",
           "name": "Cling",
           "text": "sneak against a wall and patrols walk past",
-          "level": 50
+          "level": 40,
+          "needs": "a wall",
+          "how": "Crouch against a wall and patrols walk past."
         },
         {
           "id": "tail",
           "name": "Tail",
           "text": "a foe you follow unseen for ten seconds is marked",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Follow a foe unseen for ten seconds to mark it."
         },
         {
           "id": "vanish",
           "name": "Vanish",
           "text": "break a foe's sight while sneaking and it loses you at once",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Break a foe's sight while crouched and it loses you at once."
         }
       ]
     }

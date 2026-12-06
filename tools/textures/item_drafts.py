@@ -29,8 +29,10 @@ SHEETS: dict = json.loads((DRAFTS / "sheets.json").read_text())
 
 
 def drawn() -> set[str]:
-    """Every texture this script owns, as <namespace>:<path under textures>."""
-    return {name for s in SHEETS.values() for cell in s["cells"] for name in cell}
+    """Every texture this script or layered_drafts.py owns, as <namespace>:<path under textures>."""
+    layered = json.loads((HERE / "layered_drafts.json").read_text())
+    return {name for s in SHEETS.values() for cell in s["cells"] for name in cell} | {
+        name for s in layered.values() for cell in s["cells"].values() for e in cell for name in e["textures"]}
 
 
 def path(name: str) -> Path:

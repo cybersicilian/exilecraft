@@ -1,0 +1,9 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./curios_raw.png in the current directory and stop. Do not write code to draw it.
+
+The image: a sprite sheet of Minecraft-style pixel-art ITEM ICONS, as if each were a 16x16 pixel item drawn by Mojang and enlarged with hard square pixels. Match the style of the attached reference sheet: chunky readable silhouettes, a one-pixel dark outline in the darkest shade of the object's own colour (never pure black), light from the top left, 4 or 5 clear shades, no anti-aliasing, no gradients. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no drop shadows. 2 columns by 2 rows, every icon centred in its own equal cell and filling about 85% of it, none touching a neighbour.
+COLOUR RULE (important): no magenta, purple or violet anywhere in any icon. Pink must be a warm coral-salmon pink that leans orange.
+Icons, left to right, top to bottom:
+1 a plastic lawn flamingo garden ornament: coral-salmon pink body standing on two thin straight black wire legs stuck into nothing, long S-curved neck, small head with a black-tipped bent beak, glossy plastic highlight, standing upright and filling the cell's height;
+2 a mirrored disco ball: a sphere covered in a grid of small square silver mirror tiles, a few tiles flashing bright white and pale blue and pale gold, a short grey chain on top;
+3 a kazoo: a small tapered metal kazoo lying diagonally (bottom left to top right), brass-gold body with a round turret on top, a dark mouth opening at the wide end;
+4 leave this cell empty magenta.

@@ -5,9 +5,9 @@
     "minecraft:falling_anvil",
     "minecraft:falling_stalactite",
     { "id": "create:crush", "required": false },
-    { "id": "create:drill", "required": false },
-    { "id": "create:roller", "required": false },
-    { "id": "create:saw", "required": false },
+    { "id": "create:mechanical_drill", "required": false },
+    { "id": "create:mechanical_roller", "required": false },
+    { "id": "create:mechanical_saw", "required": false },
     { "id": "create:run_over", "required": false },
     { "id": "create:cuckoo_surprise", "required": false }
   ]

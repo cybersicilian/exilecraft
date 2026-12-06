@@ -1,0 +1,201 @@
+{
+  "about": "Ian, 2026-12-05: \"each age has a new process and core material.\" One row per age: its core material (a role-table row new in that act, named for its one verb) and its new process (a way of working matter no earlier age had, never a stronger machine or more of an old resource). Checked and rendered to ages.md by tools/progression/ages.py (run by check_ladder.py). From the Echo Age (Act 6) on, the station that brings the process is a multiblock, larger as the ages rise (Ian, 2026-12-05: \"especially at upper tiers I want larger multiblocks\"; GTNH is the model). Calls: design-calls-ages.md.",
+  "acts": {
+    "0": {
+      "age": "Copper",
+      "material": "copper",
+      "verb": "Carries power: every wire, spool, coil and the lightning rod.",
+      "material_status": "built",
+      "process": {
+        "kind": "casting",
+        "what": "Shape by mould: wet clay formed into moulds and fired in the pit kiln, then molten copper poured into them, before any machine.",
+        "station": "the pit kiln and fired clay moulds",
+        "multiblock": false,
+        "by": [
+          "exile_core:pottery",
+          "exile_core:fire"
+        ],
+        "status": "built"
+      }
+    },
+    "1": {
+      "age": "Brass",
+      "material": "brass",
+      "verb": "Precision: every gear, gauge, key and Create mechanism.",
+      "material_status": "built",
+      "process": {
+        "kind": "alloying",
+        "what": "Mix two solid metals into a third: copper and zinc meet in a mixer that turns over coal heat, two systems in one machine.",
+        "station": "Create's mechanical mixer over a heated burner",
+        "multiblock": false,
+        "by": [
+          "create:processing",
+          "create:burner"
+        ],
+        "status": "built"
+      }
+    },
+    "2": {
+      "age": "Silver",
+      "material": "silver",
+      "verb": "Wards and mirrors: bane of the undead, optics, enchanting shelves.",
+      "material_status": "built",
+      "process": {
+        "kind": "cupellation",
+        "what": "Refine a precious metal out of a base one: lead melted on a bone-ash cupel burns off into litharge and leaves its silver behind.",
+        "station": "the cupel hearth in the Chemist's lab",
+        "multiblock": false,
+        "by": [
+          "exile_core:chemistry",
+          "exile_core:fire"
+        ],
+        "status": "built",
+        "notes": "#1078 closed; the crushed-galena road in a heated mixer is the faster second road."
+      }
+    },
+    "3": {
+      "age": "Electric",
+      "material": "bronze",
+      "verb": "Never corrodes: every part that faces water and weather (valves, pumps, fermenters, the electrolysis cell), and Weatherproof gear.",
+      "material_status": "built",
+      "process": {
+        "kind": "electrolysis",
+        "what": "Split a compound with current: water into hydrogen and oxygen, brine into chlorine, sodium hydroxide and hydrogen, at a cell on the first FE line.",
+        "station": "a bronze-bodied electrolysis cell at the Chemist's lab, fed by the Act 3 wire",
+        "multiblock": false,
+        "by": [
+          "createaddition:power",
+          "exile_core:chemistry"
+        ],
+        "status": "wired",
+        "issue": "#2294",
+        "notes": "The cell is in Exile Core (workshop/Workshops.ELECTROLYSIS_CELL, rules units/Electrolysis; recipes in exile/workshop_recipes/lab/electrolysis.json; GameTests LabGameTest.cellMakesABatch and cellNeedsTheWire). Owed on #2294: its art pass (textures are placeholders), pouring gas into an adjacent tank instead of buckets, and the in-world check. CelesTech's PEM electrolyzer stays the Act 8 tier."
+      }
+    },
+    "4": {
+      "age": "Steel",
+      "material": "steel",
+      "verb": "The one metal that quenches, tempers and folds: every part under load from here on.",
+      "material_status": "built",
+      "process": {
+        "kind": "heat treatment",
+        "what": "Set a metal's hardness by heat: forged steel quenched from straw, bronze or blue heat takes that temper, hard and brittle or tough and springy. The blast furnace that makes the steel is a bigger furnace; the quench is what is new.",
+        "station": "the forge's quench bath, on steel from the blast furnace",
+        "multiblock": false,
+        "by": [
+          "immersiveengineering:steelworks",
+          "exile_core:fire"
+        ],
+        "status": "built",
+        "notes": "exile_tinkers forge (ForgeEvents.quench, rules forging.Temper)."
+      }
+    },
+    "5": {
+      "age": "Alloy",
+      "material": "cobalt",
+      "verb": "Light and heat-proof: light, fast heads and light heat-proof parts; the base metal every Nether alloy is made on (manyullyn, hepatizon), and cobalt-blue glaze.",
+      "material_status": "built",
+      "process": {
+        "kind": "melt alloying",
+        "what": "Alloy in the melt, metal with mineral: cobalt melted at Blazing heat runs together with molten debris into manyullyn, and with copper and molten quartz into hepatizon. Act 1's brass mixes two solid metals; here the inputs are liquids and one is not a metal.",
+        "station": "the scorched foundry's alloyer (or a superheated mixer of molten metal)",
+        "multiblock": true,
+        "by": [
+          "tconstruct:foundry",
+          "molten_metals:pour"
+        ],
+        "status": "built",
+        "notes": "Ian's card, 2026-12-05: cobalt and the foundry alloys, over netherite and upgrading in place. Netherite keeps its own verb (the upgrade on a thing you already have) and its ladder cell."
+      }
+    },
+    "6": {
+      "age": "Echo",
+      "material": "echo shard",
+      "verb": "Hushed: kills and footsteps make no vibration.",
+      "material_status": "built",
+      "process": {
+        "kind": "prospecting",
+        "what": "Read matter you can't see before you commit: a core sample names the vein under your feet, and the bucket wheel works it until it runs dry.",
+        "station": "Immersive Engineering's sample drill and excavator",
+        "multiblock": true,
+        "by": [
+          "immersiveengineering:excavation"
+        ],
+        "status": "built"
+      }
+    },
+    "7": {
+      "age": "Silicon",
+      "material": "silicon",
+      "verb": "Logic: every processor.",
+      "material_status": "built",
+      "process": {
+        "kind": "printing",
+        "what": "Print a circuit onto matter: quartz reduced to silicon, and processors pressed in the inscriber, which works only inside a sealed, filtered clean room.",
+        "station": "the AE2 inscriber inside an Exile Core clean room (a sealed, filtered room)",
+        "multiblock": true,
+        "by": [
+          "ae2:network"
+        ],
+        "status": "built"
+      }
+    },
+    "8": {
+      "age": "Void",
+      "material": "platinum",
+      "verb": "Catalysts: the surface a reaction runs on and is not used up; the one metal a body tolerates.",
+      "material_status": "built",
+      "process": {
+        "kind": "collision",
+        "what": "Smash matter into matter that never existed: the particle accelerator breaks items at speed into strange matter and overcharged crystal, and the atomic forge makes duratium and Prometheum from them.",
+        "station": "Oritech's particle accelerator (a ring of guide blocks) and atomic forge",
+        "multiblock": true,
+        "by": [
+          "oritech:atomic"
+        ],
+        "status": "built",
+        "notes": "Plasma reduction (CelesTech's arc furnace) stays Act 8's other make track: it reduces what carbon can't, a stronger reducer, so it is not the age's new process."
+      }
+    },
+    "9": {
+      "age": "Orbital",
+      "material": "tungsten",
+      "verb": "Carbide: every bit that bites rock.",
+      "material_status": "designed",
+      "material_issue": "#1080",
+      "process": {
+        "kind": "sintering",
+        "what": "Make a part from powder without melting it: tungsten dust from the Moon's wolframite, pressed with carbon and fired below its melting point into cemented carbide (Superb Warfare's cemented carbide ingot, today made by blasting; #1080 turns it into sintering).",
+        "station": "a sintering furnace: a large multiblock, the press and the arc furnace's plasma heat in one building (#1080, with the multiblocks work)",
+        "multiblock": true,
+        "by": [
+          "create:processing",
+          "celestech:refining"
+        ],
+        "status": "designed",
+        "issue": "#1080",
+        "notes": "Strategy ruling (2026-12-05): the carbide is Superb Warfare's existing cemented_carbide_ingot (ledger Act 9), its recipe changed to sintering; the Moon is rocketnautics:moon and its ores are ours (#943). Blocked twice (2026-12-05): the formed-multiblock step (#2298) is unfinished, and nothing in the pack makes tungsten dust until the Moon's ores land (#943; scheelite and wolframite worldgen are off, and the mod's crush routes are removed)."
+      }
+    },
+    "10": {
+      "age": "Starfire",
+      "material": "pyrrhium",
+      "verb": "Starfire heat without fuel: a ring of Pyrrhium coils in a furnace shell.",
+      "material_status": "designed",
+      "material_issue": "#52",
+      "process": {
+        "kind": "fuel-free firing",
+        "what": "Heat that is built, not burned: every earlier furnace eats fuel; a Pyrrhium-coiled shell holds Starfire with an empty fuel input and melts the Reach exotics that no fuel can.",
+        "station": "the Mega Foundry, a furnace shell ringed with Pyrrhium coils (#462)",
+        "multiblock": true,
+        "by": [
+          "exile_frontier:reaches",
+          "exile_core:fire"
+        ],
+        "status": "designed",
+        "issue": "#448",
+        "notes": "Provisional: Act 10 is frozen until Ian approves the Reach redraft (#2286). Pyrrhium and fuel-free firing stand as the placeholder; nothing there is settled."
+      }
+    }
+  }
+}

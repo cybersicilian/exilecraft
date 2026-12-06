@@ -11,6 +11,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -119,6 +120,8 @@ public final class BoonVerbs {
     static final String ARROW_CATCHER = "arrow_catcher";
     /** A killing blow drops you only if you don't kill a foe in time, once a day. */
     static final String LAST_STAND = "last_stand";
+    /** Food never sickens you: no food poisoning (a lever) and no Hunger from raw or rotten meat. */
+    static final String IRON_STOMACH = "iron_stomach";
 
     static final int RALLY_EVERY = 20 * 60, CATCH_EVERY = 40, STAND_TICKS = 20 * 6, STAGGER_TICKS = 30;
     static final double RALLY_RANGE = 12, GRUDGE_RANGE = 24, MAGPIE_RANGE = 5, SLEEP_WATCH = 16;
@@ -205,9 +208,12 @@ public final class BoonVerbs {
 
     @SubscribeEvent
     public void onEffect(MobEffectEvent.Applicable e) {
-        if (e.getEntity() instanceof ServerPlayer p && SHAKES.stream().anyMatch(e.getEffectInstance().getEffect()::is) && has(p, UNSHAKEN)) {
-            e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
-        }
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        Holder<MobEffect> effect = e.getEffectInstance().getEffect();
+        boolean shaken = SHAKES.stream().anyMatch(effect::is) && has(p, UNSHAKEN);
+        // a meal's own effects land while it is still in hand (LivingEntity.eat adds them before the bite is taken)
+        boolean meal = effect.is(MobEffects.HUNGER) && p.isUsingItem() && p.getUseItem().has(DataComponents.FOOD) && has(p, IRON_STOMACH);
+        if (shaken || meal) e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
     }
 
     @SubscribeEvent

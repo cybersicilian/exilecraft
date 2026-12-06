@@ -1,0 +1,85 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:sweet_berry_bush",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:blueberry_bush",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_strawberries",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:sandy_shrub",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:wild_chili_pepper",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:wild_lemongrass",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:wild_pineapple",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:wild_bell_peppers",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:wild_dark_bell_peppers",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:wild_pale_bell_peppers",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:wild_cucumbers",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:wild_eggplants",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:wild_beans",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_barley",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_corn",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_emmer",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_oat",
+      "required": false
+    },
+    {
+      "id": "brewery:wild_hops",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:wild_rooibos_plant",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:wild_yerba_mate_plant",
+      "required": false
+    }
+  ]
+}

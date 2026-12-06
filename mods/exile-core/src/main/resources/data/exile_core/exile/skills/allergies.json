@@ -1,6 +1,7 @@
 {
   "skill": "allergies",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Allergies. Bless you. Bless you. Bless you.",
   "trained_by": "sneezing in flower fields and near bees in spring",
   "stations": "None",
@@ -12,12 +13,14 @@
     {
       "stat": "allergies.sneezes",
       "at99": 0.5,
-      "text": "fewer sneezes"
+      "text": "fewer sneezes",
+      "kind": "custom"
     },
     {
       "stat": "allergies.sneeze_knockback",
-      "at99": 0.5,
-      "text": "sneeze knockback"
+      "at99": 1.0,
+      "text": "shove your sneezes give anything in front of you",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +50,41 @@
           "id": "clear_the_air",
           "name": "Clear the Air",
           "text": "a sneeze clears smoke, dust and spores in front of you",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Sneeze to clear smoke, dust and spores in front of you."
         },
         {
           "id": "pollen_cloud",
           "name": "Pollen Cloud",
           "text": "shake a flower and everyone near it sneezes, foes too",
-          "level": 30
+          "level": 25,
+          "needs": "a flower",
+          "how": "Shake a flower and everyone near it sneezes, foes too."
         },
         {
           "id": "snot_rocket",
           "name": "Snot Rocket",
           "text": "a sneeze blinds the foe in front of you for a moment",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Sneeze at a foe to blind it for a moment."
         },
         {
           "id": "honey_cure",
           "name": "Honey Cure",
           "text": "a honey bottle stops your sneezing for a day",
-          "level": 70
+          "level": 65,
+          "needs": "a honey bottle",
+          "how": "Drink a honey bottle to stop your sneezing for a day."
         },
         {
           "id": "sneeze_of_doom",
           "name": "Sneeze of Doom",
           "text": "once a day, a sneeze so big it knocks everything within 4 blocks flat",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Once a day, sneeze so hard everything within 4 blocks falls flat."
         }
       ]
     }

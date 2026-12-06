@@ -480,7 +480,10 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         v.putBoolean("bottling", bottling());
         v.putInt("heat", c.heatProgress());
         v.putInt("pumps", AlchemyEffects.CFG.heatPumps());
-        if (AlchemySkill.previewsPath(viewerLevel)) v.put("path", points(c.pendingPath()));
+        boolean preview = AlchemySkill.previewsPath(viewerLevel);
+        v.putBoolean("preview", preview);
+        v.putFloat("stir", (float) c.brewer().stirStep(AlchemyEffects.CFG));
+        if (preview) v.put("path", points(c.pendingPath()));
         List<Integer> nodes = new ArrayList<>();
         ListTag nodeIds = new ListTag();
         for (AlchemyMap.Node n : map.nodes()) {

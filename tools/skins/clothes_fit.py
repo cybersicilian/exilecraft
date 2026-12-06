@@ -28,6 +28,24 @@ SHEETS: dict[str, tuple[int, int, tuple[str, ...]]] = {
     "legfeet": (4, 4, ("trousers", "work_trousers", "striped_trousers", "breeches", "baggy_trousers", "kilt", "long_skirt",
                        "short_skirt", "leg_wraps", "shoes", "boots", "tall_boots", "sandals", "foot_wraps", "fur_boots",
                        "clogs")),
+    # the second set (2026-12-03)
+    "head2": (5, 4, ("straw_hat", "bowler", "fez", "turban", "bonnet", "chaperon", "coif", "pointed_hat", "flat_cap", "bandana",
+                     "deerstalker", "fur_hat", "bicorne", "feathered_cap", "nightcap", "toque", "flower_crown", "laurel", "hair_bow",
+                     "coronet")),
+    "facewaist": (5, 5, ("monocle", "goggles", "round_shades", "half_mask", "porcelain_mask", "fox_mask", "skull_mask",
+                         "plague_mask", "veil", "blindfold", "nose_ring", "earrings", "belt", "sash", "rope_belt", "tool_belt",
+                         "pouch_belt", "coin_purse", "chain_belt", "corset_belt", "obi", "hip_scarf", "key_ring", "powder_horn",
+                         "satchel")),
+    "neckhands": (5, 5, ("cravat", "ruff", "choker", "pendant", "locket", "torc", "bead_necklace", "shell_necklace",
+                         "tooth_necklace", "neckerchief", "bow_tie", "fur_collar", "chain", "gloves", "work_gloves",
+                         "fingerless_gloves", "long_gloves", "mittens", "bracers", "arm_wraps", "hand_wraps", "rings", "bangles",
+                         "lace_cuffs", "archers_glove")),
+    "chest2": (5, 3, ("sweater", "cardigan", "frock_coat", "duster", "greatcoat", "fur_coat", "oilskin_coat", "lab_coat",
+                      "gambeson", "corset", "cassock", "wrap_robe", "dress", "gown", "sleeveless_tunic")),
+    "legfeet2": (6, 4, ("shorts", "overalls", "hose", "loincloth", "sarong", "chaps", "patched_trousers", "leggings", "wrap_skirt",
+                        "layered_skirt", "pleated_skirt", "fur_leggings", "slippers", "moccasins", "riding_boots", "buckled_shoes",
+                        "pointed_shoes", "ankle_boots", "wool_socks", "spats", "pattens", "straw_sandals", "hobnail_boots",
+                        "wading_boots")),
 }
 PIECES = tuple(p for _, _, ids in SHEETS.values() for p in ids)
 CLOTH_SHADES = (0x5A, 0x86, 0xA0, 0xB8, 0xCE, 0xE2, 0xF6)  # the outline, then clothes.CLOTH's ramp
@@ -38,6 +56,7 @@ RAMPS = json.loads((HERE.parents[1] / "textures/palette.json").read_text())["ram
 # what trim is made of: parchment only in its light shades, its dark ones being too near leather's
 TRIM = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)]
                  for h in RAMPS["brass"] + RAMPS["leather"] + RAMPS["parchment"][3:] + RAMPS["sapphire"]], float)
+TRIM_RAMPS = ("brass", "leather", "parchment", "sapphire")
 
 
 def snapped(c: np.ndarray) -> np.ndarray:
@@ -148,14 +167,34 @@ def place(ident: str) -> tuple[int, int]:
     return i % COLUMNS * SIZE, i // COLUMNS * SIZE
 
 
-def split(ident: str) -> tuple[Image.Image, Image.Image]:
-    """The cloth and the trim of a piece's icon, from the atlas."""
+def ramp_of(rgb: np.ndarray) -> np.ndarray:
+    """Which of the trim's ramps (TRIM_RAMPS) each colour is nearest a shade of."""
+    names = [n for n in TRIM_RAMPS for _ in RAMPS[n]]
+    shades = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for n in TRIM_RAMPS for h in RAMPS[n]], float)
+    near = ((rgb[..., None, :].astype(float) - shades) ** 2).sum(-1).argmin(-1)
+    return np.array(names, object)[near]
+
+
+def split(ident: str, second: str = "") -> tuple[Image.Image, Image.Image, Image.Image]:
+    """The cloth, the second cloth and the trim of a piece's icon, from the atlas. With a second cloth whose icon shows it
+    (clothes.SECONDS), the trim of that ramp (`second`, one of TRIM_RAMPS) is it, greyed to the cloth ramp by its
+    lightness, to be tinted."""
     x, y = place(ident)
     a = np.array(Image.open(ATLAS).convert("RGBA").crop((x, y, x + SIZE, y + SIZE)))
     grey = (a[..., 0] == a[..., 1]) & (a[..., 1] == a[..., 2])
     cloth, trim = a.copy(), a.copy()
     cloth[~grey], trim[grey] = 0, 0
-    return Image.fromarray(cloth, "RGBA"), Image.fromarray(trim, "RGBA")
+    sec = np.zeros_like(a)
+    if second:
+        mine = (trim[..., 3] > 0) & (ramp_of(trim[..., :3]) == second)
+        sec[mine], trim[mine] = trim[mine], 0
+        lit = sec[..., :3].astype(float) @ np.array([0.3, 0.59, 0.11])
+        ramp = np.array(CLOTH_SHADES[1:], float)
+        lo, hi = lit[sec[..., 3] > 0].min(initial=0), lit[sec[..., 3] > 0].max(initial=1)
+        shade = ramp[np.clip(((lit - lo) / max(hi - lo, 1) * (len(ramp) - 1)).round().astype(int), 0, len(ramp) - 1)]
+        sec[..., :3] = shade[..., None].astype(np.uint8)
+        sec[sec[..., 3] == 0] = 0
+    return Image.fromarray(cloth, "RGBA"), Image.fromarray(sec, "RGBA"), Image.fromarray(trim, "RGBA")
 
 
 def review(naturals: dict[str, str], out: Path) -> None:
@@ -163,7 +202,7 @@ def review(naturals: dict[str, str], out: Path) -> None:
     cell = 84
     img = Image.new("RGBA", (12 * cell, -(-len(PIECES) // 12) * cell), (24, 18, 14, 255))
     for i, ident in enumerate(PIECES):
-        cloth, trim = (np.array(c).astype(float) for c in split(ident))
+        cloth, _, trim = (np.array(c).astype(float) for c in split(ident))
         tint = naturals[ident]
         if tint:
             cloth[..., :3] *= np.array([int(tint[j:j + 2], 16) for j in (0, 2, 4)]) / 255

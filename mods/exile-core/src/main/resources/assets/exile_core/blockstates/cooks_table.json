@@ -1,7 +1,8 @@
 {
   "variants": {
-    "": {
-      "model": "exile_core:block/cooks_table"
-    }
+    "facing=north": {"model": "exile_core:block/cooks_table"},
+    "facing=east": {"model": "exile_core:block/cooks_table", "y": 90},
+    "facing=south": {"model": "exile_core:block/cooks_table", "y": 180},
+    "facing=west": {"model": "exile_core:block/cooks_table", "y": 270}
   }
 }

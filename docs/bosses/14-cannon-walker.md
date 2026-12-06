@@ -1,7 +1,10 @@
 # The Cannon Walker
 
+> **Superseded (2026-12-03).** Ian found the old Act 9 trio flat and, by his cards, replaced it with a new one: this rung is now the Crane Foreman, [14-crane-foreman.md](14-crane-foreman.md). This plan and its model stay only until the Concord Engine is re-planned (#2074) and the old assets are retired (see the README roster).
+
 **Rung / act / level band:** rung 9 (second wave), Act 9, monster level 82 (band 75 to 85). **Fight:** 4 minutes
-target (3 to 5), 2 phases (3 in Dissonant). **Status:** new.
+target (3 to 5), 2 phases (3 in Dissonant). **Status:** new (#563); model, skin and clips built (GeckoLib,
+2026-12-03), no fight code yet.
 **Signature verb:** get under the guns: it is deadly at range and cannot fire inside its own dead zone, so the group
 crosses open ground from cover to cover, reading each ranging bracket, to fight it at its feet.
 **Lever (a condition, #1130):** a target inside the guns' minimum range (10 blocks from its centre for the Long Gun),
@@ -115,6 +118,16 @@ air. So it carries vanilla-style part entities (as the Ender Dragon does) that f
 | Mortar wells (2) | 1 x 1.8 x 1 | 100%, each holds a 5% share | At 5% taken the well wrecks: half the mortar volley gone |
 | Legs (4) | shin 0.7 x 7 x 0.7, foot 1.3 x 0.4 x 1.5 | 50% | Feet only hurt during a stomp |
 
+
+**Built 2026-12-03** on the GeckoLib pipeline ([README § Building a boss's look](README.md#building-a-bosss-look-geckolib-2026-12-03)): the rig is
+`tools/textures/boss_drafts/cannon_walker_rig.py`, its clips, springs and effects `cannon_walker_moves.py`;
+`bosses.py --only cannon_walker` bakes them into Exile Frontier (`geo/entity/cannon_walker.geo.json`, `animations/entity/cannon_walker.animation.json`, `textures/entity/cannon_walker.png` with its `_glowmask` and `_cracks`). Every pose plants its feet: the moves solve each leg to its foot under the posed hull
+(`geo_rig.two_bone`), so a bob, a recoil, a kneel or a stride never slides a foot that should stand. Clips: `idle`,
+`walk`, `fire`, `vent`, `mortar`, `fuze_set`, `stomp_fl` / `_fr` / `_bl` / `_br`, `displace`, `dig_in`,
+`shed_mantlet`, `star_shell`, `kneel`, `summon`, `death`. **The game's model still owes** (`CannonWalkerGeoModel`):
+the turret's yaw and the cradle's elevation from the synced aim, except while `summon`, `star_shell`, `shed_mantlet`
+or `death` plays (those key them); a wrecked well's `mortar_*` hidden and its `mortar_*_stump` shown; the `mantlet`
+hidden once it has shed. The spotter kite's model is not built yet (#2075).
 
 ## Animations
 
