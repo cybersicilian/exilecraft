@@ -102,6 +102,8 @@
   "exile_core.food.stage.rotten": "Rotten",
   "exile_core.food.salted": "Salted: keeps three times as long",
   "exile_core.food.cured": "Cured: keeps eight times as long, safe to eat raw",
+  "exile_core.food.cured_nitre": "Pink-cured: keeps sixteen times as long, safe to eat raw",
+  "exile_core.food.nitre": "Saltpeter: cured, it keeps sixteen times as long",
   "exile_core.food.pickled": "Pickled: keeps six times as long, safe to eat raw",
   "exile_core.food.grade": "Quality +%s",
   "exile_core.food.variety_heart": "A new dish: variety hearts now %s",

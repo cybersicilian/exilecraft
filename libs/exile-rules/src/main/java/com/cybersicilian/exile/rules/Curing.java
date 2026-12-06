@@ -19,6 +19,11 @@ public final class Curing {
     public static final double CURE_DAYS = 3;
     /** Draft: a cured cut keeps this many times as long as the raw cut (salt alone keeps 3 times). */
     public static final double KEEPS = 8;
+    /**
+     * Draft (#2455, design-calls-food.md call 22): a cut salted with saltpeter as well (the pink cure, meat only) keeps
+     * this many times as long once cured.
+     */
+    public static final double NITRE_KEEPS = 16;
     /** Draft (Curing Chamber): further cool days for each grade ageing adds. */
     public static final double AGE_DAYS = 7;
     /** Draft (Curing Chamber): the most grades ageing adds. */
@@ -87,7 +92,12 @@ public final class Curing {
     }
 
     /** A cured cut's shelf: {@link #KEEPS} times the raw cut's; a food that never rots is unchanged. */
-    public static Spoilage.Shelf curedShelf(Spoilage.Shelf raw) { return raw.rots() ? raw.times(KEEPS) : raw; }
+    public static Spoilage.Shelf curedShelf(Spoilage.Shelf raw) { return curedShelf(raw, false); }
+
+    /** A cured cut's shelf: {@link #NITRE_KEEPS} times the raw cut's with the pink cure ({@code nitre}), else {@link #KEEPS}. */
+    public static Spoilage.Shelf curedShelf(Spoilage.Shelf raw, boolean nitre) {
+        return raw.rots() ? raw.times(nitre ? NITRE_KEEPS : KEEPS) : raw;
+    }
 
     /** A cured cut as food: safe raw (no poison chance) and at least a campfire-tier dish. */
     public static Food cured(Food raw) {

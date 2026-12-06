@@ -115,8 +115,10 @@ slice, the larder, is built (#706). Calls made by default (README rule 10); Ian'
     pickling is the Act 1 verb this document gives it.
 22. **Saltpeter: the pink cure, proposed (#980).** Its one job: the longest keep, for meat only, on top of salt. A
     salted raw meat cut rubbed with saltpeter (`#c:dusts/saltpeter`) at the stump is marked `exile_core:nitre`; cured
-    on the larder it keeps 16 times as long instead of 8 (draft `Curing.NITRE_KEEPS`). Fish takes no saltpeter. Not
-    built: it touches the larder lane (`Curing`, `LarderBlockEntity`) and `SaltRecipe`, so it lands after that lane.
+    on the larder it keeps 16 times as long instead of 8 (draft `Curing.NITRE_KEEPS`). Fish takes no saltpeter.
+    Built 2026-12-06 (#2455) as the default, still Ian's to cut: `hunt/pelt/NitreRecipe` (stump, recipe
+    `nitre_curing`), the `exile_core:nitre` component, `Curing.curedShelf(raw, nitre)` read by `FoodStacks.shelf`, so
+    the larder and the curing chamber both give it. Cutting it is one recipe file.
 23. **Lye: no food job of its own.** Lye (potassium hydroxide, the leaching tub, #1120) keeps its job, soap. The
     pack has no olives, and the one pretzel is an Act 4 kitchen dish, so lye-cured olives and pretzels would be new
     content for no gap. Nixtamal is real chemistry with slaked lime (calcium hydroxide, also the leaching tub's, Act

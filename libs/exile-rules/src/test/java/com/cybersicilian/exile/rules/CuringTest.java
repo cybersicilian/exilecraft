@@ -105,6 +105,15 @@ class CuringTest {
     }
 
     @Test
+    void thePinkCureKeepsSixteenTimes() {
+        Spoilage.Shelf raw = Spoilage.FoodGroup.RAW_MEAT.shelf();
+        assertEquals(raw.rotDays() * Curing.NITRE_KEEPS, Curing.curedShelf(raw, true).rotDays(), 1e-9);
+        assertEquals(raw.rotDays() * Curing.KEEPS, Curing.curedShelf(raw, false).rotDays(), 1e-9);
+        assertEquals(2 * Curing.curedShelf(raw).rotDays(), Curing.curedShelf(raw, true).rotDays(), 1e-9, "twice the larder cure");
+        assertSame(Spoilage.Shelf.NEVER, Curing.curedShelf(Spoilage.Shelf.NEVER, true));
+    }
+
+    @Test
     void takeTheMostCuredAndHangOnTheFirstFreeHook() {
         Curing.Hook[] hooks = new Curing.Hook[Curing.HOOKS];
         assertEquals(-1, Curing.pick(hooks));
