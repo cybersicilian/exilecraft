@@ -48,6 +48,8 @@
     "weathering.SandstormRainMixin",
     "weathering.LeafPileTwinMixin",
     "cif.FishingNetTrapMixin",
+    "ie.FurnaceHandlerUpgradesMixin",
+    "ie.SampleDrillUpgradesMixin",
     "create.RotationPropagatorMixin",
     "create.KineticStressMixin",
     "create.SmartTickerMixin",
