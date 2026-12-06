@@ -211,5 +211,22 @@
   "layers.exile_command.guards": "Guards on watch: %s of %s the town wants",
   "layers.exile_command.posts": "Guard posts manned: %s of %s",
   "layers.exile_command.safety": "Safety: %s of 100. Guards and manned posts raise it",
-  "layers.exile_command.safety_unknown": "Safety: not known here"
+  "layers.exile_command.safety_unknown": "Safety: not known here",
+  "layers.exile_command.town": "Town (Y): stations and their hands, rooms by type, free beds",
+  "layers.exile_command.people": "%s people, %s free beds",
+  "layers.exile_command.mood": "Mood: %s",
+  "layers.exile_command.mood_unknown": "Mood: not known here",
+  "layers.exile_command.tier": "Tier: %s",
+  "layers.exile_command.tier_unknown": "Tier: not known here",
+  "layers.exile_command.next_tier": "Next: %s",
+  "layers.exile_command.lacks_people": "Needs %s more people",
+  "layers.exile_command.lacks_feature": "Needs a %s",
+  "layers.exile_command.tier_name.hamlet": "Hamlet",
+  "layers.exile_command.tier_name.village": "Village",
+  "layers.exile_command.tier_name.town": "Town",
+  "layers.exile_command.tier_name.city": "City",
+  "layers.exile_command.feature.mill": "mill",
+  "layers.exile_command.feature.smithy": "smithy",
+  "layers.exile_command.feature.train_station": "train station",
+  "layers.exile_command.feature.powered_workshop": "powered workshop"
 }

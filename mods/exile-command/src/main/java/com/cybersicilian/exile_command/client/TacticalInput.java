@@ -113,6 +113,7 @@ final class TacticalInput {
             case GLFW.GLFW_KEY_T -> TerritoryLayer.toggle();
             case GLFW.GLFW_KEY_L -> DefenceLayer.toggle();
             case GLFW.GLFW_KEY_G -> WatchTool.toggle();
+            case GLFW.GLFW_KEY_Y -> TownLayer.toggle();
             case GLFW.GLFW_KEY_ESCAPE -> {
                 if (armed == null) return false;
                 armed = null;

@@ -54,6 +54,14 @@ public final class SettlementData extends SavedData {
         @javax.annotation.Nullable public BlockPos tavern;
         /** The districts painted from the Command Post (#2442). */
         public final com.cybersicilian.exile.rules.district.Districts districts = new com.cybersicilian.exile.rules.district.Districts();
+        /**
+         * Where the town's typed rooms lie, as the last room ledger found them (#2440: the post's town layer), each
+         * with its floor's box and whether it is a free bedroom. Not saved: the next ledger rebuilds it.
+         */
+        public volatile java.util.List<PlacedRoom> placedRooms = java.util.List.of();
+
+        /** A typed room's interior box ({@code min..max}), its type id, and whether it is a bedroom nobody sleeps in. */
+        public record PlacedRoom(String type, BlockPos min, BlockPos max, boolean freeBed) {}
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;

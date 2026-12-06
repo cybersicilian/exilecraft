@@ -287,6 +287,7 @@ public final class CommandNetwork {
                 .playToClient(SquadList.TYPE, SquadList.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.squads(msg)))
                 .playToClient(PlanSpots.TYPE, PlanSpots.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.spots(msg)))
                 .playToClient(DefenceView.TYPE, DefenceView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.defence(msg)))
+                .playToClient(TownView.TYPE, TownView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.townView(msg)))
                 .playToServer(SetAlarm.TYPE, SetAlarm.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) alarm(p, msg);
                 }))

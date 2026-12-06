@@ -37,6 +37,7 @@ public final class ExileCommand {
             e.register(CommandGameTest.class);
             e.register(com.cybersicilian.exile_command.post.AlarmGameTest.class);
             if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.post.ZoningGameTest.class);
+            if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.post.TownReadoutGameTest.class);
         });
         NeoForge.EVENT_BUS.addListener(OrderGoal::onJoin);
         NeoForge.EVENT_BUS.addListener(OrderGoal::onShieldBlock);

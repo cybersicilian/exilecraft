@@ -107,6 +107,7 @@ public final class TacticalScreen extends Screen {
         TacticalView.end();
         FogOfWar.end();
         TerritoryLayer.end();
+        TownLayer.end();
         if (!fromServer && Minecraft.getInstance().getConnection() != null) {
             PacketDistributor.sendToServer(CommandNetwork.LeaveView.INSTANCE);
         }
@@ -162,6 +163,7 @@ public final class TacticalScreen extends Screen {
             Draw.healthBar(g, width, height, e, at.add(0, e.getBbHeight() + 0.4, 0));
         }
         DefenceLayer.render(g, width, height);
+        TownLayer.render(g, width, height);
         watch.render(g, font, mouseX, mouseY);
         drawAlerts(g, mc);
         if (mark != null) {

@@ -50,6 +50,7 @@ public final class Sync {
         Map<Sessions.Session, CommandNetwork.SquadList> squads = new HashMap<>(); // nor do the town's squads
         Map<Sessions.Session, CommandNetwork.PlanSpots> plans = new HashMap<>(); // nor what is planned round the post
         Map<Sessions.Session, DefenceView> defence = new HashMap<>(); // nor the town's alarm and prep list
+        Map<Sessions.Session, TownView> townViews = new HashMap<>(); // nor its stations, rooms and figures (#2440)
         Map<Sessions.Session, DistrictNetwork.Book> districts = new HashMap<>(); // nor its districts (#2442)
         open.forEach((id, s) -> {
             ServerPlayer p = server.getPlayerList().getPlayer(id);
@@ -73,6 +74,7 @@ public final class Sync {
                 PacketDistributor.sendToPlayer(p, districts.computeIfAbsent(s, k -> DistrictNetwork.list(level, k.post())));
                 PacketDistributor.sendToPlayer(p, squads.computeIfAbsent(s, k -> SquadSync.list(level, SquadTowns.key(level, k.post()))));
                 PacketDistributor.sendToPlayer(p, defence.computeIfAbsent(s, k -> Readout.view(level, k, near)).forCommander(level, p.getUUID()));
+                PacketDistributor.sendToPlayer(p, townViews.computeIfAbsent(s, k -> com.cybersicilian.exile_command.post.TownReadout.view(level, k, near)));
             }
         });
     }
