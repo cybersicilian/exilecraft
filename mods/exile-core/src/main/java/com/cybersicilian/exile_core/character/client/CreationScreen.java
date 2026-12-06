@@ -20,6 +20,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -28,13 +29,16 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * across the top (Species, Class, Background, Traits, Look, Clothes; the Class page is the data's backgrounds, the
  * Background page its origins, the life before the pod), the page's choices on the left (the Traits page's a
  * {@link TraitTable} of icons), the sleeper itself in the middle
- * on its pod's plinth (drag to turn; the hovered choice written out under it), and its character sheet on the right,
+ * on its pod's plinth (drag to turn), and its character sheet on the right (icons and names; hovering any entry
+ * writes it out in a tooltip),
  * with the name. Everything starts filled in, so Wake works from any page; Next walks the pages in order, and Roll all
  * draws a whole sleeper at random.
  */
 final class CreationScreen extends Screen {
     static final int LEATHER_DARK = 0xFF1E120A;
     private static final int MARGIN = 20, GUTTER = 10, TAB_H = 16;
+    /** A hover tooltip's inks, light enough for its dark card, and how wide it folds. */
+    private static final int TIP_GOLD = 0xFFE8C068, TIP_RED = 0xFFE87A66, TIP_FADED = 0xFFA89A84, TIP_W = 190;
 
     private enum Page {
         SPECIES("species"), CLASS("class"), ORIGIN("background"), TRAITS("traits"), LOOK("look"), CLOTHES("clothes");
@@ -55,7 +59,7 @@ final class CreationScreen extends Screen {
     private final List<PaperList> lists = new ArrayList<>();
     private EditBox name;
     private Button wake, next;
-    /** The entry whose text the foot of the figure shows: kind and id ("species:human"), or null. */
+    /** The entry under the mouse, written out in a tooltip: kind and id ("species:human"), or null. */
     private String focus;
     private boolean turning;
     /** The species whose homes the Home list shows. */
@@ -255,6 +259,16 @@ final class CreationScreen extends Screen {
             g.drawString(font, why, wake.getX() + wake.getWidth() - font.width(why), height - 42, RED_INK, false);
         }
         super.render(g, mx, my, pt);
+        if (focus != null) tooltip(g, focus, mx, my);
+    }
+
+    /** The hovered entry written out at the mouse, folded at {@link #TIP_W}. */
+    private void tooltip(GuiGraphics g, String f, int mx, int my) {
+        List<Component> lines = new ArrayList<>();
+        entry(f, lines);
+        List<FormattedCharSequence> out = new ArrayList<>();
+        for (Component c : lines) out.addAll(font.split(c, TIP_W));
+        if (!out.isEmpty()) g.renderTooltip(font, out, mx, my);
     }
 
     @Override
@@ -292,17 +306,14 @@ final class CreationScreen extends Screen {
         };
     }
 
-    /** The hovered entry written out. With nothing hovered, a line on the species (the sheet has the rest), or how trait points work. */
+    /** Under the figure: the hovered look choice, or a line on the species or background chosen, or how trait points work. */
     private void details(GuiGraphics g, int x, int y, int w) {
         List<Component> lines = new ArrayList<>();
-        String f = focus;
         if (choices() != null && choices().hovered != null) {
             lines.add(choices().hovered.copy().withStyle(s -> s.withColor(GOLD)));
-        } else if (f != null) {
-            entry(f, lines);
-        } else if (choices() == null) {
-            if (page == Page.SPECIES && draft.species != null) lines.add(heading(draft.species.name(), draft.species.text()));
-            if (page == Page.ORIGIN && draft.origin != null) lines.add(heading(draft.origin.name(), draft.origin.text()));
+        } else if (choices() == null && focus == null) {
+            if (page == Page.SPECIES && draft.species != null) lines.add(heading(draft.species.name(), draft.species.text(), GOLD));
+            if (page == Page.ORIGIN && draft.origin != null) lines.add(heading(draft.origin.name(), draft.origin.text(), GOLD));
             if (page == Page.TRAITS) lines.add(Component.translatable("exile_core.creation.traits_text").withStyle(s -> s.withColor(FADED)));
         }
         for (Component c : lines) {
@@ -317,14 +328,14 @@ final class CreationScreen extends Screen {
         String kind = f.substring(0, f.indexOf(':')), id = f.substring(f.indexOf(':') + 1);
         switch (kind) {
             case "species" -> draft.view.species().stream().filter(s -> s.id().equals(id)).findFirst().ifPresent(s -> {
-                lines.add(heading(s.name(), s.text()));
+                head(lines, s.name(), s.text(), TIP_GOLD);
                 lines.add(Component.translatable("exile_core.creation.verb", s.verb(), s.verbText()));
                 if (!s.price().isEmpty()) lines.add(Component.translatable("exile_core.creation.price", s.price(), s.priceText()));
             });
             case "background" -> draft.view.backgrounds().stream().filter(b -> b.id().equals(id)).findFirst().ifPresent(b -> {
-                var title = Component.literal(b.name()).withStyle(st -> st.withColor(GOLD));
+                var title = Component.literal(b.name()).withStyle(st -> st.withColor(TIP_GOLD));
                 if (draft.suits(b.id())) title.append(Component.literal("  ").append(
-                        Component.translatable("exile_core.creation.suits", draft.species.name()).withStyle(st -> st.withColor(FADED))));
+                        Component.translatable("exile_core.creation.suits", draft.species.name()).withStyle(st -> st.withColor(TIP_FADED))));
                 lines.add(title);
                 lines.add(SheetPanel.headStart(b));
                 lines.add(Component.translatable("exile_core.creation.kit", b.kit()));
@@ -332,20 +343,19 @@ final class CreationScreen extends Screen {
                 lines.add(Component.translatable("exile_core.creation.flaw", b.flawText()));
             });
             case "origin" -> draft.view.origins().stream().filter(o -> o.id().equals(id)).findFirst().ifPresent(o -> {
-                lines.add(heading(o.name(), o.text()));
+                head(lines, o.name(), o.text(), TIP_GOLD);
                 lines.add(Component.translatable("exile_core.creation.head_start", o.headStart()));
                 lines.add(Component.translatable("exile_core.creation.keepsake", o.keepsake()));
             });
             case "home" -> draft.homes().stream().filter(hl -> hl.key().equals(id)).findFirst().ifPresent(hl -> {
-                lines.add(heading(hl.name(), SheetPanel.where(hl).getString()));
+                head(lines, hl.name(), SheetPanel.where(hl).getString(), TIP_GOLD);
                 lines.add(SheetPanel.folk(draft, hl));
-                lines.add(Component.translatable("exile_core.creation.home_text").withStyle(st -> st.withColor(FADED)));
+                lines.add(Component.translatable("exile_core.creation.home_text").withStyle(st -> st.withColor(TIP_FADED)));
             });
             case "verb" -> draft.view.species().stream().filter(s -> s.id().equals(id)).findFirst()
-                    .ifPresent(s -> lines.add(heading(s.verb(), s.verbText())));
+                    .ifPresent(s -> head(lines, s.verb(), s.verbText(), TIP_GOLD));
             case "price" -> draft.view.species().stream().filter(s -> s.id().equals(id)).findFirst()
-                    .ifPresent(s -> lines.add(Component.literal(s.price()).withStyle(st -> st.withColor(RED_INK))
-                            .append(Component.literal("  " + s.priceText()).withStyle(st -> st.withColor(INK)))));
+                    .ifPresent(s -> head(lines, s.price(), s.priceText(), TIP_RED));
             case "boon" -> draft.feat(id).ifPresent(l -> trait(l, true, lines));
             default -> draft.flaw(id).ifPresentOrElse(l -> trait(l, false, lines), () -> {
                 if (draft.background != null && draft.background.flaw().equals(id)) lines.add(Component.literal(draft.background.flawText()));
@@ -358,10 +368,10 @@ final class CreationScreen extends Screen {
         String closed = draft.closed(boon, l.id());
         Component note = "background".equals(closed) ? why(closed)
                 : Component.translatable(boon ? "exile_core.creation.boon_cost" : "exile_core.creation.flaw_gain");
-        lines.add(Component.literal(l.name()).withStyle(st -> st.withColor(boon ? GOLD : RED_INK))
-                .append(Component.literal("  ").append(note.copy().withStyle(st -> st.withColor(FADED)))));
+        lines.add(Component.literal(l.name()).withStyle(st -> st.withColor(boon ? TIP_GOLD : TIP_RED))
+                .append(Component.literal("  ").append(note.copy().withStyle(st -> st.withColor(TIP_FADED)))));
         lines.add(Component.literal(l.text()));
-        if (closed != null && !"background".equals(closed)) lines.add(why(closed).copy().withStyle(st -> st.withColor(FADED)));
+        if (closed != null && !"background".equals(closed)) lines.add(why(closed).copy().withStyle(st -> st.withColor(TIP_FADED)));
     }
 
     /** Why a trait can't be taken ({@link Draft#closed}), in words. */
@@ -373,9 +383,15 @@ final class CreationScreen extends Screen {
         };
     }
 
-    private static Component heading(String name, String text) {
-        return Component.literal(name).withStyle(st -> st.withColor(GOLD))
-                .append(Component.literal("  " + text).withStyle(st -> st.withColor(INK)));
+    /** A tooltip's heading: the name in its colour on a line of its own, then its text. */
+    private static void head(List<Component> lines, String name, String text, int colour) {
+        lines.add(Component.literal(name).withStyle(st -> st.withColor(colour)));
+        if (!text.isEmpty()) lines.add(Component.literal(text));
+    }
+
+    /** A name in its colour, then its text in the surface's own ink (dark on paper, light in a tooltip). */
+    private static Component heading(String name, String text, int colour) {
+        return Component.literal(name).withStyle(st -> st.withColor(colour)).append(Component.literal("  " + text));
     }
 
     @Override

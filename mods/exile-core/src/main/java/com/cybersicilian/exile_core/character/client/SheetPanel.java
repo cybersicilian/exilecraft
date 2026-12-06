@@ -19,9 +19,10 @@ import net.minecraft.util.FormattedCharSequence;
 
 /**
  * The character sheet at the right of the creation sheet: who this sleeper is so far, filled in as each page is
- * chosen. The species with its racial verb and price, the home, the background's head start and kit, and the traits:
- * the trait points as coins, then every boon and flaw the sleeper will have (the background's marked with it), and a
- * dotted slot for each still free. Each is its icon and name; hovering one writes it out under the figure. Clicking a
+ * chosen: the species with its racial verb and price, the home once one is known, the class and background, and the
+ * traits: the trait points as coins, then every boon and flaw the sleeper will have (the background's marked with it),
+ * and a dotted slot for each still free. Each is only its icon and name; hovering one writes it out (head start, kit,
+ * keepsake, what a trait does) in a tooltip. Clicking a
  * boon or flaw taken drops it, and clicking a free slot turns to the Traits page. Scrolls when it runs long.
  */
 final class SheetPanel {
@@ -138,26 +139,24 @@ final class SheetPanel {
             named(out, font, s.verb(), INK, Icon.verb(s.id()), "verb:" + s.id(), null);
             if (!s.price().isEmpty()) named(out, font, s.price(), RED_INK, Icon.price(s.id()), "price:" + s.id(), null);
             for (String slot : s.bare()) named(out, font, Component.translatable("exile_core.creation.bare." + slot).getString(), RED_INK, Icon.bare(slot), null, null);
-            caption(out, font, "home");
             Optional<CharacterNet.HomeLine> home = draft.homeLine();
-            if (home.isPresent()) named(out, font, home.get().name(), GOLD, homeIcon(home.get()), "home:" + home.get().key(), null);
-            else add(out, font, Component.translatable("exile_core.creation.home_none"), FADED);
             gap(out);
+            if (home.isPresent()) {
+                caption(out, font, "home");
+                named(out, font, home.get().name(), GOLD, homeIcon(home.get()), "home:" + home.get().key(), null);
+                gap(out);
+            }
         }
         if (draft.background != null) {
             var b = draft.background;
             caption(out, font, "class");
             named(out, font, b.name(), GOLD, Icon.background(b.id()), "background:" + b.id(), null);
-            add(out, font, headStart(b), INK);
-            add(out, font, Component.translatable("exile_core.creation.kit", b.kit()), INK);
             gap(out);
         }
         if (draft.origin != null) {
             var o = draft.origin;
             caption(out, font, "background");
             named(out, font, o.name(), GOLD, Icon.origin(o.id()), "origin:" + o.id(), null);
-            add(out, font, Component.translatable("exile_core.creation.head_start", o.headStart()), INK);
-            add(out, font, Component.translatable("exile_core.creation.keepsake", o.keepsake()), INK);
             gap(out);
         }
         traits(out, font);
