@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.shop;
 
+import com.cybersicilian.exile_core.pickpocket.LiftedMark;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +14,7 @@ import net.minecraft.world.item.trading.MerchantOffer;
  * How the shop reads a vanilla offer. An offer whose result is coins is the merchant buying from the player (a
  * "will buy" offer); every other offer is something for sale. A price is the coins among its costs, in copper, plus
  * any goods it also asks for (a book for an enchanted book, a bucket for a fish), which keeps vanilla's barters.
+ * Goods that carry an owner's mark ({@link #marked}) never pay an honest merchant (docs/crime/stores.md).
  */
 public final class ShopPrice {
     private ShopPrice() {}
@@ -48,15 +50,24 @@ public final class ShopPrice {
         return buysFromPlayer(offer) ? offer.getCostA() : offer.getResult();
     }
 
-    /** How many items in the inventory (hotbar and main) match a cost. */
+    /**
+     * True when the stack carries an owner's mark (it was lifted or taken, docs/crime/README.md): honest merchants won't
+     * take it, as goods sold or as barter; only a fence buys it. Coins are money, marked or not.
+     */
+    public static boolean marked(ItemStack stack) {
+        return !stack.isEmpty() && stack.has(LiftedMark.TYPE.get()) && Purse.value(stack) == 0;
+    }
+
+    /** How many items in the inventory (hotbar and main) match a cost, leaving out marked goods. */
     public static int have(Inventory inv, ItemCost cost) {
         int n = 0;
-        for (ItemStack s : inv.items) if (!s.isEmpty() && cost.test(s)) n += s.getCount();
+        for (ItemStack s : inv.items) if (!s.isEmpty() && cost.test(s) && !marked(s)) n += s.getCount();
         return n;
     }
 
-    /** Coins the player can spend: the purse plus loose coins in the inventory, in copper. */
+    /** Coins the player can spend: the purse plus loose coins in the inventory, in copper; no limit in creative. */
     public static long spendable(Inventory inv, long purse) {
+        if (Purse.free(inv.player)) return Purse.UNLIMITED;
         long v = purse;
         for (ItemStack s : inv.items) v += Purse.value(s) * s.getCount();
         return v;

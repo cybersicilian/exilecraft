@@ -5,7 +5,8 @@ For each tab it writes, into the tab's mod's resources:
   data/<mod>/advancement/<tab>/root.json and <tab>/<node>.json   vanilla 1.21.1 advancements
   data/<mod>/function/adv/<tab>/<node>.mcfunction                 a node's `give` reward
   data/<mod>/exile/tabs/<tab>.json                                the sidecar ProgressTabs reads
-  assets/<mod>/lang/en_us.json                                    every <mod>.adv.* key (others kept as they are)
+  assets/<mod>/lang/en_us.json                                    every <mod>.adv.* key, and each criterion's
+                                                                  checklist line (labels.py; others kept as they are)
 and removes generated files the sources no longer produce. Never edit the generated files.
 
     python3 tools/advancements/gen.py           # write
@@ -13,7 +14,8 @@ and removes generated files the sources no longer produce. Never edit the genera
 
 Either way it stops on a problem in the sources, and one of those is pillar coverage (#1410): every node of an act tab
 names its `pillar`, an act tab has a node in every pillar whose ladder cell (docs/progression/ladder/<pillar>.json) is
-built or wired at that act, and it has 15 required nodes. A tab that falls short says why in `gaps`
+built or wired at that act, and it has 15 required nodes. Each act tab also names its signature technological
+challenge, a new kind of problem per act (signatures.py). A tab that falls short says why in `gaps`
 ({"<pillar>" or "required": "why"}); a gap that no longer holds is a problem too. Both fields stay in the sources.
 """
 import argparse
@@ -22,6 +24,9 @@ import json
 import os
 import re
 import sys
+
+import labels
+import signatures
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TABS = os.path.join(ROOT, "tools", "advancements", "tabs")
@@ -258,14 +263,24 @@ def advancement(conds, parent, disp, criteria, requirements, reward=None, exists
     return out
 
 
-def build_criteria(sources, after, any_of):
+def earned(ids):
+    return {"trigger": "exile_core:earned", "conditions": {"advancements": ids, "any": False}}
+
+
+def build_criteria(sources, after, any_of, titles):
+    """The criteria, their requirements, and each criterion's checklist line (labels.py)."""
     crit = {f"c{i}": criterion(c) for i, c in enumerate(sources)}
+    says = {f"c{i}": labels.label(c) for i, c in enumerate(sources)}
     names = list(crit)
     reqs = ([names] if names else []) if any_of else [[n] for n in names]
-    if after:
-        crit["after"] = {"trigger": "exile_core:earned", "conditions": {"advancements": after, "any": False}}
+    if len(after) > labels.SPLIT_AFTER:  # one line per step, so the player sees which are missing
+        for a in after:
+            crit[f"after:{a}"], says[f"after:{a}"] = earned([a]), labels.after([titles.get(a, a)])
+            reqs.append([f"after:{a}"])
+    elif after:
+        crit["after"], says["after"] = earned(after), labels.after([titles.get(a, a) for a in after])
         reqs.append(["after"])
-    return crit, reqs
+    return crit, reqs, says
 
 
 def required(t):
@@ -276,6 +291,8 @@ def generate(tabs, problems):
     """Every output file (path relative to ROOT -> text) and every mod's generated lang keys."""
     files, lang = {}, {m: {} for m in MODULES}
     by_act = {t["act"]: t for t in tabs if "act" in t}
+    titles = {f"{t['mod']}:{t['tab']}/root": t.get("title", "") for t in tabs}
+    titles.update({qual(t, nid): n.get("title", "") for t in tabs for nid, n in t.get("nodes", {}).items()})
     flags_seen = {}
     for t in tabs:
         mod, tab, base = t["mod"], t["tab"], res(t["mod"])
@@ -283,8 +300,9 @@ def generate(tabs, problems):
         root_id, root_key = f"{mod}:{tab}/root", f"{mod}.adv.{tab}.root"
         # the root: the tab's opening
         opens = t.get("opens")
+        says = {}
         if opens:
-            crit, reqs = build_criteria(opens, [], t.get("any", False))
+            crit, reqs, says = build_criteria(opens, [], t.get("any", False), titles)
         elif act == 0:
             crit, reqs = {"c0": {"trigger": "minecraft:tick"}}, [["c0"]]
         else:
@@ -311,6 +329,7 @@ def generate(tabs, problems):
                                                          crit, reqs))
         lang[mod][root_key] = t.get("title", "")
         lang[mod][root_key + ".desc"] = t.get("description", "")
+        lang[mod].update({labels.key(root_id, name): say for name, say in says.items()})
         # the nodes
         side = {"root": root_id}
         if is_act:
@@ -323,7 +342,7 @@ def generate(tabs, problems):
             after = [qual(t, a) for a in n.get("after", [])]
             if t.get("sequence") and n.get("parent") and parent not in after:
                 after.insert(0, parent)  # a sequence tab: nothing completes before its parent
-            crit, reqs = build_criteria(n.get("criteria", []), after, n.get("any", False))
+            crit, reqs, says = build_criteria(n.get("criteria", []), after, n.get("any", False), titles)
             gives = n.get("give", [])
             reward = None
             if gives:
@@ -336,6 +355,7 @@ def generate(tabs, problems):
                 n.get("exists", [])))
             lang[mod][key] = n.get("title", "")
             lang[mod][key + ".desc"] = n.get("description", "")
+            lang[mod].update({labels.key(node_id, name): say for name, say in says.items()})
             side["nodes"].append(node_id)
             if n.get("notes"):
                 side["notes"][node_id] = list(n["notes"])
@@ -349,7 +369,8 @@ def generate(tabs, problems):
 
 
 def lang_files(lang):
-    """Each mod's en_us.json with its <mod>.adv.* keys replaced by the generated ones, other keys untouched."""
+    """Each mod's en_us.json with its generated keys (<mod>.adv.*, its criteria's checklist lines) replaced, others
+    untouched."""
     out = {}
     for mod, keys in lang.items():
         path = f"{res(mod)}/assets/{mod}/lang/en_us.json"
@@ -359,8 +380,8 @@ def lang_files(lang):
                 out[path] = dump(keys)
             continue
         cur = json.load(open(full, encoding="utf-8"), object_pairs_hook=dict)
-        prefix = f"{mod}.adv."
-        merged = {k: v for k, v in cur.items() if not k.startswith(prefix)}
+        prefixes = (f"{mod}.adv.", labels.PREFIX + f"{mod}:")
+        merged = {k: v for k, v in cur.items() if not k.startswith(prefixes)}
         merged.update(keys)
         out[path] = dump(merged)
     return out
@@ -397,6 +418,8 @@ def main():
     tabs = load_sources(problems)
     validate(tabs, problems)
     coverage(tabs, problems)
+    problems.extend(signatures.problems(tabs))  # one signature challenge per act, each a new kind
+    labels.check(tabs, problems)
     files, lang = generate(tabs, problems) if not problems else ({}, {})
     for p in problems:
         print("problem:", p)

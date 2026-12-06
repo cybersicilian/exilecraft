@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.progress;
 
 import com.cybersicilian.exile_core.ExileCore;
-import com.cybersicilian.exile_core.api.MockPlayers;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -10,7 +9,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import com.mojang.authlib.GameProfile;
+import net.minecraft.network.Connection;
+import net.minecraft.network.PacketSendListener;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ClientInformation;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,6 +29,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Progression on advancements ({@code docs/progression/advancements.md}): the filter strips what the pack doesn't own,
@@ -65,14 +72,12 @@ public final class ProgressGameTest {
 
     @GameTest(template = "empty")
     public static void carryingANodesItemsEarnsIt(GameTestHelper h) {
+        ServerPlayer p = player(h);
         AdvancementHolder node = find(h, ProgressTriggers.HOLDING.get());
         if (node == null) {
             h.fail("No loaded node is met by carrying plain items alone");
             return;
         }
-        // a logged-in player: a bare body has no connection for the packets this path sends (#1764)
-        ServerPlayer p = MockPlayers.join(h, "progress_carry");
-        p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(1, 2, 1)));
         earnAfter(p, node);
         for (Criterion<?> c : node.value().criteria().values()) {
             if (!(c.triggerInstance() instanceof MatchTrigger.Instance i)) continue;
@@ -81,9 +86,7 @@ public final class ProgressGameTest {
         }
         ProgressTriggers.read(p);
         h.runAfterDelay(2, () -> {
-            boolean earned = Progress.has(p, node.id());
-            MockPlayers.leave(p);
-            if (earned) h.succeed();
+            if (Progress.has(p, node.id())) h.succeed();
             else h.fail("Carrying its items didn't earn " + node.id());
         });
     }
@@ -166,20 +169,39 @@ public final class ProgressGameTest {
         return own > 0;
     }
 
+    private static ServerPlayer player(GameTestHelper h) { return player(h, "progress_test"); }
+
     /**
-     * A bare server player with real advancements and no connection: a FakePlayer's advancements are no-ops, and the
-     * mock player's connection refuses other mods' config payloads.
+     * A bare server player with real advancements and a connection that sends nothing: a FakePlayer's advancements are
+     * no-ops, the mock player's connection refuses other mods' config payloads, and with no connection at all anything
+     * that syncs to the player (an attachment made on first read, as earning a node reads the character's id) throws.
      */
-    private static ServerPlayer player(GameTestHelper h) {
-        GameProfile profile = new GameProfile(UUID.randomUUID(), "progress_test");
-        ServerPlayer p = new ServerPlayer(h.getLevel().getServer(), h.getLevel(), profile, ClientInformation.createDefault()) {
+    static ServerPlayer player(GameTestHelper h, String name) {
+        MinecraftServer server = h.getLevel().getServer();
+        ServerPlayer p = new ServerPlayer(server, h.getLevel(), new GameProfile(UUID.randomUUID(), name),
+                ClientInformation.createDefault()) {
             @Override
             public void playNotifySound(net.minecraft.sounds.SoundEvent sound, net.minecraft.sounds.SoundSource source,
-                                        float volume, float pitch) {}   // no connection to play it on
+                                        float volume, float pitch) {}
         };
+        new Quiet(server, p);   // sets p.connection
         var at = h.absoluteVec(new net.minecraft.world.phys.Vec3(1, 2, 1));
-        p.setPos(at.x, at.y, at.z);   // moveTo would reset a connection it doesn't have
+        p.setPos(at.x, at.y, at.z);   // moveTo would teleport through the connection
         return p;
+    }
+
+    /** A game connection that sends nothing and has no mod channels (NeoForge's FakePlayer has one, but private). */
+    private static final class Quiet extends ServerGamePacketListenerImpl {
+        Quiet(MinecraftServer server, ServerPlayer p) {
+            super(server, new Connection(PacketFlow.SERVERBOUND), p,
+                    CommonListenerCookie.createInitial(p.getGameProfile(), false));
+        }
+
+        @Override public void send(Packet<?> packet) {}
+
+        @Override public void send(Packet<?> packet, @Nullable PacketSendListener listener) {}
+
+        @Override public boolean hasChannel(ResourceLocation payloadId) { return false; }   // no channel was opened
     }
 
     private static ResourceLocation rl(String s) { return ResourceLocation.parse(s); }

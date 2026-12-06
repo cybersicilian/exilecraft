@@ -53,9 +53,15 @@ public final class CloakLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
         float y = armoured ? (crouching ? 0.8F : -0.85F) : (crouching ? 1.85F : 0.0F);
         float z = armoured ? (crouching ? 0.3F : -1.1F) : (crouching ? 1.4F : 0.0F);
         pose.translate(0.0F, y / 16.0F, z / 16.0F);
-        pose.scale(0.5F, 0.4F, 0.5F);
+        cut(pose, cloak);
         flag(pose, dyed, light, cloak);
         pose.popPose();
+    }
+
+    /** The flag scaled to the cloak's cut: a cape is half the banner's width and two fifths of its length. */
+    private static void cut(PoseStack pose, ItemStack cloak) {
+        CloakItem.Cut cut = CloakItem.cut(cloak);
+        pose.scale(cut.width, cut.length, 0.5F);
     }
 
     /** Draws a cloak's cloth as it lies: 1.25 blocks by 2.5 down from the origin. */
@@ -70,7 +76,7 @@ public final class CloakLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
         pose.translate(0.0F, 0.0F, 0.125F);
         pose.mulPose(Axis.XP.rotationDegrees(6.0F));
         pose.mulPose(Axis.YP.rotationDegrees(180.0F));
-        pose.scale(0.5F, 0.4F, 0.5F);
+        cut(pose, cloak);
         flag(pose, buffer, light, cloak);
         pose.popPose();
     }

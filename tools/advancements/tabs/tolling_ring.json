@@ -3,9 +3,19 @@
   "mod": "exile_frontier",
   "act": 1,
   "title": "The Tolling Ring",
-  "description": "The bells are quiet. Bellbronze holds a note, and a tuned core hums when I hold it.",
+  "description": "Smelt iron, set up the first machines, take to the road and trade in town. It ends when you call down the Tolling Ring with a Cracked Tuning Fork and kill it.",
   "icon": "exile_frontier:bell_shard",
   "background": "exile_core:textures/gui/advancements/backgrounds/tolling_ring.png",
+  "signature": {
+    "node": "brass",
+    "type": "combining",
+    "challenge": "Brass needs two systems meeting in one machine: rotation turning the mixer and coal heat under the basin, both at once.",
+    "keystones": [
+      "create:blaze_burner",
+      "create:mechanical_mixer",
+      "create:brass_ingot"
+    ]
+  },
   "nodes": {
     "heat": {
       "pillar": "power",
@@ -15,99 +25,115 @@
       "frame": "goal",
       "required": true,
       "icon": "tfmg:coal_coke",
-      "title": "Hot enough for iron",
-      "description": "Charcoal won't melt iron. Coal baked in a sealed oven comes out as coke, and coke burns hot.",
+      "title": "Coal Coke",
+      "description": "Charcoal won't melt iron. Load a pit kiln with a clay piece, sneak-use up to 4 coal in beside it and fire it: the coal comes out as coal coke, the fuel a blast furnace burns.",
       "criteria": [
         {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "tfmg:coke_oven"
-        },
-        {
           "kind": "have",
-          "match": "tfmg:coal_coke"
+          "match": "tfmg:coal_coke",
+          "say": "Coal coke"
         }
       ]
     },
     "fireclay": {
       "pillar": "power",
       "parent": "heat",
-      "required": true,
+      "required": false,
       "icon": "tfmg:fireclay_ball",
       "title": "Fireclay",
-      "description": "Common clay cracks in that heat. The pale clay with grit in it holds, and lines a hearth that keeps heat in.",
+      "description": "Pale fireclay lies in seams in the stone between y -30 and 70. Fired in a kiln, a ball becomes a Fireproof Brick, the lining for hot kilns and burners.",
       "criteria": [
         {
           "kind": "have",
           "match": "tfmg:fireclay_ball|tfmg:fireclay",
-          "count": 4
+          "count": 4,
+          "say": "4 fireclay"
         }
       ]
     },
     "smeltery": {
       "pillar": "make",
-      "after": [
-        "fireclay"
-      ],
-      "frame": "goal",
+      "frame": "task",
       "required": true,
       "icon": "tconstruct:smeltery_controller",
-      "title": "A proper smeltery",
-      "description": "My crucible takes a handful at a time. Seared brick round a controller could hold a whole pool of molten metal, enough to cast iron.",
+      "title": "Smeltery",
+      "description": "Fire grout (clay, sand, gravel) into seared bricks, build a melter and heater, and cast a Smeltery Controller from molten copper. Wall it in seared bricks with a lava tank.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "tconstruct:smeltery_controller"
-        },
-        {
-          "kind": "have",
-          "match": "minecraft:iron_ingot"
+          "match": "tconstruct:smeltery_controller",
+          "say": "Place a smeltery controller"
         }
       ],
-      "parent": "heat"
+      "parent": "blast"
     },
     "coke": {
       "pillar": "make",
       "parent": "smeltery",
-      "required": false,
+      "required": true,
       "icon": "tfmg:cast_iron_ingot",
-      "title": "Cast iron",
-      "description": "Molten iron poured over coal on the casting table sets hard and heavy: stove tops, engine blocks, plate that shrugs off a blow.",
+      "title": "Cast Iron",
+      "description": "Pour 90 mB of molten iron from the smeltery onto coal or charcoal on a Casting Table. Stoves and coke ovens need cast iron.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tfmg:cast_iron_ingot"
+          "match": "tfmg:cast_iron_ingot",
+          "say": "A cast iron ingot"
+        }
+      ]
+    },
+    "coke_oven": {
+      "pillar": "power",
+      "parent": "coke",
+      "required": false,
+      "icon": "tfmg:coke_oven",
+      "title": "Coke Oven",
+      "description": "4 cast iron ingots round a block of industrial iron make 2 coke ovens. Feed one coal and it bakes coke slowly, with no kiln to tend.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tfmg:coke_oven",
+          "say": "Place a coke oven"
         }
       ]
     },
     "blast": {
       "pillar": "power",
-      "parent": "smeltery",
-      "required": false,
+      "parent": "heat",
+      "required": true,
       "icon": "exile_core:blast_furnace",
-      "title": "A hotter hearth",
-      "description": "The smeltery melts iron; a hearth that's blown hard enough would make it run like water.",
+      "title": "Blast Furnace",
+      "description": "Fire 4 clay balls shaped as bricks in a pit kiln; 4 bricks make a Bricks block. 7 Bricks blocks round a copper ingot make the hearth. Wall a shaft 3-8 tall above it, add raw iron and coke, and pump bellows on it.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_core:blast_furnace"
+          "match": "exile_core:blast_furnace",
+          "say": "Place a blast furnace hearth"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:iron_ingot",
+          "say": "An iron ingot"
         }
-      ]
+      ],
+      "frame": "goal"
     },
     "retort": {
       "pillar": "make",
       "parent": "smeltery",
       "required": false,
       "icon": "exile_core:retort",
-      "title": "Distilled",
-      "description": "Heat a thing in a sealed vessel and catch what comes off it. Some of what comes off has a name.",
+      "title": "Retort",
+      "description": "A copper ingot over a glass pane, a glass bottle and a glass pane. Set it touching your Chemist's Bench, with a fire lit, to distil what heat drives off.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_core:retort"
+          "match": "exile_core:retort",
+          "say": "Place a retort"
         }
       ]
     },
@@ -116,16 +142,18 @@
       "parent": "smeltery",
       "required": false,
       "icon": "irons_artifice:flintlock",
-      "title": "Powder and shot",
-      "description": "A bow needs a strong arm. A barrel, a lock and a stock, with flint to spark it, would need only a steady one, and something to load.",
+      "title": "Powder and Shot",
+      "description": "Forge a gun barrel and a lock at the anvil, carve a stock, and assemble them with flint at the assembly bench. A copper ingot over gunpowder makes 4 bullets.",
       "criteria": [
         {
           "kind": "have",
-          "match": "irons_artifice:flintlock|irons_artifice:musket"
+          "match": "irons_artifice:flintlock|irons_artifice:musket",
+          "say": "A flintlock or musket"
         },
         {
           "kind": "have",
-          "match": "irons_artifice:bullet"
+          "match": "irons_artifice:bullet",
+          "say": "A bullet"
         }
       ]
     },
@@ -137,47 +165,57 @@
       "frame": "task",
       "required": true,
       "icon": "create:mechanical_press",
-      "title": "The press",
-      "description": "Turning shafts could do more than grind. Something heavy, coming down on a rhythm, would flatten what I feed it.",
+      "title": "Mechanical Press",
+      "description": "A shaft, an andesite casing and a block of iron, stacked. Turn it from your water wheel and it presses ingots on a depot or basin below into sheets.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:mechanical_press"
+          "match": "create:mechanical_press",
+          "say": "Place a mechanical press"
         }
       ]
     },
     "brass": {
       "pillar": "make",
       "parent": "press",
-      "frame": "goal",
+      "frame": "challenge",
       "required": true,
       "icon": "create:brass_ingot",
       "title": "Brass",
-      "description": "Something stirring a basin under the shafts, and copper and zinc might run together into brass.",
+      "description": "A Blaze Burner is 4 iron sheets round a campfire at the Workbench, then a coal block; feed it coal. Set a Mechanical Mixer over a basin on it: 2 copper and 1 zinc ingot make 3 brass. Zinc ore lies at y -16 to 64.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:mechanical_mixer"
+          "match": "create:blaze_burner",
+          "say": "Place a blaze burner"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:mechanical_mixer",
+          "say": "Place a mechanical mixer"
         },
         {
           "kind": "have",
-          "match": "create:brass_ingot"
+          "match": "create:brass_ingot",
+          "say": "A brass ingot"
         }
       ]
     },
     "crushing": {
       "pillar": "make",
       "parent": "press",
-      "required": true,
+      "required": false,
       "icon": "create:crushed_raw_iron",
-      "title": "Crushed ore",
-      "description": "Ore broken small before it's smelted gives more metal and leaves its grit behind.",
+      "title": "Crushed Ore",
+      "description": "Crushing wheels break raw ore into crushed ore that yields more metal. They are built at a mechanical crafter, which needs electron tubes of polished rose quartz.",
       "criteria": [
         {
           "kind": "have",
-          "match": "create:crushed_raw_iron|create:crushed_raw_copper|create:crushed_raw_zinc"
+          "match": "create:crushed_raw_iron|create:crushed_raw_copper|create:crushed_raw_zinc",
+          "say": "Crushed raw ore"
         }
       ]
     },
@@ -186,18 +224,20 @@
       "parent": "press",
       "required": true,
       "icon": "createaddition:copper_wire",
-      "title": "Drawn thin",
-      "description": "Copper rolled between turning drums comes out as wire. Every coil I ever wind starts here.",
+      "title": "Copper Wire",
+      "description": "Build a Rolling Mill (iron sheets, shafts, andesite alloy, a casing) and turn it. Press copper ingots into sheets; each sheet rolls into 2 copper wire.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "createaddition:rolling_mill"
+          "match": "createaddition:rolling_mill",
+          "say": "Place a rolling mill"
         },
         {
           "kind": "have",
           "match": "createaddition:copper_wire",
-          "count": 4
+          "count": 4,
+          "say": "4 copper wire"
         }
       ]
     },
@@ -206,13 +246,14 @@
       "parent": "press",
       "required": false,
       "icon": "create:encased_fan",
-      "title": "Wind through the works",
-      "description": "A fan blowing through water washes a whole pile of ore; through fire, it smokes a whole rack of meat.",
+      "title": "Encased Fan",
+      "description": "A shaft, an andesite casing and a propeller. Blowing through water it washes ore; through fire it smokes food; through lava it smelts.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:encased_fan"
+          "match": "create:encased_fan",
+          "say": "Place an encased fan"
         }
       ]
     },
@@ -221,18 +262,20 @@
       "parent": "press",
       "required": true,
       "icon": "create:mechanical_pump",
-      "title": "Pipes and pumps",
-      "description": "Buckets are slow and I keep spilling them. Pipes, and something to push liquid through them, would fill a tank while I do something else.",
+      "title": "Pipes and Tanks",
+      "description": "Fluid pipes (copper sheets and an ingot), a Mechanical Pump (a cogwheel on a pipe) and a Fluid Tank (copper sheets round a barrel) move and hold liquids.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:mechanical_pump"
+          "match": "create:mechanical_pump",
+          "say": "Place a mechanical pump"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:fluid_tank"
+          "match": "create:fluid_tank",
+          "say": "Place a fluid tank"
         }
       ]
     },
@@ -241,13 +284,14 @@
       "parent": "press",
       "required": false,
       "icon": "create:schematicannon",
-      "title": "Built from a plan",
-      "description": "Building the same thing twice is tedious. Something that reads a plan and throws the blocks into place would spare my back.",
+      "title": "Schematicannon",
+      "description": "An iron block, logs, smooth stone and a deployer. Load a schematic and it builds the plan from the blocks you give it.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:schematicannon"
+          "match": "create:schematicannon",
+          "say": "Place a schematicannon"
         }
       ]
     },
@@ -256,12 +300,13 @@
       "parent": "press",
       "required": false,
       "icon": "exile_core:survey_chain",
-      "title": "Measured ground",
-      "description": "A chain of known length and a compass of brass. The land has edges, and now I can draw them.",
+      "title": "Surveying",
+      "description": "8 iron nuggets round a brass nugget make a Survey Chain; a glass pane, 3 brass ingots and an iron nugget make a Brass Compass. Both measure out land.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:survey_chain|exile_core:brass_compass"
+          "match": "exile_core:survey_chain|exile_core:brass_compass",
+          "say": "A survey chain or brass compass"
         }
       ]
     },
@@ -273,26 +318,28 @@
       "frame": "goal",
       "required": true,
       "icon": "astikorcartsredux:oak_supply_cart",
-      "title": "On the road",
-      "description": "My arms carry a sack. A cart behind a horse or an ox carries a load, and the animal doesn't complain.",
+      "title": "Supply Cart",
+      "description": "Make 2 wheels (8 sticks round a plank), then put 3 planks, a chest, 2 string, an iron ingot and the wheels together. Hitch it to a horse to haul loads.",
       "criteria": [
         {
           "kind": "have",
-          "match": "astikorcartsredux:*_supply_cart"
+          "match": "astikorcartsredux:*_supply_cart",
+          "say": "A supply cart"
         }
       ]
     },
     "concrete": {
       "pillar": "build",
       "parent": "cart",
-      "required": true,
+      "required": false,
       "icon": "tfmg:liquid_concrete_bucket",
-      "title": "Poured stone",
-      "description": "Limestone burned and ground, mixed wet in a basin, poured where I want a wall and left to set. Faster than laying brick.",
+      "title": "Liquid Concrete",
+      "description": "Crush limestone to limesand. In a mixer, clay and limesand make cement; sand, cement and gravel make concrete mix; mix it with water and bucket it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tfmg:liquid_concrete_bucket"
+          "match": "tfmg:liquid_concrete_bucket",
+          "say": "A bucket of liquid concrete"
         }
       ]
     },
@@ -305,29 +352,13 @@
       "required": false,
       "icon": "createhorsepower:horse_crank",
       "title": "Horsepower",
-      "description": "The wheel needs a river, and my horse needs work. Hitched to a crank and walking circles, it would turn a shaft anywhere.",
+      "description": "Fence over cordage, cogwheel, cordage over stone, iron ingot, stone. Leash a horse to it and it walks in circles, turning a shaft anywhere.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "createhorsepower:horse_crank"
-        }
-      ],
-      "parent": "cart"
-    },
-    "backpack": {
-      "pillar": "store",
-      "after": [
-        "exile_core:landfall/keep"
-      ],
-      "required": false,
-      "icon": "sophisticatedbackpacks:backpack",
-      "title": "On my back",
-      "description": "Sacks and baskets fill my hands. Something with straps would carry more and leave them free.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "sophisticatedbackpacks:backpack"
+          "match": "createhorsepower:horse_crank",
+          "say": "Place a horse crank"
         }
       ],
       "parent": "cart"
@@ -337,12 +368,13 @@
       "parent": "concrete",
       "required": false,
       "icon": "chiselsandbits:chisel_iron",
-      "title": "A finer edge",
-      "description": "An iron chisel takes a block down to its bits. A ledge, a groove, a face in the stone.",
+      "title": "Iron Chisel",
+      "description": "An iron chisel carves a block into bits: a ledge, a groove, a face in the stone.",
       "criteria": [
         {
           "kind": "have",
-          "match": "chiselsandbits:chisel_iron"
+          "match": "chiselsandbits:chisel_iron",
+          "say": "An iron chisel"
         }
       ]
     },
@@ -351,30 +383,18 @@
       "parent": "cart",
       "required": false,
       "icon": "minecraft:brush",
-      "title": "Brushed clean",
-      "description": "Some sand and gravel is packed too neatly. A brush and patience turn up what someone buried.",
+      "title": "Brushed Clean",
+      "description": "A copper ingot, a feather and a stick make a brush. Brush suspicious sand or gravel until a pottery sherd comes out.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:brush"
+          "match": "minecraft:brush",
+          "say": "A brush"
         },
         {
           "kind": "have",
-          "match": "minecraft:*_pottery_sherd|spawn:*_pottery_sherd"
-        }
-      ]
-    },
-    "treasure_map": {
-      "pillar": "explore",
-      "required": false,
-      "hidden": true,
-      "icon": "minecraft:filled_map",
-      "title": "X marks it",
-      "description": "A map from a ruin with a mark on it and nothing else. Someone meant to come back.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "create_ltab:*_map"
+          "match": "minecraft:*_pottery_sherd|spawn:*_pottery_sherd",
+          "say": "A pottery sherd"
         }
       ]
     },
@@ -383,8 +403,8 @@
       "required": false,
       "hidden": true,
       "icon": "minecraft:barrel",
-      "title": "A drink with strangers",
-      "description": "A roof, a fire and a barrel on its side, out in the middle of nowhere. Someone keeps this place.",
+      "title": "A Tavern",
+      "description": "Taverns stand alone in the wilds, with a fire and a keeper. Walk into one.",
       "criteria": [
         {
           "kind": "raw",
@@ -413,7 +433,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Visit a tavern"
         }
       ]
     },
@@ -422,12 +443,13 @@
       "hidden": true,
       "required": false,
       "icon": "apotheosis:gem",
-      "title": "A gem in the haft",
-      "description": "Some of what falls has a stone in it that catches the light. A tool with a seat for it might carry whatever is inside.",
+      "title": "A Gem in a Socket",
+      "description": "Some gear you find has an open socket. Clamp it in a Gunsmith's Vise, lay a gem on it and strike with a hammer to set the gem.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "exile_tinkers:socket"
+          "trigger": "exile_tinkers:socket",
+          "say": "Set a gem in a socket"
         }
       ]
     },
@@ -436,16 +458,18 @@
       "hidden": true,
       "required": false,
       "icon": "ae2:sky_stone_block",
-      "title": "Fallen star",
-      "description": "Something came down hard and left a bowl in the ground. The stone at its heart is black and strange, and there was a cube in it with something inside.",
+      "title": "Fallen Star",
+      "description": "Meteorites leave craters of black sky stone. Mine some, and break the cube at the crater's heart for an inscriber press.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ae2:sky_stone_block"
+          "match": "ae2:sky_stone_block",
+          "say": "Sky stone"
         },
         {
           "kind": "have",
-          "match": "ae2:calculation_processor_press|ae2:engineering_processor_press|ae2:logic_processor_press|ae2:silicon_press"
+          "match": "ae2:calculation_processor_press|ae2:engineering_processor_press|ae2:logic_processor_press|ae2:silicon_press",
+          "say": "An inscriber press"
         }
       ]
     },
@@ -454,62 +478,66 @@
       "hidden": true,
       "required": false,
       "icon": "exile_core:nightlace_bloom",
-      "title": "Blooms by moonlight",
-      "description": "It sat closed all day. Under the night sky it opened, pale as frost.",
+      "title": "Nightlace",
+      "description": "Nightlace grows in swamps and jungles and opens only at night, or with a coaxing draught. Use an open one to pick it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:nightlace_bloom"
+          "match": "exile_core:nightlace_bloom",
+          "say": "A nightlace bloom"
         }
       ]
     },
     "stove": {
       "pillar": "survive",
       "after": [
-        "exile_core:landfall/table"
+        "exile_core:landfall/table",
+        "coke"
       ],
       "frame": "goal",
       "required": true,
       "icon": "farmersdelight:stove",
-      "title": "A proper stove",
-      "description": "A fire on the ground burns half of what I cook. Iron over a firebox, a pot on top, and stew that doesn't taste of ash.",
+      "title": "Stove",
+      "description": "3 cast iron ingots, 5 bricks and a campfire make a Stove. Set a Cooking Pot on it (2 bricks, a stick, 5 cast iron and a water bucket) to cook stews and soups.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "farmersdelight:stove"
+          "match": "farmersdelight:stove",
+          "say": "Place a stove"
         },
         {
           "kind": "have",
-          "match": "farmersdelight:cooking_pot"
+          "match": "farmersdelight:cooking_pot",
+          "say": "A cooking pot"
         }
       ]
     },
     "market": {
       "pillar": "settle",
-      "parent": "stove",
       "required": true,
       "icon": "exile_commons:garnet_bead",
-      "title": "Market day",
-      "description": "A town has stalls, and people at them who want what I have. A fair trade is worth more than a long walk.",
+      "title": "Market Day",
+      "description": "Townsfolk who keep a shop buy and sell. Use one and make a trade, in your town or anyone's.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "exile_commons:trade"
+          "trigger": "exile_commons:trade",
+          "say": "Trade with a shopkeeper"
         }
       ]
     },
     "brew": {
       "pillar": "magic",
-      "parent": "stove",
       "required": true,
       "icon": "exile_core:draught",
-      "title": "Something in the pot",
-      "description": "Water, a pinch of this, a handful of that, stirred over the fire until the colour turns. It does something when I drink it.",
+      "title": "Something in the Pot",
+      "description": "Set a fired Clay Cauldron on a campfire and fill it with water. Add herbs to steer the brew, then bottle it. Brewing an effect you never brewed before counts.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "exile_core:brew"
+          "trigger": "exile_core:brew",
+          "say": "Brew a new draught"
         }
       ]
     },
@@ -522,8 +550,8 @@
       "required": true,
       "any": true,
       "icon": "minecraft:rail",
-      "title": "Under every ring",
-      "description": "Timber props and rails going down into the dark. Someone dug for something here, and left their tools and their dead behind.",
+      "title": "Underground",
+      "description": "Find an old mineshaft or a monster dungeon and go in. Mineshafts run under most land; dungeons hide in the stone.",
       "criteria": [
         {
           "kind": "raw",
@@ -540,7 +568,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Enter a mineshaft"
         },
         {
           "kind": "raw",
@@ -562,31 +591,35 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Enter a dungeon"
         }
       ]
     },
     "night_bells": {
       "pillar": "fight",
       "after": [
-        "brass",
+        "heat",
         "smeltery",
-        "crushing",
+        "coke",
+        "blast",
+        "brass",
         "wire",
-        "concrete",
         "pipes",
+        "cart",
         "stove",
         "market",
         "brew",
         "delve"
       ],
       "icon": "exile_frontier:cracked_tuning_fork",
-      "title": "Bells at night",
-      "description": "On clear nights there's ringing from somewhere high and far, like a service no one remembers. A fork of copper and brass, tuned with a shard that hums, might answer it if I strike it under the open sky.",
+      "title": "The Tuning Fork",
+      "description": "On an inlaid stump, 4 copper ingots round a brass ingot over an amethyst shard make a Cracked Tuning Fork. It calls the Tolling Ring: do this act's other steps first.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:cracked_tuning_fork"
+          "match": "exile_frontier:cracked_tuning_fork",
+          "say": "A cracked tuning fork"
         }
       ],
       "parent": "press"
@@ -596,12 +629,13 @@
       "parent": "night_bells",
       "frame": "challenge",
       "icon": "exile_frontier:bell_shard",
-      "title": "The Ring falls",
-      "description": "Rung under an open night sky, the fork calls it down: a crown of cracked bells. Not alone, if I can help it.",
+      "title": "The Ring Falls",
+      "description": "At night under open sky, use the fork. The Ring appears overhead: jump each toll, and when 4 bells break off, kill them first. Friends within 48 blocks share the kill.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:tolling_ring"
+          "match": "exile_frontier:tolling_ring",
+          "say": "Kill the Tolling Ring"
         }
       ]
     }

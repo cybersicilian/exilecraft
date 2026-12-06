@@ -1,6 +1,7 @@
 {
   "skill": "pyrotechnics",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Pyrotechnics. Ooh. Aah.",
   "trained_by": "launching fireworks, more for new shapes",
   "stations": "None",
@@ -11,13 +12,17 @@
   "bonuses": [
     {
       "stat": "pyrotechnics.firework_damage",
-      "at99": 0.3,
-      "text": "firework damage"
+      "at99": 1.0,
+      "text": "firework damage",
+      "kind": "damage",
+      "damage": "minecraft:fireworks"
     },
     {
       "stat": "pyrotechnics.gunpowder_rocket",
-      "at99": 0.3,
-      "text": "less gunpowder per rocket"
+      "at99": 0.5,
+      "text": "chance a rocket craft hands back one ingredient",
+      "kind": "save",
+      "outputs": "minecraft:firework_rocket"
     }
   ],
   "unlocks": [
@@ -47,31 +52,41 @@
           "id": "crowd_pleaser",
           "name": "Crowd Pleaser",
           "text": "townsfolk who watch your show like you more",
-          "level": 15
+          "level": 5,
+          "needs": "fireworks and townsfolk watching",
+          "how": "Launch fireworks in view of townsfolk; those who watch your show like you more."
         },
         {
           "id": "scatter",
           "name": "Scatter",
           "text": "a firework into a crowd of mobs scatters them",
-          "level": 30
+          "level": 25,
+          "needs": "a firework",
+          "how": "Fire a firework into a crowd of mobs to scatter them."
         },
         {
           "id": "fuse_timing",
           "name": "Fuse Timing",
           "text": "choose exactly how high a rocket bursts",
-          "level": 50
+          "level": 40,
+          "needs": "a firework rocket",
+          "how": "Choose exactly how high a rocket bursts."
         },
         {
           "id": "homing_rocket",
           "name": "Homing Rocket",
           "text": "a crossbow firework curves after the foe you looked at",
-          "level": 70
+          "level": 65,
+          "needs": "a crossbow and fireworks",
+          "how": "Fire a firework from a crossbow at the foe you looked at; it curves after it."
         },
         {
           "id": "finale",
           "name": "Finale",
           "text": "a show of thirty rockets at night calls every townsfolk outside, and hostiles flee the light",
-          "level": 90
+          "level": 90,
+          "needs": "thirty rockets and night",
+          "how": "Launch a show of thirty rockets at night to call every townsfolk outside; hostiles flee the light."
         }
       ]
     }

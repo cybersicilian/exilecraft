@@ -29,13 +29,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from player_text import apply  # noqa: E402
+from ladder import levels_for, relevel  # noqa: E402
+from importance import ranked  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MD = ROOT / "docs/progression/perk-trees-30.md"
 # The 21-skill files as they stood before #548, frozen so reruns read the same carried nodes.
 LEGACY = Path(__file__).resolve().parent / "legacy21"
 OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
-LEVELS = [15, 30, 50, 70, 90]
 RETIRED = ["blades", "blunt", "polearms", "defense"]
 
 AREAS = {
@@ -183,13 +184,13 @@ def carried(name, skill, by_name):
 
 def branches_from(body, skill, by_name, moved):
     header, rows = next(t for t in tables(body) if t[0][0] == "Branch")
-    if [int(re.match(r"\d+", h).group()) for h in header[1:]] != LEVELS:
+    if not all(re.match(r"\d+", h) for h in header[1:]):  # the written levels are design notes; ladder.py places nodes
         raise SystemExit(f"{skill}: branch levels {header[1:]}")
     out = []
     for r in rows:
         bname = strip_paren(r[0])
         nodes = []
-        for level, cell in zip(LEVELS, r[1:]):
+        for level, cell in zip(levels_for(len(r) - 1), r[1:]):
             raw = NOTE.sub("", cell)
             name, sep, text = raw.partition(":")
             name = name.strip()
@@ -302,11 +303,12 @@ def build():
     for skill, d in files.items():
         d["area"] = area_of[skill]
         apply(d)
+        d = files[skill] = relevel(ranked(d))   # its importance (tools/skills/importance.json); levels by ladder.py
         ids = [n["id"] for b in d["branches"] for n in b["nodes"]]
         if len(ids) != len(set(ids)):
             raise SystemExit(f"{skill}: a node id repeats: {sorted(i for i in ids if ids.count(i) > 1)}")
-        if not d["branches"] or any(not 1 <= len(b["nodes"]) <= 5 for b in d["branches"]):  # branches may be short (#547)
-            raise SystemExit(f"{skill}: expected branches of one to five nodes")
+        if not d["branches"] or any(not 1 <= len(b["nodes"]) <= 7 for b in d["branches"]):  # branches may be short (#547)
+            raise SystemExit(f"{skill}: expected branches of one to seven nodes")
     return files, moved
 
 

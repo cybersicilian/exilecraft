@@ -22,12 +22,16 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * is still. A boat someone steers moves on their own game, so plain water does not push it.
  */
 final class Currents {
+    /** Ticks between pushes. */
+    private static final int EVERY = 2;
+
     private Currents() {
     }
 
     static void onEntityTick(EntityTickEvent.Post event) {
         Entity e = event.getEntity();
-        if (!e.isInWater() || e.isPassenger() || e instanceof WaterAnimal || !(e.level() instanceof ServerLevel level)
+        // each swimmer is pushed every other tick, twice as hard (FPS pass, 4 Dec): half the block and biome reads
+        if ((e.tickCount + e.getId()) % EVERY != 0 || !e.isInWater() || e.isPassenger() || e instanceof WaterAnimal || !(e.level() instanceof ServerLevel level)
                 || level.dimension() != Level.OVERWORLD) {
             return;
         }
@@ -53,7 +57,7 @@ final class Currents {
             return;
         }
         double[] f = ch.toward(cell, plan.parent(cell));
-        double push = planned.config().current();
+        double push = planned.config().current() * EVERY;
         e.push(f[0] * push, 0, f[1] * push);
         if (e instanceof ServerPlayer sp) {
             sp.hurtMarked = true; // the player's own game moves them, so tell it

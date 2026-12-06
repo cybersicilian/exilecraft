@@ -3,24 +3,35 @@
   "mod": "exile_core",
   "act": 0,
   "title": "Landfall",
-  "description": "Fire, an edge, a pot that holds water, a place to put things down. Enough to stay.",
+  "description": "Make tools from flint and wood, light a fire, find food and a roof, fire clay and cast copper. It ends when a water wheel turns a millstone.",
   "icon": "minecraft:flint",
   "background": "exile_core:textures/gui/advancements/backgrounds/landfall.png",
   "sequence": true,
+  "signature": {
+    "node": "turning",
+    "type": "siting",
+    "challenge": "Put a water wheel in flowing water and run its shaft to a millstone: for the first time the work is done by the place you chose, not your hands.",
+    "keystones": [
+      "create:water_wheel",
+      "create:millstone"
+    ]
+  },
   "nodes": {
     "awake": {
       "pillar": "survive",
-      "icon": "exile_frontier:cryopod",
+      "icon": "minecraft:barrel",
       "title": "Awake",
-      "description": "Cold glass, a hiss, and a hall I don't remember. My pod has a number on it. Someone left barrels by the south door.",
+      "description": "You wake in a pod in Wake Hall. The barrels by its south door hold food, bandages and 2-4 flint: take the flint.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "exile_frontier:wake"
+          "trigger": "exile_frontier:wake",
+          "say": "Wake up"
         },
         {
           "kind": "have",
-          "match": "minecraft:flint"
+          "match": "minecraft:flint",
+          "say": "Flint"
         }
       ],
       "notes": [
@@ -31,23 +42,26 @@
       "pillar": "make",
       "parent": "awake",
       "icon": "exile_tinkers:plant_fibre",
-      "title": "With bare hands",
-      "description": "No tools, no pack. Trees give to a fist if I keep at it. The long grass is stringy, and there are stones lying everywhere.",
+      "title": "With Bare Hands",
+      "description": "Punch a tree for logs. Break tall grass and ferns for plant fibre (1 in 3 by hand). Pick up a loose rock lying on the ground.",
       "criteria": [
         {
           "kind": "have",
           "match": "#minecraft:logs",
-          "count": 3
+          "count": 3,
+          "say": "3 logs"
         },
         {
           "kind": "hint",
           "trigger": "pickup",
           "match": "exile_tinkers:plant_fibre",
-          "count": 3
+          "count": 3,
+          "say": "Pick up 3 plant fibre"
         },
         {
           "kind": "have",
-          "match": "exile_tinkers:loose_*"
+          "match": "exile_tinkers:loose_*",
+          "say": "A loose stone"
         }
       ],
       "notes": [
@@ -59,12 +73,13 @@
       "pillar": "survive",
       "parent": "awake",
       "icon": "minecraft:torch",
-      "title": "The first night",
-      "description": "The light is going. Whatever walked the tree line last evening will walk it again.",
+      "title": "The First Night",
+      "description": "Monsters come out at night. Keep a fire or a wall at your back until morning.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "night"
+          "trigger": "night",
+          "say": "See nightfall"
         }
       ],
       "notes": [
@@ -76,12 +91,13 @@
       "parent": "first_night",
       "required": false,
       "icon": "minecraft:rotten_flesh",
-      "title": "It stopped moving",
-      "description": "It came out of the dark at me and now it lies still. Whatever it was once, it wasn't one of the eleven.",
+      "title": "First Kill",
+      "description": "Kill a zombie, husk, skeleton, stray, spider or creeper. Hostile monsters drop Garnet Beads, which inlay the stump.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "minecraft:zombie|minecraft:husk|minecraft:skeleton|minecraft:stray|minecraft:spider|minecraft:creeper"
+          "match": "minecraft:zombie|minecraft:husk|minecraft:skeleton|minecraft:stray|minecraft:spider|minecraft:creeper",
+          "say": "Kill a night monster"
         }
       ]
     },
@@ -90,12 +106,13 @@
       "parent": "first_night",
       "required": false,
       "icon": "exile_core:bandage",
-      "title": "Patched up",
-      "description": "A fall, a bite, and now one leg won't take my weight. Clean cloth or a straight stick, bound tight, might hold it until it mends.",
+      "title": "Patched Up",
+      "description": "When a fall or a bite hurts a limb, hold use for 2 seconds with a Bandage (from the barrels) or a Splint (2 sticks and string). Treating a friend counts.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "exile_core:limb_treated"
+          "trigger": "exile_core:limb_treated",
+          "say": "Dress a hurt limb"
         }
       ]
     },
@@ -105,12 +122,13 @@
       "hidden": true,
       "required": false,
       "icon": "gravestone:gravestone",
-      "title": "Back for my things",
-      "description": "I woke in the pod again with empty hands. Somewhere out there a stone marks where I fell, with everything I was carrying.",
+      "title": "Back for My Things",
+      "description": "When you die you wake in the pod with empty hands. Go back to the gravestone where you fell and break it to get everything back.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "exile_core:grave_recovered"
+          "trigger": "exile_core:grave_recovered",
+          "say": "Break open your grave"
         }
       ]
     },
@@ -120,8 +138,8 @@
       "required": false,
       "hidden": true,
       "icon": "minecraft:campfire",
-      "title": "A cold camp",
-      "description": "A dead fire, a lean-to, a bedroll nobody came back for. Someone woke the way I did and got this far.",
+      "title": "A Cold Camp",
+      "description": "Abandoned camps stand in plains, forests, taiga, meadows and savanna: a lean-to, a dead fire and a pack worth opening. Walk into one.",
       "criteria": [
         {
           "kind": "raw",
@@ -138,7 +156,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Find a cold camp"
         }
       ]
     },
@@ -148,12 +167,13 @@
       "required": false,
       "hidden": true,
       "icon": "exile_core:lore_book",
-      "title": "Someone wrote it down",
-      "description": "Pages in a hand I don't know, about things I should remember. The one who wrote them didn't get to finish.",
+      "title": "Someone Wrote It Down",
+      "description": "The pack at every cold camp holds an Old Book. Take it and read it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:lore_book"
+          "match": "exile_core:lore_book",
+          "say": "An Old Book"
         }
       ]
     },
@@ -161,12 +181,13 @@
       "pillar": "magic",
       "parent": "camp",
       "icon": "minecraft:amethyst_shard",
-      "title": "A shard that hums",
-      "description": "Violet crystal, humming faintly against my palm. The dead camps out on the plains each kept one wrapped at the bottom of a pack, as if it mattered.",
+      "title": "A Shard That Hums",
+      "description": "Amethyst shards turn up in cold camp packs and in geodes underground. Keep one: the tuning fork that calls the Tolling Ring needs it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:amethyst_shard"
+          "match": "minecraft:amethyst_shard",
+          "say": "An amethyst shard"
         }
       ],
       "required": false
@@ -179,12 +200,13 @@
       ],
       "frame": "goal",
       "icon": "tconstruct:small_blade",
-      "title": "An edge",
-      "description": "Flint flakes clean if I strike it right. Held bare, the blade cuts grass and pares wood.",
+      "title": "An Edge",
+      "description": "Sneak-use flint on top of a block to lay it, sneak-use it again until it shows Knife Blade, then use it with a stone in hand to chip off everything outside the outline.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tconstruct:small_blade|tconstruct:dagger"
+          "match": "tconstruct:small_blade|tconstruct:dagger",
+          "say": "Knap a knife blade"
         }
       ],
       "notes": [
@@ -196,18 +218,20 @@
       "parent": "edge",
       "frame": "goal",
       "icon": "exile_core:oak_crafting_stump",
-      "title": "Somewhere to work",
-      "description": "The blade pares the top off a log, and the log makes a bench of sorts. Planks off another, sticks off the planks.",
+      "title": "The Crafting Stump",
+      "description": "Set a log down and use your blade on its top to cut it into a Crafting Stump. Its 2x2 grid is your bench: a log makes 4 planks, 2 planks make 4 sticks.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "*:*crafting_stump*"
+          "match": "*:*crafting_stump*",
+          "say": "Cut a crafting stump"
         },
         {
           "kind": "have",
           "match": "minecraft:stick",
-          "count": 4
+          "count": 4,
+          "say": "4 sticks"
         }
       ],
       "notes": [
@@ -221,13 +245,14 @@
       "pillar": "make",
       "parent": "stump",
       "icon": "exile_tinkers:cordage",
-      "title": "Twist",
-      "description": "Grass fibre twisted on itself holds. Cordage would bind a head to a handle, rope off a pile, string a bow drill.",
+      "title": "Cordage",
+      "description": "3 plant fibre on the stump twist into 1 cordage. Cordage binds tools, ropes off stockpiles and strings a bow drill.",
       "criteria": [
         {
           "kind": "have",
           "match": "#exile_core:cordage",
-          "count": 2
+          "count": 2,
+          "say": "2 cordage"
         }
       ],
       "notes": [
@@ -238,17 +263,19 @@
       "pillar": "make",
       "parent": "stump",
       "icon": "tconstruct:dagger",
-      "title": "Hafted",
-      "description": "A handle whittled to fit the blade. A knife wants no binding, and this one outlasts bare flint.",
+      "title": "A Hafted Knife",
+      "description": "2 patterns over 2 planks make a Tinker Station. Whittle a Tool Handle (knife in off-hand, sneak-use a stick on a block), then join it to your blade there for a Dagger.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "tconstruct:tinker_station"
+          "match": "tconstruct:tinker_station",
+          "say": "Place a Tinker Station"
         },
         {
           "kind": "have",
-          "match": "tconstruct:dagger"
+          "match": "tconstruct:dagger",
+          "say": "A dagger"
         }
       ],
       "notes": [
@@ -263,17 +290,19 @@
         "hafted"
       ],
       "icon": "tconstruct:hand_axe",
-      "title": "Bound",
-      "description": "An axe head needs lashing on or it flies off at the first swing. Cordage will do. Bark peeled off a log would do better.",
+      "title": "A Bound Axe",
+      "description": "Knap an Axe Head and join it to a handle with a Tool Binding (2 cordage or 2 bark strips) at the Tinker Station. Use a log with an empty hand to peel bark strips.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tconstruct:hand_axe"
+          "match": "tconstruct:hand_axe",
+          "say": "A hand axe"
         },
         {
           "kind": "have",
           "match": "exile_tinkers:bark_strip",
-          "count": 2
+          "count": 2,
+          "say": "2 bark strips"
         }
       ],
       "notes": [
@@ -292,16 +321,18 @@
       "frame": "goal",
       "icon": "exile_core:bow_drill",
       "title": "Fire",
-      "description": "Two sticks and a cord, spun hard against tinder. A ring of logs to hold it. It won't last the rain.",
+      "description": "Make a Bow Drill (2 sticks, 1 cordage) and a Campfire (2 sticks over 2 logs). Place the campfire and hold use on it with the bow drill to light it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:bow_drill"
+          "match": "exile_core:bow_drill",
+          "say": "A bow drill"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "#minecraft:campfires"
+          "match": "#minecraft:campfires",
+          "say": "Place a campfire"
         }
       ],
       "notes": [
@@ -315,18 +346,20 @@
       "pillar": "store",
       "parent": "fire",
       "frame": "goal",
-      "icon": "exile_core:stick_post",
-      "title": "A place to put things",
-      "description": "My hands are full and my pockets are fuller. Four sticks for posts and cordage roped between them would mark ground for a pile.",
+      "icon": "exile_core:basket",
+      "title": "A Stockpile",
+      "description": "Sneak-use sticks to plant 4 posts at the corners of a patch of ground, then use cordage on each post to rope it off. Place a basket (2 sticks, 2 cordage) or a crate.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "stockpile"
+          "trigger": "stockpile",
+          "say": "Rope off a stockpile"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_core:basket|exile_core:*_crate|exile_core:hide_sack|exile_core:crock|exile_core:storage_jar"
+          "match": "exile_core:basket|exile_core:*_crate|exile_core:hide_sack|exile_core:crock|exile_core:storage_jar",
+          "say": "Place a basket, crate or crock"
         }
       ],
       "notes": [
@@ -338,20 +371,37 @@
         "stockpile"
       ]
     },
+    "inlay": {
+      "pillar": "make",
+      "parent": "fire",
+      "required": true,
+      "icon": "exile_commons:garnet_bead",
+      "title": "Inlay the Stump",
+      "description": "The stump's grid starts at 2x2. Sneak-use a bare outer cell with 3 Garnet Beads to inlay it; 5 cells make a full 3x3. Monsters drop beads. Beds and paragliders need it.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:stump_inlaid",
+          "say": "Inlay a stump cell"
+        }
+      ]
+    },
     "roof": {
       "pillar": "settle",
       "parent": "fire",
       "after": [
-        "keep"
+        "keep",
+        "inlay"
       ],
       "required": true,
       "icon": "minecraft:red_bed",
-      "title": "A roof",
-      "description": "Sleeping under the open sky is how I wake up wet, or not at all. Walls, a door and a bed in a room of their own would make this a home.",
+      "title": "A Home",
+      "description": "Build a room with walls, a roof and a door, and put a bed in it (3 wool over 3 planks, on an inlaid stump). Shear sheep with a Kama for wool. Use the bed to make the room your home.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "exile_core:room"
+          "trigger": "exile_core:room",
+          "say": "Make a room your home"
         }
       ]
     },
@@ -359,22 +409,25 @@
       "pillar": "fight",
       "parent": "fire",
       "icon": "minecraft:leather",
-      "title": "The hunt",
-      "description": "There are cattle and sheep in the open grass. A knife would take hide off them, and rawhide shrinks tight when it's wet.",
+      "title": "The Hunt",
+      "description": "Kill cows, sheep, pigs or goats with your dagger for rawhide strips and raw hide. 3 hides and a cordage make a Hide Sack.",
       "criteria": [
         {
           "kind": "kill",
           "match": "minecraft:cow|minecraft:pig|minecraft:sheep|minecraft:goat|minecraft:horse|minecraft:llama|minecraft:camel",
-          "count": 2
+          "count": 2,
+          "say": "Kill 2 grazing animals"
         },
         {
           "kind": "have",
           "match": "exile_tinkers:rawhide_strip",
-          "count": 2
+          "count": 2,
+          "say": "2 rawhide strips"
         },
         {
           "kind": "have",
-          "match": "exile_core:hide_sack"
+          "match": "exile_core:hide_sack",
+          "say": "A hide sack"
         }
       ],
       "notes": [
@@ -386,17 +439,14 @@
       "pillar": "survive",
       "parent": "fire",
       "icon": "exile_core:ash_flatbread",
-      "title": "Eat well",
-      "description": "Raw food barely keeps me going. Over the fire, in a pot, it goes further, and the body wants variety.",
+      "title": "Eat Well",
+      "description": "Eat 3 meals. The barrels hold food to start; meat dries into jerky on a drying rack.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "eat",
-          "count": 3
-        },
-        {
-          "kind": "have",
-          "match": "exile_core:clay_cooking_pot"
+          "count": 3,
+          "say": "Eat 3 times"
         }
       ],
       "notes": [
@@ -410,17 +460,19 @@
       "frame": "goal",
       "required": true,
       "icon": "minecraft:leather",
-      "title": "Hide to leather",
-      "description": "A raw hide stiffens and stinks if I leave it. Stretched on a frame in the sun and wind, with bark to tan it, it might turn into something I can sew.",
+      "title": "Leather",
+      "description": "Make a Drying Rack (a stick and cordage over 2 planks) and place it. Hang a Barked Hide (raw hide and 2 bark strips) on it: leather in about 8 minutes. Sun, wind and a fire below help.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "twilightforest:*_drying_rack"
+          "match": "twilightforest:*_drying_rack",
+          "say": "Place a drying rack"
         },
         {
           "kind": "have",
-          "match": "minecraft:leather"
+          "match": "minecraft:leather",
+          "say": "Leather"
         }
       ]
     },
@@ -429,23 +481,27 @@
       "parent": "dry",
       "required": true,
       "icon": "paraglider:paraglider",
-      "title": "Off the edge",
-      "description": "From up high the land looks smaller. Cloth stretched on rods would catch the air, and the heat rising off a fire would lift it.",
+      "title": "Paraglider",
+      "description": "On an inlaid stump: 3 wool, then stick, string, stick, then leather. String comes from spiders and cobwebs, wool from sheep. Heat rising off a fire lifts it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "paraglider:paraglider"
+          "match": "paraglider:paraglider",
+          "say": "A paraglider"
         }
+      ],
+      "after": [
+        "inlay"
       ]
     },
     "ride": {
       "pillar": "move",
-      "parent": "hunt",
+      "parent": "copper",
       "hidden": true,
       "required": false,
       "icon": "horseman:copper_horn",
-      "title": "In the saddle",
-      "description": "The wild horses won't let me near at first. One that trusts me would carry me further in a day than I can walk in three, and a horn might call it back.",
+      "title": "In the Saddle",
+      "description": "Mount a horse; a wild one takes patience. A Copper Horn (a goat horn and 3 copper ingots) calls your horse back.",
       "criteria": [
         {
           "kind": "raw",
@@ -462,11 +518,13 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Ride a horse"
         },
         {
           "kind": "have",
-          "match": "horseman:copper_horn"
+          "match": "horseman:copper_horn",
+          "say": "A copper horn"
         }
       ]
     },
@@ -475,14 +533,15 @@
       "parent": "fire",
       "required": true,
       "icon": "minecraft:wheat_seeds",
-      "title": "Something growing",
-      "description": "Seeds from the grass, pressed into turned earth by the door. In a few days there will be more than I planted.",
+      "title": "Something Growing",
+      "description": "Make a Kama (a knapped hoe blade on a handle) and till soil near water. Plant 4 crops: wheat seeds from grass, or the carrots and potatoes from the barrels.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "#minecraft:crops",
-          "count": 4
+          "count": 4,
+          "say": "Plant 4 crops"
         }
       ]
     },
@@ -491,13 +550,14 @@
       "parent": "fire",
       "required": true,
       "icon": "botania:white_mystical_petal",
-      "title": "Petals that glow",
-      "description": "Some flowers out here are wrong in a pretty way: they shed petals with a faint light in them. I keep them without knowing why.",
+      "title": "Glowing Petals",
+      "description": "Mystical Flowers grow wild in 16 bright colours. Pick one and put it on the stump: each flower gives 2 Mystical Petals.",
       "criteria": [
         {
           "kind": "have",
           "match": "botania:*_mystical_petal",
-          "count": 4
+          "count": 4,
+          "say": "4 mystical petals"
         }
       ]
     },
@@ -510,21 +570,24 @@
         "hunt",
         "table",
         "sown",
-        "petals"
+        "petals",
+        "inlay"
       ],
       "frame": "goal",
       "icon": "minecraft:charcoal",
       "title": "Charcoal",
-      "description": "Wood burned under turf with the air kept out comes back black and light, and burns hotter than the wood ever did. Hot enough, maybe, to melt green stone.",
+      "description": "Stack logs and cover every face with dirt or stone except the top of the top log. Light that face with a bow drill. Half a day later, break the piles for charcoal.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_core:charcoal_pit|exile_core:charcoal_pile"
+          "match": "exile_core:charcoal_pit|exile_core:charcoal_pile",
+          "say": "Light a charcoal pit"
         },
         {
           "kind": "have",
-          "match": "minecraft:charcoal"
+          "match": "minecraft:charcoal",
+          "say": "Charcoal"
         }
       ]
     },
@@ -534,25 +597,29 @@
       "frame": "goal",
       "icon": "minecraft:clay_ball",
       "title": "Clay",
-      "description": "Grey clay at the riverbank. Shaped wet, dried, then fired in a pit lined with stone and packed with fuel, it would hold water and keep food.",
+      "description": "Dig clay at a riverbank. Sneak-use a ball on the ground to shape a pot, crock, jar or crucible. In a 1-block pit, sneak-use the pieces in, add kindling and fuel, and light it.",
       "criteria": [
         {
           "kind": "have",
           "match": "minecraft:clay_ball",
-          "count": 4
+          "count": 4,
+          "say": "4 clay balls"
         },
         {
           "kind": "have",
-          "match": "exile_core:unfired_*"
+          "match": "exile_core:unfired_*",
+          "say": "An unfired piece"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_core:pit_kiln"
+          "match": "exile_core:pit_kiln",
+          "say": "Set up a pit kiln"
         },
         {
           "kind": "have",
-          "match": "exile_core:crock|exile_core:storage_jar|exile_core:crucible|exile_core:clay_cooking_pot"
+          "match": "exile_core:crock|exile_core:storage_jar|exile_core:crucible|exile_core:clay_cooking_pot",
+          "say": "A fired pot, crock, jar or crucible"
         }
       ],
       "notes": [
@@ -572,24 +639,28 @@
       "frame": "goal",
       "icon": "exile_core:crucible",
       "title": "Copper",
-      "description": "Green-stained ore in the stone, soft enough for a flint pick to break. Melted in a crucible and poured, it could be a better head than flint.",
+      "description": "Knap a Pick Head and make a pickaxe at the Tinker Station; mine copper ore. Melt raw copper in your crucible on a lit campfire, lift it (sneak, empty hand) and pour into a clay mould, shaped and fired like a pot.",
       "criteria": [
         {
           "kind": "have",
           "match": "#c:raw_materials/copper|#exile_core:pottery/native_copper",
-          "count": 2
+          "count": 2,
+          "say": "2 raw copper"
         },
         {
           "kind": "have",
-          "match": "exile_core:crucible"
+          "match": "exile_core:crucible",
+          "say": "A crucible"
         },
         {
           "kind": "have",
-          "match": "exile_core:*_mould"
+          "match": "exile_core:*_mould",
+          "say": "A mould"
         },
         {
           "kind": "have",
-          "match": "tconstruct:pickaxe"
+          "match": "minecraft:copper_ingot",
+          "say": "A copper ingot"
         }
       ],
       "notes": [
@@ -610,22 +681,25 @@
       "frame": "challenge",
       "required": true,
       "icon": "create:water_wheel",
-      "title": "The wheel turns",
-      "description": "The river never stops pushing. Set a wheel in it and it turns all day, and a millstone on the end of it grinds what my arms are tired of grinding. Nothing here has moved on its own since the pods were sealed.",
+      "title": "The Wheel Turns",
+      "description": "2 andesite and 2 copper nuggets make andesite alloy; alloy makes shafts. Set a Water Wheel (8 planks round a shaft) in flowing water and run a shaft to a Millstone.",
       "criteria": [
         {
           "kind": "have",
-          "match": "create:andesite_alloy"
+          "match": "create:andesite_alloy",
+          "say": "Andesite alloy"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:water_wheel|create:large_water_wheel"
+          "match": "create:water_wheel|create:large_water_wheel",
+          "say": "Place a water wheel"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:millstone"
+          "match": "create:millstone",
+          "say": "Place a millstone"
         }
       ]
     },
@@ -634,26 +708,28 @@
       "parent": "stump",
       "required": false,
       "icon": "exile_tinkers:spear",
-      "title": "A longer reach",
-      "description": "A blade on a long shaft keeps whatever I'm fighting further from me. Worth the extra stick.",
+      "title": "A Longer Reach",
+      "description": "Knap a Spearhead and join it to a handle and a binding at the Tinker Station. It strikes from further off than a dagger.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_tinkers:spear"
+          "match": "exile_tinkers:spear",
+          "say": "A spear"
         }
       ]
     },
     "mortar": {
       "pillar": "make",
-      "parent": "stump",
+      "parent": "clay",
       "required": false,
       "icon": "exile_core:mortar_and_pestle",
-      "title": "Ground fine",
-      "description": "A hollowed stone and a round one. Seeds, salt and leaves all give up more once they're crushed.",
+      "title": "Mortar and Pestle",
+      "description": "A fired clay bowl, a kiln-fired stone and a stick make one. It grinds seeds, salt and leaves.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:mortar_and_pestle"
+          "match": "exile_core:mortar_and_pestle",
+          "say": "A mortar and pestle"
         }
       ]
     },
@@ -662,12 +738,13 @@
       "parent": "charcoal",
       "required": false,
       "icon": "exile_core:bellows",
-      "title": "More air",
-      "description": "Charcoal glows; charcoal with air forced through it roars. A bag of hide and two boards would do it.",
+      "title": "Bellows",
+      "description": "Plank, leather, plank over a stick, on an inlaid stump. Pump them on a fire or a hearth to make it burn hotter.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:bellows"
+          "match": "exile_core:bellows",
+          "say": "Bellows"
         }
       ]
     },
@@ -676,12 +753,13 @@
       "parent": "clay",
       "required": false,
       "icon": "exile_core:roof_shingles",
-      "title": "Fired shingles",
-      "description": "Thatch leaks and burns. Clay, fired flat and laid in rows, would keep the rain off for years.",
+      "title": "Roof Shingles",
+      "description": "Shape 3 clay balls in the shingle form for 4 unfired shingles, then fire them in the pit kiln. They keep the rain off better than thatch.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:roof_shingles"
+          "match": "exile_core:roof_shingles",
+          "say": "Roof shingles"
         }
       ]
     },
@@ -690,13 +768,14 @@
       "parent": "clay",
       "required": false,
       "icon": "exile_core:salt_pan",
-      "title": "Salt from the sea",
-      "description": "A shallow clay pan of seawater, left in the sun. What dries out keeps meat through the winter.",
+      "title": "Salt",
+      "description": "Shape 4 clay balls in the brick form and fire them into 4 bricks; 5 bricks make a Salt Pan. Fill it with seawater and leave it in the sun.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_core:salt_pan"
+          "match": "exile_core:salt_pan",
+          "say": "Place a salt pan"
         }
       ]
     },
@@ -705,13 +784,14 @@
       "parent": "clay",
       "required": false,
       "icon": "exile_core:chemists_bench",
-      "title": "What it's made of",
-      "description": "Every stone I break has something else locked inside it. A bench to work it out at, and the patience to look.",
+      "title": "Chemist's Bench",
+      "description": "Brick, slab, brick over log, gap, log, on an inlaid stump. At the bench you break stones and ores down into what they are made of.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_core:chemists_bench"
+          "match": "exile_core:chemists_bench",
+          "say": "Place a Chemist's Bench"
         }
       ]
     },
@@ -720,12 +800,13 @@
       "parent": "turning",
       "required": false,
       "icon": "create:wheat_flour",
-      "title": "Ground by the river",
-      "description": "The river turns the stone so I don't have to. Grain in, flour out, all day.",
+      "title": "Flour",
+      "description": "Put wheat into the turning millstone and take out the flour.",
       "criteria": [
         {
           "kind": "have",
-          "match": "create:wheat_flour"
+          "match": "create:wheat_flour",
+          "say": "Wheat flour"
         }
       ]
     },
@@ -734,13 +815,14 @@
       "parent": "turning",
       "required": false,
       "icon": "create:windmill_bearing",
-      "title": "Wind, too",
-      "description": "No river up on the hill, but there's always wind. Sails on a bearing would turn the same shafts.",
+      "title": "Windmill",
+      "description": "A Windmill Bearing is a slab, stone and a shaft, stacked. Attach sails to it and use it: it turns shafts wherever there is wind, no river needed.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:windmill_bearing"
+          "match": "create:windmill_bearing",
+          "say": "Place a windmill bearing"
         }
       ]
     },
@@ -749,27 +831,29 @@
       "parent": "first_night",
       "required": false,
       "icon": "minecraft:clock",
-      "title": "The red moon",
-      "description": "Tonight the moon came up the colour of a wound, and everything in the dark came with it. If I'm still here at dawn, I'll have earned the morning.",
+      "title": "The Red Moon",
+      "description": "Some nights the moon rises red and monsters swarm. Stay in the overworld, and alive, from moonrise to dawn.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:event_survived",
-          "match": "enhancedcelestials:blood_moon|enhancedcelestials:super_blood_moon"
+          "match": "enhancedcelestials:blood_moon|enhancedcelestials:super_blood_moon",
+          "say": "Live through a blood moon"
         }
       ]
     },
     "dressed": {
       "pillar": "fight",
-      "parent": "dry",
+      "parent": "copper",
       "required": false,
       "icon": "tconstruct:travelers_chestplate",
-      "title": "Dressed for the road",
-      "description": "Cured hide, cut and laced to fit, turns a scratch into nothing and never slows me down.",
+      "title": "Traveler's Gear",
+      "description": "On an inlaid stump, copper ingots, leather and string make Traveler's armour. The boots cost least: 2 of each.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tconstruct:travelers_helmet|tconstruct:travelers_chestplate|tconstruct:travelers_leggings|tconstruct:travelers_boots"
+          "match": "tconstruct:travelers_helmet|tconstruct:travelers_chestplate|tconstruct:travelers_leggings|tconstruct:travelers_boots",
+          "say": "A piece of Traveler's gear"
         }
       ]
     },
@@ -778,14 +862,15 @@
       "parent": "roof",
       "required": false,
       "icon": "handcrafted:oak_chair",
-      "title": "Somewhere to sit",
-      "description": "A chair, a table, a shelf for the pot. The room starts to feel like it's mine.",
+      "title": "Furnished",
+      "description": "Place 3 pieces of furniture: chairs, tables, shelves. A chair is a slab, 2 planks and 2 sticks on an inlaid stump.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "handcrafted:*",
-          "count": 3
+          "count": 3,
+          "say": "Place 3 pieces of furniture"
         }
       ]
     },
@@ -795,8 +880,8 @@
       "required": false,
       "hidden": true,
       "icon": "minecraft:cracked_stone_bricks",
-      "title": "Someone was here first",
-      "description": "A house with no roof, a mill with no sails, rails that end in grass. People lived here, and they left in a hurry.",
+      "title": "Someone Was Here First",
+      "description": "Ruined houses, mills and railways stand empty across the land. Walk into one.",
       "criteria": [
         {
           "kind": "raw",
@@ -829,7 +914,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Find an abandoned ruin"
         }
       ]
     }

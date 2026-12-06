@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.irons;
 
+import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile.rules.spellcraft.Card;
 import com.cybersicilian.exile.rules.spellcraft.Circles;
 import com.cybersicilian.exile.rules.spellcraft.School;
@@ -83,9 +84,23 @@ public final class IronsCards implements CardSource {
         if (d.isEmpty()) return false;
         AbstractSpell s = d.get().getSpell();
         int level = d.get().getLevel();
-        if (Spellcraft.body().mana(caster) < s.getManaCost(level) && !caster.isCreative()) return false;
+        float burn = DeckRuntime.burn();
+        if (Spellcraft.body().mana(caster) < Vessel.burned(burn, s.getManaCost(level)) && !caster.isCreative()) return false;
+        float before = Spellcraft.body().mana(caster);
         s.castSpell(caster.serverLevel(), level, caster, CastSource.SPELLBOOK, false);
+        settleBurn(caster, before, burn);
         return true;
+    }
+
+    /**
+     * Iron's cast charges its own cost; a vessel's binding wants {@code burn} of it (#736), so the difference goes back
+     * on the bar (or, for a burn over 1, comes off it). Measured from the bar, so whatever Iron's charged is what burns.
+     */
+    static void settleBurn(ServerPlayer caster, float before, float burn) {
+        if (burn == 1f || caster.isCreative()) return;
+        float spent = before - Spellcraft.body().mana(caster);
+        if (spent <= 0) return;
+        Spellcraft.body().addMana(caster, spent - Vessel.burned(burn, spent));
     }
 
     private static void preCast(SpellPreCastEvent e) {

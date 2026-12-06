@@ -1,5 +1,8 @@
 {
+  "banana_leaves": "Musa acuminata",
   "coconut": "Cocos nucifera",
+  "coconut_log": "Cocos nucifera",
+  "coconut_sapling": "Cocos nucifera",
   "crownless_pineapple": "Ananas comosus",
   "guardian_fruit": "Selenicereus custos",
   "light_blue_plumeria": "Plumeria rubra",
@@ -8,6 +11,7 @@
   "pink_plumeria": "Plumeria rubra",
   "pomegranate": "Punica granatum",
   "pomegranate_plant": "Punica granatum",
+  "pomegranate_sapling": "Punica granatum",
   "pomegranate_seeds": "Punica granatum",
   "tall_pomegranate_plant": "Punica granatum",
   "tropical_red_fern": "Blechnum rubrum",

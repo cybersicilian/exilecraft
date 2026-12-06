@@ -202,7 +202,7 @@ public final class Drainage {
                 check.setPriority(Thread.MIN_PRIORITY);
                 check.start(); // a log line only: the plan doesn't wait on it
             }
-            Channel channel = new Channel(plan, seed);
+            Channel channel = new Channel(plan, seed, land::surfaceNear);
             return Optional.of(new Planned(channel, Watercourses.of(channel, config.riverArea()), config, ms, cached));
         } catch (RuntimeException ex) {
             READ.end();

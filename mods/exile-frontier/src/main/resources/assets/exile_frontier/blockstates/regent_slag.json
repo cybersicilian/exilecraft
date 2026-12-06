@@ -1,0 +1,76 @@
+{
+  "variants": {
+    "age=0": [
+      {
+        "model": "exile_frontier:block/regent_slag_molten",
+        "y": 0
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_molten",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_molten",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_molten",
+        "y": 270
+      }
+    ],
+    "age=1": [
+      {
+        "model": "exile_frontier:block/regent_slag_cooling",
+        "y": 0
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_cooling",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_cooling",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_cooling",
+        "y": 270
+      }
+    ],
+    "age=2": [
+      {
+        "model": "exile_frontier:block/regent_slag_setting",
+        "y": 0
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_setting",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_setting",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_setting",
+        "y": 270
+      }
+    ],
+    "age=3": [
+      {
+        "model": "exile_frontier:block/regent_slag_crust",
+        "y": 0
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_crust",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_crust",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/regent_slag_crust",
+        "y": 270
+      }
+    ]
+  }
+}

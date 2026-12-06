@@ -55,6 +55,7 @@ final class WireWrench {
             WireMode next = toWire ? be.mode(c, side).toggled() : be.mode(c, side).next();
             be.setMode(c, side, next);
             modeCue((ServerLevel) level, pos, side, next);
+            com.cybersicilian.exile_core.event.HandActs.wireTurned(player);   // Engineering (#2145)
         }
         WireBundleBlock.click(level, pos);
     }

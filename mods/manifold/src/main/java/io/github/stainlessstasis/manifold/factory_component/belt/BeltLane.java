@@ -343,6 +343,12 @@ public class BeltLane implements Port, Steppable {
         return snapshots;
     }
 
+    /** Empties the lane, before it is refilled with what a line replayed elsewhere left on it (#2215). */
+    public void clearItems() {
+        items.clear();
+        pendingAppends.clear();
+    }
+
     public void restoreItem(ResourceLocation itemId, double position, long id) {
         long resolvedId = (id >= 0) ? id : nextItemId;
         items.add(new BeltItem(resolvedId, new Payload(itemId), position));

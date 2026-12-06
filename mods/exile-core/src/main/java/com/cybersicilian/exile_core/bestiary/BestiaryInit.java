@@ -49,6 +49,7 @@ public final class BestiaryInit {
         ATTACHMENTS.register(modBus);
         ITEMS.register(modBus);
         container.registerConfig(ModConfig.Type.COMMON, BestiaryConfig.SPEC, "exile_core-bestiary.toml");
+        PlantLatin.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                 e.accept(SKETCHING_KIT.get());

@@ -72,7 +72,10 @@ public final class PotteryEvents {
                 }
                 level.playSound(null, at, SoundEvents.MUD_PLACE, SoundSource.BLOCKS, 0.8f, 1.0f);
             } else if (PotteryTables.firing(held) != null) {
-                level.setBlock(at, PotteryRegistry.PIT_KILN.get().defaultBlockState(), Block.UPDATE_ALL);
+                BlockState kilnState = PotteryRegistry.PIT_KILN.get().defaultBlockState();
+                level.setBlock(at, kilnState, Block.UPDATE_ALL);
+                // set by code inside a cancelled use, so no place event: say it here (Landfall's Clay node waits on it)
+                com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "place", kilnState, at);
                 if (level.getBlockEntity(at) instanceof PitKilnBlockEntity kiln) kiln.addPiece(sp, held);
                 level.playSound(null, at, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 0.8f, 1.0f);
             }

@@ -1,0 +1,22 @@
+# name: Ostrak
+# Articles demo: "the" is a word at the end of its phrase, so it carries the phrase's case (bel ta-k); no "a".
+# order: SXOV
+# np: of owner num N adj det art
+# adposition: post
+# case_on: phrase_end
+# verb_group: V cop mod
+# past: -i
+# case.acc: -k
+# role.object: acc
+# article.definite: ta
+[nouns]
+king = rog
+hall = bel
+[verbs]
+build = mar
+[adjectives]
+old = dun
+[examples]
+The king built the hall. => Rog ta bel tak mari.
+The king built the old hall. => Rog ta bel dun tak mari.
+A king built a hall. => Rog belk mari.

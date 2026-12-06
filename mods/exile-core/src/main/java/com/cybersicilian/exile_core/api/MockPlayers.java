@@ -7,7 +7,7 @@ import java.util.UUID;
 import java.util.function.Supplier;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
-import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.Sleepers;
 import com.cybersicilian.exile_core.data.ExileXp;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -28,8 +28,7 @@ import org.jetbrains.annotations.Nullable;
  * attachment sync) throws "Payload ... may not be sent to the client!". These players join the same way but over a
  * connection set up as a fully compatible NeoForge client ({@link NetworkRegistry#configureMockConnection}), so they
  * are listed in the player list, fire login events and take every payload. Unlike a FakePlayer they are real
- * {@link ServerPlayer}s in {@code PlayerList.players}, so rules that read listed players see them. Each wakes as a
- * made character with no species, flaws or feats, not a body waiting in the creation pod.
+ * {@link ServerPlayer}s in {@code PlayerList.players}, so rules that read listed players see them.
  *
  * <p>Call {@link #leave} when the test ends: a player left in the list outlives the test.
  */
@@ -37,7 +36,12 @@ public final class MockPlayers {
     private MockPlayers() {
     }
 
-    /** A survival player logged in to the test's level, standing at the level's spawn until moved. */
+    /**
+     * A survival player logged in to the test's level, standing at the level's spawn until moved. They wake as a made
+     * character (a body in the creation pod takes no harm) without the 60 ticks of safety a joining player has (see
+     * {@link #vulnerable}; standing outside the test's ticking chunks, they would never count those down), so a test
+     * can hurt them at once.
+     */
     public static ServerPlayer join(GameTestHelper helper, String name) {
         var server = helper.getLevel().getServer();
         var cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), name), false);
@@ -46,8 +50,23 @@ public final class MockPlayers {
         new EmbeddedChannel(connection);
         NetworkRegistry.configureMockConnection(connection);
         server.getPlayerList().placeNewPlayer(connection, player, cookie);
-        Characters.premade(player);   // else it waits in the creation pod, immune to harm (#1764)
         player.setGameMode(GameType.SURVIVAL);
+        Sleepers.wakeUnmade(player);
+        return vulnerable(player);
+    }
+
+    /**
+     * Ends the 60 ticks of safety every joining player has. Until then {@code ServerPlayer.hurt} returns before any
+     * damage event fires, so a test that a hit is refused passes on nothing and one that a hit lands fails (#1761).
+     */
+    public static ServerPlayer vulnerable(ServerPlayer player) {
+        try {
+            java.lang.reflect.Field field = ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
+            field.setAccessible(true);
+            field.setInt(player, 0);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("ServerPlayer has no spawnInvulnerableTime field", e);
+        }
         return player;
     }
 

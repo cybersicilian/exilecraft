@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.realm.TurnConfig;
 import com.cybersicilian.exile.rules.realm.calc.Heirlooms;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
+import com.cybersicilian.exile.rules.realm.model.Artifact;
 import com.cybersicilian.exile.rules.realm.model.DeJure;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.House;
@@ -43,6 +44,10 @@ public final class Annals {
     private final Map<Integer, String> beasts = new HashMap<>();
     private final int yearZero;
 
+    /**
+     * From the records at any turn: genesis for a history told from its start, or the records a live season begins
+     * from. What only the told events knew (how many seasons a siege has held) starts again from nothing.
+     */
     public Annals(RealmState genesis, List<Land> landList, TurnConfig c, int yearZero) {
         this.c = c;
         this.yearZero = yearZero;
@@ -54,6 +59,36 @@ public final class Annals {
         dj.duchies().forEach((id, ls) -> holdings.put(id.v(), "the Duchy of " + lands.get(ls.get(0).v())));
         dj.kingdoms().forEach((id, ds) -> holdings.put(id.v(), "the Kingdom of "
                 + lands.get(dj.duchies().get(ds.get(0)).get(0).v())));
+        if (genesis.turn() > 0) genesis.holdings().forEach(this::name);   // titles raised since, in their people's words
+        genesis.wars().forEach(w -> wars.put(w.id().v(), w));
+        genesis.beasts().forEach(b -> beasts.put(b.id().v(), b.kind().replace('_', ' ')));
+        genesis.artifacts().forEach(this::keep);
+    }
+
+    /**
+     * The heirlooms' titles told so far, by artifact id. A title is spelled for the house its maker was of then, which
+     * the records forget, so a teller resumed later {@link #recall}s them.
+     */
+    public Map<Integer, String> titles() {
+        return Map.copyOf(heirlooms);
+    }
+
+    /** Takes titles told before, over the ones spelled from the records (for the maker's house as it is now). */
+    public void recall(Map<Integer, String> told) {
+        heirlooms.putAll(told);
+    }
+
+    /**
+     * Learns an heirloom: its keeper, and its title as its making named it, for the maker's house (an heirloom is made
+     * for its maker's house, which holds it then).
+     */
+    private void keep(Artifact a) {
+        Person maker = people.get(a.maker().v());
+        a.holder().ifPresent(h -> keepers.put(a.id().v(), h));
+        HouseId made = maker != null ? maker.house() : a.holder().orElse(null);
+        int turn = a.life().isEmpty() ? 0 : a.life().get(0).turn();
+        heirlooms.put(a.id().v(), Heirlooms.generate(a, c.seed(), bare(a.maker()),
+                made == null || !houses.containsKey(made.v()) ? "a fallen house" : house(made), -(yearZero + turn / 4)).title());
     }
 
     /** Names a holding by its people's word for its rank and its first land (a higher title keeps its de jure land). */
@@ -286,13 +321,7 @@ public final class Annals {
             case WarDeclared w -> wars.put(w.war().id().v(), w.war());
             case BeastWoke w -> beasts.put(w.beast().id().v(), w.beast().kind().replace('_', ' '));
             case EpithetEarned ep -> people.computeIfPresent(ep.person().v(), (k, p) -> p.withEpithet(ep.epithet()));
-            case ArtifactMade a -> {
-                Person maker = people.get(a.artifact().maker().v());
-                HouseId h = a.artifact().holder().orElse(maker.house());
-                keepers.put(a.artifact().id().v(), h);
-                heirlooms.put(a.artifact().id().v(), Heirlooms.generate(a.artifact(), c.seed(), bare(maker.id()),
-                        house(h), -(yearZero + e.turn() / 4)).title());
-            }
+            case ArtifactMade a -> keep(a.artifact());
             default -> { }
         }
     }

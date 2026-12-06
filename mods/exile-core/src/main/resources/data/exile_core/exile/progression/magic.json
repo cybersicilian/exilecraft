@@ -129,8 +129,10 @@
     },
     {
       "id": "create_enchantment_industry:experience_lantern",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 15
     },
     {
       "id": "create_enchantment_industry:gem_cutter",

@@ -110,9 +110,8 @@
     },
     {
       "id": "cgs:frag_grenade",
-      "act": 3,
-      "change": "keep",
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "cgs:gatling",

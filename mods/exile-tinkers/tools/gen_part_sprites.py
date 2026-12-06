@@ -35,8 +35,21 @@ for size in ("", "large/"):
         BASES[f"tool/warhammer/{size}{part}"] = stat
 for part, stat in class_tool_art.STATS.items():  # the class tools (#542)
     BASES[f"tool/{part}"] = stat
+for part, stat in (("saw/blade", "head"), ("saw/handle", "handle")):  # craft tools (processing-ladders.md)
+    BASES[f"tool/{part}"] = stat
 for part, stat in (("barrel", "head"), ("lock", "binding"), ("stock", "handle")):
     BASES[f"gun/{part}"] = stat
+for tool in ("wand", "staff"):  # vessels (#736): a crystal of a crystal material, a shaft and binding of the usual
+    for part, stat in (("crystal", "crystal"), ("shaft", "handle"), ("binding", "binding")):
+        BASES[f"tool/{tool}/{part}"] = stat
+for part, stat in (("focus_crystal", "crystal"), ("wand_shaft", "handle"), ("wand_binding", "binding")):
+    BASES[f"tool/parts/{part}"] = stat
+OWN_STATS = {"crystal"}  # our own stat types: drawn only for the materials that list them
+
+
+def takes(stat: str, stats: set[str] | None) -> bool:
+    """Whether a material supporting `stats` (None: all of Tinkers') gets a part of `stat`."""
+    return stat in stats if stats is not None else stat not in OWN_STATS
 
 
 def palette(info: dict) -> list[str] | None:
@@ -64,9 +77,11 @@ def materials(jar_path: str) -> list[tuple[str, list[str], set[str] | None]]:
                     found.append(("tconstruct_" + os.path.basename(n)[:-5], ramp, stats))
     own = os.path.join(RES, "exile_tinkers/tinkering/materials")
     for f in sorted(os.listdir(own)):
-        ramp = palette(json.load(open(os.path.join(own, f))))
-        if ramp:
-            found.append(("exile_tinkers_" + f[:-5], ramp, None))
+        info = json.load(open(os.path.join(own, f)))
+        ramp = palette(info)
+        if ramp:  # ours draw every part, but a material only of our own stat types (a crystal) only those
+            listed = {s.split(":")[1] for s in info["generator"].get("supported_stats", [])}
+            found.append(("exile_tinkers_" + f[:-5], ramp, listed if listed and listed <= OWN_STATS else None))
     return found
 
 
@@ -79,7 +94,7 @@ def outputs(jar_path: str) -> dict[str, bytes]:
             continue
         img = Image.open(path)
         for suffix, ramp, stats in mats:
-            if stats is None or stat in stats:
+            if takes(stat, stats):
                 buf = io.BytesIO()
                 recolour(img, ramp).save(buf, "PNG")
                 out[f"{base}_{suffix}.png"] = buf.getvalue()

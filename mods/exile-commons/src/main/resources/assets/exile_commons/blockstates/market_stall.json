@@ -1,1 +1,8 @@
-{"multipart":[{"apply":{"model":"exile_commons:block/market_stall"}}]}
+{
+  "variants": {
+    "facing=north": {"model": "exile_commons:block/market_stall"},
+    "facing=east": {"model": "exile_commons:block/market_stall", "y": 90},
+    "facing=south": {"model": "exile_commons:block/market_stall", "y": 180},
+    "facing=west": {"model": "exile_commons:block/market_stall", "y": 270}
+  }
+}

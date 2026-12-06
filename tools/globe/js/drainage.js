@@ -4,17 +4,17 @@
 // gathers downstream; basins become lakes; water whose top runs well below the ground runs in a tunnel.
 export const DRAIN = {
   cell: 32,
-  streamArea: 12,
-  widthArea: 160,
+  streamArea: 8,
+  widthArea: 100,
   dryFloor: 0.15,
   lakeDepth: 3,
   lakeCells: 2,
   lakeMaxDepth: 12,
   lakeMaxCells: 600,
-  minHalf: 1.6,
-  widthScale: 1.4,
-  maxHalf: 8,
-  tunnelCover: 5,
+  minHalf: 2.2,
+  widthScale: 2.4,
+  maxHalf: 12,
+  tunnelCover: 8,
 };
 export const DRY = 1 << 30;
 export const SEA_PARENT = -1;

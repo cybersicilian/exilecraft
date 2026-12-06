@@ -1,6 +1,7 @@
 {
   "skill": "getting_lost",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Getting Lost. You have no idea where you are. Neither do we.",
   "trained_by": "travelling where none of your maps reach",
   "stations": "None",
@@ -11,13 +12,14 @@
   "bonuses": [
     {
       "stat": "getting_lost.walking_speed_off",
-      "at99": 0.2,
-      "text": "walking speed off roads"
-    },
-    {
-      "stat": "getting_lost.calories_spent_travelling",
       "at99": 0.3,
-      "text": "less calories spent travelling wild"
+      "text": "movement speed off the roads in the dark",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "offroad",
+        "dark"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +49,41 @@
           "id": "bushwhack",
           "name": "Bushwhack",
           "text": "while lost, brush, shallow water and snow don't slow you",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: while lost, brush, shallow water and snow don't slow you."
         },
         {
           "id": "asking_for_directions",
           "name": "Asking for Directions",
           "text": "any townsfolk points you to your nearest town",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Talk to any townsperson to learn the way to your nearest town."
         },
         {
           "id": "lucky_find",
           "name": "Lucky Find",
           "text": "a chest you find while lost is never empty",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: a chest you find while lost is never empty."
         },
         {
           "id": "feral",
           "name": "Feral",
           "text": "after a day lost, wild animals treat you as one of their own",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: after a day lost, wild animals treat you as one of their own."
         },
         {
           "id": "trail_gone_cold",
           "name": "Trail Gone Cold",
           "text": "whatever hunts you loses your trail at every river you cross",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: whatever hunts you loses your trail at every river you cross."
         }
       ]
     }

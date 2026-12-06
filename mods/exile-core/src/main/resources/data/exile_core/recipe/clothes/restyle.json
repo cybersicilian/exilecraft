@@ -11,7 +11,19 @@
       "tag": "exile_core:clothes/head"
     },
     {
+      "tag": "exile_core:clothes/face"
+    },
+    {
+      "tag": "exile_core:clothes/neck"
+    },
+    {
       "tag": "exile_core:clothes/chest"
+    },
+    {
+      "tag": "exile_core:clothes/hands"
+    },
+    {
+      "tag": "exile_core:clothes/waist"
     },
     {
       "tag": "exile_core:clothes/legs"

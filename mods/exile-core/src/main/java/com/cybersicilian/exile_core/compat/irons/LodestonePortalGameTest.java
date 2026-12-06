@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat.irons;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.block.portal_frame.PortalFrameBlock;
@@ -65,7 +66,7 @@ public final class LodestonePortalGameTest {
 
     /** A real (mock) player holding {@code r} R, with room for it. */
     private static ServerPlayer traveller(GameTestHelper helper, int r) {
-        ServerPlayer p = helper.makeMockServerPlayerInLevel();
+        ServerPlayer p = MockPlayers.join(helper, "traveller");
         p.getAttribute(AttributeRegistry.MAX_MANA).addTransientModifier(new AttributeModifier(ROOM, 500, AttributeModifier.Operation.ADD_VALUE));
         ResonancePool.spend(p, ResonancePool.amount(p));
         ResonancePool.add(p, r);
@@ -74,7 +75,7 @@ public final class LodestonePortalGameTest {
     }
 
     private static void leave(GameTestHelper helper, ServerPlayer p) {
-        helper.getLevel().getServer().getPlayerList().remove(p);
+        MockPlayers.leave(p);
     }
 
     @GameTest(template = "empty")

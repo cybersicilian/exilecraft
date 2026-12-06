@@ -9,6 +9,17 @@
   "gaps": {
     "settle": "Rail-linked towns are wired (#29): Commons reports no link to the player, so the only evidence is the two stations `rails` already reads. The Commons tab's rail_town records it."
   },
+  "signature": {
+    "node": "timetable",
+    "type": "coordination",
+    "challenge": "Machines share a line: trains run their own schedules, and signals keep two of them from meeting on one track.",
+    "keystones": [
+      "create:track",
+      "create:track_station",
+      "create:track_signal",
+      "create:schedule"
+    ]
+  },
   "nodes": {
     "scorchsteel": {
       "pillar": "fight",
@@ -258,12 +269,22 @@
       "parent": "rails",
       "icon": "create:schedule",
       "title": "On a timetable",
-      "description": "A train I have to drive is a cart with a whistle. Handed a schedule, it loads at one station, unloads at the next, and comes back for more.",
+      "description": "A train I have to drive is a cart with a whistle. Handed a schedule, it loads at one station, unloads at the next, and comes back for more. Two of them on one line need signals, or they meet.",
       "criteria": [
         {
           "kind": "have",
           "match": "create:schedule"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:track_signal",
+          "say": "Place a train signal"
         }
+      ],
+      "frame": "challenge",
+      "after": [
+        "rails"
       ]
     },
     "servant": {

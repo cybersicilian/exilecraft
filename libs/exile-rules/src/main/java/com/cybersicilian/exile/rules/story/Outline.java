@@ -49,6 +49,34 @@ public final class Outline {
         return b.toString();
     }
 
+    /** An event the same way: its facts, its cast, and each reply with its price. */
+    public static String render(Happening h, Circle c) {
+        StoryWorld w = c.w();
+        StringBuilder b = new StringBuilder();
+        b.append(h.kind()).append(" (").append(h.kind().tone().name().toLowerCase(Locale.ROOT)).append(") ");
+        h.scheme().ifPresent(s -> b.append(s.method().name().toLowerCase(Locale.ROOT)).append(", by ")
+                .append(s.sign().name().toLowerCase(Locale.ROOT).replace('_', ' ')).append(' '));
+        b.append(h.cast().stream().map(k -> k.role().name().toLowerCase(Locale.ROOT) + " " + name(k.ref(), w))
+                .collect(Collectors.joining("; "))).append('\n');
+        for (Reply r : h.replies()) {
+            b.append("    ").append(r.does().name().toLowerCase(Locale.ROOT).replace('_', ' '))
+                    .append(r.road().map(o -> ": " + objective(o, w)).orElse(""))
+                    .append(rewards(r.terms(), w))
+                    .append(r.prices().stream().map(p -> price(p, w)).collect(Collectors.joining(", ", " {", "}")))
+                    .append(r.opens().map(o -> " opens " + o.archetype()).orElse("")).append('\n');
+        }
+        return b.toString();
+    }
+
+    private static String price(Reply.Price p, StoryWorld w) {
+        return switch (p) {
+            case Reply.Price.Wrongs x -> "wrongs " + name(x.house(), w);
+            case Reply.Price.Slights x -> "slights a townsperson";
+            case Reply.Price.Gives x -> "costs " + x.what().name().toLowerCase(Locale.ROOT);
+            case Reply.Price.Risks x -> "risks " + name(x.from(), w);
+        };
+    }
+
     private static String telling(Telling t) {
         String s = t.tenor() + ", " + t.mood() + (t.moves() ? " to " + t.close() : "");
         return s.toLowerCase(Locale.ROOT);

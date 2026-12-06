@@ -5,7 +5,7 @@
       "modid": "horseman"
     }
   ],
-  "parent": "exile_core:landfall/hunt",
+  "parent": "exile_core:landfall/copper",
   "display": {
     "icon": {
       "id": "horseman:copper_horn"
@@ -49,7 +49,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/hunt"
+          "exile_core:landfall/copper"
         ],
         "any": false
       }

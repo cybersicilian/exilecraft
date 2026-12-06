@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "exile_frontier:block/casting_ladle"},
+    "facing=east": {"model": "exile_frontier:block/casting_ladle", "y": 90},
+    "facing=south": {"model": "exile_frontier:block/casting_ladle", "y": 180},
+    "facing=west": {"model": "exile_frontier:block/casting_ladle", "y": 270}
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "_comment": "Husbandry (#2357): empty buckets that milk an animal in exile_core:milked_when_fed, so only on a day it ate (food/husbandry/Livestock).",
+  "replace": false,
+  "values": [
+    "minecraft:bucket",
+    {
+      "id": "meadow:wooden_bucket",
+      "required": false
+    }
+  ]
+}

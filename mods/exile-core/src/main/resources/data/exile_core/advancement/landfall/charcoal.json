@@ -31,16 +31,65 @@
         "count": 1
       }
     },
-    "after": {
+    "after:exile_core:landfall/keep": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/keep",
-          "exile_core:landfall/roof",
-          "exile_core:landfall/hunt",
-          "exile_core:landfall/table",
-          "exile_core:landfall/sown",
+          "exile_core:landfall/keep"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_core:landfall/roof": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/roof"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_core:landfall/hunt": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/hunt"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_core:landfall/table": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/table"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_core:landfall/sown": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/sown"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_core:landfall/petals": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_core:landfall/petals"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_core:landfall/inlay": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/inlay"
         ],
         "any": false
       }
@@ -54,7 +103,25 @@
       "c1"
     ],
     [
-      "after"
+      "after:exile_core:landfall/keep"
+    ],
+    [
+      "after:exile_core:landfall/roof"
+    ],
+    [
+      "after:exile_core:landfall/hunt"
+    ],
+    [
+      "after:exile_core:landfall/table"
+    ],
+    [
+      "after:exile_core:landfall/sown"
+    ],
+    [
+      "after:exile_core:landfall/petals"
+    ],
+    [
+      "after:exile_core:landfall/inlay"
     ]
   ]
 }

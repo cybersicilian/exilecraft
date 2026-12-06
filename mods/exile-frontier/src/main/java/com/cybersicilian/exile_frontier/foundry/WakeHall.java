@@ -35,6 +35,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  */
 final class WakeHall {
     static final int R = 8; // the walls stand this far out from the shaft
+    static final int CLEARED = 24; // the plot is cleared this high over the floor; WakeGround opens what stands over it
     private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.WEST, Direction.SOUTH};
 
     private final FoundryBuilder b;
@@ -68,7 +69,7 @@ final class WakeHall {
     private void plot(int y) {
         for (int x = -R - 3; x <= R + 3; x++) {
             for (int z = -R - 3; z <= R + 3; z++) {
-                for (int dy = 1; dy <= 24; dy++) {
+                for (int dy = 1; dy <= CLEARED; dy++) {
                     b.set(x, y + dy, z, Blocks.AIR);
                 }
                 for (int fy = y - 1; fy > level.getMinBuildHeight()
@@ -255,7 +256,8 @@ final class WakeHall {
             for (int z = -R + 2; z <= R - 2; z++) {
                 if (Math.abs(x) != 4 && Math.abs(z) != 4 && (Math.abs(x) > 1 || Math.abs(z) > 1)
                         && b.chance(x, y + 6, z, 13)) {
-                    b.set(x, y + 6, z, Blocks.HANGING_ROOTS);
+                    // Roots, and here and there a spore blossom shedding its green dust over the pods.
+                    b.set(x, y + 6, z, b.chance(x, y + 7, z, 3) ? Blocks.SPORE_BLOSSOM : Blocks.HANGING_ROOTS);
                 }
             }
         }
@@ -271,6 +273,7 @@ final class WakeHall {
             RandomizableContainer.setBlockEntityLootTable(level, level.random, at, FoundryBuilder.WAKE_SUPPLIES);
         }
         wakeLog(new BlockPos(-2, y + 1, R - 2));
+        b.jack(0, y + 4, R - 1, Direction.NORTH); // over the door, inside: the hall's clock strikes the hours
         // The Resonance panel beside the door, facing in: the group sets the world's mode here (#183).
         b.set(-2, y + 2, R, FrontierRegistries.RESONANCE_PANEL.get().defaultBlockState()
                 .setValue(ResonancePanelBlock.FACING, Direction.NORTH));

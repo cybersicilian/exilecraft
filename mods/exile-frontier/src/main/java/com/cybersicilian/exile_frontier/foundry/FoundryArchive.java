@@ -6,18 +6,21 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChainBlock;
 import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
  * The Archive, the first hall under the Wake Hall: a vaulted crypt of the order's books. A nave runs north to the
- * cell block, where the Archivist is chained to his ledgers between two cells whose prisoners never left; arcades
- * of round arches on columns open on low aisles packed with shelf stacks, each bay a carrel (a reading desk, a
- * chest, a heap where the shelves came down, a reader who died at their books). Light is candles and two lamps on
- * chains, in pools, with dark between; the stone is cracked and damp and the corners full of webs. Its furniture
- * comes from the {@code foundry_archive} decor palette ({@link FoundryFurnish}).
+ * cell block, where the Archivist is locked in, chained to his ledgers, between two cells whose prisoners never
+ * left; arcades of round arches on columns open on low aisles packed with shelf stacks, each bay a carrel (a
+ * reading desk, a chest, a heap where the shelves came down, a reader who died at their books). Light is candles and
+ * two lamps on chains, in pools, with dark between; the stone is cracked and damp and the corners full of webs. Its
+ * furniture comes from the {@code foundry_archive} decor palette ({@link FoundryFurnish}). Seeing him the first time
+ * plays his scene ({@link ArchivistSighting}).
  *
  * <p>The footprint is the old one (23 by 23, 8 high, two-thick walls) and the Archivist still stands at
  * (0, f + 1, -9), so the Keeper's summons and its GameTests are unchanged.
@@ -66,9 +69,10 @@ final class FoundryArchive {
                 if (edge > R) {
                     b.mix(x, f, z, FoundryPalette.CRYPT_WALL);
                 } else if (Math.abs(x) <= 1 && Math.abs(z) >= 4 && z > CELLS) {
-                    // A dressed walk down the nave, from the cells to the stair and on to the south wall.
-                    b.set(x, f, z, x == 0 ? FrontierRegistries.CUT_FOUNDRY_STONE.get()
-                            : FrontierRegistries.POLISHED_FOUNDRY_STONE.get());
+                    // A dressed walk down the nave, from the cells to the stair and on to the south wall: a runner of
+                    // cobalt glazed tile between cut-stone kerbs.
+                    b.set(x, f, z, x == 0 ? FrontierRegistries.FOUNDRY_TILES.get()
+                            : FrontierRegistries.CUT_FOUNDRY_STONE.get());
                 } else if (z <= CELLS) {
                     b.set(x, f, z, b.chance(x, f, z, 3) ? FrontierRegistries.CRACKED_FOUNDRY_TILES.get()
                             : FrontierRegistries.COBBLED_FOUNDRY_STONE.get());
@@ -276,11 +280,12 @@ final class FoundryArchive {
             furnish.put(STYLE, "banner_wall", sx * 3, f + 3, R, Direction.NORTH);
         }
         furnish.put(STYLE, "banner_wall", 0, f + 3, R, Direction.NORTH);
+        b.jack(0, f + 5, R, Direction.NORTH); // the order's clock over the south door's banner
     }
 
     /**
      * The cell block across the north end: the Archivist's cell in the middle, chained to his ledgers behind
-     * bars with a broken door, and a cell either side whose prisoners never left.
+     * bars and a locked door you can only speak through, and a cell either side whose prisoners never left.
      */
     private void cells() {
         Block lintel = FrontierRegistries.CUT_FOUNDRY_STONE.get();
@@ -307,10 +312,14 @@ final class FoundryArchive {
                 }
             }
         }
-        // The Archivist's cell: his lectern and ledgers, the door bent out of its frame, a chain to his ankle.
-        b.set(0, f + 1, CELLS, Blocks.AIR);
-        b.set(0, f + 2, CELLS, Blocks.AIR);
-        b.set(0, f + 3, CELLS, Blocks.CHAIN);
+        // The Archivist's cell: shut. Its door is bars like the rest, with the warders' hatch at head height hung
+        // open on its hinge, so you can see him and speak to him through it but he can't get out; a chain runs
+        // from a staple in the cell's wall to his ankle, and his lectern and ledgers stand behind him.
+        b.set(0, f + 2, CELLS, Blocks.IRON_TRAPDOOR.defaultBlockState()
+                .setValue(TrapDoorBlock.FACING, Direction.EAST).setValue(TrapDoorBlock.OPEN, true));
+        for (int x = -2; x <= -1; x++) {
+            b.set(x, f + 1, -9, Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.X));
+        }
         b.set(0, f + 1, -10, Blocks.LECTERN);
         for (int x = -2; x <= 2; x++) {
             shelf(x, -R);

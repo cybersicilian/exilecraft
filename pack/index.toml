@@ -153,6 +153,10 @@ file = "config/ars_nouveau/glyph_summon_wolves.toml"
 hash = "20c24982df525ccf66ab4a99366f80b0e76b8373ef49bfc558e801768e6150ce"
 
 [[files]]
+file = "config/betteradvancements-client.toml"
+hash = "a3b313d95e7064ac9c9915ec5a22145cf64f24f5bf1ce20132a2cf31acf5a8f9"
+
+[[files]]
 file = "config/betterdeserttemples/neoforge-1_21/armorstands.json"
 hash = "4a655b6e89469481667077322d65c3916342ecf3e7d1ae1b7e13ff741247c602"
 
@@ -238,7 +242,7 @@ hash = "578e3233eed01f50d5d4631b4622c2023611ea84631cc470eae770c0cc95b807"
 
 [[files]]
 file = "config/create_enchantment_industry-server.toml"
-hash = "d92ea4996bcf09ba0b8ffccc024b0aa0ee221242e4179063f87e7482677cc5a8"
+hash = "90c3a295e9f5087252ed4972da846cf97fb78ab0f2747d1acae19eb1dee50767"
 
 [[files]]
 file = "config/create_jetpack-common.toml"
@@ -298,7 +302,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "c1b3c8a9eabc1756673eea9d77308d19378658ce0ec9caa23bf00576961d78e7"
+hash = "78b84c559b066befb09cc02a8cc8856fc0016e8b2ea8f780cd0b4c622df4b18f"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -346,7 +350,7 @@ hash = "a6235607beb343b96c1f72b646b867142964f09b18199ead0f7bd9a49b198cb6"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "ab42f46dc00d5379908d3fd906f32126db96d9b0f9b62dfa9ae99d1b28a12976"
+hash = "676fd516f8f8f9d0f3067acb226d04b18a820b495b45c030e424a915fe2e5188"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -474,7 +478,7 @@ hash = "ad90b5d685d49db989113e2481789e71a1bd0a277ab9cf5f9f86353974bb918d"
 
 [[files]]
 file = "config/jade/jade.json"
-hash = "d950de5d78666abe99201c355915908b4d419d2a1615cf965834e76deab17edb"
+hash = "6a07113fcc2396926c856189a6c414686faf2900966d0d779e2934dd49d4f647"
 
 [[files]]
 file = "config/legendary_monsters-common.toml"
@@ -498,7 +502,7 @@ hash = "cef91c7c32589fa571fff7b6100c4084b143a780c0bf4553915b9d42768acc1f"
 
 [[files]]
 file = "config/minetorio-server.toml"
-hash = "7a8e524036f2d27b047ac7c96ead951ec5ebbc4788e937b8c9b71fc4416cd1a0"
+hash = "d14d6e5ff092787bc45b34d3940a87c8ee17c75592c92338167fc5a706f736da"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -2693,4 +2697,4 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/ExileLantern.zip"
-hash = "d3df5724b2e6cd511bb059366a9f0e9fc39fdbc35f705c8741f027977b0a5371"
+hash = "d60061d602083bc60581dd0323e5a20a436c5b7e8e892544394c1ceec0e3262d"

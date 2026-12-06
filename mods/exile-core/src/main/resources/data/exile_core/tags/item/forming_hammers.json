@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "#c:tools/hammer", "required": false },
+    { "id": "#exile_core:tools/hammer", "required": false },
+    { "id": "#exile_tinkers:hammerstones", "required": false },
+    { "id": "#exile_tinkers:forging/hammers", "required": false }
+  ]
+}

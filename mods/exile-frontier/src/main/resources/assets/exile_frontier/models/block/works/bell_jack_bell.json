@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/bronze", "bronze": "exile_core:block/works/bronze", "throat": "exile_core:block/works/throat"},
+  "elements": [
+    {"from": [11.75, 10.5, 11.75], "to": [13.75, 11.5, 13.75], "faces": {"north": {"uv": [2.25, 4.5, 4.25, 5.5], "texture": "#bronze"}, "south": {"uv": [11.75, 4.5, 13.75, 5.5], "texture": "#bronze"}, "west": {"uv": [11.75, 4.5, 13.75, 5.5], "texture": "#bronze"}, "east": {"uv": [2.25, 4.5, 4.25, 5.5], "texture": "#bronze"}, "up": {"uv": [11.75, 11.75, 13.75, 13.75], "texture": "#bronze"}, "down": {"uv": [11.75, 2.25, 13.75, 4.25], "texture": "#bronze"}}},
+    {"from": [11.25, 8.5, 11.25], "to": [14.25, 10.5, 14.25], "faces": {"north": {"uv": [1.75, 5.5, 4.75, 7.5], "texture": "#bronze"}, "south": {"uv": [11.25, 5.5, 14.25, 7.5], "texture": "#bronze"}, "west": {"uv": [11.25, 5.5, 14.25, 7.5], "texture": "#bronze"}, "east": {"uv": [1.75, 5.5, 4.75, 7.5], "texture": "#bronze"}, "up": {"uv": [11.25, 11.25, 14.25, 14.25], "texture": "#bronze"}, "down": {"uv": [11.25, 1.75, 14.25, 4.75], "texture": "#bronze"}}},
+    {"from": [10.75, 7.75, 10.75], "to": [14.75, 8.5, 14.75], "faces": {"north": {"uv": [1.25, 7.5, 5.25, 8.25], "texture": "#bronze"}, "south": {"uv": [10.75, 7.5, 14.75, 8.25], "texture": "#bronze"}, "west": {"uv": [10.75, 7.5, 14.75, 8.25], "texture": "#bronze"}, "east": {"uv": [1.25, 7.5, 5.25, 8.25], "texture": "#bronze"}, "up": {"uv": [10.75, 10.75, 14.75, 14.75], "texture": "#bronze"}, "down": {"uv": [10.75, 1.25, 14.75, 5.25], "texture": "#throat"}}}
+  ]
+}

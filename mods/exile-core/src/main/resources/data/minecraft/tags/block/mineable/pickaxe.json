@@ -26,7 +26,12 @@
     "exile_core:retort",
     "exile_core:roasting_hearth",
     "exile_core:cupel_hearth",
+    "exile_core:electrolysis_cell",
     "exile_core:vent_cap",
-    {"id": "exile_core:electric_heater", "required": false}
+    {
+      "id": "exile_core:electric_heater",
+      "required": false
+    },
+    "exile_core:barbed_coping"
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LWL",
+    "CSC",
+    "PPP"
+  ],
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "W": {
+      "tag": "exile_core:tools/saws"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "exile_core:crank_sawmill",
+    "count": 1
+  }
+}

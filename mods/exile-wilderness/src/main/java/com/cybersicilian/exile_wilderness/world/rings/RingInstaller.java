@@ -2,7 +2,9 @@ package com.cybersicilian.exile_wilderness.world.rings;
 
 import com.cybersicilian.exile_core.world.prep.WorldPrep;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.geo.Privileged;
 import com.cybersicilian.exile_wilderness.world.WildBiomes;
+import com.cybersicilian.exile_wilderness.world.places.PrivilegedPlaces;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import com.cybersicilian.exile_wilderness.world.sea.SeaWiring;
 import com.cybersicilian.exile_wilderness.world.rock.CountryRock;
@@ -13,6 +15,7 @@ import com.google.gson.JsonParser;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -113,10 +116,12 @@ public final class RingInstaller {
             sea = json.has("boundary_sea") ? BoundarySea.parse(json.getAsJsonObject("boundary_sea"), borderRadius)
                     : BoundarySea.NONE;
             rings.setSea(sea);
-            rings.setLike(likes(biomes, json, rings));
+            double sphere = RingCells.sphereFor(sea, list.isEmpty() ? 0 : list.get(list.size() - 1).outer());
+            Map<String, Holder<Biome>> laid = privileged(server, biomes, rings, sphere);
+            rings.setLike(likes(biomes, json, rings, laid.values()));
             SeaWiring.install(level, sea); // before the niches are sampled: they see the coast too
             RingLayout layout = new RingLayout(rings.seed, intOr(json, "cell_size", 320), intOr(json, "warp", 96),
-                    RingCells.sphereFor(sea, list.isEmpty() ? 0 : list.get(list.size() - 1).outer()),
+                    sphere,
                     intOr(json, "unlisted_from", 2), intOr(json, "anchors_per_biome", 2), list, sharing(json));
             if (json.has("country_rock")) {
                 layout.setRock(CountryRock.parse(json.getAsJsonObject("country_rock")));
@@ -255,8 +260,34 @@ public final class RingInstaller {
                 s.has("reach") ? s.get("reach").getAsDouble() : ClimateMatch.FITS, intOr(s, "most", 6));
     }
 
+    /**
+     * Reads the privileged places (docs/grove-of-einhar.md), lays them on the map's ball and hands the biome source
+     * each one's biome, when the climate map has it (it must be palette-only). Returns those biomes by place id.
+     */
+    private static Map<String, Holder<Biome>> privileged(MinecraftServer server, Registry<Biome> biomes,
+            RingBiomeSource rings, double sphere) {
+        List<Privileged> places = PrivilegedPlaces.load(server.getResourceManager());
+        Privileged.Lookup lookup = PrivilegedPlaces.install(sphere);
+        Map<String, Holder<Biome>> laid = new HashMap<>();
+        for (Privileged p : places) {
+            if (p.biome() == null) {
+                continue;
+            }
+            Optional<Holder.Reference<Biome>> h = biomes.getHolder(ResourceKey.create(Registries.BIOME, ResourceLocation.parse(p.biome())));
+            if (h.isPresent() && rings.possibleBiomes().contains(h.get())) {
+                laid.put(p.id(), h.get());
+            } else {
+                ExileWilderness.LOGGER.warn("Privileged place {}: biome {} isn't in the climate map (is it in "
+                        + "#exile_wilderness:palette_only?), so its land keeps its own biomes.", p.name(), p.biome());
+            }
+        }
+        rings.setPrivileged(lookup, laid);
+        return laid;
+    }
+
     /** The ring data's {@code slot_sharing.like}: biome id -> the biome id whose sampled ground it takes. */
-    private static Map<Holder<Biome>, Holder<Biome>> likes(Registry<Biome> biomes, JsonObject json, RingBiomeSource source) {
+    private static Map<Holder<Biome>, Holder<Biome>> likes(Registry<Biome> biomes, JsonObject json, RingBiomeSource source,
+            Collection<Holder<Biome>> laid) {
         Map<Holder<Biome>, Holder<Biome>> out = new HashMap<>();
         if (!json.has("slot_sharing") || !json.getAsJsonObject("slot_sharing").has("like")) {
             return out;
@@ -273,7 +304,7 @@ public final class RingInstaller {
         // A palette-only biome has no ground of its own on the climate map: without a like row it would share slots
         // by its climate alone, wherever that falls.
         biomes.getTag(WildBiomes.PALETTE_ONLY).ifPresent(tag -> tag.forEach(b -> {
-            if (!out.containsKey(b)) {
+            if (!out.containsKey(b) && !laid.contains(b)) { // a privileged place's biome is laid, never shared
                 ExileWilderness.LOGGER.warn("Overworld rings: palette-only biome {} has no slot_sharing.like row, so it "
                         + "shares slots by its climate alone.", RingBiomeSource.keyName(b));
             }

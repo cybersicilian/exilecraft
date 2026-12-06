@@ -29,15 +29,56 @@
         "count": 1
       }
     },
-    "after": {
+    "after:exile_frontier:hollow_star/escapement": {
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/escapement",
-          "exile_frontier:hollow_star/crucible_wyrm",
-          "exile_frontier:hollow_star/arc_tyrant",
-          "exile_frontier:hollow_star/prism_choir",
+          "exile_frontier:hollow_star/escapement"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/crucible_wyrm": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/crucible_wyrm"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/arc_tyrant": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/arc_tyrant"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/prism_choir": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/prism_choir"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/stellar_cannon": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
           "exile_frontier:hollow_star/stellar_cannon"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/lens": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/lens"
         ],
         "any": false
       }
@@ -48,7 +89,22 @@
       "c0"
     ],
     [
-      "after"
+      "after:exile_frontier:hollow_star/escapement"
+    ],
+    [
+      "after:exile_frontier:hollow_star/crucible_wyrm"
+    ],
+    [
+      "after:exile_frontier:hollow_star/arc_tyrant"
+    ],
+    [
+      "after:exile_frontier:hollow_star/prism_choir"
+    ],
+    [
+      "after:exile_frontier:hollow_star/stellar_cannon"
+    ],
+    [
+      "after:exile_frontier:hollow_star/lens"
     ]
   ]
 }

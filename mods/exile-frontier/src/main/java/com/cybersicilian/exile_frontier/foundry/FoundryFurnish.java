@@ -136,7 +136,7 @@ final class FoundryFurnish {
      */
     void room(Room r, FoundrySuite suite, Theme theme, List<int[]> openings, int floorPercent, int wallPercent,
               int ceilingPercent, boolean middle) {
-        clear = clear(r, openings);
+        clear = keepClear(r, openings);
         ResourceKey<LootTable> store = FoundryLoot.store(theme);
         for (int x = r.cx - r.hx; x <= r.cx + r.hx; x++) {
             for (int z = r.cz - r.hz; z <= r.cz + r.hz; z++) {
@@ -207,7 +207,7 @@ final class FoundryFurnish {
     }
 
     /** The columns to leave open: by each way in, round any stair or ladder, and where a shaft will be cut. */
-    private Set<Long> clear(Room r, List<int[]> openings) {
+    Set<Long> keepClear(Room r, List<int[]> openings) {
         Set<Long> out = new HashSet<>();
         for (int[] o : openings) {
             around(out, o[0], o[2], 1);

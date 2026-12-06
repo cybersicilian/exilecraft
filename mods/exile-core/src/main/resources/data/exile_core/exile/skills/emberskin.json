@@ -1,0 +1,86 @@
+{
+  "skill": "emberskin",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Emberskin. You stood in a fire long enough to have an opinion about it.",
+  "trained_by": "fire, lava and molten metal harm you live through",
+  "stations": "None",
+  "root": {
+    "name": "Emberskin",
+    "text": "Free: names Emberskin as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "emberskin.fire_harm",
+      "at99": 0.45,
+      "text": "less fire harm",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Singed: every ten seconds, one hit of fire harm is halved"
+    },
+    {
+      "level": 45,
+      "text": "Windbreak: allies within 4 blocks take a quarter less fire harm"
+    },
+    {
+      "level": 70,
+      "text": "Smoulder: at under a quarter of your health, fire can't hurt you for five seconds, once a minute"
+    },
+    {
+      "level": 99,
+      "text": "Salamander: fire and lava in the world can't hurt you"
+    }
+  ],
+  "branches": [
+    {
+      "id": "kindling",
+      "name": "Kindling",
+      "nodes": [
+        {
+          "id": "pat_it_out",
+          "name": "Pat It Out",
+          "text": "sneak and you put yourself out",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch while burning to put yourself out."
+        },
+        {
+          "id": "hot_hands",
+          "name": "Hot Hands",
+          "text": "take a lit log or a pot off a fire bare-handed",
+          "level": 25,
+          "needs": "",
+          "how": "Take a lit log or a pot off a fire bare-handed."
+        },
+        {
+          "id": "flare",
+          "name": "Flare",
+          "text": "a foe that hits you while you burn catches fire",
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: a foe that hits you while you burn catches fire."
+        },
+        {
+          "id": "trailblazer",
+          "name": "Trailblazer",
+          "text": "while you burn, embers fall behind you and burn whoever follows",
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: while you burn, embers fall behind you and burn whoever follows."
+        },
+        {
+          "id": "forged",
+          "name": "Forged",
+          "text": "come out of a fire alive and your next hit burns",
+          "level": 90,
+          "needs": "",
+          "how": "Come out of a fire alive and your next hit burns."
+        }
+      ]
+    }
+  ]
+}

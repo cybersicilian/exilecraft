@@ -58,7 +58,7 @@
         "tfmg:industry",
         "exile_core:fire"
       ],
-      "status": "designed",
+      "status": "built",
       "issue": "#1078",
       "notes": "Silver has no source today: its crushing recipes wait on #c:ores/silver, which nothing places. Create's sequenced assembly (the precision mechanism) also opens here and is built."
     },

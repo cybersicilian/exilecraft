@@ -3,7 +3,16 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "c:ingots/gold"
+      "tag": "c:nuggets/gold"
+    },
+    {
+      "tag": "c:nuggets/gold"
+    },
+    {
+      "tag": "c:nuggets/gold"
+    },
+    {
+      "tag": "c:nuggets/gold"
     },
     {
       "item": "minecraft:amethyst_shard"

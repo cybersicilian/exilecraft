@@ -158,7 +158,7 @@ final class RosterPanel {
                 .map(st -> Component.translatable(st == SquadUpkeep.Status.UNFED ? "task.exile_command.unfed" : "task.exile_command.unpaid").getString());
     }
 
-    /** "Idle 3 · Working 5 · Sheltering 1 · Repairs 12" and, below it, "Stores lack: 4 Oak Planks, …". */
+    /** "Idle 3 · Working 5 · Sheltering 1 · Repairs 12 · To build 30" and, below it, "Stores lack: 4 Oak Planks, …". */
     private void townLine(GuiGraphics g, Font font) {
         int idle = 0, sheltering = 0, working = 0;
         for (PathfinderMob e : screen.inSight) {
@@ -167,7 +167,8 @@ final class RosterPanel {
             else if (t == Task.SHELTERING) sheltering++;
             else if (t != Task.ORDERED && t != Task.FIGHTING) working++; // under orders or in a fight is not work
         }
-        g.drawString(font, Component.translatable("roster.exile_command.town", idle, working, sheltering, UnitBook.repairs()), X + PAD, Y + PAD, TEXT);
+        g.drawString(font, Component.translatable("roster.exile_command.town", idle, working, sheltering, UnitBook.repairs(),
+                UnitBook.planned()), X + PAD, Y + PAD, TEXT);
         if (!UnitBook.lacking().isEmpty()) {
             String lack = Component.translatable("roster.exile_command.lacking", lacking()).getString();
             g.drawString(font, font.plainSubstrByWidth(lack, WIDTH - PAD * 2), X + PAD, Y + PAD + ROW, 0xFFFFB070);

@@ -1,0 +1,86 @@
+{
+  "skill": "under_pressure",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Under Pressure. It pushes. You push back. So far, a draw.",
+  "trained_by": "pressure you live through",
+  "stations": "None",
+  "root": {
+    "name": "Under Pressure",
+    "text": "Free: names Under Pressure as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "under_pressure.pressure_harm",
+      "at99": 0.45,
+      "text": "less pressure harm",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Pop: every ten seconds, one hit of pressure harm is halved"
+    },
+    {
+      "level": 45,
+      "text": "Dive Buddy: allies within 4 blocks take a quarter less pressure harm"
+    },
+    {
+      "level": 70,
+      "text": "Compose Yourself: at under a quarter of your health, pressure can't hurt you for five seconds, once a minute"
+    },
+    {
+      "level": 99,
+      "text": "Bathysphere: pressure can't hurt you, and pressure sickness can't set in"
+    }
+  ],
+  "branches": [
+    {
+      "id": "depth",
+      "name": "Depth",
+      "nodes": [
+        {
+          "id": "equalise",
+          "name": "Equalise",
+          "text": "sneak and your ears clear, so rising fast does no harm",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and your ears clear, so rising fast does no harm."
+        },
+        {
+          "id": "trench_legs",
+          "name": "Trench Legs",
+          "text": "you walk the deep floor at a land pace",
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: you walk the deep floor at a land pace."
+        },
+        {
+          "id": "pass_the_air",
+          "name": "Pass the Air",
+          "text": "use an empty hand on an ally underwater to share your breath",
+          "level": 40,
+          "needs": "an empty hand",
+          "how": "Right-click an ally underwater with an empty hand to share your breath."
+        },
+        {
+          "id": "tremor",
+          "name": "Tremor",
+          "text": "you feel big creatures move in the water",
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: you feel big creatures move in the water."
+        },
+        {
+          "id": "pop_the_cork",
+          "name": "Pop the Cork",
+          "text": "surface fast and foes near you are thrown back",
+          "level": 90,
+          "needs": "",
+          "how": "Surface fast and foes near you are thrown back."
+        }
+      ]
+    }
+  ]
+}

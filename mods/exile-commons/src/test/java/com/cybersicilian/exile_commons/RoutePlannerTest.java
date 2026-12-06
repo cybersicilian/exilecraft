@@ -123,4 +123,28 @@ class RoutePlannerTest {
         assertEquals(800, squeezed.x(squeezed.size() - 1));
         assertTrue(maxOff(RoutePlanner.plan(0, 0, 800, 0, flat(), 7L)) < 40, "on flat ground it keeps near the line");
     }
+
+    /** Water across the whole map between {@code from} and {@code to} on x, flat land elsewhere. */
+    private static RoutePlanner.Terrain water(int from, int to) {
+        return new RoutePlanner.Terrain() {
+            public int height(int x, int z) {
+                return 64;
+            }
+
+            public boolean water(int x, int z) {
+                return x >= from && x < to;
+            }
+        };
+    }
+
+    /** #1950: a route over more water than a river is open sea; a river is bridged; the planner can't avoid a strait. */
+    @Test
+    void aRouteOverTheSeaIsReadAsOpenSea() {
+        Route straight = Route.straight(0, 0, 400, 0);
+        assertTrue(RoutePlanner.crossesSea(straight, water(100, 300)), "200 blocks of sea");
+        assertFalse(RoutePlanner.crossesSea(straight, water(100, 120)), "a 20-block river is bridged");
+        assertFalse(RoutePlanner.crossesSea(straight, flat()));
+        Route planned = RoutePlanner.plan(0, 0, 400, 0, water(100, 300), 7L);
+        assertTrue(RoutePlanner.crossesSea(planned, water(100, 300)), "the strait runs past the search on both sides");
+    }
 }

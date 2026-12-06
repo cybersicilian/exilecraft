@@ -1,34 +1,8 @@
 {
   "variants": {
-    "facing=north,tripped=false": {
-      "model": "exile_core:block/breaker"
-    },
-    "facing=north,tripped=true": {
-      "model": "exile_core:block/breaker_tripped"
-    },
-    "facing=east,tripped=false": {
-      "model": "exile_core:block/breaker",
-      "y": 90
-    },
-    "facing=east,tripped=true": {
-      "model": "exile_core:block/breaker_tripped",
-      "y": 90
-    },
-    "facing=south,tripped=false": {
-      "model": "exile_core:block/breaker",
-      "y": 180
-    },
-    "facing=south,tripped=true": {
-      "model": "exile_core:block/breaker_tripped",
-      "y": 180
-    },
-    "facing=west,tripped=false": {
-      "model": "exile_core:block/breaker",
-      "y": 270
-    },
-    "facing=west,tripped=true": {
-      "model": "exile_core:block/breaker_tripped",
-      "y": 270
-    }
+    "facing=north": {"model": "exile_core:block/breaker"},
+    "facing=east": {"model": "exile_core:block/breaker", "y": 90},
+    "facing=south": {"model": "exile_core:block/breaker", "y": 180},
+    "facing=west": {"model": "exile_core:block/breaker", "y": 270}
   }
 }

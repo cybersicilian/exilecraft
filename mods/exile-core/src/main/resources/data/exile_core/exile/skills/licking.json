@@ -1,6 +1,7 @@
 {
   "skill": "licking",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Licking. Please stop.",
   "trained_by": "licking blocks, brews and drops",
   "stations": "None",
@@ -10,14 +11,10 @@
   },
   "bonuses": [
     {
-      "stat": "licking.harm_licking_something",
-      "at99": 0.5,
-      "text": "less harm from licking something bad"
-    },
-    {
       "stat": "licking.salt_licks",
-      "at99": 0.3,
-      "text": "benefit from salt licks"
+      "at99": 0.5,
+      "text": "of your stamina back from a lick of salt",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +44,41 @@
           "id": "frozen_pole",
           "name": "Frozen Pole",
           "text": "lick ice and stick fast: nothing can move you either",
-          "level": 15
+          "level": 5,
+          "needs": "ice",
+          "how": "Lick ice and stick fast; nothing can move you either."
         },
         {
           "id": "toad_lick",
           "name": "Toad Lick",
           "text": "lick a Ribbits frog for a short vision in which hostiles glow",
-          "level": 30
+          "level": 25,
+          "needs": "a frog",
+          "how": "Lick a frog for a short vision in which hostiles glow."
         },
         {
           "id": "lick_your_wounds",
           "name": "Lick Your Wounds",
           "text": "stop a cut bleeding",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Lick a wound to stop a cut bleeding."
         },
         {
           "id": "acquired_taste",
           "name": "Acquired Taste",
           "text": "lick a mob's drop to learn what dropped it and where they live",
-          "level": 70
+          "level": 65,
+          "needs": "a mob's drop",
+          "how": "Lick a mob's drop to learn what dropped it and where it lives."
         },
         {
           "id": "tastes_like_victory",
           "name": "Tastes Like Victory",
           "text": "lick your weapon after a kill and the next hit lands a critical",
-          "level": 90
+          "level": 90,
+          "needs": "a weapon",
+          "how": "Lick your weapon after a kill; the next hit is a critical."
         }
       ]
     }

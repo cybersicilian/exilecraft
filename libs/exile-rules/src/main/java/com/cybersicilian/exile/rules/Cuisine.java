@@ -35,6 +35,14 @@ public final class Cuisine {
         return stage.quality() * gradeQuality(grade, cfg);
     }
 
+    /**
+     * As above, for a diner whose species relishes the food or can't stomach it ({@link Tastes}, #1791): the quality
+     * times the taste's share, so a relished meal counts for a little more in the stomach and a disliked one for less.
+     */
+    public static double mealQuality(Spoilage.Stage stage, int grade, Tastes.Taste taste, FoodConfig cfg) {
+        return mealQuality(stage, grade, cfg) * (taste == null ? 1.0 : taste.factor());
+    }
+
     /** The chance a meal gives food poisoning: the food's own (raw meat, fish), or the Spoiling chance, whichever is higher. */
     public static double poisonChance(Food food, Spoilage.Stage stage, FoodConfig cfg) {
         double spoiled = stage.ordinal() >= Spoilage.Stage.SPOILING.ordinal() ? cfg.spoilingPoisonChance() : 0;

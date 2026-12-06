@@ -15,6 +15,7 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalDouble;
 import java.util.UUID;
 import java.util.function.DoubleSupplier;
 import net.minecraft.core.BlockPos;
@@ -35,7 +36,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Pickpocketing in the world (#1430): an unseen lift from behind takes a hostile's held item, marks it and trains the
  * skill; a seen one is caught, reported with its witnesses, and the mark turns on the thief; players are never marks;
- * the perk gates hold. Each test pins the dice and Sight and puts them back before it returns, all in one tick.
+ * the perk gates hold; the look-at panel's lift chance is the odds nobody catches it. Each test pins the dice and
+ * Sight and puts them back before it returns, all in one tick.
  * The townsfolk's grudge (Exile Commons' relationship) is tested in Commons' {@code PickpocketGrudgeGameTest}.
  */
 @GameTestHolder(ExileCore.MODID)
@@ -166,6 +168,35 @@ public final class PickpocketGameTest {
         });
         Caught.GRUDGES.remove(g);
         MockPlayers.leave(p);
+        if (fault[0] != null) h.fail(fault[0]);
+        else h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theLiftChanceIsTheOddsThatNobodyCatchesIt(GameTestHelper h) {
+        Zombie z = mark(h, h.absoluteVec(new Vec3(1.5, 2, 2.5)));
+        Zombie bystander = mark(h, h.absoluteVec(new Vec3(3.5, 2, 2.5)));
+        ServerPlayer behind = thief(h, "pp_odds", z, -1.5, POCKET_A_MOB);
+        ServerPlayer front = thief(h, "pp_odds_front", z, 1.5, POCKET_A_MOB);
+        int level = Pickpocket.level(behind);
+        String[] fault = {null};
+        double[] unseen = {0};
+        pinned(0.5, 0, List.of(z, bystander, behind), new Log(), () -> {
+            OptionalDouble odds = Pickpocket.liftChance(behind, z);
+            unseen[0] = odds.orElse(-1);
+            if (Math.abs(unseen[0] - (1 - catchChance(0, level))) > 1e-9) fault[0] = "unseen, only the mark's own chance: " + odds;
+            else if (Pickpocket.liftChance(front, z).isPresent()) fault[0] = "no odds from the front without Bump";
+            else if (Pickpocket.liftChance(behind, front).isPresent()) fault[0] = "no odds on a player";
+            else if (Pickpocket.SESSIONS.containsKey(behind.getUUID())) fault[0] = "reading the odds opens no pocket";
+        });
+        if (fault[0] == null) pinned(0.5, 1, List.of(z, bystander, behind), new Log(), () -> {
+            double seen = Pickpocket.liftChance(behind, z).orElse(-1);
+            if (Math.abs(seen - cleanChance(1, List.of(1.0), level)) > 1e-9 || seen >= unseen[0]) {
+                fault[0] = "seen by the mark and a bystander, both must miss it: " + seen;
+            }
+        });
+        MockPlayers.leave(behind);
+        MockPlayers.leave(front);
         if (fault[0] != null) h.fail(fault[0]);
         else h.succeed();
     }

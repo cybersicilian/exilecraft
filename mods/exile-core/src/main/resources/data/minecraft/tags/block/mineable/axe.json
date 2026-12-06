@@ -34,6 +34,11 @@
     "exile_core:arcana_bench",
     "exile_core:work_crate",
     "exile_core:chemists_bench",
-    "exile_core:leaching_tub"
+    "exile_core:leaching_tub",
+    "exile_core:listening_drum",
+    "exile_core:bound_chest",
+    "exile_core:sawhorse",
+    "exile_core:crank_sawmill",
+    "exile_core:larder"
   ]
 }

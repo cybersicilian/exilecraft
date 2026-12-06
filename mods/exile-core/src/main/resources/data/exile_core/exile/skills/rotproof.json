@@ -1,0 +1,93 @@
+{
+  "skill": "rotproof",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Rotproof. Something is trying to kill you slowly. You have declined.",
+  "trained_by": "withering, blood and soul harm you live through",
+  "stations": "None",
+  "root": {
+    "name": "Rotproof",
+    "text": "Free: names Rotproof as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "rotproof.decay_harm",
+      "at99": 0.45,
+      "text": "less decay harm",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Pallor: every ten seconds, one hit of decay harm is halved"
+    },
+    {
+      "level": 45,
+      "text": "Vigil: allies within 4 blocks take a quarter less decay harm"
+    },
+    {
+      "level": 70,
+      "text": "Not Yet: at under a quarter of your health, decay can't hurt you for five seconds, once a minute"
+    },
+    {
+      "level": 99,
+      "text": "Embalmed: decay with no foe behind it can't hurt you"
+    }
+  ],
+  "branches": [
+    {
+      "id": "decay",
+      "name": "Decay",
+      "nodes": [
+        {
+          "id": "bleed_it_out",
+          "name": "Bleed It Out",
+          "text": "sneak by a fire and withering ends",
+          "level": 5,
+          "needs": "a fire",
+          "how": "Crouch by a fire to end withering."
+        },
+        {
+          "id": "sour_blood",
+          "name": "Sour Blood",
+          "text": "whatever drinks your blood sickens",
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: whatever drinks your blood sickens."
+        },
+        {
+          "id": "grave_dirt",
+          "name": "Grave Dirt",
+          "text": "the dead notice you later",
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: undead notice you from less far away.",
+          "effects": [
+            {
+              "kind": "unseen",
+              "by": "#minecraft:undead",
+              "value": 0.4
+            }
+          ]
+        },
+        {
+          "id": "pass_it_on",
+          "name": "Pass It On",
+          "text": "your next hit gives your withering to the foe",
+          "level": 65,
+          "needs": "",
+          "how": "Hit a foe while withered to give your withering to it."
+        },
+        {
+          "id": "already_dead",
+          "name": "Already Dead",
+          "text": "the first withering each day doesn't take",
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: the first withering each day does not take."
+        }
+      ]
+    }
+  ]
+}

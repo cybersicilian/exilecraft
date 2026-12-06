@@ -7,7 +7,10 @@ on a station and the stockpile's tally board. One sheet, `textures/entity/world_
   ledges that the cards stand on, a brass peg at each place. Empty, it is bare ledges and pegs.
 - tally board (0,80 72x72): slate in the same frame, with the ghosts of rubbed-out chalk and a ruled line.
 - pieces (x 72 on): the frame's edge, a parchment card, the chalk mark round the pointed-at picture, the brass slider,
-  chalk, the box it fills (how full) and an up-and-down arrow (how high).
+  chalk, the box it fills (how full) and an up-and-down arrow (how high); the search lens on the plate (100,0), brass
+  corners round the card pointed at (112,0), a
+  cell ruled in faded ink (100,12) and the recipe slip held up beside the board (84,68 40x56): parchment pinned by a
+  brass tack, an inked arrow down from its grid to the row of what comes out, its lower corner curling.
 
 Colours are palette.json ramps, light from the top-left. Deterministic.
 
@@ -137,11 +140,82 @@ def pieces(g: Img) -> None:
         g.put(x, 63, chalk(x, 5))
 
 
+SLIP_X, SLIP_Y, SLIP_W, SLIP_H = 84, 68, 40, 56   # BoardDrawing.SLIP_*
+RESULTS_Y = 44                                     # BoardDrawing.RESULTS_Y
+
+
+def lens(g: Img) -> None:
+    """The search lens (100,0 7x7): a brass ring round pale glass, its handle down to the right."""
+    for y in range(5):
+        for x in range(5):
+            d = (x - 2) ** 2 + (y - 2) ** 2
+            if d > 5:
+                continue
+            ring = d >= 3
+            g.put(100 + x, y, ramp("brass", 5 if ring and (x < 2 or y < 2) else 2 if ring else 0) if ring
+                  else ramp("glass", 5 if (x, y) == (1, 1) else 3))
+    for i in (4, 5, 6):
+        g.put(100 + i, i, ramp("brass", 2 if i == 6 else 4))
+        if i < 6:
+            g.put(101 + i, i, ramp("brass", 1))
+
+
+def ink_cell(g: Img) -> None:
+    """A cell ruled in faded ink (100,12 11x11), open inside so the slip shows through."""
+    for i in range(11):
+        for x, y in ((i, 0), (i, 10), (0, i), (10, i)):
+            if noise(x, y, 107) > 92:
+                continue
+            g.put(100 + x, 12 + y, ramp("parchment", 2 if noise(x, y, 109) < 60 else 3))
+
+
+POINT_X, POINT_Y, POINT_W, POINT_H, POINT_ARM = 112, 0, 16, 15, 5   # BoardDrawing.POINT_*
+
+
+def pointer(g: Img) -> None:
+    """Brass corners round the card pointed at (112,0 16x15): bright outside to read on the dark rack, dark inside
+    against the card's parchment; open along the sides so the cards beside it still show."""
+    for y in range(POINT_H):
+        for x in range(POINT_W):
+            dx, dy = min(x, POINT_W - 1 - x), min(y, POINT_H - 1 - y)
+            if min(dx, dy) > 1 or max(dx, dy) >= POINT_ARM:
+                continue
+            g.put(POINT_X + x, POINT_Y + y, ramp("brass", 5 if min(dx, dy) == 0 else 2))
+
+
+def slip(g: Img) -> None:
+    """The recipe slip: plain parchment, ruled under its grid, an arrow down to what comes out, a tack, a curling corner."""
+    for y in range(SLIP_H):
+        for x in range(SLIP_W):
+            curl = x + y > SLIP_W + SLIP_H - 8          # the lower right corner lifts off
+            if x + y > SLIP_W + SLIP_H - 5:
+                continue
+            rim = y == SLIP_H - 1 or x == SLIP_W - 1 or x == 0 or y == 0
+            base = 3 if curl else 4 if rim else 6 if noise(x, y, 113) < 93 else 5   # calm, so pictures read on it
+            g.put(SLIP_X + x, SLIP_Y + y, ramp("parchment", base))
+    for i in range(4):                                  # the fold's edge across the curl
+        g.put(SLIP_X + SLIP_W - 1 - i, SLIP_Y + SLIP_H - 5 + i, ramp("parchment", 2))
+    mid = SLIP_W // 2
+    for x in range(4, SLIP_W - 4):                      # ruled off under the grid, broken where the arrow stands
+        if noise(x, 1, 131) < 90 and abs(x - mid) > 4:
+            g.put(SLIP_X + x, SLIP_Y + 38, ramp("parchment", 3))
+    for y, half in ((38, 0), (39, 0), (40, 3), (41, 2), (42, 1), (43, 0)):   # the arrow down to the results
+        for x in range(mid - half, mid + half + 1):
+            g.put(SLIP_X + x, SLIP_Y + y, ramp("ink", 1 if abs(x - mid) == half and half else 2))
+    g.put(SLIP_X + mid, SLIP_Y + 1, ramp("brass", 5))   # the tack that pins it
+    g.put(SLIP_X + mid, SLIP_Y + 2, ramp("brass", 2))
+    g.put(SLIP_X + mid - 1, SLIP_Y + 2, ramp("parchment", 3))
+
+
 def main() -> int:
     g = Img(W, H)
     rack(g)
     tally(g)
     pieces(g)
+    lens(g)
+    ink_cell(g)
+    pointer(g)
+    slip(g)
     png = g.png()
     if "--check" in sys.argv:
         stale = not OUT.exists() or OUT.read_bytes() != png

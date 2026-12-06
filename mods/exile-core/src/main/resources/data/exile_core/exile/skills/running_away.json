@@ -1,6 +1,7 @@
 {
   "skill": "running_away",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Running Away! Bravery is a stat for other people.",
   "trained_by": "escaping a hostile while under half health",
   "stations": "None",
@@ -11,13 +12,25 @@
   "bonuses": [
     {
       "stat": "running_away.sprint_speed_hurt",
-      "at99": 0.2,
-      "text": "sprint speed while hurt and hunted"
+      "at99": 0.3,
+      "text": "sprint speed while you're hurt and hunted",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "sprinting",
+        "hurt",
+        "hunted"
+      ]
     },
     {
       "stat": "running_away.stamina_spent_fleeing",
-      "at99": 0.3,
-      "text": "less stamina spent fleeing"
+      "at99": 0.8,
+      "text": "less stamina spent while you're hurt and hunted",
+      "kind": "stamina",
+      "when": [
+        "hurt",
+        "hunted"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +60,41 @@
           "id": "distraction",
           "name": "Distraction",
           "text": "throw any item and a mob chasing you stops to sniff it",
-          "level": 15
+          "level": 5,
+          "needs": "an item",
+          "how": "Throw any item and a mob chasing you stops to sniff it."
         },
         {
           "id": "play_dead",
           "name": "Play Dead",
           "text": "lie still and animals and undead lose interest",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Lie still and animals and undead lose interest."
         },
         {
           "id": "scream",
           "name": "Scream",
           "text": "a shriek that calls guards, golems and allies to you",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Let out a shriek that calls guards, golems and allies to you."
         },
         {
           "id": "not_the_fastest",
           "name": "Not the Fastest",
           "text": "pass an ally and whatever chases you picks them instead",
-          "level": 70
+          "level": 65,
+          "needs": "an ally",
+          "how": "Pass an ally and whatever chases you picks them instead."
         },
         {
           "id": "live_to_run_again",
           "name": "Live to Run Again",
           "text": "once a day, the hit that would down you while you flee misses",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: once a day, the hit that would down you while you flee misses."
         }
       ]
     }

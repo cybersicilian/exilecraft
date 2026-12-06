@@ -1,6 +1,7 @@
 {
   "skill": "hats",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Hats. Yes. Hats.",
   "trained_by": "wearing hats you've never worn before",
   "stations": "None",
@@ -10,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "hats.liking_townsfolk_wear",
-      "at99": 0.3,
-      "text": "liking from townsfolk while you wear a hat"
-    },
-    {
       "stat": "hats.hats_wear_slower",
-      "at99": 0.5,
-      "text": "hats wear slower"
+      "at99": 0.75,
+      "text": "chance a hat takes no wear",
+      "kind": "wear",
+      "items": "#exile_core:hats"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "doff",
           "name": "Doff",
           "text": "take your hat off in front of a boss and it stops to look",
-          "level": 15
+          "level": 5,
+          "needs": "a hat",
+          "how": "Take your hat off in front of a boss and it stops to look."
         },
         {
           "id": "thinking_cap",
           "name": "Thinking Cap",
           "text": "in a hat you've never crafted in, your first craft of the day spares one ingredient",
-          "level": 30
+          "level": 25,
+          "needs": "a hat you have never crafted in",
+          "how": "Craft the first item of the day in a new hat and it spares one ingredient."
         },
         {
           "id": "boomerang_brim",
           "name": "Boomerang Brim",
           "text": "throw your hat and it comes back",
-          "level": 50
+          "level": 40,
+          "needs": "a hat",
+          "how": "Throw your hat and it comes back."
         },
         {
           "id": "hats_off",
           "name": "Hats Off",
           "text": "townsfolk wearing hats you gave them like you more",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: townsfolk wearing hats you gave them like you more."
         },
         {
           "id": "mad_hatter",
           "name": "Mad Hatter",
           "text": "once a day, pull any hat you've worn out of thin air, and a small surprise with it",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Once a day, pull any hat you have worn out of thin air, with a small surprise."
         }
       ]
     }

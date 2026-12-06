@@ -44,9 +44,9 @@ public final class SkillsGameTest {
         for (Skill s : Skill.core()) {
             var def = SkillTable.def(s).orElse(null);
             if (def == null) { helper.fail("no table for " + s.id()); return; }
-            int nodes = def.constellation().nodes().size(); // a root and three branches of up to five (#1154)
-            if (nodes < 2 || nodes > 16) {
-                helper.fail(s.id() + " has " + nodes + " nodes, not a root and one to fifteen");
+            int nodes = def.constellation().nodes().size(); // a root and three branches of up to seven (#1154, tools/skills/ladder.py)
+            if (nodes < 2 || nodes > 22) {
+                helper.fail(s.id() + " has " + nodes + " nodes, not a root and one to twenty-one");
                 return;
             }
         }

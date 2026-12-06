@@ -74,4 +74,16 @@ class SpoilageTest {
         assertTrue(Spoilage.rate(Spoilage.Storage.WARM, Spoilage.Container.CROCK)
                 < Spoilage.rate(Spoilage.Storage.WARM, Spoilage.Container.STORAGE_JAR), "a lidded crock keeps better than a jar");
     }
+
+    @Test
+    void ageAtLandsInTheMiddleOfEachStage() {
+        Spoilage.Shelf meat = new Spoilage.Shelf(2, 8, true);
+        for (Spoilage.Stage s : Spoilage.Stage.values()) {
+            assertEquals(s, Spoilage.stage(Spoilage.ageAt(s, meat), meat), s.name());
+        }
+        assertEquals(7, Spoilage.ageAt(Spoilage.Stage.SPOILING, meat), 1e-9);
+        Spoilage.Shelf bread = new Spoilage.Shelf(2, 8, false);
+        assertEquals(Spoilage.Stage.STALE, Spoilage.stage(Spoilage.ageAt(Spoilage.Stage.ROTTEN, bread), bread), "bread stops at Stale");
+        assertEquals(0, Spoilage.ageAt(Spoilage.Stage.SPOILING, Spoilage.Shelf.NEVER), 1e-9);
+    }
 }

@@ -257,6 +257,14 @@ pub enum Event {
     PlotAbandoned { plot: PlotId },
     /// Opinion, heat and lineage drift: state, not news.
     Drifted { holdings: Vec<HoldingDrift>, heats: Vec<HeatDrift>, folded: Vec<PersonId> },
+    /// A players' company (or a character alone) gets its house in the records.
+    CompanyRaised { house: House, company: String },
+    /// A player's character takes their place in the records, as a person of their company's house.
+    PlayerSeated { seat: Seat, person: Person },
+    /// A seated character moves to another company's house.
+    HouseJoined { person: PersonId, from: HouseId, to: HouseId },
+    /// A players' house makes a free barony of the wild land its seat town stands on.
+    Chartered { barony: Holding },
 }
 
 /// An event and its head.

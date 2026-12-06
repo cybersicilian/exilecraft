@@ -437,20 +437,20 @@
           "name": "minecraft:candle"
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
+          "type": "minecraft:item",
           "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 15
-              }
+                "min": 1.0,
+                "max": 15.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "minecraft:amethyst_shard"
         },
         {
           "type": "minecraft:empty",
@@ -458,7 +458,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/copper",
+          "name": "c:nuggets/copper",
           "expand": true,
           "weight": 13,
           "functions": [
@@ -473,8 +473,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true,
           "weight": 20,
           "functions": [
             {
@@ -488,9 +489,8 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 4,
           "functions": [
             {
@@ -529,6 +529,11 @@
       "entries": [
         {
           "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
+        },
+        {
+          "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true
         },
@@ -539,11 +544,6 @@
         {
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
-          "expand": true
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
           "expand": true,
           "functions": [
             {
@@ -557,8 +557,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -605,9 +606,8 @@
           "weight": 71
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 8,
           "functions": [
             {
@@ -622,7 +622,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/copper",
+          "name": "c:nuggets/copper",
           "expand": true,
           "functions": [
             {

@@ -32,6 +32,10 @@ public final class RaidData extends SavedData {
         public int bandTotal;
         public int bandDead;
         public long startDay;
+        /** The bearing (radians, 0 east) the band mustered on, for the Command Post's survey; NaN when unknown. */
+        public double musterAngle = Double.NaN;
+        /** The roles the band brought (ids), for the post's prep list (#1946). */
+        public final List<String> roles = new ArrayList<>();
 
         public Active(UUID id, UUID leader, UUID town, String dimension, int x, int y, int z) {
             this.id = id;
@@ -100,6 +104,8 @@ public final class RaidData extends SavedData {
             a.putInt("total", active.bandTotal);
             a.putInt("dead", active.bandDead);
             a.putLong("start", active.startDay);
+            if (!Double.isNaN(active.musterAngle)) a.putDouble("muster_angle", active.musterAngle);
+            if (!active.roles.isEmpty()) a.putString("roles", String.join(",", active.roles));
             ListTag band = new ListTag();
             for (UUID u : active.band) {
                 CompoundTag b = new CompoundTag();
@@ -155,6 +161,8 @@ public final class RaidData extends SavedData {
             act.bandTotal = a.getInt("total");
             act.bandDead = a.getInt("dead");
             act.startDay = a.getLong("start");
+            act.musterAngle = a.contains("muster_angle") ? a.getDouble("muster_angle") : Double.NaN;
+            if (a.contains("roles")) for (String r : a.getString("roles").split(",")) if (!r.isEmpty()) act.roles.add(r);
             for (Tag b : a.getList("band", Tag.TAG_COMPOUND)) act.band.add(((CompoundTag) b).getUUID("u"));
             d.active = act;
         }

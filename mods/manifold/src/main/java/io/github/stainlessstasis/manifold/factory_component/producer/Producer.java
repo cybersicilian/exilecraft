@@ -194,6 +194,11 @@ public class Producer implements PowerConsumingFactoryComponent, Steppable {
         return bufferedCount;
     }
 
+    /** Sets the buffer to what a line replayed elsewhere left in it (#2215). */
+    public void restoreBuffered(int count) {
+        bufferedCount = Math.clamp(count, 0, getBufferCapacity());
+    }
+
     /** Manually insert into the buffer (from GUI) */
     public int tryInsertBuffered(int amount) {
         int room = getBufferCapacity() - bufferedCount;

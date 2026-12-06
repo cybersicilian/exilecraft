@@ -15,13 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
 LEVELS, PICKS, STATS, SLACK = 999, 2, 240, 10
-# Perks a skill of each kind should hold: an odd job has two branches of five, some three; a superskill three of five.
-ODD, SUPER, THIRD = 10, 15, 15
-# Odd jobs that held fifteen perks from the start: no part of the thirds.
-FULL = {'lich', 'werewolf', 'vampire'}
-# How many of a superskill's odd jobs go on to THIRD. Which ones is not chosen yet.
-THIRDS = {"criminal": 4, "survivor": 2, "wayfarer": 2, "socialite": 2, "combat": 2, "collector": 1, "industrialist": 1,
-          "architect": 1, "naturalist": 1, "scholar": 1, "artisan": 0, "magic": 0}
+# Every odd job and superskill holds two branches of five; the feats owed close the sum.
+EACH, FEATS = 10, 33
+
 
 
 def main():
@@ -38,16 +34,14 @@ def main():
     for k, o in skills.items():
         if not o.get("groups"):
             continue
-        mine = max(0, SUPER - count[k])
-        low = [s for g in o["groups"] for s in g["skills"] if s in count and skills[s].get("area") == "odd" and count[s] < ODD]
-        mine += sum(ODD - count[s] for s in low)
-        thirds = THIRDS.get(k, 0)
-        extra = sum(max(0, min(THIRD, count[s]) - ODD) for g in o["groups"] for s in g["skills"]
-                    if s in count and skills[s].get("area") == "odd" and s not in FULL)
-        mine += max(0, thirds * (THIRD - ODD) - extra)
+        low = [s for g in o["groups"] for s in g["skills"] if s in count and skills[s].get("area") == "odd" and count[s] < EACH]
+        mine = max(0, EACH - count[k]) + sum(EACH - count[s] for s in low)
         owed += mine
-        print(f"  {k}: {mine} owed (superskill to {SUPER}, {len(low)} odd jobs to {ODD}, {thirds} of them to {THIRD})")
-    print(f"{owed} perks owed by that rule would leave {stats - owed} stat increases")
+        print(f"  {k}: {mine} owed (itself and {len(low)} odd jobs to {EACH})")
+    more = max(0, FEATS - feats)
+    owed += more
+    print(f"  feats: {more} owed (to {FEATS})")
+    print(f"{owed} perks and feats owed by that rule would leave {stats - owed} stat increases")
     if "--check" in sys.argv and abs(stats - STATS) > SLACK:
         return f"the sum does not close: {stats} stat increases, aim {STATS}"
     return 0

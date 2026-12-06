@@ -41,7 +41,7 @@ from item_drafts import colours  # noqa: E402
 
 DRAFTS = HERE / "large_drafts"
 SHEETS: dict = json.loads((HERE / "large_drafts/sheets.json").read_text())
-LARGE = 24  # from this size a sprite may hold 24 colours
+LARGE = 24  # from this size a sprite may hold this many colours, below it sprite_fit.MOST
 
 
 def draft(sheet: str, key: str) -> np.ndarray:
@@ -96,7 +96,7 @@ def drawn(part: np.ndarray, snap: list[np.ndarray], paint: list[np.ndarray], siz
     bounded(mat, idx)
     if rim:
         sprite_fit.rimmed(mat, idx)
-    sprite_fit.capped(mat, idx)
+    sprite_fit.capped(mat, idx, LARGE if size >= LARGE else sprite_fit.MOST)
     out = np.zeros((size, size, 4), np.uint8)
     for k, r in enumerate(paint):
         out[mat == k] = np.hstack([r[idx[mat == k]], np.full(((mat == k).sum(), 1), 255)])
@@ -111,8 +111,6 @@ def sprites() -> dict[str, Image.Image]:
             for s in cell:
                 if part is None:
                     raise SystemExit(f"{sheet}: no drawing for {s['file']}")
-                large = s["size"] >= LARGE
-                sprite_fit.MOST, sprite_fit.LIT = (24, 0.5) if large else (16, 0.34)  # a large sprite keeps finer dark lines
                 sprite_fit.DARK = s.get("dark", 62)
                 part = filled(part) if s.get("holes") else part
                 snap, size = colours(s["snap"]), s["size"]

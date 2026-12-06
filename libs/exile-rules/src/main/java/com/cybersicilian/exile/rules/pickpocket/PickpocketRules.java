@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules.pickpocket;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -94,6 +95,16 @@ public final class PickpocketRules {
     /** Whether a watcher catches it, for a roll in [0, 1). */
     public static boolean caught(double noticed, int level, double roll) {
         return roll < catchChance(noticed, level);
+    }
+
+    /**
+     * The chance a lift goes uncaught by everyone, the figure the look-at panel shows (#1430): the mark, noticing the
+     * thief as {@code mark}, and each bystander who sees them, noticing as listed, each roll {@link #catchChance} once.
+     */
+    public static double cleanChance(double mark, List<Double> bystanders, int level) {
+        double clean = 1 - catchChance(mark, level);
+        for (double b : bystanders) clean *= 1 - catchChance(b, level);
+        return clean;
     }
 
     /** How hard the grudge lands, 1 full to 0 none, after the skill's {@code grudge_caught} bonus (0.5 at 99). */
