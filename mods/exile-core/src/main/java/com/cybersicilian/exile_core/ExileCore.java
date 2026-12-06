@@ -267,6 +267,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.LichSouls.init();   // Lich: Reap, Soul Lantern, Soul Shield, Soul Storm (#2421)
         com.cybersicilian.exile_core.skills.WerewolfHunt.init();   // Werewolf: Scent Trail, Pounce, Run Them Down, Moonsworn, Lord of the Hunt, Silverscar (#2421)
         com.cybersicilian.exile_core.skills.WardBonds.init();   // Warding: Lifeline, Aegis Ward, Spell Ward, Rekindle, Tourniquet (#2421)
+        com.cybersicilian.exile_core.skills.GunneryRest.init();   // Gunnery: Rest, One Shot (#2421)
+        com.cybersicilian.exile_core.skills.TrackPerks.init();   // Hunting: Spoor; Archery: Smoke Arrows (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

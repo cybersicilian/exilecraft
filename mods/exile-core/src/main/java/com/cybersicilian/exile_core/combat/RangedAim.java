@@ -38,6 +38,7 @@ public final class RangedAim {
         if (!(shot.getOwner() instanceof ServerPlayer p) || !NicheActs.real(p) || !CombatEvents.isWeaponShot(shot)
                 || shot.getTags().contains(ArcheryVolleys.VOLLEY_TAG)) return;
         if (com.cybersicilian.exile_core.skills.StillnessPerks.steady(p)) return;   // Standing Still's Steady
+        if (com.cybersicilian.exile_core.skills.GunneryRest.steadied(p, shot)) return;   // Gunnery's Rest
         if (shot instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow && arrow.isCritArrow()
                 && com.cybersicilian.exile_core.skills.ExileSkills.has(p, HOLD_BREATH)) return;   // a full draw, held
         int level = ExileXp.of(p).level(CombatEvents.shotSkill(shot, p));
