@@ -23,3 +23,7 @@ bin/
 # pack install and boot test (jars, server)
 pack-run/
 __pycache__/
+
+# merge leftovers and javac argument dumps (#2470)
+*.orig
+javac.*.args
