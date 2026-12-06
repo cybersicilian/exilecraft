@@ -18,10 +18,13 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
  * <ul>
  *   <li><b>Echo</b>: a bolt (a spell that flies: its harm comes by a projectile, not from you) jumps from the foe it
  *       hits to the nearest other hostile within 6 blocks, for half the harm.</li>
+ *   <li><b>Warding's Radiance</b>: a bolt that hits a foe mends you and your allies within 4 blocks of it by a heart.</li>
  * </ul>
  */
 public final class ChannelPerks {
-    public static final String ECHO = "channeling.echo";
+    public static final String ECHO = "channeling.echo", RADIANCE = "warding.radiance";
+    static final double RADIANCE_REACH = 4;
+    static final float MEND = 2F;
     static final double JUMP = 6;
     static final float ECHO_SHARE = 0.5F;
     /** Echo's own jump, so it never jumps again. */
@@ -36,8 +39,13 @@ public final class ChannelPerks {
     private static void onHit(LivingDamageEvent.Post e) {
         DamageSource src = e.getSource();
         if (echoing || !src.is(SkillEffects.SPELLS) || !(src.getEntity() instanceof ServerPlayer p) || src.getDirectEntity() == p
-                || src.getDirectEntity() == null || e.getEntity() == p || !NicheActs.real(p) || !ExileSkills.has(p, ECHO)) return;
+                || src.getDirectEntity() == null || e.getEntity() == p || !NicheActs.real(p)) return;
         LivingEntity from = e.getEntity();
+        if (ExileSkills.has(p, RADIANCE)) {
+            for (ServerPlayer a : from.level().getEntitiesOfClass(ServerPlayer.class, from.getBoundingBox().inflate(RADIANCE_REACH),
+                    o -> o == p || SentinelPerks.ally(p, o))) a.heal(MEND);
+        }
+        if (!ExileSkills.has(p, ECHO)) return;
         float amount = e.getNewDamage() * ECHO_SHARE;
         if (amount <= 0 || !(from.level() instanceof ServerLevel level)) return;
         LivingEntity next = level.getEntitiesOfClass(LivingEntity.class, from.getBoundingBox().inflate(JUMP),

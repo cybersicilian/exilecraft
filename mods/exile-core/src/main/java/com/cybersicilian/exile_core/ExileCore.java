@@ -259,6 +259,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.StormPerks.init();   // Thunderclap, Charged Up, Lightning Rod (#2421)
         com.cybersicilian.exile_core.skills.QuirkPerks.init();   // Allergies, Trinket, Sour Blood, Scream, Moss, Spit It Out, Mirror Curse, I Knew It (#2421)
         com.cybersicilian.exile_core.skills.FieldPerks.init();   // Hoglin Calm, Brute Respect, Hide in the Herd, Hush, Disaster Magnet, Trip, Packed Snow, Dew Trap (#2421)
+        com.cybersicilian.exile_core.skills.HornPerks.init();   // Performance songs by goat horn call (#2421)
+        com.cybersicilian.exile_core.skills.WardPerks.init();   // Warding: Second Breath, Sanctuary, Last Stand (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

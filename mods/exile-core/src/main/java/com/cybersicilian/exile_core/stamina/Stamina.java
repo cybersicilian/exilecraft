@@ -276,7 +276,8 @@ public final class Stamina {
                 if (meter.value == 0.0F && player.isSprinting() && overreaches(player)) {
                     meter.lastSpend = now(player); // overreaching: no regen, and a leg pays instead of the bar
                     if (player.tickCount % 20 == 0) strain(player);
-                } else if (player.isSwimming() || !ExileSkills.has(player, PACE_SETTER)) {
+                } else if ((player.isSwimming() || !ExileSkills.has(player, PACE_SETTER))
+                        && (player.isSwimming() || !com.cybersicilian.exile_core.skills.HornPerks.freeSprint(player))) {   // Charge Call
                     spend(player, (player.isSwimming() ? SWIM_PER_SECOND
                             : SPRINT_PER_SECOND * (float) (1 - ExileSkills.bonus(player, "sprinting.stamina_spent_sprinting"))) / TICKS_PER_SECOND);
                 }
