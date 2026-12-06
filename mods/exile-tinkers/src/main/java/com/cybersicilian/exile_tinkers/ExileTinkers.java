@@ -52,6 +52,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.BroadheadModifier.register();
         com.cybersicilian.exile_tinkers.modifier.DisplaceModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Hushed.register();
+        com.cybersicilian.exile_tinkers.vessel.VesselTraits.register();   // vessel trait verbs (#2401)
         com.cybersicilian.exile_tinkers.modifier.WreckingModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Shrouded.register();

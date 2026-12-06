@@ -217,6 +217,8 @@ Each material also keeps one **trait**, a verb ([material-roles.md](material-rol
 and unstable materials like raw Resonium are *Unstable*: the deck plays in a random order (Noita's shuffle), in return for
 strong stats. The trait list goes to the gear family with the other Tinkers modifiers.
 
+Built (#2401, `vessel/VesselTraits`): each trait is a data modifier on one part, from its material's traits file. Copper shaft Conductive (a lightning spell's hit leaps once to the nearest other creature within 6 blocks), silver binding Hallowed (holy spells set the undead alight for 5 s), scorched stone shaft Heatsink (fire you made never hurts you; there is no obsidian material, so the Foundry's scorched stone stands in), starglass crystal Bright (a deck card's bolts leave light 12 in the air they pass, for 1.5 s) and shardglass crystal Unstable (the deck shuffles each time round).
+
 **Editing a deck** happens at the Arcana bench: lay the wand on it and set cards along it in order, on a worktop with
 no menu (the Exile Tinkers fletching table's way). In the field the deck is fixed. An Expert-rank verb or a Sanctum
 lets you edit anywhere (Noita's shrine perk).

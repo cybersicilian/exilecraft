@@ -637,5 +637,20 @@
   "exile_tinkers.gun_form.exile_tinkers.relic.rimshot": "Rimshot",
   "exile_tinkers.gun_form.exile_tinkers.relic.rimshot.desc": "A muzzle whose rounds throw the target back twice as far",
   "exile_tinkers.gun_form.exile_tinkers.relic.rimshot.name": "Rimshot %s",
-  "exile_tinkers.gun_form.exile_tinkers.relic.rimshot.flavour": "Make it fall farther."
+  "exile_tinkers.gun_form.exile_tinkers.relic.rimshot.flavour": "Make it fall farther.",
+  "modifier.exile_tinkers.conductive": "Conductive",
+  "modifier.exile_tinkers.conductive.flavor": "Copper carries it on",
+  "modifier.exile_tinkers.conductive.description": "On a wand or staff: a lightning spell's hit leaps once more, to the nearest other creature within 6 blocks.",
+  "modifier.exile_tinkers.hallowed": "Hallowed",
+  "modifier.exile_tinkers.hallowed.flavor": "Silver remembers",
+  "modifier.exile_tinkers.hallowed.description": "On a wand or staff: holy spells set the undead they hit alight for 5 seconds.",
+  "modifier.exile_tinkers.heatsink": "Heatsink",
+  "modifier.exile_tinkers.heatsink.flavor": "Drinks the heat",
+  "modifier.exile_tinkers.heatsink.description": "On a wand or staff: your own fire never burns you.",
+  "modifier.exile_tinkers.bright": "Bright",
+  "modifier.exile_tinkers.bright.flavor": "Holds a star",
+  "modifier.exile_tinkers.bright.description": "On a wand or staff: its bolts light the blocks they pass for a moment.",
+  "modifier.exile_tinkers.unstable": "Unstable",
+  "modifier.exile_tinkers.unstable.flavor": "Grown in shards",
+  "modifier.exile_tinkers.unstable.description": "On a wand or staff: the deck plays in a new random order each time round."
 }

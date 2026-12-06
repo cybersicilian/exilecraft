@@ -63,7 +63,7 @@ public final class Vessels {
 
     /**
      * A built vessel's casting stats, from its parts' materials (a part whose material lacks the stat reads the stat
-     * type's default). Assembled as a staff when {@code staff}.
+     * type's default). Assembled as a staff when {@code staff}; an Unstable part shuffles the deck (#2401).
      */
     public static Vessel.Stats stats(ItemStack stack, boolean staff) {
         ToolStack tool = ToolStack.from(stack);
@@ -80,6 +80,7 @@ public final class Vessels {
             else if (slot.equals(VesselStats.Shaft.ID)) shaft = registry.getStatsOrDefault(material, slot);
             else if (slot.equals(VesselStats.Binding.ID)) binding = registry.getStatsOrDefault(material, slot);
         }
-        return Vessel.assemble(crystal.toRules(), shaft.toRules(), binding.toRules(), staff, false);
+        return Vessel.assemble(crystal.toRules(), shaft.toRules(), binding.toRules(), staff,
+                VesselTraits.has(stack, VesselTraits.UNSTABLE));
     }
 }

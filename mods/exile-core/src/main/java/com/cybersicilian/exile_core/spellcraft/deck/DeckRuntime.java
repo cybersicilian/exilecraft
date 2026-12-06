@@ -366,6 +366,9 @@ public final class DeckRuntime {
     /** The free Empowered levels on the card being fired: a source raises its spell that many levels, at no cost. */
     public static int empowered() { return empowering; }
 
+    /** The player whose deck card is being fired now, or null between casts (a vessel's traits watch what it spawns). */
+    public static ServerPlayer casting() { return catchingFor; }
+
     public static float strength(Entity direct) {
         Float s = direct == null ? null : STRENGTH.get(direct);
         return s != null ? s : firing;

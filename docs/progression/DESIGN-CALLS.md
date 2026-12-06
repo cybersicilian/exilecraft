@@ -7596,3 +7596,10 @@ spawns (rule 8) and the Experience Lantern was cut. Calls made, defaults applied
 Recorded in [design-calls-upgrades.md](design-calls-upgrades.md): cut all 14 vanilla work blocks and move their
 verbs; per-act upgrade grades with Oritech's addons as Act 7 (an exception to rule 2, for upgrades only); every
 multiblock family on Oritech's model; rework a structure rather than shrink a multiblock.
+
+## Vessel trait materials (2026-12-06, agent default, #2401)
+
+spellcraft.md names an obsidian shaft for Heatsink and raw Resonium for Unstable; neither is a Tinkers material with
+vessel stats. Defaults: **Heatsink** goes on the scorched stone shaft (the Foundry's fired stone, the nearest to
+obsidian among shaft materials), **Unstable** on the shardglass crystal ("grown in shards"; it had no trait). Copper,
+silver and starglass take theirs as written. Swap either by moving one perStat line in its material's traits file.
