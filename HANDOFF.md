@@ -68,6 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Entries of 4 and 5 Dec, in full: [docs/handoff/history-2026-12.md](docs/handoff/history-2026-12.md). One line each (each issue holds the detail):
 
+- 2026-12-05: Search lines on Manifold's recipe picker and Satiscraftory's build menu (Manifold's own `TextSearch` and `SearchLine`, same rule as exile-rules' `text/Search`; the build menu's tabs stay its kind filter). With the shop's `ShopSearch` and the atlas's `LandmarkList`, every list menu #1752 named has one ([#1752](https://github.com/cybersicilian/exilecraft/issues/1752) closed; not compiled, not seen in game)
 - 2026-12-05: Ledger readability pass 2: Meals shows one XP multiplier (parts on hover), Chart and Brews one line per row, Bestiary words clipped with the rest on hover, Ledger tooltips fold at 220 px, a flame-test hint at the lab hearth ([#1412](https://github.com/cybersicilian/exilecraft/issues/1412); not compiled, not seen in game)
 - 2026-12-05: Game slot: a queued GameTest run no longer wipes the running one's world; the wait is an onlyIf, the init script loads once ([#1750](https://github.com/cybersicilian/exilecraft/issues/1750); `python3 -I tools/game-slot/test_run_order.py`; not tried with real GameTest servers)
 - 2026-12-05: The action-bar and chat audit (#518) passes again (not compiled, not pushed); four later CI checks still fail ([#2423](https://github.com/cybersicilian/exilecraft/issues/2423))
