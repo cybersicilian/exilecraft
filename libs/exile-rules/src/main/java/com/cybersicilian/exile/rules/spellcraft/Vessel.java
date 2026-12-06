@@ -91,6 +91,19 @@ public final class Vessel {
         return Deck.of(laid, wand.crystal().draw(), fused, wand.shuffle(), seed);
     }
 
+    /** Charged casts open at this Channeling level (docs/progression/spellcraft.md § 4). */
+    public static final int CHARGE_FROM = 45;
+    /** Channeling levels per further second of charge a staff can hold, and the most it ever holds. */
+    public static final int CHARGE_STEP = 20, CHARGE_MOST = 3;
+
+    /**
+     * A staff's charge cap at a Channeling level (#2399): none before {@link #CHARGE_FROM}, one there, one more every
+     * {@link #CHARGE_STEP} levels, at most {@link #CHARGE_MOST} (45: 1, 65: 2, 85 and up: 3).
+     */
+    public static int chargeCap(int channeling) {
+        return channeling < CHARGE_FROM ? 0 : Math.min(CHARGE_MOST, 1 + (channeling - CHARGE_FROM) / CHARGE_STEP);
+    }
+
     /** Seconds of charge a staff can store; each one is a free Empowered on the next card. Wands don't charge. */
     public static int chargeLevels(Stats wand, int ticksHeld, int chargeCap) {
         if (!wand.staff()) return 0;

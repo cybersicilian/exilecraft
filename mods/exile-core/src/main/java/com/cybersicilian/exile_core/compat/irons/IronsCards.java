@@ -84,11 +84,15 @@ public final class IronsCards implements CardSource {
         if (d.isEmpty()) return false;
         AbstractSpell s = d.get().getSpell();
         int level = d.get().getLevel();
+        // A charged staff's Empowered levels raise the spell (to its highest) for free: it costs the scroll's own level.
+        int cast = Math.min(s.getMaxLevel(), level + DeckRuntime.empowered());
         float burn = DeckRuntime.burn();
-        if (Spellcraft.body().mana(caster) < Vessel.burned(burn, s.getManaCost(level)) && !caster.isCreative()) return false;
+        int cost = Vessel.burned(burn, s.getManaCost(level));
+        if (Spellcraft.body().mana(caster) < cost && !caster.isCreative()) return false;
         float before = Spellcraft.body().mana(caster);
-        s.castSpell(caster.serverLevel(), level, caster, CastSource.SPELLBOOK, false);
-        settleBurn(caster, before, burn);
+        s.castSpell(caster.serverLevel(), cast, caster, CastSource.SPELLBOOK, false);
+        if (cast == level) settleBurn(caster, before, burn);
+        else settleTo(caster, before, cost);
         return true;
     }
 
@@ -101,6 +105,12 @@ public final class IronsCards implements CardSource {
         float spent = before - Spellcraft.body().mana(caster);
         if (spent <= 0) return;
         Spellcraft.body().addMana(caster, spent - Vessel.burned(burn, spent));
+    }
+
+    /** Whatever Iron's charged for a raised cast, the bar ends {@code cost} below where it was. */
+    static void settleTo(ServerPlayer caster, float before, int cost) {
+        if (caster.isCreative()) return;
+        Spellcraft.body().addMana(caster, (before - cost) - Spellcraft.body().mana(caster));
     }
 
     private static void preCast(SpellPreCastEvent e) {

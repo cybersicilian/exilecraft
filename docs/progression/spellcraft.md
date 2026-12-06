@@ -206,7 +206,10 @@ parts carry Noita's wand stats as Tinkers material stats:
 
 A wand holds a short deck in one hand and casts quickly. A staff holds a long one in two hands, and can be held to
 charge: each second is a free Empowered on the next card, up to the staff's charge cap (Skyrim's charged spells, the
-Magic tab's charged casts at Channeling 45). There is no wand mana: every card draws on the one bar.
+Magic tab's charged casts at Channeling 45). The cap comes from Channeling (`Vessel.chargeCap`, #2399): none before 45, one second
+there, two at 65, three at 85 and up. A staff is drawn on use like a bow and casts when let go; a tap casts plain, and
+sneak-use still cuts the deck. The Empowered levels are free: an Iron's card goes off that many levels higher (to the
+spell's highest) at its own level's cost. Ars cards don't take them yet. There is no wand mana: every card draws on the one bar.
 
 Each material also keeps one **trait**, a verb ([material-roles.md](material-roles.md)). Examples: a copper shaft is
 *Conductive* (lightning chains once more), a silver binding *Hallowed* (holy words burn the undead), an obsidian shaft
@@ -391,7 +394,7 @@ Each slice is checked by itself and can be cut without breaking the others. The 
 2. Circles (rules, then Core checks). Built (#552).
 3. Cards and the deck runtime, on a plain test wand. Built (#552); tomes holding cards as pages are #735.
 4. Wands and staves in Exile Tinkers, the bench worktop, found wands in loot (#736). Wands and staves are built
-   (2026-12-05): see Status. Left: staff charge (#2399), material traits (#2401), found wands (#2403), cast metal
+   (2026-12-05): see Status. Staff charge landed (#2399; Ars cards take no Empowered yet). Left: material traits (#2401), found wands (#2403), cast metal
    parts (#2395), the bench worktop (#1518), non-projectile cards moved (#2398).
 5. Stains and reactions, then the Flask card.
 6. Casting feel: concentration, dual-cast, fallen stars.

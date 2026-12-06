@@ -224,6 +224,20 @@ class SpellcraftRulesTest {
     }
 
     @Test
+    void chargeCapOpensAtChannelingFortyFive() {
+        assertEquals(0, Vessel.chargeCap(44));
+        assertEquals(1, Vessel.chargeCap(45));
+        assertEquals(1, Vessel.chargeCap(64));
+        assertEquals(2, Vessel.chargeCap(65));
+        assertEquals(3, Vessel.chargeCap(85));
+        assertEquals(3, Vessel.chargeCap(99));
+        Vessel.Stats staff = new Vessel.Stats(FIRE_WAND.crystal(), FIRE_WAND.shaft(), FIRE_WAND.binding(), true, false);
+        assertEquals(0, Vessel.chargeLevels(staff, 200, Vessel.chargeCap(30)));   // held long, but not yet able
+        assertEquals(0, Vessel.chargeLevels(staff, 19, Vessel.chargeCap(99)));    // a tap casts plain
+        assertEquals(2, Vessel.chargeLevels(staff, 40, Vessel.chargeCap(70)));
+    }
+
+    @Test
     void aStarglassCrystalTakesBothOfActOnesSchools() {
         Vessel.Stats spark = new Vessel.Stats(new Vessel.Crystal(3, 1, Set.of(School.LIGHTNING, School.EVOCATION)),
                 FIRE_WAND.shaft(), FIRE_WAND.binding(), false, false);

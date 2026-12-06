@@ -129,11 +129,19 @@ public final class DeckRuntime {
      * deck, then cools the item down for its shaft's cast delay, or its binding's recharge when the deck ran out.
      */
     public static InteractionResultHolder<ItemStack> use(Player player, InteractionHand hand, Vessel.Stats stats) {
+        return use(player, hand, stats, 0);
+    }
+
+    /**
+     * As {@link #use(Player, InteractionHand, Vessel.Stats)}, with {@code empowered} free Empowered levels on every card
+     * of the cast: a staff let go after charging (#2399, {@link Vessel#chargeLevels}).
+     */
+    public static InteractionResultHolder<ItemStack> use(Player player, InteractionHand hand, Vessel.Stats stats, int empowered) {
         ItemStack vessel = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(vessel.getItem())) return InteractionResultHolder.fail(vessel);
         if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.success(vessel);
         if (sp.isShiftKeyDown() && com.cybersicilian.exile_core.skills.ExileSkills.has(sp, CUT_THE_DECK)) return cutTheDeck(sp, vessel);
-        Played r = play(sp, vessel, stats);
+        Played r = play(sp, vessel, stats, empowered);
         if (r.outcome() == Outcome.BEYOND) return InteractionResultHolder.fail(vessel);
         player.getCooldowns().addCooldown(vessel.getItem(),
                 r.recharge() ? stats.binding().recharge() : stats.shaft().castDelay());
@@ -142,6 +150,11 @@ public final class DeckRuntime {
 
     /** One use of {@code wand} by {@code p}: draws, gates, pays charges, fires, and moves the deck on. */
     public static Played play(ServerPlayer p, ItemStack wand, Vessel.Stats stats) {
+        return play(p, wand, stats, 0);
+    }
+
+    /** One use, its cards {@code empowered} levels up for free (a charged staff). */
+    public static Played play(ServerPlayer p, ItemStack wand, Vessel.Stats stats, int empowered) {
         List<ItemStack> stacks = cards(wand);
         Laid laid = Laid.of(stacks);
         DeckItems.State st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
@@ -156,7 +169,7 @@ public final class DeckRuntime {
         }
         Set<Card.Payload> spent = spendCharges(p, laid, shot);
         store(wand, stacks);
-        Cast c = new Cast(p, laid, spent, stats.binding().burn(), stats.shaft().spread());
+        Cast c = new Cast(p, laid, spent, stats.binding().burn(), stats.shaft().spread(), Math.max(0, empowered));
         int fired = walk(c, shot, Origin.caster(p), 1f).size();
         // Reprise: the cast that empties the deck goes off a second time, free.
         if (cast.recharge() && com.cybersicilian.exile_core.skills.ExileSkills.has(p, REPRISE)) fired += walk(c, shot, Origin.caster(p), 1f).size();
@@ -179,9 +192,9 @@ public final class DeckRuntime {
     /**
      * One cast in flight: who, the cards, the found cards that had no charge left, and the vessel's burn (the share of
      * each card's Resonance it costs) and spread (degrees off true, each shot). Follow-ups keep both: a Trigger's
-     * card costs what its wand's binding says, however late it goes off.
+     * card costs what its wand's binding says, however late it goes off, and keeps a charged staff's free Empowered levels.
      */
-    record Cast(ServerPlayer caster, Laid laid, Set<Card.Payload> spent, float burn, float spread) {}
+    record Cast(ServerPlayer caster, Laid laid, Set<Card.Payload> spent, float burn, float spread, int empowered) {}
 
     /** Takes a charge from every found card in the shot; returns the ones that had none left (they fizzle). */
     private static Set<Card.Payload> spendCharges(ServerPlayer p, Laid laid, Shot shot) {
@@ -263,6 +276,8 @@ public final class DeckRuntime {
     private static float firing = 1f;
     /** The burn of the vessel whose card is being fired, 1 when none is. */
     private static float burning = 1f;
+    /** The free Empowered levels of the cast whose card is being fired (a charged staff), 0 when none. */
+    private static int empowering;
     /** How many cards have fizzled since the server started: a Repeat stops when one of its plays fizzles. */
     private static int fizzles;
 
@@ -286,10 +301,12 @@ public final class DeckRuntime {
         ServerPlayer outerFor = catchingFor;
         float outerStrength = firing;
         float outerBurn = burning;
+        int outerEmpowered = empowering;
         catching = caught;
         catchingFor = p;
         firing = strength;
         burning = c.burn();
+        empowering = c.empowered();
         try {
             if (!src.get().fire(p, card, from)) fizzles++;
         } finally {
@@ -297,6 +314,7 @@ public final class DeckRuntime {
             catchingFor = outerFor;
             firing = outerStrength;
             burning = outerBurn;
+            empowering = outerEmpowered;
         }
         if (!from.atCaster()) relocate(caught, Origin.caster(p), from);
         if (strength != 1f) caught.forEach(pr -> STRENGTH.put(pr, strength));
@@ -341,6 +359,9 @@ public final class DeckRuntime {
      * cast, {@code compat/irons/IronsCards}).
      */
     public static float burn() { return burning; }
+
+    /** The free Empowered levels on the card being fired: a source raises its spell that many levels, at no cost. */
+    public static int empowered() { return empowering; }
 
     public static float strength(Entity direct) {
         Float s = direct == null ? null : STRENGTH.get(direct);
