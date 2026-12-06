@@ -66,6 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Entries of 4 and 5 Dec, in full: [docs/handoff/history-2026-12.md](docs/handoff/history-2026-12.md). One line each (each issue holds the detail):
 
+- 2026-12-05: The action-bar and chat audit (#518) passes again (not compiled, not pushed); four later CI checks still fail ([#2423](https://github.com/cybersicilian/exilecraft/issues/2423))
 - 2026-12-05: Vanilla work blocks out of structures; every multiblock takes upgrades on Oritech's model
 - 2026-12-05: Perks: every tooltip says what a perk needs and how to use it; a running tally; Warrior, Sentinel and Mining wired
 - 2026-12-05: Better food systems: gap list, Ian's cards, and five pieces built
@@ -97,6 +98,7 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 
 ## Triage
 
+- Agents, code and data: [#2423](https://github.com/cybersicilian/exilecraft/issues/2423) small: fix the four CI checks that were hidden behind #518; done when every step of `checks.yml` passes on `main`.
 - **Top priority** (Ian, 2026-12-05: "go through all of the perks and make sure they are implemented. keep a running tally ... make this a top priority"). Agents, code: [#2421](https://github.com/cybersicilian/exilecraft/issues/2421) large: put every perk in play, importance-1 skills first (Channeling, Arcana, Smithing, Logging, Construction, Engineering, Mining's survey branch, the super skills), then importance 2. Tally: [docs/skills/perk-tally.md](docs/skills/perk-tally.md) (176 of 1,194 live). Rewrite it with `python3 tools/skills/check_perks.py --write`. Starting hints and 38 code/text mismatches: `tools/skills/perk_plans.json`. Done when no importance 1-2 perk is deferred, the mismatches are settled, and the tally reads at least 80%.
 - Agents (GameTest slot): [#2387](https://github.com/cybersicilian/exilecraft/issues/2387) small: run `ExperienceLanternGameTest` in a `-PwithMagic` Core GameTest run and boot once; done when the lantern fills from an orb's worth and the lantern and berry recipes load without errors.
 - Agents, CK3 layer (Ian, 2026-12-05; gap list in docs/plans/ck3-layer.md): [#2309](https://github.com/cybersicilian/exilecraft/issues/2309) medium: Legends `RealmSeasons` reports Core's companies and the module's `Report` carries them; done when a boot shows a two-character house, its seats and a chartered barony in `/legends realm`. Then [#2311](https://github.com/cybersicilian/exilecraft/issues/2311) titles by grant and fealty, [#2313](https://github.com/cybersicilian/exilecraft/issues/2313) matches with players, [#2314](https://github.com/cybersicilian/exilecraft/issues/2314) opinion between people.
