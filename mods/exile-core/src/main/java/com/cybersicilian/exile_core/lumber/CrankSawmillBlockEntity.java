@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Lumber;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
@@ -35,6 +36,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * the crank rip one log into planks at the mill's yield and sawdust ({@link Sawing}). A log is only sawn when the tray
  * has room for all it gives, so nothing is lost. Turns in progress are saved.
  */
+@KeepsState.Exempt("Its logs and tray spill when broken; turns in progress are a moment's work, and it has no settings.")
 public final class CrankSawmillBlockEntity extends BlockEntity implements Workable.Station {
     static final int TRAY_SLOTS = 4;
     /** Calories a log costs a player at the crank: less than at the sawhorse, the crank does the pulling. */

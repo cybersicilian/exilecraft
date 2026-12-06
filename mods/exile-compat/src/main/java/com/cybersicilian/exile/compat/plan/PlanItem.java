@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.compat.plan;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
@@ -8,6 +9,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -103,16 +107,17 @@ public final class PlanItem extends Item {
         BlockPos at = level.getBlockState(clicked).canBeReplaced() ? clicked : clicked.relative(ctx.getClickedFace());
         Component name = multiblockName(id.get());
         Optional<Integer> planned = PlanBlueprints.stamp(level, id.get(), name.getString(), at, ctx.getHorizontalDirection(), player);
-        player.displayClientMessage(planned.isPresent()
-                ? Component.translatable("message.exile_compat.multiblock_plan.laid", name, planned.get())
-                : Component.translatable("message.exile_compat.multiblock_plan.missing", name), true);
+        // Diegetic (docs/feedback.md): the ghosts are the answer; a chime where they stand, or a "no" at the spot.
+        if (planned.isPresent()) Cue.done(level, at);
+        else if (player instanceof ServerPlayer sp) Cue.no(sp, at);
         return InteractionResult.CONSUME;
     }
 
     private static void turn(ItemStack stack, Player player) {
         PlanBlueprints.next(planOf(stack).orElse(null)).ifPresent(next -> {
+            // The new page shows in the item's own name over the hotbar; the page turns aloud.
             if (turnTo(stack, next)) {
-                player.displayClientMessage(Component.translatable("message.exile_compat.multiblock_plan.turned", multiblockName(next)), true);
+                player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.0f);
             }
         });
     }

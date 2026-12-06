@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * One formed cell's memory (#2298): the block it was, that block's own block entity data (so a chest in the frame
  * comes back full), and the master's offset from it. Clients get the block but not its data: enough to dig it.
  */
+@KeepsState.Exempt("Breaking it unforms the machine and puts back the block it was, with that block's own data (FormedBlock).")
 public final class FormedPartBlockEntity extends BlockEntity {
     private BlockPos toMaster = BlockPos.ZERO;
     private BlockState original = Blocks.AIR.defaultBlockState();

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.corpse;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.HashMap;
 import java.util.Map;
@@ -31,6 +32,7 @@ import org.jetbrains.annotations.Nullable;
  * What a looted corpse carries, kept per player as Lootr keeps a chest: each player who searches it rolls its loot
  * table once for themself, and what one takes the others never lose. The rolls are saved with the block, by UUID.
  */
+@KeepsState.Exempt("Unbreakable scenery with no item: each player's loot roll belongs to the spot.")
 public class LootedCorpseBlockEntity extends BlockEntity {
     public static final int SLOTS = 9;
 

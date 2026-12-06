@@ -16,8 +16,5 @@
   "item.exile_compat.multiblock_plan": "Multiblock Plan",
   "item.exile_compat.multiblock_plan.named": "Plan: %s",
   "item.exile_compat.multiblock_plan.use": "Use on the ground to lay the shape out as ghosts, then build it by hand",
-  "item.exile_compat.multiblock_plan.turn": "Sneak and use to turn to the next multiblock",
-  "message.exile_compat.multiblock_plan.laid": "%s laid out: %s blocks to place",
-  "message.exile_compat.multiblock_plan.missing": "No plan for %s",
-  "message.exile_compat.multiblock_plan.turned": "Plan: %s"
+  "item.exile_compat.multiblock_plan.turn": "Sneak and use to turn to the next multiblock"
 }

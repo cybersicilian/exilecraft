@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.multiblock.form;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile.rules.multiblock.form.FormSpec;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -30,6 +31,7 @@ import net.minecraft.world.phys.AABB;
  * turned, the block every replaced cell held (by offset from here, for drawing it), the controller cell's own block
  * entity data, and the behaviour's {@link #data()}. Clients get all of it but the controller cell's data.
  */
+@KeepsState.Exempt("Breaking any cell unforms the machine and puts every cell back as it was (FormedBlock); nothing is left to carry.")
 public final class FormedMasterBlockEntity extends BlockEntity implements FormedMachine {
     public static final ResourceLocation UNFORMED = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "unformed");
 

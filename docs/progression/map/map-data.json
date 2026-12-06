@@ -881,7 +881,7 @@
    "material": "Bronze",
    "act": 3,
    "acts": "3",
-   "role": "Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can)",
+   "role": "The Electric Age's core material (ages.md). Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can)",
    "where": "gear, machine",
    "status": "ok (C2, C16 applied)"
   },
@@ -929,7 +929,7 @@
    "material": "Neodymium",
    "act": 3,
    "acts": "3",
-   "role": "Polarity: permanent magnets. The poles of every alternator and electric motor (the Electric Age's core material, ages.md), and magnets that push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths). Nickel's coils are electromagnets, not permanent poles",
+   "role": "Polarity: permanent magnets. The poles of every alternator and electric motor, and magnets that push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths). Nickel's coils are electromagnets, not permanent poles",
    "where": "machine, world",
    "status": "ok (#621)"
   },
@@ -1049,7 +1049,7 @@
    "material": "Cobalt",
    "act": 5,
    "acts": "5",
-   "role": "Light, fast heads. As an ingredient, cobalt blue: the glaze fired onto ceramics and stained glass, and light heat-proof parts. Ink is lapis's (C12)",
+   "role": "The Alloy Age's core material (ages.md): the base metal of the Nether alloys (manyullyn, hepatizon). Light, fast heads. As an ingredient, cobalt blue: the glaze fired onto ceramics and stained glass, and light heat-proof parts. Ink is lapis's (C12)",
    "where": "gear, world",
    "status": "ok (C12 applied)"
   },
@@ -1524,6 +1524,14 @@
    "role": "Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade",
    "where": "machine",
    "status": "ok (C7 applied)"
+  },
+  {
+   "material": "Moonhorn",
+   "act": 9,
+   "acts": "9",
+   "role": "Unmoored: a hit on anything off the ground (leaping, flying, knocked aloft, falling) strikes half again as hard. The Selenarch's drop, its lesson as a trait (`docs/bosses/26-selenarch.md`). Not Heavyweight's Wrecking (shove into a wall), gravitite's Uplift (the launch, which it pays off) or lead's mass; the boss's material, not Act 9's core (tungsten)",
+   "where": "gear",
+   "status": "ok (#2290)"
   },
   {
    "material": "Titanium, iridium, helium",
@@ -17037,7 +17045,7 @@
     {
      "to": "via_romana:roads",
      "via": "hook",
-     "what": "town roads are charted with a signpost at each town; a road charted between two towns becomes their link (RoadWorks)"
+     "what": "town roads are charted with a signpost at each town, a coach stop (Coaches); a road charted between two towns becomes their link (RoadWorks)"
     }
    ]
   },
@@ -19341,10 +19349,10 @@
    "family": "vehicles",
    "mod": "via_romana",
    "modName": "Via Romana",
-   "name": "Charted roads, signpost fast travel and the road map",
+   "name": "Charted roads, coach stops and the road map",
    "pillar": "move",
    "act": 1,
-   "role": "The pack's road system (Ian, 1 Dec 2026): chart a road you built with the charting map, link signposts, and fast-travel between them only along roads; towns' own roads are charted onto it and traders walk them.",
+   "role": "The pack's road system (Ian, 1 Dec 2026): chart a road you built with the charting map; towns' own roads are charted onto it, traders walk them, and a town road's signpost is a coach stop (a fare to any town the roads reach, Ian 2026-12-05: no fast travel by sign).",
    "gap": "",
    "takes": [
     {
@@ -19364,7 +19372,7 @@
     {
      "from": "exile_commons:towns",
      "via": "hook",
-     "what": "town roads are charted with a signpost at each town; a road charted between two towns becomes their link (RoadWorks)",
+     "what": "town roads are charted with a signpost at each town, a coach stop (Coaches); a road charted between two towns becomes their link (RoadWorks)",
      "known": true,
      "optional": false
     }
@@ -30924,7 +30932,17 @@
     "gate": "the Second Starfall; Smithing 65",
     "status": "designed",
     "issue": "#563",
-    "also": null
+    "also": [
+     {
+      "verb": "Drive the Selenarch over the edge: on the Moon the colossal ram is light, so push it off the observatory Shelf while it is airborne or skidding; each fall breaks a plate, and its Lodestar opens Act 10. Moonhorn, its material, strikes harder at anything off the ground (Unmoored).",
+      "materials": [
+       "Moonhorn"
+      ],
+      "status": "designed",
+      "issue": "#2290",
+      "notes": "Act 9's own boss by Ian's card, 2026-12-05 (docs/bosses/ages.md, docs/bosses/26-selenarch.md)."
+     }
+    ]
    },
    "10": {
     "verb": "Take the Reaches: each Reach's boss guards a key (the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir); Tensium stores a strike for the next swing and Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes.",
@@ -30955,7 +30973,7 @@
     ],
     "gate": "the Tolling Ring falls; brass buys the inscription table and scroll forge; Arcana 5",
     "status": "wired",
-    "issue": "#736",
+    "issue": "#1528",
     "also": [
      {
       "verb": "Brew on the cauldron map: grind, stir, ladle and pump heat to land the marker on an effect over the water, brine and milk maps; a pinch of salt (saltpeter, sea or rock salt, alum) turns the marker, black powder makes a brew splash, beeswax seals it.",
@@ -30979,7 +30997,7 @@
     ],
     "gate": "the Splinter Matriarch falls (three Discord Hearts); Arcana 10",
     "status": "wired",
-    "issue": "#736",
+    "issue": "#1528",
     "also": [
      {
       "verb": "Render and quicken: Diesel Generators' plant oil opens the coatings map, and a drop of quicksilver (cinnabar from crushed redstone ore, roasted in the retort) makes a flask act at once.",
@@ -32190,27 +32208,27 @@
    "mods": 261
   },
   "ledger": {
-   "rows": 23913,
+   "rows": 23923,
    "byChange": {
-    "keep": 11067,
+    "keep": 11078,
     "loot": 529,
     "cut": 5628,
-    "hide": 2330,
-    "hook": 556,
+    "hide": 2327,
+    "hook": 557,
     "merge": 952,
     "retag": 50,
-    "recipe": 1712,
+    "recipe": 1714,
     "config": 86,
-    "gate": 837,
+    "gate": 836,
     "worldgen": 166
    },
    "byActChange": {
     "1": {
-     "keep": 2130,
+     "keep": 2132,
      "hook": 74,
      "merge": 243,
      "hide": 410,
-     "recipe": 397,
+     "recipe": 398,
      "loot": 54,
      "worldgen": 27,
      "retag": 13,
@@ -32221,9 +32239,9 @@
     "2": {
      "loot": 67,
      "merge": 87,
-     "keep": 1181,
+     "keep": 1182,
      "hook": 38,
-     "recipe": 119,
+     "recipe": 118,
      "hide": 38,
      "worldgen": 19,
      "config": 13,
@@ -32272,7 +32290,7 @@
      "cut": 5613
     },
     "0": {
-     "hide": 1096,
+     "hide": 1097,
      "hook": 74,
      "keep": 3788,
      "merge": 227,
@@ -32285,12 +32303,12 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1036,
+     "keep": 1040,
      "merge": 64,
-     "hook": 47,
-     "recipe": 154,
-     "gate": 114,
-     "hide": 211,
+     "hook": 48,
+     "recipe": 155,
+     "gate": 113,
+     "hide": 207,
      "loot": 43,
      "worldgen": 20,
      "config": 10,
@@ -32324,8 +32342,8 @@
     },
     "9": {
      "hook": 66,
-     "recipe": 43,
-     "keep": 169,
+     "keep": 173,
+     "recipe": 44,
      "retag": 1,
      "hide": 42,
      "gate": 142,
@@ -32381,7 +32399,7 @@
     },
     "bosses": {
      "5": 111,
-     "0": 117,
+     "0": 118,
      "3": 102,
      "1": 104,
      "6": 10,
@@ -32389,7 +32407,7 @@
      "2": 69,
      "8": 34,
      "7": 20,
-     "9": 6,
+     "9": 11,
      "10": 10
     },
     "botania": {
@@ -32425,7 +32443,7 @@
      "6": 6
     },
     "create-power": {
-     "3": 47,
+     "3": 48,
      "5": 1,
      "1": 52,
      "2": 7,
@@ -32497,12 +32515,12 @@
      "9": 1
     },
     "food": {
-     "1": 377,
+     "1": 378,
      "3": 518,
      "0": 479,
      "4": 111,
      "8": 65,
-     "2": 593,
+     "2": 592,
      "6": 37,
      "7": 1,
      "5": 88,
@@ -32517,12 +32535,12 @@
      "8": 3
     },
     "gear": {
-     "1": 172,
+     "1": 174,
      "0": 311,
      "4": 87,
      "8": 43,
      "3": 53,
-     "2": 48,
+     "2": 49,
      "5": 49,
      "6": 20,
      "7": 9,
@@ -32560,7 +32578,7 @@
      "9": 38,
      "0": 28,
      "4": 49,
-     "3": 60,
+     "3": 59,
      "6": 21,
      "1": 21,
      "2": 27,
@@ -32594,7 +32612,7 @@
      "5": 49,
      "0": 25,
      "6": 7,
-     "3": 10,
+     "3": 11,
      "7": 3,
      "4": 19,
      "9": 1

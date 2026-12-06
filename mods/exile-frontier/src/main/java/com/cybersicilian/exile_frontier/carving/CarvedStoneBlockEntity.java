@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.carving;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** The lines cut in a carved stone's face, top to bottom, styled (Urun's script keeps its font). Sent to clients. */
+@KeepsState.Exempt("Unbreakable scenery with no item: a cairn's epitaph stays where it was cut.")
 public class CarvedStoneBlockEntity extends BlockEntity {
     public static final int MAX_LINES = 6;
 
