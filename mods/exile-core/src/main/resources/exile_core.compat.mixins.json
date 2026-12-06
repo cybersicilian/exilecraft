@@ -54,6 +54,7 @@
     "create.RotationPropagatorMixin",
     "create.KineticStressMixin",
     "create.SmartTickerMixin",
+    "create.BasinBrewMixin",
     "create.ProcessingOutputMixin",
     "create.CrafterFirstRunMixin",
     "create.ArmFirstWorkMixin",

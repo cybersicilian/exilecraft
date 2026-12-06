@@ -107,8 +107,9 @@
             "exile_core:alchemy",
             "create:processing"
           ],
-          "status": "designed",
-          "issue": "#1082"
+          "status": "built",
+          "issue": "#1082",
+          "notes": "alchemy/BasinBrews: a card in a heated basin with a bucket of its base, its makings and a bottle a dose brews as a novice, 8 ticks a step, no XP; BasinBrewsGameTest. Not yet compiled or booted (2026-12-06)."
         }
       ]
     },
