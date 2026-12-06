@@ -79,4 +79,21 @@ public final class MarketHourGameTest {
         helper.getLevel().setDayTime(MARKET);
         helper.succeedWhen(() -> assertLeash(helper, herder, home, DayPlan.roam(DayPlan.Phase.MARKET), "At the market hour"));
     }
+
+    /** D6 (#2448): a town that has painted a commercial district keeps the market hour there, not round home. */
+    @GameTest(template = "empty", batch = "market_hour_district", timeoutTicks = TIMEOUT)
+    public static void theMarketHourGathersInTheCommercialDistrict(GameTestHelper helper) {
+        SettlementData.Town town = town(helper, "Market Row Test");
+        BlockPos c = helper.absolutePos(AT);
+        com.cybersicilian.exile.rules.district.Districts.District market = town.districts.paint(
+                com.cybersicilian.exile.rules.district.DistrictKind.COMMERCIAL, c.getX() + 20, c.getZ() - 3, c.getX() + 26, c.getZ() + 3,
+                (x, z) -> true, c.getX(), c.getZ()).orElseThrow();
+        TownspersonEntity herder = herder(helper, town);
+        int[] m = market.cells.middle();
+        BlockPos square = helper.getLevel().getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                new BlockPos(m[0], 0, m[1]));
+        helper.getLevel().setDayTime(MARKET);
+        helper.succeedWhen(() -> assertLeash(helper, herder, square, com.cybersicilian.exile.rules.district.Districts.roam(market),
+                "At the market hour"));
+    }
 }

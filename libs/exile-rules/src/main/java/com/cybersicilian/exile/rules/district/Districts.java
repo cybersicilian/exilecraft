@@ -63,6 +63,18 @@ public final class Districts {
         return Optional.empty();
     }
 
+    /** The town's biggest district of a kind, by cells: where its market gathers, for a commercial one (D6, #2448). */
+    public Optional<District> largest(DistrictKind kind) {
+        District best = null;
+        for (District d : list) if (d.kind == kind && (best == null || d.cells.size() > best.cells.size())) best = d;
+        return Optional.ofNullable(best);
+    }
+
+    /** How far from a district's middle its people may wander: half its side, as a square of its cells, 4 to 16. */
+    public static int roam(District d) {
+        return Math.max(4, Math.min(16, (int) Math.ceil(Math.sqrt(d.cells.size()) / 2)));
+    }
+
     /** Every district holding the cell, roads included. */
     public List<District> at(int x, int z) {
         List<District> out = new ArrayList<>();
