@@ -154,7 +154,7 @@ each plan's cell, so a far plan can still wait, and the town line says so.
 | Tech tree | RTS games in general | **Cut** | The pack's acts and skills are the progression |
 | Blacksmith upgrades for units | Age of Empires | **Cut** | Gear is Tinkers' and prefabs (rule 7) |
 | Supply cap | StarCraft | **Merge** | Bedrooms and population |
-| Gather orders (send villagers to the wood) | Age of Empires | **Cut** | Jobs and haulers do it. The ledger is the economy |
+| Gather orders (send villagers to the wood) | Age of Empires | **Reversed (Ian, 2026-12-06): districts** | Not orders: the player paints districts and the trade's own people work them for real ([districts.md](districts.md), #2441) |
 | Minimap | RTS games in general | **Merge** | The view and the town-edge layer. Held maps exist |
 | Turret targeting priorities | Tower-defence games | **Keep** | Turret cards: *aim* |
 | Ammo supply lines | Factorio | **Keep** | Haulers feed turret crates: *feed* |
