@@ -255,6 +255,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.WaterPerks.init();   // Undertow, Pop the Cork, Tremor (#2421)
         com.cybersicilian.exile_core.skills.FarmPerks.init();   // Farming: Shake the Tree (#2421)
         com.cybersicilian.exile_core.skills.FireworkPerks.init();   // Pyrotechnics: Scatter, Homing Rocket (#2421)
+        com.cybersicilian.exile_core.skills.UnseenPerks.init();   // Vanish, Tail, Just a Barrel, Cave Ears (#2421)
+        com.cybersicilian.exile_core.skills.StormPerks.init();   // Thunderclap, Charged Up, Lightning Rod (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

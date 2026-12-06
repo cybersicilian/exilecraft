@@ -143,6 +143,7 @@ final class StrikeVerbs {
 
     /** Sneak and an empty hand used at nothing: a breath, or a blink. */
     private void gesture(ServerPlayer p) {
+        com.cybersicilian.exile_core.skills.StormPerks.clap(p, InteractionHand.MAIN_HAND);   // Thunderclap: checks its own storm and perk
         if (poised(p, InteractionHand.MAIN_HAND, BREATH)) breathe(p);
         else if (p.isAlive() && !p.isSpectator() && poised(p, InteractionHand.MAIN_HAND, PeopleVerbs.BLINK)) PeopleVerbs.blink(p);
     }
@@ -150,7 +151,9 @@ final class StrikeVerbs {
     /** Client: sneak and use an empty hand at nothing. */
     @SubscribeEvent
     public void onUseNothing(PlayerInteractEvent.RightClickEmpty e) {
-        if (poised(e.getEntity(), e.getHand(), BREATH) || poised(e.getEntity(), e.getHand(), PeopleVerbs.BLINK)) PacketDistributor.sendToServer(new Breathe());
+        boolean stormClap = e.getHand() == InteractionHand.MAIN_HAND && e.getEntity().isSecondaryUseActive()
+                && e.getEntity().getMainHandItem().isEmpty() && e.getEntity().level().isThundering();   // Storm Chasing's Thunderclap
+        if (stormClap || poised(e.getEntity(), e.getHand(), BREATH) || poised(e.getEntity(), e.getHand(), PeopleVerbs.BLINK)) PacketDistributor.sendToServer(new Breathe());
     }
 
     /** Sneak and use an empty hand on a creature breathes at it instead of handling it. */

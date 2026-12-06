@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**362 of 1194 perks live (30%), 832 waiting.**
+**369 of 1194 perks live (30%), 825 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -101,8 +101,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bribery | 2 | 5 | 5 |
 | odd | corrosion | 2 | 5 | 5 |
 | odd | dodging | 2 | 5 | 5 |
-| odd | grounding | 2 | 5 | 5 |
-| odd | improvised_armour | 2 | 5 | 5 |
 | odd | intimidation | 2 | 5 | 5 |
 | odd | napping | 2 | 5 | 5 |
 | odd | pyrotechnics | 2 | 5 | 5 |
@@ -118,16 +116,15 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | cursed | 3 | 5 | 5 |
 | odd | fasting | 3 | 5 | 5 |
 | odd | getting_ambushed | 3 | 5 | 5 |
+| odd | grounding | 3 | 5 | 5 |
+| odd | improvised_armour | 3 | 5 | 5 |
 | odd | insomnia | 3 | 5 | 5 |
 | odd | jumping | 3 | 5 | 5 |
 | odd | petting | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
 | odd | resilience | 3 | 5 | 5 |
 | odd | shivering | 3 | 5 | 5 |
-| odd | sneaking | 3 | 5 | 5 |
-| odd | spelunking | 3 | 5 | 5 |
 | odd | sprinting | 3 | 5 | 5 |
-| odd | storm_chasing | 3 | 5 | 5 |
 | odd | under_pressure | 3 | 5 | 5 |
 | odd | werewolf | 9 | 15 | 15 |
 | odd | bomb_squad | 4 | 5 | 5 |
@@ -138,6 +135,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | licking | 4 | 5 | 5 |
 | odd | rotproof | 4 | 5 | 5 |
 | odd | running_away | 4 | 5 | 5 |
+| odd | spelunking | 4 | 5 | 5 |
 | odd | standing_still | 4 | 5 | 5 |
 | odd | swimming | 4 | 5 | 5 |
 | odd | bravery | 5 | 5 | 5 |
@@ -150,6 +148,8 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | percussive_maintenance | 5 | 5 | 5 |
 | odd | pickpocketing | 5 | 5 | 5 |
 | odd | recovery | 5 | 5 | 5 |
+| odd | sneaking | 5 | 5 | 5 |
+| odd | storm_chasing | 5 | 5 | 5 |
 | settle | exploration | 0 | 15 | 15 |
 | settle | foraging | 0 | 15 | 15 |
 | settle | trade | 0 | 15 | 15 |
