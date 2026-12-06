@@ -91,6 +91,7 @@
     "SingleItemRecipeAccess",
     "AbstractCookingRecipeAccess",
     "FishingHookAccess",
+    "AbstractArrowAccess",
     "StructureTemplateManagerAccess",
     "RetiredFurnaceMixin",
     "MasonTableStonecutterMixin",
