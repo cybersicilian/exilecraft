@@ -40,6 +40,9 @@ public final class DistrictYield {
 
         public long rate() { return rate; }
 
+        /** The units worked so far today. */
+        public long today() { return unitsToday; }
+
         public long left() { return standing; }
 
         /**

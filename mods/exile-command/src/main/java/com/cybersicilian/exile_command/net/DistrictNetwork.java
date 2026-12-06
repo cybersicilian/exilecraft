@@ -3,8 +3,10 @@ package com.cybersicilian.exile_command.net;
 import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.compat.CommonsDistricts;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.post.Zoning;
+import com.cybersicilian.exile_command.role.work.DistrictStatus;
 import com.cybersicilian.exile_core.cue.Cue;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
@@ -28,8 +30,12 @@ public final class DistrictNetwork {
     /** The most districts sent to a view. */
     static final int MAX_DISTRICTS = 256;
 
-    /** One district as the view draws it and the roster lists it. */
-    public record View(int id, String kind, String name, int width, long[] cells) {
+    /**
+     * One district as the view draws it and the roster lists it, with its live row (#2463): hands today, the tool on
+     * its ground (item id, "" for none) and the durability it has left (0-100), today's units, and its lacks
+     * ({@link DistrictStatus}).
+     */
+    public record View(int id, String kind, String name, int width, long[] cells, DistrictStatus.Status status) {
         static final StreamCodec<ByteBuf, View> CODEC = StreamCodec.of((buf, v) -> {
             ByteBufCodecs.VAR_INT.encode(buf, v.id);
             ByteBufCodecs.STRING_UTF8.encode(buf, v.kind);
@@ -37,13 +43,26 @@ public final class DistrictNetwork {
             ByteBufCodecs.VAR_INT.encode(buf, v.width);
             ByteBufCodecs.VAR_INT.encode(buf, v.cells.length);
             for (long l : v.cells) buf.writeLong(l);
+            DistrictStatus.Status s = v.status;
+            ByteBufCodecs.VAR_INT.encode(buf, s.workers());
+            ByteBufCodecs.STRING_UTF8.encode(buf, s.tool());
+            ByteBufCodecs.VAR_INT.encode(buf, s.wear());
+            ByteBufCodecs.VAR_LONG.encode(buf, s.yield());
+            ByteBufCodecs.VAR_INT.encode(buf, s.lacks().size());
+            for (String l : s.lacks()) ByteBufCodecs.STRING_UTF8.encode(buf, l);
         }, buf -> {
             int id = ByteBufCodecs.VAR_INT.decode(buf);
             String kind = ByteBufCodecs.STRING_UTF8.decode(buf), name = ByteBufCodecs.STRING_UTF8.decode(buf);
             int width = ByteBufCodecs.VAR_INT.decode(buf);
             long[] cells = new long[Math.min(ByteBufCodecs.VAR_INT.decode(buf), 1 << 16)];
             for (int i = 0; i < cells.length; i++) cells[i] = buf.readLong();
-            return new View(id, kind, name, width, cells);
+            int workers = ByteBufCodecs.VAR_INT.decode(buf);
+            String tool = ByteBufCodecs.STRING_UTF8.decode(buf);
+            int wear = ByteBufCodecs.VAR_INT.decode(buf);
+            long yield = ByteBufCodecs.VAR_LONG.decode(buf);
+            List<String> lacks = new ArrayList<>();
+            for (int i = Math.min(ByteBufCodecs.VAR_INT.decode(buf), 16); i > 0; i--) lacks.add(ByteBufCodecs.STRING_UTF8.decode(buf));
+            return new View(id, kind, name, width, cells, new DistrictStatus.Status(workers, tool, wear, yield, List.copyOf(lacks)));
         });
     }
 
@@ -99,9 +118,12 @@ public final class DistrictNetwork {
     /** The post's town's districts, as the view takes them. */
     public static Book list(ServerLevel level, BlockPos post) {
         List<View> out = new ArrayList<>();
+        BlockPos hall = !net.neoforged.fml.ModList.get().isLoaded("exile_commons") ? null
+                : CommonsDistricts.of(level, post).map(CommonsDistricts.Book::hall).orElse(null);
         for (Districts.District d : Zoning.view(level, post)) {
             if (out.size() >= MAX_DISTRICTS) break;
-            out.add(new View(d.id, d.kind.id(), d.name(), d.width(), d.cells.pack()));
+            DistrictStatus.Status s = hall == null ? DistrictStatus.Status.NONE : DistrictStatus.of(level, hall, d);
+            out.add(new View(d.id, d.kind.id(), d.name(), d.width(), d.cells.pack(), s));
         }
         return new Book(out);
     }

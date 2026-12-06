@@ -40,6 +40,8 @@ public final class DistrictYields extends SavedData {
     /** Goods owed to a town (its hall's key) whose stores were unloaded at the day's turn. */
     private final Map<Long, Map<String, Long>> owed = new HashMap<>();
     private long day = -1;
+    /** Who worked each district today (not saved: the roster's live count). */
+    private final Map<String, java.util.Set<java.util.UUID>> workers = new HashMap<>();
 
     public static DistrictYields get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(DistrictYields::new, DistrictYields::load, null), NAME);
@@ -54,11 +56,20 @@ public final class DistrictYields extends SavedData {
     }
 
     /** A hand finished a job on {@code d}: its units and goods count toward today. */
-    static void record(ServerLevel level, BlockPos hall, Districts.District d, DistrictJob job) {
-        if (job.units == 0 || !RENEWS.containsKey(d.kind)) return;
+    static void record(ServerLevel level, BlockPos hall, Districts.District d, DistrictJob job, java.util.UUID worker) {
         DistrictYields book = get(level);
+        book.workers.computeIfAbsent(key(hall, d), k -> new java.util.HashSet<>()).add(worker);
+        if (job.units == 0 || !RENEWS.containsKey(d.kind)) return;
         book.tally(hall, d).record(job.units, job.made);
         book.setDirty();
+    }
+
+    /** How many hands worked {@code d} today, and the units worked there (the roster's Districts tab, #2463). */
+    static long[] today(ServerLevel level, BlockPos hall, Districts.District d) {
+        DistrictYields book = get(level);
+        String k = key(hall, d);
+        DistrictYield.Tally t = book.tallies.get(k);
+        return new long[] {book.workers.getOrDefault(k, java.util.Set.of()).size(), t == null ? 0 : t.today()};
     }
 
     /** Once a day per level: close every district's day. */
@@ -69,6 +80,7 @@ public final class DistrictYields extends SavedData {
         if (book.day == today) return;
         boolean first = book.day < 0;
         book.day = today;
+        book.workers.clear();
         book.setDirty();
         if (first) return;
         for (CommonsDistricts.Book town : CommonsDistricts.towns(level)) book.close(level, town);

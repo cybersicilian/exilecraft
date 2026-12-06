@@ -199,7 +199,7 @@ public final class DistrictHand extends Work {
     private void finish(ServerLevel level) {
         if (job == null) return;
         job.end(level, mob);
-        if (district != null && hall != null) DistrictYields.record(level, hall, district, job);
+        if (district != null && hall != null) DistrictYields.record(level, hall, district, job, mob.getUUID());
         job.units = 0;
         job.made.clear();
     }

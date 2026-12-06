@@ -22,8 +22,8 @@ import org.lwjgl.glfw.GLFW;
  * The district tray (docs/plans/districts.md § 4, #2442): K lays a wooden tray with one peg per kind, each its tint
  * and initial, and a width peg for roads. Pick a kind and drag a box on the ground to paint it; over a district of the
  * same kind it grows. Shift-drag erases. A road is clicked point by point and ends on a double-click (or Enter). While
- * the tray is out, each district's edge is drawn in its tint with its name at its middle, and a table on the left lists
- * them (name, kind, cells); a row's click flies the camera there.
+ * the tray is out (or, with it closed, while T shows the town edge), each district's edge is drawn in its tint with its
+ * name at its middle, and a table on the left lists them (name, kind, cells); a row's click flies the camera there.
  */
 final class DistrictTray {
     private static final int CELL = 20, PAD = 3, NONE = -1, ROW = 11, TABLE_W = 150, MAX_EDGES = 6000;
@@ -33,7 +33,20 @@ final class DistrictTray {
     /** The town's districts, as the server last sent them. */
     private static List<Shown> book = List.of();
 
-    private record Shown(DistrictNetwork.View view, DistrictKind kind, Cells cells, int[] middle) {}
+    record Shown(DistrictNetwork.View view, DistrictKind kind, Cells cells, int[] middle) {}
+
+    /** The town's districts, as the roster's Districts tab lists them. */
+    static List<Shown> book() {
+        return book;
+    }
+
+    /** Flies the camera to a district's middle. */
+    static void fly(Shown d) {
+        int[] m = d.middle();
+        Minecraft mc = Minecraft.getInstance();
+        int gy = mc.level == null ? 64 : mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, m[0], m[1]);
+        TacticalView.lookAt(new Vec3(m[0] + 0.5, gy, m[1] + 0.5));
+    }
 
     static void received(DistrictNetwork.Book msg) {
         List<Shown> out = new ArrayList<>();
@@ -104,10 +117,7 @@ final class DistrictTray {
         }
         int row = rowAt(x, y);
         if (row != NONE) {
-            int[] m = book.get(row).middle();
-            Minecraft mc = Minecraft.getInstance();
-            int gy = mc.level == null ? 64 : mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, m[0], m[1]);
-            TacticalView.lookAt(new Vec3(m[0] + 0.5, gy, m[1] + 0.5));
+            fly(book.get(row));
             return true;
         }
         if (picked == null || button != 0) return false;
@@ -157,7 +167,10 @@ final class DistrictTray {
     // --- drawing ---
 
     void render(GuiGraphics g, Font font, int mouseX, int mouseY) {
-        if (!open) return;
+        if (!open) {
+            if (TerritoryLayer.shown()) edges(g, font);       // T shows the district layer with the town edge (#2463)
+            return;
+        }
         edges(g, font);
         if (picked != null && dragFrom != null) {
             BlockPos to = screen.input.groundAt(mouseX, mouseY);
@@ -272,7 +285,7 @@ final class DistrictTray {
         }
     }
 
-    private static String kindKey(DistrictKind k) {
+    static String kindKey(DistrictKind k) {
         return "district.exile_command." + k.id();
     }
 }
