@@ -35,8 +35,6 @@
   "logging/feller": "Dynamic Trees fells trees (compat/DynamicTreesCompat); notch, crown drop, domino and stumps hook it there (#1818)",
   "logging/sawyer": "grain, bark, pitch and curved timber need sawing at the bench and new materials (#1818)",
   "logging/forester": "nurseries, grove regrowth, coppicing and living timber hook Dynamic Trees growth (#1818)",
-  "logging.timber": "a ladder perk (2026-12-04) whose verb isn't built yet (#2233)",
-  "logging.limbing": "a ladder perk (2026-12-04) whose verb isn't built yet (#2233)",
   "logging.sawdust": "a ladder perk (2026-12-04) whose verb isn't built yet (#2233)",
   "logging.froe_work": "a ladder perk (2026-12-04) whose verb isn't built yet (#2233)",
   "logging.thinning": "a ladder perk (2026-12-04) whose verb isn't built yet (#2233)",

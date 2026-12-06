@@ -13,6 +13,9 @@ throughout the modpack accordingly?)". His cards, the same day:
 | Which multiblocks take upgrades | **All of them**: Exile Core patterns and the formed machines (#2298), the built kiln and bloomery, workshops and station ladders, Immersive Engineering's kept machines, Create and IE's others. And: "take oritechs multiblock system and see if we can principly apply it across all of these systems" |
 | A structure's multiblock station that doesn't fit the building | **"Rework the structure altogether"**: the building is changed to fit the multiblock, not shrunk back to a single block |
 
+Confirmed by card later the same day: **armour trims stay on the assembly bench** (built, `TrimPlans`); only repair
+goes to the steel anvil. This replaces "repair and trims to the steel anvil" in the first row.
+
 What this reverses: `docs/multiblocks.md` (2026-12-05, earlier the same day) had cut "range, speed and efficiency
 addons; Mekanism factory tiers; upgrades" as stat tiers. Upgrades are back, pack-wide, on Oritech's model.
 

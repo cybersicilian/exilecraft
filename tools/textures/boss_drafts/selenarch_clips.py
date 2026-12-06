@@ -216,7 +216,7 @@ def idle_braced(t: float) -> dict:
     cracked plate (effects)."""
     b = wave(t, 3.0)
     return add(stand(-3 + 0.9 * b, 1.5 + 0.4 * b, feet=BRACED),
-               head(14 + 1.5 * wave(t, 3.0, 0.6), 3 * wave(t, 3.0, 1.0), 8, 0, 1.5 * wave(t, 1.5), 5 * blip(t, 1.9, 0.25)),
+               head(9 + 1.5 * wave(t, 3.0, 0.6), 3 * wave(t, 3.0, 1.0), 12, 0, 1.5 * wave(t, 1.5), 5 * blip(t, 1.9, 0.25)),
                tail(4 + 10 * blip(t, 0.8, 0.08), 8 * blip(t, 0.85, 0.08)))
 
 
@@ -237,7 +237,7 @@ def charge_windup(t: float) -> dict:
         paws += math.sin(math.pi * min(1.0, max(0.0, (t - at) / 0.2)))
     up = 34 * rear
     feet = {"fl": (2, 14 * rear + 6 * paws, up + 8 * paws), "fr": (2, 14 * rear, up)}
-    pose = stand(6 * rear - 7 * low, -22 * rear + 5 * low, feet=feet)
+    pose = stand(8 * rear - 7 * low, -22 * rear + 5 * low, feet=feet)
     return add(pose, head(-14 * rear + 26 * low, 0, -6 * rear + 12 * low, 0, 0, 10 * rear),
                tail(20 * rear + 10 * low), rings(lambda j: 1 + 0.18 * blip(t, 1.15 + 0.04 * j, 0.1)))
 
@@ -303,24 +303,24 @@ def land(t: float) -> dict:
 def hook(t: float) -> dict:
     """22 ticks: the head swings to its left and the left horn drops low (18 ticks), then sweeps across in an arc."""
     keys = lambda pts: track(t, pts)
-    ny = keys([(0.0, 0.0), (0.7, -38.0), (0.8, -40.0), (0.98, 46.0), (1.1, 32.0)])
-    hy = keys([(0.0, 0.0), (0.7, -22.0), (0.8, -24.0), (0.98, 24.0), (1.1, 16.0)])
-    hz = keys([(0.0, 0.0), (0.7, 26.0), (0.98, 16.0), (1.1, 10.0)])
-    nx = keys([(0.0, 8.0), (0.7, 26.0), (0.98, 22.0), (1.1, 14.0)])
-    yaw = keys([(0.0, 0.0), (0.7, -10.0), (0.98, 12.0), (1.1, 8.0)])
+    ny = keys([(0.0, 0.0), (0.7, -18.0), (0.8, -20.0), (0.98, 22.0), (1.1, 16.0)])
+    hy = keys([(0.0, 0.0), (0.7, -12.0), (0.8, -13.0), (0.98, 14.0), (1.1, 10.0)])
+    hz = keys([(0.0, 0.0), (0.7, 15.0), (0.98, 10.0), (1.1, 6.0)])
+    nx = keys([(0.0, 8.0), (0.7, 16.0), (0.98, 14.0), (1.1, 10.0)])
+    yaw = keys([(0.0, 0.0), (0.7, -20.0), (0.8, -21.0), (0.98, 22.0), (1.1, 16.0)])
     roll = keys([(0.0, 0.0), (0.7, 4.0), (0.98, -4.0), (1.1, -2.0)])
     step = keys([(0.0, 0.0), (0.55, 1.0)])
     feet = {"fl": (8 * step, 4 * step, 0), "fr": (2, -2 * step, 0), "bl": (3, 0, 0), "br": (3, 0, 0)}
     return add(stand(keys([(0.0, 0.0), (0.7, -6.0), (0.98, -4.0), (1.1, -3.0)]), 2, roll, yaw, feet, slide=True),
-               head(nx, ny, 0, hy, hz), tail(6, -10 * ny / 46))
+               head(nx, ny, 10, hy, hz), tail(6, -10 * ny / 22))
 
 
 def toss(t: float) -> dict:
     """28 ticks: head to the ground, the horns dig under a slab of regolith and scoop it, then the head whips up and
     flings it (it leaves at 26 ticks)."""
     keys = lambda pts: track(t, pts)
-    nx = keys([(0.0, 8.0), (0.55, 48.0), (0.85, 52.0), (1.3, -32.0), (1.4, -22.0)])
-    hx = keys([(0.0, 0.0), (0.55, 30.0), (0.85, 34.0), (1.3, -24.0), (1.4, -14.0)])
+    nx = keys([(0.0, 8.0), (0.55, 36.0), (0.85, 40.0), (1.3, -14.0), (1.4, -10.0)])
+    hx = keys([(0.0, 0.0), (0.55, 40.0), (0.85, 44.0), (1.3, -14.0), (1.4, -8.0)])
     pitch = keys([(0.0, 0.0), (0.55, 10.0), (0.85, 10.0), (1.3, -12.0), (1.4, -7.0)])
     dy = keys([(0.0, 0.0), (0.55, -10.0), (0.85, -12.0), (1.2, 4.0), (1.4, 0.0)])
     dig = keys([(0.5, 0.0), (0.85, 1.0), (1.0, 0.0)])
@@ -387,7 +387,7 @@ def death(t: float) -> dict:
     hind.pop("body")
     legs = mix(hind, fold_hind(1.0), hk)
     out = rings(lambda j: 1 - 0.28 * ramp(t, 2.0 + 0.5 * (len(HORN_RINGS) - j), 2.2 + 0.5 * (len(HORN_RINGS) - j)))
-    return add(body, kneel_fore(fk), legs, head(6 + 44 * bow, 0, 4 + 22 * bow, 0, 6 * bow, 4 + 6 * bow),
+    return add(body, kneel_fore(fk), legs, head(6 + 28 * bow, 0, 4 + 36 * bow, 0, 6 * bow, 4 + 6 * bow),
                tail(-14 * ramp(t, 1.0, 3.0)), out)
 
 
@@ -395,7 +395,7 @@ def hoof_pin(t: float) -> dict:
     """The finisher, 62 ticks (rung 9: 22 of tell, 40 of hold). It rears over the spent player, brings its left
     forehoof down on them as the seize lands (22 ticks), grinds, and stamps as the hold runs out."""
     pitch = track(t, [(0.0, 0.0), (0.75, -34.0), (0.85, -36.0), (1.1, -4.0), (3.0, -2.0)])
-    dy = track(t, [(0.0, 0.0), (0.8, 10.0), (1.1, -6.0), (3.0, -4.0)]) - 5 * blip(t, 3.02, 0.05)
+    dy = track(t, [(0.0, 0.0), (0.8, 14.0), (1.1, -6.0), (3.0, -4.0)]) - 5 * blip(t, 3.02, 0.05)
     grind = ramp(t, 1.1, 1.3)
     sway = 3 * math.sin(2 * math.pi * (t - 1.1) / 0.7) * grind
     plant = ramp(t, 0.85, 1.1)

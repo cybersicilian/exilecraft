@@ -15,12 +15,12 @@
   "blood": "ender"
  },
  "head": {
-  "material": "anorthosite"
- },
- "face": {
   "material": "hide",
   "cracks": "wound",
   "blood": "ender"
+ },
+ "brow": {
+  "material": "anorthosite"
  },
  "jaw": {
   "material": "hide",

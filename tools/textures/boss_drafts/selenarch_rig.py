@@ -16,8 +16,9 @@ ringed with light, and basalt cloven hooves.
   shoulders, 3/4 the mid flanks, 5/6 the rear back, 7/8 the haunches). Each is a breakable part (BossParts zone, a
   fall breaks it) and has ``plate_N_stump`` beside it (under ``body``), the torn fleece roots BossWear shows once it
   is gone, over the bared hide.
-- ``neck`` > ``head`` (the brow shield, the ramming face; never breaks) > ``face`` (skull, muzzle, nose) with
-  ``eyes`` (two dim lamps, glow), ``jaw``, and ``horn_l`` / ``horn_r``: spirals of 14 segments tapering 16 to 6 px,
+- ``neck`` > ``head`` (skull, muzzle, nose: one rigid piece with the neck as its parent, so a bowed head never
+  folds into it) > ``brow`` (the brow shield, the ramming face, x0.2 and never broken), ``eyes`` (two dim lamps,
+  glow), ``jaw``, and ``horn_l`` / ``horn_r``: spirals of 14 segments tapering 16 to 6 px,
   up, back, down behind the cheek and forward, the tips flaring out. Each horn carries ``horn_l_ring_1`` .. ``_4``
   (root to tip): the glowing bands GlowStrength lights one per phase (all four in Perigee). ``horn_l_stump`` /
   ``horn_r_stump`` (under ``head``) show when a horn snaps (the left does in phase 3).
@@ -47,9 +48,10 @@ LEG_X = 24.0
 JOINTS = {"f": ((96.0, -52.0), (48.0, -55.0), (10.0, -52.0)),   # fore: knee a touch forward
           "b": ((100.0, 52.0), (46.0, 60.0), (10.0, 52.0))}     # hind: hock back
 # Plates: name: (side, centre (x, y, z), roll about z for the left one). Odd on its left, even on its right.
-PLATE_SLOTS = {1: (16.0, 146.0, -48.0, 24.0), 3: (39.0, 116.0, -12.0, 68.0),
-               5: (16.0, 146.0, 26.0, 24.0), 7: (39.0, 116.0, 56.0, 68.0)}
+PLATE_SLOTS = {1: (16.0, 146.0, -38.0, 24.0), 3: (39.0, 116.0, -8.0, 68.0),
+               5: (16.0, 146.0, 24.0, 24.0), 7: (39.0, 121.0, 56.0, 64.0)}
 HORN_SEGMENTS = 14
+REACH, LIFT = -18.0, 14.0  # the head and horns stand this far forward of the neck's root (z) and above the barrel
 HORN_RINGS = (2, 5, 8, 11)  # the segments each glowing band sits on, root to tip
 
 
@@ -98,7 +100,7 @@ def horn_path(s: int) -> list[tuple[float, float, float]]:
     """The horn's centre line, 15 points: from the top of the head up and back over, down behind the cheek, forward
     under it and up past the eye, 400 degrees round a centre beside the head, the radius swelling then closing and
     the line flaring out sideways, so no coil touches the one inside it."""
-    cy, cz = 142.0, -100.0
+    cy, cz = 142.0 + LIFT, -100.0 + REACH
     pts = []
     for i in range(HORN_SEGMENTS + 1):
         u = i / HORN_SEGMENTS
@@ -140,18 +142,22 @@ def horn_bones() -> list[dict]:
 
 
 def head_bones() -> list[dict]:
-    neck = [rod((0, 118, -60), (0, 134, -100), 40)]
-    brow = [cube((0, 140, -126), (44, 30, 18)), cube((0, 154, -121), (36, 4, 12))]   # the shield and its crest
-    face = [cube((0, 134, -112), (34, 28, 30)),          # the skull, behind the shield
-            cube((0, 117, -134), (24, 20, 26)),          # the muzzle, hung under it
-            cube((0, 121, -147.5), (18, 9, 1))]          # the nose
-    eyes = [cube((s * 17.25, 132, -110), (0.5, 3, 5)) for s in (1, -1)]
-    jaw = [cube((0, 105.5, -133), (20, 5, 24))]
+    z, u = REACH, LIFT
+    a, b = (0.0, 116.0, -62.0), (0.0, 132.0 + u, -100.0 + z)  # the neck, narrower than it is deep
+    pitch = math.degrees(math.atan2(b[1] - a[1], a[2] - b[2]))
+    neck = [cube(tuple((p + q) / 2 for p, q in zip(a, b)), (24, 36, math.dist(a, b)), (-pitch, 0, 0))]
+    brow = [cube((0, 140 + u, -126 + z), (44, 30, 18)),                # the brow shield
+            cube((0, 154 + u, -121 + z), (36, 4, 12))]                 # its crest
+    face = [cube((0, 134 + u, -112 + z), (34, 28, 30)),          # the skull, behind the shield
+            cube((0, 117 + u, -134 + z), (24, 20, 26)),          # the muzzle, hung under it
+            cube((0, 121 + u, -147.5 + z), (18, 9, 1))]          # the nose
+    eyes = [cube((s * 17.25, 132 + u, -110 + z), (0.5, 3, 5)) for s in (1, -1)]
+    jaw = [cube((0, 105.5 + u, -133 + z), (20, 5, 24))]
     return [bone("neck", "body", (0, 124, -66), neck),
-            bone("head", "neck", (0, 134, -102), brow),
-            bone("face", "head", (0, 134, -102), face),
-            bone("eyes", "face", (0, 132, -110), eyes),
-            bone("jaw", "face", (0, 109, -122), jaw)]
+            bone("head", "neck", (0, 134 + u, -102 + z), face),
+            bone("brow", "head", (0, 134 + u, -102 + z), brow),
+            bone("eyes", "head", (0, 132 + u, -110 + z), eyes),
+            bone("jaw", "head", (0, 109 + u, -122 + z), jaw)]
 
 
 def leg_bones() -> list[dict]:
@@ -159,7 +165,7 @@ def leg_bones() -> list[dict]:
     for leg in LEGS:
         hip, knee, fet = joints_of(leg)
         x = hip[0]
-        top = (x, hip[1] + 10, hip[2])  # the thigh's top runs up into the barrel
+        top = (x, hip[1] + (8 if leg[0] == "f" else 2), hip[2])  # the thigh's top runs up into the barrel
         hind = leg[0] == "b"
         out.append(bone(f"leg_{leg}", "body", hip, [rod(top, knee, 26 if hind else 24),
                                                    cube(knee, (20, 12, 20))]))
@@ -204,7 +210,7 @@ BASALT = {"material": "mare_basalt"}
 
 
 def materials() -> dict:
-    out = {"root": HIDE, "body": HIDE, "neck": HIDE, "head": FLEECE, "face": HIDE, "jaw": HIDE, "eyes": LIT,
+    out = {"root": HIDE, "body": HIDE, "neck": HIDE, "head": HIDE, "brow": FLEECE, "jaw": HIDE, "eyes": LIT,
            "tail": FLEECE}
     for n in range(1, 9):
         out[f"plate_{n}"] = FLEECE if n % 2 else {**FLEECE, "same": f"plate_{n - 1}"}

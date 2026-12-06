@@ -1755,9 +1755,6 @@
  "linguistics.fair_speech": {
   "mismatch": "Code only checks that you speak the tongue fluently; the dislike halving is applied elsewhere."
  },
- "logging.bark_stripper": {
-  "impl": "Axe strip event: add bark drops (tannin, cork) when the player has the perk."
- },
  "logging.coppicing": {
   "impl": "Random tick on a stump block with owner perk: regrow a trunk."
  },
@@ -1778,9 +1775,6 @@
  },
  "logging.grove_sense": {
   "impl": "Look-at tooltip on stumps/saplings showing regrowth time, gated on the perk."
- },
- "logging.limbing": {
-  "impl": "On tree fell completion, drop sticks and kindling for each leaf/branch block removed."
  },
  "logging.living_timber": {
   "impl": "Sapling interaction with a shape choice; growth places the trained block shape."
@@ -1811,9 +1805,6 @@
  },
  "logging.thinning": {
   "impl": "On tree fell, mark nearby trees' growth speed upward (random-tick bonus) if the felled tree was the weakest."
- },
- "logging.timber": {
-  "impl": "Hook the tree-fall event (tree feller) and issue an avoid-area goal for nearby mobs and townsfolk."
  },
  "logging.windbreak": {
   "impl": "Count tree rows by the planter and add a wind/storm shelter value to blocks behind them."
