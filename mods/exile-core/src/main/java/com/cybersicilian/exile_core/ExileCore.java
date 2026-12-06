@@ -251,6 +251,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.SentinelGuard.init();   // Sentinel: Interpose, Thin Line, Drag to Safety, Dead Weight (#2421)
         com.cybersicilian.exile_core.skills.ChannelPerks.init();   // Channeling: Echo (#2421)
         com.cybersicilian.exile_core.skills.HugLickPerks.init();   // Hugging and Licking (#2421)
+        com.cybersicilian.exile_core.skills.CompanionPerks.init();   // Riding Bond, Petting Pack Leader and Emotional Support (#2421)
+        com.cybersicilian.exile_core.skills.WaterPerks.init();   // Undertow, Pop the Cork, Tremor (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);
