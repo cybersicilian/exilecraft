@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.combat.PartyScaling;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
@@ -29,13 +30,19 @@ public final class AttackDirectorGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 100, batch = "attack_director")
     public static void fourPlayersScaleAndTellsAreCapped(GameTestHelper helper) {
+        // Its ground ticks first: the 1-block template forces only its own chunk, and a boss a block past it never
+        // scaled (#1747, #530). The delay counts from then.
+        Arena.whenLoaded(helper, new BlockPos(-1, 0, -1), new BlockPos(4, 0, 4), () -> scaleAndCap(helper));
+    }
+
+    private static void scaleAndCap(GameTestHelper helper) {
         List<TestPlayer> players = new ArrayList<>();
         for (int i = 0; i < 4; i++) {
             players.add(TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(i, 2, 3))),
                     "director_" + i));
         }
         GaleOrreryEntity boss = helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(1, 2, 1));
-        helper.runAtTickTime(25, () -> {
+        helper.runAfterDelay(25, () -> {
             // The factor itself; HealthCeilingGameTest checks the 1560 health it gives past vanilla's 1024 (#1020).
             AttributeModifier party = boss.getAttribute(Attributes.MAX_HEALTH).getModifier(PartyScaling.MODIFIER);
             double factor = party == null ? 1.0 : 1.0 + party.amount();
