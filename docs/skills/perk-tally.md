@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**329 of 1194 perks live (27%), 865 waiting.**
+**332 of 1194 perks live (27%), 862 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -34,7 +34,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bird_feeding | 0 | 5 | 5 |
 | odd | bushcraft | 0 | 5 | 5 |
 | odd | caravaneering | 0 | 5 | 5 |
-| odd | carousing | 0 | 5 | 5 |
 | odd | coaching | 0 | 5 | 5 |
 | odd | curating | 0 | 5 | 5 |
 | odd | cybernetics | 0 | 5 | 5 |
@@ -48,12 +47,10 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | gift_giving | 0 | 5 | 5 |
 | odd | gliding | 0 | 5 | 5 |
 | odd | gossip | 0 | 5 | 5 |
-| odd | hats | 0 | 5 | 5 |
 | odd | helm | 0 | 5 | 5 |
 | odd | highway_robbery | 0 | 5 | 5 |
 | odd | hitchhiking | 0 | 5 | 5 |
 | odd | hoarding | 0 | 5 | 5 |
-| odd | hosting | 0 | 5 | 5 |
 | odd | hugging | 0 | 5 | 5 |
 | odd | hydrology | 0 | 5 | 5 |
 | odd | licking | 0 | 5 | 5 |
@@ -88,6 +85,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bartering | 1 | 5 | 5 |
 | odd | bounty_hunting | 1 | 5 | 5 |
 | odd | burglary | 1 | 5 | 5 |
+| odd | carousing | 1 | 5 | 5 |
 | odd | clumsiness | 1 | 5 | 5 |
 | odd | deep_breaths | 1 | 5 | 5 |
 | odd | digging | 1 | 5 | 5 |
@@ -95,6 +93,8 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | doing_time | 1 | 5 | 5 |
 | odd | firemaking | 1 | 5 | 5 |
 | odd | getting_lost | 1 | 5 | 5 |
+| odd | hats | 1 | 5 | 5 |
+| odd | hosting | 1 | 5 | 5 |
 | odd | improvised_weapons | 1 | 5 | 5 |
 | odd | masonry | 1 | 5 | 5 |
 | odd | pest_control | 1 | 5 | 5 |

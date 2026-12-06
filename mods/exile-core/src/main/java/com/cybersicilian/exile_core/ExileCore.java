@@ -234,6 +234,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.VampirePerks.init();   // Mesmerize, Hemorrhage, Sanguine Tide, Lord of Night (#2421)
         com.cybersicilian.exile_core.skills.RecoveryPerks.init();   // Put Your Feet Up, Scab Over, Walk It Off, Warm Blood, Back for More (#2421)
         com.cybersicilian.exile_core.skills.TidyPerks.init();   // Dust Off (#2421)
+        com.cybersicilian.exile_core.skills.MannersPerks.init();   // Belch, Doff, Doorbell (#2421)
         com.cybersicilian.exile_core.skills.ThrownStones.init();   // a dropped stone: Pebble Drop, Distraction (#2421)
         com.cybersicilian.exile_core.skills.LichPerks.init();   // Lich: Chill Touch (#2421)
         com.cybersicilian.exile_core.skills.ResiliencePerks.init();   // Resilience: Callus (#2421)
