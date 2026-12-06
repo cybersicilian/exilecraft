@@ -368,6 +368,7 @@ public final class NicheActs {
         } else if (emptyHanded(e) && rationed(e.getEntity(), "lick", LICK_GAP)) {
             pay(e.getEntity(), LICK, block(state), 0);
             OddJobs.licked((ServerPlayer) e.getEntity(), state);
+            com.cybersicilian.exile_core.skills.HugLickPerks.licked((ServerPlayer) e.getEntity(), state);
         }
     }
 
@@ -382,6 +383,7 @@ public final class NicheActs {
             else if (real(target) && rationed(e.getEntity(), "hug:" + target.getUUID(), HOUR)) {
                 pay(e.getEntity(), HUG, null, 0);
                 OddJobs.hugged((ServerPlayer) e.getEntity(), (ServerPlayer) target);
+                com.cybersicilian.exile_core.skills.HugLickPerks.hugged((ServerPlayer) e.getEntity(), (ServerPlayer) target);
             }
             return;
         }

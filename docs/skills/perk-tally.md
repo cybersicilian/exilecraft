@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**342 of 1194 perks live (28%), 852 waiting.**
+**351 of 1194 perks live (29%), 843 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -51,9 +51,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | highway_robbery | 0 | 5 | 5 |
 | odd | hitchhiking | 0 | 5 | 5 |
 | odd | hoarding | 0 | 5 | 5 |
-| odd | hugging | 0 | 5 | 5 |
 | odd | hydrology | 0 | 5 | 5 |
-| odd | licking | 0 | 5 | 5 |
 | odd | logistics | 0 | 5 | 5 |
 | odd | lying | 0 | 5 | 5 |
 | odd | middle_management | 0 | 5 | 5 |
@@ -68,7 +66,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | property | 0 | 5 | 5 |
 | odd | pyrotechnics | 0 | 5 | 5 |
 | odd | reading | 0 | 5 | 5 |
-| odd | rummaging | 0 | 5 | 5 |
 | odd | salvage | 0 | 5 | 5 |
 | odd | seed_spitting | 0 | 5 | 5 |
 | odd | self_awareness | 0 | 5 | 5 |
@@ -101,6 +98,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | petting | 1 | 5 | 5 |
 | odd | precision | 1 | 5 | 5 |
 | odd | riding | 1 | 5 | 5 |
+| odd | rummaging | 1 | 5 | 5 |
 | odd | rustling | 1 | 5 | 5 |
 | odd | tidying | 1 | 5 | 5 |
 | odd | trapfinding | 1 | 5 | 5 |
@@ -136,7 +134,9 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bomb_squad | 4 | 5 | 5 |
 | odd | emberskin | 4 | 5 | 5 |
 | odd | grave_robbing | 4 | 5 | 5 |
+| odd | hugging | 4 | 5 | 5 |
 | odd | last_legs | 4 | 5 | 5 |
+| odd | licking | 4 | 5 | 5 |
 | odd | rotproof | 4 | 5 | 5 |
 | odd | running_away | 4 | 5 | 5 |
 | odd | standing_still | 4 | 5 | 5 |
