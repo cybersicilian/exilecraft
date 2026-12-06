@@ -181,11 +181,14 @@ public final class Hauler extends Work {
             if (!rest.isEmpty()) rest = CoreStores.put(level, crate, STORES, rest);
             if (!rest.isEmpty()) setDown(rest);
         } else {
-            BlockPos drop = dropOff();
+            BlockPos home = dropOff();
+            Optional<Yards.Yard> yard = Yards.of(level, home);   // a stockpile district takes it first (#2447)
+            BlockPos drop = yard.map(Yards.Yard::at).orElse(home);
             if (!walk(drop, 2.5)) return true;
+            ItemStack rest = yard.isPresent() ? Yards.store(level, yard.get(), home, carried) : carried;
             // Fill the stores at the drop-off before more distant ones.
-            ItemStack rest = CoreStores.put(level, drop, NEAR_STORES, carried);
-            if (!rest.isEmpty()) rest = CoreStores.put(level, drop, STORES, rest);
+            if (!rest.isEmpty()) rest = CoreStores.put(level, drop, NEAR_STORES, rest);
+            if (!rest.isEmpty()) rest = CoreStores.put(level, home, STORES, rest);
             if (!rest.isEmpty()) setDown(rest);
         }
         carried = ItemStack.EMPTY;

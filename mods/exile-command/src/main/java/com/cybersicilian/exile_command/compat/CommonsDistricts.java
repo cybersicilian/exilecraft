@@ -21,6 +21,11 @@ public final class CommonsDistricts {
         return SettlementData.get(level.getServer()).townAt(level, post).map(t -> new Book(t.districts, t.center));
     }
 
+    /** The biggest district of {@code kind} in the town standing at {@code pos}. */
+    public static Optional<Districts.District> largest(ServerLevel level, BlockPos pos, com.cybersicilian.exile.rules.district.DistrictKind kind) {
+        return SettlementData.get(level.getServer()).townAt(level, pos).flatMap(t -> t.districts.largest(kind));
+    }
+
     /** Marks the towns' save as changed after a district was painted, erased or renamed. */
     public static void changed(ServerLevel level) {
         SettlementData.get(level.getServer()).setDirty();
