@@ -8,6 +8,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Enemy;
@@ -30,13 +31,15 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *   <li><b>Lullaby</b> (Dream): animals, and hostiles not after anyone, fall asleep where they stand for ten seconds.</li>
  *   <li><b>Work Song</b> (Admire or Feel): allies mine and fell faster for thirty seconds.</li>
  * </ul>
- * A horn on its cooldown plays nothing. Bosses ignore every song.
+ * <b>Anthem</b>: with a boss within 64 blocks, Charge Call, Stand Fast and Dirge hold five minutes, the length of a
+ * boss fight. A horn on its cooldown plays nothing. Bosses ignore every song.
  */
 public final class HornPerks {
     public static final String WARNING = "performance.warning_note", CHARGE = "performance.charge_call", STAND_FAST = "performance.stand_fast",
-            DIRGE = "performance.dirge", DAWN = "performance.dawn_horn", LULLABY = "performance.lullaby", WORK = "performance.work_song";
-    static final double EARSHOT = 16, WARN_REACH = 32;
-    static final int SHORT = 100, SONG = 120, SLEEP = 200, WORK_TICKS = 600, DAWN_EVERY = 1200;
+            DIRGE = "performance.dirge", DAWN = "performance.dawn_horn", LULLABY = "performance.lullaby", WORK = "performance.work_song",
+            ANTHEM = "performance.anthem";
+    static final double EARSHOT = 16, WARN_REACH = 32, BOSS_NEAR = 64;
+    static final int SHORT = 100, SONG = 120, ANTHEM_TICKS = 6000, SLEEP = 200, WORK_TICKS = 600, DAWN_EVERY = 1200;
     /** Charge Call and Stand Fast: game time each lasts until, on the ally. */
     public static final String FREE_SPRINT = "exile_free_sprint_until", STEADY = "exile_stand_fast_until";
 
@@ -77,14 +80,16 @@ public final class HornPerks {
                 || p.getCooldowns().isOnCooldown(held.getItem()) || !NicheActs.real(p)) return;
         String call = call(held);
         long now = p.level().getGameTime();
+        int song = ExileSkills.has(p, ANTHEM) && !p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(BOSS_NEAR),
+                b -> b.isAlive() && b.getType().is(Tags.EntityTypes.BOSSES)).isEmpty() ? ANTHEM_TICKS : SONG;
         if (call.startsWith("seek") && ExileSkills.has(p, WARNING)) {
             for (Mob m : foes(p, WARN_REACH)) m.addEffect(new MobEffectInstance(MobEffects.GLOWING, SHORT, 0, false, false));
         } else if (call.startsWith("call") && ExileSkills.has(p, CHARGE)) {
-            for (ServerPlayer a : allies(p)) a.getPersistentData().putLong(FREE_SPRINT, now + SONG);
+            for (ServerPlayer a : allies(p)) a.getPersistentData().putLong(FREE_SPRINT, now + song);
         } else if (call.startsWith("ponder") && ExileSkills.has(p, STAND_FAST)) {
-            for (ServerPlayer a : allies(p)) a.getPersistentData().putLong(STEADY, now + SONG);
+            for (ServerPlayer a : allies(p)) a.getPersistentData().putLong(STEADY, now + song);
         } else if (call.startsWith("yearn") && ExileSkills.has(p, DIRGE)) {
-            for (Mob m : foes(p, EARSHOT)) m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SONG, 1), p);
+            for (Mob m : foes(p, EARSHOT)) m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, song, 1), p);
         } else if (call.startsWith("sing") && ExileSkills.has(p, DAWN) && NicheActs.rationed(p, "dawn_horn", DAWN_EVERY)) {
             for (ServerPlayer a : allies(p)) Stamina.refill(a);
         } else if (call.startsWith("dream") && ExileSkills.has(p, LULLABY)) {
