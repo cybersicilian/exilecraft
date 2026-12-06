@@ -32,6 +32,11 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:air_lure",
+      "act": 9,
+      "change": "recipe"
+    },
+    {
       "id": "exile_frontier:ascent_gate",
       "act": 4,
       "change": "hide"
@@ -363,9 +368,19 @@
       "change": "recipe"
     },
     {
+      "id": "exile_frontier:lodestar",
+      "act": 9,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:loom_core",
       "act": 9,
       "change": "hook"
+    },
+    {
+      "id": "exile_frontier:moonhorn",
+      "act": 9,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:mossy_forge_bricks",
@@ -443,9 +458,19 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:ringed_horn",
+      "act": 9,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:scorchsteel_ingot",
       "act": 4,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:selenarch_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:sinking_sand",

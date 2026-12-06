@@ -1879,11 +1879,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_core:parts_pouch",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:hunt_banner",
       "act": 0,
       "change": "hide"
@@ -2074,6 +2069,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:parts_pouch",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:peach_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -2123,7 +2123,9 @@
     {
       "id": "exile_core:pickling_crock",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1
     },
     {
       "id": "exile_core:pit_kiln",

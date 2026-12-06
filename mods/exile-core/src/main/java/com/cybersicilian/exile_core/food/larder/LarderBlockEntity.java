@@ -4,8 +4,10 @@ import com.cybersicilian.exile.rules.Curing;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -26,7 +28,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * outdoor climate), so a shed cures in Salting and not in Highsun. Each day a hook moves, clients get the new count,
  * which the look-at mark reads.
  */
-public class LarderBlockEntity extends BlockEntity {
+public class LarderBlockEntity extends BlockEntity implements KeepsState {
+
+    /** The hung cuts drop when it is broken, so they never travel on the item (KeepsState). */
+    @Override
+    public Set<String> spilledKeys() { return Set.of("hooks"); }
+
     private static final long CHECK_TICKS = 200;
 
     private final CuringRack rack = new CuringRack(Curing.HOOKS);

@@ -10,7 +10,9 @@ import com.cybersicilian.exile_core.food.Cooking;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.food.FoodStamp;
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.world.RoomClimates;
+import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -35,7 +37,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link Cooking#dishCooked} (Cooking XP and the cook's grade) and given its pickled shelf. A batch released unpickled
  * (the crock broken) only has its batch day settled for the days it sat in the crock, at a crock's rate.
  */
-public class PicklingCrockBlockEntity extends BlockEntity {
+public class PicklingCrockBlockEntity extends BlockEntity implements KeepsState {
+
+    /** The batch pops out when it is broken; its brine and dates go with it, so a picked-up crock is empty (KeepsState). */
+    @Override
+    public Set<String> spilledKeys() { return Set.of("food", "brine", "sealed", "filled"); }
+
     private ItemStack food = ItemStack.EMPTY;
     private Pickling.Crock crock = Pickling.Crock.EMPTY;
     /** The day the first piece of this batch went in. */

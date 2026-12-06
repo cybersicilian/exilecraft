@@ -24298,6 +24298,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:selenarch_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:sinking_sand",
       "required": false
     },
@@ -30451,6 +30455,10 @@
     },
     {
       "id": "immersiveengineering:gunpowder_barrel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hammer",
       "required": false
     },
     {
