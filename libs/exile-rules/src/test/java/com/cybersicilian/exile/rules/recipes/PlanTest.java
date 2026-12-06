@@ -59,4 +59,25 @@ class PlanTest {
         assertEquals("block", line.under().get(0).thing());
         assertNull(line.under().get(0).under().get(0).way());
     }
+
+    @Test
+    void hugeAmountsHoldAtTheTopInsteadOfWrapping() {
+        Plan.Result r = plan("torch", Long.MAX_VALUE, Map.of("coal", Long.MAX_VALUE, "charcoal", 5L));
+        r.gather().values().forEach(n -> assertTrue(n > 0, "never wraps negative"));
+        r.batches().values().forEach(n -> assertTrue(n > 0, "never wraps negative"));
+        r.spare().values().forEach(n -> assertTrue(n > 0, "never wraps negative"));
+        assertEquals(Long.MAX_VALUE / 4 + 1, r.batches().get("torch"));
+        Map<String, Plan.Way> deep = Map.of("a", new Plan.Way("a", List.of(new Plan.Part(List.of("b"), Long.MAX_VALUE / 2)), Map.of("a", 1L)),
+                "b", new Plan.Way("b", List.of(new Plan.Part(List.of("c"), 3)), Map.of("b", 1L)));
+        Plan.Result d = Plan.work(List.of(new Plan.Goal("a", 3)), deep::get, Map.of());
+        assertEquals(Long.MAX_VALUE, d.gather().get("c"));
+    }
+
+    @Test
+    void countsSaturate() {
+        assertEquals(Long.MAX_VALUE, Plan.plus(Long.MAX_VALUE, 1));
+        assertEquals(Long.MAX_VALUE, Plan.times(Long.MAX_VALUE / 2, 3));
+        assertEquals(0, Plan.times(-4, 3));
+        assertEquals(12, Plan.times(4, 3));
+    }
 }
