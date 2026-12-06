@@ -4068,9 +4068,9 @@
       "id": "tconstruct:arrow",
       "act": 0,
       "change": "recipe",
-      "skill": "smithing",
+      "skill": "archery",
       "level": 1,
-      "station": "minecraft:fletching_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "tconstruct:arrow_cast",

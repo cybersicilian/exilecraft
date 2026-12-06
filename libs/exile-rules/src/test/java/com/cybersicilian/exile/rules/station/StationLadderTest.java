@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 class StationLadderTest {
     static final StationLadder BENCH = new StationLadder("joinery", "joinery", List.of(
             new StationTier(1, "exile_core:workbench", 1, Skill.CONSTRUCTION, 0, 4, 3, ForgeQuality.PLAIN, 4, Set.of(), false),
-            new StationTier(2, "exile_core:workbench", 2, Skill.CONSTRUCTION, 20, 6, 4, ForgeQuality.FINE, 6, Set.of("grindstone"), true),
+            new StationTier(2, "exile_core:workbench", 2, Skill.CONSTRUCTION, 20, 6, 4, ForgeQuality.FINE, 6, Set.of("carpenters_table"), true),
             new StationTier(3, "exile_core:engineering_bench", 4, Skill.ENGINEERING, 45, 9, 5, ForgeQuality.SUPERIOR, 9, Set.of(), true),
             new StationTier(4, "exile_core:grand_assembly_table", 7, Skill.ENGINEERING, 70, 12, 6, ForgeQuality.MASTERWORK, 24,
                     Set.of("press", "arm"), true)));
@@ -29,9 +29,9 @@ class StationLadderTest {
         int bench = BENCH.blockRank("exile_core:workbench");
         assertEquals(2, bench);
         assertEquals(1, BENCH.built(bench, Set.of(), false));
-        assertEquals(1, BENCH.built(bench, Set.of("grindstone"), false), "a grindstone in the open is not a workroom");
-        assertEquals(1, BENCH.built(bench, Set.of(), true), "a workroom with no grindstone");
-        assertEquals(2, BENCH.built(bench, Set.of("grindstone"), true));
+        assertEquals(1, BENCH.built(bench, Set.of("carpenters_table"), false), "a carpenter's table in the open is not a workroom");
+        assertEquals(1, BENCH.built(bench, Set.of(), true), "a workroom with no carpenter's table");
+        assertEquals(2, BENCH.built(bench, Set.of("carpenters_table"), true));
     }
 
     @Test

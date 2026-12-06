@@ -26,6 +26,12 @@ public interface Plan {
     /** The output once the joint locks with this fit, carrying its grade; empty if it can't be made. */
     ItemStack finish(ForgeQuality fit);
 
+    /**
+     * What else comes off the bench with the output when the joint locks: nothing for a tool; a salvage's other parts
+     * (station/SalvagePlans, #2415). Read after {@link #finish}.
+     */
+    default List<ItemStack> byproducts() { return List.of(); }
+
     /** The skill assembling it trains: Smithing for tools, Gunsmithing for guns (#548). */
     default com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.SMITHING; }
 }

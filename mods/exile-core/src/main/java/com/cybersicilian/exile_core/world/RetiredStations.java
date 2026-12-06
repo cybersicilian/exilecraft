@@ -23,7 +23,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /**
  * Vanilla workstations the pack cuts but the world still places: village and ruin furnaces
  * (docs/progression/vanilla-rework.md s1-2), village smokers (the smoking station smokes, #2409), stonecutters and
- * looms (Chipped's tables do their work, #2411, #2413), cartography tables (a desk is the survey desk, #2414) and the brewing stands of churches, igloos and End ships
+ * looms (Chipped's tables do their work, #2411, #2413), cartography tables (a desk is the survey desk, #2414), grindstones and fletching tables (salvage and arrows on an
+ * assembly bench, #2415) and the brewing stands of churches, igloos and End ships
  * (brewing is Exile Core alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
  * ({@code mixin.RetiredFurnaceMixin}, {@code mixin.RetiredBrewingStandMixin}, so a funnel can't feed one either), and
  * using one shows where the work went. A station is retired by its block tag, so another mod's variant joins by tag.
@@ -49,6 +50,14 @@ public final class RetiredStations {
     public static final TagKey<Block> CARTOGRAPHY = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_cartography_tables"));
 
+    /** Grindstones that never turn again: salvage is assembly backwards on a bench (#2415). */
+    public static final TagKey<Block> GRINDSTONES = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_grindstones"));
+
+    /** Fletching tables that never fletch again: arrows are laid on a bench, and the fletcher works the arrow rack (#2415). */
+    public static final TagKey<Block> FLETCHING = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_fletching_tables"));
+
     /** A retired kind: its blocks, and the stations that do its work now (shown as a cue). */
     private record Retired(TagKey<Block> blocks, Supplier<List<ItemLike>> where) {}
 
@@ -59,7 +68,9 @@ public final class RetiredStations {
             new Retired(SMOKERS, RetiredStations::smokingStation),
             new Retired(STONECUTTERS, () -> named("chipped", "mason_table")),
             new Retired(LOOMS, () -> named("chipped", "loom_table")),
-            new Retired(CARTOGRAPHY, () -> named("handcrafted", "oak_desk")));
+            new Retired(CARTOGRAPHY, () -> named("handcrafted", "oak_desk")),
+            new Retired(GRINDSTONES, () -> named("tconstruct", "tinker_station")),
+            new Retired(FLETCHING, () -> named("tconstruct", "tinker_station")));
 
     private RetiredStations() {}
 

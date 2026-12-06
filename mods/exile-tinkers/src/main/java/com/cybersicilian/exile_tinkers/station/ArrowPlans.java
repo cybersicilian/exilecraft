@@ -20,7 +20,7 @@ import slimeknights.tconstruct.library.tools.part.IToolPart;
 
 /**
  * Arrows are fletched on an assembly bench (#2415; the vanilla fletching table is cut): lay a head, a shaft and a
- * fletching of {@code tconstruct:arrow} as for any tool, and seating them makes {@link FletchingTable#ARROWS_PER_SET}
+ * fletching of {@code tconstruct:arrow} as for any tool, and seating them makes {@link Fletching#ARROWS_PER_SET}
  * arrows of those materials, training Archery. Arrows are ammunition, so the fit's grade is not stamped on them.
  */
 public final class ArrowPlans implements PlanSource {
@@ -30,10 +30,10 @@ public final class ArrowPlans implements PlanSource {
 
     @Override
     public List<Plan> plans(Level level, List<ItemStack> laid) {
-        return FletchingTable.arrow().flatMap(arrow -> {
+        return Fletching.arrow().flatMap(arrow -> {
             List<IToolPart> parts = ToolPartsHook.parts(arrow.getToolDefinition());
             List<Predicate<ItemStack>> wanted = new ArrayList<>();
-            for (IToolPart part : parts) wanted.add(s -> FletchingTable.fits(part, s));
+            for (IToolPart part : parts) wanted.add(s -> Fletching.fits(part, s));
             return ToolPlans.match(wanted, laid).map(ordered -> (Plan) new ArrowPlan(arrow, ordered));
         }).map(List::of).orElse(List.of());
     }
@@ -42,7 +42,7 @@ public final class ArrowPlans implements PlanSource {
     record ArrowPlan(IModifiable arrow, List<ItemStack> ordered) implements Plan {
         @Override
         public ResourceLocation id() {
-            return FletchingTable.ARROW;
+            return Fletching.ARROW;
         }
 
         @Override
@@ -54,7 +54,7 @@ public final class ArrowPlans implements PlanSource {
         public ItemStack build() {
             List<MaterialVariant> materials = new ArrayList<>();
             for (ItemStack part : ordered) materials.add(MaterialVariant.of(IMaterialItem.getMaterialFromStack(part)));
-            return FletchingTable.arrows(arrow, materials);
+            return Fletching.arrows(arrow, materials);
         }
 
         @Override

@@ -93,13 +93,13 @@ inlaid with coins, rings 4 to 6 also asking the skill (#723).
 | Tier | Station | Act | Skill | Grid it works to | Grade | Parts | Interaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Workbench | 1 | Construction 0 | 3x3 | Plain | none, anywhere | The grid on its top, the card rack at its side |
-| 2 | Workbench in its joinery | 2 | Construction 20 | 4x4 | Fine | a grindstone touching it, the workroom | The same block: build the room, set the grindstone at its side |
+| 2 | Workbench in its joinery | 2 | Construction 20 | 4x4 | Fine | a carpenter's table touching it, the workroom | The same block: build the room, set Chipped's carpenter's table at its side (the vanilla grindstone is cut, #2415) |
 | 3 | Engineering bench | 4 | Engineering 45 | 5x5 | Superior | the workroom | Made by its recipe from the workbench |
 | 4 | Grand assembly table (multiblock) | 7 | Engineering 70 | 6x6 | Masterwork | a Create mechanical press and deployer touching it, the workroom | Made from the engineering bench. Without its press and arm it works as tier 3 (#723's "one ring lower") |
 
 Materials follow the station recipes that exist: wood and cordage (workbench), Create's sturdy sheet, brass and
 andesite casings, precision mechanism and electric motor (engineering bench), steel and Oritech's machine core, motor
-and processing unit (grand table). Each tier's verb: the saw and mallet, the grindstone's true edge, the engineering
+and processing unit (grand table). Each tier's verb: the saw and mallet, the carpenter's table's true cut, the engineering
 bench's fixtures, the press and arm that strike a whole bill at once.
 
 ### Kitchen: prep table to the full kitchen ([#2129](https://github.com/cybersicilian/exilecraft/issues/2129))
@@ -186,7 +186,7 @@ moves onto it as a step. Until #2135 lands the vanilla loom stays, so banners ke
 - **Vanilla blocks go into modded ones.** Where a modded station does a vanilla block's job, the vanilla block's work
   moves there and the block is hidden (Ian, 2026-12-03); the loom first (#2135), the rest swept by
   [#2153](https://github.com/cybersicilian/exilecraft/issues/2153). A vanilla block stays only where nothing modded
-  does its job, as the grindstone at the joinery's tier 2 does today.
+  does its job, as the carpenter's table at the joinery's tier 2 does today.
 
 ## Workrooms
 

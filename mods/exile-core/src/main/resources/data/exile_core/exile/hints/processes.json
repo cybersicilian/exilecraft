@@ -85,18 +85,6 @@
     "text": "exile_core.hint.process.cooks_table",
     "tooltip": true
   },
-  "fletching_table": {
-    "trigger": "look",
-    "match": "minecraft:fletching_table",
-    "text": "exile_core.hint.process.fletching_table",
-    "tooltip": true
-  },
-  "grindstone": {
-    "trigger": "look",
-    "match": "minecraft:grindstone",
-    "text": "exile_core.hint.process.grindstone",
-    "tooltip": true
-  },
   "crucible": {
     "trigger": "look",
     "match": "exile_core:crucible",

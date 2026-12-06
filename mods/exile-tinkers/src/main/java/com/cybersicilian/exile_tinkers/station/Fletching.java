@@ -8,7 +8,6 @@ import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.worktop.Worktop;
-import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -16,15 +15,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import org.joml.Vector3f;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
 import slimeknights.tconstruct.library.tools.definition.module.material.ToolPartsHook;
@@ -35,25 +28,18 @@ import slimeknights.tconstruct.library.tools.part.IMaterialItem;
 import slimeknights.tconstruct.library.tools.part.IToolPart;
 
 /**
- * The fletching table makes arrows, on the table (design: vanilla-rework section 3, #412). Use a part of
- * {@code tconstruct:arrow} on it (head, shaft, fletching: the parts its tool definition lists) to set it down; set one
- * of the same kind again to swap it. An empty-hand use with every part down fletches a stack of arrows of those
- * materials, which pops out of the table and trains Archery. With a part missing, an empty hand takes back the last
- * part set; sneaking with an empty hand takes back all of them. Other items get the table's vanilla use (none).
+ * Fletching a set of arrows on a worktop (design: vanilla-rework section 3, #412). The vanilla fletching table is cut
+ * (#2415): players fletch on an assembly bench ({@link ArrowPlans}), and a townsperson fletcher works the arrow rack
+ * (Ian's card, 2026-12-06) through {@link #WORK} (docs/station-work.md, #692). Each missing part of {@code tconstruct:arrow}
+ * (head, shaft, fletching: the parts its tool definition lists) goes from its in crate onto the rack's top, one fletch
+ * makes {@link #ARROWS_PER_SET} arrows of those materials, and the arrows go into its out crate.
  *
- * <p>With every part down, the arrow they make floats over the table (a {@link Worktop#preview}), as a stump floats what
- * its grid makes. Fletching lifts the parts from where they lay and draws them together over the table, and the arrows
- * pop up there before they drop ({@link Cue#made}; Ian, 2026-12-02: "Crafting tables like fletching tables should show
- * animations and popups").
+ * <p>With every part down, the arrow they make floats over the rack (a {@link Worktop#preview}). Fletching lifts the
+ * parts from where they lay and draws them together, and the arrows pop up there before they drop ({@link Cue#made}).
  *
- * <p>This is the one way arrows are made: the Tinker Station's arrow recipes are off
- * ({@code datapacks/exile-progression/data/tconstruct/recipe/tools/building/arrow*.json}).
- *
- * <p>A townsperson works it through {@link #WORK} (docs/station-work.md, #692): each missing part from its in crate,
- * one fletch, the arrows into its out crate.
+ * <p>The Tinker Station's arrow recipes are off ({@code datapacks/exile-progression/data/tconstruct/recipe/tools/building/arrow*.json}).
  */
-@EventBusSubscriber(modid = ExileTinkers.MODID)
-public final class FletchingTable {
+public final class Fletching {
     /** Tinkers' own yield, kept from the station recipe this replaces ({@code tools/building/arrow.json}). */
     static final int ARROWS_PER_SET = 4;
     static final double XP_PER_SET = 3.0;
@@ -61,45 +47,10 @@ public final class FletchingTable {
     /** Parts lie side by side across the table top, this far apart. */
     private static final float SPACING = 0.28F;
 
-    private FletchingTable() {
+    private Fletching() {
     }
 
-    @SubscribeEvent
-    public static void onUse(PlayerInteractEvent.RightClickBlock event) {
-        BlockPos pos = event.getPos();
-        if (event.getHand() != InteractionHand.MAIN_HAND || !event.getLevel().getBlockState(pos).is(Blocks.FLETCHING_TABLE)) {
-            return;
-        }
-        Optional<IModifiable> arrow = arrow();
-        if (arrow.isEmpty()) {
-            return;
-        }
-        List<IToolPart> parts = ToolPartsHook.parts(arrow.get().getToolDefinition());
-        ItemStack held = event.getItemStack();
-        int index = indexOf(parts, held);
-        if (!held.isEmpty() && index < 0) {
-            return;
-        }
-        Bench.consume(event);
-        if (!(event.getLevel() instanceof ServerLevel level)) {
-            return;
-        }
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
-            return;
-        }
-        if (index >= 0) {
-            set(level, pos, Worker.of(player), held, parts, index);
-        } else if (player.isSecondaryUseActive()) {
-            Worktop.clear(level, pos).forEach(stack -> Bench.handBack(player, stack));
-        } else if (Bench.gatherOutput(level, pos, player)) {
-            Cue.took(level, pos);
-        } else {
-            fletchOrTakeLast(level, pos, player, arrow.get(), parts);
-        }
-        preview(level, pos, arrow.get(), parts);
-    }
-
-    /** The table's verbs for a worker: each missing part, then one fletch, then the arrows off the table. */
+    /** The rack's verbs for a worker: each missing part, then one fletch, then the arrows off the top. */
     static final Workable WORK = new Workable() {
         @Override
         public Step next(ServerLevel level, BlockPos pos) {
@@ -184,18 +135,6 @@ public final class FletchingTable {
         Bench.handBack(who, Worktop.place(level, pos, slot(parts.get(index)), one, offset(parts, index)));
         level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.4F);
         return true;
-    }
-
-    private static void fletchOrTakeLast(ServerLevel level, BlockPos pos, ServerPlayer player, IModifiable arrow,
-            List<IToolPart> parts) {
-        List<Worktop.Placed> on = Worktop.items(level, pos);
-        if (on.isEmpty()) {
-            Cue.no(player, pos);
-        } else if (!fletch(level, pos, Worker.of(player), arrow, parts)) {
-            ItemStack last = Worktop.take(level, pos, on.getLast().slot());
-            Cue.took(level, pos);
-            Bench.handBack(player, last);
-        }
     }
 
     /** Where part {@code index} lies across the table top. */

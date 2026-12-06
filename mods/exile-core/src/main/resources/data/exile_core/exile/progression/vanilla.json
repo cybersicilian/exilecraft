@@ -3712,10 +3712,7 @@
     {
       "id": "minecraft:fletching_table",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "cut"
     },
     {
       "id": "minecraft:flint",
@@ -4266,10 +4263,7 @@
     {
       "id": "minecraft:grindstone",
       "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:workbench"
+      "change": "cut"
     },
     {
       "id": "minecraft:guardian_spawn_egg",

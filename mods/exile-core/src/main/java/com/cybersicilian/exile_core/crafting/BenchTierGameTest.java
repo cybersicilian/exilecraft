@@ -25,7 +25,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The joinery's ladder (docs/crafting-stations.md, exile/station_ladders/joinery.json) from tier 1 to its multiblock:
- * general crafting keeps its grid, and the tier sets the ring the bench works to. Its workroom and grindstone raise the
+ * general crafting keeps its grid, and the tier sets the ring the bench works to. Its workroom and carpenter's table raise the
  * workbench, a ring-4 cell waits for that tier and for the skill, and the grand assembly table stands a tier lower
  * until its press and arm touch it.
  */
@@ -36,21 +36,29 @@ public final class BenchTierGameTest {
 
     private static final BlockPos BENCH = new BlockPos(3, 2, 3);
 
-    /** Tier 2 is the same workbench in its own enclosed room with a grindstone at hand; a kitchen's table spoils the room. */
+    /** Joinery tier 2's part: Chipped's carpenter's table (#2415), air where Chipped isn't loaded. */
+    private static Block carpentersTable() {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("chipped", "carpenters_table"));
+    }
+
+    /** Tier 2 is the same workbench in its own enclosed room with a carpenter's table at hand; a kitchen's table spoils the room. */
     @GameTest(template = "empty", setupTicks = 1)
-    public static void itsWorkroomAndGrindstoneRaiseTheWorkbench(GameTestHelper h) {
+    public static void itsWorkroomAndCarpentersTableRaiseTheWorkbench(GameTestHelper h) {
+        Block table = carpentersTable();
+        if (table == Blocks.AIR) { h.succeed(); return; }   // needs Chipped: run with -PwithChipped (#2415)
         Arena.whenLoaded(h, BlockPos.ZERO, new BlockPos(6, 6, 6), () -> {
             room(h);
             CraftingStumpBlockEntity bench = station(h, StationKind.WORKBENCH);
             expectRing(h, bench, 3, "a bare workbench in its room");
-            h.setBlock(BENCH.east(), Blocks.GRINDSTONE);
-            expectRing(h, bench, 4, "a workbench with a grindstone in its workroom");
+            h.setBlock(BENCH.east(), table);
+            expectRing(h, bench, 4, "a workbench with a carpenter's table in its workroom");
             h.setBlock(new BlockPos(1, 2, 1), CraftingRegistry.PREP_TABLE.get());
             expectRing(h, bench, 3, "a prep table makes the room a kitchen's too");
             h.setBlock(new BlockPos(1, 2, 1), Blocks.AIR);
             h.setBlock(new BlockPos(3, 2, 0), Blocks.AIR);   // the door out: no longer enclosed
             h.setBlock(new BlockPos(3, 3, 0), Blocks.AIR);
-            expectRing(h, bench, 3, "a workbench with a grindstone in the open");
+            expectRing(h, bench, 3, "a workbench with a carpenter's table in the open");
             h.succeed();
         });
     }
@@ -61,6 +69,8 @@ public final class BenchTierGameTest {
      */
     @GameTest(template = "empty", setupTicks = 1)
     public static void aRingFourCellWaitsForItsTier(GameTestHelper h) {
+        Block table = carpentersTable();
+        if (table == Blocks.AIR) { h.succeed(); return; }   // needs Chipped: run with -PwithChipped (#2415)
         Arena.whenLoaded(h, BlockPos.ZERO, new BlockPos(6, 6, 6), () -> {
             room(h);
             CraftingStumpBlockEntity bench = station(h, StationKind.WORKBENCH);
@@ -71,8 +81,8 @@ public final class BenchTierGameTest {
                 if (!bench.owns(2, 0)) throw new GameTestAssertException("a creative player inlays a ring 3 cell");
                 bench.buy(p, 3, 0);
                 if (bench.owns(3, 0)) throw new GameTestAssertException("a ring 4 cell waits for tier 2");
-                h.setBlock(BENCH.east(), Blocks.GRINDSTONE);
-                expectRing(h, bench, 4, "a workbench with a grindstone in its workroom");
+                h.setBlock(BENCH.east(), table);
+                expectRing(h, bench, 4, "a workbench with a carpenter's table in its workroom");
                 p.setGameMode(GameType.SURVIVAL);
                 bench.buy(p, 3, 0);
                 if (bench.owns(3, 0)) throw new GameTestAssertException("a ring 4 cell must refuse a player below Construction 20");
@@ -80,7 +90,7 @@ public final class BenchTierGameTest {
                 bench.buy(p, 3, 0);
                 if (!bench.owns(3, 0)) throw new GameTestAssertException("a creative player inlays a ring 4 cell at tier 2");
                 h.setBlock(BENCH.east(), Blocks.AIR);
-                expectRing(h, bench, 3, "the workbench without its grindstone");
+                expectRing(h, bench, 3, "the workbench without its carpenter's table");
                 if (bench.owns(3, 0) || !bench.grid().owns(3, 0)) {
                     throw new GameTestAssertException("the ring 4 cell stays inlaid but idle below its tier");
                 }

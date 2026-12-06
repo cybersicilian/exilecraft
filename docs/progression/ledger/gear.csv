@@ -300,7 +300,7 @@ tconstruct,tconstruct:sword,Sword,item,0,"Small blade, handle, binding; Blades",
 tconstruct,tconstruct:fishing_rod,Fishing Rod,item,0,Replaces the vanilla rod; Fishing adds fishing power,tconstruct:tinker_station,smithing,1,keep,,,
 tconstruct,tconstruct:javelin,Javelin,item,0,"The thrown spear that replaces the trident; Polearms (Exile Tinkers adds Loyalty, Riptide, Channeling)",tconstruct:tinker_station,smithing,1,keep,,,
 tconstruct,tconstruct:shuriken,Shuriken,item,0,Flint throwing star,tconstruct:tinker_station,smithing,1,keep,,,
-tconstruct,tconstruct:arrow,Arrow,item,0,"Fletched on the fletching table from a head, shaft and fletching (#412); the Tinker Station's arrow recipes are off",minecraft:fletching_table,smithing,1,recipe,datapack,,tconstruct:tools/building/arrow* and the station layout disabled in exile-progression
+tconstruct,tconstruct:arrow,Arrow,item,0,"Fletched on an assembly bench from a head, shaft and fletching (#412, #2415); the Tinker Station's arrow recipes are off",tconstruct:tinker_station,archery,1,recipe,datapack,,tconstruct:tools/building/arrow* and the station layout disabled in exile-progression
 tconstruct,tconstruct:longbow,Longbow,item,1,Bow limbs and string; Archery,tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:crossbow,Crossbow,item,2,Bow parts and a tough binding; Archery,tconstruct:tinker_station,smithing,10,keep,,,
 tconstruct,tconstruct:sledge_hammer,Sledge Hammer,item,1,"Hammer head, tool handle; Blunt; interim mace until Exile Tinkers' hammer (#6)",tconstruct:tinker_station,smithing,5,keep,,,
