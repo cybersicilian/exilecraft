@@ -47,6 +47,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       within 32 blocks go for whoever hit you (once a minute).</li>
  *   <li><b>Standing Still's Moss</b>: stand still a minute underground or in a forest and moss hides you: nothing
  *       takes you as its mark until you move.</li>
+ *   <li><b>Allergies' Clear the Air</b>: each sneeze blows apart the lingering clouds within 5 blocks in front of you.</li>
  *   <li><b>Antivenom's Spit It Out</b>: poisoned, crouch and use an empty hand at nothing and you spit your poison at
  *       the creature you look at within 6 blocks: it takes the rest of your dose.</li>
  *   <li><b>Cursed's Mirror Curse</b>: a harmful effect a creature puts on you goes back on it as well.</li>
@@ -56,9 +57,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  */
 public final class QuirkPerks {
     public static final String SNOT = "allergies.snot_rocket", DOOM = "allergies.sneeze_of_doom", HONEY = "allergies.honey_cure",
-            POLLEN = "allergies.pollen_cloud", TRINKET = "bird_feeding.trinket", SOUR = "rotproof.sour_blood",
+            POLLEN = "allergies.pollen_cloud", CLEAR_THE_AIR = "allergies.clear_the_air", TRINKET = "bird_feeding.trinket", SOUR = "rotproof.sour_blood",
             SCREAM = "running_away.scream", MOSS = "standing_still.moss", SPIT = "antivenom.spit_it_out",
             MIRROR = "cursed.mirror_curse", KNEW_IT = "getting_ambushed.i_knew_it";
+    static final double CLEAR_REACH = 5;
     static final double SNOT_REACH = 3, DOOM_REACH = 4, POLLEN_REACH = 4, SCREAM_REACH = 32, SPIT_REACH = 6;
     static final int BLIND = 40, SCREAM_EVERY = 1200, MOSS_TICKS = 1200, MARKED = 600, POLLEN_EVERY = 200;
     private static final String HONEY_DAY = "exile_honey_day", DOOM_DAY = "exile_doom_day", KNEW_DAY = "exile_knew_it_day";
@@ -98,6 +100,13 @@ public final class QuirkPerks {
     /** After a sneeze (OddJobs.sneezed). */
     public static void sneezed(ServerPlayer p) {
         Vec3 look = p.getLookAngle().multiply(1, 0, 1).normalize();
+        if (has(p, CLEAR_THE_AIR)) {   // lingering clouds in front of you blow apart (#2421)
+            for (net.minecraft.world.entity.AreaEffectCloud c : p.level().getEntitiesOfClass(net.minecraft.world.entity.AreaEffectCloud.class,
+                    p.getBoundingBox().inflate(CLEAR_REACH))) {
+                Vec3 to = c.position().subtract(p.position()).multiply(1, 0, 1);
+                if (to.lengthSqr() < 1e-4 || to.normalize().dot(look) > 0.5) c.discard();
+            }
+        }
         if (has(p, SNOT)) {
             for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(SNOT_REACH), e -> e != p)) {
                 Vec3 to = e.position().subtract(p.position()).multiply(1, 0, 1);
