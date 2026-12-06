@@ -140,7 +140,9 @@ behind a screen and under F3.
   `RoomSummary` and adds `RoomCard.Fact`s. Core's (`house/CoreRoomFacts`): your own home room's quality, the Realtor's
   grade and its lacks; the room's climate and how it keeps food (cellar, icebox, cold room); a grow room's lamps; a
   clean room's verdict when it has a filter; each workshop domain's table and appliances; beds. Every line is read
-  from the system that already judges it; the card has no rules of its own.
+  from the system that already judges it; the card has no rules of its own. Commons' (`room/CommonsRoomFacts`, #2454):
+  the trades a town room seats (two to a room), how many of the kind its town counts (or that it does not count it
+  yet), and what the type itself does (the market hall's Trading Post, a guardhouse's guards, a command post, a cell).
 - **Client**: `house/client/RoomPanel`.
 
 ## For other mods
