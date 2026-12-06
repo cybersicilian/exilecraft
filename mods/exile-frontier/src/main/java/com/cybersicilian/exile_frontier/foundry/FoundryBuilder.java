@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlock;
 import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlockEntity;
 import com.cybersicilian.exile_frontier.mixin.ChunkAccessAccessor;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import com.cybersicilian.exile_core.smelting.SmeltingRegistry;
 import com.cybersicilian.exile_core.world.DropFreeBuild;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +20,6 @@ import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CandleBlock;
-import net.minecraft.world.level.block.CopperBulbBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -455,9 +455,9 @@ public final class FoundryBuilder {
         // The Keeper's casting bench.
         set(0, f + 1, -12, Blocks.ANVIL);
         set(-1, f + 1, -12, Blocks.SMITHING_TABLE);
-        set(1, f + 1, -12, Blocks.BLAST_FURNACE);
+        set(1, f + 1, -12, SmeltingRegistry.BLAST_FURNACE.get()); // the pack's hearth; vanilla's is cut (#602)
         set(-2, f + 1, -12, Blocks.GRINDSTONE);
-        set(2, f + 1, -12, Blocks.BLAST_FURNACE);
+        set(2, f + 1, -12, SmeltingRegistry.BLAST_FURNACE.get());
         // Ingot stacks and scrap.
         for (int[] p : new int[][]{{-9, -5}, {9, 5}, {-9, 5}, {9, -5}}) {
             set(p[0], f + 1, p[1], Blocks.WAXED_EXPOSED_COPPER);
@@ -543,8 +543,9 @@ public final class FoundryBuilder {
         return Blocks.DEEPSLATE_BRICKS.defaultBlockState();
     }
 
-    /** A copper bulb, lit: it stays lit until a redstone pulse toggles it, so the landing's glow needs no power. */
-    static BlockState litBulb(Block bulb) {
-        return bulb.defaultBlockState().setValue(CopperBulbBlock.LIT, true);
-    }
+    /**
+     * The Foundry's built-in light: a full block that glows with no power. Copper bulbs are cut (redstone runs on
+     * electricity, and a placed one breaks into nothing), so it is a froglight, warm like a lit bulb (#602).
+     */
+    static final BlockState LAMP = Blocks.OCHRE_FROGLIGHT.defaultBlockState();
 }

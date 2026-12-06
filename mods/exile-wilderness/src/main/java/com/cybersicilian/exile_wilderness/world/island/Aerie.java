@@ -128,7 +128,7 @@ final class Aerie {
         }
         pl.set(-2, 1, 2, Blocks.COBWEB.defaultBlockState());
         pl.set(2, 1, 2, Blocks.MOSS_BLOCK.defaultBlockState());
-        pl.set(-2, 1, -2, Blocks.WEATHERED_COPPER_BULB.defaultBlockState());
+        pl.set(-2, 1, -2, Blocks.WEATHERED_COPPER_GRATE.defaultBlockState());
         pl.loot(2, 1, -2, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, pl.turn(Direction.SOUTH)),
                 site.loot(), rnd);
     }
@@ -261,9 +261,9 @@ final class Aerie {
         pl.set(0, DECK + 6, TOWER_Z, Blocks.LIGHTNING_ROD.defaultBlockState().setValue(LightningRodBlock.FACING, Direction.UP));
     }
 
-    /** Inside: the bulb, the lectern, a chart table, a barrel, cobwebs, a little moss; the sky chest last. */
+    /** Inside: a grate for the cut bulb (#602), the lectern, a chart table, a barrel, cobwebs, moss; the chest last. */
     private static void furnish(Placer pl, RandomSource rnd, IslandBuilding.Site site) {
-        pl.set(0, 4, 0, Blocks.WEATHERED_COPPER_BULB.defaultBlockState());
+        pl.set(0, 4, 0, Blocks.WEATHERED_COPPER_GRATE.defaultBlockState());
         pl.set(-2, 1, -2, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, pl.turn(Direction.SOUTH)));
         pl.set(2, 1, 1, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
         pl.set(-2, 1, 1, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));

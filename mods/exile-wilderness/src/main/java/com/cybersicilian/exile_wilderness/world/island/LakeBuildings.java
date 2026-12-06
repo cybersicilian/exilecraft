@@ -131,7 +131,7 @@ final class LakeBuildings {
             }
         }
         pl.set(0, 3, 0, Blocks.WEATHERED_COPPER_TRAPDOOR.defaultBlockState());
-        pl.set(-1, 1, 1, Blocks.WEATHERED_COPPER_BULB.defaultBlockState());
+        pl.set(-1, 1, 1, Blocks.WEATHERED_COPPER_GRATE.defaultBlockState());
         pl.loot(0, 1, -1, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, pl.turn(Direction.SOUTH)), site.loot(), rnd);
     }
 }

@@ -7,7 +7,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CopperBulbBlock;
 import net.minecraft.world.level.block.LightningRodBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -74,11 +73,11 @@ final class SurveyPostBuilder {
             pl.set(x, 0, z, rnd.nextBoolean() ? Blocks.SPRUCE_SLAB.defaultBlockState()
                     : Ruin.stair(pl, Ruin.roof(pl, rnd), Direction.NORTH, false));
         }
-        // The chart table and its cold lamp, the note, the barrel.
+        // The chart table and its cold candle, the note, the barrel.
         int tx = -fell;
         pl.set(tx, 0, -1, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
         pl.furnish(DecorStyles.RUSTIC, "chair", tx, 0, 0, Direction.NORTH, rnd);
-        pl.set(tx, 1, -1, Blocks.OXIDIZED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, false));
+        pl.set(tx, 1, -1, Blocks.CANDLE.defaultBlockState());
         Ruin.lectern(pl, 0, 0, -1, Direction.SOUTH, WaysideLore.surveyNote(piece, RandomSource.create(piece.seed)));
         pl.loot(tx, 0, 1, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), LOOT,
                 RandomSource.create(piece.seed ^ 0x10075L));

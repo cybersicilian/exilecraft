@@ -177,7 +177,7 @@ final class CannonBarrel {
             c.set(cx, CROWN + 7, cz, CRADLE);
             for (int dx = -2; dx <= 2; dx += 4) {
                 for (int dz = -2; dz <= 2; dz += 4) {
-                    c.set(cx + dx, CROWN + 3, cz + dz, BULB);
+                    c.set(cx + dx, CROWN + 3, cz + dz, GRATE);
                 }
             }
         }

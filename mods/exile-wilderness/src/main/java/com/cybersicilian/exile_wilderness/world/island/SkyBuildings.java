@@ -159,7 +159,7 @@ final class SkyBuildings {
                 }
             }
         }
-        pl.set(0, 7, 0, Blocks.WEATHERED_COPPER_BULB.defaultBlockState());
+        pl.set(0, 7, 0, Blocks.WEATHERED_COPPER_GRATE.defaultBlockState());
         pl.set(2, 1, -3, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
         pl.loot(-2, 1, -3, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), SEED_STORE, rnd);
         pl.loot(0, 1, -3, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, pl.turn(Direction.SOUTH)), site.loot(), rnd);

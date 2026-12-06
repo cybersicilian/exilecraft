@@ -17,7 +17,6 @@ import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CopperBulbBlock;
 import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -137,7 +136,7 @@ final class WakeHall {
         put(inside.above(2), podState.setValue(CryopodBlock.HALF, DoubleBlockHalf.UPPER));
         put(inside.above(3), FoundryBuilder.hanging(Blocks.SOUL_LANTERN)); // a cold flame over each sleeper
         put(back.above(), Blocks.WAXED_EXPOSED_COPPER.defaultBlockState());
-        put(back.above(2), Blocks.WAXED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true));
+        put(back.above(2), FoundryBuilder.LAMP);
         put(back.above(3), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
         put(wall.above(), Blocks.AIR.defaultBlockState());
         put(wall.above(2), Blocks.AIR.defaultBlockState());

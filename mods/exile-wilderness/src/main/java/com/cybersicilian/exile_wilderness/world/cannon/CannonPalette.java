@@ -24,7 +24,7 @@ final class CannonPalette {
     static final BlockState CHISELED = Blocks.CHISELED_DEEPSLATE.defaultBlockState();
     static final BlockState BAND = Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState();
     static final BlockState LIP = Blocks.WAXED_OXIDIZED_CHISELED_COPPER.defaultBlockState();
-    static final BlockState BULB = Blocks.WAXED_OXIDIZED_COPPER_BULB.defaultBlockState();
+    static final BlockState GRATE = Blocks.WAXED_OXIDIZED_COPPER_GRATE.defaultBlockState(); // not a bulb: bulbs are cut (#602)
     static final BlockState CRADLE = Blocks.LODESTONE.defaultBlockState();
     static final BlockState PLINTH = Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
     static final BlockState HATCH = Blocks.POLISHED_BLACKSTONE.defaultBlockState();

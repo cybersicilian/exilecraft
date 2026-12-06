@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChainBlock;
-import net.minecraft.world.level.block.CopperBulbBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -144,7 +143,7 @@ final class WakeBays {
             }
             case MENDED -> {
                 jambs(pod, PATCHED, 2);
-                put(jamb(pod, 1).above(), Blocks.WAXED_EXPOSED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true));
+                put(jamb(pod, 1).above(), FoundryBuilder.LAMP);
                 for (int dy = 0; dy < 3; dy++) {
                     put(left.above(dy), Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y));
                 }

@@ -1,16 +1,21 @@
 """Checks the landmark decor palettes (data/*/exile/decor_palettes/*.json, #602).
 
 Fails when an entry names a block the generated progression ledger cuts, hides or merges (what the pack itself loads,
-not one sheet of it), when a role has no vanilla fallback, a fallback isn't vanilla, or a standing block (UPRIGHT)
-names no facing. With --blocks
+not one sheet of it), when a role has no fallback, a fallback is neither vanilla nor Exile Core's (the palette
+loader's own mod, so always present), or a standing block (UPRIGHT) names no facing. With --blocks
 (tools/decor/block_ids.py's JSON from the pack's jars; our own mods' blockstates are read from the checkout) it also
 fails on ids no jar registers and on state properties the block doesn't have. Every {wood} template is tried over WOODS
-for the ledger check, since builders may pick another wood. A vanilla fallback may be a cut block: it stands only where
-no pack mod is loaded.
+for the ledger check, since builders may pick another wood.
 
-Usage: python3 -I tools/decor/check_decor_palettes.py [--blocks blocks.json]
+Two checks warn, and fail only with --strict, until the pack's replacements for the vanilla workstations the ledger
+now cuts (cartography table, anvil, grindstone, smoker, loom...) are chosen (#602): fallbacks get the ledger check too
+(a role whose other entries are all missing from the pack places its fallback, and some roles have nothing but a
+fallback), and the structure builders' Java (Exile Wilderness and Exile Frontier, GameTests aside) is read for every
+vanilla block placed as Blocks.X the ledger takes out, unless PLACED_OK says why it may stand.
+
+Usage: python3 -I tools/decor/check_decor_palettes.py [--blocks blocks.json] [--strict]
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # Blocks that stand on their base but have a six-way facing. The builders turn an entry's facing to the room unless it
@@ -18,14 +23,26 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 UPRIGHT = {'supplementaries:hourglass', 'create:desk_bell', 'ars_nouveau:arcane_pedestal', 'alexscaves:bone_nodule',
            'minecraft:lightning_rod', 'minecraft:end_rod', 'minecraft:amethyst_cluster', 'minecraft:large_amethyst_bud',
            'minecraft:medium_amethyst_bud', 'minecraft:small_amethyst_bud', 'tconstruct:sky_slime_crystal_cluster'}
-WOODS =['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'bamboo', 'crimson', 'warped']
+ALWAYS = ('minecraft:', 'exile_core:')
+# Vanilla cauldrons the ledger merges or hides, which may still stand in a structure: Exile Core turns any of them
+# into its own Cauldron when used, keeping the water (AlchemyEvents.convert).
+CONVERTED = {f'minecraft:{c}cauldron' for c in ('', 'water_', 'lava_', 'powder_snow_')}
+# Ledger-hidden blocks our builders place on purpose, with the ledger's reason.
+PLACED_OK = {
+    'minecraft:infested_stone_bricks': "the Sealed Gates' walls hide silverfish (ledger: minecraft:infested_*)",
+    'minecraft:infested_cracked_stone_bricks': 'as above',
+    'minecraft:infested_mossy_stone_bricks': 'as above',
+    'minecraft:bedrock': 'the layer seams of the globe, worldgen not decor',
+}
+BUILDERS = ('mods/exile-wilderness/src/main/java', 'mods/exile-frontier/src/main/java')
+WOODS = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'bamboo', 'crimson', 'warped']
 
 
 def ledger_gone():
     sys.path.insert(0, os.path.join(ROOT, 'tools/progression'))
     import structure_loot as S
     S.G.load_ledger(S.LEDGER)
-    return {i for i, (_, change) in S.G.LEDGER.items() if change in ('cut', 'hide', 'merge')}
+    return {i for i, (_, change) in S.G.LEDGER.items() if change in ('cut', 'hide', 'merge')} - CONVERTED
 
 
 def own_blocks():
@@ -40,12 +57,27 @@ def fill(t, vars_):
     return t
 
 
+def placed_blocks(gone):
+    """Vanilla blocks the builders' Java names (Blocks.X) that the ledger takes out, file:line each."""
+    out = []
+    for d in BUILDERS:
+        for path in sorted(glob.glob(os.path.join(ROOT, d, '**/*.java'), recursive=True)):
+            if path.endswith('GameTest.java'):
+                continue
+            for n, line in enumerate(open(path), 1):
+                for name in re.findall(r'\bBlocks\.([A-Z0-9_]+)', line):
+                    b = 'minecraft:' + name.lower()
+                    if b in gone and b not in PLACED_OK:
+                        out.append(f'{os.path.relpath(path, ROOT)}:{n}: places {b}, which the ledger cuts, hides or merges')
+    return out
+
+
 def main(argv):
     blocks = None
     if '--blocks' in argv:
         blocks = {**own_blocks(), **json.load(open(argv[argv.index('--blocks') + 1]))}
     gone = ledger_gone()
-    errors = []
+    errors, warnings = [], []
     files = sorted(glob.glob(os.path.join(ROOT, 'mods/*/src/main/resources/data/*/exile/decor_palettes/*.json')))
     for path in files:
         name = os.path.relpath(path, ROOT)
@@ -59,25 +91,28 @@ def main(argv):
                 t = e['block']
                 if fill(t, vars_) in UPRIGHT and 'facing' not in e.get('state', {}):
                     errors.append(f'{name}: {role} places {t} with no facing, so it is laid on its side')
-                if e.get('fallback'):
-                    if not fill(t, vars_).startswith('minecraft:'):
-                        errors.append(f'{name}: {role} fallback {t} is not vanilla')
-                    continue
+                if e.get('fallback') and not fill(t, vars_).startswith(ALWAYS):
+                    errors.append(f'{name}: {role} fallback {t} is neither vanilla nor exile_core')
                 for wood in (WOODS if '{wood}' in t else [None]):
                     b = fill(t, {**vars_, **({'wood': wood} if wood else {})})
                     if b in gone:
-                        errors.append(f'{name}: {role} names {b}, which the ledger cuts, hides or merges')
+                        (warnings if e.get('fallback') else errors).append(f'{name}: {role} names {b}, which the ledger cuts, hides or merges')
                 b = fill(t, vars_)
-                if blocks is not None and not b.startswith("minecraft:"):
+                if blocks is not None and not b.startswith('minecraft:'):
                     if b not in blocks:
                         errors.append(f'{name}: {role} names {b}, which no jar registers')
                     else:
                         for prop in e.get('state', {}):
                             if blocks[b] is not None and prop not in blocks[b]:
                                 errors.append(f'{name}: {role} sets {prop} on {b}, which has {blocks[b]}')
+    warnings += placed_blocks(gone)
+    if '--strict' in argv:
+        errors, warnings = errors + warnings, []
+    for w in warnings:
+        print('WARN', w)
     for e in errors:
         print('FAIL', e)
-    print(f'{len(files)} palettes, {len(errors)} problems')
+    print(f'{len(files)} palettes, {len(errors)} problems, {len(warnings)} warnings')
     return 1 if errors else 0
 
 
