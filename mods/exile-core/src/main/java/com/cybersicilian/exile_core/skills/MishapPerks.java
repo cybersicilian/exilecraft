@@ -2,6 +2,12 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -13,16 +19,19 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.level.ExplosionKnockbackEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Perks for when things go wrong (#2421), each on one event:
@@ -34,12 +43,20 @@ import net.neoforged.neoforge.event.level.ExplosionKnockbackEvent;
  *   <li><b>Cursed's Bad Luck Charm</b>: a creature that strikes you in melee may drop its weapon ({@link #FUMBLE};
  *       never a boss).</li>
  *   <li><b>Getting Ambushed's Back to the Wall</b>: with a solid block at your back, a blow from behind doesn't land.</li>
+ *   <li><b>Getting Ambushed's Counter-Ambush</b>: struck from behind, your next melee blow within {@link #COUNTER}
+ *       ticks is a critical.</li>
+ *   <li><b>Getting Ambushed's Jumpy</b>: a hostile within {@link #JUMPY_REACH} blocks that you can't see rustles, heard from
+ *       where it is (you alone hear it).</li>
+ *   <li><b>Falling's Comet</b>: a fall of {@link #COMET_FALL} blocks or more with both hands empty hurts you nothing and
+ *       throws the creatures around the landing clear.</li>
+ *   <li><b>Cursed's Thirteen</b>: every thirteenth blow a creature lands on you, it takes instead.</li>
  * </ul>
  */
 public final class MishapPerks {
     public static final String SOFT_TARGET = "falling.soft_target", SPRING_HEELS = "falling.spring_heels",
             HIT_THE_DECK = "bomb_squad.hit_the_deck", BAD_LUCK_CHARM = "cursed.bad_luck_charm",
-            BACK_TO_THE_WALL = "getting_ambushed.back_to_the_wall";
+            BACK_TO_THE_WALL = "getting_ambushed.back_to_the_wall", COUNTER_AMBUSH = "getting_ambushed.counter_ambush",
+            JUMPY = "getting_ambushed.jumpy", COMET = "falling.comet", THIRTEEN = "cursed.thirteen";
     /** Falls shorter than this many blocks hurt nobody, so they pass nothing on and bounce no one. */
     static final float SAFE_FALL = 3.0F;
     /** Spring Heels: the share of the fall's height the bounce gives back. */
@@ -52,6 +69,17 @@ public final class MishapPerks {
     static final double FUMBLE = 0.1;
     /** Back to the Wall: how far behind (in the look's opposite direction) a blow counts as from behind. */
     static final double BEHIND = -0.3;
+    /** Counter-Ambush: ticks after a blow from behind that your own blow is a critical. */
+    static final int COUNTER = 20;
+    /** Jumpy: how near an unseen hostile rustles, and how often (ticks) the player listens. */
+    static final double JUMPY_REACH = 6;
+    static final int JUMPY_EVERY = 40;
+    /** Comet: the fall it takes, and how far and hard the landing throws creatures, and what it does to them. */
+    static final float COMET_FALL = 30.0F, COMET_PUSH = 1.5F, COMET_HURT = 6.0F;
+    static final double COMET_REACH = 4;
+    /** Thirteen: the count of creature blows, in the player's saved data. */
+    static final String BLOWS = "exile_cursed_blows";
+    private static final Map<ServerPlayer, Long> ambushed = new WeakHashMap<>();
 
     private MishapPerks() {}
 
@@ -60,6 +88,8 @@ public final class MishapPerks {
         NeoForge.EVENT_BUS.addListener(MishapPerks::onBlastPush);
         NeoForge.EVENT_BUS.addListener(MishapPerks::onIncoming);
         NeoForge.EVENT_BUS.addListener(MishapPerks::onHurt);
+        NeoForge.EVENT_BUS.addListener(MishapPerks::onCrit);
+        NeoForge.EVENT_BUS.addListener(MishapPerks::onTick);
     }
 
     private static void onFall(LivingFallEvent e) {
@@ -72,6 +102,12 @@ public final class MishapPerks {
             e.setCanceled(true);
             return;
         }
+        if (e.getDistance() >= COMET_FALL && p.getMainHandItem().isEmpty() && p.getOffhandItem().isEmpty()
+                && ExileSkills.has(p, COMET)) {
+            comet(p);
+            e.setCanceled(true);
+            return;
+        }
         if (!ExileSkills.has(p, SOFT_TARGET)) return;
         List<LivingEntity> under = p.level().getEntitiesOfClass(LivingEntity.class,
                 p.getBoundingBox().expandTowards(0, -0.6, 0), le -> le != p && le.isAlive());
@@ -79,6 +115,19 @@ public final class MishapPerks {
         float damage = (e.getDistance() - SAFE_FALL) * e.getDamageMultiplier();
         under.get(0).hurt(p.damageSources().playerAttack(p), damage);
         e.setCanceled(true);
+    }
+
+    /** Comet's landing: every creature near is thrown out from it and hurt. */
+    private static void comet(ServerPlayer p) {
+        for (LivingEntity le : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(COMET_REACH),
+                le -> le != p && le.isAlive())) {
+            le.knockback(COMET_PUSH, p.getX() - le.getX(), p.getZ() - le.getZ());
+            le.hurtMarked = true;
+            le.hurt(p.damageSources().playerAttack(p), COMET_HURT);
+        }
+        if (p.level() instanceof ServerLevel level)
+            level.sendParticles(ParticleTypes.EXPLOSION, p.getX(), p.getY(), p.getZ(), 3, 1.0, 0.2, 1.0, 0);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.8F, 1.2F);
     }
 
     /** Spring Heels' landing blocks: a bed, hay, wool or slime at the feet or just under them. */
@@ -106,6 +155,39 @@ public final class MishapPerks {
         Entity from = source.getDirectEntity() != null ? source.getDirectEntity() : source.getEntity();
         if (from != null && from != p && fromBehind(p, from) && wallAtBack(p) && ExileSkills.has(p, BACK_TO_THE_WALL)) {
             e.setCanceled(true);
+            return;
+        }
+        if (from != null && from != p && fromBehind(p, from) && ExileSkills.has(p, COUNTER_AMBUSH))
+            ambushed.put(p, p.level().getGameTime());
+        if (source.getEntity() instanceof LivingEntity striker && striker != p && ExileSkills.has(p, THIRTEEN)) {
+            int blows = p.getPersistentData().getInt(BLOWS) + 1;
+            p.getPersistentData().putInt(BLOWS, blows % 13);
+            if (blows % 13 == 0) {
+                striker.hurt(p.damageSources().thorns(p), e.getAmount());
+                p.level().playSound(null, p.blockPosition(), SoundEvents.WITCH_CELEBRATE, SoundSource.PLAYERS, 0.6F, 1.3F);
+                e.setCanceled(true);
+            }
+        }
+    }
+
+    /** Counter-Ambush: a melee blow soon after one from behind is a critical. */
+    private static void onCrit(CriticalHitEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.isCriticalHit()) return;
+        Long at = ambushed.get(p);
+        if (at == null || p.level().getGameTime() - at > COUNTER || !ExileSkills.has(p, COUNTER_AMBUSH)) return;
+        ambushed.remove(p);
+        e.setCriticalHit(true);
+        e.setDamageMultiplier(Math.max(e.getDamageMultiplier(), 1.5F));
+    }
+
+    /** Jumpy: an unseen hostile near you rustles where it stands; only you hear it. */
+    private static void onTick(PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % JUMPY_EVERY != 0 || !NicheActs.real(p)
+                || !ExileSkills.has(p, JUMPY)) return;
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(JUMPY_REACH),
+                m -> m instanceof Enemy && m.isAlive() && (fromBehind(p, m) || !p.hasLineOfSight(m)))) {
+            p.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AZALEA_LEAVES_STEP),
+                    SoundSource.HOSTILE, m.getX(), m.getY(), m.getZ(), 0.8F, 0.8F, p.getRandom().nextLong()));
         }
     }
 
