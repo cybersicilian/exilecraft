@@ -61,6 +61,8 @@ public final class ExileFrontier {
         com.cybersicilian.exile_commons.resident.verbs.Verbs.register("exile_frontier:chart", new com.cybersicilian.exile_frontier.delver.ChartDeep());
         com.cybersicilian.exile_commons.world.DailyTick.setArrivalFlagPredicate(
                 (level, flag) -> com.cybersicilian.exile_frontier.foundry.FoundryData.get(level.getServer()).hasFlag(flag));
+        // Rescued residents lodge in the Wake Hall's lodge until the player gives them a town (#2483).
+        com.cybersicilian.exile_commons.resident.Lodgings.setBeds(com.cybersicilian.exile_frontier.foundry.WakeLodge::beds);
         NeoForge.EVENT_BUS.register(NetherPortalLockout.class);
         NeoForge.EVENT_BUS.register(CutDrops.class);
         NeoForge.EVENT_BUS.register(FoundryWorld.class);

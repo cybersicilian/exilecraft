@@ -562,5 +562,12 @@
   "exile_commons.room_card.use.tomb": "The dead rest here",
   "exile_commons.trade.preserver": "Preserver",
   "exile_commons.room.market_hall": "market hall",
-  "exile_commons.room.cell": "cell"
+  "exile_commons.room.cell": "cell",
+  "exile_commons.arrival.seldom": "a rare day: their trade seldom comes to a new town",
+  "exile_commons.lodging.dark": "%s: %s",
+  "exile_commons.lodging.lacks.bedroom": "no free bedroom",
+  "exile_commons.lodging.lacks.room": "no room for their work",
+  "exile_commons.lodging.lacks.taken": "already has one of their trade",
+  "exile_commons.lodging.sets_out": "%s it is. I'll go now.",
+  "exile_commons.lodging.placed": "%s moves to %s"
 }

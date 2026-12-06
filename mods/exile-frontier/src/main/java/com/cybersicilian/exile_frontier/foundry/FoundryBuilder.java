@@ -98,6 +98,7 @@ public final class FoundryBuilder {
 
         List<CryoData.Pod> pods = new WakeHall(this).build(surface);
         new WakeLibrary(this).build(surface); // the antechamber in front of its door, where the guides are kept
+        new WakeLodge(this).build(surface); // the residential wing, where rescued people lodge until placed
         WakeGround.grade(this, surface); // banked down to the land or cut back to it, on a slope, not sheer
         spawn = new BlockPos(0, surface + 1, 5);
         Style forge = new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,

@@ -28,8 +28,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * the Ancient City (DnT's overhaul replaces the vanilla city under the same id). The first time a player walks into
  * an Ancient City he is found there, bound by the city's heart. While the Warden lives he won't move ("it hears the
  * door"); once it has fallen ({@code boss/warden}, the boss ladder's flag) talking to him sets {@code rescued/delver}
- * and he leaves for town, where he charts the next Ancient City ({@link ChartDeep}) and sells sculk parts. Talk
- * reaches him through {@code BoundCaptives}, as it does the Foundry's captives.
+ * and he goes to the Wake Hall's lodge until the player gives him a town ({@code Lodgings}). In his town he charts
+ * the next Ancient City ({@link ChartDeep}) and sells sculk parts. Talk reaches him through {@code BoundCaptives}, as
+ * it does the Foundry's captives.
  *
  * <p>He is seated once per world ({@code delver/seated}), never again: like the Mechanist, there is one of him.
  */
@@ -110,5 +111,6 @@ public final class DelverCaptive {
         Cue.say(captive, Component.translatable("exile_frontier.captive.delver.freed"));
         level.sendParticles(ParticleTypes.SCULK_SOUL, captive.getX(), captive.getY() + 1.0, captive.getZ(), 16, 0.3, 0.5, 0.3, 0.02);
         captive.discard();
+        com.cybersicilian.exile_commons.resident.Lodgings.sweep(level.getServer()); // to the Wake Hall's lodge
     }
 }

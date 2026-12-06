@@ -287,6 +287,11 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         if (player instanceof net.minecraft.server.level.ServerPlayer stopped && watch.interact(stopped)) {
             return InteractionResult.sidedSuccess(false);   // a guard stopping the wanted (law/watch)
         }
+        // A rescued resident lodging at the Wake Hall: their board of towns to move to (#2483).
+        if (player instanceof net.minecraft.server.level.ServerPlayer lodgerHost
+                && com.cybersicilian.exile_commons.resident.Lodgings.interact(server, this, lodgerHost)) {
+            return InteractionResult.sidedSuccess(false);
+        }
         if (checkRefusal(server, player)) return InteractionResult.sidedSuccess(false);
         Optional<SettlementData.Town> home = town(server);
         if (home.isPresent() && player instanceof net.minecraft.server.level.ServerPlayer commissioner && residentId()

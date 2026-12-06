@@ -478,6 +478,17 @@ public final class Settlement {
         return workSites.stream().filter(t -> people.stream().noneMatch(p -> t.equals(p.profession))).findFirst();
     }
 
+    /**
+     * Moves someone in from outside the daily step (a rescued specialist sent here from the Wake Hall's lodge,
+     * {@code Lodgings}): they take a free bedroom like any newcomer. False, and nobody moves, when none is free.
+     */
+    public boolean settle(Townsperson newcomer) {
+        if (freeBedrooms <= 0) return false;
+        arrive(newcomer);
+        TownEvents.arrived(this, newcomer);
+        return true;
+    }
+
     private Optional<UUID> arrive(Townsperson newcomer) {
         newcomer.spawnPending = true;
         people.add(newcomer);

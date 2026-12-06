@@ -48,8 +48,9 @@ public final class FoundryWorld {
     /** Holds the Foundry's chunks loaded while they generate in the background, on a dedicated server's first start. */
     private static final TicketType<ChunkPos> FOUNDRY_TICKET =
             TicketType.create("exile_frontier_foundry", Comparator.comparingLong(ChunkPos::toLong));
-    /** Chunks out from the centre the build writes into: the labyrinth's stone block, the Wake Hall and its grove. */
-    private static final int FOUNDRY_CHUNKS = (Math.max(FoundryLabyrinth.SPAN, WakeLibrary.SOUTH + WakeGrove.REACH) >> 4) + 1;
+    /** Chunks out from the centre the build writes into: the labyrinth's stone block, the Wake Hall, its grove and lodge. */
+    private static final int FOUNDRY_CHUNKS = (Math.max(Math.max(FoundryLabyrinth.SPAN, WakeLibrary.SOUTH + WakeGrove.REACH),
+            WakeLodge.EAST + 3 + WakeGround.REACH) >> 4) + 1;   // the lodge's graded ground reaches furthest east
     private static final ChunkPos CENTRE = new ChunkPos(0, 0);
     /** Building it, as a stage of making the world: its chunks counted, then the build. */
     private static final WorldPrep.Stage STAGE = WorldPrep.declare("exile_frontier:foundry", 60, 10, "Building the Sunken Foundry");
@@ -162,6 +163,7 @@ public final class FoundryWorld {
         FoundryBuilder.Layout layout = DropFreeBuild.run(overworld, () -> new FoundryBuilder(overworld).build());
         town.recordFoundry(layout.keeper(), layout.descent());
         town.recordSeals(layout.seals(), layout.top(), layout.bottom());
+        town.recordLodge(layout.spawn().getY() - 1); // the lodge shares the hall's floor
         CryoData.get(server).recordPods(layout.pods());
         WakeDevices.built(town);
         // The Wake Hall is where the world starts and where you come back to without a bed.

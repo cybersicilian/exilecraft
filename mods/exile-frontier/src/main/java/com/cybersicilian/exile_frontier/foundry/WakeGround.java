@@ -20,9 +20,9 @@ final class WakeGround {
 
     /** Grades the land round the hall and its library, whose floor is at {@code y}. */
     static void grade(FoundryBuilder b, int y) {
-        Earthworks.grade(b, WEST - REACH, NORTH - REACH, -WEST + REACH, SOUTH + REACH,
+        Earthworks.grade(b, WEST - REACH, NORTH - REACH, WakeLodge.EAST + 3 + REACH, SOUTH + REACH,
                 (x, z) -> founded(x, z) ? y : Grading.NONE, REACH);
-        for (int x = WEST; x <= -WEST; x++) {
+        for (int x = WEST; x <= WakeLodge.EAST + 3; x++) {
             for (int z = NORTH; z <= SOUTH; z++) {
                 if (founded(x, z)) {
                     Earthworks.clear(b, x, z, y + WakeHall.CLEARED + 1); // land standing over the plot's clearing
@@ -31,10 +31,10 @@ final class WakeGround {
         }
     }
 
-    /** Whether the hall or its library stands on (x, z): their plots, with the apron and the earth banked on them. */
+    /** Whether the hall, its library or its lodge stands on (x, z): their plots, with the aprons and banked earth. */
     static boolean founded(int x, int z) {
         boolean hall = Math.abs(x) <= -WEST && z >= NORTH && z <= -NORTH;
         boolean library = Math.abs(x) <= WakeLibrary.HALF + 3 && z >= WakeLibrary.NORTH && z <= SOUTH;
-        return hall || library;
+        return hall || library || WakeLodge.founded(x, z);
     }
 }

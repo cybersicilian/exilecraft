@@ -85,5 +85,6 @@ public final class BoundCaptives {
         Cue.say(captive, Component.translatable("exile_frontier.captive.mechanist.freed"));
         level.sendParticles(ParticleTypes.CLOUD, captive.getX(), captive.getY() + 1.0, captive.getZ(), 20, 0.3, 0.5, 0.3, 0.02);
         captive.discard();
+        com.cybersicilian.exile_commons.resident.Lodgings.sweep(level.getServer()); // to the Wake Hall's lodge
     }
 }

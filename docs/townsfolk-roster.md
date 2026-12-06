@@ -9,8 +9,8 @@ without any requirements"). Mechanics: `mods/exile-commons/docs/specialists.md`.
 
 Each dawn at most one person moves into a town with a free bedroom, in this order:
 
-1. **A specialist** whose arrival condition holds (a boss fallen, a captive freed, someone in town holding the right
-   thing). Fed town or not, as in Terraria.
+1. **A specialist** whose arrival condition holds (a boss fallen, someone in town holding the right thing). Fed
+   town or not, as in Terraria. A freed captive is the exception: they lodge until you place them (below).
 2. **A founder of a core trade** whose work site stands in town and whom nobody there works yet. Nothing else is
    asked: build a lectern into a house with a spare bed and a scribe arrives. A founder keeps the trade for good.
 3. **Anyone else**, only to a fed (two days of food a head) and content (mood 40+) town. They pick their job by pay.
@@ -98,6 +98,16 @@ Ian kept all seven proposed specialists (2026-11-29). Arrival order (`order`): W
 Realtor 12, Sapper 15, Mender 20, Herbalist 25, Archivist 30, Arcanist 35, Mechanist 40, Zoologist 45, Builder 50, Gunsmith 60,
 Delver 65, Hexer 70. Commons now keeps its own boss flags: any `#c:bosses` creature a player kills sets `killed/<mod>` and
 `killed/<mod>:<creature>` (Goety's bosses were added to the tag), so a specialist or ware can wait on any mod's boss.
+
+## Rescued residents lodge until placed (2026-12-06, #2483)
+
+Ian: rescued people "take residence in a residential wing off of the crypod hall until you give them a place to
+live", and once unlocked their professions "seldom show up in other settlements as well". A rescued resident is
+one whose file is `bound` (Archivist, Mechanist, Delver). Freed, they go to the **lodge**, a side barrow east of
+the Wake Hall with five bunks (only new worlds have it; older ones keep lodgers at the world spawn). Talk to a
+lodger and a board stands up beside them with every town: those with a free bedroom are lit and come first,
+nearest first; a dark one says what it lacks. Pick one and they move in, taking the bedroom. They never arrive by
+the daily step. From the rescue on, any other town gets one of their trade on about one ready day in 30.
 
 ## Defaults applied (DESIGN-CALLS)
 
