@@ -75,19 +75,27 @@ public final class KnapStrikeGameTest {
         }
         List<KnapTable.Pattern> heads = KnapTable.patternsFor(s);
         long mask = heads.get(0).mask();
-        int outX = -1, outY = -1, inX = -1, inY = -1;
+        int outX = -1, outY = -1;
+        List<int[]> kept = new java.util.ArrayList<>();
         for (int i = 0; i < KnapGrid.SIZE * KnapGrid.SIZE; i++) {
             int x = i % KnapGrid.SIZE, y = i / KnapGrid.SIZE;
-            boolean kept = (mask & KnapGrid.bit(x, y)) != 0;
-            if (!kept && outX < 0) { outX = x; outY = y; }
-            if (kept && inX < 0) { inX = x; inY = y; }
+            boolean keeps = (mask & KnapGrid.bit(x, y)) != 0;
+            if (!keeps && outX < 0) { outX = x; outY = y; }
+            if (keeps) kept.add(new int[] {x, y});
+        }
+        if (kept.size() < KnapGrid.BREAK_AT) {
+            h.fail("the head keeps fewer chips than it takes nicks to break");
+            return;
         }
         ServerPlayer p = MockPlayers.join(h, "clumsy_knapper");
         try {
             KnapSurfaceBlockEntity be = laid(h, s);
             be.strike(p, outX, outY);   // picks the first head: its outline now shows
-            be.strike(p, inX, inY);     // a chip the head keeps
-            h.assertTrue(h.getBlockState(AT).isAir(), "striking inside the head's outline did not ruin the stone");
+            // Knapping forgives (d7e0f50b): a chip the head keeps only nicks it, and the BREAK_AT-th nick breaks it.
+            for (int n = 0; n < KnapGrid.BREAK_AT - 1; n++) be.strike(p, kept.get(n)[0], kept.get(n)[1]);
+            h.assertFalse(h.getBlockState(AT).isAir(), "a nick short of the limit broke the stone");
+            be.strike(p, kept.get(KnapGrid.BREAK_AT - 1)[0], kept.get(KnapGrid.BREAK_AT - 1)[1]);
+            h.assertTrue(h.getBlockState(AT).isAir(), "the last nick inside the head's outline did not ruin the stone");
             h.assertFalse(p.getInventory().contains(st -> st.is(heads.get(0).result())), "a ruined stone gave a head");
             h.succeed();
         } finally {

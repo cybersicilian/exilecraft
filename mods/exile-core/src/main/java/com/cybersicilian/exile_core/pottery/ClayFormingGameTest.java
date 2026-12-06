@@ -47,9 +47,14 @@ public final class ClayFormingGameTest {
             Item piece = BuiltInRegistries.ITEM.get(be.result());
             ItemStack clay = new ItemStack(Items.CLAY_BALL, 64);
             long before = ExileXp.of(p).xp(Skill.CONSTRUCTION);
-            for (int pass = 0; pass < MAX_PASSES && !be.finished; pass++)
+            // Only the cells the working layer wants: a voxel the pattern doesn't want is a mistake to pinch, and the
+            // layer never matches while it stands (#2458).
+            for (int pass = 0; pass < MAX_PASSES && !be.finished; pass++) {
+                int y = be.form().workingLayer(be.pattern());
                 for (int x = 0; x < ClayPattern.SIZE && !be.finished; x++)
-                    for (int z = 0; z < ClayPattern.SIZE && !be.finished; z++) be.add(p, clay, x, z);
+                    for (int z = 0; z < ClayPattern.SIZE && !be.finished; z++)
+                        if (be.pattern().get(x, y, z) && be.form().workingLayer(be.pattern()) == y) be.add(p, clay, x, z);
+            }
             h.assertTrue(be.finished, "pressing every wanted cell never finished the piece");
             h.assertBlockPresent(Blocks.AIR, AT);
             h.assertItemEntityPresent(piece, AT, 2.0);
