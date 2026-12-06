@@ -206,6 +206,18 @@ weapon material in Act 10 and no new armour material in Acts 6, 7 and 10; no Art
     entry or shop listing gives nothing more. A copy whose id is not the registry's is removed (duplicates, creative).
     It drops into a grave like anything else, so others may take it. Destroyed or lost (lava, the void, a despawn,
     a deleted character), it returns to its source after 7 in-game days, to be made, found or bought again: never a hole.
+  - **Built (#2485, uncompiled):** Exile Core's `artefact` package holds the generic part: `ArtefactSpecs` reads
+    `data/<ns>/exile/artefacts/<id>.json` (`item`, `act`, `archetype`, `source` craft/find/buy, `plan`, `seller`,
+    `price`; name key `artefact.<ns>.<path>`); `ArtefactLedger` (SavedData) keeps each id's state from
+    `libs/exile-rules` `ArtefactState` (unmade, held, lost; lost returns after 7 days); `Artefacts` marks the stack
+    (component `exile_core:artefact`, id + token), claims, sweeps inventories every 2 s (claims pending stacks,
+    removes copies) and loses one whose item entity is destroyed. Finds use the loot function
+    `exile_core:artefact` (`{"artefact": "<id>"}`, after `exile_tinkers:legendary_grade`); Core's shop refuses a
+    listing made since and Rhev's Emporium lists one unmade Artefact per visit (seller `exile_legends:emporium`).
+    Exile Tinkers' `ArtefactPlans` puts a craft spec's prefab plan on the bench (graded by the fit, claimed as the
+    joint locks, refused once made), builds and grades found/bought ones, and keeps the mark in tool persistent data
+    so a Tinker Station rebuild keeps it. The ledger is keyed by id alone, so the history's generated artifacts
+    (docs/realms.md R9, #1425) can share it. No specs exist yet: the catalogue is #2486.
   - The five prefab weapons there are today (athame, briar sickle, cinderhew, kelpweave blade, thornbow) stay prefabs
     anyone may build (the athame is herbcraft's knife).
 

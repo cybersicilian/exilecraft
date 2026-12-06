@@ -108,6 +108,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.paint.Paints.init(modBus);   // paint on any placed block (#1555)
         com.cybersicilian.exile_core.artefact.Artefacts.init(modBus);   // one-per-server weapons (#2485)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.artefact.client.ArtefactTooltip.init();
+        com.cybersicilian.exile_core.artefact.Artefacts.init(modBus);   // one-per-server weapons (#2485)
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.artefact.client.ArtefactTooltip.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemTextClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemSubtitles.init();

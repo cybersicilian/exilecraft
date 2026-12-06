@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.shop;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.artefact.Artefacts;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.purse.Purse;
 import net.minecraft.network.FriendlyByteBuf;
@@ -95,12 +96,17 @@ public final class Shop {
             ItemStack ready = out.getItem();
             if (ready.isEmpty()) break;
             if (made > 0 && Purse.value(ready) == 0 && !fits(player.getInventory(), ready)) break;
+            if (Artefacts.refuses(player.server, ready)) {   // made by someone else since it was listed (#2485)
+                offer.setToOutOfStock();
+                break;
+            }
             ItemStack taken = out.remove(ready.getCount());
             out.onTake(player, taken);
             give(player, taken);
             made++;
         }
         returnPayment(player, m);
+        if (made > 0) Artefacts.sweep(player);   // a bought Artefact is claimed as it lands
         if (made > 0) {
             player.playNotifySound(SoundEvents.CHAIN_STEP, SoundSource.PLAYERS, 0.6F, 1.5F + player.getRandom().nextFloat() * 0.3F);
             sendUses(player, m);

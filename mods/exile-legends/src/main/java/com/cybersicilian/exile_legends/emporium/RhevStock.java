@@ -2,6 +2,8 @@ package com.cybersicilian.exile_legends.emporium;
 
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
+import com.cybersicilian.exile_core.artefact.ArtefactSpecs;
+import com.cybersicilian.exile_core.artefact.Artefacts;
 import com.cybersicilian.exile_core.progress.CutItems;
 import com.cybersicilian.exile_core.shop.ShopValues;
 import com.cybersicilian.exile_core.skills.SkillLevels;
@@ -56,7 +58,22 @@ final class RhevStock {
             long copper = Oddments.price(appraised, lot, s.markup(), s.floorCopper());
             offers.add(new MerchantOffer(cost(copper), more(copper), st, 1, 0, 0F));
         }
+        artefact(level, act, r).ifPresent(offers::add);
         return offers;
+    }
+
+    /** Rhev's seller id for bought Artefacts ({@code "seller": "exile_legends:emporium"}). */
+    static final ResourceLocation SELLER = ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "emporium");
+
+    /**
+     * One unmade Artefact of his, at most, per visit (#2485): pending until it is bought, and refused at the counter
+     * if someone else made it in the meantime.
+     */
+    private static Optional<MerchantOffer> artefact(ServerLevel level, int act, Random r) {
+        List<ArtefactSpecs.Spec> open = Artefacts.forSale(level.getServer(), SELLER, act);
+        if (open.isEmpty()) return Optional.empty();
+        ArtefactSpecs.Spec spec = open.get(r.nextInt(open.size()));
+        return Optional.of(new MerchantOffer(cost(spec.price()), more(spec.price()), Artefacts.pending(spec), 1, 0, 0F));
     }
 
     private static Optional<ItemStack> item(String id) {

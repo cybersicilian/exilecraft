@@ -73,7 +73,7 @@ def weapons(targets):
         if all(s.get(f"plating_{slot}") for slot in yardstick.ARMOUR_SLOTS):
             by_act_a[act].append(mid)
     artefacts, prefabs = collections.defaultdict(collections.Counter), collections.Counter()
-    for path in glob.glob(os.path.join(ROOT, targets["artefacts_dir"], "*.json")):
+    for path in glob.glob(os.path.join(ROOT, targets["artefacts_glob"]), recursive=True):
         art = json.load(open(path, encoding="utf-8"))
         artefacts[art["act"]][art["archetype"]] += 1
     for path in glob.glob(os.path.join(PREFABS, "*.json")):

@@ -10,8 +10,8 @@
   "armour_materials_per_act": 1,
   "artefacts_per_archetype_per_act": 3,
   "archetypes": ["melee", "ranged", "magic", "summoning"],
-  "_artefacts": "Artefact definitions are read from this folder (one JSON each, with act and archetype); none exist yet",
-  "artefacts_dir": "mods/exile-tinkers/src/main/resources/data/exile_tinkers/exile_tinkers/artefacts",
+  "_artefacts": "Artefact specs, read by Exile Core's ArtefactSpecs from data/<ns>/exile/artefacts in any mod (one JSON each, with act, archetype and source); none exist yet",
+  "artefacts_glob": "mods/*/src/main/resources/data/*/exile/artefacts/**/*.json",
   "_prefab_weapons": "prefab weapons anyone may build (not Artefacts), by item id and archetype; counted for information",
   "prefab_weapons": {
     "exile_tinkers:athame": "melee", "exile_tinkers:briar_sickle": "melee", "exile_tinkers:cinderhew": "melee",

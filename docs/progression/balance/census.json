@@ -21,7 +21,7 @@
       "magic",
       "summoning"
     ],
-    "artefacts_dir": "mods/exile-tinkers/src/main/resources/data/exile_tinkers/exile_tinkers/artefacts"
+    "artefacts_glob": "mods/*/src/main/resources/data/*/exile/artefacts/**/*.json"
   },
   "mobs": [
     {

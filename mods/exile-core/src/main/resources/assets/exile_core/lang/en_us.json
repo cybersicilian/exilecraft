@@ -1460,6 +1460,8 @@
   "exile_core.ledger.button": "The Ledger [%s]",
   "exile_core.ledger.unread": "Something new is written in it",
   "tooltip.exile_core.fuel": "Fuel: %s (%s s at %s)",
+  "tooltip.exile_core.artefact": "✦ Artefact: the only one",
+  "tooltip.exile_core.artefact.pending": "✦ Artefact: yours when you take it, if nobody makes it first",
   "tooltip.exile_core.measure": "Holds %s of %s mB",
   "tooltip.exile_core.fish_undersized": "Undersized: keep from %s cm; at Fishing 45, crouch and use toward water to let it go",
   "exile_core.nearby.title": "Nearby (%s blocks)",
