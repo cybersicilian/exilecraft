@@ -11,7 +11,6 @@ import net.minecraft.world.level.Level;
 import com.cybersicilian.exile_core.ExileCore;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 
 /**
@@ -29,15 +28,7 @@ public final class Greenhouses {
 
     private Greenhouses() {}
 
-    /** Registers itself on both buses, so {@code ExileCore} needs no line for it. */
-    @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
-    public static final class ModEvents {
-        private ModEvents() {}
-
-        @SubscribeEvent
-        public static void gameTests(RegisterGameTestsEvent e) { e.register(GreenhouseGameTest.class); }
-    }
-
+    /** Registers itself on the game bus, so {@code ExileCore} needs no line for it. */
     @EventBusSubscriber(modid = ExileCore.MODID)
     public static final class GameEvents {
         private GameEvents() {}

@@ -16,13 +16,12 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
-import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Forming's registrations (#2298): the part and master blocks (no items: they only ever stand in a formed machine),
- * their block entities, the {@code form} table, the strike, the GameTests and the client renderer.
+ * their block entities, the {@code form} table, the strike and the client renderer.
  */
 public final class FormRegistry {
     private FormRegistry() {}
@@ -52,7 +51,6 @@ public final class FormRegistry {
         BLOCK_ENTITIES.register(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FormTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener(FormEvents::onRightClickBlock);
-        modBus.addListener((RegisterGameTestsEvent e) -> e.register(FormGameTest.class));
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.multiblock.form.client.FormClient.init(modBus);
     }
 }

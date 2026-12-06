@@ -38,6 +38,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
@@ -45,8 +46,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * stove stoked, wheat inside grows in a frost where the same wheat outside stops, and not while the stove is cold;
  * unforming takes the climate away and leaves the crops standing. The machine is a stand-in for the master block
  * entity, so the test needs only the behaviour; a strike with the hammer and breaking a pane are the form step's own
- * test (#2298). Registered by {@link Greenhouses#init}.
+ * test (#2298).
  */
+@GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class GreenhouseGameTest {
     private static final ResourceLocation SMALL = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "greenhouse_5x5");

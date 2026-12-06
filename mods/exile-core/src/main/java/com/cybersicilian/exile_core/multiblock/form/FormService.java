@@ -17,6 +17,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -78,10 +79,15 @@ public final class FormService {
      * or shows the nearest candidate's missing blocks to the player, or does nothing when the block belongs to no frame.
      */
     public static Outcome strike(ServerLevel level, BlockPos struck, Player player, ItemStack tool) {
+        return strike(level, struck, player, spec -> toolMatches(spec.tool(), tool));
+    }
+
+    /** The strike with the tool test given: GameTests on a runtime with no hammer item pass {@code spec -> true}. */
+    static Outcome strike(ServerLevel level, BlockPos struck, Player player, Predicate<FormSpec> struckWith) {
         BlockLookup around = MultiblockService.lookup(level, struck);
         Candidate bestFor = null;
         FormSearch.Missing best = null;
-        for (Candidate c : candidates(tool)) {
+        for (Candidate c : candidates(struckWith)) {
             int r = 2 * c.def().reach();
             if (!level.hasChunksAt(struck.offset(-r, 0, -r), struck.offset(r, 0, r))) continue;
             Optional<FormSearch.Result> result = FormSearch.strike(c.def().pattern(), around);
@@ -99,10 +105,10 @@ public final class FormService {
         return Outcome.NONE;
     }
 
-    private static List<Candidate> candidates(ItemStack tool) {
+    private static List<Candidate> candidates(Predicate<FormSpec> struckWith) {
         List<Candidate> out = new ArrayList<>();
         FormTable.INSTANCE.all().forEach((id, spec) -> {
-            if (toolMatches(spec.tool(), tool)) MultiblockTable.INSTANCE.get(id).ifPresent(def -> out.add(new Candidate(id, def, spec)));
+            if (struckWith.test(spec)) MultiblockTable.INSTANCE.get(id).ifPresent(def -> out.add(new Candidate(id, def, spec)));
         });
         out.sort(Comparator.comparingInt(Candidate::size).reversed().thenComparing(c -> c.id().toString()));
         return out;

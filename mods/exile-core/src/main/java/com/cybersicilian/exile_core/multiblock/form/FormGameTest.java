@@ -11,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -30,9 +31,9 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Forming in a running server (#2298; {@code runGameTestServer}). Each test builds the trip hammer forge
- * ({@code data/exile_core/exile/multiblocks/trip_hammer_forge.json}) facing south from each key's first matcher, then
- * strikes it with the first item of {@code #exile_core:forming_hammers}. Without that definition or any hammer the
+ * Forming in a running server (#2298; {@code runGameTestServer}). Each test builds the first of {@link #IDS} whose
+ * every key's first matcher is loaded, facing south, then strikes it with the first item of
+ * {@code #exile_core:forming_hammers} (past the tool test where no hammer is loaded). Without such a definition the
  * tests pass as skipped. Each runs in a batch of its own so frames never overlap, and clears its frame at the end.
  */
 @GameTestHolder(ExileCore.MODID)
@@ -40,82 +41,117 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class FormGameTest {
     private FormGameTest() {}
 
-    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "trip_hammer_forge");
+    /**
+     * The machines tried, in order: the trip hammer forge, then the 1x1x1 kiln. The forge needs Create's shaft and fan,
+     * which a plain Core run doesn't load, so the kiln (bricks and Core's own hatch) carries the tests there.
+     */
+    private static final List<ResourceLocation> IDS = List.of(
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "trip_hammer_forge"),
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "kiln_1"));
 
     /** A built frame, in test coordinates: the controller, the replaced cells' blocks, the cell to strike, the hammer. */
-    private record Frame(BlockPos controller, Map<BlockPos, BlockState> placed, BlockPos struck, ItemStack hammer,
+    private record Frame(ResourceLocation id, BlockPos controller, Map<BlockPos, BlockState> placed, BlockPos struck, ItemStack hammer,
                          MultiblockPattern.Bounds bounds) {}
 
     @GameTest(template = "empty", batch = "exile_form_strike")
     public static void aStruckFrameForms(GameTestHelper h) {
-        Frame f = build(h);
-        if (f == null) return;
-        h.assertTrue(strike(h, f) == FormService.Outcome.FORMED, "a complete frame did not form");
-        h.assertBlockPresent(FormRegistry.MASTER.get(), f.controller());
-        f.placed().keySet().forEach(p -> { if (!p.equals(f.controller())) h.assertBlockPresent(FormRegistry.PART.get(), p); });
-        clear(h, f);
-        h.succeed();
+        forEachMachine(h, f -> {
+            h.assertTrue(strike(h, f) == FormService.Outcome.FORMED, f.id() + ": a complete frame did not form");
+            h.assertBlockPresent(FormRegistry.MASTER.get(), f.controller());
+            f.placed().keySet().forEach(p -> { if (!p.equals(f.controller())) h.assertBlockPresent(FormRegistry.PART.get(), p); });
+        });
     }
 
     @GameTest(template = "empty", batch = "exile_form_break")
     public static void breakingOnePartGivesTheFrameBack(GameTestHelper h) {
-        Frame f = build(h);
-        if (f == null) return;
-        h.assertTrue(strike(h, f) == FormService.Outcome.FORMED, "a complete frame did not form");
-        h.getLevel().destroyBlock(h.absolutePos(f.struck()), true);
-        f.placed().forEach((p, state) -> { if (!p.equals(f.struck())) h.assertBlockPresent(state.getBlock(), p); });
-        h.assertBlockNotPresent(FormRegistry.PART.get(), f.struck());
-        AABB around = new AABB(h.absolutePos(f.struck())).inflate(2);
-        h.assertFalse(h.getLevel().getEntitiesOfClass(ItemEntity.class, around).isEmpty(), "the broken cell's block did not drop");
-        clear(h, f);
-        h.succeed();
+        forEachMachine(h, f -> {
+            h.assertTrue(strike(h, f) == FormService.Outcome.FORMED, f.id() + ": a complete frame did not form");
+            h.getLevel().destroyBlock(h.absolutePos(f.struck()), true);
+            f.placed().forEach((p, state) -> { if (!p.equals(f.struck())) h.assertBlockPresent(state.getBlock(), p); });
+            h.assertBlockNotPresent(FormRegistry.PART.get(), f.struck());
+            AABB around = new AABB(h.absolutePos(f.struck())).inflate(2);
+            h.assertFalse(h.getLevel().getEntitiesOfClass(ItemEntity.class, around).isEmpty(), f.id() + ": the broken cell's block did not drop");
+        });
     }
 
     @GameTest(template = "empty", batch = "exile_form_incomplete")
     public static void anIncompleteFrameDoesNotForm(GameTestHelper h) {
-        Frame f = build(h);
-        if (f == null) return;
-        BlockPos gap = f.placed().keySet().stream().filter(p -> !p.equals(f.struck()) && !p.equals(f.controller())).reduce((a, b) -> b).orElse(null);
-        if (gap == null) { clear(h, f); h.succeed(); return; }
-        h.setBlock(gap, Blocks.AIR);
-        h.assertTrue(strike(h, f) != FormService.Outcome.FORMED, "a frame with a gap formed");
-        h.assertBlockNotPresent(FormRegistry.MASTER.get(), f.controller());
-        clear(h, f);
+        forEachMachine(h, f -> {
+            BlockPos gap = f.placed().keySet().stream().filter(p -> !p.equals(f.struck()) && !p.equals(f.controller())).reduce((x, y) -> y).orElse(null);
+            if (gap == null) return;
+            h.setBlock(gap, Blocks.AIR);
+            h.assertTrue(strike(h, f) != FormService.Outcome.FORMED, f.id() + ": a frame with a gap formed");
+            h.assertBlockNotPresent(FormRegistry.MASTER.get(), f.controller());
+        });
+    }
+
+    /** Strikes with the hammer, or past the tool test when this runtime has no hammer item (a Core run without Tinkers). */
+    private static FormService.Outcome strike(GameTestHelper h, Frame f) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        return f.hammer().isEmpty() ? FormService.strike(h.getLevel(), h.absolutePos(f.struck()), player, spec -> true)
+                : FormService.strike(h.getLevel(), h.absolutePos(f.struck()), player, f.hammer());
+    }
+
+    /**
+     * Runs the check on every machine of {@link #IDS} that can be placed here, one at a time on the same ground, and
+     * succeeds; with none placeable the test passes as skipped.
+     */
+    private static void forEachMachine(GameTestHelper h, Consumer<Frame> check) {
+        List<ResourceLocation> ids = IDS.stream().filter(FormGameTest::placeable).toList();
+        Optional<ItemStack> hammer = BuiltInRegistries.ITEM.getTag(FormRegistry.FORMING_HAMMERS)
+                .flatMap(set -> set.stream().findFirst()).map(item -> new ItemStack(item.value()));
+        if (ids.isEmpty()) {
+            ExileCore.LOGGER.warn("Form GameTest skipped: none of {} placeable with a form block", IDS);
+            h.succeed();
+            return;
+        }
+        if (hammer.isEmpty()) ExileCore.LOGGER.info("Form GameTest: no item in #exile_core:forming_hammers here; striking past the tool test");
+        for (ResourceLocation id : ids) {
+            ExileCore.LOGGER.info("Form GameTest: {}", id);
+            Frame f = build(h, id, hammer.orElse(ItemStack.EMPTY));
+            check.accept(f);
+            clear(h, f);
+        }
         h.succeed();
     }
 
-    private static FormService.Outcome strike(GameTestHelper h, Frame f) {
-        Player player = h.makeMockPlayer(GameType.SURVIVAL);
-        return FormService.strike(h.getLevel(), h.absolutePos(f.struck()), player, f.hammer());
-    }
-
-    /** Builds the frame at rotation 0; null (and the test passed as skipped) when the definition or a hammer is missing. */
-    @Nullable
-    private static Frame build(GameTestHelper h) {
-        Optional<MultiblockDefinition> def = MultiblockTable.INSTANCE.get(ID);
-        Optional<FormSpec> spec = FormTable.INSTANCE.get(ID);
-        Optional<ItemStack> hammer = BuiltInRegistries.ITEM.getTag(FormRegistry.FORMING_HAMMERS)
-                .flatMap(set -> set.stream().findFirst()).map(item -> new ItemStack(item.value()));
-        if (def.isEmpty() || spec.isEmpty() || hammer.isEmpty()) {
-            ExileCore.LOGGER.warn("Form GameTest skipped: definition {}, form block or forming hammer missing", ID);
-            h.succeed();
-            return null;
-        }
-        MultiblockPattern pattern = def.get().pattern();
+    /** Builds the machine's frame at rotation 0 from each key's first matcher. */
+    private static Frame build(GameTestHelper h, ResourceLocation id, ItemStack hammer) {
+        MultiblockPattern pattern = MultiblockTable.INSTANCE.get(id).orElseThrow().pattern();
+        FormSpec spec = FormTable.INSTANCE.get(id).orElseThrow();
         MultiblockPattern.Bounds b = pattern.bounds(0);
         BlockPos controller = new BlockPos(2 - b.minX(), 1 - b.minY(), 2 - b.minZ());
         place(h, controller, pattern.keys().get(pattern.controller()));
         for (MultiblockPattern.Cell c : pattern.cells(0)) place(h, controller.offset(c.dx(), c.dy(), c.dz()), pattern.keys().get(c.key()));
         Map<BlockPos, BlockState> placed = new LinkedHashMap<>();
         BlockPos struck = controller;
-        for (FormLayout.PartCell c : new FormLayout(pattern, 0, spec.get()).cells()) {
+        for (FormLayout.PartCell c : new FormLayout(pattern, 0, spec).cells()) {
             BlockPos p = controller.offset(c.dx(), c.dy(), c.dz());
             BlockState s = h.getBlockState(p);
             if (s.isAir() && !p.equals(controller)) continue;
             placed.put(p, s);
             if (struck.equals(controller) && !p.equals(controller)) struck = p;
         }
-        return new Frame(controller, placed, struck, hammer.get(), b);
+        return new Frame(id, controller, placed, struck, hammer, b);
+    }
+
+    /** Whether the definition exists, has a form block, and every key's first matcher names a loaded block. */
+    private static boolean placeable(ResourceLocation id) {
+        Optional<MultiblockDefinition> def = MultiblockTable.INSTANCE.get(id);
+        if (def.isEmpty() || FormTable.INSTANCE.get(id).isEmpty()) return false;
+        for (List<BlockMatcher> matchers : def.get().pattern().keys().values()) {
+            if (matchers == null || matchers.isEmpty()) continue;
+            BlockMatcher m = matchers.get(0);
+            ResourceLocation block = ResourceLocation.tryParse(m.value());
+            boolean ok = switch (m.kind()) {
+                case EXACT -> block != null && BuiltInRegistries.BLOCK.containsKey(block);
+                case TAG -> block != null && BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK, block))
+                        .map(set -> set.size() > 0).orElse(false);
+                case AIR, ANY -> true;
+            };
+            if (!ok) return false;
+        }
+        return true;
     }
 
     /** Puts a cell's first matcher's block there (a tag's first block); air and "any" cells are left empty. */
