@@ -93,12 +93,20 @@ public final class CombatEvents {
 
     /** The skill a hit trains: thrown Throwing, shot from a gun Gunnery, any other shot Archery, else the melee class. */
     public static Skill skillFor(DamageSource source, ServerPlayer attacker) {
-        if (source.getDirectEntity() instanceof Projectile shot) {
-            if (shot.getType().is(THROWN)) return Skill.THROWING;
-            if (shot.getType().is(ROUNDS) || attacker.getMainHandItem().is(GUNS)) return Skill.GUNNERY;
-            return Skill.ARCHERY;
-        }
+        if (source.getDirectEntity() instanceof Projectile shot) return shotSkill(shot, attacker);
         return classOf(attacker.getMainHandItem());
+    }
+
+    /** Whether a projectile is a weapon's shot (an arrow or bolt, a thrown weapon, a gun's round), not a pearl or a hook. */
+    public static boolean isWeaponShot(Projectile shot) {
+        return shot instanceof net.minecraft.world.entity.projectile.AbstractArrow || shot.getType().is(THROWN) || shot.getType().is(ROUNDS);
+    }
+
+    /** The ranged skill behind a shot: thrown Throwing, a round or a gun in hand Gunnery, any other shot Archery. */
+    public static Skill shotSkill(Projectile shot, ServerPlayer shooter) {
+        if (shot.getType().is(THROWN)) return Skill.THROWING;
+        if (shot.getType().is(ROUNDS) || shooter.getMainHandItem().is(GUNS)) return Skill.GUNNERY;
+        return Skill.ARCHERY;
     }
 
     /** Summoning for a whip, Warrior for any other melee weapon, else null (bare hands and tools train nothing). */

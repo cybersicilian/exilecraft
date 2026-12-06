@@ -37,7 +37,8 @@ public final class ArcheryVolleys {
     static final double STEEP = 0.8;
     /** The spread of a volley's arrows, as a share of the loosed arrow's speed. */
     static final double SPREAD = 0.12;
-    private static final String VOLLEY_TAG = "exile_volley";
+    /** Marks a Rain volley's arrows: no second volley, and no aim stray of their own (combat/RangedAim). */
+    public static final String VOLLEY_TAG = "exile_volley";
 
     private ArcheryVolleys() {}
 
