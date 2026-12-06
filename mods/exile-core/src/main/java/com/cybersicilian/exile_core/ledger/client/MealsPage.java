@@ -18,6 +18,7 @@ import com.cybersicilian.exile_core.ledger.LedgerView;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -28,7 +29,7 @@ import net.minecraft.world.item.Items;
 
 /**
  * The Meals page: calories and the four nutrients on the left with a good table's effects still on you, and on the
- * right the reckoning (meals x home = all skill XP) set out as a sum, with the meals behind it. A meal the diner's
+ * right the one multiplier on all skill XP (its parts, meals x home, in its tooltip), with the meals behind it. A meal the diner's
  * species relishes or can't stomach (#1791) carries a small mark, its figure on hover.
  */
 final class MealsPage {
@@ -59,11 +60,7 @@ final class MealsPage {
             c.right(String.format(Locale.ROOT, "%.0f", m.nutrients()[i]), x + w(), y, FADED);
             y += 11;
         }
-        y += 4;
-        factor(c, x, y, "density", m.density(), false);
-        factor(c, x, y + 10, "balance", m.balance(), true);
-        factor(c, x, y + 20, "variety", m.variety(), true);
-        y += 34;
+        y += 6;
         for (LedgerView.TableLine t : c.view().table()) {   // a good table's effects still on you
             if (y > c.bottom() - 10) break;
             c.text(Component.translatable("exile_core.table_effect." + t.effect()), x, y, GOLD);
@@ -73,21 +70,13 @@ final class MealsPage {
         reckoning(c, m, c.rx(), c.top());
     }
 
+    /** The one figure that matters, all skill XP; how meals and home make it is in its tooltip (#1412). */
     private static void reckoning(LedgerCtx c, LedgerView.Meals m, int x, int y) {
         c.header(tr("reckoning"), x);
         y += 20;
-        c.text(tr(m.needsOff() ? "meals_lich" : "meals"), x, y, INK);
-        c.right(mult(m.meals()), x + w() - 2, y, INK);
-        c.hot().add(x, y - 1, w(), 10, null, List.of(tr(m.needsOff() ? "meals_lich_tip" : "meals_tip")));
-        y += 10;
-        c.text(tr("home", String.format(Locale.ROOT, "%.1f", m.homeScore())), x, y, INK);
-        c.right(mult(m.home()), x + w() - 2, y, INK);
-        c.hot().add(x, y - 1, w(), 10, null, List.of(tr("home_tip")));
-        y += 11;
-        c.g().fill(x, y, x + w(), y + 1, INK);
-        y += 4;
         c.text(tr("all_xp"), x, y, RESONANT);
         c.right(mult(m.total()), x + w() - 2, y, RESONANT);
+        c.hot().add(x, y - 1, w(), 10, null, parts(m));
         y += 16;
         c.text(tr("recent_meals"), x, y, INK);
         y += 11;
@@ -133,9 +122,25 @@ final class MealsPage {
         }
     }
 
-    private static void factor(LedgerCtx c, int x, int y, String key, double v, boolean isMult) {
-        c.text(tr(key), x, y, INK);
-        c.right(isMult ? mult(v) : String.format(Locale.ROOT, "%.0f%%", v * 100), x + w(), y, FADED);
-        c.hot().add(x, y - 1, w(), 10, null, List.of(tr(key + "_tip")));
+    /** The multiplier's parts: meals (density, balance, variety) times home, each with what moves it. */
+    private static List<Component> parts(LedgerView.Meals m) {
+        List<Component> tip = new ArrayList<>();
+        tip.add(tr(m.needsOff() ? "meals_lich" : "meals").copy().append(" " + mult(m.meals())));
+        if (m.needsOff()) tip.add(note(tr("meals_lich_tip")));
+        else {
+            tip.add(part("density", String.format(Locale.ROOT, "%.0f%%", m.density() * 100)));
+            tip.add(part("balance", mult(m.balance())));
+            tip.add(part("variety", mult(m.variety())));
+            tip.add(note(tr("meals_tip")));
+        }
+        tip.add(tr("home", String.format(Locale.ROOT, "%.1f", m.homeScore())).copy().append(" " + mult(m.home())));
+        tip.add(note(tr("home_tip")));
+        return tip;
     }
+
+    private static Component part(String key, String value) {
+        return Component.literal("  ").append(tr(key)).append(" " + value + ": ").append(tr(key + "_tip")).withStyle(ChatFormatting.GRAY);
+    }
+
+    private static Component note(Component c) { return c.copy().withStyle(ChatFormatting.DARK_GRAY); }
 }

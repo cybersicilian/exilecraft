@@ -60,6 +60,13 @@
     "text": "exile_core.hint.process.appliance",
     "tooltip": true
   },
+  "flame_test": {
+    "trigger": "look",
+    "match": "#exile_core:workshop/lab/hearth",
+    "text": "exile_core.hint.process.flame_test",
+    "order": 1,
+    "tooltip": true
+  },
   "cooks_table": {
     "trigger": "look",
     "match": "exile_core:cooks_table",
