@@ -364,6 +364,12 @@ public final class Houses {
         return h != null && h.dimension.equals(owner.level().dimension().location().toString());
     }
 
+    /** Whether this block is inside a room of the player's own home, in the dimension they stand in. */
+    public static boolean inHome(ServerPlayer owner, BlockPos at) {
+        HouseData.House h = HouseData.get(owner.server).of(Characters.id(owner));
+        return h != null && homeHere(owner) && h.rooms.stream().anyMatch(r -> r.holds(at));
+    }
+
     /** The room of their own home the player stands in, if a Realtor has yet to see it as it is now. */
     public static Optional<Viewing> viewing(ServerPlayer owner) {
         HouseData.House h = HouseData.get(owner.server).of(Characters.id(owner));
