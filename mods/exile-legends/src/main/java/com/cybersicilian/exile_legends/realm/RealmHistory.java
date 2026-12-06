@@ -15,6 +15,7 @@ import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -37,6 +38,11 @@ final class RealmHistory {
     private static final int PAGE = 400;
     /** Salience past which a line is major. */
     private static final int MAJOR = 80;
+    /**
+     * The land survey's version: a world still owed its history reuses the lands it read at an earlier start only if
+     * they were read by this one. Bump it when RealmLands or what it reads changes what a survey holds.
+     */
+    private static final int SURVEY = 1;
 
     private RealmHistory() {}
 
@@ -59,25 +65,21 @@ final class RealmHistory {
 
     private static void make(MinecraftServer server, RealmData data) {
         Optional<Prehistory.Ages> ages = RealmPeoples.INSTANCE.ages();
-        AtomicLong lands = new AtomicLong();   // the most heard so far: SurveyBar.pack
-        Optional<CompletableFuture<LandSurvey>> read = ExileServices.lands().survey(server, new LandSurveyor.Progress() {
-            @Override
-            public void found(int done, int total) {
-                lands.accumulateAndGet(SurveyBar.pack(0, done, total), Math::max);
-            }
-
-            @Override
-            public void read(int done, int total) {
-                lands.accumulateAndGet(SurveyBar.pack(1, done, total), Math::max);
-            }
-        });
-        if (ages.isEmpty() || RealmPeoples.INSTANCE.peoples().isEmpty() || read.isEmpty()) {
-            ExileLegends.LOG.warn("No history for this world: {}", read.isEmpty() ? "its map has no named regions" : "no peoples or ages in the data");
+        if (ages.isEmpty() || RealmPeoples.INSTANCE.peoples().isEmpty()) {
+            ExileLegends.LOG.warn("No history for this world: no peoples or ages in the data");
             return;
         }
-        STAGE.detail(Component.translatableWithFallback("exile_legends.ages.lands", "Reading the lands"));
-        if (!await(server, read.get()::isDone, () -> SurveyBar.show(STAGE, lands.get()))) return;
-        LandSurvey survey = read.get().join();
+        Optional<LandSurvey> kept = data.surveyed(SURVEY);
+        LandSurvey survey;
+        if (kept.isPresent()) {
+            survey = kept.get();
+            ExileLegends.LOG.info("The world's history: {} lands kept from an earlier start, not read again", survey.lands().size());
+        } else {
+            Optional<LandSurvey> read = survey(server);
+            if (read.isEmpty()) return;
+            survey = read.get();
+            data.surveyed(survey, SURVEY);
+        }
         SimService.Spec spec = Prehistory.spec(server.overworld().getSeed(), survey, RealmPeoples.INSTANCE.peoples(),
                 PeopleNames.peoples(), ages.get());
         ExileServices.sim().make(spec);
@@ -108,6 +110,33 @@ final class RealmHistory {
         RealmLore.flesh(server, spec, records, events, ages.get(), survey);   // story facts, off the server thread (#1658)
         ExileLegends.LOG.info("The world's history: {} lands, {} seasons, {} lines in the Chronicle, {} sites", survey.lands().size(),
                 spec.turns(), told.size(), records.sites().size());
+    }
+
+    /** The map read as lands (the slow part: every region's terrain); empty when it can't be or the server stops. */
+    private static Optional<LandSurvey> survey(MinecraftServer server) {
+        AtomicLong lands = new AtomicLong();   // the most heard so far: SurveyBar.pack
+        long began = System.nanoTime();
+        Optional<CompletableFuture<LandSurvey>> read = ExileServices.lands().survey(server, new LandSurveyor.Progress() {
+            @Override
+            public void found(int done, int total) {
+                lands.accumulateAndGet(SurveyBar.pack(0, done, total), Math::max);
+            }
+
+            @Override
+            public void read(int done, int total) {
+                lands.accumulateAndGet(SurveyBar.pack(1, done, total), Math::max);
+            }
+        });
+        if (read.isEmpty()) {
+            ExileLegends.LOG.warn("No history for this world: its map has no named regions");
+            return Optional.empty();
+        }
+        STAGE.detail(Component.translatableWithFallback("exile_legends.ages.lands", "Reading the lands"));
+        if (!await(server, read.get()::isDone, () -> SurveyBar.show(STAGE, lands.get()))) return Optional.empty();
+        LandSurvey survey = read.get().join();
+        ExileLegends.LOG.info("The world's history: {} lands read in {} s", survey.lands().size(),
+                String.format(Locale.ROOT, "%.1f", (System.nanoTime() - began) / 1e9));
+        return Optional.of(survey);
     }
 
     /** Takes in the simulation's news until it's done; false when the server stops or the simulation will not go on. */

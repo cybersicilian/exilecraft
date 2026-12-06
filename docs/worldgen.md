@@ -1199,6 +1199,7 @@ through minutes of the drainage read. Exile Core's `world/prep/WorldPrep` makes 
 | 0 | Opening the world | `ServerAboutToStartEvent` (`PrepLifecycle`) | no |
 | 10 | Laying out the rings | `RingInstaller` | no |
 | 20 | Opening the other dimensions | each level's `LevelEvent.Load` (its name as the detail) | no |
+| 25 | The ages before the Wake | Exile Legends `RealmHistory`: the land survey, then the simulation's centuries | regions read, then years |
 | 30 | Preparing the spawn area | `prepareLevels` (`mixin/world/PrepareLevelsMixin`) | the screen's own chunk count |
 | 35 | Reading the land for rivers and lakes | `Drainage` | cells |
 | 50 | Waking the world's systems | `ServerStartedEvent`, highest to lowest | no |
@@ -1214,7 +1215,18 @@ in small type "Step n of N" with the clock, the mod the server thread is in righ
 the server's latest INFO line (`PrepLog`). The log gets `World prep: ready in ... (stage times)` on both
 sides, so a dedicated server's start is measured too. A new world's first spawn is the Foundry's centre
 (`FoundryWorld.createSpawn`), so the spawn area is the Foundry's own ground, and in singleplayer the Foundry's chunks
-load together under a region ticket instead of one by one. MineTorio's starting patches and crude oil, which read
+load together under a region ticket instead of one by one.
+
+**The ages before the Wake** (2026-12-06, a new world measured 183 s, 171 s of it this stage): almost all of it is the
+land survey (Wilderness `RealmSurveyor`, every region's terrain read through `TerrainHeight` and `LevelTerrain`). Three
+things keep it short. `TerrainHeight` keeps its answers by column (`ColumnCache`, 16 MiB at most) and each thread keeps
+its last four noise cells open, so a column beside one already read costs the interpolation, not a new fill of the
+noise (`NoiseColumn.moveTo`; the answers are the ones a fresh column gives). A world still owed its history keeps the
+lands it read in its save (`RealmData.surveyed`, versioned by `RealmHistory.SURVEY`: bump it when the survey changes),
+so a start the simulation could not finish does not read the map again. And the simulation module takes a spec up to
+512 KiB (a full globe's lands came to 159 KB, over the old 64 KiB cap, so every such world was refused its history and
+read the map again at each start). The log gives `Land survey: ... the sweep N s, reading the regions N s`, so the
+slower part shows. MineTorio's starting patches and crude oil, which read
 their ground one chunk at a time after the start (about 20 s), are cut (Exile Compat's
 `minetorio.NoStartingPatchesMixin`; its ore patches were already off, factory-sim).
 

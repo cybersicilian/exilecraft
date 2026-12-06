@@ -22,8 +22,10 @@ const KEPT: i32 = 8;
 const LOOK: i32 = 400;
 
 /// Most worlds one identity may make, and the largest spec, so nobody spends the database on one caller (#1773).
+/// A full globe's lands came to 159 KB on 2026-12-06, so 64 KiB refused every real world its history; 512 KiB leaves
+/// room for a larger map and still bounds what one caller stores (8 worlds × 512 KiB).
 const WORLDS_EACH: usize = 8;
-const SPEC_BYTES: usize = 64 * 1024;
+const SPEC_BYTES: usize = 512 * 1024;
 
 /// Sets the key a server shows to make worlds (#1773). The first caller keeps the gate; only it may change the key
 /// after. Whoever publishes the database sets it straight away; until then the gate stands open, as on a local server.

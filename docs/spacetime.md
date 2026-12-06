@@ -204,6 +204,8 @@ fixtures the Java prints, before any Java is deleted.
 3. **The module and the link** (L): done (closed), [libs/exile-sim/module](../libs/exile-sim/module/README.md) and
    `rules.sim` in `libs/exile-rules`. #1421 and #1423 build on it. [#1755](https://github.com/cybersicilian/exilecraft/issues/1755)
    Who may make worlds: a server key, done 2026-12-04 ([#1773](https://github.com/cybersicilian/exilecraft/issues/1773)).
+   A spec may be 512 KiB (was 64 KiB until 2026-12-06: a full globe's lands are about 159 KB, so every real world was
+   refused its history); a database published before then still refuses, until `/exile sim setup` publishes the new module.
 4. **Story rules in Rust** (L): about 7,900 lines of Java `story` (76 files, 2026-12-05), last because sessions are still extending it; then the
    Java of both packages goes. Skald ([quest-script.md](quest-script.md), #1722) compiles scripts to Java today: its IR
    JSON runs in the module, and whether it also needs a Rust target is settled here. [#1756](https://github.com/cybersicilian/exilecraft/issues/1756)
