@@ -43,13 +43,19 @@ public final class DistrictHand extends Work {
     /** Which district each trade works. */
     static final Map<String, DistrictKind> TRADES = Map.of("woodcutter", DistrictKind.WOODLOT, "farmer", DistrictKind.FIELD,
             "miner", DistrictKind.MINE, "shepherd", DistrictKind.PASTURE, "mason", DistrictKind.ROAD);
+    /** Each kind's tool, as the item tag {@code exile_command:district_tools/<kind>} lists it (data, #2466). */
+    static Predicate<ItemStack> tool(DistrictKind kind) {
+        net.minecraft.tags.TagKey<net.minecraft.world.item.Item> tag = ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_command", "district_tools/" + kind.id()));
+        return s -> s.is(tag);
+    }
+
     static final Map<DistrictKind, Craft> CRAFTS = Map.of(
-            DistrictKind.WOODLOT, new Craft(s -> s.is(ItemTags.AXES), Felling::next),
-            DistrictKind.FIELD, new Craft(s -> s.is(ItemTags.HOES), (level, d, lvl, from, stores) -> Farming.next(level, d, from)),
-            DistrictKind.MINE, new Craft(s -> s.is(ItemTags.PICKAXES), (level, d, lvl, from, stores) -> Mining.next(level, d, stores)),
-            DistrictKind.PASTURE, new Craft(s -> s.getItem() instanceof net.minecraft.world.item.ShearsItem
-                    || s.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_SHEAR), (level, d, lvl, from, stores) -> Herding.next(level, d, stores, from)),
-            DistrictKind.ROAD, new Craft(s -> s.is(ItemTags.SHOVELS), (level, d, lvl, from, stores) -> Paving.next(level, d, stores)));
+            DistrictKind.WOODLOT, new Craft(tool(DistrictKind.WOODLOT), Felling::next),
+            DistrictKind.FIELD, new Craft(tool(DistrictKind.FIELD), (level, d, lvl, from, stores) -> Farming.next(level, d, from)),
+            DistrictKind.MINE, new Craft(tool(DistrictKind.MINE), (level, d, lvl, from, stores) -> Mining.next(level, d, stores)),
+            DistrictKind.PASTURE, new Craft(tool(DistrictKind.PASTURE), (level, d, lvl, from, stores) -> Herding.next(level, d, stores, from)),
+            DistrictKind.ROAD, new Craft(tool(DistrictKind.ROAD), (level, d, lvl, from, stores) -> Paving.next(level, d, stores)));
     /** Ticks between strokes at trade level 1; each level takes one off, down to {@link #FASTEST}. */
     static final int STROKE = 14, FASTEST = 4;
     /** A district with nothing to do is looked at again after this many ticks, not every second. */

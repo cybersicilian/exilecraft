@@ -63,6 +63,21 @@ public final class Zoning {
         return true;
     }
 
+    /**
+     * Sets a district's peg (#2466) when the value fits its kind: a sapling for a woodlot, a crop seed for a field, one
+     * of the pit depths for a mine; "" puts it back to its default.
+     */
+    public static boolean peg(ServerPlayer player, Sessions.Session s, int id, String value) {
+        ServerLevel level = player.serverLevel();
+        if (level.dimension() != s.dimension() || !PostRules.commons()) return false;
+        Optional<CommonsDistricts.Book> book = CommonsDistricts.of(level, s.post());
+        Optional<Districts.District> d = book.flatMap(b -> b.districts().get(id));
+        if (d.isEmpty() || !com.cybersicilian.exile_command.role.work.DistrictPegs.fits(d.get().kind, value)) return false;
+        book.get().districts().peg(id, value);
+        CommonsDistricts.changed(level);
+        return true;
+    }
+
     /** The post's town's districts, for the view; empty without Commons or outside a town. */
     public static List<Districts.District> view(ServerLevel level, BlockPos post) {
         if (!PostRules.commons()) return List.of();

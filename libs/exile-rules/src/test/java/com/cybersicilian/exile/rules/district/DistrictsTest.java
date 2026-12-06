@@ -107,4 +107,19 @@ class DistrictsTest {
         assertEquals("Old Quarry", d.name());
         assertFalse(book.rename(d.id, "  "));
     }
+
+    @Test
+    void aPegSetsTheKindsSettingAndSurvivesARestore() {
+        Districts book = new Districts();
+        Districts.District d = book.paint(DistrictKind.MINE, 0, 0, 3, 3, ANYWHERE, 0, 0).orElseThrow();
+        assertEquals("", d.peg());
+        assertTrue(book.peg(d.id, " 12 "));
+        assertEquals("12", d.peg());
+        assertFalse(book.peg(d.id + 99, "8"));
+        assertFalse(book.peg(d.id, "x".repeat(65)));
+        Districts again = new Districts();
+        Districts.District back = again.restore(d.id, d.kind, d.name(), d.cells, d.width());
+        again.peg(back.id, d.peg());
+        assertEquals("12", back.peg());
+    }
 }

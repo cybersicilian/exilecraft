@@ -35,7 +35,7 @@ public final class DistrictNetwork {
      * its ground (item id, "" for none) and the durability it has left (0-100), today's units, and its lacks
      * ({@link DistrictStatus}).
      */
-    public record View(int id, String kind, String name, int width, long[] cells, DistrictStatus.Status status) {
+    public record View(int id, String kind, String name, int width, long[] cells, String peg, DistrictStatus.Status status) {
         static final StreamCodec<ByteBuf, View> CODEC = StreamCodec.of((buf, v) -> {
             ByteBufCodecs.VAR_INT.encode(buf, v.id);
             ByteBufCodecs.STRING_UTF8.encode(buf, v.kind);
@@ -43,6 +43,7 @@ public final class DistrictNetwork {
             ByteBufCodecs.VAR_INT.encode(buf, v.width);
             ByteBufCodecs.VAR_INT.encode(buf, v.cells.length);
             for (long l : v.cells) buf.writeLong(l);
+            ByteBufCodecs.STRING_UTF8.encode(buf, v.peg);
             DistrictStatus.Status s = v.status;
             ByteBufCodecs.VAR_INT.encode(buf, s.workers());
             ByteBufCodecs.STRING_UTF8.encode(buf, s.tool());
@@ -56,13 +57,14 @@ public final class DistrictNetwork {
             int width = ByteBufCodecs.VAR_INT.decode(buf);
             long[] cells = new long[Math.min(ByteBufCodecs.VAR_INT.decode(buf), 1 << 16)];
             for (int i = 0; i < cells.length; i++) cells[i] = buf.readLong();
+            String peg = ByteBufCodecs.STRING_UTF8.decode(buf);
             int workers = ByteBufCodecs.VAR_INT.decode(buf);
             String tool = ByteBufCodecs.STRING_UTF8.decode(buf);
             int wear = ByteBufCodecs.VAR_INT.decode(buf);
             long yield = ByteBufCodecs.VAR_LONG.decode(buf);
             List<String> lacks = new ArrayList<>();
             for (int i = Math.min(ByteBufCodecs.VAR_INT.decode(buf), 16); i > 0; i--) lacks.add(ByteBufCodecs.STRING_UTF8.decode(buf));
-            return new View(id, kind, name, width, cells, new DistrictStatus.Status(workers, tool, wear, yield, List.copyOf(lacks)));
+            return new View(id, kind, name, width, cells, peg, new DistrictStatus.Status(workers, tool, wear, yield, List.copyOf(lacks)));
         });
     }
 
@@ -102,6 +104,16 @@ public final class DistrictNetwork {
         public Type<Rename> type() { return TYPE; }
     }
 
+    /** A district row's peg set from the roster's Districts tab (#2466). */
+    public record Peg(int id, String value) implements CustomPacketPayload {
+        public static final Type<Peg> TYPE = new Type<>(ExileCommand.id("district_peg"));
+        public static final StreamCodec<ByteBuf, Peg> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Peg::id,
+                ByteBufCodecs.stringUtf8(64), Peg::value, Peg::new);
+
+        @Override
+        public Type<Peg> type() { return TYPE; }
+    }
+
     static void register(PayloadRegistrar r) {
         r.playToClient(Book.TYPE, Book.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.districts(msg)))
                 .playToServer(Paint.TYPE, Paint.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
@@ -112,6 +124,9 @@ public final class DistrictNetwork {
                 }))
                 .playToServer(Rename.TYPE, Rename.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) rename(p, msg);
+                }))
+                .playToServer(Peg.TYPE, Peg.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) peg(p, msg);
                 }));
     }
 
@@ -123,7 +138,7 @@ public final class DistrictNetwork {
         for (Districts.District d : Zoning.view(level, post)) {
             if (out.size() >= MAX_DISTRICTS) break;
             DistrictStatus.Status s = hall == null ? DistrictStatus.Status.NONE : DistrictStatus.of(level, hall, d);
-            out.add(new View(d.id, d.kind.id(), d.name(), d.width(), d.cells.pack(), s));
+            out.add(new View(d.id, d.kind.id(), d.name(), d.width(), d.cells.pack(), d.peg(), s));
         }
         return new Book(out);
     }
@@ -147,6 +162,13 @@ public final class DistrictNetwork {
             return;
         }
         PacketDistributor.sendToPlayer(p, list(p.serverLevel(), s.post()));
+    }
+
+    private static void peg(ServerPlayer p, Peg msg) {
+        Sessions.Session s = Sessions.get(p);
+        if (s == null) return;
+        if (!Zoning.peg(p, s, msg.id(), msg.value())) Cue.no(p);
+        else PacketDistributor.sendToPlayer(p, list(p.serverLevel(), s.post()));
     }
 
     private static void rename(ServerPlayer p, Rename msg) {

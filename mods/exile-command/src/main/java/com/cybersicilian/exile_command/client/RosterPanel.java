@@ -248,7 +248,7 @@ final class RosterPanel {
             return true;
         }
         if (districtsShown) {
-            districtTab.click(x, y, X + PAD, Y + PAD, districtRows());
+            districtTab.click(x, y, X + PAD, Y + PAD, districtRows(), button);
             return true;
         }
         int top = tableTop();

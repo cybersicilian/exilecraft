@@ -36,6 +36,19 @@ import net.minecraft.world.level.levelgen.Heightmap;
 final class Mining {
     /** How deep a pit goes until the Districts tab has its depth peg (#2463): capped by the footprint's rings. */
     static final int DEPTH = 6;
+    /** The depths a pit's peg steps through (#2466). */
+    public static final int[] DEPTHS = {4, 6, 8, 12, 16, 24};
+
+    /** The pit's depth: its peg's, else {@link #DEPTH}. */
+    static int depth(Districts.District mine) {
+        try {
+            int d = Integer.parseInt(mine.peg());
+            for (int ok : DEPTHS) if (ok == d) return d;
+        } catch (NumberFormatException ignored) {
+            // no peg: the default
+        }
+        return DEPTH;
+    }
     /** Most steps one job takes before the miner looks again (a ramp stretch is never split). */
     static final int BATCH = 32;
 
@@ -71,7 +84,7 @@ final class Mining {
         if (box[0] > box[2]) return Optional.empty();
         int top = top(level, box);
         boolean stairs = RampsCompat.loaded() && CoreStores.locate(level, stores, Hauler.STORES, s -> s.is(ItemTags.STAIRS)).isPresent();
-        List<PitPlan.Step> plan = PitPlan.plan(box[0], box[1], box[2], box[3], DEPTH);
+        List<PitPlan.Step> plan = PitPlan.plan(box[0], box[1], box[2], box[3], depth(mine));
         Set<Long> rampCells = new HashSet<>();
         for (PitPlan.Step s : plan) if (s.ramp()) rampCells.add(pos(top, s).asLong());
         List<PitPlan.Step> todo = new ArrayList<>();
@@ -92,7 +105,7 @@ final class Mining {
         if (box[0] > box[2]) return 0;
         int top = top(level, box);
         long n = 0;
-        for (PitPlan.Step s : PitPlan.plan(box[0], box[1], box[2], box[3], DEPTH)) if (!s.ramp() && diggable(level, pos(top, s))) n++;
+        for (PitPlan.Step s : PitPlan.plan(box[0], box[1], box[2], box[3], depth(mine))) if (!s.ramp() && diggable(level, pos(top, s))) n++;
         return n;
     }
 

@@ -60,6 +60,13 @@ final class Farming {
         return FieldPlan.Ground.OTHER;
     }
 
+    /** The crop the field's peg keeps (#2466), if it has one. */
+    static Optional<Item> pegged(Districts.District field) {
+        if (field.peg().isEmpty()) return Optional.empty();
+        return Optional.ofNullable(net.minecraft.resources.ResourceLocation.tryParse(field.peg()))
+                .flatMap(net.minecraft.core.registries.BuiltInRegistries.ITEM::getOptional);
+    }
+
     /** The seed this field sows now: its commonest crop's if the field keeps any, else any crop seed in season. */
     private static Predicate<ItemStack> sowing(ServerLevel level, Districts.District field) {
         Map<Block, Integer> planted = new HashMap<>();
@@ -70,6 +77,8 @@ final class Farming {
         int[] m = field.cells.middle();
         BlockPos mid = spot(level, m[0], m[1]);
         Predicate<ItemStack> inSeason = s -> seed(s) && CoreWork.inSeason(level, mid, ((BlockItem) s.getItem()).getBlock().defaultBlockState());
+        Optional<Item> pegged = pegged(field);
+        if (pegged.isPresent()) return s -> s.is(pegged.get()) && inSeason.test(s);    // the crop peg (#2466): only that crop
         Optional<Block> commonest = planted.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey);
         if (commonest.isPresent()) {
             Item own = commonest.get().asItem();
@@ -137,8 +146,9 @@ final class Farming {
             List<ItemStack> drops = Block.getDrops(ripe, level, spot, null);
             level.removeBlock(spot, false);
             boolean resown = false;
+            boolean keeps = pegged(field).map(seedItem::equals).orElse(true);   // a crop peg turns the field over to its crop
             for (ItemStack d : drops) {
-                if (!resown && d.is(seedItem) && CoreWork.inSeason(level, spot, ripe.getBlock().defaultBlockState())) {
+                if (!resown && keeps && d.is(seedItem) && CoreWork.inSeason(level, spot, ripe.getBlock().defaultBlockState())) {
                     d.shrink(1);
                     resown = plant(level, spot, ripe.getBlock());
                 }

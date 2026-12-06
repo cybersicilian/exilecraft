@@ -116,7 +116,9 @@ final class Felling {
             WoodlotPlan.Tree t = new WoodlotPlan.Tree(base.getX(), base.getY(), base.getZ(), species, logs.size());
             trees.add(t);
             logs.sort(Comparator.comparingInt(BlockPos::getY).reversed());
-            jobs.put(t, new Job(base, logs, species, stores));
+            // the species peg (#2466): every grown tree is felled, and its stump replanted with the pegged sapling
+            String replant = lot.peg().isEmpty() ? species : lot.peg().replace("_sapling", "_log");
+            jobs.put(t, new Job(base, logs, replant, stores));
         });
     }
 

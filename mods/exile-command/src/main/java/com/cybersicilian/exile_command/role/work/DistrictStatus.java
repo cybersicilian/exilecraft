@@ -38,6 +38,11 @@ public final class DistrictStatus {
         List<String> lacks = new ArrayList<>();
         if (tool.isEmpty() && today[0] == 0) lacks.add("no_tool." + d.kind.id());   // a hand at work carries it
         if (CoreWork.loaded() && inCrate(level, d).isEmpty()) lacks.add("no_in_crate");
+        if (d.kind == DistrictKind.MINE && com.cybersicilian.exile_command.compat.RampsCompat.loaded()
+                && com.cybersicilian.exile_command.compat.CoreStores.locate(level, hall, Hauler.STORES,
+                        st -> st.is(net.minecraft.tags.ItemTags.STAIRS)).isEmpty()) {
+            lacks.add("no_stairs");      // the ramp falls back to plain steps (#2466)
+        }
         if (d.kind == DistrictKind.FIELD) {
             int dry = dry(level, d);
             if (dry > 0) lacks.add("dry:" + dry);

@@ -20,6 +20,7 @@ public final class RolesInit {
             e.register(MineGameTest.class);
             e.register(PastureGameTest.class);
             e.register(RoadGameTest.class);
+            e.register(PegGameTest.class);
             e.register(com.cybersicilian.exile_command.role.work.RealWorkGameTest.class);
         });
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.role.work.RealWork.install();

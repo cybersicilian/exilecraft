@@ -35,6 +35,8 @@ public final class Districts {
         int width;
         /** A road's drawn points, {x, z} pairs flattened in order (D4, #2446); empty for other kinds. */
         int[] line = new int[0];
+        /** The kind's setting, as its row's peg sets it (#2466): a woodlot's sapling, a field's seed, a pit's depth; "" for the default. */
+        String peg = "";
 
         District(int id, DistrictKind kind, String name, Cells cells, int width) {
             this.id = id;
@@ -45,6 +47,7 @@ public final class Districts {
         }
 
         public String name() { return name; }
+        public String peg() { return peg; }
         public int width() { return width; }
 
         /** A road's drawn points in order, as {x, z} pairs. */
@@ -168,6 +171,15 @@ public final class Districts {
         if (n.isEmpty() || n.length() > 32) return false;
         Optional<District> d = get(id);
         d.ifPresent(x -> x.name = n);
+        return d.isPresent();
+    }
+
+    /** Sets a district's peg ("" for its default, at most 64 characters); false when there is no such district. */
+    public boolean peg(int id, String value) {
+        String v = value == null ? "" : value.strip();
+        if (v.length() > 64) return false;
+        Optional<District> d = get(id);
+        d.ifPresent(x -> x.peg = v);
         return d.isPresent();
     }
 
