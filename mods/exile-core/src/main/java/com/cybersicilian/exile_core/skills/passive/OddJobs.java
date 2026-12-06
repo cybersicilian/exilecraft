@@ -24,6 +24,7 @@ public final class OddJobs {
     public static void fedBird(ServerPlayer p, Entity bird) {
         if (p.getRandom().nextDouble() < ExileSkills.bonus(p, "bird_feeding.feathers")) bird.spawnAtLocation(Items.FEATHER);
         com.cybersicilian.exile_core.skills.QuirkPerks.fedBird(p, bird);   // Trinket
+        com.cybersicilian.exile_core.skills.HandfulPerks.fedBird(p, bird);   // Molt
     }
 
     /** Hugging: the one you hug gets back a share of the health they're missing. */

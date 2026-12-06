@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**485 of 1194 perks live (40%), 709 waiting.**
+**490 of 1194 perks live (41%), 704 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -14,8 +14,8 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | fight | channeling | 9 | 21 | 21 |
 | fight | gunnery | 7 | 15 | 15 |
 | fight | performance | 7 | 15 | 15 |
-| fight | throwing | 9 | 15 | 15 |
 | fight | warding | 9 | 15 | 15 |
+| fight | throwing | 10 | 15 | 15 |
 | fight | warrior | 16 | 21 | 21 |
 | fight | archery | 12 | 15 | 15 |
 | fight | sentinel | 18 | 21 | 21 |
@@ -67,9 +67,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | teaching | 0 | 5 | 5 |
 | odd | undertaking | 0 | 5 | 5 |
 | odd | watchkeeping | 0 | 5 | 5 |
-| odd | bird_feeding | 1 | 5 | 5 |
 | odd | bounty_hunting | 1 | 5 | 5 |
-| odd | burglary | 1 | 5 | 5 |
 | odd | disguise | 1 | 5 | 5 |
 | odd | doing_time | 1 | 5 | 5 |
 | odd | eating | 1 | 5 | 5 |
@@ -81,7 +79,9 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | precision | 1 | 5 | 5 |
 | odd | skating | 1 | 5 | 5 |
 | odd | tidying | 1 | 5 | 5 |
+| odd | bird_feeding | 2 | 5 | 5 |
 | odd | bribery | 2 | 5 | 5 |
+| odd | burglary | 2 | 5 | 5 |
 | odd | carousing | 2 | 5 | 5 |
 | odd | deep_breaths | 2 | 5 | 5 |
 | odd | digging | 2 | 5 | 5 |
@@ -101,7 +101,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | trapfinding | 2 | 5 | 5 |
 | odd | waste_management | 2 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
-| odd | bartering | 3 | 5 | 5 |
 | odd | clumsiness | 3 | 5 | 5 |
 | odd | corrosion | 3 | 5 | 5 |
 | odd | fasting | 3 | 5 | 5 |
@@ -131,6 +130,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | swimming | 4 | 5 | 5 |
 | odd | under_pressure | 4 | 5 | 5 |
 | odd | afterglow | 5 | 5 | 5 |
+| odd | bartering | 5 | 5 | 5 |
 | odd | bravery | 5 | 5 | 5 |
 | odd | commanding | 5 | 5 | 5 |
 | odd | cursed | 5 | 5 | 5 |
