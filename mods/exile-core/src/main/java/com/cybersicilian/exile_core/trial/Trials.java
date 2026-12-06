@@ -36,7 +36,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * <b>immortal</b> (a death is cancelled and counted: they stand up whole, harmful effects and fire gone) and
  * <b>record</b> (the boss fights they trade blows in are logged). {@code /exile trial on} sets both
  * ({@link TrialCommands}). Everything else a fight feels like stays real: limb damage, hunger, knockback, the boss's
- * finishers. {@code /kill} still kills.
+ * finishers. {@code /kill} still kills. A recording player's ordinary fights are tallied too ({@link MobTally}, #2477).
  */
 @EventBusSubscriber(modid = ExileCore.MODID)
 public final class Trials {
@@ -104,6 +104,7 @@ public final class Trials {
         if (src.is(DamageTypes.GENERIC_KILL)) return;
         event.setCanceled(true);
         FightLog.fell(p, src, false);
+        MobTally.died(p, src);   // an averted death counts as a death to the creature
         revive(p);
         if (src.is(DamageTypes.FELL_OUT_OF_WORLD)) {
             LivingEntity boss = FightLog.bossOf(p);
@@ -119,19 +120,25 @@ public final class Trials {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void died(LivingDeathEvent event) {
-        if (!event.getEntity().level().isClientSide) FightLog.died(event.getEntity(), event.getSource());
+        if (event.getEntity().level().isClientSide) return;
+        FightLog.died(event.getEntity(), event.getSource());
+        MobTally.died(event.getEntity(), event.getSource());
     }
 
     /** Last of all, so the size is what every other mod left: First Aid takes a player's hit over from here. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void incoming(LivingIncomingDamageEvent event) {
-        if (event.getAmount() > 0 && event.getEntity() instanceof ServerPlayer p) FightLog.incoming(p, event.getSource(), event.getAmount());
+        if (event.getAmount() > 0 && event.getEntity() instanceof ServerPlayer p) {
+            FightLog.incoming(p, event.getSource(), event.getAmount());
+            MobTally.taken(p, event.getSource(), event.getAmount());
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void dealt(LivingDamageEvent.Post event) {
         if (event.getNewDamage() > 0 && !event.getEntity().level().isClientSide && !(event.getEntity() instanceof Player)) {
             FightLog.dealt(event.getEntity(), event.getSource(), event.getNewDamage());
+            MobTally.dealt(event.getEntity(), event.getSource(), event.getNewDamage());
         }
     }
 
@@ -148,11 +155,13 @@ public final class Trials {
     @SubscribeEvent
     public static void tick(ServerTickEvent.Post event) {
         FightLog.tick(event.getServer());
+        MobTally.tick(event.getServer());
     }
 
     @SubscribeEvent
     public static void stopping(ServerStoppingEvent event) {
         FightLog.closeAll("server_stopped");
+        MobTally.write(event.getServer());
     }
 
     /** The switches outlive a real death (a recording player who is not immortal). */

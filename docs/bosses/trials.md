@@ -83,6 +83,18 @@ Blows spawned by a landing blow (a glob, a jet, a storm) are stamped with it, so
 made them. A boss outside Frontier (anything in `#c:bosses`, or recognised by `FightLog.recognise`) is recorded
 without blow names: its hits are put down to their cause.
 
+## Ordinary fights
+
+While you record, the fights you trade blows in with anything that isn't a boss are tallied too (#2477,
+`trial/MobTally`): one file per server session in `exile-trials/mobs/`, rewritten every five minutes and at shutdown.
+Each row is one creature kind at one level against your act (the act band of the combat skill in your hand): kills,
+your hits and damage, hits per kill, seconds per kill, its hits on you and their mean share of your max health, and
+your deaths to it (an averted death counts).
+
+`python3 tools/progression/mob_budgets.py <server dir>` reads them, sums per creature and act, and says which role
+windows of `docs/progression/balance/budgets.json` each on-band creature falls in (Act 0's windows grown by
+`rise_per_act` per act), flagging one outside every role or whose hit is over its role's cap.
+
 ## A loadout file
 
 Hand-written or saved; every key optional. Loading replaces skills, perks, attribute picks, the inventory and (if
