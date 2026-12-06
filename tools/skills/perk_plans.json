@@ -120,9 +120,6 @@
  "arcana.bichrome": {
   "impl": "Crystal growth: allow a second school component; casts bank marks in both."
  },
- "arcana.charged_strike": {
-  "impl": "Interact on a Resonance machine with a tool: store charge on the stack; LivingIncomingDamageEvent releases it."
- },
  "arcana.copyist": {
   "impl": "Inscription table menu: second output copying the author's page component onto a blank when the player has the perk."
  },
@@ -132,14 +129,8 @@
  "arcana.focus_cutting": {
   "impl": "Arcana bench menu action writing a shape component on the focus crystal; spell cast reads it."
  },
- "arcana.grounding": {
-  "impl": "Tick check near a grounding rod block: drain the sickness meter when the player has the perk."
- },
  "arcana.hand_tuning": {
   "impl": "PlayerInteractEvent.RightClickBlock on a Resonance machine with an empty main hand: step the charge by one."
- },
- "arcana.hum": {
-  "impl": "Client-side overlay/particle on Resonance machine block entities when the player has the perk."
  },
  "arcana.illumination": {
   "impl": "Lectern block entity holding a gilded page: count it in the decor/room scan and give it a light level."
@@ -153,14 +144,8 @@
  "arcana.palimpsest": {
   "impl": "Inscription table recipe/menu action: owner check on the page's author component, output a blank page."
  },
- "arcana.pick_early": {
-  "impl": "BlockEvent.BreakEvent on a growing crystal: drop the crystal at its current stage rather than a shard."
- },
  "arcana.resonant_coupling": {
   "impl": "Interact on a Resonance machine to store a link; share charge between linked block entities each tick."
- },
- "arcana.resonant_soul": {
-  "impl": "Player tick: if a machine owned by the player is within a few blocks, add mana regeneration."
  },
  "arcana.scrolls": {
   "impl": "Inscription table output variant: one-use scroll item that casts the page for any holder, consumed on use."
@@ -173,9 +158,6 @@
  },
  "arcana.shard_shot": {
   "impl": "Thrown-item entity impact for crystal chips: cast the crystal's school spell at a reduced strength."
- },
- "arcana.tingle": {
-  "impl": "Warn on the sickness meter crossing a threshold (message cue and sound) for players with the perk."
  },
  "arcana.twinned_growth": {
   "impl": "Resonance cycle completion: spawn a second crystal growth when the owner has the perk."
@@ -520,7 +502,8 @@
   "mismatch": "The code only grants the grid ring; furniture keeping its value when moved is not read from this perk."
  },
  "construction.good_draw": {
-  "impl": "In the pollution/smoke room scan, skip smoke from fireplaces whose builder holds the node and that have a chimney path."
+  "impl": "In the pollution/smoke room scan, skip smoke from fireplaces whose builder holds the node and that have a chimney path.",
+  "note": "2026-12-06: no rule fills a room with fireplace smoke yet (the smoke exposure source is machines only: tags/block/exposure/smoke.json), so there is nothing for the perk to lift; build room smoke first or retarget."
  },
  "construction.grand_hall": {
   "impl": "In the home-score scan add hall rooms to the score of each resident of the settlement."
@@ -2509,7 +2492,8 @@
   "impl": "Forge/anvil recipe type for two-metal parts, gated on the perk."
  },
  "smithing.hand_crucible": {
-  "impl": "Campfire interaction with a hand crucible item: a small casting recipe set."
+  "impl": "Campfire interaction with a hand crucible item: a small casting recipe set.",
+  "note": "2026-12-06: the fired crucible on a lit campfire already melts nuggets for everyone (pottery/CrucibleBlock), so this perk grants nothing as written; retarget it (e.g. pours from the crucible lose no metal, or melt twice as fast) before wiring."
  },
  "smithing.layering": {
   "impl": "Armour stat calc: add a bonus when mail is worn under a plate piece in the same slot group."

@@ -124,10 +124,10 @@
         {
           "id": "hum",
           "name": "Hum",
-          "text": "Resonance machines show their output",
+          "text": "a Resonance Coil shows how full its power store is",
           "level": 5,
           "needs": "",
-          "how": "Works by itself: Resonance machines show their output as you come near."
+          "how": "Works by itself: within five blocks of a Resonance Coil, a gauge over it shows how full its power store is."
         },
         {
           "id": "tingle",
@@ -135,7 +135,7 @@
           "text": "you feel Resonance sickness coming while there's still time to step away",
           "level": 10,
           "needs": "",
-          "how": "Works by itself: you get a warning before Resonance sickness sets in."
+          "how": "Works by itself: when Resonance sickness is close to setting in, you hear a low chime and see a purple shimmer. Step away from Resonance machines then."
         },
         {
           "id": "hand_tuning",
@@ -148,10 +148,10 @@
         {
           "id": "grounding",
           "name": "Grounding",
-          "text": "discharge Resonance sickness into a grounding rod",
+          "text": "stand by a lightning rod and it draws Resonance sickness out of you",
           "level": 25,
-          "needs": "a grounding rod",
-          "how": "Stand by a grounding rod to discharge Resonance sickness."
+          "needs": "a lightning rod",
+          "how": "Stand within two blocks of a lightning rod. Each second it draws off some Resonance exposure and shortens Resonance sickness by 5 seconds; it sparks while it works."
         },
         {
           "id": "resonant_coupling",
@@ -164,18 +164,18 @@
         {
           "id": "charged_strike",
           "name": "Charged Strike",
-          "text": "charge a Tinkers tool so its next blow releases stored Resonance",
+          "text": "charge a weapon at a Resonance Coil so its next blow releases the stored Resonance",
           "level": 65,
-          "needs": "a tool, near a Resonance machine",
-          "how": "Right-click a Resonance machine while holding a tool to charge it; your next blow releases it."
+          "needs": "a melee weapon and a Resonance Coil with power in it",
+          "how": "Right-click a Resonance Coil holding a melee weapon. The weapon glints while charged; your next hit with it deals 6 more damage and spends the charge."
         },
         {
           "id": "resonant_soul",
           "name": "Resonant Soul",
-          "text": "standing near your Resonance machines restores mana",
+          "text": "standing near a Resonance machine restores mana",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: standing near your Resonance machines restores mana."
+          "how": "Works by itself: within five blocks of a Resonance machine (an enchanting table, an inscription table, a Resonance Coil and the like) you regain 2% of your mana each second."
         }
       ]
     },
@@ -186,10 +186,10 @@
         {
           "id": "pick_early",
           "name": "Pick Early",
-          "text": "harvest a crystal before it's grown and it keeps what it has, not just a shard",
+          "text": "break a crystal bud before it's grown and it gives a shard for each stage it reached",
           "level": 5,
-          "needs": "",
-          "how": "Harvest a crystal before it has finished growing."
+          "needs": "a crystal bud, such as amethyst",
+          "how": "Break a crystal bud before it becomes a cluster: a small bud gives 1 shard, a medium 2, a large 3."
         },
         {
           "id": "shard_shot",
