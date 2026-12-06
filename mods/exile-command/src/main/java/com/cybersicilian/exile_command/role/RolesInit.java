@@ -16,6 +16,7 @@ public final class RolesInit {
             e.register(CrateHaulGameTest.class);
             e.register(WoodlotGameTest.class);
             e.register(FieldGameTest.class);
+            e.register(MineGameTest.class);
         });
         game.addListener((AddReloadListenerEvent e) -> e.addListener(RoleDefaults.INSTANCE));
         game.addListener(RoleGoal::onJoin);

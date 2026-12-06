@@ -40,10 +40,12 @@ public final class DistrictHand extends Work {
     }
 
     /** Which district each trade works. */
-    static final Map<String, DistrictKind> TRADES = Map.of("woodcutter", DistrictKind.WOODLOT, "farmer", DistrictKind.FIELD);
+    static final Map<String, DistrictKind> TRADES = Map.of("woodcutter", DistrictKind.WOODLOT, "farmer", DistrictKind.FIELD,
+            "miner", DistrictKind.MINE);
     static final Map<DistrictKind, Craft> CRAFTS = Map.of(
             DistrictKind.WOODLOT, new Craft(s -> s.is(ItemTags.AXES), Felling::next),
-            DistrictKind.FIELD, new Craft(s -> s.is(ItemTags.HOES), (level, d, lvl, from, stores) -> Farming.next(level, d, from)));
+            DistrictKind.FIELD, new Craft(s -> s.is(ItemTags.HOES), (level, d, lvl, from, stores) -> Farming.next(level, d, from)),
+            DistrictKind.MINE, new Craft(s -> s.is(ItemTags.PICKAXES), (level, d, lvl, from, stores) -> Mining.next(level, d, stores)));
     /** Ticks between strokes at trade level 1; each level takes one off, down to {@link #FASTEST}. */
     static final int STROKE = 14, FASTEST = 4;
     /** A district with nothing to do is looked at again after this many ticks, not every second. */
@@ -58,6 +60,8 @@ public final class DistrictHand extends Work {
     private final ArrayDeque<DistrictJob> later = new ArrayDeque<>();
     private long quietUntil;
     private int wait;
+    /** Whether the job in hand has done any work: one that did none (all it found was out of reach) rests the hand. */
+    private boolean worked;
 
     public DistrictHand(PathfinderMob mob) {
         super(mob);
@@ -91,6 +95,7 @@ public final class DistrictHand extends Work {
                 continue;
             }
             job = next.get();
+            worked = false;
             craft = c;
             toolbox = box.orElse(toolbox);
             return true;
@@ -127,12 +132,14 @@ public final class DistrictHand extends Work {
         if (--wait > 0) return true;
         DistrictJob.Stroke s = job.stroke(level, mob);
         if (s != DistrictJob.Stroke.NONE) {
+            worked = true;
             mob.swing(InteractionHand.MAIN_HAND);
             mob.getMainHandItem().hurtAndBreak(1, mob, EquipmentSlot.MAINHAND);
             CommonsRoles.tradeSkill(mob).ifPresent(skill -> CommonsRoles.train(level, mob, skill, StationHand.XP_PER_STROKE));
             wait = Math.max(FASTEST, STROKE - tradeLevel(level) + 1);
         }
         if (s == DistrictJob.Stroke.MORE) return true;
+        if (!worked) quietUntil = level.getGameTime() + RESCAN;
         if (!job.settled(level) && later.size() < LATER) later.add(job);
         job = null;
         return false;
