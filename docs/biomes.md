@@ -51,7 +51,7 @@ guaranteed home for them was the Outlands' amethyst canyon.
 | **Heathmoor** | Settling (1 to 2) | Cool, windy upland | Heather honey and granite tors | Bees and genetics, granite masonry | Heather |
 | **Fogwood** | Settling (1 to 2) | Cool, misty coast forest | Wild fungi on fallen trunks | Foraging, alchemy reagents, slugs for terrariums (#314) | Shelf fungus |
 | **Banded Scarps** | Frontier (3 to 4) | Warm, dry stepped cliffs | Rock strata in cross-section, fossil beds | Rockhounding (#315), jasper, shale, limestone | None |
-| **Saltcrust Flats** | Frontier (3 to 4) | Hot, dry salt pans | Bulk rock salt and brine | One salt (#169), chemistry | Salt crust, rock salt |
+| **Saltcrust Flats** | Frontier (3 to 4) | Dry, cool high salt pans | Bulk rock salt and brine | One salt (#169), chemistry | Salt crust, rock salt |
 | **Sinkwater Karst** | Frontier (3 to 4) | Warm, wet limestone jungle | Sinkholes into flooded caves: cave fish, drowned Artificer finds | Fishing (#351), archaeology, Drowned Quarter siting | None |
 | **Stormglass Erg** | Frontier (3 to 4) | Hot, stormy dune sea | Lightning strikes far more often | Crafts & Additions lightning rods (Acts 3 to 4), fulgurite decor | Fulgurite |
 | **Smokewater Hollows** | Hardlands (5 to 6) | Cold, with hot springs | Open water and natural heat in deep winter | Winter fishing, greenhouses with no fuel | None |
@@ -89,9 +89,9 @@ days when cut: wattle walls and hurdle fences for Act 0 pens, and baskets. Deer 
 
 **Built** in Exile Wilderness, like the Wake's, as palette-only biomes (#1654): each has no climate slot of its own and
 appears only where the rings' slot sharing puts it, on the ground of its `like` biome (Blackmoss Fen on swamp ground,
-Heathmoor on windswept hills, Fogwood on taiga, Banded Scarps on badlands, Saltcrust Flats and the Stormglass Erg on
-desert, Sinkwater Karst on jungle, Smokewater Hollows on snowy taiga, Tusk Steppe on snowy plains, Stonewood Barrens on
-wooded badlands). `tools/gen_ring_biomes.py` writes them from one table, each starting from one vanilla biome's feature
+Heathmoor on windswept hills, Fogwood on taiga, Banded Scarps and the Stormglass Erg on savanna plateau, Saltcrust
+Flats and Tusk Steppe on Terralith's steppe, Sinkwater Karst on jungle, Smokewater Hollows on taiga, Stonewood Barrens
+on wooded badlands; why those and not desert or snowy taiga: design call 17). `tools/gen_ring_biomes.py` writes them from one table, each starting from one vanilla biome's feature
 lists. Their ground is an `exile_wilderness:ground_cover` feature, not a surface rule: layers, horizontal strata (the
 Scarps' shale, Create limestone and Quark jasper; the Barrens' terracotta) and dunes (the Erg's, ten blocks high).
 Their landforms reuse the microbiomes' feature: fen pools, granite tors with specimens, fogwood deadfall with banana slugs

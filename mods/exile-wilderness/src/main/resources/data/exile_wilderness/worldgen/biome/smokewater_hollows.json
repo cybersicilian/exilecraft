@@ -1,6 +1,6 @@
 {
   "has_precipitation": true,
-  "temperature": 0.0,
+  "temperature": 0.2,
   "downfall": 0.6,
   "effects": {
     "fog_color": 14081762,

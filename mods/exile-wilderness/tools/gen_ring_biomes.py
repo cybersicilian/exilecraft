@@ -198,7 +198,7 @@ biome("fogwood", "Fogwood", "settling", "taiga", "taiga", 0.3, 0.9,
       tags=["minecraft:is_taiga", "c:is_taiga", "c:is_tree/coniferous", "c:is_wet/overworld",
             "minecraft:has_structure/mineshaft", f"{NS}:dense_fog"])
 
-biome("banded_scarps", "Banded Scarps", "frontier", "badlands", "badlands", 1.4, 0.1,
+biome("banded_scarps", "Banded Scarps", "frontier", "savanna_plateau", "badlands", 1.4, 0.1,
       {"grass_color": 0xA8A060, "foliage_color": 0x9E9A5A, "sky": 0x8AB4E6},
       drop=["patch_sugar_cane_badlands", "patch_pumpkin", "patch_cactus_decorated"],
       add={TOP: [ground("scarps_ground", "banded_scarps", [layer(patches(1661, "coarse_dirt", "gravel", "coarse_dirt"), 1)],
@@ -211,7 +211,7 @@ biome("banded_scarps", "Banded Scarps", "frontier", "badlands", "badlands", 1.4,
       tags=["c:is_badlands", "minecraft:is_badlands", "c:is_dry/overworld", "c:is_hot/overworld"],
       precipitation=False)
 
-biome("saltcrust_flats", "Saltcrust Flats", "frontier", "desert", "desert", 1.8, 0.0,
+biome("saltcrust_flats", "Saltcrust Flats", "frontier", "terralith:steppe", "desert", 0.8, 0.0,
       {"water": 0xC9A3A0, "water_fog": 0x7A5A58, "grass_color": 0xA9AE8A, "foliage_color": 0x9CA38A, "sky": 0x9EC4EA},
       drop=["desert_well", "flower_default", "patch_grass_badlands", "patch_sugar_cane_desert", "patch_pumpkin",
             "patch_cactus_desert", "fossil_upper"],
@@ -223,7 +223,7 @@ biome("saltcrust_flats", "Saltcrust Flats", "frontier", "desert", "desert", 1.8,
       creatures=[mob("minecraft:rabbit", 4, 1, 2)],
       mods={"alexsmobs": [mob("alexsmobs:jerboa", 8, 1, 3)],
             "naturalist": [mob("naturalist:desert_scorpion", 4, 1, 1)]},
-      tags=["c:is_desert", "c:is_dry/overworld", "c:is_hot/overworld"], precipitation=False)
+      tags=["c:is_desert", "c:is_dry/overworld", "c:is_temperate/overworld"], precipitation=False)
 
 biome("sinkwater_karst", "Sinkwater Karst", "frontier", "jungle", "jungle", 0.9, 0.9,
       {"water": 0x2FC2B8, "water_fog": 0x0E4E4A, "grass_color": 0x59B04A, "foliage_color": 0x3EA035},
@@ -239,7 +239,7 @@ biome("sinkwater_karst", "Sinkwater Karst", "frontier", "jungle", "jungle", 0.9,
             "minecraft:has_structure/mineshaft"],
       water=[mob("minecraft:tropical_fish", 6, 2, 4)])
 
-biome("stormglass_erg", "Stormglass Erg", "frontier", "desert", "desert", 2.0, 0.0,
+biome("stormglass_erg", "Stormglass Erg", "frontier", "savanna_plateau", "desert", 1.2, 0.0,
       {"sky": 0x7F8C9B, "fog": 0xA8A49A, "grass_color": 0xBFB78A, "foliage_color": 0xAEA77A},
       drop=["desert_well", "flower_default", "patch_grass_badlands", "patch_sugar_cane_desert", "patch_pumpkin",
             "patch_cactus_desert", "brown_mushroom_normal", "red_mushroom_normal"],
@@ -250,7 +250,7 @@ biome("stormglass_erg", "Stormglass Erg", "frontier", "desert", "desert", 2.0, 0
       tags=["c:is_desert", "c:is_sandy", "c:is_dry/overworld", "c:is_hot/overworld",
             "exile_wilderness:lightning_prone"], precipitation=False)
 
-biome("smokewater_hollows", "Smokewater Hollows", "hardlands", "snowy_taiga", "snowy_plains", 0.0, 0.6,
+biome("smokewater_hollows", "Smokewater Hollows", "hardlands", "taiga", "snowy_plains", 0.2, 0.6,
       {"water": 0x3FA3A0, "water_fog": 0x103838, "grass_color": 0x6FA35A, "foliage_color": 0x5E9A4E, "fog": 0xD6DEE2},
       drop=["trees_snowy", "flower_default", "patch_sugar_cane", "patch_pumpkin"],
       # After the freeze pass, so the springs' thaw and open water last (as the warm spring microbiome).
@@ -263,7 +263,7 @@ biome("smokewater_hollows", "Smokewater Hollows", "hardlands", "snowy_taiga", "s
             "minecraft:has_structure/mineshaft"],
       water=[mob("minecraft:salmon", 4, 1, 3)])
 
-biome("tusk_steppe", "Tusk Steppe", "hardlands", "snowy_plains", "snowy_plains", 0.2, 0.2,
+biome("tusk_steppe", "Tusk Steppe", "hardlands", "terralith:steppe", "snowy_plains", 0.2, 0.2,
       {"grass_color": 0xB8B072, "foliage_color": 0xA8A068, "sky": 0x84ACE4},
       drop=["trees_snowy", "flower_default", "patch_sugar_cane", "patch_pumpkin"],
       add={VEGETAL: [scatter("steppe_grass", "patch_grass", 12), scatter("steppe_tall_grass", "patch_tall_grass", 3)]},
