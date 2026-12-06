@@ -52,7 +52,8 @@ public final class SuperskillsGameTest {
     public static void everySkillNestsUnderOneSuperskill(GameTestHelper helper) {
         SkillTree tree = SkillTable.tree();
         if (tree.superskills().size() != SUPERSKILLS) { helper.fail("superskills: " + tree.superskills().size()); return; }
-        List<Skill> tabled = Arrays.stream(Skill.values()).filter(s -> SkillTable.def(s).isPresent()).toList();
+        // Bonus skills (Social, Overachiever: levelled false, #2104) feed no level and sit under no superskill.
+        List<Skill> tabled = Arrays.stream(Skill.values()).filter(s -> SkillTable.def(s).isPresent() && s.levelled()).toList();
         if (!tree.loose(tabled).isEmpty()) { helper.fail("under no superskill: " + tree.loose(tabled)); return; }
         for (SkillTree.Superskill s : tree.superskills()) {
             var def = SkillTable.def(s.skill()).orElseThrow();
