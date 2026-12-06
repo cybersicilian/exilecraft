@@ -25,6 +25,7 @@ public final class ExileServices {
     private static volatile SimService sim = SimService.NONE;
     private static volatile LandSurveyor lands = LandSurveyor.NONE;
     private static volatile Function<String, SurfaceMetric> surfaces = d -> SurfaceMetric.FLAT;
+    private static volatile java.util.function.BiFunction<net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos, String> rings = (l, p) -> null;
 
     private ExileServices() {}
 
@@ -131,6 +132,24 @@ public final class ExileServices {
      */
     public static SurfaceMetric surface(String dimension) {
         return surfaces.apply(dimension);
+    }
+
+    /**
+     * The globe ring a place stands in ({@code wake}, {@code settling}, ... {@code default}), or null where the level
+     * has no ring layout (#2474: mob levels follow the rings). Exile Wilderness installs its layout.
+     */
+    public static String ring(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos at) {
+        return rings.apply(level, at);
+    }
+
+    /** The ring lookup in place now (a GameTest swaps it and puts it back). */
+    public static java.util.function.BiFunction<net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos, String> ringLookup() {
+        return rings;
+    }
+
+    /** Exile Wilderness calls this once at construction; null turns every place back to ringless. */
+    public static void installRings(java.util.function.BiFunction<net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos, String> r) {
+        rings = r == null ? (l, p) -> null : r;
     }
 
     /** Exile Wilderness calls this once at construction; null turns every dimension back to flat. */
