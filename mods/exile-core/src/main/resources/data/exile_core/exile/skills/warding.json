@@ -153,7 +153,7 @@
           "text": "splint your own broken limb",
           "level": 25,
           "needs": "a splint",
-          "how": "Use a splint on your own broken limb."
+          "how": "Your own splint goes on in half the time."
         },
         {
           "id": "second_breath",
@@ -168,8 +168,8 @@
           "name": "Field Surgeon",
           "text": "treat allies' limbs",
           "level": 65,
-          "needs": "a medical kit",
-          "how": "Treat an ally's limbs."
+          "needs": "a bandage or splint",
+          "how": "Dress an ally's limb and a second limb of theirs is dressed too."
         },
         {
           "id": "last_stand",

@@ -909,7 +909,7 @@
  },
  "cooking.curing_chamber": {
   "needs": "a larder",
-  "how": "Hang cured cuts in a larder in cool rooms; each further 7 cool days adds a grade, up to 2."
+  "how": "Hang cured cuts or cheese wheels on a larder in a cool room; each further 7 cool days adds a grade, up to 2 (a wheel counts from its first cool day)."
  },
  "cooking.feastmaker": {
   "needs": "a feast table",
@@ -4569,8 +4569,8 @@
   "how": "Ward an ally's limb to take its next hit."
  },
  "warding.field_surgeon": {
-  "needs": "a medical kit",
-  "how": "Treat an ally's limbs."
+  "needs": "a bandage or splint",
+  "how": "Dress an ally's limb and a second limb of theirs is dressed too."
  },
  "warding.last_stand": {
   "needs": "",
@@ -4606,7 +4606,7 @@
  },
  "warding.splint_self": {
   "needs": "a splint",
-  "how": "Use a splint on your own broken limb."
+  "how": "Your own splint goes on in half the time."
  },
  "warding.threshold": {
   "needs": "a ward spell",
