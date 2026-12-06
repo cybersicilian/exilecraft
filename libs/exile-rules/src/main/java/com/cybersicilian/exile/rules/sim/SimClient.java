@@ -160,6 +160,7 @@ public final class SimClient implements SimService, AutoCloseable {
         o.put("economy", r.economy());
         o.put("lands", new TreeMap<>(r.lands()));
         o.put("near", new ArrayList<>(new TreeSet<>(r.near())));
+        if (!r.companies().isEmpty()) o.put("companies", Tree.encode(r.companies()));   // players' houses (#2309)
         report(new Pending.Turn(turn() + 1, Json.write(o)));
     }
 

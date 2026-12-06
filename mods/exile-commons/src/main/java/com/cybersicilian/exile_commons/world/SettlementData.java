@@ -48,6 +48,8 @@ public final class SettlementData extends SavedData {
         public long waresDay;
         /** The vanilla village type it was founded from ("desert", "snow"), whose accent its folk wear; "" for none. */
         public String village = "";
+        /** The character who set the town's charter down, or null (towns raised by the world, or older saves; #2309). */
+        @javax.annotation.Nullable public UUID charteredBy;
         /** The fixture (Trading Post) of the town's Market Hall, or null ({@link MarketHalls}). */
         @javax.annotation.Nullable public BlockPos marketHall;
         /** A spot inside the town's tavern, as the last room survey found it, or null. */
@@ -398,6 +400,7 @@ public final class SettlementData extends SavedData {
         tag.putLong("center", t.center.asLong());
         if (!t.village.isEmpty()) tag.putString("village", t.village);
         if (t.marketHall != null) tag.putLong("marketHall", t.marketHall.asLong());
+        if (t.charteredBy != null) tag.putUUID("charteredBy", t.charteredBy);
         if (t.tavern != null) tag.putLong("tavern", t.tavern.asLong());
         tag.putLong("treasury", s.market.treasury());
         tag.putInt("freeBedrooms", s.freeBedrooms);
@@ -478,6 +481,7 @@ public final class SettlementData extends SavedData {
         Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
         t.village = tag.getString("village");
         if (tag.contains("marketHall")) t.marketHall = BlockPos.of(tag.getLong("marketHall"));
+        if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
         CompoundTag accounts = tag.getCompound("accounts");
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));

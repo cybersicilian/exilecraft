@@ -5,6 +5,7 @@
 use crate::econ::rows::{econ_good, econ_market, econ_person, econ_town, econ_world};
 use exile_sim_rules::econ::life::FOOD_PER_DAY;
 use exile_sim_rules::realm::ids::LandId;
+use exile_sim_rules::realm::world::CompanyView;
 use exile_sim_rules::simcore::realm_towns::Held;
 use serde::Deserialize;
 use spacetimedb::{ReducerContext, Table};
@@ -18,6 +19,9 @@ pub struct EconomyReport {
     lands: BTreeMap<String, i32>,
     #[serde(default)]
     near: BTreeSet<String>,
+    /// Players' companies (#2309): every house and every character in none; absent while the game keeps none.
+    #[serde(default)]
+    pub companies: Option<Vec<CompanyView>>,
 }
 
 /// Whether a report is the economy's kind.

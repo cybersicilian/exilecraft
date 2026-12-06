@@ -35,6 +35,9 @@ public final class SleeperRegister extends SavedData {
                 new SavedData.Factory<>(SleeperRegister::new, SleeperRegister::load, null), NAME);
     }
 
+    /** Every account's roster (the realm turn reports every character, #2309). */
+    public java.util.Collection<Roster> rosters() { return java.util.Collections.unmodifiableCollection(rosters.values()); }
+
     /** The account's roster, or null when it has never been given one. */
     public Roster find(UUID account) { return rosters.get(account); }
 

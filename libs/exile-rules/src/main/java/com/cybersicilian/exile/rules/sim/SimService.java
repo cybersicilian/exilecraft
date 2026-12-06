@@ -41,7 +41,16 @@ public interface SimService {
     }
 
     /** The towns as the game has them, for the season that turns on them. */
-    record Report(List<TownView> towns, List<TieView> ties, List<Shock> shocks) {
+    record Report(List<TownView> towns, List<TieView> ties, List<Shock> shocks,
+                  @com.cybersicilian.exile.rules.realm.codec.Tree.Sparse List<com.cybersicilian.exile.rules.realm.world.CompanyView> companies) {
+        public Report {
+            companies = List.copyOf(companies);
+        }
+
+        /** A report without players' companies. */
+        public Report(List<TownView> towns, List<TieView> ties, List<Shock> shocks) {
+            this(towns, ties, shocks, List.of());
+        }
     }
 
     /**
@@ -49,10 +58,17 @@ public interface SimService {
      * economy it runs under {@code economy} (the world's name). The game says only which realm land each Commons town
      * (by id) stands in, and which towns a player is near, so a siege there is fought on-screen.
      */
-    record EconomyReport(String economy, Map<String, Integer> lands, Set<String> near) {
+    record EconomyReport(String economy, Map<String, Integer> lands, Set<String> near,
+                         List<com.cybersicilian.exile.rules.realm.world.CompanyView> companies) {
         public EconomyReport {
             lands = Map.copyOf(lands);
             near = Set.copyOf(near);
+            companies = List.copyOf(companies);
+        }
+
+        /** A report without players' companies. */
+        public EconomyReport(String economy, Map<String, Integer> lands, Set<String> near) {
+            this(economy, lands, near, List.of());
         }
     }
 

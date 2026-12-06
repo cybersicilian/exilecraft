@@ -7,7 +7,7 @@ use exile_sim_rules::realm::history::genesis::{self, Quota};
 use exile_sim_rules::realm::history::{self, shocks};
 use exile_sim_rules::realm::model::RealmState;
 use exile_sim_rules::realm::turn;
-use exile_sim_rules::realm::world::{Land, PlayerOrder, Shock, SiegeOutcome, TieView, TownView, WorldView};
+use exile_sim_rules::realm::world::{CompanyView, Land, PlayerOrder, Shock, SiegeOutcome, TieView, TownView, WorldView};
 use exile_sim_rules::simcore::realm_towns::{self, Held};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -37,6 +37,9 @@ pub struct Report {
     towns: Vec<TownView>,
     ties: Vec<TieView>,
     shocks: Vec<Shock>,
+    /// Players' companies (#2309); absent from older games' reports.
+    #[serde(default)]
+    companies: Vec<CompanyView>,
 }
 
 /// Something players did.
@@ -88,7 +91,7 @@ impl Sim {
     pub fn live(&mut self, report: Option<Report>, acts: Vec<Act>) -> Result<String, String> {
         let reported = report.is_some();
         if let Some(r) = report {
-            (self.view.towns, self.view.ties, self.view.shocks) = (r.towns, r.ties, r.shocks);
+            (self.view.towns, self.view.ties, self.view.shocks, self.view.companies) = (r.towns, r.ties, r.shocks, r.companies);
         }
         self.acts(acts)?;
         if !reported {
@@ -102,8 +105,11 @@ impl Sim {
 
     /// A season on the economy's towns (`towns::held`), laid over the history's in their lands; the rest go on by
     /// the history's rules, as in the deep past. Its events as JSON.
-    pub fn on_economy(&mut self, held: &[Held], acts: Vec<Act>) -> Result<String, String> {
+    pub fn on_economy(&mut self, held: &[Held], companies: Option<Vec<CompanyView>>, acts: Vec<Act>) -> Result<String, String> {
         realm_towns::overlay(&mut self.view, held);
+        if let Some(c) = companies {
+            self.view.companies = c; // the game's companies this season (#2309); none named keeps last season's
+        }
         self.acts(acts)?;
         Ok(to(&history::season(&mut self.state, &mut self.view, &self.config, &self.geo)))
     }

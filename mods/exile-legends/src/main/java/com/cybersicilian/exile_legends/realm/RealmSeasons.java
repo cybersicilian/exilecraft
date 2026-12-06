@@ -111,7 +111,8 @@ final class RealmSeasons {
             }
         }
         if (lands.isEmpty()) return Optional.empty();
-        return Optional.of(new SimService.EconomyReport(server.getWorldData().getLevelName(), lands, near));
+        return Optional.of(new SimService.EconomyReport(server.getWorldData().getLevelName(), lands, near,
+                RealmCompanies.report(server)));   // the players' houses and seats (#2309)
     }
 
     /** Forces the next season, whatever the calendar says ({@code /legends realm turn}). */
