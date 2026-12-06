@@ -120,6 +120,7 @@ final class PrepList {
     }
 
     private void pickUpBanner(boolean up) {
+        if (up) screen.watch.pickUp(false);
         placingRally = up;
         if (up) {
             screen.input.armed = null;
@@ -127,12 +128,16 @@ final class PrepList {
         }
     }
 
-    /** A row's spot: its stretch, the first dry turret, or (no rally point yet) the banner picked up. */
+    /**
+     * A row's spot: its stretch, the first dry turret, (no rally point yet) the banner picked up, or (posts standing
+     * empty) the first of them, with the posts tool picked up.
+     */
     private void look(Readiness.Line l) {
         DefenceView v = UnitBook.defence();
         if (l.stretch() >= 0) TacticalView.lookAt(DefenceLayer.stretch(v, l.stretch()));
         else if (l.need() == Readiness.Need.DRY_TURRETS && !v.dry().isEmpty()) TacticalView.lookAt(Vec3.atCenterOf(v.dry().get(0)));
         else if (l.need() == Readiness.Need.RALLY) pickUpBanner(true);
+        else if (l.need() == Readiness.Need.POSTS) screen.watch.lookAtUnmanned();
     }
 
     private static void send(net.minecraft.network.protocol.common.custom.CustomPacketPayload msg) {

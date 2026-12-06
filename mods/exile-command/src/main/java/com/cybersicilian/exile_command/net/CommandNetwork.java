@@ -11,6 +11,7 @@ import com.cybersicilian.exile_command.order.Orders;
 import com.cybersicilian.exile.rules.Turrets;
 import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.post.Alarms;
+import com.cybersicilian.exile_command.post.Posts;
 import com.cybersicilian.exile_command.post.Planning;
 import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
@@ -258,8 +259,25 @@ public final class CommandNetwork {
         }
     }
 
+    /**
+     * Client to server: a town's guard posts (#1923). {@link #ADD} sets a post on the block the view looked at,
+     * {@link #REMOVE} takes post {@code index} up, {@link #BEAT} adds {@code at} to its beat, {@link #STILL} clears the beat.
+     */
+    public record EditPost(int op, int index, BlockPos at) implements CustomPacketPayload {
+        public static final int ADD = 0, REMOVE = 1, BEAT = 2, STILL = 3;
+        public static final Type<EditPost> TYPE = new Type<>(ExileCommand.id("edit_post"));
+        public static final StreamCodec<ByteBuf, EditPost> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, EditPost::op, ByteBufCodecs.VAR_INT, EditPost::index, BlockPos.STREAM_CODEC, EditPost::at,
+                EditPost::new);
+
+        @Override
+        public Type<EditPost> type() {
+            return TYPE;
+        }
+    }
+
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("8")
+        event.registrar("9")
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
                 .playToClient(Units.TYPE, Units.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.units(msg)))
@@ -276,6 +294,9 @@ public final class CommandNetwork {
                 }))
                 .playToServer(SetTurret.TYPE, SetTurret.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) turret(p, msg);
+                }))
+                .playToServer(EditPost.TYPE, EditPost.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) post(p, msg);
                 }))
                 .playToServer(PlanWall.TYPE, PlanWall.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) plan(p, msg);
@@ -333,6 +354,31 @@ public final class CommandNetwork {
             return;
         }
         Sync.defence(level, Alarms.town(level, s.post()));
+    }
+
+    /**
+     * A guard post edited from the view: a post or a beat's spot only where the post sees on the town's land (a guard
+     * stands on top of the block clicked); taking a post up or stilling its beat needs only the view open.
+     */
+    private static void post(ServerPlayer player, EditPost msg) {
+        Sessions.Session s = Sessions.get(player);
+        if (s == null) return;
+        ServerLevel level = player.serverLevel();
+        java.util.UUID town = Alarms.town(level, s.post());
+        boolean placing = msg.op() == EditPost.ADD || msg.op() == EditPost.BEAT;
+        if (placing && !(level.isLoaded(msg.at()) && PostRules.lookout(level, player, s.post(), s.range()).reachesBlock(level, msg.at()))) {
+            Cue.no(player, msg.at());
+            return;
+        }
+        BlockPos stand = !placing || level.getBlockState(msg.at()).getCollisionShape(level, msg.at()).isEmpty() ? msg.at() : msg.at().above();
+        boolean done = switch (msg.op()) {
+            case EditPost.ADD -> Posts.add(level, town, stand);
+            case EditPost.REMOVE -> Posts.remove(level, town, msg.index());
+            case EditPost.BEAT -> Posts.extend(level, town, msg.index(), stand);
+            case EditPost.STILL -> Posts.standStill(level, town, msg.index());
+            default -> false;
+        };
+        if (!done) Cue.no(player, msg.at());
     }
 
     /** A wall planned (or cleared) from the view: refused with a knock-out at its far end, else the outlines at once. */

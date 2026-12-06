@@ -52,6 +52,10 @@ public final class TacticalScreen extends Screen {
     final PrepList prep = new PrepList(this);
     /** A turret's card, opened by clicking the turret (#1924). */
     final TurretCard card = new TurretCard(this);
+    /** The guard posts layer and the posts tool (#1923). */
+    final WatchTool watch = new WatchTool(this);
+    /** The strategy bar: the layers, the posts tool and the town's watch (#1923). */
+    final LayerBar layers = new LayerBar(this);
     private boolean fromServer;
     /** The press went to the roster, so its release isn't a click in the world. */
     private boolean panelPress;
@@ -156,6 +160,7 @@ public final class TacticalScreen extends Screen {
             Draw.healthBar(g, width, height, e, at.add(0, e.getBbHeight() + 0.4, 0));
         }
         DefenceLayer.render(g, width, height);
+        watch.render(g, font, mouseX, mouseY);
         drawAlerts(g, mc);
         if (mark != null) {
             long age = Util.getMillis() - markAt;
@@ -180,8 +185,11 @@ public final class TacticalScreen extends Screen {
         roster.render(g, font, mouseX, mouseY);
         prep.render(g, font, mouseX, mouseY);
         card.render(g, font, mouseX, mouseY);
+        layers.render(g, font, mouseX, mouseY);
         if (!roster.contains(mouseX, mouseY) && !plans.contains(mouseX, mouseY) && !prep.contains(mouseX, mouseY)
-                && !card.contains(mouseX, mouseY)) hover(g, mouseX, mouseY);
+                && !card.contains(mouseX, mouseY) && !layers.contains(mouseX, mouseY) && !watch.claimsHover(mouseX, mouseY)) {
+            hover(g, mouseX, mouseY);
+        }
         int mark = width - 12, foot = height - 14;   // the keys wait on the mark's hover
         g.drawString(font, "?", mark, foot, 0xFFDDDDDD);
         if (mouseX >= mark - 6 && mouseY >= foot - 6) {
@@ -262,7 +270,8 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double x, double y, int button) {
-        panelPress = roster.click(x, y, button) || prep.click(x, y, button) || plans.click(x, y, button) || card.click(x, y, button);
+        panelPress = roster.click(x, y, button) || prep.click(x, y, button) || layers.click(x, y, button) || watch.click(x, y, button)
+                || plans.click(x, y, button) || card.click(x, y, button);
         if (!panelPress) input.clicked(x, y, button);
         return true;
     }
@@ -288,7 +297,7 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
-        return roster.key(key) || prep.key(key) || card.key(key) || plans.key(key) || input.key(key) || super.keyPressed(key, scan, modifiers);
+        return roster.key(key) || prep.key(key) || watch.key(key) || card.key(key) || plans.key(key) || input.key(key) || super.keyPressed(key, scan, modifiers);
     }
 
     @Override

@@ -67,6 +67,7 @@ final class DefenceIcons {
             case DRY_TURRETS -> tagged(TURRETS, Items.DISPENSER);
             case REPAIRS -> new ItemStack(Items.BRICKS);
             case GUARDS -> new ItemStack(Items.IRON_HELMET);
+            case POSTS -> new ItemStack(Items.ARMOR_STAND);
             case RALLY -> new ItemStack(Items.RED_BANNER);
         };
     }

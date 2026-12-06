@@ -41,10 +41,29 @@ public final class CommonsPosts {
         return SettlementData.TOWN_RADIUS;
     }
 
-    /** How many guards the town's books want for its people and guardhouses (Commons' duties), 0 for no such town. */
+    /**
+     * How many guards the town's books want for its people, guardhouses and guard posts (Commons' duties), 0 for no
+     * such town.
+     */
     public static int guardsWanted(ServerLevel level, java.util.UUID town) {
         return SettlementData.get(level.getServer()).town(town).map(t -> com.cybersicilian.exile_commons.town.Duties.guardsWanted(
-                t.settlement.population(), t.settlement.rooms.getOrDefault(RoomType.GUARDHOUSE, 0))).orElse(0);
+                t.settlement.population(), t.settlement.rooms.getOrDefault(RoomType.GUARDHOUSE, 0), t.settlement.posts)).orElse(0);
+    }
+
+    /**
+     * Tells the town's books about its guard posts (#1923): each post drafts a guard at the next day's watch, and each
+     * manned one adds to the town's safety.
+     */
+    public static void watch(ServerLevel level, java.util.UUID town, int posts, int manned) {
+        SettlementData.get(level.getServer()).town(town).ifPresent(t -> { // not saved: Command reports it again as guards look
+            t.settlement.posts = posts;
+            t.settlement.postsManned = manned;
+        });
+    }
+
+    /** The town's safety as its people feel it (0 to 100, guards and posts counted), -1 for no such town. */
+    public static int safety(ServerLevel level, java.util.UUID town) {
+        return SettlementData.get(level.getServer()).town(town).map(t -> (int) Math.round(t.settlement.safetyWithGuards())).orElse(-1);
     }
 
     /** Whether {@code pos} is inside one of the town's rooms. */

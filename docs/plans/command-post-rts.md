@@ -41,6 +41,7 @@ on 2026-12-02.
 | **Prep list and weak points** (phase 5, #1908): what the raiders read, shown as arcs and icons over the town, and the ranked list of what the town lacks | rules `defence/Readiness`; `post/Defences` (the hook Legends fills), `post/Readout`, `net/DefenceView`; `client/DefenceLayer`, `PrepList`, `DefenceIcons` | Compiled. Reachable after the next build | JUnit `ReadinessTest` passes outside Gradle. Legends `PostSurveyGameTest` hasn't been run |
 | **Turret cards and feeding** (phase 4, #1924): click a turret for its card (priority, hold fire, fed); haulers keep fed turrets' crates in rounds; a dry turret is no gun to the survey | rules `Turrets.Priority`; Core `defense/TurretBlockEntity.Settings`; `client/TurretCard`, `compat/CoreTurrets`, `role/work/Hauler`; Legends `WallSurvey.armed` | Compiled 2026-12-05 | `TurretsTest` passes; `TurretFeedGameTest` written, not run |
 | **Battle report** (#2307): foes felled by players, units and the town's works, the town's lost, how long; live in battle, kept after | `post/Battles`, `AlarmBook`, `client/PrepList` | Compiled 2026-12-05 | `CommandingGameTest` checks it, not run |
+| **Guard posts and the strategy bar** (#1923): posts and beats set from the view, saved with the town, stood by the town's guards, drafted by its books and raising its safety; a bar of layer toggles with the town's watch figures | `post/Posts`, rules `command/GuardPosts`, `client/WatchTool`, `client/LayerBar`; Commons `Duties`, `Settlement` | Written 2026-12-06, not compiled | GameTests `GuardPostGameTest` unrun |
 
 ## 2. What Commons offers the post
 
@@ -83,7 +84,7 @@ How roles behave in each alarm state (the default, recorded in §6, call 4):
 | Worker | At the station | At the station | Shelters |
 | Mender | Repairs, then plans | Wall plans and wall repairs first | Holds until no hostile is within 12 blocks of the gap |
 | Hauler | Loose items, crates | Crates first (turret crates once #1924 marks them) | Crates only, nothing loose |
-| Guard | Home to centre | Rally point to centre (guard posts once #1923 lands) | Holds the bell that rang, else the rally point, and fights |
+| Guard | Home to centre; a posted guard walks its post's beat | Rally point to centre; a posted guard walks its beat (#1923) | Holds the bell that rang, else the rally point, and fights |
 | Medic | Tends the hurt | Tends the hurt | Tends the hurt behind the walls |
 
 ## 4. The Anno side: building up the town from the post
@@ -243,6 +244,28 @@ Decided by sensible default and recorded here, not asked:
 - What: posts and routes the commander sets from the view, stood by as many guards as `Duties` wants on watch.
 - Where: `role/Watch` (new), `work/Guard`; Commons `town/Duties` (read).
 - Done when: the two GameTests in §8 phase 3 pass.
+- Built 2026-12-06 (written, not compiled: Ian's no-build rule of 2026-12-05). How it plays:
+  - **Setting posts.** The strategy bar (bottom left) holds the layers (town edge T, weak points L, guard posts G) and
+    the posts tool (the stand). With the tool up, a click on the ground or a wall top sets a post (a guard stands on
+    top of the block clicked); click a post to pick it, shift-click to lengthen its beat (up to 6 spots, walked out and
+    back), right-click a post to take it up, or the picked post with a beat to make it stand still. Esc puts it down.
+    A prep-list row "posts with nobody on them" looks at the first and picks the tool up. Up to 12 posts per town.
+  - **Who stands them.** Posts are saved with the town in the `AlarmBook`, not on the guard. Every 5 s each town with
+    posts works out who stands which (exile-rules `GuardPosts.assign`): a guard keeps its post; an empty post takes the
+    nearest free guard; while a wave is coming the posts facing the side it musters on fill first (the last survey's
+    strike side). A guard under a direct order is left out. Left-over guards walk the town's usual beat.
+  - **The guard.** A posted guard walks its post's beat in peace and under an alert, holds the post itself in battle,
+    fights what comes within 20 blocks of the post and no further (it doesn't chase a foe off its wall), and goes back
+    after. It shows as "On a guard post" in the roster.
+  - **The town's books (city management).** Each post wants a guard: Commons' `Duties.guardsWanted(people, guardhouses,
+    posts)` drafts for them at the next day's watch, never more than a third of the town, so standing posts costs hands
+    at the stations. Each manned post adds 3 to the town's safety (within the guards' cap of 25 with the golems), which
+    feeds every resident's safety need and mood. The bar shows guards on watch against wanted, posts manned against set,
+    and the safety figure, coloured.
+  - **The layer.** Each post is a helmet where a guard stands it or an empty stand where nobody does, its beat a dotted
+    walk, and round a manned post the 16-block ring its guard watches, so gaps in the watch show at a glance.
+  - Sensible defaults (not asked): posts cap at 12 and beats at 6 spots; a third of the town at most is drafted for
+    posts; a manned post is worth 3 safety; posts are filled toward the strike side.
 
 **C4. Turret cards: priority, ammo crates fed by haulers** [#1924](https://github.com/cybersicilian/exilecraft/issues/1924)
 - What: click a turret for its card. Priority and on/off are saved on the turret. "Keep stocked" sets its crate's
@@ -323,7 +346,7 @@ this round and compiled through `tools/game-slot/build.py`; the GameTests named 
 | Defences | MineTorio robots and menders share one repair list | tower-defence P6 | Doc; Ian's #1336 calls are all answered (robots repair and build blueprints), so nothing blocks it | #1911 |
 | Command | Selection, orders, attack-move, patrol, stances, volley, shield wall, squads with upkeep | invasions-and-command § RTS | Reachable | — |
 | Command | Alarm (peace, alert, battle), rally point, the bell | C2 | Reachable | #1922 closed |
-| Command | Guard posts and patrol routes saved with the town | C3 | Doc | #1923 |
+| Command | Guard posts and patrol routes saved with the town, drafted from the town's books, raising its safety | C3 | **Built 2026-12-06**, unbuilt and GameTests unrun: `post/Posts`, rules `GuardPosts` (JUnit), `client/WatchTool`, `client/LayerBar` | #1923 |
 | Command | Formations: a square for a move, a line for the shield wall; drawn formations next | invasions-and-command | Reachable; Ian chose freehand drawing that snaps to shapes (§9, call 6) | #2366 |
 | Command | Fog on rough terrain; the town's land growing | invasions-and-command | Doc | #523, #524 |
 | Results | Kill bar, Chronicle lines, victory flag | invasions-and-command §1 | Reachable | — |

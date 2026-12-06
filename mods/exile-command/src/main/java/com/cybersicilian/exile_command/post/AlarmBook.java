@@ -1,9 +1,12 @@
 package com.cybersicilian.exile_command.post;
 
 import com.cybersicilian.exile.rules.command.Alarm;
+import com.cybersicilian.exile.rules.command.GuardPosts;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -20,7 +23,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 /**
  * Each town's alarm (#1922), saved with the dimension: its state, whether a herald's word stands, the rally flag, the
- * bell its guards muster at, and every alarm bell standing in the dimension (so a guard who sees an invader finds the
+ * bell its guards muster at, its guard posts and their beats (#1923), and every alarm bell standing in the dimension (so a guard who sees an invader finds the
  * nearest one without scanning). Keyed by the town ({@code SquadTowns.key}), as the squads are.
  */
 public final class AlarmBook extends SavedData {
@@ -36,6 +39,10 @@ public final class AlarmBook extends SavedData {
         long lastHostile;
         /** The town's last battle, as {@link Battles} tallied it. */
         @Nullable Battles.Report last;
+        /** Guard posts the commander set, in the order set (#1923). */
+        final List<GuardPosts.Post> posts = new ArrayList<>();
+        /** Who stands which post, as {@link Posts} last worked it out. Not saved: worked out again as guards are seen. */
+        Map<Integer, UUID> held = Map.of();
 
         public Alarm.State state() {
             return state;
@@ -56,6 +63,15 @@ public final class AlarmBook extends SavedData {
 
         public Optional<Battles.Report> last() {
             return Optional.ofNullable(last);
+        }
+
+        public List<GuardPosts.Post> posts() {
+            return Collections.unmodifiableList(posts);
+        }
+
+        /** Post index to the guard on it. */
+        public Map<Integer, UUID> held() {
+            return held;
         }
     }
 
@@ -105,11 +121,23 @@ public final class AlarmBook extends SavedData {
             if (e.rally != null) c.putLong("rally", e.rally.asLong());
             if (e.muster != null) c.putLong("muster", e.muster.asLong());
             if (e.last != null) c.put("last", e.last.save());
+            if (!e.posts.isEmpty()) c.put("posts", savePosts(e.posts));
             list.add(c);
         });
         tag.put("towns", list);
         tag.put("bells", new LongArrayTag(bells.stream().mapToLong(Long::longValue).toArray()));
         return tag;
+    }
+
+    private static ListTag savePosts(List<GuardPosts.Post> posts) {
+        ListTag out = new ListTag();
+        for (GuardPosts.Post p : posts) {
+            CompoundTag pc = new CompoundTag();
+            pc.putLong("at", Posts.pos(p.at()).asLong());
+            pc.put("beat", new LongArrayTag(p.beat().stream().mapToLong(s -> Posts.pos(s).asLong()).toArray()));
+            out.add(pc);
+        }
+        return out;
     }
 
     private static AlarmBook load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -126,6 +154,13 @@ public final class AlarmBook extends SavedData {
             if (c.contains("rally")) e.rally = BlockPos.of(c.getLong("rally"));
             if (c.contains("muster")) e.muster = BlockPos.of(c.getLong("muster"));
             if (c.contains("last")) e.last = Battles.Report.load(c.getCompound("last"));
+            for (Tag p : c.getList("posts", Tag.TAG_COMPOUND)) {
+                if (e.posts.size() >= GuardPosts.MAX_POSTS) break;
+                CompoundTag pc = (CompoundTag) p;
+                List<GuardPosts.Spot> beat = new ArrayList<>();
+                for (long s : pc.getLongArray("beat")) beat.add(Posts.spot(BlockPos.of(s)));
+                e.posts.add(new GuardPosts.Post(Posts.spot(BlockPos.of(pc.getLong("at"))), beat));
+            }
         }
         for (long p : tag.getLongArray("bells")) b.bells.add(p);
         return b;

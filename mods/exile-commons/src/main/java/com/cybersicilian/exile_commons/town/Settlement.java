@@ -53,6 +53,10 @@ public final class Settlement {
     public static final double SAFETY_PER_GUARD = 5, GUARD_SAFETY_CAP = 25;
     /** Powered guard golems in town today (Exile Core automata, guard duty), counted by the world glue each day. */
     public int guards;
+    /** Safety each manned guard post adds (#1923), within the guards' cap. */
+    public static final double SAFETY_PER_POST = 3;
+    /** Guard posts a commander set from a Command Post, and how many have a guard on them, reported by Exile Command. */
+    public int posts, postsManned;
     /** The season where the town stands, set by the world glue each day; null: the even year (docs/seasons.md). */
     public LocalSeason season;
     /** 0 to 100, from a market square, bell, taverns, shrines, festivals. */
@@ -89,9 +93,13 @@ public final class Settlement {
         return people.size();
     }
 
-    /** Safety with the guards' share: each powered guard golem adds {@link #SAFETY_PER_GUARD}, up to the cap. */
+    /**
+     * Safety with the guards' share: each powered guard golem adds {@link #SAFETY_PER_GUARD} and each manned guard post
+     * {@link #SAFETY_PER_POST}, up to the cap together.
+     */
     public double safetyWithGuards() {
-        return Needs.clamp(safety + Math.min(GUARD_SAFETY_CAP, Math.max(0, guards) * SAFETY_PER_GUARD));
+        double watch = Math.max(0, guards) * SAFETY_PER_GUARD + Math.max(0, postsManned) * SAFETY_PER_POST;
+        return Needs.clamp(safety + Math.min(GUARD_SAFETY_CAP, watch));
     }
 
     public double averageMood() {
@@ -417,7 +425,7 @@ public final class Settlement {
     }
 
     public void keepWatch() {
-        int wanted = Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0));
+        int wanted = Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0), posts);
         List<Townsperson> guards = people.stream().filter(p -> Duties.GUARD.equals(p.profession)).toList();
         int have = guards.size();
         for (int i = guards.size() - 1; i >= 0 && have > wanted; i--, have--) guards.get(i).profession = null;
