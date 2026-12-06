@@ -14,6 +14,28 @@ public interface ChronicleAccess {
         public String line(MinecraftServer server, Event event) { return ""; }
     };
 
+    /** Several sources read as one: the events of each in turn, a line from whichever source holds the event. */
+    static ChronicleAccess combine(List<ChronicleAccess> sources) {
+        if (sources.size() == 1) return sources.get(0);
+        return new ChronicleAccess() {
+            @Override
+            public List<? extends Event> events(MinecraftServer server) {
+                List<Event> all = new java.util.ArrayList<>();
+                for (ChronicleAccess s : sources) all.addAll(s.events(server));
+                return all;
+            }
+
+            @Override
+            public String line(MinecraftServer server, Event event) {
+                for (ChronicleAccess s : sources) {
+                    String line = s.line(server, event);
+                    if (!line.isEmpty()) return line;
+                }
+                return "";
+            }
+        };
+    }
+
     /** Every event on record, in the order it was recorded. */
     List<? extends Event> events(MinecraftServer server);
 

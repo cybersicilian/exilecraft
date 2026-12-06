@@ -51,3 +51,11 @@ major event is worth more. The ground is looked over only when a player comes in
 - Anything that tells a player of an event calls `History.learn`, `History.read` (by id) or `History.tale` (one near a
   place). Legends calls `History.happened` for each event it records.
 - Tests: `AnnalsTest` (rules); `HistoryGameTest` and `HistoryPerksGameTest` (Legends: every unlock and perk, one test each).
+
+## The realms' own history (#1726)
+
+- The realm history joins as a second source: `ExileServices.installRealmHistory(ChronicleAccess)`; `chronicle()` reads both. Its events carry `Event.REALM` in their id (`Event.realmId(n)`), so they never clash with the Chronicle's; dated before and through the Fall, placed at the sites they left (#1633). Until #1421 runs in game nothing installs it.
+- `EventSort.of` reads realm kinds by id too (`razed`, `sacked`, `crowned`, `succession`, `treaty`, `grudge`, `artifact` ...).
+- `HistoryPage` sends the newest 160 rows of the chosen years only: choosing a stretch sends `Ledger.Action.HISTORY_YEARS` (`"from,to"`, `""` for all) and the page comes back filled for those years, so deep years fill in. Tallies always cover every year.
+- A ruin tells of its razing through `History.look` as any placed event does; the rumour and Archive callers use `History.learn` / `History.tale`.
+- Not compiled or run (no-build rule, 2026-12-05). Left: the realm ledger's `ChronicleAccess` itself (#1421), and a GameTest standing in a razed ruin.
