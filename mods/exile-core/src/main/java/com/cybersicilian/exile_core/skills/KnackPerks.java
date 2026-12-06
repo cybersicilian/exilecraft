@@ -35,11 +35,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * Small knacks of the hand (#2421), each on one thing the player already does: Trapfinding's Cut Loose (a web breaks in
  * one swing), Spelunking's Stalactite Drop (strike hanging dripstone and it falls), Pest Control's Swatter (a book or
  * paper kills vermin in one swat) and Snowball Fights' Down the Collar (a snowball that hits a player leaves them
- * shivering) and Spelunking's Cave-In (strike a loose ceiling and it all comes down).
+ * shivering; thrown with ice in the off hand, Ice Core slows them too) and Spelunking's Cave-In (strike a loose ceiling and it all comes down).
  */
 public final class KnackPerks {
     public static final String CUT_LOOSE = "trapfinding.cut_loose", STALACTITE_DROP = "spelunking.stalactite_drop",
-            SWATTER = "pest_control.swatter", DOWN_THE_COLLAR = "snowball_fights.down_the_collar", CAVE_IN = "spelunking.cave_in";
+            SWATTER = "pest_control.swatter", DOWN_THE_COLLAR = "snowball_fights.down_the_collar", ICE_CORE = "snowball_fights.ice_core", CAVE_IN = "spelunking.cave_in";
     /** Cave-In: the most of a loose ceiling one strike brings down. */
     static final int CAVE_IN_MAX = 32;
     static final TagKey<EntityType<?>> VERMIN = TagKey.create(Registries.ENTITY_TYPE,
@@ -125,7 +125,13 @@ public final class KnackPerks {
     private static void onImpact(ProjectileImpactEvent e) {
         if (!(e.getProjectile() instanceof Snowball ball) || !(ball.getOwner() instanceof ServerPlayer p)
                 || !(e.getRayTraceResult() instanceof EntityHitResult hit) || !(hit.getEntity() instanceof Player friend)
-                || friend == p || !ExileSkills.has(p, DOWN_THE_COLLAR)) return;
+                || friend == p) return;
+        // Ice Core: thrown with ice in the off hand, the snowball has a core that slows.
+        var core = p.getOffhandItem();
+        if (core.is(net.minecraft.world.item.Items.ICE) || core.is(net.minecraft.world.item.Items.PACKED_ICE) || core.is(net.minecraft.world.item.Items.BLUE_ICE)) {
+            if (ExileSkills.has(p, ICE_CORE)) friend.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 1), p);
+        }
+        if (!ExileSkills.has(p, DOWN_THE_COLLAR)) return;
         friend.setTicksFrozen(Math.max(friend.getTicksFrozen(), SHIVER));
         p.serverLevel().sendParticles(ParticleTypes.SNOWFLAKE, friend.getX(), friend.getY(1.0), friend.getZ(), 10, 0.2, 0.1, 0.2, 0.01);
     }
