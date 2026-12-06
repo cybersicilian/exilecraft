@@ -33,6 +33,10 @@ file = "config/accdelight.json"
 hash = "a1b31e07d9a68db706efc28a11a667543b8c166d41f4f18f1d6201c33c324658"
 
 [[files]]
+file = "config/ae2-common.toml"
+hash = "648d1c6310078caf18ec7975a0cace3b61c507b8d451fe446ab239f88b5e1f8e"
+
+[[files]]
 file = "config/aether-client.toml"
 hash = "f12705548bf3c00a7e7fd6d57b1ff9575d18bdd07978ce5f1bd659babb60e068"
 
@@ -595,6 +599,10 @@ hash = "b56b169d0f244b32f0c9a9b58e70669c78f6a8b529b9f1e56fe2ffc028b8fa3f"
 [[files]]
 file = "config/seamless_loading_screen.json"
 hash = "971d0ea6caeca441f26ce393546f88988f954345ed9dfd5356ccb7ac5457e61d"
+
+[[files]]
+file = "config/sereneseasons/fertility.toml"
+hash = "a2b8d2a3bb98519fad6774b41d34cb9458343a32b4a9687daf28cad16224acc5"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"

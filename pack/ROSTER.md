@@ -10,7 +10,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Apotheosis | `apotheosis` | 1.21.1-8.9.0 | LicenseRef-All-Rights-Reserved | Enchanting module off; spawners and potion charms cut by config |
 | Apothic Attributes | `apothic-attributes` | 1.21.1-2.11.0 | LicenseRef-All-Rights-Reserved |  |
 | Apothic-Enchanting | `apothic-enchanting` | 1.21.1-1.6.4 | LicenseRef-All-Rights-Reserved |  |
-| Applied Energistics 2 | `ae2` | 19.2.20 | LicenseRef-Multiple | Storage network; AE2 screens are an allowed menu (#38) |
+| Applied Energistics 2 | `ae2` | 19.2.20 | LicenseRef-Multiple | Storage network; AE2 screens are an allowed menu (#38); strict channels and 4x power (config/ae2-common.toml), ring 5 recipes for cable, buses, terminals and cell housings (#2394) |
 | Applied Energistics 2 Wireless Terminals | `applied-energistics-2-wireless-terminals` | 19.5.1 | MIT |  |
 | Schematic Energistics | `schematic-energistics` | 1.5.6 | MIT | The Cannon Interface: Create's schematicannon prints from the ME network and autocrafts what it lacks. Act 8 (Engineering 55); late building on the one copy tool, no second builder (#866, DESIGN-CALLS "Mod verdicts, wave 3 mods-a") |
 | MEGA Cells | `mega` | 4.11.0 | LGPL-3.0-only | Late tier, Acts 8-9 |
