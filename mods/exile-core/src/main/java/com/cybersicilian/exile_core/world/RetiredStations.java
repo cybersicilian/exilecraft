@@ -22,9 +22,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Vanilla workstations the pack cuts but the world still places: village and ruin furnaces
- * (docs/progression/vanilla-rework.md s1-2), village smokers (the smoking station smokes, #2409), stonecutters (the
- * mason table cuts stone, #2411) and the brewing stands of churches, igloos and End ships (brewing is Exile Core
- * alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
+ * (docs/progression/vanilla-rework.md s1-2), village smokers (the smoking station smokes, #2409), stonecutters and
+ * looms (Chipped's tables do their work, #2411, #2413) and the brewing stands of churches, igloos and End ships
+ * (brewing is Exile Core alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
  * ({@code mixin.RetiredFurnaceMixin}, {@code mixin.RetiredBrewingStandMixin}, so a funnel can't feed one either), and
  * using one shows where the work went. A station is retired by its block tag, so another mod's variant joins by tag.
  */
@@ -41,6 +41,10 @@ public final class RetiredStations {
     public static final TagKey<Block> STONECUTTERS = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_stonecutters"));
 
+    /** Looms that never weave again: the loom table's sides do (#2413). */
+    public static final TagKey<Block> LOOMS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_looms"));
+
     /** A retired kind: its blocks, and the stations that do its work now (shown as a cue). */
     private record Retired(TagKey<Block> blocks, Supplier<List<ItemLike>> where) {}
 
@@ -49,7 +53,8 @@ public final class RetiredStations {
                     () -> List.of(PotteryRegistry.KILN_HATCH.get(), SmeltingRegistry.BLAST_FURNACE.get())),
             new Retired(BREWING, () -> List.of(AlchemyRegistry.BENCH.get(), AlchemyRegistry.CAULDRON.get())),
             new Retired(SMOKERS, RetiredStations::smokingStation),
-            new Retired(STONECUTTERS, () -> named("chipped", "mason_table")));
+            new Retired(STONECUTTERS, () -> named("chipped", "mason_table")),
+            new Retired(LOOMS, () -> named("chipped", "loom_table")));
 
     private RetiredStations() {}
 

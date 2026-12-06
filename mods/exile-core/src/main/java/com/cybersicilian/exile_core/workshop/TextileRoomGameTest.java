@@ -29,9 +29,22 @@ public final class TextileRoomGameTest {
 
     private static final BlockPos LOOM = new BlockPos(2, 1, 2);
 
+    /** Chipped's loom table, the room's hub (#2413); air without Chipped. */
+    private static Block loomTable() {
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("chipped", "loom_table"));
+    }
+
+    private static boolean noLoomTable(GameTestHelper h) {
+        if (loomTable() != Blocks.AIR) return false;
+        ExileCore.LOGGER.info("TextileRoomGameTest: no loom table without Chipped; run with -PwithChipped");
+        h.succeed();
+        return true;
+    }
+
     @GameTest(template = "empty")
     public static void theRoomJoinsByTagAroundTheLoom(GameTestHelper h) {
-        h.setBlock(LOOM, Blocks.LOOM);
+        if (noLoomTable(h)) return;
+        h.setBlock(LOOM, loomTable());
         h.setBlock(LOOM.east(), Blocks.BARREL);
         h.setBlock(LOOM.east(2), Blocks.CHEST);   // touches the barrel, not the loom
         Workshop.Layout room = TextileRoom.room(h.getLevel(), h.absolutePos(LOOM.east(2)));
@@ -43,6 +56,7 @@ public final class TextileRoomGameTest {
     @GameTest(template = "empty")
     public static void dyeingAtAVatInTheRoomPaysTailoring(GameTestHelper h) {
         Block vat = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("amendments", "dye_cauldron"));
+        if (noLoomTable(h)) return;
         if (vat == Blocks.AIR) {
             ExileCore.LOGGER.info("TextileRoomGameTest: no dye vat without Amendments; run with -PwithAmendments");
             h.succeed();
@@ -54,7 +68,7 @@ public final class TextileRoomGameTest {
             BlockPos out = h.absolutePos(LOOM.above(3));
             h.assertFalse(TextileRoom.dyed(p, h.getLevel(), out, h.getLevel().getBlockState(out)), "a vat with no loom pays nothing");
 
-            h.setBlock(LOOM, Blocks.LOOM);
+            h.setBlock(LOOM, loomTable());
             h.setBlock(LOOM.west(), Blocks.WATER_CAULDRON);
             BlockPos water = h.absolutePos(LOOM.west());
             h.assertFalse(TextileRoom.dyed(p, h.getLevel(), water, h.getLevel().getBlockState(water)), "a water cauldron is no dye vat");

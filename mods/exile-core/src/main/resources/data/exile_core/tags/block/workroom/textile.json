@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft:loom",
     { "id": "chipped:loom_table", "required": false }
   ]
 }

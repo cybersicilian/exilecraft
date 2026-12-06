@@ -94,6 +94,7 @@
     "StructureTemplateManagerAccess",
     "RetiredFurnaceMixin",
     "MasonTableStonecutterMixin",
+    "LoomTableMixin",
     "RetiredBrewingStandMixin",
     "RetiredHopperMixin",
     "TwilightPortalLitMixin",

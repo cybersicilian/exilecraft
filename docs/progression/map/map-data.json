@@ -32212,9 +32212,9 @@
    "byChange": {
     "keep": 11085,
     "loot": 529,
-    "cut": 5633,
+    "cut": 5634,
     "hide": 2327,
-    "hook": 555,
+    "hook": 554,
     "merge": 952,
     "retag": 50,
     "recipe": 1713,
@@ -32291,13 +32291,13 @@
     },
     "0": {
      "hide": 1097,
-     "hook": 73,
+     "hook": 72,
      "keep": 3787,
      "merge": 227,
      "loot": 52,
      "config": 24,
      "recipe": 489,
-     "cut": 6,
+     "cut": 7,
      "gate": 9,
      "retag": 14,
      "worldgen": 28

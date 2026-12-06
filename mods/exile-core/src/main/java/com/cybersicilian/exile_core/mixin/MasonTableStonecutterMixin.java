@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.mixin;
 
-import com.cybersicilian.exile_core.world.MasonTable;
+import com.cybersicilian.exile_core.world.TableSides;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.StonecutterMenu;
@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** A stonecutting menu opened at a mason table ({@code world.MasonTable}, #2411) stays open there, in reach. */
+/** A stonecutting menu opened at a mason table's side ({@code world.TableSides}, #2411) stays open there, in reach. */
 @Mixin(StonecutterMenu.class)
 abstract class MasonTableStonecutterMixin {
     @Shadow
@@ -20,8 +20,6 @@ abstract class MasonTableStonecutterMixin {
 
     @Inject(method = "stillValid", at = @At("HEAD"), cancellable = true)
     private void exile$atMasonTable(Player player, CallbackInfoReturnable<Boolean> cir) {
-        boolean ok = access.evaluate((level, pos) -> MasonTable.hosts(level.getBlockState(pos))
-                && player.canInteractWithBlock(pos, 4.0), false);
-        if (ok) cir.setReturnValue(true);
+        if (TableSides.valid(TableSides.STONE, access, player)) cir.setReturnValue(true);
     }
 }

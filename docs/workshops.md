@@ -61,7 +61,7 @@ applied when the worker holds that node. `yield_stat` is a skill bonus: the chan
 | lab | Chemist's Bench | `tub` (leaching tub), `hearth` (roasting hearth), `retort`, `cupel` (cupel hearth), `electrolysis` (the electrolysis cell, Act 3, #2294), `heat`, `power` (an electric appliance whose FE wire covers its draw), `storage`, `vent` (a chimney or hood) | Chemistry (docs/progression/chemistry-early.md) |
 | apothecary | the Alchemy bench is the hub (Ian, 2026-12-03) | `cauldron`, `rack` (Twilight Forest's drying racks), `bench` (the Alchemy bench), `storage` (the reagent shelves) | Alchemy |
 | carpenter | none: Chipped's carpenter's table is the hub | `bench` (the carpenter's table), `grid` (the crafting stumps and the workbench), `storage` | Construction |
-| textile | none: the vanilla loom is the hub | `loom`, `vat` (Amendments' dye cauldron), `bench` (Chipped's loom table, Let's Do's sewing kit), `storage` | Tailoring |
+| textile | none: Chipped's loom table is the hub | `loom` (the loom table), `vat` (Amendments' dye cauldron), `bench` (Let's Do's sewing kit), `storage` | Tailoring |
 | arcana | none: the Arcana bench (a grid station) is the hub | `bench`, `grid` (the Arcana bench), `desk` (Iron's inscription table and scroll forge, Ars' scribe's table), `lectern`, `light` (candles), `storage`; bookshelves are counters | Arcana |
 
 The smithy fits the same rule when it comes.
@@ -97,9 +97,10 @@ Its one help: at a stump or workbench in a shop, the recipe rack reads every she
 wall, as well as the storage in the station's reach. Furniture and planks are made where and as before, and
 Construction is paid per ingredient by the station, as before.
 
-**The textile room** (#1188, `workshop/TextileRoom`) is a room with no table and no workshop recipes, around the vanilla
-loom (each pattern woven pays Tailoring, as before). Amendments' dye cauldron, Chipped's loom table, Let's Do's sewing
-kit and storage join it by tag. Its one help: an item dyed by hand at a dye vat in a room with a loom pays Tailoring
+**The textile room** (#1188, `workshop/TextileRoom`) is a room with no workshop recipes, around Chipped's loom table
+(#2413: the vanilla loom is cut). The table's top is Chipped's carving menu; a click on a side opens the banner loom
+(`world/TableSides`), and each pattern woven pays Tailoring as before. The mason table's sides cut stone the same way
+(#2411). Amendments' dye cauldron, Let's Do's sewing kit and storage join the room by tag. Its one help: an item dyed by hand at a dye vat in a room with a loom pays Tailoring
 XP (the act `exile_core:dye_vat`, through `mixin/DyeVatMixin`). Mixing dye into the water pays nothing.
 
 ## Reuse and limits

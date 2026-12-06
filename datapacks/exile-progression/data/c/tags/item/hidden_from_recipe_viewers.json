@@ -37946,6 +37946,10 @@
       "required": false
     },
     {
+      "id": "minecraft:loom",
+      "required": false
+    },
+    {
       "id": "minecraft:mace",
       "required": false
     },
