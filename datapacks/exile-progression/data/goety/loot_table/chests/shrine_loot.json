@@ -255,6 +255,21 @@
           ]
         },
         {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 4.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meadow:pine_log"
+        },
+        {
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
           "expand": true,
@@ -273,20 +288,6 @@
           "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -299,38 +300,38 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
+          "type": "minecraft:item",
           "functions": [
             {
-              "function": "minecraft:set_count",
+              "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
+                "max": 4.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
             }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
-          "expand": true,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
+          ],
+          "name": "meadow:pine_sapling"
         },
         {
           "type": "minecraft:item",
-          "name": "create:andesite_alloy"
+          "name": "create:andesite_alloy",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
         }
       ],
       "rolls": {
@@ -628,6 +629,21 @@
           ]
         },
         {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 4.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meadow:pine_log"
+        },
+        {
           "type": "minecraft:tag",
           "name": "c:ingots/tin",
           "expand": true,
@@ -645,21 +661,6 @@
         {
           "type": "minecraft:tag",
           "name": "c:ingots/brass",
-          "expand": true,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/iron",
           "expand": true,
           "functions": [
             {
@@ -673,38 +674,38 @@
           ]
         },
         {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 4.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meadow:pine_sapling"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/iron",
+          "expand": true,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
           "type": "minecraft:tag",
           "name": "c:ingots/zinc",
-          "expand": true,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/tin",
-          "expand": true,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/brass",
           "expand": true
         }
       ],
@@ -1003,6 +1004,21 @@
           ]
         },
         {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 4.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meadow:pine_log"
+        },
+        {
           "type": "minecraft:tag",
           "name": "c:ingots/amethyst_bronze",
           "expand": true,
@@ -1027,44 +1043,29 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/electrum",
-          "expand": true,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
                 "max": 2
               }
             }
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:gems/lapis",
-          "expand": true,
+          "type": "minecraft:item",
           "functions": [
             {
-              "function": "minecraft:set_count",
+              "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
+                "max": 4.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
             }
-          ]
+          ],
+          "name": "meadow:pine_sapling"
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/amethyst_bronze",
+          "name": "c:ingots/electrum",
           "expand": true,
           "functions": [
             {

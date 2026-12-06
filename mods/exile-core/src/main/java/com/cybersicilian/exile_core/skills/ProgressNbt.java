@@ -33,7 +33,9 @@ public final class ProgressNbt {
         }
         t.put("xp", xp);
         t.put("legendary", leg);
-        t.putDouble("character_xp", p.characterXp());
+        CompoundTag starts = new CompoundTag();
+        for (Skill s : Skill.values()) if (p.start(s) > 1) starts.putInt(s.id(), p.start(s));
+        t.put("starts", starts);
         CompoundTag attrs = new CompoundTag();
         for (Attribute a : Attribute.values()) if (p.attribute(a) > 0) attrs.putInt(a.id(), p.attribute(a));
         t.put("attributes", attrs);
@@ -74,7 +76,8 @@ public final class ProgressNbt {
         for (String k : leg.getAllKeys()) Skill.migrated(k).ifPresent(s -> legs.merge(s, leg.getInt(k), Math::max));
         xps.forEach(p::restoreXp);
         legs.forEach(p::restoreLegendary);
-        p.restoreCharacterXp(t.getDouble("character_xp"));
+        CompoundTag starts = t.getCompound("starts");
+        for (String k : starts.getAllKeys()) Skill.migrated(k).ifPresent(s -> p.restoreStart(s, starts.getInt(k)));
         CompoundTag attrs = t.getCompound("attributes");
         for (Attribute a : Attribute.values()) if (attrs.contains(a.id())) p.restoreAttribute(a, attrs.getInt(a.id()));
         CompoundTag perks = t.getCompound("perks");

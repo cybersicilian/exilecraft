@@ -1,0 +1,86 @@
+{
+  "skill": "sprinting",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Sprinting. Running, but with commitment.",
+  "trained_by": "distance sprinted",
+  "stations": "None",
+  "root": {
+    "name": "Sprinting",
+    "text": "Free: names Sprinting as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "sprinting.stamina_spent_sprinting",
+      "at99": 0.6,
+      "text": "less stamina spent sprinting",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Shake It Off: Slowness can't take hold while you sprint"
+    },
+    {
+      "level": 45,
+      "text": "Sure-Footed: soft ground can't slow your sprint"
+    },
+    {
+      "level": 70,
+      "text": "Moving Target: at a sprint, arrows and bolts hurt a quarter less"
+    },
+    {
+      "level": 99,
+      "text": "Blur: at a sprint, blows hurt a quarter less"
+    }
+  ],
+  "branches": [
+    {
+      "id": "stride",
+      "name": "Stride",
+      "nodes": [
+        {
+          "id": "corner",
+          "name": "Corner",
+          "text": "turn at a sprint without slowing",
+          "level": 5,
+          "needs": "",
+          "how": "Turn at a sprint without slowing."
+        },
+        {
+          "id": "barge",
+          "name": "Barge",
+          "text": "sprint into a foe and it's shoved aside",
+          "level": 25,
+          "needs": "",
+          "how": "Sprint into a foe to shove it aside."
+        },
+        {
+          "id": "kick_up_dust",
+          "name": "Kick Up Dust",
+          "text": "start a sprint and foes behind you lose sight of you for a second",
+          "level": 40,
+          "needs": "",
+          "how": "Start a sprint; foes behind you lose sight of you for a second."
+        },
+        {
+          "id": "slide",
+          "name": "Slide",
+          "text": "crouch at a sprint to slide under a low gap",
+          "level": 65,
+          "needs": "",
+          "how": "Crouch at a sprint to slide under a low gap."
+        },
+        {
+          "id": "relay",
+          "name": "Relay",
+          "text": "an ally you sprint past runs as fast as you for ten seconds",
+          "level": 90,
+          "needs": "an ally",
+          "how": "Sprint past an ally; they run as fast as you for ten seconds."
+        }
+      ]
+    }
+  ]
+}

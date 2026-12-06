@@ -10,7 +10,7 @@ import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer;
 
 /**
  * The client side of a worn backpack hosting the inventory: its screen, an inventory view ({@link InventoryViews}), so
- * the Ledger's ribbon and the nearby-storage sheet come with it. Loaded only with Sophisticated Backpacks.
+ * the name plate and the nearby-storage sheet come with it. Loaded only with Sophisticated Backpacks.
  */
 public final class PackClient {
     private PackClient() {}

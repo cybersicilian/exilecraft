@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#exile_wilderness:fishing/crater_lake",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:fishing/karst_sinkhole",
+      "required": false
+    }
+  ]
+}

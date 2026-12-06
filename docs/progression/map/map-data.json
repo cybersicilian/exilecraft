@@ -128,7 +128,7 @@
   },
   {
    "act": 9,
-   "name": "Second wave",
+   "name": "Second wave, then the Selenarch",
    "age": "Orbital Age",
    "opens": "the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall",
    "materials": "space metals, prometheum",
@@ -144,7 +144,7 @@
    "act": 10,
    "name": "The final act: the four Reaches and the Dark Realm",
    "age": "Starfire Age",
-   "opens": "the Loom, Walker and Abbot Cores (the three war engines' drops)",
+   "opens": "the Lodestar (the Selenarch's drop, Act 9's own boss on the Moon; the three war engines' cores build the Stellar Cannon's frame, Ian 2026-12-05, [ages](../bosses/ages.md))",
    "materials": "Tensium, Pyrrhium, Fulgurium, Prismium; Nullium",
    "skill": 75,
    "band": "85–100",
@@ -171,15 +171,15 @@
    "side": true,
    "boss": "The Ooze Regent",
    "status": "drafted (#55)",
-   "verb": "Go inside: dive into the gel to strike its regulator, out before it clenches",
-   "model": "Stepped sky-blue gel mound, brass heart, 4 blocks"
+   "verb": "Go inside: dive into the gel to strike its nucleus, out before it clenches",
+   "model": "A sky-blue drop of gel round a living nucleus, crystal-crowned, 4 blocks"
   },
   {
    "rung": "2",
    "act": 2,
    "side": false,
    "boss": "The Splinter Matriarch",
-   "status": "drafted (#13)",
+   "status": "slice 1 built (#2046; arena #13)",
    "verb": "Unstring her: snap web pegs to choose her lanes, snap her strand to drop her",
    "model": "Ink-violet crystal spider, 5 blocks, multipart"
   },
@@ -197,9 +197,9 @@
    "act": 3,
    "side": false,
    "boss": "The Mossback Engine",
-   "status": "drafted (#13)",
-   "verb": "Lead its roll: mow the cogvines and break it on the piers",
-   "model": "Brass pill-bug machine that curls into a wheel"
+   "status": "drafted (#13); model built",
+   "verb": "Lead its burrow: plough out the cogvines and break it on the piers' footings",
+   "model": "Create-cased brass pill bug, 6.1 blocks, that curls into a drill wheel and tunnels"
   },
   {
    "rung": "4",
@@ -208,14 +208,14 @@
    "boss": "The Foundry Keeper",
    "status": "built",
    "verb": "Quench it: lure it white-hot under a sluice",
-   "model": "Cast-iron furnace on legs, 3.6 blocks"
+   "model": "Tall grey cast-iron caster carrying a fireclay crucible, 4.1 blocks"
   },
   {
    "rung": "5",
    "act": 5,
    "side": false,
    "boss": "The Slag Regent",
-   "status": "built (stand-in)",
+   "status": "built",
    "verb": "Choke its draught: crank the four flue dampers shut",
    "model": "Walking blast furnace, 4.4 blocks"
   },
@@ -265,31 +265,58 @@
    "model": "Violet gel cube under an enamel veil"
   },
   {
-   "rung": "9",
+   "rung": "9 side",
    "act": 9,
-   "side": false,
-   "boss": "The Siege Loom",
-   "status": "new",
-   "verb": "Edit its pattern: plug the punched card's holes before it is read",
-   "model": "Bridge-crane loom, 25-block beam"
+   "side": true,
+   "boss": "Vohr Ym Terat",
+   "status": "slice 1 built (#2069); placement Ian's (#2068)",
+   "verb": "Move the light: her reap falls along her shadow, so set the light that throws it off your friends",
+   "model": "Six-block white harlequin, a gold mask clasped to a spike through a shadow head, a scythe"
   },
   {
    "rung": "9",
    "act": 9,
    "side": false,
-   "boss": "The Cannon Walker",
-   "status": "new",
-   "verb": "Get under the guns: cover to cover into its dead zone",
-   "model": "Heron-legged gun deck, 8 blocks tall"
+   "boss": "The Sapper Leviathan",
+   "status": "new (2026-12-03, replaces the Siege Loom by Ian's card)",
+   "verb": "Make it overreach: its ring-plates part only at full stretch, so draw its strike to the end of its reach",
+   "model": "An armoured living worm, bronze rings over oxblood flesh, chained in its stall, 48 blocks"
   },
   {
    "rung": "9",
    "act": 9,
    "side": false,
-   "boss": "The Drill Abbot",
-   "status": "new",
-   "verb": "Dig in: trench the spoil deck so its Undercut stalls in the floor",
-   "model": "Hooded monk on treads with a cone drill"
+   "boss": "The Crane Foreman",
+   "status": "new (2026-12-03, replaces the Cannon Walker)",
+   "verb": "Knot its booms: each head hunts whoever it chalked, so swap sides and make two strikes cross",
+   "model": "A blued-black crane on four outriggers, five arms each a tool in its own enamel, one amber lamp, 12 blocks"
+  },
+  {
+   "rung": "9",
+   "act": 9,
+   "side": false,
+   "boss": "The Iron Harrier",
+   "status": "new (2026-12-03, replaces the Drill Abbot)",
+   "verb": "Make it stall: get a quarry above its stall line and it climbs until its wings lose the air",
+   "model": "A barn-sized iron ornithopter on four sail-wings, 16 of wingspan"
+  },
+  {
+   "rung": "9 age",
+   "act": 9,
+   "side": false,
+   "boss": "The Selenarch",
+   "status": "new (2026-12-05, Act 9's own boss by Ian's card; #2290)",
+   "verb": "Drive it over the edge: push it while it is light (airborne or skidding) off the Shelf's Lip, and each fall breaks a plate",
+   "model": "A colossal lunar ram, anorthosite plates and ringed impact-glass horns, 9 blocks at the shoulder"
+  },
+  {
+   "rung": "9 side",
+   "act": 9,
+   "side": true,
+   "boss": "The Concord Engine",
+   "status": "to be re-planned for the new trio (Ian's card, 2026-12-03; #2074); plan and model are the old three's",
+   "verb": "Uncouple it: spring each coupling by its own engine's verb (stall the lance, drop the kingpin, misread the card)",
+   "model": "The Walker, the Abbot and the Loom coupled, 12.3 blocks"
   },
   {
    "rung": "10 Reach",
@@ -335,6 +362,15 @@
    "status": "new",
    "verb": "Carry the stars home against its pull while the group covers",
    "model": "24-block Nullium cube, star of rays, 40 blocks"
+  },
+  {
+   "rung": "10 Core",
+   "act": 10,
+   "side": false,
+   "boss": "Kaplan, Lieutenant of Einhar",
+   "status": "arena built; fight slice 1 (floor, stride, lines, Fall, Climb, Felling Stroke) #1942; look #2067",
+   "verb": "Drop the floor under him: cut out the keys of the bays under his feet (one brings him low, both drop him), and lose that floor",
+   "model": "Hooded giant collier, a smoking charcoal clamp on his back, a bearded felling axe; 38 blocks (as his colossi), axe, hand and clamp attacking at once"
   },
   {
    "rung": "10 Afterlight",
@@ -893,8 +929,8 @@
    "material": "Neodymium",
    "act": 3,
    "acts": "3",
-   "role": "Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths)",
-   "where": "world",
+   "role": "Polarity: permanent magnets. The poles of every alternator and electric motor (the Electric Age's core material, ages.md), and magnets that push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths). Nickel's coils are electromagnets, not permanent poles",
+   "where": "machine, world",
    "status": "ok (#621)"
   },
   {
@@ -30731,7 +30767,7 @@
      "verdigris"
     ],
     "gate": "the Mossback Engine; the Tinker's anvil; Smithing 15",
-    "status": "designed",
+    "status": "built",
     "issue": "#1073",
     "also": [
      {
@@ -30821,7 +30857,7 @@
      "elementium"
     ],
     "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
-    "status": "designed",
+    "status": "built",
     "issue": "#1073",
     "also": [
      {
@@ -30862,7 +30898,7 @@
      "enderite"
     ],
     "gate": "the Ender Dragon (the End); the Gaia ritual; Smithing 55",
-    "status": "designed",
+    "status": "built",
     "issue": "#1073",
     "also": [
      {
@@ -30879,7 +30915,7 @@
     ]
    },
    "9": {
-    "verb": "Break the war engines: the Second Starfall brings the Siege Loom (plug its card), the Cannon Walker (get under the guns) and the Drill Abbot (dig in), and their metals come only from the wrecks: engine bronze, gunmetal and drill carbide.",
+    "verb": "Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth and the Foreman's blued booms.",
     "materials": [
      "engine bronze",
      "gunmetal",
@@ -31151,7 +31187,7 @@
      "bone"
     ],
     "gate": "Splinter Matriarch (Act 2); lead from TFMG's deposits; a heated mixer",
-    "status": "designed",
+    "status": "built",
     "issue": "#1078",
     "also": null
    },
@@ -31357,7 +31393,7 @@
     "verb": "Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps.",
     "materials": [],
     "gate": "The Warden (Act 6); Agility 40",
-    "status": "wired",
+    "status": "built",
     "issue": "#933",
     "also": null
    },
@@ -31506,7 +31542,7 @@
      "lead"
     ],
     "gate": "The Ender Dragon (Act 8): uranium ore; Engineering 55",
-    "status": "wired",
+    "status": "built",
     "issue": "#938",
     "also": [
      {
@@ -31827,7 +31863,7 @@
      "lead"
     ],
     "gate": "The Ender Dragon; uranium and the reactor",
-    "status": "wired",
+    "status": "built",
     "issue": "#938",
     "also": null
    },
@@ -32154,23 +32190,23 @@
    "mods": 261
   },
   "ledger": {
-   "rows": 23828,
+   "rows": 23913,
    "byChange": {
-    "keep": 10991,
+    "keep": 11067,
     "loot": 529,
-    "cut": 5624,
-    "hide": 2331,
-    "hook": 555,
+    "cut": 5628,
+    "hide": 2330,
+    "hook": 556,
     "merge": 952,
     "retag": 50,
-    "recipe": 1711,
+    "recipe": 1712,
     "config": 86,
     "gate": 837,
-    "worldgen": 162
+    "worldgen": 166
    },
    "byActChange": {
     "1": {
-     "keep": 2109,
+     "keep": 2130,
      "hook": 74,
      "merge": 243,
      "hide": 410,
@@ -32185,11 +32221,11 @@
     "2": {
      "loot": 67,
      "merge": 87,
-     "keep": 1176,
+     "keep": 1181,
      "hook": 38,
-     "recipe": 118,
+     "recipe": 119,
      "hide": 38,
-     "worldgen": 16,
+     "worldgen": 19,
      "config": 13,
      "gate": 46,
      "retag": 1
@@ -32198,9 +32234,9 @@
      "loot": 140,
      "merge": 98,
      "recipe": 200,
-     "keep": 962,
+     "keep": 965,
      "worldgen": 17,
-     "hook": 26,
+     "hook": 25,
      "cut": 3,
      "hide": 94,
      "gate": 113,
@@ -32212,7 +32248,7 @@
      "keep": 657,
      "hide": 156,
      "retag": 3,
-     "recipe": 90,
+     "recipe": 88,
      "config": 13,
      "merge": 47,
      "gate": 85,
@@ -32233,36 +32269,36 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5609
+     "cut": 5613
     },
     "0": {
-     "hide": 1097,
+     "hide": 1096,
      "hook": 74,
-     "keep": 3745,
+     "keep": 3788,
      "merge": 227,
      "loot": 52,
      "config": 24,
-     "recipe": 488,
+     "recipe": 489,
      "cut": 4,
      "gate": 9,
      "retag": 14,
      "worldgen": 28
     },
     "3": {
-     "keep": 1033,
+     "keep": 1036,
      "merge": 64,
      "hook": 47,
-     "recipe": 152,
+     "recipe": 154,
      "gate": 114,
      "hide": 211,
      "loot": 43,
-     "worldgen": 19,
+     "worldgen": 20,
      "config": 10,
      "cut": 1,
      "retag": 10
     },
     "6": {
-     "keep": 303,
+     "keep": 304,
      "retag": 1,
      "loot": 31,
      "recipe": 50,
@@ -32277,13 +32313,13 @@
      "keep": 386,
      "loot": 35,
      "hide": 136,
-     "recipe": 100,
+     "recipe": 99,
      "worldgen": 4,
      "gate": 48,
      "config": 1,
      "cut": 2,
      "merge": 77,
-     "hook": 44,
+     "hook": 45,
      "retag": 4
     },
     "9": {
@@ -32296,7 +32332,7 @@
      "merge": 22
     },
     "10": {
-     "hook": 57,
+     "hook": 58,
      "gate": 38,
      "hide": 1,
      "keep": 25,
@@ -32345,16 +32381,16 @@
     },
     "bosses": {
      "5": 111,
-     "0": 115,
+     "0": 117,
      "3": 102,
-     "1": 101,
+     "1": 104,
      "6": 10,
-     "4": 50,
+     "4": 51,
      "2": 69,
      "8": 34,
      "7": 20,
      "9": 6,
-     "10": 9
+     "10": 10
     },
     "botania": {
      "3": 84,
@@ -32381,16 +32417,16 @@
      "0": 162,
      "1": 298,
      "2": 107,
-     "4": 105,
-     "5": 31,
+     "4": 104,
+     "5": 32,
      "3": 8,
      "7": 13,
      "8": 8,
      "6": 6
     },
     "create-power": {
-     "3": 45,
-     "5": 3,
+     "3": 47,
+     "5": 1,
      "1": 52,
      "2": 7,
      "0": 3,
@@ -32403,7 +32439,7 @@
      "2": 26,
      "4": 248,
      "5": 13,
-     "1": 857,
+     "1": 859,
      "3": 60,
      "6": 1,
      "8": 17
@@ -32417,8 +32453,14 @@
      "2": 61,
      "8": 42
     },
+    "explosives": {
+     "1": 7,
+     "2": 4,
+     "3": 1,
+     "4": 1
+    },
     "factory-sim": {
-     "7": 55,
+     "7": 52,
      "4": 18,
      "1": 20,
      "6": 34,
@@ -32430,8 +32472,8 @@
      "2": 1
     },
     "fauna": {
-     "0": 283,
-     "1": 138,
+     "0": 295,
+     "1": 142,
      "5": 30,
      "3": 136,
      "8": 13,
@@ -32457,7 +32499,7 @@
     "food": {
      "1": 377,
      "3": 518,
-     "0": 471,
+     "0": 479,
      "4": 111,
      "8": 65,
      "2": 593,
@@ -32476,7 +32518,7 @@
     },
     "gear": {
      "1": 172,
-     "0": 307,
+     "0": 311,
      "4": 87,
      "8": 43,
      "3": 53,
@@ -32488,10 +32530,10 @@
      "10": 1
     },
     "goety": {
-     "5": 256,
+     "5": 255,
      "8": 27,
      "3": 5,
-     "6": 59,
+     "6": 60,
      "7": 8,
      "9": 1,
      "2": 1
@@ -32499,7 +32541,7 @@
     "guns": {
      "2": 29,
      "4": 14,
-     "3": 10,
+     "3": 9,
      "5": 4,
      "0": 10,
      "1": 11
@@ -32565,18 +32607,18 @@
      "8": 35,
      "1": 137,
      "5": 43,
-     "2": 51,
+     "2": 52,
      "4": 42,
      "6": 4
     },
     "nature": {
-     "0": 453,
+     "0": 470,
      "4": 55,
-     "1": 108,
+     "1": 110,
      "8": 215,
-     "2": 47,
-     "3": 35,
-     "7": 227,
+     "2": 50,
+     "3": 37,
+     "7": 230,
      "5": 15,
      "6": 2,
      "10": 21,
@@ -32589,7 +32631,7 @@
     "pastimes": {
      "0": 18,
      "2": 7,
-     "1": 8,
+     "1": 10,
      "3": 4,
      "4": 2
     },
@@ -32605,7 +32647,7 @@
     "storage": {
      "7": 106,
      "1": 30,
-     "0": 13,
+     "0": 12,
      "8": 44,
      "9": 26,
      "3": 30,
@@ -32638,13 +32680,14 @@
      "5": 22
     },
     "vehicles": {
-     "0": 42,
-     "3": 89,
-     "4": 73,
+     "0": 43,
+     "3": 91,
+     "4": 74,
      "5": 34,
      "8": 17,
      "1": 26,
      "7": 6,
+     "2": 1,
      "9": 4
     },
     "vitae": {
@@ -32660,7 +32703,7 @@
     "warfare": {
      "9": 70,
      "4": 32,
-     "1": 3,
+     "1": 4,
      "3": 13,
      "5": 9,
      "7": 8,

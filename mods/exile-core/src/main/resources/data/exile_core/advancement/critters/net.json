@@ -25,7 +25,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "butterflies:butterfly_net_*",
+        "match": "butterflies:butterfly_net_*|exile_core:netted_critter",
         "count": 1
       }
     }

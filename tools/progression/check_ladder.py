@@ -7,7 +7,8 @@
 Reads docs/progression/ladder/<pillar>.json (schema in docs/progression/ladder/README.md), the matrix
 (check_matrix.load_matrix) and the role table in docs/progression/material-roles.md. Exits 1 on any problem:
 a missing act, an unknown or later subsystem, a material that names no role row or two, a live material that no
-cell uses, a duplicate name in the role table, or an open cell with no issue. Needs no content index.
+cell uses, a duplicate name in the role table, or an open cell with no issue. Also runs the ages check (ages.py:
+each age's core material and new process, written to docs/progression/ages.md). Needs no content index.
 """
 import glob, json, os, re, sys
 from collections import Counter, defaultdict
@@ -15,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_matrix import PILLARS, load_matrix, resolve, act as sub_act
 from world import ROOT
 from acts import acts as declared_acts
+import ages
 
 LADDER = os.path.join(ROOT, "docs/progression/ladder")
 ROLES = os.path.join(ROOT, "docs/progression/material-roles.md")
@@ -158,6 +160,7 @@ def main(argv):
     _, subs, mods, _ = load_matrix()
     problems, used = check(ladder, rows, subs, mods)
     text = render(ladder, rows, used, problems)
+    problems += ages.run(rows, subs, mods, "--check" in argv)
     if "--check" in argv:
         old = open(REPORT, encoding="utf-8").read() if os.path.exists(REPORT) else ""
         if old != text:

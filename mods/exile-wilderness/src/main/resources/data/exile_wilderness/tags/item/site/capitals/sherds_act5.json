@@ -1,0 +1,168 @@
+{
+  "values": [
+    {
+      "id": "alexscaves:dinosaur_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "alexscaves:footprint_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "alexscaves:guardian_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "alexscaves:hero_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:great_mouth_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:kraken_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:megalodon_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:stormfish_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "goety:cross_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "goety:dead_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "goety:haunt_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "goety:night_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "goety:soul_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:angler_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:archer_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:arms_up_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:blade_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:brewer_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:burn_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:danger_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:explorer_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:flow_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:friend_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:guster_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:heart_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:heartbreak_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:howl_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:miner_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:mourner_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:plenty_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:prize_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:scrape_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:sheaf_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:shelter_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:skull_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "minecraft:snort_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "spawn:crown_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "spawn:school_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "spawn:shell_pottery_sherd",
+      "required": false
+    },
+    {
+      "id": "spawn:spade_pottery_sherd",
+      "required": false
+    }
+  ]
+}

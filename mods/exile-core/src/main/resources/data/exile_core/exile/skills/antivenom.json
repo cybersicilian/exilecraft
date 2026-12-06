@@ -1,0 +1,86 @@
+{
+  "skill": "antivenom",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Antivenom. Built up one sip at a time. Some of the sips were mistakes.",
+  "trained_by": "poison and venom harm you live through",
+  "stations": "None",
+  "root": {
+    "name": "Antivenom",
+    "text": "Free: names Antivenom as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "antivenom.poison_harm",
+      "at99": 0.45,
+      "text": "less poison harm",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Queasy: every ten seconds, one hit of poison harm is halved"
+    },
+    {
+      "level": 45,
+      "text": "Taster: allies within 4 blocks take a quarter less poison harm"
+    },
+    {
+      "level": 70,
+      "text": "Purge: at under a quarter of your health, poison can't hurt you for five seconds, once a minute"
+    },
+    {
+      "level": 99,
+      "text": "Mithridate: poison with no foe behind it can't hurt you"
+    }
+  ],
+  "branches": [
+    {
+      "id": "dose",
+      "name": "Dose",
+      "nodes": [
+        {
+          "id": "strong_stomach",
+          "name": "Strong Stomach",
+          "text": "spoiled food can't poison you",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: spoiled food can't poison you."
+        },
+        {
+          "id": "spit_it_out",
+          "name": "Spit It Out",
+          "text": "sneak and use an empty hand to spit your poison at a foe",
+          "level": 25,
+          "needs": "an empty hand",
+          "how": "Crouch and right-click a foe with an empty hand to spit your poison at it."
+        },
+        {
+          "id": "milking",
+          "name": "Milking",
+          "text": "a venomous beast you kill gives its venom",
+          "level": 40,
+          "needs": "a bottle",
+          "how": "Kill a venomous beast to get its venom."
+        },
+        {
+          "id": "suck_it_out",
+          "name": "Suck It Out",
+          "text": "use an empty hand on a poisoned ally to take the poison yourself",
+          "level": 65,
+          "needs": "an empty hand",
+          "how": "Right-click a poisoned ally with an empty hand to take their poison."
+        },
+        {
+          "id": "venomous",
+          "name": "Venomous",
+          "text": "while you're poisoned, your bare hands poison",
+          "level": 90,
+          "needs": "bare hands",
+          "how": "Works by itself: while you're poisoned, your bare hands poison."
+        }
+      ]
+    }
+  ]
+}

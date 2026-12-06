@@ -1,0 +1,14 @@
+{
+  "_comment": "What makes a charge's bouncy casing: vulcanised rubber (material roles: rubber is seals, belts, tyres).",
+  "replace": false,
+  "values": [
+    {
+      "id": "tfmg:rubber_sheet",
+      "required": false
+    },
+    {
+      "id": "#c:rubbers",
+      "required": false
+    }
+  ]
+}

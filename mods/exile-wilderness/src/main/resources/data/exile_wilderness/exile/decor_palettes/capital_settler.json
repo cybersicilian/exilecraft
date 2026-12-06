@@ -60,6 +60,6 @@
     "headstone": ["exile_legends:headstone", {"block": "minecraft:stone_brick_wall", "fallback": true}],
     "safe": ["decocraft:safe", {"block": "minecraft:chest", "fallback": true}],
     "notice_board": ["supplementaries:notice_board", {"block": "minecraft:lectern", "fallback": true}],
-    "instrument": ["dustydecorations:globe", "supplementaries:hourglass", {"block": "minecraft:cartography_table", "fallback": true}]
+    "instrument": ["dustydecorations:globe", {"block": "supplementaries:hourglass", "state": {"facing": "up"}}, {"block": "minecraft:cartography_table", "fallback": true}]
   }
 }

@@ -101,6 +101,12 @@
     "Lepidoptera",
     "Nymphalidae"
   ],
+  "Ailuranthropus": [
+    "Animalia",
+    "Mammalia",
+    "Carnivora",
+    "Felidae"
+  ],
   "Ailuropoda": [
     "Animalia",
     "Mammalia",
@@ -118,6 +124,12 @@
     "Malacostraca",
     "Decapoda",
     "Paguridae"
+  ],
+  "Alcedo": [
+    "Animalia",
+    "Aves",
+    "Coraciiformes",
+    "Alcedinidae"
   ],
   "Alces": [
     "Animalia",
@@ -335,6 +347,12 @@
     "Oegopsida",
     "Architeuthidae"
   ],
+  "Ardea": [
+    "Animalia",
+    "Aves",
+    "Pelecaniformes",
+    "Ardeidae"
+  ],
   "Ariolimax": [
     "Animalia",
     "Gastropoda",
@@ -394,6 +412,12 @@
     "Asteroidea",
     "Forcipulatida",
     "Asteriidae"
+  ],
+  "Astranthropus": [
+    "Sidera",
+    "Astrozoa",
+    "Carbunculiformes",
+    "Astranthropidae"
   ],
   "Astrylis": [
     "Plantae",
@@ -479,6 +503,12 @@
     "Aulopiformes",
     "Ipnopidae"
   ],
+  "Batrachanthropus": [
+    "Animalia",
+    "Amphibia",
+    "Anura",
+    "Ranidae"
+  ],
   "Begonia": [
     "Plantae",
     "Magnoliopsida",
@@ -557,6 +587,12 @@
     "Artiodactyla",
     "Bovidae"
   ],
+  "Bovanthropus": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Bovidae"
+  ],
   "Brachylagus": [
     "Animalia",
     "Mammalia",
@@ -580,6 +616,12 @@
     "Mammalia",
     "Artiodactyla",
     "Suidae"
+  ],
+  "Bryanthropus": [
+    "Plantae",
+    "Bryopsida",
+    "Hypnales",
+    "Hypnaceae"
   ],
   "Bubalus": [
     "Animalia",
@@ -635,6 +677,12 @@
     "Crocodylia",
     "Alligatoridae"
   ],
+  "Calamus": [
+    "Plantae",
+    "Liliopsida",
+    "Arecales",
+    "Arecaceae"
+  ],
   "Callophrys": [
     "Animalia",
     "Insecta",
@@ -682,6 +730,12 @@
     "Mammalia",
     "Carnivora",
     "Canidae"
+  ],
+  "Cantharellus": [
+    "Fungi",
+    "Agaricomycetes",
+    "Cantharellales",
+    "Hydnaceae"
   ],
   "Cantor": [
     "Sidera",
@@ -863,6 +917,12 @@
     "Hexanchiformes",
     "Chlamydoselachidae"
   ],
+  "Chorthippus": [
+    "Animalia",
+    "Insecta",
+    "Orthoptera",
+    "Acrididae"
+  ],
   "Chorus": [
     "Plantae",
     "Vacuopsida",
@@ -1025,6 +1085,12 @@
     "Natantes",
     "Cosmorictidae"
   ],
+  "Coturnix": [
+    "Animalia",
+    "Aves",
+    "Galliformes",
+    "Phasianidae"
+  ],
   "Crataegus": [
     "Plantae",
     "Magnoliopsida",
@@ -1181,6 +1247,12 @@
     "Poales",
     "Poaceae"
   ],
+  "Cynanthropus": [
+    "Animalia",
+    "Mammalia",
+    "Carnivora",
+    "Canidae"
+  ],
   "Cyprinodon": [
     "Animalia",
     "Actinopterygii",
@@ -1240,6 +1312,12 @@
     "Magnoliopsida",
     "Ranunculales",
     "Ranunculaceae"
+  ],
+  "Dendrocopos": [
+    "Animalia",
+    "Aves",
+    "Piciformes",
+    "Picidae"
   ],
   "Deschampsia": [
     "Plantae",
@@ -1414,6 +1492,12 @@
     "Actinopterygii",
     "Clupeiformes",
     "Engraulidae"
+  ],
+  "Entacmaea": [
+    "Animalia",
+    "Anthozoa",
+    "Actiniaria",
+    "Actiniidae"
   ],
   "Ephedra": [
     "Plantae",
@@ -1625,6 +1709,12 @@
     "Asparagales",
     "Iridaceae"
   ],
+  "Fringilla": [
+    "Animalia",
+    "Aves",
+    "Passeriformes",
+    "Fringillidae"
+  ],
   "Fumixylon": [
     "Plantae",
     "Magnoliopsida",
@@ -1775,6 +1865,12 @@
     "Golemiformes",
     "Golemidae"
   ],
+  "Gorgonia": [
+    "Animalia",
+    "Anthozoa",
+    "Malacalcyonacea",
+    "Gorgoniidae"
+  ],
   "Gorilla": [
     "Animalia",
     "Mammalia",
@@ -1816,6 +1912,18 @@
     "Reptilia",
     "Ornithischia",
     "Ceratopsidae"
+  ],
+  "Grus": [
+    "Animalia",
+    "Aves",
+    "Gruiformes",
+    "Gruidae"
+  ],
+  "Gryllus": [
+    "Animalia",
+    "Insecta",
+    "Orthoptera",
+    "Gryllidae"
   ],
   "Gulocrocus": [
     "Animalia",
@@ -1984,6 +2092,12 @@
     "Mammalia",
     "Rodentia",
     "Caviidae"
+  ],
+  "Hyla": [
+    "Animalia",
+    "Amphibia",
+    "Anura",
+    "Hylidae"
   ],
   "Hyles": [
     "Animalia",
@@ -2159,6 +2273,12 @@
     "Asterales",
     "Asteraceae"
   ],
+  "Laetiporus": [
+    "Fungi",
+    "Agaricomycetes",
+    "Polyporales",
+    "Laetiporaceae"
+  ],
   "Lama": [
     "Animalia",
     "Mammalia",
@@ -2272,6 +2392,12 @@
     "Magnoliopsida",
     "Sapindales",
     "Sapindaceae"
+  ],
+  "Lithanthropus": [
+    "Elementa",
+    "Lithozoa",
+    "Lapidiformes",
+    "Lithanthropidae"
   ],
   "Lithodasypus": [
     "Animalia",
@@ -2405,6 +2531,12 @@
     "Lepidoptera",
     "Erebidae"
   ],
+  "Lyristes": [
+    "Animalia",
+    "Insecta",
+    "Hemiptera",
+    "Cicadidae"
+  ],
   "Lysandra": [
     "Animalia",
     "Insecta",
@@ -2524,6 +2656,12 @@
     "Magnoliopsida",
     "Malpighiales",
     "Euphorbiaceae"
+  ],
+  "Mantis": [
+    "Animalia",
+    "Insecta",
+    "Mantodea",
+    "Mantidae"
   ],
   "Matteuccia": [
     "Plantae",
@@ -2711,6 +2849,12 @@
     "Chiroptera",
     "Vespertilionidae"
   ],
+  "Myrmecanthropus": [
+    "Animalia",
+    "Insecta",
+    "Hymenoptera",
+    "Formicidae"
+  ],
   "Myrmecophaga": [
     "Animalia",
     "Mammalia",
@@ -2836,6 +2980,12 @@
     "Magnoliopsida",
     "Asterales",
     "Asteraceae"
+  ],
+  "Octanthropus": [
+    "Animalia",
+    "Cephalopoda",
+    "Octopoda",
+    "Octopodidae"
   ],
   "Octopus": [
     "Animalia",
@@ -3293,6 +3443,12 @@
     "Scleractinia",
     "Plerogyridae"
   ],
+  "Pleurotus": [
+    "Fungi",
+    "Agaricomycetes",
+    "Agaricales",
+    "Pleurotaceae"
+  ],
   "Plodia": [
     "Animalia",
     "Insecta",
@@ -3448,6 +3604,12 @@
     "Actinopterygii",
     "Scorpaeniformes",
     "Psychrolutidae"
+  ],
+  "Pteranthropus": [
+    "Animalia",
+    "Aves",
+    "Accipitriformes",
+    "Accipitridae"
   ],
   "Punica": [
     "Plantae",
@@ -3634,6 +3796,12 @@
     "Liliopsida",
     "Poales",
     "Poaceae"
+  ],
+  "Salamandra": [
+    "Animalia",
+    "Amphibia",
+    "Caudata",
+    "Salamandridae"
   ],
   "Salicornia": [
     "Plantae",
@@ -4019,6 +4187,12 @@
     "Artiodactyla",
     "Suidae"
   ],
+  "Swietenia": [
+    "Plantae",
+    "Magnoliopsida",
+    "Sapindales",
+    "Meliaceae"
+  ],
   "Syringa": [
     "Plantae",
     "Magnoliopsida",
@@ -4205,11 +4379,29 @@
     "Notostraca",
     "Triopsidae"
   ],
+  "Tripneustes": [
+    "Animalia",
+    "Echinoidea",
+    "Camarodonta",
+    "Toxopneustidae"
+  ],
   "Triticum": [
     "Plantae",
     "Liliopsida",
     "Poales",
     "Poaceae"
+  ],
+  "Triturus": [
+    "Animalia",
+    "Amphibia",
+    "Caudata",
+    "Salamandridae"
+  ],
+  "Troglodytes": [
+    "Animalia",
+    "Aves",
+    "Passeriformes",
+    "Troglodytidae"
   ],
   "Troides": [
     "Animalia",
@@ -4229,6 +4421,12 @@
     "Goblinoformes",
     "Trollidae"
   ],
+  "Tuber": [
+    "Fungi",
+    "Pezizomycetes",
+    "Pezizales",
+    "Tuberaceae"
+  ],
   "Tubipora": [
     "Animalia",
     "Anthozoa",
@@ -4246,6 +4444,12 @@
     "Sylvestria",
     "Fontiformes",
     "Fontidae"
+  ],
+  "Turdus": [
+    "Animalia",
+    "Aves",
+    "Passeriformes",
+    "Turdidae"
   ],
   "Tursiops": [
     "Animalia",
@@ -4408,6 +4612,12 @@
     "Magnoliopsida",
     "Vitales",
     "Vitaceae"
+  ],
+  "Vitraranea": [
+    "Animalia",
+    "Arachnida",
+    "Araneae",
+    "Vitraraneidae"
   ],
   "Vivaradix": [
     "Plantae",

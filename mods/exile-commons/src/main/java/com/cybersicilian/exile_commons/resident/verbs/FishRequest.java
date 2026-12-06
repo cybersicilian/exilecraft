@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.resident.verbs;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Marks;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -44,6 +45,15 @@ final class FishRequest implements Verb {
         }
         Cue.done(c.level(), c.entity().blockPosition());
         return Component.translatable("exile_commons.verb.fish_request.thanks", name);
+    }
+
+    @Override
+    public Marks.Mark mark(Context c) {
+        List<Item> fish = pool(c);
+        int i = VerbRules.fishOfDay(c.town().center.asLong(), c.town().settlement.day, fish.size());
+        if (i < 0 || c.used(c.tally(true)) > 0) return Marks.Mark.NONE;
+        Item wanted = fish.get(i);
+        return c.player().getInventory().contains(s -> s.is(wanted)) ? Marks.Mark.READY : Marks.Mark.OFFER;
     }
 
     /** The fish there are to ask for, in id order so a day's pick is the same on every server start. */

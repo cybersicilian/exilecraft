@@ -1,0 +1,15 @@
+{
+  "part": "barrel",
+  "relic": {
+    "from": [
+      "exile_frontier:selenarch"
+    ]
+  },
+  "effects": [
+    {
+      "when": "always",
+      "stat": "knockback",
+      "multiply": 2.0
+    }
+  ]
+}

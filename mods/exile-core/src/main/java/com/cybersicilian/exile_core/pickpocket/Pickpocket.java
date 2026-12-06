@@ -14,6 +14,7 @@ import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.OptionalDouble;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.DoubleSupplier;
@@ -34,6 +35,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -48,7 +50,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * ends the mark and every bystander {@link com.cybersicilian.exile_core.api.Sight Sight} says sees the thief may catch
  * it ({@link Caught}). Uncaught, the item moves, carrying the owner's mark ({@link LiftedMark}) unless Clean Hands, and
  * the act trains Pickpocketing ({@code exile_core:pickpocket} and {@code exile_core:plant} in {@code act_xp/niche.json}).
- * The odds and timing are {@link PickpocketRules}.
+ * The odds and timing are {@link PickpocketRules}. The look-at panel shows a lift's odds ({@link #liftChance}), the
+ * Diary hints the first steps ({@link ThiefHints}), and docs/crime/thief.md walks it as a player meets it.
  */
 public final class Pickpocket {
     private Pickpocket() {}
@@ -89,9 +92,11 @@ public final class Pickpocket {
     public static void init(IEventBus modBus) {
         LiftedMark.init(modBus);
         PocketNet.init(modBus);
-        NeoForge.EVENT_BUS.addListener(Pickpocket::interact);
+        // Before Legends' talk box (HIGH), which takes the same sneak-use: from behind it is a lift, face on a talk.
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Pickpocket::interact);
         NeoForge.EVENT_BUS.addListener(Pickpocket::tick);
         Shadowing.init();
+        ThiefHints.init();
     }
 
     /** Who {@code e} is to a thief. */
@@ -141,6 +146,18 @@ public final class Pickpocket {
         SESSIONS.put(p.getUUID(), new Session(v, mark, -1, -1, -1));
         show(p, v, mark);
         return true;
+    }
+
+    /**
+     * The chance a lift from {@code target} right now goes uncaught by everyone, the figure on the look-at panel; empty
+     * when {@code p} can't reach into its pockets from where they stand (not sneaking, not behind, a player, a gate).
+     */
+    public static OptionalDouble liftChance(ServerPlayer p, Entity target) {
+        Mark mark = mark(target);
+        if (!(target instanceof LivingEntity v) || !v.isAlive()) return OptionalDouble.empty();
+        if (PickpocketRules.refusal(mark, level(p), ExileSkills.has(p, POCKET_A_MOB)).isPresent()) return OptionalDouble.empty();
+        if (!inReach(p, v, mark)) return OptionalDouble.empty();
+        return OptionalDouble.of(Caught.clean(p.serverLevel(), p, v, level(p)));
     }
 
     /** Sends the pocket view as the thief sees it. */
@@ -242,7 +259,7 @@ public final class Pickpocket {
     private static void lift(ServerLevel level, ServerPlayer p, LivingEntity v, Session s) {
         ItemStack got = Pockets.take(level, v, s.mark(), s.slot());
         if (got.isEmpty()) return; // an empty pocket: nothing to show for it, nothing learned
-        if (!ExileSkills.has(p, CLEAN_HANDS)) LiftedMark.mark(got, Characters.idOf(v), v.getName().getString());
+        if (!ExileSkills.has(p, CLEAN_HANDS)) LiftedMark.mark(got, Characters.idOf(v), (v instanceof Player vp ? Characters.name(vp) : v.getName().getString()));
         if (!p.getInventory().add(got)) p.drop(got, false);
         NicheActs.credit(p, LIFT, BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()), 0);
     }

@@ -5,22 +5,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "supplementaries:bomb_blue",
-          "weight": 1,
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "tconstruct:hand_axe",
           "weight": 1,
           "functions": [
@@ -196,28 +180,6 @@
               "function": "minecraft:set_count"
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "supplementaries:lumisene_bottle",
-          "weight": 1,
-          "conditions": [
-            {
-              "condition": "moonlight:load_conditions",
-              "fabric:load_conditions": [
-                {
-                  "condition": "supplementaries:flag",
-                  "flag": "lumisene"
-                }
-              ],
-              "neoforge:conditions": [
-                {
-                  "type": "supplementaries:flag",
-                  "flag": "lumisene"
-                }
-              ]
-            }
-          ]
         }
       ]
     },
@@ -241,18 +203,6 @@
         {
           "type": "minecraft:empty",
           "weight": 2
-        },
-        {
-          "weight": 5,
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": 2.0,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "supplementaries:blast_armor_trim_smithing_template"
         }
       ],
       "rolls": 1.0

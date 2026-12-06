@@ -55,6 +55,12 @@
       "Lepidoptera",
       "Nymphalidae"
     ],
+    "Ailuranthropus": [
+      "Animalia",
+      "Mammalia",
+      "Carnivora",
+      "Felidae"
+    ],
     "Ailuropoda": [
       "Animalia",
       "Mammalia",
@@ -72,6 +78,12 @@
       "Malacostraca",
       "Decapoda",
       "Paguridae"
+    ],
+    "Alcedo": [
+      "Animalia",
+      "Aves",
+      "Coraciiformes",
+      "Alcedinidae"
     ],
     "Alces": [
       "Animalia",
@@ -211,6 +223,12 @@
       "Oegopsida",
       "Architeuthidae"
     ],
+    "Ardea": [
+      "Animalia",
+      "Aves",
+      "Pelecaniformes",
+      "Ardeidae"
+    ],
     "Ariolimax": [
       "Animalia",
       "Gastropoda",
@@ -240,6 +258,12 @@
       "Asteroidea",
       "Forcipulatida",
       "Asteriidae"
+    ],
+    "Astranthropus": [
+      "Sidera",
+      "Astrozoa",
+      "Carbunculiformes",
+      "Astranthropidae"
     ],
     "Atlatitan": [
       "Animalia",
@@ -307,6 +331,12 @@
       "Aulopiformes",
       "Ipnopidae"
     ],
+    "Batrachanthropus": [
+      "Animalia",
+      "Amphibia",
+      "Anura",
+      "Ranidae"
+    ],
     "Bellatrix": [
       "Sidera",
       "Astrozoa",
@@ -361,6 +391,12 @@
       "Artiodactyla",
       "Bovidae"
     ],
+    "Bovanthropus": [
+      "Animalia",
+      "Mammalia",
+      "Artiodactyla",
+      "Bovidae"
+    ],
     "Brachylagus": [
       "Animalia",
       "Mammalia",
@@ -378,6 +414,12 @@
       "Mammalia",
       "Artiodactyla",
       "Suidae"
+    ],
+    "Bryanthropus": [
+      "Plantae",
+      "Bryopsida",
+      "Hypnales",
+      "Hypnaceae"
     ],
     "Bubalus": [
       "Animalia",
@@ -583,6 +625,12 @@
       "Hexanchiformes",
       "Chlamydoselachidae"
     ],
+    "Chorthippus": [
+      "Animalia",
+      "Insecta",
+      "Orthoptera",
+      "Acrididae"
+    ],
     "Chorus": [
       "Plantae",
       "Vacuopsida",
@@ -660,6 +708,12 @@
       "Enderia",
       "Natantes",
       "Cosmorictidae"
+    ],
+    "Coturnix": [
+      "Animalia",
+      "Aves",
+      "Galliformes",
+      "Phasianidae"
     ],
     "Crocodylus": [
       "Animalia",
@@ -763,6 +817,12 @@
       "Anseriformes",
       "Anatidae"
     ],
+    "Cynanthropus": [
+      "Animalia",
+      "Mammalia",
+      "Carnivora",
+      "Canidae"
+    ],
     "Cyprinodon": [
       "Animalia",
       "Actinopterygii",
@@ -798,6 +858,12 @@
       "Mammalia",
       "Cingulata",
       "Dasypodidae"
+    ],
+    "Dendrocopos": [
+      "Animalia",
+      "Aves",
+      "Piciformes",
+      "Picidae"
     ],
     "Desertor": [
       "Animalia",
@@ -1057,6 +1123,12 @@
       "Charadriiformes",
       "Alcidae"
     ],
+    "Fringilla": [
+      "Animalia",
+      "Aves",
+      "Passeriformes",
+      "Fringillidae"
+    ],
     "Fungilepus": [
       "Animalia",
       "Mammalia",
@@ -1201,6 +1273,18 @@
       "Ornithischia",
       "Ceratopsidae"
     ],
+    "Grus": [
+      "Animalia",
+      "Aves",
+      "Gruiformes",
+      "Gruidae"
+    ],
+    "Gryllus": [
+      "Animalia",
+      "Insecta",
+      "Orthoptera",
+      "Gryllidae"
+    ],
     "Gulocrocus": [
       "Animalia",
       "Reptilia",
@@ -1302,6 +1386,12 @@
       "Mammalia",
       "Rodentia",
       "Caviidae"
+    ],
+    "Hyla": [
+      "Animalia",
+      "Amphibia",
+      "Anura",
+      "Hylidae"
     ],
     "Hyles": [
       "Animalia",
@@ -1453,6 +1543,12 @@
       "Blenniiformes",
       "Blenniidae"
     ],
+    "Lithanthropus": [
+      "Elementa",
+      "Lithozoa",
+      "Lapidiformes",
+      "Lithanthropidae"
+    ],
     "Lithodasypus": [
       "Animalia",
       "Mammalia",
@@ -1531,6 +1627,12 @@
       "Lepidoptera",
       "Erebidae"
     ],
+    "Lyristes": [
+      "Animalia",
+      "Insecta",
+      "Hemiptera",
+      "Cicadidae"
+    ],
     "Lysandra": [
       "Animalia",
       "Insecta",
@@ -1596,6 +1698,12 @@
       "Mammalia",
       "Proboscidea",
       "Elephantidae"
+    ],
+    "Mantis": [
+      "Animalia",
+      "Insecta",
+      "Mantodea",
+      "Mantidae"
     ],
     "Megaptera": [
       "Animalia",
@@ -1729,6 +1837,12 @@
       "Chiroptera",
       "Vespertilionidae"
     ],
+    "Myrmecanthropus": [
+      "Animalia",
+      "Insecta",
+      "Hymenoptera",
+      "Formicidae"
+    ],
     "Myrmecophaga": [
       "Animalia",
       "Mammalia",
@@ -1818,6 +1932,12 @@
       "Umbrae",
       "Spectrales",
       "Obsessoridae"
+    ],
+    "Octanthropus": [
+      "Animalia",
+      "Cephalopoda",
+      "Octopoda",
+      "Octopodidae"
     ],
     "Octopus": [
       "Animalia",
@@ -2203,6 +2323,12 @@
       "Scorpaeniformes",
       "Psychrolutidae"
     ],
+    "Pteranthropus": [
+      "Animalia",
+      "Aves",
+      "Accipitriformes",
+      "Accipitridae"
+    ],
     "Putridus": [
       "Necrota",
       "Revenantia",
@@ -2310,6 +2436,12 @@
       "Saccharozoa",
       "Confectiformes",
       "Saccharicornidae"
+    ],
+    "Salamandra": [
+      "Animalia",
+      "Amphibia",
+      "Caudata",
+      "Salamandridae"
     ],
     "Salmo": [
       "Animalia",
@@ -2683,6 +2815,18 @@
       "Notostraca",
       "Triopsidae"
     ],
+    "Triturus": [
+      "Animalia",
+      "Amphibia",
+      "Caudata",
+      "Salamandridae"
+    ],
+    "Troglodytes": [
+      "Animalia",
+      "Aves",
+      "Passeriformes",
+      "Troglodytidae"
+    ],
     "Troides": [
       "Animalia",
       "Insecta",
@@ -2700,6 +2844,12 @@
       "Sylvestria",
       "Fontiformes",
       "Fontidae"
+    ],
+    "Turdus": [
+      "Animalia",
+      "Aves",
+      "Passeriformes",
+      "Turdidae"
     ],
     "Tursiops": [
       "Animalia",
@@ -2790,6 +2940,12 @@
       "Mammalia",
       "Primates",
       "Vicanidae"
+    ],
+    "Vitraranea": [
+      "Animalia",
+      "Arachnida",
+      "Araneae",
+      "Vitraraneidae"
     ],
     "Volucer": [
       "Animalia",
@@ -3450,9 +3606,12 @@
     "exile_frontier:caretaker": "Golemus aedituus",
     "exile_frontier:foundry_keeper": "Fusor custos",
     "exile_frontier:gale_orrery": "Orrerium procellarum",
+    "exile_frontier:kaplan": "Homo carbonarius",
     "exile_frontier:orrery_planet": "Planetula errans",
     "exile_frontier:resident": "Homo sapiens",
     "exile_frontier:slag_regent": "Fusor regens",
+    "exile_frontier:splinter_matriarch": "Vitraranea dissona",
+    "exile_frontier:splinterling": "Vitraranea minuta",
     "exile_frontier:tolling_bell": "Campana fugitiva",
     "exile_frontier:tolling_ring": "Campana coronata",
     "exile_legends:peddler": "Homo sapiens",
@@ -3462,7 +3621,22 @@
     "exile_legends:wayfarer": "Homo sapiens",
     "exile_scp:carbuncle": "Carbunculus pendens",
     "exile_scp:composer": "Cantor susurrans",
+    "exile_wilderness:cicada": "Lyristes plebejus",
+    "exile_wilderness:crane": "Grus grus",
+    "exile_wilderness:cricket": "Gryllus campestris",
+    "exile_wilderness:finch": "Fringilla coelebs",
+    "exile_wilderness:fire_salamander": "Salamandra salamandra",
     "exile_wilderness:glowworm": "Arachnocampa luminosa",
+    "exile_wilderness:grasshopper": "Chorthippus brunneus",
+    "exile_wilderness:heron": "Ardea cinerea",
+    "exile_wilderness:kingfisher": "Alcedo atthis",
+    "exile_wilderness:mantis": "Mantis religiosa",
+    "exile_wilderness:newt": "Triturus cristatus",
+    "exile_wilderness:quail": "Coturnix coturnix",
+    "exile_wilderness:thrush": "Turdus philomelos",
+    "exile_wilderness:tree_frog": "Hyla arborea",
+    "exile_wilderness:woodpecker": "Dendrocopos major",
+    "exile_wilderness:wren": "Troglodytes troglodytes",
     "farmers_spell:foodgeist": "Phantasma culinarium",
     "fishofthieves:ancientscale": "Vetustisquama regia",
     "fishofthieves:battlegill": "Bellibranchia pugnax",
@@ -4245,9 +4419,13 @@
     "aether:aechor_petal": "Aechoria venenata",
     "aether:berry_bush": "Vaccinium aethereum",
     "aether:blue_berry": "Vaccinium aethereum",
+    "aether:crystal_fruit_leaves": "Caeloradix crystallina",
+    "aether:crystal_leaves": "Caeloradix crystallina",
+    "aether:decorated_holiday_leaves": "Abies festiva",
     "aether:enchanted_berry": "Vaccinium aethereum",
     "aether:golden_oak_log": "Caeloradix aurea",
     "aether:golden_oak_sapling": "Caeloradix aurea",
+    "aether:holiday_leaves": "Abies festiva",
     "aether:purple_flower": "Viola aetherea",
     "aether:skyroot_log": "Caeloradix aetherea",
     "aether:skyroot_sapling": "Caeloradix aetherea",
@@ -4283,6 +4461,7 @@
     "ars_nouveau:purple_archwood_sapling": "Arcanoxylon vexans",
     "ars_nouveau:red_archwood_sapling": "Arcanoxylon flammeum",
     "ars_nouveau:sourceberry_bush": "Fontibacca arcana",
+    "ascended_quark:hollow_skyroot_log": "Caeloradix aetherea",
     "autumnity:autumn_crocus": "Colchicum autumnale",
     "autumnity:foul_berries": "Viburnum foetidum",
     "autumnity:foul_berry_bush": "Viburnum foetidum",
@@ -4319,6 +4498,7 @@
     "bloomingnature:blooming_oak_sapling": "Quercus florens",
     "bloomingnature:bluebell": "Hyacinthoides non-scripta",
     "bloomingnature:bluff_grass": "Andropogon glomeratus",
+    "bloomingnature:cactus_log": "Carnegiea gigantea",
     "bloomingnature:cardinal": "Lobelia cardinalis",
     "bloomingnature:chestnut_log": "Castanea sativa",
     "bloomingnature:chestnut_sapling": "Castanea sativa",
@@ -4441,6 +4621,7 @@
     "culturaldelights:cucumber_seeds": "Cucumis sativus",
     "culturaldelights:eggplant": "Solanum melongena",
     "culturaldelights:eggplant_seeds": "Solanum melongena",
+    "culturaldelights:lemon_sapling": "Citrus limon",
     "culturaldelights:rope_beans": "Phaseolus vulgaris",
     "culturaldelights:stick_beans": "Phaseolus vulgaris",
     "culturaldelights:white_eggplant": "Solanum melongena",
@@ -4464,8 +4645,10 @@
     "deeperdarker:sculk_vines": "Sculcivitis surda",
     "deeperdarker:sculk_vines_plant": "Sculcivitis surda",
     "dtquark:ancient_seed": "Archaeoxylon primaevum",
+    "dtquark:blossom_branch": "Florarbor polychroma",
     "dtquark:fiery_blossom_seed": "Florarbor polychroma ignea",
     "dtquark:frosty_blossom_seed": "Florarbor polychroma frigida",
+    "dtquark:glow_shroom_seed": "Mycena chlorophos",
     "dtquark:serene_blossom_seed": "Florarbor polychroma serena",
     "dtquark:sunny_blossom_seed": "Florarbor polychroma aprica",
     "dtquark:warm_blossom_seed": "Florarbor polychroma calida",
@@ -4484,6 +4667,8 @@
     "dtterralith:larch_seed": "Larix decidua",
     "dtterralith:large_swamp_oak_sapling": "Quercus palustris",
     "dtterralith:lush_acacia_seed": "Vachellia tortilis humida",
+    "dtterralith:mahogany_leaves": "Swietenia macrophylla",
+    "dtterralith:mahogany_seed": "Swietenia macrophylla",
     "dtterralith:maple_seed": "Acer saccharum",
     "dtterralith:mega_ancient_seed": "Archaeoxylon primaevum",
     "dtterralith:mega_blue_pine_seed": "Pinus wallichiana",
@@ -4507,14 +4692,19 @@
     "dynamictrees:birch_seed": "Betula pendula",
     "dynamictrees:cherry_seed": "Prunus serrulata",
     "dynamictrees:cocoa_seed": "Theobroma cacao",
+    "dynamictrees:crimson_seed": "Crimsomyces infernalis",
     "dynamictrees:dark_oak_seed": "Quercus velutina",
     "dynamictrees:jungle_seed": "Dipterocarpus grandis",
     "dynamictrees:mangrove_seed": "Rhizophora mangle",
+    "dynamictrees:mega_crimson_seed": "Crimsomyces infernalis",
     "dynamictrees:mega_jungle_seed": "Dipterocarpus grandis",
     "dynamictrees:mega_spruce_seed": "Picea abies",
+    "dynamictrees:mega_warped_seed": "Distortomyces infernalis",
     "dynamictrees:oak_seed": "Quercus robur",
+    "dynamictrees:root_branch": "Rhizophora mangle",
     "dynamictrees:spruce_seed": "Picea abies",
     "dynamictrees:swamp_oak_sapling": "Quercus palustris",
+    "dynamictrees:warped_seed": "Distortomyces infernalis",
     "dynamictreesplus:brown_mushroom_seed": "Agaricus campestris",
     "dynamictreesplus:pillar_cactus_seed": "Pachycereus pringlei",
     "dynamictreesplus:pipe_cactus_seed": "Stenocereus thurberi",
@@ -4536,6 +4726,8 @@
     "exile_core:bayberry_fruit": "Morella rubra",
     "exile_core:bayberry_sapling": "Morella rubra",
     "exile_core:bayberry_seed": "Morella rubra",
+    "exile_core:blood_mushroom_seed": "Hydnellum sanguineum",
+    "exile_core:bloodshroom_seed": "Myxodendron sanguineum",
     "exile_core:blue_archwood_sapling": "Arcanoxylon aquaticum",
     "exile_core:blue_archwood_seed": "Arcanoxylon aquaticum",
     "exile_core:canopy_sapling": "Crepusculus altissimus",
@@ -4550,6 +4742,7 @@
     "exile_core:cinnamon_seed": "Cinnamomum verum",
     "exile_core:coconut_palm_sapling": "Cocos nucifera",
     "exile_core:coconut_palm_seed": "Cocos nucifera",
+    "exile_core:crystal_crabapple_seed": "Malus crystallina",
     "exile_core:cypress_sapling": "Cupressus sempervirens",
     "exile_core:cypress_seed": "Cupressus sempervirens",
     "exile_core:darkwood_sapling": "Umbrarbor obscura",
@@ -4563,6 +4756,7 @@
     "exile_core:ebony_seed": "Diospyros ebenum",
     "exile_core:echo_sapling": "Echoxylon profundum",
     "exile_core:echo_seed": "Echoxylon profundum",
+    "exile_core:enderbark_seed": "Myxodendron enderianum",
     "exile_core:fan_palm_sapling": "Washingtonia filifera",
     "exile_core:fan_palm_seed": "Washingtonia filifera",
     "exile_core:fig_fruit": "Ficus carica",
@@ -4578,6 +4772,7 @@
     "exile_core:giant_canopy_seed": "Crepusculus altissimus",
     "exile_core:giant_twilight_oak_sapling": "Crepusculus quercinus",
     "exile_core:giant_twilight_oak_seed": "Crepusculus quercinus",
+    "exile_core:goety_pine_seed": "Pinus nigra",
     "exile_core:golden_larch_sapling": "Pseudolarix amabilis",
     "exile_core:golden_larch_seed": "Pseudolarix amabilis",
     "exile_core:golden_oak_sapling": "Caeloradix aurea",
@@ -4586,6 +4781,7 @@
     "exile_core:gravebell_bloom": "Campanula sepulcralis",
     "exile_core:green_archwood_sapling": "Arcanoxylon florens",
     "exile_core:green_archwood_seed": "Arcanoxylon florens",
+    "exile_core:greenheart_seed": "Myxodendron viride",
     "exile_core:grongle_bush_sapling": "Grongylus tortus",
     "exile_core:grongle_bush_seed": "Grongylus tortus",
     "exile_core:grongle_sapling": "Grongylus tortus",
@@ -4594,6 +4790,9 @@
     "exile_core:hawberry_seed": "Crataegus pinnatifida",
     "exile_core:hazelnut_sapling": "Corylus avellana",
     "exile_core:hazelnut_seed": "Corylus avellana",
+    "exile_core:ichorshroom_seed": "Myxodendron ichorosum",
+    "exile_core:indigo_mushroom_seed": "Lactarius indigo",
+    "exile_core:ink_mushroom_seed": "Coprinopsis atramentaria",
     "exile_core:kiwi_sapling": "Actinidia deliciosa",
     "exile_core:kiwi_seed": "Actinidia deliciosa",
     "exile_core:larch_sapling": "Larix decidua",
@@ -4616,8 +4815,10 @@
     "exile_core:marsh_seed": "Larvoxylon paludosum",
     "exile_core:meadow_pine_sapling": "Pinus sylvestris",
     "exile_core:meadow_pine_seed": "Pinus sylvestris",
+    "exile_core:mushgloom_seed": "Mycena crepuscularis",
     "exile_core:nightlace": "Nyctanthes reticulata",
     "exile_core:nightlace_bloom": "Nyctanthes reticulata",
+    "exile_core:nut_seed": "Juglans miscellanea",
     "exile_core:orange_maple_sapling": "Acer nigrum",
     "exile_core:orange_maple_seed": "Acer nigrum",
     "exile_core:orange_sapling": "Citrus sinensis",
@@ -4636,6 +4837,7 @@
     "exile_core:persimmon_seed": "Diospyros kaki",
     "exile_core:pistachio_sapling": "Pistacia vera",
     "exile_core:pistachio_seed": "Pistacia vera",
+    "exile_core:puff_mushroom_seed": "Calvatia profunda",
     "exile_core:purple_archwood_sapling": "Arcanoxylon vexans",
     "exile_core:purple_archwood_seed": "Arcanoxylon vexans",
     "exile_core:rainbow_oak_sapling": "Crepusculus iridis",
@@ -4651,6 +4853,7 @@
     "exile_core:rubber_sapling": "Hevea brasiliensis",
     "exile_core:skyroot_sapling": "Caeloradix aetherea",
     "exile_core:skyroot_seed": "Caeloradix aetherea",
+    "exile_core:slime_skyroot_sapling": "Myxodendron caeruleum",
     "exile_core:smogstem_bush_sapling": "Fumixylon nebulosum",
     "exile_core:smogstem_bush_seed": "Fumixylon nebulosum",
     "exile_core:smogstem_sapling": "Fumixylon nebulosum",
@@ -4669,6 +4872,7 @@
     "exile_core:twilight_oak_seed": "Crepusculus quercinus",
     "exile_core:twilight_swamp_oak_sapling": "Crepusculus quercinus",
     "exile_core:twilight_swamp_oak_seed": "Crepusculus quercinus",
+    "exile_core:veil_mushroom_seed": "Phallus indusiatus",
     "exile_core:walnut_sapling": "Juglans regia",
     "exile_core:walnut_seed": "Juglans regia",
     "exile_core:wigglewood_sapling": "Vermixylon saltans",
@@ -4679,17 +4883,29 @@
     "exile_core:yellow_maple_seed": "Acer saccharinum",
     "exile_core:yellow_meadow_pine_sapling": "Pinus sylvestris",
     "exile_core:yellow_meadow_pine_seed": "Pinus sylvestris",
+    "exile_wilderness:anemone": "Entacmaea quadricolor",
+    "exile_wilderness:chanterelle": "Cantharellus cibarius",
+    "exile_wilderness:death_cap": "Amanita phalloides",
     "exile_wilderness:foxfire": "Panellus stipticus",
     "exile_wilderness:foxfire_cap": "Panellus stipticus",
+    "exile_wilderness:ink_cap": "Coprinopsis picacea",
     "exile_wilderness:mirage_lily": "Lilium mirabile",
     "exile_wilderness:ochrebloom": "Ochriflora rupestris",
+    "exile_wilderness:oyster": "Pleurotus ostreatus",
     "exile_wilderness:pearlrush": "Juncus margaritaceus",
+    "exile_wilderness:puffball": "Calvatia utriformis",
     "exile_wilderness:redwood_log": "Sequoia sempervirens",
     "exile_wilderness:redwood_sapling": "Sequoia sempervirens",
     "exile_wilderness:rimebloom": "Saxifraga pruinosa",
     "exile_wilderness:rubber_log": "Hevea brasiliensis",
     "exile_wilderness:rush": "Juncus effusus",
+    "exile_wilderness:sea_fan": "Gorgonia ventalina",
     "exile_wilderness:starwort": "Stellaria nocturna",
+    "exile_wilderness:sulphur_shelf": "Laetiporus conifericola",
+    "exile_wilderness:truffle": "Tuber aestivum",
+    "exile_wilderness:truffle_earth": "Tuber aestivum",
+    "exile_wilderness:urchin": "Tripneustes gratilla",
+    "exile_wilderness:urchin_roe": "Tripneustes gratilla",
     "exile_wilderness:weepwort": "Lythrum lacrimans",
     "expandeddelight:asparagus": "Asparagus officinalis",
     "expandeddelight:asparagus_seeds": "Asparagus officinalis",
@@ -4746,7 +4962,10 @@
     "farmersdelight:wild_potatoes": "Solanum tuberosum",
     "farmersdelight:wild_rice": "Oryza sativa",
     "farmersdelight:wild_tomatoes": "Solanum lycopersicum",
+    "fishofthieves:banana_leaves": "Musa acuminata",
     "fishofthieves:coconut": "Cocos nucifera",
+    "fishofthieves:coconut_log": "Cocos nucifera",
+    "fishofthieves:coconut_sapling": "Cocos nucifera",
     "fishofthieves:crownless_pineapple": "Ananas comosus",
     "fishofthieves:guardian_fruit": "Selenicereus custos",
     "fishofthieves:light_blue_plumeria": "Plumeria rubra",
@@ -4755,11 +4974,13 @@
     "fishofthieves:pink_plumeria": "Plumeria rubra",
     "fishofthieves:pomegranate": "Punica granatum",
     "fishofthieves:pomegranate_plant": "Punica granatum",
+    "fishofthieves:pomegranate_sapling": "Punica granatum",
     "fishofthieves:pomegranate_seeds": "Punica granatum",
     "fishofthieves:tall_pomegranate_plant": "Punica granatum",
     "fishofthieves:tropical_red_fern": "Blechnum rubrum",
     "fishofthieves:white_plumeria": "Plumeria rubra",
     "friendsandfoes:buttercup": "Ranunculus acris",
+    "fruitsdelight:apple_sapling": "Malus domestica",
     "fruitsdelight:bayberry": "Morella rubra",
     "fruitsdelight:bayberry_leaves": "Morella rubra",
     "fruitsdelight:bayberry_sapling": "Morella rubra",
@@ -4823,6 +5044,9 @@
     "garnished:incandescent_lily": "Nymphaea incandescens",
     "garnished:macadamia": "Macadamia integrifolia",
     "garnished:macadamia_sapling": "Macadamia integrifolia",
+    "garnished:nut_leaves": "Juglans miscellanea",
+    "garnished:nut_log": "Juglans miscellanea",
+    "garnished:nut_sapling": "Juglans miscellanea",
     "garnished:peanut": "Arachis hypogaea",
     "garnished:peanut_sapling": "Arachis hypogaea",
     "garnished:pecan": "Carya illinoinensis",
@@ -4873,6 +5097,9 @@
     "goety:marsh_sapling": "Larvoxylon paludosum",
     "goety:nightshade_blossom": "Atropa belladonna",
     "goety:nightshade_seeds": "Atropa belladonna",
+    "goety:pine_leaves": "Pinus nigra",
+    "goety:pine_log": "Pinus nigra",
+    "goety:pine_sapling": "Pinus nigra",
     "goety:rotten_log": "Larvoxylon putridum",
     "goety:rotten_sapling": "Larvoxylon putridum",
     "goety:sienna_fern": "Themeda siennensis",
@@ -4940,9 +5167,12 @@
     "immersive_weathering:frosty_grass": "Poa alpina",
     "immersive_weathering:ivy": "Hedera helix",
     "immersive_weathering:moss": "Tortula muralis",
+    "kaleidoscope_cookery:chili_seed": "Capsicum annuum",
     "kaleidoscope_cookery:fresh_tea_leaves": "Camellia sinensis",
+    "kaleidoscope_cookery:lettuce_seed": "Lactuca sativa",
     "kaleidoscope_cookery:tea_seed": "Camellia sinensis",
     "kaleidoscope_cookery:tea_tree": "Camellia sinensis",
+    "kaleidoscope_cookery:tomato_seed": "Solanum lycopersicum",
     "mcwholidays:snowy_fern": "Poa alpina",
     "mcwholidays:snowy_grass": "Poa alpina",
     "mcwholidays:snowy_tall_fern": "Poa alpina",
@@ -4965,6 +5195,7 @@
     "minecraft:allium": "Allium giganteum",
     "minecraft:apple": "Malus domestica",
     "minecraft:azalea": "Rhododendron luteum",
+    "minecraft:azalea_leaves": "Rhododendron luteum",
     "minecraft:azure_bluet": "Houstonia caerulea",
     "minecraft:bamboo": "Phyllostachys edulis",
     "minecraft:bamboo_sapling": "Phyllostachys edulis",
@@ -4994,6 +5225,7 @@
     "minecraft:cornflower": "Centaurea cyanus",
     "minecraft:crimson_fungus": "Crimsomyces infernalis",
     "minecraft:crimson_roots": "Crimsomyces infernalis",
+    "minecraft:crimson_stem": "Crimsomyces infernalis",
     "minecraft:dandelion": "Taraxacum officinale",
     "minecraft:dark_oak_log": "Quercus velutina",
     "minecraft:dark_oak_sapling": "Quercus velutina",
@@ -5009,6 +5241,7 @@
     "minecraft:fire_coral_block": "Millepora alcicornis",
     "minecraft:fire_coral_fan": "Millepora alcicornis",
     "minecraft:flowering_azalea": "Rhododendron luteum",
+    "minecraft:flowering_azalea_leaves": "Rhododendron luteum",
     "minecraft:glow_berries": "Lucibacca pendula",
     "minecraft:glow_lichen": "Lucilichen saxicola",
     "minecraft:hanging_roots": "Radix pendula",
@@ -5070,6 +5303,7 @@
     "minecraft:vine": "Parthenocissus quinquefolia",
     "minecraft:warped_fungus": "Distortomyces infernalis",
     "minecraft:warped_roots": "Distortomyces infernalis",
+    "minecraft:warped_stem": "Distortomyces infernalis",
     "minecraft:weeping_vines": "Lacrimivitis pendula",
     "minecraft:wet_sponge": "Spongia officinalis",
     "minecraft:wheat": "Triticum aestivum",
@@ -5152,6 +5386,7 @@
     "mysticalagriculture:zinc_seeds": "Pluricultura essentialis",
     "oritech:wither_crop_block": "Triticum marcescens",
     "quark:ancient_sapling": "Archaeoxylon primaevum",
+    "quark:blossom_log": "Florarbor polychroma",
     "quark:blue_blossom_sapling": "Florarbor polychroma frigida",
     "quark:glow_shroom": "Mycena chlorophos",
     "quark:lavender_blossom_sapling": "Florarbor polychroma serena",
@@ -5185,6 +5420,7 @@
     "rusticdelight:wild_bell_peppers": "Capsicum annuum grossum",
     "rusticdelight:wild_dark_bell_peppers": "Capsicum annuum grossum",
     "rusticdelight:wild_pale_bell_peppers": "Capsicum annuum grossum",
+    "seeddelight:sunflower_seed": "Helianthus annuus",
     "spawn:broad_grass": "Pennisetum insulare",
     "spawn:date_log": "Phoenix dactylifera",
     "spawn:date_sapling": "Phoenix dactylifera",
@@ -5221,6 +5457,7 @@
     "tconstruct:blood_slime_grass_seeds": "Myxodendron sanguineum",
     "tconstruct:blood_slime_sapling": "Myxodendron sanguineum",
     "tconstruct:blood_slime_tall_grass": "Myxodendron sanguineum",
+    "tconstruct:bloodshroom_log": "Myxodendron sanguineum",
     "tconstruct:earth_slime_fern": "Myxodendron viride",
     "tconstruct:earth_slime_grass_seeds": "Myxodendron viride",
     "tconstruct:earth_slime_sapling": "Myxodendron viride",
@@ -5230,7 +5467,9 @@
     "tconstruct:ender_slime_sapling": "Myxodendron enderianum",
     "tconstruct:ender_slime_tall_grass": "Myxodendron enderianum",
     "tconstruct:ender_slime_vine": "Myxodendron enderianum",
+    "tconstruct:enderbark_log": "Myxodendron enderianum",
     "tconstruct:enderbark_roots": "Myxodendron enderianum",
+    "tconstruct:greenheart_log": "Myxodendron viride",
     "tconstruct:ichor_slime_fern": "Myxodendron ichorosum",
     "tconstruct:ichor_slime_grass_seeds": "Myxodendron ichorosum",
     "tconstruct:ichor_slime_sapling": "Myxodendron ichorosum",
@@ -5239,17 +5478,30 @@
     "tconstruct:sky_slime_sapling": "Myxodendron caeruleum",
     "tconstruct:sky_slime_tall_grass": "Myxodendron caeruleum",
     "tconstruct:sky_slime_vine": "Myxodendron caeruleum",
+    "tconstruct:skyroot_log": "Myxodendron caeruleum",
     "trailandtales_delight:cherry_petal": "Prunus serrulata",
+    "trailandtales_delight:crystal_leaves": "Malus crystallina",
+    "trailandtales_delight:crystal_sapling": "Malus crystallina",
+    "trailandtales_delight:crystal_wood_log": "Malus crystallina",
+    "twilightdelight:ironwood_leaves": "Crepusculus ferreus",
+    "twilightdelight:ironwood_log": "Crepusculus ferreus",
+    "twilightdelight:ironwood_sapling": "Crepusculus ferreus",
+    "twilightforest:beanstalk_leaves": "Phaseolus giganteus",
     "twilightforest:blackberry": "Rubus fruticosus",
     "twilightforest:blightberry": "Rubus pestifer",
     "twilightforest:blueberry": "Vaccinium corymbosum",
+    "twilightforest:brown_thorns": "Spinoxylon vepres",
     "twilightforest:canopy_sapling": "Crepusculus altissimus",
     "twilightforest:clover_patch": "Trifolium repens",
+    "twilightforest:dark_log": "Umbrarbor obscura",
     "twilightforest:darkwood_sapling": "Umbrarbor obscura",
     "twilightforest:duskberry": "Vaccinium crepusculi",
     "twilightforest:fiddlehead": "Matteuccia struthiopteris",
     "twilightforest:four_leaf_clover": "Trifolium repens",
+    "twilightforest:giant_log": "Quercus robur",
+    "twilightforest:green_thorns": "Spinoxylon vepres",
     "twilightforest:hollow_oak_sapling": "Quercus cava",
+    "twilightforest:hollow_vangrove_log": "Rhizophora mangle crepuscularis",
     "twilightforest:huge_lily_pad": "Victoria amazonica",
     "twilightforest:huge_water_lily": "Victoria amazonica",
     "twilightforest:liveroot": "Vivaradix vivax",
@@ -5264,6 +5516,7 @@
     "twilightforest:skyberry": "Vaccinium caeleste",
     "twilightforest:sorting_sapling": "Ordinoxylon ordinans",
     "twilightforest:stingberry": "Rubus urens",
+    "twilightforest:thorn_leaves": "Spinoxylon vepres",
     "twilightforest:thorn_rose": "Rosa horrida",
     "twilightforest:time_sapling": "Chronoxylon perenne",
     "twilightforest:torchberries": "Lucibacca radicola",
@@ -5315,7 +5568,13 @@
     "undergarden:veil_mushroom": "Phallus indusiatus",
     "undergarden:wigglewood_log": "Vermixylon saltans",
     "undergarden:wigglewood_sapling": "Vermixylon saltans",
+    "vinery:apple_log": "Malus domestica",
+    "vinery:apple_tree_sapling": "Malus domestica",
+    "vinery:dark_cherry_leaves": "Prunus avium",
+    "vinery:dark_cherry_log": "Prunus avium",
+    "vinery:dark_cherry_sapling": "Prunus avium",
     "vinery:empty_red_vine": "Vitis vinifera",
+    "vinery:grapevine_leaves": "Vitis vinifera",
     "vinery:jungle_grape_bush_red": "Vitis tiliifolia",
     "vinery:jungle_grape_bush_white": "Vitis tiliifolia",
     "vinery:jungle_grape_seeds_red": "Vitis tiliifolia",
@@ -5343,6 +5602,41 @@
     "vinery:white_grape_seeds": "Vitis vinifera",
     "vinery:white_vine": "Vitis vinifera",
     "wildernature:hazelnut": "Corylus avellana",
-    "wildernature:hazelnut_bush": "Corylus avellana"
+    "wildernature:hazelnut_bush": "Corylus avellana",
+    "wok_and_bowl:rattan_branch": "Calamus rotang"
+  },
+  "peoples": {
+    "aerieborn": "Pteranthropus rupestris",
+    "aurochs": "Bovanthropus montanus",
+    "barrowkin": "Necrosus fasciatus",
+    "cinderborn": "Homo cinereus",
+    "coilkin": "Ophidrakon civilis",
+    "deep_one": "Bathyanthropus abyssalis",
+    "drakekin": "Drakon flammifer",
+    "duskfolk": "Homo umbratilis",
+    "endling": "Transitor brevipes",
+    "fellborn": "Daemonium mutabile",
+    "fenhulk": "Trollus paludosus",
+    "graven": "Lithanthropus profundus",
+    "gravewoken": "Necrosus redivivus",
+    "grimalkin": "Ailuranthropus erectus",
+    "human": "Homo sapiens",
+    "illager": "Exsulus communis",
+    "kobold": "Koboldus fossor",
+    "mantlefolk": "Octanthropus litoralis",
+    "marshling": "Batrachanthropus palustris",
+    "mosskin": "Bryanthropus viridis",
+    "myrmid": "Myrmecanthropus alvearius",
+    "piglin": "Porcinus aurifer",
+    "runehand": "Homo faber",
+    "scentfolk": "Cynanthropus campestris",
+    "shardborn": "Astranthropus crystallinus",
+    "smallfolk": "Homo pumilio",
+    "smokeborn": "Flammator fumosus",
+    "starborn": "Homo resonans",
+    "tidekin": "Homo branchiatus",
+    "torfolk": "Gigantopithecus minor",
+    "umvuthana": "Larvatus solaris",
+    "wrought": "Golemus cogitans"
   }
 }

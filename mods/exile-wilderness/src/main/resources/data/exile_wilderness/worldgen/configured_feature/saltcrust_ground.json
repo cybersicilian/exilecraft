@@ -7,7 +7,7 @@
         "state": {
           "type": "minecraft:simple_state_provider",
           "state": {
-            "Name": "minecraft:calcite"
+            "Name": "exile_wilderness:salt_crust"
           }
         },
         "depth": 1

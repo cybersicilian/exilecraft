@@ -37,11 +37,18 @@ public final class RoomClimate {
      * @param skyGlass   glass in the shell with open sky above it (a glass roof)
      * @param cover      solid blocks between the room's ceiling and the sky
      * @param insulation the shell's average insulation, 0 (glass) to 1 (wool)
+     * @param lamps      lit grow lights inside or in the shell, for the grow room's LIT test ({@link GrowRoom})
      */
     public record Effects(boolean enclosed, int volume, int floorArea, int heat, int cold, int water, int crops,
-                          int skyGlass, int cover, double insulation) {
+                          int skyGlass, int cover, double insulation, int lamps) {
         /** No scan: the room reads as outdoors. */
-        public static final Effects NONE = new Effects(false, 0, 0, 0, 0, 0, 0, 0, 0, 0.0);
+        public static final Effects NONE = new Effects(false, 0, 0, 0, 0, 0, 0, 0, 0, 0.0, 0);
+
+        /** A scan that counted no grow lights (callers that only read the climate). */
+        public Effects(boolean enclosed, int volume, int floorArea, int heat, int cold, int water, int crops,
+                       int skyGlass, int cover, double insulation) {
+            this(enclosed, volume, floorArea, heat, cold, water, crops, skyGlass, cover, insulation, 0);
+        }
     }
 
     /** The climate outside, where the room stands: °C and humidity 0-1. */

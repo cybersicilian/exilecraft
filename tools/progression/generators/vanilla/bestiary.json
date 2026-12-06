@@ -241,8 +241,8 @@
   },
   "minecraft:zombie_villager": {
     "kind": "monster",
-    "lore": "A villager killed by the dead. It can be cured.",
-    "behaviour": "Behaves like a zombie; a blade coated in rot oil (Weakness) and then a golden apple cure it back into a villager over a few minutes. Drops rotten flesh and rarely copper."
+    "lore": "A townsperson killed by the dead. It can be cured.",
+    "behaviour": "Behaves like a zombie; a blade coated in rot oil (Weakness) and then a golden apple cure it back into a townsperson over a few minutes. Drops rotten flesh and rarely copper."
   },
   "minecraft:phantom": {
     "kind": "monster",

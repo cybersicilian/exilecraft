@@ -2,7 +2,7 @@
 """Checks the ids the progression tabs name (tools/advancements/tabs/*.json; guide: docs/progression/advancements.md).
 
 Every item, mob and dimension a criterion names, every icon and every `give` must be known (a progression-ledger row,
-or one of our mods' lang names it) and not cut or merged; every note must be a hint some mod defines. A criterion
+or one of our mods' lang names it) and not cut or merged; an icon must be an item, not one of our blocks with no item; every note must be a hint some mod defines. A criterion
 whose every alternative belongs to a later act than its tab is printed as a warning. Tags, biomes, skills and
 advancements are not checked (gen.py --check checks the tabs' own structure). Run from anywhere; exits non-zero on a
 problem.
@@ -46,6 +46,16 @@ def check_match(where, kind, match, act, known, problems, warnings):
         warnings.append(f"{where}: {'; '.join(later)}, tab is Act {act}")
 
 
+def check_icon(where, icon, known, problems, warnings, exists=()):
+    check_match(where, "item", icon, None, known, problems, warnings)
+    if icon and known.block_only(icon):
+        problems.append(f"{where}: {icon} is a block with no item; NeoForge would load the node with no display, "
+                        "hidden from the tree and the Wayfinder")
+    elif icon and known.tree_seed(icon) and icon not in exists:
+        problems.append(f"{where}: {icon} is a Dynamic Trees seed; give the node `exists` on it, or it loads with no "
+                        "display where Dynamic Trees is missing")
+
+
 def check_criteria(where, criteria, act, known, problems, warnings):
     for c in criteria:
         kind = ID_KIND.get(c.get("kind")) or ("item" if c.get("kind") == "hint" and c.get("trigger") in ITEM_TRIGGERS
@@ -65,12 +75,12 @@ def main():
     for p in tabs:
         t = json.load(open(p, encoding="utf-8"))
         tab, act = f"{t['mod']}:{t['tab']}", t.get("act")
-        check_match(f"{tab}/root icon", "item", t.get("icon"), None, known, problems, warnings)
+        check_icon(f"{tab}/root icon", t.get("icon"), known, problems, warnings)
         check_criteria(f"{tab}/root", t.get("opens", []), act, known, problems, warnings)
         for nid, n in t.get("nodes", {}).items():
             nodes += 1
             where = f"{tab}/{nid}"
-            check_match(f"{where} icon", "item", n.get("icon"), None, known, problems, warnings)
+            check_icon(f"{where} icon", n.get("icon"), known, problems, warnings, n.get("exists", ()))
             for g in n.get("give", []):
                 check_match(f"{where} give", "item", g.split("*")[0].strip(), None, known, problems, warnings)
             check_criteria(where, n.get("criteria", []), act, known, problems, warnings)

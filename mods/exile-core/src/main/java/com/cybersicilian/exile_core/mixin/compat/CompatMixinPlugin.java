@@ -15,7 +15,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * {@code weathering} Immersive Weathering, {@code paraglider} Paragliders, {@code ars} Ars Nouveau,
  * {@code cif} Create: Integrated Farming, {@code create} Create, {@code irons} Iron's Spells 'n Spellbooks, {@code oritech} Oritech,
  * {@code sodium} Sodium, {@code flywheel} Flywheel: paint's draw paths, #1554; {@code iris} Iris: the globe's sky in
- * shader packs, docs/sky.md; {@code perception} Perception and {@code monsterexpansion} Monster Expansion: Bravery). Without this, a missing target class is a
+ * shader packs, docs/sky.md; {@code perception} Perception and {@code monsterexpansion} Monster Expansion: Bravery; {@code quark} Quark: its Extract keeps out of locked rows; {@code sereneseasons} Serene Seasons and {@code dynamictrees} Dynamic
+ * Trees' reading of it: local seasons, #1786). Without this, a missing target class is a
  * load error. {@link #postApply} feeds {@link com.cybersicilian.exile_core.compat.MixinAudit}, which reports the
  * {@code require = 0} injectors that found nothing.
  */
@@ -42,6 +43,10 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String IRIS = "com.cybersicilian.exile_core.mixin.compat.iris.";
     private static final String PERCEPTION = "com.cybersicilian.exile_core.mixin.compat.perception.";
     private static final String MONSTER_EXPANSION = "com.cybersicilian.exile_core.mixin.compat.monsterexpansion.";
+    private static final String QUARK = "com.cybersicilian.exile_core.mixin.compat.quark.";
+
+    private static final String SERENE_SEASONS = "com.cybersicilian.exile_core.mixin.compat.sereneseasons.";
+    private static final String DYNAMIC_TREES = "com.cybersicilian.exile_core.mixin.compat.dynamictrees.";
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
@@ -67,6 +72,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(IRIS)) return loaded("iris");
         if (mixinClassName.startsWith(PERCEPTION)) return loaded("perception");
         if (mixinClassName.startsWith(MONSTER_EXPANSION)) return loaded("monsterexpansion");
+        if (mixinClassName.startsWith(QUARK)) return loaded("quark");
+        if (mixinClassName.startsWith(SERENE_SEASONS)) return loaded("sereneseasons");
+        if (mixinClassName.startsWith(DYNAMIC_TREES)) return loaded("dynamictrees") && loaded("sereneseasons");
         return true;
     }
 

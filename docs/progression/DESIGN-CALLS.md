@@ -83,6 +83,31 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    and ends the mark. So the four are Afterring (the Ring: the same target rings again), Brittle Cast (the Keeper:
    water sets up the next hit), Smother (the Regent: fire becomes damage) and Updraft (the Orrery: a crouch-jump
    launch). Options were: (a) Brittle Cast; (b) drop the Keeper's modifier. Default applied: (a).
+12. **The Foundry Keeper apart from the Slag Regent** (#2045; Ian, 2026-12-03: "The Foundry Keeper needs to be a
+   bit more distinct from the Slag Regent"; docs/bosses/06 § Not the Regent). The Regent is the fire, a furnace that
+   walks; the Keeper is the hand, the caster that worked the furnaces, made of the iron it pours. The Regent keeps
+   everything furnace: the shell, flues, door, slag, breath, the molten channel and the trail. Calls made with
+   defaults:
+   - **Look:** a tall, upright, lean figure (4.1 x 2.1 blocks) in grey sand-cast iron with copper fittings, carrying an
+     open fireclay crucible in a copper cradle, a smooth cast mask with a parting line and a snapped sprue. No chimney,
+     door, grate, plates or cobalt bands. Options were: (a) this; (b) keep the furnace body and only recolour it.
+   - **Its heat shows on its whole iron skin**, grey to white, and the five belt lamps go: the body is the meter, where
+     the Regent's crown of lit flues is its own. The mask stays dark, so at white heat it has a dark face with burning
+     eyes. Options were: (a) skin only; (b) skin and lamps.
+   - **Melee is the Tong Clap** (an arc 2 to 3.5 blocks out; hug it or back off), not a slam ahead (the Maul Slam's
+     sidestep). **The Blowout jets along six lines** you stand between, not a disc you run out of (the Backdraft's).
+   - **Cut:** the Great Casting's molten moat (the Tapping owns the channel) and the Dissonant Leaking Trail (the
+     Slag Trail). Kept: the quench verb, sluices, pours and ridges, grab, cast copies, the Great Casting.
+   - **Two new moves** (Ian, 2026-12-03: "The Foundry Keeper should have sort of a helicopter firework attack too, and
+     one arm should be able to turn into a flamethrower"). The flamethrower is the **Mould Torch**, the foundry's tool
+     for drying moulds: its right jaws peel open and a nozzle slides out of the forearm, and it plays one aimed jet
+     that turns after the target slower than a walk, so you circle it. That keeps it a hand's tool, apart from the
+     Regent's fire, which comes off its whole body. The fireworks are **Whirligigs** (phase two on): cast rotors
+     flung from the crucible that chase each player and burst on a fuse, a ring on the floor under each. Both feed
+     on the crucible (heat +15 and +10), so neither runs while it is cold. Options were: (a) a torch that turns after
+     you; (b) a fixed sweep across its front (too close to the clap's arc). Default applied: (a). Rotors are drawn in
+     server particles, no entity or model, and cannot be shot down; a counter is Ian's call ([#2054](https://github.com/cybersicilian/exilecraft/issues/2054)).
+
 
 ## by hand, Act 0 (#168)
 
@@ -472,7 +497,8 @@ The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-
     missions, atlas, the meteorite impact log the tracking antenna fills, which nothing else shows), crafted with
     platinum and a basic circuit, still not handed out on join; its Wiki and Blueprints apps are guide content the fork
     removes (#707). **Ruled by Ian, 2026-11-29: "Keep Jade on."** Jade's look-at readout stays on at every act, an
-    out-of-character reference like EMI; it is not tied to the Neural Visor.
+    out-of-character reference like EMI; it is not tied to the Neural Visor. *Superseded 2026-12-03:* the panel now reads your skills
+    ("The look-at panel reads your skills", below; docs/look-at-panel.md).
 
 ## magic
 
@@ -640,6 +666,13 @@ default on 2026-11-30 (rule 10); the options and the details are in that file's 
     tops. Default applied: (a). Prometheum is non-locality (portal frame, top backpack and drawer upgrade).
 16. **War-engine metals (C8).** Options: (a) fold them; (b) three loot-only Tinkers rows. Default applied: (a). Drill
     carbide is tungsten's form, gunmetal nethersteel, engine bronze cut.
+    **The engines replaced (Ian, 2026-12-03, by cards).** "The three mechanical bosses feel shit" and "I would
+    also like a leviathan worm boss in there": a new trio from scratch; the worm takes the Siege Loom's place and is
+    an armoured living worm; he ticked all three concepts, the **Sapper Leviathan** (make it overreach), the **Crane
+    Foreman** (knot its booms) and the **Iron Harrier** (make it stall); the Concord Engine (his ask that the three
+    combine) is re-planned for them later (#2074). This call still holds for their drops: the Leviathan's carbide
+    teeth are tungsten's form, the Foreman's booms nethersteel, and the Harrier gives Resonant motes, no metal.
+    Plans `docs/bosses/13` to `15`; fights #563.
 17. **Verbs still missing (C9).** Defaults applied: ironwood keeps Deciduous (Rooted would repeat the Heavy prefab's
     Immovable, gear 10); diamond precise cuts; mercury the quick finish (needs a source, #1083); ender slime
     Enderdodging; titanium rocket exhaust, iridium alloy stellar containment, helium star cores. Options for each:
@@ -938,6 +971,12 @@ the doc and #556.
    digging to the Command Post; sculk sensors only signal locally and come at Act 6), pitch arrows (the arrow kind's
    fire round; the Incendiary Tip is the gun's), damper (silences machines to listeners), spotter's glass (marks a spot
    for every fire control), the weak points layer (shows where the wall fails each named role).
+8. **Built 2026-12-03 (#1907, #556), defaults taken.** The strongbox block is the **bound chest**: the Plundering perk
+   keeps the name (docs/plans/tower-defence-deepening.md, call 4 (a)). Barbed coping is barbed with iron nuggets, so it
+   stands from Act 2 before the Shard Brood is built; brood barbs stay that invasion's drop, with no second recipe.
+   Rumble sacs drop from cave and dripstone creepers a player kills until the Undermining brings its own. The drum
+   warns where it stands (shiver, boom, needle, redstone); its mark in the Command Post's view is the weak points
+   layer's (#1908).
 
 ## skills (30-skill perk draft, #547)
 
@@ -974,6 +1013,8 @@ toward perks this player hasn't seen; perks need icons; skill level passively af
    as seen.
 8. **The Ledger shows only what you know:** found skills, the unlocks reached ("More comes with practice" when one
    is left), perks and feats kept or glimpsed (dealt and passed over), and a ✧ on a card nobody here has kept.
+   Since 2026-12-04 (Ian: "Locked perks should be silhouetted and show what level") a found skill's page shows all its
+   perks, a row per branch; one not yet dealt is a silhouette over the level it needs, its name hidden.
 9. **Icons:** stand-in vanilla items at first; since 2026-12-02 every skill, perk, unlock, bonus and boon has a drawn
    icon of its own (`tools/skills/skill_icons.py`, #740) and there are no stand-ins.
 10. **Passive level effects** (`skills/SkillPassives`): a fractional bonus is a chance of one more, never a
@@ -2851,6 +2892,23 @@ written at every server start) names the cost per mod. Defaults applied; each is
     where it can change the pick (`SiteSearch`, 38% fewer scans; `SiteSearchTest` checks 4,000 terrains against the
     old search: identical picks). Relay pylon lines skip pylons outside the chunk being built. MineTorio's resource
     patches are the bigger worldgen cost (8-13%), #1392.
+31. **Server tick, fourth pass** (4 Dec, #1333, #1290). `LocalSky.local`, asked on every entity and block-entity tick,
+    no longer takes the sky cache's lock; darkness (spawning, burning, brightness) reads the sun once a second per
+    chunk instead of redoing the globe's trig every tick, and each chunk's latitude and longitude are kept for the frame.
+    Hotbar maps draw one a tick in turn, and only where you stand. Redstone signal reads skip the needs-power check
+    unless the block gives a signal. Wire bundles with no extracting face skip the breaker's signal reads. River currents
+    push every other tick at twice the push. Same results, or results a second late.
+32. **Third-party tick costs** (Exile Compat `SNOW_UNDER_TREES_BATCHED`, `SNOW_UNDER_TREES_MELT_BATCHED`,
+    `LUNAR_EVENT_MEMO`, `WITHER_AVOID_GATE`). Snow Under Trees walks the ticking chunks every 8th tick with 8x the odds
+    (same snow per second); Enhanced Celestials' lunar event is kept for the tick on the server; Wither Reincarnated's
+    flee goal on every mob searches only while the level holds a wither. Species' 10.6% and most of Sable's share were
+    other work billed to wrapper frames, not their own; nothing to patch there. Undo: drop the enum entries.
+33. **Client frame, fourth pass** (4 Dec, #1880). Townsfolk work out their look once per draw (it was 3-5 times) and
+    draw their worn meshes through vanilla's fast vertex path; clothes, Immersive Armors and item-model looks keep their
+    layers, ids and textures; benches keep their shelf list, cell offsets and cell art; what blocks hold is drawn within
+    24 blocks (`PartRenderer.DETAIL`); the HUD stops re-reading its right rows, rebuilding skill-row text and level
+    banners each frame; survey instruments are read once a tick on the client; the cloud deck rebuilds five times a
+    second, not twenty. Curios builds each item's cache key once (`CURIOS_ITEM_KEY_CACHE`).
 
 ## Ship and rail mods (30 Nov 2026)
 
@@ -3490,6 +3548,28 @@ finds that the pack has most of Terraria already; the gaps are verbs no system t
 Defaults with no call: invasion leaders become barred minibosses (#1166), the Thrummother gets Settling sites (#53),
 the Occultor changes verb rather than the Meridian (#1168), mob statues stay decor, no tax dividend, nothing new in
 Act 5.
+
+## Terraria, wave 2: the content catalogue (4 Dec 2026, #2194)
+
+Ian: "Let's go through all the content in Terraria and start seeing where we can fit it in, replicate it, or otherwise
+adapt it in." Four item-level slices (enemies, building and tools, consumables and growing, gear and world modes),
+355 rows; summary and build list in [terraria/README.md](terraria/README.md) § Wave 2.
+
+**Ruled by Ian, 2026-12-04** (four multi-select cards; ticked took the recommendation):
+
+1. **Enemies.** The Dissonance gets a trait rule plus one native mob, the shardling, sharing its table with Starborn
+   (#2182), not a new roster. The sand-swimmer is the sand boss's young, one model at two sizes (#2183). **Not
+   taken:** Sour Moon rabbits turning hostile (critters stay safe every night) and a gilded hostile (gilding stays a
+   collecting thing).
+2. **Building.** No new themed furniture sets (Chipped and Create Deco carry themes; the 8 GB heap). The first hook
+   stays ParCool's at Agility 60. What burns where: plain flames drown under water and in the Deep (#2187).
+   Effortless Building fitted with a Construction cap (#2186).
+3. **Consumables.** Netted critters are live bait (#2188). Cave fishing opens at Fishing 10 (#2189). All ~13 new
+   brews (#2190). Table effects grow to about twelve, by cuisine (#2191).
+4. **Gear.** Rename every Terraria name, ours and the source mods' (#2181). Kit swap at an armour stand (#2192). A
+   per-character one-life option (#2193). Fairies give light and one sense per colour (#1176).
+
+Defaults with no call: the DPS meter is kept as a gauge row (#1174); the Hollowed outrider (#2185).
 
 ## MineTorio into the pack (factory-sim, #1146, 30 Nov 2026)
 
@@ -4215,6 +4295,20 @@ runs on hold): `CgsGunGameTest.kickwellNailgunHitsHarderInTheAir` (needs `-Pwith
    free retry would let a misconfigured image path spend twice the cap.
 3. **Left for a human with the server key:** the live check of image part names, rejection codes and compression
    against the endpoint (#79 item 5). Agents never handle the key.
+4. **One budget, Core's (2026-12-02).** `RoomJudge` no longer has a daily cap (it was set to unlimited in
+   `CommonsRoomTyper` and now is gone); Jev's `daily_budget` in `exile_core-server.toml` is the only count. To keep
+   one close call from spending it scan after scan (each with fresh pictures, so a new cache key), a room the judge
+   gave nothing usable rests on the rules for `RoomJudge.RETRY_MS` (6 hours) before it is asked again. A player's
+   dispute is not held back by that rest.
+5. **Contest re-asks reach Jev.** A dispute adds `"disputed":true` to the summary, so it is a different question and
+   never answered from `AnswerCache` (tested in `RoomTest.aDisputeReachesTheJudgeEvenForAClearRoomAndSaysSo`). No
+   skip-the-cache flag on `JudgeService.ask`.
+6. **zstd is not required.** The 0.7.0 SDK compresses only when its runtime has zstd and sends plain bodies
+   otherwise, and documents `compression: false` for APIs that refuse compressed requests. `JevJudge` sends plain
+   bodies; the live check confirms the endpoint takes them. Image part names (`request`, then `asset-N` with
+   `"assets": {ref: {"type": "image", "part": "asset-N"}}`) and the `TypeSafe-Danger-Zone-Images: true` opt-in match
+   the SDK's code and README. The SDK documents 400 for a non-PNG/JPEG picture; 413, 415 and 422 stay in the retry set
+   until the live check's `--probe-rejection` says otherwise.
 
 ## By-hand Act 0 leftovers settled without new pieces (#168; 2026-12-01)
 
@@ -4621,7 +4715,7 @@ strap on logs, a strap block takes its place so rails turn up only where the pla
 - **Log Strap** (`exile_wilderness:log_strap`, Act 0, two cordage by hand, three straps). Two cords lashed flat over a
   sturdy top, along a horizontal axis. Every structure piece, from any mod, that lays a flat straight rail on a log
   (`#minecraft:logs`) gets a strap there instead (`LogStraps`, applied after the piece's processors by
-  `LogStrapTemplateMixin`). A scan of the pack's structure NBT found 87 templates holding both rails and logs: Trek (43, its pillager-outpost log piles among
+  `StructureMotifsMixin`; since #1864 one of the structure motifs). A scan of the pack's structure NBT found 87 templates holding both rails and logs: Trek (43, its pillager-outpost log piles among
   them), Moog's Voyager Structures, Create: LTAB, Goety, Abridged, Alex's Caves, Explorify, Additional Structures,
   Integrated Aether, TLC, Incendium. Rails on anything else (planks, stone, gravel: real track) stay rails. Rails in
   loot tables are left alone: they are mining loot with a use.
@@ -4665,6 +4759,8 @@ as well that traders follow." Calls made with defaults:
    fast-travel only between signposts a charted road joins. A town's finished road is charted onto the same network
    with a signpost at each town, so town roads are fast-travel roads too. A road a player charts between two towns
    becomes those towns' road at once: building the road for them is one way to link two towns (many roads).
+   *Superseded 2026-12-05 (Ian): no fast travel by sign; a town road's signpost is a coach stop instead
+   (design-calls-towns.md, call 3).*
 3. **Roads are laid where you can see them.** Builders pave the link's route three blocks wide with Macaw's
    cobblestone paving (stone, which they already pay for), only over soil, sand and gravel, in loaded chunks; gaps
    fill when their chunks load. Routes are straight lines between town centres for now (#1463).
@@ -4672,6 +4768,7 @@ as well that traders follow." Calls made with defaults:
    instead of the straight line.
 5. **Charting map at the survey desk, Exploration 5, Act 1**, with the vanilla map it is made from. The warp block
    stays creative-only; Traveller's Fatigue is the cost of a fast travel.
+   *Superseded 2026-12-05: with the sign warp off, Traveller's Fatigue goes unused; a coach costs a fare.*
 
 ## Starfire's second road: the firework star (#1415; 2026-12-01)
 
@@ -4907,7 +5004,7 @@ Ian: "Geographical locations should also have names; not just buildings, etc., a
 The regions, seas, rivers, lakes and peaks were already named and recorded (#485), but nothing a player sees showed
 them unless they carried a vanilla compass. Calls:
 
-1. **The compass bar always shows, no compass needed; the place name shows briefly on arriving.** The bar and its location tag showed only
+1. **Replaced 2026-12-02: the bar needs a compass** (see *Instruments: F3, the compass bar and the map by technology*). **The compass bar always shows, no compass needed; the place name shows briefly on arriving.** The bar and its location tag showed only
    while you carried something tagged `exile_wilderness:shows_compass_bar`, which took only `#minecraft:compasses`, so
    the pack's own Act 1 compass (`exile_core:brass_compass`) showed nothing. **Ian, 2026-12-01, asked whether a new
    place's name should show briefly on arrival without a compass: first "Keep compass-only", then "it should show
@@ -5159,7 +5256,7 @@ etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
    it: its one verb is *reach* (climb, build, glide), the early taste of the sky. Worldgen rule 2 ("no floating junk")
    now names it as the one floating thing in the overworld.
 3. **Minor islands stay dry.** Every overworld water joins the drainage plan, so no lakes or waterfalls on them.
-4. **Major: Terraria's sky islands.** The Welkin over its cloud sea, radius 20 to 36, level 330 to 620 with the
+4. **Major: Terraria's sky islands.** The Welkin over its cloud sea, radius 20 to 36, level 340 to 620 with the
    underside above 304, up to three islets round each. Every major island has **an aerie** (Terraria's every island has
    its house), the old artificer order's lookout in the bible's ruin palette, and 2 in 5 a pond. **Sky lakes** are their
    own kind (3 islands to 2 lakes): a lake about half the island across on a clay bed, no aerie. Every lake spills over
@@ -5175,6 +5272,21 @@ etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
    skylands and the Act 9 Skyland anchor are untouched; Moog's floating islands stay cut, now replaced by the minor
    islands (ledger `replaced_by`); Trek's floating farm stays cut.
 8. **Numbers in data, tuned on sight** (#1635): spacing 24 chunks (minor) and 16 (major).
+9. **Islands are rock, not plates** (2026-12-02). Ian, on seeing them: "Welkin structure generation is pretty shit."
+   The first draw was a flat disc on an inverted cone with a hundred one-block spikes under it. Redrawn
+   (`IslandShape`): an outline stretched up to 1.3 along a heading and bent into bays, one piece with no stray columns;
+   a top that rolls on a dome off the centre and falls to the rim; an underside of a rounded mass and a few hanging
+   lobes, rough in blobs, never spikes; rock in warped bands (stone, andesite, tuff; terracotta bands in badlands); a
+   lake in a basin whose stream meanders down a valley to one lip; the aerie on a level pad: a hall under a hipped roof
+   of copper stairs and a lookout tower climbed by ladder to a railed deck (2026-12-02); islets set just off the rim, a little lower. Grassy islands are *overgrown*: vine curtains down the
+   rim, hanging roots under the soil, now and then glow berries under the rock (palette data, `overgrown`). Major
+   islands float from level 350 (sky lakes 340), as the deeper undersides still clear 304.
+10. **Waterfalls end in the air** (2026-12-02). Ian: "Waterfalls off of welkins should disappear after a set height so
+    they don't fall infinitely into the cloud layer." A fall in the Welkin runs 48 blocks and never below 320 (where
+    the sea's fog thins), then stops and breathes mist at its foot. Its foot spreads nowhere, so the column ends
+    clean, not in a sheet. Any flowing fluid stops so; only water mists. Numbers in `sky/welkin.json` (`falls`).
+    Options: end at a fixed height only (short falls off low islands, long ones off high); fade the column (blocks
+    can't fade). Applied: the drop and a floor together.
 
 ## Characters: sleepers and the creation sheet (#1643; 2026-12-01)
 
@@ -5250,6 +5362,24 @@ process - species / background / traits)". Calls made with defaults (design: `do
      piety (the zealots are a chorister and an ember acolyte), and species whose whole difference is a stat.
    - **Features beyond colour** (wings, horns, tails) stay on #1647; the new species wear palettes.
 
+12. **Classes, species and a background for the odd skills** (Ian, 4 Dec: "We need a new variety of classes and species
+   to accommodate the new skills, as well as a background option"; by card: a BG3-style Background page, about twelve
+   classes with two new groups, about eight species). Only 9 of the 120 odd skills had a head start before; now 54 do.
+   - **The sheet has a Class page and a Background page.** Class is the data's background (Crawl's kit, boon, flaw),
+     relabelled, not renamed: saves, `Progress.background` and the Ledger keep the id. Background is a new `Origin`
+     (`exile/characters/origins.json`): two odd skills at level 5, a keepsake, dialogue tags; no boon or flaw, so
+     trait points are untouched (lean). Options: (a) a pick-your-own-skills background; (b) BG3 page; (c) both. Applied (b).
+   - **Twelve classes**: Rogues (Burglar, Smuggler, Con artist, Highwayman), Oddballs (Stuntman, Gourmand, Layabout,
+     Ratcatcher), and one each for Warriors (Bounty hunter), Zealots (Penitent), Adventurers (Caravan guard) and
+     Tradesfolk (Beekeeper). Each boon is new; six are levers only (Cat's Feet, Wader, Hard-headed, Ward of Faith,
+     Road-hardened, Stingproof) and six have code (`OddVerbs`). Their flaws reuse the table's, which already pair off.
+   - **Eight species**: Shellback, Sporeling, Floekin, Capran, Ursan, Gnawling, Possumkin, Ringtail. Each verb is new;
+     each price reuses a lever or verb another species or flaw has (Plodding, Dries out, Bleater, Bottomless,
+     Plague-bitten, Skittish, Night creature), except Overheats. A flaw a species already pays as its price spares it.
+   - **Fifteen backgrounds**: Urchin, Convict, Gentry, Busker, Temple novice, Archivist, Veteran, Deserter, Hill-born,
+     Guild clerk, Haunted, Local hero, Courier, Deckhand, Stablehand. Their skills never overlap a class's.
+   - **Icons wait** for the sprite style's ChatGPT pass; until a sprite exists the sheet draws the dotted slot, not the
+     missing-texture checks.
 ## The Welkin's summits and life (#1608, #1672; 2026-12-01)
 
 Ian, 1 Dec: "let's flesh out the welkin some more, add some appropriate structures, etc." Calls made with defaults
@@ -5260,10 +5390,11 @@ what the geography holds):
    peak's name from the overworld's geography (the region's named peak, else a peak name in the region's voice), and
    recorded on discovery like any landmark. A landmark structure's `summit` field does the siting, so any kind can
    stand on summits.
-2. **Summit cairn: verb *summit*.** Dry stone, a flag, a sign with the name and height, and the Summit Register (a
+2. **Summit cairn: verb *summit*.** Dry stone heaped in a cone (2026-12-02: stepped courses, not a box), a flag, a sign with the name and height, and the Summit Register (a
    writable book a party signs: the pack is played multiplayer). No loot beyond it: reaching the top is the reward.
 3. **Storm-watch: verb *call*.** The Artificers' sky-reading post, only on summits broad enough for the Gale Orrery,
-   with its rod up: the world shows where to hold the Storm Lens. No loot, no lore text. The Orrery's own rules are
+   with its rod up: the world shows where to hold the Storm Lens. Its pin footings, a fallen armillary ring and
+   wind-breaks lay out the Orrery's arena (2026-12-02). No loot, no lore text. The Orrery's own rules are
    unchanged.
 4. **Life from mobs we already have.** Goats, snow leopards and bald eagles on the peaks, pegasi and eagles on the
    Sky Isles: their mountain spawns carried up, no new mobs or materials.
@@ -5309,8 +5440,16 @@ sea"):
    here (the biome never rains). Flashes are light and sound; the hazard is the pack's existing lightning-seeks-metal
    rule, which a player sees coming (the flashes) and answers as below. Options: WS&T in the Welkin (its storms are
    overworld-shaped and cost particles); real strikes on peaks (fires, unfair hits). Applied: our own light cells.
-4. **Not done here:** the cloud sea darkening under a thunderhead in the client (#1679); the feel and rates in a
-   client (#1672). A climbers' refuge structure stays out: any built room is the refuge.
+4. **Not done here:** the feel and rates in a client (#1672). A climbers' refuge structure stays out: any built room
+   is the refuge.
+5. **The storms show on the sea, both ways** (#1679; 2026-12-02). Ian: "I would also like to be able to see rain and
+   thunderstorms from the other side of the welkin." The server sends each Welkin player the weather within 1,024
+   blocks every two seconds; the client's cloud sea darkens and swells under it. A Welkin thunderhead is a dark swell
+   up to 16 blocks tall. The overworld's storms below (WS&T, same x and z) darken the sea's top: rain grey, thunder
+   darker with lightning glowing inside the cloud and low thunder late by its distance, hail and funnels darkest.
+   Sandstorms and dry fronts show nothing. No particles, no rain drawn above the clouds (rain falls under them).
+   Options: lightning bolts drawn up out of the sea (bolts strike down, not up); real rain in the Welkin (it never
+   rains above the clouds). Applied: the sea's own top, shaded point by point.
 
 ## More of what the history leaves: names, roads, vaults, shrines, camps (#1678; 2026-12-01)
 
@@ -5388,10 +5527,23 @@ Ruins):
    like any other, and the first a realm goes back to on its own land. The first cut, which never built on any ruin,
    kept 15 heirlooms on `RealmHistoryTest`'s seed 1 (47 with no #1700 rules; the test wants 20 to 80) and left featured
    seeds 1 to 3 no ruin under 30 years old.
-5. **The target is a handful.** Featured seeds 1 to 3 (40 lands, 300 years) each leave 3 to 15 ruins, and at least
-   one has a ruin within the last 30 years (the director's memory), so ruin board jobs fire without a hand-made ruin.
-   Histories are chaotic: over featured seeds 1 to 16, the probe's version of these rules left 3 to 15 ruins on 10
-   seeds, fewer than 3 on the other 6 and never more than 9, and 6 seeds had one within 30 years.
+5. **The target is a handful, on average.** A history leaves a handful of ruins and some world has one within the
+   last 30 years (the director's memory), so ruin board jobs fire without a hand-made ruin.
+6. **Few ruins is a reading of the history, not a fault (#1730; 2026-12-02).** Ruins come only from the sacking
+   people's (the Hollowed's) won sieges against strangers' villages and hamlets; beasts ravage only a hamlet left
+   under three, which no featured history did. Over featured seeds 1 to 16 (40 lands, 300 years) the ruins left were
+   `6 3 10 0 3 1 3 5 12 0 10 1 1 11 6 3` (75, 4.7 a world), 6 worlds with one within 30 years. The Hollowed lived to
+   the end or nearly on every seed; the low worlds are where their wars won little from strangers' small places. On
+   seeds 4 and 10 they fought few wars against other peoples (10 and 4 wars; one razing, then none). On seeds 12 and 13
+   their neighbours were towns and cities by the time they won (44 and 30 town or city sacks, one and two razings). On
+   seed 6 two of the three hamlets they razed were built over once forgotten. Accepted, not fixed: a quiet frontier
+   leaves few ruins, and a sacking people's border is where the ruins are. Raising the count would mean burning towns
+   or making beasts ravage more, both of which would also flood the busy worlds (seed 3 had 34 beast raids on villages).
+7. **Tests hold the count over sixteen worlds, not per seed.** Histories are chaotic: moving the memory cutoff by one
+   season took seed 1 from 7 ruins to 18. `RealmSitesTest.sixteenHistoriesLeaveAHandfulOfRuinsEach` wants 2 to 10 a
+   world over featured seeds 1 to 16, a ruin within memory in at least one, and some realm resettling its ruined land;
+   seeds 1 to 3 still check every ruin's cause and that no one builds on a fresh one. `StorySitesTest` looks for a
+   ruin board job past seed 3, up to 16, until it finds one.
 
 ## RimWorld in Exile AI: one pace, riches, breaks, pasts (#1718-#1721; 2026-12-01)
 
@@ -5429,6 +5581,17 @@ doings**; townsfolk breaks **walk out, come to blows and drink the stores**. Cal
 15. **Nobody walks out to nowhere (#1720).** With no linked bed and no rival's, they sulk. If the town they set out for
     is gone they turn back, and with no bed left they are taken in unhoused. Only a player can kill someone on that road.
 16. **The watch sees much, not all (#1720).** Each guard is 15% on an unseen fight or an hour of drinking, to 60%.
+17. **A season to answer (#1698).** A letter waits eight days; then silence is its last reply, always the declining
+    one, and it names its price like any other.
+18. **Only what happens once makes a tie (#1698).** Coming to a wedding, a funeral or a song held in their name warms
+    the host; a feast or a court day is company, so nobody is befriended by turning up every season.
+19. **Just and pious rivals never act in the dark (#1698).** They ask for a duel. Fighting it, won or lost, settles it;
+    declining is taken as a wrong, and the letter says so.
+20. **A rival moves in half the seasons, a nemesis in three of four, never the same way twice in a year (#1698).**
+21. **Declining a friend costs nothing (#1698).** A friend's ask or gift turned down leaves the tie as it was. A lord
+    the player is sworn to does mind a summons ignored.
+22. **No new deed kinds (#1698).** Every reply lands as a deed the director already had, so the world turn needs
+    nothing new to read them.
 
 ## The sky over the globe (2026-12-01)
 
@@ -5444,10 +5607,15 @@ defaults (design: `docs/sky.md`):
    moon's slot in shader packs stays opposite the sun, as packs expect for night shadows.
 4. **The Hollow Star is the celestial pole** in Exile Lantern on the globe ("the other stars wheel round it"): toward
    the Foundry, as high as your latitude, under the horizon south of the equator. Off the globe it hangs in the north.
-5. **New worlds wake on the 1st of Sowing**, so the Foundry opens in twilight and the midnight sun rises a week later;
+5. **New worlds wake on the 1st of Sowing**, in the Foundry's morning (call 7);
    the first Bellmorn rings a month before the first anniversary.
 6. **Headings keep the map's compass** (Ian's card on #1690, "Keep map compass"): F3 Facing and the Ledger read north
    as −z, as #1630 set; the sun rises in true east, so the two agree only on the prime meridian.
+7. **More day than night at every latitude** (Ian, 2 Dec: "more "natural" at all latitudes, regardless of hyper
+   realism", "more daylight than night especially in the starting area"). Default: the sky's pole is turned off the
+   Foundry (50° there, none on the equator), the sun shows half its seasonal climb and leans 20° toward you. The Foundry
+   has the sky of 40° north, 53% to 64% day, and the sun rises in the map's east there. The still points go to the far
+   side's meridian, 51° north and south. This replaces the Foundry-pole card's months of midnight sun and night.
 
 ## History and Linguistics (#1724; 2026-12-01)
 
@@ -5476,7 +5644,10 @@ Calls made with defaults (design: [skills-niche-8.md](skills-niche-8.md)):
 2. **Bravery is a niche skill**, found by hitting what should scare you. Its bonus takes 70% of what is left by 99; the
    unlocks take whole parts away (the jolt, the muffling, the wash, then all of it).
 3. **A great beast's roar keeps its full shake** until you are brave: it is a boss's cue.
-4. **Pain is not fear.** The red edge, the blur and the narrowed view from wounds stay as they are.
+4. **Pain is not fear.** Bravery doesn't touch the red edge, the blur or the narrowed view from wounds. They first stayed
+   as they were; later that day Ian: "let's lighten up the first aid shaders please too", so the pain blur, the red edge
+   and wash, and the medicines' colour shader show at 30% for everyone, adrenaline's share
+   (`mixin/compat/firstaid/client/PainDisplayMixin`). The narrowed view is no shader and stays.
 
 ## Variety in Exile AI: a tone and a tenor for every questline (#1729; 2026-12-02)
 
@@ -5596,6 +5767,46 @@ together as well underneath these superskills". Built as [superskills.md](supers
    character XP from superskills.
 6. **The four areas are gone from the pages.** Skills is one page of the Ledger, by superskill and group.
 
+## Levels to 999 (2026-12-02)
+
+Ian, 2 Dec: "with a level cap of 999 globally ... the player is at level 999 when ALL skills and superskills are maxxed
+out", "NO skill should go above level 99 individually", "Areas should have recommended levels", then "Superskills should
+arrive at their maximum level when all of their subskills are at level 99". Built with these defaults:
+
+1. **Character XP is read off the skills, not added up.** A skill is worth the sum of the levels it has reached (4,949 at
+   99), the curve is Skyrim's shape scaled to skills x 4,949, and the count comes from the skills table, so a new skill
+   can't unbalance it. Nothing else gives character XP. A Legendary skill counts as 99, so a reset adds nothing.
+2. **A new character starts at level 1 and starting levels never count** (Ian, 2 Dec, through a side chat, confirmed
+   there). Each character's total leaves out its own starting levels (a background's two skills at 5 are 28, a head start
+   at 10 is 54), so 999 still lands exactly when everything is at 99. Finding a skill that starts high shrinks the total, which can only raise
+   the level. A superskill a background opens above level 1 counts as starting there.
+3. **A superskill's XP is the average of its skills' XP**, each counted to 99. It loses its Legendary, which would only
+   have been undone by the next gain (call 2 of § Superskills, a fixed third, is superseded).
+4. **Recommended levels are one band per ring**, in `ring_levels` (geography/overworld.json): Wake 1 to 60, Settling 60 to
+   180, Frontier 180 to 350, Hardlands 350 to 550, Outlands 550 to 800, past the last ring 800 to 999. They say, they never
+   lock. Option: a band per region by distance, and one for each dimension off the map.
+5. **Up to 240 stat increases by 999 (Ian, 2 Dec; first "about 400", then "About 176").** 998 level-ups give 1,996 picks
+   (1,998 is 999 x 2). There are 1,089 perks and 29 feats today, so 878 picks are left over. Default for the rest: every odd
+   job and superskill to ten perks and four more feats, 638 in all, which leaves exactly 240 for stats.
+   `tools/skills/perk_budget.py` prints the sum and what each superskill owes; `--check` fails until it closes. Perks land
+   in waves, one superskill at a time, each with its verb in (#98's rule).
+6. **Stats stop at 240, or at what the perks and feats leave if that is less**, and with that spent an offer waits, pending,
+   until two cards are worth keeping (`Draft.STAT_CAP`, `Progress.deal`), so every perk can be taken by 999.
+
+## Wave 9 skills: Resilience, affinities, footing, Recovery (2026-12-02)
+
+Ian, 2 Dec: "Let's add Resilience (taking damage), and then skills for each environmental affinity as well, as well as
+Swimming, Jumping, Sneaking, etc.", then "Maybe skills as well for regenerating health, eating food, etc." Fourteen new
+skills ([skills-niche-9.md](skills-niche-9.md)). Defaults:
+
+1. **The affinities are the ten harms of resistances.md**, on one ladder in one class. Cold stays Shivering's. Emberskin,
+   Grounding, Antivenom, Corrosion, Rotproof, Spellshock, Deep Breaths, Afterglow and Under Pressure are new.
+2. **Level 99 shrugs off a harm only when no foe is behind it**, so bosses' fire and spells still hurt.
+3. **Swimming and Eating already exist** and are unchanged. Sprinting is the "etc."; no Medicine skill, since treating
+   wounds trains nothing by an older call (`TreatmentItem`). Option: add it.
+4. **Unlocks and bonuses act; the 70 perks wait** (#1837).
+5. **Second branches close the perk sum**: every odd job and superskill to ten perks and four feats more.
+
 ## Rooms read by quality and aesthetics (2026-12-02)
 
 Ian, 2 Dec: "We need a better UI for rooms; and quality and aesthetics", then "Aesthetics should be assessed by a
@@ -5692,3 +5903,1695 @@ viewer" and the EMI calls of 29 Nov (8 above under processing; "EMI Discovery" a
    ledger cuts its forge.
 7. **The biome pictures are ours**: EMI Ores drew the game's own biomes, which the Bestiary used; `tools/biome-icons` now
    draws all of them and Core registers the folder.
+
+## Instruments: F3, the compass bar and the map by technology (2026-12-02)
+
+Ian: "I want to skeumorphize F3 menu please", "position, direction, etc. to be based on technology level and actively
+skeumorphized. Same thing with the map, btw", in conjunction with the natural-world list (moss on the shaded side
+#1785, the cricket's chirp #1778). His answers by card: F3 is the **leather roll**; the bar "needs a compass, place
+names do show up regardless, and a gps gets you coordinates"; the text F3 is for **nobody in survival**; "You need to
+have an atlas to see your map at all." His word on art: "Remember to use ChatGPT to help generate art".
+
+1. **F3 in survival and adventure unrolls the instruments you carry or wear** (`survey/client/InstrumentRoll`): loops for
+   compass, watch, depth meter, sextant, theodolite, star chart and GPS, empty until you own one. Each reads on itself
+   (a turning needle, two hands, a mercury column) with its figure on a brass plate. The debug text shows only in
+   creative and spectator (`mixin/DebugInstrumentsMixin`); reduced debug info and F3+key shortcuts are vanilla's.
+2. **What reads what** (pure, tested: `libs/exile-rules survey/Readings`): compass, the way you face (eight points;
+   degrees once a theodolite reads); watch, the local hour by the place's sun; depth meter, altitude; sextant, latitude
+   and longitude to a degree, with open sky, no rain and the sun up (or the stars, with a star chart); theodolite, the
+   same to 0.01 degree; GPS, 0.01 degree anywhere on the globe, the combination of a pocket watch and a depth meter.
+3. **The compass bar needs a compass carried or worn; place names always show on arriving; a GPS writes latitude and
+   longitude under the bar** (replaces the 2026-12-01 "always show it").
+4. **No map without an atlas** (already so). What it shows follows the survey ladder (`SurveyRules`, design bible):
+   outline (coasts, water, path) from the atlas alone; a compass adds your arrow and north; a compass and chain with
+   Exploration 15 add shading, contours and borders; the sextant with Exploration 30 adds found sites' names and icons.
+   An outline pixel fills in when someone better equipped walks it. Theodolite ores and levels and the star chart's
+   craters are not drawn yet.
+5. **Defaults taken:** the atlas counts as charcoal and paper; a vanilla compass is not a compass here (the brass one
+   is); sextant, theodolite and star chart give nothing under cover.
+
+## Logical completion: the family audit (2026-12-02, #90)
+
+The family manifest (`exile/families/pack.json`) now holds every family member as filled, cut with its reason, or open
+on an issue, and `tools/pack-audit/check.py` (in CI) fails on any member with none of the three. `family_fill.py` fills
+what the pack's content index proves; hidden items never count. Defaults taken, each a cut in the manifest:
+
+1. **Rubber is not a wood variant**: it is a jungle log (rubber trees, #7), so jungle's family is its family. Its
+   variant asks only for the log, the Tinkers handle (through `#minecraft:jungle_logs`) and the Dynamic Trees species.
+2. **Nether woods get no boats** (vanilla makes none; there is no water in the Nether). Crimson's "leaves" is the
+   nether wart block, warped's the warped wart block, and their saplings are the fungi.
+3. **Bamboo**: the bamboo block and its stripped form are its log forms; it has no wood block, no leaves and no
+   Dynamic Trees species (a grass, not a tree); its sapling is bamboo itself, its boat the raft.
+4. **Alloys are made, not mined**: bronze, brass, steel and cast iron have no ore, raw, raw block or crushed form.
+5. **Amethyst has no ore**: it grows in geodes from budding amethyst.
+6. **Resonium is not a gem variant**: it is a tag over amethyst and the salts (above: amethyst counts as Resonium).
+7. **Rye, ash wheat and starbarley are cut as grain variants**: no such crop is in the pack. A grain added later joins
+   with its full family.
+8. **Fluids**: the tank display and the AE2 cell are cut (every tank shows any fluid, and an AE2 fluid cell holds any
+   fluid); the finite source rule is the `waterSourceConversion` and `lavaSourceConversion` gamerules in
+   `exile-world`'s `load.mcfunction`.
+9. **One item stands for a set**: Handcrafted's chair, Macaw's wardrobe (its pieces that duplicate Handcrafted are
+   hidden), Macaw's roof, Farmer's Delight's cabinet, Create's window, Chipped's planks panel. A Tinkers handle is a log
+   in `#tconstruct:wood_variants/logs`; a metal's Tinkers material is its material definition and its casts the ingot
+   casting recipe; a Dynamic Trees species is its seed, or its species file when the seed is hidden.
+
+Open, by issue: metal decor and forms #1826, Tinkers materials #1827, grain #1828, dairy #1829, fruit forms #1830,
+the holy and blood schools #1831, decor leftovers #1832, meat, fish and brew inventory #1833, stumps and crates for
+nine pack woods #1468, Create's palette stones #88, cut gems #683, other gem forms #1517.
+## Body follow-ups, #80 (2026-12-02)
+
+1. **Hit location stays First Aid's.** First Aid New 1.3.6 already places a melee hit at the point on your box nearest the
+   attacker's eyes and an arrow where it lands (`PlayerSizeHelper`): the height picks head, torso or legs, the side
+   picks the arm or leg. That is Core's `HitLocator` rule (`body/` in exile-rules), worked from the real hit point
+   instead of a roll. Falls land on the feet and spill to the legs (Core's legs are First Aid's leg plus foot), and Core
+   sends starving to the torso itself (`SicknessSources.onStarving`). Applied: no Core distribution registered; `HitLocator`
+   places Core's own hurts. Option: a compat mixin on `EventHandler.getForcedDamageDistribution` if play shows the two
+   disagree.
+2. **First Aid's wounds screen is unbound** (`keybinds.show_wounds`, H, in `pack/tools/keybinds/keybinds.py`): the HUD
+   figure and the Ledger's Body page show the wounds, and Core's bandage and splint treat from the hand (no menus). Its
+   give-up key (Ctrl+G, while downed) stays. Its painkillers, morphine and injectors stay as Core hooks until Core's
+   draughts treat pain (gear ledger rows, #1796).
+3. **Bandage and splint are made at the stump, not the loom.** Both are Act 0 (ledger, #165), before a loom exists, and
+   their art is drawn. The loom-and-tailoring recipes #80 proposed are dropped.
+4. **Sprinting is blocked inside vanilla's own check** (`client/SprintGate`, `mixin/SprintGateMixin` on
+   `LocalPlayer.hasEnoughFoodToStartSprinting`): a broken leg and an empty stamina well stop a sprint the way hunger
+   does, so the flag no longer flips every tick and the player never gets a tick of sprint speed. Riding is exempt, as
+   for hunger.
+5. **Blurred vision stays a vignette.** A blur shader is polish with no rule asking for it. Option: a post shader later.
+
+## Giant trees pay per tree (#71, 2026-12-02)
+
+Carries out Ian's call of 29 Nov ("great and elder redwoods ... pay their own per-tree Logging when felled").
+
+1. **Felled means the foot is cut through.** A great or elder redwood is felled when a player breaks the last log of its
+   trunk's lowest layer. The rest of the trunk stays standing as wood to chop, as with any tree that has no physics.
+2. **One payout, by size:** Logging XP worth a quarter of width times height in ordinary logs (an oak log's table award),
+   at most 512 logs. That comes to about 119 logs for a great tree (5 wide, about 95 tall) and 245 for an elder (7 wide,
+   about 140 tall). The Dynamic Trees cap is 128 branches.
+3. **Redwood trunk blocks pay calories, not XP, one by one** (`skill_xp/exile_wilderness.json`). That covers the logs of
+   the grove's deadfalls too.
+4. **General mechanism:** `exile_core.event.GiantTrees.grown(level, base, footRadius, width, height)` records any giant
+   tree a mod grows, from world generation or a sapling. Default call; tune the rate in playtest.
+
+## More to find in the Welkin: sixteen structures (#1635, #1672; 2026-12-02)
+
+Ian, 2 Dec: "We need more structure options please", then "We need at least a dozen options". Calls made with
+defaults (design: `docs/welkin.md`, "What stands on the islands" and "Summits"):
+
+1. **Thirteen new, sixteen in all.** Major islands draw one of six buildings: lookout aerie, fallen aerie, pegasus
+   mews, glasshouse, airship wreck, Aether gate. Sky lakes get a boathouse or a drowned dome. Islets level enough get
+   a plank bridge. Three minor islands in ten get a climbers' scaffold. Summits draw one of six: cairn, storm-watch,
+   signal beacon, eyrie, trig station, last camp.
+2. **One verb each, from systems we have:** keep watch, search, tame (Mythology's pegasi), gather, salvage (Create and
+   Aeronautics parts), mend (the Aether's portal, which lights only in the Welkin), fish (Tide's tackle), dive, cross,
+   climb, summit, call, signal (vanilla's signal fire), rob (Alex's Mobs' eagles), chart (Charting, as the survey
+   note), recover. No new items, blocks or mechanics; six small loot tables.
+3. **The sky chest on every building**, so Terraria's rule holds whatever stands on a major island. Sky lakes, bare
+   until now, hold one too.
+4. **The storm-watch keeps first claim** on summits (weight 6 of 17); a kind whose summit test fails passes the summit
+   to the next, so the Orrery's posts stay common on broad summits and no summit is left bare.
+5. **The last camp stands only at 600 and up**, in the thin air that is its story.
+6. **The trig station charts as the survey post does**: the same verb on the summits, accepted rather than merged.
+7. **Not taken:** a mooring mast (no mechanic to moor), a summit shrine (the wayside shrine's job), placing Create's
+   kinetic blocks in world generation (the wreck's propeller is a casing and fences). A climbers' refuge stays out (1
+   Dec: any built room is the refuge).
+8. **Old islands keep their aerie** (the plan is saved whole); the new kinds appear in chunks generated from now on.
+   Not yet seen in a client: #1635 (islands) and #1672 (summits).
+
+## Wheelbarrows and carts in towns (2026-12-02)
+
+Ian, 2 Dec: "add basic vehicles like carts and wheelbarrows please, especially in towns". Calls made with defaults
+(`families/vehicles.md` § Wheelbarrows and town yards):
+
+1. **The wheelbarrow is a vehicle, not a block**, on AstikorCarts' drawn-vehicle physics (one mod per job: Astikor
+   already draws the carts), pushed ahead rather than pulled. Act 0, Construction 1, one wheel; eleven woods on one item.
+2. **Its one verb is the tip**: it takes blocks, which chests refuse, and sneak-use at a stockpile shelves the load onto
+   the piles and into their chests. The hand cart hauls more; only the barrow unloads itself.
+3. **Nearby storage is an entity tag** (`#exile_core:mobile_storage`), so new carts join by data.
+4. **Towns park a yard per tier, once**: 1 barrow and 1 hand cart in a hamlet up to 4, 2, 2 supply carts and an animal
+   cart in a city, in the local wood, out of players' sight. Finite (rule 5): never refilled, a taken cart is gone.
+5. **Six trades wheel barrows to work** (farmer, gardener, mason, miner, builder, woodcutter), from data
+   (`workplaces` `"vehicle"`). The barrows carry nothing, so a yard is never a free load of goods.
+6. **Not taken now:** townsfolk drawing hand and supply carts (#1859), a taken yard cart counting as theft (#1860),
+   and cutting Meadow's static wheelbarrow block (#1861; its generated files were open in another session). Not yet
+   seen in a client: #1858.
+
+## Bench shelves (#1862, 2026-12-02)
+
+Ian, 2 Dec: "Things like the workbench should have storage space underneath and show items on their shelves". Calls
+made with defaults:
+
+1. **Every grid bench has one**: the workbench, engineering bench, grand assembly table and Arcana bench share one
+   model (`grid_bench`) and so one shelf. The crafting stump and the prep table have no room under a top: none.
+2. **Six places, a crate's worth** (storage is a premium): three at the front of the bottom board and three on a new
+   step behind it, so the back row shows over the front. Each place holds one stack, standing upright where it lies,
+   with a copy or two behind it as it fills.
+3. **The chest rule holds** (Ian, 2 Dec, asked whether a bench's shelf should take planks and logs: "Keep items
+   only"): items only, blocks go to stockpiles. The benches join `#exile_core:items_only`, so nearby storage and
+   stockpile counts read the shelf.
+4. **Used by pointing, no screen** (#1838): under the top, on any side, is the shelf: what you hold goes on the place
+   you point at, an empty hand takes the nearest stack. The top and its edge stay the grid's (work the recipe, open
+   the rack); the outline shows which part you point at.
+5. **The rack reads the bench's own shelf first**, after your inventory; hoppers and funnels reach it as any container.
+6. **Reusable**: `storage/Shelf` and `storage/Places` (hand put and take, now shared with the ammo stores). Other
+   tables with room underneath can take one: #1863. Not yet seen in a client: #1862.
+
+## The Wake Road, its ruins and a spent geode (#1846, 2026-12-02)
+
+Ian, 2 Dec: "orient a variety of ruins on cart friendly arrangements on the descent from the sunken foundry too, and
+ideally an open facing geode of depleted resonance crystal", on the surface route from the Wake Hall. Calls made with
+defaults:
+
+1. **Cart friendly means AstikorCarts can take it.** The road runs 50 blocks straight on south from the library's apron:
+   paving 3 wide with a verge each side, never more than a slab's step a block (`exile-rules` `CartWay`), cut into the
+   land and built up over it half and half, so it neither tunnels nor stands on a causeway. Headroom under the arch is
+   4.5 blocks. *Changed 2026-12-03 (Ian: "actually use the cart ramps (4 long x 1 down for gradients rather than
+   stairs)"): the road is level between gradients and every gradient is an Exile Ramps cart ramp, four rows to a
+   block, across the paving in the order's cobble stairs (`CartWay.ramped`, which picks the levels nearest the land,
+   cut and fill alike). No ramp lies on the arch's row or beside a ruin's middle, so the pads stay level with it.
+   Frontier now requires Exile Ramps.* *Changed 2026-12-04 (Ian: "The ramp from the sunken foundry should match up
+   with the terrain; so it's not absurdly low"): holding the road level at each ruin's fixed rows left room for only
+   seven ramps in fifty rows, so on rising land it ran far below it. The road is laid to the land first, with only the
+   arch's row held level (up to twelve ramps), and each ruin then moves up to six rows to the nearest place the road
+   already runs level (`CartWay.nearestLevel`); only a ruin that finds none holds the road level at its own rows.*
+2. **Ruins stand beside the road, never on it**, on pads level with it and open to it: four, dealt by the world's seed
+   from a waystation, a cart shed, a wayside shrine and a colonnade, with an arch over the road. They are dressing:
+   one barrel each in the waystation and the shed, no loot tables, no work stations (the Wake Hall hands out no step
+   of the progression).
+3. **Depleted Resonance crystal is scenery.** `exile_frontier:depleted_resonance_crystal` and
+   `depleted_resonance_cluster` mine to themselves and do nothing else: Resonance is the pack's one blue-white glow,
+   and this crystal has given all of it up (slate `spent_resonance` ramp, no glow). The geode is open on the side
+   facing the road: basalt, calcite, crystal, with clusters on the lining. *Changed 2026-12-03 (Ian: "the geode in
+   the grove should be sunk into the ground"): sunk to its middle, so its shell rises about five blocks over the pad
+   and its hollow dips two below it.*
+4. **Earthworks are shared.** Banks and cuts beside the road and round the pads follow the land on a slope of a block
+   a block (`Earthworks`, used by the Wake Hall's ground too).
+5. New worlds only, as for the Wake Hall: a Foundry that stands isn't rebuilt.
+
+## Structure motifs become real decor (#1864, 2026-12-02)
+
+Ian, 2 Dec, of a tavern loft railed with open spruce trapdoors: "Motifs like this in all structures should use actual
+decorative blocks. Trapdoors, rails, etc. which are frequently used for alternate aesthetic purposes - should be
+reconfigured to the decorative blocks." Calls made with defaults (detail: `docs/worldgen.md`, "Structure motifs"):
+
+1. **Every structure, as placed, no template edited**: one hook after each piece's own processors (the log strap's,
+   now general), so other mods' jars stay as shipped (#602's "swap by processor").
+2. **Five motifs, the clear ones**, picked from a scan of 3,064 templates: open trapdoor over a drop becomes Macaw's
+   balcony rail, flat beside a window Macaw's shutter, a capped fence post Handcrafted's table, stairs with arms
+   Handcrafted's chair or couch, a rail on a log the log strap. Targets are what the decor dedup kept (Handcrafted
+   over Macaw's for seats and tables; Macaw's shutter as its group's base; the balcony, not the stair railing, since
+   it rails a floor's edge).
+3. **Same wood or nothing**: the piece is the source's own wood (Every Compat's copy for a modded wood); a block with
+   no wooden piece (iron and copper trapdoors, stone stairs) keeps its look.
+4. **Ambiguous uses stay** (panelling, awnings, ceiling trapdoors, armless stair chairs, piece-edge railings) until
+   each gets its own call: #1865.
+5. **A config off switch per motif** (`exile_wilderness-motifs.toml`), since no boot has looked at them yet.
+
+## Trapdoor floors become slabs of their wood (#1987, 2026-12-03)
+
+Ian, 3 Dec, of a spruce walkway of shut trapdoors over a mossy hall: "you're also using trapdoors as a motif here
+that's not appropriate". Calls made with defaults (detail: `docs/worldgen.md`, "Structure motifs"):
+
+1. **A sixth motif, `floor`**: shut trapdoors laid as a floor become slabs of their wood (Every Compat's for a modded
+   wood), not planks throughout, so the walking surface keeps its height: a top slab for a top-half trapdoor; a
+   bottom-half one sinks into the block below (a top slab over air, planks in a floor it covered).
+2. **A floor is two-dimensional or a free bridge**: a group with a 2×2 square and more than four trapdoors, or a
+   straight row of 3+ over a drop with nothing solid beside it. Hatches (four or fewer, or over a ladder or stair) stay
+   trapdoors; lone rows beside a wall (shelves, awnings) and ceilings stay with #1865.
+3. **Motifs run in turn over the whole piece**, so seats and tables claim their trapdoors before floors look.
+
+## Removed blocks out of structures (#1866, 2026-12-02)
+
+Ian, 2 Dec, after the trapdoor railings (#1864): "Furnaces and crafting benches as well (and other blocks we've removed
+as well) should not appear in structures either and be more finetuned." Calls made with defaults (detail:
+`docs/structure-rewrites.md`):
+
+1. **Every structure, as placed, no template edited**: one more hook after each piece's processors, run before the
+   decor motifs so they read the pack's blocks. This overrides vanilla-rework s1's "furnaces already placed in villages
+   and ruins stay as job-site decor" and the merge notes that let Goety's buildings keep their pine.
+2. **Cut and merged blocks become the ledger's replacement**, one for one, generated from the ledger (1,543 swaps, 61
+   seen in templates). Kept out: blocks that work where they stand (temple-trap pistons, dispensers, observers;
+   spawners; jigsaws; infested stone) and replacements that would break the spot (a sack's or knapsack's loot, a
+   cannon as its mount). The traps stay working until traps of pack parts exist: swapped for Create parts they
+   stopped firing, and Ian had them restored (2 Dec: "Restore working traps"; #1870, #1878).
+3. **"Fine-tuned" means the building picks the station.** A crafting table is the stump of the building's own wood; a
+   furnace in a smithy (anvil, grindstone, smithing table or lava within 4) is the Blast Furnace hearth, in any other
+   room a Candlelight stove of the stone around it, or Farmer's Delight's stove in a plank house; a blast furnace is
+   the hearth; a brewing stand the alchemy bench; cauldrons the Exile cauldron.
+4. **Found stations are found loot** (soft gates): a village kitchen's stove (Act 1) or a smithy's hearth (Act 1) may
+   come early, as vanilla villages' smithing tables did. Not seen in a game yet; code-built pieces wait: #1868.
+
+## Sneak-use verbs win over Carry On ([#1867](https://github.com/cybersicilian/exilecraft/issues/1867), 2026-12-02)
+
+Ian, 2 Dec: "I can't cycle through knapping options because it picks it up to move. I assume this will be the case
+with pottery etc." Carry On lifts any block entity on sneak + use with both hands empty, and it saw the click first.
+Calls made with defaults:
+
+1. **A block's own sneak-use wins.** A block whose sneak-use is a verb of its own goes in the block tag
+   `exile:sneak_use`, and Carry On never lifts it. Each mod lists its own blocks there. Core adds the tag to Carry
+   On's own `carryon:block_blacklist`, so this needs no code and no config edit.
+2. **In the tag now:** the knapping surface, carving, forge workpiece, assembly and gunsmith's vise (Tinkers); clay
+   being formed, the crucible, both cauldrons and the chemist's bench (Core). The crucible and the workpiece lose
+   nothing, since their own sneak-use is already a lift (the crucible's keeps the metal, to pour). The cauldrons were
+   `exile:carry/medium` and can't be carried now: tipping out a brew matters more.
+3. **Storage stays carryable** (Ian, 2 Dec, [#1871](https://github.com/cybersicilian/exilecraft/issues/1871): "Keep carrying"). Jars, crocks and racks had a
+   sneak verb too, so each moved to a gesture Carry On doesn't use. A jar shows its fill dial (what it holds) on
+   every put and take, so it needs no peek. A rack's row opens from an empty place, as before. A brew shelf takes
+   one bottle a use, and a second take of the same place within 10 ticks (a double use, or use held down) takes the
+   rest of it.
+
+## The Welkin's cloud layer replaces the banks; the seam is see-through ([#1887](https://github.com/cybersicilian/exilecraft/issues/1887), 2026-12-02)
+
+Ian, 2 Dec, on seeing the Welkin: "The top of tall mountains have a cloud skybox around them - I would ideally
+actually like it to be the immersive portals type dimension". Offered a card (one tall overworld, recommended; or a
+see-through seam drawing the Welkin over the overworld), he answered Other: "Just have a robust cloud layer, with a
+see-through seam occluded by clouds". Read as: the Welkin stays a dimension (call 1 of "The Welkin" holds); the cloud
+banks give way to one layer over the whole world; inside it you see through the crossing, and the cloud hides only
+where each world stops. This supersedes call 4 of "The Welkin" (banks, whiteout, cross at 280 and 272). Calls made
+with defaults (`docs/welkin.md` § The cloud layer):
+
+1. **One layer over the whole sky.** The underside at 256, broken over the lowlands (about two thirds cloud, a quarter
+   open, drifting east) so the sun and the local sky still show; closed over and round every mountain that reaches it,
+   far enough that no line of sight from under it reaches the overworld's top (0.8 of the render distance plus a
+   chunk). Options were a solid layer everywhere (the lowlands always overcast, the sun never seen) and a layer only
+   over the ranges (the banks' look again, with softer edges).
+2. **Inside the cloud you see 18 blocks**, never a whiteout, and the fog always ends short of where either world
+   stops. No far-side rendering: Exile Portals' window renderer (#1572) is not needed for this seam.
+3. **The crossing moves to the middle of the shared band**: up at 293, down below 290, both inside the cloud and under
+   the sea's top, so the same slope is around you on both sides. The Welkin's floor stays at 272, so no world needs
+   regenerating for it.
+4. **Each face is seen only from its side.** The layer is broken from below and closed from above (the sea at 296), and
+   each sheet fades over 6 blocks as you rise into or out of the cloud.
+5. **Follow-up:** the two copies of the band (272 to 320) may differ in surface and decoration, now visible at the
+   crossing (#1888).
+
+## The Foundry, vibrant at every level (#1198; 2026-12-02)
+
+Ian, 2 Dec: "I would also like the sunken foundry to feel more vibrant at every level". On 1 Dec he had said the top
+should read as a dungeon, lit in pools by candles and cold flame with dark between (`FoundryBuilder`). Four research
+lanes read each level as built, the pack's kept blocks and critters, the lore per level and the texture pipeline.
+Calls made with defaults; the look (2) and the light (1) went to Ian on one card:
+
+1. **Pools stay, and each pool gets a colour and a reason.** The dark between them stays on the top levels (the Wake
+   Hall, the stair, the Archive, the prison). Vibrancy comes from what the light falls on (glazed tile, bronze, copper,
+   growth), from what lives and moves there, and, below the Keeper, from the working Foundry being lit as it worked.
+2. **The bell foundry is the Foundry's look.** The order cast the survey bells "tuned to the Foundry's note"
+   (`docs/lore/history.md`), and Acts 4-5 are "blackened iron, cobalt blue, molten orange; foundry soot". Foundry stone
+   is soot-black bellstone with cobalt-glazed tiles, bronze bands on its pillars and a bell carved on its chiseled face;
+   forge stone is rust firebrick with ember seams, its chiseled face a bell being cast. Drawn from ChatGPT drafts
+   (`tools/textures/foundry_drafts/`, concept art in `docs/art/foundry-theme/`) and fitted to 16 px by
+   `tools/textures/designs_foundry.py`; the shingles and the chiseled bell are hand-drawn, since the fit lost their
+   shapes. Bell metal is the pack's one `bellbronze` ramp (the Tolling Ring's), not a second. The glow set is
+   unchanged (nine forge members, no Foundry stone), so no model changes.
+3. **One identity a level**: a colour pair, a light, a living thing, a motion.
+   - **Wake Hall, frost and fern.** Cold pod light on verdigris and moss; spore blossoms drift where the barrow's roots
+     came through the roof, and the tended pod's azalea is in flower.
+   - **The stair, wet to dry.** Vines hang down the damp top of the well; below it, soot. Light stays in pools.
+   - **The Archive, cobalt and candle.** A cobalt-glazed runner down the nave between cut-stone kerbs, under the candle
+     pools; the floors' tiles are cobalt too.
+   - **The Keeper's Hall, the forge heart.** A course of cobalt tile round the walls at eye height (the Keeper's maker's
+     band); three cracked bells on the beams, the score's three-note bell motif; a casting ladle of molten metal on
+     each casting basin's chain; bell moulds cooling by the ingot stacks; steam from fires under grates beside the
+     quench basins.
+   - **The prison, iron and tallow.** Cobalt tile floors; a tallow candle pool in a corner of each room that has no lamp
+     (the warders kept lamps only where they worked).
+   - **The first forge layer, the pouring floor.** Ember vents behind copper grates along every room's walls, lava
+     runnels under grates down its corridors' middles, a bell mould cooling in a corner of each room, and ladles hung
+     in its smithies.
+   - **The second forge layer, the cistern.** Water pours from bronze spouts in the walls into floor drains (the feed
+     for the Keeper's sluices), moss creeps over the wet floor, vents are sparser; soul lanterns stay.
+   - **The deep, let in.** One Resonance vent (sea light behind an oxidized grate) a room, where the Resonance was let
+     in, and the deep's growth (Undergarden fungus and mogmoss) creeping up the floors.
+   - **The Descent and the landing** are unchanged: already the one full blue-white room and the warm copper beacon.
+4. **Glow means something holds.** Blue-white only where Resonance is (the pods, the deep's vents, the Descent); heat is
+   ember; soul fire is the order's cold flame ("a different blue", `docs/worldgen.md`). Nothing new glows otherwise.
+5. **Life is placed, since nothing spawns on Foundry stone.** Plants are set by the builder. A few harmless dwellers are
+   topped up near players beside the guardians, out of sight: `foundry_spawns/<level>.json` takes an optional
+   `dwellers` list, at most three about a player. Above the Keeper bats and cockroaches; below it bats, fire salamanders
+   and newts. Every one has a bestiary page.
+6. **Lean: no new mechanic or menu, and three modelled pieces.** Ian, mid-work: "feel free to add 3D models and such to
+   flesh it out". Three blocks, each the thing it stands for, drawn with the working-block kit (#1838;
+   `tools/textures/works_foundry.py`, Java in `FoundryWorks`): a **bell mould** (a loam cope bound in iron, its pouring
+   cup still glowing), a **casting ladle** (iron, full of molten metal, hung on a chain as a lantern hangs) and a
+   **bell spout** (bronze, set in a wall; fill it with water and it pours, as any waterlogged block spills where its
+   shape is open). Scenery: each mines to itself for building, like the depleted Resonance crystal; the molten metal
+   glows because it is hot. Left for later: the Keeper's Hall going cold when the Keeper falls ("the Foundry's heart
+   is cold", [#1893](https://github.com/cybersicilian/exilecraft/issues/1893)), a Create water wheel turning in the
+   cistern ([#1894](https://github.com/cybersicilian/exilecraft/issues/1894)), and the lore's contradictions about the
+   Foundry found on the way ([#1892](https://github.com/cybersicilian/exilecraft/issues/1892)). Not yet seen in a
+   client: [#1891](https://github.com/cybersicilian/exilecraft/issues/1891).
+7. New worlds only, as for the dungeon itself: a Foundry that stands isn't rebuilt. The new textures show in old worlds.
+8. **Molten metal and the automata.** Ian, after the pass: "Can we add some of the molten fluid and create
+   animatronics?" Molten bell-bronze (Exile Tinkers' `molten_bellbronze`; lava where Exile Tinkers isn't installed)
+   replaces lava as the Foundry's metal: the Keeper's Hall's channels, open casting pits along its south side, the
+   pouring floor's runnels. Two automata on Exile Core's moving-part kit (#1838), run by the clock so every client sees
+   the same motion and the server sends none (`FoundryWorksEntity`, `FoundryWorksClient`):
+   - the **casting ladle**, over a pit of molten metal three blocks below it, tips on its bail every half minute, each
+     on its own time, and pours a glowing stream into the pit; elsewhere it only hangs;
+   - the **bell jack**, a bronze founder on a wall bracket after the jacks of old church clocks, swings his hammer and
+     strikes his bell once for each hour of the day (a vanilla bell, heard; a stopped clock stays quiet). Jacks hang over
+     the Wake Hall's door, the Archive's south door and the Keeper's Hall's shops, so the Foundry tells the time.
+
+## Grove of Einhar: the Foundry's surroundings as a privileged place (2026-12-02)
+
+Ian: "The area around the Sunken Foundry should have some lore and world design to really build it up, and it should
+be it's own privileged location - "Grove of Einhar"". Design and lore: [docs/grove-of-einhar.md](../grove-of-einhar.md).
+Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep both".
+
+1. **Who Einhar is** (*Ian's*, kept): the order's last woodward, who kept the coppice that fed the bell furnaces charcoal and
+   planted oaks for bell frames not yet cast; buried under his first oak in the autumn of year 59, the wood named for
+   him. *Changed 2026-12-03 (Ian, by card): the grave is empty. He went below, and Kaplan serves him (the Kaplan
+   section below).* Chosen because a bell foundry runs on charcoal, the Wake Road already reads as a cart road, and it gives the
+   Wake Hall's grass-and-trees door (#213) an in-world reason: he left the near cant uncut for whoever came out.
+2. **"Privileged" means a fixed, authored place that outranks the generated geography**: name held in the register,
+   shown where the region would be on the location tag, recorded and credited like a region, no Exploration XP (every
+   character wakes there), its own biome over its land. General data (`geography/privileged.json`), so the Rising or a
+   capital can be listed the same way. It doesn't (yet) keep realms' baronies or the history's houses out: the
+   generated region still exists under it.
+3. **Radius 64 blocks** (*Ian's*, 2026-12-03: "The Grove of Einhar should only really be a 64 block radius"; it was
+   192). It holds the hall, the library, the Wake Grove's pad and all five pieces (the colliers' hearth moved in from
+   58 to 52 blocks south so its ring ends inside); the Wake Road runs on out of it. Well inside the 300 the globe lifts
+   to land round the Foundry, so it is land nearly everywhere; the Wake ring goes on round it to 1,200.
+4. **Its own biome, palette-only** (`exile_wilderness:grove_of_einhar`), the Hazel Coppice's kin: stools thicker,
+   standards of oak, chestnut and birch, apple oaks. Mountains, rivers, beaches and caves inside keep their own. Ferns
+   were left out: vanilla's fern patch would close a feature-order cycle with the taigas.
+5. **Lean pieces, each with one job**, by the road in the chunks the Foundry already loads: Einhar's Oak (orients),
+   the grave (says who), the lodge (holds the first lore book, which also earns Landfall's hidden Lore step), the
+   colliers' hearth (two finite charcoal piles; Landfall's Charcoal still needs a pit placed), the name stone. No new
+   block, mechanic or menu.
+6. **The Chronicle carries the burial** as a canon line on a fixed day (`record_einhar_buried`), drawn from no dice, so
+   every seed's generated history is unchanged.
+7. **No sanctuary** (*Ian's*, kept): hostile mobs spawn in the Grove as anywhere in the Wake; the first nights stay as they
+   were.
+8. New worlds only, as for the Foundry: an existing world keeps its centre (the name and tag work there at once, the
+   biome only in chunks not yet generated).
+9. **Leaving it plays a scene, once** (*Ian's*, 2026-12-03: "When a player leaves the Grove of Einhar for the first
+   time, they should get a cutscene as they step into a new world with some sort of reflection on a beginning").
+   `exile_frontier:grove_leaving`, 12.5 s: the camera rises from over the player's shoulder, looking away from the
+   Foundry, until the land ahead opens, the order's bell sounds, and two lines stand in the letterbox: "Every wood
+   begins with one tree." (under it "Beyond the Grove of Einhar"), then Einhar's own "Somebody has to plant it."
+   ("Einhar's Tally"). It waits for a safe moment like every scene and plays once per player (`"seen": 0`). General:
+   any privileged place may name a `leaving` scene. Defaults taken: the lines (Einhar's tally holds the second), and
+   that this is the one scene allowed words beyond a name (Ian asked for a reflection; docs/score-and-scenes.md's
+   "no narration" rule otherwise stands).
+
+## The electron tube has an Act 2 road: glass, copper wire, an iron sheet ([#1896](https://github.com/cybersicilian/exilecraft/issues/1896), 2026-12-03)
+
+1. **Glass pane over copper wire over an iron sheet** makes an electron tube at the Workbench (Engineering 10, Act 2, as
+   the ledger already paced the tube): `datapacks/exile-progression/data/create/recipe/crafting/materials/electron_tube_from_glass.json`.
+   Every part is made by Act 1 (copper wire from the rolling mill, sheets from the press).
+2. **Why:** the tube's only recipe took polished rose quartz, which the ledger paces to Act 4 at Engineering 22, so three
+   required Wayfinder steps could not be made in their act: Act 2's Precision Mechanism (its deployers), Mechanical Arm
+   and Act 3's Computer. Precision Mechanism roots Act 2's Create strand, so making those nodes optional would have
+   emptied the act.
+3. **Rose quartz keeps its role** (Quick Cast spell gem, Act 4, [gems.md](gems.md)); Create's rose-quartz tube recipe
+   stays as a second road for whoever has it. A vacuum tube is glass round a metal filament, so the new road reads true.
+4. **Not changed:** the deployer and the mechanical crafter keep their ledger acts, so Act 1's crushing and concrete stay
+   optional (the rest of #1896).
+
+## Toll posts: the realms' law on the roads, in play ([#1914](https://github.com/cybersicilian/exilecraft/issues/1914), 2026-12-03)
+
+1. **The realms raise the posts; players don't craft them.** A post stands where a town road (a Commons link's route)
+   crosses from one realm into another, at the crossing nearest the route's middle, on the road surface. It has no recipe
+   and no drop; a broken one is raised again a day later. A post is the realm's, as a town's market is the town's.
+2. **One post serves both ways.** Its board shows, on each face, the arms of the realm you enter going that way and the
+   share; the boom's side you stand on says which way you go (`TollPost.heading`).
+3. **The toll is the law's share of what you carry, priced in the realm ahead,** and kept by the nearest town of that
+   realm: the same share and the same keeper as the towns' own trade, so a player hauling across a border meets the same
+   price gap merchants do. Only commodities count; empty-handed travellers pass free. A paid pass lasts 30 seconds.
+4. **Walking up pays; using the post pays from beside it.** One rule each, no menu. Short of coin, the post asks for a
+   coin (`Cue.want`) and the boom stays down.
+5. **Going round is allowed and costs nothing yet.** Being caught smuggling (heat and standing in the entered realm) is the
+   crime work's, by its witness rule: [#1939](https://github.com/cybersicilian/exilecraft/issues/1939).
+6. **Goods in closed packs, carts and contraptions aren't counted yet** ([#1940](https://github.com/cybersicilian/exilecraft/issues/1940)).
+7. **A shut road shows itself:** the boom chained with crossed planks under it, the coin on the board struck through. It
+   never lifts and townsfolk path round it. Walkers and townsfolk lift an open boom; beasts don't.
+8. **Merchants obey the same law:** never a shut road, a toll weighed against the gain, paid to the buyer town's market
+   on selling.
+
+## Kaplan, Lieutenant of Einhar, and his keep in the Core ([#1942](https://github.com/cybersicilian/exilecraft/issues/1942), 2026-12-03)
+
+Ian: "The final boss that you fight in the Core is Kaplan, Lieutenant of Einhar. There should be a massive, imposing, Bowser-esque arena in the core." Plan: [docs/bosses/23-kaplan.md](../bosses/23-kaplan.md). Defaults taken (README rule 10); Ian settled
+calls 5 to 7 by card the same day.
+
+1. **Kaplan is the Core's final boss** (*Ian's*).
+2. **His keep stands at the Core's centre** (0, 0), the world's heart under the Foundry's axis, facing south toward the
+   Rising. It is one structure (`exile_wilderness:kaplans_keep`), cut into a piece per chunk, on a plinth in a cavern
+   that the terrain itself carves and raises (`exile_wilderness:hollow`), so the cavern costs no block writes. New Core
+   chunks only.
+3. **Bowser-esque, in the pack's own terms:** a keep over lava at the end of a long causeway, colossi of its lord,
+   spiked battlements, lavafalls and fire cages, and a bridge he can be dropped through. No Mario names, shapes or
+   mechanics: the bridge is oak bays held by keys, and the group breaks the keys.
+4. **Verb: drop the floor under him.** A bay with no key falls, and any lens can break a key. Checked against the Drill
+   Abbot, the Keeper and the arena-device count (bosses README, "Checked and left alone").
+5. **Einhar's grave is empty** (*Ian's*, by card, over the recommended "Einhar stays buried"). The woodward went below
+   after his colliers, and Kaplan, his under-woodward and collier-master, serves him still. The order's burial line
+   stands as what the order wrote. The grave was never given remains, so nothing in Act 0 contradicts it, and Act 10
+   shows it. The throne in the keep is Einhar's: Kaplan stands before it and never sits. Where Einhar is now stays
+   open. This changes the Grove's call 1 below.
+6. **His place on the ladder** (*Ian's*, by card): a fifth Act 10 front beside the Reaches, optional to the Hollow
+   Star, level 95.
+7. **Repeat fights** (*Ian's*, by card): the fire relights seven days after a kill.
+8. **Vanilla blocks only** for the keep: blackstone, basalt, magma and firelight, with oak for the Span and the throne
+   (bell-frame oak from the Grove).
+
+## The law above a town: courts, warrants, the dungeon, bounty hunters (#1427, 2026-12-03)
+
+Ian: "do we have a GTA style crime system for settlements and parent settlements? also I suppose that there needs to be
+a jail / dungeon as well". Settled by default, with the rules in [docs/crime/realm.md](../crime/realm.md):
+
+1. **A court is a realm holding over the town:** its barony, the barony's liege, the crown, read from the realms'
+   records through one Commons hook (`law/Courts`). No new map, no separate realm charter.
+2. **Heat reaches the courts by halves** (lord ½, liege ¼, crown ⅛). Only serious crime crosses a barony; the watch acts
+   on the hotter of a town's own heat and its courts' warrants, and settling in any of a court's towns clears its warrant.
+3. **Stars, GTA style, on the location banner:** five, red for how wanted you are where you stand. Icons, no words.
+4. **The dungeon is dug under the court's seat town** the first time it is needed, from vanilla blocks: no structure
+   file, no new block. Outlaws and sentences of four minutes or more go there, for half again the town's time (three to
+   fifteen minutes). Breaking out raises the court's warrant by the whole break-out heat.
+5. **Bounty hunters ride only for a court's outlaw on open land**, one band at a time, one to four hunters by heat. A
+   killing blow from one takes you alive to the dungeon; killing one adds 5 to the warrant; giving up is using one.
+   Creative and spectating players aren't hunted.
+6. **Locks keep people out, not machines** (#1449 item 3): a hopper or pipe under a locked chest still drains it. A lock is
+   the law's answer to a person's hand; automation is the owner's own business.
+
+## Kaplan, Lieutenant of Einhar, and his keep in the Core ([#1942](https://github.com/cybersicilian/exilecraft/issues/1942), 2026-12-03)
+
+Ian: "The final boss that you fight in the Core is Kaplan, Lieutenant of Einhar. There should be a massive, imposing, Bowser-esque arena in the core." Plan: [docs/bosses/23-kaplan.md](../bosses/23-kaplan.md). Defaults taken (README rule 10); Ian settled
+calls 5 to 7 by card the same day.
+
+1. **Kaplan is the Core's final boss** (*Ian's*).
+2. **His keep stands at the Core's centre** (0, 0), the world's heart under the Foundry's axis, facing south toward the
+   Rising. It is one structure (`exile_wilderness:kaplans_keep`), cut into a piece per chunk, on a plinth in a cavern
+   that the terrain itself carves and raises (`exile_wilderness:hollow`), so the cavern costs no block writes. New Core
+   chunks only.
+3. **Bowser-esque, in the pack's own terms:** a keep over lava at the end of a long causeway, colossi of its lord,
+   spiked battlements, lavafalls and fire cages, and a bridge he can be dropped through. No Mario names, shapes or
+   mechanics: the bridge is oak bays held by keys, and the group breaks the keys.
+4. **Verb: drop the floor under him.** A bay with no key falls, and any lens can break a key. Checked against the Drill
+   Abbot, the Keeper and the arena-device count (bosses README, "Checked and left alone").
+5. **Einhar's grave is empty** (*Ian's*, by card, over the recommended "Einhar stays buried"). The woodward went below
+   after his colliers, and Kaplan, his under-woodward and collier-master, serves him still. The order's burial line
+   stands as what the order wrote. The grave was never given remains, so nothing in Act 0 contradicts it, and Act 10
+   shows it. The throne in the keep is Einhar's: Kaplan stands before it and never sits. Where Einhar is now stays
+   open. This changes the Grove's call 1 below.
+6. **His place on the ladder** (*Ian's*, by card): a fifth Act 10 front beside the Reaches, optional to the Hollow
+   Star, level 95.
+7. **Repeat fights** (*Ian's*, by card): the fire relights seven days after a kill.
+8. **Vanilla blocks only** for the keep: blackstone, basalt, magma and firelight, with oak for the Span and the throne
+   (bell-frame oak from the Grove).
+9. **Massive, in four phases, many things at once** (Ian, the same day: "Kaplan should be a multi-phase, complex,
+   detailed, intricate boss to fight. He should be massive and challenge many things at once"). Defaults taken in the
+   plan's redraw, the exception to lean that boss fights are:
+   - **38 blocks tall, as big as his colossi** (*Ian's*: offered 24, which fit the keep as built, or his statues' size,
+     he kept 24 and then chose the statues'). 20 across the shoulders, a 32-block axe. The keep is widened for him: the
+     Span is 31 wide (`KeepPlan.SPAN_HALF` 15, seven bearers), leaving a 5-block gap between his feet and 8 blocks of
+     deck beside each, and the fire cages hang at his hood (y 34, over the side gaps at x ±20). The hall's walls stay
+     56, above his hood. The throne (seat 9, back 30) is now smaller than he is: he has outgrown his master's seat and
+     still kneels to it.
+   - **Four phases and the Last Fall**, lines at 75, 50, 25 and 0, 12 to 14 minutes. Only a Fall crosses a line.
+   - **Three actors at once:** the Axe (and his stance), the Hand (free from phase 2) and the Clamp each hold one tell
+     slot, with its own colour, sound and shape, and the AttackDirector caps any one player at two landings in 30
+     ticks. The smoke's colour is the phase.
+   - **The verb per foot:** a bay falling under one foot brings him low (a damage window, head on the deck); under both
+     feet (planted, or the second bay while he is low) he Falls.
+   - **The Bailey is a second front:** stokers carry charcoal from its four clamps and Flare him; a runner can break
+     the clamps' hearts (open question 2). Peggers re-peg keys from the Pit Gate, and from the donjon from phase 3.
+   - **Einhar's throne works on him:** a player on the dais is a trespasser and turns him; in phase 4 he kneels to it
+     (the Summons), and nothing answers but the keep's chains.
+   - **His rig is built at 19 blocks and drawn at scale 2** with the pipeline's 2x skin, so texels stay 1/16 block.
+   Model: [#2067](https://github.com/cybersicilian/exilecraft/issues/2067).
+
+## Realm roads: a realm's towns joined, feeding the capital above ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948), 2026-12-03)
+
+Ian: "Settlements in the same realm should be generally connected to each other, feeding in to the capital of the parent."
+
+1. **A tree to the capital, not a web or spokes** (*Ian's* rule; the shape is a default). In each group (a barony's
+   towns, a duchy's baronies, a kingdom's duchies) every member feeds the member nearer the capital that is cheapest
+   to reach, counting half of how far that one still is from the capital (`FeederTree.LEAN` = 0.5). Neighbours join
+   each other and one road runs on; a town out on its own goes straight in. One road fewer than towns, per realm.
+2. **A realm road opens at any length and carries the whole way once it is a road.** Reach still limits trails, and
+   still decides links between towns of two realms and towns on unheld land, so toll posts keep their crossings.
+3. **The town nearer the capital builds it,** from its end, out of its own stone, like any road. The weaker town still
+   limits the kind: a hamlet's realm road stays a trail until it grows to a village.
+4. **The capital in play** is the holding's most-peopled town on its seat's land, else the capital of the vassal holding
+   the seat, else its most-peopled town or vassal capital. A town is in the barony whose land it stands on.
+5. **Roads follow the lieges.** The tree is read each day from the records; a realm road the realm stops wanting is
+   dropped only if nothing was ever done on it (no road begun, no tab) and reach can't keep it.
+6. **The history lays them too** ([#1949](https://github.com/cybersicilian/exilecraft/issues/1949)): step 14 runs the same
+   tree over lands (hops on land, no sea lanes), a road or bridge site at every crossing on the way, built by the
+   crossing's barony's people, else the realm's; old roads stay when lieges change.
+7. **No road over open sea; boats carry it** ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950); the
+   numbers are defaults). Each link's route is read for open sea when it is planned (`RoutePlanner.crossesSea`): more
+   than 48 blocks of water at a stretch, wider than a plank bridge spans a river. Such a link is a sea lane: builders
+   stop, nothing is paved, and boats (`Kind.RIVER`) carry it from the day both towns could lay a road. A sea lane needs
+   no dock, since no town reports one yet and a boat puts in at any shore; rivers still need docks. The feeder tree
+   still counts the lane, so an island town stays joined. A road a player charts across the water is a road.
+8. **Travellers row across** ([#1968](https://github.com/cybersicilian/exilecraft/issues/1968); the numbers are
+   defaults). A walker shown near a player that reaches water with water 8 blocks on along its route puts a plain
+   spruce boat in, rows the route at about a walker's pace and a half, and steps ashore where land is 3 blocks ahead.
+   The boat goes when it lands or when the walker goes; one saved with a chunk is refused on load. Water narrower
+   than about 8 blocks is still waded; wider rivers and lakes are rowed too. No new item or model.
+
+## Commanding: the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951), 2026-12-03)
+
+Ian: "we should have a Commanding skill that affects Command Post, etc." The design is in
+[skills-niche-10.md](skills-niche-10.md).
+
+1. **One verb: directing units from the post.** The skill follows a unit's standing order to the player who gave it
+   (`Order.by`), so it applies after they step off the post. Watchkeeping keeps the watch and the bell line, Coaching
+   covers allies fighting beside you, and Middle Management covers paid station hands.
+2. **Three things train it** (*Ian's* pick by card, 2026-12-03): hostiles felled by units under your orders (more for
+   raiders), blocks raised from plans you drew, and battles you see out at the post (more for more felled). A bell
+   rung for nothing, hired work and livestock train nothing.
+3. **Hard locks come only from its unlocks** (soft-gates rule). Everything the post did before stays open at level 0.
+   The unlocks add things: the raiders' aims on the layer (20), orders to units out of sight (45), the Rally Cry (70)
+   and veterans (99).
+4. **Under Combat's Warfare group,** with Siegecraft, Watchkeeping and Coaching.
+
+## The hive: burrows into the biter world, a globe layer ([#1952](https://github.com/cybersicilian/exilecraft/issues/1952), 2026-12-03)
+
+Ian: "I'd like Biter nests to be scattered around the world that are portals to the biter world rather than other
+normal portals", then "It should be canonically between the undergarden and the underground, and you should be able
+to access the undergarden from it". The design is in [globe.md](../globe.md) § Burrows.
+
+1. **Burrows only in the Outlands** (*Ian's* card, Act 7; recommended was the Frontier ring, Act 3). The biter world
+   stays the Act 7 expedition the ledger had, and no row moves act.
+2. **The dimension gate is cut** (*Ian's* card), with its frame and the Biter Frame that only built it. The nest horn,
+   worm resin and biter carapace keep a use as alchemy ingredients (Thorn, Sapping and Bane Oil), like the other biter
+   parts. The gate also carried belts, pipes and trains across; nothing replaces that: the hive is a place you go to.
+3. **The hive is the layer at 1:2** (default), between the crust (1:1) and the Undergarden (1:4), so every step down the
+   globe halves: burrows lead to half the coordinates, and the hive's floor opens onto the Undergarden at half again.
+   Border 5,009.
+4. **One way down to the Undergarden** (default). The hive's floor is mantle seam (iron pick); the Undergarden's roof
+   stays bedrock. A roof that opened up would let Act 4 players into the Act 7 hive and undo call 1.
+5. **A burrow is a nest** (default): a 3x3 shaft nine deep under a mud-and-bone mound, three of MineTorio's spawners
+   round it, about one per 1,500 chunks of ball on dry land. The far burrow in the hive is dug the first time
+   someone comes through, unguarded. Players only cross.
+6. **Left:** seen in a client (#1952); the Rising's hive mouth (#1576); a see-through shaft (#1572).
+
+## Boss part hitboxes on Monster Expansion's parts, the Slag Regent first ([#890](https://github.com/cybersicilian/exilecraft/issues/890), 2026-12-03)
+
+Ian: "I would also like the bosses to show physical damage, and in particular, use the monster parts system as well."
+
+1. **Built on Monster Expansion's parts** (Ian's word), not on NeoForge's `PartEntity` as `docs/bosses/README.md`
+   planned. Its part hitbox was lifted out as `MonsterPartEntity` so any mob that is a `MonsterPartHost` can own
+   parts (`mods/monster-expansion/FORK.md`), and its server `AnimationPlayer` poses them. Exile Frontier now requires
+   `monsterexpansion`. Frontier's side is `boss/parts`: `PartedBoss` (a layer between `FrontierBoss` and a boss with
+   parts), `BossParts`, `BossPartEntity`, `BedrockRig`.
+2. **One source for the look and the hitboxes:** the server reads the same GeckoLib `geo/entity/<boss>.geo.json` and
+   `animations/entity/<boss>.animation.json` the client draws, so a hitbox swings with the maul through every clip.
+   Molang wobble reads as 0 and keys as linear: a hitbox needs the big moves, not the idle twitch.
+3. **Zones:** a hitbox lands on a zone. Its hitzone multiplies what the boss takes; a breakable zone has its own
+   health (a share of the boss's), and the whole hit counts against it, so a plate breaks at its own pace however
+   little it lets through. Wear shows at a third and two thirds taken, then broken, synced two bits a zone.
+4. **The Regent's zones** (`docs/bosses/07-slag-regent.md`): visor 1.25; four slag plates 0.6, breaking at 6% (chest,
+   back) and 4% (pauldrons); behind the chest plate the star coal, 2.0 once it shows; the maul 0.8, breaking at 8%;
+   the ladle 1.0, breaking at 5%. The half-health shed breaks every plate left.
+5. **A break is a verb or a find, not a number:** the chest plate's break opens the weak spot; the ladle's ends the
+   fling (it pours out as three globs, and its hitbox goes); the maul's head breaks off and spills 2 Cinderite (a
+   break reward, as Monster Expansion's monsters drop parts).
+6. **Only blows land on parts:** fire, lava, falls and the boss's own globs and blasts stay on its own box.
+7. **Damage numbers:** every hit on a parted boss shows Monster Expansion's number, bigger and brighter on a weak
+   spot, mapped from our hitzones (0.5 hard, 1 plain, 2 weak) to its scale.
+8. **Who draws it:** the model's owner hides a zone's bone at wear 3 and shows `<zone>_crack1`, `_crack2` and
+   `_stump` bones ([#1954](https://github.com/cybersicilian/exilecraft/issues/1954)).
+9. **Left:** a GameTest that the hitboxes follow the bones (#890); the Gale Orrery's parts once its redesign settles
+   ([#1953](https://github.com/cybersicilian/exilecraft/issues/1953)); seen in play (Ian).
+
+## Thrown charges after Terraria's spread ([#1956](https://github.com/cybersicilian/exilecraft/issues/1956), 2026-12-03)
+
+Ian: "I want a diversity of explosives like Terraria has". He took every charge on three cards (blasts, payloads,
+oddities). The calls made under that (`docs/explosives.md`):
+
+1. **One grenade:** the clay grenade (Act 1, hurts and knocks back, breaks nothing) replaces CGS's frag grenade
+   (cut) and stands for Superb Warfare's grenades, which were already cut to it.
+2. **Rock by charge:** the powder bomb heaves up to stone (hardness 2) with full drops; dynamite (Act 3) takes hard
+   rock and ore up to deepslate (hardness 5) and shatters some; the bore charge (Act 2) cuts a 1x2 tunnel 12 long.
+   Each is its own verb, so none is a stat tier of another (material roles).
+3. **Casings, not more items:** plain, sticky (any binder) and bouncy (rubber) ride on the stack as a component, so
+   thirteen charges make 39 throws without 39 ids.
+4. **Dynamite is real chemistry:** nitric acid enters the pack as the retort's aqua fortis (saltpeter and green
+   vitriol, Chemistry, Act 2); fat gives the glycerol, clay the kieselguhr.
+5. **Siegecraft gates Acts 2 to 4** at the ledger's levels (10, 15, 22); the Act 1 charges have no skill lock and
+   train it (the `exile_core:charge` act).
+6. **Placing is building:** a charge's dirt, lava or quenched rock is a block place by its thrower, cancelled in
+   claims they can't build in; its blast is an explosion every protection hook sees.
+7. **The skills on charges** ([#1958](https://github.com/cybersicilian/exilecraft/issues/1958)): anyone snuffs a lit
+   charge with an empty hand or a water bucket and gets it back (it trains Bomb Squad); Return to Sender throws it
+   back instead, sneak to snuff. Fuse Lore is the sneak-throw's half fuse (its wired trigger waits); Mines is a
+   sneak-use on a block's top, tripping at 1.5 blocks. Siegecraft's charge strength scales every charge but the bees
+   and the confetti.
+
+## Boss looks on GeckoLib: the Slag Regent and the Gale Orrery ([#561](https://github.com/cybersicilian/exilecraft/issues/561), [#181](https://github.com/cybersicilian/exilecraft/issues/181), 2026-12-03)
+
+Ian: "Bosses should be animated, high fidelity, dynamic, and imposing", "Remember, these still have to feel
+Minecraftesque", then of the first pass "both of these are really rough", "Articulation, attack animations, etc.",
+"The orrerry needs more gimbal, animation, and delicate filligree", and "The weather vane doesn't read clearly, and
+the orbs need a better orbitting". The pipeline is in `docs/bosses/README.md` § Building a boss's look.
+
+Defaults applied:
+
+- a. **Minecraftesque HD:** box models only, skins painted from `palette.json` ramps at two texels a model pixel,
+  shaded per model pixel with one-texel rims, so a boss is finer than a mob but never smooth.
+- b. **Every blow is a wind-up you can read:** the Regent's melee is no longer an instant hit. Its maul slam lands
+  0.95 s after the raise, on the spot 3.2 blocks ahead, hitting everyone near it (`FrontierBoss.windup`); the ladle
+  lets go at 0.6 s. The server cues the clip and lands the blow on the clip's impact frame.
+- c. **The Orrery's vane points where the gust will shove you**, not where it comes from as a real weathervane does:
+  it is the fight's read, so the arrow means "this way". It turns as the tell starts and stays on the last gust.
+- d. **The planets leave on the beat:** at half health the orbit whips and the planets fly loose 0.45 s later; a
+  loose planet rises and shudders 1.25 s before every swing, and its first swing waits a whole cycle, so no swing is
+  untold.
+- e. **The reveal plays for every summoned boss:** the Regent, the Orrery and the Ring reveal when summoned, the
+  Keeper on its first target (B06), each to its own scene.
+
+## The Gale Orrery's parts, and hitboxes on the drawn pose (#1953, 2026-12-03)
+
+Follows the Slag Regent's parts (#890) once the Orrery's GeckoLib bones settled (fb05f8b2).
+
+1. **The gale ring's slabs are hitboxes and break,** replacing the plan's "the ring never has a hitbox" (08 § Model):
+   the built model keeps the ring on the body, and a slab is the clearest thing to shoot off an armillary. Brass, 0.6;
+   each breaks at 2.5% of its health taken and is gone.
+2. **A break is a verb:** each slab broken takes its share of every gust, down to 40% with the ring bare (aimed
+   Hollow gusts too), so stripping the ring calms the fight's main threat. A planet broken off its arm before half
+   health is never released, so the planets' shield (a fifth of the damage) is shorter or skipped. The storm glass is
+   a weak spot (1.5); the plumb bob is the plan's low, plain target.
+3. **Loops run on the world clock:** a boss's idle and walk start at game time modulo their length, on the server's
+   hitboxes (`BossParts`) and on every client (`WorldClockController`). A ring turning 30° a second, or a swinging
+   maul, would otherwise stand somewhere other than where it is drawn, and clients aim at the server's hitboxes. A
+   flying boss with no walk clip idles on the wing.
+4. **A blow on the body box lands on the part its line meets:** the striker's aim for a blow in hand, a projectile's
+   flight. Body boxes hold parts inside them (the Regent's star coal, the Orrery's glass), which no crosshair or arrow
+   could otherwise reach. It lands after the boss's own rules, so they apply once.
+5. **Drawn:** a broken slab or planet is no longer drawn (`BossWear`, a slab's glowing lip with it), and both bosses'
+   walk and idle controllers run on the world clock. **Left:** a GameTest that hitboxes follow the bones (#890); seen
+   in a client (#1966).
+
+## The Gale Orrery's glass and planets break, its storm runs loose, its rings clear the planets (2026-12-03)
+
+Ian: "The orrery's glass middle should be destructible as should the planets". Defaults applied:
+
+- a. **The storm glass breaks:** still the weak spot (1.5), it cracks as it wears, the storm's light glowing through
+  the cracks, and shatters at 6% of the Orrery's health taken, leaving jagged teeth at its two collars. Hits on the
+  empty cage count 2.0, and the Orrery calls no lightning of its own after.
+- b. **The planets break:** on the arms they crack and snap off (#1953); loose, a planet cracks under two thirds and a
+  third of its health, and when knocked out it tumbles and bursts apart in its own metal (cobalt enamel, verdigris
+  copper). It still dies at 36 health, as before.
+- c. **The storm runs loose** (Ian, same day: "The storm should run loose when the glass is broken"): out of the glass
+  it is a thundercloud about 4 blocks across (`loose_storm`) that drifts over the fight after one player and then
+  another, at half a walk, and every 3.5 s (2.25 s Dissonant) marks a ring under itself, on a player beneath it if any,
+  and brings real lightning down there 1.5 s later; one strike at a time, through the attack director. It cannot be
+  hurt and blows apart with the Orrery or the thunderstorm. So the glass is a trade: a 2.0 weak spot early, for
+  lightning from the first phase in every Resonance mode. Default: the Orrery's gusts keep their strength (no second
+  cost), and the storm is not a target.
+- d. **The rings clear the planets** (Ian, same day: "The orrery's rotating rings shouldn't cut through the planets"):
+  the gimbal and the gale ring are grown (gimbal 32 px, ring 33 to 42.5; the armillary about 5.6 blocks across, as the
+  first plan had it) rather than the planets shrunk; planet A rides out at 21.75 clear of the glass's waist, B's band is
+  trimmed and its moon sits on a shorter crank, and each orbit's wire runs under its planet as a track. The summon's
+  dead slabs hang slack outward and the dying slabs are thrown clear of the arms, so no clip passes a ring through a
+  planet.
+- e. **Every ring segment breaks on its own** (Ian, same day: "the orrery, each individual ring segment should be
+  individually destructible"; `OrreryRings`): the gimbal hoop in eight gilt segments (0.6, 2% each) and each planet's
+  wire track in four quarters (0.6, 1.5% each), 28 zones in all. Each break has a verb, not a number. A gap in the
+  gimbal leaves a lane of still air in line with it that the sweeping gust can't reach; the lane turns with the gale
+  ring, and the gust's tell streams no wind through anyone it will spare. A gap in a track derails its planet when the
+  planet runs onto it in phase one, so the planet flies loose early and is fought while the Orrery takes full damage.
+  Defaults: aimed gusts (Hollow) still reach the lane; after the release the tracks are bare and break for nothing.
+- f. **The storm glass crackles** (#2003, Ian, same day: "The glass vial in the orrery should have animated
+  electricity"). Six stepped bolts in the glass flick on for 2 or 3 frames and jump to a new place each strike,
+  never more than two lit. Defaults: the cloud drawn in to 80% so the bolts cross clear glass; three bolts at full
+  health to six under a quarter, the clip up to twice as fast, so the glass reads the Orrery's health; gone with the
+  storm when the glass shatters; it replaces the old now-and-then flash of the big fork, which now shows only on a
+  strike and the summon. No sound or sparks of its own yet: the strikes' thunder carries the storm.
+
+## The Slag Regent's accordion fist ([#2042](https://github.com/cybersicilian/exilecraft/issues/2042), 2026-12-03)
+
+Ian: "The slag regent should be able to "accordion pummel" its fist and extend it to do a ranged bonk". Defaults
+applied (`RegentPummel`, `boss_drafts/slag_regent_arm.py`, `docs/bosses/07-slag-regent.md`):
+
+- a. **Accordion means lazy tongs:** twelve pairs of crossed iron bars folded flat inside the right forearm, which
+  open like a scissor gate and carry the maul out on their far end, 84 px (5.2 blocks) past the folded arm.
+- b. **The pummel is two jabs and a bonk:** the maul shoots half way out and back twice (at 1.0 and 1.4 s), then all
+  the way out at 2.0 s, the bonk, about 8 blocks from the Regent and dropping to body height. The jabs are 0.35× the
+  slam's damage, the bonk 0.85× with a 1.6-block shove; no hit is bigger than the slam.
+- c. **It answers the gap the slam leaves:** every 6 s, only when a player stands between 4.5 blocks and the bonk's
+  reach with a clear line. Nearer, it slams.
+- d. **Read and dodged like the slam:** it turns so the fist's line runs through its target and holds that facing.
+  A flame lane marks the ground from the cue, and the lane's bar meets the far end as the bonk lands
+  (`GroundLane`, a second kind of `GroundTell` beside `GroundMark`). Step out of the lane, close in, or put a block
+  in it: the fist stops at the first wall.
+- e. **The fist is the maul:** the extended fist is the maul's hitbox, so it can be struck while it is out, and a
+  broken maul means no pummel. The waves and globs wait while it plays, so no other clip cuts it short.
+
+## The Gale Orrery's turning hoop, loose storm and vane lance ([#2043](https://github.com/cybersicilian/exilecraft/issues/2043), 2026-12-03)
+
+Ian: "I would like the outer gimbal of segments on the orrery to rotate as well, and the loose storm needs more rain
+and lightning fluidity, and the compass pointer at the top should also freely move and have an attack". Defaults
+applied (`gale_orrery_rig.py`, `gale_orrery_choreo.py`, `boss_drafts/loose_storm.py`, `OrreryLance`,
+`docs/bosses/08-gale-orrery.md`):
+
+- a. **The hoop turns in its own plane:** `gimbal_spin`, inside the rocking `gimbal`, carries the eight segments round
+  through a collar on each pin, once every 24 s backwards. A tumble about the pins would sweep the hoop through the
+  stem and the bob's axle; the in-plane turn keeps its 31–33 px shell. The idle clip went from 12 to 24 s so the
+  hoop's period differs from the ring's (two sweeps a turn); every other spin keeps its speed. Hitboxes and the
+  still-air lane of a broken segment (`OrreryRings`) follow the clip, so the lane now turns with ring and hoop.
+- b. **More rain, finer lightning:** the loose storm has its own draft (`loose_storm.py`). Rain is 40 fixed 144 px
+  streaks under the cloud's thick middle, scrolling down as a clip, so it never pokes out of the top; real rain and
+  splash particles land on the ground under it (heightmap, within 9 blocks). Four anvil crawlers run along its belly
+  a segment every 2 frames, and six short flicks snap from its flanks, all on step tracks; half play at rest, all of
+  them twice as fast while a strike gathers. Its random whole-cloud flicker is gone: the crawlers are the flicker.
+  The puffs roil on a 24 s churn. The strike itself is unchanged.
+- c. **The vane swings free:** a damped spring on the client (stiffness 0.15, damping 0.3; locked on 0.3 and 0.7),
+  swaying ±13° in the wind between gusts, a quarter of that in a gust's tell, still while aiming; each gust kicks it
+  round 25° a tick as it lands. It still settles on the gust's bearing inside the 1 s tell, so the tell reads as
+  before. Its dip is a second spring.
+- d. **The vane lance:** every 200 ticks (150 in phase two) it locks on a random player in reach with a clear line,
+  dips at them, lights its head (`vane_glow`) and whistles up for 25 ticks while a dotted wind line and a ring at
+  their feet mark the line; then a 1-block bolt flies the line up to 40 blocks or the first block, ¾ of the
+  Orrery's attack and a 1.6-block shove (times its gust share). The line is fixed at the lock, so a sidestep
+  dodges. Through the attack director like every tell.
+- e. **Never two bearings at once:** the lance only starts in the quiet after a gust lands with room for its whole
+  tell, and a gust's tell waits while a lance aims.
+- f. **The vane is a part:** 0.8 damage taken, worth 3% of the bar, and it breaks: the vane falls off and there is no
+  more lance, and a gust's tell is the wind streams alone. A cheap, readable way to switch an attack off, like the
+  Regent's maul.
+- g. **No cups:** the plan's anemometer cups were not built; Ian didn't ask for them and the arrow carries the read.
+
+## Boss damage cracks (#1986, 2026-12-03)
+
+Ian: "I would also like damage cracks to spider across the models as well (shader effect perhaps?)"
+
+1. **A crack map and a threshold shader, not stage textures.** Each parted boss's crack map (`geo_cracks.py`) holds
+   every crack texel's damage in its alpha. A small core shader keeps a texel once its bone's damage, carried in the
+   vertex alpha, reaches it. Growth is continuous, it costs one texture a boss, and vanilla's light, hurt flash and fog
+   are kept. Vanilla's entity shaders alpha-test the texture alone, so they can't grow a crack. Under an Iris shader
+   pack, which replaces core shaders, the same test runs through vanilla's dragon dissolve, lit by the pack.
+2. **Cut in 3D.** The fracture network is cellular walls in model space, read onto each face, so cracks run across
+   cube edges. It is fine near where a crack starts and sparse far off, where only a few long cracks run out.
+3. **What drives it.** The body cracks with health, from 90% down to 10%, from a few start bones in turn. Each zone,
+   weak spots too, cracks from its own start by its own hits alone (Ian, same day: "Parts should have individual cracks
+   and crack effects"): a breakable zone by fifteenths of its share, a weak spot by fifteenths of a fifth of the boss's
+   health, so a plate nobody struck stays whole on a boss near death. Every step chips that zone's own debris with a
+   tick of crack sound, loud at a third and two thirds. Levels are four bits a zone in two synced longs, so a boss has up
+   to 32 zones, room for the Orrery's every ring segment
+   ([#1991](https://github.com/cybersicilian/exilecraft/issues/1991)). The client eases each level over about a
+   second, so cracks visibly spider out instead of popping in.
+4. **Look by material.** Slag and iron split into glowing fissures (the Regent is a furnace), metals into dark splits
+   with a lit lip, glass into pale fractures; light, cloud and cloth don't crack. Glow is a per-texel flag (blue's lowest
+   bit), so no boss code chooses it.
+5. **Left:** seeing it in a client, with and without the shader pack (#1986).
+6. **Full damage destroys the part** (Ian, same day: "When a piece is at full damage it should be destroyed"). Every
+   zone breaks once its cracks are full, weak spots too: before, a weak spot (the Regent's visor and star coal, the
+   Orrery's plumb bob, the Ring's bells 3 and 7) cracked to its last level and stayed. A weak spot's span is a fifth
+   of the boss's health (`BossParts.WEAK_SPAN`), the same fifth its cracks were already counted in, so nothing it shows
+   changes until the last step. Destroyed, it is drawn gone (`BossWear` now covers every zone of the spec, its
+   `_stump` if the model has one), its hitbox goes once every zone on it is broken and none keeps a broken multiplier,
+   and the boss's `onPartBroken` plays the break. Losing a weak spot loses its multiplier, so the group trades a soft
+   target for damage already done, which is the price of the overkill. No fight step needs a weak spot to survive:
+   the Regent's head and core, the Orrery's bob and the Ring's two whole bells only ever multiplied damage.
+
+## Boss attack effects: on the clip's clock, at the bone ([#1988](https://github.com/cybersicilian/exilecraft/issues/1988), [#1989](https://github.com/cybersicilian/exilecraft/issues/1989), [#1992](https://github.com/cybersicilian/exilecraft/issues/1992), 2026-12-03)
+
+Ian: "let's make sure attacks have particle effects, etc. as well"
+
+1. **The motion's effects ride the clip; the blow's stay on the server.** Each attack clip's particles and sounds are
+   authored beside its choreography (`boss_drafts/<model>.effects.json`) and baked into the clip as GeckoLib particle
+   and sound keyframes (`anim_fx.py`), so they stay on the animation's beat however the clip is retimed: embers off the
+   raised maul, the swing's trail, slag dripping off the ladle, the stacks roaring on the stoke and choking in the
+   gutter. Each particle leaves its bone as the model drew it (`BossFxClient`, GeckoLib's tracked bone matrices), so it
+   follows the swing, and a broken part throws nothing. What a blow does where it lands (the slam's debris and sound,
+   the backdraft's blast ring) stays server-side, where everyone sees and hears it, on screen or not.
+2. **Any vanilla particle, a few verbs.** A particle is a `/particle` argument, so block dust and coloured dust need
+   no code. The settings are a count, scatter, drift, a lift, a ground ring thrown out or drawn in, and a jet
+   direction in the bone's frame (the backdraft out of the door, globs out of the bowl). A keyframe the client reaches
+   late (the boss came into view partway through) is skipped, not played in a burst.
+3. **The slam's spot is marked till it lands.** `FrontierBoss.windup(ticks, GroundMark, land)`: a flame ring at the
+   hit's edge and a second ring filling out to it as the wind-up runs down, in server particles. It is the first slice
+   of the planned Telegraph + GroundMarks primitive (docs/bosses/README.md). The slam now hits inside that circle,
+   not the square box around it, whose corners reached 3.7 blocks out.
+4. **The viewer plays them.** `geo_viewer` simulates each clip's particles (seeded, so scrubbing repeats a burst)
+   and lists the authored effects, so a clip and what it throws off can be judged together before a client run.
+5. **Every boss fight (Ian, relayed the same day: "For all boss fights as well, you'll need to choreograph effects,
+   etc.").** The Tolling Ring (and its loose bells) and the Gale Orrery (and its planets) got theirs the same day
+   (#1988): charge in the bells' mouths and a shock ring along the ground at the stroke, bells snapping off at the yoke;
+   air drawn in round the gale ring and burst off the sails, sparks on the storm glass and up the rod before a strike.
+   Anything thrown from inside a closed part comes from its surface or an opening, since the part hides it in game
+   too. The loose storm has none: its strike and rain are already the server's and the tick's. Every later boss gets
+   its file as its model lands (#1992); seeing them in a client is #1989.
+6. **Joints don't flicker (Ian, same day: "flickering on some of the joints ... z-clipping, probably").** Overlapping
+   cubes with flush faces fight for the depth buffer, and a hinge's swing keeps them flush. The fix is in the model
+   files, not the renderer: `geo_zfight.py` gives such cubes different `inflate` steps of 0.06 px, under a texel. The
+   deeper bone stands over its parent (plates over arms); otherwise the steps alternate like map colours, so a ring of
+   overlapping blocks never climbs past a few steps. `bosses.py` applies it on every write, so rebuilds keep it.
+
+## The Tolling Ring on GeckoLib and boss parts ([#1967](https://github.com/cybersicilian/exilecraft/issues/1967), 2026-12-03)
+
+Ian: "let's do the tolling bell." The Ring follows the Slag Regent and the Gale Orrery: a GeckoLib model from
+`boss_drafts/tolling_ring_rig.py`, bells as Monster Expansion part hitboxes, damage cracks. Defaults applied:
+
+1. **A hit on a bell is a hit on the Ring** (hitzone 1.0). The bells are most of what is drawn, so a plain hitbox on
+   each makes the Ring as wide as it looks; no bell is a weak spot, since the fight's verb is the jump, not aiming.
+2. **The six cracked bells break off early** at 7.5% of its health taken on them, and one broken off before its phase
+   never rises as a loose bell, as the Orrery's planets never fly once knocked off. Stripping bells in phase 1 is the
+   trade: damage spent now for fewer bells hunting you at the Breaking. Bells 3 and 7 are whole and never break.
+3. **Only the clips for moves that exist:** idle, toll, the two breaks, death, the summon (on its reveal's beat, 16
+   beats of B01) and the loose bell's idle and lunge. The Hush, the hourstrike, the low hang, the falter and the Last
+   Hour's tenor links wait for those moves (#561).
+4. **Sizes follow the plan:** the Ring's box 1.4 × 2.8 (hub and tenor), the loose bell's 0.9 × 1.5.
+5. **Known mismatch:** during a toll the server's bell hitboxes carry the idle sway (±6°) on top of the swing, since
+   the server sums clips and GeckoLib lets the later controller win. Under a block at the bell's lip; left as is.
+
+## The Tolling Ring's bell sorties and breakable frame ([#2038](https://github.com/cybersicilian/exilecraft/issues/2038), 2026-12-03)
+
+Ian, of the Ring: "the tolling_ring's frame should be damageable, but I'm still not sure how it becomes a 'boss'",
+then "Maybe the bells detach and attack the player and then zoom back to the frame?" In phase 1 nothing came at the
+player (the toll lands through the ground), so it read as a metronome. Defaults taken, change what doesn't fit:
+
+1. **Sorties are the planned loose-bell lunge, brought into phase 1**, so phase 1 teaches phase 2. Every second bar
+   in phase 1 and every bar after, it picks the next player in reach in turn, and the hooked bell nearest them hums
+   15 ticks while sparks draw its line to their feet. It flies the line in 10 ticks, striking for 20% of health,
+   rests 30 ticks (the planned phase-2 loose bell's rest; 20 was also suggested) and flies home. The hum
+   starts on the beat after a toll, so the strike lands 25 ticks into the bar, before the next toll's 20-tick tell
+   (the loose-bell rule: never sidestep and jump at once).
+2. **A blow on a bell out on a sortie is a blow on that bell of the Ring.** It cracks that bell's zone and can knock
+   it off, where it shatters. The flying bell is the loose bell's entity and model, so it doesn't show the cracks
+   until it is home. A sortie isn't saved: a Ring loaded again has every bell on its hook.
+3. **At the Breaking, a cracked bell out on a sortie hunts as a loose bell from where it is** instead of a new one
+   rising from the hoop. Bells still on the hoop go on sortieing in phase 2; sortie bells don't count for the Ring's
+   loose-bell shield.
+4. **The frame is the eight hoop segments and four spokes**, plain iron, each destroyed at 6% of the Ring's health
+   taken on it (the Slag Regent's plates' share), so a segment can be cut while its bell is out on one sortie. The
+   hub and tenor are not parts: they are the Ring's own box, and a destroyed hub would leave the frame floating.
+5. **Bell N hangs on hoop segment N**, from its corner to the next. Cutting the segment grounds the bell: on the hoop
+   it falls off; out on a sortie it drops silent where it is. Either way it is knocked off, with no loose bell later.
+   That is the frame's own verb. Spokes have none beyond cracking and falling away.
+6. **Hitboxes stay the parts system's boxes**: square in plan, at least 0.4 blocks thick, so the bars are easy to hit
+   but their boxes overlap the bells' at the corners. A blow there lands on whichever box the crosshair meets first.
+
+## The Splinter Matriarch, slice 1 ([#2046](https://github.com/cybersicilian/exilecraft/issues/2046), 2026-12-03)
+
+Ian: "let's start working on the splinter matriarch as well". Her plan (docs/bosses/03-splinter-matriarch.md) leaves
+these open; defaults taken, change what doesn't fit:
+
+1. **She hangs inverted**, as a spider under a line does: legs up to the strand, spires pointing at the floor, the
+   Splinter Core facing the strand. The sketch drew the core under her; as built it is bared by dropping her (she lands
+   on her back) or seen from a high terrace, which makes snapping her strand the way to her weak spot.
+2. **Her spires are her volley's shards**: five spires, five shards, and each spire breaks at 4% of her health taken
+   on it (the Ring's bell share, a little under), so breaking spires is a second, slower way to blunt the volley.
+3. **Her chitin is one plain zone**; only the core (×2) and the spires are parts of their own. Her chitin cracks with
+   her health along glowing Resonance lines (a `resonant` crack style beside the molten and glass ones).
+4. **She works anywhere until #13**: her egg or `/summon` calls her, and she strings her web where she stands, pegs into
+   whatever walls rays from her find and onto crystal posts where none are near (the plan's "if the walls are gone").
+   Posts are part of the peg (drawn, not placed blocks), so she never leaves blocks behind.
+5. **Health 360** before party and level scaling (the Ring is 320, rung 1); her shards 3.5, her drop-bite 8.5, her
+   bite 6, by the plan's shares of an on-band player's health. Tuning is data later (#2049).
+6. **Slice 1 is phase one without pluck, brood or restring**, and no phase change at half health: the rest is #2047
+   and #2048. Her loot table is empty until her drops exist (#2050).
+
+## Boss intros: Borderlands-style bars and card (2026-12-03)
+
+Ian: "When doing a boss intro, I'd like cinematic bars kinda like a borderlands intro". Defaults taken, change what
+doesn't fit (`scene/client/IntroCard`, docs/score-and-scenes.md):
+
+1. **Only a boss's reveal (R) gets them.** Kill cams, act cards, vistas and story scenes keep the thin 5% bars of
+   2 Dec; a scene opts in with `"style": "intro"` on its letterbox, so a named person's entrance can take them later.
+2. **Bars 12% each**, about a 2.39:1 frame on a 16:9 screen, sliding in on the scene's own `in` time.
+3. **The card stamps in rather than fading**: the name in capitals at three times the text size (shrunk to fit 80% of
+   the width), tilted 4°, slams in from the left with a small overshoot on a band of dark rust ink, standing across the
+   lower bar's edge; a faint warm flash as it lands; the epithet (docs/bosses/epithets.md) comes up in the bar under
+   it; both slide off as the card ends. The pack's own gold on ink, no borrowed lettering or paint splashes.
+4. **The picture freezes under the card** (Ian: "Yes, add freeze"): as the card comes up, the frame on screen is held
+   (`scene/client/FreezeFrame` copies it aside and draws it back each frame) while sounds, the camera track and the
+   world run on beneath; it lets go when the card starts to leave, or after 3 s, whichever is first, with a cut to
+   wherever the camera has got to. The bars and card stay live over the held frame.
+5. **No new sound.** The stamp lands silent unless the scene puts a hit on the card's beat, so each reveal's sounds
+   stay on its music.
+
+## Vohr Ym Terat, slice 1 ([#2069](https://github.com/cybersicilian/exilecraft/issues/2069), 2026-12-03)
+
+Ian: "Let's add and animate another boss, Vohr Ym Terat, Harlequin of Charon" (docs/bosses/24-vohr-ym-terat.md).
+Defaults taken, change what doesn't fit:
+
+1. **Her shadow is the lever.** It falls straight away from the brightest light near her (light over distance squared):
+   any block giving 12 or more within 16 blocks, or a light held at 10 or more. Each reap lands in that lane, 3 blocks
+   wide and 12 long, shorter under a high light; in the dark she aims it at whoever she likes. The light's source is
+   never asked (a torch, a campfire, a Create lamp, a spell's block).
+2. **The fare.** A reap that takes someone heals her 2% of her health a head; one that takes no one leaves her
+   **Unpaid** for 3 seconds, taking half again from every blow. Moving the light pays twice.
+3. **Lights out at half health.** She puts out the lights within 14 blocks: lamps are switched off, other light
+   blocks without a block entity are broken and dropped (so they can be picked up and set again); block entities and
+   fluids are spared. Five seconds on, the **Great Reap** takes everyone within 12 blocks who is not in light or
+   holding one, at 1.5 times a reap.
+4. **Called by Charon's Obol** at night under the open sky anywhere in the overworld until her Masque Stage exists
+   (#2068); she drops one again with 6-12 gold nuggets until her materials land. Her placement (an Act 9 side boss at
+   level 84, the Gleam Consort's band) is Ian's to confirm (#2068).
+5. **The spike is a spire, not a nail.** Ian of the first pass: "that nail driving the mask into her face just ain't
+   right". The spike is driven down through the shadow from above, the mask hangs from it on a gold clasp, and the
+   spire rises over her with a gold nimbus behind. Breaking it ends Pierce and leaves the mask crooked.
+6. **Polished and ornate** (Ian: "Doesn't look polished, threatening, or ornate enough"): spiked pauldrons, gold
+   claws, a gorget, a stomacher, dagged hems, larger harlequin lozenges with gold pips, a `gilt` rim finish on the
+   ornament.
+7. **Limbs apart** (Ian: "her limbs collide with each other"): her arms are set out past the ruff and rest 8° out from
+   her sides, and the arms carry no hitbox so the six-block scythe never swells her box. `tools/textures/geo_collide.py`
+   checks every clip for parts passing through each other; the clips' remaining crossings are #2072.
+8. **Her own particles and stand-in sounds.** Nine particles of her own (#2061); vanilla sounds until her set and
+   theme B23 (#2070); the obol borrows the gold nugget's sprite (#2071).
+
+## Shared boss tells draw in whose particles ([#2061](https://github.com/cybersicilian/exilecraft/issues/2061), 2026-12-04)
+
+Ian: "also particle effects should be bespoke for bosses too". #2061 left open whether the tells every boss shares
+take each boss's particles or keep one pack-wide look. Settled by what each tell is about:
+
+1. **A blow's tell is the boss's.** `GroundMark`, `GroundArc` and `GroundLane` already take the particle from the boss
+   that winds up (the Regent's `slagfire`, the Matriarch's `glitter`, the Keeper's far-seen `mark`), and every new boss
+   passes its own. Where a blow lands is part of that boss's body language.
+2. **The arena seal is Hollow's, the same in every fight.** The seal is a Resonance wall and belongs to the mode, not
+   to the boss. A player should know it at a glance whoever they are fighting. So it draws in one particle of its own,
+   `exile_frontier:hollow/wall`: a pale note from the `resonance` ramp that hums up and fades, three high along the
+   edge. It is set `far`, so it shows at every particle setting and nobody meets the wall unseen. It replaced vanilla's
+   end rod. The set lives with the bosses' (`boss_particles/hollow.json`, `boss_drafts/hollow.particles.txt`) and no
+   model throws it.
+
+## Vohr Ym Terat's combos (2026-12-03)
+
+Ian: "Vohr Ym Terat as a boss should really feel like she's executing detailed, dynamic, combos". Defaults taken,
+change what doesn't fit (docs/bosses/24-vohr-ym-terat.md § Combos, `boss/BossCombo`, `boss/vohr/VohrCombos`):
+
+1. **Strings branch on the dodge.** After each blow she reads where her partner went (behind, in front, in her shadow,
+   backed off) and answers it, rather than playing a fixed string. The choreography is data, so it tunes without code.
+2. **Three links in the first act, five in the second.** The reap always ends a string.
+3. **No partner is struck twice in one string.** A hit turns the dance to the nearest other player not in grace, or
+   ends it: solo, a string lands at most one blow. Each link keeps its own marked tell (12 ticks at the least).
+4. **The feint lands nothing and has no floor mark**: the floor never lies.
+5. **A string dodged clean ends in her bow**, her mask (the weak spot) at sword height for 36 ticks: reading her dance
+   is how the group reaches her face. A string that drew blood ends with no opening.
+6. **Five new link clips** (backhand, held sweep, pirouette, feint, bow); a link whose clip isn't baked is never danced.
+7. **The runner is shared** (`boss/BossCombo`), so the next melee boss with strings uses it rather than a timer of its own.
+
+Then: "she should feel like a lethal ballerina".
+
+8. **She keeps count.** Two counts to each beat of her 90 bpm waltz (6⅔ ticks): after a string's first blow, every gap
+   stretches (never shortens) until the next blow lands on a count. The count is the runner's, so any boss can dance
+   to its own music.
+9. **She glides between links**, on pointe at up to 0.4 blocks a tick: in to 3.5 blocks before a cut (at most 2 blocks,
+   since cuts answer a partner in reach), back to 7 before the spike. The glide never strikes, and every mark is drawn
+   where she stands when the move starts.
+10. **The fouettés** (P2): three whipped turns on the spot, the pirouette's ring cut on each, two counts apart; one hit
+    per player at most. A sixth link clip (event 85).
+11. **Ballet names** for what a player reads: grand jeté (the long step), arabesque (the held sweep), port de bras (the
+    feint), révérence (the bow). The code keeps its plain move names.
+
+## The Act 9 hangar engines' looks and the Concord Engine ([#2074](https://github.com/cybersicilian/exilecraft/issues/2074), 2026-12-03)
+
+Ian, 2026-12-03, of the Siege Loom, the Cannon Walker and the Drill Abbot: "These three bosses next", and "the three
+mechanical bosses should be able to combine in a separate boss fight into one boss". All three are built on the
+GeckoLib pipeline (docs/bosses/README.md § Building a boss's look; plans 13 to 15 § Model), and the combined boss is
+plan 25, the Concord Engine (*Threefold Colossus*). Defaults applied, Ian to confirm the first two (plan 25 § Open
+questions):
+
+1. **An optional Act 9 capstone that opens nothing.** It summons once all three engines have fallen in the world, it
+   gates nothing, and it opens nothing beyond its drops. It is a test of the three verbs together, not a step on the
+   curve.
+2. **Uncouple it: each coupling springs by its own engine's verb.** Stall the lance in a trench to spring the Abbot's
+   collar. Empty the kingpin's pool from inside the dead zone to drop the Walker's kingpin. Plug a whole card to
+   misread the jacquard and throw the Loom's clamps. No new verb: the Concord is the three fights' levers in one body.
+3. **Built from the three rigs, not redrawn.** `concord_engine_rig.py` grafts the three engines' own bones under
+   prefixes (`w_`, `a_`, `l_`; `geo_rig.subtree`, `graft`, `renamed`), so their skins and every clip written for them
+   carry over, and a fix to an engine reaches the Concord.
+4. **The Loom's shuttle boxes ride as sponsons** on the Walker's flanks between the hips, mouths outward. Their
+   picking sticks stay behind (they would stand inside the hull); a sponson kicks back on its bracket when it throws.
+5. **The Walker's gun runs in for the Lance, the coupling and the split**, so the barrel never passes through the
+   floor or the Abbot's bit when the hull pitches down.
+6. **The punched card rides up its chute whenever the Concord kneels**, so it never sinks into the floor. In the death
+   it falls flat behind the hull, hinged on its back edge.
+7. **The censer is carried 45 degrees up** while coupled, clear of the front left thigh in every clip.
+8. **Three relock clips** (`relock_collar`, `relock_kingpin`, `relock_clamps`): a sprung coupling closes again with a
+   readable 40-tick tell when its stagger ends, then stays cold for 600 ticks.
+9. **Vanilla stand-in particles for now.** The four new models (the three engines and the Concord) use the pipeline's
+   shared stand-ins until each gets its own set (#2061); their shuttle, shells and spoil need their own projectiles
+   (#2065). The adds' models (the shuttle, the darning mite, the spotter kite) are #2075.
+
+## Respawn waits and wipes in boss fights ([#2078](https://github.com/cybersicilian/exilecraft/issues/2078), 2026-12-03)
+
+Ian: "When the player dies during a boss-fight, they have a 15 + (10 * how many times a player has died previously in
+this fight) second timer to respawn. If all players are dead, then the boss despawns." Built in Exile Core
+(`bossfight/BossFights`, docs/bosses/README.md § Deaths and wipes). Defaults taken where the ask left room:
+
+1. **In the fight** means targeted by the boss, hurt by it or hurting it, or within 32 blocks of it while the fight is
+   on. Spectators and creative players never count. Once in, a death counts wherever it happens.
+2. **The count starts over** when the fight ends: the boss dies or unloads, a wipe, or two minutes with nobody of the
+   roster within 32 blocks of it.
+3. **"All dead"** means nobody of the roster standing: dead, logged out, spectating or in creative. A player who has
+   respawned and is walking back from their pod stands, wherever they are.
+4. **A wipe despawns the boss outright.** A summoned boss's item is spent; a hall boss is called as before (the
+   Archivist wakes the Keeper again). Fighting alone, a death is a wipe, so the wait only matters in a group.
+5. **The waits lift at once** when the fight ends, by a kill or a wipe, and a Respawn press during a wait is kept: the
+   player respawns as it ends.
+6. **Which bosses**: Frontier's six built ones, by the tag `#exile_core:boss_fights`. Not yet Kaplan (nothing calls him
+   back after a despawn) or the vanilla Wither and Ender Dragon (their reworks decide; the Dragon's mid-fight respawn
+   is its own open call): #2078.
+
+## The Slag Regent's Flue Barrage: jets of fire from its organ ([#2081](https://github.com/cybersicilian/exilecraft/issues/2081), 2026-12-03)
+
+Ian: "The slag regent should lob jets of fire from its pipe organ." The organ is its crown of five flue stacks, which
+already breathes in a run (`slag_regent_organ.py`). The plan's Flue Barrage (docs/bosses/07) becomes that attack.
+Defaults taken:
+
+1. **From phase one, not only phase two.** It ties the fire to the verb you're learning in phase one: every damper
+   shut is one jet fewer, and one shut while it draws breath takes that stack's jet out. Every 10 s, 7 s once shed.
+2. **One jet per stack that draws, up to five.** The centre stack fires while any other draws. The plan's extra jet
+   per player is dropped, so a big group meets the same organ.
+3. **A flame, not clinker.** A jet leaves fire on its spot for 5 s through the Regent's existing fire bookkeeping. The
+   plan's clinker blocks and crust rafts are not built.
+4. **Rings dealt round the players.** The first jet on each player lands where they stand, the next ones 4.5 blocks off
+   to either side, then behind, then in front, so a way out always runs on the diagonals. Each ring has radius 2,
+   fills as its jet comes down (36 to 60 ticks), and goes if its stack never fires or cover stops its jet.
+5. **It stands braced through the barrage**, which is the window to hit it, and the waves and globs wait their turn.
+6. **About a fifth of on-band health** (0.55 of the slam) and 3 s of burning, as the plan's 20%.
+
+## The core factions (2026-12-03)
+
+Ian: "Let's talk who the core factions are in this world, perhaps, and perhaps they can inform questlines in addition
+to other content." Proposed four, each an answer to the Hollow Star; his cards (docs/factions.md):
+
+1. **The Artificers stay a dead order.** Ruins, logs, "A Measure of Bells" and the sealed Foundry; no living guild, no
+   capital. Nobody living owns the tech ladder: the Woken rebuild what the order left.
+2. **A living Vigil cult** is the fourth core faction, and a secret one: Maserrinth's successors hidden among
+   townsfolk, working toward the Stellar Cannon firing, which they hold is the end of the world. Found by letter and
+   rumour, never by a sign on the road.
+3. **Join all freely.** One character may join, climb and lead every core faction; a line costs only standing
+   elsewhere, by its own deeds.
+4. **Order lines: one authored beat per act band, the rest from the world.** Five bands; the Director's crisis sits in
+   the middle, cast from that world's ledger.
+
+Defaults taken (README rule 10; Ian can overrule any): the core three are the Crown (Settlers, Ashford: *hold*), the
+Starwatch (Aelaris: *chart*) and the Hollowed (Vrakgath: *take*), with the Vigil (*hide*); the draft beats and rank
+names in docs/factions.md; standing per character beside the town standing; the Hollowed stay locked to towns, while a
+character may swear to them by Illager kinship, the defector or a bargain; the cult took its name from the Starwatch's
+night watch and its cells meet in the Watch's chapels. Build: #2111 (beats), #2112 (factions as data), #2113, #2115,
+#2117 (the three lines), #2119 (the Vigil).
+
+## MineTorio's minimap cut (2026-12-03)
+
+Ian: "The Minetorio minimap has to go. We need to rely on our atlas system to provide mapping." Exile Compat stops its
+HUD layer and the tile requests behind it (`minetorio.NoMinimapMixin`) and cuts its three keys with the hand-craft key
+(`minetorio.CutKeysMixin`). The Wilderness atlas and its minimap are the pack's mapping (docs/worldgen.md § The
+minimap). The full map screen went the next day: Ian, "The M key still shows a map." M was its only way in (no block
+opens it), and it is cut with the others, so M no longer opens a map. The map data stays, since the radar charts nests
+into it for the artillery. The screen's trains, pollution, map tags and spidertron orders have no view now; folding them
+into the atlas as layers is [#2105](https://github.com/cybersicilian/exilecraft/issues/2105). Superb Warfare's tactical
+map also sits on M but opens only with its Tactical Terminal worn, so it stays. M is now the atlas's key (Ian: "Yes,
+atlas on M"): Exile Wilderness's `AtlasKey` opens the atlas you carry. Voice chat's mute moved to Ctrl+M and Goety's
+lich night vision to Shift+M, each keeping its letter (`keybinds.py` REMAP).
+
+## Skills ranked 1 to 5 by importance (2026-12-03)
+
+Ian: "Not every skill should weight equally towards player progression... ranking from 1 - 5 in terms of importance
+(1 being the highest and most impactful on the player level)." Every levelled skill's table now has an `"importance"`.
+A skill's character XP, and its share of what 999 takes, is multiplied by its rank's weight: 4, 2, 1, 1/2, 1/4 for
+ranks 1 to 5. **Default taken:** doubling per rank, so a pillar counts sixteen times a flavour skill and rank 3 weighs
+what every skill did before; 999 is still every skill at 99. The ranks: pillars (rank 1) are Mining, Logging,
+Smithing, Engineering, Construction, Arcana, Warrior, Sentinel, Channeling and the Combat, Magic, Artisan and
+Industrialist superskills; flavour (rank 5) is the comic just-living skills. Rank 1 carries a third of the road to 999,
+rank 5 about 6%. The full table and the criteria are in [skill-importance.md](skill-importance.md). To retune, change
+`CharacterLevel.weight` or a file's rank.
+
+## Skills built on foundations (2026-12-03)
+
+Ian: "we should also make it so some skills, perhaps, are improved faster based on other skills or require other skills
+to be effective". **By card:** one link, both ways; up to +25%; a soft brake. A skill names one foundation. It learns up
+to 25% faster while the foundation leads (full at a 50-level lead). Once it runs more than 20 levels past the
+foundation it slows 2.5% a level, to half speed 40 past and never below a quarter. The brake never stops the skill or
+caps what it does. Thirteen first pairs, pillars founding the specialties built on them (Gunsmithing
+on Smithing; Enchanting, Channeling and Summoning on Arcana; Siegecraft, Programming and Cybernetics on Engineering;
+Gemcutting on Mining; Alchemy on Chemistry; Masonry on Construction; Cooking and Fermentation on Farming; Tailoring on
+Husbandry). Ian kept all thirteen by card. [skill-importance.md](skill-importance.md) § Foundations; `Foundation.java`.
+
+## Precision: how exactly figures read (2026-12-03)
+
+Ian: "I'd like a 'Precision' skill. The higher your precision skill, the more precise of numbers you'll read in the UI.
+At low levels, it'll say 'ish'." docs/progression/skills-niche-13.md; rules in `rules/sense/Figures`.
+
+- **By default:** a third Sense skill beside Navigation and Self Awareness, nested under Scholar › Study, levelled
+  (rank 4). One significant figure and "ish" below 20, two from 20, exact from 45; Fine Print (70) shows wear, Splitting
+  Hairs (99) puts gear differences as shares. Figures round where they are drawn, never where they are kept, by plain
+  rounding (no rolls, no flicker); names' numbers, clocks, ordinals, slot counts and instrument readings stay exact.
+  Trained by reading a card with figures for an item you carry, once a kind a day; bonus +10% critical hit damage.
+  Perk verbs and icons #2141; other screens' figures #2142.
+
+## The economy's needs and wants (2026-12-03)
+
+docs/economy.md. Townsfolk now want things, and what they want sets prices.
+
+- **Ian's calls (question cards, 2026-12-03):** purses are each their own (wages from the treasury, needs bought first
+  with the town covering the poor as alms, wants only as far as the purse reaches); haggling is a short haggle at the
+  counter that Bartering widens (#2126); the web page reads the world live from Maincloud (#2127), the save file the
+  fallback.
+- **By default:** everyday use stays each good's `daily_use`, and trait baskets (`trade:`, `species:`, `tier:`,
+  `climate:`, `child`) add to it from `exile/economy/appetites.json`; a need is bought at nearly any price, a want halves
+  when its price doubles; target stock stays four days; a shop holds back a day of the town's need and none of a want;
+  mood moves by `-12 × needs short + 6 × wants met`; a day's buy is paid to the whole copper; the off-screen trade is
+  written in Rust (`econ::trade::season`) and shares the curves with Java by one fixture, not a port.
+
+## Watching teaches (2026-12-03)
+
+docs/station-work.md § Watching teaches. Ian: watching an NPC work an artisanal process should show the steps and teach,
+"depending on THEIR skill". Defaults: the watching skill is the existing Observation (no new skill); a stroke pays 1
+craft XP at a ten-level gap, scaling with the gap to 30 levels, times up to 2 from Observation, plus 1 Observation XP;
+nothing until the artisan is 5 levels above the watcher (so never from an equal or worse, and never closer than 5
+levels); the same artisan pays half from the 20th stroke of a day and nothing after 120; the watcher must be within 8
+blocks, looking at the station with a line of sight, and have given some input in the last minute. Unhired townsfolk
+working their own stations: #2155.
+
+**Lessons (same day, Ian: "sufficiently skilled NPCs should also be able to teach you skills (for a price) too").**
+Defaults: a townsperson teaches their trade's skill in a talk-box lesson when at least 5 levels above you; a lesson
+gives 25 XP at a ten-level gap, scaling to 75 at 30; it costs 2 copper a level of the teacher times the price level,
+paid into the teacher's own purse; one lesson a teacher a day for each player.
+
+## The look-at panel reads your skills (2026-12-03)
+
+docs/look-at-panel.md. Ian: "Let's reflavor Jade to show information with the proper informational skill (or Creative
+mode). Some information should always show, with question marks in place of what's known." Replaces "Keep Jade on"
+(2026-11-29, under UI).
+
+- **Ian's calls (question cards, 2026-12-03):** add Observation "to supplement other skills and to catch everything
+  else"; the name always shows; the mod's name is hidden in Survival and shown in Creative; an unread line shows its
+  icon, a muted ? and the icon of the skill that would read it. The panel takes the Dusk look ("re-aestheticized to
+  match with the rest of the game").
+- **By default:** "supplement" is read as a second road on every line, at a higher level than the trade skills (20
+  plain, 45 workings, 70 machines and magic), not a rough reading of lines the trade skill reads in full; any one listed
+  skill reads a line; Observation reads unclaimed lines from 5 and every skill line at 99, and its bonus takes up to 30%
+  off every level; it trains on the first look at each kind of block or creature (20 XP, 1,024 kinds); the server
+  decides what is read and sends a bit per line, so skill levels stay on the server; the table ships in the jar, not as
+  data a pack could override. Perk verbs and a second XP source are #2143.
+
+## Buckets measure ([#2110](https://github.com/cybersicilian/exilecraft/issues/2110), 2026-12-03)
+
+Ian, of the clay cauldron filled from a water bucket that came back empty: "that should've reduced the amount of fluid
+in my bucket (buckets should now measure how much fluid is in them)". A bucket now holds what is in it, in mB (a bucket
+is 1000), on the `exile_core:measure` component of a part-full one; a bucket without it is whole, so every old bucket
+reads as before. Exile Core's `measure` package; the rules:
+
+1. **Pour what fits, keep the rest.** Anything that moves fluid through the item capability takes what it has room for
+   (Create's tanks and spouts, the keg, basins), and a vessel counting in parts pours whole parts: the cauldron counts
+   thirds, so a full bucket into a pot two thirds full comes back at 667 mB, and a bucket poured a third at a time reads
+   1000, 667, 333, 0. An empty bucket draws what is there (two thirds of plain water give 667 mB). A vessel that takes a
+   bucket whole (the salt pan, a brew base other than water) takes only a full one and refuses a part.
+2. **A part bucket is its fluid's bucket, never a whole one.** A water bucket at 667 mB is still a water bucket (it
+   pours, drinks and is drawn as one), but it places no source (a source is a whole bucket), fills no recipe that names
+   a bucket of something (or three part milk buckets would bake a cake), catches no fish (a catch is a whole bucket of
+   water with the creature in it), and as fuel burns for its share (half a bucket of lava, half as long).
+3. **Dip it to top it up.** A part bucket used on a source of its own fluid comes up full and takes the source, as an
+   empty one would; the surplus spills (finite fluids: a source is never split). Used on anything else it knocks.
+4. **Shown, not said.** A fill bar in the fluid's colour where a tool's wear bar sits, and a gauge with the figure on
+   the tooltip; Alt gives "Holds 667 of 1000 mB". A whole bucket looks as it always has.
+
+**Every kind measures** (consistency): the iron bucket and every plain bucket item a mod adds for its fluid (lava,
+Core's brine, Create's and Oritech's fluids), milk, and Meadow's wooden bucket (water and milk, Act 0). It also gives
+the wooden bucket the fluid handler it lacked, so it now pours into tanks and fills the cauldron. **Left out, and why:**
+mob buckets (a fish or axolotl lives in a whole bucket of water); the powder snow bucket (snow, not a fluid);
+Meadow's other milks (goat, buffalo, sheep, grain, warped, amethyst) and Expanded Delight's goat milk, which have no
+fluid of their own, so they stay whole items a cauldron takes whole; and a mod's bucket subclass that brings its own
+handler keeps it (it is only ever filled whole, never left part-full under a handler that would read it full).
+**Default taken:** a part bucket doesn't draw from the cauldron (only an empty one does), so clicking a part bucket on
+a pot always pours, as a filled bucket always has.
+
+## Comprehensive vanity (2026-12-03)
+
+Ian: "I want comprehensive and extensive vanity options, please." `mods/exile-core/README.md` § Vanity,
+docs/characters.md § The Clothes page, docs/dyes.md § Dye slots.
+
+- **By default:** four new vanity places, face, neck, waist and hands, each with its dye row, in a second pair of
+  columns of the strip beside the armour rows (armour has no slot for them, so they draw over nothing). Spectacles,
+  the eyepatch and the face scarf move to the face, the scarf to the neck; old saves move them there if that place is
+  free. Vanilla's screen leaves the four out (no room); survival opens Exile's inventory, which shows them.
+- **By default:** 109 more clothes (157 in all) across the eight places, drawn by the same box kit and dyeable like
+  the first 48; a gloves, belt, blindfold and neckerchief recipe on the stump so each new place has a hand-made start;
+  the rest restyle at Chipped's workbench as before. Each gives small resistances like the rest (no new stat).
+- **By default:** every row can be hidden by the eye left of its place, armour included (Terraria's visibility
+  toggle); hiding is looks only, the resistances stay.
+- **By default:** shears recut a cloak through five cuts (cape, short, long, mantle, wide) instead of a cut per
+  recipe; the shears are kept. A cut on the creation sheet is #2151.
+- **By default:** most backgrounds wake with an accessory of their trade (`exile/characters/clothes.json`); Roll
+  clothes rolls the new places at lower odds than the body (face 15%, neck and hands 25%, waist 40%).
+- **Left for later:** a first look in a client #2150; whole-outfit presets #2152 (asked of Ian there).
+
+## Home settlements on the creation sheet (2026-12-03)
+
+Ian: "When you choose a race, it should also give you the option of 'home settlements' - 3 random ones in the world
+that have a decent population of your species at random". His card: a home is the character's origin, and every
+character still wakes at the Wake Hall (Act 0 stays whole, and a group starts together). Defaults taken
+(docs/characters.md § Home settlements):
+
+1. **Townsfolk get species.** Towns were all Humans, so "a decent population of your species" needed folk of many
+   kinds: each town keeps a mix led by its builders' people (a faction's race never leads), and newcomers fill it.
+2. **Decent is a fifth** of the folk. A world with too few such places tops the offer up with the places where most of
+   that species live, so a sheet never offers nothing while any town has some of them.
+3. **The history's settlements count.** A fresh world has few Commons towns loaded, so the history's standing seats
+   and hamlets are offered too, and the one taken as a home is raised as a town (the world turn's hamlet raising) under
+   its own name. Raising every history settlement stays #1677.
+4. **What a home does:** its folk start friendly (+25) and it is written into the record of places the map, compass
+   bar and Ledger read. No spawn, respawn or kit from it.
+5. **Own kind starts friendly** (+25), whatever the townsfolk's prejudice, since towns now hold Kobolds and Illagers
+   among others.
+
+## Crafting stations: tiers, trays and workrooms ([#2136](https://github.com/cybersicilian/exilecraft/issues/2136), 2026-12-03)
+
+Ian: "I don't want any system at that level to use a bland crafting grid; and I want every component to have a
+handful of tiers to create a clear progression of improvement (that require a higher world tier and skill level to use
+properly, and craft superior goods and have perhaps more slots to craft more advanced things). At sufficiently high
+tiers, we can even start having multiblocks." Then: "all diegetic processes need their own dedicated workroom."
+Knapping and clay forming stay as they are. Design and every family's ladder: [crafting-stations.md](../crafting-stations.md).
+Built: the station-tier mechanism (`libs/exile-rules` `rules/station/`, `crafting/tier/`); the joinery's four tiers in
+`exile/station_ladders/joinery.json` with the grand table a **multiblock** (a Create press and deployer touching it) and a
+**dedicated workroom** from tier 2; and a **parts tray** read as a bill of materials and worked with strokes, kept for
+the artisan families. Each of them has an issue: kitchen #2129, Arcana #2130, smithy #2132, lab #2133, apothecary
+#2134, textile #2135.
+
+Defaults taken (rule 10; Ian can overrule any):
+
+1. **The stump keeps its grid.** It is Act 0, beside knapping and clay forming, which Ian left as they are.
+2. **The workroom counts from tier 2.** Tier 1 works anywhere, so the early game needs nothing new; without its room a
+   station works as tier 1.
+3. **Every gate is soft.** A tier past the crafter's act counts as ten skill levels short per tier, and below a tier's
+   level the grade drops one step per ten levels and its recipes may botch (`ReachRules`). Nothing is refused.
+4. **Grade means less waste** for goods that carry no grade of their own: Fine, Superior and Masterwork give a 10, 20
+   or 30% chance of one more of a stackable result. Grades on Tinkers parts and dishes come with the smithy and kitchen
+   ladders.
+5. **Tier 2 of the workbench is a grindstone at its side** in the joinery: a vanilla block every act has, the edge
+   tools' whetstone. The grand table's parts are Create's press and deployer, the "Create-driven" parts #723 named.
+6. **Chipped's carpenter's and mason's tables and Tinkers' stations keep their menus** (rule 4) until Ian says otherwise.
+
+**Ian's card (2026-12-03):** the stump keeps its grid; the workroom counts from tier 2; Chipped's tables and Tinkers'
+stations keep their menus (rule 4); the smithy is a room of its own (#1186), with the anvil, forge, quench trough and
+grindstone as its parts (#2132).
+
+**Then Ian:** "shit like the Loom from Vanilla should be subsumed into the modded stuff where possible." A vanilla
+block's job moves onto the modded station that does it, and the vanilla block is hidden. The Tailoring loom
+(`exile:loom`) becomes Chipped's loom table, with banner patterns as a step there (#2135); the other vanilla utility
+blocks are swept by #2153. A vanilla block stays only where nothing modded does its job (the joinery's grindstone).
+
+**Grids stay for general crafting (Ian, 2026-12-03):** "the crafting grid can still be used, it's just for these
+artisinal processes, I want something else." The joinery benches (workbench, engineering bench, grand assembly table)
+are general crafting, so they keep their grids, tiered: a tier sets the ring the bench works to (3x3, 4x4 with its
+grindstone and joinery, 5x5, 6x6 with the press and arm), cells past it lie idle, coins and the ring skills of #723
+still inlay them, and grade and the soft botch come from the tier (`crafting/TierWork`). This revives #700 and #723 on
+the tier mechanism. Trays and hands-on steps are for the artisan families (#2129-#2135); real carpentry (furniture,
+joinery as a craft) counts as one, under the carpenter's shop (#1187). The tray's upgrade in place goes with it.
+
+## The Splinter Matriarch's shatter and phase two ([#2047](https://github.com/cybersicilian/exilecraft/issues/2047), 2026-12-03)
+
+Ian: "continue" (after slice 1). The plan's § The shatter and § Phase two, built; these are the defaults it left open:
+
+1. **Routes home are two speeds, chosen by distance to a peg**: a splinter within 8 blocks of a standing strand's low
+   peg runs up its line and home along it (0.6 block/tick); the rest crawl straight home over floor and walls (0.15).
+   No full rail graph yet: this keeps the plan's point (a web cut down sends the swarm crawling, so more break and more
+   of her comes off) without one.
+2. **With no strand standing she shatters and reforms on the floor at the centre**, not at the knot (there is nothing
+   to hang from); a strand snapped under her mid-shatter does the same.
+3. **Only a blow breaks a splinter**, or her calling the stragglers in: walls, water and falls never do, so no splinter
+   takes her health without someone's doing.
+4. **Her exposure (×1.25 for 30 ticks) follows every reform**, the converge's too, not only a shatter-run's: wait where
+   she is going is the one lesson for both.
+5. **A shatter-run goes to another strand, or to the floor 4 blocks short of her target** (30% of runs, or when no
+   other strand stands); walls are not run destinations: she reaches them by her own scramble when no strand stands,
+   and in phase two leaves them only by a run.
+6. **Converge splinters can't be hit** (only a ridge on a line stops one, #2048), and the converge comes at most every
+   15 s.
+7. **Phase two keeps her floor bite and her phase-one strikes** (pounce, venom, web, brood): the plan's table lists
+   brood; the abilities Ian asked for apply in every phase.
+8. **The splinter is its own entity** (`exile_frontier:splinter`), drawn from the splinterling's model as the plan
+   says, rather than a flag on the splinterling: it shares nothing of the splinterling's behaviour. No bestiary page:
+   it is a piece of her.
+
+## The Splinter Matriarch refined: stances, grip, a swarm of her own (2026-12-03)
+
+Ian: "Let's start refining the Splinter Matriarch boss fight". Once her wall abilities were in, she could use all nine
+of her phase-one moves from her web, a wall or the floor, so snapping her strands only took two moves away. Ian's cards:
+
+- **Split by stance.** On her web: volley, drop-bite, brood (pluck with #2048). Off it: pounce, venom spit, web shot,
+  brood, and her bite on the floor. Which strands a group leaves standing decides which of her moves it faces.
+- **Legs are her grip.** Four legs gone and she can't hold a strand or a wall: she falls Dropped and fights from the
+  floor. Melee gets its own road to her drop windows beside the pegs (rule 13, many roads). The shatter's reform
+  regrows them. This replaces #2096's "no pounce on four".
+- **Phase two is the swarm's own:** shatter-run, volley II, converge, pluck, brood, plus her bite.
+- **Defaults confirmed:** the fixed heart-hollow arena, broken splinters costing her health (12% at most), and
+  Shardglass's Unbinding.
+
+The shared piece: `BossParts.mend` and `Limbs.regrow`, so any parted boss can heal a broken zone or regrow its limbs.
+
+## Skill passives reworked (2026-12-03)
+
+Ian: "each skills passive bonuses needs reworked and rebalanced to be better", then: "there may be overlap between
+skills, and higher priority skills get more general passive bonuses, while lower priority skills get more specific
+(but often times, more specialized and higher value) bonuses". docs/progression/passives.md, `tools/skills/passives.json`.
+
+- **By default:** every bonus a skill's level raises is read by code. Most were text only (177 of 282); a data-read
+  engine (`skills/passive/`, fourteen kinds: attribute, harm, damage, drops, dig speed, use speed, healing, noticed
+  later, shot speed, stamina, wear, effect time, ingredient back, or a system's own) makes a new one data only. 42 rows
+  still wait on their system (#1001, #916).
+- **By default:** the figure follows the skill's importance rank: ranks 1 to 3 take the standard figure and reach
+  widely (Mining every pick break, Hunting every beast, Construction's reach always on); rank 4 takes 1.5 times it and
+  rank 5 about twice, each on one source or situation (Digging's shovel 75%, Doing Time bare-handed 100%, Pest
+  Control 100% on vermin). `passives.py --check` holds every row to the ladder.
+- **By default:** overlap is allowed and adds up; accidental copies were moved to their own skill (the chest find is
+  Rummaging's, not Exploration's).
+- **By default:** digging speed is an attribute now, so the client digs at the speed the server decides (the old
+  server-only bonus was never felt); one or two bonuses per skill; #1485's attributes went where the verb is
+  (Mining underwater, Construction reach, Swimming breath and speed, Agility safe fall and step height; Falling
+  raises safe fall twice as far).
+- **By default:** new small readers: Farming replants a ripe crop for a seed, Hugging heals the one you hug, a lick
+  of salt gives stamina back, a night's sleep heals, a fed bird may drop a feather, a sneeze shoves what's in front.
+
+## The economy runs live in SpacetimeDB, at full fidelity (2026-12-03, Ian's calls)
+
+1. **Follow the simulation live.** Ian, of the economy page that read only the save file: "That's not what I
+   specified; I specified that it should follow the simulation live using SpacetimeDB." The economy has its own
+   database on Maincloud, `exilecraft-economy` (`libs/exile-sim/economy`). The page subscribes with the SpacetimeDB
+   client SDK and redraws as rows change. The save file is a labelled fallback, and sample towns always sit under a
+   "Sample data" banner.
+2. **The simulation is the truth.** Ian: "When the chunks aren't loaded, the simulation should still continue; and when
+   the chunks are loaded, it syncs to what the player sees, but the point is the simulation should be high fidelity to
+   'reality'."
+   - The database runs every person's day on the game's clock (`econ::life`): work in station steps paced by level and
+     mood, wages, eating, buying from their own purse, caravans that take the road's time.
+   - The game sends its shape, its clock and its players' changes, and reads stores, treasuries and purses back.
+   - A town read back no longer runs its own economy (`Settlement.SIMULATED`).
+   - docs/economy.md § What runs where has the details and the simplifications, each with an issue (#2206-#2208,
+     #2210-#2212).
+3. **Publishing to Maincloud stays Ian's word**, asked in his own session before the first publish (docs/spacetime.md).
+
+Defaults:
+
+- A separate database, so the world-history module stays off Maincloud until #1773.
+- Every table is public to read and written only by reducers; a world is shaped only by its owner and run only by the
+  clock.
+- The clock runs a hundred ticks every five seconds. It runs on from the game's heartbeat for a minute, then stands
+  still while the game is off.
+- 60 days of prices are kept.
+- The market and wages are first come, first served, person by person.
+
+## Knapping forgives as whittling does (2026-12-04, Ian's call)
+
+Ian: "Knapping should be as forgiving as whittling". A strike into the head used to ruin the stone on the first
+wrong chip; a knife cut into a whittled piece only nicks it. Knapping now takes whittling's rule as it stands:
+
+1. **A strike inside the head nicks it.** The chip is gone and the head stays on its way. The stone breaks at the
+   third nick (`KnapGrid.BREAK_AT`), which is `CarveGrid.SPLIT_AT`, so the two can't drift apart.
+2. **The finished head is graded by its nicks**, by whittling's own table (`CarveGrid.grade`): clean is Superior (a
+   masterwork chance at high Smithing), one nick Plain, two Rough. Without the grade a careless knap would cost
+   nothing and knapping would forgive more than whittling. The head reads "Plain, knapped by …" (`Craft.KNAPPED`);
+   one stamp (`Medium.stamp`) grades knapped, whittled and carved parts alike.
+3. **Cycling heads** offers any head with fewer than three of its chips knocked off, so a nicked stone can still
+   turn to another head.
+
+By default: a knapped head records no missing pixels the way a whittled one does (`Carved`), because the 8x8 chip
+grid is not the item's sprite. The grade is its record.
+
+## Sticks: sneak-use lays one to whittle, a plain use plants a post (2026-12-04, Ian's call)
+
+Ian: "make it shift click to lay down, normal right click to place as a stockpile". Before, a sneak-use with a stick
+did both: it laid the stick to whittle only with a knife in the other hand, and otherwise planted a stockpile post.
+
+1. **Sneak-use** a stick (or a bone) on the top of a solid block lays it to whittle or carve, with no knife in the
+   other hand. The knife is needed only for the cutting (Exile Tinkers `act0/knapping/KnapEvents`).
+2. **Plain use** of a stick on the top of a solid block plants a stick post, once the block itself has had its say,
+   so a chest still opens and a stump still takes the stick (Exile Core `storage/StockpileEvents`, phase
+   `ITEM_AFTER_BLOCK`).
+
+## Duplicate and clashing grid recipes (2026-12-04)
+
+Ian: "Go through and identify duplicate crafting recipes and remedy", and "Polymorph won't work unfortunately because
+of how we've reworked the crafting system": our stations pick the recipe themselves, so two recipes that take the
+same items leave one item unmakeable. `tools/progression/check_duplicate_recipes.py` reads the live recipe set (jars,
+our data over them, failed conditions and recipe rules dropped, Almost Unified's rewrite and the station each recipe
+falls to applied) and finds the clashes. By default:
+
+1. **The most specific match wins** (`StationAssignments.pick`, both the stations and your own grid). A station's own
+   recipe still beats one it can also do; then the recipe whose ingredients accept the fewest items; then the id.
+   Vanilla took the first match in the recipe manager's order, so a narrow recipe (acacia logs to an acacia beam)
+   lost at random to a broad one (any log). Now the narrow one wins on its own items and the broad one makes from
+   the rest. This alone settled 233 of the 331 clashes.
+2. **A duplicate goes** (the same items make the same item): kept is our own recipe, then the item's own mod's, then
+   vanilla's, then another mod's; our rewrite of a mod's recipe (what a merge left) goes first. **A subsumed recipe
+   goes** when another makes the same item from those items and more. Both are listed, each with the recipe kept, in
+   `exile_core/exile/recipe_rules/duplicates.json` in the progression data pack.
+3. **Our own clashing recipes take a distinct shape**: the rod holder is three sticks and string (the splint keeps
+   two); the coffin has slab ends (a ring of planks is the chest); the Artificer's bestiary adds a bone (book, ink
+   and feather is the book and quill); the betrothal ring is four gold nuggets and an amethyst shard (gold and
+   amethyst is Iron's divine pearl).
+4. **Mod bugs are fixed in place**: Rocketnautics' three regolith slabs used the stairs pattern (now a row of three,
+   six slabs); Mystical Agriculture's mirrored flower-essence pairs are `cucumber:shaped_no_mirror`.
+5. The clashes left between two mods' recipes (furniture pouffes and Handcrafted sheets, Hearth & Timber boards and
+   Macaw's plank paths, Create Casing shafts and Hearth & Timber beams, ...) are listed in `known_conflicts` against
+   their issue (#2231); `regen.sh --check` fails on any new one.
+6. **#2231, first pass**: Handcrafted's sheets are three carpets (the thin cloth; three wool stays the pouffe and
+   the sleeping bag); Macaw's plank paths are two slabs side by side (one slab stays the Hearth & Timber board);
+   Create Casing's wooden shafts are three stripped logs in a column for twelve (Ian; two stay the beam);
+   Macaw's louvered shutters are three slabs with a stick beside the middle one (three slabs stay Quark's vertical
+   slab); the monstrous tire takes a full ring of rubber, the AP shell a steel tip set in lead. Cut: Quark's easy sticks (two
+   logs are the grapevine stem), Farm & Charm's cooked beef from minced beef (it cooks to the patty), vanilla's red
+   dye from a rose bush (it gives Candlelight's roses). Replacements are `exile_core:dedupe/<ns>/<path>` recipes,
+   the originals in `duplicates.json`'s `remove`.
+
+## MineTorio's map screen folds into the atlas (2026-12-04)
+
+Asked whether MineTorio's radar map screen should go too, with its layers moved into the atlas, or stay as the
+factory's own instrument, Ian answered "Fold into atlas" (#2105). What it did, and where it went:
+
+- **Layers in general:** Exile Core's `map/MapLayers` takes marks, chunk washes and right-click orders from any system;
+  the atlas and its minimap draw them (Wilderness `client/AtlasLayers`).
+- **Charted nests:** the radar's pulse now charts every nest in its reach for the atlas (`pollution/NestChart`, one
+  chart per dimension shared by all, as a Factorio force's map), drawn as the nest's block in a red ring.
+- **Pollution:** Exile Core's air, as a sooty wash per chunk (MineTorio's own pollution is off). The client asks for
+  the ground in view once a second, 16 chunks each way at most (`pollution/AirMap`).
+- **Map tags and display panels:** read from MineTorio's map while the atlas is open (`compat/client/MineTorioMapLayer`).
+  New tags are not made any more; the atlas's banners and landmarks are its pins.
+- **Spidertron orders:** right-click on the atlas with a connected remote in hand; Shift adds a stop.
+- **Trains:** nothing to fold; MineTorio's trains are cut (Create's run the rails).
+
+## Seasons for players and towns (2026-12-04)
+
+Ian: "If seasonal gameplay is going to be part of the game, then we need ways to mitigate and support it both from the
+player but from the simulative NPC layer too." The design is [docs/seasons.md](../seasons.md). Asked as cards the same
+day:
+
+1. **Lean months: famine can kill.** Hunger lowers mood, the unfed leave, a famine is reported to the realm, and a long
+   famine kills the starving, elders first; specialists eat first, a player's spouse eats from the player's house
+   (#2239).
+2. **War season: soft.** Spring musters, levies go home for the harvest, winter campaigns allowed at a cost in men and
+   stores (#2240).
+3. **Winter cold for players: keep it to storms.** No body-temperature system; winter presses through food, migrants
+   and blizzards.
+
+Made by default: monthly yields average 1, so a year's output is unchanged and only its timing moves (#2237); yield
+sits on the commodity and applies to production from the land; one preserved good, `stores`, and one preserver trade
+(#2238); the same season-scaled spoilage for players' rooms and towns (#84, #2207); no granary cap at first; no new
+player block.
+
+## Settings wholly in the Ledger (2026-12-04)
+
+Ian: "I want you to skeumorphize fully the settings page as part of my journal." Made by default, closing #1417's
+items 2-5:
+
+1. **Nothing leaves the book but a shader pack's own menus.** Sodium's every video page, shader packs, resource packs,
+   difficulty and its lock, skin layers, online switches and language are drawn on Settings spreads (Video, Packs,
+   Game). Each shader pack draws its own option menus, so "This pack's own settings" still opens Iris's screen.
+2. **The Mods link is cut**, under the no-mod-names rule; the title screen keeps NeoForge's Mods button.
+3. **The pack's client configs get an Extras spread**, read from every Exile client config, so a new one shows up
+   without a page of its own (named by `exile_core.ledger.settings.config.<file>.<path>`).
+4. **The title screen's Options opens the book too**, with only its Settings chapter, over the panorama.
+5. **Resource packs apply on page turn or close** (one reload), or at once from "Put them in now"; sliders that rebuild
+   (Sodium's, the configs') set on release.
+
+## Streams fitted to the land, the way Streams Reflowing shows them (2026-12-01)
+
+Ian, 1 Dec, after the running-water boot: "You REALLY need to be emulating the streams mod better". The gap, judged
+from Streams Reflowing's public gallery and its config's descriptions (its code is still unread: its notice keeps it
+to collaborators the author names): our streams sat in 3 to 5 block trenches on straight Bezier paths, as flat pools
+with full-block steps, between stair-cut banks. Calls made with defaults (`docs/worldgen.md` § Water):
+
+1. **Each stretch is fitted to the land** (`Reach`). The plan's 32-block cells say where water goes; the path between
+   them takes the low ground (read on an 8-block lattice), winds within the valley floor, and its water follows the
+   ground down: flush with the land, never rising. Trenches only where a ridge must be crossed. `bow` now scales the
+   winding.
+2. **Steps slope or fall** (`Spill`). A one-block step spills over the lower water as a sheet of flowing water (the
+   surface slopes over seven blocks), two or more falls as a curtain into a plunge pool. Every block holds what
+   vanilla's spreading would give it, so nothing moves when a chunk wakes: fluids stay finite and still at rest.
+3. **Shores read as old water** (`Shores`): bars and islands on wide reaches, gravel and coarse dirt at the
+   waterline, grass back over cut dirt, bankside grass, ferns and (warm) sugar cane, lily pads on slow water, seagrass
+   in pools. Vanilla plants only; no new blocks or materials. Banks are cut only where ground is steeper than one to two
+   blocks a block (the lean wanders), not stepped into a fixed stair.
+4. **A denser network:** `stream_area` 8 (was 12), so most small valleys carry a stream as in the gallery. Widths
+   stay as Ian set them (about 4 blocks at a head).
+5. **Alive on the client** (`client/stream`): foam and spray at falls, bubbles and froth riding the current, leaves
+   and twigs drifting down, a fall's roar, all from vanilla's block sampling on low odds with particle caps; our own
+   sprites drawn by vanilla's rules.
+6. **Not done:** a frozen stream's steps stay as ice terraces (a sheet over ice would run off); Sodium's look at the
+   turned flow is still unchecked (#1579).
+
+## Rivers in valleys: wider, cut banks and floodplains, gorges and true falls (2026-12-01)
+
+Ian, 1 Dec, after the fitted-streams boot: "Those are still very unimpressive rivers compared to the streams mod",
+then "Look at the bytecode of the river mod for its generation techniques and use that as inspiration". Streams
+Reflowing is all rights reserved and its licence forbids reverse engineering, so its bytecode stays unread. The
+techniques come from delvr's original Streams instead (MIT, github.com/delvr/Farseek-Mods, read as source and not
+copied), and the targets from Streams Reflowing's public gallery: wide rivers whose whole surface runs, streams in
+winding valleys with stone showing, tall waterfalls into pools. Calls made with defaults (`docs/worldgen.md` § Water):
+
+1. **Wider:** about 5 blocks at a head, 9 at 100 cells, 11 for a river, 24 at the widest (`min_half_width` 2.2,
+   `width_scale` 2.4, `width_area` 100, `max_half_width` 12); up to five deep.
+2. **Valley sides by the bend** (`Reach.rise`): a straight run's side rises about a block a block; a bend's outside is
+   a cut bank up to 2.5 a block, its inside a floodplain level with the water before it rises gently. This is Streams'
+   meander cross-section. Cut at most `tunnel_cover` by the water, tapering to nothing 12 blocks out, so it never
+   leaves a step where it stops.
+3. **Gorges, not culverts:** `tunnel_cover` 8 (was 5), so a stream cuts open through more ground before it tunnels.
+4. **True falls:** where the land falls steeply the profile reads the ground itself rather than the 8-block lattice,
+   so a stream holds to a cliff's lip and falls from it (it used to cut a stepped notch). A fall of three or more digs
+   its plunge pool half as wide again as the stream (Streams makes falls of three or more, with pools).
+5. **Kept as they were:** running water's heading and the spill sheets (they already give the flowing, sloped surface
+   the gallery shows); the particles; bars and islands.
+6. **Not taken:** Streams' alternating meanders by cell parity and its fixed-level segments (our reaches follow the
+   ground); its invisible air-flow blocks (our water block keeps its own heading).
+
+## Streams branch meets main: widths and two kinds of shore (2026-12-04)
+
+The streams branch (fitted reaches, valley sides, stream shores) and `main` (#1579's widths, #1581's flowing rivers,
+#2243's lake shores) changed the same knobs apart. Calls made with defaults:
+
+1. **Widths are #1579's** (Ian's later word, 2 Dec: "generally wider"; only creeks as narrow as 4): half-width
+   0.4 + 1.7 a square root, 32 at the widest, a test holding it (`onlyHeadwatersAreNarrow`). The branch's 1 Dec
+   widths (5 at a head, 24 widest) are dropped.
+2. **The branch's denser network and deeper cuts stay**: `stream_area` 8 and `tunnel_cover` 8 (gorges). `width_area`
+   follows `stream_area` to 8, so a headwater is still about 4 wide; a river (200 cells) comes out about 18.
+3. **Two shores, two classes**: `Shores` dresses a stream's banks (bars, islands, grit, plants); `LakeShores` raises a
+   rim of land round a lake standing over lower ground. Lakes are painted from `Channel.lakeAt` before the valley
+   sides are shaped, so a lake's columns are never cut as a stream's bank.
+
+## Carts like Eco: controls, weighed holds, visible loads (2026-12-04, Ian's call)
+
+Ian: "vehicles like this really should work like eco"; "keep storage balanced like in eco and limited; and have it be
+visual". Details in `families/vehicles.md` § "Carts work like Eco's"; check in a client: #2246.
+
+1. **Use the vehicle, no hidden key.** Use takes hold or lets go (the horse you ride, if you ride one); sneak-use
+   opens a goods cart's hold; a cart someone else draws seats you. Astikor's R stays as a shortcut. Driving from a seat
+   with WASD (Eco's other half) declined: pulling on foot already steers it.
+2. **Slots and weight, in stone blocks.** Barrow 9 / 48, hand cart 18 / 96, supply cart 27 / 256; metal 2, stone 1,
+   wood ½, soft ⅒, items 1/16 (ingots ¼). Guessed from the block's sound, tags override. Defaults applied; tune in
+   `VehicleKind` and `#exile_core:load/*`.
+3. **A load drags**: up to 30% slower at full, 60% for a person pulling the animals' supply cart.
+4. **The load is a pile as big as the weight**, layer by layer from the middle out, heaping over the boards when full.
+
+## Unwired perks stay in the draft (2026-12-04, Ian's call)
+
+Only 138 of the 1,194 skill perks act yet; the rest are deferred in `exile/perk_status/deferred.json` under #1818-#1821, #1837 and #2233. Asked whether the level-up draft should deal only perks that act until the rest land, Ian said "No, keep offering". The draft keeps dealing every eligible perk; each one's verb lands under its issue. Feats are all wired (38 of 38, `check_traits.py`).
+
+## Structures from models; Olsyippius, Grand Aester, the Mines of Thanok (2026-12-04, Ian's calls)
+
+Ian: "we need to build out more structures and structure diversity. could we do 3d modelling with chatgpt and then
+convert those into structural analogues and create that into a workflow?", and three places to flesh out. Workflow in
+`docs/structures-from-models.md`; places in `docs/places/`.
+
+1. **The workflow** (default): ChatGPT draws the concept and an orthographic view (it makes no meshes); the mesh comes
+   from image-to-3D (Blender MCP `generate_3d`) for rough masses or from a Blender kit for regular architecture;
+   `tools/structures/mesh_to_blocks.py` turns it into a vanilla template with stairs, slabs and walls from half-block
+   cells and materials from a per-site palette. Placing templates in worldgen: #2262; first real model: #2263.
+2. **Olsyippius is a free port** (by card): harbour houses answering to no faction; Companies' realm houses can take
+   a seat. Its verb is *ascend*: the one built road from the sea to the Welkin (#2265).
+3. **The Adherents are the faith of the returning Light, a fifth core faction, and the Vigil hides inside it** (by
+   card). Grand Aester's verb is *absolve*: pardons through the crime system's pardon (#2266).
+4. **Thanok's underclass are Runehands**, the existing species (Ian: "runehand instead of dwarf"), so realms rule 5
+   stands. **Their overseers serve Kaplan's Core** (by card): Thanok's iron goes down to the Hearth. Its verb is
+   *unchain* (#2267).
+5. **Terraced capitals** (default): Grand Aester and Olsyippius's tiers share one new `CityPlanner` layout (#2264).
+6. **Claude models, ChatGPT draws** (Ian, 2026-12-04: "use ChatGPT and you start modelling it yourself"). No
+   image-to-3D: ChatGPT draws the concept, elevation and an architect's sheet; Claude scripts the building in Blender
+   from `tools/blender/kit.py`. The first piece, the Basilica of the Lens, closed #2263.
+
+## Rhev Boul's Emporium (2026-12-04, Ian's calls)
+
+Ian: "Rhev Boul's Emporium of Mystical Supplies and Sundries is a magical store that can appear through any door
+randomly on occasion." Built in Exile Legends `emporium/`; [docs/emporium.md](../emporium.md).
+
+1. **The door rules are Ian's** (his words): never behind the same door twice, never within 4 chunks of the last door,
+   never two at once, never twice within an in-game week, and open until everyone has left the shop. In code
+   (`DoorRules`), not data.
+2. **The stock is random junk** (Ian: "a vast variety of random crap a la Terraria's Traveling Merchant ... imagine a
+   dirt block with Infinity on it"): any obtainable item up to the shopper's act (one lot may be from the next act),
+   with absurd enchantments, grand names and provenance lines. "Nothing strictly overtly useful."
+3. **Curios kept** (by card): Lawn Flamingo (draws his door), Disco Ball (townsfolk dance; their town's mood +5 next
+   day), Kazoo (farm animals follow you for 30 s). The other thirteen proposed were declined.
+4. **An intro cutscene** (Ian: "rhev boul needs an intro cutscene"): once per player, first visit, boss-intro bars
+   and a name card, "Rhev Boul, Purveyor of Sundries" (default: a Borderlands character card played for laughs).
+5. **Defaults where Ian skipped the cards:** coins only (no odd bargains); a blow gets you thrown out and banned for 90
+   days, he can't be hurt in his shop; first act 1; a 2% chance a door, ×4 within 32 blocks of a flamingo; markup ×3.
+
+## Formed multiblocks (2026-12-05, Ian's cards)
+
+Moved to `docs/progression/design-calls-multiblocks.md`.
+
+## Emergent dungeons: delves from the history (2026-12-05, Ian's card)
+
+Ian: "Emergent dungeons and questlines." Every storied site the history leaves is planned as a delve (`story/delve`,
+[docs/emergent-dungeons.md](../emergent-dungeons.md)); his calls on how they are held and built:
+
+1. **Who holds a delve with no beast: its own dead** (recommended). The named dead in its graves rise as restless dead,
+   so the fight is the history's. Lairs keep their beast. Issue #2346.
+2. **Which sites: every storied site, with interiors in a dimension of their own** (Other): "I'm cool with storied
+   sites getting it, but I'd actually consider doing interiors in a special interior dimension that connects to rooms
+   by immersive portals and is quasi procedurally generated." Read as: the shell stands at the site in the overworld;
+   its doorway is an Exile Portals window (our constrained see-through portals, #1572; Immersive Portals stays out,
+   #1228) into a plot in an interior dimension, as factory buildings do, where the rooms are laid from the delve's
+   plan with seeded variation. Issue #2344.
+3. **Builders: template shell, code rooms** (recommended). Shells are templates per shell and culture
+   (`template_site`, structures from models); rooms are laid in code from the plan.
+
+## Multiblock plans (2026-12-05, Ian's card)
+
+Ian: "we do need a standard way to go ahead and actually start facilitating multiblock management - some sort of
+blueprint viewer (ooh, can we use minetorio's blueprint system?)". The full text is in `docs/multiblocks.md` § "Plans:
+one viewer for every multiblock". Issue #2376.
+
+1. **MineTorio's blueprints are the viewer and the builder.** An adapter in `exile-compat` turns each definition in
+   `exile/multiblocks/` (with #2298's sized templates) into a MineTorio blueprint. Players get its 3D preview, its list
+   of blocks needed and its ghosts. Exile writes no viewer of its own, and MineTorio's jar is not changed.
+2. **Plans from Act 1** (by card). A read-only plan book, one page per multiblock (and per size), made from paper and
+   charcoal at the workbench (default). It places ghosts that the player builds by hand, so the Act 1 kiln and bloomery
+   can be planned. Capturing and editing layouts and robot building stay at Act 6 with MineTorio's blueprint (#1336).
+3. **Defaults:** each tag key becomes the tag member the player carries the most of, or the tag's first member if
+   they carry none. A page copies out as a blueprint code for Act 6 books and the library. The cue kit's `want` ghosts
+   still serve frames started without a plan.
+
+## Liquid Resonance is harvested and made (2026-12-05, Ian)
+
+Tracked in #2387.
+
+Ian: "liquid xp should be a harvestable and producible good, and this is actually one form of 'infinite' I'm fine with
+ahead of act 7". The pack's liquid XP is Liquid Resonance (CEI's `create_enchantment_industry:experience`, R7 and
+R10). Until now it was made (the interim mixer recipe, the garden, the blood altar) but never harvested: no XP orb
+spawns (rule 8) and the Experience Lantern was cut. Calls made, defaults applied:
+
+1. **Rule 5 gets a second exception, for the fluid only.** Liquid Resonance may come from an endless source before
+   Act 7, as the cobblestone generator does. Nothing else loosens: a kill room's drops, infinite water and lava, ore
+   generators and duplicators keep their Act 7 gate. Later passes must not cut the lantern or the berry recipe as
+   "infinite before Act 7" (README rule 5 names them).
+2. **Harvest: the Experience Lantern, back at Act 3.** Options were (a) CEI's lantern fed by Core; (b) the mechanical
+   grindstone as a mob grinder (CEI 2.4.2's grindstone only hurts a player who touches it, so it would be a new
+   machine); (c) turn CEI's deployer and crushing-wheel XP back on (they drop experience nuggets, which are cut).
+   Applied (a): no orb joins the level, and Exile Core (`compat/resonance/ExperienceLanterns`, from
+   `event/VanillaXpRemoval`) pours what the orb carried into the nearest lantern within 8 blocks, 1 mB a point (CEI's
+   rate), then the next lantern; with none in reach it is lost as before. Every XP event feeds it: a kill, a mined
+   ore, a smelt, breeding, fishing. Players still never gain or spend vanilla XP. Recipe: resonium dust over glass over
+   a copper casing (CEI's took an experience block and a sponge, both gone), Engineering 15. The Experience Hatch stays
+   cut (it drained player XP). GameTest `ExperienceLanternGameTest`.
+3. **Produce: Resonance Berries in the heated mixer.** 4 Resonance Berries (Ars' sourceberry, an Act 0 bush) make
+   50 mB, with no water (water is finite, `docs/worldgen.md`). Options were berries, or making the amethyst + lapis
+   recipe renewable; berries won because they are a crop the player already grows, so a berry patch is the endless
+   source the exception allows.
+   The amethyst + lapis recipe stays until Resonium refining replaces it (#81).
+4. **A good.** The Liquid Resonance bucket joins the `resonance_goods` commodity, so towns buy and sell it.
+
+## Vanilla work blocks out, every multiblock upgraded (2026-12-05, Ian's cards)
+
+Recorded in [design-calls-upgrades.md](design-calls-upgrades.md): cut all 14 vanilla work blocks and move their
+verbs; per-act upgrade grades with Oritech's addons as Act 7 (an exception to rule 2, for upgrades only); every
+multiblock family on Oritech's model; rework a structure rather than shrink a multiblock.

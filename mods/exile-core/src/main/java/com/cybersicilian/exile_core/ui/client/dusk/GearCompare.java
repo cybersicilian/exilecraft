@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.ui.client.dusk;
 
+import com.cybersicilian.exile.rules.sense.Figures;
+import com.cybersicilian.exile_core.skills.Senses;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskCard.Card;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -102,7 +104,8 @@ public final class GearCompare {
             if (other == null || Math.abs(f.value() - other) < 0.005) continue;
             double more = f.value() - other;
             boolean good = more > 0 != f.smallerIsBetter(SMALLER);
-            lines.set(i, lines.get(i).copy().append(Component.literal((more > 0 ? " ▲" : " ▼") + Figure.format(Math.abs(more)))
+            String share = Figures.showsShare(Senses.precision()) ? " (" + Figures.share(more, other) + ")" : "";
+            lines.set(i, lines.get(i).copy().append(Component.literal((more > 0 ? " ▲" : " ▼") + Figure.format(Math.abs(more)) + share)
                     .withStyle(Style.EMPTY.withColor(good ? BETTER : WORSE))));
         }
     }

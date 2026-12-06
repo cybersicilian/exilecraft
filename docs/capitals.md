@@ -62,11 +62,11 @@ In all, **5,995 Jev calls, 15,191,698 input tokens, $0.638** (Jev 1.14 at $0.042
 - **Planned once, laid per chunk.** One structure piece per chunk replanning from style and seed (cached), instead of a piece per building, keeps the start small to save and lets every block (lamps, banners, roofs over the street) be drawn by whichever chunk holds it.
 - **Rooms are data.** Every room is a template of roles and spots, so Jev can change it and a datapack can too; decor comes from the per-culture palettes with vanilla fallbacks.
 - **Hostile citadel.** The Hollowed capital spawns its illagers persistent: it is the late raid target of the Hardlands.
-- **Vanilla loot for now**, village and outpost tables; their own tables by room kind are #1687.
+- **Loot by room kind, held to the ring's act (#1687).** Every chest (and every kitchen's barrels, and the plunder store's barrel) names its own table, `exile_wilderness:chests/capital/<culture>_<room kind>`: treasury, royal chamber, library, armory, forge, guard post, footlocker, clinic, weaver, carpenter, home and kitchen for the Settlers (act 1); the Provost, astronomer's desk, chart archive (a chest added for it), observer cell, infirmary, storeroom, home and kitchen for the Starwatch (act 3); the relic vault, warlord, captain, armory, forge, plunder store, raider, crypt and kitchen for the Hollowed (act 5). The tables are generated from `tools/progression/site_loot/capitals.json` by `site_loot.py` (as the Sunken Foundry's are), so they follow the structure loot rules: no vanilla gear, emeralds or XP, nothing cut or of a later act, coins by the act's worth (a treasury or vault triple, a kitchen none). Buildings no longer carry a loot table: every chest names its room's. Change a table in the site file, then run `python3 tools/progression/site_loot.py capitals`.
 
 ## Open work
 
 - #1684 In-game look pass (not booted by an agent).
 - #1685 Seat each capital at its realm's seat in the lore ledger.
-- #1686 The Settler and Starwatch capitals as living Commons towns.
-- #1687 Loot by room kind, held to each ring's act; regenerate the progression ledger.
+- #1686 The Settler and Starwatch capitals as living Commons towns. Since 2026-12-05 each is founded as one town at
+  its middle (`#exile_commons:one_town`, docs/townsfolk-and-merchants.md); room typing and the hub role remain.

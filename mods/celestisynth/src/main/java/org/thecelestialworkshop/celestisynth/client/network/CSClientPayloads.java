@@ -65,17 +65,12 @@ public final class CSClientPayloads {
     }
 
     public static void animatePlayer(int layerIndex, ResourceLocation animId, AbstractClientPlayer player) {
-        ModifierLayer<IAnimation> layer = switch (layerIndex) {
-            case LayerManager.MAIN_LAYER -> CSAnimator.animationData.get(player);
-            case LayerManager.LOW_PRIORITY_LAYER -> CSAnimator.otherAnimationData.get(player);
-            case LayerManager.MIRRORED_LAYER -> CSAnimator.mirroredAnimationData.get(player);
-            default -> throw new IllegalStateException("Invalid layer index!");
-        };
+        ModifierLayer<IAnimation> layer = CSAnimator.layer(player, layerIndex);
         if (layer == null) return;
         @Nullable PlayerAnimationContainer animation = CSPlayerAnimations.byId(animId);
         if (animation == null) Celestisynth.LOGGER.warn("Failed to capture animation for server sync: {}", animId);
-        if (layerIndex == LayerManager.MAIN_LAYER) AnimationManager.playAnimation(null, CSAnimator.mirroredAnimationData.get(player));
-        if (layerIndex == LayerManager.MIRRORED_LAYER) AnimationManager.playAnimation(null, CSAnimator.animationData.get(player));
+        if (layerIndex == LayerManager.MAIN_LAYER) AnimationManager.playAnimation(null, CSAnimator.layer(player, LayerManager.MIRRORED_LAYER));
+        if (layerIndex == LayerManager.MIRRORED_LAYER) AnimationManager.playAnimation(null, CSAnimator.layer(player, LayerManager.MAIN_LAYER));
         AnimationManager.playAnimation(animation == null || animation == CSPlayerAnimations.CLEAR ? null : animation.asAnimation(), layer);
     }
 

@@ -35,6 +35,8 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
     @Nullable UUID id;
     String name = "";
     String species = "";
+    /** The origin picked on the sheet's Background page; "" for a character made before it. */
+    String origin = "";
     final List<String> flaws = new ArrayList<>();
     /** Made: creation finished (or the character predates creation). Until then the body waits in the pod. */
     boolean created;
@@ -55,6 +57,8 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
 
     public String species() { return species; }
 
+    public String origin() { return origin; }
+
     public List<String> flaws() { return List.copyOf(flaws); }
 
     public boolean created() { return created; }
@@ -67,6 +71,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         if (id != null) t.putUUID("id", id);
         t.putString("name", name);
         t.putString("species", species);
+        if (!origin.isEmpty()) t.putString("origin", origin);
         ListTag fl = new ListTag();
         for (String f : flaws) fl.add(StringTag.valueOf(f));
         t.put("flaws", fl);
@@ -83,16 +88,30 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         id = t.hasUUID("id") ? t.getUUID("id") : null;
         name = Naming.clean(t.getString("name")).orElse("");
         species = t.getString("species");
+        origin = t.getString("origin");
         flaws.clear();
         for (Tag f : t.getList("flaws", Tag.TAG_STRING)) flaws.add(f.getAsString());
         created = t.getBoolean("created");
         dryTicks = t.getInt("dry");
         livesSpent = t.getInt("lives_spent");
         turnings = t.getInt("turnings");
-        look = t.contains("look", Tag.TAG_COMPOUND) ? lookOf(t.getCompound("look")) : Appearance.OWN;
+        look = lookIn(t);
     }
 
-    private static CompoundTag lookTag(Appearance a) {
+    /** The look a saved character has. */
+    static Appearance lookIn(CompoundTag t) {
+        return t.contains("look", Tag.TAG_COMPOUND) ? lookOf(t.getCompound("look")) : Appearance.OWN;
+    }
+
+    /** Takes on another account's public side, for a body drawn before (or without) a sync of its own. */
+    public void show(CharacterNet.Face face) {
+        name = face.name();
+        species = face.species();
+        created = true;
+        look = face.look();
+    }
+
+    static CompoundTag lookTag(Appearance a) {
         CompoundTag t = new CompoundTag();
         t.putBoolean("slender", a.slender());
         t.putString("tone", a.tone());

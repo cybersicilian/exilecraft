@@ -56,16 +56,21 @@ final class OptionInk {
     int height(OptionInstance<?> o) { return widget(o) instanceof AbstractSliderButton ? SLIDER : LINE; }
 
     /** Writes the option at ({@code x}, {@code y}) across {@code w}; returns the y under it. */
-    int draw(LedgerCtx c, OptionInstance<?> o, int x, int y, int w) {
+    int draw(LedgerCtx c, OptionInstance<?> o, int x, int y, int w) { return draw(c, o, x, y, w, true); }
+
+    /** As {@link #draw(LedgerCtx, OptionInstance, int, int, int)}; a disabled option is written faded and takes no click. */
+    int draw(LedgerCtx c, OptionInstance<?> o, int x, int y, int w, boolean enabled) {
         AbstractWidget wd = widget(o);
         GuiGraphics g = c.g();
         Font font = c.font();
         String caption = o.toString();
-        boolean hover = c.mouseX() >= x && c.mouseX() < x + w && c.mouseY() >= y - 1 && c.mouseY() < y + height(o) - 1;
+        boolean hover = enabled && c.mouseX() >= x && c.mouseX() < x + w && c.mouseY() >= y - 1 && c.mouseY() < y + height(o) - 1;
+        int ink = enabled ? INK : FADED, red = enabled ? RED_INK : FADED;
+        int spotsBefore = spots.size();
         List<Component> tip = tip(wd);
         if (wd instanceof AbstractSliderButton) {
             String value = value(wd, caption);
-            c.text(Component.literal(font.plainSubstrByWidth(caption, w - font.width(value) - 4)), x, y, INK);
+            c.text(Component.literal(font.plainSubstrByWidth(caption, w - font.width(value) - 4)), x, y, ink);
             c.right(value, x + w, y, hover ? GOLD : FADED);
             int ry = y + 11;
             g.fill(x, ry, x + w, ry + 1, PAPER_EDGE);   // the rule
@@ -79,23 +84,24 @@ final class OptionInk {
             wd.setHeight(8);
             spots.add(new Spot(x, ry - 4, w, 9, wd, o));
         } else if (o.get() instanceof Boolean on) {
-            c.text(Component.literal(font.plainSubstrByWidth(caption, w - 12)), x, y, INK);
+            c.text(Component.literal(font.plainSubstrByWidth(caption, w - 12)), x, y, ink);
             int bx = x + w - 8;
-            g.fill(bx, y, bx + 7, y + 7, hover ? GOLD : INK);
+            g.fill(bx, y, bx + 7, y + 7, hover ? GOLD : ink);
             g.fill(bx + 1, y + 1, bx + 6, y + 6, LedgerScreen.PAPER);
             if (on) for (int i = 0; i < 5; i++) {   // a pen tick
                 int ty = i < 2 ? y + 3 + i : y + 4 - (i - 2) * 2;
-                g.fill(bx + 1 + i, ty, bx + 2 + i, ty + 2, RED_INK);
+                g.fill(bx + 1 + i, ty, bx + 2 + i, ty + 2, red);
             }
             spots.add(new Spot(x, y - 1, w, LINE, wd, o));
         } else {
             String value = value(wd, caption);
             int vw = Math.min(font.width(value), w / 2);
-            c.text(Component.literal(font.plainSubstrByWidth(caption, w - vw - 4)), x, y, INK);
-            c.right(font.plainSubstrByWidth(value, vw), x + w, y, hover ? GOLD : RED_INK);
+            c.text(Component.literal(font.plainSubstrByWidth(caption, w - vw - 4)), x, y, ink);
+            c.right(font.plainSubstrByWidth(value, vw), x + w, y, hover ? GOLD : red);
             if (hover) g.fill(x + w - vw, y + 8, x + w, y + 9, GOLD);
             spots.add(new Spot(x, y - 1, w, LINE, wd, o));
         }
+        if (!enabled) while (spots.size() > spotsBefore) spots.remove(spots.size() - 1);   // written, not set
         c.hot().add(x, y - 1, w, height(o) - 1, null, tip);
         return y + height(o);
     }

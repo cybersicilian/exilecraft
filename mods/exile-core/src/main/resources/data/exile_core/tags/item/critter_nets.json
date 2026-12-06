@@ -1,0 +1,8 @@
+{
+  "_comment": "Empty nets that catch any critter on a swing (critters/CritterNet; Ian, 2026-12-02: the butterfly net works with all critters). A critter is a bestiary page of kind critter. Bok's own butterflies still go into Bok's per-species nets; everything else into exile_core:netted_critter.",
+  "replace": false,
+  "values": [
+    {"id": "butterflies:butterfly_net", "required": false},
+    {"id": "butterflies:fireproof_butterfly_net", "required": false}
+  ]
+}

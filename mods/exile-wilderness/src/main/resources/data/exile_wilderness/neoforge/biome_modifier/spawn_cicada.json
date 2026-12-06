@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_wilderness:spawns/cicada",
+  "spawners": [
+    {
+      "type": "exile_wilderness:cicada",
+      "weight": 8,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

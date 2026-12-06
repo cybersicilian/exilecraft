@@ -3,7 +3,6 @@
   "remove": [
     "create_enchantment_industry:compacting/*",
     "create_enchantment_industry:crafting/blazes_enchanting_handbook",
-    "create_enchantment_industry:crafting/experience_lantern",
     "create_enchantment_industry:crafting/super_experience_block",
     "create_enchantment_industry:crafting/super_experience_nugget",
     "create_enchantment_industry:crushing/infested_cobblestone",

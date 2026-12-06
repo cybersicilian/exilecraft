@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "expandeddelight:cranberry_plant",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:wild_peanuts",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:wild_sweet_potato",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:wild_ginger",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:wild_ube",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:wild_eggplants",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_beetroots",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_carrots",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:pomegranate_plant",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:tall_pomegranate_plant",
+      "required": false
+    }
+  ]
+}

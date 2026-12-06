@@ -1,0 +1,26 @@
+{
+  "thief_lift": {
+    "trigger": "exile_core:behind_mark",
+    "text": "exile_core.hint.thief_lift",
+    "delay": 10,
+    "tooltip": true
+  },
+  "thief_locked": {
+    "trigger": "exile_core:locked",
+    "match": "town",
+    "text": "exile_core.hint.thief_locked",
+    "tooltip": true
+  },
+  "thief_locked_player": {
+    "trigger": "exile_core:locked",
+    "match": "player",
+    "text": "exile_core.hint.thief_locked_player",
+    "tooltip": true
+  },
+  "thief_lockpick": {
+    "trigger": "exile_core:lockpick",
+    "text": "exile_core.hint.thief_lockpick",
+    "delay": 10,
+    "tooltip": true
+  }
+}

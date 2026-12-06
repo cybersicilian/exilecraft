@@ -5,6 +5,8 @@ import io.netty.buffer.ByteBuf;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -13,15 +15,30 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * Server to client: where the player is, innermost first (the village or landmark they stand in, if they've found it;
+ * Server to client: where the player is, innermost first (the building they stand in and whose it is, in any
+ * dimension; the village or landmark they stand in, if they've found it;
  * the region; the river or lake they stand in, if any: places nest), who discovered the innermost of those first
  * on the server ("" if nobody), and the places
  * the compass bar marks (discovered villages and landmarks nearby, and the Foundry). Sent when any of it changes;
- * empty outside the overworld. The client keeps the latest in {@link #current()} for the HUD.
+ * empty but for the building outside the overworld. The client keeps the latest in {@link #current()} for the HUD.
  */
-public record PlaceSync(String place, String region, String water, String by, List<Mark> marks) implements CustomPacketPayload {
-    public static final PlaceSync EMPTY = new PlaceSync("", "", "", "", List.of());
+public record PlaceSync(Building building, String place, String region, String water, String by, List<Mark> marks) implements CustomPacketPayload {
+    public static final PlaceSync EMPTY = new PlaceSync(Building.NONE, "", "", "", "", List.of());
     public static final Type<PlaceSync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileWilderness.MODID, "place_sync"));
+
+    /** The building stood in: which one (0: none), what it is and the line that says whose. */
+    public record Building(long key, Component what, Component owner) {
+        public static final Building NONE = new Building(0, Component.empty(), Component.empty());
+        static final StreamCodec<ByteBuf, Building> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_LONG, Building::key,
+                ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC, Building::what,
+                ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC, Building::owner,
+                Building::new);
+
+        public boolean none() {
+            return key == 0;
+        }
+    }
 
     /** A place on the compass: what it is (village, landmark, foundry) and where. */
     public record Mark(String kind, int x, int z) {
@@ -33,6 +50,7 @@ public record PlaceSync(String place, String region, String water, String by, Li
     }
 
     public static final StreamCodec<ByteBuf, PlaceSync> CODEC = StreamCodec.composite(
+            Building.CODEC, PlaceSync::building,
             ByteBufCodecs.STRING_UTF8, PlaceSync::place,
             ByteBufCodecs.STRING_UTF8, PlaceSync::region,
             ByteBufCodecs.STRING_UTF8, PlaceSync::water,
@@ -54,13 +72,13 @@ public record PlaceSync(String place, String region, String water, String by, Li
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").optional().playToClient(TYPE, CODEC, PlaceSync::handle);
+        event.registrar("2").optional().playToClient(TYPE, CODEC, PlaceSync::handle);
     }
 
     private static void handle(PlaceSync sync, IPayloadContext context) {
         context.enqueueWork(() -> {
             long now = System.currentTimeMillis();
-            if (!sync.place().equals(current.place()) || !sync.region().equals(current.region())
+            if (!sync.building().equals(current.building()) || !sync.place().equals(current.place()) || !sync.region().equals(current.region())
                     || !sync.water().equals(current.water())) {
                 changedAt = now;
             }
@@ -72,11 +90,15 @@ public record PlaceSync(String place, String region, String water, String by, Li
     }
 
     /**
-     * Whether this sync brings a name the last one didn't have (a region, water, village, landmark or landform walked
+     * Whether this sync brings a name the last one didn't have (a building, region, water, village, landmark or landform walked
      * into) that hasn't come into view in the last minute. Leaving a place, back to the one round it, isn't arriving.
      */
     private static boolean arrived(PlaceSync was, PlaceSync now, long t) {
         boolean any = false;
+        if (!now.building().none() && now.building().key() != was.building().key()) {
+            Long last = ARRIVED.put("building:" + now.building().key(), t);
+            any = last == null || t - last > REPEAT_MS;
+        }
         for (String name : List.of(now.place(), now.region(), now.water())) {
             if (name.isEmpty() || name.equals(was.place()) || name.equals(was.region()) || name.equals(was.water())) {
                 continue;

@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.power;
 
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.level.BlockGetter;
 import com.cybersicilian.exile.rules.units.ElectricHeat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
@@ -60,10 +64,13 @@ public final class ElectricHeater extends BaseEntityBlock {
 
     public static final DeferredBlock<ElectricHeater> BLOCK = BLOCKS.registerBlock("electric_heater", ElectricHeater::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.5f, 6f).sound(SoundType.COPPER)
-                    .requiresCorrectToolForDrops().lightLevel(BlazeBurnerBlock::getLight));
+                    .requiresCorrectToolForDrops().lightLevel(BlazeBurnerBlock::getLight).noOcclusion());
     public static final DeferredItem<BlockItem> ITEM = ITEMS.registerSimpleBlockItem(BLOCK);
     public static final Supplier<BlockEntityType<ElectricHeaterBlockEntity>> BE = BLOCK_ENTITIES.register("electric_heater",
             () -> BlockEntityType.Builder.of(ElectricHeaterBlockEntity::new, BLOCK.get()).build(null));
+
+    private static final VoxelShape SHAPE = Shapes.or(box(1, 0, 1, 15, 10, 15), box(3, 10, 3, 13, 12, 13), box(1, 10, 1, 3, 15, 3),
+            box(13, 10, 1, 15, 15, 3), box(1, 10, 13, 3, 15, 15), box(13, 10, 13, 15, 15, 15), box(0, 15, 0, 16, 16, 16));
 
     public ElectricHeater(BlockBehaviour.Properties props) {
         super(props);
@@ -91,6 +98,13 @@ public final class ElectricHeater extends BaseEntityBlock {
 
     @Override
     protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
+
+    /** A basin stands on the bars and wires meet its sides, as on a full block. */
+    @Override
+    protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) { return Shapes.block(); }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new ElectricHeaterBlockEntity(pos, state); }

@@ -1,0 +1,1075 @@
+{
+ "_doc": "What each Crane Foreman clip throws off, on the clip's own clock (anim_fx.py bakes it in; BossFx plays it). The server keeps what lands: each head's strike and chalk, the knot, the girder. Written by crane_foreman_rig.py. Seconds; points are model pixels from each bone's pivot.",
+ "points": {
+  "pads": {
+   "outrigger_fl_pad": [
+    0,
+    -4,
+    0
+   ],
+   "outrigger_fr_pad": [
+    0,
+    -4,
+    0
+   ],
+   "outrigger_bl_pad": [
+    0,
+    -4,
+    0
+   ],
+   "outrigger_br_pad": [
+    0,
+    -4,
+    0
+   ]
+  },
+  "lamp": {
+   "foreman_lamp": [
+    0,
+    0,
+    -2
+   ]
+  },
+  "whistle": {
+   "foreman_whistle": [
+    0,
+    18,
+    0
+   ]
+  },
+  "flame": {
+   "torch_flame": [
+    0,
+    0,
+    -3
+   ]
+  },
+  "bucket": {
+   "head_bucket": [
+    0,
+    -66,
+    0
+   ]
+  },
+  "hook": {
+   "hook": [
+    0,
+    -40,
+    20
+   ]
+  },
+  "ball": {
+   "ball": [
+    0,
+    -26,
+    0
+   ]
+  },
+  "furnace": {
+   "furnace": [
+    0,
+    -6,
+    0
+   ]
+  },
+  "deck": {
+   "chassis": [
+    40,
+    0,
+    50
+   ]
+  },
+  "elbow_bucket": {
+   "hose_bucket": [
+    0,
+    20,
+    0
+   ]
+  },
+  "ram_bucket": {
+   "ram_bucket_0": [
+    0,
+    -15,
+    -40
+   ]
+  },
+  "elbow_torch": {
+   "hose_torch": [
+    0,
+    20,
+    0
+   ]
+  },
+  "ram_torch": {
+   "ram_torch_0": [
+    0,
+    -15,
+    -40
+   ]
+  },
+  "elbow_hook": {
+   "hose_hook": [
+    0,
+    20,
+    0
+   ]
+  },
+  "ram_hook": {
+   "ram_hook_0": [
+    0,
+    -15,
+    -40
+   ]
+  },
+  "elbow_ball": {
+   "hose_ball": [
+    0,
+    20,
+    0
+   ]
+  },
+  "ram_ball": {
+   "ram_ball_0": [
+    0,
+    -15,
+    -40
+   ]
+  }
+ },
+ "clips": {
+  "idle": [
+   {
+    "t": 0.8,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 0.6,
+    "pitch": 0.6,
+    "note": "a ram breathes"
+   },
+   {
+    "t": [
+     0.0,
+     2.9
+    ],
+    "particle": "exile_frontier:crane_foreman/flame",
+    "every": 0.3,
+    "from": "flame",
+    "count": 1,
+    "speed": 0.01
+   }
+  ],
+  "crawl": [
+   {
+    "t": 0.5,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "pads",
+    "count": 3,
+    "spread": 0.5,
+    "speed": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 0.5,
+    "sound": "minecraft:block.sand.step",
+    "volume": 1.2,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.5,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "pads",
+    "count": 3,
+    "spread": 0.5,
+    "speed": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 1.5,
+    "sound": "minecraft:block.sand.step",
+    "volume": 1.2,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 1.0,
+    "pitch": 0.6
+   }
+  ],
+  "idle_tall": [
+   {
+    "t": [
+     0.0,
+     2.9
+    ],
+    "particle": "exile_frontier:crane_foreman/flame",
+    "every": 0.3,
+    "from": "flame",
+    "count": 1,
+    "speed": 0.01
+   },
+   {
+    "t": [
+     0.0,
+     2.8
+    ],
+    "particle": "exile_frontier:crane_foreman/furnace_glow",
+    "every": 0.4,
+    "from": "furnace",
+    "count": 1,
+    "up": -0.02
+   }
+  ],
+  "stride": [
+   {
+    "t": 0.62,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "pads",
+    "count": 3,
+    "spread": 0.5,
+    "speed": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 0.62,
+    "sound": "minecraft:block.sand.step",
+    "volume": 1.2,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.87,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "pads",
+    "count": 3,
+    "spread": 0.5,
+    "speed": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 1.87,
+    "sound": "minecraft:block.sand.step",
+    "volume": 1.2,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.anvil.step",
+    "volume": 1.6,
+    "pitch": 0.5
+   }
+  ],
+  "bucket_scoop": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.2,
+    "pitch": 0.6,
+    "note": "the rams hiss"
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "ram_bucket",
+    "count": 4,
+    "speed": 0.08,
+    "up": 0.04
+   },
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.iron_trapdoor.open",
+    "volume": 1.8,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:block.gravel.break",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "the bite"
+   },
+   {
+    "t": 1.2,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "bucket",
+    "count": 24,
+    "speed": 0.3,
+    "spread": 0.8
+   },
+   {
+    "t": [
+     1.3,
+     1.5
+    ],
+    "particle": "exile_frontier:crane_foreman/sand",
+    "every": 0.05,
+    "from": "bucket",
+    "count": 3,
+    "up": -0.1
+   }
+  ],
+  "torch_sweep": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.2,
+    "pitch": 0.6,
+    "note": "the rams hiss"
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "ram_torch",
+    "count": 4,
+    "speed": 0.08,
+    "up": 0.04
+   },
+   {
+    "t": 0.2,
+    "sound": "minecraft:item.firecharge.use",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": [
+     0.5,
+     1.6
+    ],
+    "particle": "exile_frontier:crane_foreman/flame",
+    "every": 0.05,
+    "from": "flame",
+    "count": 3,
+    "speed": 0.3,
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "t": [
+     1.1,
+     1.6
+    ],
+    "particle": "exile_frontier:crane_foreman/scorch",
+    "every": 0.1,
+    "from": "flame",
+    "ground": 1,
+    "count": 2
+   },
+   {
+    "t": 1.1,
+    "sound": "minecraft:entity.blaze.shoot",
+    "volume": 2.0,
+    "pitch": 0.5
+   }
+  ],
+  "hook_cast": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.2,
+    "pitch": 0.6,
+    "note": "the rams hiss"
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "ram_hook",
+    "count": 4,
+    "speed": 0.08,
+    "up": 0.04
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:block.chain.break",
+    "volume": 1.8,
+    "pitch": 0.8,
+    "note": "the cable runs"
+   },
+   {
+    "t": 1.15,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 1.6,
+    "pitch": 0.7
+   },
+   {
+    "t": 1.15,
+    "particle": "exile_frontier:crane_foreman/spark",
+    "from": "hook",
+    "count": 8,
+    "speed": 0.3
+   }
+  ],
+  "ball_swing": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.2,
+    "pitch": 0.6,
+    "note": "the rams hiss"
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "ram_ball",
+    "count": 4,
+    "speed": 0.08,
+    "up": 0.04
+   },
+   {
+    "t": [
+     0.3,
+     1.0
+    ],
+    "sound": "minecraft:block.chain.step",
+    "every": 0.25,
+    "volume": 1.4,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.3,
+    "sound": "minecraft:entity.player.attack.sweep",
+    "volume": 2.4,
+    "pitch": 0.4
+   },
+   {
+    "t": 1.45,
+    "sound": "minecraft:entity.iron_golem.attack",
+    "volume": 2.0,
+    "pitch": 0.5
+   }
+  ],
+  "two_hand": [
+   {
+    "t": 0.3,
+    "sound": "minecraft:block.note_block.bell",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "the lamp flashes"
+   },
+   {
+    "t": 0.7,
+    "sound": "minecraft:block.note_block.bell",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.9,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.2,
+    "pitch": 0.6,
+    "note": "the rams hiss"
+   },
+   {
+    "t": 0.9,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "ram_bucket",
+    "count": 4,
+    "speed": 0.08,
+    "up": 0.04
+   },
+   {
+    "t": 0.9,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.2,
+    "pitch": 0.6,
+    "note": "the rams hiss"
+   },
+   {
+    "t": 0.9,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "ram_torch",
+    "count": 4,
+    "speed": 0.08,
+    "up": 0.04
+   },
+   {
+    "t": 1.85,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.6
+   }
+  ],
+  "knot": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.anvil.place",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "the booms lock"
+   },
+   {
+    "t": [
+     0.2,
+     3.4
+    ],
+    "particle": "exile_frontier:crane_foreman/spark",
+    "every": 0.15,
+    "from": "elbow_bucket",
+    "count": 2,
+    "speed": 0.25
+   },
+   {
+    "t": [
+     0.2,
+     3.4
+    ],
+    "particle": "exile_frontier:crane_foreman/hose_spit",
+    "every": 0.2,
+    "from": "elbow_torch",
+    "count": 2,
+    "speed": 0.2
+   },
+   {
+    "t": [
+     0.2,
+     3.4
+    ],
+    "particle": "exile_frontier:crane_foreman/oil",
+    "every": 0.3,
+    "from": "elbow_bucket",
+    "count": 1,
+    "speed": 0.15
+   },
+   {
+    "t": [
+     0.4,
+     3.2
+    ],
+    "sound": "minecraft:block.grindstone.use",
+    "every": 0.6,
+    "volume": 1.8,
+    "pitch": 0.5
+   }
+  ],
+  "wrench": [
+   {
+    "t": 0.05,
+    "sound": "minecraft:entity.iron_golem.damage",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "the shriek"
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:crane_foreman/spark",
+    "from": "elbow_bucket",
+    "count": 14,
+    "speed": 0.45
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:crane_foreman/oil",
+    "from": "elbow_torch",
+    "count": 8,
+    "speed": 0.3
+   }
+  ],
+  "stand": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 2.4,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 2.4,
+    "pitch": 0.55
+   },
+   {
+    "t": 1.8,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 2.4,
+    "pitch": 0.6
+   },
+   {
+    "t": 2.6000000000000005,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 2.4,
+    "pitch": 0.65
+   },
+   {
+    "t": 3.4000000000000004,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 2.4,
+    "pitch": 0.7
+   },
+   {
+    "t": 1.6,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "pads",
+    "count": 4,
+    "speed": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 2.4000000000000004,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "pads",
+    "count": 4,
+    "speed": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 3.2,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "pads",
+    "count": 4,
+    "speed": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 4.0,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "pads",
+    "count": 4,
+    "speed": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 5.0,
+    "sound": "minecraft:block.iron_door.open",
+    "volume": 2.4,
+    "pitch": 0.5,
+    "note": "the furnace opens"
+   },
+   {
+    "t": 5.1,
+    "particle": "exile_frontier:crane_foreman/furnace_glow",
+    "from": "furnace",
+    "count": 12,
+    "speed": 0.1,
+    "up": -0.05
+   },
+   {
+    "t": 6.0,
+    "sound": "minecraft:block.note_block.didgeridoo",
+    "volume": 3.0,
+    "pitch": 0.5,
+    "note": "the whistle: standing order"
+   },
+   {
+    "t": 6.0,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "whistle",
+    "count": 14,
+    "speed": 0.15,
+    "up": 0.1
+   }
+  ],
+  "ram": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.5,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 2.4,
+    "pitch": 0.4
+   },
+   {
+    "t": 1.85,
+    "sound": "minecraft:item.mace.smash_ground_heavy",
+    "volume": 2.6,
+    "pitch": 0.5,
+    "note": "the helm lands"
+   },
+   {
+    "t": 1.85,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "lamp",
+    "ground": 1,
+    "ring": 3.0,
+    "count": 30,
+    "speed": 0.3
+   }
+  ],
+  "girder_drop": [
+   {
+    "t": 0.05,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.2,
+    "pitch": 0.6,
+    "note": "the rams hiss"
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "ram_hook",
+    "count": 4,
+    "speed": 0.08,
+    "up": 0.04
+   },
+   {
+    "t": 0.6,
+    "sound": "minecraft:block.chain.step",
+    "volume": 1.6,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:block.chain.break",
+    "volume": 2.0,
+    "pitch": 0.7,
+    "note": "let go"
+   }
+  ],
+  "slew": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 2.4,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     1.5,
+     3.4
+    ],
+    "sound": "minecraft:entity.minecart.riding",
+    "every": 0.6,
+    "volume": 1.6,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     1.5,
+     3.4
+    ],
+    "particle": "exile_frontier:crane_foreman/spark",
+    "every": 0.15,
+    "from": "deck",
+    "count": 1,
+    "speed": 0.2
+   }
+  ],
+  "summon": [
+   {
+    "t": 0.4,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 1.8,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.65,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 1.8,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.9,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 1.8,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.15,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 1.8,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.5,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "pads",
+    "count": 4,
+    "speed": 0.15
+   },
+   {
+    "t": 0.75,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "pads",
+    "count": 4,
+    "speed": 0.15
+   },
+   {
+    "t": 1.0,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "pads",
+    "count": 4,
+    "speed": 0.15
+   },
+   {
+    "t": 1.25,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "pads",
+    "count": 4,
+    "speed": 0.15
+   },
+   {
+    "t": 2.0,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 1.6,
+    "pitch": 0.7
+   },
+   {
+    "t": 2.4,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 1.6,
+    "pitch": 0.7
+   },
+   {
+    "t": 2.8,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 1.6,
+    "pitch": 0.7
+   },
+   {
+    "t": 3.2,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 1.6,
+    "pitch": 0.7
+   },
+   {
+    "t": 4.2,
+    "sound": "minecraft:block.beacon.activate",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the lamp lights"
+   },
+   {
+    "t": 4.4,
+    "sound": "minecraft:block.note_block.didgeridoo",
+    "volume": 3.0,
+    "pitch": 0.6,
+    "note": "the whistle"
+   },
+   {
+    "t": 4.4,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "whistle",
+    "count": 12,
+    "speed": 0.15,
+    "up": 0.1
+   }
+  ],
+  "death": [
+   {
+    "t": 0.5,
+    "sound": "minecraft:block.chain.break",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.85,
+    "sound": "minecraft:block.chain.break",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:block.chain.break",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.5499999999999998,
+    "sound": "minecraft:block.chain.break",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.4,
+    "sound": "minecraft:entity.iron_golem.death",
+    "volume": 2.6,
+    "pitch": 0.5
+   },
+   {
+    "t": 2.6,
+    "sound": "minecraft:item.mace.smash_ground_heavy",
+    "volume": 2.6,
+    "pitch": 0.5
+   },
+   {
+    "t": 2.6,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "deck",
+    "ground": 1,
+    "ring": 4.0,
+    "count": 40,
+    "speed": 0.3
+   },
+   {
+    "t": [
+     2.6,
+     5.6
+    ],
+    "particle": "exile_frontier:crane_foreman/oil",
+    "every": 0.4,
+    "from": "elbow_ball",
+    "count": 1,
+    "up": -0.05
+   },
+   {
+    "t": [
+     2.6,
+     5.6
+    ],
+    "particle": "exile_frontier:crane_foreman/steam",
+    "every": 0.5,
+    "from": "deck",
+    "count": 2,
+    "up": 0.05
+   },
+   {
+    "t": 5.8,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the lamp goes out"
+   }
+  ],
+  "limp_bucket": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:entity.iron_golem.damage",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the hoses split"
+   },
+   {
+    "t": [
+     0.1,
+     1.4
+    ],
+    "particle": "exile_frontier:crane_foreman/hose_spit",
+    "every": 0.1,
+    "from": "elbow_bucket",
+    "count": 2,
+    "speed": 0.3
+   },
+   {
+    "t": [
+     0.1,
+     1.4
+    ],
+    "particle": "exile_frontier:crane_foreman/oil",
+    "every": 0.2,
+    "from": "elbow_bucket",
+    "count": 1,
+    "up": -0.05
+   },
+   {
+    "t": 0.62,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 1.8,
+    "pitch": 0.6
+   }
+  ],
+  "limp_torch": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:entity.iron_golem.damage",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the hoses split"
+   },
+   {
+    "t": [
+     0.1,
+     1.4
+    ],
+    "particle": "exile_frontier:crane_foreman/hose_spit",
+    "every": 0.1,
+    "from": "elbow_torch",
+    "count": 2,
+    "speed": 0.3
+   },
+   {
+    "t": [
+     0.1,
+     1.4
+    ],
+    "particle": "exile_frontier:crane_foreman/oil",
+    "every": 0.2,
+    "from": "elbow_torch",
+    "count": 1,
+    "up": -0.05
+   },
+   {
+    "t": 0.62,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 1.8,
+    "pitch": 0.6
+   }
+  ],
+  "limp_hook": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:entity.iron_golem.damage",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the hoses split"
+   },
+   {
+    "t": [
+     0.1,
+     1.4
+    ],
+    "particle": "exile_frontier:crane_foreman/hose_spit",
+    "every": 0.1,
+    "from": "elbow_hook",
+    "count": 2,
+    "speed": 0.3
+   },
+   {
+    "t": [
+     0.1,
+     1.4
+    ],
+    "particle": "exile_frontier:crane_foreman/oil",
+    "every": 0.2,
+    "from": "elbow_hook",
+    "count": 1,
+    "up": -0.05
+   },
+   {
+    "t": 0.62,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 1.8,
+    "pitch": 0.6
+   }
+  ],
+  "limp_ball": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:entity.iron_golem.damage",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the hoses split"
+   },
+   {
+    "t": [
+     0.1,
+     1.4
+    ],
+    "particle": "exile_frontier:crane_foreman/hose_spit",
+    "every": 0.1,
+    "from": "elbow_ball",
+    "count": 2,
+    "speed": 0.3
+   },
+   {
+    "t": [
+     0.1,
+     1.4
+    ],
+    "particle": "exile_frontier:crane_foreman/oil",
+    "every": 0.2,
+    "from": "elbow_ball",
+    "count": 1,
+    "up": -0.05
+   },
+   {
+    "t": 0.62,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 1.8,
+    "pitch": 0.6
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "exile_wilderness:block/sulphur_shelf"
+      },
+      {
+        "model": "exile_wilderness:block/sulphur_shelf",
+        "y": 90
+      },
+      {
+        "model": "exile_wilderness:block/sulphur_shelf",
+        "y": 180
+      },
+      {
+        "model": "exile_wilderness:block/sulphur_shelf",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "skill": "jumping",
+  "area": "odd",
+  "importance": 5,
+  "discovered": "New skill: Jumping. You left the ground. It was temporary.",
+  "trained_by": "jumps that clear three blocks or land you a block higher",
+  "stations": "None",
+  "root": {
+    "name": "Jumping",
+    "text": "Free: names Jumping as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "jumping.jump_height",
+      "at99": 0.15,
+      "text": "jump height",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Bent Knees: you can drop a block farther before it hurts"
+    },
+    {
+      "level": 45,
+      "text": "Step Up: at a sprint you step up whole blocks"
+    },
+    {
+      "level": 70,
+      "text": "Hang Time: at a sprint you fall slower"
+    },
+    {
+      "level": 99,
+      "text": "High Jump: crouch still for a second and your next jump goes twice as high"
+    }
+  ],
+  "branches": [
+    {
+      "id": "air_time",
+      "name": "Air Time",
+      "nodes": [
+        {
+          "id": "hop_to_it",
+          "name": "Hop To It",
+          "text": "jumping costs no stamina",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: jumping costs no stamina."
+        },
+        {
+          "id": "ledge_vault",
+          "name": "Ledge Vault",
+          "text": "jump at a ledge and you pull yourself onto it",
+          "level": 25,
+          "needs": "",
+          "how": "Jump at a ledge to pull yourself onto it."
+        },
+        {
+          "id": "bounce",
+          "name": "Bounce",
+          "text": "land on a foe and you bounce off it",
+          "level": 40,
+          "needs": "",
+          "how": "Land on a foe to bounce off it."
+        },
+        {
+          "id": "wall_kick",
+          "name": "Wall Kick",
+          "text": "jump off a wall you face",
+          "level": 65,
+          "needs": "",
+          "how": "Jump off a wall you face."
+        },
+        {
+          "id": "pounce",
+          "name": "Pounce",
+          "text": "jump onto a foe from above and it's knocked down",
+          "level": 90,
+          "needs": "",
+          "how": "Jump onto a foe from above to knock it down."
+        }
+      ]
+    }
+  ]
+}

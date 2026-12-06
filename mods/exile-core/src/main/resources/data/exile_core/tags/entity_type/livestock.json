@@ -1,0 +1,14 @@
+{
+  "_comment": "Farm animals: Husbandry's yield (docs/progression/passives.md).",
+  "replace": false,
+  "values": [
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:pig",
+    "minecraft:sheep",
+    "minecraft:chicken",
+    "minecraft:goat",
+    "minecraft:rabbit",
+    "minecraft:llama"
+  ]
+}

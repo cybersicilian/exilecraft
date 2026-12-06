@@ -9674,6 +9674,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:netted_critter",
+      "act": 0,
+      "change": "keep",
+      "skill": "exploration",
+      "level": 1
+    },
+    {
       "id": "exile_core:nightlace",
       "act": 1,
       "change": "keep",
@@ -10960,6 +10967,11 @@
       "level": 1
     },
     {
+      "id": "exile_wilderness:anemone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:ashpetal",
       "act": 4,
       "change": "keep"
@@ -11126,6 +11138,11 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "exile_wilderness:chanterelle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:coppice_stool",
       "act": 0,
       "change": "keep"
@@ -11133,6 +11150,11 @@
     {
       "id": "exile_wilderness:core_seam",
       "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:death_cap",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -11243,6 +11265,11 @@
     {
       "id": "exile_wilderness:enderite_ore",
       "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:eye_of_newt",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -11457,6 +11484,11 @@
     },
     {
       "id": "exile_wilderness:hawthorn_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:ink_cap",
       "act": 0,
       "change": "keep"
     },
@@ -11751,6 +11783,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:oyster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:peach_boat",
       "act": 0,
       "change": "keep"
@@ -11926,6 +11963,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:peat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:petrified_heart",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:petrified_log",
+      "act": 7,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:polished_chalk",
       "act": 0,
       "change": "hook",
@@ -11960,6 +12012,11 @@
     {
       "id": "exile_wilderness:prismheath",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:puffball",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -12088,8 +12145,28 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:salamander_milk",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:salt_crust",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:sea_fan",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:soulwick",
       "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:spore_paper",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -12200,6 +12277,36 @@
     {
       "id": "exile_wilderness:stripped_redwood_wood",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:sulphur_shelf",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:tree_frog_slime",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:truffle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:truffle_earth",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:urchin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:urchin_roe",
+      "act": 0,
       "change": "keep"
     },
     {

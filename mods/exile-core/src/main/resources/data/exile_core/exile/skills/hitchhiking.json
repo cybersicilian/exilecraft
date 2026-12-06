@@ -1,6 +1,7 @@
 {
   "skill": "hitchhiking",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Hitchhiking. You've got places to be and no way to get there.",
   "trained_by": "distance ridden as a passenger",
   "stations": "None",
@@ -11,13 +12,22 @@
   "bonuses": [
     {
       "stat": "hitchhiking.passenger_damage_crashes",
-      "at99": 0.5,
-      "text": "less passenger damage in crashes"
+      "at99": 0.6,
+      "text": "less harm while you ride as a passenger",
+      "kind": "harm",
+      "when": [
+        "passenger"
+      ]
     },
     {
       "stat": "hitchhiking.stamina_regained_as",
-      "at99": 0.3,
-      "text": "stamina regained as a passenger"
+      "at99": 0.8,
+      "text": "stamina back faster while you ride as a passenger",
+      "kind": "stamina",
+      "regen": true,
+      "when": [
+        "passenger"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +57,41 @@
           "id": "backseat",
           "name": "Backseat",
           "text": "as a passenger, nudge the steering once",
-          "level": 15
+          "level": 5,
+          "needs": "a seat",
+          "how": "As a passenger, nudge the steering once."
         },
         {
           "id": "nap_in_transit",
           "name": "Nap in Transit",
           "text": "a ride counts as rest",
-          "level": 30
+          "level": 25,
+          "needs": "a seat",
+          "how": "Works by itself: a ride counts as rest."
         },
         {
           "id": "lookout",
           "name": "Lookout",
           "text": "from a passenger seat, see hostiles ahead on the route",
-          "level": 50
+          "level": 40,
+          "needs": "a passenger seat",
+          "how": "Works by itself: from a passenger seat, hostiles ahead on the route show."
         },
         {
           "id": "are_we_there_yet",
           "name": "Are We There Yet",
           "text": "ask and the vehicle's destination marks your map",
-          "level": 70
+          "level": 65,
+          "needs": "a passenger seat",
+          "how": "Ask the driver and the vehicle's destination marks your map."
         },
         {
           "id": "roof_rider",
           "name": "Roof Rider",
           "text": "ride on top of a train or ship as if in a seat",
-          "level": 90
+          "level": 90,
+          "needs": "a train or ship",
+          "how": "Ride on top of a train or ship as if in a seat."
         }
       ]
     }

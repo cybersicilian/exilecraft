@@ -1,6 +1,7 @@
 {
   "skill": "architect",
   "area": "super",
+  "importance": 2,
   "discovered": "New skill: Architect. It has not fallen down yet.",
   "trained_by": "training any skill under it",
   "stations": "None",
@@ -38,7 +39,8 @@
     {
       "stat": "architect.learning",
       "at99": 0.25,
-      "text": "Architect skills train faster"
+      "text": "Architect skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -68,19 +70,25 @@
           "id": "builders_reach",
           "name": "Builder's Reach",
           "text": "reach 2 blocks farther with a block in your hand",
-          "level": 15
+          "level": 15,
+          "needs": "a block in hand",
+          "how": "Works by itself: while you hold a block, you reach 2 blocks farther."
         },
         {
           "id": "taken_down_whole",
           "name": "Taken Down Whole",
           "text": "blocks you break in your own home come away whole, glass and all, ores aside",
-          "level": 50
+          "level": 40,
+          "needs": "a home you've claimed",
+          "how": "Break blocks inside your own home and they come away whole."
         },
         {
           "id": "built_to_last",
           "name": "Built to Last",
           "text": "while you are within 64 blocks, no blast breaks your home",
-          "level": 90
+          "level": 90,
+          "needs": "a home you've claimed",
+          "how": "Works by itself: a blast within 64 blocks of you leaves your home standing."
         }
       ]
     }

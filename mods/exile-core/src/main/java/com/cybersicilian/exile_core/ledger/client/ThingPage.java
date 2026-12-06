@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.ledger.client;
 
-import com.cybersicilian.exile_core.recipes.Catalogue;
 import com.cybersicilian.exile_core.recipes.Jotter;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
@@ -9,7 +8,6 @@ import com.cybersicilian.exile_core.recipes.Things;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -126,15 +124,8 @@ abstract class ThingPage {
     boolean tip(GuiGraphics g, Font font, double mx, double my, int x, int y) {
         Place p = place(mx, my);
         if (p == null) return false;
-        p.thing.tip(g, font, more(p.thing, p.more), x, y);
+        p.thing.tip(g, font, p.more, x, y); // no mod name: the pack never names its mods to the player
         return true;
-    }
-
-    /** What the page says of a thing after its own words: its mod last. */
-    static List<Component> more(Thing t, List<Component> first) {
-        List<Component> out = new ArrayList<>(first);
-        out.add(Component.literal(Catalogue.modName(t.id().getNamespace())).withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC));
-        return out;
     }
 
     /** What the character carries, and what lies in storage near them, by key. */

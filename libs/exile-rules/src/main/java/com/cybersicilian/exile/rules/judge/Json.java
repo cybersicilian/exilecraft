@@ -8,7 +8,8 @@ import java.util.Map;
 /**
  * A small JSON reader and string quoter for the judge's wire format (design bible: Jev, the one judge). The rules
  * library has no dependencies, so this stands in for Gson: objects become {@code Map<String, Object>} in key order,
- * arrays {@code List<Object>}, numbers {@code Double}, plus {@code String}, {@code Boolean} and {@code null}.
+ * arrays {@code List<Object>}, numbers {@code Double} ({@code Long} for a whole number past 2^53, which a double can't
+ * hold exactly), plus {@code String}, {@code Boolean} and {@code null}.
  */
 public final class Json {
     private final String s;
@@ -222,7 +223,9 @@ public final class Json {
         }
     }
 
-    private Double number() {
+    private static final double EXACT = 1L << 53;
+
+    private Number number() {
         int start = i;
         if (peek() == '-') {
             i++;
@@ -230,11 +233,21 @@ public final class Json {
         while (i < s.length() && "0123456789.eE+-".indexOf(s.charAt(i)) >= 0) {
             i++;
         }
+        String t = s.substring(start, i);
+        double d;
         try {
-            return Double.valueOf(s.substring(start, i));
+            d = Double.parseDouble(t);
         } catch (NumberFormatException e) {
             throw err("bad number");
         }
+        if (Math.abs(d) >= EXACT && t.chars().noneMatch(c -> ".eE".indexOf(c) >= 0)) {
+            try {
+                return Long.valueOf(t);
+            } catch (NumberFormatException e) {
+                return d; // past a long too
+            }
+        }
+        return d;
     }
 
     private Object word(String w, Object v) {

@@ -31,6 +31,7 @@
           "exile_frontier:first_spark/drawer_controller",
           "exile_frontier:first_spark/overhead",
           "exile_frontier:first_spark/wheels",
+          "exile_frontier:first_spark/magnet",
           "exile_frontier:first_spark/machine_kitchen",
           "exile_frontier:first_spark/novice",
           "exile_frontier:first_spark/vault",

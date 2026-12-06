@@ -14,8 +14,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * SpacetimeDB over plain HTTP: an identity, reducer calls, and reads of public views by SQL (there is no Java SDK). Numbers
- * come back as doubles, so a database it reads sends no 64-bit hashes and no doubles that must keep their bits.
+ * SpacetimeDB over plain HTTP: an identity, reducer calls, and reads of public views by SQL (there is no Java SDK).
+ * Whole numbers come back exact, 64-bit ones too; doubles may lose bits, so a database it reads sends none that matter.
  */
 public final class SpacetimeLink implements SimWire {
     private static final Duration CONNECT = Duration.ofSeconds(10);
@@ -80,6 +80,32 @@ public final class SpacetimeLink implements SimWire {
     @Override
     public void close() {
         http.shutdownNow();
+    }
+
+    /**
+     * Publishes a module to {@code database}: made if new, updated in place if not (a breaking schema change is refused).
+     * Maincloud makes and updates databases only for a SpacetimeDB account, so {@code accountToken} is an account's
+     * ({@link SpacetimeLogin}); the database is that account's.
+     */
+    public static void publish(String base, String database, byte[] wasm, String accountToken) throws IOException {
+        String at = base.endsWith("/") ? base.substring(0, base.length() - 1) : base;
+        HttpClient http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(CONNECT)
+                .followRedirects(HttpClient.Redirect.NEVER).build();
+        try {
+            HttpResponse<String> r = http.send(HttpRequest.newBuilder(URI.create(at + "/v1/database/" + database))
+                    .timeout(Duration.ofMinutes(3)).header("Authorization", "Bearer " + accountToken)
+                    .header("Content-Type", "application/wasm").PUT(HttpRequest.BodyPublishers.ofByteArray(wasm)).build(),
+                    HttpResponse.BodyHandlers.ofString());
+            if (r.statusCode() / 100 != 2) {
+                String why = r.body().strip();
+                throw new IOException("publish: HTTP " + r.statusCode() + (why.isEmpty() ? "" : ": " + why));
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IOException("interrupted", e);
+        } finally {
+            http.shutdownNow();
+        }
     }
 
     private HttpRequest.Builder asMe(String path) {

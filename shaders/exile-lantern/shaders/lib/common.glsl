@@ -85,6 +85,7 @@ uniform vec3 exileSkyX;
 uniform vec3 exileSkyY;
 uniform vec3 exileSkyZ;
 uniform vec3 exileNorthPole;
+uniform vec2 exileMist; // ground mist round the camera: thickness 0..1, height of its top
 uniform float screenBrightness;
 
 uniform int worldTime;
@@ -117,6 +118,22 @@ const float TAU = 6.28318531;
 float saturate(float x) { return clamp(x, 0.0, 1.0); }
 vec3 saturate(vec3 x) { return clamp(x, 0.0, 1.0); }
 float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+
+// Inf or NaN, read from the bits: a fast-math compiler (Apple's GL runs on Metal) may fold isnan() and NaN compares away.
+bool notFinite(float x) { return (floatBitsToUint(x) & 0x7F800000u) == 0x7F800000u; }
+bool notFinite(vec3 v) { return notFinite(v.x) || notFinite(v.y) || notFinite(v.z); }
+// A unit vector, or the fallback when v has no direction (zero, NaN or Inf). Mods hand the pack degenerate frames (a
+// bone scaled flat, a model's broken tangent); normalised as they come, one NaN pixel spread through bloom's mips into
+// a black block a coarse texel wide over the bosses (the boss trailer, 2026-12-03).
+vec3 safeNormalize(vec3 v, vec3 fallback) {
+    float d = dot(v, v);
+    return (notFinite(d) || d < 1e-20) ? fallback : v * inversesqrt(d);
+}
+// Some unit direction at right angles to the unit vector n.
+vec3 anyPerpendicular(vec3 n) { return normalize(cross(n, abs(n.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))); }
+// Colour that is a number: NaN and Inf become black and the rest stays inside half floats, so a bad pixel stays one
+// pixel instead of poisoning every mip final blooms from.
+vec3 finiteColor(vec3 c) { return notFinite(c) ? vec3(0.0) : min(c, vec3(60000.0)); }
 vec3 toLinear(vec3 c) { return pow(c, vec3(2.2)); }
 vec3 toGamma(vec3 c) { return pow(max(c, 0.0), vec3(1.0 / 2.2)); }
 vec3 hex(int h) { return toLinear(vec3((h >> 16) & 255, (h >> 8) & 255, h & 255) / 255.0); }

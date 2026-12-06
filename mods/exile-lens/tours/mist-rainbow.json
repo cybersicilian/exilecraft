@@ -1,0 +1,432 @@
+{
+ "_comment": "Dawn mist and rainbows (#1784): a humid valley, a river and the Fogwood through first light, the mist's frame times, then a bow after a Weather2 rain, with the shader pack toggled. Run: CLIENT_TOUR=mods/exile-lens/tours/mist-rainbow.json pack/tools/boot-client.sh <its own game dir>",
+ "render_distance": 12,
+ "clouds": true,
+ "wait_ticks": 200,
+ "setup": [
+  "gamemode spectator",
+  "gamerule doDaylightCycle false",
+  "gamerule doWeatherCycle false",
+  "gamerule doMobSpawning false",
+  "weather clear",
+  "time set 6000"
+ ],
+ "stops": [
+  {
+   "name": "taiga-noon",
+   "phases": [
+    {
+     "commands": [
+      "time set 6000",
+      "@biome minecraft:old_growth_spruce_taiga",
+      "@ground 2 0 5"
+     ],
+     "wait_ticks": 600
+    }
+   ]
+  },
+  {
+   "name": "taiga-dawn-22600",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 22600"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "taiga-dawn-23000",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 23000"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "taiga-dawn-23400",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 23400"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "taiga-dawn-0",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 0"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "taiga-dawn-400",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 400"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "perf-mist-on",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 23400"
+     ],
+     "wait_ticks": 200
+    },
+    {
+     "commands": [
+      "@perf mist-dawn 20"
+     ],
+     "wait_ticks": 1
+    }
+   ]
+  },
+  {
+   "name": "perf-mist-off",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 6000"
+     ],
+     "wait_ticks": 200
+    },
+    {
+     "commands": [
+      "@perf mist-noon 20"
+     ],
+     "wait_ticks": 1
+    }
+   ]
+  },
+  {
+   "name": "taiga-shaders-a",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 23400",
+      "@key iris.keybind.toggleShaders"
+     ],
+     "wait_ticks": 400
+    }
+   ]
+  },
+  {
+   "name": "taiga-shaders-b",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "@key iris.keybind.toggleShaders"
+     ],
+     "wait_ticks": 400
+    }
+   ]
+  },
+  {
+   "name": "river-noon",
+   "phases": [
+    {
+     "commands": [
+      "time set 6000",
+      "@biome minecraft:river",
+      "@ground 2 0 5"
+     ],
+     "wait_ticks": 600
+    }
+   ]
+  },
+  {
+   "name": "river-dawn-22600",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 22600"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "river-dawn-23000",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 23000"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "river-dawn-23400",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 23400"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "river-dawn-0",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 0"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "river-dawn-400",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 400"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "fogwood-noon",
+   "phases": [
+    {
+     "commands": [
+      "time set 6000",
+      "@biome exile_wilderness:fogwood",
+      "@ground 2 0 5"
+     ],
+     "wait_ticks": 600
+    }
+   ]
+  },
+  {
+   "name": "fogwood-dawn-22600",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 22600"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "fogwood-dawn-23000",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 23000"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "fogwood-dawn-23400",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 23400"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "fogwood-dawn-0",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 0"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "fogwood-dawn-400",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "time set 400"
+     ],
+     "wait_ticks": 160
+    }
+   ]
+  },
+  {
+   "name": "bow-evening-rain",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "@biome minecraft:plains",
+      "@ground 2 -90 -15",
+      "time set 12000"
+     ],
+     "wait_ticks": 300
+    },
+    {
+     "commands": [
+      "weather2 summon storm_rain"
+     ],
+     "wait_ticks": 300
+    }
+   ]
+  },
+  {
+   "name": "bow-evening",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "weather2 kill_all_storms"
+     ],
+     "wait_ticks": 400
+    }
+   ]
+  },
+  {
+   "name": "bow-evening-shaders",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "@key iris.keybind.toggleShaders"
+     ],
+     "wait_ticks": 300
+    }
+   ]
+  },
+  {
+   "name": "bow-evening-shaders-back",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "@key iris.keybind.toggleShaders"
+     ],
+     "wait_ticks": 200
+    }
+   ]
+  },
+  {
+   "name": "bow-evening-sunward",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "@ground 2 90 -5"
+     ],
+     "wait_ticks": 40
+    }
+   ]
+  },
+  {
+   "name": "bow-morning-rain",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "@biome minecraft:plains",
+      "@ground 2 90 -15",
+      "time set 0"
+     ],
+     "wait_ticks": 300
+    },
+    {
+     "commands": [
+      "weather2 summon storm_rain"
+     ],
+     "wait_ticks": 300
+    }
+   ]
+  },
+  {
+   "name": "bow-morning",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "weather2 kill_all_storms"
+     ],
+     "wait_ticks": 400
+    }
+   ]
+  },
+  {
+   "name": "bow-morning-shaders",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "@key iris.keybind.toggleShaders"
+     ],
+     "wait_ticks": 300
+    }
+   ]
+  },
+  {
+   "name": "bow-morning-shaders-back",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "@key iris.keybind.toggleShaders"
+     ],
+     "wait_ticks": 200
+    }
+   ]
+  },
+  {
+   "name": "bow-morning-sunward",
+   "settle": false,
+   "phases": [
+    {
+     "commands": [
+      "@ground 2 -90 -5"
+     ],
+     "wait_ticks": 40
+    }
+   ]
+  }
+ ]
+}

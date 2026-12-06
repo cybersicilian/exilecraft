@@ -188,6 +188,7 @@ public final class FolkHooks implements TownEvents.Listener {
         Random r = new Random(s.id.getLeastSignificantBits() ^ day * 31);
         FolkRules.DayResult result = FolkRules.day(s, data.folk, FolkTraits.book(), DailyTick.professions, day, r,
                 report.fedFraction(), BreakHooks.around(server, s));
+        WordHooks.spread(server, s, data, day);   // word of players' deeds to kin and friends (§ Word gets around)
         data.letters.removeIf(l -> l.town().equals(s.id) && !l.posted(day));
         data.setDirty();
         Optional<SettlementData.Town> town = Towns.town(server, s);
@@ -295,7 +296,8 @@ public final class FolkHooks implements TownEvents.Listener {
             e.setCanceled(true);
             return;
         }
-        Cue.say(target, thought(FolkRules.onMind(f, p.needs, day)));
+        // What they know you did and haven't said to you yet comes first; then what is on their mind.
+        Cue.say(target, WordHooks.say(server, f, me, day).orElseGet(() -> thought(FolkRules.onMind(f, p.needs, day))));
     }
 
     /** Made of their liked material (in its item tag) or their liked food. */
@@ -340,7 +342,7 @@ public final class FolkHooks implements TownEvents.Listener {
 
     static String how(DamageSource source) {
         Entity by = source.getEntity();
-        if (by != null) return "slain by " + by.getName().getString();
+        if (by != null) return "slain by " + (by instanceof Player p ? Characters.name(p) : by.getName().getString());
         String id = source.getMsgId();
         return switch (id) {
             case "drown" -> "drowned";
@@ -390,6 +392,8 @@ public final class FolkHooks implements TownEvents.Listener {
             if (d.buried()) {
                 if (day - d.buriedDay <= 24) out.add(Component.translatable("exile_legends.census.resting", d.name)
                         .withStyle(ChatFormatting.DARK_GRAY));
+            } else if (d.risen) {
+                out.add(Component.translatable("exile_legends.census.risen", d.name).withStyle(ChatFormatting.DARK_AQUA));
             } else {
                 out.add(Component.translatable(DeadRules.restless(d, day) ? "exile_legends.census.restless"
                         : "exile_legends.census.unburied", d.name, day - d.diedDay).withStyle(ChatFormatting.DARK_AQUA));

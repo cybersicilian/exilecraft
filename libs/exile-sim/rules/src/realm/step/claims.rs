@@ -21,7 +21,7 @@ pub fn run(x: &mut Ctx) {
         }
         let lapse = match on {
             Some(on) if ix.house(c.house).living() && ix.house_of(on) != Some(c.house) => match c.kind {
-                ClaimKind::Lost | ClaimKind::Marriage => age > ix.culture_of(c.house).claim_memory,
+                ClaimKind::Lost | ClaimKind::Marriage | ClaimKind::Forged => age > ix.culture_of(c.house).claim_memory,
                 ClaimKind::Blood => c.strength < 3 && age > x.t.blood_lapse,
                 ClaimKind::DeJure => !de_jure.contains(&(c.house, c.on)),
             },

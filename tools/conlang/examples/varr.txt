@@ -1,0 +1,75 @@
+# name: Varr
+# Verb agreement demo: the finite word (modal, else copula, else verb) takes the subject's person and number, with
+# a feminine third singular; subject pronouns drop, since the ending says who.
+# order: SXOV
+# np: of owner art det num adj N
+# adposition: post
+# case_on: phrase_end
+# verb_group: V cop mod
+# plural: -i
+# case.acc: -u
+# role.object: acc
+# past: -ek
+# future: -os
+# person.1sg: -im
+# person.2sg: -ir
+# person.3sg: -a
+# person.3sg.f: -e
+# person.1pl: -um
+# person.2pl: -ur
+# person.3pl: -an
+# pro_drop: yes
+# genders: m f
+# gender.default: m
+# copula.past: vas
+# modal.can: kul
+[nouns]
+king = har
+queen = hrein (f)
+hall = dov
+stone = keth
+[verbs]
+build = dar
+see = vel
+sleep = snor
+[adjectives]
+old = grath
+[pronouns]
+i = mi
+me = mi
+you = tu
+we = nos
+us = nos
+he = on
+him = on
+she = ona (f)
+her = ona (f)
+they = ozh
+them = ozh
+[conjunctions]
+and = ta
+[examples]
+The king built the hall. => Har dovu dareka.
+The kings built the hall. => Hari dovu darekan.
+I built the hall. => Dovu darekim.
+We saw the king. => Haru velekum.
+She saw the stone. => Kethu veleke.
+The queen will build a hall. => Hrein dovu darose.
+You sleep. => Snorir.
+The king can see the hall. => Har dovu vel kula.
+The kings were old. => Hari grath vasan.
+They saw her. => Onau velekan.
+The king and the queen saw the hall. => Har ta hrein dovu velekan.
+Did he see the stone? => Kethu veleka?
+He and I built the hall. => On ta mi dovu darekum.
+You and he saw the king. => Tu ta on haru velekur.
+The king and I slept. => Har ta mi snorekum.
+She and the queen sleep. => Ona ta hrein snoran.
+[culture]
+# Generated (#2176): only the seeds are written; classes, levels, titles and sayings come from them
+# (python3 tools/conlang/culture/cli.py show examples/varr.txt).
+environment = mountain
+livelihood = mining
+values = strength, kin
+faith = ancestors
+hierarchy = caste

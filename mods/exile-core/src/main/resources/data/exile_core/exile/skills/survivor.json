@@ -1,6 +1,7 @@
 {
   "skill": "survivor",
   "area": "super",
+  "importance": 4,
   "discovered": "New skill: Survivor. Against the odds, and several experts.",
   "trained_by": "training any skill under it",
   "stations": "None",
@@ -17,11 +18,28 @@
       "id": "endurance",
       "name": "Endurance",
       "skills": [
+        "resilience",
         "last_legs",
         "running_away",
-        "shivering",
         "fasting",
-        "clumsiness"
+        "clumsiness",
+        "self_awareness"
+      ]
+    },
+    {
+      "id": "affinities",
+      "name": "Affinities",
+      "skills": [
+        "emberskin",
+        "shivering",
+        "grounding",
+        "antivenom",
+        "corrosion",
+        "rotproof",
+        "spellshock",
+        "deep_breaths",
+        "afterglow",
+        "under_pressure"
       ]
     },
     {
@@ -30,7 +48,8 @@
       "skills": [
         "napping",
         "insomnia",
-        "standing_still"
+        "standing_still",
+        "recovery"
       ]
     },
     {
@@ -50,7 +69,8 @@
     {
       "stat": "survivor.learning",
       "at99": 0.25,
-      "text": "Survivor skills train faster"
+      "text": "Survivor skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -80,19 +100,25 @@
           "id": "camp_cure",
           "name": "Camp Cure",
           "text": "a meal eaten beside a lit campfire clears one harmful effect",
-          "level": 15
+          "level": 15,
+          "needs": "a lit campfire",
+          "how": "Eat a meal within 4 blocks of a lit campfire to clear one harmful effect."
         },
         {
           "id": "too_stubborn",
           "name": "Too Stubborn",
           "text": "under a quarter health, poison and wither can't take hold of you",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: under a quarter health, poison and wither can't take hold."
         },
         {
           "id": "left_for_dead",
           "name": "Left for Dead",
           "text": "hurt under a quarter health while you sneak, and every hostile within 16 blocks loses you for 5 seconds, or until you strike, once a minute",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Crouch when hurt under a quarter health; hostiles within 16 blocks lose you for 5 seconds, once a minute."
         }
       ]
     }

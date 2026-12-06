@@ -1,0 +1,7 @@
+{
+ "_doc": "Hollow's own particles, shared by every boss whose arena it seals (ArenaSeal): the Resonance's, not any one boss's, so the wall reads the same in every fight. No model throws them from a clip.",
+ "models": [],
+ "particles": {
+  "wall": {"_doc": "A hanging note of the Resonance: it hums up bright and fades where it hung. Three high along the seal's edge, they are the wall.", "replaces": ["minecraft:end_rod"], "frames": 4, "pick": "age", "life": [18, 26], "size": [0.1, 0.14], "alpha": [0.6, 1, 0.9, 0], "gravity": -0.002, "friction": 0.9, "glow": true, "far": true}
+ }
+}

@@ -1,0 +1,245 @@
+{
+  "_doc": "Origins: the creation sheet's Background page, who the character was before the pod (docs/characters.md § Backgrounds; Ian, 2026-12-04, BG3-style, apart from the class). Each starts two skills at level 5 and hands over a keepsake (item stacks, as a class's kit), and gives its dialogue tag. No boon or flaw. Kept by hand, in the sheet's order; python3 tools/skills/check_traits.py checks it.",
+  "origins": [
+    {
+      "id": "urchin",
+      "name": "Urchin",
+      "text": "You grew up on the streets.",
+      "head_start": [
+        "pickpocketing",
+        "rummaging"
+      ],
+      "keepsake_text": "two heels of bread",
+      "keepsake": [
+        {
+          "id": "minecraft:bread",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "convict",
+      "name": "Convict",
+      "text": "You served time, and broke out of some of it.",
+      "head_start": [
+        "doing_time",
+        "intimidation"
+      ],
+      "keepsake_text": "a prison bowl",
+      "keepsake": [
+        {
+          "id": "minecraft:bowl",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gentry",
+      "name": "Gentry",
+      "text": "You were born to land and a title.",
+      "head_start": [
+        "hosting",
+        "tax_evasion"
+      ],
+      "keepsake_text": "four gold nuggets",
+      "keepsake": [
+        {
+          "id": "minecraft:gold_nugget",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "busker",
+      "name": "Busker",
+      "text": "You played for coppers in squares and taverns.",
+      "head_start": [
+        "musicianship",
+        "carousing"
+      ],
+      "keepsake_text": "a flute",
+      "keepsake": [
+        {
+          "id": "immersive_melodies:flute",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "novice",
+      "name": "Temple novice",
+      "text": "You kept a temple's books and buried its dead.",
+      "head_start": [
+        "reading",
+        "undertaking"
+      ],
+      "keepsake_text": "two candles",
+      "keepsake": [
+        {
+          "id": "minecraft:candle",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "archivist",
+      "name": "Archivist",
+      "text": "You kept a library's records.",
+      "head_start": [
+        "history",
+        "linguistics"
+      ],
+      "keepsake_text": "a book",
+      "keepsake": [
+        {
+          "id": "minecraft:book",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "veteran",
+      "name": "Veteran",
+      "text": "You fought a long campaign and led others in it.",
+      "head_start": [
+        "commanding",
+        "coaching"
+      ],
+      "keepsake_text": "two bandages",
+      "keepsake": [
+        {
+          "id": "exile_core:bandage",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "deserter",
+      "name": "Deserter",
+      "text": "You ran from a war and have been lost since.",
+      "head_start": [
+        "running_away",
+        "getting_lost"
+      ],
+      "keepsake_text": "a cloak",
+      "keepsake": [
+        {
+          "id": "exile_core:cloak",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "hillborn",
+      "name": "Hill-born",
+      "text": "You grew up in the high country, where winters are long.",
+      "head_start": [
+        "bushcraft",
+        "shivering"
+      ],
+      "keepsake_text": "two raw hides",
+      "keepsake": [
+        {
+          "id": "exile_core:raw_hide",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "guild_clerk",
+      "name": "Guild clerk",
+      "text": "You kept a guild's books, hands and stores in order.",
+      "head_start": [
+        "middle_management",
+        "tidying"
+      ],
+      "keepsake_text": "a sheaf of paper",
+      "keepsake": [
+        {
+          "id": "minecraft:paper",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "haunted",
+      "name": "Haunted",
+      "text": "Something followed you out of the dark once.",
+      "head_start": [
+        "insomnia",
+        "getting_ambushed"
+      ],
+      "keepsake_text": "four torches",
+      "keepsake": [
+        {
+          "id": "minecraft:torch",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "local_hero",
+      "name": "Local hero",
+      "text": "You saved your village once, and it still talks about it.",
+      "head_start": [
+        "gossip",
+        "gift_giving"
+      ],
+      "keepsake_text": "a flower from home",
+      "keepsake": [
+        {
+          "id": "minecraft:poppy",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "courier",
+      "name": "Courier",
+      "text": "You carried letters between towns, on foot or on any cart going your way.",
+      "head_start": [
+        "sprinting",
+        "hitchhiking"
+      ],
+      "keepsake_text": "three letters",
+      "keepsake": [
+        {
+          "id": "minecraft:paper",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "deckhand",
+      "name": "Deckhand",
+      "text": "You worked the decks of river barges.",
+      "head_start": [
+        "swimming",
+        "deep_breaths"
+      ],
+      "keepsake_text": "cordage",
+      "keepsake": [
+        {
+          "id": "exile_tinkers:cordage",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "stablehand",
+      "name": "Stablehand",
+      "text": "You looked after other people's horses.",
+      "head_start": [
+        "petting",
+        "rustling"
+      ],
+      "keepsake_text": "three apples",
+      "keepsake": [
+        {
+          "id": "minecraft:apple",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

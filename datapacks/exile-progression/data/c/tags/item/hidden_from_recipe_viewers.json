@@ -8914,6 +8914,10 @@
       "required": false
     },
     {
+      "id": "cgs:frag_grenade",
+      "required": false
+    },
+    {
       "id": "cgs:guano",
       "required": false
     },
@@ -9978,10 +9982,6 @@
       "required": false
     },
     {
-      "id": "chemlib:chlorine_bucket",
-      "required": false
-    },
-    {
       "id": "chemlib:chromium",
       "required": false
     },
@@ -10487,10 +10487,6 @@
     },
     {
       "id": "chemlib:hydrogen",
-      "required": false
-    },
-    {
-      "id": "chemlib:hydrogen_bucket",
       "required": false
     },
     {
@@ -11118,10 +11114,6 @@
       "required": false
     },
     {
-      "id": "chemlib:nitric_acid",
-      "required": false
-    },
-    {
       "id": "chemlib:nitric_acid_bucket",
       "required": false
     },
@@ -11171,10 +11163,6 @@
     },
     {
       "id": "chemlib:oxygen",
-      "required": false
-    },
-    {
-      "id": "chemlib:oxygen_bucket",
       "required": false
     },
     {
@@ -11715,10 +11703,6 @@
     },
     {
       "id": "chemlib:sodium_hydroxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:sodium_hydroxide_dust",
       "required": false
     },
     {
@@ -14619,10 +14603,6 @@
     },
     {
       "id": "create_enchantment_industry:experience_hatch",
-      "required": false
-    },
-    {
-      "id": "create_enchantment_industry:experience_lantern",
       "required": false
     },
     {
@@ -38558,6 +38538,10 @@
       "required": false
     },
     {
+      "id": "minetorio:biter_frame",
+      "required": false
+    },
+    {
       "id": "minetorio:boiler",
       "required": false
     },
@@ -38647,6 +38631,10 @@
     },
     {
       "id": "minetorio:crude_oil_deposit",
+      "required": false
+    },
+    {
+      "id": "minetorio:dimension_gate",
       "required": false
     },
     {
@@ -38775,6 +38763,10 @@
     },
     {
       "id": "minetorio:fusion_reactor_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:gate_frame",
       "required": false
     },
     {
@@ -56887,94 +56879,6 @@
     },
     {
       "id": "tide:yellow_perch_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "toms_storage:adv_wireless_terminal",
-      "required": false
-    },
-    {
-      "id": "toms_storage:basic_inventory_hopper",
-      "required": false
-    },
-    {
-      "id": "toms_storage:crafting_terminal",
-      "required": false
-    },
-    {
-      "id": "toms_storage:filing_cabinet",
-      "required": false
-    },
-    {
-      "id": "toms_storage:inventory_cable",
-      "required": false
-    },
-    {
-      "id": "toms_storage:inventory_cable_connector",
-      "required": false
-    },
-    {
-      "id": "toms_storage:inventory_cable_connector_framed",
-      "required": false
-    },
-    {
-      "id": "toms_storage:inventory_cable_framed",
-      "required": false
-    },
-    {
-      "id": "toms_storage:inventory_configurator",
-      "required": false
-    },
-    {
-      "id": "toms_storage:inventory_connector",
-      "required": false
-    },
-    {
-      "id": "toms_storage:inventory_interface",
-      "required": false
-    },
-    {
-      "id": "toms_storage:inventory_proxy",
-      "required": false
-    },
-    {
-      "id": "toms_storage:item_filter",
-      "required": false
-    },
-    {
-      "id": "toms_storage:level_emitter",
-      "required": false
-    },
-    {
-      "id": "toms_storage:open_crate",
-      "required": false
-    },
-    {
-      "id": "toms_storage:paint_kit",
-      "required": false
-    },
-    {
-      "id": "toms_storage:painted_trim",
-      "required": false
-    },
-    {
-      "id": "toms_storage:polymorphic_item_filter",
-      "required": false
-    },
-    {
-      "id": "toms_storage:storage_terminal",
-      "required": false
-    },
-    {
-      "id": "toms_storage:tag_item_filter",
-      "required": false
-    },
-    {
-      "id": "toms_storage:trim",
-      "required": false
-    },
-    {
-      "id": "toms_storage:wireless_terminal",
       "required": false
     },
     {

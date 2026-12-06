@@ -44,6 +44,18 @@ class LockRulesTest {
     }
 
     @Test
+    void accessReadsKeyThenPickThenTheHour() {
+        assertEquals(LockRules.Access.YOURS, LockRules.access(true, false, true, false, 18000));
+        assertEquals(LockRules.Access.PICKED, LockRules.access(false, true, false, true, 18000));
+        assertEquals(LockRules.Access.OPEN, LockRules.access(false, true, false, false, 6000));
+        assertEquals(LockRules.Access.SHUT, LockRules.access(false, true, false, false, 18000));
+        assertEquals(LockRules.Access.SHUT, LockRules.access(false, false, false, false, 6000));
+        assertEquals(LockRules.Access.BARRED, LockRules.access(true, false, false, false, 6000));
+        assertTrue(LockRules.Access.SHUT.keepsOut() && LockRules.Access.BARRED.keepsOut());
+        assertFalse(LockRules.Access.OPEN.keepsOut() || LockRules.Access.PICKED.keepsOut() || LockRules.Access.YOURS.keepsOut());
+    }
+
+    @Test
     void aDeftWrenchAddsLifts() {
         assertEquals(LockTier.IRON.tension + 3, LockRules.difficulty(LockTier.IRON, 0, 0, 3).tension());
     }

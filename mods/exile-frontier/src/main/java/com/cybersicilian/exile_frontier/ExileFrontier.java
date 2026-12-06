@@ -43,6 +43,7 @@ public final class ExileFrontier {
 
     public ExileFrontier(IEventBus modBus, ModContainer container) {
         FrontierRegistries.register(modBus);
+        com.cybersicilian.exile_frontier.foundry.BreakerLoot.register(modBus);
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);
@@ -88,7 +89,21 @@ public final class ExileFrontier {
                 com.cybersicilian.exile_frontier.boss.SlagRegentEntity.createAttributes().build());
         event.put(FrontierRegistries.GALE_ORRERY.get(), GaleOrreryEntity.createAttributes().build());
         event.put(FrontierRegistries.ORRERY_PLANET.get(), OrreryPlanetEntity.createAttributes().build());
+        event.put(FrontierRegistries.SPLINTER_MATRIARCH.get(),
+                com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.createAttributes().build());
+        event.put(FrontierRegistries.SPLINTERLING.get(),
+                com.cybersicilian.exile_frontier.boss.matriarch.SplinterlingEntity.createAttributes().build());
+        event.put(FrontierRegistries.SPLINTER.get(),
+                com.cybersicilian.exile_frontier.boss.matriarch.SplinterEntity.createAttributes().build());
+        event.put(FrontierRegistries.VOHR_YM_TERAT.get(),
+                com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity.createAttributes().build());
+        event.put(FrontierRegistries.SELENARCH.get(),
+                com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity.createAttributes().build());
+        event.put(FrontierRegistries.KAPLAN.get(),
+                com.cybersicilian.exile_frontier.boss.kaplan.KaplanEntity.createAttributes().build());
         event.put(FrontierRegistries.CARETAKER.get(), CaretakerEntity.createAttributes().build());
+        event.put(FrontierRegistries.BOSS_PART.get(),
+                net.saksolm.monsterexpansion.entity.custom.MonsterPartEntity.createAttributes().build());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

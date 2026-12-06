@@ -2,6 +2,7 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "exile_core:item/clothes/wide_brim",
-    "layer1": "exile_core:item/clothes/wide_brim_trim"
+    "layer1": "exile_core:item/clothes/wide_brim_second",
+    "layer2": "exile_core:item/clothes/wide_brim_trim"
   }
 }

@@ -2,7 +2,9 @@
 
 Ian, 2026-11-29: "I want magic to have a spellcrafting vibe to it. Skyrim, Terraria, and DnD are all source material
 for magic." On the first pass: "OK, I want to go *deep* on spells though." Then: "ooh, and bring Noita into the
-system."
+system." And on 2026-12-05: "PSI and chromaticraft are further inspirations for the magic system." Psi's spells
+programmed on a grid and ChromatiCraft's colour energies on pylon networks are sources like the rest: what the pack
+takes from them is settled in #2393.
 
 This is a layer on [The Resonant Art](magic-roots.md) and the Magic tab
 ([archive](../handoff/design-doc/07-magic.txt)): Resonance, the one mana bar, the stations, the act ladder, foci as
@@ -388,7 +390,9 @@ Each slice is checked by itself and can be cut without breaking the others. The 
    event, so any mod's projectile can carry a Trigger (checked 2026-11-29, #552).
 2. Circles (rules, then Core checks). Built (#552).
 3. Cards and the deck runtime, on a plain test wand. Built (#552); tomes holding cards as pages are #735.
-4. Wands and staves in Exile Tinkers, the bench worktop, found wands in loot (#736).
+4. Wands and staves in Exile Tinkers, the bench worktop, found wands in loot (#736). Wands and staves are built
+   (2026-12-05): see Status. Left: staff charge (#2399), material traits (#2401), found wands (#2403), cast metal
+   parts (#2395), the bench worktop (#1518), non-projectile cards moved (#2398).
 5. Stains and reactions, then the Flask card.
 6. Casting feel: concentration, dual-cast, fallen stars.
 7. Mastery: marks and ranks, then the Apprentice verbs; the rest in waves; traditions.
@@ -445,8 +449,18 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
   Projectiles a card spawns are caught as they join the level, moved to the card's origin and followed by `Follows`:
   Trigger goes off where the carrier hits (NeoForge's impact event, Ars' own hit event), Timer a beat (10 ticks) on,
   Expiry where it ends; a spell with no projectile reaches what the line of sight strikes within 32 blocks. A
-  non-projectile Iron's spell set off at another point still goes off at the caster (#736). The vessel is
-  `exile_core:test_wand` (six slots, draw one, 8-tick delay, 20-tick recharge), hidden from the Catalogue and without a recipe
-  until Tinkers wands (#736); cards are laid on it in the inventory like a bundle. Deck cards have no survival source
+  non-projectile Iron's spell set off at another point still goes off at the caster. The vessels are Exile
+  Tinkers' **wand** and **staff** (`vessel/Vessels`, #736): a focus crystal, a wand shaft and a wand binding from the
+  Part Builder, whose materials carry three stat types (`vessel/VesselStats`) written by
+  `mods/exile-tinkers/tools/vessel_stats.py`. A shaft takes any handle material (cast delay from its melee speed,
+  spread from its mining speed), a binding any binding material (recharge and burn by tier: tier 1 recharges in
+  1.75 s at full Resonance, tier 4 in 1 s at 70%), and a crystal is Starglass (Act 1: three cards, lightning and
+  evocation) or Shardglass (Act 2: four cards, ice, nature and holy), made from `c:gems/starglass` and
+  `c:gems/shardglass`, which hold glass and tinted glass until the real gems land (#1528). A staff holds twice the
+  cards and casts half again as slowly. Shots fly off true by the shaft's spread; burn scales each card's cost (Ars
+  through its cost event, Iron's by refunding the difference after the cast). Cards are laid on a Tinkers vessel in
+  the inventory only within four blocks of an Arcana bench. `exile_core:test_wand` (six slots, draw one, 8-tick
+  delay, 20-tick recharge) stays for the GameTests: no recipe, no creative tab, hidden. Deck cards have no survival source
   yet (#737). GameTests: `aCircleFiveCastIsRefusedAtChannelingOne`, `aTwinWandCastsBothCards`,
-  `aTimerCardGoesOffABeatLater`, and with `-PwithMagic` `arsCirclesAndATwinWand`.
+  `aTimerCardGoesOffABeatLater`, `aHalfBurnHalvesACardsResonance` (Iron's), Exile Tinkers'
+  `aWandCastsWithItsPartsStats`, and with `-PwithMagic` `arsCirclesAndATwinWand`.

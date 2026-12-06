@@ -7,11 +7,16 @@
   "mixins": [
     "astikor.UsePlowCriterionMixin",
     "astikor.SeedDrillPlaceCriterionMixin",
+    "astikor.CargoCartLoadMixin",
+    "astikor.DrawnPullMixin",
+    "astikor.DrawnInventoryAccess",
+    "astikor.HoldOpenMixin",
     "computercraft.TurtleToolDamageMixin",
     "computercraft.FsApiMixin",
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
     "pack.TransferLockedRowsMixin",
+    "quark.ExtractLockedRowsMixin",
     "pack.CraftingUpgradeStationMixin",
     "ae2.InscriberCleanRoomMixin",
     "ae2.QuantumClusterBeamMixin",
@@ -60,14 +65,25 @@
     "oritech.OritechFirstRunMixin",
     "oritech.AcceleratorFirstRunMixin",
     "oritech.OritechFirstWorkMixin",
-    "irons.PortalFrameCrossingMixin"
+    "irons.PortalFrameCrossingMixin",
+    "irons.ScrollForgeActMixin",
+    "sereneseasons.SeasonHooksMixin",
+    "sereneseasons.ModFertilityMixin",
+    "sereneseasons.RandomUpdateHandlerMixin",
+    "sereneseasons.SeasonSensorBlockMixin",
+    "sereneseasons.SeasonalCropGrowthHandlerMixin",
+    "dynamictrees.SereneSeasonsSeasonProviderMixin"
   ],
   "client": [
+    "astikor.client.SupplyCartPileMixin",
+    "astikor.client.HandCartPileMixin",
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
+    "firstaid.client.LoginTipMixin",
     "firstaid.client.AdrenalineDisplayMixin",
     "firstaid.client.AdrenalineFeedbackMixin",
     "firstaid.client.AdrenalineWashMixin",
+    "firstaid.client.PainDisplayMixin",
     "perception.client.ShakeStrengthMixin",
     "monsterexpansion.client.RoarShakeMixin",
     "jumpoverfences.client.FenceHopMixin",
@@ -83,7 +99,9 @@
     "create.WrappedGetterPaintMixin",
     "celestech.client.PlanetasMoonMixin",
     "iris.CelestialUniformsSkyMixin",
-    "iris.ShadowMatricesSkyMixin"
+    "iris.ShadowMatricesSkyMixin",
+    "sereneseasons.client.SeasonColorHandlersMixin",
+    "sereneseasons.client.ModClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

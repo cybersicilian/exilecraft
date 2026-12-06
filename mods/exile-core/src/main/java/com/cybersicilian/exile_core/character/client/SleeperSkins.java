@@ -53,7 +53,7 @@ public final class SleeperSkins {
     }
 
     /** The boxes a built look wears (ponytails, ears, horns, tails, ...); none for the own skin. */
-    static List<LookKit.Worn> shapes(Appearance look) {
+    public static List<LookKit.Worn> shapes(Appearance look) {
         return look.own() ? List.of() : SHAPES.computeIfAbsent(look, LookKitLoader.current()::shapes);
     }
 
@@ -66,5 +66,6 @@ public final class SleeperSkins {
     static void clear() {
         LAYERS.clear();
         SHAPES.clear();
+        Figure.forgetPortraits();
     }
 }

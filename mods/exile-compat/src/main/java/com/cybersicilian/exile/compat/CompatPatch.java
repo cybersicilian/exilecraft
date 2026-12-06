@@ -64,6 +64,11 @@ public enum CompatPatch {
      */
     MANIFOLD_POLLUTION(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
     /**
+     * Manifold's lines nobody is near run in the server's SpacetimeDB database and come back when a piece loads
+     * ({@code manifold.ManifoldKeeper}, #2216). No mixin: the bridge installs Manifold's line keeper.
+     */
+    MANIFOLD_LINES(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
+    /**
      * Manifold's machines run at their engineer's Engineering machine speed ({@code manifold.ManifoldPace}, #1266). No
      * mixin: the bridge installs Manifold's pace source.
      */
@@ -102,15 +107,38 @@ public enum CompatPatch {
      */
     SEAMLESS_LEAVE_SCREENSHOT("LeaveScreenshotMixin", null, Mods.SEAMLESS_LOADING_SCREEN),
     /**
-     * Create Cosmonautics redraws its star plasma texture five times a second instead of every tick, a fifth of the
-     * render thread ({@code cosmonautics.StarPlasmaRateMixin}, FPS pass of 30 Nov).
+     * Create Cosmonautics' sun texture is redrawn five times a second instead of every tick (FPS pass of 30 Nov), on a
+     * background thread instead of the render thread, where it still took 15% at every graphics profile
+     * ({@code cosmonautics.StarPlasma}, FPS pass of 2 Dec).
      */
-    COSMONAUTICS_STAR_PLASMA("StarPlasmaRateMixin", null, Mods.COSMONAUTICS),
+    COSMONAUTICS_STAR_PLASMA("StarPlasmaMixin", null, Mods.COSMONAUTICS),
     /**
      * Resting butterflies search for a perch once a second instead of every tick ({@code butterflies.RestSearchDelayMixin},
      * FPS pass of 30 Nov).
      */
     BUTTERFLY_REST_SEARCH(Set.of("RestSearchDelayMixin", "MoveToBlockGoalAccess"), Set.of(), Mods.BUTTERFLIES),
+    /**
+     * Snow Under Trees walks the ticking chunks every eighth tick instead of every tick it rains, with its odds raised to
+     * match; with Serene Seasons the melt walk does the same ({@code snowundertrees.SnowBatchMixin},
+     * {@code SnowMeltBatchMixin}; tick pass of 4 Dec, #1333).
+     */
+    SNOW_UNDER_TREES_BATCHED("SnowBatchMixin", null, Mods.SNOW_UNDER_TREES),
+    SNOW_UNDER_TREES_MELT_BATCHED("SnowMeltBatchMixin", null, Mods.SNOW_UNDER_TREES, Mods.SERENE_SEASONS),
+    /**
+     * Enhanced Celestials' current lunar event is kept for the tick on the server instead of scanned from the year's
+     * schedule on every spawn check ({@code enhancedcelestials.LunarEventMemoMixin}; tick pass of 4 Dec, #1333).
+     */
+    LUNAR_EVENT_MEMO("LunarEventMemoMixin", null, Mods.ENHANCED_CELESTIALS),
+    /**
+     * Wither Reincarnated's flee-the-wither goal on every pathfinding mob searches only while the level holds a wither,
+     * looked for once a second ({@code witherreincarnated.AvoidWitherGateMixin}; tick pass of 4 Dec).
+     */
+    WITHER_AVOID_GATE(Set.of("AvoidWitherGateMixin", "AvoidEntityGoalAccess"), Set.of(), Mods.WITHER_REINCARNATED),
+    /**
+     * Curios builds its "is this item worn" cache key (a default stack and a string of its components) once per item
+     * instead of on every call ({@code curios.ItemKeyCacheMixin}; FPS pass of 4 Dec, #1394).
+     */
+    CURIOS_ITEM_KEY_CACHE("ItemKeyCacheMixin", null, Mods.CURIOS),
     /**
      * Steam 'n' Rails' and Brewin' and Chewin' data fixers skip structure templates, which never carry their version
      * stamps and took two extra full fixer passes each on load during worldgen ({@code datafix.*TemplateFixSkipMixin},
@@ -172,15 +200,29 @@ public enum CompatPatch {
     BETTERF3_LAT_LONG_ALT("CoordsModuleMixin", null, Mods.BETTERF3, Mods.EXILE_CORE),
     GRAVESTONE_LAT_LONG_ALT("ObituaryLocationMixin", null, Mods.GRAVESTONE, Mods.EXILE_CORE),
     /**
+     * A grave, its skull and the obituary show the character that died, by its name and as it looked
+     * ({@code gravestone.DeathLikeness}; docs/characters.md § Wherever you are shown).
+     */
+    GRAVESTONE_LIKENESS(Set.of("DeathLikenessMixin", "ObituaryLikenessMixin", "GraveNameMixin", "GraveSkullMixin"), Set.of(),
+            Mods.GRAVESTONE, Mods.EXILE_CORE),
+    /** Other mods' books, letters and labels name the character, not the account ({@code names.ChosenNameMixin}). */
+    CHOSEN_NAMES(Set.of("ChosenNameMixin", "ChosenNameScreensMixin"), Set.of(), Mods.EXILE_CORE),
+    /**
      * MineTorio lays no starting resource patches or crude oil in a new world ({@code minetorio.NoStartingPatchesMixin});
      * its ore patches are already off (factory-sim, #1146), and the laying cost about 20 s of a new world's wait (#1703).
      */
     MINETORIO_NO_STARTING_PATCHES("NoStartingPatchesMixin", null, Mods.MINETORIO),
     /**
-     * MineTorio's hand crafting is gone (Ian, 2026-12-02): no key opens its screen
-     * ({@code minetorio.NoHandCraftKeyMixin}) and its tab is hidden ({@link #MINETORIO_HIDDEN_TABS}).
+     * MineTorio's keys for what the pack cut are gone ({@code minetorio.CutKeysMixin}): hand crafting (Ian,
+     * 2026-12-02; its tab is hidden too, {@link #MINETORIO_HIDDEN_TABS}), the minimap ({@link #MINETORIO_NO_MINIMAP})
+     * and M, the full map screen's only key (Ian, 2026-12-04).
      */
-    MINETORIO_NO_HAND_CRAFTING("NoHandCraftKeyMixin", null, Mods.MINETORIO),
+    MINETORIO_CUT_KEYS("CutKeysMixin", null, Mods.MINETORIO),
+    /**
+     * MineTorio's minimap is gone (Ian, 2026-12-03): the Wilderness atlas does the pack's mapping. Its HUD layer and
+     * tile requests stop ({@code minetorio.NoMinimapMixin}); its full map screen lost its key ({@link #MINETORIO_CUT_KEYS}).
+     */
+    MINETORIO_NO_MINIMAP("NoMinimapMixin", null, Mods.MINETORIO),
     /**
      * MineTorio's tab row beside the inventory has no Hand crafting, Power suit or Research tab (Ian, 2026-12-02;
      * {@code minetorio.HiddenTabsMixin}).
@@ -189,7 +231,18 @@ public enum CompatPatch {
     /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
     MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO),
     /** Dusty Decorations' papers and lures roll only textures they have; one placement in five crashed the server. */
-    DUSTY_TEXTURE_ROLLS("TextureRollMixin", null, Mods.DUSTY_DECORATIONS);
+    DUSTY_TEXTURE_ROLLS("TextureRollMixin", null, Mods.DUSTY_DECORATIONS),
+    /**
+     * Ars Nouveau draws the sky, clouds and rain a second time every frame into a full-screen target that only Sky
+     * Weave reads; it now does so only while a Sky Weave was drawn in the last second ({@code ars.SkyWeaveSky}, FPS
+     * pass of 2 Dec, #1393).
+     */
+    ARS_SKY_PASS_ON_DEMAND(Set.of("SkyPassGateMixin", "SkyWeaveDrawnMixin"), Set.of(), Mods.ARS_NOUVEAU),
+    /**
+     * No fast travel on Via Romana: its signposts no longer warp, and the server drops warp requests (Ian, 2026-12-05);
+     * travel between towns is Exile Commons' coaches ({@code viaromana.SignWarpOffMixin}, {@code ServerWarpOffMixin}).
+     */
+    VIA_ROMANA_NO_WARP(Set.of("SignWarpOffMixin", "ServerWarpOffMixin"), Set.of(), Mods.VIA_ROMANA);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -245,7 +298,14 @@ public enum CompatPatch {
         public static final String MORE_CULLING = "moreculling";
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
         public static final String COSMONAUTICS = "rocketnautics";
+        public static final String ARS_NOUVEAU = "ars_nouveau";
         public static final String BUTTERFLIES = "butterflies";
+        public static final String SNOW_UNDER_TREES = "snowundertrees";
+        public static final String VIA_ROMANA = "via_romana";
+        public static final String SERENE_SEASONS = "sereneseasons";
+        public static final String ENHANCED_CELESTIALS = "enhancedcelestials2core";
+        public static final String WITHER_REINCARNATED = "witherreincarnated";
+        public static final String CURIOS = "curios";
         public static final String SUPERB_WARFARE = "superbwarfare";
         public static final String RAILWAYS = "railways";
         public static final String BREWIN_AND_CHEWIN = "brewinandchewin";

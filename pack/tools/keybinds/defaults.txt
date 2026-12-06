@@ -44,10 +44,10 @@ key.curios.open.desc:key.keyboard.g
 key.paraglider.paragliderSettings:key.keyboard.unknown
 key.jetpack.toggle_active.description:key.keyboard.g
 key.jetpack.toggle_hover.description:key.keyboard.h
-key.toms_storage.open_terminal:key.keyboard.b
 key.exile_core.adrenaline_dodge:key.keyboard.x
 key.exile_core.ledger:key.keyboard.j
 key.exile_core.wiki:key.keyboard.i
+key.exile_core.how_to:key.keyboard.h
 key.exile_core.recipes:key.keyboard.r
 key.exile_core.uses:key.keyboard.u
 key.exile_core.mark:key.keyboard.a
@@ -60,11 +60,6 @@ mod.chiselsandbits.keys.key.redo:key.keyboard.y:CONTROL
 mod.chiselsandbits.keys.key.zoom:key.keyboard.z
 mod.chiselsandbits.keys.reset-caches:key.keyboard.c
 mod.chiselsandbits.keys.remove-from-clipboard:key.keyboard.d:SHIFT
-key.mute_microphone:key.keyboard.m
-key.disable_voice_chat:key.keyboard.n
-key.hide_icons:key.keyboard.h
-key.voice_chat:key.keyboard.v
-key.voice_chat_group:key.keyboard.g
 key.ponder.ponder:key.keyboard.w
 create_mobile_packages.keyinfo.open_portable_stock_ticker:key.keyboard.g
 create_mobile_packages.keyinfo.open_player_networks_screen:key.keyboard.h
@@ -185,3 +180,7 @@ key.ntgl.debug_rz_add:key.keyboard.keypad.6
 key.ntgl.debug_rx_sub:key.keyboard.keypad.1
 key.ntgl.debug_ry_sub:key.keyboard.keypad.2
 key.ntgl.debug_rz_sub:key.keyboard.keypad.3
+# On M (2026-12-04): the atlas, and the two bindings it moved off M (REMAP). Their mods' defaults.
+key.exile_wilderness.atlas:key.keyboard.m
+key.mute_microphone:key.keyboard.m
+key.goety.lich.nightVision:key.keyboard.m

@@ -17,9 +17,10 @@ import net.minecraft.world.phys.AABB;
 /**
  * What the two Foundry captives do when you talk to them.
  *
- * <p>The Archivist is chained to the Keeper's ledgers. By day he only asks you to come back; after dark, talking
- * to him wakes the Foundry Keeper in the hall below. When the Keeper falls he is gone from his alcove and moves
- * into town like any resident (his arrival needs the {@code boss/foundry_keeper} flag).
+ * <p>The Archivist is locked in a cell, chained to the Keeper's ledgers; you speak to him through the hatch in its
+ * door, and the first sight of him plays his scene ({@link ArchivistSighting}). By day he only asks you to come
+ * back; after dark, talking to him wakes the Foundry Keeper in the hall below. When the Keeper falls he is gone
+ * from his cell and moves into town like any resident (his arrival needs the {@code boss/foundry_keeper} flag).
  *
  * <p>The Mechanist is locked in a cell beside the Descent. The Keeper holds the keys; once it falls, talking to
  * her sets {@code rescued/mechanist} and she leaves for town.

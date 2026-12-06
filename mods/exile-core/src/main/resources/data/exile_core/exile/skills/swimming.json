@@ -1,6 +1,7 @@
 {
   "skill": "swimming",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Swimming. Like walking, but wet, and with more drowning.",
   "trained_by": "distance swum",
   "stations": "None",
@@ -12,12 +13,17 @@
     {
       "stat": "swimming.swim_speed",
       "at99": 0.3,
-      "text": "swim speed"
+      "text": "swim speed",
+      "kind": "attribute",
+      "attribute": "neoforge:swim_speed"
     },
     {
       "stat": "swimming.breath",
-      "at99": 0.5,
-      "text": "breath"
+      "at99": 2,
+      "text": "breath: each point is a level of Respiration",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.oxygen_bonus",
+      "op": "add"
     }
   ],
   "unlocks": [
@@ -47,31 +53,41 @@
           "id": "breaststroke",
           "name": "Breaststroke",
           "text": "fish and drowned don't notice you swimming",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: fish and drowned don't notice you swimming."
         },
         {
           "id": "undertow",
           "name": "Undertow",
           "text": "pull a foe under and it can't surface for 3 seconds",
-          "level": 30
+          "level": 25,
+          "needs": "a foe in water",
+          "how": "Pull a foe under so it cannot surface for 3 seconds."
         },
         {
           "id": "water_fight",
           "name": "Water Fight",
           "text": "swing any weapon at full speed in water",
-          "level": 50
+          "level": 40,
+          "needs": "any weapon",
+          "how": "Works by itself: swing any weapon at full speed in water."
         },
         {
           "id": "lungful",
           "name": "Lungful",
           "text": "one breath at the surface refills all your air",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Take one breath at the surface to refill all your air."
         },
         {
           "id": "gills",
           "name": "Gills",
           "text": "after drinking water, breathe underwater for a minute",
-          "level": 90
+          "level": 90,
+          "needs": "water to drink",
+          "how": "Drink water to breathe underwater for a minute."
         }
       ]
     }

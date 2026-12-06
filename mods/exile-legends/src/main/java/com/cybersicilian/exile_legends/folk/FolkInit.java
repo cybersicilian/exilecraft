@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.folk;
 
 import com.cybersicilian.exile_commons.town.MoodModifiers;
+import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
@@ -52,6 +53,7 @@ public final class FolkInit {
 
         TownEvents.register(FolkHooks.INSTANCE);
         MoodModifiers.register(FolkHooks::moodOffset);
+        Relationship.witness = WordHooks::felt;   // deeds become word of the player (§ Word gets around)
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(FolkTraits.INSTANCE));

@@ -11,34 +11,82 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
  * The Ledger's skill pages, discovery first (Ian, 2026-11-29): only the skills you have trained, under their superskills
- * (docs/progression/superskills.md) group by group, each with a page of the perks you took or glimpsed and the unlocks
- * you have reached. No tree, no list of what is still to find.
+ * (docs/progression/superskills.md) group by group, each with its unlocks by level (passive gains always shown, recipe
+ * sets as silhouettes of what they make until reached) and a page of its perks, a row per branch: the ones you took or
+ * glimpsed by their icons, the locked ones as silhouettes over the level they need (Ian, 2026-12-04). No list of the
+ * skills still to find.
  */
 final class SkillPages {
     private static Component tr(String key, Object... args) { return Component.translatable("exile_core.ledger." + key, args); }
 
     static Component skillName(Skill s) { return com.cybersicilian.exile_core.skills.SkillTable.name(s.id()); }
 
-    /** One perk you hold (ink) or glimpsed (faded), with its icon. Returns the next y. */
-    private static int line(LedgerCtx c, String id, String name, String text, boolean taken, int x, int y) {
-        LedgerInk.perk(c.g(), id, x, y);
-        if (!taken) c.g().fill(x, y, x + 16, y + 16, 0x88EADCB8);
-        LedgerInk.text(c.g(), c.font(), Component.literal(name), x + 19, y + 4, taken ? INK : FADED);
-        c.hot().add(x, y, w(), 17, null, List.of(Component.literal(name).withStyle(taken ? ChatFormatting.GOLD : ChatFormatting.GRAY),
-                Component.literal(text), tr(taken ? "taken" : "glimpsed").copy().withStyle(ChatFormatting.GRAY)));
-        return y + 18;
+    /** A perk cell's width, and a branch row's height: the icon and, under a locked one, its level. */
+    private static final int CELL = 24, BRANCH = 29;
+
+    /**
+     * One perk as an icon, its words on hover (icons before words, 2026-12-02): one you hold in full colour, one you
+     * were dealt and passed over faded, one still locked a silhouette with the skill level it needs under it.
+     */
+    private static void cell(LedgerCtx c, LedgerView.PerkLine l, int skillLevel, int x, int y) {
+        if (l.known()) {
+            LedgerInk.perk(c.g(), l.id(), x, y);
+            if (!l.taken()) c.g().fill(x, y, x + 16, y + 16, 0x88EADCB8);
+            List<Component> tip = new ArrayList<>(List.of(Component.literal(l.name()).withStyle(l.taken() ? ChatFormatting.GOLD : ChatFormatting.GRAY),
+                    Component.literal(l.text())));
+            com.cybersicilian.exile_core.skills.PerkGuide.tip(tip, l.guide());
+            tip.add(tr(l.taken() ? "taken" : "glimpsed").copy().withStyle(ChatFormatting.GRAY));
+            c.hot().add(x, y, 16, 16, null, tip);
+            return;
+        }
+        LedgerInk.silhouette(c.g(), l.id(), x, y);
+        boolean reached = skillLevel >= l.level();
+        String figure = String.valueOf(l.level());
+        LedgerInk.text(c.g(), c.font(), Component.literal(figure), x + 8 - c.font().width(figure) / 2, y + 18, reached ? INK : FADED);
+        List<Component> tip = new ArrayList<>(List.of(tr("perk.locked").copy().withStyle(ChatFormatting.GRAY), tr("perk.level", l.level())));
+        if (reached) tip.add(tr(l.open() ? "perk.open" : "perk.after").copy().withStyle(ChatFormatting.GRAY));
+        c.hot().add(x, y, 16, 27, null, tip);
+    }
+
+    /** The right page: each branch a row of its perks in level order, a thread between each and the next. */
+    private static void perks(LedgerCtx c, LedgerView.SkillPage p) {
+        int x = c.rx(), y = c.top();
+        LedgerInk.header(c.g(), c.font(), tr("perks"), x, y);
+        y += 20;
+        if (p.perks().isEmpty()) {
+            LedgerInk.wrap(c.g(), c.font(), tr("perks_none"), x, y, w(), FADED);
+            return;
+        }
+        Map<String, List<LedgerView.PerkLine>> rows = new LinkedHashMap<>();
+        for (LedgerView.PerkLine l : p.perks()) rows.computeIfAbsent(l.branch(), b -> new ArrayList<>()).add(l);
+        int perRow = Math.max(1, (w() + CELL - 16) / CELL);
+        for (List<LedgerView.PerkLine> row : rows.values()) {
+            for (int i = 0; i < row.size(); i++) {
+                int col = i % perRow;
+                if (i > 0 && col == 0) y += BRANCH;
+                if (y > c.bottom() - BRANCH + 2) return;
+                int cx = x + col * CELL;
+                if (col > 0) c.g().fill(cx - CELL + 18, y + 8, cx - 2, y + 9, 0x668C785A);
+                cell(c, row.get(i), p.level(), cx, y);
+            }
+            y += BRANCH;
+        }
     }
 
     // ---- The list: the skills you have found, under their superskills -------------------------------------------
@@ -181,13 +229,52 @@ final class SkillPages {
         return bonuses.isEmpty() ? y : y + 18;
     }
 
-    /** An unlock you have reached: its icon, its level, what it gives. Returns the next y. */
-    private static int unlock(LedgerCtx c, Skill s, LedgerView.Unlock u, int x, int y) {
-        Component text = Component.literal(u.text());
-        LedgerInk.unlock(c.g(), s, u.level(), x, y);
-        LedgerInk.text(c.g(), c.font(), Component.literal(Integer.toString(u.level())), x + 18, y + 4, FADED);
-        int one = c.font().width(text) <= w() - 34 ? 4 : 0;
-        return Math.max(y + 18, LedgerInk.wrap(c.g(), c.font(), text, x + 34, y + one, w() - 34, INK) + 2);
+    /**
+     * The skill's unlocks as cells in level order, as the perks are, each with its level under it (Ian, 2026-12-04): a
+     * passive gain always in full colour, a set of recipes as the first thing it makes, a silhouette until the skill
+     * reaches its level. Words on hover. What does not fit above the page's foot is counted at the row's end.
+     */
+    private static void unlocks(LedgerCtx c, LedgerView.SkillPage p, int x, int y, int foot) {
+        int perRow = Math.max(1, (w() + CELL - 16) / CELL);
+        List<LedgerView.Unlock> all = p.unlocks();
+        for (int i = 0; i < all.size(); i++) {
+            int col = i % perRow;
+            if (i > 0 && col == 0) y += BRANCH;
+            if (y + BRANCH > foot) {
+                LedgerInk.text(c.g(), c.font(), Component.literal("+" + (all.size() - i)), x, y + 4, FADED);
+                return;
+            }
+            unlock(c, p, all.get(i), x + col * CELL, y);
+        }
+    }
+
+    private static void unlock(LedgerCtx c, LedgerView.SkillPage p, LedgerView.Unlock u, int x, int y) {
+        boolean reached = p.level() >= u.level();
+        List<Component> tip = new ArrayList<>();
+        if (u.recipes()) {
+            ItemStack icon = new ItemStack(BuiltInRegistries.ITEM.get(u.items().get(0)));
+            if (reached) {
+                c.g().renderItem(icon, x, y);
+                tip.add(icon.getHoverName().copy().withStyle(ChatFormatting.GOLD));
+                for (ResourceLocation id : u.items().subList(1, u.items().size())) {
+                    tip.add(BuiltInRegistries.ITEM.get(id).getDescription().copy().withStyle(ChatFormatting.GRAY));
+                }
+                if (u.count() > u.items().size()) tip.add(tr("unlock.more", u.count() - u.items().size()).copy().withStyle(ChatFormatting.GRAY));
+                tip.add(tr("unlock.steady"));
+            } else {
+                LedgerInk.silhouette(c.g(), icon, x, y);
+                tip.add(tr("unlock.recipes", u.count()).copy().withStyle(ChatFormatting.GRAY));
+                tip.add(tr(u.hard() ? "perk.level" : "unlock.botch", u.level()));
+            }
+        } else {
+            LedgerInk.unlock(c.g(), p.skill(), u.level(), x, y);
+            String text = u.text().isEmpty() ? u.text() : Character.toUpperCase(u.text().charAt(0)) + u.text().substring(1);
+            tip.add(Component.literal(text).withStyle(reached ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+            tip.add(reached ? tr("unlock.reached") : tr("perk.level", u.level()));
+        }
+        String figure = String.valueOf(u.level());
+        LedgerInk.text(c.g(), c.font(), Component.literal(figure), x + 8 - c.font().width(figure) / 2, y + 18, reached ? INK : FADED);
+        c.hot().add(x, y, 16, 27, null, tip);
     }
 
     private static Component bonus(LedgerView.Bonus b) {
@@ -195,7 +282,10 @@ final class SkillPages {
         return Component.literal(text + ": " + b.value());
     }
 
-    private static String num(double v) { return String.format(Locale.ROOT, "%,.0f", v); }
+    /** An XP figure, read at your Precision ("1,200ish" untrained; skills-niche-13.md). */
+    private static String num(double v) {
+        return com.cybersicilian.exile.rules.sense.Figures.read(v, 0, true, com.cybersicilian.exile_core.skills.Senses.precision());
+    }
 
     // ---- One skill: what you know of it -----------------------------------------------------------------------
 
@@ -210,12 +300,7 @@ final class SkillPages {
         LedgerInk.header(c.g(), c.font(), s, title, x, y);
         y = summary(c, p, x, y + 20) + 3;
         LedgerInk.text(c.g(), c.font(), tr("unlocks"), x, y, INK);
-        y += 10;
-        for (LedgerView.Unlock u : p.unlocks()) {
-            if (y > c.bottom() - 30) break;
-            y = unlock(c, s, u, x, y);
-        }
-        if (p.nextUnlock() > 0 && y < c.bottom() - 30) LedgerInk.wrap(c.g(), c.font(), tr("more_with_practice"), x, y + 1, w(), FADED);
+        unlocks(c, p, x, y + 12, c.bottom() - (p.canLegendary() ? 22 : 11));
         if (p.canLegendary()) {
             Component leg = tr("make_legendary");
             LedgerInk.text(c.g(), c.font(), leg, x, c.bottom() - 20, GOLD);
@@ -225,18 +310,6 @@ final class SkillPages {
         Component backLine = tr("back", tr("tab.skills"));
         LedgerInk.text(c.g(), c.font(), backLine, x, c.bottom() - 9, FADED);
         c.hot().add(x, c.bottom() - 10, c.font().width(backLine), 10, back, null);
-
-        x = c.rx();
-        y = c.top();
-        LedgerInk.header(c.g(), c.font(), tr("perks"), x, y);
-        y += 20;
-        if (p.perks().isEmpty()) {
-            LedgerInk.wrap(c.g(), c.font(), tr("perks_none"), x, y, w(), FADED);
-            return;
-        }
-        for (LedgerView.PerkLine l : p.perks()) {
-            if (y > c.bottom() - 16) break;
-            y = line(c, l.id(), l.name(), l.text(), l.taken(), x, y);
-        }
+        perks(c, p);
     }
 }

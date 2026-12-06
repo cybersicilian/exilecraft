@@ -1,6 +1,7 @@
 {
   "skill": "sentinel",
   "area": "fight",
+  "importance": 1,
   "trained_by": "taking hits in armour, blocking, and holding a foe's attention",
   "stations": "None",
   "root": {
@@ -11,12 +12,14 @@
     {
       "stat": "sentinel.armor_efficiency",
       "at99": 0.3,
-      "text": "armour efficiency"
+      "text": "less harm through your armour",
+      "kind": "custom"
     },
     {
       "stat": "sentinel.block",
       "at99": 0.3,
-      "text": "block strength"
+      "text": "block strength",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -39,34 +42,60 @@
       "name": "Shieldwall",
       "nodes": [
         {
+          "id": "shield_rest",
+          "name": "Shield Rest",
+          "text": "lean on your raised shield and your stamina comes back while you block",
+          "level": 5,
+          "needs": "a shield",
+          "how": "Hold your shield raised: your stamina comes back while you block."
+        },
+        {
+          "id": "lock_shields",
+          "name": "Lock Shields",
+          "text": "block beside an ally who blocks and neither of you can be struck from the side",
+          "level": 10,
+          "needs": "a shield",
+          "how": "Block beside a party member who also blocks: blows from the side can't reach you."
+        },
+        {
           "id": "shield_up",
           "name": "Shield Up",
           "text": "raise a shield mid-roll",
-          "level": 15
+          "level": 15,
+          "needs": "a shield",
+          "how": "Raise your shield while rolling."
         },
         {
           "id": "bash",
           "name": "Bash",
           "text": "a shield shove",
-          "level": 30
+          "level": 25,
+          "needs": "a shield in your off hand",
+          "how": "Punch a foe with an empty main hand to shove it back with your shield and stagger it."
         },
         {
           "id": "bulwark_stance",
           "name": "Bulwark Stance",
           "text": "a stance that blocks arrows from every side",
-          "level": 50
+          "level": 40,
+          "needs": "a shield",
+          "how": "Hold your shield raised: arrows and other shots can't hit you from any side."
         },
         {
           "id": "rebuff",
           "name": "Rebuff",
           "text": "blocking a heavy hit staggers the attacker",
-          "level": 70
+          "level": 65,
+          "needs": "a shield",
+          "how": "Block a heavy blow with your shield: whoever struck it is staggered."
         },
         {
           "id": "aegis",
           "name": "Aegis",
           "text": "one block a minute negates any hit",
-          "level": 90
+          "level": 90,
+          "needs": "a shield",
+          "how": "Hold your shield raised: once a minute, one hit of any kind does nothing."
         }
       ]
     },
@@ -75,34 +104,60 @@
       "name": "Plate",
       "nodes": [
         {
+          "id": "glancing_blow",
+          "name": "Glancing Blow",
+          "text": "arrows that hit your plate at a slant glance off",
+          "level": 5,
+          "needs": "heavy armour, a full iron suit or better",
+          "how": "Works by itself: half the arrows that strike you from the side glance off."
+        },
+        {
+          "id": "dead_weight",
+          "name": "Dead Weight",
+          "text": "in heavy armour no creature can grab, lift or carry you off",
+          "level": 10,
+          "needs": "heavy armour, a full iron suit or better",
+          "how": "Works by itself: nothing can grab you or carry you off."
+        },
+        {
           "id": "heavy_frame",
           "name": "Heavy Frame",
           "text": "heavy armour doesn't stop you sprinting",
-          "level": 15
+          "level": 15,
+          "needs": "heavy armour, a full iron suit or better",
+          "how": "Works by itself: you sprint in heavy armour as freely as without it."
         },
         {
           "id": "anchor",
           "name": "Anchor",
           "text": "no knockback while you stand still or swing",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: blows don't knock you back while you stand still or swing."
         },
         {
           "id": "field_maintenance",
           "name": "Field Maintenance",
           "text": "tighten straps to restore broken armour once a fight",
-          "level": 50
+          "level": 40,
+          "needs": "worn armour on you",
+          "how": "Crouch and right-click a block with an empty hand to mend a quarter of your armour's wear, once a minute."
         },
         {
           "id": "iron_grip",
           "name": "Iron Grip",
           "text": "wield a two-handed hammer in one hand, so a shield goes with it",
-          "level": 70
+          "level": 65,
+          "needs": "a two-handed hammer and a shield",
+          "how": "Hold a two-handed hammer in your main hand and a shield in your off hand."
         },
         {
           "id": "iron_will",
           "name": "Iron Will",
           "text": "armour can't be broken below half",
-          "level": 90
+          "level": 90,
+          "needs": "armour",
+          "how": "Works by itself: your armour never wears down past half."
         }
       ]
     },
@@ -111,34 +166,60 @@
       "name": "Vanguard",
       "nodes": [
         {
+          "id": "eyes_behind",
+          "name": "Eyes Behind",
+          "text": "a foe creeping up behind an ally within 8 blocks shows to you through walls",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: a foe stalking a party member's back within eight blocks glows."
+        },
+        {
+          "id": "drag_to_safety",
+          "name": "Drag to Safety",
+          "text": "grab an ally under a quarter health and drag them along as you walk",
+          "level": 10,
+          "needs": "",
+          "how": "Grab a badly hurt ally and walk to pull them along."
+        },
+        {
           "id": "cover",
           "name": "Cover",
           "text": "block for an ally beside you",
-          "level": 15
+          "level": 15,
+          "needs": "a shield",
+          "how": "Block next to a party member or your pet: blows from in front of you are caught on your shield."
         },
         {
           "id": "interpose",
           "name": "Interpose",
           "text": "dash to an ally within four blocks and take the hit meant for them",
-          "level": 30
+          "level": 25,
+          "needs": "a shield",
+          "how": "Dash to a nearby ally to take the hit meant for them."
         },
         {
           "id": "war_cry",
           "name": "War Cry",
           "text": "a shout that turns every foe within eight blocks onto you, once a fight",
-          "level": 50
+          "level": 40,
+          "needs": "a shield",
+          "how": "Crouch and raise your shield: every foe within eight blocks turns on you, once a minute."
         },
         {
           "id": "hold_fast",
           "name": "Hold Fast",
           "text": "while you block, allies within three blocks can't be knocked down or back",
-          "level": 70
+          "level": 65,
+          "needs": "a shield",
+          "how": "Hold your shield raised: party members within three blocks can't be knocked back."
         },
         {
           "id": "thin_line",
           "name": "Thin Line",
           "text": "once a fight, for ten seconds no foe can get past your reach",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "For ten seconds, no foe gets past your reach."
         }
       ]
     }

@@ -113,7 +113,7 @@ final class WakeBays {
             case TENDED -> {
                 put(lamp, FoundryBuilder.hanging(Blocks.LANTERN));
                 FoundryDecor.candleCluster(b, left.getX(), left.getY(), left.getZ());
-                put(right, Blocks.POTTED_AZALEA.defaultBlockState());
+                put(right, Blocks.POTTED_FLOWERING_AZALEA.defaultBlockState());
             }
             case FROZEN -> {
                 jambs(pod, ICY, 2);

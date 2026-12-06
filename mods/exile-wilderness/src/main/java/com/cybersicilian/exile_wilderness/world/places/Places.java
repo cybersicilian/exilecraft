@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.DiscoveryXp;
 import com.cybersicilian.exile_wilderness.geo.Geography;
@@ -54,6 +55,11 @@ public final class Places {
     private static volatile Voices voices;
     private static volatile Geography.Config config;
     private static volatile DiscoveryXp discoveryXp;
+    /** The character levels each ring's regions are meant for. */
+    private static volatile com.cybersicilian.exile_wilderness.geo.AreaLevels levels = com.cybersicilian.exile_wilderness.geo.AreaLevels.NONE;
+
+    /** The levels a ring's regions are recommended for, or null. */
+    public static com.cybersicilian.exile_wilderness.geo.AreaLevels.Band levels(String ring) { return levels.of(ring); }
     private static final Map<RingBiomeSource, Geography> BY_SOURCE = new WeakHashMap<>();
     /** The server's register of place names: every geography, landmark and town claims its name here. */
     private static final NameBook NAMES = new NameBook();
@@ -107,8 +113,13 @@ public final class Places {
             }
             voices = Voices.parse(v, cfg.getAsJsonObject("ring_voices"), PeopleWords.SOURCE);
             config = Geography.Config.parse(cfg);
+            levels = com.cybersicilian.exile_wilderness.geo.AreaLevels.parse(cfg.getAsJsonObject("ring_levels"));
             Discoveries.reset();
             NameLedger.attach(level, NAMES);
+            // A privileged place's name is held before anything is drawn, and again over a saved register in which a
+            // generated place had drawn it (that place draws again): docs/grove-of-einhar.md.
+            PrivilegedPlaces.load(server.getResourceManager())
+                    .forEach(p -> NAMES.reserve(p.owner(), p.name()));
             NAMES.takenElsewhere(n -> towns.contains(NameBook.key(n)));
             discoveryXp = cfg.has("discovery_xp") ? DiscoveryXp.parse(cfg.getAsJsonObject("discovery_xp")) : null;
             synchronized (BY_SOURCE) {
@@ -206,8 +217,10 @@ public final class Places {
     /**
      * Offers Exile Commons the settlement namer, so a town founded from a village takes the name its place gives
      * (Ashford on the Ashbourne) instead of a random one. IMC keeps the two mods free of each other at compile time.
+     * Installs the overworld's regions as the realm history's lands (#1421).
      */
     public static void enqueueImc(InterModEnqueueEvent event) {
+        ExileServices.installLands(new RealmSurveyor());
         InterModComms.sendTo("exile_commons", "settlement_names",
                 () -> (BiFunction<ServerLevel, BlockPos, List<String>>) Places::settlementNames);
     }

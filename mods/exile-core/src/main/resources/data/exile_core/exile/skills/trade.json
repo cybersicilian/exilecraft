@@ -1,6 +1,7 @@
 {
   "skill": "trade",
   "area": "settle",
+  "importance": 2,
   "trained_by": "buying, selling and haggling with townsfolk, and finishing their requests",
   "stations": "Market counter",
   "root": {
@@ -10,13 +11,15 @@
   "bonuses": [
     {
       "stat": "trade.prices",
-      "at99": 0.2,
-      "text": "better prices"
+      "at99": 0.25,
+      "text": "better prices",
+      "kind": "custom"
     },
     {
       "stat": "trade.relationships",
       "at99": 0.5,
-      "text": "faster relationships with townsfolk"
+      "text": "faster relationships with townsfolk",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -58,31 +61,41 @@
           "id": "sharp_eye",
           "name": "Sharp Eye",
           "text": "see a fair price on every tooltip",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: every tooltip shows a fair price."
         },
         {
           "id": "barter",
           "name": "Barter",
           "text": "trade goods for goods without coin",
-          "level": 30
+          "level": 25,
+          "needs": "goods",
+          "how": "Trade goods for goods without coin."
         },
         {
           "id": "hard_bargain",
           "name": "Hard Bargain",
           "text": "a second haggle per deal",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Haggle a second time in the same deal."
         },
         {
           "id": "fence",
           "name": "Fence",
           "text": "sell broken and salvaged goods",
-          "level": 70
+          "level": 65,
+          "needs": "broken or salvaged goods",
+          "how": "Sell broken and salvaged goods to a merchant."
         },
         {
           "id": "master_trader",
           "name": "Master Trader",
           "text": "any merchant buys any kind of goods",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: any merchant buys any kind of goods."
         }
       ]
     },
@@ -94,31 +107,41 @@
           "id": "warm_greeting",
           "name": "Warm Greeting",
           "text": "first meetings start a step warmer",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: first meetings start a step warmer."
         },
         {
           "id": "persuade",
           "name": "Persuade",
           "text": "talk a refusal of service into a yes, once a day",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Once a day, talk a refusal of service into a yes."
         },
         {
           "id": "patron",
           "name": "Patron",
           "text": "townsfolk you've helped bring you their requests first",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: townsfolk you've helped bring you their requests first."
         },
         {
           "id": "mediator",
           "name": "Mediator",
           "text": "settle disputes between townsfolk for standing",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Settle a dispute between townsfolk for standing."
         },
         {
           "id": "beloved",
           "name": "Beloved",
           "text": "no townsperson ever refuses you service",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: no townsperson ever refuses you service."
         }
       ]
     },
@@ -130,31 +153,41 @@
           "id": "ledger_keeping",
           "name": "Ledger Keeping",
           "text": "the Ledger tracks prices you've seen",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: the Ledger tracks prices you've seen."
         },
         {
           "id": "caravans",
           "name": "Caravans",
           "text": "send a pack carrier on a route between your towns",
-          "level": 30
+          "level": 25,
+          "needs": "a pack carrier",
+          "how": "Send a pack carrier on a route between your towns."
         },
         {
           "id": "investor",
           "name": "Investor",
           "text": "put coin into a shop for a share of its sales",
-          "level": 50
+          "level": 40,
+          "needs": "coins",
+          "how": "Put coin into a shop for a share of its sales."
         },
         {
           "id": "guild_ties",
           "name": "Guild Ties",
           "text": "one more merchant moves into each town you lead",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: one more merchant moves into each town you lead."
         },
         {
           "id": "guild_founder",
           "name": "Guild Founder",
           "text": "found a guild that gives one town a specialty good of its own",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Found a guild that gives one town a specialty good of its own."
         }
       ]
     }

@@ -30,6 +30,7 @@ public final class PickpocketGrudge {
             UUID id = Characters.id(thief);
             p.relationships.put(id, Relationship.clamp(p.relationship(id)
                     + PickpocketRules.grudgeDelta(Relationship.Event.THEFT.delta, weight)));
+            Relationship.witness.felt(p, id, Relationship.Event.THEFT);   // word of it gets around (#1905)
             data.setDirty();
         });
     }

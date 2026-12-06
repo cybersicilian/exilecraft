@@ -37,8 +37,23 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:bell_jack",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:bell_mould",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:bell_shard",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:bell_spout",
+      "act": 4,
       "change": "keep"
     },
     {
@@ -55,6 +70,11 @@
       "id": "exile_frontier:cast_lock",
       "act": 4,
       "change": "hide"
+    },
+    {
+      "id": "exile_frontier:casting_ladle",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:chiseled_forge_stone",
@@ -150,6 +170,16 @@
     {
       "id": "exile_frontier:cut_foundry_stone",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:depleted_resonance_cluster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:depleted_resonance_crystal",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -436,6 +466,13 @@
       "id": "exile_frontier:splinter_core",
       "act": 2,
       "change": "hook"
+    },
+    {
+      "id": "exile_frontier:starlit_lens",
+      "act": 10,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 75
     },
     {
       "id": "exile_frontier:storm_lens",

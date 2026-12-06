@@ -3,7 +3,8 @@
     "trigger": "pickup",
     "match": "#minecraft:logs",
     "text": "exile_core.hint.first_log",
-    "delay": 10
+    "delay": 10,
+    "tooltip": true
   },
   "first_plant_fibre": {
     "trigger": "pickup",
@@ -17,19 +18,22 @@
     "match": "#exile_tinkers:hard_knapping_stones",
     "text": "exile_core.hint.first_knap_stone",
     "delay": 10,
-    "order": 1
+    "order": 1,
+    "tooltip": true
   },
   "first_tool_head": {
     "trigger": "pickup",
     "match": "tconstruct:*_head|tconstruct:*_blade",
     "text": "exile_core.hint.first_tool_head",
     "delay": 10,
-    "order": 2
+    "order": 2,
+    "tooltip": true
   },
   "first_stump": {
-    "trigger": "place",
+    "trigger": "look",
     "match": "*:*crafting_stump*",
-    "text": "exile_core.hint.first_stump"
+    "text": "exile_core.hint.first_stump",
+    "tooltip": true
   },
   "first_tool": {
     "trigger": "craft",
@@ -46,7 +50,8 @@
     "trigger": "pickup",
     "match": "exile_core:raw_hide",
     "text": "exile_core.hint.first_raw_hide",
-    "delay": 10
+    "delay": 10,
+    "tooltip": true
   },
   "first_rawhide": {
     "trigger": "pickup",
@@ -57,35 +62,41 @@
   "first_campfire": {
     "trigger": "place",
     "match": "#minecraft:campfires",
-    "text": "exile_core.hint.first_campfire"
+    "text": "exile_core.hint.first_campfire",
+    "tooltip": true
   },
   "first_clay": {
     "trigger": "pickup",
     "match": "minecraft:clay_ball",
     "text": "exile_core.hint.first_clay",
-    "delay": 10
+    "delay": 10,
+    "tooltip": true
   },
   "first_unfired": {
     "trigger": "pickup",
     "match": "exile_core:unfired_*",
     "text": "exile_core.hint.first_unfired",
-    "delay": 10
+    "delay": 10,
+    "tooltip": true
   },
   "first_copper": {
     "trigger": "pickup",
     "match": "#c:raw_materials/copper|#exile_core:pottery/native_copper",
     "text": "exile_core.hint.first_copper",
-    "delay": 10
+    "delay": 10,
+    "tooltip": true
   },
   "first_stick_post": {
     "trigger": "place",
     "match": "exile_core:stick_post",
-    "text": "exile_core.hint.first_stick_post"
+    "text": "exile_core.hint.first_stick_post",
+    "tooltip": true
   },
   "first_stockpile": {
     "trigger": "stockpile",
     "match": "exile_core:stockpile",
-    "text": "exile_core.hint.first_stockpile"
+    "text": "exile_core.hint.first_stockpile",
+    "tooltip": true
   },
   "first_container": {
     "trigger": "place",
@@ -119,12 +130,14 @@
   "first_clay_cauldron": {
     "trigger": "place",
     "match": "exile_core:clay_cauldron",
-    "text": "exile_core.hint.first_clay_cauldron"
+    "text": "exile_core.hint.first_clay_cauldron",
+    "tooltip": true
   },
   "first_brew": {
     "trigger": "craft",
     "match": "#exile_core:racks/brews",
     "text": "exile_core.hint.first_brew",
-    "delay": 10
+    "delay": 10,
+    "tooltip": true
   }
 }

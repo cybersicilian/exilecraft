@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "exile_core:block/formed_part" }
+  }
+}

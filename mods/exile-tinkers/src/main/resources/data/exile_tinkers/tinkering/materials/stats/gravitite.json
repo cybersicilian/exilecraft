@@ -18,6 +18,14 @@
       "draw_speed": -0.1,
       "durability": 1100,
       "velocity": 0.2
+    },
+    "exile_tinkers:shaft": {
+      "cast_delay": 11,
+      "spread": 2.0
+    },
+    "exile_tinkers:vessel_binding": {
+      "recharge": 20,
+      "burn": 0.7
     }
   }
 }

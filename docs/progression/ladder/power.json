@@ -134,7 +134,7 @@
         "oritech:reactor",
         "immersiveengineering:steelworks"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#938",
       "notes": "The reactor works; the radiation hazard that lead blocks is owed.",
       "also": [

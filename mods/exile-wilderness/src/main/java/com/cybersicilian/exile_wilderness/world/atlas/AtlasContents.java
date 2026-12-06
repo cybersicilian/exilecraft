@@ -10,14 +10,14 @@ import net.minecraft.network.codec.StreamCodec;
 
 /**
  * What an atlas holds: its maps (each with where it lies, so the client can lay them side by side without the
- * map's own data, which it doesn't send centres for) and the blank sheets it starts new maps on. New maps are drawn
- * at the atlas's scale. Immutable, as an item component must be.
+ * map's own data, which it doesn't send centres for). The atlas starts new maps itself, with no paper to feed it, at
+ * the atlas's scale. Immutable, as an item component must be. Atlases saved with the old {@code paper} count still
+ * load: the codec ignores it.
  */
-public record AtlasContents(List<Sheet> maps, int paper, int scale) {
-    public static final int MAX_PAPER = 256;
+public record AtlasContents(List<Sheet> maps, int scale) {
     public static final int MAX_MAPS = 512;
     /** 256 blocks a map: close enough to read a village, wide enough that a day's walk takes a handful. */
-    public static final AtlasContents EMPTY = new AtlasContents(List.of(), 0, 1);
+    public static final AtlasContents EMPTY = new AtlasContents(List.of(), 1);
 
     /** One map in the atlas: its id, centre, scale and dimension ("minecraft:overworld"). */
     public record Sheet(int id, int x, int z, int scale, String dimension) {
@@ -47,11 +47,9 @@ public record AtlasContents(List<Sheet> maps, int paper, int scale) {
 
     public static final Codec<AtlasContents> CODEC = RecordCodecBuilder.create(i -> i.group(
             Sheet.CODEC.listOf().fieldOf("maps").forGetter(AtlasContents::maps),
-            Codec.INT.fieldOf("paper").forGetter(AtlasContents::paper),
             Codec.INT.fieldOf("scale").forGetter(AtlasContents::scale)).apply(i, AtlasContents::new));
     public static final StreamCodec<ByteBuf, AtlasContents> STREAM_CODEC = StreamCodec.composite(
             Sheet.STREAM_CODEC.apply(ByteBufCodecs.list(MAX_MAPS)), AtlasContents::maps,
-            ByteBufCodecs.VAR_INT, AtlasContents::paper,
             ByteBufCodecs.VAR_INT, AtlasContents::scale,
             AtlasContents::new);
 
@@ -74,16 +72,16 @@ public record AtlasContents(List<Sheet> maps, int paper, int scale) {
         return maps.stream().anyMatch(s -> s.id() == id);
     }
 
+    public boolean full() {
+        return maps.size() >= MAX_MAPS;
+    }
+
     public AtlasContents with(Sheet sheet) {
-        if (has(sheet.id()) || maps.size() >= MAX_MAPS) {
+        if (has(sheet.id()) || full()) {
             return this;
         }
         List<Sheet> more = new ArrayList<>(maps);
         more.add(sheet);
-        return new AtlasContents(more, paper, scale);
-    }
-
-    public AtlasContents withPaper(int sheets) {
-        return new AtlasContents(maps, Math.max(0, Math.min(MAX_PAPER, paper + sheets)), scale);
+        return new AtlasContents(more, scale);
     }
 }

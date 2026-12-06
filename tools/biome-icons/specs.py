@@ -154,6 +154,9 @@ S = {
                                      'feats': [('tufts', 4), ('rocks', ['3a3a40', '2a2a30'], [11], 1)]},
     'exile_wilderness:hazel_coppice': {'land': ('flat', 13, 0), 'feats': [
         T('bush', [2, 6, 10, 14]), T('round', [8], 0.8), ('flowers', ['yellow', 'white'], 4)]},
+    # The old coppice round the Sunken Foundry (docs/grove-of-einhar.md): oak standards over cut stools, bluebells.
+    'exile_wilderness:grove_of_einhar': {'land': ('flat', 13, 0), 'feats': [
+        T('round', [3, 12], 1.2), T('bush', [7, 9]), ('flowers', ['blue', 'white'], 5)]},
     'exile_wilderness:redwood_grove': {'land': ('flat', 13, 0), 'layers': 'podzol', 'feats': [
         T('tall', [3, 11], 1.6, ['2a4a22', '345a2a', '223e1c'], 'red'), T('bush', [7])]},
     'exile_wilderness:sedgemere': {'land': ('hills', 13, 1, 6), 'water': (13, 'river'),
@@ -169,6 +172,8 @@ S = {
                                  'feats': [T('cone', [2, 7, 12], 1.2, 'F', 'spruce'), ('rocks', 'moss', [10], 2)]},
     'exile_wilderness:banded_scarps': {'land': ('cliff', 8, 5, 13), 'layers': [(1, 'gravel'), (99, 'stone')],
                                        'strata': ['5a5a60', 'd8d0b8', 'b5502e', '5a5a60', '2e2e32', 'd8d0b8']},
+    'exile_wilderness:barrier_reef': {'water': (6, 'warm'), 'land': ('hills', 12, 2), 'layers': [(1, ['e0567a', 'e8b838', '8a4ad0']), (99, 'sand')],
+                                      'feats': [('dots', 6, ['f06a8a', 'f0c040', '9a50e0'], 9, 13)]},
     'exile_wilderness:saltcrust_flats': {'land': ('flat', 12, 0), 'layers': [(1, 'calcite'), (99, 'sand')],
                                          'feats': [('pool', 4, 7, ['c9a3a0', 'd8b4b0']), ('tufts', 2, '9ca38a')]},
     'exile_wilderness:sinkwater_karst': {'land': ('hills', 11, 1), 'layers': [(1, 'G'), (1, 'dirt'), (99, 'limestone')],

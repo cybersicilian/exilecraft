@@ -71,10 +71,44 @@ class KnapGridTest {
     }
 
     @Test
-    void strikingAChipThePatternKeepsRuinsIt() {
+    void strikingAChipThePatternKeepsNicksIt() {
         KnapGrid.Strike s = KnapGrid.strike(KnapGrid.FULL, BLADE, 3, 4);
-        assertEquals(KnapGrid.Outcome.RUINED, s.outcome());
-        assertFalse(KnapGrid.fits(s.chips(), BLADE));
+        assertEquals(KnapGrid.Outcome.CHIPPED, s.outcome());
+        assertEquals(1, KnapGrid.nicks(s.chips(), BLADE));
+        assertTrue(KnapGrid.fits(s.chips(), BLADE));
+    }
+
+    @Test
+    void theStoneBreaksAtTheSameNickAWhittledPieceSplits() {
+        assertEquals(CarveGrid.SPLIT_AT, KnapGrid.BREAK_AT);
+        long chips = KnapGrid.FULL;
+        KnapGrid.Strike s = null;
+        for (int y = 0; y < KnapGrid.BREAK_AT; y++) {
+            s = KnapGrid.strike(chips, BLADE, 3, y);
+            chips = s.chips();
+            assertEquals(y + 1 < KnapGrid.BREAK_AT ? KnapGrid.Outcome.CHIPPED : KnapGrid.Outcome.RUINED, s.outcome());
+        }
+        assertFalse(KnapGrid.fits(chips, BLADE));
+        assertEquals(0, KnapGrid.left(chips, BLADE));
+    }
+
+    @Test
+    void aNickedPieceStillFinishesAndKeepsItsNicks() {
+        long chips = KnapGrid.strike(KnapGrid.FULL, BLADE, 3, 0).chips();
+        chips = KnapGrid.strike(chips, BLADE, 4, 7).chips();
+        KnapGrid.Outcome last = null;
+        for (int y = 0; y < KnapGrid.SIZE; y++) {
+            for (int x = 0; x < KnapGrid.SIZE; x++) {
+                if (!KnapGrid.has(BLADE, x, y)) {
+                    KnapGrid.Strike s = KnapGrid.strike(chips, BLADE, x, y);
+                    chips = s.chips();
+                    last = s.outcome();
+                }
+            }
+        }
+        assertEquals(KnapGrid.Outcome.DONE, last);
+        assertTrue(KnapGrid.done(chips, BLADE));
+        assertEquals(KnapGrid.BREAK_AT - 1, KnapGrid.nicks(chips, BLADE));
     }
 
     @Test
@@ -112,12 +146,15 @@ class KnapGridTest {
         assertEquals(0, KnapGrid.next(KnapGrid.FULL, patterns, -1));
         assertEquals(1, KnapGrid.next(KnapGrid.FULL, patterns, 0));
         assertEquals(0, KnapGrid.next(KnapGrid.FULL, patterns, 1));
-        // With (0, 0) gone, the pick head can't be made any more.
-        long chips = KnapGrid.remove(KnapGrid.FULL, 0, 0);
+        // A nick or two still lets the pick head be made.
+        long chips = KnapGrid.remove(KnapGrid.remove(KnapGrid.FULL, 0, 0), 1, 0);
+        assertEquals(0, KnapGrid.next(chips, patterns, -1));
+        // Three of its chips gone and it can't be made any more.
+        chips = KnapGrid.remove(chips, 2, 0);
         assertEquals(1, KnapGrid.next(chips, patterns, -1));
         assertEquals(1, KnapGrid.next(chips, patterns, 1));
-        // With a blade chip gone too, nothing fits.
-        chips = KnapGrid.remove(chips, 3, 7);
+        // With three blade chips gone too, nothing fits.
+        chips = KnapGrid.remove(KnapGrid.remove(KnapGrid.remove(chips, 3, 7), 4, 7), 3, 6);
         assertEquals(-1, KnapGrid.next(chips, patterns, 1));
     }
 }

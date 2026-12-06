@@ -8,36 +8,21 @@ import net.minecraft.util.Mth;
 
 /**
  * The Ledger's part of the HUD plate ({@code hud/client/HudPlate}), with no words or numbers (one-mod rule:
- * feedback is diegetic). Exact XP, levels and multipliers are the Ledger's.
+ * feedback is diegetic). The skills you're training ({@link SkillRows}) and the levels you gain ({@link LevelBanner})
+ * are the exceptions Ian asked for, fed from here.
  * <ul>
- *   <li><b>The skill you're training</b>: the last skill that gained XP, its icon and a line with a pointer over the
- *       crown (brighter, with a hop, on a level-up), gone once it goes quiet.</li>
  *   <li><b>A red heart</b> to the crown's diamond while a level-up draft waits, beating for a few seconds when one
  *       becomes free.</li>
  *   <li><b>A quill</b> for a moment when a note is written.</li>
  * </ul>
  */
 public final class LedgerHud {
-    static final long SHOW_MS = 3500, LEVEL_MS = 6000, REMIND_MS = 8000, NOTE_MS = 4000, FADE_MS = 600;
+    static final long EARNED_MS = 2000, REMIND_MS = 8000, NOTE_MS = 4000, FADE_MS = 600;
     static final int PAPER = 0xFFEADCB8, INK = 0xFF8C785A;
 
-    /** One skill's recent gains, merged. */
-    static final class Line {
-        final Skill skill;
-        long amount;
-        int level;
-        float fraction, multiplier;
-        boolean leveled;
-        long until;
-
-        Line(Skill skill) { this.skill = skill; }
-    }
-
-    /** The skill you're training: the last one gained, kept after it goes quiet. Null until the first gain. */
-    static Line training;
     static Ledger.Hud hud = Ledger.Hud.EMPTY;
-    static long remindUntil, noteUntil;
-    /** A note was written and the Diary has not been opened since: the inventory ribbon shows a quill dot. */
+    static long remindUntil, noteUntil, levelledAt;
+    /** A note was written and the Diary has not been opened since: the inventory's button shows a pale gem. */
     static boolean notesUnread;
 
     private LedgerHud() {}
@@ -45,16 +30,10 @@ public final class LedgerHud {
     // ---- State, fed by LedgerClient's packet hooks -------------------------------------------------------------
 
     static void gain(Ledger.Gain g) {
-        long now = System.currentTimeMillis();
-        Line line = training;
-        if (line == null || line.skill != g.skillOf() || line.until <= now) line = new Line(g.skillOf());
-        line.amount += g.amount();
-        line.level = g.level();
-        line.fraction = g.fraction();
-        line.multiplier = g.multiplier();
-        line.leveled |= g.leveled();
-        line.until = now + (line.leveled ? LEVEL_MS : SHOW_MS);
-        training = line;
+        SkillRows.gain(g);
+        if (!g.leveled()) return;
+        levelledAt = System.currentTimeMillis();
+        LevelBanner.skill(g.skillOf(), g.level());
     }
 
     /** Your character's level, 0 until the server has said. */
@@ -62,6 +41,8 @@ public final class LedgerHud {
 
     static void hud(Ledger.Hud h) {
         boolean more = h.drafts() > hud.drafts();
+        // a higher level right after a skill's is earned; one without is another character's or a login
+        if (hud.level() > 0 && h.level() > hud.level() && System.currentTimeMillis() - levelledAt < EARNED_MS) LevelBanner.character(h.level());
         if (more && h.waiting()) remindUntil = System.currentTimeMillis() + REMIND_MS;
         hud = h;
     }
@@ -82,22 +63,6 @@ public final class LedgerHud {
     static void placesRead() { placesUnread = false; }
 
     // ---- Drawing, called by the plate --------------------------------------------------------------------------
-
-    /** What the plate shows for the skill you're training: {@code alpha} is full while it's gaining, then falls to nothing. */
-    public record Training(Skill skill, float fraction, boolean levelled, int alpha) {}
-
-    /** The skill you're training now, or null once it has gone quiet. */
-    public static Training training(long now) {
-        Line l = training;
-        if (l == null) return null;
-        int alpha = Math.round(255 * Mth.clamp((l.until - now) / (float) FADE_MS, 0f, 1f));
-        return alpha <= 8 ? null : new Training(l.skill, l.fraction, l.leveled, alpha);
-    }
-
-    /** A hop for a fresh level-up, 0..2 pixels. */
-    public static int hop(Training t, long now) {
-        return t.levelled() ? Math.round(Math.abs(Mth.sin((now % 700) / 700f * Mth.PI)) * 2) : 0;
-    }
 
     /** Whether a level-up draft waits: the crown's diamond shows it, beating while it is fresh. */
     public static boolean draftWaiting() { return hud.waiting(); }

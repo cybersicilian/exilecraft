@@ -31,6 +31,27 @@ public final class CommonsPosts {
         return SettlementData.get(level.getServer()).townAt(level, post).map(t -> t.settlement.id);
     }
 
+    /** The hall of the town with this id: where its guards watch from and its calm is judged round (#1922). */
+    public static Optional<net.minecraft.core.BlockPos> center(ServerLevel level, java.util.UUID town) {
+        return SettlementData.get(level.getServer()).town(town).map(t -> t.center);
+    }
+
+    /** Commons' town radius: the land a town's alarm looks over. */
+    public static int radius() {
+        return SettlementData.TOWN_RADIUS;
+    }
+
+    /** How many guards the town's books want for its people and guardhouses (Commons' duties), 0 for no such town. */
+    public static int guardsWanted(ServerLevel level, java.util.UUID town) {
+        return SettlementData.get(level.getServer()).town(town).map(t -> com.cybersicilian.exile_commons.town.Duties.guardsWanted(
+                t.settlement.population(), t.settlement.rooms.getOrDefault(RoomType.GUARDHOUSE, 0))).orElse(0);
+    }
+
+    /** Whether {@code pos} is inside one of the town's rooms. */
+    public static boolean inRoom(ServerLevel level, net.minecraft.core.BlockPos pos) {
+        return RoomsAt.roomAt(level, pos).isPresent();
+    }
+
     public static Optional<Component> problem(ServerLevel level, BlockPos post) {
         if (SettlementData.get(level.getServer()).townAt(level, post).isEmpty()) {
             return Optional.of(Component.translatable("message.exile_command.no_town"));

@@ -1,8 +1,11 @@
 {
-  "_comment": "Night Lines (Fishing 70, #1152): a forked stick to set a baited rod in overnight.",
+  "_comment": "Night Lines (Fishing 70, #1152): a forked stick to set a baited rod in overnight. Three sticks and a lashing, so it never takes the splint's two sticks and string.",
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
+    {
+      "item": "minecraft:stick"
+    },
     {
       "item": "minecraft:stick"
     },

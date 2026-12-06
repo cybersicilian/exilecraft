@@ -8,6 +8,7 @@ use exile_sim_rules::realm::history::{self, shocks};
 use exile_sim_rules::realm::model::RealmState;
 use exile_sim_rules::realm::turn;
 use exile_sim_rules::realm::world::{Land, PlayerOrder, Shock, SiegeOutcome, TieView, TownView, WorldView};
+use exile_sim_rules::simcore::realm_towns::{self, Held};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
@@ -89,6 +90,25 @@ impl Sim {
         if let Some(r) = report {
             (self.view.towns, self.view.ties, self.view.shocks) = (r.towns, r.ties, r.shocks);
         }
+        self.acts(acts)?;
+        if !reported {
+            return Ok(to(&history::season(&mut self.state, &mut self.view, &self.config, &self.geo)));
+        }
+        let events: Vec<RealmEvent> = turn::advance(&mut self.state, &self.view, &self.config, &self.geo);
+        let (towns, ties) = (std::mem::take(&mut self.view.towns), std::mem::take(&mut self.view.ties));
+        self.view = self.view.with_towns(towns, ties);
+        Ok(to(&events))
+    }
+
+    /// A season on the economy's towns (`towns::held`), laid over the history's in their lands; the rest go on by
+    /// the history's rules, as in the deep past. Its events as JSON.
+    pub fn on_economy(&mut self, held: &[Held], acts: Vec<Act>) -> Result<String, String> {
+        realm_towns::overlay(&mut self.view, held);
+        self.acts(acts)?;
+        Ok(to(&history::season(&mut self.state, &mut self.view, &self.config, &self.geo)))
+    }
+
+    fn acts(&mut self, acts: Vec<Act>) -> Result<(), String> {
         for a in acts {
             match a {
                 Act::SiegeOutcome(s) => self.view.fought.push(s),
@@ -97,14 +117,7 @@ impl Sim {
         }
         self.view.fought.sort_by_key(|s| (s.war, s.town));
         self.view.orders.sort_by_key(|o| (o.house, o.target));
-        self.view.check()?;
-        if !reported {
-            return Ok(to(&history::season(&mut self.state, &mut self.view, &self.config, &self.geo)));
-        }
-        let events: Vec<RealmEvent> = turn::advance(&mut self.state, &self.view, &self.config, &self.geo);
-        let (towns, ties) = (std::mem::take(&mut self.view.towns), std::mem::take(&mut self.view.ties));
-        self.view = self.view.with_towns(towns, ties);
-        Ok(to(&events))
+        self.view.check()
     }
 
     /// The records and the towns, as JSON, without the lands.

@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.ItemStack;
 
 /** The Ledger's pen: how its pages write text, headers and bars, and draw a perk's icon. Shared by its page classes. */
 public final class LedgerInk {
@@ -117,10 +118,35 @@ public final class LedgerInk {
     /** A perk ({@code <skill>.<node>}) or a boon. */
     public static void perk(GuiGraphics g, String id, int x, int y) { icon(g, "perk/" + id.replace('.', '/'), x, y); }
 
+    /**
+     * A perk not found yet: its icon's shape in flat dark ink, none of its colours. One still without its own sprite
+     * shows its skill's shape instead.
+     */
+    static void silhouette(GuiGraphics g, String id, int x, int y) {
+        String path = "perk/" + id.replace('.', '/');
+        if (!has(ResourceLocation.fromNamespaceAndPath("exile_core", path))) path = "ledger/skill/" + id.substring(0, Math.max(0, id.indexOf('.')));
+        RenderSystem.enableBlend();
+        g.setColor(0.10f, 0.07f, 0.04f, 0.6f);
+        icon(g, path, x, y);
+        g.setColor(1f, 1f, 1f, 1f);
+    }
+
+    /** An item not reached yet: its shape in the same flat dark ink as a locked perk. */
+    static void silhouette(GuiGraphics g, ItemStack item, int x, int y) {
+        g.setColor(0.12f, 0.09f, 0.06f, 1f);
+        g.renderFakeItem(item, x, y);
+        g.setColor(1f, 1f, 1f, 1f);
+    }
+
     static void unlock(GuiGraphics g, Skill skill, int level, int x, int y) { icon(g, "unlock/" + skill.id() + "/" + level, x, y); }
 
     /** A skill's bonus, by its stat ({@code <skill>.<stat>}). */
     static void bonus(GuiGraphics g, String stat, int x, int y) { icon(g, "bonus/" + stat.replaceFirst("\\.", "/"), x, y); }
+
+    /** A trait of the character: its species' gift or price, a boon or a flaw. Drawn only once it has its sprite. */
+    static void trait(GuiGraphics g, String path, int x, int y) {
+        if (!path.isEmpty() && has(ResourceLocation.fromNamespaceAndPath("exile_core", path))) icon(g, path, x, y);
+    }
 
     private static void icon(GuiGraphics g, String path, int x, int y) {
         g.blitSprite(ResourceLocation.fromNamespaceAndPath("exile_core", path), x, y, 16, 16);

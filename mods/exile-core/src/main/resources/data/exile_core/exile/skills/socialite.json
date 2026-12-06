@@ -1,6 +1,7 @@
 {
   "skill": "socialite",
   "area": "super",
+  "importance": 3,
   "discovered": "New skill: Socialite. People remember your name now.",
   "trained_by": "training any skill under it",
   "stations": "None",
@@ -51,7 +52,8 @@
     {
       "stat": "socialite.learning",
       "at99": 0.25,
-      "text": "Socialite skills train faster"
+      "text": "Socialite skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -81,19 +83,25 @@
           "id": "catch",
           "name": "Catch!",
           "text": "throw a thing to someone you are looking at within 16 blocks and they catch it",
-          "level": 15
+          "level": 15,
+          "needs": "a person within 16 blocks",
+          "how": "Look at another player within 16 blocks and drop an item to have them catch it."
         },
         {
           "id": "make_peace",
           "name": "Make Peace",
           "text": "use an empty hand on an angry wolf, bear, golem or bee and it calms down",
-          "level": 50
+          "level": 40,
+          "needs": "an empty hand",
+          "how": "Right-click an angry wolf, bear, golem or bee with an empty hand to calm it."
         },
         {
           "id": "ceasefire",
           "name": "Ceasefire",
           "text": "Make Peace calms every one of its kind within 16 blocks",
-          "level": 90
+          "level": 90,
+          "needs": "an empty hand",
+          "how": "Right-click an angry wolf, bear, golem or bee and all its kind within 16 blocks calm down."
         }
       ]
     }

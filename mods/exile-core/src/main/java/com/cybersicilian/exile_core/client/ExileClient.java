@@ -33,8 +33,12 @@ public final class ExileClient {
         com.cybersicilian.exile_core.client.keys.KeyContexts.init(modBus);
         com.cybersicilian.exile_core.client.wiki.WikiLookup.init(modBus);
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
+        com.cybersicilian.exile_core.cue.client.MadeRenderer.init();   // a station's pieces gather and what they made pops up
         com.cybersicilian.exile_core.cue.client.SpeechRenderer.init();
+        com.cybersicilian.exile_core.hints.client.HintCards.init();   // a process's how-to, once, as a card in the world
+        com.cybersicilian.exile_core.hints.client.HowToKey.init(modBus);   // H stands a looked-at block's cards again
         com.cybersicilian.exile_core.ui.client.board.WorldBoards.init();
+        com.cybersicilian.exile_core.part.client.CoreWorks.init(modBus);   // working blocks' moving parts (#1838)
         com.cybersicilian.exile_core.cue.client.TalkScreen.install();
         com.cybersicilian.exile_core.chemistry.client.MakeupTooltips.init(modBus);
         com.cybersicilian.exile_core.bestiary.client.TaxonTooltips.init(modBus);
@@ -44,17 +48,23 @@ public final class ExileClient {
         com.cybersicilian.exile_core.ui.client.ConnectCancel.init();
         com.cybersicilian.exile_core.ui.client.dusk.DuskText.init();
         com.cybersicilian.exile_core.ui.client.dusk.DuskCard.init();
+        com.cybersicilian.exile_core.ui.client.dusk.CardFold.init();
         com.cybersicilian.exile_core.ui.client.dusk.CardInk.init();
         com.cybersicilian.exile_core.ui.client.dusk.CardStack.init();
         com.cybersicilian.exile_core.ui.client.dusk.GearCompare.init();
+        com.cybersicilian.exile_core.skills.client.PreciseCards.init();   // figures on cards read at your Precision
         com.cybersicilian.exile_core.inventory.client.InventoryPlate.init();
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
+        com.cybersicilian.exile_core.survey.client.InstrumentRoll.init(modBus);
         com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
         com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) -> e.register(
+                com.cybersicilian.exile_core.vehicle.HoldMenu.TYPE.get(), com.cybersicilian.exile_core.vehicle.client.HoldScreen::new));
         if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.client.IronsSpellbooksCompat.init();
         }
         com.cybersicilian.exile_core.fire.client.FuelTooltip.init();
+        com.cybersicilian.exile_core.measure.client.MeasureClient.init(modBus);   // part-full buckets' bar and figure
         com.cybersicilian.exile_core.house.client.FurnitureTooltip.init();
         com.cybersicilian.exile_core.skills.FishRelease.initClient();
         if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
@@ -72,7 +82,10 @@ public final class ExileClient {
         if (net.neoforged.fml.ModList.get().isLoaded("immersive_weathering")) {
             com.cybersicilian.exile_core.recipes.RecipeBook.add(com.cybersicilian.exile_core.compat.weathering.WeatheringPages::write);
         }
-        if (net.neoforged.fml.ModList.get().isLoaded("create")) com.cybersicilian.exile_core.compat.client.ClipboardLists.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("create")) {
+            com.cybersicilian.exile_core.compat.client.ClipboardLists.init();
+            com.cybersicilian.exile_core.part.client.CoreWorks.heater(modBus);
+        }
     }
 
     /**

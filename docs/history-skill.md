@@ -50,4 +50,4 @@ major event is worth more. The ground is looked over only when a player comes in
   (Legends installs `world/ChronicleRecord`), `ledger/HistoryPage` and `ledger/client/HistorySpread`.
 - Anything that tells a player of an event calls `History.learn`, `History.read` (by id) or `History.tale` (one near a
   place). Legends calls `History.happened` for each event it records.
-- Tests: `AnnalsTest` (rules), `HistoryGameTest` (Legends).
+- Tests: `AnnalsTest` (rules); `HistoryGameTest` and `HistoryPerksGameTest` (Legends: every unlock and perk, one test each).

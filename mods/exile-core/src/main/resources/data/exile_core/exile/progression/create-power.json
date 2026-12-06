@@ -453,10 +453,10 @@
     },
     {
       "id": "createaddition:alternator",
-      "act": 5,
+      "act": 3,
       "change": "recipe",
       "skill": "engineering",
-      "level": 30,
+      "level": 15,
       "station": "create:mechanical_crafter"
     },
     {
@@ -611,10 +611,10 @@
     },
     {
       "id": "createaddition:electric_motor",
-      "act": 5,
+      "act": 3,
       "change": "recipe",
       "skill": "engineering",
-      "level": 30,
+      "level": 15,
       "station": "create:mechanical_crafter"
     },
     {
@@ -1750,6 +1750,14 @@
     },
     {
       "id": "exile_core:electric_heater",
+      "act": 3,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:electrolysis_cell",
       "act": 3,
       "change": "recipe",
       "skill": "engineering",
