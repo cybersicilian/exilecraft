@@ -185,7 +185,8 @@ public final class RoadWorks {
         return state.is(BlockTags.DIRT) || state.is(BlockTags.SAND) || state.is(Blocks.GRAVEL) || state.is(Blocks.DIRT_PATH);
     }
 
-    private static BlockState surface() {
+    /** The road surface town roads are paved with (a district road's too, #2446). */
+    public static BlockState surface() {
         return BuiltInRegistries.BLOCK.getOptional(SURFACE).map(Block::defaultBlockState)
                 .orElse(Blocks.DIRT_PATH.defaultBlockState());
     }
@@ -252,7 +253,7 @@ public final class RoadWorks {
     }
 
     /** A standing sign beside the road's end point, with the town's name on it. */
-    private static Optional<BlockPos> signpost(ServerLevel level, BlockPos end, String town) {
+    public static Optional<BlockPos> signpost(ServerLevel level, BlockPos end, String town) {
         for (BlockPos at : List.of(end.east(2), end.west(2), end.north(2), end.south(2))) {
             if (!loaded(level, at.getX(), at.getZ())) continue;
             BlockPos ground = new BlockPos(at.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()), at.getZ());

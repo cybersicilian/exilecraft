@@ -26,13 +26,15 @@ public final class Districts {
         boolean allows(int x, int z);
     }
 
-    /** One district: its kind, name and cells; a road also has its width. */
+    /** One district: its kind, name and cells; a road also has its width and the line it was drawn along. */
     public static final class District {
         public final int id;
         public final DistrictKind kind;
         public final Cells cells;
         String name;
         int width;
+        /** A road's drawn points, {x, z} pairs flattened in order (D4, #2446); empty for other kinds. */
+        int[] line = new int[0];
 
         District(int id, DistrictKind kind, String name, Cells cells, int width) {
             this.id = id;
@@ -44,6 +46,16 @@ public final class Districts {
 
         public String name() { return name; }
         public int width() { return width; }
+
+        /** A road's drawn points in order, as {x, z} pairs. */
+        public List<int[]> line() {
+            List<int[]> out = new ArrayList<>();
+            for (int i = 0; i + 1 < line.length; i += 2) out.add(new int[] {line[i], line[i + 1]});
+            return out;
+        }
+
+        /** The drawn points flattened, for the save. */
+        public int[] packedLine() { return line.clone(); }
     }
 
     private final List<District> list = new ArrayList<>();
@@ -130,6 +142,11 @@ public final class Districts {
         if (road.cells.isEmpty()) return Optional.empty();
         District made = create(DistrictKind.ROAD, w);
         road.cells.forEach(made.cells::add);
+        made.line = new int[points.size() * 2];
+        for (int i = 0; i < points.size(); i++) {
+            made.line[2 * i] = points.get(i)[0];
+            made.line[2 * i + 1] = points.get(i)[1];
+        }
         made.name = name(DistrictKind.ROAD, made.cells.middle(), hallX, hallZ);
         return Optional.of(made);
     }
@@ -156,7 +173,13 @@ public final class Districts {
 
     /** Puts back a saved district as it was. */
     public District restore(int id, DistrictKind kind, String name, Cells cells, int width) {
+        return restore(id, kind, name, cells, width, new int[0]);
+    }
+
+    /** As {@link #restore(int, DistrictKind, String, Cells, int)}, with a road's drawn points (flattened {x, z}). */
+    public District restore(int id, DistrictKind kind, String name, Cells cells, int width, int[] line) {
         District d = new District(id, kind, name, cells, width);
+        d.line = line.clone();
         list.removeIf(x -> x.id == id);
         list.add(d);
         nextId = Math.max(nextId, id + 1);

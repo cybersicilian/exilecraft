@@ -12,6 +12,7 @@
     "scribe": "medic",
     "cook": "civilian",
     "woodcutter": "district",
-    "shepherd": "district"
+    "shepherd": "district",
+    "mason": "district"
   }
 }

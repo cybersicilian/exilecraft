@@ -25,6 +25,7 @@ public final class TownDistricts {
             t.putString("name", d.name());
             if (d.width() > 0) t.putInt("width", d.width());
             t.put("cells", new LongArrayTag(d.cells.pack()));
+            if (d.packedLine().length > 0) t.putIntArray("line", d.packedLine());   // a road's drawn line (D4, #2446)
             out.add(t);
         }
         return out;
@@ -35,7 +36,7 @@ public final class TownDistricts {
         for (Tag raw : list) {
             CompoundTag t = (CompoundTag) raw;
             DistrictKind.of(t.getString("kind")).ifPresent(kind -> book.restore(t.getInt("id"), kind, t.getString("name"),
-                    Cells.unpack(t.getLongArray("cells")), t.getInt("width")));
+                    Cells.unpack(t.getLongArray("cells")), t.getInt("width"), t.getIntArray("line")));
         }
     }
 }

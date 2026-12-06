@@ -28,7 +28,8 @@ import net.neoforged.fml.ModList;
  * works the nearest one with work, with the kind's tool taken from a container standing on its ground. The tool wears
  * a point a stroke, as a player's would, and a broken one sends the hand back for the next; with none they wait (the
  * table's "no axe"). Each kind is a {@link Craft}: woodlots (D2, #2444, {@link Felling}), fields (D3, #2445,
- * {@link Farming}), open pits (D1, #2443, {@link Mining}) and pastures (D7, #2449, {@link Herding}). What is worked lies loose or goes in the district's out crate, and haulers carry it to the yard.
+ * {@link Farming}), open pits (D1, #2443, {@link Mining}), pastures (D7, #2449, {@link Herding}) and roads (D4, #2446,
+ * {@link Paving}). What is worked lies loose or goes in the district's out crate, and haulers carry it to the yard.
  */
 public final class DistrictHand extends Work {
     /** What a kind of district is worked with, and its planner. */
@@ -41,13 +42,14 @@ public final class DistrictHand extends Work {
 
     /** Which district each trade works. */
     static final Map<String, DistrictKind> TRADES = Map.of("woodcutter", DistrictKind.WOODLOT, "farmer", DistrictKind.FIELD,
-            "miner", DistrictKind.MINE, "shepherd", DistrictKind.PASTURE);
+            "miner", DistrictKind.MINE, "shepherd", DistrictKind.PASTURE, "mason", DistrictKind.ROAD);
     static final Map<DistrictKind, Craft> CRAFTS = Map.of(
             DistrictKind.WOODLOT, new Craft(s -> s.is(ItemTags.AXES), Felling::next),
             DistrictKind.FIELD, new Craft(s -> s.is(ItemTags.HOES), (level, d, lvl, from, stores) -> Farming.next(level, d, from)),
             DistrictKind.MINE, new Craft(s -> s.is(ItemTags.PICKAXES), (level, d, lvl, from, stores) -> Mining.next(level, d, stores)),
             DistrictKind.PASTURE, new Craft(s -> s.getItem() instanceof net.minecraft.world.item.ShearsItem
-                    || s.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_SHEAR), (level, d, lvl, from, stores) -> Herding.next(level, d, stores, from)));
+                    || s.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_SHEAR), (level, d, lvl, from, stores) -> Herding.next(level, d, stores, from)),
+            DistrictKind.ROAD, new Craft(s -> s.is(ItemTags.SHOVELS), (level, d, lvl, from, stores) -> Paving.next(level, d, stores)));
     /** Ticks between strokes at trade level 1; each level takes one off, down to {@link #FASTEST}. */
     static final int STROKE = 14, FASTEST = 4;
     /** A district with nothing to do is looked at again after this many ticks, not every second. */
