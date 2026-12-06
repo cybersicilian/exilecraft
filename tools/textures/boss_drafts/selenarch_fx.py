@@ -40,8 +40,8 @@ def points() -> dict:
     tip_r = [round(a - b, 2) for a, b in zip(horn_path(-1)[-1], horn_path(-1)[0])]
     hoof = [0, -9.5, -1]
     out = {"hooves": {f"hoof_{k}": hoof for k in ("fl", "fr", "bl", "br")},
-           "fore": {"hoof_fl": hoof, "hoof_fr": hoof}, "mouth": {"jaw": [0, -1, -23]}, "nose": {"face": [0, -13, -46.5]},
-           "brow": {"head": [0, 6, -33]}, "back": {"body": [0, 34, 0]}, "horn_tips": {"horn_l": tip_l, "horn_r": tip_r},
+           "fore": {"hoof_fl": hoof, "hoof_fr": hoof}, "mouth": {"jaw": [0, -1, -23]}, "nose": {"head": [0, -13, -46.5]},
+           "brow": {"brow": [0, 6, -33]}, "back": {"body": [0, 34, 0]}, "horn_tips": {"horn_l": tip_l, "horn_r": tip_r},
            "tip_l": {"horn_l": tip_l}, "cracked": {"plate_3": [0, 8, 0]},
            "plates": {f"plate_{n}": [0, 8, 0] for n in range(1, 9)}}
     for k in ("fl", "fr", "bl", "br"):
