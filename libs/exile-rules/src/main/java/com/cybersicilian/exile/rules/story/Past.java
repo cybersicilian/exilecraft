@@ -19,7 +19,7 @@ public final class Past {
     /** A nearby settlement of the person's people, with an event at that precise site during their lifetime. */
     public static Optional<Facts> pick(StoryWorld world, LandId home, CultureId people, int ageYears, Random random) {
         if (ageYears < 0 || world.land(home).isEmpty()) return Optional.empty();
-        int birth = world.turn() - ageYears * StoryWorld.TURNS_A_YEAR;
+        long birth = (long) world.turn() - (long) ageYears * StoryWorld.TURNS_A_YEAR;
         List<LandId> nearby = new java.util.ArrayList<>(world.land(home).orElseThrow().neighbours());
         nearby.add(home);
         List<Facts> candidates = world.s.sites().stream()
@@ -29,11 +29,18 @@ public final class Past {
                 .filter(s -> world.event(s.made().eventId()).isPresent())
                 .flatMap(s -> world.history().stream()
                         .filter(e -> e.turn() >= birth && e.turn() <= world.turn())
-                        .filter(e -> e.head().site().filter(s.id()::equals).isPresent())
+                        .filter(e -> e.turn() <= s.fell().map(f -> f.by().turn()).orElse(world.turn()))
+                        .filter(e -> atSite(e, s))
                         .filter(Past::experience)
                         .map(e -> new Facts(s.id(), s.made().eventId(), e.id())))
                 .toList();
         return candidates.isEmpty() ? Optional.empty() : Optional.of(candidates.get(random.nextInt(candidates.size())));
+    }
+
+    private static boolean atSite(RealmEvent e, Site site) {
+        // Some SiteFell events name their site in the payload without setting Head.site.
+        return e.head().site().filter(site.id()::equals).isPresent()
+                || e instanceof RealmEvent.SiteFell fall && fall.site().equals(site.id());
     }
 
     private static boolean experience(RealmEvent e) {
