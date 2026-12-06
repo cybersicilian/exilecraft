@@ -156,6 +156,8 @@ dependencies {
     localRuntime project(':exile-frontier')
     // Frontier requires Monster Expansion at run time, and its localRuntime does not carry over (#1994).
     localRuntime project(':monster-expansion')
+    // And Exile Ramps (its Wake Road's cart ramps), or the GameTest server stops at mod loading.
+    localRuntime project(':exile-ramps')
     // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive. Compiled
     // against only for ToolsmithShopGameTest (#754), which reuses Commons' shop fixture; nothing in the jar names it.
     compileOnly project(':exile-commons')

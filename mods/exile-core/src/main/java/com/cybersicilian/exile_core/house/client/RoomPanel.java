@@ -52,7 +52,7 @@ public final class RoomPanel {
 
     /** The full card: name, owner, then each fact's icon and line. */
     private static void open(GuiGraphics g, Font font, RoomCard card, int alpha) {
-        Component name = name(card.type());
+        Component name = name(card.room());
         int w = Math.max(font.width(name), font.width(card.owner()));
         for (RoomCard.Fact f : card.facts()) w = Math.max(w, ICON + 3 + font.width(f.line()));
         w = Math.min(MAX_W, w) + PAD * 2;
@@ -72,7 +72,7 @@ public final class RoomPanel {
 
     /** Folded: the name, then the facts as icons with their figures. */
     private static void folded(GuiGraphics g, Font font, RoomCard card, int alpha) {
-        Component name = name(card.type());
+        Component name = name(card.room());
         List<RoomCard.Fact> facts = card.facts();
         int row = 0;
         for (RoomCard.Fact f : facts) row += ICON + (f.figure().isEmpty() ? 0 : 2 + font.width(f.figure())) + GAP;

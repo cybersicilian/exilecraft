@@ -19,11 +19,11 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * the room panel ({@code house/client/RoomPanel}) draws it. {@link #NONE} when they stand in no closed room.
  *
  * @param key   which room, never 0 for a room (its lowest cell)
- * @param type  the room typer's id ("kitchen", "unknown")
+ * @param room  the room typer's id ("kitchen", "unknown")
  * @param owner the line that says whose it is
  * @param facts what the room does, from every {@link RoomFacts.Source}, in their order
  */
-public record RoomCard(long key, String type, Component owner, List<Fact> facts) implements CustomPacketPayload {
+public record RoomCard(long key, String room, Component owner, List<Fact> facts) implements CustomPacketPayload {
     public static final RoomCard NONE = new RoomCard(0, "", Component.empty(), List.of());
     public static final Type<RoomCard> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "room_card"));
 
@@ -53,7 +53,7 @@ public record RoomCard(long key, String type, Component owner, List<Fact> facts)
 
     public static final StreamCodec<ByteBuf, RoomCard> CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_LONG, RoomCard::key,
-            ByteBufCodecs.STRING_UTF8, RoomCard::type,
+            ByteBufCodecs.STRING_UTF8, RoomCard::room,
             ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC, RoomCard::owner,
             Fact.CODEC.apply(ByteBufCodecs.list()), RoomCard::facts,
             RoomCard::new);
