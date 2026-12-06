@@ -94,7 +94,7 @@ public final class Forms {
 
     /** Whether silver oil bites this creature as it bites the undead: a player in a silver-bane form. */
     public static boolean silverBane(LivingEntity e) {
-        if (!(e instanceof ServerPlayer p)) return false;
+        if (!(e instanceof ServerPlayer p) || com.cybersicilian.exile_core.skills.WerewolfHunt.scarred(p)) return false;   // Silverscar (#2421)
         for (FormTable.Def d : held(p)) if (d.silverBane()) return true;
         return false;
     }

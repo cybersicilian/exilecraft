@@ -72,6 +72,7 @@ public final class OilVerbs {
         if (c != null && c.effect().equals("silver_oil")
                 && (e.getEntity().getType().is(EntityTypeTags.UNDEAD) || com.cybersicilian.exile_core.forms.Forms.silverBane(e.getEntity()))) {
             e.setAmount(e.getAmount() * SILVER);
+            e.getEntity().getPersistentData().putLong(com.cybersicilian.exile_core.skills.WerewolfHunt.SILVER_STRUCK, e.getEntity().level().getGameTime());   // Silverscar (#2421)
         }
     }
 }

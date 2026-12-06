@@ -265,6 +265,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.ArcheryMarks.init();   // Archery: Hunter's Mark, Split Shot, Net Arrows (#2421)
         com.cybersicilian.exile_core.skills.Servants.init();   // the raised dead and thralls (#2421)
         com.cybersicilian.exile_core.skills.LichSouls.init();   // Lich: Reap, Soul Lantern, Soul Shield, Soul Storm (#2421)
+        com.cybersicilian.exile_core.skills.WerewolfHunt.init();   // Werewolf: Scent Trail, Pounce, Run Them Down, Moonsworn, Lord of the Hunt, Silverscar (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);
