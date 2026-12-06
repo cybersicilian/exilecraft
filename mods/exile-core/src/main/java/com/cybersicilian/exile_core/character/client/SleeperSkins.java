@@ -47,6 +47,11 @@ public final class SleeperSkins {
         return layers(look).map(l -> LookBaker.texture(l, fallback));
     }
 
+    /** Whether a look can be drawn this frame without overrunning the frame's bakes ({@link LookBaker#ready}). */
+    static boolean ready(Appearance look) {
+        return layers(look).map(LookBaker::ready).orElse(true);
+    }
+
     /** What a built look's texture is baked to, or empty likewise. */
     static Optional<NativeImage> image(Appearance look, ResourceLocation fallback) {
         return layers(look).flatMap(l -> LookBaker.image(l, fallback));

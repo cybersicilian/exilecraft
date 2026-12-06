@@ -13,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
 
@@ -57,6 +58,9 @@ public final class LookBaker {
     private static final Map<String, ResourceLocation> IDS = new HashMap<>();
     /** Ids of released looks, for the next bakes. */
     private static final ArrayDeque<ResourceLocation> FREE = new ArrayDeque<>();
+    /** New looks a frame may bake for {@link #ready}: a page of cells bakes over a few frames, not in one stall (#2478). */
+    private static final int BAKES_PER_FRAME = 3;
+    private static int bakesLeft = BAKES_PER_FRAME;
     private static long ticks;
     private static int serial;
 
@@ -65,6 +69,7 @@ public final class LookBaker {
     /** Sweeps out looks nobody has drawn for five minutes; call once on the client. */
     public static void init() {
         NeoForge.EVENT_BUS.addListener(LookBaker::onTick);
+        NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre e) -> bakesLeft = BAKES_PER_FRAME);
     }
 
     /**
@@ -73,6 +78,17 @@ public final class LookBaker {
      */
     public static ResourceLocation texture(Layers look, @Nullable ResourceLocation fallback) {
         return baked(look, fallback).id;
+    }
+
+    /**
+     * Whether {@code look} is baked, or may be baked this frame within its budget (and takes one bake of it). Callers that
+     * can wait a frame (a strip of small cells) ask first and draw a placeholder when it says no; the rest bake at once.
+     */
+    public static boolean ready(Layers look) {
+        if (BAKED.containsKey(look)) return true;
+        if (bakesLeft <= 0) return false;
+        bakesLeft--;
+        return true;
     }
 
     /** The baked image itself, for a mesh cut to it. */
