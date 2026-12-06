@@ -10,6 +10,7 @@
     "miner": "hauler",
     "smith": "guard",
     "scribe": "medic",
-    "cook": "civilian"
+    "cook": "civilian",
+    "woodcutter": "district"
   }
 }

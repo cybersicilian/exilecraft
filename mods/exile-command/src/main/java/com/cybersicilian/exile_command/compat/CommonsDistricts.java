@@ -26,6 +26,12 @@ public final class CommonsDistricts {
         return SettlementData.get(level.getServer()).townAt(level, pos).flatMap(t -> t.districts.largest(kind));
     }
 
+    /** Every district of {@code kind} in the town standing at {@code pos}. */
+    public static java.util.List<Districts.District> all(ServerLevel level, BlockPos pos, com.cybersicilian.exile.rules.district.DistrictKind kind) {
+        return SettlementData.get(level.getServer()).townAt(level, pos)
+                .map(t -> t.districts.all().stream().filter(d -> d.kind == kind).toList()).orElse(java.util.List.of());
+    }
+
     /** Marks the towns' save as changed after a district was painted, erased or renamed. */
     public static void changed(ServerLevel level) {
         SettlementData.get(level.getServer()).setDirty();

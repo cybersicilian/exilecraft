@@ -26,7 +26,12 @@ public enum RoleKind implements StringRepresentable {
      * Works the station it was given by a WORK order (docs/station-work.md): from its in crates, into its out crates,
      * in the work phase of the day. Only that order makes one; the roster's role cycle skips it.
      */
-    WORKER;
+    WORKER,
+    /**
+     * Works its trade's district in the town (docs/plans/districts.md § 5): a woodcutter fells and replants the woodlot,
+     * with a tool from the district's crate.
+     */
+    DISTRICT;
 
     public static final Codec<RoleKind> CODEC = StringRepresentable.fromEnum(RoleKind::values);
     public static final StreamCodec<ByteBuf, RoleKind> STREAM_CODEC =
@@ -54,7 +59,7 @@ public enum RoleKind implements StringRepresentable {
             case HAULER -> com.cybersicilian.exile.rules.command.Alarm.Hand.HAULER;
             case GUARD -> com.cybersicilian.exile.rules.command.Alarm.Hand.GUARD;
             case MEDIC -> com.cybersicilian.exile.rules.command.Alarm.Hand.MEDIC;
-            case WORKER -> com.cybersicilian.exile.rules.command.Alarm.Hand.WORKER;
+            case WORKER, DISTRICT -> com.cybersicilian.exile.rules.command.Alarm.Hand.WORKER;
         };
     }
 

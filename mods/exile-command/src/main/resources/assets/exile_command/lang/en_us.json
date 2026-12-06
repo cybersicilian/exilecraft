@@ -49,6 +49,7 @@
   "role.exile_command.guard": "Guard",
   "role.exile_command.medic": "Medic",
   "role.exile_command.worker": "Worker",
+  "role.exile_command.district": "District hand",
   "task.exile_command.idle": "Idle",
   "task.exile_command.ordered": "Under orders",
   "task.exile_command.sheltering": "Sheltering",
