@@ -27,6 +27,7 @@ public final class Plans {
 
     public static void install(IEventBus modBus) {
         ITEMS.register(modBus);
+        modBus.addListener(PlanNetwork::register);   // the page picker (#2429)
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(PLAN.get());
         });

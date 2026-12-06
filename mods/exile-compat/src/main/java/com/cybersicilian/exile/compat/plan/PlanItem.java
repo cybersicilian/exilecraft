@@ -31,7 +31,8 @@ import net.minecraft.core.component.DataComponents;
  * The multiblock plan (#2376, docs/multiblocks.md § Plans): an Act 1 book whose page is one multiblock, drawn by
  * MineTorio's 3D preview in its tooltip. Use on a block lays the page out as MineTorio ghosts, in the blocks the
  * player carries most of, for the player to fill by hand (or construction robots, at Act 6); any hammer then forms
- * it. Sneak and use turns to the next multiblock. It can't record a layout: that is MineTorio's blueprint, at Act 6.
+ * it. Use in the air opens the page picker (#2429: every multiblock in a table with its preview, and its blueprint
+ * code to copy); sneak and use turns to the next. It can't record a layout: that is MineTorio's blueprint, at Act 6.
  *
  * <p>The page lives in the stack's custom data: {@code Plan} (the definition id) and {@code Page} (its blueprint with
  * the default blocks), written on the server so a client without the definitions still draws the preview.</p>
@@ -86,8 +87,10 @@ public final class PlanItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!player.isShiftKeyDown()) return InteractionResultHolder.pass(stack);
-        if (!level.isClientSide) turn(stack, player);
+        if (!level.isClientSide) {
+            if (player.isShiftKeyDown()) turn(stack, player);
+            else if (player instanceof ServerPlayer sp) PlanNetwork.open(sp, stack);   // the page picker (#2429)
+        }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
@@ -132,6 +135,7 @@ public final class PlanItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("item.exile_compat.multiblock_plan.use").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.exile_compat.multiblock_plan.pick").withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("item.exile_compat.multiblock_plan.turn").withStyle(ChatFormatting.GRAY));
     }
 }
