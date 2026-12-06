@@ -52,9 +52,11 @@ public final class SpecialistArrivals {
     private SpecialistArrivals() {
     }
 
-    /** Lets a content mod answer progression flags ("boss/foundry_keeper") without Commons depending on it. */
-    public static void setFlagPredicate(BiPredicate<ServerLevel, String> predicate) {
+    /** Lets a content mod answer progression flags ("boss/foundry_keeper") without Commons depending on it; returns the one it replaced. */
+    public static BiPredicate<ServerLevel, String> setFlagPredicate(BiPredicate<ServerLevel, String> predicate) {
+        BiPredicate<ServerLevel, String> was = flags;
         flags = Objects.requireNonNull(predicate);
+        return was;   // so a GameTest can put it back
     }
 
     /** Lets a content mod answer the arrival kind {@code kind} ({@code "arrival": {"kind": kind, ...}}). */

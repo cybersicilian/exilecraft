@@ -77,9 +77,11 @@ public final class Lodgings extends SavedData {
         NeoForge.EVENT_BUS.addListener(Lodgings::onDeath);
     }
 
-    /** Lets a content mod name the lodge's beds (in the overworld); lodgers take them in turn. */
-    public static void setBeds(Function<ServerLevel, List<BlockPos>> provider) {
+    /** Lets a content mod name the lodge's beds (in the overworld); lodgers take them in turn. Returns the provider it replaced. */
+    public static Function<ServerLevel, List<BlockPos>> setBeds(Function<ServerLevel, List<BlockPos>> provider) {
+        Function<ServerLevel, List<BlockPos>> was = beds;
         beds = Objects.requireNonNull(provider);
+        return was;   // so a GameTest can put it back
     }
 
     public static Lodgings get(MinecraftServer server) {
@@ -95,6 +97,18 @@ public final class Lodgings extends SavedData {
     /** Has this rescued resident been freed (their arrival flag set)? Their trade is unlocked from then on. */
     public static boolean freed(ServerLevel level, ResidentDefinition def) {
         return def.arrival().flag().map(flag -> SpecialistArrivals.flag(level, flag)).orElse(false);
+    }
+
+    /** The entity lodging for this resident, if they lodge now. */
+    Optional<UUID> lodger(String id) {
+        return Optional.ofNullable(lodging.get(id));
+    }
+
+    /** Forgets a resident entirely, lodging or done (for a GameTest to run again in the same world). */
+    void forget(String id) {
+        lodging.remove(id);
+        done.remove(id);
+        setDirty();
     }
 
     /** Is this resident lodging now? */
