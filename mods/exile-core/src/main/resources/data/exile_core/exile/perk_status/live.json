@@ -166,6 +166,7 @@
   "lockpicking.slip_through",
   "logging.bark_stripper",
   "logging.limbing",
+  "logging.thinning",
   "logging.timber",
   "looting.ammo_belt",
   "looting.keys_and_notes",

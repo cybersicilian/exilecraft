@@ -16,7 +16,9 @@ import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.ItemAbilities;
@@ -25,11 +27,14 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
  * Logging's hand perks: Bark Stripper (stripping a log keeps its bark), Timber! (the shout that clears the ground under
- * a falling tree) and Limbing (the felled tree sheds its branches as sticks). The last two hear of a felled tree from
+ * a falling tree), Limbing (the felled tree sheds its branches as sticks) and Thinning (the young trees round a felled one grow on). The last three hear of a felled tree from
  * {@code compat/DynamicTreesCompat}; the rest of the skill waits in perk_status/deferred.json.
  */
 public final class LoggingPerks {
-    public static final String BARK_STRIPPER = "logging.bark_stripper", TIMBER = "logging.timber", LIMBING = "logging.limbing";
+    public static final String BARK_STRIPPER = "logging.bark_stripper", TIMBER = "logging.timber", LIMBING = "logging.limbing",
+            THINNING = "logging.thinning";
+    /** Thinning: how far round the stump the grove is quickened, and how many growth ticks each young tree gets. */
+    static final int GROVE = 8, GROVE_HEIGHT = 4, QUICKEN = 3;
     /** Branch blocks above the cut that make a felling a tree coming down, not a twig. */
     static final int TREE = 3;
     static final int CLEAR_RADIUS = 8, BRANCHES_PER_STICK = 3, MAX_STICKS = 16;
@@ -59,6 +64,25 @@ public final class LoggingPerks {
         if (ExileSkills.has(p, TIMBER)) timber(level, cut);
         if (ExileSkills.has(p, LIMBING)) {
             Block.popResource(level, cut, new ItemStack(Items.STICK, Math.min(MAX_STICKS, branches / BRANCHES_PER_STICK)));
+        }
+        if (ExileSkills.has(p, THINNING)) thin(level, cut);
+    }
+
+    /**
+     * Thinning: with one tree out of the grove, the young trees round it (vanilla saplings, and Dynamic Trees' rooty soil,
+     * which is what grows a DT tree) take a few growth ticks at once.
+     */
+    private static void thin(ServerLevel level, BlockPos cut) {
+        for (BlockPos at : BlockPos.betweenClosed(cut.offset(-GROVE, -GROVE_HEIGHT, -GROVE), cut.offset(GROVE, GROVE_HEIGHT, GROVE))) {
+            BlockState state = level.getBlockState(at);
+            if (!state.isRandomlyTicking() || !(state.is(BlockTags.SAPLINGS)
+                    || BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("rooty"))) continue;
+            BlockPos pos = at.immutable();
+            for (int i = 0; i < QUICKEN; i++) {
+                BlockState now = level.getBlockState(pos);
+                if (now.isRandomlyTicking()) now.randomTick(level, pos, level.random);
+            }
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 3, 0.3, 0.3, 0.3, 0);
         }
     }
 
