@@ -20,19 +20,19 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
- * The local player's Archery, Throwing and Gunnery levels, sent to their client when one changes (#2473), so the
+ * The local player's Archery, Throwing and Gunnery levels and whether they have Hold Breath, sent to their client when one changes (#2473), so the
  * crosshair can sway as widely as {@link RangedAim}'s shots stray ({@code combat/client/AimSway}). Same shape as
  * {@code agility.AgilitySync}.
  */
-public record AimSync(int archery, int throwing, int gunnery) implements CustomPacketPayload {
+public record AimSync(int archery, int throwing, int gunnery, boolean holdBreath) implements CustomPacketPayload {
     public static final Type<AimSync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "aim_levels"));
     public static final StreamCodec<FriendlyByteBuf, AimSync> CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, AimSync::archery, ByteBufCodecs.VAR_INT, AimSync::throwing,
-            ByteBufCodecs.VAR_INT, AimSync::gunnery, AimSync::new).cast();
+            ByteBufCodecs.VAR_INT, AimSync::gunnery, ByteBufCodecs.BOOL, AimSync::holdBreath, AimSync::new).cast();
     private static final int CHECK_TICKS = 40;
     private static final Map<UUID, AimSync> SENT = new ConcurrentHashMap<>();
     /** The local player's levels; 0 (a novice's sway) until the server says. */
-    private static volatile AimSync client = new AimSync(0, 0, 0);
+    private static volatile AimSync client = new AimSync(0, 0, 0, false);
 
     @Override
     public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -44,6 +44,9 @@ public record AimSync(int archery, int throwing, int gunnery) implements CustomP
         if (skill == Skill.THROWING) return c.throwing();
         return skill == Skill.GUNNERY ? c.gunnery() : 0;
     }
+
+    /** Whether the local player holds a full draw steady (Archery's Hold Breath). */
+    public static boolean clientHoldsBreath() { return client.holdBreath(); }
 
     static void init(IEventBus modBus) {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(TYPE, CODEC,
@@ -59,7 +62,8 @@ public record AimSync(int archery, int throwing, int gunnery) implements CustomP
 
     private static void send(ServerPlayer sp, boolean always) {
         var xp = ExileXp.of(sp);
-        AimSync now = new AimSync(xp.level(Skill.ARCHERY), xp.level(Skill.THROWING), xp.level(Skill.GUNNERY));
+        AimSync now = new AimSync(xp.level(Skill.ARCHERY), xp.level(Skill.THROWING), xp.level(Skill.GUNNERY),
+                com.cybersicilian.exile_core.skills.ExileSkills.has(sp, RangedAim.HOLD_BREATH));
         if (!always && now.equals(SENT.get(sp.getUUID()))) return;
         if (ToClient.send(sp, now)) SENT.put(sp.getUUID(), now);
     }

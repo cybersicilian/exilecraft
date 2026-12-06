@@ -56,6 +56,8 @@ public final class AimSway {
         if (p == null || mc.options.hideGui || !mc.options.getCameraType().isFirstPerson()) return;
         Skill skill = readied(p);
         if (skill == null) return;
+        if (skill == Skill.ARCHERY && AimSync.clientHoldsBreath() && p.isUsingItem() && p.getUseItem().getItem() instanceof net.minecraft.world.item.BowItem
+                && net.minecraft.world.item.BowItem.getPowerForTime(p.getTicksUsingItem()) >= 1.0F) return;   // a full draw, held
         double degrees = AimSpread.degrees(AimSync.clientLevel(skill));
         if (degrees <= 0) return;
         double halfFov = Math.toRadians(mc.options.fov().get() / 2.0);
