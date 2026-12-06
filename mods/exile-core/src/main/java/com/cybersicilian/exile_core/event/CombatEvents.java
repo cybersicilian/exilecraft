@@ -38,7 +38,7 @@ public final class CombatEvents {
     /** Whips (#542): their cracks command constructs, so a whip hit trains Summoning, not Warrior. */
     static final TagKey<Item> WHIPS = tag("whips");
     /** Firearms in hand: their shots train Gunnery, not Archery. */
-    static final TagKey<Item> GUNS = tag("guns");
+    public static final TagKey<Item> GUNS = tag("guns");
     /** Thrown weapons (the trident, a Tinkers javelin, thrown knives) train Throwing. */
     static final TagKey<EntityType<?>> THROWN = projectiles("thrown");
     /** A gun's rounds, for a shot that lands after the gun has left the hand. */
