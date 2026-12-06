@@ -20,6 +20,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
  * player's Archery, Throwing or Gunnery level ({@link CombatEvents#shotSkill}), in a random direction round the line.
  * Speed is kept. A novice's shots wander up to about six degrees a spread; from level 60 they go true. Runs early, so
  * other join hooks (Rain's volley) see the strayed line. Rain's volley arrows carry their own spread and are left.
+ * Standing Still's Steady perk keeps a still shooter's shots true.
  */
 public final class RangedAim {
     private RangedAim() {}
@@ -33,6 +34,7 @@ public final class RangedAim {
         if (e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof Projectile shot)) return;
         if (!(shot.getOwner() instanceof ServerPlayer p) || !NicheActs.real(p) || !CombatEvents.isWeaponShot(shot)
                 || shot.getTags().contains(ArcheryVolleys.VOLLEY_TAG)) return;
+        if (com.cybersicilian.exile_core.skills.StillnessPerks.steady(p)) return;   // Standing Still's Steady
         int level = ExileXp.of(p).level(CombatEvents.shotSkill(shot, p));
         double stray = AimSpread.stray(level, p.getRandom().nextGaussian());
         if (stray == 0) return;

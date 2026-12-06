@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**250 of 1194 perks live (20%), 944 waiting.**
+**258 of 1194 perks live (21%), 936 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -68,7 +68,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | lying | 0 | 5 | 5 |
 | odd | middle_management | 0 | 5 | 5 |
 | odd | musicianship | 0 | 5 | 5 |
-| odd | napping | 0 | 5 | 5 |
 | odd | navigation | 0 | 5 | 5 |
 | odd | observation | 0 | 5 | 5 |
 | odd | overachiever | 0 | 5 | 5 |
@@ -91,7 +90,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | social | 0 | 5 | 5 |
 | odd | spellshock | 0 | 5 | 5 |
 | odd | sprinting | 0 | 5 | 5 |
-| odd | standing_still | 0 | 5 | 5 |
 | odd | stargazing | 0 | 5 | 5 |
 | odd | storm_chasing | 0 | 5 | 5 |
 | odd | tax_evasion | 0 | 5 | 5 |
@@ -110,7 +108,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | deep_breaths | 1 | 5 | 5 |
 | odd | disguise | 1 | 5 | 5 |
 | odd | doing_time | 1 | 5 | 5 |
-| odd | fasting | 1 | 5 | 5 |
 | odd | firemaking | 1 | 5 | 5 |
 | odd | improvised_armour | 1 | 5 | 5 |
 | odd | improvised_weapons | 1 | 5 | 5 |
@@ -131,19 +128,22 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bribery | 2 | 5 | 5 |
 | odd | cursed | 2 | 5 | 5 |
 | odd | emberskin | 2 | 5 | 5 |
+| odd | fasting | 2 | 5 | 5 |
+| odd | napping | 2 | 5 | 5 |
 | odd | running_away | 2 | 5 | 5 |
 | odd | spelunking | 2 | 5 | 5 |
 | odd | swimming | 2 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
-| odd | falling | 3 | 5 | 5 |
 | odd | getting_ambushed | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
 | odd | rotproof | 3 | 5 | 5 |
+| odd | standing_still | 3 | 5 | 5 |
 | odd | bomb_squad | 4 | 5 | 5 |
 | odd | grave_robbing | 4 | 5 | 5 |
 | odd | last_legs | 4 | 5 | 5 |
 | odd | bravery | 5 | 5 | 5 |
 | odd | commanding | 5 | 5 | 5 |
+| odd | falling | 5 | 5 | 5 |
 | odd | history | 5 | 5 | 5 |
 | odd | linguistics | 5 | 5 | 5 |
 | odd | lockpicking | 5 | 5 | 5 |
