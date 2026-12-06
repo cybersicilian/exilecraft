@@ -104,8 +104,16 @@ public final class GrownWhere extends LootModifier {
 
     /** Stamps {@code dish} with a recipe's whole ingredient load {@code total}, shared over the dish stack's count. */
     public static void carry(ItemStack dish, Toxins.Load total) {
+        carry(dish, total, dish.getCount());
+    }
+
+    /**
+     * As {@link #carry(ItemStack, Toxins.Load)} for a batch of {@code made} added to a stack that may hold earlier
+     * batches (a cooking pot's meal slot): the load is shared over the batch, and the stack keeps the worse of the two.
+     */
+    public static void carry(ItemStack dish, Toxins.Load total, int made) {
         if (total.clean() || dish.isEmpty() || FoodStacks.food(dish) == null) return;
-        Toxins.Load load = Toxins.Load.dish(java.util.List.of(total), dish.getCount());
+        Toxins.Load load = Toxins.Load.dish(java.util.List.of(total), Math.max(1, made));
         dish.set(ExileFood.TOXINS.get(), Toxins.Load.worse(load(dish), load));
     }
 
@@ -124,6 +132,21 @@ public final class GrownWhere extends LootModifier {
             if (FoodStacks.food(stack) != null) stack.set(ExileFood.TOXINS.get(), Toxins.Load.worse(load(stack), load));
         }
         return loot;
+    }
+
+    /**
+     * A catch from polluted country carries the load as a harvest does (#2456): the food in the haul is stamped from the
+     * air pressure at the bobber, at {@link Toxins.Spec#DEFAULT}. Rods, Crabbers' traps and nets all post this event.
+     */
+    static void onFished(net.neoforged.neoforge.event.entity.player.ItemFishedEvent e) {
+        if (!(e.getHookEntity().level() instanceof ServerLevel level) || !PollutionConfig.enabled()) return;
+        BlockPos at = e.getHookEntity().blockPosition();
+        double pressure = PollutionTable.INSTANCE.effects().pressure(PollutionService.INSTANCE.airAt(level, at));
+        Toxins.Load load = Toxins.harvest(pressure, false, Toxins.Spec.DEFAULT);
+        if (load.clean()) return;
+        for (ItemStack stack : e.getDrops()) {
+            if (FoodStacks.food(stack) != null) stack.set(ExileFood.TOXINS.get(), Toxins.Load.worse(load(stack), load));
+        }
     }
 
     @Override

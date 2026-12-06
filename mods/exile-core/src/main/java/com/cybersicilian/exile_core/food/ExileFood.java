@@ -124,6 +124,7 @@ public final class ExileFood {
         ATTACHMENTS.register(modBus);
         LOOT_FUNCTIONS.register(modBus);
         GrownWhere.LOOT_MODIFIERS.register(modBus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GrownWhere::onFished);   // fish carry the water's load (#2456)
         com.cybersicilian.exile_core.food.campfire.CampfireRegistry.init(modBus);
         Beverages.init(modBus);
         com.cybersicilian.exile_core.food.husbandry.Livestock.init(modBus);
