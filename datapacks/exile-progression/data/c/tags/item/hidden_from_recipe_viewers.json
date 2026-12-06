@@ -37586,6 +37586,10 @@
       "required": false
     },
     {
+      "id": "minecraft:cartography_table",
+      "required": false
+    },
+    {
       "id": "minecraft:cat_spawn_egg",
       "required": false
     },

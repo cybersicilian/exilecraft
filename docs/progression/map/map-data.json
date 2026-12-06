@@ -27217,6 +27217,13 @@
      "optional": false
     },
     {
+     "from": "manifold:machines",
+     "via": "carry",
+     "what": "a constructor's output",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "create:logistics",
      "via": "carry",
      "what": "Create funnels, chutes and belts move items in and out",
@@ -28171,7 +28178,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "manifold:container",
+     "via": "carry",
+     "what": "a constructor's output"
+    }
+   ]
   },
   {
    "id": "merequester:requester",
@@ -31016,8 +31029,9 @@
        "exile_core:alchemy",
        "create:processing"
       ],
-      "status": "designed",
-      "issue": "#1082"
+      "status": "built",
+      "issue": "#1082",
+      "notes": "alchemy/BasinBrews: a card in a heated basin with a bucket of its base, its makings and a bottle a dose brews as a novice, 8 ticks a step, no XP; BasinBrewsGameTest. Not yet compiled or booted (2026-12-06)."
      }
     ]
    },
@@ -32178,7 +32192,7 @@
  "stats": {
   "matrix": {
    "subsystems": 515,
-   "links": 1775,
+   "links": 1776,
    "mods": 261
   },
   "ledger": {
@@ -32186,9 +32200,9 @@
    "byChange": {
     "keep": 11085,
     "loot": 529,
-    "cut": 5644,
+    "cut": 5645,
     "hide": 2327,
-    "hook": 554,
+    "hook": 553,
     "merge": 952,
     "retag": 50,
     "recipe": 1703,
@@ -32265,13 +32279,13 @@
     },
     "0": {
      "hide": 1097,
-     "hook": 72,
+     "hook": 71,
      "keep": 3787,
      "merge": 227,
      "loot": 52,
      "config": 24,
      "recipe": 489,
-     "cut": 7,
+     "cut": 8,
      "gate": 9,
      "retag": 14,
      "worldgen": 28

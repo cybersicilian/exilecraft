@@ -22256,7 +22256,7 @@
 ["vanilla","minecraft:chiseled_bookshelf","Chiseled Bookshelf","block",0,"Planks and slabs","keep","construction","1","exile:carpentry_bench",""],
 ["vanilla","minecraft:lectern","Lectern","block",0,"Slabs and a bookshelf","keep","construction","1","exile:carpentry_bench",""],
 ["vanilla","minecraft:loom","Loom","block",0,"Retired: the loom table's sides weave banners; a placed one never opens","cut","","","","chipped:loom_table"],
-["vanilla","minecraft:cartography_table","Cartography Table","block",0,"Paper and planks","hook","exploration","1","exile:survey_desk","exile:survey_desk and the Ledger map (#51)"],
+["vanilla","minecraft:cartography_table","Cartography Table","block",0,"Retired: a desk's sides are the survey desk; a placed one never opens","cut","","","","handcrafted:oak_desk"],
 ["vanilla","minecraft:fletching_table","Fletching Table","block",0,"Flint and planks; set a Tinkers arrow head, shaft and fletching on it and an empty hand fletches four arrows (no menu)","keep","construction","1","exile:carpentry_bench",""],
 ["vanilla","minecraft:smithing_table","Smithing Table","block",1,"Iron and planks; trims only","keep","smithing","5","exile:forge",""],
 ["vanilla","minecraft:grindstone","Grindstone","block",0,"Sticks, a slab and planks; crank a Tinkers tool on it to salvage its parts (a broken tool loses its head); no menu, no disenchanting","keep","smithing","1","exile:workbench",""],

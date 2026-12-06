@@ -41,12 +41,6 @@
     "room": "kitchen",
     "act": 0
   },
-  "minecraft:cartography_table": {
-    "category": "desk",
-    "value": 3,
-    "room": "study",
-    "act": 0
-  },
   "#minecraft:banners": {
     "category": "banner",
     "value": 1,

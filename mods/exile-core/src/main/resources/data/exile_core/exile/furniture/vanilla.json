@@ -15,7 +15,6 @@
   "minecraft:ender_chest": {"category": "storage", "value": 5, "room": "any", "act": 8},
   "#minecraft:shulker_boxes": {"category": "storage", "value": 4, "room": "any", "act": 8},
   "minecraft:chiseled_bookshelf": {"category": "shelf", "value": 4, "room": "study", "act": 0},
-  "minecraft:cartography_table": {"category": "desk", "value": 4, "room": "study", "act": 0},
   "minecraft:enchanting_table": {"category": "desk", "value": 8, "room": "study", "act": 6},
   "minecraft:campfire": {"category": "stove", "value": 2, "room": "kitchen", "act": 0},
   "minecraft:blast_furnace": {"category": "workbench", "value": 4, "room": "workshop", "act": 1},

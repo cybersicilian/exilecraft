@@ -1622,10 +1622,7 @@
     {
       "id": "minecraft:cartography_table",
       "act": 0,
-      "change": "hook",
-      "skill": "exploration",
-      "level": 1,
-      "station": "exile:survey_desk"
+      "change": "cut"
     },
     {
       "id": "minecraft:carved_pumpkin",

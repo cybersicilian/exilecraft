@@ -11,6 +11,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.CartographyTableMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.LoomMenu;
 import net.minecraft.world.inventory.StonecutterMenu;
@@ -25,7 +26,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * Chipped's tables take the cut vanilla stations' work on their sides. The top of a table stays Chipped's carving
  * surface; a click on a side opens the vanilla menu whose station was cut: the mason table cuts stone (every
  * {@code minecraft:stonecutting} recipe, paying Masonry, #2411) and the loom table weaves banners (paying Tailoring,
- * #2413). The menus' mixins ({@code MasonTableStonecutterMixin}, {@code LoomTableMixin}) keep them open at the table,
+ * #2413). Handcrafted's desks are the survey desk the same way: a click on a side opens the cartography menu (maps
+ * copied, widened and locked, #2414). The menus' mixins ({@code MasonTableStonecutterMixin}, {@code LoomTableMixin},
+ * {@code SurveyDeskMixin}) keep them open at the table,
  * and the pay is the vanilla menus' ({@code event.NicheMakes}, {@code mixin.LoomResultMixin}). Tables join by tag.
  */
 public final class TableSides {
@@ -44,7 +47,9 @@ public final class TableSides {
 
     public static final Side STONE = new Side(tag("mason_tables"), StonecutterMenu::new);
     public static final Side LOOM = new Side(tag("loom_tables"), LoomMenu::new);
-    private static final List<Side> ALL = List.of(STONE, LOOM);
+    /** The survey desk (exile:survey_desk, #2414): a desk's sides open the cartography menu. */
+    public static final Side MAP = new Side(tag("survey_desks"), CartographyTableMenu::new);
+    private static final List<Side> ALL = List.of(STONE, LOOM, MAP);
 
     private TableSides() {}
 
