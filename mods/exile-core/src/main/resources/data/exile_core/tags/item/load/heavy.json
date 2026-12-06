@@ -68,6 +68,8 @@
     "minecraft:chipped_anvil",
     "minecraft:damaged_anvil",
     "minecraft:bone_block",
-    "minecraft:dried_kelp_block"
+    "minecraft:dried_kelp_block",
+    "minecraft:hay_block",
+    "minecraft:slime_block"
   ]
 }
