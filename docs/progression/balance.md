@@ -170,6 +170,45 @@ Within a band, depth or a structure's floor can add a few levels (the Ziggurat a
 The look-at card (Jade) and the bestiary show the level against yours: white on band, yellow a band above, red two or
 more, grey below (icons before words: a skull pip count, not text). A red mob is the soft gate made visible.
 
+## Content to fill the road
+
+Ian, 2026-12-06: "we should of course need to expand mobs and weapon content substantially then to accommodate
+this". `python3 tools/progression/content_census.py` counts what each act has and writes
+[balance/census.md](balance/census.md) against [balance/census-targets.json](balance/census-targets.json). Today:
+349 hostile mobs, almost none our own (5); 13 met in Act 0, 18-30 in Acts 6-8, **none in Acts 9 and 10**; no new
+weapon material in Act 10 and no new armour material in Acts 6, 7 and 10; no Artefacts.
+
+### Mobs: 400 and more, each spanning acts (Ian's cards)
+
+- **About 400+ hostile mobs, and a mob is not one tier.** A mob is met across several acts, its level from the place
+  (§ 5), so a page carries `"acts": [first, last]` and counts in each. Floor: 40 met in every act, every role present.
+- **Families, plus ports.** Most new mobs come as our own *families*: one silhouette whose later forms add a
+  behaviour (mobs-for-scaling P2; Terraria's slimes and zombies by biome), each form a PartedMob on GeckoLib, spanning
+  the acts. Ported mods give breadth where a family would only repeat one (README's port rule: Ice and Fire,
+  Whisperwoods, Sully's Mod and the like). The Moon (Act 9) and each Reach (Act 10) get rosters of our own.
+- **Order:** Acts 9 and 10 (empty), Act 0 (13), Acts 6 to 8; then spans and roles on every page, so the census reads
+  the real floor.
+
+### Weapons: the road, a few forms, and Artefacts
+
+- **Materials on the road** (#2482): each act's material reaches its target row; Acts 6, 7 and 10 need armour and
+  Act 10 a weapon material first.
+- **A few new forms, filling gaps** (Ian's card): a new Tinkers form only where an archetype has nothing new for
+  several acts, each a new way to fight (a tethered chakram, a flail, a halberd, a repeater crossbow).
+- **Artefacts: 3 or more per archetype an act (Ian's card), about 130.** An Artefact is a unique weapon (or piece) that
+  exists **once per server**: once it is made, nobody else can have another.
+  - **Sources (Ian):** each Artefact is craftable, findable or purchasable. Crafted, it is built like a prefab and
+    takes the **quality system** (parts' grades and the fit, `ForgedTools`); found (a boss, a vault, a history site)
+    or bought (a merchant or the Emporium sells it once), it rolls its grade like a legendary (`LegendaryLoot`).
+  - It is a real Tinkers item (the prefab rule): born with its verb, modifiable, a name and a line in the Chronicle
+    for each holder.
+  - **Agent defaults:** the server keeps a registry of every Artefact and its stack's id; once made, its plan, loot
+    entry or shop listing gives nothing more. A copy whose id is not the registry's is removed (duplicates, creative).
+    It drops into a grave like anything else, so others may take it. Destroyed or lost (lava, the void, a despawn,
+    a deleted character), it returns to its source after 7 in-game days, to be made, found or bought again: never a hole.
+  - The five prefab weapons there are today (athame, briar sickle, cinderhew, kelpweave blade, thornbow) stay prefabs
+    anyone may build (the athame is herbcraft's knife).
+
 ## Rising difficulty: verbs, not numbers
 
 Numbers keep an on-band fight steady. What makes the game harder as acts rise is what mobs **do**. Each act adds
@@ -236,6 +275,11 @@ The verb side (one affix table, later forms add a behaviour, armour bars, provoc
 | 6 | Party scaling for ordinary mobs | [#2476](https://github.com/cybersicilian/exilecraft/issues/2476) |
 | 7 | Threat verbs per act and Apotheosis elite tuning | [#2472](https://github.com/cybersicilian/exilecraft/issues/2472) |
 | 8 | Telemetry for ordinary fights, then a playtest | [#2477](https://github.com/cybersicilian/exilecraft/issues/2477) |
+| 9 | The gear ladder up the target road | [#2482](https://github.com/cybersicilian/exilecraft/issues/2482) |
+| 10 | Artefacts: the one-per-server system | [#2485](https://github.com/cybersicilian/exilecraft/issues/2485) |
+| 11 | The Artefact catalogue, 3+ per archetype an act | [#2486](https://github.com/cybersicilian/exilecraft/issues/2486) |
+| 12 | The mob roster to 400+, spans and roles on every page | [#2487](https://github.com/cybersicilian/exilecraft/issues/2487) |
+| 13 | Weapon forms filling the gaps | [#2488](https://github.com/cybersicilian/exilecraft/issues/2488) |
 | - | Resistances balanced once mobs deal typed harm | [#1800](https://github.com/cybersicilian/exilecraft/issues/1800) |
 
 Nothing here has been built or booted yet.

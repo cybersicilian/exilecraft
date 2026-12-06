@@ -7630,3 +7630,12 @@ Plan in [balance.md](balance.md). Four cards:
    over tiers, much like Terraria's"). README rule 2 now says numbers rise too; a tier that is only numbers is still
    cut. Agent defaults for the target road: x1.35 player damage and x1.2 effective health an act from Act 0's kit
    (`budgets.json` `target`). Mobs and bosses follow the target only as each act's gear reaches it (#2482).
+8. **Expand mobs and weapons substantially** (Ian, to fill the road). By card: **about 400+ hostile mobs, each
+   spanning several acts** (a page's `"acts"` span; floor 40 met per act, an agent default); **families plus ports**
+   (our families add a behaviour per form; ports for breadth; Moon and Reach rosters ours); **3+ Artefacts per
+   archetype an act**; **a few new weapon forms**, only where an archetype has a gap.
+9. **Artefacts** (Ian: "unique weapons should truly be unique to the server. once a unique weapon is created, nobody
+   else can have it. They should be classified as 'Artefacts'"; then: "craftable or findable or purchasable, and if
+   they are craftable, are subject to the quality system"). Crafted Artefacts take the parts' grades and fit; found
+   or bought ones roll a legendary grade. Agent defaults: a server registry with a stack id, duplicates removed, graves
+   as usual, a lost Artefact returns to its source after 7 in-game days; today's five prefab weapons stay prefabs.
