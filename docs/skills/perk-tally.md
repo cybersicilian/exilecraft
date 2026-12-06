@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**293 of 1194 perks live (24%), 901 waiting.**
+**297 of 1194 perks live (24%), 897 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -73,7 +73,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | pyrotechnics | 0 | 5 | 5 |
 | odd | reading | 0 | 5 | 5 |
 | odd | recovery | 0 | 5 | 5 |
-| odd | riding | 0 | 5 | 5 |
 | odd | rummaging | 0 | 5 | 5 |
 | odd | salvage | 0 | 5 | 5 |
 | odd | seed_spitting | 0 | 5 | 5 |
@@ -107,7 +106,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | pest_control | 1 | 5 | 5 |
 | odd | petting | 1 | 5 | 5 |
 | odd | precision | 1 | 5 | 5 |
-| odd | resilience | 1 | 5 | 5 |
+| odd | riding | 1 | 5 | 5 |
 | odd | rustling | 1 | 5 | 5 |
 | odd | snowball_fights | 1 | 5 | 5 |
 | odd | trapfinding | 1 | 5 | 5 |
@@ -119,9 +118,9 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | improvised_armour | 2 | 5 | 5 |
 | odd | intimidation | 2 | 5 | 5 |
 | odd | napping | 2 | 5 | 5 |
+| odd | resilience | 2 | 5 | 5 |
 | odd | shivering | 2 | 5 | 5 |
 | odd | sneaking | 2 | 5 | 5 |
-| odd | sprinting | 2 | 5 | 5 |
 | odd | storm_chasing | 2 | 5 | 5 |
 | odd | vandalism | 2 | 5 | 5 |
 | odd | antivenom | 3 | 5 | 5 |
@@ -132,15 +131,16 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | insomnia | 3 | 5 | 5 |
 | odd | jumping | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
-| odd | rotproof | 3 | 5 | 5 |
 | odd | running_away | 3 | 5 | 5 |
 | odd | spelunking | 3 | 5 | 5 |
+| odd | sprinting | 3 | 5 | 5 |
 | odd | standing_still | 3 | 5 | 5 |
 | odd | swimming | 3 | 5 | 5 |
 | odd | bomb_squad | 4 | 5 | 5 |
 | odd | emberskin | 4 | 5 | 5 |
 | odd | grave_robbing | 4 | 5 | 5 |
 | odd | last_legs | 4 | 5 | 5 |
+| odd | rotproof | 4 | 5 | 5 |
 | odd | bravery | 5 | 5 | 5 |
 | odd | commanding | 5 | 5 | 5 |
 | odd | falling | 5 | 5 | 5 |
