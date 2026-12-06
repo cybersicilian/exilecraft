@@ -8345,10 +8345,7 @@
     {
       "id": "minecraft:smoker",
       "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "change": "cut"
     },
     {
       "id": "minecraft:smooth_basalt",

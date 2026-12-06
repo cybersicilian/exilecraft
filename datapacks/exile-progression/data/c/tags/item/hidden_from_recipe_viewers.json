@@ -38126,6 +38126,10 @@
       "required": false
     },
     {
+      "id": "minecraft:smoker",
+      "required": false
+    },
+    {
       "id": "minecraft:sniffer_spawn_egg",
       "required": false
     },

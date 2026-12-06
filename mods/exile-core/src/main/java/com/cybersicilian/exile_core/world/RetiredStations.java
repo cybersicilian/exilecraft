@@ -3,10 +3,12 @@ package com.cybersicilian.exile_core.world;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.smelting.SmeltingRegistry;
 import java.util.List;
 import java.util.function.Supplier;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,8 +22,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Vanilla workstations the pack cuts but the world still places: village and ruin furnaces
- * (docs/progression/vanilla-rework.md s1-2) and the brewing stands of churches, igloos and End ships (brewing is
- * Exile Core alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
+ * (docs/progression/vanilla-rework.md s1-2), village smokers (the smoking station smokes, #2409) and the brewing
+ * stands of churches, igloos and End ships (brewing is Exile Core alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
  * ({@code mixin.RetiredFurnaceMixin}, {@code mixin.RetiredBrewingStandMixin}, so a funnel can't feed one either), and
  * using one shows where the work went. A station is retired by its block tag, so another mod's variant joins by tag.
  */
@@ -30,15 +32,26 @@ public final class RetiredStations {
     public static final TagKey<Block> BREWING = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_brewing_stands"));
 
+    /** Smokers that never smoke again: Let's Do Smoker's smoking station does the work (#2409). */
+    public static final TagKey<Block> SMOKERS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_smokers"));
+
     /** A retired kind: its blocks, and the stations that do its work now (shown as a cue). */
     private record Retired(TagKey<Block> blocks, Supplier<List<ItemLike>> where) {}
 
     private static final List<Retired> ALL = List.of(
             new Retired(SmeltingRegistry.RETIRED,
                     () -> List.of(PotteryRegistry.KILN_HATCH.get(), SmeltingRegistry.BLAST_FURNACE.get())),
-            new Retired(BREWING, () -> List.of(AlchemyRegistry.BENCH.get(), AlchemyRegistry.CAULDRON.get())));
+            new Retired(BREWING, () -> List.of(AlchemyRegistry.BENCH.get(), AlchemyRegistry.CAULDRON.get())),
+            new Retired(SMOKERS, RetiredStations::smokingStation));
 
     private RetiredStations() {}
+
+    /** The smoking station where Let's Do Smoker is loaded, else the Cook's table. */
+    private static List<ItemLike> smokingStation() {
+        return List.of(BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("smoker", "smoking_station"))
+                .<ItemLike>map(i -> i).orElseGet(ExileFood.COOKS_TABLE_ITEM::get));
+    }
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(RetiredStations::onUse);
