@@ -55,6 +55,10 @@
         {
           "level": 1,
           "name": "tconstruct:reach"
+        },
+        {
+          "level": 1,
+          "name": "exile_tinkers:run_through"
         }
       ]
     },

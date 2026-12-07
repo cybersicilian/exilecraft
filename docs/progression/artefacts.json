@@ -56,6 +56,57 @@
     "hollow_seal_staff": ["celestech:iridium_plate", "minecraft:totem_of_undying", "minecraft:crying_obsidian"],
     "wyrm_bead_lash": ["chemlib:tungsten_ingot", "celestech:iridium_plate", "minecraft:glass"]
   },
+  "born": {
+    "_note": "#2585: each Artefact's born trait, the modifier that does its verb (Exile Tinkers artefact/verb), as [modifier, name, flavor, what it does with its number]. --emit lists the modifier in the Artefact's tool definition traits and writes the modifier's lang and the item's description line; --check wants one for every Artefact of Acts 0-3. Acts 4-10 follow (#2585's remainder).",
+    "beachcomber_maul": ["breakwater", "Breakwater", "The tide's own blow", "A hit on a foe standing in water stuns it for 1 second."],
+    "flintspark_knife": ["flintspark", "Flintspark", "Strike and catch", "Each hit throws a spark: grass under the foe, or the air over leaves, catches fire."],
+    "tidebreaker_spear": ["run_through", "Run Through", "One thrust, two foes", "A hit carries on: the nearest foe within 2 blocks behind the one you struck takes the same blow."],
+    "conch_sling": ["skipping", "Skipping", "Over the water", "A stone that comes down on water skips off it instead of sinking, up to 2 times."],
+    "gullfeather_darts": ["homeward", "Homeward", "Back like a gull", "A thrown dart that strikes a block instead of a foe flies straight back to your hand."],
+    "cliffwind_bow": ["downdraft", "Downdraft", "Wind off the cliff", "Arrows loosed 10 degrees or more below level fly straight, without dropping."],
+    "hedge_witch_rod": ["poison_draw", "Poison Draw", "Bitter draught", "A hit draws a foe's poison into the rod; the next foe it hits takes that poison."],
+    "driftglass_staff": ["sunfire", "Sunfire", "Glass and noon", "Held still in sunlight for 3 seconds, its next spell hit sets the target alight for 5 seconds."],
+    "tallow_wand": ["candlelight", "Candlelight", "A candle you can throw", "Where its bolts land, a light burns for 60 seconds."],
+    "herders_lash": ["herding", "Herding", "Turn them home", "A crack on a wild animal stops it fleeing, and it follows you for 60 seconds."],
+    "conch_horn": ["muster", "Muster", "All hands", "Its call brings every animal you've tamed within 32 blocks to your side."],
+    "driftwood_lyre": ["wild_chorus", "Wild Chorus", "The shore sings back", "While you play, wild beasts within 12 blocks that can fight attack whatever last hit you."],
+    "toll_hammer": ["third_toll", "Third Toll", "Once, twice, thrice", "Every third hit rings: foes within 4 blocks of the target are stunned for 1 second."],
+    "gelcutter": ["gelcut", "Gelcut", "Clean through", "Slimes and magma cubes it kills don't split."],
+    "clapper_sword": ["clapper", "Clapper", "Swing like a bell", "A hit struck while you're off the ground stuns the foe for 1 second."],
+    "carillon_crossbow": ["carillon", "Carillon", "Ring the foe", "Its bolt rings the foe it strikes: hostile mobs within 8 blocks of it turn on it."],
+    "ringcast_chakram": ["orbit", "Orbit", "Round and home", "Thrown, it circles you once at 3 blocks in 1.5 seconds, cutting each foe it passes, then returns to your hand."],
+    "shotbell_sling": ["shotbell", "Shotbell", "Jams the works", "Its shot stops a clockwork or iron foe dead for 2 seconds."],
+    "tuning_fork_wand": ["nucleus_strike", "Nucleus Strike", "Through the gel", "Its spells strike a slime's nucleus: double damage to slimes and magma cubes."],
+    "hushing_staff": ["hush", "Hush", "Not a word", "When it casts, hostile mobs within 6 blocks are hushed for 5 seconds: others of their kind don't answer their cry."],
+    "gong_staff": ["gong_dome", "Gong Dome", "Under the bell", "While you draw it, the first arrow at you or anyone within 4 blocks rings off a dome and turns back."],
+    "bell_rope_lash": ["bell_rope", "Bell-Rope", "Pull the rope", "A crack marks the foe for 30 seconds: your summons within 48 blocks keep going back to it."],
+    "tower_horn": ["charge_call", "Charge", "Sound the charge", "Its call sends all your summons within 32 blocks at the foe you face, up to 32 blocks off."],
+    "bellwethers_lute": ["bellwether", "Bellwether", "Follow the bell", "While you play, hostile mobs ignore your summons within 16 blocks of you."],
+    "strandcutter": ["strandcut", "Strandcut", "Cut loose", "A hit on a foe caught in a web or a tied line cuts it free and strikes it a second time."],
+    "silver_reaping_scythe": ["reaping", "Reaping", "What the dead owe", "A hit that kills an undead heals you by the damage it dealt."],
+    "splinterhew": ["splinter_chip", "Splinter", "Chips fly", "A hit on a crystal foe chips a shard that strikes the nearest other foe within 8 blocks for 4 damage."],
+    "strand_spinner": ["tether", "Tether", "Tied fast", "Its bolt ties the foe to where it was hit: for 5 seconds it can't stray more than 2 blocks."],
+    "combshot_sling": ["honeyshot", "Honeyshot", "Sticky going", "Its shot bursts into honey: the foe it hits is stuck fast for 2 seconds."],
+    "eye_shard_knives": ["backstab", "Backstab", "Where it can't see", "A knife that hits a foe from behind does double damage."],
+    "seers_wand": ["seeing", "Seeing", "Nothing hides", "Where its spell lands, foes within 8 blocks glow for 10 seconds, the invisible too."],
+    "splinter_prism": ["prism", "Prism", "One into three", "Its spell hit splits: the 2 nearest other foes within 6 blocks take half the damage."],
+    "queens_wand": ["queens_favour", "Queen's Favour", "The hive keeps its own", "While held, every 2 seconds you and players within 8 blocks heal half a heart for each bee within 8 blocks, up to 3 bees."],
+    "brood_lash": ["brood", "Brood", "Hatchling", "A crack on a foe caught in a web hatches a cave spider that fights it for 30 seconds; then it rests 5 seconds."],
+    "drone_horn": ["swarm_call", "Swarm", "Out of the hive", "Its call sends 3 bees at the foe you face within 24 blocks; they leave after 20 seconds."],
+    "silkstring_lute": ["silkstring", "Silkstring", "On a thread", "While you play, a summon within 32 blocks that would die is pulled to your side with 1 heart left."],
+    "pier_breaker": ["pitfall", "Pitfall", "The pier gives way", "A charged blow on a foe standing on stone breaks up to 2 stone blocks under it and drops it in."],
+    "verdigris_blade": ["verdigris", "Verdigris", "Moss on the wound", "Its hits grow moss on the foe: it can't heal for 10 seconds."],
+    "burrowing_spear": ["undermine", "Undermine", "From below", "Use it on the ground: it comes up under the foe you face within 6 blocks and strikes it. Then it rests 3 seconds."],
+    "gearwheel": ["rolling", "Rolling", "Gear to the ground", "Thrown, it rolls for the foe you face within 16 blocks, climbing walls on the way, for up to 3 seconds."],
+    "mossback_longbow": ["grapple", "Grapple", "Reel in", "Sneak and use it to be pulled to your last arrow stuck in a block, within 24 blocks."],
+    "piston_crossbow": ["piston_shot", "Piston", "Push by distance", "Its bolt shoves the foe back one block for every 3 blocks between you, up to 8."],
+    "cogwind_wand": ["wind_up", "Wind-Up", "Click, click, click", "Sneak-use winds it, a turn each half second, up to 5; its next use fires one more cast for each turn."],
+    "rooted_staff": ["rooted", "Rooted", "Hold the line", "While you draw it, you and allies within 4 blocks can't be knocked back."],
+    "drill_wand": ["bore_charge", "Bore Charge", "Charge in the seam", "A bolt that strikes stone bores in and bursts 1 second later, hurting foes within 3 blocks for 6."],
+    "drive_belt_lash": ["drive_belt", "Drive Belt", "Wound tight", "A crack winds your summons within 24 blocks: they move twice as fast for 5 seconds."],
+    "burrowers_horn": ["burrow_call", "Burrow", "Under and up", "Its call makes your summons within 32 blocks burrow and come up beside the foe you face, up to 32 blocks off."],
+    "wisplight_lute": ["wisplight", "Wisplight", "A light on each foe", "While you play, every foe your summons within 32 blocks are fighting glows, through walls."]
+  },
   "acts": [
     {
       "act": 0, "find": "a Landfall wreck's sea chest", "tables": ["minecraft:chests/shipwreck_treasure"], "chance": 0.25,
@@ -72,7 +123,7 @@
       "magic": [
         ["hedge_witch_rod", "Hedge-Witch's Rod", "wand", "A tap draws a foe's poison into the rod; the next foe it taps is poisoned."],
         ["driftglass_staff", "Driftglass Staff", "staff", "Held still in sunlight for 3 seconds, its next bolt sets the target alight."],
-        ["tallow_wand", "Tallow Wand", "wand", "While held, it shows hostile mobs within 8 blocks through walls."]
+        ["tallow_wand", "Tallow Wand", "wand", "Where its bolts land, a candle-flame light burns for a minute."]
       ],
       "summoning": [
         ["herders_lash", "Herder's Lash", "whip", "A crack turns a fleeing animal back and makes it follow you for a minute."],
@@ -141,7 +192,7 @@
       "magic": [
         ["cogwind_wand", "Cogwind Wand", "wand", "Hold use to wind it: each turn adds a bolt to the next volley, up to five."],
         ["rooted_staff", "Rooted Staff", "staff", "Planted, it stays: allies near it can't be knocked back."],
-        ["drill_wand", "Drill Wand", "wand", "Its bolt bores through up to 3 blocks of stone to the foe behind."]
+        ["drill_wand", "Drill Wand", "wand", "A bolt that strikes stone bores in and bursts a moment later, hurting foes round it."]
       ],
       "summoning": [
         ["drive_belt_lash", "Drive-Belt Lash", "whip", "A crack winds your clockwork summons: they act twice as fast for 5 seconds."],

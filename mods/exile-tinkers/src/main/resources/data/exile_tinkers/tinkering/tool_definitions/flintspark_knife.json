@@ -59,6 +59,10 @@
         {
           "level": 1,
           "name": "tconstruct:silky_shears"
+        },
+        {
+          "level": 1,
+          "name": "exile_tinkers:flintspark"
         }
       ]
     },

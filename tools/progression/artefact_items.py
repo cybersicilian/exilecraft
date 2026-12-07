@@ -13,7 +13,8 @@ from the table this writes (`artefact/ArtefactTable.java`). Per Artefact it writ
   `#exile_tinkers:artefacts/<form>`, so an Artefact takes the modifiers, skills and tool uses its form does. Commodity
   tags are left out: an Artefact is never a trade good.
 
-The born-trait verbs are not written here yet (#2509's remainder): the definitions are the form's as it stands.
+An Artefact with a born trait (#2585, artefacts.json "born") has that modifier added to its definition's traits, after
+the form's own, so it is on the item from the start; its verb is Exile Tinkers' `artefact/verb`.
 """
 import glob
 import json
@@ -164,9 +165,23 @@ final class ArtefactTable {{
 """
 
 
-def files(es):
-    """Every file this writes, as {path: text}, and errors for forms it can't copy."""
+def with_trait(definition, modifier):
+    """A copy of {@code definition} with {@code modifier} (level 1) at the end of its traits."""
+    d = json.loads(json.dumps(definition))
+    trait = {"level": 1, "name": f"{NS}:{modifier}"}
+    mods = d.setdefault("modules", [])
+    module = next((m for m in mods if m.get("type") == "tconstruct:traits"), None)
+    if module is None:
+        mods.append({"type": "tconstruct:traits", "traits": [trait]})
+    elif trait["name"] not in [t.get("name") for t in module.setdefault("traits", [])]:
+        module["traits"].append(trait)
+    return d
+
+
+def files(es, born=None):
+    """Every file this writes, as {path: text}, and errors for forms it can't copy. `born` is {id: (modifier, ...)}."""
     out, errs = {}, []
+    born = born or {}
     forms = sorted({e["form"] for e in es})
     for e in es:
         aid, form = e["id"], e["form"]
@@ -178,6 +193,8 @@ def files(es):
             elif data is None:
                 errs.append(f"{aid}: no {kind} for form {form} (is Neo Tinkers' jar in the Gradle cache?)")
             else:
+                if kind == "tool definition" and aid in born:
+                    data = with_trait(data, born[aid][0])
                 out[path] = dump(data)
         swing = form_swing(form)
         if swing is not None:

@@ -48,6 +48,8 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.StationWork.INSTANCE);   // the Tinker Station's: repair, modifiers, part swap (#2559)
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.Engraving.INSTANCE);   // naming, from a book and quill (#2559)
         modBus.addListener(TinkersModifiers::register);
+        modBus.addListener(com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs::registerModifiers);   // Artefact born verbs (#2585)
+        com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs.register();
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(ApothBridge.class);
