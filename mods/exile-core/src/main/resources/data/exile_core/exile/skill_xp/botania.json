@@ -1,0 +1,14 @@
+{
+  "_note": "Garden flowers (#2499, mechanic:garden_flower_xp): picking a wild or fertilized mystical flower trains Farming; one a player set down pays nothing (PlacedBlocks).",
+  "skill": "farming",
+  "entries": {
+    "#botania:small_mystical_flowers": {
+      "xp": 2,
+      "calories": 1
+    },
+    "#botania:tall_mystical_flowers": {
+      "xp": 3,
+      "calories": 1
+    }
+  }
+}

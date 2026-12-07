@@ -6515,5 +6515,6 @@
   "exile_core.goggles.per_km": "Uses %s per km at %s km/h",
   "exile_core.ledger.click_making": "Click: what makes it",
   "exile_core.ledger.history.site_mark": "Click: mark its site with a beam",
-  "exile_core.ledger.history.site_unmark": "Click: put its beam out"
+  "exile_core.ledger.history.site_unmark": "Click: put its beam out",
+  "exile_core.scribe.needs_resonance": "Scribing this glyph takes %s Resonance."
 }

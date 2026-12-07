@@ -35,6 +35,7 @@
     "goety.DarkAltarSoulsMixin",
     "vitae.AnimaBodyBarMixin",
     "botania.ManaItemHandlerBodyBarMixin",
+    "botania.FlowerFirstRunMixin",
     "apothic.ArcanaBenchMenuMixin",
     "apotheosis.EliteChanceMixin",
     "ars.ApparatusActMixin",
