@@ -23,6 +23,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -86,6 +90,12 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
 
         @SubscribeEvent
         public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+    }
+
+    // The works has no hand work of its own: clicks fall through to its blocks and its control plate.
+    @Override
+    public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override

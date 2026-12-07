@@ -139,7 +139,7 @@ final class GantryCrops {
         AABB near = new AABB(p).inflate(1.0);
         Set<Integer> lying = new HashSet<>();
         for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, near)) lying.add(e.getId());
-        FakePlayer hand = FakePlayerFactory.getMinimal(level);
+        FakePlayer hand = FakePlayerFactory.getMinecraft(level);
         hand.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(p), Direction.UP, p, false);
         ItemInteractionResult r = state.useItemOn(ItemStack.EMPTY, level, hand, InteractionHand.MAIN_HAND, hit);
