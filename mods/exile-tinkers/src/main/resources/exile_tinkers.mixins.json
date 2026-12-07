@@ -10,7 +10,8 @@
     "AlloyingModuleMixin",
     "FuelUpgradesMixin",
     "HeaterUpgradesMixin",
-    "FurLinedFreezeMixin"
+    "FurLinedFreezeMixin",
+    "AnvilIronDefaultMixin"
   ],
   "client": [
     "client.ArmorLookLayerMixin",

@@ -15,6 +15,13 @@ import slimeknights.tconstruct.tables.block.entity.table.TinkerStationBlockEntit
  * Tinkers material; the forge reads it to set the anvil's tier ({@link ForgeTable#anvilAt(BlockGetter, BlockPos)}).
  */
 public final class AnvilMetal {
+    /**
+     * The metal of an anvil nobody made (#2563): one a structure, Millénaire's plans or a decor palette places by block id
+     * alone, or an old one saved without a metal, is iron ("Iron Anvil", tier 1). Set as the block entity's default
+     * ({@code mixin.AnvilIronDefaultMixin}); a saved {@code Material} or a block texture still overrides it.
+     */
+    public static final MaterialId UNMADE = new MaterialId("tconstruct", "iron");
+
     private AnvilMetal() {
     }
 
