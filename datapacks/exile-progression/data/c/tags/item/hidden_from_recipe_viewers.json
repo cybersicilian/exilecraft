@@ -55118,6 +55118,10 @@
       "required": false
     },
     {
+      "id": "tconstruct:modifier_worktable",
+      "required": false
+    },
+    {
       "id": "tconstruct:molten_bendalloy_bucket",
       "required": false
     },
@@ -55286,6 +55290,10 @@
       "required": false
     },
     {
+      "id": "tconstruct:part_builder",
+      "required": false
+    },
+    {
       "id": "tconstruct:pig_iron_block",
       "required": false
     },
@@ -55339,6 +55347,10 @@
     },
     {
       "id": "tconstruct:steel_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tinker_station",
       "required": false
     },
     {
