@@ -1,9 +1,8 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
-import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
-import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -12,9 +11,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 /**
- * A formed machine's settings (#2552, the panel's Settings band): each a short list of options kept in the machine's
- * own {@link FormedMachine#data()} under {@code "machine_settings"}, so they save, sync and survive a reload with no code of
- * the machine's. A machine declares which it has ({@link MachinePanelSource#settings()}) and reads them where they
+ * A machine's settings (#2552, the panel's Settings band): each a short list of options kept in its panel host's
+ * {@link PanelHost#data()} under {@code "machine_settings"} (a formed machine's own data, a station's attachment, #2556),
+ * so they save and survive a reload with no code of the machine's. A machine declares which it has ({@link MachinePanelSource#settings()}) and reads them where they
  * matter; {@link #running} is the shared Run/Hold and redstone rule every machine can use as is.
  */
 public final class MachineSettings {
@@ -38,12 +37,12 @@ public final class MachineSettings {
     private MachineSettings() {}
 
     /** The option chosen, the first when never set. */
-    public static int get(FormedMachine machine, Def def) {
+    public static int get(PanelHost machine, Def def) {
         return Math.floorMod(machine.data().getCompound(TAG).getInt(def.id()), def.options());
     }
 
     /** Chooses an option (wrapped into range) and saves and syncs the machine. */
-    public static void set(FormedMachine machine, Def def, int option) {
+    public static void set(PanelHost machine, Def def, int option) {
         CompoundTag all = machine.data().getCompound(TAG);
         all.putInt(def.id(), Math.floorMod(option, def.options()));
         machine.data().put(TAG, all);
@@ -51,7 +50,7 @@ public final class MachineSettings {
     }
 
     /** Whether the machine should work now by its Run/Hold and redstone settings. */
-    public static boolean running(FormedMachine machine) {
+    public static boolean running(PanelHost machine) {
         if (get(machine, RUN) == 1) return false;
         int redstone = get(machine, REDSTONE);
         if (redstone == 0) return true;
@@ -59,22 +58,22 @@ public final class MachineSettings {
     }
 
     /** The State band for a machine {@link #running} stops: held from its panel, or waiting on its redstone setting (#2582). */
-    public static MachinePanel.State stopped(FormedMachine machine) {
+    public static MachinePanel.State stopped(PanelHost machine) {
         String why = get(machine, RUN) == 1 ? "held" : "signal";
         return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable("exile_core.machine.why." + why));
     }
 
-    /** Whether any cell the machine covers has a redstone signal coming in. */
-    public static boolean powered(FormedMachine machine) {
+    /** Whether any of the host's {@link PanelHost#signalCells} has a redstone signal coming in. */
+    public static boolean powered(PanelHost machine) {
         Level level = machine.level();
-        for (FormLayout.PartCell cell : machine.layout().cells()) {
-            if (level.hasNeighborSignal(machine.worldPos(cell))) return true;
+        for (BlockPos cell : machine.signalCells()) {
+            if (level.hasNeighborSignal(cell)) return true;
         }
         return false;
     }
 
     /** The settings as the panel shows them. */
-    static List<MachinePanel.Setting> shown(FormedMachine machine, List<Def> defs) {
+    static List<MachinePanel.Setting> shown(PanelHost machine, List<Def> defs) {
         List<MachinePanel.Setting> out = new ArrayList<>(defs.size());
         for (Def d : defs) {
             List<Component> options = new ArrayList<>(d.options());

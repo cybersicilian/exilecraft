@@ -81,15 +81,24 @@ public final class StationTiers {
         if (found.isEmpty()) return Optional.empty();
         StationLadder ladder = found.get();
         int blockRank = ladder.blockRank(station.toString());
-        Workshop.Layout room = WorkshopScanner.room(level, pos, ladder.domain());
         boolean workroom = blockRank > 1 && Workrooms.dedicated(level, pos, ladder.family());
-        java.util.Set<String> kinds = new java.util.HashSet<>(room.kinds());
-        kinds.addAll(formedBeside(level, pos));
+        java.util.Set<String> kinds = kinds(level, pos, ladder);
         int built = ladder.built(blockRank, kinds, workroom);
         UpgradeStats ups = level instanceof ServerLevel sl
                 ? MachineUpgrades.read(sl, java.util.List.of(pos.immutable()), MachineUpgrades.DEFAULT_SLOTS, ladder.tier(built).act()).stats()
                 : UpgradeStats.NONE;
         return Optional.of(new Standing(ladder, blockRank, built, workroom, ups));
+    }
+
+    /**
+     * The part kinds touching the station at {@code pos}: its room's, by a workshop scan of the ladder's domain, and the
+     * formed machines beside it. What a tier's {@code parts} are checked against (the station panel names the missing).
+     */
+    public static java.util.Set<String> kinds(Level level, BlockPos pos, StationLadder ladder) {
+        Workshop.Layout room = WorkshopScanner.room(level, pos, ladder.domain());
+        java.util.Set<String> kinds = new java.util.HashSet<>(room.kinds());
+        kinds.addAll(formedBeside(level, pos));
+        return kinds;
     }
 
     /** The formed machines the station at {@code pos} stands in or touches (a block away, corners too), as part kinds. */

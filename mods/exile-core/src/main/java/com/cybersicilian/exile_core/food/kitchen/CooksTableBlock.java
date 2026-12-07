@@ -23,11 +23,14 @@ import net.minecraft.world.phys.BlockHitResult;
  * The Cook's Table, the kitchen's hub (food tab: Building a kitchen). It reads every appliance that touches it or
  * touches one that does. Use the cutting board to cook the last dish again; use the rest of the table to open the
  * recipe rack (for choosing: a pick cooks the dish). The knife works while a dish cooks, and the dish lies on the board.
+ * The plate on the top's front edge opens the kitchen's machine panel ({@link KitchenPanel}, #2556).
  */
 public final class CooksTableBlock extends FacingEntityBlock implements Part.Parted {
     public static final MapCodec<CooksTableBlock> CODEC = simpleCodec(CooksTableBlock::new);
 
-    private static final List<Part> PARTS = List.of(Part.of("board", 5, 14, 3, 14, 15, 12));
+    /** The kitchen's plate, on the front edge of the top (#2556). */
+    public static final String PLATE = "plate";
+    private static final List<Part> PARTS = List.of(Part.of("board", 5, 14, 3, 14, 15, 12), Part.of(PLATE, 5, 11, 0, 11, 15, 1));
 
     public CooksTableBlock(Properties props) {
         super(Shapes.or(box(0, 11, 0, 16, 15, 16), box(1, 0, 1, 15, 11, 15)), props);
@@ -52,7 +55,8 @@ public final class CooksTableBlock extends FacingEntityBlock implements Part.Par
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof CooksTableBlockEntity table) {
-            if (Part.is("board", state, pos, hit.getLocation())) table.cook(sp);
+            if (Part.is(PLATE, state, pos, hit.getLocation())) com.cybersicilian.exile_core.multiblock.panel.MachinePanels.open(sp, pos);
+            else if (Part.is("board", state, pos, hit.getLocation())) table.cook(sp);
             else table.openRack(sp);
         }
         return InteractionResult.CONSUME;

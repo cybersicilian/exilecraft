@@ -47,6 +47,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import com.cybersicilian.exile_core.crafting.RackHost;
+import com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.workshop.WorkshopRack;
 
 /**
@@ -58,7 +62,8 @@ import com.cybersicilian.exile_core.workshop.WorkshopRack;
  * like a workshop table: the lid sample of an <i>out</i> crate touching it names the dish, a stroke starts it, and the
  * dish waits on the table, stamped with the grade of the worker's Cooking level, until the worker takes it.
  */
-public final class CooksTableBlockEntity extends BlockEntity implements KeepsState, RackHost, Workable.Station, Moves, Shows {
+public final class CooksTableBlockEntity extends BlockEntity implements KeepsState, RackHost, Workable.Station, Moves, Shows,
+        MachineHost.Hosted {
     public static final int KNIFE = 0;
     @Nullable private ResourceLocation shown;
     @Nullable private ResourceLocation cooking;
@@ -137,6 +142,30 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     private void readBoard(CompoundTag tag, HolderLookup.Provider registries) {
         onBoard = tag.contains("board") ? ItemStack.parseOptional(registries, tag.getCompound("board")) : ItemStack.EMPTY;
         ready = tag.getBoolean("waiting") ? onBoard : ItemStack.EMPTY;
+    }
+
+    // ---- The kitchen's panel (#2556) ------------------------------------------------------------------------
+
+    @Override
+    public Optional<MachineHost> machineHost() { return Optional.of(new KitchenPanel(this)); }
+
+    /** The dish on the board: the one a use on the board cooks. */
+    @Nullable ResourceLocation boardDish() { return shown; }
+
+    @Nullable ResourceLocation cooking() { return cooking; }
+
+    int ticksLeft() { return ticksLeft; }
+
+    int ticksTotal() { return ticksTotal; }
+
+    /** A townsperson's finished dish waiting on the table, or empty. */
+    ItemStack ready() { return ready; }
+
+    /** Puts {@code recipe} on the board: the dish a use on the board cooks next. */
+    void show(ResourceLocation recipe) {
+        if (KitchenRecipes.INSTANCE.get(recipe) == null) return;
+        shown = recipe;
+        setChanged();
     }
 
     // ---- Interaction ---------------------------------------------------------------------------------------
@@ -245,6 +274,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     private void serve(Level level, BlockPos pos, ItemStack dish, WorkshopRecipes.Recipe r) {
         com.cybersicilian.exile_core.food.GrownWhere.carry(dish, taint);   // tainted ingredients taint it (#2456)
         taint = com.cybersicilian.exile.rules.Toxins.Load.NONE;
+        MachineRecord.add(BlockEntityHost.store(this), 1);   // the panel's Record band (#2556)
         if (level instanceof ServerLevel sl) Cue.made(sl, pos, List.of(dish));   // the dish pops up over the table
         if (forTake) {
             ready = FoodStacks.stampCooked(dish, level, grade, cookLevel);
@@ -278,6 +308,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     public Step next() {
         if (!ready.isEmpty()) return new Step.Take(ready.copy());
         if (cooking != null) return new Step.Wait(ticksLeft);
+        if (!MachineSettings.running(BlockEntityHost.store(this))) return new Step.Blocked(List.of(worldPosition));   // held from the panel
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);
         Optional<WorkshopRecipes.Recipe> order = order(kitchen);
         if (order.isEmpty()) return new Step.Blocked(List.of(worldPosition));

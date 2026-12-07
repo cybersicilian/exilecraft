@@ -76,7 +76,7 @@ greenhouse (plate on the stove; Hold banks the stove, Vent opens the roof) and t
 door; Take picks most-cured or cured-only for an empty hand). In Flow a click takes a stack, a right-click puts in the
 main-hand stack, a shift-click locks a slot; in Recipe a click picks, a right-click moves earlier, a shift-click holds
 (`MachinePanels.TAKE`...`RAISE`, each machine answering in `MachinePanelSource.act`). IE's kept machines are not
-FormedMachines, so they need their own host for the plate and panel; that is still open.
+FormedMachines, so they need their own host for the plate and panel ([#2588](https://github.com/cybersicilian/exilecraft/issues/2588)); the host interface below is ready for it.
 
 Crew ([#2583](https://github.com/cybersicilian/exilecraft/issues/2583)): a machine's crew works its **work cell**, the
 first kept cell that is a station (the kiln's hatch, the bloomery's hearth; `MachinePanelSource.workCell` may name
@@ -85,6 +85,20 @@ another, or none). A hand put there works the station's verbs from its Work Crat
 "+" chip per free townsperson within 16 blocks whom you could order (a click hires them there for your character). Both
 go through Exile Command's WORK and RELEASE path, the roster's own, by Core's `api/CrewAccess`. A machine with no work
 cell says it runs without hands.
+
+Hosts ([#2556](https://github.com/cybersicilian/exilecraft/issues/2556)): the kit reads a `MachineHost`
+(`multiblock/panel/`), never a formed machine directly, so anything can show the panel. A formed machine is one through
+`FormedHost`, which reads its `MachinePanelSource` as before. A single block's panel keeps its settings and record in a
+block entity attachment (`BlockEntityHost`), so no block entity needs a field for it. The kit finds the host at the
+panel's cell again on every refresh: a block entity that makes its own (`MachineHost.Hosted`), else a finder registered
+with `MachinePanels.addHost`, which is how another mod's machines join (IE's, [#2588](https://github.com/cybersicilian/exilecraft/issues/2588)).
+As built: the **ladder benches** (workbench, engineering bench, grand assembly table) open theirs from a slate on the
+bench's flank (`StationPanel`): State is the tier the room carries and what the next tier on that block lacks (its
+workroom, or a part, ghosted at the bench); Recipe is what lies on the grid, else the last recipe, which a click lays
+out again; Upgrades the bench's own four slots; Crew the bench; Record the crafts. The **kitchen** opens its panel from
+the plate on the Cook's Table's front edge (`KitchenPanel`): the dish cooking or waiting (a click takes it), the dishes
+the kitchen makes (a click puts one on the board), Run/Hold (Hold stops townsfolk starting dishes), Crew, Record. What
+the room is stays on its room card (`house/RoomFacts`, #2454). These single-block hosts draw no plate in the world yet.
 
 ### Works: one table for the base
 

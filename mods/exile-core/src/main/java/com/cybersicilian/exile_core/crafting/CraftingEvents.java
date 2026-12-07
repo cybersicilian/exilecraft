@@ -77,6 +77,9 @@ public final class CraftingEvents {
         if (sneak && !held.isEmpty()) return; // placing a block against the stump's side
         claim(event);
         if (!(player instanceof ServerPlayer sp) || !(level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity stump)) return;
+        // the bench's slate: an empty hand opens its machine panel (#2556), when it stands on a ladder
+        if (held.isEmpty() && com.cybersicilian.exile_core.part.Part.is(CraftingStumpBlock.PLATE, state, pos, hit.getLocation())
+                && com.cybersicilian.exile_core.multiblock.panel.MachinePanels.open(sp, pos)) return;
         if (stump.shelf() != null && CraftingStumpBlock.onShelf(state, pos, hit.getLocation())) {
             // under a bench's top: what you hold goes on the shelf, an empty hand takes the stack nearest where you point
             net.minecraft.world.phys.Vec3 at = com.cybersicilian.exile_core.part.Turned.toNorth(

@@ -41,6 +41,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public final class CraftingStumpBlock extends BaseEntityBlock implements Part.Parted {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /**
+     * A bench's slate, hung on its flank under the top (#2556): an empty-handed use opens the station's machine panel
+     * ({@link StationPanel}); a bench with no ladder (the Arcana bench) works that spot as any other side.
+     */
+    public static final String PLATE = "plate";
     private final StationKind kind;
     private final MapCodec<CraftingStumpBlock> codec;
     private final List<Part> parts;
@@ -55,7 +60,7 @@ public final class CraftingStumpBlock extends BaseEntityBlock implements Part.Pa
         this.codec = simpleCodec(p -> new CraftingStumpBlock(p, kind));
         // the shelf first (where parts overlap the first is meant): its front face; every other side up to the top crafts (#2549)
         this.parts = kind.shelf() == null ? List.of() : List.of(
-                kind.shelf().part(), Part.of("top", 0, 0, 0, 16, kind.top() * 16, 16));
+                kind.shelf().part(), Part.of(PLATE, 15, 4, 5, 16, 10, 11), Part.of("top", 0, 0, 0, 16, kind.top() * 16, 16));
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

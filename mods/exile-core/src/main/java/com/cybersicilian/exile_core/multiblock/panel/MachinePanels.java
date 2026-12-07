@@ -23,6 +23,7 @@ import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -47,10 +48,10 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
  * Machine panels (#2552, docs/multiblock-look-and-panels.md § The machine panel): an empty-handed use on a formed
- * machine's control part ({@link com.cybersicilian.exile_core.multiblock.form.ControlPart}) opens one Dusk panel kit,
- * filled from the definition and the machine's {@link MachinePanelSource}, and keeps it current while the player stays
- * in reach. Clicks come back as {@link Act}s: settings, the why-mark's ghost and the upgrade ghosts are the kit's own;
- * anything else goes to the source.
+ * machine's control part ({@link com.cybersicilian.exile_core.multiblock.form.ControlPart}), or on a station's or room
+ * hub's plate (#2556), opens one Dusk panel kit, filled from its {@link MachineHost}, and keeps it current while the
+ * player stays in reach. Clicks come back as {@link Act}s: settings, the why-mark's ghost, the upgrade ghosts and the
+ * crew are the kit's own; anything else goes to the host ({@link MachineHost#act}).
  */
 public final class MachinePanels {
     /** How far from the controller a player may stand and keep the panel. */
@@ -98,10 +99,13 @@ public final class MachinePanels {
 
     /** Who has which machine's panel open. */
     private static final Map<UUID, GlobalPos> WATCHING = new ConcurrentHashMap<>();
+    /** Finders for hosts whose block entities can't implement {@link MachineHost.Hosted} (#2588). */
+    private static final List<MachineHost.Resolver> RESOLVERS = new CopyOnWriteArrayList<>();
 
     private MachinePanels() {}
 
     public static void init(IEventBus modBus) {
+        BlockEntityHost.register(modBus);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
             r.playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg.panel())));
@@ -113,6 +117,26 @@ public final class MachinePanels {
             if (!WATCHING.isEmpty() && e.getServer().getTickCount() % REFRESH_TICKS == 0) refresh(e.getServer());
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> WATCHING.remove(e.getEntity().getUUID()));
+    }
+
+    /** Adds a finder for hosts another mod's block entities can't name themselves (IE's kept machines, #2588). */
+    public static void addHost(MachineHost.Resolver resolver) { RESOLVERS.add(resolver); }
+
+    /**
+     * The panel host at a cell, if one stands there now: a formed machine's master, a block entity that is
+     * {@link MachineHost.Hosted}, else the first {@link #addHost} finder that answers.
+     */
+    public static Optional<MachineHost> host(ServerLevel level, BlockPos pos) {
+        if (!level.isLoaded(pos)) return Optional.empty();
+        var be = level.getBlockEntity(pos);
+        if (be instanceof FormedMasterBlockEntity m)
+            return m.definition().equals(FormedMasterBlockEntity.UNFORMED) ? Optional.empty() : Optional.<MachineHost>of(new FormedHost(m));
+        if (be instanceof MachineHost.Hosted h) return h.machineHost();
+        for (MachineHost.Resolver r : RESOLVERS) {
+            Optional<MachineHost> found = r.at(level, pos);
+            if (found.isPresent()) return found;
+        }
+        return Optional.empty();
     }
 
     /** The panel source of a formed machine: its behaviour, when that implements one. */
@@ -132,18 +156,28 @@ public final class MachinePanels {
         return true;
     }
 
-    /** Opens the panel for {@code player} and keeps it current. */
-    public static void open(ServerPlayer player, FormedMasterBlockEntity master) {
-        WATCHING.put(player.getUUID(), GlobalPos.of(player.level().dimension(), master.controllerPos()));
-        MachinePlates.refresh(master);
-        ToClient.send(player, new Show(build(master, player, true)));
+    /** Opens a formed machine's panel for {@code player} and keeps it current. */
+    public static void open(ServerPlayer player, FormedMasterBlockEntity master) { open(player, new FormedHost(master)); }
+
+    /** Opens the panel of the host at {@code pos}, if one stands there; true when it opened. */
+    public static boolean open(ServerPlayer player, BlockPos pos) {
+        Optional<MachineHost> found = host(player.serverLevel(), pos);
+        found.ifPresent(h -> open(player, h));
+        return found.isPresent();
+    }
+
+    /** Opens a host's panel for {@code player} and keeps it current. */
+    public static void open(ServerPlayer player, MachineHost host) {
+        WATCHING.put(player.getUUID(), GlobalPos.of(player.level().dimension(), host.controllerPos().immutable()));
+        host.refreshPlate();
+        ToClient.send(player, new Show(build(host, player, true)));
     }
 
     private static void refresh(MinecraftServer server) {
         for (Iterator<Map.Entry<UUID, GlobalPos>> it = WATCHING.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<UUID, GlobalPos> e = it.next();
             ServerPlayer player = server.getPlayerList().getPlayer(e.getKey());
-            Optional<FormedMasterBlockEntity> master = player == null ? Optional.empty() : watched(player, e.getValue());
+            Optional<MachineHost> master = player == null ? Optional.empty() : watched(player, e.getValue());
             if (master.isEmpty()) {
                 it.remove();
                 continue;
@@ -152,13 +186,12 @@ public final class MachinePanels {
         }
     }
 
-    /** The machine at {@code at}, if it still stands formed in the player's level and within reach. */
-    private static Optional<FormedMasterBlockEntity> watched(ServerPlayer player, GlobalPos at) {
+    /** The host at {@code at}, if it still stands (formed, placed) in the player's level and within reach. */
+    private static Optional<MachineHost> watched(ServerPlayer player, GlobalPos at) {
         ServerLevel level = player.serverLevel();
-        if (!level.dimension().equals(at.dimension()) || !level.isLoaded(at.pos())) return Optional.empty();
+        if (!level.dimension().equals(at.dimension())) return Optional.empty();
         if (player.distanceToSqr(Vec3.atCenterOf(at.pos())) > REACH * REACH) return Optional.empty();
-        return level.getBlockEntity(at.pos()) instanceof FormedMasterBlockEntity m && !m.definition().equals(FormedMasterBlockEntity.UNFORMED)
-                ? Optional.of(m) : Optional.empty();
+        return host(level, at.pos());
     }
 
     private static void act(ServerPlayer player, Act msg) {
@@ -168,43 +201,38 @@ public final class MachinePanels {
             WATCHING.remove(player.getUUID());
             return;
         }
-        Optional<FormedMasterBlockEntity> found = watched(player, at);
+        Optional<MachineHost> found = watched(player, at);
         if (found.isEmpty()) return;
-        FormedMasterBlockEntity master = found.get();
-        Optional<MachinePanelSource> source = source(master);
+        MachineHost host = found.get();
         switch (msg.action()) {
-            case SETTING -> source.flatMap(s -> s.settings().stream().filter(d -> d.id().equals(msg.arg())).findFirst())
-                    .ifPresent(def -> MachineSettings.set(master, def, msg.value()));
-            case WHY -> source.map(s -> s.state(master)).filter(s -> s.at() != null)
-                    .ifPresent(s -> Cue.want(player, s.at(), s.wanted().isEmpty() ? new ItemStack[0] : new ItemStack[] {s.wanted()}));
+            case SETTING -> host.settings().stream().filter(d -> d.id().equals(msg.arg())).findFirst()
+                    .ifPresent(def -> MachineSettings.set(host, def, msg.value()));
+            case WHY -> {
+                MachinePanel.State s = host.state();
+                if (s.at() != null) Cue.want(player, s.at(), s.wanted().isEmpty() ? new ItemStack[0] : new ItemStack[] {s.wanted()});
+            }
             case GHOST -> {
-                List<UpgradeSearch.Pos> open = upgrades(master).open();
+                List<UpgradeSearch.Pos> open = upgrades(host).open();
                 for (UpgradeSearch.Pos p : open.subList(0, Math.min(MAX_GHOSTS, open.size())))
                     Cue.want(player, new BlockPos(p.x(), p.y(), p.z()), new ItemStack[0]);
             }
-            case CREW_ON, CREW_OFF -> workCell(master).ifPresent(cell -> hand(msg.arg()).ifPresent(who -> {
+            case CREW_ON, CREW_OFF -> host.workCell().ifPresent(cell -> hand(msg.arg()).ifPresent(who -> {
                 if (msg.action().equals(CREW_ON)) CrewAccess.get().assign(player, cell, who);
                 else CrewAccess.get().release(player, cell, who);
             }));
-            default -> source.ifPresent(s -> s.act(master, player, msg.action(), msg.arg(), msg.value()));
+            default -> host.act(player, msg.action(), msg.arg(), msg.value());
         }
-        MachinePlates.refresh(master);
-        ToClient.send(player, new Show(build(master, player, false)));
+        host.refreshPlate();
+        ToClient.send(player, new Show(build(host, player, false)));
     }
 
     /** The whole panel as it stands now, for {@code viewer} (the Crew band lists the free hands they could put on). */
-    static MachinePanel build(FormedMasterBlockEntity m, ServerPlayer viewer, boolean opens) {
-        Optional<MachinePanelSource> source = source(m);
-        Optional<BlockPos> cell = workCell(m);
-        MachinePanel.State state = source.map(s -> s.state(m)).orElseGet(() ->
-                MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable("exile_core.machine.why.unknown")));
-        return new MachinePanel(m.controllerPos(), name(m), MachinePlates.era(m), state,
-                source.map(s -> s.gauges(m)).orElse(List.of()),
-                source.map(s -> s.flow(m)).orElse(MachinePanel.Flow.NONE),
-                source.map(s -> s.recipe(m)).orElse(MachinePanel.Recipe.NONE),
-                MachineSettings.shown(m, source.map(MachinePanelSource::settings).orElse(List.of())),
-                upgradeBand(m), cell.map(c -> CrewAccess.get().hands(viewer, c)).orElse(List.of()),
-                cell.isPresent() && CrewAccess.any(), MachineRecord.series(m), opens);
+    static MachinePanel build(MachineHost h, ServerPlayer viewer, boolean opens) {
+        Optional<BlockPos> cell = h.workCell();
+        return new MachinePanel(h.controllerPos(), h.name(), h.era(), h.state(), h.gauges(), h.flow(), h.recipe(),
+                MachineSettings.shown(h, h.settings()), upgradeBand(h),
+                cell.map(c -> CrewAccess.get().hands(viewer, c)).orElse(List.of()),
+                cell.isPresent() && CrewAccess.any(), MachineRecord.series(h), opens);
     }
 
     /** The cell a machine's crew works (#2583): its source's {@link MachinePanelSource#workCell}, else its kept station. */
@@ -250,19 +278,22 @@ public final class MachinePanels {
     }
 
     /** The upgrades on a formed machine, by its definition's {@code "upgrades"} block (slots and act). */
-    public static UpgradeSearch.Result upgrades(FormedMachine machine) {
-        if (!(machine.level() instanceof ServerLevel level)) return UpgradeSearch.Result.NONE;
-        MultiblockDefinition.UpgradeSpec spec = spec(machine);
-        return MachineUpgrades.read(level, footprint(machine), spec.slots(), spec.act());
+    public static UpgradeSearch.Result upgrades(FormedMachine machine) { return upgrades(new FormedHost(machine)); }
+
+    /** The upgrades standing against a host's footprint, by its {@link MachineHost#upgradeSpec}. */
+    public static UpgradeSearch.Result upgrades(MachineHost host) {
+        MultiblockDefinition.UpgradeSpec spec = host.upgradeSpec();
+        if (spec.slots() == 0 || !(host.level() instanceof ServerLevel level)) return UpgradeSearch.Result.NONE;
+        return MachineUpgrades.read(level, host.footprint(), spec.slots(), spec.act());
     }
 
-    private static MultiblockDefinition.UpgradeSpec spec(FormedMachine machine) {
+    static MultiblockDefinition.UpgradeSpec spec(FormedMachine machine) {
         return MultiblockTable.INSTANCE.get(machine.definition()).map(MultiblockDefinition::upgrades)
                 .orElse(MultiblockDefinition.UpgradeSpec.DEFAULT);
     }
 
-    private static MachinePanel.Upgrades upgradeBand(FormedMachine machine) {
-        MultiblockDefinition.UpgradeSpec spec = spec(machine);
+    private static MachinePanel.Upgrades upgradeBand(MachineHost machine) {
+        MultiblockDefinition.UpgradeSpec spec = machine.upgradeSpec();
         if (spec.slots() == 0) return MachinePanel.Upgrades.NONE;
         UpgradeSearch.Result r = upgrades(machine);
         List<MachinePanel.Fitted> fitted = new ArrayList<>(r.found().size());
@@ -273,7 +304,7 @@ public final class MachinePanels {
                     Component.translatableWithFallback("exile_core.machine.upgrade." + kind, kind)));
         }
         List<Integer> cores = new ArrayList<>();
-        for (BlockPos p : footprint(machine)) {
+        for (BlockPos p : machine.footprint()) {
             OptionalInt q = UpgradeTable.INSTANCE.coreQuality(machine.level().getBlockState(p));
             if (q.isPresent()) cores.add(q.getAsInt());
         }

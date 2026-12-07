@@ -14,7 +14,8 @@ import net.minecraft.server.level.ServerPlayer;
  * only; every method but {@link #act} only reads.
  *
  * <p>A machine without a source still has a panel when its definition names a control part: its upgrades and an idle
- * state, nothing else.
+ * state, nothing else. The panel kit reads it through {@link FormedHost}; a host that is not a formed machine (a station,
+ * a room's hub, another mod's machine) implements {@link MachineHost} itself (#2556).
  */
 public interface MachinePanelSource {
     /** The readings on the plate and in the State band (a forge's heat and drive speed). At most three fit the plate. */

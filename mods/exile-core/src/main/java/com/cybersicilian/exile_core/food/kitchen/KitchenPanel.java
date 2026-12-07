@@ -1,0 +1,146 @@
+package com.cybersicilian.exile_core.food.kitchen;
+
+import com.cybersicilian.exile.rules.Workshop;
+import com.cybersicilian.exile.rules.XpCurve;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.work.Worker;
+import com.cybersicilian.exile_core.workshop.WorkshopRecipes;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/**
+ * The kitchen's panel, the first workshop room with one (#2556), opened from the plate on the Cook's Table's front
+ * ({@link CooksTableBlock#PLATE}). It adds the bands you act on and leaves what the room is to its room card
+ * ({@code house/RoomFacts}, #2454): State is the dish on the fire, the one waiting or what the kitchen lacks; Flow the
+ * waiting dish, which a click takes; Recipe the dish on the board, then every dish this kitchen makes, a click putting
+ * one on the board (a use on the board cooks it, as before); Settings Run/Hold, which stops a townsperson starting
+ * dishes; Crew the table; Record the dishes served. The kitchen reads no upgrades, so that band stays empty.
+ */
+final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
+    static final String KEY = "exile_core.kitchen.panel.";
+    static final List<MachineSettings.Def> SETTINGS = List.of(MachineSettings.RUN);
+    /** The most dishes the Recipe band lists after the one on the board (the panel shows eight). */
+    static final int LISTED = 7;
+    @Nullable private Workshop.Layout kitchen;
+
+    KitchenPanel(CooksTableBlockEntity be) { super(be); }
+
+    private Workshop.Layout kitchen() {
+        if (kitchen == null) kitchen = KitchenScanner.scan(be.getLevel(), be.getBlockPos());
+        return kitchen;
+    }
+
+    /** Every dish this kitchen makes for a cook of any level, in the recipes' order. */
+    private List<WorkshopRecipes.Recipe> dishes() { return CooksTableBlockEntity.makeable(kitchen(), XpCurve.MAX_LEVEL); }
+
+    @Override
+    public Component name() { return Component.translatable(KEY + "name"); }
+
+    @Override
+    public MachinePanel.Era era() { return MachinePanel.Era.HEARTH; }
+
+    @Override
+    public List<MachinePanel.Gauge> gauges() {
+        int kinds = kitchen().kinds().size(), dishes = dishes().size();
+        return List.of(
+                new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.CLOCK, progress(),
+                        be.cooking() == null ? "-" : Tell.Figure.time(be.ticksLeft()), "", KEY + "gauge.cooking"),
+                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.FURNACE, Math.min(1f, kinds / 8f), String.valueOf(kinds), "", KEY + "gauge.appliances"),
+                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BOWL, Math.min(1f, dishes / 24f), String.valueOf(dishes), "", KEY + "gauge.dishes"));
+    }
+
+    private float progress() {
+        if (!be.ready().isEmpty()) return 1f;
+        return be.cooking() == null ? 0f : 1f - be.ticksLeft() / (float) Math.max(1, be.ticksTotal());
+    }
+
+    @Override
+    public MachinePanel.State state() {
+        BlockPos at = be.getBlockPos();
+        if (!be.ready().isEmpty())
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable(KEY + "why.waiting", be.ready().getHoverName()))
+                    .pointing(at, be.ready().copy());
+        Optional<WorkshopRecipes.Recipe> cooking = recipe(be.cooking());
+        if (cooking.isPresent())
+            return MachinePanel.State.of(MachinePanel.Kind.WORKING, Component.translatable(KEY + "why.cooking",
+                    cooking.get().result().getHoverName(), Tell.Figure.time(be.ticksLeft())));
+        if (!MachineSettings.running(this)) return MachineSettings.stopped(this);
+        if (kitchen().kinds().isEmpty())
+            return MachinePanel.State.of(MachinePanel.Kind.STARVED, Component.translatable(KEY + "why.bare")).pointing(at, ItemStack.EMPTY);
+        Optional<WorkshopRecipes.Recipe> shown = recipe(be.boardDish());
+        if (shown.isEmpty()) return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "why.pick"));
+        return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "why.ready", shown.get().result().getHoverName()));
+    }
+
+    @Override
+    public MachinePanel.Flow flow() {
+        List<MachinePanel.Buffer> out = be.ready().isEmpty() ? List.of() : List.of(new MachinePanel.Buffer(be.ready().copy(), 1f,
+                Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.waiting")));
+        return new MachinePanel.Flow(List.of(), progress(), out);
+    }
+
+    @Override
+    public MachinePanel.Recipe recipe() {
+        List<ItemStack> queue = new ArrayList<>(LISTED + 1);
+        recipe(be.boardDish()).ifPresent(r -> queue.add(r.result().copy()));
+        for (WorkshopRecipes.Recipe r : listed()) queue.add(r.result().copy());
+        return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, false);
+    }
+
+    /** The dishes listed after the one on the board, in the order the Recipe band shows them. */
+    private List<WorkshopRecipes.Recipe> listed() {
+        List<WorkshopRecipes.Recipe> out = new ArrayList<>(LISTED);
+        for (WorkshopRecipes.Recipe r : dishes()) {
+            if (out.size() >= LISTED) break;
+            if (!r.id().equals(be.boardDish())) out.add(r);
+        }
+        return out;
+    }
+
+    @Override
+    public List<MachineSettings.Def> settings() { return SETTINGS; }
+
+    @Override
+    public Optional<BlockPos> workCell() { return Optional.of(be.getBlockPos()); }
+
+    /** A click on the waiting dish takes it; a click on a listed dish puts it on the board. */
+    @Override
+    public boolean act(ServerPlayer player, String action, String arg, int value) {
+        switch (action) {
+            case MachinePanels.TAKE -> {
+                if (!MachinePanels.OUT.equals(arg)) return false;
+                ItemStack s = be.take(Worker.of(player));
+                MachinePanels.give(player, s);
+                return !s.isEmpty();
+            }
+            case MachinePanels.PICK -> {
+                int offset = recipe(be.boardDish()).isPresent() ? 1 : 0;
+                List<WorkshopRecipes.Recipe> listed = listed();
+                int i = value - offset;
+                if (i < 0 || i >= listed.size()) return false;
+                be.show(listed.get(i).id());
+                return true;
+            }
+            default -> {
+                return false;
+            }
+        }
+    }
+
+    private static Optional<WorkshopRecipes.Recipe> recipe(@Nullable ResourceLocation id) {
+        return id == null ? Optional.empty() : Optional.ofNullable(KitchenRecipes.INSTANCE.get(id));
+    }
+}

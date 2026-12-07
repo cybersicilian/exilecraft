@@ -44,7 +44,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * shape fits the cells the stump owns by construction. A bench also keeps the {@link Shelf} under its top, drawn
  * where its things stand ({@link Shows}).
  */
-public final class CraftingStumpBlockEntity extends BlockEntity implements KeepsState, Shows, com.cybersicilian.exile_core.work.Workable.Station {
+public final class CraftingStumpBlockEntity extends BlockEntity implements KeepsState, Shows, com.cybersicilian.exile_core.work.Workable.Station,
+        com.cybersicilian.exile_core.multiblock.panel.MachineHost.Hosted {
     @Override
     public java.util.Set<String> spilledKeys() { return java.util.Set.of("Items", "result", Shelf.KEY); }
 
@@ -192,6 +193,14 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     /** The last recipe worked on this stump, or null. */
     @Nullable
     public net.minecraft.resources.ResourceLocation last() { return last; }
+
+    /** Its machine panel (#2556): a station on a ladder has one ({@link StationPanel}); a stump or the Arcana bench none. */
+    @Override
+    public java.util.Optional<com.cybersicilian.exile_core.multiblock.panel.MachineHost> machineHost() {
+        if (level == null) return java.util.Optional.empty();
+        return com.cybersicilian.exile_core.crafting.tier.StationTiers.at(level, worldPosition, station())
+                .<com.cybersicilian.exile_core.multiblock.panel.MachineHost>map(s -> new StationPanel(this, s));
+    }
 
     /** Cut from a log this moment (never saved): the use that cut it, still held, must not lay the knife on the grid. */
     void cutNow() { cutAt = level == null ? 0 : level.getGameTime(); }
@@ -499,6 +508,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         }
         sound(SoundEvents.WOOD_HIT, 0.9f, 0.8f);
         crafted(shown);
+        com.cybersicilian.exile_core.multiblock.panel.MachineRecord.add(
+                com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost.store(this), made);   // the panel's Record band (#2556)
         changed();
     }
 
