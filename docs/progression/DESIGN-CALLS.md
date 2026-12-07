@@ -7775,3 +7775,12 @@ Agent defaults made wiring the remaining importance 1-2 perks. Each changes play
 - **One laid piece makes one part**, as #2560's sticks do; the Part Builder's cost (a tough handle took 3 units) is not charged. Other road: take the rest of the cost from the pack when the part finishes, as the vise does.
 - **Stone and glass knap the rest:** big heads, plates, rock handles and bindings, repair kits, shield cores, shells and focus crystals (shardglass, starglass), shrunk from the part's sprite to 8x8. The arrowhead's flint filter is dropped (slime crystals and prismarine knap arrowheads). Other road: drop stone handles and bindings (sticks and cordage do it).
 - **Not given a hand path, by design:** the soft stones (stone, diorite, calcite) still crumble; dust arrowheads (glowstone and redstone dust, gunpowder) are made from the glowstone block only, redstone and gunpowder arrowheads have none; vanilla gear recycling goes with vanilla gear; Tinkers tools are salvaged on a bench (#2415). Sand casts are pressed on a casting table (Tinkers' molding) from sand on the stump; the plating dummies are laid on the stump in the armour's outline.
+
+## Bosses to Act 4, slice 1 (2026-12-07, agent defaults, #2297, #2578-#2581)
+
+- **Mossback Engine health 1400** (solo base), between the Matriarch (1150) and the Keeper (1650); the plan's 222 predates the yardstick. Attack damage 9, the burrow's blow (40%). **Ooze Regent 900**, damage 5 (the Settle, 25%). **Thrummother 1050**, damage 7 (a charge, 30%); the plan's 160 predates the yardstick.
+- **A root is struggled free with three crouch presses, not jumps**: the server never sees a jump press from a rooted player. An ally's hit on the vine still frees you, and it lets go on its own after 3 seconds. Other road: a jump key packet.
+- **Until each arena is built, the spawn egg wakes the boss anywhere and the arena's centre is where it woke.** The Mossback's piers are any column of `exile_frontier:mossback_footings`. The Thrummother's danced spoke is drawn on the floor in particles as she turns, standing in for the Royal Chamber's dial (#2580).
+- **The Ooze's nucleus refuses a blow from anyone not inside**, so a lucky line through the gel from outside never reaches it (`OozeRegentEntity.hurtPart`).
+- **The Thrummother's glow flashes by swelling her glow bones** until the renderer drives the glow layer's alpha (#2581).
+- **The Ooze Regent drops no coins yet**: the plan's "30-40 copper" doesn't match the coin value the Mossback's table uses; to settle in #2579.

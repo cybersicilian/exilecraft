@@ -2,7 +2,9 @@
   "_doc": "The boss ladder for the Wake Hall's Reckoning Board (wake/BossLadder.java; docs/bosses/README.md, The ladder). Rungs whose entity isn't registered yet stay off the board until the boss is built. flag defaults to boss/<entity path>.",
   "rungs": [
     { "act": 1, "entity": "exile_frontier:tolling_ring" },
+    { "act": 1, "entity": "exile_frontier:ooze_regent" },
     { "act": 2, "entity": "exile_frontier:splinter_matriarch" },
+    { "act": 2, "entity": "exile_frontier:thrummother" },
     { "act": 3, "entity": "exile_frontier:mossback_engine" },
     { "act": 4, "entity": "exile_frontier:foundry_keeper" },
     { "act": 5, "entity": "exile_frontier:slag_regent" },

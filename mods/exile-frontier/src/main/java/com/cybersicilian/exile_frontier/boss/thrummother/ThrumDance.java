@@ -1,0 +1,206 @@
+package com.cybersicilian.exile_frontier.boss.thrummother;
+
+import com.cybersicilian.exile_frontier.boss.GroundLane;
+import com.cybersicilian.exile_frontier.boss.GroundMark;
+import com.cybersicilian.exile_frontier.boss.thrummother.ThrumRig.Act;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Her verb, <b>read her dance</b> (docs/bosses/04-thrummother.md § Attacks, Waggle run). The floor is a dial: 12 spokes
+ * every 30 degrees from the arena's centre, spoke 0 north, and four bands 4 blocks deep. On the dance floor she turns
+ * to a spoke ({@link #turn}, a rising chirp; the spoke lights along the floor), then waggles along it once per buzz:
+ * {@code n} countable buzzes. Then a return loop, and the swarm boils out of her mantle; the landing circle shimmers
+ * gold for {@link #SHIMMER} ticks, and the swarm lands {@link #RADIUS} round band {@code n}'s middle on that spoke,
+ * {@code 4n - 2} blocks out, exactly {@code 42 + 8n} ticks after the turn ({@code 38 + 6n} in phase two).
+ *
+ * <p>It lingers {@link #LINGER} ticks ({@link #STAY} a second inside) and flies back along the same line; touching it
+ * in flight stings ({@link #FLIGHT}). She stays on the dance floor from the turn until it is back: the group's window.
+ */
+final class ThrumDance {
+    static final int SPOKES = 12, BANDS = 4, SHIMMER = 20, LINGER = 40, FLIGHT_TICKS = 10;
+    static final double BAND = 4.0, RADIUS = 3.5, SWARM_HALF = 1.2;
+    /** Weights of her attack damage (a charge, 30%): the landing 25%, lingering 5% a second, the flight 10%. */
+    static final float LAND = 25.0F / 30.0F, STAY = 5.0F / 30.0F, FLIGHT = 10.0F / 30.0F;
+
+    private final ThrummotherEntity queen;
+    private int t = -1, spoke, buzzes;
+    private boolean fast;
+    private final Set<UUID> stung = new HashSet<>();
+    /** Where and when (game time) the last swarm landed, and when its dance turned: the GameTest reads them. */
+    private Vec3 landedAt = Vec3.ZERO;
+    private long landedTick = -1, turnedTick = -1;
+
+    ThrumDance(ThrummotherEntity queen) {
+        this.queen = queen;
+    }
+
+    // ---- the dial ----
+
+    /** The unit vector along {@code spoke}, clockwise from north (-z) seen from above. */
+    static Vec3 along(int spoke) {
+        double a = Math.toRadians(Math.floorMod(spoke, SPOKES) * 30.0);
+        return new Vec3(Math.sin(a), 0.0, -Math.cos(a));
+    }
+
+    /** The spoke nearest {@code at}'s bearing from {@code centre}. */
+    static int spokeOf(Vec3 centre, Vec3 at) {
+        double deg = Math.toDegrees(Math.atan2(at.x - centre.x, -(at.z - centre.z)));
+        return Math.floorMod((int) Math.round(deg / 30.0), SPOKES);
+    }
+
+    /** The band (1-4) {@code at} stands in. */
+    static int bandOf(Vec3 centre, Vec3 at) {
+        double r = Math.hypot(at.x - centre.x, at.z - centre.z);
+        return Mth.clamp((int) (r / BAND) + 1, 1, BANDS);
+    }
+
+    /** Where a dance of {@code buzzes} along {@code spoke} lands: band {@code n}'s middle. */
+    static Vec3 landing(Vec3 centre, int spoke, int buzzes) {
+        return centre.add(along(spoke).scale(BAND * buzzes - 2.0));
+    }
+
+    // ---- its clock ----
+
+    int turn() {
+        return fast ? 8 : 10;
+    }
+
+    int buzz() {
+        return fast ? 6 : 8;
+    }
+
+    int back() {
+        return fast ? 10 : 12;
+    }
+
+    /** Ticks from the turn to the landing: 42 + 8n, or 38 + 6n in phase two. */
+    int lands() {
+        return turn() + buzzes * buzz() + back() + SHIMMER;
+    }
+
+    boolean running() {
+        return t >= 0;
+    }
+
+    /** From the turn until the swarm is back home. */
+    int length() {
+        return lands() + LINGER + FLIGHT_TICKS;
+    }
+
+    int spoke() {
+        return spoke;
+    }
+
+    int buzzes() {
+        return buzzes;
+    }
+
+    /** A dance at {@code target}: the spoke under them and the band they stand in. */
+    void at(ServerLevel level, Player target) {
+        Vec3 c = queen.centre();
+        start(level, spokeOf(c, target.position()), bandOf(c, target.position()));
+    }
+
+    void start(ServerLevel level, int spoke, int buzzes) {
+        this.spoke = Math.floorMod(spoke, SPOKES);
+        this.buzzes = Mth.clamp(buzzes, 1, BANDS);
+        this.fast = queen.phase() >= 2;
+        t = 0;
+        stung.clear();
+        turnedTick = level.getGameTime();
+        queen.face(queen.centre().add(along(this.spoke)));
+        queen.act(Act.DANCE_TURN);
+        ThrumRig.sound(level, queen.position(), "turn", 1.6F, 1.2F);
+        tick(level); // the turn's own tick, so the landing comes exactly lands() after it, whoever started it
+    }
+
+    Vec3 landedAt() {
+        return landedAt;
+    }
+
+    /** Ticks from the last dance's turn to its landing, or -1 before one lands. */
+    long tookTicks() {
+        return landedTick < 0 || landedTick < turnedTick ? -1 : landedTick - turnedTick;
+    }
+
+    void stop() {
+        t = -1;
+    }
+
+    void tick(ServerLevel level) {
+        if (t < 0) return;
+        Vec3 c = queen.centre(), dir = along(spoke), land = landing(c, spoke, buzzes);
+        int waggle = turn(), home = waggle + buzzes * buzz(), launch = home + back(), shimmer = lands() - SHIMMER;
+        if (t < waggle) {
+            // the spoke lights out along the floor as she turns to it: the dial, drawn while it matters
+            new GroundLane(c.add(dir.scale(4.0)), c.add(dir.scale(BAND * BANDS)), 0.3, ThrumRig.SPOKE)
+                    .draw(level, t / (double) waggle);
+        } else if (t < home && (t - waggle) % buzz() == 0) {
+            queen.act(fast ? Act.BUZZ_FAST : Act.BUZZ);
+            queen.pulseGlow();
+            ThrumRig.sound(level, queen.position(), "buzz", 2.0F, 1.0F); // the same pitch each time: count them
+        } else if (t == launch - back() / 2) {
+            queen.act(Act.LAUNCH);
+            ThrumRig.sound(level, queen.position(), "launch", 2.0F, 0.8F);
+        }
+        if (t >= launch && t < lands()) {
+            Vec3 at = flight(c, land, (t - launch) / (double) (lands() - launch));
+            swarm(level, at, 18);
+            sting(level, at);
+        }
+        if (t >= shimmer && t < lands()) new GroundMark(land, RADIUS, ThrumRig.SHIMMER).draw(level, (t - shimmer) / (double) SHIMMER);
+        if (t == lands()) {
+            stung.clear();
+            landedAt = land;
+            landedTick = level.getGameTime();
+            for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
+                if (inside(p.position(), land) && !queen.director().inGrace(p.getUUID(), level.getGameTime())) {
+                    queen.strike(p, LAND, Vec3.ZERO, 0.0);
+                }
+            }
+            ThrumRig.sound(level, land, "land", 2.0F, 0.9F);
+        }
+        if (t > lands() && t <= lands() + LINGER) {
+            swarm(level, land.add(0, 0.6, 0), 24);
+            if ((t - lands()) % 20 == 0) {
+                for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
+                    if (inside(p.position(), land)) queen.strike(p, STAY, Vec3.ZERO, 0.0);
+                }
+            }
+        }
+        if (t > lands() + LINGER) {
+            Vec3 at = flight(land, c, (t - lands() - LINGER) / (double) FLIGHT_TICKS);
+            swarm(level, at, 18);
+            sting(level, at);
+        }
+        if (++t > length()) t = -1;
+    }
+
+    private static Vec3 flight(Vec3 from, Vec3 to, double u) {
+        Vec3 at = from.lerp(to, Mth.clamp(u, 0.0, 1.0));
+        return at.add(0.0, 1.0 + Math.sin(Math.PI * u) * 2.0, 0.0);
+    }
+
+    private static boolean inside(Vec3 p, Vec3 land) {
+        return Math.hypot(p.x - land.x, p.z - land.z) <= RADIUS && Math.abs(p.y - land.y) < 3.0;
+    }
+
+    private void swarm(ServerLevel level, Vec3 at, int count) {
+        level.sendParticles(ThrumRig.fx(ThrumRig.P_SWARM), at.x, at.y, at.z, count, 1.0, 0.6, 1.0, 0.05);
+    }
+
+    /** Touching the cloud in flight: once a flight per player. */
+    private void sting(ServerLevel level, Vec3 at) {
+        for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
+            if (p.getBoundingBox().inflate(SWARM_HALF).contains(at) && stung.add(p.getUUID())) {
+                queen.strike(p, FLIGHT, Vec3.ZERO, 0.0);
+            }
+        }
+    }
+}

@@ -29,10 +29,10 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | Rung | Boss | Status | Signature verb | Model | Plan |
 | --- | --- | --- | --- | --- | --- |
 | 1 | The Tolling Ring | built | Be off the ground on the beat: jump the toll, stay down for the Hush | Bronze bell chandelier, 6 blocks, multipart bells | [01](01-tolling-ring.md) |
-| 1b *side* | The Ooze Regent | drafted (#55) | Go inside: dive into the gel to strike its nucleus, out before it clenches | A sky-blue drop of gel round a living nucleus, crystal-crowned, 4 blocks | [02](02-ooze-regent.md) |
+| 1b *side* | The Ooze Regent | slice 1 built, uncompiled (#2579) | Go inside: dive into the gel to strike its nucleus, out before it clenches | A sky-blue drop of gel round a living nucleus, crystal-crowned, 4 blocks | [02](02-ooze-regent.md) |
 | 2 | The Splinter Matriarch | slice 1 built (#2046; arena #13) | Unstring her: snap web pegs to choose her lanes, snap her strand to drop her | Ink-violet crystal spider, 5 blocks, multipart | [03](03-splinter-matriarch.md) |
-| 2 *side* | The Thrummother | drafted (#53) | Read her dance: spoke and buzz count say where the swarm lands | Comb-crusted queen bee, 5.4 blocks long | [04](04-thrummother.md) |
-| 3 | The Mossback Engine | drafted (#13); model built | Lead its burrow: plough out the cogvines and break it on the piers' footings | Create-cased brass pill bug, 6.1 blocks, that curls into a drill wheel and tunnels | [05](05-mossback-engine.md) |
+| 2 *side* | The Thrummother | slice 1 built, uncompiled (#2580, #2581) | Read her dance: spoke and buzz count say where the swarm lands | Comb-crusted queen bee, 5.4 blocks long | [04](04-thrummother.md) |
+| 3 | The Mossback Engine | slice 1 built, uncompiled (#2297, #2578) | Lead its burrow: plough out the cogvines and break it on the piers' footings | Create-cased brass pill bug, 6.1 blocks, that curls into a drill wheel and tunnels | [05](05-mossback-engine.md) |
 | 4 | The Foundry Keeper | built | Quench it: lure it white-hot under a sluice | Tall grey cast-iron caster carrying a fireclay crucible, 4.1 blocks | [06](06-foundry-keeper.md) |
 | 5 | The Slag Regent | built | Choke its draught: crank the four flue dampers shut | Walking blast furnace, 4.4 blocks | [07](07-slag-regent.md) |
 | 5 | The Gale Orrery | built | Find the lee: put something solid between you and the gust | Brass armillary sphere, 6.5 blocks, detachable ring | [08](08-gale-orrery.md) |

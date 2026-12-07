@@ -2,8 +2,9 @@
 
 **Rung / act / level band:** proposed side rung 1b, Act 1 into 2 (after the Tolling Ring, before the Splinter
 Matriarch), level band 5-12; the boss is level 10. **Fight:** 2.5 minutes (2-3), 2 phases (Dissonant adds a third).
-**Status:** drafted (#55; no roster row or core yet, proposed under Open questions). Modelled and animated on
-GeckoLib (2026-12-03): no clockwork, a drop of gel round a living nucleus; no entity yet.
+**Status:** slice 1 built, not yet compiled or seen in a game (2026-12-07, `boss/ooze/`): go inside, the fixed
+cycles of both phases, the Drink, reset, loot and a GameTest; the spawn egg raises it anywhere. Slice 2 (the sounding
+pool summon, corks, film, Spit and Spray, Dissonant) is #2579. Modelled and animated on GeckoLib (2026-12-03).
 **Signature verb:** go inside. Its heart can only be struck from within its gel, so the group chooses who dives in
 through the opening, and gets them out again before it clenches.
 

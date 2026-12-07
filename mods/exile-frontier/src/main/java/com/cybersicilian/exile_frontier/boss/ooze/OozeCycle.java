@@ -1,0 +1,293 @@
+package com.cybersicilian.exile_frontier.boss.ooze;
+
+import com.cybersicilian.exile_frontier.boss.BossImpact;
+import com.cybersicilian.exile_frontier.boss.GroundLane;
+import com.cybersicilian.exile_frontier.boss.GroundMark;
+import com.cybersicilian.exile_frontier.boss.Leap;
+import com.cybersicilian.exile_frontier.boss.ooze.OozeInside.Face;
+import com.cybersicilian.exile_frontier.boss.ooze.OozeRig.Act;
+import com.cybersicilian.exile_frontier.boss.ooze.OozeRig.Gape;
+import java.util.Comparator;
+import java.util.List;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * The Regent's fixed cycles (docs/bosses/02-ooze-regent.md § Attacks), so a group can learn the rhythm. Every blow is a
+ * fair one through {@code FrontierBoss.windup} with its tell drawn, and the gel's own shape: nothing throws you outward
+ * more than a block (the rim rule).
+ * <ul>
+ *   <li><b>Phase one</b>, {@link #CYCLE_ONE} ticks: the front gapes (tell {@code t0}, open {@code t30}); the Clench's
+ *   tell at {@code t130} lands at {@code t170}; then Settle lands at {@code t220}, or on every second cycle the Surge.
+ *   A player hugging a closed face gets the Buffet.</li>
+ *   <li><b>Phase two</b>, {@link #CYCLE_TWO} ticks: front and back gape together ({@code t30} to {@code t150}), the
+ *   Half-Clench lands at {@code t100}, the Undertow pulls {@code t110} to {@code t140}, the Clench at {@code t190}; then
+ *   the Double Settle lands at {@code t240} and {@code t270}, or on every second cycle the Sky Slam at {@code t240}.</li>
+ * </ul>
+ * Not yet (later slices of #55): Spit and Spray (their glob flies as its own projectile, #2065), the gel corks and
+ * their seats, puddles of gel film, and Dissonant's third phase (the Pulse rides the film).
+ */
+final class OozeCycle {
+    static final int CYCLE_ONE = 260, CYCLE_TWO = 300;
+    /** Weights of its attack damage, the Settle's landing (25%). */
+    static final float SETTLE = 1.0F, CLENCH = 0.8F, SURGE = 0.8F, BUFFET = 0.48F, HALF = 0.6F, SLAM = 1.0F;
+    static final double SETTLE_FOOT = 2.0, SETTLE_SHADOW = 3.0, SURGE_LENGTH = 6.0, SURGE_HALF = 2.0, SLAM_HALF = 1.5,
+            UNDERTOW_REACH = 12.0, UNDERTOW_PULL = 0.09, RIM_MARGIN = 4.0;
+    static final int BUFFET_COOLDOWN = 40;
+
+    private final OozeRegentEntity regent;
+    private int t, cycles, buffetIn;
+    private boolean pulling;
+    private @Nullable Player slamTarget;
+    private Vec3 slamAt = Vec3.ZERO;
+
+    OozeCycle(OozeRegentEntity regent) {
+        this.regent = regent;
+    }
+
+    /** Starts the phase's cycle over from {@code t0} (a phase begins, a reset). */
+    void restart() {
+        t = 0;
+        cycles = 0;
+        pulling = false;
+    }
+
+    void tick(ServerLevel level) {
+        tickUndertow(level);
+        if (regent.flying()) return;
+        if (regent.phase() >= 2) two(level);
+        else one(level);
+        buffet(level);
+        if (++t >= (regent.phase() >= 2 ? CYCLE_TWO : CYCLE_ONE)) {
+            t = 0;
+            cycles++;
+        }
+    }
+
+    // ---- phase one ----
+
+    private void one(ServerLevel level) {
+        switch (t) {
+            case 0 -> gape(level, false);
+            case 130 -> clenchTell(level, false);
+            case 180 -> {
+                if (cycles % 2 == 0) settle(level, 0);
+            }
+            case 190 -> {
+                if (cycles % 2 == 1) surge(level);
+            }
+            default -> { }
+        }
+    }
+
+    // ---- phase two ----
+
+    private void two(ServerLevel level) {
+        switch (t) {
+            case 0 -> gape(level, true);
+            case 70 -> halfClench(level);
+            case 90 -> undertow(level);
+            case 150 -> clenchTell(level, true);
+            case 200 -> {
+                if (cycles % 2 == 0) settle(level, 0);
+                else skySlam(level);
+            }
+            case 230 -> {
+                if (cycles % 2 == 0) settle(level, 1);
+            }
+            default -> { }
+        }
+    }
+
+    // ---- the gape and the clench: the verb's windows ----
+
+    /** It turns a quarter at a time to bring its front to its target, then the front (and back) rind sags open. */
+    private void gape(ServerLevel level, boolean two) {
+        Player p = nearest();
+        if (p != null) regent.faceQuarter(p.position());
+        regent.gape(two ? Gape.TWO : Gape.OPEN);
+        OozeRig.sound(level, regent.position(), "gape", 1.5F, 0.8F);
+        regent.windUp(OozeRig.GAPE_TELL, () -> {
+            if (two) regent.inside().open(Face.FRONT, Face.BACK);
+            else regent.inside().open(Face.FRONT);
+        });
+    }
+
+    /** The nucleus races, the rinds bulge, the creak rises; then the face snaps shut and anyone still inside is expelled. */
+    private void clenchTell(ServerLevel level, boolean two) {
+        regent.gape(two ? Gape.CLENCH_TWO : Gape.CLENCH);
+        OozeRig.sound(level, regent.position(), "creak", 1.5F, 0.6F);
+        regent.windUp(OozeRig.CLENCH_TELL, () -> {
+            regent.inside().clench(level, CLENCH, null);
+            regent.inside().closeAll();
+            OozeRig.sound(level, regent.position(), "clench", 2.0F, 0.7F);
+            level.sendParticles(OozeRig.fx(OozeRig.P_SPRAY), regent.getX(), regent.getY() + 1.5, regent.getZ(), 30, 1.5, 1.0, 1.5, 0.1);
+        });
+    }
+
+    /** The septum stands across its middle; the half behind it (from its target) clenches and expels through its own face. */
+    private void halfClench(ServerLevel level) {
+        Face half = regent.getRandom().nextBoolean() ? Face.FRONT : Face.BACK;
+        regent.gape(half == Face.FRONT ? Gape.HALF_FRONT : Gape.HALF_BACK);
+        regent.act(half == Face.FRONT ? Act.SQUEEZE_FRONT : Act.SQUEEZE_BACK);
+        regent.windUp(OozeRig.HALF_TELL, () -> regent.inside().clench(level, HALF, half));
+    }
+
+    // ---- Settle, Surge, Buffet ----
+
+    /** A hop at the nearest player: a shadow marks its landing, which it never moves; only the footprint hurts. */
+    private void settle(ServerLevel level, int nth) {
+        if (regent.inside().anyOpen()) return; // never while a face is open
+        Player p = nearest();
+        if (p == null) return;
+        Vec3 to = regent.inArena(p.position(), RIM_MARGIN);
+        regent.act(Act.SETTLE);
+        OozeRig.sound(level, regent.position(), "gurgle", 1.5F, 0.8F);
+        GroundMark shadow = new GroundMark(to, SETTLE_SHADOW, OozeRig.SHADOW);
+        regent.windUp(OozeRig.SETTLE_LANDS, shadow, () -> landSettle(level, to));
+        regent.hopTo(Leap.hop(regent.position(), to), OozeRig.SETTLE_LANDS - 24);
+    }
+
+    private void landSettle(ServerLevel level, Vec3 at) {
+        for (Player p : regent.players(OozeRegentEntity.PRESENT)) {
+            Vec3 off = p.position().subtract(at);
+            if (Math.abs(off.x) > SETTLE_FOOT || Math.abs(off.z) > SETTLE_FOOT || Math.abs(off.y) > 2.0) continue;
+            // pushed to the footprint's edge, never more than a block outward
+            regent.strike(p, SETTLE, off.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : off, 0.5);
+        }
+        OozeRig.sound(level, at, "land", 2.0F, 0.7F);
+        level.sendParticles(OozeRig.fx(OozeRig.P_GLOB), at.x, at.y + 0.5, at.z, 24, 2.0, 0.4, 2.0, 0.2);
+        BossImpact.shake(level, at, 16.0, 0.4F, 8);
+    }
+
+    /** It draws back, then throws itself down a lane drawn the moment it is cued, and reforms where it stood. */
+    private void surge(ServerLevel level) {
+        if (regent.inside().anyOpen()) return;
+        Player p = nearest();
+        if (p == null) return;
+        Vec3 from = regent.position();
+        Vec3 dir = flat(p.position().subtract(from));
+        if (dir.lengthSqr() < 1.0E-4) return;
+        dir = dir.normalize();
+        Vec3 to = from.add(dir.scale(SURGE_LENGTH + OozeInside.HALF));
+        regent.aimAt(p.position());
+        regent.act(Act.SURGE);
+        OozeRig.sound(level, from, "slosh", 1.5F, 0.6F);
+        GroundLane lane = new GroundLane(from, to, SURGE_HALF, OozeRig.SHADOW);
+        Vec3 d = dir;
+        regent.windUp(OozeRig.SURGE_LANDS, lane, () -> {
+            for (Player q : regent.players(OozeRegentEntity.PRESENT)) {
+                Vec3 off = q.position().subtract(from);
+                double along = off.x * d.x + off.z * d.z, side = Math.abs(off.x * d.z - off.z * d.x);
+                if (along < 0.0 || along > SURGE_LENGTH + OozeInside.HALF || side > SURGE_HALF) continue;
+                regent.strike(q, SURGE, d, 0.4); // carried a block on along the lane
+            }
+            level.sendParticles(OozeRig.fx(OozeRig.P_SPRAY), to.x, to.y + 0.3, to.z, 30, 1.5, 0.3, 1.5, 0.1);
+        });
+    }
+
+    /** A player hugging a closed face is slapped back off it. */
+    private void buffet(ServerLevel level) {
+        if (--buffetIn > 0 || regent.windingUp()) return;
+        for (Player p : regent.players(OozeInside.HALF + 1.0)) {
+            if (regent.inside().holds(p)) continue;
+            double d = Math.max(Math.abs(p.getX() - regent.getX()), Math.abs(p.getZ() - regent.getZ()));
+            if (d > OozeInside.HALF + 0.8) continue;
+            if (!regent.director().admit(p.getUUID(), level.getGameTime(), OozeRig.BUFFET_LANDS)) return;
+            buffetIn = BUFFET_COOLDOWN;
+            regent.act(Act.BUFFET);
+            OozeRig.sound(level, regent.position(), "slap", 1.2F, 1.0F);
+            Player hit = p;
+            regent.windUp(OozeRig.BUFFET_LANDS, () -> {
+                double still = Math.max(Math.abs(hit.getX() - regent.getX()), Math.abs(hit.getZ() - regent.getZ()));
+                if (still <= OozeInside.HALF + 1.0 && !regent.inside().holds(hit)) {
+                    regent.strike(hit, BUFFET, hit.position().subtract(regent.position()), 0.5);
+                }
+            });
+            return;
+        }
+    }
+
+    // ---- phase two's own ----
+
+    /** It swells and pulls everyone within reach toward it, slower than a walk; it always comes during a gape. */
+    private void undertow(ServerLevel level) {
+        regent.act(Act.INHALE);
+        OozeRig.sound(level, regent.position(), "hiss", 2.0F, 0.6F);
+        regent.windUp(OozeRig.INHALE_PULL, () -> pulling = true);
+    }
+
+    private void tickUndertow(ServerLevel level) {
+        if (!pulling) return;
+        if (t >= 140 || regent.phase() < 2) {
+            pulling = false;
+            return;
+        }
+        for (Player p : regent.players(UNDERTOW_REACH)) {
+            if (regent.inside().holds(p)) continue;
+            Vec3 in = flat(regent.position().subtract(p.position()));
+            if (in.lengthSqr() < 1.0E-3) continue;
+            in = in.normalize().scale(UNDERTOW_PULL);
+            p.push(in.x, 0.0, in.z);
+            p.hurtMarked = true;
+        }
+        if (t % 4 == 0) {
+            level.sendParticles(OozeRig.fx(OozeRig.P_MIST), regent.getX(), regent.getY() + 1.0, regent.getZ(), 12,
+                    UNDERTOW_REACH * 0.4, 0.5, UNDERTOW_REACH * 0.4, -0.1);
+        }
+    }
+
+    /** A pseudopod grows into the sky; its shadow follows a player, locks, and the bulb comes down there. */
+    private void skySlam(ServerLevel level) {
+        Player p = nearest();
+        if (p == null || !regent.director().admit(p.getUUID(), level.getGameTime(), OozeRig.SLAM_LANDS)) return;
+        slamTarget = p;
+        regent.aimAt(p.position());
+        regent.act(Act.SKY_SLAM);
+        OozeRig.sound(level, regent.position(), "slosh", 1.5F, 1.4F);
+        regent.windUp(OozeRig.SLAM_LOCKS, () -> {
+            slamAt = slamTarget != null && slamTarget.isAlive() ? slamTarget.position() : regent.position();
+            regent.aimAt(slamAt);
+            GroundMark locked = new GroundMark(slamAt, SLAM_HALF + 0.5, OozeRig.SHADOW);
+            regent.windUp(OozeRig.SLAM_LANDS - OozeRig.SLAM_LOCKS, locked, () -> {
+                for (Player q : regent.players(OozeRegentEntity.PRESENT)) {
+                    Vec3 off = q.position().subtract(slamAt);
+                    if (Math.abs(off.x) <= SLAM_HALF && Math.abs(off.z) <= SLAM_HALF && Math.abs(off.y) < 2.0) {
+                        regent.strike(q, SLAM, Vec3.ZERO, 0.0);
+                    }
+                }
+                level.sendParticles(OozeRig.fx(OozeRig.P_GLOB), slamAt.x, slamAt.y + 0.4, slamAt.z, 30, 1.2, 0.3, 1.2, 0.2);
+                OozeRig.sound(level, slamAt, "land", 2.0F, 0.6F);
+                BossImpact.shake(level, slamAt, 16.0, 0.5F, 8);
+            });
+        });
+        // the shadow follows its target until it locks
+        regent.followShadow(p, OozeRig.SLAM_LOCKS, SLAM_HALF + 0.5);
+    }
+
+    // ---- who ----
+
+    private @Nullable Player nearest() {
+        List<Player> all = regent.players(OozeRegentEntity.PRESENT);
+        return all.stream().filter(p -> !regent.inside().holds(p))
+                .min(Comparator.comparingDouble(p -> p.distanceToSqr(regent))).orElse(null);
+    }
+
+    private static Vec3 flat(Vec3 v) {
+        return new Vec3(v.x, 0.0, v.z);
+    }
+
+    void save(CompoundTag tag) {
+        tag.putInt("CycleT", t);
+        tag.putInt("Cycles", cycles);
+    }
+
+    void load(CompoundTag tag) {
+        t = Mth.clamp(tag.getInt("CycleT"), 0, CYCLE_TWO - 1);
+        cycles = tag.getInt("Cycles");
+    }
+}

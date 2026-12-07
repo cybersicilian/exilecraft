@@ -26,6 +26,11 @@ import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlock;
 import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlockEntity;
 import com.cybersicilian.exile_frontier.boss.vohr.CharonsObolItem;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity;
+import com.cybersicilian.exile_frontier.boss.mossback.CogvineBlock;
+import com.cybersicilian.exile_frontier.boss.mossback.MossbackEngineEntity;
+import com.cybersicilian.exile_frontier.boss.ooze.OozeRegentEntity;
+import com.cybersicilian.exile_frontier.boss.thrummother.GuardDroneEntity;
+import com.cybersicilian.exile_frontier.boss.thrummother.ThrummotherEntity;
 import com.cybersicilian.exile_frontier.boss.selenarch.AirLureItem;
 import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity;
 import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchSlab;
@@ -117,6 +122,24 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<SelenarchSlab>> SELENARCH_SLAB = ENTITIES.register("selenarch_slab",
             () -> EntityType.Builder.<SelenarchSlab>of(SelenarchSlab::new, MobCategory.MISC)
                     .sized(1.2F, 0.6F).fireImmune().clientTrackingRange(10).updateInterval(5).build(ExileFrontier.MOD_ID + ":selenarch_slab"));
+    // The Mossback Engine, the First Heresy (Act 3, docs/bosses/05-mossback-engine.md): a brass-cased woodlouse 6.1
+    // blocks long; its monster parts carry the long body's hits.
+    public static final DeferredHolder<EntityType<?>, EntityType<MossbackEngineEntity>> MOSSBACK_ENGINE = ENTITIES.register("mossback_engine",
+            () -> EntityType.Builder.<MossbackEngineEntity>of(MossbackEngineEntity::new, MobCategory.MONSTER)
+                    .sized(3.5F, 2.25F).fireImmune().clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":mossback_engine"));
+    // The Ooze Regent, the Ravenous Slime (Act 1 side, docs/bosses/02-ooze-regent.md): a three-tiered drop of island
+    // gel 3.9 blocks across; its monster parts carry the gel tiers, the crown and the nucleus.
+    public static final DeferredHolder<EntityType<?>, EntityType<OozeRegentEntity>> OOZE_REGENT = ENTITIES.register("ooze_regent",
+            () -> EntityType.Builder.<OozeRegentEntity>of(OozeRegentEntity::new, MobCategory.MONSTER)
+                    .sized(3.9F, 3.0F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":ooze_regent"));
+    // The Thrummother (Act 2 side, docs/bosses/04-thrummother.md): a hive queen 5.4 blocks long under a comb mantle;
+    // her monster parts follow the abdomen chain. Her guard drones are piped out of the chamber's wall cells.
+    public static final DeferredHolder<EntityType<?>, EntityType<ThrummotherEntity>> THRUMMOTHER = ENTITIES.register("thrummother",
+            () -> EntityType.Builder.<ThrummotherEntity>of(ThrummotherEntity::new, MobCategory.MONSTER)
+                    .sized(2.0F, 2.25F).clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":thrummother"));
+    public static final DeferredHolder<EntityType<?>, EntityType<GuardDroneEntity>> GUARD_DRONE = ENTITIES.register("guard_drone",
+            () -> EntityType.Builder.<GuardDroneEntity>of(GuardDroneEntity::new, MobCategory.MONSTER)
+                    .sized(0.8F, 0.7F).clientTrackingRange(8).build(ExileFrontier.MOD_ID + ":guard_drone"));
     // Kaplan, Lieutenant of Einhar (Act 10, the Core's keep, docs/bosses/23-kaplan.md): 38 blocks tall, and the keys
     // pinning the bays of the Span under him.
     public static final DeferredHolder<EntityType<?>, EntityType<KaplanEntity>> KAPLAN = ENTITIES.register("kaplan",
@@ -177,6 +200,12 @@ public final class FrontierRegistries {
             p -> new DescentGateBlock(true, p), gateProperties());
     public static final DeferredBlock<Block> ASCENT_GATE = BLOCKS.registerBlock("ascent_gate",
             p -> new DescentGateBlock(false, p), gateProperties());
+
+    /** Cogvine: the Mossback Engine's vines, sprout, grown (it roots) and burning (05-mossback-engine.md § The root rule). */
+    public static final DeferredBlock<CogvineBlock> COGVINE = BLOCKS.registerBlock("cogvine", CogvineBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.CAVE_VINES)
+                    .noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+                    .lightLevel(s -> s.getValue(CogvineBlock.STAGE) == CogvineBlock.Stage.BURNING ? 10 : 0));
 
     public static final DeferredBlock<Block> CAST_LOCK = BLOCKS.registerBlock("cast_lock",
             p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.CAST_LOCK, p), gateProperties().noOcclusion());
@@ -515,6 +544,43 @@ public final class FrontierRegistries {
     /** A ringed horn off the Selenarch, the Starwatch's calendar in its rings (its trophy). */
     public static final DeferredItem<Item> RINGED_HORN = ITEMS.registerItem("ringed_horn", LoreItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    // The Mossback Engine's drops (05-mossback-engine.md § Drops).
+    /** The Engine's boss core, its mended heart: it heads Act 4's tab. */
+    public static final DeferredItem<Item> GEARWORK_HEART = ITEMS.registerItem("gearwork_heart", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    /** Raw verdigris off its shell: mixed with copper into Verdigris alloy, the Act 3 Tinkers material. */
+    public static final DeferredItem<Item> VERDIGRIS_SCRAPINGS = ITEMS.registerItem("verdigris_scrapings", LoreItem::new,
+            new Item.Properties());
+    /** A moss-grown shell plate (its trophy): Tinkers chestplate plating in Verdigris alloy, once Exile Tinkers takes it. */
+    public static final DeferredItem<Item> MOSSBACK_PLATING = ITEMS.registerItem("mossback_plating", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> MOSSBACK_ENGINE_SPAWN_EGG = ITEMS.registerItem("mossback_engine_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(MOSSBACK_ENGINE, 0xb08d3c, 0x4f6b2a, p),
+            new Item.Properties());
+    // The Ooze Regent's drops (02-ooze-regent.md § Drops).
+    /** The Regent's boss core, its clouded nucleus, still turning slowly in the hand. */
+    public static final DeferredItem<Item> REGENTS_NUCLEUS = ITEMS.registerItem("regents_nucleus", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    /** Its crown of slime crystals (the trophy): a Tinkers shield face once Exile Tinkers takes it. */
+    public static final DeferredItem<Item> CRYSTAL_CROWN = ITEMS.registerItem("crystal_crown", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> OOZE_REGENT_SPAWN_EGG = ITEMS.registerItem("ooze_regent_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(OOZE_REGENT, 0x7fd3d9, 0x2b5f74, p),
+            new Item.Properties());
+    // The Thrummother's drops (04-thrummother.md § Drops).
+    /** Her boss core: it gates queen breeding in the bee system (#54). */
+    public static final DeferredItem<Item> ROYAL_COMB = ITEMS.registerItem("royal_comb", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    /** Amberwax, Act 2's binding and plating: its Waggle trait waits on Exile Tinkers (#52). */
+    public static final DeferredItem<Item> AMBERWAX = ITEMS.registerItem("amberwax", LoreItem::new, new Item.Properties());
+    /** Propolis, a reagent for the bee system (#54). */
+    public static final DeferredItem<Item> PROPOLIS = ITEMS.registerItem("propolis", LoreItem::new, new Item.Properties());
+    /** Her stinger (the trophy): a Tinkers dagger blade in Amberwax, once Exile Tinkers takes it. */
+    public static final DeferredItem<Item> ROYAL_STINGER = ITEMS.registerItem("royal_stinger", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> THRUMMOTHER_SPAWN_EGG = ITEMS.registerItem("thrummother_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(THRUMMOTHER, 0xd9932b, 0x3b2a1e, p),
+            new Item.Properties());
     public static final DeferredItem<Item> SELENARCH_SPAWN_EGG = ITEMS.registerItem("selenarch_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SELENARCH, 0xd9d4c7, 0x1f4b4f, p),
             new Item.Properties());
@@ -528,11 +594,14 @@ public final class FrontierRegistries {
                 List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, SLAG_REGENT_SPAWN_EGG)
                         .forEach(i -> out.accept(i.get()));
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                List.of(REGENTS_NUCLEUS, CRYSTAL_CROWN, OOZE_REGENT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 out.accept(SPLINTER_MATRIARCH_SPAWN_EGG.get());
+                List.of(ROYAL_COMB, AMBERWAX, PROPOLIS, ROYAL_STINGER, THRUMMOTHER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                List.of(GEARWORK_HEART, VERDIGRIS_SCRAPINGS, MOSSBACK_PLATING, MOSSBACK_ENGINE_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 List.of(CHARONS_OBOL, VOHR_YM_TERAT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 List.of(AIR_LURE, LODESTAR, MOONHORN, RINGED_HORN, SELENARCH_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 // An omen for each boss with a summon clip (docs/bosses/README.md § Boss omens).
-                List.of(TOLLING_RING, FOUNDRY_KEEPER, SLAG_REGENT, GALE_ORRERY, VOHR_YM_TERAT, SELENARCH)
+                List.of(TOLLING_RING, OOZE_REGENT, THRUMMOTHER, FOUNDRY_KEEPER, MOSSBACK_ENGINE, SLAG_REGENT, GALE_ORRERY, VOHR_YM_TERAT, SELENARCH)
                         .forEach(b -> out.accept(BossOmenBlock.stack(b.get())));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
                 GEODE_ITEMS.forEach(i -> out.accept(i.get()));

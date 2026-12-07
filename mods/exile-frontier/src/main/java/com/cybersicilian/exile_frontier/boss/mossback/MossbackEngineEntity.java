@@ -1,0 +1,382 @@
+package com.cybersicilian.exile_frontier.boss.mossback;
+
+import com.cybersicilian.exile_frontier.boss.BossArena;
+import com.cybersicilian.exile_frontier.boss.BossImpact;
+import com.cybersicilian.exile_frontier.boss.GroundTell;
+import com.cybersicilian.exile_frontier.boss.Resonance;
+import com.cybersicilian.exile_frontier.boss.mossback.MossbackRig.Act;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+/**
+ * The Mossback Engine, the First Heresy (docs/bosses/05-mossback-engine.md): Act 3's boss, a woodlouse the size of a
+ * cart cased in brass by the order, still keeping the copper terraces clear. Its verb is the group's: <b>lead its
+ * burrow</b> ({@link MossbackBurrow}), so it ploughs the cogvines ({@link MossbackVines}) out by the root and breaks
+ * itself on a pier's footing, flipped with its heart to the sky.
+ *
+ * <p>Phases: Moss-backed (to {@link #BURN_OFF}), the Burn-off, Burned clean; Dissonant marks a third at
+ * {@link #THROWN_GEAR} (its Gyre and rolling plates are a later slice, #2052). Attacks in {@link MossbackAttacks};
+ * rig, parts and clips in {@link MossbackRig}.
+ *
+ * <p>Slice 1 (#2297): until the shrine is built, the spawn egg wakes it anywhere and the arena's centre is where it
+ * woke; piers are any column of shrine stone ({@link MossbackBurrow#FOOTINGS}) a test or a builder stands up. The
+ * shrine, the plinth summon, the cog toss and the Gyre are slice 2 (#2578).
+ */
+public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
+    public static final String FLAG = "boss/mossback_engine";
+    static final float BURN_OFF = 0.5F, THROWN_GEAR = 0.25F;
+    /** The wall's radius (its lane stops there), its leash, how far players count, and the Hollow seal. */
+    static final double WALL = 19.0, LEASH = 28.0, PRESENT = 30.0, SEAL = 21.0;
+    static final int RESET = 200;
+    static final float WALK = 0.24F, WALK_HOT = 0.3F;
+    private static final float TURN = 5.0F;
+    private static final double CLOSE = 3.0;
+
+    /** What its body is doing, for the client's pose (the plan's {@code STANCE}). */
+    public enum Stance { DORMANT, WALK, DIGGING, LOCKED, TUNNELLING, FLIPPED, DOCKING, GYRE }
+
+    private static final EntityDataAccessor<Byte> STANCE =
+            SynchedEntityData.defineId(MossbackEngineEntity.class, EntityDataSerializers.BYTE);
+
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    private final BossArena arena = new BossArena(LEASH);
+    private final MossbackVines vines = new MossbackVines(this);
+    private final MossbackBurrow burrow = new MossbackBurrow(this);
+    private final MossbackAttacks attacks = new MossbackAttacks(this);
+    private int empty;
+
+    public MossbackEngineEntity(EntityType<? extends MossbackEngineEntity> type, Level level) {
+        super(type, level, BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
+    }
+
+    /**
+     * Act 3's boss, between the Matriarch (1150) and the Keeper (1650), solo base (README § Boss health); the plan's
+     * 222 predates the yardstick. Its attack damage is the burrow's blow, 40% of an on-band player at level 24.
+     */
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 1400.0)
+                .add(Attributes.ARMOR, 8.0)
+                .add(Attributes.FOLLOW_RANGE, 48.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.MOVEMENT_SPEED, WALK)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, 9.0);
+    }
+
+    @Override
+    protected BossParts.Spec partSpec() {
+        return MossbackRig.PARTS;
+    }
+
+    @Override
+    protected void registerGoals() {
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(STANCE, (byte) Stance.DORMANT.ordinal());
+    }
+
+    // ---- what its parts ask ----
+
+    MossbackVines vines() {
+        return vines;
+    }
+
+    MossbackBurrow burrow() {
+        return burrow;
+    }
+
+    MossbackAttacks attacks() {
+        return attacks;
+    }
+
+    public Stance stance() {
+        return Stance.values()[Mth.clamp(entityData.get(STANCE), 0, Stance.values().length - 1)];
+    }
+
+    /** Burned clean: the moss is gone and the seams glow (phase 2 on, once the dock is over). */
+    public boolean burned() {
+        return phase() >= 2 && stance() != Stance.DOCKING;
+    }
+
+    public void setCentre(BlockPos centre) {
+        arena.setCentre(centre);
+    }
+
+    Vec3 centre() {
+        BlockPos c = arena.centre();
+        return c.equals(BlockPos.ZERO) ? position() : Vec3.atBottomCenterOf(c);
+    }
+
+    boolean nearCentre(Vec3 at, double radius) {
+        Vec3 c = centre();
+        return Math.hypot(at.x - c.x, at.z - c.z) <= radius;
+    }
+
+    boolean busy() {
+        return windingUp() || burrow.running() || attacks.docking();
+    }
+
+    boolean hollow() {
+        return level() instanceof ServerLevel s && Resonance.hollow(s.getServer());
+    }
+
+    void face(Vec3 at) {
+        double dx = at.x - getX(), dz = at.z - getZ();
+        if (dx * dx + dz * dz < 1.0E-4) return;
+        float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+        setYRot(yaw);
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+    }
+
+    void windUp(int ticks, @Nullable GroundTell mark, Runnable land) {
+        windup(ticks, mark, land);
+    }
+
+    void windUp(int ticks, Runnable land) {
+        windup(ticks, land);
+    }
+
+    void act(Act act) {
+        level().broadcastEntityEvent(this, act.event);
+        parts().play(act.clip);
+    }
+
+    List<Player> players(double radius) {
+        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(radius, 8.0, radius),
+                p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
+    }
+
+    boolean solo() {
+        return players(PRESENT).size() <= 1;
+    }
+
+    /** A blow on {@code victim}: its share of the burrow's damage, and a throw along {@code away}. True when it landed. */
+    boolean strike(LivingEntity victim, float weight, Vec3 away, double strength) {
+        if (!victim.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * weight)) return false;
+        Vec3 flat = new Vec3(away.x, 0.0, away.z);
+        if (strength > 0.0 && flat.lengthSqr() > 1.0E-4) {
+            victim.knockback(strength, -flat.x, -flat.z);
+            victim.hurtMarked = true;
+        }
+        return true;
+    }
+
+    /** GameTests: wakes it with no one near (its wake waits for players), so its burrow can be run by hand. */
+    void wakeForTest() {
+        setStance(Stance.WALK);
+    }
+
+    // ---- its fight ----
+
+    /** Under the floor nothing reaches it; only its whistles show. */
+    @Override
+    public boolean isInvulnerableTo(DamageSource source) {
+        return burrow.buried() || super.isInvulnerableTo(source);
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        return false;
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (!(level() instanceof ServerLevel level)) return;
+        if (arena.centre().equals(BlockPos.ZERO)) arena.setCentre(blockPosition()); // where it woke
+        if (stance() == Stance.DORMANT) {
+            if (!players(PRESENT).isEmpty()) reveal();
+            if (!revealing() && tickCount > 5 && !players(PRESENT).isEmpty()) setStance(Stance.WALK);
+            if (revealing() || stance() == Stance.DORMANT) return;
+        }
+        if (revealing()) return;
+        vines.tick(level);
+        burrow.tick(level);
+        if (resetIfEmpty(level)) return;
+        if (!busy()) phases(level);
+        attacks.tick(level);
+        setStance(stanceNow());
+        if (busy()) return;
+        if (arena.pullHome(this)) return;
+        LivingEntity target = getTarget();
+        if (target != null && target.isAlive()) approach(target);
+    }
+
+    private Stance stanceNow() {
+        if (attacks.docking()) return Stance.DOCKING;
+        Stance s = burrow.stance();
+        return s != null ? s : Stance.WALK;
+    }
+
+    private void setStance(Stance stance) {
+        entityData.set(STANCE, (byte) stance.ordinal());
+    }
+
+    private void approach(LivingEntity target) {
+        float want = (float) (Mth.atan2(target.getZ() - getZ(), target.getX() - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+        float yaw = Mth.approachDegrees(getYRot(), want, TURN);
+        setYRot(yaw);
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+        if (distanceTo(target) <= CLOSE) getNavigation().stop();
+        else if (tickCount % 10 == 0) getNavigation().moveTo(target, 1.0);
+    }
+
+    private void phases(ServerLevel level) {
+        float share = getHealth() / getMaxHealth();
+        if (phase() < 2 && share <= BURN_OFF) setPhase(2);
+        else if (phase() < 3 && share <= THROWN_GEAR && Resonance.dissonant(level.getServer())) setPhase(3);
+    }
+
+    @Override
+    protected void phaseBeat(int from, int to) {
+        if (!(level() instanceof ServerLevel level)) return;
+        BossImpact.shake(level, position(), 40.0, 0.6F, 20);
+        if (to == 2) {
+            attacks.burnOff(level);
+            var speed = getAttribute(Attributes.MOVEMENT_SPEED);
+            if (speed != null) speed.setBaseValue(WALK_HOT);
+        }
+    }
+
+    private boolean resetIfEmpty(ServerLevel level) {
+        empty = players(PRESENT).isEmpty() ? empty + 1 : 0;
+        if (empty < RESET) return false;
+        empty = 0;
+        burrow.stop();
+        burrow.restore(level);
+        vines.clear(level);
+        director().clear();
+        setHealth(getMaxHealth());
+        Vec3 c = centre();
+        setPos(c.x, c.y, c.z);
+        setStance(Stance.DORMANT);
+        return true;
+    }
+
+    @Override
+    protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
+        if (level() instanceof ServerLevel level) {
+            level.sendParticles(MossbackRig.fx(MossbackRig.P_CHIPS), at.x, at.y, at.z, 24, 0.5, 0.5, 0.5, 0.1);
+            reel(10);
+        }
+    }
+
+    /** The wake: the mossy mound raises its whistles, heaves out of the ground and unrolls. */
+    @Override
+    protected void onReveal(int ticks) {
+        act(Act.SUMMON);
+        if (level() instanceof ServerLevel level) MossbackRig.sound(level, position(), "wake", 3.0F, 0.6F);
+        if (ticks < MossbackRig.SUMMON_TICKS) windup(MossbackRig.SUMMON_TICKS, null, () -> {});
+    }
+
+    @Override
+    public boolean playSummon() {
+        handleEntityEvent(Act.SUMMON.event);
+        return true;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        burrow.stop();
+        if (level() instanceof ServerLevel server) {
+            vines.clear(server);
+            burrow.restore(server);
+            MossbackRig.sound(server, position(), "death", 3.0F, 0.6F);
+            FoundryData.get(server.getServer()).setFlag(FLAG);
+            Resonance.bossFell(server.getServer());
+            server.getServer().getPlayerList().broadcastSystemMessage(
+                    Component.translatable("exile_frontier.boss.mossback_engine.defeated"), false);
+        }
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (reason.shouldDestroy() && level() instanceof ServerLevel server) {
+            vines.clear(server);
+            burrow.restore(server);
+        }
+        super.remove(reason);
+    }
+
+    @Override
+    protected int deathTicks() {
+        return MossbackRig.DEATH_TICKS;
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!MossbackRig.play(this, id)) super.handleEntityEvent(id);
+    }
+
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(4.0, 2.0, 4.0);
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        arena.save(tag);
+        vines.save(tag);
+        attacks.save(tag);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        arena.load(tag);
+        vines.load(tag);
+        attacks.load(tag);
+        setNoGravity(false); // a burrow is not saved: it surfaces on load
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        MossbackRig.register(this, controllers);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+}

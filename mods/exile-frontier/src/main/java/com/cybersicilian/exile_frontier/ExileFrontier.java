@@ -104,6 +104,14 @@ public final class ExileFrontier {
                 com.cybersicilian.exile_frontier.boss.matriarch.SplinterEntity.createAttributes().build());
         event.put(FrontierRegistries.VOHR_YM_TERAT.get(),
                 com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity.createAttributes().build());
+        event.put(FrontierRegistries.THRUMMOTHER.get(),
+                com.cybersicilian.exile_frontier.boss.thrummother.ThrummotherEntity.createAttributes().build());
+        event.put(FrontierRegistries.GUARD_DRONE.get(),
+                com.cybersicilian.exile_frontier.boss.thrummother.GuardDroneEntity.createAttributes().build());
+        event.put(FrontierRegistries.OOZE_REGENT.get(),
+                com.cybersicilian.exile_frontier.boss.ooze.OozeRegentEntity.createAttributes().build());
+        event.put(FrontierRegistries.MOSSBACK_ENGINE.get(),
+                com.cybersicilian.exile_frontier.boss.mossback.MossbackEngineEntity.createAttributes().build());
         event.put(FrontierRegistries.SELENARCH.get(),
                 com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity.createAttributes().build());
         event.put(FrontierRegistries.KAPLAN.get(),

@@ -1,8 +1,9 @@
 # The Mossback Engine
 
 **Rung / act / level band:** rung 3, Act 3, levels 20-28. **Fight:** 2.5 to 3 minutes, 2 phases
-(a third in Dissonant). **Status:** drafted (First wave, #13); model, skin and clips built (GeckoLib, 2026-12-03),
-no fight code yet.
+(a third in Dissonant). **Status:** slice 1 built, not yet compiled or seen in a game (2026-12-07, `boss/mossback/`, #2297): the
+burrow verb, cogvines and the root rule, slams, stamp, plough, exhaust, the Burn-off, reset, loot and four GameTests;
+the spawn egg wakes it anywhere. The shrine, plinth summon, cog toss and Gyre are #2578.
 **Signature verb:** lead its burrow: aim the Engine's tunnelling charge so it ploughs the cogvines out by the root and
 breaks itself on the footings of the shrine's piers.
 
