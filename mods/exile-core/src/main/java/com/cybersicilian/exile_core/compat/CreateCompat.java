@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile_core.compat.belt.BeltBodies;
+import com.cybersicilian.exile_core.compat.belt.BeltBodyGameTest;
 import com.cybersicilian.exile_core.body.SicknessSources;
 import com.cybersicilian.exile_core.boost.MachineBoosts;
 import com.cybersicilian.exile_core.pollution.PollutionTable;
@@ -41,6 +43,7 @@ final class CreateCompat {
         GogglesItem.addIsWearingPredicate(Diagnose::reads);
         GogglesItem.addIsWearingPredicate(GoggleSight::sees);   // other gear that sees as goggles (#2503)
         MachineWrench.init(game);
+        BeltBodies.init(game);   // belt bodies (#2392)
         // Drive shards and echo cores (#1116): any kinetic block that draws stress is a machine; it is rushed by extra
         // ticks (Create has no speed multiplier), its stress is scaled in KineticStressMixin.
         MachineBoosts.addAdapter(new MachineBoosts.Adapter() {
@@ -75,6 +78,7 @@ final class CreateCompat {
             e.register(ElectricHeaterGameTest.class);
             e.register(CrafterFirstRunGameTest.class);   // #1383
             e.register(PatternGateGameTest.class);   // #2570
+            e.register(BeltBodyGameTest.class);   // #2392
         });
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First runs are mixins.
     }

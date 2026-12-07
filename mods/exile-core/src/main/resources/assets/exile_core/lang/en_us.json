@@ -6533,5 +6533,9 @@
   "exile_core.cloning_vat.panel.flow.creature": "Growing: %s",
   "exile_core.cloning_vat.panel.flow.empty": "Empty vat",
   "exile_core.greenhouse.panel.gauge.cistern": "Cistern",
-  "exile_core.greenhouse.panel.why.cistern": "The beds are dry and the cistern is empty"
+  "exile_core.greenhouse.panel.why.cistern": "The beds are dry and the cistern is empty",
+  "exile_core.belt_body.kelp": "Kelp belt",
+  "exile_core.belt_body.brass_laced": "Brass-laced belt",
+  "exile_core.belt_body.steel_mesh": "Steel mesh belt",
+  "exile_core.belt_body.sealed": "Sealed belt"
 }

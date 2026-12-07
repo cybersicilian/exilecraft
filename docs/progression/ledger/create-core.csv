@@ -137,6 +137,10 @@ create,create:white_sail,Sail,block,0,Engineering 1; Wool,exile:workbench,engine
 create,create:mechanical_bearing,Mechanical Bearing,block,0,Engineering 1; Andesite casing,exile:workbench,engineering,1,keep,none,,
 create,create:turntable,Turntable,block,0,Engineering 1; Shaft and slab,exile:workbench,engineering,1,keep,none,,
 create,create:belt_connector,Mechanical Belt,item,0,Engineering 1; Dried kelp (raw rubber when it exists),exile:workbench,engineering,1,keep,none,,
+create,mechanic:belt_body:kelp,Kelp belt body,mechanic,0,Create's belt as it is; dried kelp re-laces a belt back to it,,,,keep,core-hook,,"verb: carry in a line: up to 64 RPM, one item a slot (#2392, compat/belt/BeltBodies, BeltBodyMixin)"
+create,mechanic:belt_body:brass_laced,Brass-laced belt body,mechanic,2,"A brass sheet a segment, fitted with a wrench (lacing in the off hand)",,,,keep,core-hook,,"verb: carry faster: up to 128 RPM, one item a slot; even tunnel splits still to come (#2392)"
+create,mechanic:belt_body:steel_mesh,Steel mesh belt body,mechanic,4,"A steel sheet a segment, fitted with a wrench (lacing in the off hand)",,,,keep,core-hook,,"verb: carry stacks: up to 256 RPM, a funnel's whole stack in a slot; hot ingots from the forge still to come (#2392)"
+create,mechanic:belt_body:sealed,Sealed belt body,mechanic,7,"A plastic sheet a segment, fitted with a wrench (lacing in the off hand)",,,,keep,core-hook,,"verb: carry clean: steel mesh's, and the belt is a wall to the room scanner, so a clean or sealed room stays whole where it passes (#2392)"
 create,create:belt,,block,0,Engineering 1; Placed belt,exile:workbench,engineering,1,keep,none,,
 create,create:basin,Basin,block,0,Engineering 1; Andesite alloy,exile:workbench,engineering,1,keep,none,,
 create,create:depot,Depot,block,0,Engineering 1; Andesite alloy and casing,exile:workbench,engineering,1,keep,none,,
