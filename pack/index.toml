@@ -1759,6 +1759,11 @@ hash = "f99e6cbd5e3f1838515edb52d3bce03c015fcabf4e160328a046816bebadba8e"
 metafile = true
 
 [[files]]
+file = "mods/iceandfire-ce.pw.toml"
+hash = "2ba1a9e22eac0f5b282bacf6374f1224bf071cf6affb2507fc456ade1d39fd6a"
+metafile = true
+
+[[files]]
 file = "mods/ichunutil.pw.toml"
 hash = "4dcfc94168c8681f207b0124d574a970472601cd1b5e9b215a37265c753b7b47"
 metafile = true
@@ -1866,6 +1871,11 @@ metafile = true
 [[files]]
 file = "mods/jump-over-fences.pw.toml"
 hash = "3ee389e5b994aa1423e36140804840a6fe419dffd4798111c0624c2afebd95ab"
+metafile = true
+
+[[files]]
+file = "mods/jupiter.pw.toml"
+hash = "a3d803079f7cba47f9d6bf728198f2c335a13938ef50bbdaa3f7ae2457bef58d"
 metafile = true
 
 [[files]]
@@ -2611,6 +2621,11 @@ metafile = true
 [[files]]
 file = "mods/underground-bunkers.pw.toml"
 hash = "cc5cc5b5929b6f0dce6262c5bb9ab2e451289505bcabf1b5eb997fc4fb55b8f3"
+metafile = true
+
+[[files]]
+file = "mods/uranus.pw.toml"
+hash = "ba468b0e9e8ff229fdbaa7fc1efc6f43236cdafe7570b0ba2b51874ddbc1880b"
 metafile = true
 
 [[files]]
