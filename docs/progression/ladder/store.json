@@ -38,7 +38,20 @@
       "by": [
         "create:logistics"
       ],
-      "status": "built"
+      "status": "built",
+      "also": [
+        {
+          "verb": "Store a harvest in bulk: a timber grain silo, formed with a hammer, holds one grain by the thousand, sealed from rot, read on a gauge outside.",
+          "materials": [],
+          "gate": "A 5x5 tower 5 to 9 high with a roof hatch and a base chute, struck with any hammer",
+          "by": [
+            "exile_core:food",
+            "exile_core:stockpiles"
+          ],
+          "status": "wired",
+          "issue": "#2355"
+        }
+      ]
     },
     "3": {
       "verb": "Compact as you store: a Resonium drawer wall packs ingots into blocks, and its controller makes the whole wall one stockpile that crafting reaches.",

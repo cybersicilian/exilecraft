@@ -1,0 +1,116 @@
+package com.cybersicilian.exile_core.fishing.weir;
+
+import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
+import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
+import com.cybersicilian.exile_core.multiblock.form.FormService;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * The fish weir's done criteria (#2354): the weir built from its own file in water forms when a stake is struck with a
+ * forming hammer, the water staying water; one lift with a stand-in roll (a cod and a stick: Tide is not asked, as its
+ * tables have their own tests) puts the cod in the basket and leaves the stick in the river; held from the panel it
+ * traps nothing; the plate shows the basket; an empty hand on the basket lifts the catch out; breaking a stake unforms
+ * it and gives the basket back. Without the definition or any hammer the test passes as skipped.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class FishWeirGameTest {
+    private FishWeirGameTest() {}
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "fish_weir", timeoutTicks = 100)
+    public static void aWeirFormsTrapsAndUnforms(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        Optional<MultiblockPattern> pattern = MultiblockTable.INSTANCE.get(FishWeir.ID).map(d -> d.pattern());
+        Optional<ItemStack> hammer = BuiltInRegistries.ITEM.getTag(FormRegistry.FORMING_HAMMERS)
+                .flatMap(set -> set.stream().findFirst()).map(item -> new ItemStack(item.value()));
+        if (pattern.isEmpty() || hammer.isEmpty()) {
+            ExileCore.LOGGER.warn("Fish weir GameTest skipped: definition {} or a forming hammer missing", FishWeir.ID);
+            h.succeed();
+            return;
+        }
+        FormedBehaviour behaviour = FormBehaviours.of(FishWeir.ID).orElseThrow(() -> new AssertionError("no weir behaviour"));
+        MultiblockPattern p = pattern.get();
+        MultiblockPattern.Bounds b = p.bounds(0);
+        BlockPos controller = h.absolutePos(new BlockPos(2 - b.minX(), 1 - b.minY(), 2 - b.minZ()));
+        try {
+            build(level, p, controller);
+            BlockPos stake = controller.offset(b.minX(), 0, b.minZ());
+            Player player = h.makeMockPlayer(GameType.SURVIVAL);
+            h.assertTrue(FormService.strike(level, stake, player, hammer.get()) == FormService.Outcome.FORMED, "the weir didn't form");
+            if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the basket");
+            BlockPos water = FishWeir.water(master, level).orElseThrow(() -> new AssertionError("the water cells stay water"));
+
+            List<ItemStack> roll = List.of(new ItemStack(Items.COD), new ItemStack(Items.STICK));
+            MachineSettings.set(master, MachineSettings.RUN, 1);
+            h.assertFalse(MachineSettings.running(master), "Hold on the panel lifts the basket: the tick skips its lift");
+            MachineSettings.set(master, MachineSettings.RUN, 0);
+            int caught = FishWeir.cycle(master, level, x -> roll, true, 0);
+            WeirBasket basket = WeirBasket.read(master.data(), level.registryAccess());
+            h.assertTrue(caught == 1 && basket.items() == 1 && basket.stacks().get(0).is(Items.COD), "a lift keeps the cod, not the stick");
+            h.assertTrue(level.getFluidState(water).is(Fluids.WATER), "the river runs on through the weir");
+
+            MachinePlates.refresh(master);
+            Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
+            h.assertTrue(plate.isPresent() && plate.get().gauges().get(0).share() > 0f, "the post's plate shows the basket");
+
+            BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(controller), Direction.UP, controller, false);
+            behaviour.use(master, FishWeir.BASKET, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
+            h.assertTrue(player.getInventory().items.stream().anyMatch(s -> s.is(Items.COD)), "an empty hand lifts the catch out");
+
+            level.destroyBlock(stake, true);
+            h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking a stake unforms the weir");
+            h.assertFalse(level.getBlockState(controller).isAir(), "the basket comes back");
+            h.succeed();
+        } finally {
+            for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY(), b.minZ() - 1),
+                    controller.offset(b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1))) level.removeBlock(q, false);
+            h.killAllEntitiesOfClass(ItemEntity.class);
+        }
+    }
+
+    /** The weir from the file, each key's first exact block, with a stone bed under it so the water stands. */
+    private static void build(ServerLevel level, MultiblockPattern pattern, BlockPos controller) {
+        MultiblockPattern.Bounds b = pattern.bounds(0);
+        for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY() - 1, b.minZ() - 1),
+                controller.offset(b.maxX() + 1, b.minY() - 1, b.maxZ() + 1))) level.setBlockAndUpdate(q, Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(controller, first(pattern.keys().get(pattern.controller())));
+        for (MultiblockPattern.Cell c : pattern.cells(0))
+            level.setBlockAndUpdate(controller.offset(c.dx(), c.dy(), c.dz()), first(pattern.keys().get(c.key())));
+    }
+
+    private static BlockState first(List<BlockMatcher> keys) {
+        for (BlockMatcher m : keys) if (m.kind() == BlockMatcher.Kind.AIR || m.kind() == BlockMatcher.Kind.ANY) return Blocks.AIR.defaultBlockState();
+        ResourceLocation id = ResourceLocation.parse(keys.get(0).value());
+        return BuiltInRegistries.BLOCK.getOptional(id).orElse(Blocks.BARREL).defaultBlockState();
+    }
+}

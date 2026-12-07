@@ -40,7 +40,20 @@
       "by": [
         "farmersdelight:feasts"
       ],
-      "status": "built"
+      "status": "built",
+      "also": [
+        {
+          "verb": "Trap a river: a fish weir of stakes across running water funnels the river's fish into a basket while you are away.",
+          "materials": [],
+          "gate": "A V of stakes and a basket set across flowing water, struck with any hammer",
+          "by": [
+            "tide:fishing",
+            "exile_core:food"
+          ],
+          "status": "wired",
+          "issue": "#2354"
+        }
+      ]
     },
     "3": {
       "verb": "Cook by machine: Create mixers make soups as fluids, spouts bowl them, and sequenced assembly builds dishes, so one kitchen feeds a town.",

@@ -1,0 +1,52 @@
+{
+  "_comment": "The fish weir (#2354; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 2, the Hearth era. Its verb: trap what swims through a river. A V of stakes (S) set across running water, pointing downstream (the front, south) to a trap basket (B, the controller) at its point; a post (P) stands over the basket and carries the plate (the control part). The water cells (W) are kept, so the river runs through the formed weir; the weir traps only while one of them flows or it stands in a river biome. Formed with any hammer; no model yet, so the frame's own blocks are drawn. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "B",
+  "layers": [
+    [
+      "SWWWS",
+      "WSWSW",
+      "WWBWW"
+    ],
+    [
+      "S   S",
+      " S S ",
+      "  P  "
+    ]
+  ],
+  "keys": {
+    "S": [
+      "minecraft:oak_fence",
+      "#minecraft:fences",
+      "#minecraft:logs",
+      "minecraft:bamboo_block"
+    ],
+    "P": [
+      "minecraft:oak_fence",
+      "#minecraft:fences"
+    ],
+    "B": [
+      "farmersdelight:basket",
+      "minecraft:barrel"
+    ],
+    "W": "minecraft:water"
+  },
+  "form": {
+    "keep": [
+      "W"
+    ],
+    "parts": {
+      "B": "basket",
+      "S": "stakes",
+      "P": "post",
+      "W": "water"
+    },
+    "control": {
+      "part": "post",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 2
+  }
+}

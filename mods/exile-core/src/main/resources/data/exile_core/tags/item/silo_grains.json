@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wheat",
+    "minecraft:wheat_seeds",
+    { "id": "#c:crops/wheat", "required": false },
+    { "id": "#c:crops/rice", "required": false },
+    { "id": "#c:crops/corn", "required": false },
+    { "id": "#c:crops/barley", "required": false },
+    { "id": "#c:crops/oat", "required": false },
+    { "id": "#c:crops/oats", "required": false },
+    { "id": "#c:crops/rye", "required": false },
+    { "id": "#c:crops/sorghum", "required": false },
+    { "id": "#c:grains", "required": false },
+    { "id": "farmersdelight:rice", "required": false }
+  ]
+}
