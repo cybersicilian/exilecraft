@@ -41,6 +41,10 @@
         {
           "level": 1,
           "name": "exile_tinkers:denting"
+        },
+        {
+          "level": 1,
+          "name": "exile_tinkers:yoke"
         }
       ]
     },

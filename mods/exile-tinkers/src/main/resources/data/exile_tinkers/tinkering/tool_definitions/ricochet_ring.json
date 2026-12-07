@@ -50,6 +50,10 @@
         {
           "level": 1,
           "name": "tconstruct:loyal"
+        },
+        {
+          "level": 1,
+          "name": "exile_tinkers:decoy"
         }
       ]
     },

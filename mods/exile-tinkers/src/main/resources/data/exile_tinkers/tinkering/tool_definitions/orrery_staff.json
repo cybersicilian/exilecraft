@@ -47,6 +47,10 @@
         {
           "level": 1,
           "name": "tconstruct:blocking"
+        },
+        {
+          "level": 1,
+          "name": "exile_tinkers:orrery"
         }
       ]
     },

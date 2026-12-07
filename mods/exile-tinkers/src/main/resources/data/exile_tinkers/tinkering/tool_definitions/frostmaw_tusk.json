@@ -65,6 +65,10 @@
         {
           "level": 1,
           "name": "tconstruct:stripping"
+        },
+        {
+          "level": 1,
+          "name": "exile_tinkers:rime_line"
         }
       ]
     },

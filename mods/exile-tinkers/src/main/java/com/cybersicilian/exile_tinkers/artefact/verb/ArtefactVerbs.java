@@ -41,7 +41,7 @@ import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 import slimeknights.tconstruct.tools.entity.ThrownTool;
 
 /**
- * The Artefacts' born traits (#2585, {@code docs/progression/artefacts.json} "born"): each Artefact of Acts 0-3 is born
+ * The Artefacts' born traits (#2585, #2586, {@code docs/progression/artefacts.json} "born"): each Artefact of Acts 0-7 is born
  * with one modifier, its verb, listed in its tool definition's traits by {@code tools/progression/artefacts.py --emit}.
  * A melee verb is a Tinkers hit hook ({@link HitVerb}); every other one is a marker modifier whose verb the act's class
  * does from game events, for the Artefact in either hand, or for what it launched: a projectile is stamped with the
@@ -83,6 +83,10 @@ public final class ArtefactVerbs {
         Act1Verbs.load();
         Act2Verbs.load();
         Act3Verbs.load();
+        Act4Verbs.load();
+        Act5Verbs.load();
+        Act6Verbs.load();
+        Act7Verbs.load();
     }
 
     /** Registers every born verb with Tinkers (mod bus). */
@@ -99,6 +103,12 @@ public final class ArtefactVerbs {
         Act1Verbs.register();
         Act2Verbs.register();
         Act3Verbs.register();
+        Act4Verbs.register();
+        Act5Verbs.register();
+        Act6Verbs.register();
+        Act7Verbs.register();
+        TempBlocks.register();
+        Brought.register();
     }
 
     /** Whether {@code stack} carries {@code verb}. */
@@ -174,10 +184,11 @@ public final class ArtefactVerbs {
         foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, STUN_WEAK), by);
     }
 
-    /** Whether {@code e} is a foe of {@code to}: alive, not {@code to}, not allied, not {@code to}'s own. */
+    /** Whether {@code e} is a foe of {@code to}: alive, not {@code to}, not allied, not {@code to}'s own nor brought in by them. */
     static boolean foe(Entity e, LivingEntity to) {
         return e instanceof LivingEntity l && l != to && l.isAlive() && !l.isAlliedTo(to)
-                && !(l instanceof OwnableEntity own && own.getOwner() == to) && !(l instanceof Player && to instanceof Player);
+                && !(l instanceof OwnableEntity own && own.getOwner() == to) && !(l instanceof Player && to instanceof Player)
+                && !(l instanceof Mob m && Brought.owner(m) == to);
     }
 
     /** Whether {@code e} is a hostile mob. */

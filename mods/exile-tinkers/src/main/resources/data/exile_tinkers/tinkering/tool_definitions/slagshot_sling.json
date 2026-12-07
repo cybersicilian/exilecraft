@@ -43,6 +43,10 @@
         {
           "level": 1,
           "name": "exile_tinkers:slinging"
+        },
+        {
+          "level": 1,
+          "name": "exile_tinkers:slag_pool"
         }
       ]
     },

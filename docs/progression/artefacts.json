@@ -57,7 +57,7 @@
     "wyrm_bead_lash": ["chemlib:tungsten_ingot", "celestech:iridium_plate", "minecraft:glass"]
   },
   "born": {
-    "_note": "#2585: each Artefact's born trait, the modifier that does its verb (Exile Tinkers artefact/verb), as [modifier, name, flavor, what it does with its number]. --emit lists the modifier in the Artefact's tool definition traits and writes the modifier's lang and the item's description line; --check wants one for every Artefact of Acts 0-3. Acts 4-10 follow (#2585's remainder).",
+    "_note": "#2585: each Artefact's born trait, the modifier that does its verb (Exile Tinkers artefact/verb), as [modifier, name, flavor, what it does with its number]. --emit lists the modifier in the Artefact's tool definition traits and writes the modifier's lang and the item's description line; --check wants one for every Artefact of Acts 0-7 (#2585 Acts 0-3, #2586 Acts 4-7). Acts 8-10 follow.",
     "beachcomber_maul": ["breakwater", "Breakwater", "The tide's own blow", "A hit on a foe standing in water stuns it for 1 second."],
     "flintspark_knife": ["flintspark", "Flintspark", "Strike and catch", "Each hit throws a spark: grass under the foe, or the air over leaves, catches fire."],
     "tidebreaker_spear": ["run_through", "Run Through", "One thrust, two foes", "A hit carries on: the nearest foe within 2 blocks behind the one you struck takes the same blow."],
@@ -105,7 +105,55 @@
     "drill_wand": ["bore_charge", "Bore Charge", "Charge in the seam", "A bolt that strikes stone bores in and bursts 1 second later, hurting foes within 3 blocks for 6."],
     "drive_belt_lash": ["drive_belt", "Drive Belt", "Wound tight", "A crack winds your summons within 24 blocks: they move twice as fast for 5 seconds."],
     "burrowers_horn": ["burrow_call", "Burrow", "Under and up", "Its call makes your summons within 32 blocks burrow and come up beside the foe you face, up to 32 blocks off."],
-    "wisplight_lute": ["wisplight", "Wisplight", "A light on each foe", "While you play, every foe your summons within 32 blocks are fighting glows, through walls."]
+    "wisplight_lute": ["wisplight", "Wisplight", "A light on each foe", "While you play, every foe your summons within 32 blocks are fighting glows, through walls."],
+    "quenchblade": ["quench", "Quench", "Steel meets water", "Use it in water or rain to wet the blade for 3 hits: a wet hit on a fire-born foe douses it for 6 more damage."],
+    "crucible_mace": ["spill", "Spill", "Pour it out", "A foe it kills spills slag: foes within 3 blocks of it catch fire for 4 seconds."],
+    "pourers_cleaver": ["pour_off", "Pour-Off", "All at once", "A hit on a burning foe puts its fire out and deals the burning it had left at once: 1 for each second."],
+    "keepers_moulded_knives": ["foothold", "Foothold", "A step in the wall", "A knife that sticks in a wall sets an iron ledge there that you can stand on, for 30 seconds."],
+    "slagshot_sling": ["slag_pool", "Slag Pool", "Where it lands, it burns", "Where its shot lands, a pool of slag burns what stands in it for 2 a second, for 5 seconds; never players or tamed creatures."],
+    "bellows_crossbow": ["bellows", "Bellows", "A gust behind the bolt", "Each shot comes with a gust: foes and other shots within 6 blocks ahead of you are blown back."],
+    "disarming_staff": ["disarm", "Disarm", "Out of its hand", "Its spell knocks what a mob holds out of its hand, and it breaks."],
+    "pyrometer_wand": ["pyrometry", "Pyrometry", "Read the heat", "Its spell on a burning or fire-born foe finds a weak spot: your next melee hit on it within 5 seconds deals half again."],
+    "sluice_staff": ["sluice", "Sluice", "Open the gate", "When it casts, fire within 6 blocks goes out, you and your allies there stop burning, and lava there turns to stone (still lava to obsidian)."],
+    "imp_tamers_lash": ["imp_burst", "Imp Burst", "Out of the fire, back to it", "A crack bursts each fireproof summon of yours within 24 blocks on the foe for 4 fire damage and sets it alight; they re-form beside you."],
+    "foundry_whistle": ["stoke", "Stoke", "Fire in the boilers", "Its call stokes your summons for 15 seconds: each foe they hit catches fire for 3 seconds."],
+    "anvil_lute": ["anvil_song", "Anvil Song", "Struck, not burnt", "While you play, fire and lava don't hurt your summons within 24 blocks."],
+    "frostmaw_tusk": ["rime_line", "Rime Line", "Frost runs ahead", "A charged blow runs frost 6 blocks ahead along the ground: foes on the line are frozen through for 5 seconds, as if pulled from powder snow."],
+    "wroughtnaut_maul": ["unplate", "Unplate", "Find the gap", "A hit on a mob from behind knocks off one piece of its armour, helmet first, and it breaks."],
+    "orrery_staff": ["orrery", "Orrery", "Set spinning", "A charged blow sets a mob spinning: for 4 seconds it turns on the nearest other creature within 8 blocks, and can't turn back on you."],
+    "leeward_bow": ["updraft", "Updraft", "Lift on the lee side", "An arrow that lands within 3 blocks of you bursts in a gust that throws you about 6 blocks up, and that fall doesn't hurt you."],
+    "sun_disc": ["dazzle", "Dazzle", "Sun in the eyes", "Thrown while you stand in daylight, it dazzles each foe it strikes: for 3 seconds their attacks miss."],
+    "damper_crossbow": ["damper", "Damper", "Choke the flue", "Its bolt damps the foe for 5 seconds: nothing it shoots, spits or breathes leaves it."],
+    "sculptors_wand": ["pillar", "Pillar", "Raised from the ground", "Where its spell lands, on the ground or on a foe, a stone pillar up to 3 high rises for 20 seconds, lifting what stands there."],
+    "frostmaw_staff": ["ice_field", "Ice Field", "Skate on it", "When it casts, an ice field lies 5 blocks round you for 10 seconds: players on it move twice as fast."],
+    "mask_song_staff": ["mask_song", "Mask-Song", "The mask sings for the weakest", "When it casts, whoever has the least health for their size among you, players and your summons within 12 blocks heals 2 hearts."],
+    "guardians_lash": ["guard", "Guard", "Struck back", "A crack wards your summons within 16 blocks for 10 seconds: the first blow each takes is turned back on whoever struck it."],
+    "raptor_horn": ["pack_call", "Pack Call", "Hunt together", "Its call makes your summons a pack for 20 seconds: each hits 1 harder for every other summon of yours within 4 blocks of it, up to 4."],
+    "sculptors_lute": ["shared_stone", "Shared Stone", "One body of stone", "While you play, harm to one of your summons within 24 blocks is split evenly among all of them there."],
+    "echo_blade": ["echo", "Echo", "Again, a beat later", "Each hit lands again 1 second later for half its damage, unless the foe has moved more than a block."],
+    "shriekers_scythe": ["shriek", "Shriek", "Fear of the dark", "A kill shrieks: hostile mobs within 8 blocks drop their fight and flee the spot for 3 seconds."],
+    "heartbeat_hammer": ["heartbeat", "Heartbeat", "Racing heart", "A charged blow sets the foe's heart racing: for 5 seconds it takes 1 damage, past armour, for every block it moves."],
+    "vibration_bow": ["vibration", "Vibration", "It hears them move", "Its arrows bend toward the nearest moving foe ahead of them within 24 blocks; a foe standing still isn't heard."],
+    "ricochet_ring": ["decoy", "Decoy", "A sound to follow", "Where it lands it rings: hostile mobs within 12 blocks that aren't fighting go to the spot, for up to 5 seconds."],
+    "muffle_sling": ["muffle", "Muffle", "Not a sound", "Where its shot lands, a cloud 3 blocks round muffles you for 6 seconds: mobs inside lose track of you and can't take you as a target."],
+    "sonic_staff": ["sonic_beam", "Sonic Beam", "Through stone", "When it casts, a sonic beam runs 16 blocks ahead through blocks, striking every foe on it for 6."],
+    "echo_wand": ["echo_cast", "Echo Cast", "Where you were", "Each cast is cast again from where you stood 3 seconds ago (within 32 blocks), aimed at the foe you face."],
+    "stillness_staff": ["stillness", "Stillness", "Be still", "When it casts, every player within 8 blocks who has stood still for 2 seconds, you too, heals 2 hearts."],
+    "root_lash": ["root_drink", "Root Drink", "The roots drink", "A crack's roots drink from the foe: your summons within 16 blocks heal by the damage it dealt, shared among them."],
+    "shrieker_horn": ["spectre", "Spectre", "It hunts by sound", "Its call raises a spectre for 20 seconds that flies through walls at the nearest foe within 24 blocks of you that moves."],
+    "deep_lute": ["deep_song", "Deep Song", "They hear only the summons", "While you play, mobs after you that come within 6 blocks of one of your summons turn on that summon."],
+    "tithe_blade": ["tithe", "Tithe", "A tenth of what's left", "Each hit also takes a tithe: a tenth of the health the foe has left, up to 10, past armour."],
+    "soulhew": ["soul_ward", "Soul Ward", "A soul between you", "A kill wraps you in its soul: 2 hearts of absorption for 30 seconds; more kills while it lasts raise it to 4, then 6, and fill it."],
+    "yoke_mace": ["yoke", "Yoke", "Two under one yoke", "A hit yokes the foe to the last foe you struck with it, within 16 blocks: for 10 seconds, harm to one is dealt to the other too."],
+    "three_skull_crossbow": ["skull_shot", "Skull Shot", "The dead fire back", "A bolt that kills looses a skull from the body at the nearest other foe within 16 blocks: it strikes for 6 and withers it for 5 seconds."],
+    "ashen_sling": ["ash_bound", "Ash-Bound", "Ash holds it", "A foe its shot hits can't teleport for 10 seconds: endermen, shulkers and the like stay put."],
+    "caged_star_knives": ["caged_star", "Caged Star", "Held in the air", "A knife that strikes a block hangs in the air there instead, up to 8; sneak-use a knife to send them all at the foe you face within 24 blocks."],
+    "brand_staff": ["brand", "Brand", "Burn it into them", "Its spell hit moves one harmful effect from you onto the target."],
+    "tithe_ward_wand": ["tithe_ward", "Tithe-Ward", "I'll carry it", "Use it on another player or your summon to take all their harmful effects onto yourself."],
+    "soulfire_staff": ["soulfire_wall", "Soulfire Wall", "Only the living pass", "When it casts, a wall of soul fire 5 blocks wide stands 3 blocks ahead for 10 seconds: allies walk through, foes are thrown back and burn."],
+    "skull_lash": ["skull_familiar", "Skull", "Circling skull", "A crack raises a skull that circles you for 20 seconds and spits each second at the nearest foe you can see within 10 blocks: 3 damage and 3 seconds of wither."],
+    "bone_horn": ["bone_call", "Bone Call", "Up from where they fell", "Its call raises a skeleton where each mob died within 16 blocks in the last minute, up to 4; they fight for you for 20 seconds."],
+    "tithe_bell_lute": ["tithe_bell", "Tithe-Bell", "The bell takes its due", "While you play, each kill by your summons within 32 blocks heals you 1 heart."]
   },
   "acts": [
     {
@@ -203,8 +251,8 @@
     {
       "act": 4, "find": "the Foundry Keeper", "tables": ["exile_frontier:entities/foundry_keeper"],
       "melee": [
-        ["quenchblade", "Quenchblade", "sword", "Dipped in water, its next hit on a hot foe cracks its armour."],
-        ["crucible_mace", "Crucible Mace", "mace", "Hits splash slag that hardens round the foe's feet."],
+        ["quenchblade", "Quenchblade", "sword", "Wetted in water, its next hits douse fire-born foes."],
+        ["crucible_mace", "Crucible Mace", "mace", "A foe it kills spills slag that lights the foes round it."],
         ["pourers_cleaver", "Pourer's Cleaver", "cleaver", "A hit on a burning foe puts the fire out and deals what it had left at once."]
       ],
       "ranged": [
@@ -219,7 +267,7 @@
       ],
       "summoning": [
         ["imp_tamers_lash", "Imp-Tamer's Lash", "whip", "A crack bursts your fire summons on the foe; they re-form beside you."],
-        ["foundry_whistle", "Foundry Whistle", "brass_horn", "Its blast swaps your place with your farthest summon."],
+        ["foundry_whistle", "Foundry Whistle", "brass_horn", "Its blast stokes your summons: their hits set foes alight."],
         ["anvil_lute", "Anvil Lute", "lute", "While you play, your summons don't burn."]
       ]
     },
@@ -228,21 +276,21 @@
       "melee": [
         ["frostmaw_tusk", "Frostmaw's Tusk", "broad_axe", "A charged blow freezes a line of ground ahead; foes on it slip and fall."],
         ["wroughtnaut_maul", "Wroughtnaut's Maul", "warhammer", "A hit from behind knocks an armoured foe's armour off."],
-        ["orrery_staff", "Orrery Staff", "quarterstaff", "Hold use to spin it and bat back arrows and gusts."]
+        ["orrery_staff", "Orrery Staff", "quarterstaff", "A charged blow sets a foe spinning: it turns on whatever is nearest it."]
       ],
       "ranged": [
-        ["leeward_bow", "Leeward Bow", "longbow", "Its arrows ride the wind, curving toward the foe you last hit."],
-        ["sun_disc", "Sun Disc", "chakram", "Thrown through sunlight, it flares and blinds the foes it passes."],
+        ["leeward_bow", "Leeward Bow", "longbow", "An arrow landing at your feet bursts in a gust that throws you up."],
+        ["sun_disc", "Sun Disc", "chakram", "Thrown in daylight, it dazzles the foes it strikes: their blows miss."],
         ["damper_crossbow", "Damper Crossbow", "crossbow", "Its bolt chokes a foe: no fire, breath or spit from it for 5 seconds."]
       ],
       "magic": [
-        ["sculptors_wand", "Sculptor's Wand", "wand", "Its bolt raises a stone pillar under the target and throws it up."],
-        ["frostmaw_staff", "Frostmaw Staff", "staff", "Cast, it lays an ice field that you skate across at speed."],
+        ["sculptors_wand", "Sculptor's Wand", "wand", "Its bolt raises a stone pillar where it lands, lifting what stands there."],
+        ["frostmaw_staff", "Frostmaw Staff", "staff", "Cast, it lays an ice field that you and other players skate across at speed."],
         ["mask_song_staff", "Mask-Song Staff", "staff", "Each cast heals the ally with the least health within 12 blocks."]
       ],
       "summoning": [
-        ["guardians_lash", "Guardian's Lash", "whip", "A crack sets your summons on whatever is attacking you."],
-        ["raptor_horn", "Raptor Horn", "brass_horn", "Its call brings a grove raptor to fight beside you for 30 seconds."],
+        ["guardians_lash", "Guardian's Lash", "whip", "A crack wards your summons: the first blow each takes turns back on its striker."],
+        ["raptor_horn", "Raptor Horn", "brass_horn", "Its call makes your summons a pack: each strikes harder beside the others."],
         ["sculptors_lute", "Sculptor's Lute", "lute", "While you play, harm to one of your summons is shared among them all."]
       ]
     },
@@ -250,21 +298,21 @@
       "act": 6, "find": "the Warden", "tables": ["minecraft:entities/warden"],
       "melee": [
         ["echo_blade", "Echo Blade", "sword", "Each hit lands again a second later, unless the foe has moved."],
-        ["shriekers_scythe", "Shrieker's Scythe", "scythe", "A sweep that kills shrieks: foes near the kill freeze in fear for 2 seconds."],
-        ["heartbeat_hammer", "Heartbeat Hammer", "sledge_hammer", "Its charged blow sends a shockwave through up to 4 blocks of wall."]
+        ["shriekers_scythe", "Shrieker's Scythe", "scythe", "A kill shrieks: hostile mobs near it drop their fight and flee."],
+        ["heartbeat_hammer", "Heartbeat Hammer", "sledge_hammer", "Its charged blow sets the foe's heart racing: every block it moves hurts it."]
       ],
       "ranged": [
-        ["vibration_bow", "Vibration Bow", "longbow", "Its arrows seek the loudest foe within 24 blocks."],
-        ["ricochet_ring", "Ricochet Ring", "chakram", "It bounces from foe to foe, up to four."],
+        ["vibration_bow", "Vibration Bow", "longbow", "Its arrows bend toward the nearest moving foe within 24 blocks."],
+        ["ricochet_ring", "Ricochet Ring", "chakram", "Where it lands it rings: idle foes nearby go to the sound."],
         ["muffle_sling", "Muffle Sling", "sling", "Its shot leaves a cloud no sound crosses; foes inside lose track of you."]
       ],
       "magic": [
         ["sonic_staff", "Sonic Staff", "staff", "Its beam passes through blocks and every foe in a line."],
-        ["echo_wand", "Echo Wand", "wand", "Casts your last spell again from where you stood 3 seconds ago."],
+        ["echo_wand", "Echo Wand", "wand", "Each cast is cast again from where you stood 3 seconds ago."],
         ["stillness_staff", "Stillness Staff", "staff", "Heals allies who have stood still for 2 seconds."]
       ],
       "summoning": [
-        ["root_lash", "Root Lash", "whip", "A crack grows a tendril from the ground that holds the foe."],
+        ["root_lash", "Root Lash", "whip", "A crack's roots drink from the foe and feed your summons."],
         ["shrieker_horn", "Shrieker Horn", "brass_horn", "Its call raises a spectre for 20 seconds that hunts by sound."],
         ["deep_lute", "Deep Lute", "lute", "While you play, foes near your summons can't hear you and fight only your summons."]
       ]
@@ -272,14 +320,14 @@
     {
       "act": 7, "find": "the Wither", "tables": ["minecraft:entities/wither"],
       "melee": [
-        ["tithe_blade", "Tithe Blade", "sword", "A hit on a withering foe passes the wither to the foe nearest it."],
-        ["soulhew", "Soulhew", "hand_axe", "A kill frees a soul that flies to you and blocks the next hit."],
+        ["tithe_blade", "Tithe Blade", "sword", "Each hit also takes a tenth of the health the foe has left."],
+        ["soulhew", "Soulhew", "hand_axe", "A kill wraps you in its soul, a shield of extra hearts."],
         ["yoke_mace", "Yoke Mace", "mace", "A hit yokes the foe to the next foe you hit: strike one and both take it."]
       ],
       "ranged": [
-        ["three_skull_crossbow", "Three-Skull Crossbow", "crossbow", "Loads three bolts at once and looses one with each pull."],
-        ["ashen_sling", "Ashen Sling", "sling", "A foe its shot hits can't heal for 5 seconds."],
-        ["caged_star_knives", "Caged-Star Knives", "throwing_knife", "Knives hang in the air where they stop; use again and they fly at the foe."]
+        ["three_skull_crossbow", "Three-Skull Crossbow", "crossbow", "A bolt that kills looses a skull from the body at the next foe."],
+        ["ashen_sling", "Ashen Sling", "sling", "A foe its shot hits can't teleport for 10 seconds."],
+        ["caged_star_knives", "Caged-Star Knives", "throwing_knife", "Knives that strike a block hang in the air; sneak-use sends them at the foe."]
       ],
       "magic": [
         ["brand_staff", "Brand Staff", "staff", "Its bolt moves a harmful effect from you onto the target."],
@@ -289,7 +337,7 @@
       "summoning": [
         ["skull_lash", "Skull Lash", "whip", "A crack raises a skull that circles you and spits at foes."],
         ["bone_horn", "Bone Horn", "brass_horn", "Its call raises the skeletons of mobs killed nearby to fight for 20 seconds."],
-        ["tithe_bell_lute", "Tithe-Bell Lute", "lute", "While you play, your summons take the hits meant for you, split among them."]
+        ["tithe_bell_lute", "Tithe-Bell Lute", "lute", "While you play, each kill your summons make heals you."]
       ]
     },
     {

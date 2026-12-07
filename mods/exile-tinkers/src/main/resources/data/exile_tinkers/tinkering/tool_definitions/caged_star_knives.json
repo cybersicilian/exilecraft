@@ -41,6 +41,10 @@
         {
           "level": 1,
           "name": "tconstruct:throwing"
+        },
+        {
+          "level": 1,
+          "name": "exile_tinkers:caged_star"
         }
       ]
     },

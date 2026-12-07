@@ -46,12 +46,24 @@ def dump(obj):
 
 
 def _jar():
-    """Neo Tinkers' jar as Gradle cached it for Exile Tinkers (gradle.properties' neotinkers_file), or None."""
+    """Neo Tinkers' jar as Gradle cached it for Exile Tinkers (gradle.properties' neotinkers_file), else the pack's
+    copy in pack-run/server/mods when its packwiz entry names the same file id (#2586: a cleared Gradle cache would
+    otherwise drop the jar's tags from the merged tag files), or None."""
     with open(os.path.join(MOD, "gradle.properties")) as f:
         file_id = next((ln.split("=", 1)[1].strip() for ln in f if ln.startswith("neotinkers_file=")), "*")
     hits = sorted(glob.glob(os.path.expanduser(
         f"~/.gradle/caches/modules-2/files-2.1/curse.maven/neotinkers-1809650/{file_id}/*/*.jar")))
-    return zipfile.ZipFile(hits[0]) if hits else None
+    if hits:
+        return zipfile.ZipFile(hits[0])
+    entry = os.path.join(ROOT, "pack/mods/neotinkers.pw.toml")
+    if os.path.exists(entry):
+        with open(entry) as f:
+            meta = dict(ln.split(" = ", 1) for ln in f.read().splitlines() if " = " in ln)
+        name = meta.get("filename", "").strip('"')
+        jar = os.path.join(ROOT, "pack-run/server/mods", name)
+        if name and meta.get("file-id", "").strip() == file_id and os.path.exists(jar):
+            return zipfile.ZipFile(jar)
+    return None
 
 
 JAR = _jar()
