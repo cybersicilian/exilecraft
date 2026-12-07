@@ -1713,5 +1713,12 @@
   "item.exile_tinkers.choir_lute.description": "While you play, when three of your summons within 24 blocks stand within 6 blocks of each other, each second they sing a beam at the nearest foe within 4 blocks of them, for 5.",
   "modifier.exile_tinkers.choir_beam": "Choir",
   "modifier.exile_tinkers.choir_beam.flavor": "Three voices",
-  "modifier.exile_tinkers.choir_beam.description": "While you play, when three of your summons within 24 blocks stand within 6 blocks of each other, each second they sing a beam at the nearest foe within 4 blocks of them, for 5."
+  "modifier.exile_tinkers.choir_beam.description": "While you play, when three of your summons within 24 blocks stand within 6 blocks of each other, each second they sing a beam at the nearest foe within 4 blocks of them, for 5.",
+  "item.exile_tinkers.flail": "Flail",
+  "item.exile_tinkers.flail.description": "Hold use to whirl it round you: each turn hits every foe within 3 blocks, harder each turn. You walk slowly while it whirls. Trains Warrior (blunt).",
+  "item.exile_tinkers.repeater": "Repeater",
+  "item.exile_tinkers.repeater.description": "A slow draw loads a bolt and a magazine of 4 more. Each shot loads the next at once until the magazine is empty. Trains Archery.",
+  "modifier.exile_tinkers.whirling": "Whirling",
+  "modifier.exile_tinkers.whirling.flavor": "Mind the chain",
+  "modifier.exile_tinkers.whirling.description": "Hold use to whirl the head round you. Each turn hits every foe within 3 blocks, from 40% of a blow up to a full blow."
 }

@@ -77,10 +77,46 @@ the boss's trial, not a verdict: weak spots, part breaks and modifiers raise rea
 
 Vanilla for comparison: a zombie has 20 health and hits for 3 (Normal); an iron golem 100 and 7-21.
 
+## The owed columns (#2480)
+
+The plain sword above with the act's usual modifiers and affixes; a longbow of the best limb and the best gun
+open; the reference bolt; the usual constructs; healing per fighting minute; hearts. Usual picks are in
+`budgets.json` "owed"; jars read: apotheosis Apotheosis-1.21.1-8.9.0.jar, modulargolems modulargolems-3.2.1.jar.
+
+| Act | Melee DPS (picks, affix rarity) | x plain | Bow DPS (limb) | Gun DPS | Bolt DPS (level) | Constructs DPS | Healing /min (food+brew+ward) | Health (with Vigor) |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 9.1 (none; no affixes) | 1.00 | 4.8 (wood) | none | 0.0 (0) | 0.0 (none x0) | 4 (4+0+0) | 20 (20) |
+| 1 | 16.3 (none; common) | 1.34 | 5.9 (bellbronze) | 10.0 (flintlock) | 7.2 (3) | 3.1 (humanoid_golem (modulargolems:copper) x1) | 19 (6+12+0) | 20 (20) |
+| 2 | 21.1 (none; uncommon) | 1.68 | 6.2 (bellbronze) | 28.9 (blunderbuss) | 8.4 (5) | 9.4 (dog_golem (modulargolems:iron) x1) | 36 (9+12+15) | 21.5 (21.5) |
+| 3 | 21.8 (none; uncommon) | 1.68 | 6.6 (bronze) | 29.6 (blunderbuss) | 9.7 (7) | 16.1 (metal_golem (modulargolems:iron) x1) | 41 (9+13+19) | 21.5 (21.5) |
+| 4 | 32.2 (sharpness 2; rare) | 2.20 | 7.6 (ironwood) | 30.6 (blunderbuss) | 10.0 (7) | 16.7 (metal_golem (modulargolems:iron) x1) | 44 (10+13+20) | 23 (23) |
+| 5 | 36.7 (sharpness 3; rare) | 2.25 | 14.5 (knightmetal) | 31.7 (blunderbuss) | 11.5 (9) | 46.1 (metal_golem (twilightforest:knightmetal) x2) | 61 (11+27+23) | 26 (31.2) |
+| 6 | 58.9 (sharpness 3; epic) | 3.43 | 16.3 (knightmetal) | 32.8 (blunderbuss) | 11.9 (9) | 71.5 (metal_golem (modulargolems:netherite) x2) | 63 (11+28+24) | 29 (34.8) |
+| 7 | 61.8 (sharpness 3; epic) | 3.43 | 19.2 (knightmetal) | 33.9 (blunderbuss) | 12.9 (10) | 73.9 (metal_golem (modulargolems:sculk) x2) | 69 (11+28+30) | 29 (34.8) |
+| 8 | 65.1 (sharpness 3; epic) | 3.43 | 19.9 (knightmetal) | 35.1 (blunderbuss) | 13.4 (10) | 102.2 (metal_golem (legendary_monsters:obliterator) x2) | 72 (12+29+31) | 33.5 (40.2) |
+| 9 | 70.2 (sharpness 3; epic) | 3.38 | 21.7 (knightmetal) | 36.5 (blunderbuss) | 13.9 (10) | 159.4 (metal_golem (legendary_monsters:obliterator) x3) | 74 (12+30+32) | 33.5 (40.2) |
+| 10 | 74.1 (sharpness 3; epic) | 3.38 | 22.5 (knightmetal) | 37.9 (blunderbuss) | 14.5 (10) | 165.4 (metal_golem (legendary_monsters:obliterator) x3) | 77 (12+31+33) | 33.5 (40.2) |
+
+| Act | DPS all-in / target | Gap all-in | Gap plain | Health gap all-in | Health gap plain |
+|---|---|---|---|---|---|
+| 0 | 9.1 / 9.1 | 1.00 | 1.00 | 1.00 | 1.00 |
+| 1 | 19.4 / 12.3 | 1.57 | 0.98 | 1.33 | 1.33 |
+| 2 | 38.3 / 16.7 | 2.30 | 0.75 | 1.19 | 1.11 |
+| 3 | 45.7 / 22.5 | 2.03 | 0.58 | 1.19 | 1.11 |
+| 4 | 48.9 / 30.4 | 1.61 | 0.48 | 1.15 | 1.00 |
+| 5 | 82.7 / 41.0 | 2.02 | 0.40 | 1.59 | 1.22 |
+| 6 | 130.4 / 55.3 | 2.36 | 0.31 | 1.48 | 1.02 |
+| 7 | 135.7 / 74.7 | 1.82 | 0.24 | 1.23 | 0.85 |
+| 8 | 167.3 / 100.8 | 1.66 | 0.19 | 1.19 | 0.71 |
+| 9 | 229.6 / 136.1 | 1.69 | 0.15 | 1.11 | 0.66 |
+| 10 | 239.6 / 183.8 | 1.30 | 0.12 | 0.93 | 0.55 |
+
+Later gear: prefab plans opening by act 0: 5, 1: 23, 2: 23, 3: 24, 4: 8, 5: 22, 6: 9, 7: 4, 8: 31, 9: 4, 10: 4; starsteel (Tinkers, Act 7); platinum not a Tinkers material yet; tungsten not a Tinkers material yet.
+
 ## Not counted yet
 
-- Tinkers modifiers and Apotheosis affixes
-- ranged (bows, crossbows, guns)
-- magic and summoning
-- healing per minute
-- hearts from species and accessories (base 20 assumed)
+- Create Gunsmithing's guns (numbers in code, not read)
+- Tinkers arrows' own heads and fletching
+- spells other than the reference bolt, and schools' damage types
+- Apotheosis gems and enchanting
+- trophy parts' and Artefacts' verbs (their damage is a verb, not a number)

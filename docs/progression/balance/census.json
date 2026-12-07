@@ -21,7 +21,9 @@
       "magic",
       "summoning"
     ],
-    "artefacts_glob": "mods/*/src/main/resources/data/*/exile/artefacts/**/*.json"
+    "artefacts_glob": "mods/*/src/main/resources/data/*/exile/artefacts/**/*.json",
+    "gun_plans_glob": "mods/exile-tinkers/src/main/resources/data/exile_tinkers/exile_tinkers/gun_plans/*.json",
+    "form_gap_max": 2
   },
   "mobs": [
     {
@@ -55,7 +57,7 @@
       "target": 40,
       "short": 6,
       "spanning": 0,
-      "bosses": 1,
+      "bosses": 2,
       "roles": {
         "unrecorded": 34
       },
@@ -80,7 +82,7 @@
       "target": 40,
       "short": 10,
       "spanning": 0,
-      "bosses": 3,
+      "bosses": 5,
       "roles": {
         "unrecorded": 30
       },
@@ -105,7 +107,7 @@
       "target": 40,
       "short": 0,
       "spanning": 0,
-      "bosses": 7,
+      "bosses": 8,
       "roles": {
         "unrecorded": 67
       },
@@ -230,7 +232,7 @@
       "target": 40,
       "short": 22,
       "spanning": 0,
-      "bosses": 11,
+      "bosses": 10,
       "roles": {
         "unrecorded": 18
       },
@@ -414,7 +416,8 @@
         "hepatizon",
         "knightmetal",
         "manyullyn",
-        "queens_slime"
+        "queens_slime",
+        "sea_serpent_scale"
       ],
       "artefacts": {
         "melee": 3,
@@ -507,6 +510,401 @@
       "artefacts_short": 0
     }
   ],
+  "forms": [
+    {
+      "act": 0,
+      "melee": {
+        "forms": [
+          "dagger",
+          "hand_axe",
+          "quarterstaff",
+          "spear",
+          "sword",
+          "travelers_shield"
+        ],
+        "trophies": []
+      },
+      "ranged": {
+        "forms": [
+          "javelin",
+          "shuriken",
+          "sling"
+        ],
+        "trophies": []
+      },
+      "magic": {
+        "forms": [],
+        "trophies": []
+      },
+      "summoning": {
+        "forms": [],
+        "trophies": []
+      }
+    },
+    {
+      "act": 1,
+      "melee": {
+        "forms": [
+          "battlesign",
+          "broad_axe",
+          "cleaver",
+          "mace",
+          "plate_shield",
+          "scythe",
+          "sledge_hammer",
+          "warhammer"
+        ],
+        "trophies": [
+          "tolling_hammer_head"
+        ]
+      },
+      "ranged": {
+        "forms": [
+          "flintlock",
+          "longbow",
+          "musket",
+          "throwing_axe",
+          "throwing_knife"
+        ],
+        "trophies": []
+      },
+      "magic": {
+        "forms": [
+          "evocation",
+          "lightning",
+          "staff",
+          "wand"
+        ],
+        "trophies": []
+      },
+      "summoning": {
+        "forms": [
+          "brass_horn",
+          "clockwork_finch",
+          "whip"
+        ],
+        "trophies": []
+      }
+    },
+    {
+      "act": 2,
+      "melee": {
+        "forms": [],
+        "trophies": []
+      },
+      "ranged": {
+        "forms": [
+          "blackpowder_revolver",
+          "blunderbuss",
+          "chakram",
+          "crossbow"
+        ],
+        "trophies": []
+      },
+      "magic": {
+        "forms": [
+          "holy",
+          "ice",
+          "nature"
+        ],
+        "trophies": []
+      },
+      "summoning": {
+        "forms": [
+          "brass_hound"
+        ],
+        "trophies": [
+          "brood_core"
+        ]
+      }
+    },
+    {
+      "act": 3,
+      "melee": {
+        "forms": [
+          "swasher",
+          "war_pick"
+        ],
+        "trophies": [
+          "mossback_boss"
+        ]
+      },
+      "ranged": {
+        "forms": [
+          "nailgun",
+          "six_shooter"
+        ],
+        "trophies": []
+      },
+      "magic": {
+        "forms": [
+          "ars_glyphs"
+        ],
+        "trophies": []
+      },
+      "summoning": {
+        "forms": [
+          "lantern_wisps",
+          "spark_post"
+        ],
+        "trophies": []
+      }
+    },
+    {
+      "act": 4,
+      "melee": {
+        "forms": [],
+        "trophies": []
+      },
+      "ranged": {
+        "forms": [
+          "arquebus",
+          "blazegun",
+          "gatling"
+        ],
+        "trophies": [
+          "keepers_mould"
+        ]
+      },
+      "magic": {
+        "forms": [
+          "fire"
+        ],
+        "trophies": []
+      },
+      "summoning": {
+        "forms": [
+          "ember_imp",
+          "frost_spire",
+          "lute"
+        ],
+        "trophies": []
+      }
+    },
+    {
+      "act": 5,
+      "melee": {
+        "forms": [],
+        "trophies": [
+          "slag_maw"
+        ]
+      },
+      "ranged": {
+        "forms": [
+          "clockwork_rifle",
+          "launcher"
+        ],
+        "trophies": [
+          "gale_limb"
+        ]
+      },
+      "magic": {
+        "forms": [
+          "blood"
+        ],
+        "trophies": []
+      },
+      "summoning": {
+        "forms": [
+          "grave_bell",
+          "grave_moth_swarm"
+        ],
+        "trophies": []
+      }
+    },
+    {
+      "act": 6,
+      "melee": {
+        "forms": [],
+        "trophies": []
+      },
+      "ranged": {
+        "forms": [],
+        "trophies": []
+      },
+      "magic": {
+        "forms": [
+          "eldritch"
+        ],
+        "trophies": []
+      },
+      "summoning": {
+        "forms": [
+          "stormwire_drones"
+        ],
+        "trophies": [
+          "sculk_tine"
+        ]
+      }
+    },
+    {
+      "act": 7,
+      "melee": {
+        "forms": [
+          "flail"
+        ],
+        "trophies": []
+      },
+      "ranged": {
+        "forms": [
+          "repeater"
+        ],
+        "trophies": []
+      },
+      "magic": {
+        "forms": [],
+        "trophies": [
+          "starheart_focus"
+        ]
+      },
+      "summoning": {
+        "forms": [
+          "stone_warden",
+          "storm_coil"
+        ],
+        "trophies": []
+      }
+    },
+    {
+      "act": 8,
+      "melee": {
+        "forms": [],
+        "trophies": []
+      },
+      "ranged": {
+        "forms": [],
+        "trophies": []
+      },
+      "magic": {
+        "forms": [
+          "ender"
+        ],
+        "trophies": []
+      },
+      "summoning": {
+        "forms": [],
+        "trophies": [
+          "perch_crystal"
+        ]
+      }
+    },
+    {
+      "act": 9,
+      "melee": {
+        "forms": [],
+        "trophies": [
+          "harriers_talon",
+          "sappers_jaw"
+        ]
+      },
+      "ranged": {
+        "forms": [],
+        "trophies": [
+          "wrecking_ball"
+        ]
+      },
+      "magic": {
+        "forms": [],
+        "trophies": []
+      },
+      "summoning": {
+        "forms": [
+          "starling"
+        ],
+        "trophies": []
+      }
+    },
+    {
+      "act": 10,
+      "melee": {
+        "forms": [],
+        "trophies": [
+          "escapement_plate"
+        ]
+      },
+      "ranged": {
+        "forms": [],
+        "trophies": [
+          "tyrants_coil"
+        ]
+      },
+      "magic": {
+        "forms": [],
+        "trophies": [
+          "choir_prism",
+          "echo_focus"
+        ]
+      },
+      "summoning": {
+        "forms": [],
+        "trophies": [
+          "wyrm_core"
+        ]
+      }
+    }
+  ],
+  "form_droughts": {
+    "melee": {
+      "droughts": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "too_long": [],
+      "too_long_with_artefacts": []
+    },
+    "ranged": {
+      "droughts": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "too_long": [],
+      "too_long_with_artefacts": []
+    },
+    "magic": {
+      "droughts": [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "too_long": [],
+      "too_long_with_artefacts": []
+    },
+    "summoning": {
+      "droughts": [
+        [
+          0,
+          0
+        ]
+      ],
+      "too_long": [],
+      "too_long_with_artefacts": []
+    }
+  },
   "totals": {
     "hostile": 349,
     "hostile_short_of_total": 51,
@@ -519,6 +917,7 @@
       6,
       7,
       10
-    ]
+    ],
+    "form_droughts_too_long": {}
   }
 }

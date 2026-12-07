@@ -101,7 +101,33 @@ the road from Act 2 (damage gap 0.75) to Act 10 (0.12). The gear ladder has to c
 ([#2482](https://github.com/cybersicilian/exilecraft/issues/2482)); mobs and bosses move to the target column act by
 act as each act's gear reaches its row, never before, so no fight is set for gear that doesn't exist yet.
 
-Owed columns ([#2480](https://github.com/cybersicilian/exilecraft/issues/2480)): modifiers and affixes, ranged, magic, summoning, healing, hearts.
+**The owed columns, counted (#2480, 2026-12-07).** `tools/progression/yardstick_owed.py` adds, per act, the sword
+with its usual modifiers and Apotheosis affixes, a longbow of the best limb and the best gun plan open, a reference
+bolt (Iron's firebolt at the act's spell level), the usual constructs (Modular Golems), healing per fighting minute
+(food, the Mending flask, the Warding heal) and hearts (species, implants, hearty accessories, the Vigor flask). The
+picks a player makes are recorded in `budgets.json` "owed"; the rest is read from the mods' data and jars. The target
+table now sets this all-in kit (the best single damage source plus constructs) against the road. What it found:
+
+- **Modifiers and affixes are most of late melee.** Sharpness from Act 4 and the world tier's usual rarity (rare at
+  Ascent, epic at Summit) take the sword from x1.3 of plain at Act 1 to x3.4 from Act 6: about 60 DPS against plain
+  17. They roughly double late damage, as #2480 feared, and more.
+- **With them, damage is on or above the road at every act** (all-in gap 1.3 to 2.4, against plain 0.12 at Act 10).
+  The road's damage target is met by affixes and constructs, not by materials. Constructs are the biggest late
+  source (two to three golems, 70-165 DPS from Act 6), so summoning is the archetype to watch in boss trials.
+- **Guns jump early.** The blunderbuss (a gun plan at Act 2) gives about 29 DPS, twice the road at Act 2; Iron's
+  Artifice numbers are recorded from its code, and whether its damage is per pellet is not certain. Bows lag
+  every other source (6 to 23 DPS), so plain archery needs its verbs (the broadhead, Gale limb, Displace) or a limb
+  ladder.
+- **Health falls off the road late.** Hearts reach 33.5 by Act 8 (hearty accessories only: no species or implant
+  adds health yet), 40 with the Vigor flask. With plate stopping at Act 5, all-in effective health is 0.93 of the
+  road at Act 10 (plain 0.55). Late health needs armour after Act 5 (#2482) or health implants.
+- **Healing grows about x20** (4 a minute at Act 0, about 75 by Act 10), mostly from the Mending flask and the Warding
+  heal; food alone stays under 12 a minute.
+- **Later gear:** starsteel is a Tinkers material (Act 7); platinum and tungsten are not yet. Prefab plans open in
+  every act, fewest in Acts 7, 9 and 10 (four each).
+
+Still not counted (the output's "still_owed"): Create Gunsmithing's guns, Tinkers arrows' own heads, other spells
+and schools, gems and enchanting, and the verbs of trophy parts and Artefacts.
 
 ### 2. Budgets by role, rising steeply
 
@@ -194,7 +220,11 @@ weapon material in Act 10 and no new armour material in Acts 6, 7 and 10; no Art
 - **Materials on the road** (#2482): each act's material reaches its target row; Acts 6, 7 and 10 need armour and
   Act 10 a weapon material first.
 - **A few new forms, filling gaps** (Ian's card): a new Tinkers form only where an archetype has nothing new for
-  several acts, each a new way to fight (a tethered chakram, a flail, a halberd, a repeater crossbow).
+  several acts, each a new way to fight (a tethered chakram, a flail, a halberd, a repeater crossbow). The census
+  (`balance/census.md` § New forms) lists each archetype's forms and trophy parts by act. It found melee and ranged
+  with nothing new in Acts 6 to 8, so the **Flail** (whirls round you) and the **Repeater** (a magazine of bolts on
+  one draw) open at Act 7 (#2488). No archetype now goes more than one act without a new form or trophy part; the
+  chakram and halberd were not needed.
 - **Artefacts: 3 or more per archetype an act (Ian's card), about 130.** An Artefact is a unique weapon (or piece) that
   exists **once per server**: once it is made, nobody else can have another.
   - **Sources (Ian):** each Artefact is craftable, findable or purchasable. Crafted, it is built like a prefab and

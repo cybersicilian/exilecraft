@@ -3,6 +3,10 @@
     "minecraft:bow",
     "minecraft:crossbow",
     {
+      "id": "exile_tinkers:repeater",
+      "required": false
+    },
+    {
       "id": "tconstruct:longbow",
       "required": false
     },

@@ -1,5 +1,6 @@
 {
   "values": [
+    "exile_tinkers:repeater",
     {
       "id": "#exile_tinkers:artefacts/crossbow",
       "required": false

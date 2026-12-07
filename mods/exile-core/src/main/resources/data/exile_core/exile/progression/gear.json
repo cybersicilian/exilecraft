@@ -2812,6 +2812,14 @@
       "change": "hook"
     },
     {
+      "id": "exile_tinkers:flail",
+      "act": 7,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 45,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:flintspark_knife",
       "act": 0,
       "change": "hook"
@@ -3470,6 +3478,14 @@
       "change": "hook",
       "skill": "arcana",
       "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:repeater",
+      "act": 7,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 45,
       "station": "exile_tinkers:assembly"
     },
     {

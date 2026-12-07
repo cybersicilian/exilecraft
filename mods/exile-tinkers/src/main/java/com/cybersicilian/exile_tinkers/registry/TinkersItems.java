@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.registry;
 
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.classtools.RepeaterItem;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -43,11 +44,16 @@ public final class TinkersItems {
     public static final DeferredItem<ModifiableItem> WHIP = tool("whip");
     public static final DeferredItem<ModifiableItem> BRASS_HORN = tool("brass_horn");
     public static final DeferredItem<ModifiableItem> LUTE = tool("lute");
+    /** Act 7's new forms (#2488): the flail whirls round you, the repeater racks a magazine of bolts on one draw. */
+    public static final DeferredItem<ModifiableItem> FLAIL = tool("flail");
+    public static final ToolDefinition REPEATER_DEFINITION = ToolDefinition.create(ExileTinkers.id("repeater"));
+    public static final DeferredItem<RepeaterItem> REPEATER = ITEMS.register("repeater",
+            () -> new RepeaterItem(new Item.Properties().stacksTo(1), REPEATER_DEFINITION));
     /** The craft tools (docs/progression/processing-ladders.md): the saw saws logs on the sawhorse. */
     public static final DeferredItem<ModifiableItem> SAW = tool("saw");
 
-    public static final List<DeferredItem<ModifiableItem>> TOOLS = List.of(SPEAR, WARHAMMER, SLING, QUARTERSTAFF, MACE,
-            THROWING_KNIFE, CHAKRAM, WHIP, BRASS_HORN, LUTE, SAW);
+    public static final List<DeferredItem<? extends ModifiableItem>> TOOLS = List.of(SPEAR, WARHAMMER, SLING, QUARTERSTAFF,
+            MACE, THROWING_KNIFE, CHAKRAM, WHIP, BRASS_HORN, LUTE, SAW, FLAIL, REPEATER);
 
     /**
      * The End-ship frame's prize in place of the elytra (#936): Lootr's {@code lootr:chests/elytra} pays it, and it

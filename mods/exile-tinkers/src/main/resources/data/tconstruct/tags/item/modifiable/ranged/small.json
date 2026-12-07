@@ -3,6 +3,7 @@
     "exile_tinkers:deathworm_gauntlet_red",
     "exile_tinkers:deathworm_gauntlet_white",
     "exile_tinkers:deathworm_gauntlet_yellow",
+    "exile_tinkers:repeater",
     {
       "id": "#exile_tinkers:artefacts/crossbow",
       "required": false

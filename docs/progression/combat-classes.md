@@ -54,7 +54,7 @@ Key: ✓ built, ◇ designed elsewhere (named source), ✚ new in this pass.
 | 4 Foundry Keeper | ◇ steel: quench, temper and fold (forging step); ◇ Scorchsteel. Sentinel: ✚ **Obsidian-faced shield**; ◇ slimesuit | trophy ✚ **Keeper's mould** (Rogue); ◇ Create: Gunsmithing guns | ◇ Cinder wand, Ember brazier | ◇ Ember imp; ◇ Conductor's baton; ◇ Frost spire sentry (act set here); ✚ **Lute** (Bard) |
 | 5 Overworld bosses | ◇ cobalt, manyullyn, knightmetal; ◇ Cinderite (cuts Foundry stone); trophy ✚ **Slag maw**; ◇ Mowzie's Earthrend modifier (design call 2). Sentinel: ◇ hepatizon | trophy ✚ **Gale limb** | ◇ Grave lantern, Grimoire, Spellguard charm; ◇ Mowzie's Sol Visage and ice crystal modifiers (design call 2); ◇ Neo Vitae | ◇ Grave moth swarm; ◇ Grave bell sentry (act set here) |
 | 6 The Warden | ✓ **Hushed** (echo shard modifier) | ✚ **Lure arrow** (Trapper) | ◇ Lodestone staff, Mirror pendant | ◇ Stormwire drones; trophy ✚ **Sculk tine** (Bard) |
-| 7 The Wither | ◇ Starsteel spends Resonance | ✚ **Wireless resupply** | ◇ legendary ink, Starcharm; trophy ✚ **Starheart focus** (Healer) | ◇ Stone warden (it taunts: Summoning's guard); ◇ Storm coil sentry (act set here) |
+| 7 The Wither | ◇ Starsteel spends Resonance; ✚ **Flail** | ✚ **Repeater**; ✚ **Wireless resupply** | ◇ legendary ink, Starcharm; trophy ✚ **Starheart focus** (Healer) | ◇ Stone warden (it taunts: Summoning's guard); ◇ Storm coil sentry (act set here) |
 | 8 Ender Dragon | ✚ **Displace** (Enderite trait), on a lunge | ✚ **Displace** on an arrow | ◇ Void staff, Codex | trophy ✚ **Perch crystal** (sentry) |
 | 9 Second wave | trophy ✚ **Abbot's bore**. Sentinel: trophy ✚ **Loomed pavise** | trophy ✚ **Walker's breech** | ◇ mana implants (magic-by-act 8) | ◇ Starling |
 | 10 The four Reaches | ◇ Tensium (a stored strike). Sentinel: trophy ✚ **Escapement plate** | ◇ Fulgurium (energy weapons); trophy ✚ **Tyrant's coil** | ◇ Reach foci, Hollow seal. Healer: trophy ✚ **Choir prism** | trophy ✚ **Wyrm core** |
@@ -78,6 +78,7 @@ Each row says what system it plugs into. None adds a screen, a meter or a Ledger
 | Obsidian-faced shield | 4 | Shield plating (obsidian) | A raised shield stops explosions and their knockback | Obsidian's blast-proof role, carried onto a shield |
 | Slag maw | 5 | Trophy axe or cleaver head | Hits coat a foe in slag. The third hit hardens it in place for a moment | Slag Regent (#181) |
 | Hushed | 6 | Trait (echo shard) | Kills and footsteps make no vibration: sculk, the Warden and listeners don't hear them | Gives Act 6 a gear verb (finding 1); on armour too, so the trait is one verb |
+| Flail | 7 | Exile Tinkers tool (ball, chain, haft) | Hold use to whirl it round you: each turn of the chain strikes every foe within 3 blocks, harder each turn up to a full blow; you walk slowly while it whirls | Better Combat's mace swing for the plain hit; `classtools/WhirlingModifier` (#2488) |
 | Displace | 8 | Trait (Enderite) | On a melee lunge you end up behind the target; on an arrow, the target is pulled toward you | Closes Enderite's open verb (material-roles C9) |
 | Harrier's talon | 9 | Trophy scythe blade | Verb to set (the old Abbot's bore went with the old trio, #563) | Iron Harrier |
 | Sapper's jaw | 9 | Trophy pickaxe head | Verb to set (the old Loomed pavise went with the old trio, #563) | Sapper Leviathan |
@@ -96,6 +97,7 @@ Each row says what system it plugs into. None adds a screen, a meter or a Ledger
 | Keeper's mould | 4 | Trophy thrown head | A thrown blade sheds a molten copy that strikes a beat later and leaves a slowing puddle | Foundry Keeper's phase two, which throws copies of your tool |
 | Gale limb | 5 | Trophy bow limb | A shot loosed in mid-air throws you the other way on a gust | Gale Orrery (#181); its Gimbal still gives the wings |
 | Lure arrow | 6 | Arrow fitting (sculk sensor) | Where it lands it sounds like footsteps; sculk and blind mobs go there | Trapper; the Deep Dark's sound rules |
+| Repeater | 7 | Exile Tinkers tool (limb, grip, string: the crossbow's parts) | One slow draw loads a bolt and a magazine of four more; each shot racks the next from your ammo at once, until the magazine is spent | Tinkers' crossbow and ammo hooks; `classtools/RepeaterItem` (#2488) |
 | Wireless resupply | 7 | Core rule | With an AE2 wireless terminal worn, empty ammo slots refill from your network | `AmmoRefill`; AE2 opens at Act 7 |
 | Wrecking ball | 9 | Trophy sledge-hammer head | Verb to set (the old Walker's breech went with the old trio, #563) | Crane Foreman; gun plans |
 | Tyrant's coil | 10 | Trophy gun lock | A gun charged under lightning or at a Stormwire spire fires a beam that jumps along metal | Arc Tyrant (the Stormwire) |
@@ -190,14 +192,17 @@ decision.
    spells (magic-by-act 6), and Performance with the Brass horn at Act 1 (Ian cut the Hide drum).
 5. **Melee gets no new tool type after Act 3.** That is by the rules: later acts give melee verbs through materials
    (steel's forging, knightmetal, Hushed, Displace, Tensium) and trophies. The mace and quarterstaff fill the early
-   blunt gap Ian named.
+   blunt gap Ian named. Ian's card (2026-12-06, #2488) allows a few new forms where an archetype has nothing new for
+   several acts: the content census (`balance/census.md`) found melee and ranged with no form or trophy part in Acts
+   6 to 8, so the Flail and the Repeater open at Act 7. Every archetype now gets a new form or trophy part at least
+   every third act.
 6. **The Stone warden is Summoning's tank.** It taunts, and so does the Challenge gorget. They don't collide: one is a
    construct you send, the other a block you make. Recorded so nobody merges them.
 
 ## What's needed to build it
 
 - **Exile Tinkers tool types:** Sling, Quarterstaff, Mace, Throwing knife, Chakram, whips, Brass horn and Lute (#542;
-  the Rogue and Bard verbs are #185).
+  the Rogue and Bard verbs are #185); Flail and Repeater (#2488).
 - **Skills:** the 30-skill layout's perk trees (#547) and its code (#548).
 - **Trophy parts:** one per boss as above, plus the drop rule and the Tinker-Smith swap (#543). The bosses that don't
   exist yet get their parts when they're built.

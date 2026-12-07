@@ -21,17 +21,19 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
+import slimeknights.tconstruct.library.tools.item.ranged.ModifiableCrossbowItem;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 /**
  * The class tool types (#542): each builds from its parts and is born with its verb; the whip trains Summoning and the
  * blunt pair Warrior; a mace hit dents an armoured foe; a whip crack turns your wolf on the foe; a horn call rallies and
- * trains Performance.
+ * trains Performance; a flail turn strikes every foe round you (#2488); a repeater racks its magazine, then must be drawn.
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -51,7 +53,8 @@ public final class ClassToolsGameTest {
             "chakram", new Spec(LOYAL, List.of("tconstruct:iron", "tconstruct:iron", "tconstruct:leather")),
             "whip", new Spec(TinkersModifiers.MARKING, List.of("tconstruct:string", "tconstruct:wood", "tconstruct:iron")),
             "brass_horn", new Spec(TinkersModifiers.CALL, List.of("tconstruct:copper", "tconstruct:iron")),
-            "lute", new Spec(TinkersModifiers.SONG, List.of("tconstruct:wood", "tconstruct:string")));
+            "lute", new Spec(TinkersModifiers.SONG, List.of("tconstruct:wood", "tconstruct:string")),
+            "flail", new Spec(TinkersModifiers.WHIRLING, List.of("tconstruct:iron", "tconstruct:iron", "tconstruct:wood")));
 
     private ClassToolsGameTest() {
     }
@@ -91,6 +94,49 @@ public final class ClassToolsGameTest {
         MobEffectInstance dent = zombie.getEffect(ClassTools.dented());
         helper.assertTrue(before <= 0 || dent != null, "an armoured zombie is dented");
         helper.assertTrue(before <= 0 || zombie.getArmorValue() < before, "and has less armour");
+        TestPlayers.remove(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void aFlailTurnStrikesEveryFoeRoundYouButNotYourWolf(GameTestHelper helper) {
+        TestPlayers.TestPlayer player = TestPlayers.spawn(helper, helper.absoluteVec(new Vec3(3.5, 1, 3.5)), "flail_test");
+        Zombie west = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 3));
+        Zombie east = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(5, 1, 3));
+        Zombie far = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 1, 9));
+        Wolf wolf = helper.spawn(EntityType.WOLF, new BlockPos(3, 1, 5));
+        wolf.tame(player);
+        ItemStack flail = tool(helper, "flail");
+        player.setItemInHand(InteractionHand.MAIN_HAND, flail);
+        int struck = WhirlingModifier.strike(ToolStack.from(flail), player, InteractionHand.MAIN_HAND, 1.0F);
+        helper.assertTrue(struck == 2, "one turn strikes the two zombies in reach, not the far one or the wolf: " + struck);
+        helper.assertTrue(west.getHealth() < west.getMaxHealth() && east.getHealth() < east.getMaxHealth(), "both are hurt");
+        helper.assertTrue(far.getHealth() == far.getMaxHealth() && wolf.getHealth() == wolf.getMaxHealth(), "the rest are not");
+        helper.assertTrue(WhirlingModifier.turn(WhirlingModifier.WIND_UP - 1, 12) == -1, "nothing lands during the wind-up");
+        helper.assertTrue(WhirlingModifier.momentum(0) < WhirlingModifier.momentum(2)
+                && WhirlingModifier.momentum(10) == 1.0F, "turns gather momentum up to a full blow");
+        TestPlayers.remove(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void aRepeaterRacksItsMagazineThenNeedsDrawing(GameTestHelper helper) {
+        TestPlayers.TestPlayer player = TestPlayers.spawn(helper, helper.absoluteVec(new Vec3(2.5, 1, 2.5)), "repeater_test");
+        ItemStack repeater = FightVerbsGameTest.build(helper, ExileTinkers.MODID + ":repeater",
+                "tconstruct:wood", "tconstruct:wood", "tconstruct:string");
+        helper.assertTrue(repeater.getItem() instanceof RepeaterItem, "the repeater builds");
+        RepeaterItem item = (RepeaterItem) repeater.getItem();
+        player.setItemInHand(InteractionHand.MAIN_HAND, repeater);
+        player.getInventory().add(new ItemStack(Items.ARROW, 8));
+        ToolStack tool = ToolStack.from(repeater);
+        tool.getPersistentData().putInt(RepeaterItem.KEY_MAGAZINE, 1);
+        helper.assertTrue(RepeaterItem.rack(tool, repeater, player, item.getSupportedHeldProjectiles()), "a bolt is racked");
+        helper.assertTrue(RepeaterItem.loaded(tool) && player.getInventory().countItem(Items.ARROW) == 7, "from the ammo");
+        helper.assertFalse(RepeaterItem.rack(tool, repeater, player, item.getSupportedHeldProjectiles()),
+                "nothing is racked over a loaded bolt");
+        tool.getPersistentData().remove(ModifiableCrossbowItem.KEY_CROSSBOW_AMMO);   // as a shot would
+        helper.assertFalse(RepeaterItem.rack(tool, repeater, player, item.getSupportedHeldProjectiles()),
+                "an empty magazine racks nothing: draw again");
         TestPlayers.remove(player);
         helper.succeed();
     }
