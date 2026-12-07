@@ -62,6 +62,7 @@ tconstruct,tconstruct:seared_*,Seared smeltery blocks,block,1,"Grout (clay, sand
 tconstruct,tconstruct:grout,Grout,item,1,"Clay, sand and gravel",exile:workbench,smithing,5,keep,,,
 tconstruct,tconstruct:smeltery_controller,Smeltery Controller,block,1,"Seared bricks with 360 mB molten copper; the smeltery is Act 1. It alloys only with the Keeper's Crucible (Act 4) built into its walls or set against them (#930)",tconstruct:smeltery_controller,smithing,5,keep,fork,,"#930 (Ian, 30 Nov): no unlock, the crucible block itself. Exile Tinkers' AlloyingModuleMixin holds the smeltery's and the alloyer's alloy step without a #exile_tinkers:alloy_crucibles block in or against the shell (alloyer: beside it); AlloyCrucibleGameTest"
 tconstruct,tconstruct:copper_can,Copper Can,item,1,"Copper, cast",tconstruct:smeltery_controller,smithing,5,keep,,,
+tconstruct,tconstruct:end_fluid_cannon,End Fluid Cannon,block,8,Knightmetal and a shulker shell (Act 8),,,,keep,,,Its shulker shell opens it at Act 8 (#1652)
 tconstruct,tconstruct:scorched_*,Scorched foundry blocks,block,4,"Nether grout (soul sand, magma, gravel): the Nether opens at Act 4",tconstruct:foundry_controller,smithing,22,keep,,,
 tconstruct,tconstruct:*scorched*,Scorched stone family,block,4,Nether grout,tconstruct:foundry_controller,smithing,22,keep,,,
 tconstruct,tconstruct:nether_grout,Nether Grout,item,4,"Soul sand, magma cream, gravel",exile:workbench,smithing,22,keep,,,

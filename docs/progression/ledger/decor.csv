@@ -277,6 +277,7 @@ dndecor,dndecor:*cut_*,,block,0,Needs stone (Act 0),exile:masonry_table,construc
 dndecor,dndecor:*layered_*,,block,0,Needs stone (Act 0),exile:masonry_table,construction,1,keep,none,,
 dndecor,dndecor:*_pillar,,block,0,Needs stone (Act 0),exile:masonry_table,construction,1,keep,none,,
 dndecor,dndecor:*_velvet_block,,block,0,Needs wool (Act 0),exile:masonry_table,construction,1,keep,none,,
+dndecor,dndecor:*_frontlight,,block,1,"Needs a luminant (glow ink, Act 1) or prismarine or a blaze rod; data pack override (#1652)",exile:masonry_table,construction,5,keep,datapack,,Metal rows below win where the metal opens later
 dndecor,dndecor:*_crushing_wheel,,block,1,Needs a Create crushing wheel (Act 1),exile:masonry_table,construction,5,gate,none,,
 dndecor,dndecor:*_millstone,,block,1,Needs a Create millstone (Act 1),exile:masonry_table,construction,5,gate,none,,
 dndecor,dndecor:*iron*,,block,1,Needs iron (Act 1),exile:masonry_table,construction,5,gate,none,,

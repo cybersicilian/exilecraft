@@ -93864,10 +93864,10 @@
     },
     {
       "id": "dndecor:andesite_frontlight",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -94652,10 +94652,10 @@
     },
     {
       "id": "dndecor:copper_frontlight",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {

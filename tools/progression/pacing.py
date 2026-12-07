@@ -15,7 +15,8 @@ apply   Applies docs/progression/pacing.json: every selected ledger row moves to
         may botch, never refuse) to exile_core/exile/recipe_skills/pacing/<id>.json. With --index the keys also take
         every grid recipe that makes a moved row (from the jars and our data packs). Idempotent: a moved row no
         longer matches its from-acts. regen.sh runs it before build.py, so family generators can't undo it.
-check   Exits 1 when apply would change anything (a generator wrote rows back, or a key file is stale).
+check   Exits 1 when apply would change anything (a generator wrote rows back, or a key file is stale), and with
+        --index when a row sits before its materials' act and is not a known finding (act_audit.py --check, #1652).
 
 Keys taken "from_rows" need --index too: without it their key file is left as committed, neither checked nor
 rewritten (an index-less run would otherwise compute an empty recipe list, #1294).
@@ -390,7 +391,9 @@ def main(argv):
     if cmd == "check":
         for path in sorted(out):
             print(f"stale: {os.path.relpath(path, ROOT)}")
-        return 1 if out else 0
+        # no row ledgered before its materials' act beyond the known list (#1652); needs the index
+        early = act_audit.check_early(index) if index else 0
+        return 1 if out or early else 0
     return 0
 
 

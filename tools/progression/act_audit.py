@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Which ledger rows sit at an earlier act than their recipes' materials allow.
 
-    python3 tools/progression/act_audit.py --index DIR [--family F] [--mod M] [--list] [--json OUT]
+    python3 tools/progression/act_audit.py --index DIR [--family F] [--mod M] [--globs] [--list] [--json OUT]
+    python3 tools/progression/act_audit.py --index DIR --check | --write-known
 
 A row's *material act* is the earliest act at which some recipe for it can be made: per recipe, the latest act among
 its ingredients (an ingredient slot with alternatives, or a tag, takes its earliest member), and over the item's
@@ -14,6 +15,11 @@ A row whose ledger act is below its material act is placed too early: the game a
 so the ledger (and the pacing report) count it in the wrong act. Rows that also come from loot, drops, trades or the
 world (their change is loot or worldgen, or their gate says so) are left out, since another source may reach them
 earlier. This is the pacing overlay's cheapest smoothing: moves that only make the ledger say what the game does.
+
+--globs also audits the ids no exact row names, at the act of the glob row that places them (#1652: Design n' Decor's
+frontlights under dndecor:*copper*, Tide's pearl bobber under tide:*_bobber). --check (run by `pacing.py check
+--index`, so by regen.sh --check) does both and exits 1 on a finding not in early_rows_known.tsv; --write-known
+rewrites that list.
 """
 import csv, fnmatch, glob, json, os, re, sys
 from collections import Counter, defaultdict
@@ -25,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LEDGER = os.path.join(ROOT, "docs/progression/ledger")
 DATAPACKS = os.path.join(ROOT, "datapacks")
 HIDDEN = {"cut", "hide", "merge"}
+KNOWN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "early_rows_known.tsv")
 OTHER_SOURCE = re.compile(r"\b(loot|drop|drops|dropped|wild|found|trade|bought|chest|world|mined|fished|caught|bartered|"
                           r"mob|boss|forag|spawn|structure|harvest)", re.I)
 RESULT_KEYS = {"result", "results", "output", "outputs"}
@@ -142,7 +149,7 @@ def slots(node, key=None, top=True):
 _LOADED = {}
 
 
-def audit(index, why=None, fam_only=None, mod_only=None):
+def audit(index, why=None, fam_only=None, mod_only=None, with_globs=False):
     """[(family, mod, item, act, material_act, kind)] for rows placed before their materials; prints the chain for
     `why` instead (and returns [])."""
     rows = ledger_rows()
@@ -155,17 +162,19 @@ def audit(index, why=None, fam_only=None, mod_only=None):
     for r in rows:
         it = r["item"]
         if "*" in it:
-            globs[it.split(":")[0]].append((it, int(r["act"])))
+            globs[it.split(":")[0]].append((it, int(r["act"]), r))
         elif ":" in it and not it.split(":")[0] in ("mob", "structure", "loot", "recipe", "mechanic"):
             act[it] = min(act.get(it, 99), int(r["act"]))
     gone = hidden_ids()
+    by_glob = {}  # id -> the glob row that places it
     for it in items:  # glob rows cover the ids no exact row names (never one an exact row cuts, hides or merges)
         if it not in act and it not in gone:
             # the last matching glob wins, as in build.py: a narrower row sits below its mod's catch-all
             # (pantographsandwires:graphite_* at Act 1 under pantographsandwires:* at Act 5)
-            for pat, a in reversed(globs.get(it.split(":")[0], ())):
+            for pat, a, row in reversed(globs.get(it.split(":")[0], ())):
                 if fnmatch.fnmatchcase(it, pat):
                     act[it] = a
+                    by_glob[it] = row
                     break
 
     made = defaultdict(list)  # item -> [slots per recipe]
@@ -213,26 +222,71 @@ def audit(index, why=None, fam_only=None, mod_only=None):
             it = nxt
         return []
 
+    def placed_early(r):
+        return not (r.get("change") in ("loot", "worldgen") or OTHER_SOURCE.search(r.get("gate", "")))
+
     flagged = []
     for r in rows:
         it = r["item"]
         if fam_only and r["_family"] != fam_only or mod_only and r["mod"] != mod_only:
             continue
-        if "*" in it or it not in made or r.get("change") in ("loot", "worldgen") or OTHER_SOURCE.search(r.get("gate", "")):
+        if "*" in it or it not in made or not placed_early(r):
             continue
         need = inferred.get(it, 0)
         if need > int(r["act"]):
             flagged.append((r["_family"], r["mod"], it, int(r["act"]), need, (r.get("kind") or "item")))
+    if not with_globs:
+        return flagged
 
+    # ids no exact row names, placed by a glob row (#1652): every recipe for one needs an input of a later act than
+    # the glob gives it (the frontlights under dndecor:*copper*, the pearl bobber under tide:*_bobber)
+    for it, r in sorted(by_glob.items()):
+        if fam_only and r["_family"] != fam_only or mod_only and r["mod"] != mod_only or not placed_early(r):
+            continue
+        need = inferred.get(it, 0)
+        if need > act[it]:
+            flagged.append((r["_family"], r["mod"], it, act[it], need, "glob " + r["item"]))
     return flagged
+
+
+def check_early(index, write=False):
+    """The early-row check (#1652): exit status 1 when a row (exact, or an id a glob row places) sits before its
+    materials' act and is not in KNOWN, the findings recorded when the check came in (the sweep is #2512's backlog). A
+    known finding that is gone is reported so the list can shrink (--write-known); it does not fail."""
+    cur = {(it, a, n): (f, k) for f, _, it, a, n, k in audit(index, with_globs=True)}
+    if write:
+        with open(KNOWN, "w", encoding="utf-8", newline="") as out:
+            out.write("# Rows ledgered before their materials' act, known when the check came in (#1652); the sweep is\n"
+                      "# #2512. act_audit.py --check fails on any finding not listed here. family, item, row, act, material act\n")
+            for (it, a, n), (f, k) in sorted(cur.items(), key=lambda x: (x[1][0], x[0])):
+                out.write(f"{f}\t{it}\t{k}\t{a}\t{n}\n")
+        print(f"wrote {os.path.relpath(KNOWN, ROOT)}: {len(cur)} findings")
+        return 0
+    known = set()
+    if os.path.exists(KNOWN):
+        for line in open(KNOWN, encoding="utf-8"):
+            if line.strip() and not line.startswith("#"):
+                _, it, _, a, n = line.rstrip("\n").split("\t")
+                known.add((it, int(a), int(n)))
+    new = sorted(set(cur) - known)
+    gone = sorted(known - set(cur))
+    for it, a, n in new:
+        f, k = cur[(it, a, n)]
+        print(f"early: {it} ({f}, {k} row) is ledgered at Act {a}; its recipes' inputs open at Act {n} "
+              f"(raise the row, or give the recipe a reagent of Act {a}; --why {it})")
+    if gone:
+        print(f"{len(gone)} known early rows are settled; drop them with act_audit.py --index DIR --write-known")
+    return 1 if new else 0
 
 
 def main(argv):
     index = argv[argv.index("--index") + 1] if "--index" in argv else None
     if not index:
         sys.exit(__doc__)
+    if "--check" in argv or "--write-known" in argv:
+        return check_early(index, "--write-known" in argv)
     opt = lambda k: argv[argv.index(k) + 1] if k in argv else None
-    flagged = audit(index, opt("--why"), opt("--family"), opt("--mod"))
+    flagged = audit(index, opt("--why"), opt("--family"), opt("--mod"), with_globs="--globs" in argv)
     if "--why" in argv:
         return 0
     by = Counter((f, m, a, n) for f, m, _, a, n, _ in flagged)

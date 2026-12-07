@@ -121,6 +121,8 @@ tide,tide:iron_line,Iron Line,item,1,Tide's recipe,,,,hook,fork,,Line: changes t
 tide,tide:golden_line,Golden Line,item,1,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349)
 tide,tide:diamond_line,Diamond Line,item,5,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349)
 tide,tide:*_bobber,Bobbers,item,0,Tide's recipes (dyes and trims),,,,keep,none,,Cosmetic; move onto the Tinkers rod with #349
+tide,tide:pearl_bobber,Pearl Bobber,item,1,An ender pearl (Act 1) with slime and planks,,,,keep,none,,Cosmetic; its ender pearl opens it at Act 1 (#1652)
+tide,tide:echo_bobber,Echo Bobber,item,5,"An echo shard (Act 5, Goety's soul brazier) with slime and planks",,,,keep,none,,Cosmetic; its echo shard opens it at Act 5 (#1652)
 tide,tide:bait,Bait,item,1,"Create mixer (bait plants, rotten flesh, seeds, bone meal)",create:mechanical_mixer,fishing,15,recipe,datapack,,Fishing 15: bait from Create mixers (#353); Tide's crafting recipe replaced by create:mixing in datapacks/exile-progression/data/tide/recipe/
 tide,tide:lucky_bait,Lucky Bait,item,1,"Create mixer (8 bait, a rabbit's foot)",create:mechanical_mixer,fishing,15,recipe,datapack,,Fishing 15: bait from Create mixers (#353); Tide's crafting recipe replaced by create:mixing in datapacks/exile-progression/data/tide/recipe/
 tide,tide:magnetic_bait,Magnetic Bait,item,3,"Create mixer (bait, lapis, redstone, iron nuggets, prismarine)",create:mechanical_mixer,fishing,15,recipe,datapack,,Fishing 15: bait from Create mixers (#353); Tide's crafting recipe replaced by create:mixing in datapacks/exile-progression/data/tide/recipe/

@@ -6,14 +6,28 @@ Agent defaults made while clearing the ledger's open flags; each can be overturn
 
 1. **Sigil of Withdrawal opens at Act 4** with the blaze rod it is made of (was Act 3). A move, not a second road:
    the blaze rod stays an Act 4 reagent.
-2. **Goety's echo-shard recipes keep Goety's act (5).** Goety's own brazier makes echo shards (amethyst, sculk sensor,
-   grave dust), so the road to the shard is open at Act 5 and the recipes need no move. The echo shard from the Ancient
-   City stays Act 6 for everything else (Iron's Cinderous Soulcaller is boss loot, not a recipe; the Echo Bobber and the
-   Modular Golems workbench take the brazier road or wait for Act 6).
-3. **The rest are recipe edits, not ledger moves.** Frontlights, the End Fluid Cannon (shulker shell, Act 8), the Scorched
-   Pasture seeds, the Immersive Armors robe look and the Pearl Bobber are not rows of their own: the ledger places their
-   glob rows. Each takes a reagent of its own act through a `recipe_edits` entry in `pacing.json` once the pack index can
-   name the recipes (needs `regen.sh` with the index), or a data pack override by the recipe lane.
+2. **Goety's echo-shard recipes keep Goety's act (5).** Goety's own brazier makes echo shards (amethyst, a goat horn,
+   grave dust; Call 17), so the echo shard's row is Act 5 and the recipes need no move. Iron's Cinderous Soulcaller is
+   Act 5 boss loot. The Echo Bobber gets a row of its own at Act 5 (it was under `tide:*_bobber` at Act 0).
+3. **The rest, settled (agent defaults, 2026-12-06):**
+   - **Design n' Decor's frontlights take any luminant.** A data pack override of the eight `*_frontlight` recipes puts
+     `#exile_core:luminants` (glow ink, Act 1; phosphorus, Act 2) in the slot that took glowstone, prismarine or a
+     blaze rod; prismarine and the rod stay as alternatives. This is Call 13 carried to the one light Core's role could
+     not reach (a mixed slot). A `dndecor:*_frontlight` row places the copper and andesite ones at Act 1; the metal rows
+     after it still win where the metal opens later (gold 2, netherite 5).
+   - **The End Fluid Cannon opens at Act 8** with its shulker shell (row of its own; the survey's call: fix its act, not
+     the shell).
+   - **The Pearl Bobber opens at Act 1** with its ender pearl (row of its own).
+   - **The Scorched Pasture seeds and the Immersive Armors robe look need nothing:** the fire-reagent role (Call 14)
+     already reaches them, so fire essence (Act 3) stands in for blaze powder; the seeds' row is Act 3, and the look
+     template's row already says each look opens at its materials' act.
+   - **Left open: the Golem Workbench** ([#2513](https://github.com/cybersicilian/exilecraft/issues/2513)). Its echo
+     shards are not what holds it back: the full bench also takes the Golem Slicing Axe (Act 6), while the golems are
+     made at it from Act 1. Which bench assembles golems decides the fix.
+4. **The check.** `act_audit.py --check` (run by `pacing.py check --index`, so by `regen.sh --check`) fails on a row
+   ledgered before its materials' act, now including ids placed only by a glob row (`--globs`), unless it is in
+   `tools/progression/early_rows_known.tsv`: the 781 findings standing when the check came in, whose sweep is
+   [#2512](https://github.com/cybersicilian/exilecraft/issues/2512).
 
 ## Act audit flags (#1093)
 

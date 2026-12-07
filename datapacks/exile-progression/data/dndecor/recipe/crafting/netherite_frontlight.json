@@ -1,0 +1,31 @@
+{
+  "category": "building",
+  "key": {
+    "B": {
+      "tag": "c:stones"
+    },
+    "G": [
+      {
+        "tag": "exile_core:luminants"
+      },
+      {
+        "item": "minecraft:prismarine_crystals"
+      },
+      {
+        "item": "minecraft:blaze_rod"
+      }
+    ],
+    "M": {
+      "tag": "c:ingots/netherite"
+    }
+  },
+  "pattern": [
+    "GM",
+    "MB"
+  ],
+  "result": {
+    "count": 4,
+    "id": "dndecor:netherite_frontlight"
+  },
+  "type": "minecraft:crafting_shaped"
+}

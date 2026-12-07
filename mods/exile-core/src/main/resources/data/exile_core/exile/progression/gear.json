@@ -442,7 +442,7 @@
     },
     {
       "id": "apotheosis:sigil_of_withdrawal",
-      "act": 3,
+      "act": 4,
       "change": "keep"
     },
     {
@@ -5201,7 +5201,7 @@
     },
     {
       "id": "tconstruct:end_fluid_cannon",
-      "act": 1,
+      "act": 8,
       "change": "keep"
     },
     {

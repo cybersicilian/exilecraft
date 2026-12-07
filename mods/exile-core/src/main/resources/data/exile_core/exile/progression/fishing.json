@@ -2836,7 +2836,7 @@
     },
     {
       "id": "tide:echo_bobber",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -3658,7 +3658,7 @@
     },
     {
       "id": "tide:pearl_bobber",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
