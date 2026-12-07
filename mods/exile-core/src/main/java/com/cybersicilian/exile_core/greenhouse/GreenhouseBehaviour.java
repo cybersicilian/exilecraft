@@ -69,6 +69,7 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
     @Override
     public void serverTick(FormedMachine m) {
         if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), GreenhousePanel.CHECK_TICKS) == 0) GreenhousePanel.apply(m);
+        if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), HydroponicLoop.FEED_TICKS) == 0) HydroponicLoop.tick(m);   // Act 9 trays (#2348)
     }
 
     @Override

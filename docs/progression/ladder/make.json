@@ -160,6 +160,17 @@
           ],
           "status": "built",
           "notes": "The finds stay the early road (rule 5); the lab is the endless one. Its GameTests are #1527."
+        },
+        {
+          "verb": "Tune the spoil by lens: the Deep Bore, a tower fed by an Enderic Laser's beam, brings up rubble mixed with the ore its lens gem marks (hematite iron, malachite copper, pyrite gold), or water through an opal; less and more mixed than Oritech's deep drill.",
+          "materials": [],
+          "gate": "A 3x3 tower 4 high: girder legs, brass casing, a Create drill, a glass lens and a laser port, struck with any hammer; a beam on the port",
+          "by": [
+            "oritech:power",
+            "oritech:deep_drill"
+          ],
+          "status": "wired",
+          "issue": "#2347"
         }
       ]
     },

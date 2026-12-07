@@ -136,7 +136,20 @@
       ],
       "status": "wired",
       "issue": "#942",
-      "notes": "Space rations #926."
+      "notes": "Space rations #926.",
+      "also": [
+        {
+          "verb": "Grow food with no soil on the Moon: hydroponic trays fitted into a formed greenhouse sealed in vacuum hold crops with no farmland, dosed with water and the reclaimer's fertiliser by its nutrient loop.",
+          "materials": [],
+          "gate": "A formed greenhouse sealed in vacuum; trays of plastic and a fluid pipe",
+          "by": [
+            "rocketnautics:space",
+            "exile_core:food"
+          ],
+          "status": "wired",
+          "issue": "#2348"
+        }
+      ]
     },
     "10": {
       "verb": "Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes.",

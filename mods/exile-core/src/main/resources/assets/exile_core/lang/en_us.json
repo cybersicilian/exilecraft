@@ -6497,5 +6497,18 @@
   "exile_core.reclaimer.panel.why.no_solids": "Not enough solids: put night soil or scraps in the inlet",
   "exile_core.reclaimer.panel.why.no_sludge": "No sludge: put bone meal from the digester in the inlet",
   "exile_core.reclaimer.panel.why.water_full": "Tank full: sewage waits until the water is drawn off",
-  "exile_core.reclaimer.panel.why.reclaiming": "Reclaiming"
+  "exile_core.reclaimer.panel.why.reclaiming": "Reclaiming",
+  "block.exile_core.hydroponic_tray": "Hydroponic Tray",
+  "exile_core.multiblock.deep_bore": "Deep Bore",
+  "exile_core.deep_bore.panel.gauge.charge": "Beam charge",
+  "exile_core.deep_bore.panel.gauge.spoil": "Spoil",
+  "exile_core.deep_bore.panel.gauge.next": "Next cut",
+  "exile_core.deep_bore.panel.unit.kfe": "kFE",
+  "exile_core.deep_bore.panel.flow.lens": "Lens: %s",
+  "exile_core.deep_bore.panel.flow.no_lens": "No lens: rubble only",
+  "exile_core.deep_bore.panel.flow.spoil": "%s of %s slots",
+  "exile_core.deep_bore.panel.why.no_beam": "No beam: aim an Enderic Laser at the port on the roof",
+  "exile_core.deep_bore.panel.why.spoil_full": "Spoil full: empty the barrel at the foot",
+  "exile_core.deep_bore.panel.why.no_lens": "No lens: set a cut gem in the lens to pick an ore",
+  "exile_core.deep_bore.panel.why.boring": "Boring"
 }

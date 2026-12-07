@@ -1,0 +1,106 @@
+{
+  "_comment": "The Deep Bore (#2347; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 7, the laser's first job. Its verb: tune the spoil by lens. A bore tower, 3x3 and 4 high: girder legs (P) on a casing frame (C); the drill head (H, a Create mechanical drill) in the middle of the base; the lens (L, glass) in the beam's path at the second level; the laser port (T, the controller) in the middle of the roof, where an Enderic Laser aims its beam (the formed master is in #oritech:laser_powered, and the bore takes the beam into its charge, compat/FormedBeams). The spoil comes up into a kept barrel (O) at the foot, a fluid into a kept Create fluid tank (W). A cut gem set in the lens (use it on the lens; an empty hand takes it out) picks the ore family: properties.deep_bore.lenses names each by its Apotheosis gem id, the mineral that marks the ore (hematite iron, malachite copper, pyrite gold); a fluid lens (opal) brings up water. With no lens, or on the rolls the lens misses, it brings up rubble: mixed and lower than Oritech's deep drill (Act 8), which stays the best. The plate (V, front, eye height) is the control part: charge, spoil and the next cut, and the panel. Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "T",
+  "layers": [
+    [
+      "PCP",
+      "CHC",
+      "WOP"
+    ],
+    [
+      "P P",
+      " L ",
+      "PVP"
+    ],
+    [
+      "P P",
+      "   ",
+      "P P"
+    ],
+    [
+      "CCC",
+      "CTC",
+      "CCC"
+    ]
+  ],
+  "keys": {
+    "P": [
+      "create:metal_girder",
+      "minecraft:iron_bars"
+    ],
+    "C": [
+      "create:brass_casing",
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "V": [
+      "create:brass_casing",
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "T": [
+      "create:brass_casing",
+      "minecraft:iron_block"
+    ],
+    "H": "create:mechanical_drill",
+    "L": [
+      "minecraft:tinted_glass",
+      "minecraft:glass"
+    ],
+    "O": "minecraft:barrel",
+    "W": "create:fluid_tank"
+  },
+  "form": {
+    "keep": [
+      "O",
+      "W"
+    ],
+    "parts": {
+      "T": "port",
+      "L": "lens",
+      "H": "head",
+      "O": "spoil",
+      "W": "well",
+      "V": "plate",
+      "C": "frame",
+      "P": "legs"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 7
+  },
+  "properties": {
+    "deep_bore": {
+      "ore_share": 0.25,
+      "rubble": [
+        "minecraft:cobbled_deepslate",
+        "minecraft:gravel",
+        "minecraft:tuff"
+      ],
+      "lenses": [
+        {
+          "gem": "apotheosis:core/ballast",
+          "spoil": "minecraft:raw_iron"
+        },
+        {
+          "gem": "apotheosis:overworld/verdant_ruin",
+          "spoil": "minecraft:raw_copper"
+        },
+        {
+          "gem": "exile_tinkers:iron/pyrite",
+          "spoil": "minecraft:raw_gold"
+        },
+        {
+          "gem": "apotheosis:core/splendor",
+          "fluid": "minecraft:water",
+          "mb": 500
+        }
+      ]
+    }
+  }
+}
