@@ -6,8 +6,10 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -39,7 +41,8 @@ import slimeknights.tconstruct.library.tools.item.IModifiable;
  * Disarming Staff, the Wroughtnaut's Maul's unplating, the Echo Blade's echo, the Tithe Blade's tithe, the Brand Staff
  * and the Yoke Mace; Acts 8-10: the Rift Axe's banishing, the Chorus Quarterstaff's swap, the Void Lute's lost health,
  * the Shulker Wand's shell, the Selenarch's Horn's ledge, the Overreach Cleaver's hamstring, the Rewinding Blade's
- * memory, the Felling Axe's overhead count and the Count Staff's slow time).
+ * memory, the Felling Axe's overhead count and the Count Staff's slow time). Temporary blocks and brought-in mobs keep
+ * their time through a save and load (#2593).
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -321,5 +324,47 @@ public final class ArtefactVerbsGameTest {
         h.assertTrue(Math.abs(z.getAttributeValue(Attributes.MOVEMENT_SPEED) - before * (1 - Act10Verbs.COUNT_SLOW)) < 1.0E-4, "at half speed");
         h.assertTrue(Act10Verbs.counted(z), "and its shots will be slow");
         h.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void aTemporaryBlockOutlivesASaveAndGoesWhenDue(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos rel = new BlockPos(2, 2, 2), at = h.absolutePos(rel);
+        h.assertTrue(TempBlocks.place(level, at, Blocks.STONE.defaultBlockState(), 20, null), "the block goes in");
+        long until = TempBlocks.until(level, at);
+        CompoundTag saved = TempBlocks.store(level).save(new CompoundTag(), level.registryAccess());
+        level.getDataStorage().set(TempBlocks.NAME, TempBlocks.Store.load(saved, level.registryAccess()));
+        h.assertTrue(TempBlocks.until(level, at) == until && TempBlocks.ours(level, at), "after the reload it is still known, with its time");
+        h.runAfterDelay(40, () -> {
+            h.assertBlockPresent(Blocks.AIR, rel);
+            h.assertTrue(TempBlocks.until(level, at) == -1, "and forgotten once gone");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void aBroughtMobComesBackOnlyInItsTimeAndWithItsOwner(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        Pig owner = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        Pig gone = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(5, 1, 1));
+        Zombie live = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 3));
+        Zombie spent = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 1, 3));
+        Zombie orphan = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(5, 1, 3));
+        Brought.add(live, owner, 200);
+        Brought.add(spent, owner, 0);
+        Brought.add(orphan, gone, 200);
+        gone.discard();
+        h.assertTrue(Brought.resume(reloaded(live, level), level), "in its time, with its owner near, it fights on");
+        h.assertFalse(Brought.resume(reloaded(spent, level), level), "its time is up");
+        h.assertFalse(Brought.resume(reloaded(orphan, level), level), "its owner is gone");
+        h.succeed();
+    }
+
+    /** A copy of {@code z} as it would load again from disk. */
+    private static Zombie reloaded(Zombie z, ServerLevel level) {
+        Zombie back = EntityType.ZOMBIE.create(level);
+        if (back == null) throw new IllegalStateException("no zombie");
+        back.load(z.saveWithoutId(new CompoundTag()));
+        return back;
     }
 }
