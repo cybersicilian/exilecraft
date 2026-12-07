@@ -2,15 +2,15 @@
   "stats": {
     "tconstruct:head": {
       "durability": 1450,
-      "melee_attack": 3.75,
+      "melee_attack": 18.0,
       "mining_speed": 6.0,
       "mining_tier": "minecraft:netherite"
     },
     "tconstruct:limb": {
       "accuracy": 0.05,
-      "draw_speed": -0.15,
+      "draw_speed": 0.0,
       "durability": 1450,
-      "velocity": 0.25
+      "velocity": 0.4
     },
     "tconstruct:plating_boots": {
       "armor": 3.0,

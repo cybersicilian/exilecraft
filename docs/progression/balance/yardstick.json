@@ -9,7 +9,8 @@
     "Tinkers arrows' own heads and fletching",
     "spells other than the reference bolt, and schools' damage types",
     "Apotheosis gems and enchanting",
-    "trophy parts' and Artefacts' verbs (their damage is a verb, not a number)"
+    "trophy parts' and Artefacts' verbs (their damage is a verb, not a number)",
+    "Paraglider's Heart Containers (up to 10 more hearts from Spirit Orbs; their pacing by act is open, #2482)"
   ],
   "later_gear": {
     "prefab_plans_by_act": {
@@ -1349,9 +1350,9 @@
       "melee": {
         "head": "starsteel",
         "handle": "manyullyn",
-        "hit": 10.84,
+        "hit": 14.54,
         "speed": 1.661,
-        "dps": 18.02
+        "dps": 24.16
       },
       "armour": {
         "material": "fiery",
@@ -1367,8 +1368,8 @@
       "budgets": {
         "swarm": {
           "health": [
-            23.7,
-            47.3
+            31.7,
+            63.5
           ],
           "hits": [
             2.2,
@@ -1385,8 +1386,8 @@
         },
         "common": {
           "health": [
-            71.0,
-            118.3
+            95.2,
+            158.7
           ],
           "hits": [
             6.5,
@@ -1403,8 +1404,8 @@
         },
         "skirmisher": {
           "health": [
-            47.3,
-            94.7
+            63.5,
+            127.0
           ],
           "hits": [
             4.4,
@@ -1421,8 +1422,8 @@
         },
         "bruiser": {
           "health": [
-            189.3,
-            284.0
+            253.9,
+            380.9
           ],
           "hits": [
             17.5,
@@ -1439,8 +1440,8 @@
         },
         "mid_boss": {
           "health_solo": [
-            708,
-            1416
+            949,
+            1899
           ],
           "big_share": [
             0.437,
@@ -1453,8 +1454,8 @@
         },
         "boss": {
           "health_solo": [
-            2833,
-            5665
+            3798,
+            7595
           ],
           "big_share": [
             0.655,
@@ -1477,17 +1478,17 @@
             "graceful": 0.375,
             "murderous": 0.33
           },
-          "hit": 27.04,
+          "hit": 31.96,
           "speed": 2.284,
-          "dps": 61.76,
-          "over_plain": 3.43
+          "dps": 72.99,
+          "over_plain": 3.02
         },
         "ranged": {
           "bow": {
-            "limb": "knightmetal",
-            "hit": 22.11,
-            "seconds": 1.15,
-            "dps": 19.22
+            "limb": "starsteel",
+            "hit": 24.03,
+            "seconds": 1.1,
+            "dps": 21.85
           },
           "gun": {
             "gun": "irons_artifice:blunderbuss",
@@ -1538,11 +1539,11 @@
       "act": 8,
       "skill_level": 55,
       "melee": {
-        "head": "starsteel",
+        "head": "enderite",
         "handle": "manyullyn",
-        "hit": 11.24,
+        "hit": 21.98,
         "speed": 1.689,
-        "dps": 18.99
+        "dps": 37.12
       },
       "armour": {
         "material": "fiery",
@@ -1558,8 +1559,8 @@
       "budgets": {
         "swarm": {
           "health": [
-            27.4,
-            54.9
+            53.6,
+            107.3
           ],
           "hits": [
             2.4,
@@ -1576,8 +1577,8 @@
         },
         "common": {
           "health": [
-            82.3,
-            137.2
+            160.9,
+            268.2
           ],
           "hits": [
             7.3,
@@ -1594,8 +1595,8 @@
         },
         "skirmisher": {
           "health": [
-            54.9,
-            109.7
+            107.3,
+            214.6
           ],
           "hits": [
             4.9,
@@ -1612,8 +1613,8 @@
         },
         "bruiser": {
           "health": [
-            219.5,
-            329.2
+            429.2,
+            643.8
           ],
           "hits": [
             19.5,
@@ -1630,8 +1631,8 @@
         },
         "mid_boss": {
           "health_solo": [
-            834,
-            1669
+            1631,
+            3262
           ],
           "big_share": [
             0.488,
@@ -1644,8 +1645,8 @@
         },
         "boss": {
           "health_solo": [
-            3337,
-            6675
+            6523,
+            13047
           ],
           "big_share": [
             0.732,
@@ -1668,17 +1669,17 @@
             "graceful": 0.375,
             "murderous": 0.33
           },
-          "hit": 28.04,
+          "hit": 42.32,
           "speed": 2.322,
-          "dps": 65.12,
-          "over_plain": 3.43
+          "dps": 98.27,
+          "over_plain": 2.65
         },
         "ranged": {
           "bow": {
-            "limb": "knightmetal",
-            "hit": 22.92,
-            "seconds": 1.15,
-            "dps": 19.93
+            "limb": "enderite",
+            "hit": 25.91,
+            "seconds": 1.1,
+            "dps": 23.56
           },
           "gun": {
             "gun": "irons_artifice:blunderbuss",
@@ -1731,9 +1732,9 @@
       "melee": {
         "head": "moonhorn",
         "handle": "manyullyn",
-        "hit": 12.09,
+        "hit": 34.8,
         "speed": 1.72,
-        "dps": 20.79
+        "dps": 59.84
       },
       "armour": {
         "material": "moonhorn",
@@ -1746,8 +1747,8 @@
       "budgets": {
         "swarm": {
           "health": [
-            33.0,
-            66.0
+            95.0,
+            189.9
           ],
           "hits": [
             2.7,
@@ -1764,8 +1765,8 @@
         },
         "common": {
           "health": [
-            99.0,
-            165.0
+            284.9,
+            474.8
           ],
           "hits": [
             8.2,
@@ -1782,8 +1783,8 @@
         },
         "skirmisher": {
           "health": [
-            66.0,
-            132.0
+            189.9,
+            379.9
           ],
           "hits": [
             5.5,
@@ -1800,8 +1801,8 @@
         },
         "bruiser": {
           "health": [
-            263.9,
-            432.1
+            759.7,
+            1243.9
           ],
           "hits": [
             21.8,
@@ -1818,8 +1819,8 @@
         },
         "mid_boss": {
           "health_solo": [
-            1021,
-            2042
+            2939,
+            5879
           ],
           "big_share": [
             0.546,
@@ -1832,8 +1833,8 @@
         },
         "boss": {
           "health_solo": [
-            4085,
-            8169
+            11757,
+            23514
           ],
           "big_share": [
             0.819,
@@ -1856,17 +1857,17 @@
             "graceful": 0.375,
             "murderous": 0.33
           },
-          "hit": 29.68,
+          "hit": 59.89,
           "speed": 2.365,
-          "dps": 70.19,
-          "over_plain": 3.38
+          "dps": 141.64,
+          "over_plain": 2.37
         },
         "ranged": {
           "bow": {
-            "limb": "knightmetal",
-            "hit": 23.83,
+            "limb": "moonhorn",
+            "hit": 29.01,
             "seconds": 1.1,
-            "dps": 21.66
+            "dps": 26.37
           },
           "gun": {
             "gun": "irons_artifice:blunderbuss",
@@ -1919,9 +1920,9 @@
       "melee": {
         "head": "moonhorn",
         "handle": "manyullyn",
-        "hit": 12.55,
+        "hit": 36.12,
         "speed": 1.75,
-        "dps": 21.96
+        "dps": 63.23
       },
       "armour": {
         "material": "moonhorn",
@@ -1934,8 +1935,8 @@
       "budgets": {
         "swarm": {
           "health": [
-            38.3,
-            76.6
+            110.2,
+            220.4
           ],
           "hits": [
             3.1,
@@ -1952,8 +1953,8 @@
         },
         "common": {
           "health": [
-            114.9,
-            200.2
+            330.6,
+            576.3
           ],
           "hits": [
             9.2,
@@ -1970,8 +1971,8 @@
         },
         "skirmisher": {
           "health": [
-            76.6,
-            153.2
+            220.4,
+            440.8
           ],
           "hits": [
             6.1,
@@ -1988,8 +1989,8 @@
         },
         "bruiser": {
           "health": [
-            306.3,
-            560.7
+            881.6,
+            1613.7
           ],
           "hits": [
             24.4,
@@ -2006,8 +2007,8 @@
         },
         "mid_boss": {
           "health_solo": [
-            1206,
-            2412
+            3472,
+            6945
           ],
           "big_share": [
             0.61,
@@ -2020,8 +2021,8 @@
         },
         "boss": {
           "health_solo": [
-            4824,
-            9647
+            13889,
+            27778
           ],
           "big_share": [
             0.9,
@@ -2044,17 +2045,17 @@
             "graceful": 0.375,
             "murderous": 0.33
           },
-          "hit": 30.81,
+          "hit": 62.17,
           "speed": 2.406,
-          "dps": 74.13,
-          "over_plain": 3.38
+          "dps": 149.59,
+          "over_plain": 2.37
         },
         "ranged": {
           "bow": {
-            "limb": "knightmetal",
-            "hit": 24.74,
+            "limb": "moonhorn",
+            "hit": 30.11,
             "seconds": 1.1,
-            "dps": 22.49
+            "dps": 27.38
           },
           "gun": {
             "gun": "irons_artifice:blunderbuss",
@@ -2114,6 +2115,8 @@
       "dps_all_in": 9.1,
       "damage_gap_all_in": 1.0,
       "health_gap_all_in": 1.0,
+      "damage_gap_melee": 1.0,
+      "damage_gap_bow": 0.53,
       "budgets": {
         "swarm": {
           "health": [
@@ -2180,6 +2183,8 @@
       "dps_all_in": 19.4,
       "damage_gap_all_in": 1.57,
       "health_gap_all_in": 1.33,
+      "damage_gap_melee": 1.32,
+      "damage_gap_bow": 0.48,
       "budgets": {
         "swarm": {
           "health": [
@@ -2246,6 +2251,8 @@
       "dps_all_in": 38.3,
       "damage_gap_all_in": 2.3,
       "health_gap_all_in": 1.19,
+      "damage_gap_melee": 1.26,
+      "damage_gap_bow": 0.37,
       "budgets": {
         "swarm": {
           "health": [
@@ -2312,6 +2319,8 @@
       "dps_all_in": 45.7,
       "damage_gap_all_in": 2.03,
       "health_gap_all_in": 1.19,
+      "damage_gap_melee": 0.97,
+      "damage_gap_bow": 0.29,
       "budgets": {
         "swarm": {
           "health": [
@@ -2378,6 +2387,8 @@
       "dps_all_in": 48.9,
       "damage_gap_all_in": 1.61,
       "health_gap_all_in": 1.15,
+      "damage_gap_melee": 1.06,
+      "damage_gap_bow": 0.25,
       "budgets": {
         "swarm": {
           "health": [
@@ -2444,6 +2455,8 @@
       "dps_all_in": 82.7,
       "damage_gap_all_in": 2.02,
       "health_gap_all_in": 1.59,
+      "damage_gap_melee": 0.89,
+      "damage_gap_bow": 0.35,
       "budgets": {
         "swarm": {
           "health": [
@@ -2510,6 +2523,8 @@
       "dps_all_in": 130.4,
       "damage_gap_all_in": 2.36,
       "health_gap_all_in": 1.48,
+      "damage_gap_melee": 1.06,
+      "damage_gap_bow": 0.29,
       "budgets": {
         "swarm": {
           "health": [
@@ -2569,13 +2584,15 @@
       "act": 7,
       "dps": 74.7,
       "effective_health": 74.8,
-      "dps_now": 18.02,
+      "dps_now": 24.16,
       "effective_health_now": 63.6,
-      "damage_gap": 0.24,
+      "damage_gap": 0.32,
       "health_gap": 0.85,
-      "dps_all_in": 135.7,
-      "damage_gap_all_in": 1.82,
+      "dps_all_in": 146.9,
+      "damage_gap_all_in": 1.97,
       "health_gap_all_in": 1.23,
+      "damage_gap_melee": 0.98,
+      "damage_gap_bow": 0.29,
       "budgets": {
         "swarm": {
           "health": [
@@ -2635,13 +2652,15 @@
       "act": 8,
       "dps": 100.8,
       "effective_health": 89.8,
-      "dps_now": 18.99,
+      "dps_now": 37.12,
       "effective_health_now": 63.6,
-      "damage_gap": 0.19,
+      "damage_gap": 0.37,
       "health_gap": 0.71,
-      "dps_all_in": 167.3,
-      "damage_gap_all_in": 1.66,
+      "dps_all_in": 200.5,
+      "damage_gap_all_in": 1.99,
       "health_gap_all_in": 1.19,
+      "damage_gap_melee": 0.97,
+      "damage_gap_bow": 0.23,
       "budgets": {
         "swarm": {
           "health": [
@@ -2701,13 +2720,15 @@
       "act": 9,
       "dps": 136.1,
       "effective_health": 107.7,
-      "dps_now": 20.79,
+      "dps_now": 59.84,
       "effective_health_now": 71.4,
-      "damage_gap": 0.15,
+      "damage_gap": 0.44,
       "health_gap": 0.66,
-      "dps_all_in": 229.6,
-      "damage_gap_all_in": 1.69,
+      "dps_all_in": 301.0,
+      "damage_gap_all_in": 2.21,
       "health_gap_all_in": 1.11,
+      "damage_gap_melee": 1.04,
+      "damage_gap_bow": 0.19,
       "budgets": {
         "swarm": {
           "health": [
@@ -2767,13 +2788,15 @@
       "act": 10,
       "dps": 183.8,
       "effective_health": 129.3,
-      "dps_now": 21.96,
+      "dps_now": 63.23,
       "effective_health_now": 71.4,
-      "damage_gap": 0.12,
+      "damage_gap": 0.34,
       "health_gap": 0.55,
-      "dps_all_in": 239.6,
-      "damage_gap_all_in": 1.3,
+      "dps_all_in": 315.0,
+      "damage_gap_all_in": 1.71,
       "health_gap_all_in": 0.93,
+      "damage_gap_melee": 0.81,
+      "damage_gap_bow": 0.15,
       "budgets": {
         "swarm": {
           "health": [
@@ -2891,33 +2914,33 @@
       "act": 9,
       "health": 4500.0,
       "window": [
-        4085,
-        8169
+        11757,
+        23514
       ],
-      "share_of_low": 1.1,
-      "verdict": "ok"
+      "share_of_low": 0.38,
+      "verdict": "low"
     },
     {
       "boss": "VohrYmTerat",
       "act": 9,
       "health": 4100.0,
       "window": [
-        4085,
-        8169
+        11757,
+        23514
       ],
-      "share_of_low": 1.0,
-      "verdict": "ok"
+      "share_of_low": 0.35,
+      "verdict": "low"
     },
     {
       "boss": "Kaplan",
       "act": 10,
       "health": 4850.0,
       "window": [
-        4824,
-        9647
+        13889,
+        27778
       ],
-      "share_of_low": 1.01,
-      "verdict": "ok"
+      "share_of_low": 0.35,
+      "verdict": "low"
     }
   ]
 }

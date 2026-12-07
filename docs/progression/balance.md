@@ -127,7 +127,16 @@ table now sets this all-in kit (the best single damage source plus constructs) a
   every act, fewest in Acts 7, 9 and 10 (four each).
 
 Still not counted (the output's "still_owed"): Create Gunsmithing's guns, Tinkers arrows' own heads, other spells
-and schools, gems and enchanting, and the verbs of trophy parts and Artefacts.
+and schools, gems and enchanting, the verbs of trophy parts and Artefacts, and Paraglider's Heart Containers.
+
+**Each class on the road (#2482, 2026-12-07).** Like Terraria's, the road is met by each class alone, not by the sum:
+the yardstick's "Gap melee" is the sword with the act's usual picks against the road, and "Gap bow" the longbow. The
+late heads now climb to it: starsteel 6 (Act 7), enderite 10.5 (Act 8) and moonhorn 18 (Acts 9 and 10, until a Reach
+metal is a Tinkers material), against manyullyn's 3.5, so the melee gap is 0.81 to 1.06 from Act 2 to Act 10 (1.32 at
+Act 1). Their limbs climb past knightmetal's too, so each act's best bow is its own material, but the bow alone stays
+near 0.2 of the road until Tinkers arrows' heads are counted. Health all-in stays 0.93 to 1.23 from Act 7 without
+new plate. Mobs and bosses still sit at today's windows: moving them to the target column is the next step, act by
+act, and the all-in sum (best class plus constructs, 1.7 to 2.4) says constructs stack on top of a class.
 
 ### 2. Budgets by role, rising steeply
 

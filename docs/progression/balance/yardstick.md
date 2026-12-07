@@ -14,10 +14,10 @@ and `budgets.json`. Do not edit: change the data. Plan: [../balance.md](../balan
 | 4 | 22 | steeleaf / scorchsteel | 8.8 | 1.67 | 14.7 | 16 (steel) | 8 | 4.6 | fire + |
 | 5 | 30 | manyullyn / manyullyn | 10.1 | 1.61 | 16.3 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
 | 6 | 38 | manyullyn / manyullyn | 10.5 | 1.64 | 17.2 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
-| 7 | 46 | starsteel / manyullyn | 10.8 | 1.66 | 18.0 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
-| 8 | 55 | starsteel / manyullyn | 11.2 | 1.69 | 19.0 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
-| 9 | 65 | moonhorn / manyullyn | 12.1 | 1.72 | 20.8 | 20 (moonhorn) | 12 | 2.8 | none |
-| 10 | 75 | moonhorn / manyullyn | 12.6 | 1.75 | 22.0 | 20 (moonhorn) | 12 | 2.8 | none |
+| 7 | 46 | starsteel / manyullyn | 14.5 | 1.66 | 24.2 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
+| 8 | 55 | enderite / manyullyn | 22.0 | 1.69 | 37.1 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
+| 9 | 65 | moonhorn / manyullyn | 34.8 | 1.72 | 59.8 | 20 (moonhorn) | 12 | 2.8 | none |
+| 10 | 75 | moonhorn / manyullyn | 36.1 | 1.75 | 63.2 | 20 (moonhorn) | 12 | 2.8 | none |
 
 ## Budgets in raw numbers
 
@@ -33,10 +33,10 @@ takes the role's hits and lands the role's share of 20 health. Ranges are the ro
 | 4 | 14-27 / 2.4-3.9 | 41-69 / 6.0-8.4 | 27-55 / 4.6-7.2 | 110-165 / 10.2-12.8 | 413-825 | 1650-3300 |
 | 5 | 18-35 / 4.2-6.4 | 53-88 / 9.2-12.3 | 35-71 / 7.4-10.8 | 142-212 / 14.4-17.5 | 514-1027 | 2055-4110 |
 | 6 | 20-41 / 4.6-7.0 | 62-102 / 10.0-13.3 | 41-82 / 8.0-11.7 | 164-246 / 15.5-18.8 | 604-1207 | 2414-4828 |
-| 7 | 24-47 / 5.1-7.6 | 71-118 / 10.8-14.4 | 47-95 / 8.7-12.7 | 189-284 / 16.7-20.2 | 708-1416 | 2833-5665 |
-| 8 | 27-55 / 5.6-8.3 | 82-137 / 11.7-15.5 | 55-110 / 9.5-13.7 | 220-329 / 18.0-21.8 | 834-1669 | 3337-6675 |
-| 9 | 33-66 / 6.5-9.8 | 99-165 / 14.0-18.7 | 66-132 / 11.3-16.5 | 264-432 / 21.8-25.0 | 1021-2042 | 4085-8169 |
-| 10 | 38-77 / 7.1-10.7 | 115-200 / 15.2-19.6 | 77-153 / 12.3-17.8 | 306-561 / 23.6-25.0 | 1206-2412 | 4824-9647 |
+| 7 | 32-64 / 5.1-7.6 | 95-159 / 10.8-14.4 | 64-127 / 8.7-12.7 | 254-381 / 16.7-20.2 | 949-1899 | 3798-7595 |
+| 8 | 54-107 / 5.6-8.3 | 161-268 / 11.7-15.5 | 107-215 / 9.5-13.7 | 429-644 / 18.0-21.8 | 1631-3262 | 6523-13047 |
+| 9 | 95-190 / 6.5-9.8 | 285-475 / 14.0-18.7 | 190-380 / 11.3-16.5 | 760-1244 / 21.8-25.0 | 2939-5879 | 11757-23514 |
+| 10 | 110-220 / 7.1-10.7 | 331-576 / 15.2-19.6 | 220-441 / 12.3-17.8 | 882-1614 / 23.6-25.0 | 3472-6945 | 13889-27778 |
 
 ## The target: a Terraria-shaped road
 
@@ -54,10 +54,10 @@ bosses move to them as each act's gear reaches its row.
 | 4 | 14.7 / 30.4 | 0.48 | 44 / 43 | 1.00 | 89-148 / 5.4-8.1 | 237-355 / 10.1-13.5 | 3415-6830 |
 | 5 | 16.3 / 41.0 | 0.40 | 64 / 52 | 1.22 | 134-223 / 7.3-10.9 | 357-536 / 13.6-18.1 | 5154-10308 |
 | 6 | 17.2 / 55.3 | 0.31 | 64 / 62 | 1.02 | 202-337 / 9.7-14.6 | 539-809 / 18.3-24.3 | 7779-15558 |
-| 7 | 18.0 / 74.7 | 0.24 | 64 / 75 | 0.85 | 305-508 / 13.1-19.6 | 814-1220 / 24.5-32.7 | 11741-23482 |
-| 8 | 19.0 / 100.8 | 0.19 | 64 / 90 | 0.71 | 460-767 / 17.5-26.3 | 1228-1842 / 32.9-43.8 | 17721-35442 |
-| 9 | 20.8 / 136.1 | 0.15 | 71 / 108 | 0.66 | 695-1158 / 23.5-35.3 | 1853-3034 / 44.1-53.9 | 26746-53492 |
-| 10 | 22.0 / 183.8 | 0.12 | 71 / 129 | 0.55 | 1049-1829 / 31.5-45.2 | 2797-5120 / 59.2-64.6 | 40368-80735 |
+| 7 | 24.2 / 74.7 | 0.32 | 64 / 75 | 0.85 | 305-508 / 13.1-19.6 | 814-1220 / 24.5-32.7 | 11741-23482 |
+| 8 | 37.1 / 100.8 | 0.37 | 64 / 90 | 0.71 | 460-767 / 17.5-26.3 | 1228-1842 / 32.9-43.8 | 17721-35442 |
+| 9 | 59.8 / 136.1 | 0.44 | 71 / 108 | 0.66 | 695-1158 / 23.5-35.3 | 1853-3034 / 44.1-53.9 | 26746-53492 |
+| 10 | 63.2 / 183.8 | 0.34 | 71 / 129 | 0.55 | 1049-1829 / 31.5-45.2 | 2797-5120 / 59.2-64.6 | 40368-80735 |
 
 ## Bosses against their window
 
@@ -71,9 +71,9 @@ the boss's trial, not a verdict: weak spots, part breaks and modifiers raise rea
 | FoundryKeeper | 4 | 1650 | 1650-3300 | 1.00 | ok | 3415-6830 |
 | SlagRegent | 5 | 2400 | 2055-4110 | 1.17 | ok | 5154-10308 |
 | GaleOrrery | 5 | 2100 | 2055-4110 | 1.02 | ok | 5154-10308 |
-| Selenarch | 9 | 4500 | 4085-8169 | 1.10 | ok | 26746-53492 |
-| VohrYmTerat | 9 | 4100 | 4085-8169 | 1.00 | ok | 26746-53492 |
-| Kaplan | 10 | 4850 | 4824-9647 | 1.01 | ok | 40368-80735 |
+| Selenarch | 9 | 4500 | 11757-23514 | 0.38 | low | 26746-53492 |
+| VohrYmTerat | 9 | 4100 | 11757-23514 | 0.35 | low | 26746-53492 |
+| Kaplan | 10 | 4850 | 13889-27778 | 0.35 | low | 40368-80735 |
 
 Vanilla for comparison: a zombie has 20 health and hits for 3 (Normal); an iron golem 100 and 7-21.
 
@@ -92,24 +92,26 @@ open; the reference bolt; the usual constructs; healing per fighting minute; hea
 | 4 | 32.2 (sharpness 2; rare) | 2.20 | 7.6 (ironwood) | 30.6 (blunderbuss) | 10.0 (7) | 16.7 (metal_golem (modulargolems:iron) x1) | 44 (10+13+20) | 23 (23) |
 | 5 | 36.7 (sharpness 3; rare) | 2.25 | 14.5 (knightmetal) | 31.7 (blunderbuss) | 11.5 (9) | 46.1 (metal_golem (twilightforest:knightmetal) x2) | 61 (11+27+23) | 26 (31.2) |
 | 6 | 58.9 (sharpness 3; epic) | 3.43 | 16.3 (knightmetal) | 32.8 (blunderbuss) | 11.9 (9) | 71.5 (metal_golem (modulargolems:netherite) x2) | 63 (11+28+24) | 29 (34.8) |
-| 7 | 61.8 (sharpness 3; epic) | 3.43 | 19.2 (knightmetal) | 33.9 (blunderbuss) | 12.9 (10) | 73.9 (metal_golem (modulargolems:sculk) x2) | 69 (11+28+30) | 29 (34.8) |
-| 8 | 65.1 (sharpness 3; epic) | 3.43 | 19.9 (knightmetal) | 35.1 (blunderbuss) | 13.4 (10) | 102.2 (metal_golem (legendary_monsters:obliterator) x2) | 72 (12+29+31) | 33.5 (40.2) |
-| 9 | 70.2 (sharpness 3; epic) | 3.38 | 21.7 (knightmetal) | 36.5 (blunderbuss) | 13.9 (10) | 159.4 (metal_golem (legendary_monsters:obliterator) x3) | 74 (12+30+32) | 33.5 (40.2) |
-| 10 | 74.1 (sharpness 3; epic) | 3.38 | 22.5 (knightmetal) | 37.9 (blunderbuss) | 14.5 (10) | 165.4 (metal_golem (legendary_monsters:obliterator) x3) | 77 (12+31+33) | 33.5 (40.2) |
+| 7 | 73.0 (sharpness 3; epic) | 3.02 | 21.9 (starsteel) | 33.9 (blunderbuss) | 12.9 (10) | 73.9 (metal_golem (modulargolems:sculk) x2) | 69 (11+28+30) | 29 (34.8) |
+| 8 | 98.3 (sharpness 3; epic) | 2.65 | 23.6 (enderite) | 35.1 (blunderbuss) | 13.4 (10) | 102.2 (metal_golem (legendary_monsters:obliterator) x2) | 72 (12+29+31) | 33.5 (40.2) |
+| 9 | 141.6 (sharpness 3; epic) | 2.37 | 26.4 (moonhorn) | 36.5 (blunderbuss) | 13.9 (10) | 159.4 (metal_golem (legendary_monsters:obliterator) x3) | 74 (12+30+32) | 33.5 (40.2) |
+| 10 | 149.6 (sharpness 3; epic) | 2.37 | 27.4 (moonhorn) | 37.9 (blunderbuss) | 14.5 (10) | 165.4 (metal_golem (legendary_monsters:obliterator) x3) | 77 (12+31+33) | 33.5 (40.2) |
 
-| Act | DPS all-in / target | Gap all-in | Gap plain | Health gap all-in | Health gap plain |
-|---|---|---|---|---|---|
-| 0 | 9.1 / 9.1 | 1.00 | 1.00 | 1.00 | 1.00 |
-| 1 | 19.4 / 12.3 | 1.57 | 0.98 | 1.33 | 1.33 |
-| 2 | 38.3 / 16.7 | 2.30 | 0.75 | 1.19 | 1.11 |
-| 3 | 45.7 / 22.5 | 2.03 | 0.58 | 1.19 | 1.11 |
-| 4 | 48.9 / 30.4 | 1.61 | 0.48 | 1.15 | 1.00 |
-| 5 | 82.7 / 41.0 | 2.02 | 0.40 | 1.59 | 1.22 |
-| 6 | 130.4 / 55.3 | 2.36 | 0.31 | 1.48 | 1.02 |
-| 7 | 135.7 / 74.7 | 1.82 | 0.24 | 1.23 | 0.85 |
-| 8 | 167.3 / 100.8 | 1.66 | 0.19 | 1.19 | 0.71 |
-| 9 | 229.6 / 136.1 | 1.69 | 0.15 | 1.11 | 0.66 |
-| 10 | 239.6 / 183.8 | 1.30 | 0.12 | 0.93 | 0.55 |
+Gap melee is the sword with its picks alone, gap bow the longbow alone: each class against the road (#2482).
+
+| Act | DPS all-in / target | Gap all-in | Gap plain | Gap melee | Gap bow | Health gap all-in | Health gap plain |
+|---|---|---|---|---|---|---|---|
+| 0 | 9.1 / 9.1 | 1.00 | 1.00 | 1.00 | 0.53 | 1.00 | 1.00 |
+| 1 | 19.4 / 12.3 | 1.57 | 0.98 | 1.32 | 0.48 | 1.33 | 1.33 |
+| 2 | 38.3 / 16.7 | 2.30 | 0.75 | 1.26 | 0.37 | 1.19 | 1.11 |
+| 3 | 45.7 / 22.5 | 2.03 | 0.58 | 0.97 | 0.29 | 1.19 | 1.11 |
+| 4 | 48.9 / 30.4 | 1.61 | 0.48 | 1.06 | 0.25 | 1.15 | 1.00 |
+| 5 | 82.7 / 41.0 | 2.02 | 0.40 | 0.89 | 0.35 | 1.59 | 1.22 |
+| 6 | 130.4 / 55.3 | 2.36 | 0.31 | 1.06 | 0.29 | 1.48 | 1.02 |
+| 7 | 146.9 / 74.7 | 1.97 | 0.32 | 0.98 | 0.29 | 1.23 | 0.85 |
+| 8 | 200.5 / 100.8 | 1.99 | 0.37 | 0.97 | 0.23 | 1.19 | 0.71 |
+| 9 | 301.0 / 136.1 | 2.21 | 0.44 | 1.04 | 0.19 | 1.11 | 0.66 |
+| 10 | 315.0 / 183.8 | 1.71 | 0.34 | 0.81 | 0.15 | 0.93 | 0.55 |
 
 Later gear: prefab plans opening by act 0: 5, 1: 23, 2: 23, 3: 24, 4: 8, 5: 22, 6: 9, 7: 4, 8: 31, 9: 4, 10: 4; starsteel (Tinkers, Act 7); platinum not a Tinkers material yet; tungsten not a Tinkers material yet.
 
@@ -120,3 +122,4 @@ Later gear: prefab plans opening by act 0: 5, 1: 23, 2: 23, 3: 24, 4: 8, 5: 22, 
 - spells other than the reference bolt, and schools' damage types
 - Apotheosis gems and enchanting
 - trophy parts' and Artefacts' verbs (their damage is a verb, not a number)
+- Paraglider's Heart Containers (up to 10 more hearts from Spirit Orbs; their pacing by act is open, #2482)

@@ -32,7 +32,8 @@ ACTS = range(11)
 ARMOUR_SLOTS = ("helmet", "chestplate", "leggings", "boots")
 STILL_OWED = ["Create Gunsmithing's guns (numbers in code, not read)", "Tinkers arrows' own heads and fletching",
               "spells other than the reference bolt, and schools' damage types", "Apotheosis gems and enchanting",
-              "trophy parts' and Artefacts' verbs (their damage is a verb, not a number)"]
+              "trophy parts' and Artefacts' verbs (their damage is a verb, not a number)",
+              "Paraglider's Heart Containers (up to 10 more hearts from Spirit Orbs; their pacing by act is open, #2482)"]
 
 
 def jar_path():
@@ -210,7 +211,11 @@ def target(rows, cfg):
                     "damage_gap": round(r["melee"]["dps"] / dps, 2),
                     "health_gap": round(effective_health(r, ref) / ehp, 2),
                     "dps_all_in": round(all_in(r, ref)[0], 1), "damage_gap_all_in": round(all_in(r, ref)[0] / dps, 2),
-                    "health_gap_all_in": round(all_in(r, ref)[1] / ehp, 2), "budgets": roles})
+                    "health_gap_all_in": round(all_in(r, ref)[1] / ehp, 2),
+                    # each class alone against the road, as Terraria's classes each reach it (#2482)
+                    "damage_gap_melee": round(r["owed"]["melee"]["dps"] / dps, 2),
+                    "damage_gap_bow": round((r["owed"]["ranged"]["bow"] or {}).get("dps", 0.0) / dps, 2),
+                    "budgets": roles})
     return out
 
 
@@ -328,9 +333,12 @@ def owed_table(data):
         lines.append(f"| {r['act']} | {m['dps']:.1f} ({picks}; {m['affix_rarity'] or 'no affixes'}) | {m['over_plain']:.2f} | {bow} | {gun} | "
                      f"{mg['dps']:.1f} ({mg['spell_level']}) | {sm['dps']:.1f} ({sm['construct'] or 'none'} x{sm['count']}) | "
                      f"{h['per_minute']:.0f} ({h['food']:.0f}+{h['brew']:.0f}+{h['warding']:.0f}) | {ht['health']:g} ({ht['health_with_flask']:g}) |")
-    lines += ["", "| Act | DPS all-in / target | Gap all-in | Gap plain | Health gap all-in | Health gap plain |", "|---|---|---|---|---|---|"]
+    lines += ["", "Gap melee is the sword with its picks alone, gap bow the longbow alone: each class against the road (#2482).", "",
+              "| Act | DPS all-in / target | Gap all-in | Gap plain | Gap melee | Gap bow | Health gap all-in | Health gap plain |",
+              "|---|---|---|---|---|---|---|---|"]
     for t in data["target"]:
         lines.append(f"| {t['act']} | {t['dps_all_in']:.1f} / {t['dps']:.1f} | {t['damage_gap_all_in']:.2f} | {t['damage_gap']:.2f} | "
+                     f"{t['damage_gap_melee']:.2f} | {t['damage_gap_bow']:.2f} | "
                      f"{t['health_gap_all_in']:.2f} | {t['health_gap']:.2f} |")
     lg = data["later_gear"]
     lines += ["", "Later gear: prefab plans opening by act " + ", ".join(f"{k}: {v}" for k, v in lg["prefab_plans_by_act"].items()) +
