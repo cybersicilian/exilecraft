@@ -5,19 +5,19 @@ iceandfire,iceandfire:creative_dragon_meal,,item,0,Creative only,,,,hide,datapac
 iceandfire,iceandfire:dragon_debug_stick,,item,0,Creative only,,,,hide,datapack,,
 iceandfire,iceandfire:weezer_blue_album,,item,0,A joke disc; not offered,,,,cut,datapack,nothing (a joke disc),Out of tone
 iceandfire,iceandfire:cannoli,,item,0,A joke food; not offered,,,,cut,datapack,nothing (a joke food),Out of tone
-iceandfire,mob:iceandfire:fire_dragon,Fire Dragon,boss,5,"Young in a fire dragon cave from the Overworld bosses act; grown (elder) dragons from Act 8; optional hunt, never an act's required boss; level band 360-450",,,,keep,config,,"Growth stages (mobs-for-scaling P3): same model at stages, young met first, elders two acts on. Body verb: fire breath that burns the ground"
-iceandfire,mob:iceandfire:ice_dragon,Ice Dragon,boss,5,Young in an ice dragon cave in snowy mountains from Act 5; elders Act 8; level band 360-450,,,,keep,config,,Body verb: frost breath that freezes water and slows
-iceandfire,mob:iceandfire:lightning_dragon,Lightning Dragon,boss,5,Young in a lightning dragon cave in dry mountains and savanna from Act 5; elders Act 8; level band 360-450,,,,keep,config,,Body verb: a chained bolt that arcs between blocks and metal
+iceandfire,mob:iceandfire:fire_dragon,Fire Dragon,boss,5,"Young in a fire dragon cave from the Overworld bosses act; grown (elder) dragons from Act 8; optional hunt, never an act's required boss; level band 360-450",,,,keep,core-hook,,"Growth stages (mobs-for-scaling P3): same model at stages, young met first, elders two acts on. Body verb: fire breath that burns the ground. Age by level: exile/mob_stages/iceandfire.json (MobStages, #2497); riding held to Act 8 (ActUses)"
+iceandfire,mob:iceandfire:ice_dragon,Ice Dragon,boss,5,Young in an ice dragon cave in snowy mountains from Act 5; elders Act 8; level band 360-450,,,,keep,core-hook,,"Body verb: frost breath that freezes water and slows. Age by level: exile/mob_stages/iceandfire.json (MobStages, #2497); riding held to Act 8 (ActUses)"
+iceandfire,mob:iceandfire:lightning_dragon,Lightning Dragon,boss,5,Young in a lightning dragon cave in dry mountains and savanna from Act 5; elders Act 8; level band 360-450,,,,keep,core-hook,,"Body verb: a chained bolt that arcs between blocks and metal. Age by level: exile/mob_stages/iceandfire.json (MobStages, #2497); riding held to Act 8 (ActUses)"
 iceandfire,mob:iceandfire:black_frost_dragon,Black Frost Dragon,mob,8,Decorative variant; spawns with the elder stage only,,,,hide,datapack,,Variant folds under the Ice Dragon
 iceandfire,iceandfire:dragon_egg,Dragon egg,item,5,"Taken from a cave's hoard; hatches on a warm or cold or charged block, young in a nest",,,,keep,config,,Raising a young dragon is the road; riding waits for Act 8
 iceandfire,iceandfire:dragonegg,Dragon egg (item),item,5,Taken from a cave's hoard,,,,keep,none,,
-iceandfire,iceandfire:dragon_flute,Dragon flute,item,8,Calls a tamed dragon; riding a dragon opens at Act 8,,,,gate,config,,"Flight stays Act 8 (finite early, mounts)"
+iceandfire,iceandfire:dragon_flute,Dragon flute,item,8,Calls a tamed dragon; riding a dragon opens at Act 8,,,,gate,core-hook,,"Held to Act 8 by exile/act_uses/iceandfire.json (ActUses, #2497); the three summoning crystals too"
 iceandfire,iceandfire:dragon_horn*,Dragon horns,item,8,Dropped by elder dragons; commands tamed dragons,,,,keep,none,,
 iceandfire,iceandfire:dragon_meal,Dragon meal,item,5,Feeds a young dragon,,,,keep,none,,
 iceandfire,iceandfire:sickly_dragon_meal,Sickly dragon meal,item,5,Cures a sick dragon,,,,keep,none,,
 iceandfire,iceandfire:dragon_seeker,Dragon seekers,item,0,A compass to dens; the Ledger and scouting do this,,,,hide,datapack,,Seeker items (all tiers) are not offered
 iceandfire,iceandfire:*_dragon_seeker,Dragon seekers,item,0,A compass to dens,,,,hide,datapack,,
-iceandfire,iceandfire:summoning_crystal_*,Summoning crystals,item,8,Binds a tamed dragon to a crystal for storage,,,,keep,none,,
+iceandfire,iceandfire:summoning_crystal_*,Summoning crystals,item,8,Binds a tamed dragon to a crystal for storage,,,,gate,core-hook,,
 iceandfire,iceandfire:*_dragon_blood,Dragon blood,item,5,Dropped by dragons; quenches dragonsteel at the dragonforge,,,,keep,none,,
 iceandfire,iceandfire:*_dragon_heart,Dragon heart,item,8,Dropped by elder dragons; chemistry and enchanting reagent,,,,keep,none,,
 iceandfire,iceandfire:*_dragon_flesh,Dragon flesh,item,5,Dropped by dragons; a meat and a dragon's food,,,,keep,none,,

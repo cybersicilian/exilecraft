@@ -1,0 +1,11 @@
+{
+  "_comment": "Ice and Fire's dragons by level (docs/progression/families/dragons.md, #2497): a wild dragon is as old as the act it meets you in. Cave dragons (level band 360-450, Act 5) are 30 days, a young stage; roost dragons (650-750, Act 8) are 100 days, near full grown. AgeTicks is the mod's own saved age (24000 ticks a day). Tamed dragons and hatchlings keep the age they have.",
+  "stages": [
+    { "entity": "iceandfire:fire_dragon", "key": "AgeTicks", "scale": 24000, "skip_if_true": ["TamedDragon"],
+      "by_level": [ { "to": 450, "value": 30 }, { "to": 650, "value": 60 }, { "to": 1000, "value": 100 } ] },
+    { "entity": "iceandfire:ice_dragon", "key": "AgeTicks", "scale": 24000, "skip_if_true": ["TamedDragon"],
+      "by_level": [ { "to": 450, "value": 30 }, { "to": 650, "value": 60 }, { "to": 1000, "value": 100 } ] },
+    { "entity": "iceandfire:lightning_dragon", "key": "AgeTicks", "scale": 24000, "skip_if_true": ["TamedDragon"],
+      "by_level": [ { "to": 450, "value": 30 }, { "to": 650, "value": 60 }, { "to": 1000, "value": 100 } ] }
+  ]
+}

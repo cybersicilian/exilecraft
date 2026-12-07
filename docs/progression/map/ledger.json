@@ -7199,7 +7199,7 @@
 ["dragons","iceandfire:sickly_dragon_meal","Sickly dragon meal","item",5,"Cures a sick dragon","keep","","","",""],
 ["dragons","iceandfire:dragon_seeker","Dragon seekers","item",0,"A compass to dens; the Ledger and scouting do this","hide","","","",""],
 ["dragons","iceandfire:*_dragon_seeker","Dragon seekers","item",0,"A compass to dens","hide","","","",""],
-["dragons","iceandfire:summoning_crystal_*","Summoning crystals","item",8,"Binds a tamed dragon to a crystal for storage","keep","","","",""],
+["dragons","iceandfire:summoning_crystal_*","Summoning crystals","item",8,"Binds a tamed dragon to a crystal for storage","gate","","","",""],
 ["dragons","iceandfire:*_dragon_blood","Dragon blood","item",5,"Dropped by dragons; quenches dragonsteel at the dragonforge","keep","","","",""],
 ["dragons","iceandfire:*_dragon_heart","Dragon heart","item",8,"Dropped by elder dragons; chemistry and enchanting reagent","keep","","","",""],
 ["dragons","iceandfire:*_dragon_flesh","Dragon flesh","item",5,"Dropped by dragons; a meat and a dragon's food","keep","","","",""],
