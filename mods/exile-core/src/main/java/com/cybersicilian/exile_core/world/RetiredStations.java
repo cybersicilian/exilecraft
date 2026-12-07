@@ -78,8 +78,8 @@ public final class RetiredStations {
             new Retired(STONECUTTERS, () -> named("chipped", "mason_table")),
             new Retired(LOOMS, () -> named("chipped", "loom_table")),
             new Retired(CARTOGRAPHY, () -> named("handcrafted", "oak_desk")),
-            new Retired(GRINDSTONES, () -> named("tconstruct", "tinker_station")),
-            new Retired(FLETCHING, () -> named("tconstruct", "tinker_station")),
+            new Retired(GRINDSTONES, RetiredStations::assemblyBenches),
+            new Retired(FLETCHING, RetiredStations::assemblyBenches),
             new Retired(ANVILS, () -> both(named("exile_tinkers", "iron_anvil"), named("tconstruct", "modifier_worktable"))),
             new Retired(SMITHING, () -> named("tconstruct", "tinker_station")));
 
@@ -93,6 +93,14 @@ public final class RetiredStations {
     /** Both lists, or nothing when either is missing (half a hint points nowhere useful). */
     private static List<ItemLike> both(List<ItemLike> a, List<ItemLike> b) {
         return a.isEmpty() || b.isEmpty() ? List.of() : java.util.stream.Stream.concat(a.stream(), b.stream()).toList();
+    }
+
+    /**
+     * Where salvage and arrows went (#2415): an assembly bench, shown as the first one a player has (a crafting stump)
+     * and the Tinker Station, so the ghost reads as "a bench" rather than one particular block.
+     */
+    private static List<ItemLike> assemblyBenches() {
+        return both(named("exile_core", "oak_crafting_stump"), named("tconstruct", "tinker_station"));
     }
 
     /** The smoking station where Let's Do Smoker is loaded, else the Cook's table. */

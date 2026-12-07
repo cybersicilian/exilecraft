@@ -1,26 +1,41 @@
 # Diegetics test kit
 
 A data pack with one function per group of hand-worked stations. Each sets creative mode and gives everything that
-group needs; `furnaces`, `forging`, `machines`, `apothecary` and `cooks_kitchen` also place blocks around you, so
-stand on open ground.
+group needs. The kits marked *builds* also place blocks around you, so stand on open ground. Start with
+`/function diegetics:help`: it lists every kit, and clicking a line runs it.
 
 | Command | What it sets up |
 |---|---|
-| `/function diegetics:cues` | The cue kit, a campfire and the clock stopped at noon |
+| `/function diegetics:help` | The list of kits, each clickable |
+| `/function diegetics:survival` | Back to survival with the clock running, to see wear and spent stacks as a player does |
+| `/function diegetics:cues` | Plays every cue once (`/exile cues`), with a campfire and the clock stopped at noon |
 | `/function diegetics:stump` | Stump, a knife and logs to cut one from, workbench and recipe cards |
 | `/function diegetics:knapping` | Knapping, carving and putting a tool together on a stump |
-| `/function diegetics:grindstone` | Grindstone and fletching table (put the pickaxe together first) |
+| `/function diegetics:grindstone` | Salvage and arrows on an assembly bench (stump or Tinker Station). The vanilla grindstone and fletching table are cut (#2415); a placed one shows a ghost of the benches |
 | `/function diegetics:pottery` | Pinching clay, firing it, the bow drill and casting a mould |
-| `/function diegetics:furnaces` | A brick kiln and a blast furnace, built beside you |
-| `/function diegetics:forging` | Anvils and a sledge hammer, with lava and quenching water placed beside you |
+| `/function diegetics:furnaces` | *Builds* a brick kiln and a blast furnace |
+| `/function diegetics:forging` | *Builds* a stone, iron and steel anvil, a lit campfire, a lava pit and a water pit to quench in |
 | `/function diegetics:guns` | Gun parts, the vise, a sledge hammer and sockets (gems: the Apotheosis creative tab) |
 | `/function diegetics:kitchen` | Prep table, pot, board, keg, hide rack and salt pan |
+| `/function diegetics:cooks_kitchen` | *Builds* Cooking's station 3 blocks north: the Cook's Table with a stove and pot, oven, campfire, smoking station, ice, prep table, cutting board, keg, cheese cask and a chest of ingredients |
 | `/function diegetics:lab` | The chemist's bench and its apparatus (light the campfire touching them) |
 | `/function diegetics:alchemy` | Cauldrons, paddle, ladle, bellows and the alchemy bench |
-| `/function diegetics:apothecary` | Alchemy's multiblock station, built 3 blocks south: the Alchemy bench (its hub), a drying rack, an iron and a clay cauldron over lit campfires, and a chest of reagents and finishers; with the paddle, ladle, bellows, mortar and water |
-| `/function diegetics:cooks_kitchen` | Cooking's multiblock station, built 3 blocks north: the Cook's Table with a stove and pot, oven, lit campfire, smoker, ice, prep table, cutting board, keg, cheese cask and a chest of ingredients |
-| `/function diegetics:storage` | Crates, posts, racks, the breaker and heater, and stone carving |
-| `/function diegetics:machines` | Satiscraftory and Manifold machines, with an ore floor laid 6 below you |
+| `/function diegetics:apothecary` | *Builds* Alchemy's station 3 blocks south: the Alchemy bench (its hub), a drying rack, an iron and a clay cauldron over lit campfires, and a chest of reagents and finishers; with the paddle, ladle, bellows, mortar and water |
+| `/function diegetics:storage` | Work crates, a stockpile (posts, cordage), gear racks, ammo stores, rod holder, memorial carving |
+| `/function diegetics:wiring` | Four wire colours, facades, breaker, heater, a wrench and creative power |
+| `/function diegetics:market` | Beads, market stall, Town Ledger and charter, export post, toll post, goods to sell |
+| `/function diegetics:critters` | Butterfly nets (any critter) and a brush for gilt |
+| `/function diegetics:genomics` | *Builds* a watered plot; the Breeder's Loupe and seeds |
+| `/function diegetics:explosives` | *Builds* a target wall 10 east; charges in plain, sticky and bouncy casings |
+| `/function diegetics:machines` | *Builds* an ore floor 6 below you; Satiscraftory and Manifold machines |
+
+The kits give only items the pack keeps. Cut items (flint and steel, the vanilla furnace, smoker, anvil, grindstone,
+fletching table, shears, fishing rod) give way to what replaced them. Check after editing a kit (no unknown or cut
+ids):
+
+```bash
+python3 tools/diegetics/check.py
+```
 
 It stands outside `datapacks/` on purpose: everything there ships to players. Install it in a test instance, then run
 `/reload` in the world (a new world picks it up by itself):

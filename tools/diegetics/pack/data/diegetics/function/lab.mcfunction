@@ -14,4 +14,4 @@ give @s chemlib:mercury_sulfide_dust 8
 give @s minecraft:water_bucket 4
 give @s minecraft:campfire 4
 give @s minecraft:coal 64
-give @s minecraft:flint_and_steel
+give @s tconstruct:flint_and_brick

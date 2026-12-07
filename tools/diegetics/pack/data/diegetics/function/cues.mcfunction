@@ -6,4 +6,4 @@ exile cues
 give @s exile_tinkers:loose_granite 16
 give @s minecraft:campfire 4
 give @s minecraft:coal 64
-give @s minecraft:flint_and_steel
+give @s tconstruct:flint_and_brick

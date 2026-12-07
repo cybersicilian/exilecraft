@@ -18,4 +18,4 @@ give @s twilightforest:oak_drying_rack 2
 give @s exile_core:raw_hide 4
 give @s exile_core:salt_pan
 give @s minecraft:water_bucket 4
-give @s minecraft:flint_and_steel
+give @s tconstruct:flint_and_brick
