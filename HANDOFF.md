@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-03: **Structure trees ([#1735](https://github.com/cybersicilian/exilecraft/issues/1735)) remain open.** The building-art exception is explicit in DESIGN-CALLS; no templates were changed. The scoped plan and jar/download limitation are in [structure-trees-1735.md](docs/progression/structure-trees-1735.md).
+2026-12-03: **Structure trees ([#1735](https://github.com/cybersicilian/exilecraft/issues/1735)) remain open.** The building-art exception is explicit in DESIGN-CALLS. Four optional static-tree entries were removed from pinned pools; the other pieces and fresh-world verification remain. The asset findings and continuation are in [structure-trees-1735.md](docs/progression/structure-trees-1735.md).
 
 2026-12-03: **The hive: the Outlands' burrows lead down into the biter world, now the globe's layer at 1:2; the dimension gate is cut ([#1952](https://github.com/cybersicilian/exilecraft/issues/1952)); compiled, not seen.** Ian: biter nests scattered round the world are the doors to the biter world, which lies between the crust and the Undergarden and opens onto it. By card, burrows only in the Outlands (Act 7) and the gate cut. Exile Wilderness `world/globe`: `GlobeLayers.HIVE` (1:2, its floor opens one way onto the Undergarden), `Burrows` (a mud-and-bone mound, three MineTorio spawners, a 3x3 shaft with an unseen mouth; the hive's burrow is dug on first arrival), `DeliberateTravel` (past MineTorio's own travel guard), world update `hive_burrows` (epoch 3). Gate, gate frame and Biter Frame cut; nest horn, worm resin and carapace are alchemy ingredients. [docs/globe.md](docs/globe.md) § Burrows.
 
