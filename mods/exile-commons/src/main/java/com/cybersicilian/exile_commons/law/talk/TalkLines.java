@@ -18,7 +18,8 @@ public final class TalkLines {
     // Buttons.
     public static final String BRIBE = k("bribe"), THREATEN = k("threaten"), LIE = k("lie"), LIE_SURE = k("lie_sure"),
             FAVOUR = k("favour"), LAW = k("law"), TRADES = k("trades"), RETURN = k("return"), AMENDS = k("amends"),
-            BLAME = k("blame"), KNOW_A_GUY = k("know_a_guy"), BACK_ROOM = k("back_room");
+            BLAME = k("blame"), KNOW_A_GUY = k("know_a_guy"), BACK_ROOM = k("back_room"), TALL_TALE = k("tall_tale"),
+            BANKRUPTCY = k("bankruptcy");
     // Said when a button is stale (the moment it was for has passed).
     public static final String ANYTHING = k("anything");
     // A witness.
@@ -30,6 +31,8 @@ public final class TalkLines {
     // Fencing's asks.
     public static final String GUY_DONE = k("know_a_guy.done"), GUY_NONE = k("know_a_guy.none"),
             BACK_ROOM_DONE = k("back_room.done");
+    // Ways out: Tall Tale and Bankruptcy.
+    public static final String TALL_TALE_DONE = k("tall_tale.done"), BANKRUPTCY_DONE = k("bankruptcy.done");
     // The law here, as a posted page.
     public static final String LAW_TITLE = k("law.title"), LAW_KIND = k("law.kind"), LAW_FREE = k("law.free"),
             LAW_COST = k("law.cost"), LAW_YOU = k("law.you"), LAW_YOU_CLEAN = k("law.you_clean"),

@@ -59,8 +59,8 @@
           "name": "Tall Tale",
           "text": "a townsperson you spin a story to spreads it, and the guards go looking in the wrong place",
           "level": 25,
-          "needs": "",
-          "how": "Tell a townsperson a story and they spread it while the guards look in the wrong place."
+          "needs": "a townsperson who doesn't dislike you",
+          "how": "In a town where you have heat, tell a townsperson a story: the watch looks the wrong way for two minutes. Once a day in each town."
         },
         {
           "id": "lost_my_way",
@@ -84,7 +84,7 @@
           "text": "before a hall's court, your word outweighs one witness",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: before a hall's court, your word outweighs one witness."
+          "how": "Works by itself: a crime only one townsperson saw is your word against theirs, and no report is made."
         }
       ]
     }

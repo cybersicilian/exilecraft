@@ -19,7 +19,7 @@ import net.neoforged.bus.api.IEventBus;
  *       "You saw nothing", a trusted friend's favour, Give it back;</li>
  *   <li>everyone else offers The law here ({@link LawHere}), Who trades in this? while you hold something
  *       ({@link Trades}), Give it back and Make amends where they fit ({@link Amends}), and Fencing's asks of a
- *       tavern keeper and a fence ({@link Underworld}).</li>
+ *       tavern keeper and a fence ({@link Underworld}), and Tall Tale and Bankruptcy ({@link WaysOut}).</li>
  * </ul>
  * Gifts stay Exile Legends' (a plain use with a liked item); a gift's regard is what opens a witness's favour.
  */
@@ -52,6 +52,7 @@ public final class LawTalk {
             Amends.returnOption(a).ifPresent(out::add);
             Amends.amendsOption(a).ifPresent(out::add);
             Underworld.options(a, out);
+            WaysOut.options(a, out);
             return out;
         }
 
@@ -82,7 +83,8 @@ public final class LawTalk {
             case Trades.TRADES -> Optional.of(Trades.ask(a));
             case Amends.RETURN -> Optional.of(Amends.giveBack(a, false));
             case Amends.AMENDS -> Optional.of(Amends.makeAmends(a));
-            default -> Underworld.answer(a, option).or(() -> Optional.of(Ask.line(TalkLines.ANYTHING)));
+            default -> Underworld.answer(a, option).or(() -> WaysOut.answer(a, option))
+                    .or(() -> Optional.of(Ask.line(TalkLines.ANYTHING)));
         };
     }
 }

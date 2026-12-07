@@ -83,19 +83,23 @@ final class Witnesses {
         long now = Law.now(level);
         UUID report = UUID.randomUUID();
         Entity first = null;   // the card on talking a witness round stands by the first one
-        for (Townsperson w : witnesses) {
+        List<Townsperson> telling = new ArrayList<>();
+        for (Townsperson w : witnesses) {   // Lying 40: a guard shows a trespasser the way out instead
+            if (!LawPerks.lostMyWay(crime, w, level.getEntity(w.id), offender)) telling.add(w);
+        }
+        boolean outweighed = LawPerks.wordOfHonour(offender, telling.size());   // Lying 90: one word against one
+        for (Townsperson w : telling) {
             boolean firstTime = !law.carries(w.id, crime.offender());
             Entity seen = level.getEntity(w.id);
-            if (LawPerks.lostMyWay(crime, w, seen, offender)) continue;   // Lying 40: shown the way out instead
             double noticed = seen instanceof LivingEntity eyes && offender != null
                     ? Math.max(0.5, ExileServices.sight().noticed(eyes, offender)) : 1;
             long due = now + (Duties.GUARD.equals(w.profession) ? 0 : LawRules.CARRY_TICKS);
-            law.add(new Law.Pending(UUID.randomUUID(), town.settlement.id, w.id, crime.offender(), crime, noticed, due), report);
+            if (!outweighed) law.add(new Law.Pending(UUID.randomUUID(), town.settlement.id, w.id, crime.offender(), crime, noticed, due), report);
             feel(w, victim, crime);
             if (firstTime && seen != null) notice(level, seen, crime.kind());
             if (first == null && seen != null) first = seen;
         }
-        if (offender != null) ExileHints.fire(offender, Law.HINT, "seen",
+        if (offender != null && !outweighed) ExileHints.fire(offender, Law.HINT, "seen",
                 first == null ? com.cybersicilian.exile_core.hints.HintTip.Where.NOWHERE : com.cybersicilian.exile_core.hints.HintTip.Where.of(first));
         carry(server, now);   // a guard carries it at once
     }

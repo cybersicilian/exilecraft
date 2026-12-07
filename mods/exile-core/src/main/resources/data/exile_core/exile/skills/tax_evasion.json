@@ -78,8 +78,8 @@
           "name": "Bankruptcy",
           "text": "once a year, wipe every fine and debt you owe one holding, at the price of a mark there",
           "level": 90,
-          "needs": "",
-          "how": "Once a year, wipe every fine and debt you owe one holding, at the price of a mark there."
+          "needs": "a guard",
+          "how": "Once a year, tell a town's guard you can't pay: your heat and warrants there are wiped, and you stay a Suspect there."
         }
       ]
     }

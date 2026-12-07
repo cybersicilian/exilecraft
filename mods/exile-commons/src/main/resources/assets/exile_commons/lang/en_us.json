@@ -612,5 +612,12 @@
   "exile_commons.lodging.placed": "%s moves to %s",
   "_file": "mods/exile-commons/src/main/resources/assets/exile_commons/lang/en_us.json",
   "exile_commons.topic.work.preserver.1": "Three cool days on the hook and it keeps all winter.",
-  "exile_commons.topic.work.preserver.2": "Salt it, hang it, leave it be. Patience is the whole craft."
+  "exile_commons.topic.work.preserver.2": "Salt it, hang it, leave it be. Patience is the whole craft.",
+  "_target": "mods/exile-commons/src/main/resources/assets/exile_commons/lang/en_us.json",
+  "exile_commons.law_talk.tall_tale": "Heard what happened down by the docks?",
+  "exile_commons.law_talk.tall_tale.done": "No! I'll tell everyone. The guards will want to hear that too.",
+  "exile_commons.law_talk.bankruptcy": "I can't pay. I've nothing left.",
+  "exile_commons.law_talk.bankruptcy.done": "Nothing to take, then. Your slate's wiped, but we'll remember your face.",
+  "exile_commons.watch.option.bankrupt": "\"I can't pay. I've nothing left.\"",
+  "exile_commons.watch.bankrupt": "Nothing to take, then. Your slate's wiped, but we'll remember your face."
 }

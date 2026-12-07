@@ -140,8 +140,8 @@ Not wired (each needs more than the talk box; open as issues):
 - Intimidation: Loom (20) is unclear beside Threaten itself (a design call), Shakedown (45, shops), Make an Example
   (70, combat), Protection (99), Good Cop (30, groupmates), Warning Shot (50), Leave Town (70, a witness's schedule),
   Bogeyman (90, rumours).
-- Lying: Alibi's groupmate half, Wrong Guy (70) and Seeds of Doubt (70) at report time (the law core), Wasn't Me
-  (15), Tall Tale (30), Lost My Way (50, guards), Word of Honour (90, courts).
+- Lying: Alibi's groupmate half and Wrong Guy (70) at report time (the law core). Wasn't Me, Lost My Way, Seeds of
+  Doubt, Tall Tale and Word of Honour are wired (#2629: `law/LawPerks`, `law/talk/WaysOut`, `Witnesses.report`).
 - Gift Giving: a liked gift to a townsperson trains nothing yet, and Wish List (45) has no hook.
 
 ## Decisions (lean calls, 2026-12-02)

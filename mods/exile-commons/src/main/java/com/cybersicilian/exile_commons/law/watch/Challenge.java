@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.crime.Persuasion.Approach;
 import com.cybersicilian.exile.rules.crime.Standing;
 import com.cybersicilian.exile.rules.crime.WatchRules;
 import com.cybersicilian.exile_commons.law.Law;
+import com.cybersicilian.exile_commons.law.LawPerks;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
@@ -40,7 +41,8 @@ import net.minecraft.world.item.ItemStack;
  */
 final class Challenge {
     static final String PAY = "watch.pay", GOODS = "watch.goods", COME = "watch.come", GREASE = "watch.grease",
-            BRIBE = "watch.bribe", THREATEN = "watch.threaten", LIE = "watch.lie", WALK = "watch.walk";
+            BRIBE = "watch.bribe", THREATEN = "watch.threaten", LIE = "watch.lie", WALK = "watch.walk",
+            BANKRUPT = "watch.bankrupt";
     /** What the guard does next about a stop it holds. */
     enum Next { STAY, CHASE, END }
 
@@ -151,6 +153,9 @@ final class Challenge {
             out.add(new Talk.Option(THREATEN, labelled("threaten", chance(p, guard, town, st, Approach.INTIMIDATE))));
         }
         if (!s.failed.contains(Approach.LIE)) out.add(new Talk.Option(LIE, labelled("lie", chance(p, guard, town, st, Approach.LIE))));
+        if (ExileSkills.has(p, LawPerks.BANKRUPTCY) && LawPerks.canGoBankrupt(p, town.settlement.id)) {
+            out.add(new Talk.Option(BANKRUPT, line("option.bankrupt")));   // Tax Evasion 90
+        }
         out.add(new Talk.Option(WALK, line("option.walk")));
         return out;
     }
@@ -172,6 +177,7 @@ final class Challenge {
             case BRIBE -> bribe(p, guard, town, s, st);
             case THREATEN -> threaten(p, guard, town, s, st);
             case LIE -> lie(p, guard, town, s, st);
+            case BANKRUPT -> bankrupt(p, guard, town);
             default -> held(s);
         });
     }
@@ -337,6 +343,16 @@ final class Challenge {
         Law.clear(p.serverLevel(), town.settlement.id, who, how);
         Cue.took(p.serverLevel(), guard.blockPosition());
         return line(said);
+    }
+
+    /** Tax Evasion's Bankruptcy: the slate wiped and the stop over; the town keeps its mark (Suspect). */
+    private static Component bankrupt(ServerPlayer p, TownspersonEntity guard, SettlementData.Town town) {
+        UUID who = Characters.id(p);
+        STOPS.remove(who);
+        Watch.unhunt(town.settlement.id, who);
+        LawPerks.goBankrupt(p, town.settlement.id);
+        Cue.took(p.serverLevel(), guard.blockPosition());
+        return line("bankrupt");
     }
 
     /** The town's watch looks away from the player for a day; the heat stays and fades as usual. */

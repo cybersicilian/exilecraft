@@ -7872,3 +7872,14 @@ HC2's 1.21.1 jars add 19 crops and an acorn tree that the 1.18.2 table lacked (#
 - **Truffle into Exile Wilderness's truffle, and kept out of every garden:** its verb is being found by pigs and boars (#1776), so it is never foraged or planted.
 - **Acorn tree merged into Critters and Companions' acorn,** which falls from oak leaves. Its tags are `c:crops/acorn` and `c:nuts/acorn`. Roasted acorns stay as a dish with a roast food row, like roasted pine nuts.
 - **Not done:** Create Cafe's aloe and yucca teas stay hidden, because their fruit tag is still empty. Bridging HC2's aloe and yucca into those tags, and showing the teas again, is a change to Create Cafe's rows that needs its own call.
+
+## Law perks: Tall Tale, Word of Honour, Bankruptcy (2026-12-07, agent defaults, #2629)
+
+The guard and law code already have what these three need, so each became a lean call instead of waiting for a new system. None of them compiled yet.
+
+- **Tall Tale (Lying 25) is a stand-down started by talk, not a rumour system.** A townsperson who is not on the watch and does not dislike you (regard 0 or more) offers "Heard what happened down by the docks?" in a town where you have heat. Pressing it turns that town's watch the wrong way for two minutes (`Watch.lookAway`), once a day per town. Back Room stays the fence's local hiding place; Tall Tale is town-wide but needs heat and a friendly ear.
+- **Word of Honour (Lying 90) is weighed when a crime is seen, because there are no court hearings.** If only one townsperson would tell of a crime, it is your word against theirs and yours holds: no report is made. The witness still feels the wrong and reacts. Two witnesses or more report as usual. Guards count as witnesses. "Before a hall's court" waits for hearings (none planned); the guide says what the perk does now.
+- **Bankruptcy (Tax Evasion 90): once a calendar year, the town's slate is wiped and you are left a Suspect.** A guard offers "I can't pay. I've nothing left." in a stop or in plain talk when your heat there is above Suspect. Pressing it clears that town's heat and the warrants over it (`Law.clear`, as pardoned), ends the stop, and leaves 1 heat. That heat is "the mark", so the watch keeps an eye on you until it fades. The year is the world calendar's (`WorldCalendar.date`), kept per character in the player's persisted data.
+- **Still deferred:**
+  - Cash Only, Charitable Foundation and Cooked Books: markets take no fee, and there is no tithe or steward audit yet.
+  - Smuggling's five Runner perks and its unlocks: they wait on the guard search, which needs Ian's calls on banned goods (options card on #2629).
