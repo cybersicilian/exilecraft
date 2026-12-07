@@ -7733,3 +7733,10 @@ Agent defaults made wiring the remaining importance 1-2 perks. Each changes play
 ## Cosmonautics' overworld sky (2026-12-06, streamline plan M15, #1882)
 
 1. **Hide, below space (applied in f0e2ab0e, the streamline plan's default; Ian can overturn).** Create Cosmonautics draws its stars and nebula only off the overworld or with the camera at or above the build limit (Exile Compat `COSMONAUTICS_GROUND_UNIVERSE`, `cosmonautics.GroundUniverseMixin`). On the ground, the local sky (CelesTech's star field, turned by the globe) is the only sky. Options were (a) keep both skies, (b) hide Cosmonautics' below space. (b) saves about 11% of the render thread and removes a second, disagreeing set of stars.
+
+## Ice and Fire prefab forms (2026-12-07, agent defaults, #2496)
+
+- **Death worm gauntlets** are fishing-rod prefabs: the tongue hooks a creature and drags it in (Tinkers' own hook). Other road: a melee prefab with a lash-and-pull verb (new Java).
+- **Lich and dread queen staffs** are vessel staffs born **Blighted** (blood-school spell hits wither 4 s per level; queen's at II). Fittings: 3 dread shards; 2 dread shards + dread key. Swap in Gravewax or Dreadvelvet once they exist (#2536, #2537).
+- **Dragonbone pickaxe, axe, shovel, hoe and bow** are prefabs, not cuts (every piece, #1497): tools born Sturdy, the longbow born Power with one slot; the three blooded swords are separate prefabs (Sturdy + fiery, freezing or shock).
+- Fishing spear and hippocampus slapper stay cut (vanilla material; a joke).
