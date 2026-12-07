@@ -13,6 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
 sys.path.insert(0, os.path.join(REPO, "tools/progression"))
 from ledger_rows import emit, render  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import hook_issues  # noqa: E402
 OUT = os.path.join(REPO, "docs/progression/ledger/botania.csv")
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 LV = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75, 11: 85}
@@ -518,4 +520,4 @@ r("recipe:botania:dye_*", "Petal to dye", "recipe", 0, "a petal", "keep", mech="
 
 
 if __name__ == "__main__":
-    sys.exit(emit(OUT, render(COLS, ROWS), f"botania_ledger.py ({len(ROWS)} rows)"))
+    sys.exit(emit(OUT, hook_issues.tag_text(render(COLS, ROWS), OUT), f"botania_ledger.py ({len(ROWS)} rows)"))

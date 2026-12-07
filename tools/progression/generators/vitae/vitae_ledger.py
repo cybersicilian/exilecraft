@@ -345,7 +345,9 @@ r(f"{MD}:*", "Modonomicon base books and leaflet", "item", 0, "no recipe: books 
 
 sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
 from ledger_rows import emit, render  # noqa: E402
-status = emit(OUT, render(COLS, rows, "\n"), f"vitae_ledger.py ({len(rows)} rows)")
+sys.path.insert(0, os.path.join(ROOT, "tools/progression/generators"))
+import hook_issues  # noqa: E402
+status = emit(OUT, hook_issues.tag_text(render(COLS, rows, "\n"), OUT), f"vitae_ledger.py ({len(rows)} rows)")
 if status:
     sys.exit(status)
 

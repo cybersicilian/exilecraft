@@ -10,6 +10,8 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
 from ledger_rows import emit, render  # noqa: E402
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), ".."))
+import hook_issues  # noqa: E402
 
 OUT = _REPO + "/docs/progression/ledger/magic.csv"  # run with python3 -I
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
@@ -472,4 +474,4 @@ def _guests(own):
 
 
 if __name__ == "__main__":
-    _sys.exit(emit(OUT, render(COLS, rows) + _guests({r["mod"] for r in rows}), f"magic_ledger.py ({len(rows)} rows)"))
+    _sys.exit(emit(OUT, hook_issues.tag_text(render(COLS, rows) + _guests({r["mod"] for r in rows}), OUT), f"magic_ledger.py ({len(rows)} rows)"))

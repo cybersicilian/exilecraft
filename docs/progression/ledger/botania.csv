@@ -1,8 +1,8 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 botania,mechanic:mana_is_resonance,Botania mana is Resonance (100 mana = 1 R),mechanic,3,the first mana pool (Resonium),,arcana,15,hook,core-hook,Resonance Bridge fluid faces: pools expose Liquid Resonance to Create pipes (#382),Lang override renames pool and spreader to Resonance pool and spreader (#32)
 botania,mechanic:mana_items_on_body_bar,Mana requests draw on the body bar,mechanic,3,Resonance Bridge,,,,keep,core-hook,,"Exile Core ManaItemsBodyBar (#383): a player's mana requests (rods, rings, tools) come off Iron's bar at 100 mana = 1 R before Botania's mana items; the tablet, bands and mirror are cut"
-botania,mechanic:garden_flower_xp,"Planting, harvesting and first run of garden flowers",mechanic,3,-,,farming,15,hook,core-hook,"Resonance Bridge XP adapter: Farming for planting and harvesting, Arcana once on a generating flower's first run (#99)",
-botania,mechanic:endoflame_pollution,Endoflame burning adds pollution,mechanic,3,-,,,,hook,core-hook,Exile Core pollution counts Endoflame burns like a furnace (#382),Endoflame is a finite-world fuel sink
+botania,mechanic:garden_flower_xp,"Planting, harvesting and first run of garden flowers",mechanic,3,-,,farming,15,hook,core-hook,"Resonance Bridge XP adapter: Farming for planting and harvesting, Arcana once on a generating flower's first run (#99)",Tracked: #2499.
+botania,mechanic:endoflame_pollution,Endoflame burning adds pollution,mechanic,3,-,,,,hook,core-hook,Exile Core pollution counts Endoflame burns like a furnace (#382),Endoflame is a finite-world fuel sink. Tracked: #2506.
 botania,mechanic:generating_flowers,Generating flowers (five kept),mechanic,3,petal apothecary,,farming,15,keep,none,,"Endoflame (fuel), Hydroangeas (water), Munchdew (leaves), Gourmaryllis (food) Act 3; Thermalily (lava) Act 4. Every other one cut"
 botania,mechanic:mana_bursts,Mana spreaders and bursts: the one wireless carrier,mechanic,3,mana spreader (Resonium),,,,keep,none,,"magic-roots.md Hold: sparks and corporea are cut, spreaders stay"
 botania,mechanic:mana_pool_infusion,Mana pool infusion: the one single-item infuser,mechanic,3,mana pool (Resonium),botania:mana_pool,arcana,15,keep,none,,Receives Ars imbuement and Neo Vitae altar crafting (their auditors' folders)
@@ -229,7 +229,7 @@ botania,botania:rune_of_lust,Rune of Lust,item,6,two mana diamonds and mana quar
 botania,botania:rune_of_pride,Rune of Pride,item,6,two mana diamonds and mana quartz on the apparatus (Act 6),ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
 botania,botania:rune_of_sloth,Rune of Sloth,item,6,two mana diamonds and mana quartz on the apparatus (Act 6),ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
 botania,botania:rune_of_wrath,Rune of Wrath,item,6,two mana diamonds and mana quartz on the apparatus (Act 6),ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
-botania,botania:lexica_botania,Lexica Botania,item,0,a book and a sapling,,,,hook,core-hook,The Ledger (#45),Guide books stay until the Ledger holds them (rule 11)
+botania,botania:lexica_botania,Lexica Botania,item,0,a book and a sapling,,,,hook,core-hook,The Ledger (#45),Guide books stay until the Ledger holds them (rule 11). Tracked: #45.
 botania,botania:lexica_botania_elven,Elven Lexica Botania,item,-,removed,,,,cut,datapack,lexica_botania,Made only by the elven trade
 botania,botania:wand_of_the_forest*,Wand of the Forest,item,3,livingwood twigs and petals,,arcana,15,keep,datapack,,Binds flowers and spreaders
 botania,botania:wand_of_the_elven_forest*,Wand of the Elven Forest,item,6,dreamwood twigs and petals,,,,keep,datapack,,

@@ -243,7 +243,7 @@ create,create:desk_bell,Desk Bell,block,2,Engineering 10; Gold sheet,exile:workb
 create,create:lit_blaze_burner,,block,1,"Engineering 5; Flint and steel on an empty burner (decorative fire, no heat for recipes)",exile:workbench,engineering,5,keep,none,,
 create,create:super_glue,Super Glue,item,1,"Engineering 5; iron sheet, slime",exile:workbench,engineering,5,keep,none,,
 create,create:minecart_anchor,,block,1,Internal cart part,,,,keep,none,,
-create,create:pulse_repeater,,block,2,"Engineering 10; brass, redstone torch",exile:workbench,engineering,10,hook,core-hook,Exile Core wiring logic gates (#22),"Redstone logic: stays until Terraria-style wiring lands, then hidden; paced: factory-readouts"
+create,create:pulse_repeater,,block,2,"Engineering 10; brass, redstone torch",exile:workbench,engineering,10,hook,core-hook,Exile Core wiring logic gates (#22),"Redstone logic: stays until Terraria-style wiring lands, then hidden; paced: factory-readouts. Tracked: #2498."
 create,create:pulse_extender,,block,2,Engineering; redstone components,exile:workbench,engineering,10,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22); paced: factory-readouts
 create,create:pulse_timer,,block,3,Engineering; redstone components,exile:workbench,engineering,15,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22)
 create,create:powered_latch,,block,1,Engineering; redstone components,exile:workbench,engineering,5,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22)
@@ -334,7 +334,7 @@ create,mechanic:fan_smoking,,mechanic,1,Encased fan through fire,,,,keep,none,,
 create,mechanic:fan_blasting,,mechanic,1,Encased fan through lava,,,,keep,none,,
 create,mechanic:fan_haunting,,mechanic,4,Encased fan through soul fire (soul sand from the Nether),,,,recipe,datapack,,Haunting sand to soul sand and dirt to soul soil cut (infinite)
 create,mechanic:contraptions,,mechanic,0,"Bearings, pistons, chassis, glue",,,,keep,none,,
-create,mechanic:mechanical_crafting,,mechanic,1,Mechanical crafters,,,,hook,core-hook,One pattern system shared with Oritech and AE2 (Exile Core #22),Crafters stay; Core will require a learned pattern and pay base cost (no skill bonus)
+create,mechanic:mechanical_crafting,,mechanic,1,Mechanical crafters,,,,hook,core-hook,One pattern system shared with Oritech and AE2 (Exile Core #22),Crafters stay; Core will require a learned pattern and pay base cost (no skill bonus). Tracked: #2506.
 create,mechanic:schematics,,mechanic,1,Schematic table and schematicannon,,,,keep,none,,Prints from real materials; Create: Pattern Schematics adds repeats
 create,mechanic:trains,,mechanic,5,"Train casing (cobalt), stations, schedules",,,,keep,none,,R2: Act 5 train rung; Steam 'n' Rails (vehicles) at 5 too
 create,mechanic:package_logistics,,mechanic,4,"Packagers (steel), frogports, stock links and tickers",,,,gate,datapack,,Act 4-5 storage ladder: links storehouses
@@ -447,7 +447,7 @@ create_connected,create_connected:fan_enriched_catalyst,,item,4,Engineering 22; 
 create_connected,create_connected:fan_resonance_catalyst,,item,3,Engineering 15; Amethyst,exile:workbench,engineering,15,keep,none,,
 create_connected,create_connected:item_silo,,item,3,"Engineering 15; Converted from an item vault (bronze, Act 3)",exile:workbench,engineering,15,gate,datapack,,Direct recipe removed; only the vault conversion stays; paced: material-acts
 create_connected,create_connected:kinetic_bridge_destination,,item,2,Engineering 10; Internal,exile:workbench,engineering,10,keep,none,,paced: factory-readouts
-create_connected,create_connected:sequenced_pulse_generator,,item,2,Engineering 10; precision mechanism,exile:workbench,engineering,10,hook,core-hook,Exile Core wiring timers (#22),
+create_connected,create_connected:sequenced_pulse_generator,,item,2,Engineering 10; precision mechanism,exile:workbench,engineering,10,hook,core-hook,Exile Core wiring timers (#22),Tracked: #2498.
 create_connected,create_connected:creative_fluid_vessel,,item,0,Creative only,,,,hide,datapack,,
 create_connected,create_connected:music_disc_*,,item,1,Music discs (loot),,,,keep,none,,Keep as collectibles; the bosses family may place them in loot
 create_connected,mechanic:fan_catalysts,,mechanic,1,Fan catalysts per processing type and dye,,,,keep,none,,"Each catalyst is reachable at the act of its source block (soul fire 4, sculk 6, the End 8). Dyeing catalysts are cut: a Dragons Plus dye fluid source in front of the fan does it"
@@ -531,12 +531,12 @@ petrolsparts,petrolsparts:bevel_cogwheel/*,,item,1,Model,,,,keep,none,,paced: ki
 petrolsparts,petrolsparts:*assemblage*,,item,1,Engineering 5; shaft parts,exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 petrolsparts,petrolsparts:pneumatic_tube,Pneumatic Tube,item,-,Not offered: see replaced_by,,,,cut,config,"Create belts, chutes and chain conveyors",recipes.pneumaticTube = false: one item transport (redundancy audit)
 petrolsparts,petrolsparts:friction_heater,Friction Heater,item,-,"Engineering 22; high-friction compound (obsidian, superheated)",exile:engineering_bench,engineering,22,cut,datapack,create:blaze_burner,Rule 2 (#432): a heated basin with no new verb; its recipe is off
-petrolsparts,petrolsparts:redstone_transmission,,item,2,Engineering 10; shaft and redstone,exile:workbench,engineering,10,hook,core-hook,Exile Core wiring (#22),paced: exotic-gearing
+petrolsparts,petrolsparts:redstone_transmission,,item,2,Engineering 10; shaft and redstone,exile:workbench,engineering,10,hook,core-hook,Exile Core wiring (#22),paced: exotic-gearing. Tracked: #2498.
 petrolsparts,petrolsparts:hydraulic_transmission,,item,2,Engineering 10; precision mechanism,exile:workbench,engineering,10,keep,none,,
 petrolsparts,petrolsparts:movement,,item,2,Engineering 10; precision mechanism,exile:workbench,engineering,10,keep,none,,
 petrolpark,petrolpark:*,,item,1,Library content,,,,hide,datapack,,"Petrolpark's shared content is switched on only by a mod that asks for it (Destroy, not in the pack)"
 petrolpark,petrolpark:badge/*,,item,0,Developer badges,,,,hide,datapack,,Awarded to named people; never offered
-petrolpark,petrolpark:shared/redstone_programmer,,item,4,"Engineering 22; Petrol's Parts recipe (brass casing, precision mechanism, link)",exile:workbench,engineering,22,hook,core-hook,Exile Core wiring timers (#22),paced: material-acts
+petrolpark,petrolpark:shared/redstone_programmer,,item,4,"Engineering 22; Petrol's Parts recipe (brass casing, precision mechanism, link)",exile:workbench,engineering,22,hook,core-hook,Exile Core wiring timers (#22),paced: material-acts. Tracked: #2498.
 petrolpark,petrolpark:encased_crushing_wheel_controller,,item,1,Internal crushing wheel part,,,,keep,none,,
 createcasing,createcasing:*,Casing variants,block,1,Engineering 5; casing variant of a Create part,exile:workbench,engineering,5,keep,none,,"Looks, not systems: each variant runs the same job as its Create base (decor welcome)"
 createcasing,createcasing:oak_*,,block,0,Engineering 1; wood or andesite/copper variant,exile:workbench,engineering,1,keep,none,,

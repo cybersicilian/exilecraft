@@ -378,9 +378,9 @@ minecraft,minecraft:iron_door,Iron Door,block,1,Iron; an actuator,exile:forge,sm
 minecraft,minecraft:iron_trapdoor,Iron Trapdoor,block,1,Iron; an actuator,exile:forge,smithing,5,keep,none,,
 minecraft,minecraft:ladder,Ladder,block,0,Sticks,exile:carpentry_bench,construction,1,keep,none,,
 minecraft,minecraft:scaffolding,Scaffolding,block,1,Bamboo and string,exile:carpentry_bench,construction,5,keep,none,,
-minecraft,minecraft:chest,Chest,block,0,Planks; holds items you can't place,exile:carpentry_bench,construction,1,hook,core-hook,exile_core stockpiles for blocks (#16),Chests stay; they refuse placeable blocks once the hook lands
-minecraft,minecraft:trapped_chest,Trapped Chest,block,1,A chest and a tripwire hook,exile:carpentry_bench,construction,5,hook,core-hook,exile_core stockpiles for blocks (#16),
-minecraft,minecraft:barrel,Barrel,block,0,Planks and slabs; items only,exile:carpentry_bench,construction,1,hook,core-hook,exile_core stockpiles for blocks (#16),
+minecraft,minecraft:chest,Chest,block,0,Planks; holds items you can't place,exile:carpentry_bench,construction,1,hook,core-hook,exile_core stockpiles for blocks (#16),Chests stay; they refuse placeable blocks once the hook lands. Tracked: #2504.
+minecraft,minecraft:trapped_chest,Trapped Chest,block,1,A chest and a tripwire hook,exile:carpentry_bench,construction,5,hook,core-hook,exile_core stockpiles for blocks (#16),Tracked: #2504.
+minecraft,minecraft:barrel,Barrel,block,0,Planks and slabs; items only,exile:carpentry_bench,construction,1,hook,core-hook,exile_core stockpiles for blocks (#16),Tracked: #2504.
 minecraft,minecraft:ender_chest,Ender Chest,block,8,"Obsidian, an eye of ender and a shulker shell (recipe rewritten)",exile:arcana_bench,arcana,55,recipe,datapack,,Personal dimensional storage waits for the End; items only (#16)
 minecraft,minecraft:bundle,Bundle,item,1,Experimental in 1.21.1: no recipe in the game,,,,hide,none,sophisticatedbackpacks:backpack,Not offered; backpacks are the carrying path (#95)
 minecraft,minecraft:bookshelf,Bookshelf,block,0,Planks and books,exile:carpentry_bench,construction,1,keep,none,,
@@ -422,7 +422,7 @@ minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a b
 minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure, Act 2) and nautilus shells",exile:workbench,arcana,10,keep,none,,ring 4 recipe (#700)
 minecraft,minecraft:end_crystal,End Crystal,item,8,"Glass, an eye and a ghast tear; respawns the dragon",exile:arcana_bench,arcana,55,keep,none,,
 minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:engineering_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner; ring 5 recipe (#700)
-minecraft,minecraft:lodestone,Lodestone,block,5,Netherite (Act 5),exile:masonry_table,exploration,30,hook,core-hook,the Ledger map (#51),
+minecraft,minecraft:lodestone,Lodestone,block,5,Netherite (Act 5),exile:masonry_table,exploration,30,hook,core-hook,the Ledger map (#51),Tracked: #1789.
 minecraft,minecraft:spawner,Monster Spawner,block,1,Dungeons only; can't be picked up,,,,hide,none,fauna rules (#21),Hook: dungeon spawners burn out after a set number of spawns (nothing infinite before Act 7)
 minecraft,minecraft:trial_spawner,Trial Spawner,block,3,Trial chambers only,,,,hide,none,fauna rules (#21),Hook: finite waves
 minecraft,minecraft:vault,Vault,block,3,Trial chambers only; opened with a trial key,,,,hide,none,"its loot table (Act 3, ominous Act 5)",
@@ -440,11 +440,11 @@ minecraft,minecraft:tadpole_bucket,Tadpole Bucket,item,1,"A filled bucket; water
 minecraft,minecraft:brush,Brush,item,0,"Copper, a feather and a stick; archaeology",exile:workbench,exploration,1,keep,none,,
 minecraft,minecraft:spyglass,Spyglass,item,2,Copper and amethyst (Act 2),exile:workbench,exploration,10,keep,none,,
 minecraft,minecraft:clock,Clock,item,2,Gold (Act 2),exile:forge,engineering,10,keep,none,,
-minecraft,minecraft:compass,Compass,item,1,Iron and redstone; also a Create and Tinkers ingredient,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),
-minecraft,minecraft:recovery_compass,Recovery Compass,item,6,Echo shards (Act 6),exile:survey_desk,exploration,38,hook,core-hook,the Ledger map (#51),
-minecraft,minecraft:lodestone_compass,Lodestone Compass,item,5,A compass used on a lodestone,exile:survey_desk,exploration,30,hook,core-hook,the Ledger map (#51),
-minecraft,minecraft:map,Empty Map,item,1,Paper and a compass,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),Explorer maps from loot stay until the Ledger draws them
-minecraft,minecraft:filled_map,Map,item,1,A used map,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),
+minecraft,minecraft:compass,Compass,item,1,Iron and redstone; also a Create and Tinkers ingredient,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),Tracked: #1789.
+minecraft,minecraft:recovery_compass,Recovery Compass,item,6,Echo shards (Act 6),exile:survey_desk,exploration,38,hook,core-hook,the Ledger map (#51),Tracked: #1789.
+minecraft,minecraft:lodestone_compass,Lodestone Compass,item,5,A compass used on a lodestone,exile:survey_desk,exploration,30,hook,core-hook,the Ledger map (#51),Tracked: #1789.
+minecraft,minecraft:map,Empty Map,item,1,Paper and a compass,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),Explorer maps from loot stay until the Ledger draws them. Tracked: #1789.
+minecraft,minecraft:filled_map,Map,item,1,A used map,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),Tracked: #1789.
 exile_core,exile_core:brass_compass,Brass Compass,item,1,"Brass ingots round an iron needle under a glass pane, at the workbench",exile:workbench,exploration,5,keep,none,,"verb: carried with the survey chain, it opens the drawn map's terrain layer (terrain shading, biomes) at Exploration 15 (Exile Core survey/Survey, tag exile_core:survey/compass, #1191)"
 exile_core,exile_core:survey_chain,Survey Chain,item,1,"Eight iron nuggets as links round a brass tally, at the workbench",exile:workbench,exploration,5,keep,none,,"verb: carried with the brass compass, it opens the drawn map's terrain layer at Exploration 15 (tag exile_core:survey/chain, #1191)"
 exile_core,exile_core:sextant,Sextant,item,3,"A spyglass on a brass frame, a silvered mirror and a bronze arc (bronze faces the sea spray), at the workbench",exile:workbench,exploration,15,keep,none,,"verb: carried, it opens the drawn map's structures layer (structures and dungeons seen, with level badges) at Exploration 30 (tag exile_core:survey/sextant, #1191)"
@@ -460,7 +460,7 @@ minecraft,minecraft:paper,Paper,item,0,Sugar cane,exile:workbench,construction,1
 minecraft,minecraft:book,Book,item,0,Paper and leather,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:writable_book,Book and Quill,item,0,"A book, ink and a feather",exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:written_book,Written Book,item,0,A signed book; lore books are logged in the Ledger (#45),,,,keep,none,,
-minecraft,minecraft:enchanted_book,Enchanted Book,item,6,Only from the bridged table; vanilla enchantments don't go on Tinkers gear,,,,hook,core-hook,"Tinkers modifier crystals (gear, #6)",Removed from every vanilla loot table (plain books instead)
+minecraft,minecraft:enchanted_book,Enchanted Book,item,6,Only from the bridged table; vanilla enchantments don't go on Tinkers gear,,,,hook,core-hook,"Tinkers modifier crystals (gear, #6)",Removed from every vanilla loot table (plain books instead). Tracked: #2499.
 minecraft,minecraft:experience_bottle,Bottle o' Enchanting,item,-,No vanilla XP,,,,cut,datapack,exile_core skill XP; Resonance,Removed from loot (coins instead); other mods' recipes that use it are their families'
 minecraft,minecraft:knowledge_book,Knowledge Book,item,0,Creative only,,,,hide,none,,Recipe cards replace it (#20)
 minecraft,minecraft:firework_rocket,Firework Rocket,item,1,Paper and gunpowder,exile:alchemy_bench,alchemy,5,keep,none,,
@@ -735,9 +735,9 @@ minecraft,mob:minecraft:wither_skeleton,Wither Skeleton,mob,4,Spawns: Nether for
 minecraft,mob:minecraft:piglin_brute,Piglin Brute,mob,5,Spawns: bastions,,,,keep,none,,
 minecraft,mob:minecraft:shulker,Shulker,mob,8,Spawns: End cities,,,,keep,none,,
 minecraft,mob:minecraft:trader_llama,Trader Llama,mob,1,Spawns: with the wandering trader,,,,keep,none,,Joins the Commons caravan (hook)
-minecraft,mob:minecraft:villager,Villager,mob,0,Villages; becomes Commons' townsperson,,,,hook,core-hook,exile_commons townsperson (#25); trading over shop counters (#26),"Vanilla trade tables, cure discounts and bread-breeding go"
-minecraft,mob:minecraft:wandering_trader,Wandering Trader,mob,1,Wanders in near players,,,,hook,core-hook,Commons caravan merchant between settlements (#29),
-minecraft,mob:minecraft:iron_golem,Iron Golem,mob,1,Villages,,,,hook,core-hook,Commons town guards; no villager-summoned golems (#25),"Golem farms would be infinite iron before Act 7. Iron, the guard (docs/automata.md): with a charged Resonance cell each one in a town adds 5 Safety (25 at most), and any iron golem takes Command Post orders"
+minecraft,mob:minecraft:villager,Villager,mob,0,Villages; becomes Commons' townsperson,,,,hook,core-hook,exile_commons townsperson (#25); trading over shop counters (#26),"Vanilla trade tables, cure discounts and bread-breeding go. Tracked: #2504."
+minecraft,mob:minecraft:wandering_trader,Wandering Trader,mob,1,Wanders in near players,,,,hook,core-hook,Commons caravan merchant between settlements (#29),Tracked: #2504.
+minecraft,mob:minecraft:iron_golem,Iron Golem,mob,1,Villages,,,,hook,core-hook,Commons town guards; no villager-summoned golems (#25),"Golem farms would be infinite iron before Act 7. Iron, the guard (docs/automata.md): with a charged Resonance cell each one in a town adds 5 Safety (25 at most), and any iron golem takes Command Post orders. Tracked: #2504."
 minecraft,mob:minecraft:elder_guardian,Elder Guardian,boss,3,Ocean monuments (three each),,,,keep,none,,The monument's mini-boss; wet sponges and the tide trim
 minecraft,mob:minecraft:warden,The Warden,boss,6,"Ancient cities, called by a Sculk Tuning Bell",,,,hook,core-hook,"Frontier boss fight: fixed arena, boss bar, guaranteed core",The Act 6 boss; #562
 minecraft,mob:minecraft:wither,The Wither,boss,7,The Nether fortress altar,,,,hook,core-hook,"Frontier boss fight: fixed arena, guaranteed Nether Star",The Act 7 boss; #562
@@ -795,33 +795,33 @@ minecraft,loot:minecraft:blocks/jungle_leaves,Jungle leaves,loot,1,NeoForge's ta
 minecraft,loot:minecraft:entities/ghast,Ghast drops,loot,4,"Incendium's table: tears and gunpowder, as vanilla",,,,keep,none,,"Checked, kept"
 minecraft,loot:minecraft:entities/silverfish,Silverfish drops,loot,1,Incendium's table: gravel in the Nether,,,,keep,none,,"Checked, kept"
 minecraft,mechanic:vanilla_xp,Vanilla xp,mechanic,-,"Orbs never spawn, levels never move",,,,cut,core-hook,exile_core skill XP and player level,Done: VanillaXpRemoval (Exile Core)
-minecraft,mechanic:xp_costs,Xp costs,mechanic,1,Enchanting and anvil level costs,,,,hook,core-hook,Resonance through Exile Tinkers' XpBridge (#6),Core side done; bridge TODO
+minecraft,mechanic:xp_costs,Xp costs,mechanic,1,Enchanting and anvil level costs,,,,hook,core-hook,Resonance through Exile Tinkers' XpBridge (#6),Core side done; bridge TODO. Tracked: #2499.
 minecraft,mechanic:grindstone_xp,Grindstone xp,mechanic,-,The grindstone still disenchants but pays nothing,,,,cut,core-hook,exile_core skill XP,Orbs never spawn
-minecraft,mechanic:vanilla_enchanting,Vanilla enchanting,mechanic,6,The enchanting table's screen,,,,hook,core-hook,Apothic Enchanting through the Tinkers bridge (#6),The gear family's
+minecraft,mechanic:vanilla_enchanting,Vanilla enchanting,mechanic,6,The enchanting table's screen,,,,hook,core-hook,Apothic Enchanting through the Tinkers bridge (#6),The gear family's. Tracked: #2499.
 minecraft,mechanic:brewing,Brewing,mechanic,-,No brewing stand,,,,cut,datapack,"exile_core alchemy: cauldron, alchemy bench, flasks","Recipe disabled in Exile Core. Placed stands never brew (RetiredBrewingStandMixin); brewed vanilla potions leave every loot table, water and the base brews stay (scrub_purposeless_loot.py, 2026-12-01)"
 minecraft,mechanic:villager_trading,Villager trading,mechanic,0,Vanilla trade tables and the merchant screen,,,,hook,core-hook,Commons' market over shop counters (#26),"Emeralds are a gem, not money: loot pays coins and #640 turns any merchant's emerald offer into coins"
-minecraft,mechanic:villager_breeding,Villager breeding,mechanic,0,Bread-breeding,,,,hook,core-hook,Commons growth and migration (#29),
-minecraft,mechanic:raids,Raids,mechanic,1,Bad Omen raids,,,,hook,core-hook,"pollution raids (Frontier spawns, Core trigger, #59)",The ominous bottle stays the deliberate call
+minecraft,mechanic:villager_breeding,Villager breeding,mechanic,0,Bread-breeding,,,,hook,core-hook,Commons growth and migration (#29),Tracked: #2504.
+minecraft,mechanic:raids,Raids,mechanic,1,Bad Omen raids,,,,hook,core-hook,"pollution raids (Frontier spawns, Core trigger, #59)",The ominous bottle stays the deliberate call. Tracked: #2504.
 minecraft,mechanic:patrols,Patrols,mechanic,1,Pillager patrols,,,,keep,none,,Raiders at their act
 minecraft,mechanic:nether_portal,Nether portal,mechanic,-,Obsidian frames never light,,,,cut,core-hook,the Descent,Done: Frontier NetherPortalLockout
 minecraft,mechanic:end_portal,End portal,mechanic,8,Eyes in the frame,,,,hook,core-hook,Frontier: frames take eyes only after the Wither,#562
 minecraft,mechanic:infinite_water,Infinite water,mechanic,-,Water source conversion off,,,,cut,datapack,"finite fluids, wells and pumps",Done: exile-world load function (world generation owns game rules)
 minecraft,mechanic:infinite_lava,Infinite lava,mechanic,-,Lava source conversion off,,,,cut,datapack,finite fluids,Done: exile-world
-minecraft,mechanic:chest_blocks,Chest blocks,mechanic,0,"Chests, barrels, shulker boxes and ender chests refuse placeable blocks",,,,hook,core-hook,stockpiles and storehouses (#16),
-minecraft,mechanic:crafting_grid,Crafting grid,mechanic,0,"No grid of your own until Construction's Joinery opens 2x2 (3x3 with Fine Work); stations own the grids",,,,hook,core-hook,exile stations and CraftGrid (#20),"Core: HandGrid ring 0 at the start, vanilla's hand grid shut (Ian 2026-12-02); vanilla crafting menus make only your own grid's recipes (exile/stations)"
-minecraft,mechanic:redstone,Redstone,mechanic,1,"Dust, repeaters, comparators, observers",,,,hook,core-hook,Terraria-style wiring (#22),Not cut until wiring lands
+minecraft,mechanic:chest_blocks,Chest blocks,mechanic,0,"Chests, barrels, shulker boxes and ender chests refuse placeable blocks",,,,hook,core-hook,stockpiles and storehouses (#16),Tracked: #2504.
+minecraft,mechanic:crafting_grid,Crafting grid,mechanic,0,No grid of your own until Construction's Joinery opens 2x2 (3x3 with Fine Work); stations own the grids,,,,hook,core-hook,exile stations and CraftGrid (#20),"Core: HandGrid ring 0 at the start, vanilla's hand grid shut (Ian 2026-12-02); vanilla crafting menus make only your own grid's recipes (exile/stations). Tracked: #2504."
+minecraft,mechanic:redstone,Redstone,mechanic,1,"Dust, repeaters, comparators, observers",,,,hook,core-hook,Terraria-style wiring (#22),Not cut until wiring lands. Tracked: #2498.
 minecraft,mechanic:hoppers,Hoppers,mechanic,-,Hopper item transfer off,,,,cut,core-hook,Create funnels and chutes,Done: Exile Core's RetiredHopperMixin (#959)
 minecraft,mechanic:bed_respawn,Bed respawn,mechanic,0,Beds set a respawn point; the world spawn is your cryopod,,,,keep,none,,Frontier CryoWake
 minecraft,mechanic:respawn_anchor,Respawn anchor,mechanic,5,A Nether respawn point,,,,keep,none,,Design call
-minecraft,mechanic:maps,Maps,mechanic,1,Vanilla maps and compasses,,,,hook,core-hook,the Ledger map (#51),
-minecraft,mechanic:spawners,Spawners,mechanic,1,Dungeon spawners spawn forever,,,,hook,core-hook,finite spawners under the fauna rules (#21),No mob farm in a box before Act 7
-minecraft,mechanic:trial_spawners,Trial spawners,mechanic,3,Trial spawners reset after their cooldown,,,,hook,core-hook,finite waves (#21),
-minecraft,mechanic:mob_spawning,Mob spawning,mechanic,0,Natural spawning,,,,hook,core-hook,regional populations (#21); mob levels by ring (#106),
-minecraft,mechanic:animal_breeding,Animal breeding,mechanic,0,Breeding,,,,hook,core-hook,"feed, space and shelter (#21)",
-minecraft,mechanic:crop_growth,Crop growth,mechanic,0,Random ticks,,,,hook,core-hook,"climate and soil nutrients (#21, #101)",
+minecraft,mechanic:maps,Maps,mechanic,1,Vanilla maps and compasses,,,,hook,core-hook,the Ledger map (#51),Tracked: #1789.
+minecraft,mechanic:spawners,Spawners,mechanic,1,Dungeon spawners spawn forever,,,,hook,core-hook,finite spawners under the fauna rules (#21),No mob farm in a box before Act 7. Tracked: #2504.
+minecraft,mechanic:trial_spawners,Trial spawners,mechanic,3,Trial spawners reset after their cooldown,,,,hook,core-hook,finite waves (#21),Tracked: #2504.
+minecraft,mechanic:mob_spawning,Mob spawning,mechanic,0,Natural spawning,,,,hook,core-hook,regional populations (#21); mob levels by ring (#106),Tracked: #2504.
+minecraft,mechanic:animal_breeding,Animal breeding,mechanic,0,Breeding,,,,hook,core-hook,"feed, space and shelter (#21)",Tracked: #2504.
+minecraft,mechanic:crop_growth,Crop growth,mechanic,0,Random ticks,,,,hook,core-hook,"climate and soil nutrients (#21, #101)",Tracked: #2501.
 minecraft,mechanic:composting,Composting,mechanic,0,The composter,,,,keep,none,,Feeds soil nitrogen once #21 lands
 minecraft,mechanic:copper_oxidation,Copper oxidation,mechanic,0,Copper ages and waxes,,,,keep,none,,
-minecraft,mechanic:iron_smelting_heat,Iron smelting heat,mechanic,1,Iron needs Hot heat (coke),,,,hook,core-hook,the heat ladder (#52),
+minecraft,mechanic:iron_smelting_heat,Iron smelting heat,mechanic,1,Iron needs Hot heat (coke),,,,hook,core-hook,the heat ladder (#52),Tracked: #2504.
 minecraft,mechanic:ore_generation,Ore generation,mechanic,0,Vanilla ore features off; one ore table,,,,worldgen,datapack,,Done: datapacks/exile-ores
 minecraft,mechanic:cobblestone_generator,Cobblestone generator,mechanic,0,Flowing lava meets water,,,,keep,none,,Allowed like Create's cobblestone generator; lava itself is finite
 minecraft,mechanic:fishing,Fishing,mechanic,0,Fishing loot,,,,loot,datapack,,"Treasure act 1; rods are the gear family's (Tinkers rod). Tide is the engine (fishing.csv, #322): vanilla loot only for the Tinkers rod until it casts Tide's hook (#349)"
@@ -834,7 +834,7 @@ minecraft,mechanic:beacon_effects,Beacon effects,mechanic,7,Beacon pyramids,,,,k
 minecraft,mechanic:food_cooking_routes,Food cooking routes,mechanic,0,"Furnace, smoker and campfire all cook the same raw foods",,,,hook,core-hook,the exile:kitchen food table (food family),"Wave 3: one way per job per act; when the kitchen lands, the furnace food recipes go, the campfire stays the camp route and the smoker is the kitchen's oven; #127"
 minecraft,mechanic:sleep,Sleep,mechanic,0,Sleeping skips the night,,,,keep,none,,Fatigue folds into the home multiplier (#16)
 minecraft,mechanic:villages,Villages,mechanic,0,Generated villages,,,,worldgen,datapack,,Commons-ready pools (#44): world generation's
-minecraft,mechanic:iron_golem_farms,Iron golem farms,mechanic,0,Villagers summon golems,,,,hook,core-hook,Commons guards only (#25),"Done: automata/NoVillagerGolems cancels the villager summon (MOB_SUMMONED)"
+minecraft,mechanic:iron_golem_farms,Iron golem farms,mechanic,0,Villagers summon golems,,,,hook,core-hook,Commons guards only (#25),Done: automata/NoVillagerGolems cancels the villager summon (MOB_SUMMONED). Tracked: #2504.
 minecraft,mechanic:tag_logs_that_burn,Darkwood burns,mechanic,4,#minecraft:logs_that_burn (block and item) gains #twilightforest:darkwood_logs,,,,retag,datapack,,Twilight family's request: congruency with every other overworld-style log
 minecraft,mechanic:tag_acquirable_job_site,Job sites,mechanic,0,#minecraft:acquirable_job_site replaced with vanilla's 13,,,,retag,datapack,,Drops AE2's fluix researcher (emerald trades for Act 7 certus and fluix; storage family's request); Commons owns professions
 minecraft,recipe:minecraft:*,Every other vanilla recipe,recipe,0,Unchanged; each output's row gives its station and act,,,,keep,none,,"Tool, weapon, armor, netherite-upgrade and trim recipes are the gear family's"

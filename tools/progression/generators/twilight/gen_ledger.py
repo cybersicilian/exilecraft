@@ -10,6 +10,8 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 from ledger_rows import emit, render  # noqa: E402
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
+import hook_issues  # noqa: E402
 import json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
@@ -440,4 +442,4 @@ R(T + "cube_talisman", 4, "hide", gate="Nothing gives it (twilightforest:wip)", 
   notes="Work in progress in Twilight Forest 4.8 (tagged twilightforest:wip): nothing makes, drops or uses it (purpose audit, #1135)")
 
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
-sys.exit(emit(OUT, render(COLS, rows), f"twilight/gen_ledger.py ({len(rows)} rows)"))
+sys.exit(emit(OUT, hook_issues.tag_text(render(COLS, rows), OUT), f"twilight/gen_ledger.py ({len(rows)} rows)"))

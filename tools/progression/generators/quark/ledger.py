@@ -8,6 +8,8 @@ fails when the CSV has drifted from it (#1293).
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 from ledger_rows import emit, render  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import hook_issues  # noqa: E402
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../../docs/progression/ledger/quark.csv')
 COLS=['mod','item','name','kind','act','gate','station','skill','level','change','mechanism','replaced_by','notes']
 LV={0:1,1:5,2:10,3:15,4:22,5:30,6:38,7:46,8:55}
@@ -432,4 +434,4 @@ R(q,'quark:*_furnace','Variant furnaces','block','-','Cut: see replaced_by',chan
   notes='Rule 3: the vanilla furnace is cut for the kiln hatch (#410) and #exile_core:retired_furnaces keeps these cold, so a crafted one never lit; their recipes go too (content pass 2026-11-30)')
 
 if __name__ == '__main__':
-    sys.exit(emit(OUT, render(COLS, rows, '\n'), f'quark/ledger.py ({len(rows)} rows)'))
+    sys.exit(emit(OUT, hook_issues.tag_text(render(COLS, rows, '\n'), OUT), f'quark/ledger.py ({len(rows)} rows)'))

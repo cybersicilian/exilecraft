@@ -12,6 +12,8 @@ import csv, difflib, io, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, ".."))
+import hook_issues  # noqa: E402
 from ars_data import AN, FIGHT, SUMMON, GLYPH_REP_OTHER, GLYPH_REPLACED, GLYPHS, LV, POOL, SCHOOL_ACT, glyph_act, glyph_item  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
@@ -433,7 +435,7 @@ def render():
     if os.path.exists(OUT):
         raw = open(OUT, newline="", encoding="utf-8").read()
         others = [ln + "\n" for ln in raw.split("\n")[1:] if ln.strip() and ln.split(",", 1)[0] != AN]
-    return buf.getvalue() + "".join(others)
+    return hook_issues.tag_text(buf.getvalue() + "".join(others), OUT)
 
 
 def main():
