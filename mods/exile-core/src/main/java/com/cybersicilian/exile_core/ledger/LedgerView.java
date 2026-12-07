@@ -214,6 +214,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             int lvl = p.level(s);
             k.putString("id", s.id());
             k.putString("area", s.area().id());   // a data skill registers on the client from this
+            k.putInt("importance", s.importance());   // its weight on the character level, shown as pips (#2106)
+            k.putBoolean("levelled", s.levelled());
             tree.over(s).ifPresent(over -> k.putString("over", over.id()));
             tree.group(s).ifPresent(g -> k.putString("group", g.name()));
             k.putInt("level", lvl);
@@ -449,7 +451,9 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             CompoundTag k = sl.getCompound(i);
             Skill s, over;
             try {
-                s = Skill.of(k.getString("id"), Skill.Area.byId(k.getString("area")));
+                s = k.contains("levelled") ? Skill.of(k.getString("id"), Skill.Area.byId(k.getString("area")), k.getBoolean("levelled"))
+                        : Skill.of(k.getString("id"), Skill.Area.byId(k.getString("area")));
+                if (k.contains("importance")) s.importance(Math.max(1, Math.min(5, k.getInt("importance"))));
                 over = k.contains("over") ? Skill.of(k.getString("over"), Skill.Area.SUPER) : null;
             } catch (IllegalArgumentException bad) {
                 continue;

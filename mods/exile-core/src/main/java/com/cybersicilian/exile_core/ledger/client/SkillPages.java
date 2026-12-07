@@ -188,12 +188,37 @@ final class SkillPages {
         if (p == null) return;
         String level = Integer.toString(p.level());
         c.right(level, end, y, colour);
-        if (p.legendary() > 0) c.right("★".repeat(Math.min(3, p.legendary())), end - 4 - c.font().width(level), y, GOLD);
+        int stars = 0;
+        if (p.legendary() > 0) {
+            String mark = "★".repeat(Math.min(3, p.legendary()));
+            c.right(mark, end - 4 - c.font().width(level), y, GOLD);
+            stars = c.font().width(mark) + 4;
+        }
+        pips(c, s, end - 4 - c.font().width(level) - stars, y + 3);
         LedgerInk.bar(c.g(), text, y + 9, end - text, 3, p.fraction(), RESONANT);
+    }
+
+    /**
+     * The skill's weight on the character level as pips ending at {@code right} (#2106; icons before words): five for
+     * a rank 1 skill down to one for rank 5, none for a bonus skill that stays out of the character level.
+     */
+    private static void pips(LedgerCtx c, @Nullable Skill s, int right, int y) {
+        if (s == null || !s.levelled()) return;
+        int n = 6 - s.importance();
+        for (int i = 0; i < n; i++) {
+            int px = right - (i + 1) * 3;
+            c.g().fill(px, y, px + 2, y + 2, GOLD);
+        }
     }
 
     private static List<Component> about(LedgerView.SkillPage p) {
         List<Component> tip = new ArrayList<>(List.of(skillName(p.skill())));
+        Skill s = p.skill();
+        tip.add((s.levelled()
+                ? Component.translatableWithFallback("exile_core.ledger.skill_weight", "Counts x%s toward your character level (rank %s of 5)",
+                        weight(s.importance()), s.importance())
+                : Component.translatableWithFallback("exile_core.ledger.skill_unlevelled", "A bonus skill: it stays out of your character level"))
+                .copy().withStyle(ChatFormatting.GOLD));
         if (!p.trainedBy().isEmpty()) tip.add(tr("trained_by", p.trainedBy()).copy().withStyle(ChatFormatting.GRAY));
         if (p.taken() > 0) tip.add(tr("perks_taken", p.taken()).copy().withStyle(ChatFormatting.GRAY));
         return tip;
@@ -283,6 +308,12 @@ final class SkillPages {
     }
 
     /** An XP figure, read at your Precision ("1,200ish" untrained; skills-niche-13.md). */
+    /** A rank's weight as the Ledger writes it: 4, 2, 1, 1/2, 1/4. */
+    private static String weight(int importance) {
+        double w = com.cybersicilian.exile.rules.CharacterLevel.weight(importance);
+        return w >= 1 ? Integer.toString((int) w) : "1/" + Math.round(1 / w);
+    }
+
     private static String num(double v) {
         return com.cybersicilian.exile.rules.sense.Figures.read(v, 0, true, com.cybersicilian.exile_core.skills.Senses.precision());
     }
