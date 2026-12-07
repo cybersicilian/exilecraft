@@ -244,8 +244,9 @@ public final class Watercourses {
                 }
                 int k = cols.index(x + dx, z + dz);
                 Ref r = null;
-                if (cols.level[k] != DrainagePlan.DRY && cols.owner[k] >= 0 && course[cols.owner[k]] != NONE) {
-                    r = courseRef(course[cols.owner[k]]);
+                int run = cols.level[k] == DrainagePlan.DRY ? NONE : courseOf(cols.owner[k]);
+                if (run != NONE) {
+                    r = courseRef(run);
                 } else if (cols.lake[k] != DrainagePlan.DRY) {
                     int c = channel.cellAt(x + dx, z + dz);
                     r = c >= 0 && lake[c] != NONE ? new Ref(Kind.LAKE, lake[c]) : null;
@@ -257,6 +258,22 @@ public final class Watercourses {
             }
         }
         return best;
+    }
+
+    /**
+     * The course a painted column's water belongs to, NONE when none. A reach flowing into a cell is owned by the cell
+     * upstream; when that cell has no course (a lake's outlet: wet, but still water at its own level), the water is
+     * already the downstream cell's stream, so it takes that cell's course rather than going unnamed (#2562).
+     */
+    private int courseOf(int owner) {
+        if (owner < 0) {
+            return NONE;
+        }
+        if (course[owner] != NONE) {
+            return course[owner];
+        }
+        int down = plan.parent(owner);
+        return down >= 0 ? course[down] : NONE;
     }
 
     /** The nearest body of a kind within radius of (x, z), by its cells' nodes; null when there is none. */

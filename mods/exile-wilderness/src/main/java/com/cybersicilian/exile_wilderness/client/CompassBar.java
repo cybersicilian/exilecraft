@@ -180,11 +180,13 @@ public final class CompassBar {
      */
     private static int tag(GuiGraphics g, Font font, PlaceSync here, LocalPlayer player, int cx, int y, float fade) {
         PlaceSync.Building in = here.building();
-        String top = !in.none() ? in.what().getString() : !here.place().isEmpty() ? here.place() : here.region();
+        // Stepping onto a river or lake alone heads the banner with its name, the region under it (#2562).
+        boolean water = in.none() && here.place().isEmpty() && !here.water().isEmpty() && PlaceSync.waterLed();
+        String top = water ? here.water() : !in.none() ? in.what().getString() : !here.place().isEmpty() ? here.place() : here.region();
         if (top.isEmpty()) {
             return y;
         }
-        String under = String.join(" \u00b7 ", Stream.of(in.none() ? "" : here.place(),
+        String under = water ? here.region() : String.join(" \u00b7 ", Stream.of(in.none() ? "" : here.place(),
                         in.none() && here.place().isEmpty() ? "" : here.region(), here.water())
                 .filter(s -> !s.isEmpty()).toList());
         long now = System.currentTimeMillis();
@@ -194,14 +196,14 @@ public final class CompassBar {
             lines.add(new DuskBanner.Line(in.owner(), Dusk.TEXT, true));
         }
         lines.add(new DuskBanner.Line(Component.literal(under), Dusk.TEXT, true));
-        if (!here.by().isEmpty() && since < 9000) { // who found it first, while the name is fresh
+        if (!water && !here.by().isEmpty() && since < 9000) { // who found it first (the place, not the water), while fresh
             lines.add(new DuskBanner.Line(Component.translatable("exile_wilderness.discovered_by", here.by()), Dusk.MUTED, true));
         }
         int stars = WantedStars.stars();
         if (stars > 0) { // how wanted you are here, GTA style (docs/crime/realm.md): red stars, the rest hollow
             lines.add(new DuskBanner.Line(Component.literal("\u2605".repeat(stars) + "\u2606".repeat(WantedStars.MOST - stars)), WANTED, false));
         }
-        String kind = !in.none() ? "village" : here.place().isEmpty() ? "region" : nearest(here, player);
+        String kind = water ? "water" : !in.none() ? "village" : here.place().isEmpty() ? "region" : nearest(here, player);
         DuskBanner.Banner banner = new DuskBanner.Banner(emblem(kind), Component.literal(top), lines, false);
         long age = now - PlaceSync.arrivedAt();
         return DuskBanner.draw(g, font, banner, cx, y, age, Math.min(age, since), fade);
@@ -230,7 +232,7 @@ public final class CompassBar {
     /**
      * A place's pip on the card: a little house for a village, a diamond for a landmark, a gold star for the Foundry, a
      * blue figure for a party member, and
-     * (on the location banner) a compass needle, north in red, for a region.
+     * (on the location banner) a compass needle, north in red, for a region, and two blue ripples for a river or lake.
      */
     private static void pip(GuiGraphics g, int x, int y, String kind, int alpha) {
         int a = alpha << 24;
@@ -249,6 +251,15 @@ public final class CompassBar {
                 g.fill(x - 1, y - 2, x + 2, y - 1, c);
                 g.fill(x - 2, y - 1, x + 3, y, c);
                 g.fill(x - 1, y, x + 2, y + 3, c);
+            }
+            case "water" -> { // two ripples, for a river or lake on the location banner
+                int c = a | 0x5FA8D3;
+                g.fill(x - 2, y - 2, x - 1, y - 1, c);
+                g.fill(x - 1, y - 1, x + 1, y, c);
+                g.fill(x + 1, y - 2, x + 3, y - 1, c);
+                g.fill(x - 2, y + 1, x - 1, y + 2, c);
+                g.fill(x - 1, y + 2, x + 1, y + 3, c);
+                g.fill(x + 1, y + 1, x + 3, y + 2, c);
             }
             case "ally" -> {
                 int c = a | ALLY;
