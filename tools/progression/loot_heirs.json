@@ -8,8 +8,25 @@
     "crabbersdelight:fish_bones": "tide:fish_bone",
     "fishofthieves:fish_bone": "tide:fish_bone",
     "hexalia:silkworm": "butterflies:silk",
+    "irons_spellbooks:fire_ale": "exile_core:draught",
     "naturalist:duck": "duckling:raw_duck",
     "supplementaries:cannonball": "createbigcannons:solid_shot",
     "wildernature:venison": "naturalist:venison"
+  },
+  "components": {
+    "_comment": "An heir that is one item of many by its components: the components it is given in loot (#2613).",
+    "irons_spellbooks:fire_ale": {
+      "exile_core:alchemy_brew": {
+        "kind": "draught",
+        "map": "water",
+        "effects": [
+          {
+            "id": "ember_hide_draught",
+            "grade": 1,
+            "accuracy": 1.0
+          }
+        ]
+      }
+    }
   }
 }

@@ -30,7 +30,7 @@ entry goes too, as in gen_loot.py's LOOT_MERGE_MODS.
 A hidden mod item may still drop. The block table of a mod's cut block is left alone (the block reaches no hand). A
 table of one of our own mods is never overridden: the tool names its source file, which is where it is fixed.
 """
-import json, os, sys
+import functools, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -75,6 +75,16 @@ def heirs(path: str = HEIRS) -> dict:
         return {}
     with open(path, encoding="utf-8") as f:
         return json.load(f)["heirs"]
+
+
+@functools.lru_cache(maxsize=None)
+def heir_components(path: str = HEIRS) -> dict:
+    """Cut id -> the data components its heir is given in loot, for an heir that is one item of many by its components
+    (a draught is exile_core:draught with its brew; loot_heirs.json "components", #2613)."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f).get("components", {})
 
 
 def ledger_out(index: str = CONTENT_INDEX):
@@ -169,6 +179,7 @@ def scrub(o, drop: set, rename: dict = None, potions: bool = False):
     """A copy of `o` without item entries naming a dropped id (or, with `potions`, rolling a brewed potion), and with
     renamed ids replaced; returns (copy, number changed)."""
     rename = rename or {}
+    given = heir_components() if rename else {}
     if isinstance(o, list):
         out, n = [], 0
         for x in o:
@@ -177,7 +188,11 @@ def scrub(o, drop: set, rename: dict = None, potions: bool = False):
                     n += 1
                     continue
                 if x.get("name") in rename:
-                    out.append({**x, "name": rename[x["name"]]})
+                    y = {**x, "name": rename[x["name"]]}
+                    if x["name"] in given:
+                        y["functions"] = [*x.get("functions", []),
+                                          {"function": "minecraft:set_components", "components": given[x["name"]]}]
+                    out.append(y)
                     n += 1
                     continue
             y, k = scrub(x, drop, rename, potions)

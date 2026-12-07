@@ -7897,3 +7897,26 @@ The guard and law code already have what these three need, so each became a lean
   - a cache per item, since the scan reads the mix every step for every burner;
   - who wins when the makeup and a hand row disagree. The hand row should win, so a tuned draft can't be silently replaced.
 
+
+## Enchanting gaps: Eterna and Quanta, crystals, Caster's Tea, Fire Ale (2026-12-07, agent defaults, #2613)
+
+- **Eterna and Quanta stay Apothic's.** Eterna is the roll's power and Quanta its spread of levels, as Apothic Enchanting builds them. The ledger's old idea is dropped: Eterna setting the Tinkers modifier tier and Quanta adding a bonus slot or a curse. The bridge already turns enchantment levels into modifier levels, so a tier rule on top would be a second number for the same thing. The bench's shelves keep their one job, to raise and steady the roll. The bridge's ledger row says so.
+- **Every enchantment in the pack makes a crystal or has its own row.** `tools/progression/check_enchant_crystals.py` checks all 194, against the snapshot `enchantments.json`, which it rebuilds from the pack's jars with `--refresh`.
+  - **Ten new crystals** in Exile Tinkers' `enchantments_to_modifiers.json`. Each went to the Tinkers modifier that does the same job:
+    - Berserker's Fury → Revenge;
+    - Worker Exploitation, and LTAB's armour Luck → Luck;
+    - Breach → Pierce;
+    - Density → Dragonfall;
+    - LTAB's Wanderer → Speedy;
+    - Goety Delight's Frost Aspect → Freezing, and its Soul Drain → Necrotic;
+    - Twilight's Chill Aura → Freezing (a counterattack), and its Fire React → Fiery.
+  - **Twenty-five cut rows** (gear.csv):
+    - Chromatic, Growth Serum and Shield Bash have no Tinkers twin.
+    - Infusion is Apothic's internal mark.
+    - Binding, Vanishing and Wind Burst go, because Tinkers gear has no curses and the mace is cut.
+    - The four Ars armour-mana enchantments go, because Ars armour is cut and the mana bar is Resonance.
+    - The rest belong to items already cut: Create's backtank and potato cannon, Goety's broom and Ring of Want, the kitchen knives and sickle, essence gear, and Twilight's scepters and block and chain. Goety Delight's soul healing and mending go too, because healing is the flasks' and there is no Mending.
+    - Those still in the enchanting tags left them. The vanilla generator drops them too, so a regen doesn't bring them back.
+  - **Two keep rows** cover enchantments that ride their own kept, non-Tinkers items: Goety's wand and focus enchantments, and Goety Delight's Soul Affix. They need no crystal.
+- **Caster's Tea's 15% off cooldowns has no brew.** The flow flask, faster mana, is the caster's brew. Spell cooldowns stay with Iron's and Channeling, so a flask doesn't add a second cooldown lever.
+- **The fire-ale chests and pots hold the ember-hide draught.** `loot_heirs.json` gains a `components` map, so an heir can be one item of many by its components: a draught is `exile_core:draught` with its brew. `scrub_purposeless_loot.py` writes those components when it renames, so a regen keeps the draught. The three pyromancer tables (fire-ale trove, fire-ale cask, pot) were rewritten by that same rename.
