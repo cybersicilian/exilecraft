@@ -62,7 +62,10 @@ A turret keeps one card, set from a Command Post's view by clicking the turret (
 whom it shoots first (exile-rules `Turrets.Priority`: invaders, the default; nearest; fliers; the most health),
 whether it holds fire, and whether it is **fed**. A fed turret (every new one) with fewer than 32 rounds in reach has
 the first container touching it topped up to 64 by the town's haulers, with the round it holds most of, else any
-round it takes from the stores; under an alert they see to it before anything else. The card is saved on the turret
+round it takes from the stores; under an alert they see to it before anything else. A Create depot (or weighted
+ejector) touching the turret is its crate when it has one, so a belt can carry rounds to it; when a belt end, funnel,
+chute, arm or a hopper pointing in already reaches the crate, the haulers leave that turret to the line (#2373; tags
+`exile_core:turret_depots` and `turret_feeders`). The card is saved on the turret
 and travels on its item. A turret with nothing to fire doesn't count as a gun when raiders read the walls.
 
 ## Trap mode: turrets as structure traps (designed, #1197)

@@ -15,6 +15,11 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -267,22 +272,50 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     public record Feed(BlockPos crate, Predicate<ItemStack> accepts, ItemStack sample, int missing) {
     }
 
+    /** Create depots (and the like) a turret takes rounds from first, so a belt can feed it (#2373). */
+    static final TagKey<Block> DEPOTS = BlockTags.create(ResourceLocation.fromNamespaceAndPath("exile_core", "turret_depots"));
+    /** Belt ends, funnels, chutes and arms: one beside a turret's crate means the belt feeds it and no hauler need. */
+    static final TagKey<Block> FEEDERS = BlockTags.create(ResourceLocation.fromNamespaceAndPath("exile_core", "turret_feeders"));
+
     static Optional<Feed> feed(ServerLevel level, BlockPos pos, Launcher launcher) {
         if (!(level.getBlockEntity(pos) instanceof TurretBlockEntity be) || !be.settings.fed() || !launcher.drawsRounds()) return Optional.empty();
         int rounds = rounds(level, pos, launcher);
         if (rounds >= FEED_BELOW) return Optional.empty();
+        BlockPos crate = null;
+        IItemHandler held = null;
         for (Direction d : Direction.values()) {
             BlockPos at = pos.relative(d);
             IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, at, d.getOpposite());
             if (h == null || level.getBlockEntity(at) instanceof TurretBlockEntity) continue;
-            ItemStack most = ItemStack.EMPTY;
-            for (int i = 0; i < h.getSlots(); i++) {
-                ItemStack st = h.getStackInSlot(i);
-                if (launcher.accepts(st) && st.getCount() > most.getCount()) most = st;
+            boolean depot = level.getBlockState(at).is(DEPOTS);
+            if (crate == null || depot) {
+                crate = at.immutable();
+                held = h;
             }
-            return Optional.of(new Feed(at.immutable(), launcher::accepts, most.copyWithCount(1), FEED_TO - rounds));
+            if (depot) break;   // a depot is the crate when the turret has one
         }
-        return Optional.empty();
+        if (crate == null || beltFed(level, crate, pos)) return Optional.empty();
+        ItemStack most = ItemStack.EMPTY;
+        for (int i = 0; i < held.getSlots(); i++) {
+            ItemStack st = held.getStackInSlot(i);
+            if (launcher.accepts(st) && st.getCount() > most.getCount()) most = st;
+        }
+        return Optional.of(new Feed(crate, launcher::accepts, most.copyWithCount(1), FEED_TO - rounds));
+    }
+
+    /**
+     * Whether a belt end, funnel, chute or arm touches the crate (other than from the turret's side), or a hopper
+     * points into it: the line feeds it, so no hauler need.
+     */
+    static boolean beltFed(ServerLevel level, BlockPos crate, BlockPos turret) {
+        for (Direction d : Direction.values()) {
+            BlockPos at = crate.relative(d);
+            if (at.equals(turret)) continue;
+            BlockState s = level.getBlockState(at);
+            if (s.is(FEEDERS)) return true;
+            if (s.getBlock() instanceof HopperBlock && s.getValue(HopperBlock.FACING) == d.getOpposite()) return true;
+        }
+        return false;
     }
 
     private static List<IItemHandler> neighbours(ServerLevel level, BlockPos pos) {
