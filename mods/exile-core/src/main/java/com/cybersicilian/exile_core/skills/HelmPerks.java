@@ -49,8 +49,8 @@ public final class HelmPerks {
         NeoForge.EVENT_BUS.addListener(HelmPerks::onVisibility);
     }
 
-    /** Riding a boat or a ship's seat. */
-    static boolean aboard(Entity e) {
+    /** Riding a boat or a ship's seat. Smuggling's Rum Run reads it too. */
+    public static boolean aboard(Entity e) {
         Entity v = e.getVehicle();
         if (v == null) return false;
         if (v instanceof Boat) return true;

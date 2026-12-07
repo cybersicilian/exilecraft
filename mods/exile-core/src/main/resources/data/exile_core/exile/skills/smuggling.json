@@ -13,9 +13,8 @@
     {
       "stat": "smuggling.chance_guard_searches",
       "at99": 0.3,
-      "text": "less chance a guard searches you",
-      "kind": "custom",
-      "pending": "#2421"
+      "text": "less chance a toll post searches you",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -44,10 +43,10 @@
         {
           "id": "nothing_to_see",
           "name": "Nothing to See",
-          "text": "a guard's search of you is quick and looks less hard",
+          "text": "a search of you misses each banned stack about one time in three",
           "level": 5,
           "needs": "",
-          "how": "Works by itself: a guard's search of you is quick and looks less hard."
+          "how": "Works by itself: when a guard or a toll post searches you, each banned stack has a 35% chance to be missed."
         },
         {
           "id": "rum_run",
@@ -55,7 +54,7 @@
           "text": "by boat at night, no port guard stops you",
           "level": 25,
           "needs": "a boat",
-          "how": "Sail by night and no port guard stops you."
+          "how": "At night, aboard a boat, a town's guards neither stop nor shadow you."
         },
         {
           "id": "mule",
@@ -63,7 +62,7 @@
           "text": "a pack animal's load is never searched",
           "level": 40,
           "needs": "a pack animal",
-          "how": "Works by itself: a pack animal's load is never searched."
+          "how": "Works by itself: a chested pack animal you ride or lead is never searched."
         },
         {
           "id": "dead_drop",

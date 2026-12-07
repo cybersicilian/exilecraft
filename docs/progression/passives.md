@@ -318,7 +318,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Seed spitting | 5 | 50% | spit range | own | its system (waiting, #2421) |
 | Shivering | 5 | 60% | less chill gained | ward | its system |
 | Skating | 5 | 30% | speed on ice | move | attribute |
-| Smuggling | 4 | 30% | less chance a guard searches you | own | its system (waiting, #2421) |
+| Smuggling | 4 | 30% | less chance a toll post searches you | own | its system |
 | Sneaking | 3 | 40% | less sight range of hostiles while sneaking | unseen | its system |
 | Snowball fights | 5 | 50% | snowball speed and range | launch | shot speed |
 | Social | 3 | 10% | more skill XP for party members near you | own | its system |

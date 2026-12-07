@@ -3867,15 +3867,15 @@
  },
  "smuggling.mule": {
   "needs": "a pack animal",
-  "how": "Works by itself: a pack animal's load is never searched."
+  "how": "Works by itself: a chested pack animal you ride or lead is never searched."
  },
  "smuggling.nothing_to_see": {
   "needs": "",
-  "how": "Works by itself: a guard's search of you is quick and looks less hard."
+  "how": "Works by itself: when a guard or a toll post searches you, each banned stack has a 35% chance to be missed."
  },
  "smuggling.rum_run": {
   "needs": "a boat",
-  "how": "Sail by night and no port guard stops you."
+  "how": "At night, aboard a boat, a town's guards neither stop nor shadow you."
  },
  "smuggling.smuggler_s_cove": {
   "needs": "a cellar or sea cave",

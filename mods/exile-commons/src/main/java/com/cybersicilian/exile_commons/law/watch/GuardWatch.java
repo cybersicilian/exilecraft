@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.crime.Heat;
 import com.cybersicilian.exile.rules.crime.Standing;
 import com.cybersicilian.exile.rules.crime.WatchRules;
 import com.cybersicilian.exile_commons.law.Law;
+import com.cybersicilian.exile_commons.law.contraband.Contraband;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.api.ExileServices;
@@ -177,7 +178,7 @@ public final class GuardWatch {
                 && p.distanceToSqr(guard) <= sight)) {
             if (!t.contains(level, p.blockPosition())) continue;
             UUID who = Characters.id(p);
-            if (Challenge.underway(who) || Jail.serving(level, who)) continue;
+            if (Challenge.underway(who) || Jail.serving(level, who) || Contraband.rumRun(p)) continue;   // Rum Run (#2645)
             boolean hunted = Watch.hunted(townId, who, now);
             Standing s = Law.standing(level, townId, who);
             if (s.band() == Heat.Band.CLEAN && !hunted) continue;

@@ -7920,3 +7920,18 @@ The guard and law code already have what these three need, so each became a lean
   - **Two keep rows** cover enchantments that ride their own kept, non-Tinkers items: Goety's wand and focus enchantments, and Goety Delight's Soul Affix. They need no crystal.
 - **Caster's Tea's 15% off cooldowns has no brew.** The flow flask, faster mana, is the caster's brew. Spell cooldowns stay with Iron's and Channeling, so a flask doesn't add a second cooldown lever.
 - **The fire-ale chests and pots hold the ember-hide draught.** `loot_heirs.json` gains a `components` map, so an heir can be one item of many by its components: a draught is `exile_core:draught` with its brew. `scrub_purposeless_loot.py` writes those components when it renames, so a regen keeps the draught. The three pyromancer tables (fire-ale trove, fire-ale cask, pot) were rewritten by that same rename.
+
+## Banned goods and guard searches (2026-12-07, Ian's card plus agent defaults, #2645)
+
+- **Ian:** "Yes, banned goods" (the card on #2629). He didn't answer where searches happen, so the default holds: **a guard searches at a wanted stop and a toll post searches who it lets through, never at random.** A toll post searches half the time; Smuggling's bonus lowers that.
+- **The pool (agent default):**
+  - **Grave goods**, banned wherever smuggling is a crime: blasting charges (TNT and its minecart, dynamite, bore charges, magma bombs) and poisons. A poison is any brew with a harmful effect, so a new poison needs no list entry.
+  - **Vice goods**, banned only under a strict charter: strong drink (`#exile_core:drinks/alcoholic`).
+  - Charges that break no rock (grenades, smoke, wet, fill and honey bombs) are not banned.
+  - Free ports and lawless holdings ban nothing, because their charters don't count Smuggling. Lax holdings ban grave goods at half weight.
+- **Found goods go to the town's storage**, like confiscated stolen goods, and add Smuggling heat there by their worth. **Missed goods train Smuggling.** That is the skill's "selling banned goods past a town's guards".
+- **The perks:**
+  - Nothing to See: a 35% miss chance per stack.
+  - Mule: chested pack animals you ride or lead aren't searched.
+  - Hidden Compartment: the pack's last slot is never searched.
+  - Rum Run: at night aboard a boat, a town's guards neither stop nor shadow you.

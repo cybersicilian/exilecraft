@@ -413,6 +413,8 @@
   "exile_commons.law_talk.kind.trespass": "⌂ Trespass",
   "exile_commons.law.saw.trespass": "Hey! You can't be in here!",
   "exile_commons.law.lost_my_way": "Lost? The way out is back there. Off you go.",
+  "exile_commons.contraband.found": "What's this, then? That's banned here. It stays with us.",
+  "exile_commons.contraband.clean": "Nothing here. Go on.",
   "exile_commons.law_talk.accuse.theft": "I saw you take that.",
   "exile_commons.law_talk.kind.theft": "✋ Theft",
   "exile_commons.law.saw.theft": "Thief!",

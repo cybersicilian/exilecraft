@@ -2092,15 +2092,6 @@
  "smuggling.dead_drop": {
   "impl": "Marked drop container: at dawn buy the contents and pay the player."
  },
- "smuggling.mule": {
-  "impl": "Guard search: ignore pack animal inventories."
- },
- "smuggling.nothing_to_see": {
-  "impl": "Guard search: shorten and reduce the detection chance for the player."
- },
- "smuggling.rum_run": {
-  "impl": "Port guard check: skip stops for a night boat with the perk."
- },
  "smuggling.smuggler_s_cove": {
   "impl": "Room type check: allow contraband sale in a cellar or sea cave."
  },

@@ -1570,9 +1570,8 @@
    {
     "stat": "smuggling.chance_guard_searches",
     "at99": 0.3,
-    "text": "less chance a guard searches you",
-    "kind": "custom",
-    "pending": "#2421"
+    "text": "less chance a toll post searches you",
+    "kind": "custom"
    }
   ],
   "sneaking": [

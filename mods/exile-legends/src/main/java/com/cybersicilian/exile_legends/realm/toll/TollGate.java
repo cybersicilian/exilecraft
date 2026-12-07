@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_legends.realm.toll;
 
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
+import com.cybersicilian.exile.rules.crime.ContrabandRules;
 import com.cybersicilian.exile.rules.realm.trade.TollPost;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_commons.law.contraband.Contraband;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
@@ -35,7 +37,8 @@ import net.minecraft.world.phys.Vec3;
  * what they sell for in the town the toll is kept by, the nearest town of the realm entered; the coin goes from the
  * purse to that town's treasury, as the towns' own trade pays it. A pass lasts long enough to bring a cart through and
  * come back. Short of coin, the post knocks and shows a coin; going round is the other way. Tax Evasion's Small Change
- * halves the toll for someone wearing no armour.
+ * halves the toll for someone wearing no armour. A paid post also searches who it lets through for goods the keeping
+ * town bans ({@link Contraband}).
  */
 final class TollGate {
     /** Ticks before a player standing at the boom short of coin is knocked again. */
@@ -79,7 +82,15 @@ final class TollGate {
             level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.7F, 1.6F);
         }
         post.passes.put(who, now + TollPost.PASS_TICKS);
+        keeper.ifPresent(t -> search(p, t, pos));
         return true;
+    }
+
+    /** The post searches a player it lets through, half the time, less with Smuggling's bonus (#2645). */
+    static void search(ServerPlayer p, SettlementData.Town keeper, BlockPos pos) {
+        if (p.getRandom().nextDouble() < ContrabandRules.tollSearch(ExileSkills.bonus(p, "smuggling.chance_guard_searches"))) {
+            Contraband.search(p, keeper, pos, null);
+        }
     }
 
     /** Small Change (Tax Evasion 5): someone wearing no armour pays half the toll, rounded up. */

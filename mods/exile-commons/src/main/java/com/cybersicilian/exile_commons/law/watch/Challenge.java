@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.crime.Standing;
 import com.cybersicilian.exile.rules.crime.WatchRules;
 import com.cybersicilian.exile_commons.law.Law;
 import com.cybersicilian.exile_commons.law.LawPerks;
+import com.cybersicilian.exile_commons.law.contraband.Contraband;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
@@ -108,6 +109,7 @@ final class Challenge {
         if (!s.opened) {
             s.opened = true;
             Cue.say(guard, line("stop"));
+            Contraband.search(p, town, guard.blockPosition(), guard);   // a wanted stop searches you (#2645)
             ExileHints.fire(p, Watch.HINT, "wanted", com.cybersicilian.exile_core.hints.HintTip.Where.of(guard));   // its card stands by the guard
         }
         show(p, guard, town, held(s));
