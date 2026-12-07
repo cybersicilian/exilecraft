@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.compat;
 
+import com.cybersicilian.exile.rules.RingActs;
 import com.cybersicilian.exile.rules.ask.Errand;
 import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile.rules.growth.VillageGrowth;
@@ -10,6 +11,7 @@ import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_commons.town.TownNames;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.api.ExileServices;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -20,8 +22,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
 /**
- * What town growth reads of a Commons town (#2508): where its hall stands, its Peoples culture, its districts, and what
- * it lacks (bedrooms; trades whose goods ran short on its last day, from {@code TownWants}). Only called once
+ * What town growth reads of a Commons town (#2508): where its hall stands, its Peoples culture, its districts, what
+ * it lacks (bedrooms; trades whose goods ran short on its last day, from {@code TownWants}), and its act: the first act
+ * of the globe ring its hall stands in (#2535), so it never raises blocks a player there cannot have yet. Only called once
  * {@code ModList} says Commons is loaded. Read-only: growth writes nothing into Commons.
  */
 public final class CommonsTowns {
@@ -34,8 +37,11 @@ public final class CommonsTowns {
      */
     public static volatile Function<SettlementData.Town, String> culture = t -> TownNames.CULTURE;
 
-    /** A town as growth sees it. */
-    public record View(UUID id, BlockPos hall, String culture, VillageGrowth.Needs needs, Districts districts) {
+    /** The act of a town in a place with no ring (no globe layout installed, or a ringless level): growth is not capped. */
+    public static final int ANY_ACT = Integer.MAX_VALUE;
+
+    /** A town as growth sees it; {@code act} is the latest act its buildings' stages may be ({@link #ANY_ACT}: any). */
+    public record View(UUID id, BlockPos hall, String culture, VillageGrowth.Needs needs, Districts districts, int act) {
         public boolean contains(int x, int z) {
             return TownGround.inColumn(hall.getX(), hall.getZ(), x, z);
         }
@@ -47,9 +53,14 @@ public final class CommonsTowns {
         String dim = level.dimension().location().toString();
         for (SettlementData.Town t : SettlementData.get(level.getServer()).towns()) {
             if (!t.dimension.equals(dim)) continue;
-            out.add(new View(t.settlement.id, t.center, culture.apply(t), needs(t.settlement), t.districts));
+            out.add(new View(t.settlement.id, t.center, culture.apply(t), needs(t.settlement), t.districts, act(level, t.center)));
         }
         return out;
+    }
+
+    /** The first act of the ring {@code at} stands in, or {@link #ANY_ACT} where there is no ring. */
+    public static int act(ServerLevel level, BlockPos at) {
+        return RingActs.firstAct(ExileServices.ring(level, at)).orElse(ANY_ACT);
     }
 
     static VillageGrowth.Needs needs(Settlement s) {

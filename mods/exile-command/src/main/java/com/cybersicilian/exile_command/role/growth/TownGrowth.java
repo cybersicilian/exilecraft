@@ -24,7 +24,8 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * second, and every ten seconds {@link VillageGrowth} picks what it builds next, from its layout's open slots and the
  * next stages of what it has, weighed by what it needs, and paid for from its stores. Affording a stage counts the
  * stores within {@link #STORES} of the hall; the falling-back choice counts them after what the works under way still
- * owe (Millénaire's reservations). Nothing is shown by name: a building is known by what it is for.
+ * owe (Millénaire's reservations). A town draws a layout suiting its hall's biome, and passes over any stage past its
+ * act (its ring's first act, #2535). Nothing is shown by name: a building is known by what it is for.
  */
 @EventBusSubscriber(modid = ExileCommand.MODID)
 public final class TownGrowth {
@@ -82,7 +83,8 @@ public final class TownGrowth {
     static boolean grow(ServerLevel level, TownBuilds book, TownBuilds.Town t, CommonsTowns.View town, long now) {
         Blueprints bps = Blueprints.INSTANCE;
         if (t.layout == null || bps.layout(t.layout).isEmpty()) {
-            Optional<Blueprints.Layout> l = bps.layoutFor(town.culture(), town.id().getMostSignificantBits() ^ town.id().getLeastSignificantBits());
+            Optional<Blueprints.Layout> l = bps.layoutFor(town.culture(), Blueprints.biome(level.getBiome(town.hall())),
+                    town.id().getMostSignificantBits() ^ town.id().getLeastSignificantBits());
             if (l.isEmpty()) return false;
             t.layout = l.get().id();
         }
@@ -91,7 +93,7 @@ public final class TownGrowth {
         Map<Item, Integer> claims = claims(level, t);
         VillageGrowth.Purse purse = (stage, afterClaims) -> lacking(level, stage, stock, afterClaims ? claims : Map.of()).isEmpty();
         SplittableRandom rng = new SplittableRandom(now ^ town.id().getLeastSignificantBits());
-        Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.growth(), bps, t.buildings(), t.works.size(),
+        Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.growth(), bps.upTo(town.act()), t.buildings(), t.works.size(),
                 town.needs(), purse, now, rng);
         if (c.isEmpty()) return true; // idle time and the pending project are remembered
         launch(level, book, t, town, c.get(), now);

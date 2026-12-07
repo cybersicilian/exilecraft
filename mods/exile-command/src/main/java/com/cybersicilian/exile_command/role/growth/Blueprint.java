@@ -30,10 +30,11 @@ public record Blueprint(ResourceLocation id, String style, String district, int 
     }
 
     /**
-     * One stage: its structure, size (x, y, z), growth priority, how far below the ground its first layer sits
-     * ({@code ground}, usually -1: the floor replaces the topsoil), beds it holds, its tags and conditions, and points.
+     * One stage: its act (the latest ledger act among its blocks, {@code tools/millenaire/acts.py}; 0 when unstated),
+     * structure, size (x, y, z), growth priority, how far below the ground its first layer sits ({@code ground}, usually
+     * -1: the floor replaces the topsoil), beds it holds, its tags and conditions, and points.
      */
-    public record Stage(int n, ResourceLocation structure, BlockPos size, int priority, int ground, int beds,
+    public record Stage(int n, int act, ResourceLocation structure, BlockPos size, int priority, int ground, int beds,
                         Set<String> tags, Set<String> clearTags, Set<String> requiredTags,
                         Set<String> forbiddenVillageTags, Set<String> requiredVillageTags, List<Point> points) {
     }
@@ -84,7 +85,7 @@ public record Blueprint(ResourceLocation id, String style, String district, int 
                         str(p, "facing", "")));
             }
         }
-        return new Stage(s.get("stage").getAsInt(), ResourceLocation.parse(s.get("structure").getAsString()),
+        return new Stage(s.get("stage").getAsInt(), intOr(s, "act", 0), ResourceLocation.parse(s.get("structure").getAsString()),
                 new BlockPos(size.get(0).getAsInt(), size.get(1).getAsInt(), size.get(2).getAsInt()),
                 intOr(s, "priority", 1), intOr(s, "ground", 0), intOr(s, "beds", 0), strings(s, "tags"), strings(s, "clear_tags"),
                 strings(s, "required_tags"), strings(s, "forbidden_village_tags"), strings(s, "required_village_tags"), List.copyOf(points));
