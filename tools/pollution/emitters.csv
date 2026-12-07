@@ -11,6 +11,7 @@ createdieselgenerators:diesel_engine,4,,true,combustion while it turns out speed
 createdieselgenerators:large_diesel_engine,4,,true,a modular engine: each block counts while it turns out speed
 immersiveengineering:coke_oven,4,active=true,true,once per multiblock: IeSmoke counts only the master
 immersiveengineering:blast_furnace,5,active=true,true,once per multiblock: IeSmoke counts only the master
+immersiveengineering:advanced_blast_furnace,4,,true,preheated: burns less coke than the plain one; no active state so IeSmoke counts the master only while fuel burns
 tfmg:coke_oven,4,controller_type=bottom_on|middle_on|top_on,,only the controller has a controller_type other than casual
 oritech:foundry_block,4,,true,smelting (OritechCompat's probe: isActivelyWorking)
 oritech:refinery_block,6,,true,refining oil

@@ -17,6 +17,10 @@
         "active": "true"
       },
       "working": true
+    },
+    "immersiveengineering:advanced_blast_furnace": {
+      "per_minute": 4,
+      "working": true
     }
   }
 }
