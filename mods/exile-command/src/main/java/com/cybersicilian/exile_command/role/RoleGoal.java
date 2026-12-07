@@ -9,7 +9,6 @@ import com.cybersicilian.exile_command.role.work.Medic;
 import com.cybersicilian.exile_command.role.work.Mender;
 import com.cybersicilian.exile_command.role.work.NearHome;
 import com.cybersicilian.exile_command.role.work.Shelter;
-import com.cybersicilian.exile_command.role.work.StationHand;
 import com.cybersicilian.exile_command.role.work.Work;
 import java.util.EnumSet;
 import javax.annotation.Nullable;
@@ -68,8 +67,8 @@ public final class RoleGoal extends Goal {
             case HAULER -> new Hauler(mob);
             case GUARD -> new Guard(mob);
             case MEDIC -> new Medic(mob);
-            case WORKER -> new StationHand(mob);
-            case DISTRICT -> new com.cybersicilian.exile_command.role.work.DistrictHand(mob);
+            // One worker loop (#2490 M6): hired or not, district or station, the Hand picks the work in one order.
+            case WORKER, DISTRICT -> new com.cybersicilian.exile_command.role.work.Hand(mob);
             case CIVILIAN -> null;
         };
     }

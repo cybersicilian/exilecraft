@@ -99,7 +99,7 @@ public final class DistrictHand extends Work {
     }
 
     /** The district a hired hand was put on (a WORK order on its ground), if they are one. */
-    private Optional<Districts.District> hiredOn(ServerLevel level) {
+    Optional<Districts.District> hiredOn(ServerLevel level) {
         return com.cybersicilian.exile_command.role.Roles.station(mob).flatMap(spot -> CommonsDistricts.at(level, spot))
                 .filter(d -> CRAFTS.containsKey(d.kind));
     }

@@ -232,6 +232,23 @@ Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`tak
 - Not built: beside a crafting station, the *out* crate's sample naming the *in* crate's needs. That comes with the
   crafting stations (#693).
 
+## The one worker loop (#2490 M6, 2026-12-06)
+
+Every townsperson who works, hired or not, runs one loop, Command's `role/work/Hand` (roles `worker` and `district`
+both map to it). It chooses the work in this order:
+
+1. **Duty** first: `RoleGoal` shelters from hostiles and answers the town's alarm (#1922) before any work.
+2. **The district they were hired onto** (a WORK order on district ground, #2465): `DistrictHand`.
+3. **The station they were hired at** (a WORK order on a station): `StationHand`, paid from the in crates.
+4. **Their own trade's district** (woodcutter, farmer, miner, shepherd, mason: `DistrictHand.TRADES`).
+5. **A station of their own trade** in their town (#2467, `TradeStations`), unpaid.
+6. Nothing: the trade keeps its abstract daily figure (`Settlement.REAL_WORK` is false).
+
+The district and station work stay in `DistrictHand` and `StationHand`; `Hand` only picks between them, so a new kind
+of work is a new step in this list, never a new role with its own loop. The trades still abstract with no block for
+their work are in docs/plans/districts.md § 9. New worker features (carts #1859, the workshop quarter #2451) are
+judged against this list.
+
 ## Watching teaches
 
 Ian, 2026-12-03: "When you have an NPC using an artisanal process, I actually want to see them act out the steps if
