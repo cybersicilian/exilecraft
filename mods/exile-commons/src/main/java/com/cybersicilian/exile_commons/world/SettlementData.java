@@ -50,6 +50,17 @@ public final class SettlementData extends SavedData {
         public String village = "";
         /** The character who set the town's charter down, or null (towns raised by the world, or older saves; #2309). */
         @javax.annotation.Nullable public UUID charteredBy;
+        /**
+         * Whether {@code player}'s character counts as one of the town's own (#2516): the character who chartered it, or
+         * a member of their house (docs/companies.md), so a house shares the town its charter holder raised. A town
+         * nobody chartered has no player members.
+         */
+        public boolean member(net.minecraft.server.level.ServerPlayer player) {
+            if (charteredBy == null) return false;
+            return charteredBy.equals(com.cybersicilian.exile_core.character.Characters.id(player))
+                    || com.cybersicilian.exile_core.company.Fellows.housemate(player, charteredBy);
+        }
+
         /** The fixture (Trading Post) of the town's Market Hall, or null ({@link MarketHalls}). */
         @javax.annotation.Nullable public BlockPos marketHall;
         /** A spot inside the town's tavern, as the last room survey found it, or null. */

@@ -44,6 +44,7 @@ public final class FolkData extends SavedData {
             t.putUUID("id", f.id);
             if (f.town != null) t.putUUID("town", f.town);
             t.putString("name", f.name);
+            if (!f.family.isEmpty()) t.putString("family", f.family);
             ListTag traits = new ListTag();
             f.traits.forEach(s -> traits.add(StringTag.valueOf(s)));
             t.put("traits", traits);
@@ -148,6 +149,7 @@ public final class FolkData extends SavedData {
         for (Tag raw : tag.getList("folk", Tag.TAG_COMPOUND)) {
             CompoundTag t = (CompoundTag) raw;
             Folk f = new Folk(t.getUUID("id"), t.hasUUID("town") ? t.getUUID("town") : null, t.getString("name"));
+            f.family = t.getString("family");   // "" for folk named before #2516: no family passes from them
             for (Tag s : t.getList("traits", Tag.TAG_STRING)) f.traits.add(s.getAsString());
             CompoundTag l = t.getCompound("likes");
             f.likes = new Likes(l.getString("material"), l.getString("materialName"), l.getString("food"),

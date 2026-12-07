@@ -74,9 +74,13 @@ public record Culture(String id, String title, Map<String, NameGen> parts, Map<S
 
     /** A whole name in one of the named forms (the default form when the culture has none by that name). */
     String compose(String form, Draw d) {
+        return fill(pattern(form, d.rng()), d);
+    }
+
+    /** One pattern of the named form, picked by weight (the default form when the culture has none by that name). */
+    String pattern(String form, RandomGenerator r) {
         Weighted<String> patterns = forms.get(form);
-        String pattern = patterns == null || patterns.isEmpty() ? DEFAULT_FORM : patterns.pick(d.rng());
-        return fill(pattern, d);
+        return patterns == null || patterns.isEmpty() ? DEFAULT_FORM : patterns.pick(r);
     }
 
     /** Fills each {part} token; a token used twice ({given} {given}) gets two different words. */

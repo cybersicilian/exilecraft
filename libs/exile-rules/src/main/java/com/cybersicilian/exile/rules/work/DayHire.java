@@ -3,8 +3,8 @@ package com.cybersicilian.exile.rules.work;
 import java.util.UUID;
 
 /**
- * Hiring a townsperson for a day (#2508, after Millénaire's hired villagers): a guard who fights at your side or a
- * companion who walks with you, for one in-game day at a daily wage, extended a day at a time or let go early. A
+ * Hiring a townsperson for a day (#2508, after Millénaire's hired villagers): a guard of the town's watch or a
+ * companion, either of whom walks and fights at your side (#2516), for one in-game day at a daily wage, extended a day at a time or let go early. A
  * member of the townsperson's own town pays half; the town's treasury covers the rest. Hired hands share one stance per
  * employer: aggressive (they go after enemies near them) or passive (they only answer what attacks you or them). Pure
  * rule, no Minecraft.
@@ -14,7 +14,7 @@ public final class DayHire {
     public static final long DAY = 24_000;
     /** Copper a day's hire costs at the least, before the price level: nobody walks into danger for a station wage of 1. */
     public static final double FLOOR = 20;
-    /** A guard's wage over a companion's: they fight. */
+    /** A guard's wage over a companion's: both fight at your side (#2516), but a guard is the town's watch. */
     public static final double GUARD_RATE = 1.5;
     /** How far the stance call carries, in blocks. */
     public static final double STANCE_REACH = 16;

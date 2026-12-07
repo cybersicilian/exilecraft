@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile.rules.names.Peoples;
+import com.cybersicilian.exile.rules.names.PersonNamer;
 import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkRules;
@@ -19,6 +21,7 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
+import java.util.random.RandomGenerator;
 import org.junit.jupiter.api.Test;
 
 /** Marriage, children and the family tree (#674). */
@@ -31,7 +34,26 @@ class FamilyRulesTest {
             new Trait("tinkerer", Map.of(), "", "", "", 0, Set.of())),
             List.of(new Likes.Material("c:ingots/copper", "copper")),
             List.of(new Likes.Food("minecraft:bread", "bread", "meals")), List.of("tavern"),
-            (sex, r) -> (sex == Sex.FEMALE ? "Ana " : "Tobin ") + List.of("Saltmarsh", "Reed").get(r.nextInt(2)));
+            new CustomNamer());
+
+    /**
+     * A people of two forms, as Exile Core's cultures write them: "{given} {family}" and, one draw in three when
+     * {@link #placeNames} is on, "{given} of Saltmarsh", which gives no family name.
+     */
+    static final class CustomNamer implements PersonNamer {
+        boolean placeNames;
+
+        @Override public String name(Sex sex, RandomGenerator r) {
+            return named(sex, r, Map.of()).name();
+        }
+
+        @Override public Peoples.Named named(Sex sex, RandomGenerator r, Map<String, String> fixed) {
+            String given = sex == Sex.FEMALE ? "Ana" : "Tobin";
+            if (placeNames && r.nextInt(3) == 0) return new Peoples.Named(given + " of Saltmarsh", "");
+            String family = fixed.getOrDefault("family", List.of("Saltmarsh", "Reed").get(r.nextInt(2)));
+            return new Peoples.Named(given + " " + family, family);
+        }
+    }
 
     static Settlement fedTown() {
         Settlement s = new Settlement(UUID.randomUUID(), "Test", 1000);
@@ -109,13 +131,18 @@ class FamilyRulesTest {
     @Test
     void aChildTakesTheFamilyNameAndATraitFromEachParent() {
         Folk mum = new Folk(UUID.randomUUID(), null, "Mara Saltmarsh"), dad = new Folk(UUID.randomUUID(), null, "Tobin Reed");
+        mum.family = "Saltmarsh";
+        dad.family = "Reed";
         mum.traits.add("gregarious");
         dad.traits.add("tinkerer");
         Folk child = FamilyRules.child(UUID.randomUUID(), null, mum, dad, BOOK, new Random(3), true);
         assertEquals("Ana Saltmarsh", child.name);
+        assertEquals("Saltmarsh", child.family, "and keeps it to pass on");
         assertTrue(child.traits.containsAll(List.of("gregarious", "tinkerer")), child.traits.toString());
-        Folk ward = FamilyRules.child(UUID.randomUUID(), null, null, dad, BOOK, new Random(3), false);
-        assertTrue(ward.name.endsWith(" Reed"), "a player's child takes their townsperson parent's name");
+        for (int seed = 0; seed < 8; seed++) {
+            Folk ward = FamilyRules.child(UUID.randomUUID(), null, null, dad, BOOK, new Random(seed), false);
+            assertEquals("Tobin Reed", ward.name, "a player's child takes their townsperson parent's name");
+        }
     }
 
     @Test
@@ -161,10 +188,28 @@ class FamilyRulesTest {
 
     @Test
     void theFamilyNamePassesOnlyWhereTheCustomHasOne() {
-        assertEquals("Ana Reed", FamilyRules.inherit("Ana Saltmarsh", "Tobin Reed"));
-        assertEquals("Ana of Saltmarsh", FamilyRules.inherit("Ana of Saltmarsh", "Tobin Reed"), "a place name stays");
-        assertEquals("Ana", FamilyRules.inherit("Ana", "Tobin Reed"), "a people of single names");
-        assertEquals("Ana Saltmarsh", FamilyRules.inherit("Ana Saltmarsh", "Tobin the Bold"));
+        // Read from the custom, not the shape: a name that looks like "Given Family" but whose form gave no family
+        // name (two given names, a patronym) passes nothing on.
+        Folk twoGiven = new Folk(UUID.randomUUID(), null, "Tobin Hal");
+        Folk child = FamilyRules.child(UUID.randomUUID(), null, twoGiven, null, BOOK, new Random(5), false);
+        assertFalse(child.name.endsWith(" Hal"), child.name);
+        CustomNamer places = new CustomNamer();
+        places.placeNames = true;
+        TraitBook book = new TraitBook(BOOK.all(), List.of(), List.of(), List.of(), places);
+        Folk dad = new Folk(UUID.randomUUID(), null, "Tobin Reed");
+        dad.family = "Reed";
+        boolean place = false, reed = false;
+        for (int seed = 0; seed < 40; seed++) {
+            Folk kid = FamilyRules.child(UUID.randomUUID(), null, dad, null, book, new Random(seed), true);
+            if (kid.family.isEmpty()) {
+                assertEquals("Ana of Saltmarsh", kid.name, "the child's own form names a place, so no family name");
+                place = true;
+            } else {
+                assertEquals("Ana Reed", kid.name);
+                reed = true;
+            }
+        }
+        assertTrue(place && reed, "both of the people's forms drawn");
     }
 
     @Test

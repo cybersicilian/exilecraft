@@ -247,7 +247,7 @@ public final class Payroll {
             boolean guard = hand.isGuard();
             long wage = DayHire.wage(b.town.settlement.wage(b.person, DailyTick.professions, DailyTick.goods),
                     Market.priceLevel(), guard);
-            boolean member = Characters.id(player).equals(b.town.charteredBy);
+            boolean member = b.town.member(player);
             return new DayWage(wage, DayHire.playerShare(wage, member), guard);
         });
     }

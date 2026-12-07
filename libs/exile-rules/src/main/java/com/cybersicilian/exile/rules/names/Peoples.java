@@ -162,9 +162,55 @@ public final class Peoples {
         return culture(culture).map(c -> word(new Heritage(c, c), part, Sex.ANY, r)).orElse("");
     }
 
+    /**
+     * A whole name and the family name in it, as the people's custom put it there: {@code family} is the words the
+     * form's {@code {family}} tokens drew ("Reed", or "Ash-Reed" for a double name), empty when the form has none (a
+     * place name, two given names). It is what passes down to a child (#2516), read from the custom, never guessed
+     * from the name's shape.
+     */
+    public record Named(String name, String family) {
+        public static final Named NAMELESS = new Named(Peoples.NAMELESS, "");
+
+        public boolean hasFamily() {
+            return !family.isEmpty();
+        }
+    }
+
+    private static final String FAMILY = "{family}";
+
+    /**
+     * As {@link #person(Heritage, Sex, RandomGenerator, Map)}, saying which words are the family name. A fixed
+     * {@code family} stands in for the whole family span of the drawn form (both halves of a double name), so a
+     * child of a Reed is a Reed wherever their people's custom gives a family name, and keeps the custom's own form
+     * (a place name, two given names) where it doesn't.
+     */
+    public Named named(Heritage h, Sex sex, RandomGenerator r, Map<String, String> fixed) {
+        Draw d = draw(h, sex, r, fixed);
+        String pattern = h.mixed() ? Culture.DEFAULT_FORM : h.own().pattern("person", r);
+        int from = pattern.indexOf(FAMILY), to = pattern.lastIndexOf(FAMILY) + FAMILY.length();
+        if (from < 0) return new Named(Culture.fill(pattern, d), "");
+        String family = fixed.containsKey("family") ? fixed.get("family") : Culture.fill(pattern.substring(from, to), d);
+        return new Named(Culture.fill(pattern.substring(0, from) + family + pattern.substring(to), d), family);
+    }
+
+    /** A whole name for someone of the population, with its family name ({@link #named(Heritage, Sex, RandomGenerator, Map)}). */
+    public Named named(String population, Sex sex, RandomGenerator r, Map<String, String> fixed) {
+        return heritage(population, r).map(h -> named(h, sex, r, fixed)).orElse(Named.NAMELESS);
+    }
+
     /** Names for the population, as a function the rules can hold. */
     public PersonNamer namer(String population) {
-        return (sex, r) -> person(population, sex, r);
+        return new PersonNamer() {
+            @Override
+            public String name(Sex sex, RandomGenerator rng) {
+                return person(population, sex, rng);
+            }
+
+            @Override
+            public Named named(Sex sex, RandomGenerator rng, Map<String, String> fixed) {
+                return Peoples.this.named(population, sex, rng, fixed);
+            }
+        };
     }
 
     /** Draws until a name is not taken, up to the tries; the last draw when every one was. */

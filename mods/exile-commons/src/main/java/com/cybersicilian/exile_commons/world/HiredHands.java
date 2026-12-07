@@ -29,8 +29,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /**
  * Townsfolk hired for the day ({@link Payroll#hireForDay}, #2508): who hired whom until when, saved with the overworld,
  * and what a hand does while hired. Once a second each hand keeps up with their employer, answers whatever attacks
- * either of them and, on an aggressive stance, goes after enemies near them; only guards fight, companions keep you
- * company. When the day is over they say so and walk home; when they die their employer reads it in the Ledger.
+ * either of them and, on an aggressive stance, goes after enemies near them. Guards and companions both fight
+ * ({@link TownspersonEntity#fights}, #2516); a guard of the watch asks more. When the day is over they say so
+ * and walk home; when they die their employer reads it in the Ledger.
  */
 public final class HiredHands extends SavedData {
     static final String NAME = "exile_commons_hired_hands";
@@ -52,6 +53,12 @@ public final class HiredHands extends SavedData {
             if (e.getServer().getTickCount() % EVERY == 0) tick(e.getServer());
         });
         NeoForge.EVENT_BUS.addListener(HiredHands::onDeath);
+    }
+
+    /** Whether {@code hand} is serving a contract now (the day not yet over). */
+    static boolean serving(MinecraftServer server, UUID hand) {
+        DayHire.Contract c = get(server).contracts.get(hand);
+        return c != null && !c.over(now(server));
     }
 
     /** Game time contracts count by: the overworld's, the same in every dimension. */
@@ -90,8 +97,10 @@ public final class HiredHands extends SavedData {
             else if (d > CLOSE && hand.getTarget() == null) hand.getNavigation().moveTo(boss, FOLLOW_SPEED);
         }
         LivingEntity target = hand.getTarget();
-        if (target != null && (!target.isAlive() || target.distanceTo(hand) > DayHire.LOOK * 3)) hand.setTarget(null);
-        if (!hand.isGuard() || hand.getTarget() != null) return;
+        if (target != null && (target == boss || !target.isAlive() || target.distanceTo(hand) > DayHire.LOOK * 3)) {
+            hand.setTarget(null);   // a stray blow from their employer is forgiven
+        }
+        if (hand.getTarget() != null) return;
         AABB around = hand.getBoundingBox().inflate(DayHire.LOOK, DayHire.LOOK_UP, DayHire.LOOK);
         List<Mob> near = hand.level().getEntitiesOfClass(Mob.class, around, m -> m.isAlive() && !(m instanceof Creeper));
         for (Mob m : near) {

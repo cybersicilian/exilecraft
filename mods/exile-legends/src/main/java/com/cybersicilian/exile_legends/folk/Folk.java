@@ -22,6 +22,8 @@ public final class Folk {
     /** The town they live in; null while they are on the road between two. */
     public UUID town;
     public String name;
+    /** The family name in {@link #name} as their people's custom drew it, "" when it gave none (#2516); passes to a child. */
+    public String family = "";
     public final List<String> traits = new ArrayList<>();
     public Likes likes = Likes.NONE;
     private final List<Memory> memories = new ArrayList<>();

@@ -31,7 +31,18 @@ public final class FolkTraits extends SimplePreparableReloadListener<TraitBook> 
     private static volatile TraitBook book = TraitBook.EMPTY;
 
     /** Townsfolk names: the peoples loaded now, population {@code townsfolk}. */
-    static final PersonNamer TOWNSFOLK = (sex, r) -> PeopleNames.peoples().person("townsfolk", sex, r);
+    static final PersonNamer TOWNSFOLK = new PersonNamer() {
+        @Override
+        public String name(com.cybersicilian.exile.rules.names.Sex sex, java.util.random.RandomGenerator r) {
+            return PeopleNames.peoples().person("townsfolk", sex, r);
+        }
+
+        @Override
+        public com.cybersicilian.exile.rules.names.Peoples.Named named(com.cybersicilian.exile.rules.names.Sex sex,
+                java.util.random.RandomGenerator r, Map<String, String> fixed) {
+            return PeopleNames.peoples().named("townsfolk", sex, r, fixed);
+        }
+    };
 
     private FolkTraits() {}
 

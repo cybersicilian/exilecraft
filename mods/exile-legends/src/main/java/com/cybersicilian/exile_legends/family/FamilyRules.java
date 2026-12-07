@@ -7,6 +7,8 @@ import com.cybersicilian.exile_commons.town.Mood;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile.rules.names.Peoples;
+import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkRules;
 import com.cybersicilian.exile_legends.folk.Tie;
@@ -131,13 +133,14 @@ public final class FamilyRules {
 
     /**
      * The child's own folk record: a name drawn by their people's custom, which passes the family name of their
-     * townsperson parent down where the custom has one, and one trait from each townsperson parent where it doesn't
-     * clash, the rest drawn as for anyone. No maiden-name rule: whichever parent is a townsperson gives the name.
+     * townsperson parent down where the custom puts one in the name, and one trait from each townsperson parent where
+     * it doesn't clash, the rest drawn as for anyone. No maiden-name rule: whichever parent is a townsperson gives the
+     * name.
      */
     public static Folk child(UUID id, UUID town, Folk first, Folk second, TraitBook book, Random r, boolean female) {
         Folk c = FolkRules.create(id, town, book, r, female);
         Folk named = first != null ? first : second;
-        if (named != null) c.name = inherit(c.name, named.name);
+        if (named != null) inherit(c, named, book, r, female);
         List<String> inherited = new ArrayList<>();
         for (Folk parent : new Folk[] {first, second}) {
             if (parent == null || parent.traits.isEmpty()) continue;
@@ -154,28 +157,16 @@ public final class FamilyRules {
     }
 
     /**
-     * {@code drawn} with the parent's family name, where both names are in the plain "given family" form. A custom that
-     * names otherwise (a patronym, "of the place", an epithet, a single name) keeps the drawn name whole: the people's
-     * own form already says whose child they are, or that no family name passes down.
+     * Redraws the child's name with the parent's family name fixed (#2516). The custom decides, not the name's shape:
+     * a parent whose people's form gave them a family name (Folk#family) passes it on, and the child's own drawn form
+     * places it, or leaves it out where that form names otherwise (a place, two given names). A parent with no family
+     * name (a patronym, "of the place", a single name, or folk named before the family was kept) leaves the drawn
+     * name whole.
      */
-    static String inherit(String drawn, String parent) {
-        return plain(drawn) && plain(parent) ? given(drawn) + " " + family(parent) : drawn;
-    }
-
-    /** Two capitalised words: a given name and a family name. */
-    static boolean plain(String name) {
-        String[] w = name.trim().split(" ");
-        return w.length == 2 && !w[0].isEmpty() && !w[1].isEmpty()
-                && Character.isUpperCase(w[0].charAt(0)) && Character.isUpperCase(w[1].charAt(0));
-    }
-
-    static String given(String name) {
-        int at = name.indexOf(' ');
-        return at < 0 ? name : name.substring(0, at);
-    }
-
-    static String family(String name) {
-        int at = name.lastIndexOf(' ');
-        return at < 0 ? name : name.substring(at + 1);
+    static void inherit(Folk child, Folk parent, TraitBook book, Random r, boolean female) {
+        if (parent.family.isEmpty()) return;
+        Peoples.Named n = book.names.named(Sex.of(female), r, Map.of("family", parent.family));
+        child.name = n.name();
+        child.family = n.family();
     }
 }

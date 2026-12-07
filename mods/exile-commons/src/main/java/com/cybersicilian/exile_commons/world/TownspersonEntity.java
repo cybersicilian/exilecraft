@@ -128,13 +128,13 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         watch = new com.cybersicilian.exile_commons.law.watch.GuardWatch(this);
         goalSelector.addGoal(1, watch.goal());
         goalSelector.addGoal(1, new MeleeAttackGoal(this, 0.8, true) {
-            @Override public boolean canUse() { return isGuard() && super.canUse(); }
+            @Override public boolean canUse() { return fights() && super.canUse(); }
         });
         goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8.0F, 0.6, 0.75) {
-            @Override public boolean canUse() { return !isGuard() && super.canUse(); }
+            @Override public boolean canUse() { return !fights() && super.canUse(); }
         });
         targetSelector.addGoal(1, new HurtByTargetGoal(this) {
-            @Override public boolean canUse() { return isGuard() && super.canUse(); }
+            @Override public boolean canUse() { return fights() && super.canUse(); }
         });
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 5, true, false,
                 e -> isGuard() && e instanceof Enemy && home != null && e.blockPosition().closerThan(home, GUARD_RANGE)));
@@ -221,6 +221,15 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     /** On a duty that fights: the town watch. */
     public boolean isGuard() { return !bound && !isBaby() && Duties.is(outfit()); }
+
+    /**
+     * Stands and fights rather than fleeing: a guard, or a hand serving a day-hire contract (#2516), guard or companion.
+     * A hand answers whoever attacks them or their employer and, on an aggressive stance, goes after enemies
+     * ({@link HiredHands}); the town's own patrol near home stays the guards' alone.
+     */
+    public boolean fights() {
+        return isGuard() || level() instanceof ServerLevel sl && HiredHands.serving(sl.getServer(), getUUID());
+    }
 
     /** A child of the town (the ledger's {@code Townsperson#isChild}): drawn and sized as vanilla draws a baby. */
     @Override public boolean isBaby() { return entityData.get(CHILD); }

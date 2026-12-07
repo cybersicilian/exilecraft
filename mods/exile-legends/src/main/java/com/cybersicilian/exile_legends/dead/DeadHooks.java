@@ -108,7 +108,10 @@ public final class DeadHooks implements TownEvents.Listener, Risen.Listener {
         family.tree.get(p.id).ifPresent(m -> m.died = -1);
         family.setDirty();
         Folk f = FolkHooks.ensure(server, s, p);
-        if (d != null) f.name = d.name;
+        if (d != null && !d.name.equals(f.name)) {
+            f.name = d.name;
+            f.family = "";   // a fresh record's family was drawn for another name; the old one's isn't known (#2516)
+        }
         FolkData.get(server).setDirty();
         Towns.town(server, s).ifPresent(t -> Towns.chronicle(server, t, "townsperson_cured",
                 Map.of("who", f.name, "town", s.name), List.of(p.id), true));

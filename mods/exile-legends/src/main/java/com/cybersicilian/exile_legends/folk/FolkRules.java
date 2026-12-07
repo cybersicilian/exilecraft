@@ -63,7 +63,9 @@ public final class FolkRules {
 
     /** As {@link #create(UUID, UUID, TraitBook, Random)}, for someone whose sex is fixed elsewhere (a specialist's body, #454). */
     public static Folk create(UUID id, UUID town, TraitBook book, Random r, boolean female) {
-        Folk f = new Folk(id, town, book.names.name(Sex.of(female), r));
+        com.cybersicilian.exile.rules.names.Peoples.Named n = book.names.named(Sex.of(female), r, java.util.Map.of());
+        Folk f = new Folk(id, town, n.name());
+        f.family = n.family();
         List<Trait> pool = new ArrayList<>(book.all());
         int want = 2 + r.nextInt(2);
         while (f.traits.size() < want && !pool.isEmpty()) {
