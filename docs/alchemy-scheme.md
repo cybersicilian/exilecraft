@@ -19,8 +19,13 @@ in my UI"; shown the drawn mock-up ([scheme-fine.png](media/gui/alchemy-scheme/s
 | The brew | a flask (draught) or vial (coating) with a paper halo | `marker_*.png` |
 | Name tag | parchment tag naming what the bellows would brew, an ember for each pump | `SchemeOverlay.tab` |
 | Depth | glass tube with a brass band at the target's depth and an ember bead for the brew | `SchemeDepth` |
+| Tool strip | under the sheet, a slot per thing the pot takes as its own item (fire, an ingredient, a salt, paddle, ladle, bellows, the vessel this brew needs, paper); greyed when it would do nothing, brass frame on what you hold, pulsing ember frame on the next step, one plain line saying what the held thing does or what to pick up | `SchemeTools` |
 
 The Ledger draws the same effect icons.
+
+**Size and place** (Ian, 2026-12-06: "a bit small and needs to be made more usable"): the scheme stands at the right,
+centred on the screen's height, about two thirds of it tall. It is zoomed by a whole number of screen pixels per chart
+pixel, so the fitted art stays crisp, and the radius (80-140 chart pixels) fills the room left at that zoom.
 
 ## Potion Craft's conveniences
 

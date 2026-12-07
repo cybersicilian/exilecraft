@@ -492,6 +492,9 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         v.putFloat("mz", (float) c.marker().z());
         v.putBoolean("sludge", c.isSludge());
         v.putBoolean("bottling", bottling());
+        BrewKind ready = c.result().map(AlchemyBrew::kind).orElse(null);   // the scheme's strip asks for its vessel
+        v.putString("ready", ready == null ? "" : ready.id());
+        v.putInt("vials", vialsLeft);
         v.putInt("heat", c.heatProgress());
         v.putInt("pumps", AlchemyEffects.CFG.heatPumps());
         boolean preview = AlchemySkill.previewsPath(viewerLevel);

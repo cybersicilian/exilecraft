@@ -25,9 +25,10 @@ import net.minecraft.world.phys.HitResult;
 
 /**
  * The alchemist's scheme (Ian, 28 Nov 2026: "a piece of paper and a scheme much like Potion Craft"). While you look at a
- * filled cauldron, its brew map is held up in the top-right corner on a plain chart (Ian, 2026-12-03, by card), drawn
+ * filled cauldron, its brew map is held up at the right of the screen on a plain chart (Ian, 2026-12-03, by card), drawn
  * from art fitted to the pixel grid (mock-up {@code docs/media/gui/alchemy-scheme/scheme-fine.png}): every mark at its
- * art's own size and words at the GUI's, so nothing smears.
+ * art's own size, zoomed by a whole number of screen pixels per art pixel, so nothing smears. Under it stands the
+ * strip of tools ({@link SchemeTools}): what the pot takes, what you hold, and the next step.
  * The work stays in the world (paddle, ladle, bellows, salts and herbs on the cauldron itself); the scheme is only how
  * you read it, so it never takes the mouse or pauses the game. North on the scheme is north in the world.
  *
@@ -55,7 +56,13 @@ public final class SchemeOverlay {
     private static final String[] KINDS = {"flask", "draught", "coating", "unknown"};
     private static final int ICON = 16, SLUDGE = 0xFF6A3A1A, ASH = 0xFF9A8A6E, ASH_LIT = 0xFFB8AA8E;
     /** The tag sprite (tools/gui/alchemy_scheme/fit.py): its size and the deckled end kept whole each side. */
-    private static final int TAG_W = 40, TAG_H = 18, TAG_END = 6, PIN_SIZE = 4, CROSS_SIZE = 7;
+    static final int TAG_H = 18;
+    private static final int TAG_W = 40, TAG_END = 6, PIN_SIZE = 4, CROSS_SIZE = 7;
+    /** The chart's room: share of the screen's height and width, radius bounds in chart pixels, and the margin. */
+    private static final double ROOM_H = 0.66, ROOM_W = 0.42;
+    private static final int MIN_R = 80, MAX_R = 140, MARGIN = 6;
+    /** How far the effect tag hangs below the sheet, and the depth tube's room at the left. */
+    private static final int TAB_DROP = TAG_H, DEPTH_W = 24;
     /** Bookmarks shown on the strip; the rest wait in the Ledger. */
     private static final int MAX_MARKS = 4;
     /** Map units (squared) within which the nearest known effect is the one the depth tab lines up with. */
@@ -76,12 +83,25 @@ public final class SchemeOverlay {
         CauldronView v = be.view();
         if (!v.liquid()) return;
 
-        // held up in the top-right corner, clear of the hand and the hotbar; whole pixels, never scaled
-        int radius = Mth.clamp(Math.round(g.guiHeight() * 0.24f), 64, 110), size = SchemeChart.size(radius);
-        int x0 = g.guiWidth() - size - 8;
+        // held up at the right, beside the crosshair, as large as the screen allows (Ian, 2026-12-06: "a bit small");
+        // zoomed by a whole number of screen pixels per chart pixel, so the fitted art stays crisp
         AlchemyMemory memory = RememberedBrews.latest;
         List<AlchemyMemory.Recipe> marks = v.fresh() ? memory.bookmarks(v.mapId()) : List.of();
-        int y0 = 8 + (marks.isEmpty() ? 0 : bookmarks(g, mc.font, marks, x0, 8, size));
+        int marksH = marks.isEmpty() ? 0 : Math.min(MAX_MARKS, marks.size()) * (TAG_H + 1) + 2;
+        int extraH = marksH + TAB_DROP + SchemeTools.HEIGHT, extraW = DEPTH_W;
+        var window = mc.getWindow();
+        double gs = window.getGuiScale();
+        int n = Math.max(1, Math.min((int) (window.getHeight() * ROOM_H / (SchemeChart.size(MIN_R) + extraH)),
+                (int) (window.getWidth() * ROOM_W / (SchemeChart.size(MIN_R) + extraW))));
+        int fitH = (int) (window.getHeight() * ROOM_H / n) - extraH, fitW = (int) (window.getWidth() * ROOM_W / n) - extraW;
+        int radius = Mth.clamp(Math.min(fitH, fitW) / 2 - SchemeChart.PAD, MIN_R, MAX_R), size = SchemeChart.size(radius);
+        float z = (float) (n / gs);
+        double left = g.guiWidth() - MARGIN - size * z, top = (g.guiHeight() - (size + extraH) * z) / 2;
+        g.pose().pushPose();
+        g.pose().translate(Math.round(left * gs) / gs, Math.round(top * gs) / gs, 0);
+        g.pose().scale(z, z, 1);
+
+        int x0 = 0, y0 = marks.isEmpty() ? 0 : bookmarks(g, mc.font, marks, x0, 0, size);
         float k = radius / v.outer();
         SchemeChart.Plot p = new SchemeChart.Plot(x0 + size / 2, y0 + size / 2, k);
         Font font = mc.font;
@@ -89,11 +109,13 @@ public final class SchemeOverlay {
         RenderSystem.enableBlend();
         SchemeSheet.draw(g, x0, y0, radius, Math.min(radius, Math.round(v.clear() * k)),
                 v.outer() > v.inner() + 0.01f ? Math.round(v.inner() * k) : 0);
+        boolean inField = false;
         if (v.sludge()) {
             Component s = Component.translatable("exile_core.alchemy.scheme.sludge");
             g.drawString(font, s, p.cx() - font.width(s) / 2, p.cy() - 4, SLUDGE, false);
         } else {
             Brew b = brew(g, v, p, memory.effectsOn(v.mapId()), mc);
+            inField = b.label != null;
             tab(g, font, v, x0, y0, size, b);
             SchemeDepth.draw(g, v, x0, y0, size, b.steerZ, b.ghost);
         }
@@ -103,7 +125,11 @@ public final class SchemeOverlay {
         int mx = p.x(v.markerX()) - 8, my = p.y(v.markerY()) - 13 + bob;
         g.blit(id(DIR + "marker_" + kind + "_halo.png"), mx, my, 0f, 0f, ICON, ICON, ICON, ICON);
         g.blit(id(DIR + "marker_" + kind + ".png"), mx, my, 0f, 0f, ICON, ICON, ICON, ICON);
+        if (!v.sludge()) {
+            SchemeTools.draw(g, font, v, mc.player, mc.level, bh.getBlockPos(), x0, y0 + size + TAB_DROP, size, inField);
+        }
         RenderSystem.disableBlend();
+        g.pose().popPose();
     }
 
     /** What the brew drawing found: the effect to name, the depth to steer for, the hand's ghost. */
@@ -233,7 +259,7 @@ public final class SchemeOverlay {
     }
 
     /** A parchment tag w wide: the drawn tag's deckled ends kept whole, its middle tiled. */
-    private static void tag(GuiGraphics g, int x, int y, int w) {
+    static void tag(GuiGraphics g, int x, int y, int w) {
         int mid = TAG_W - 2 * TAG_END;
         g.blit(TAG, x, y, 0f, 0f, TAG_END, TAG_H, TAG_W, TAG_H);
         for (int at = x + TAG_END; at < x + w - TAG_END; at += mid) {

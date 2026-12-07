@@ -54,6 +54,9 @@ public final class HandTable {
         });
     }
 
+    /** Client: every ingredient and salt as last sent, for the scheme's strip to show one of each. */
+    public static List<Entry> entries() { return entries; }
+
     /** Client: what the stack would do in the pot, or null. Salts first, as the cauldron takes them. */
     public static Entry of(ItemStack stack) {
         if (stack.isEmpty()) return null;
