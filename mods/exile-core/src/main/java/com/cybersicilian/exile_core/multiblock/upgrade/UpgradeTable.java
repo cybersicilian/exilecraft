@@ -61,6 +61,16 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
         return upgradeCache.computeIfAbsent(state.getBlock(), b -> last(upgrades, state));
     }
 
+    /**
+     * GameTests only (#2405): {@code block} counts as {@code upgrade} until the returned undo runs (or the next reload),
+     * so a test can stand an upgrade against a machine whose act has no grade blocks yet (#2404). Leaves the table's
+     * files alone.
+     */
+    public Runnable standIn(Block block, Upgrade upgrade) {
+        upgradeCache.put(block, Optional.of(upgrade));
+        return () -> upgradeCache.remove(block);
+    }
+
     /** The upgrade an item in a machine's slot is (a CelesTech chip), if it is one. */
     public Optional<Upgrade> upgrade(net.minecraft.world.item.ItemStack stack) {
         if (stack.isEmpty()) return Optional.empty();
