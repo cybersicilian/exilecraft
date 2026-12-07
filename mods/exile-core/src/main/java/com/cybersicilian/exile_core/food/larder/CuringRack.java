@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.Curing;
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.event.NicheMakes;
 import com.cybersicilian.exile_core.food.Cooking;
@@ -18,6 +20,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -84,6 +87,31 @@ public final class CuringRack {
     public static boolean hangable(ItemStack s) {
         if (s.isEmpty() || s.has(ExileFood.CURED.get())) return false;
         return cheese(s) || s.has(Pelts.SALTED.get()) && (s.is(SaltRecipe.RAW_MEAT) || s.is(SaltRecipe.RAW_FISH));
+    }
+
+    /**
+     * Why {@code held} won't hang, cued to {@code player} at {@code at} (#2549): an unsalted raw cut wants salt (a ghost
+     * of the salts), a cut already cured is done. False, with no cue, for anything that is no cut at all, so a block
+     * still places against the frame.
+     */
+    public static boolean refuse(ServerPlayer player, BlockPos at, ItemStack held) {
+        if (!refused(held)) return false;
+        if (held.has(ExileFood.CURED.get())) Cue.no(player, at, Why.DONE);
+        else Cue.want(player, at, salts());
+        return true;
+    }
+
+    /** A raw cut a hook turns away with a reason: unsalted, or cured already. Both sides ask, so they agree. */
+    public static boolean refused(ItemStack held) {
+        if (held.isEmpty() || !(held.is(SaltRecipe.RAW_MEAT) || held.is(SaltRecipe.RAW_FISH))) return false;
+        return held.has(ExileFood.CURED.get()) || !held.has(Pelts.SALTED.get());
+    }
+
+    /** The salts a cut takes, for the ghost: the {@code c:dusts/salt} tag's, then Core's rock salt. */
+    private static ItemStack[] salts() {
+        List<ItemStack> out = new ArrayList<>(Arrays.asList(Cue.of(SaltRecipe.SALT)));
+        out.add(new ItemStack(com.cybersicilian.exile_core.alchemy.AlchemyRegistry.ROCK_SALT.get()));
+        return out.toArray(ItemStack[]::new);
     }
 
     /** Brings every hook up to {@code today}; the room is asked once, and only when a hook needs it. True when any moved. */

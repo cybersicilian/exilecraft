@@ -80,10 +80,12 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
         int tray = Part.at(state, pos, hit.getLocation()).map(p -> p.name().startsWith("tray_") ? Integer.parseInt(p.name().substring(5)) : -1)
                 .orElse(-1);
+        if (tray < 0) return InteractionResult.SUCCESS;
         TownspersonEntity merchant = merchant(server, pos);
-        if (tray < 0 || merchant == null || merchant.checkRefusal(server, player)) return InteractionResult.SUCCESS;
+        if (merchant == null) return no(player, pos, Why.EMPTY);   // blind down: nobody keeps the stall (#2549)
+        if (merchant.checkRefusal(server, player)) return InteractionResult.SUCCESS;
         List<ShopLots.Lot> goods = goods(server, merchant);
-        if (tray >= goods.size()) return InteractionResult.SUCCESS;
+        if (tray >= goods.size()) return no(player, pos, Why.EMPTY);   // an empty tray
         Commodity commodity = DailyTick.goods.get(goods.get(tray).commodity()).orElse(null);
         var town = TownShop.townOf(server, merchant.getUUID()).orElse(null);
         if (commodity == null || town == null) return InteractionResult.SUCCESS;
@@ -94,7 +96,14 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         if (!(pile.getBlock() instanceof CoinPileBlock coins)) return InteractionResult.SUCCESS;
         long offered = (long) pile.getValue(CoinPileBlock.COINS) * coins.kind.value;
         Market.Trade trade = town.settlement.market.buyFromTown(commodity, 1, town.settlement.target(commodity), factor, offered);
-        if (trade.units() == 0) return InteractionResult.SUCCESS;
+        if (trade.units() == 0) {
+            // sold out, or too few beads on the counter: the bead it wants more of shows over the pile (#2549)
+            if (town.settlement.market.stock(commodity.id()) < 1) return no(player, pos, Why.EMPTY);
+            if (player instanceof ServerPlayer sp) {
+                Cue.no(sp, pos.above(), Why.MISSING, new ItemStack(CommonsRegistries.coin(coins.kind)));
+            }
+            return InteractionResult.SUCCESS;
+        }
         level.removeBlock(pos.above(), false);
         TownShop.goods(commodity.id()).ifPresent(item -> drop(level, pos, new ItemStack(item, trade.units())));
         change(level, pos, offered - trade.coins());
@@ -109,21 +118,35 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         if (!(level instanceof ServerLevel server)) return ItemInteractionResult.SUCCESS;
         TownspersonEntity merchant = merchant(server, pos);
         var commodity = EconomyData.commodityFor(stack);
-        if (merchant == null || commodity.isEmpty() || merchant.checkRefusal(server, player)) return ItemInteractionResult.SUCCESS;
+        if (merchant == null) return itemNo(player, pos, Why.EMPTY);   // nobody keeps the stall (#2549)
+        if (commodity.isEmpty()) return itemNo(player, pos, Why.WRONG_TOOL);   // no good the market deals in
+        if (merchant.checkRefusal(server, player)) return ItemInteractionResult.SUCCESS;
         if (Law.stolen(stack)) {
             refuseStolen(merchant, player, pos, stack);
             return ItemInteractionResult.SUCCESS;
         }
         var town = TownShop.townOf(server, merchant.getUUID()).orElse(null);
-        if (town == null || commodity.get().minTier().ordinal() > town.settlement.tier.ordinal()) return ItemInteractionResult.SUCCESS;
+        if (town == null) return ItemInteractionResult.SUCCESS;
+        // a good above the town's tier: this place doesn't trade in it yet (#2549)
+        if (commodity.get().minTier().ordinal() > town.settlement.tier.ordinal()) return itemNo(player, pos, Why.PLACE);
         Market.Trade trade = town.settlement.market.sellToTown(commodity.get(), stack.getCount(),
                 town.settlement.target(commodity.get()), factor(town, merchant, player));
-        if (trade.units() > 0) {
-            stack.shrink(trade.units());
-            change(level, pos, trade.coins());
-            traded(server, town, merchant, player);
-            com.cybersicilian.exile_core.event.HandActs.traded(player, trade.coins());   // Trade (#2145)
-        }
+        if (trade.units() == 0) return itemNo(player, pos, Why.EMPTY);   // the town's purse can't pay for one
+        stack.shrink(trade.units());
+        change(level, pos, trade.coins());
+        traded(server, town, merchant, player);
+        com.cybersicilian.exile_core.event.HandActs.traded(player, trade.coins());   // Trade (#2145)
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    /** The stall won't, and why: the knock and mark at the counter, for the player who tried. */
+    private static InteractionResult no(Player player, BlockPos pos, Why why) {
+        if (player instanceof ServerPlayer sp) Cue.no(sp, pos, why);
+        return InteractionResult.SUCCESS;
+    }
+
+    private static ItemInteractionResult itemNo(Player player, BlockPos pos, Why why) {
+        no(player, pos, why);
         return ItemInteractionResult.SUCCESS;
     }
 

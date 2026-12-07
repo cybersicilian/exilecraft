@@ -50,7 +50,11 @@ final class TollGate {
         if (post.passes.getOrDefault(who, 0L) > now) return law != TollPostBlock.Law.SHUT;
         ExileHints.fire(p, "look", state, pos);   // the process card, once
         if (law == TollPostBlock.Law.SHUT) {
-            if (clicked) Cue.no(p, pos, Why.OWNED);
+            // walked up to or used: the knock, at most once a refusal spell (#2549)
+            if (clicked || post.refused.getOrDefault(who, 0L) <= now) {
+                Cue.no(p, pos, Why.OWNED);
+                post.refused.put(who, now + REFUSE_TICKS);
+            }
             return false;
         }
         if (law == TollPostBlock.Law.FREE) return true;

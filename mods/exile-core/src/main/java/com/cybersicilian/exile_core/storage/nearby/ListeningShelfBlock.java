@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.storage.nearby;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -11,6 +13,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.VibrationParticleOption;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -55,7 +58,8 @@ public class ListeningShelfBlock extends Block {
         Long last = LAST_ASK.get(player);
         if (last != null && server.getGameTime() - last < ASK_GAP) return ItemInteractionResult.CONSUME;
         LAST_ASK.put(player, server.getGameTime());
-        ask(server, pos, stack);
+        // none within reach holds it: the knock and the empty mark, besides the low click (#2549)
+        if (ask(server, pos, stack).isEmpty() && player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.EMPTY);
         return ItemInteractionResult.CONSUME;
     }
 

@@ -53,8 +53,9 @@ public final class CraftingStumpBlock extends BaseEntityBlock implements Part.Pa
         super(props);
         this.kind = kind;
         this.codec = simpleCodec(p -> new CraftingStumpBlock(p, kind));
+        // the shelf first (where parts overlap the first is meant): its front face; every other side up to the top crafts (#2549)
         this.parts = kind.shelf() == null ? List.of() : List.of(
-                Part.of("top", 0, kind.shelf().part().box().maxY * 16, 0, 16, kind.top() * 16, 16), kind.shelf().part());
+                kind.shelf().part(), Part.of("top", 0, 0, 0, 16, kind.top() * 16, 16));
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

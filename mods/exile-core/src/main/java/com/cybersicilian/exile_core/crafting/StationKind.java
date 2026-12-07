@@ -43,9 +43,10 @@ public record StationKind(ResourceLocation id, int cap, float top, float span, V
     /**
      * The grid benches' shelf (models/block/grid_bench.json; Ian, 2026-12-02: "Things like the workbench should have
      * storage space underneath and show items on their shelves"): six places, a crate's worth, three at the front of the
-     * bottom board and three on the step behind it. You use it by pointing under the top; the top and its edge stay the grid's.
+     * bottom board and three on the step behind it. You use it by pointing under the top on the front, the face it is
+     * reached from (#2549); the top's edge and the other three sides stay the grid's, so a use there crafts.
      */
-    public static final Shelf.Layout BENCH_SHELF = new Shelf.Layout(Part.of("shelf", 0, 0, 0, 16, 11, 16), List.of(
+    public static final Shelf.Layout BENCH_SHELF = new Shelf.Layout(Part.of("shelf", 0, 0, 0, 16, 11, 1), List.of(
             new Vec3(4.5, 4, 4.5), new Vec3(8, 4, 4.5), new Vec3(11.5, 4, 4.5),
             new Vec3(4.5, 6, 10.5), new Vec3(8, 6, 10.5), new Vec3(11.5, 6, 10.5)), 0.3f);
 

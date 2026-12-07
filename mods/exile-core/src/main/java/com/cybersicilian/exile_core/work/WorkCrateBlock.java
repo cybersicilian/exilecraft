@@ -3,11 +3,14 @@ package com.cybersicilian.exile_core.work;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.InteractionHand;
 import java.util.List;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.part.Part;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
@@ -83,6 +86,11 @@ public class WorkCrateBlock extends BaseEntityBlock implements Part.Parted {
             ItemStack sample = Worktop.take(sl, pos, SAMPLE);
             if (!sample.isEmpty() && !player.getInventory().add(sample)) player.drop(sample, false);
             if (!sample.isEmpty()) return InteractionResult.CONSUME;
+        }
+        if (!crate.touchesStation() && player instanceof ServerPlayer sp) {
+            // away from a station it takes nothing (#2549): say so, and open only to give back what it holds
+            Cue.no(sp, pos, Why.PLACE);
+            if (crate.isEmpty()) return InteractionResult.CONSUME;
         }
         player.openMenu(crate);
         level.playSound(null, pos, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.6f, 1f);

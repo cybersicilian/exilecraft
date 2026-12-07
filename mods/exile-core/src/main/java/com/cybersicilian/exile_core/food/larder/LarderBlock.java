@@ -53,7 +53,12 @@ public final class LarderBlock extends FacingEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (!CuringRack.hangable(held)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (!CuringRack.hangable(held)) {
+            // an unsalted or already-cured cut is told why (#2549); anything else passes on
+            if (!CuringRack.refused(held)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            if (player instanceof ServerPlayer sp) CuringRack.refuse(sp, pos, held);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof LarderBlockEntity larder) || !larder.hang(held)) {
             if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.FULL);   // every hook full: the knock

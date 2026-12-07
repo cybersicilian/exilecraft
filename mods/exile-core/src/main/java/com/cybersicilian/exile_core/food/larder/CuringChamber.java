@@ -59,6 +59,10 @@ public final class CuringChamber implements FormedBehaviour {
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
         boolean hanging = CuringRack.hangable(stack);
+        if (HOOKS.equals(part) && CuringRack.refused(stack)) {   // unsalted or cured already: told why (#2549)
+            if (player instanceof ServerPlayer sp) CuringRack.refuse(sp, hit.getBlockPos(), stack);
+            return ItemInteractionResult.sidedSuccess(m.level().isClientSide);
+        }
         if (!HOOKS.equals(part) || !hanging && !stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(m.level() instanceof ServerLevel level)) return ItemInteractionResult.SUCCESS;
         ChamberRacks racks = ChamberRacks.read(m.data(), level.registryAccess());
