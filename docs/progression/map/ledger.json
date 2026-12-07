@@ -3317,7 +3317,7 @@
 ["create-core","mechanic:fan_blasting","","mechanic",1,"Encased fan through lava","keep","","","",""],
 ["create-core","mechanic:fan_haunting","","mechanic",4,"Encased fan through soul fire (soul sand from the Nether)","recipe","","","",""],
 ["create-core","mechanic:contraptions","","mechanic",0,"Bearings, pistons, chassis, glue","keep","","","",""],
-["create-core","mechanic:mechanical_crafting","","mechanic",1,"Mechanical crafters","hook","","","","One pattern system shared with Oritech and AE2 (Exile Core #22)"],
+["create-core","mechanic:mechanical_crafting","","mechanic",1,"Mechanical crafters","keep","","","",""],
 ["create-core","mechanic:schematics","","mechanic",1,"Schematic table and schematicannon","keep","","","",""],
 ["create-core","mechanic:trains","","mechanic",5,"Train casing (cobalt), stations, schedules","keep","","","",""],
 ["create-core","mechanic:package_logistics","","mechanic",4,"Packagers (steel), frogports, stock links and tickers","gate","","","",""],
