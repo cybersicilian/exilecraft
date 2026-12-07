@@ -22,14 +22,17 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
  * The fight perks the client acts on itself (#2421), sent to their holder's client when the set changes, so
- * {@code skills/client/FightClient} can draw or steer without asking the server: Archery's Arc Shot and Quick Draw, and
- * Siegecraft's Field of Fire. Same shape as {@code combat.AimSync}. Any perk the client must know joins {@link #CLIENT_PERKS}.
+ * {@code skills/client/FightClient} can draw or steer without asking the server: Archery's Arc Shot and Quick Draw,
+ * Siegecraft's Field of Fire, Alchemy's Salt Sense (the second salt's ghost, {@code alchemy.client.SchemeHand}) and
+ * Exploration's Core Samples (richness on IE's core sample, {@code mixin.compat.ie.CoresampleRichnessMixin}). Same shape
+ * as {@code combat.AimSync}. Any perk the client must know joins {@link #CLIENT_PERKS}.
  */
 public record FightSync(List<String> perks) implements CustomPacketPayload {
     public static final String ARC_SHOT = "archery.arc_shot", QUICK_DRAW = "archery.quick_draw",
-            FIELD_OF_FIRE = "siegecraft.field_of_fire";
+            FIELD_OF_FIRE = "siegecraft.field_of_fire", SALT_SENSE = "alchemy.salt_sense",
+            CORE_SAMPLES = "exploration.core_samples";
     /** Every perk a client needs to know it holds. */
-    static final List<String> CLIENT_PERKS = List.of(ARC_SHOT, QUICK_DRAW, FIELD_OF_FIRE);
+    static final List<String> CLIENT_PERKS = List.of(ARC_SHOT, QUICK_DRAW, FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES);
 
     public static final Type<FightSync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fight_perks"));
     public static final StreamCodec<FriendlyByteBuf, FightSync> CODEC = StreamCodec.composite(

@@ -67,9 +67,9 @@
           "level": 30
         },
         {
-          "id": "cold_frames",
-          "name": "Cold Frames",
-          "text": "glass frames let one row grow out of season",
+          "id": "seed_saving",
+          "name": "Seed Saving",
+          "text": "harvest a ripe crop by hand and one of its seeds is an exact copy of the best plant in its row",
           "level": 50
         },
         {

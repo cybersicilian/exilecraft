@@ -85,10 +85,10 @@
         {
           "id": "salt_sense",
           "name": "Salt Sense",
-          "text": "the cauldron previews where a pinch of salt will turn the marker",
+          "text": "the salt ghost on the cauldron chart also shows where a second pinch would land",
           "level": 40,
-          "needs": "a cauldron and salt",
-          "how": "Works by itself: the cauldron previews where a pinch of salt will turn the marker."
+          "needs": "a cauldron and a salt in hand",
+          "how": "Hold a salt by a cauldron: past the ghost of its turn, a fainter ghost shows where a second pinch of the same salt would land, so you can plan a two-salt turn."
         },
         {
           "id": "curdle_ward",

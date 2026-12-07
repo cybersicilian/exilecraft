@@ -109,10 +109,10 @@
         {
           "id": "swap_setting",
           "name": "Swap Setting",
-          "text": "move a gem between items, keeping both",
+          "text": "strike a gem onto an item with every socket full to swap it for the last gem, which comes out whole",
           "level": 25,
-          "needs": "two items with sockets",
-          "how": "Move a gem from one item to another, keeping both."
+          "needs": "a gunsmith's vise, a hammer and a cut gem",
+          "how": "Clamp an item with every socket full, lay a cut gem on it and strike with a hammer: the new gem takes the last gem's place and the old gem comes out whole, in one blow."
         },
         {
           "id": "bezel",

@@ -54,6 +54,7 @@ public final class MiningPerks {
         NeoForge.EVENT_BUS.addListener(MiningPerks::onKnock);
         MiningSense.init();
         MiningVeins.init();
+        WayBack.init();
     }
 
     private static boolean stone(BlockState s) { return s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(Tags.Blocks.STONES); }

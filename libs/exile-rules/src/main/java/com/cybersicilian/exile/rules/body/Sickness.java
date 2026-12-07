@@ -15,7 +15,8 @@ public enum Sickness {
     LUNG_SICKNESS(Source.POLLUTION, Cure.GOOD_HOME_BED, false, true, false, false),
     /** A wound left untreated (the body). Cured by a medicinal dish (Cooking). Slows healing and movement. */
     INFECTION(Source.WOUNDS, Cure.MEDICINAL_DISH, true, false, true, false),
-    /** Working Arcana machines without shielding (Arcana). Cured by a town healer (settlements). Less stamina, slower. */
+    /** Working Arcana machines without shielding (Arcana). Cured by a town healer (settlements). Less stamina, slower,
+     *  and private hallucinations by how sick you are (Exile Core's {@code ResonanceVisions}, #2421). */
     RESONANCE_SICKNESS(Source.RESONANCE, Cure.TOWN_HEALER, false, true, true, false),
     /** A dose from fission without shielding (Oritech's reactor, #875). Cured by its own brew, the iodine draught
      *  (Alchemy, #1037), not a town healer. Slows healing, drains stamina, turns the stomach. */

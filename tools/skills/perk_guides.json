@@ -128,8 +128,8 @@
   "how": "Keep a brew's dregs at the cauldron to start the next batch of the same brew."
  },
  "alchemy.salt_sense": {
-  "needs": "a cauldron and salt",
-  "how": "Works by itself: the cauldron previews where a pinch of salt will turn the marker."
+  "needs": "a cauldron and a salt in hand",
+  "how": "Hold a salt by a cauldron: past the ghost of its turn, a fainter ghost shows where a second pinch of the same salt would land, so you can plan a two-salt turn."
  },
  "alchemy.steady_paddle": {
   "needs": "a cauldron",
@@ -1364,8 +1364,8 @@
   "how": "Works by itself: your maps show heights."
  },
  "exploration.core_samples": {
-  "needs": "a drill",
-  "how": "Use a drill on the ground to see the rock layers beneath you."
+  "needs": "a core sample from the sample drill",
+  "how": "Read a core sample, in hand or set down: each mineral also shows its saturation (%) and how many more loads it yields before it runs dry."
  },
  "exploration.echo_runner": {
   "needs": "a map to run",
@@ -1427,10 +1427,6 @@
   "needs": "a hybrid crop and a parent line",
   "how": "Breed a hybrid back to a parent to return to that line in one generation."
  },
- "farming.cold_frames": {
-  "needs": "glass",
-  "how": "Build a glass frame over a row to grow it out of season."
- },
  "farming.companion_planting": {
   "needs": "crop seeds",
   "how": "Plant crops beside their pairs to keep pests off."
@@ -1454,6 +1450,10 @@
  "farming.mutation_sense": {
   "needs": "",
   "how": "Open the Ledger to see one more mutation condition."
+ },
+ "farming.seed_saving": {
+  "needs": "a row of ripe crops",
+  "how": "Harvest a ripe crop by hand: one seed it drops copies the highest-yield plant in its row."
  },
  "farming.seed_vault": {
   "needs": "a seed vault",
@@ -1811,8 +1811,8 @@
   "how": "Put a cut stone in a display case; it counts for the museum and room value."
  },
  "gemcutting.swap_setting": {
-  "needs": "two items with sockets",
-  "how": "Move a gem from one item to another, keeping both."
+  "needs": "a gunsmith's vise, a hammer and a cut gem",
+  "how": "Clamp an item with every socket full, lay a cut gem on it and strike with a hammer: the new gem takes the last gem's place and the old gem comes out whole, in one blow."
  },
  "gemcutting.unmake": {
   "needs": "a combined accessory",
@@ -2870,10 +2870,6 @@
   "needs": "",
   "how": "Works by itself: caves and air pockets within 16 blocks ping."
  },
- "mining.chalk_marks": {
-  "needs": "chalk",
-  "how": "Crouch and touch stone with an empty hand to leave a chalk arrow pointing the way you came."
- },
  "mining.clean_break": {
   "needs": "a pickaxe",
   "how": "Works by itself: stone you mine drops as cut stone bricks instead of rubble."
@@ -2941,6 +2937,10 @@
  "mining.vein_map": {
   "needs": "a map",
   "how": "Works by itself: veins you've surveyed appear on your map with their size."
+ },
+ "mining.way_back": {
+  "needs": "",
+  "how": "Works by itself: walk underground and your own footsteps glow faintly behind you for ten minutes."
  },
  "musicianship.campfire_song": {
   "needs": "an instrument and a lit campfire",
@@ -4597,8 +4597,8 @@
   "how": "Works by itself: you can't be killed outright from above half health."
  },
  "warding.soothe": {
-  "needs": "a healing spell",
-  "how": "Heal an ally to calm their hallucinations for a while."
+  "needs": "a healing spell, a bandage or a splint",
+  "how": "Heal a party member who is Resonance-sick, with a healing spell or a bandage or splint, to stop their hallucinations for five minutes."
  },
  "warding.spell_ward": {
   "needs": "a ward spell",

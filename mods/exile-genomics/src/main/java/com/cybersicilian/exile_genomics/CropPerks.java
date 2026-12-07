@@ -29,6 +29,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.minecraft.core.Direction;
 
 /**
  * The breeder's perks, where crops carry genes (#2421; ids in Core's {@code FarmPerks} and {@code ForagePerks}):
@@ -41,6 +44,9 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
  *       returns to its parent in one generation instead of segregating ({@link #backcross}).</li>
  *   <li><b>Wild Seed</b>: planting stock a forager takes from a wild patch ({@code wild_*}, Farmer's Delight's and the
  *       like) carries a fresh landrace genome rolled from the patch's own climate, a line for the breeder to start from.</li>
+ *   <li><b>Seed Saving</b> (Ian's card 2026-12-06, in Cold Frames' place): a ripe crop harvested by hand gives one of its
+ *       seeds as an exact copy of the best plant in its row (the most yield, within {@value #ROW} blocks along the row's
+ *       line), so a good line is kept in the field without the gene lab. It takes the place of a seed, never adds one.</li>
  * </ul>
  */
 final class CropPerks {
@@ -52,11 +58,81 @@ final class CropPerks {
 
     private static final Map<UUID, Held> HANDS = new ConcurrentHashMap<>();
 
+    /** Seed Saving: how far along its row a crop looks for the best plant. */
+    static final int ROW = 8;
+
+    /** Seed Saving: the best genome of the row, read as the crop is broken (it is gone by the time it drops). */
+    record Saved(BlockPos pos, Genome best, long at) {}
+
+    private static final Map<UUID, Saved> SAVING = new ConcurrentHashMap<>();
+
     private CropPerks() {}
 
     static void init() {
         NeoForge.EVENT_BUS.addListener(CropPerks::onTouch);
         NeoForge.EVENT_BUS.addListener(CropPerks::onWildDrops);
+        NeoForge.EVENT_BUS.addListener(CropPerks::onHarvest);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, CropPerks::onSavedDrops);
+    }
+
+    /** Seed Saving: the best plant of the row, read while the harvested crop still stands. */
+    private static void onHarvest(BlockEvent.BreakEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p) || !(e.getLevel() instanceof ServerLevel level)) return;
+        BlockState state = e.getState();
+        if (!(state.getBlock() instanceof CropBlock) || !CropGenetics.mature(state) || !CropGenetics.bred(level, state)
+                || !ExileSkills.has(p, FarmPerks.SEED_SAVING)) return;
+        Optional<GeneSet> set = CropGenetics.set(level);
+        if (set.isEmpty()) return;
+        bestOfRow(level, e.getPos(), state, set.get())
+                .ifPresent(best -> SAVING.put(p.getUUID(), new Saved(e.getPos().immutable(), best, level.getGameTime())));
+    }
+
+    /** Seed Saving: one dropped seed of the harvested crop becomes the row's best plant. */
+    private static void onSavedDrops(BlockDropsEvent e) {
+        if (!(e.getBreaker() instanceof ServerPlayer p)) return;
+        Saved saved = SAVING.remove(p.getUUID());
+        if (saved == null || !saved.pos().equals(e.getPos()) || e.getLevel().getGameTime() - saved.at() > 1) return;
+        for (ItemEntity drop : e.getDrops()) {
+            ItemStack stack = drop.getItem();
+            Optional<Genome> g = CropGenetics.seedGenome(stack);
+            if (g.isEmpty() || !g.get().species().equals(saved.best().species())) continue;
+            ItemStack kept = CropGenetics.withGenome(stack.copyWithCount(1), saved.best());
+            if (stack.getCount() == 1) drop.setItem(kept);
+            else {
+                drop.setItem(stack.copyWithCount(stack.getCount() - 1));
+                e.getDrops().add(new ItemEntity(e.getLevel(), drop.getX(), drop.getY(), drop.getZ(), kept));
+            }
+            return;
+        }
+    }
+
+    /** The highest-yield ripe genome along the longer row through {@code pos} (east-west or north-south). */
+    static Optional<Genome> bestOfRow(ServerLevel level, BlockPos pos, BlockState state, GeneSet set) {
+        String species = CropGenetics.species(state);
+        List<BlockPos> best = List.of();
+        for (Direction axis : new Direction[] {Direction.EAST, Direction.SOUTH}) {
+            List<BlockPos> row = new java.util.ArrayList<>(List.of(pos));
+            for (Direction d : new Direction[] {axis, axis.getOpposite()}) {
+                for (int i = 1; i <= ROW; i++) {
+                    BlockPos at = pos.relative(d, i);
+                    BlockState s = level.getBlockState(at);
+                    if (!(s.getBlock() instanceof CropBlock) || !CropGenetics.species(s).equals(species)) break;
+                    row.add(at);
+                }
+            }
+            if (row.size() > best.size()) best = row;
+        }
+        Genome top = null;
+        double topYield = -1;
+        for (BlockPos at : best) {
+            BlockState s = level.getBlockState(at);
+            if (!CropGenetics.mature(s)) continue;
+            Optional<Genome> g = CropGenetics.genomeAt(level, at, s);
+            if (g.isEmpty()) continue;
+            double y = set.stat(g.get(), CropGenetics.YIELD);
+            if (y > topYield) { top = g.get(); topYield = y; }
+        }
+        return Optional.ofNullable(top);
     }
 
     /** Whether {@code p}'s harvests backcross. */

@@ -58,10 +58,10 @@
         {
           "id": "soothe",
           "name": "Soothe",
-          "text": "a heal calms an ally's Resonance-sickness hallucinations for a while",
+          "text": "a heal calms an ally's Resonance-sickness hallucinations for five minutes and eases the sickness a minute",
           "level": 25,
-          "needs": "a healing spell",
-          "how": "Heal an ally to calm their hallucinations for a while."
+          "needs": "a healing spell, a bandage or a splint",
+          "how": "Heal a party member who is Resonance-sick, with a healing spell or a bandage or splint, to stop their hallucinations for five minutes."
         },
         {
           "id": "triage",

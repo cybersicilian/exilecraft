@@ -87,7 +87,7 @@ hand. Flat bonus: +50% healing; +30% ward strength.
 
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
-| Mender | Radiance: bolts that hit a foe mend allies near it (carried) | Soothe: a heal calms an ally's Resonance-sickness hallucinations for a while (new) | Triage: see allies' limb health through walls (carried) | Lifeline: link to one ally, and damage past half their health splits with you (new) | Rekindle: raise a downed ally once a fight (carried) |
+| Mender | Radiance: bolts that hit a foe mend allies near it (carried) | Soothe: a heal calms an ally's Resonance-sickness hallucinations for five minutes and eases the sickness a minute (new) | Triage: see allies' limb health through walls (carried) | Lifeline: link to one ally, and damage past half their health splits with you (new) | Rekindle: raise a downed ally once a fight (carried) |
 | Aegis | Aegis Ward: shield an ally's limb against its next hit (carried) | Threshold: ward a doorway so hostiles can't pass while you hold it (new) | Spell Ward: a ward on an ally takes the next spell that hits them (new) | Warded Rest: allies who sleep in a room you warded wake with one injury healed (new) | Sanctuary: once a fight, for ten seconds no ally within six blocks drops below one heart (new) |
 | Surgeon (was Defense's Survivor) | Tourniquet (carried) | Splint Self (carried) | Second Breath (carried) | Field Surgeon (carried) | Last Stand (carried) |
 

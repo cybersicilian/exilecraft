@@ -270,6 +270,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.SiegePerks.init();       // Siegecraft: Priority, Ammo Chain (#2421)
         com.cybersicilian.exile_core.skills.ConstructPerks.init();   // Summoning: Formation, Rewind, Spotter (#2421)
         com.cybersicilian.exile_core.skills.WardThreshold.init();    // Warding: Threshold, Warded Rest (#2421)
+        com.cybersicilian.exile_core.skills.SoothePerks.init();      // Warding: Soothe calms Resonance hallucinations (#2421)
         com.cybersicilian.exile_core.skills.FireworkPerks.init();   // Pyrotechnics: Scatter, Homing Rocket (#2421)
         com.cybersicilian.exile_core.skills.UnseenPerks.init();   // Vanish, Tail, Just a Barrel, Cave Ears (#2421)
         com.cybersicilian.exile_core.skills.StormPerks.init();   // Thunderclap, Charged Up, Lightning Rod (#2421)

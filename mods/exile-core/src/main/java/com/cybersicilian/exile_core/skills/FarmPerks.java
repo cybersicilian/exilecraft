@@ -24,11 +24,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       to ripe, with that fruit in its face; a tree not in fruit gives a shake of the head.</li>
  * </ul>
  * The breeder's perks live where crops carry genes, Exile Genomics' {@code CropPerks}: <b>Backcross</b> ({@link #BACKCROSS})
- * and <b>Hand Pollination</b> ({@link #HAND_POLLINATION}).
+ * <b>Hand Pollination</b> ({@link #HAND_POLLINATION}) and <b>Seed Saving</b> ({@link #SEED_SAVING}).
  */
 public final class FarmPerks {
     public static final String SHAKE = "farming.shake_the_tree", BACKCROSS = "farming.backcross",
-            HAND_POLLINATION = "farming.hand_pollination", TREE_SENSE = "farming.tree_sense";
+            HAND_POLLINATION = "farming.hand_pollination", TREE_SENSE = "farming.tree_sense", SEED_SAVING = "farming.seed_saving";
     static final int CROWN = 5, CROWN_UP = 12, SHAKE_EVERY = 20;
 
     private FarmPerks() {}

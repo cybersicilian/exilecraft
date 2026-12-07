@@ -15,6 +15,12 @@ public final class AimSpread {
     /** No stray beyond this many spreads, so a novice's shot still heads the right way. */
     public static final double CLAMP = 2.5;
 
+    /**
+     * A heavy gun's spread (degrees, one standard deviation) fired while walking or sprinting, whatever the skill
+     * (Gunnery's Hip Brace takes it away). Wide enough that a sweep on the move misses more than it hits.
+     */
+    public static final double ON_THE_MOVE = 8.0;
+
     private AimSpread() {}
 
     /** The spread (degrees) at a skill level: {@link #NOVICE} at level 1, falling to 0 at {@link #STEADY}. */
@@ -27,5 +33,10 @@ public final class AimSpread {
     /** One shot's stray in degrees, from a standard normal draw {@code gaussian}, clamped to {@link #CLAMP} spreads. */
     public static double stray(int level, double gaussian) {
         return degrees(level) * Math.max(-CLAMP, Math.min(CLAMP, gaussian));
+    }
+
+    /** A heavy gun's stray on the move, in degrees, from a standard normal draw, clamped like {@link #stray}. */
+    public static double onTheMove(double gaussian) {
+        return ON_THE_MOVE * Math.max(-CLAMP, Math.min(CLAMP, gaussian));
     }
 }

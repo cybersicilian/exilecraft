@@ -22,7 +22,8 @@ import net.minecraft.world.phys.BlockHitResult;
 /**
  * The breaker (#1117, Satisfactory's fuses): an FE line comes in on top, the load goes out underneath, and the handle
  * faces whoever placed it: up closed, dropped when tripped. A load that steadily draws more than the line gives trips it ({@link BreakerBlockEntity});
- * then nothing passes until someone walks up and throws the handle back. Throwing a closed one opens it by hand. Works
+ * then nothing passes until someone walks up and throws the handle back (or, set down by a holder of Engineering's Fuse
+ * Box, it throws itself back once the fault clears). Throwing a closed one opens it by hand. Works
  * on any FE carrier (Exile wires, Oritech cables); a line without one behaves as before.
  */
 public final class BreakerBlock extends FacingEntityBlock {

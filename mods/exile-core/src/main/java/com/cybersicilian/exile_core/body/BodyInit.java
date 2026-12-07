@@ -65,6 +65,7 @@ public final class BodyInit {
         }
         NeoForge.EVENT_BUS.register(new BodyEvents());
         NeoForge.EVENT_BUS.register(new SicknessSources());
+        ResonanceVisions.init();   // Resonance sickness's private hallucinations (#2421)
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(ExposureTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> BodyCommand.register(e.getDispatcher()));
         if (FMLEnvironment.dist == Dist.CLIENT) BodyClient.init(modBus);

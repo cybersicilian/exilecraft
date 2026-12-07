@@ -7,7 +7,7 @@
       "tap_test", "assayer", "dowsing", "vein_map", "lodestar"
     ],
     "delver": [
-      {"id": "chalk_marks", "name": "Chalk Marks", "text": "sneak and touch stone with an empty hand to leave a chalk arrow pointing the way you came"},
+      {"id": "way_back", "name": "Way Back", "text": "underground, your footsteps leave faint marks only you see for ten minutes, so you can follow them back out"},
       {"id": "pebble_drop", "name": "Pebble Drop", "text": "throw a stone down a shaft and its clatter tells you how far down the floor is"},
       "lamp_hook", "cave_sense", "gas_nose", "dust_mask", "stoneheart"
     ],

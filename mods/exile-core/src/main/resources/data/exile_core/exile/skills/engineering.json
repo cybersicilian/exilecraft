@@ -130,10 +130,10 @@
         {
           "id": "fuse_box",
           "name": "Fuse Box",
-          "text": "a fuse you set blows before a fault can burn the machines behind it",
+          "text": "a breaker you set down throws itself back 2 seconds after the fault behind it clears",
           "level": 10,
-          "needs": "a fuse",
-          "how": "Set a fuse on a line; it blows before a fault reaches the machines."
+          "needs": "a breaker you set down",
+          "how": "Set a breaker on a line. When it trips, take away what overloads it (or feed the line more); 2 seconds after the load wants less than the line gives, it closes by itself, even while you are away."
         },
         {
           "id": "hot_work",

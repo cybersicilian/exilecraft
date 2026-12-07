@@ -81,10 +81,10 @@
         {
           "id": "core_samples",
           "name": "Core Samples",
-          "text": "drill a sample that shows the rock layers beneath you",
+          "text": "core samples show each vein's saturation and the yield left",
           "level": 40,
-          "needs": "a drill",
-          "how": "Use a drill on the ground to see the rock layers beneath you."
+          "needs": "a core sample from the sample drill",
+          "how": "Read a core sample, in hand or set down: each mineral also shows its saturation (%) and how many more loads it yields before it runs dry."
         },
         {
           "id": "star_reader",

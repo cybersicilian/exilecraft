@@ -139,12 +139,12 @@
       "name": "Delver",
       "nodes": [
         {
-          "id": "chalk_marks",
-          "name": "Chalk Marks",
-          "text": "sneak and touch stone with an empty hand to leave a chalk arrow pointing the way you came",
+          "id": "way_back",
+          "name": "Way Back",
+          "text": "underground, your footsteps leave faint marks only you see for ten minutes, so you can follow them back out",
           "level": 5,
-          "needs": "chalk",
-          "how": "Crouch and touch stone with an empty hand to leave a chalk arrow pointing the way you came."
+          "needs": "",
+          "how": "Works by itself: walk underground and your own footsteps glow faintly behind you for ten minutes."
         },
         {
           "id": "pebble_drop",

@@ -61,10 +61,10 @@
         {
           "id": "two_guns",
           "name": "Two Guns",
-          "text": "a pistol in each hand, fired in turn",
+          "text": "fire a gun in each hand; without this, the off-hand gun won't fire beside another",
           "level": 40,
-          "needs": "a pistol in each hand",
-          "how": "Hold a pistol in each hand; they fire in turn."
+          "needs": "a gun in each hand",
+          "how": "Hold a gun in each hand and fire; both fire. Without the perk, the off-hand gun refuses while the main hand holds a gun."
         },
         {
           "id": "point_blank",
@@ -137,10 +137,10 @@
         {
           "id": "hip_brace",
           "name": "Hip Brace",
-          "text": "fire heavy guns while walking",
+          "text": "heavy guns fired while walking or sprinting keep standing aim, not 8 degrees of stray",
           "level": 5,
-          "needs": "a heavy gun",
-          "how": "Works by itself: you can fire heavy guns while walking."
+          "needs": "a heavy gun: gatling, launcher, ballistazooka or blazegun",
+          "how": "Works by itself: fire a heavy gun on the move and it aims as if you stood still. Without it, each shot on the move strays about 8 degrees."
         },
         {
           "id": "spin_up",

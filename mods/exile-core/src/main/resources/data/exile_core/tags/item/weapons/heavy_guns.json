@@ -1,0 +1,9 @@
+{
+  "values": [
+    { "id": "cgs:gatling", "required": false },
+    { "id": "cgs:launcher", "required": false },
+    { "id": "cgs:launcher_auto", "required": false },
+    { "id": "cgs:ballistazooka", "required": false },
+    { "id": "cgs:blazegun", "required": false }
+  ]
+}

@@ -68,12 +68,12 @@
           "how": "Plant clover or beans in a field and they put nitrogen back as they grow."
         },
         {
-          "id": "cold_frames",
-          "name": "Cold Frames",
-          "text": "glass frames let one row grow out of season",
+          "id": "seed_saving",
+          "name": "Seed Saving",
+          "text": "harvest a ripe crop by hand and one of its seeds is an exact copy of the best plant in its row",
           "level": 40,
-          "needs": "glass",
-          "how": "Build a glass frame over a row to grow it out of season."
+          "needs": "a row of ripe crops",
+          "how": "Harvest a ripe crop by hand: one seed it drops copies the highest-yield plant in its row."
         },
         {
           "id": "hot_compost",

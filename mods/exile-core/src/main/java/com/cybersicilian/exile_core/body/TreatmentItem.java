@@ -72,6 +72,7 @@ public final class TreatmentItem extends Item {
         ExileHints.fire(healer, "exile_core:limb_treated", stack);   // the progression's "Patched up"
         stack.consume(1, healer);
         if (healer != patient && com.cybersicilian.exile_core.skills.ExileSkills.has(healer, FIELD_SURGEON)) ExileBody.treatNeediest(patient, treatment);
+        if (healer != patient) com.cybersicilian.exile_core.skills.SoothePerks.healed(healer, patient);   // Warding's Soothe (#2421)
         // the wrap goes on: a soft cloth sound; the part shows bandaged or splinted on the patient's body figure
         patient.level().playSound(null, patient.blockPosition(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(),
                 net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.2f);

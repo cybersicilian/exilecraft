@@ -9,10 +9,8 @@ import java.util.Deque;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -54,8 +52,7 @@ public final class SiegePerks {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getPlacedBlock().getBlock() instanceof TurretBlock)) return;
         BlockEntity be = e.getLevel().getBlockEntity(e.getPos());
         if (be == null) return;
-        be.getPersistentData().putUUID(OWNER, p.getUUID());
-        be.setChanged();
+        PlacerPerk.remember(be, p, OWNER);
     }
 
     /**
@@ -63,17 +60,7 @@ public final class SiegePerks {
      * and remembered on the block for while they are away.
      */
     static boolean ownerHas(ServerLevel level, BlockEntity be, String perk) {
-        CompoundTag d = be.getPersistentData();
-        if (!d.hasUUID(OWNER)) return false;
-        UUID owner = d.getUUID(OWNER);
-        ServerPlayer p = level.getServer().getPlayerList().getPlayer(owner);
-        if (p == null) return d.getBoolean(perk);
-        boolean has = ExileSkills.has(p, perk);
-        if (d.getBoolean(perk) != has) {
-            d.putBoolean(perk, has);
-            be.setChanged();
-        }
-        return has;
+        return PlacerPerk.has(level, be, OWNER, perk);
     }
 
     /**

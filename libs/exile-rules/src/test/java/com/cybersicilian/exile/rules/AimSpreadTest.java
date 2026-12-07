@@ -27,4 +27,11 @@ class AimSpreadTest {
         assertEquals(-AimSpread.NOVICE * AimSpread.CLAMP, AimSpread.stray(1, -10), 1e-9);
         assertEquals(0, AimSpread.stray(AimSpread.STEADY, 2), 1e-9);
     }
+
+    @Test
+    void aHeavyGunOnTheMoveStraysWideAndClamped() {
+        assertTrue(AimSpread.ON_THE_MOVE > AimSpread.NOVICE);
+        assertEquals(AimSpread.ON_THE_MOVE, AimSpread.onTheMove(1), 1e-9);
+        assertEquals(-AimSpread.ON_THE_MOVE * AimSpread.CLAMP, AimSpread.onTheMove(-10), 1e-9);
+    }
 }

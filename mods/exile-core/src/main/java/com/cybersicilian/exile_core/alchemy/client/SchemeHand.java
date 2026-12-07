@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.alchemy.CauldronView;
 import com.cybersicilian.exile_core.alchemy.HandTable;
 import com.cybersicilian.exile_core.alchemy.MortarItem;
+import com.cybersicilian.exile_core.skills.FightSync;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
@@ -18,10 +19,13 @@ import net.minecraft.world.item.ItemStack;
  * Potion Craft", "nice to use"): an ingredient's path from where the queued one ends, at its grind; a salt's turn of
  * the marker about the centre; a ladle's pull toward it; and with the paddle, where one stroke leaves the brew on the
  * path. They come with the queued path itself, from Alchemy 10 ({@code AlchemySkill.previewsPath}). A line turns red
- * where it would cross a curdle you can see, depth included.
+ * where it would cross a curdle you can see, depth included. Salt Sense (#2421, "Two salts ahead") carries a salt's
+ * ghost on, fainter, to where a second pinch of the same salt would land, so a two-salt turn can be planned.
  */
 final class SchemeHand {
     static final int GHOST = 0xA03B2414;
+    /** The second salt's leg (Salt Sense): the same ink, fainter. */
+    static final int GHOST_FAR = 0x583B2414;
     private static final AlchemyConfig CFG = AlchemyConfig.DEFAULTS;
 
     private SchemeHand() {}
@@ -44,28 +48,40 @@ final class SchemeHand {
         }
         HandTable.Entry e = HandTable.of(held);
         if (e == null) return null;
-        List<Vec3> pts = new ArrayList<>();
         if (e.salt()) {   // the marker swings about the centre
-            int n = Math.max(6, (int) Math.ceil(Math.abs(e.degrees()) / 5));
-            for (int i = 0; i <= n; i++) pts.add(marker.rotate(e.degrees() * i / n));
-        } else {          // the ingredient's path, from where the queued one ends
-            Vec3 at = path.isEmpty() ? marker : path.get(path.size() - 1);
-            pts.add(at);
-            double k = AlchemyIngredient.scaleFor(MortarItem.grind(held), CFG);
-            for (Vec3 leg : e.legs()) pts.add(at = at.plus(leg.scale(k)));
+            Vec3 end = trail(g, p, curdles, turn(marker, e.degrees()), GHOST);
+            if (FightSync.clientHas(FightSync.SALT_SENSE)) trail(g, p, curdles, turn(end, e.degrees()), GHOST_FAR);
+            return end;
         }
+        List<Vec3> pts = new ArrayList<>();   // the ingredient's path, from where the queued one ends
+        Vec3 at = path.isEmpty() ? marker : path.get(path.size() - 1);
+        pts.add(at);
+        double k = AlchemyIngredient.scaleFor(MortarItem.grind(held), CFG);
+        for (Vec3 leg : e.legs()) pts.add(at = at.plus(leg.scale(k)));
         return trail(g, p, curdles, pts);
+    }
+
+    /** A salt's arc about the vertical axis from {@code from}, as {@code AlchemyCauldron.salt} turns the marker. */
+    private static List<Vec3> turn(Vec3 from, double degrees) {
+        int n = Math.max(6, (int) Math.ceil(Math.abs(degrees) / 5));
+        List<Vec3> pts = new ArrayList<>(n + 1);
+        for (int i = 0; i <= n; i++) pts.add(from.rotate(degrees * i / n));
+        return pts;
     }
 
     /** A dashed ghost line through the points, with a hollow ring where it ends. */
     private static Vec3 trail(GuiGraphics g, SchemeChart.Plot p, Curdles curdles, List<Vec3> pts) {
+        return trail(g, p, curdles, pts, GHOST);
+    }
+
+    private static Vec3 trail(GuiGraphics g, SchemeChart.Plot p, Curdles curdles, List<Vec3> pts, int ink) {
         for (int i = 1; i < pts.size(); i++) {
             Vec3 a = pts.get(i - 1), b = pts.get(i);
             SchemeChart.line(g, p.x((float) a.x()), p.y((float) a.y()), p.x((float) b.x()), p.y((float) b.y()),
-                    curdles.ink(a, b, GHOST), 2);
+                    curdles.ink(a, b, ink), 2);
         }
         Vec3 end = pts.get(pts.size() - 1);
-        SchemeChart.endRing(g, p.x((float) end.x()), p.y((float) end.y()), GHOST);
+        SchemeChart.endRing(g, p.x((float) end.x()), p.y((float) end.y()), ink);
         return end;
     }
 

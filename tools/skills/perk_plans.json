@@ -72,9 +72,6 @@
  "alchemy.mother_liquor": {
   "impl": "Store the dregs in the cauldron block entity; seed the next brew of the same recipe card with its marker path."
  },
- "alchemy.salt_sense": {
-  "impl": "In the brew screen, draw the salt's turn preview for holders (client data from AlchemyPlayers.hasPerk)."
- },
  "allergies.clear_the_air": {
   "impl": "Sneeze event: remove nearby gas and cloud entities or fields in a cone."
  },
@@ -724,9 +721,6 @@
  "engineering.freewheel": {
   "impl": "Machine block entity tick: with a freewheel flag, keep progress running for a few ticks after speed drops to zero and finish the current piece."
  },
- "engineering.fuse_box": {
-  "impl": "Power grid fault handler: a fuse block/item on the line trips first."
- },
  "engineering.hand_crank": {
   "impl": "PlayerInteractEvent.RightClickBlock on an unpowered small kinetic machine: feed it speed while held, with stamina cost."
  },
@@ -766,9 +760,6 @@
  "exploration.contour": {
   "impl": "Map render: add contour shading to maps for holders."
  },
- "exploration.core_samples": {
-  "impl": "Drill item use: scan the column below and show layers in a panel."
- },
  "exploration.echo_runner": {
   "impl": "Map run generation: expose or flag secret rooms for holders."
  },
@@ -804,9 +795,6 @@
  },
  "falling.walk_it_off": {
   "impl": "Limb system tick: heal fall-wounded limbs while the player moves."
- },
- "farming.cold_frames": {
-  "impl": "Season check treats crop blocks under a cold-frame structure as in season."
  },
  "farming.companion_planting": {
   "impl": "Crop growth tick: check neighbouring crop pairs and apply a pest-resistance value."
@@ -1012,9 +1000,6 @@
  "gemcutting.specimen_case": {
   "impl": "Display-case scan: count cut gems for the museum score and the room furniture value."
  },
- "gemcutting.swap_setting": {
-  "impl": "Socket move action that transfers the gem component and leaves the source item intact."
- },
  "getting_ambushed.back_to_the_wall": {
   "impl": "LivingIncomingDamageEvent: cancel hits from behind when a wall is behind the player."
  },
@@ -1111,9 +1096,6 @@
  "gunnery.crippling_shot": {
   "impl": "Gun hit on legs hitzone: apply heavy slowness or crawl state."
  },
- "gunnery.hip_brace": {
-  "impl": "Heavy gun use gate: remove the stand-still requirement."
- },
  "gunnery.one_shot": {
   "impl": "Gun hit event: if rested, fully aimed, target unaware, target level below, and not a boss, kill it."
  },
@@ -1134,9 +1116,6 @@
  },
  "gunnery.through_and_through": {
   "impl": "Bullet raycast: skip blocks in a set of penetrable tags."
- },
- "gunnery.two_guns": {
-  "impl": "Off-hand pistol support: alternate shots between hands on use."
  },
  "gunnery.windage": {
   "impl": "Sight render: draw a wind offset marker from the weather wind."
@@ -1632,9 +1611,6 @@
  },
  "mining.assayer": {
   "impl": "Item tooltip event on ore items: add the grade line when the perk is held."
- },
- "mining.chalk_marks": {
-  "impl": "Sneak interact on stone: place a decal block entity facing the way back."
  },
  "mining.clean_break": {
   "impl": "BlockDropsEvent on stone: swap the drop for the cut variant."
@@ -2739,9 +2715,6 @@
  },
  "warding.second_breath": {
   "impl": "LivingDamage lethal event: if health above half before the hit, leave at 1 health."
- },
- "warding.soothe": {
-  "impl": "Heal event on an ally with the sickness effect: suspend hallucination for a duration."
  },
  "warding.spell_ward": {
   "impl": "Ward state on an ally: cancel the next spell damage event."
