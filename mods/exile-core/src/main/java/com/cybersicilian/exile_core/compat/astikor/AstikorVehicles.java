@@ -8,19 +8,19 @@ import com.jusipat.astikorcartsredux.entity.ai.goal.PullCartGoal;
 import com.jusipat.astikorcartsredux.util.NiftyWorld;
 import java.util.Optional;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.Vec3;
 
 /** {@link Vehicles} on AstikorCarts' drawn vehicles: its carts and our wheelbarrow. */
 final class AstikorVehicles implements Vehicles.Backend {
     @Override
-    public Optional<Entity> park(ServerLevel level, VehicleKind kind, WoodType wood, Vec3 pos, float yaw) {
+    public Optional<Entity> park(ServerLevelAccessor level, VehicleKind kind, WoodType wood, Vec3 pos, float yaw) {
         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(kind.entity).orElse(null);
-        Entity made = type == null ? null : type.create(level);
+        Entity made = type == null ? null : type.create(level.getLevel());
         if (!(made instanceof AbstractDrawnEntity vehicle)) return Optional.empty();
         vehicle.setWoodType(wood);
         vehicle.moveTo(pos.x, pos.y, pos.z, yaw, 0.0F);

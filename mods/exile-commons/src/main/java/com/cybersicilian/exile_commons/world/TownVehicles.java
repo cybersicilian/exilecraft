@@ -1,42 +1,36 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.economy.Tier;
+import com.cybersicilian.exile_core.vehicle.Groves;
 import com.cybersicilian.exile_core.vehicle.VehicleKind;
 import com.cybersicilian.exile_core.vehicle.Vehicles;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
 
 /**
  * Carts and barrows in town. <b>The yard:</b> each town parks its tier's vehicles ({@link #QUOTA}) once, on open ground
- * on one side of its centre, made of the wood that grows there. A yard is never refilled: a cart taken or broken is
+ * on one side of its centre, made of the wood that grows there ({@link Groves}). A yard is never refilled: a cart taken or broken is
  * gone, and only growing a tier brings the next ones. <b>The work:</b> a townsperson whose trade names a vehicle
  * ({@link Workplaces}' {@code "vehicle"}, the wheelbarrow) fetches the nearest free one from a yard at the work hour,
  * pushes it to work, and wheels it back after; a barrow left out near them is wheeled home too. Townsfolk only take
@@ -69,28 +63,6 @@ final class TownVehicles {
     private static final double FETCH = 32, STRAY = 8;
     /** Close enough to take the handles, or to call a vehicle home. */
     private static final double REACH = 2.5, HOME = 3;
-
-    /** The wood of the trees that grow at a place, first match wins; oak where none does. */
-    private record Grove(Predicate<Holder<Biome>> where, WoodType wood) {
-        static Grove tag(TagKey<Biome> tag, WoodType wood) {
-            return new Grove(b -> b.is(tag), wood);
-        }
-
-        static Grove biome(ResourceKey<Biome> key, WoodType wood) {
-            return new Grove(b -> b.is(key), wood);
-        }
-    }
-
-    private static final List<Grove> GROVES = List.of(
-            Grove.biome(Biomes.MANGROVE_SWAMP, WoodType.MANGROVE),
-            Grove.biome(Biomes.CHERRY_GROVE, WoodType.CHERRY),
-            Grove.tag(Tags.Biomes.IS_JUNGLE, WoodType.JUNGLE),
-            Grove.tag(Tags.Biomes.IS_SAVANNA, WoodType.ACACIA),
-            Grove.tag(Tags.Biomes.IS_DRY_OVERWORLD, WoodType.ACACIA),
-            Grove.tag(Tags.Biomes.IS_SPOOKY, WoodType.DARK_OAK),
-            Grove.tag(Tags.Biomes.IS_BIRCH_FOREST, WoodType.BIRCH),
-            Grove.tag(Tags.Biomes.IS_CONIFEROUS_TREE, WoodType.SPRUCE),
-            Grove.tag(Tags.Biomes.IS_COLD_OVERWORLD, WoodType.SPRUCE));
 
     private TownVehicles() {}
 
@@ -149,9 +121,9 @@ final class TownVehicles {
         return Optional.empty();
     }
 
+    /** The wood of the trees that grow at a place ({@link Groves}). */
     static WoodType wood(ServerLevel level, BlockPos at) {
-        Holder<Biome> biome = level.getBiome(at);
-        return GROVES.stream().filter(g -> g.where().test(biome)).map(Grove::wood).findFirst().orElse(WoodType.OAK);
+        return Groves.wood(level.getBiome(at));
     }
 
     // ---- The work ----

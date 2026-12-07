@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_core.vehicle;
 
 import java.util.Optional;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -18,8 +18,11 @@ import net.minecraft.world.phys.Vec3;
 public final class Vehicles {
     /** What a vehicle mod provides. */
     public interface Backend {
-        /** Spawns a parked vehicle of this kind and wood at {@code pos}, facing {@code yaw}; empty when it can't stand there. */
-        Optional<Entity> park(ServerLevel level, VehicleKind kind, WoodType wood, Vec3 pos, float yaw);
+        /**
+         * Spawns a parked vehicle of this kind and wood at {@code pos}, facing {@code yaw}; empty when it can't stand
+         * there. {@code level} is a live level or a world-generation region (wayside carts, {@link WaysideVehicleFeature}).
+         */
+        Optional<Entity> park(ServerLevelAccessor level, VehicleKind kind, WoodType wood, Vec3 pos, float yaw);
 
         /** Hitches {@code vehicle} to {@code drawer}; false when this drawer may not draw it or it is already drawn. */
         boolean hitch(Entity vehicle, Entity drawer);
@@ -54,7 +57,7 @@ public final class Vehicles {
         return backend != null;
     }
 
-    public static Optional<Entity> park(ServerLevel level, VehicleKind kind, WoodType wood, Vec3 pos, float yaw) {
+    public static Optional<Entity> park(ServerLevelAccessor level, VehicleKind kind, WoodType wood, Vec3 pos, float yaw) {
         Backend b = backend;
         return b == null ? Optional.empty() : b.park(level, kind, wood, pos, yaw);
     }

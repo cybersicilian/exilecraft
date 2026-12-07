@@ -1,0 +1,17 @@
+{
+  "_comment": "Cut (2026-12-06, Ian: \"should actually use the actual carts\"): mvs:cart built a cart of blocks; exile_core:wayside_* parks a real Astikor cart instead (WaysideVehicleFeature). Frequency 0 keeps the set valid.",
+  "placement": {
+    "min_distance_from_world_origin": 150,
+    "salt": 203698201,
+    "separation": 26,
+    "spacing": 34,
+    "type": "moogs_structures:advanced_random_spread",
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "mvs:cart",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astikorcartsredux"
+    }
+  ],
+  "type": "exile_core:wayside_vehicle",
+  "config": {
+    "vehicle": "astikorcartsredux:hand_cart",
+    "loot_table": "mvs:cart"
+  }
+}

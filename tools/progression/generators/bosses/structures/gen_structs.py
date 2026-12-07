@@ -126,6 +126,9 @@ cut("minecraft:stronghold_big", "structure:betterstrongholds:*", "a second stron
 cut("explorify:campsite mvs:campsite mvs:fire_camp mvs:horse_campsite trek:overworld/medium/camp_1 trek:overworld/medium/camp_2 "
     "trek:overworld/medium/camp_3 trek:overworld/medium/camp_4 trek:overworld/medium/spruce_camp", W + "cold_camp",
     "a campsite: our wayside Cold Camp")
+cut("mvs:cart mvs:large_cart_1 mvs:large_cart_2 mvs:medium_bamboo_cart", "feature:exile_core:wayside_hand_cart",
+    "a cart built of blocks: a real Astikor cart stands there instead, with the same loot (Ian, 2026-12-06; "
+    "exile_core:wayside_vehicle)")
 cut("trek:overworld/medium/beehive_house mvs:bee_dome nova_structures:remnant_bee_keeper", W + "apiary", "an apiary: our wayside Apiary")
 cut("explorify:watchtower/plains explorify:watchtower/savanna explorify:watchtower/taiga trek:overworld/medium/tour "
     "trek:overworld/medium/tour_desert trek:overworld/medium/square_tower trek:overworld/medium/mangrove_watchtower",
