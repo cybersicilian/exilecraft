@@ -64,6 +64,23 @@ public final class SoilGameTest {
         else h.succeed();
     }
 
+    /** Soil worn to a quarter of its base (half its comfort) grows its crop about half as often: a slope, not a cliff (#2604). */
+    @GameTest(template = "empty")
+    public static void wornSoilSlowsItsCrop(GameTestHelper h) {
+        BlockState wheat = plot(h);
+        ServerLevel level = h.getLevel();
+        BlockPos soilAt = h.absolutePos(SOIL);
+        SoilTable.Soil soil = soil(h);
+        SoilFertility.set(level, soilAt, soil, soil.base());
+        int fresh = grows(h, wheat);
+        SoilFertility.set(level, soilAt, soil, soil.base().scaled(soil.comfort() / 2));
+        int worn = grows(h, wheat);
+        SoilData.get(level).forget(soilAt);
+        if (worn == 0) h.fail("Wheat on worn farmland never grew: a cliff, not a slope");
+        else if (worn > fresh * 0.8) h.fail("Wheat on worn farmland grew " + worn + " times, fresh " + fresh + ": no slower");
+        else h.succeed();
+    }
+
     /** A growth stage draws the crop's demand from the soil under it. */
     @GameTest(template = "empty")
     public static void growthDrawsTheCropsDemand(GameTestHelper h) {

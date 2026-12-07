@@ -122,6 +122,8 @@
     "flywheel.ColoredLitInstancePaintMixin",
     "flywheel.VisualStoragePaintMixin",
     "sodium.TintingConsumerSodiumMixin",
+    "create.BeltRendererScrollMixin",
+    "create.BeltVisualScrollMixin",
     "create.ContraptionRenderPaintMixin",
     "create.VirtualRenderWorldPaintMixin",
     "create.WrappedGetterPaintMixin",

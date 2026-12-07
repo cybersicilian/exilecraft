@@ -21,8 +21,9 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 
 /**
  * Soil N-P-K (#2501; the design bible's "Climate, soil and living things", #21): every field soil the
- * {@link SoilTable} names holds nitrogen, phosphorus and potassium. A crop on it grows each stage with the odds of its
- * limiting nutrient against its demand ({@link SoilNutrients#growthFactor}) and draws that demand when it grows;
+ * {@link SoilTable} names holds nitrogen, phosphorus and potassium. A crop on it grows each stage at full pace while
+ * the soil holds its comfort level, with odds easing as its limiting nutrient empties below that
+ * ({@link SoilNutrients#growthOdds}, #2604), and draws its demand when it grows; a surplus drains at the soil's pace;
  * left fallow the soil recovers toward its own base by game time, so a field worked every season wears out and a rested
  * one comes back. Amendments (night soil, bone meal, Create: Biomass's mechanical fertilizer) put nutrients back when
  * spread on the soil or on a crop standing on it. Dynamic Trees' rooty soil reads and drains the same nutrients
@@ -53,7 +54,8 @@ public final class SoilFertility {
         if (stored == null) return soil.base();
         long now = level.getGameTime();
         double days = Math.max(0, now - stored.tick()) / DAY;
-        return stored.nutrients().recoveredToward(soil.base(), days * soil.recovery());
+        double rise = days * soil.recovery();
+        return stored.nutrients().recoveredToward(soil.base(), rise, rise * soil.drainage());
     }
 
     /** Sets the soil at {@code pos}; a soil back at its base is forgotten (it reads as base untouched). */
@@ -85,10 +87,11 @@ public final class SoilFertility {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onPre(CropGrowEvent.Pre e) {
         if (!(e.getLevel() instanceof ServerLevel level) || e.getResult() == CropGrowEvent.Pre.Result.DO_NOT_GROW) return;
-        BlockPos soil = soilUnder(level, e.getPos());
-        if (soil == null) return;
-        SoilNutrients have = nutrients(level, soil).orElse(SoilNutrients.FULL);
-        double odds = have.growthFactor(SoilTable.INSTANCE.demand(e.getState()));
+        BlockPos at = e.getPos().below();
+        Optional<SoilTable.Soil> soil = SoilTable.INSTANCE.soil(level.getBlockState(at));
+        if (soil.isEmpty()) return;
+        SoilNutrients have = nutrients(level, at, soil.get());
+        double odds = have.growthOdds(SoilTable.INSTANCE.demand(e.getState()), soil.get().comfortLevel());
         if (odds < 1 && level.random.nextDouble() >= odds) e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
     }
 

@@ -60,6 +60,14 @@ public final class BeltBodies {
         return be instanceof BeltBodyHolder h ? h.exile$body() : BeltBody.KELP;
     }
 
+    /**
+     * A shaft's RPM as the belt runs it: no faster than its body's cap, the sign kept (#2617 item 5). The scrolling
+     * texture reads this; riders and items already go by the capped movement speed.
+     */
+    public static float cappedRpm(BlockEntity be, float rpm) {
+        return Math.copySign(Math.min(Math.abs(rpm), of(be).capRpm()), rpm);
+    }
+
     /** Fits {@code body} to every segment of the belt {@code any} is part of; returns the segments fitted. */
     public static int fit(BeltBlockEntity any, BeltBody body) {
         BeltBlockEntity controller = any.getControllerBE();

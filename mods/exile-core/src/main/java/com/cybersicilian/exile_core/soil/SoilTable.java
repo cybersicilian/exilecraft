@@ -30,14 +30,18 @@ import net.minecraft.world.level.block.state.BlockState;
  * The soil table (#2501; #21 soil nutrients), from {@code data/<ns>/exile/soil/*.json}, merged in file order (a later
  * entry for the same block or item wins):
  * <pre>{
- *   "soils":      [ { "blocks": "minecraft:farmland", "base": [0.6, 0.6, 0.6], "recovery": 0.05 } ],
+ *   "soils":      [ { "blocks": "minecraft:farmland", "base": [0.6, 0.6, 0.6], "recovery": 0.05,
+ *                     "comfort": 0.5, "drainage": 1.0 } ],
  *   "crops":      [ { "blocks": "#minecraft:crops", "demand": [0.03, 0.02, 0.02] } ],
  *   "tree_demand": [0.02, 0.01, 0.03],
  *   "amendments": [ { "items": "exile_core:night_soil", "add": [0.3, 0.15, 0.05], "radius": 0,
  *                     "replaces_bonemeal": false } ]
  * }</pre>
  * Nutrients are nitrogen, phosphorus, potassium, each 0 to 1 ({@link SoilNutrients}). A soil's {@code base} is what it
- * holds untouched and recovers toward, {@code recovery} a day (24,000 ticks) fallow. A crop's {@code demand} is drawn
+ * holds untouched and recovers toward, {@code recovery} a day (24,000 ticks) fallow. A crop grows at full pace while
+ * the soil holds {@code comfort} of its base (default half), slower as it empties below that (#2604). An amendment's
+ * surplus above the base washes out at {@code recovery} times {@code drainage} a day (default 1): sand drains it fast,
+ * clay holds it. A crop's {@code demand} is drawn
  * from the soil under it each growth stage; a crop no entry names draws {@code default_demand}. {@code tree_demand} is
  * a Dynamic Trees tree's draw on its rooty soil per unit of fertility. An amendment spread on a soil (or on a crop
  * standing on one) adds {@code add} to every soil within {@code radius}; one that {@code replaces_bonemeal} does only
@@ -47,8 +51,14 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
     public static final SoilTable INSTANCE = new SoilTable();
     private static final SoilNutrients DEFAULT_DEMAND = new SoilNutrients(0.03, 0.02, 0.02);
 
-    /** A soil block's own nutrients and how fast it recovers, a day fallow. */
-    public record Soil(SoilNutrients base, double recovery) {}
+    /**
+     * A soil block's own nutrients, how fast it recovers a day fallow, the share of its base a crop grows at full pace
+     * above, and how fast it drains a surplus (times its recovery).
+     */
+    public record Soil(SoilNutrients base, double recovery, double comfort, double drainage) {
+        /** What a crop grows at full pace above: {@code comfort} of the base. */
+        public SoilNutrients comfortLevel() { return base.scaled(comfort); }
+    }
 
     /** What one use of an amendment item does. */
     public record Amendment(SoilNutrients add, int radius, boolean replacesBonemeal) {}
@@ -111,7 +121,9 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
                 if (o.has("soils")) for (JsonElement e : o.getAsJsonArray("soils")) {
                     JsonObject s = e.getAsJsonObject();
                     ss.add(new Entry<>(BlockMatch.parse(s.get("blocks")),
-                            new Soil(npk(s.getAsJsonArray("base")), Math.max(0, GsonHelper.getAsDouble(s, "recovery", 0.05)))));
+                            new Soil(npk(s.getAsJsonArray("base")), Math.max(0, GsonHelper.getAsDouble(s, "recovery", 0.05)),
+                                    Math.clamp(GsonHelper.getAsDouble(s, "comfort", 0.5), 0, 1),
+                                    Math.max(0, GsonHelper.getAsDouble(s, "drainage", 1)))));
                 }
                 if (o.has("crops")) for (JsonElement e : o.getAsJsonArray("crops")) {
                     JsonObject c = e.getAsJsonObject();

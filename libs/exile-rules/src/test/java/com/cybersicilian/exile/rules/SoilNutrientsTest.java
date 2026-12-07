@@ -36,4 +36,24 @@ class SoilNutrientsTest {
         assertEquals(base, worn.recoveredToward(base, 5));
         assertSame(worn, worn.recoveredToward(base, 0));
     }
+
+    @Test void growthEasesAsTheSoilEmpties() {
+        SoilNutrients demand = new SoilNutrients(0.04, 0.02, 0);
+        SoilNutrients comfort = new SoilNutrients(0.6, 0.6, 0.6).scaled(0.5);
+        assertEquals(1, new SoilNutrients(0.5, 0.5, 0).growthOdds(demand, comfort), 1e-9, "full above comfort");
+        assertEquals(0.5, new SoilNutrients(0.15, 0.5, 0).growthOdds(demand, comfort), 1e-9, "half at half comfort");
+        double nearlySpent = new SoilNutrients(0.03, 0.5, 0).growthOdds(demand, comfort);
+        assertTrue(nearlySpent > 0 && nearlySpent < 0.2, "slow, not stopped, below one stage's draw: " + nearlySpent);
+        assertEquals(0, new SoilNutrients(0, 0.5, 0).growthOdds(demand, comfort), 1e-9, "a spent nutrient stops it");
+        assertEquals(1, SoilNutrients.EMPTY.growthOdds(SoilNutrients.EMPTY, comfort), 1e-9, "nothing drawn, nothing limits");
+    }
+
+    @Test void drainageWashesASurplusOutAtItsOwnPace() {
+        SoilNutrients base = new SoilNutrients(0.4, 0.4, 0.4);
+        SoilNutrients soil = new SoilNutrients(0.8, 0.2, 0.4);
+        SoilNutrients sandy = soil.recoveredToward(base, 0.1, 0.2);
+        assertEquals(0.6, sandy.nitrogen(), 1e-9, "the surplus washes out at the drainage rate");
+        assertEquals(0.3, sandy.phosphorus(), 1e-9, "a shortfall recovers at the recovery rate");
+        assertEquals(0.75, soil.recoveredToward(base, 0.1, 0.05).nitrogen(), 1e-9, "a clay holds it");
+    }
 }
