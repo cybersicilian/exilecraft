@@ -9,7 +9,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * AE2's quantum link runs on the beam (#1104), and a wiring signal stops its molecular assembler (#1355). AE2 is in
+ * AE2's quantum link runs on the beam (#1104), a wiring signal stops its molecular assembler (#1355), and the assembler
+ * runs only learned patterns (#2575). AE2 is in
  * Core's dev run only with {@code -PwithAe2}; without it these pass as skipped, and the bodies ({@link Ae2BeamChecks},
  * {@link Ae2AssemblerChecks}, which name AE2's classes) are never loaded.
  */
@@ -38,6 +39,12 @@ public final class Ae2BeamGameTest {
     @GameTest(template = "empty", timeoutTicks = 300)
     public static void assemblerStopsOnASignal(GameTestHelper helper) {
         if (!skipped(helper)) Ae2AssemblerChecks.assemblerStopsOnASignal(helper);
+    }
+
+    /** Not a beam case: the assembler runs only patterns its owner has learned by hand (#2575). */
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void assemblerNeedsItsOwnersPattern(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2AssemblerChecks.assemblerNeedsItsOwnersPattern(helper);
     }
 
     @GameTest(template = "empty")

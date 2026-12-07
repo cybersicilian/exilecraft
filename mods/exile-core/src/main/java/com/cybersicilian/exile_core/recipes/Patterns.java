@@ -23,6 +23,7 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -36,7 +37,11 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -52,7 +57,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * knows what it may make. Hand crafts are your own grid ({@code PlayerEvent.ItemCraftedEvent}, the recipe found again
  * from the grid) and the crafting stump and its stations ({@code CraftingStumpBlockEntity.craft}); a botched craft
  * teaches nothing. Only {@link RecipeType#CRAFTING} recipes need a pattern: a machine's own recipe types (Create's
- * mechanical crafting, a press, a mill) are not made by hand and run as before.
+ * mechanical crafting, a press, a mill) are not made by hand and run as before. The gated machines (#2575): Create's
+ * mechanical crafter, AE2's molecular assembler (fed by a pattern provider or holding its own pattern), and, by
+ * {@link #machineMayMake}, Oritech's assembler where its recipe makes what a hand recipe makes. Callers go through
+ * {@code compat.MachineRuns}.
  *
  * <p>How many crafts, from {@code data/<ns>/exile/patterns/*.json}:
  * <pre>{ "crafts": 6, "least": 2, "per_levels": 20, "skill": "construction", "recipes": ["minecraft:*"] }</pre>
@@ -70,6 +78,11 @@ public final class Patterns {
     public static final String LEARNED_HINT = "exile_core:pattern_learned", UNKNOWN_HINT = "exile_core:pattern_unknown";
     /** How near the crafter its owner must be to see the refusal's mark. */
     private static final double TELL_RANGE = 24;
+    /** Ticks between two tells at one machine. */
+    private static final long TELL_EVERY = 40;
+    private static final Map<GlobalPos, Long> TOLD = new HashMap<>();
+    private static RecipeManager handIndexed;
+    private static Map<Item, List<ResourceLocation>> handByItem = Map.of();
 
     /** One file's rule. */
     public record Rule(int crafts, int least, int perLevels, @Nullable Skill skill, IdPatterns recipes) {
@@ -147,14 +160,63 @@ public final class Patterns {
         if (holder.value().getType() != RecipeType.CRAFTING) return true;
         if (rule(holder.id()).crafts() <= 0) return true;
         if (owner == null || Util.NIL_UUID.equals(owner)) return false;
-        MinecraftServer server = level.getServer();
-        if (knows(server, owner, holder.id())) return true;
-        ServerPlayer near = Characters.awake(server, owner);
-        if (near != null && near.level() == level && near.blockPosition().closerThan(at, TELL_RANGE)) {
-            Cue.no(near, at, Why.UNSKILLED);
-            ExileHints.fire(near, UNKNOWN_HINT, holder.id().toString());
-        }
+        if (knows(level.getServer(), owner, holder.id())) return true;
+        tell(level, at, owner, holder.id());
         return false;
+    }
+
+    /**
+     * Whether a machine at {@code at} owned by {@code owner} may make {@code result} by a recipe of its own that mirrors
+     * the grid (#2575; Oritech's assembler, "kept recipes run the grid's recipe faster"): when a crafting recipe that
+     * needs a pattern also makes that item, the owner must know one such recipe's pattern. An item no hand recipe
+     * makes (a motor, a processing unit) is the machine's own work and needs none. Refusals tell as
+     * {@link #machineMay} does.
+     */
+    public static boolean machineMayMake(ServerLevel level, BlockPos at, @Nullable UUID owner, ItemStack result) {
+        if (result.isEmpty()) return true;
+        List<ResourceLocation> hand = handRecipes(level).getOrDefault(result.getItem(), List.of());
+        ResourceLocation first = null;
+        for (ResourceLocation id : hand) {
+            if (rule(id).crafts() <= 0) continue;
+            if (first == null) first = id;
+            if (owner != null && !Util.NIL_UUID.equals(owner) && knows(level.getServer(), owner, id)) return true;
+        }
+        if (first == null) return true;
+        if (owner != null && !Util.NIL_UUID.equals(owner)) tell(level, at, owner, first);
+        return false;
+    }
+
+    /**
+     * The skill mark on the machine for its owner, if awake and near, and the first time the Ledger's Notes say why; at
+     * most once per {@link #TELL_EVERY} ticks a machine, since a machine that retries every tick (Oritech, an AE2
+     * pattern provider pushing) would otherwise knock every tick.
+     */
+    private static void tell(ServerLevel level, BlockPos at, UUID owner, ResourceLocation recipe) {
+        ServerPlayer near = Characters.awake(level.getServer(), owner);
+        if (near == null || near.level() != level || !near.blockPosition().closerThan(at, TELL_RANGE)) return;
+        GlobalPos where = GlobalPos.of(level.dimension(), at.immutable());
+        long now = level.getGameTime();
+        Long last = TOLD.get(where);
+        if (last != null && now >= last && now - last < TELL_EVERY) return;
+        if (TOLD.size() >= 512) TOLD.clear();
+        TOLD.put(where, now);
+        Cue.no(near, at, Why.UNSKILLED);
+        ExileHints.fire(near, UNKNOWN_HINT, recipe.toString());
+    }
+
+    /** Crafting recipes by the item they make, indexed once per reload (the server's recipe manager changes). */
+    private static Map<Item, List<ResourceLocation>> handRecipes(ServerLevel level) {
+        RecipeManager manager = level.getRecipeManager();
+        if (manager != handIndexed) {
+            Map<Item, List<ResourceLocation>> byItem = new HashMap<>();
+            for (RecipeHolder<CraftingRecipe> h : manager.getAllRecipesFor(RecipeType.CRAFTING)) {
+                ItemStack made = h.value().getResultItem(level.registryAccess());
+                if (!made.isEmpty()) byItem.computeIfAbsent(made.getItem(), k -> new ArrayList<>()).add(h.id());
+            }
+            handByItem = byItem;
+            handIndexed = manager;
+        }
+        return handByItem;
     }
 
     private static int level(ServerPlayer p, Rule rule, @Nullable Skill trains) {
