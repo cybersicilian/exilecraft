@@ -33,7 +33,7 @@ public final class PollutionEvents {
     }
 
     /**
-     * Crops in polluted air skip growth ticks with probability {@code 1 - cropGrowth}, unless they stand in a clean
+     * Crops in sooty air (#2639: the soot share, not the whole air) skip growth ticks with probability {@code 1 - cropGrowth}, unless they stand in a clean
      * greenhouse (sealed and filtered, {@code GrowRooms.cleanAir}, #2385). The room is scanned only when the air slows
      * the crop at all, and only once the dice say it would skip.
      */

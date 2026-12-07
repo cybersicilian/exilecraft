@@ -235,7 +235,24 @@ public final class PollutionService implements PollutionAccess {
     }
 
     @Override
-    public double cropGrowth(Level level, BlockPos pos) { return PollutionTable.INSTANCE.effects().cropGrowth(airAt(level, pos)); }
+    public double cropGrowth(Level level, BlockPos pos) {
+        return PollutionTable.INSTANCE.effects().cropGrowth(compoundAt(level, pos, Compound.SOOT)); // soot shades and coats leaves (#2639)
+    }
+
+    /**
+     * How much of one compound the air at {@code pos} holds (#2639): the chunk's air times that compound's share. Air
+     * kept before compounds were (no mix) reads as the fallback mix.
+     */
+    public double compoundAt(Level level, BlockPos pos, Compound c) {
+        if (!(level instanceof ServerLevel sl)) return 0;
+        PollutionData data = PollutionData.get(sl);
+        long at = chunk(pos);
+        double total = data.at(at);
+        if (total <= 0) return 0;
+        Map<Compound, Double> shares = data.shares(at);
+        double share = shares.isEmpty() ? AirMixes.INSTANCE.fallback().shares().getOrDefault(c, 0.0) : shares.getOrDefault(c, 0.0);
+        return total * share;
+    }
 
     @Override
     public void addAir(Level level, BlockPos pos, double amount) {

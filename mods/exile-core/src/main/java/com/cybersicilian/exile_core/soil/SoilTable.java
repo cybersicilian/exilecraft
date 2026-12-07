@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.soil;
 
 import com.cybersicilian.exile.rules.SoilNutrients;
+import com.cybersicilian.exile.rules.world.AirEffects;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.world.rewrite.BlockMatch;
 import com.google.gson.Gson;
@@ -35,7 +36,8 @@ import net.minecraft.world.level.block.state.BlockState;
  *   "crops":      [ { "blocks": "#minecraft:crops", "demand": [0.03, 0.02, 0.02] } ],
  *   "tree_demand": [0.02, 0.01, 0.03],
  *   "amendments": [ { "items": "exile_core:night_soil", "add": [0.3, 0.15, 0.05], "radius": 0,
- *                     "replaces_bonemeal": false } ]
+ *                     "replaces_bonemeal": false } ],
+ *   "acid_rain":  { "clean": 20, "heavy": 400, "leach": [0.0, 0.01, 0.03] }
  * }</pre>
  * Nutrients are nitrogen, phosphorus, potassium, each 0 to 1 ({@link SoilNutrients}). A soil's {@code base} is what it
  * holds untouched and recovers toward, {@code recovery} a day (24,000 ticks) fallow. A crop grows at full pace while
@@ -45,7 +47,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * from the soil under it each growth stage; a crop no entry names draws {@code default_demand}. {@code tree_demand} is
  * a Dynamic Trees tree's draw on its rooty soil per unit of fertility. An amendment spread on a soil (or on a crop
  * standing on one) adds {@code add} to every soil within {@code radius}; one that {@code replaces_bonemeal} does only
- * that, its own bone-meal growth refused.
+ * that, its own bone-meal growth refused. {@code acid_rain} (#2639): a crop that grows in the rain under air holding
+ * sulphur dioxide loses up to {@code leach} more from its soil that stage, none at or below {@code clean} of sulphur
+ * dioxide and all of it at {@code heavy} ({@link AcidRain}).
  */
 public final class SoilTable extends SimpleJsonResourceReloadListener {
     public static final SoilTable INSTANCE = new SoilTable();
@@ -58,6 +62,14 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
     public record Soil(SoilNutrients base, double recovery, double comfort, double drainage) {
         /** What a crop grows at full pace above: {@code comfort} of the base. */
         public SoilNutrients comfortLevel() { return base.scaled(comfort); }
+    }
+
+    /** Acid rain's leach: what a rained-on growth stage loses beyond its demand, scaled by the sulphur dioxide's pressure. */
+    public record AcidRain(AirEffects curve, SoilNutrients leach) {
+        static final AcidRain DEFAULT = new AcidRain(new AirEffects(20, 400, 1), new SoilNutrients(0, 0.01, 0.03));
+
+        /** The extra drawn under {@code sulphurDioxide} air units. */
+        public SoilNutrients at(double sulphurDioxide) { return leach.scaled(curve.pressure(sulphurDioxide)); }
     }
 
     /** What one use of an amendment item does. */
@@ -78,6 +90,7 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
     private volatile List<ItemEntry> amendments = List.of();
     private volatile SoilNutrients defaultDemand = DEFAULT_DEMAND;
     private volatile SoilNutrients treeDemand = new SoilNutrients(0.02, 0.01, 0.03);
+    private volatile AcidRain acidRain = AcidRain.DEFAULT;
 
     private SoilTable() { super(new Gson(), "exile/soil"); }
 
@@ -93,6 +106,9 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
 
     /** What a Dynamic Trees tree draws from its rooty soil per unit of fertility. */
     public SoilNutrients treeDemand() { return treeDemand; }
+
+    /** Acid rain's leach on soil (#2639). */
+    public AcidRain acidRain() { return acidRain; }
 
     /** The amendment an item is, if it is one. */
     public Optional<Amendment> amendment(ItemStack stack) {
@@ -113,11 +129,17 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
         List<Entry<SoilNutrients>> cs = new ArrayList<>();
         List<ItemEntry> as = new ArrayList<>();
         SoilNutrients[] demands = {DEFAULT_DEMAND, new SoilNutrients(0.02, 0.01, 0.03)};
+        AcidRain[] acid = {AcidRain.DEFAULT};
         new TreeMap<>(files).forEach((file, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
                 if (o.has("default_demand")) demands[0] = npk(o.getAsJsonArray("default_demand"));
                 if (o.has("tree_demand")) demands[1] = npk(o.getAsJsonArray("tree_demand"));
+                if (o.has("acid_rain")) {
+                    JsonObject a = o.getAsJsonObject("acid_rain");
+                    acid[0] = new AcidRain(new AirEffects(GsonHelper.getAsDouble(a, "clean", 20), GsonHelper.getAsDouble(a, "heavy", 400), 1),
+                            npk(a.getAsJsonArray("leach")));
+                }
                 if (o.has("soils")) for (JsonElement e : o.getAsJsonArray("soils")) {
                     JsonObject s = e.getAsJsonObject();
                     ss.add(new Entry<>(BlockMatch.parse(s.get("blocks")),
@@ -139,6 +161,7 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
         amendments = List.copyOf(as);
         defaultDemand = demands[0];
         treeDemand = demands[1];
+        acidRain = acid[0];
         ExileCore.LOGGER.info("Exile Core: {} soils, {} crop demands, {} amendments", ss.size(), cs.size(), as.size());
     }
 

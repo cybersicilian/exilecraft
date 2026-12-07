@@ -1,7 +1,12 @@
 package com.cybersicilian.exile_core.soil;
 
 import com.cybersicilian.exile.rules.SoilNutrients;
+import com.cybersicilian.exile.rules.world.AirMix.Mix;
+import com.cybersicilian.exile.rules.world.AirMix.Compound;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.pollution.PollutionData;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -11,6 +16,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -159,6 +165,47 @@ public final class SoilGameTest {
         if (fresh < 1) h.fail("Fresh rooty soil slowed its tree: odds " + fresh);
         else if (!(worn < 1 && more < worn && more > 0)) h.fail("Rooty soil did not ease off gradually: " + worn + ", then " + more);
         else if (spent > 0) h.fail("Spent rooty soil still let its tree grow: odds " + spent);
+        else h.succeed();
+    }
+
+    /**
+     * Acid rain (#2639): rain on farmland under heavy sulphur dioxide leaches its potassium; the same air as soot leaches
+     * nothing. Calls the rain itself ({@link SoilAcidRain#leach}), so the server's weather is left alone. The chunk's air
+     * and mix are put back.
+     */
+    @GameTest(template = "empty")
+    public static void sulphurousRainLeachesSoil(GameTestHelper h) {
+        plot(h);
+        ServerLevel level = h.getLevel();
+        BlockPos soilAt = h.absolutePos(SOIL);
+        SoilTable.Soil soil = soil(h);
+        long chunk = ChunkPos.asLong(soilAt.getX() >> 4, soilAt.getZ() >> 4);
+        PollutionData air = PollutionData.get(level);
+        Map<Long, Double> saved = new HashMap<>(air.air());
+        Map<Compound, Map<Long, Double>> savedMix = new HashMap<>();
+        air.mix().forEach((c, m) -> savedMix.put(c, new HashMap<>(m)));
+        double heavy = SoilTable.INSTANCE.acidRain().curve().heavy();
+
+        air.set(Map.of());
+        air.setMix(Map.of());
+        air.add(chunk, heavy, Mix.of(Map.of(Compound.SOOT, 1.0)));
+        SoilFertility.set(level, soilAt, soil, soil.base());
+        SoilNutrients sooty = SoilAcidRain.leach(level, soilAt);
+
+        air.set(Map.of());
+        air.setMix(Map.of());
+        air.add(chunk, heavy, Mix.of(Map.of(Compound.SULPHUR_DIOXIDE, 1.0)));
+        SoilFertility.set(level, soilAt, soil, soil.base());
+        SoilAcidRain.leach(level, soilAt);
+        SoilNutrients after = SoilFertility.nutrients(level, soilAt).orElse(soil.base());
+
+        air.set(saved);
+        air.setMix(savedMix);
+        SoilData.get(level).forget(soilAt);
+        SoilNutrients leach = SoilTable.INSTANCE.acidRain().leach();
+        if (!sooty.equals(SoilNutrients.EMPTY)) h.fail("Sooty rain leached the soil: " + sooty);
+        else if (!near(after, soil.base().depletedBy(leach))) h.fail("Sulphurous rain left " + after + ", not the base less " + leach);
+        else if (after.potassium() >= soil.base().potassium()) h.fail("Sulphurous rain took no potassium");
         else h.succeed();
     }
 

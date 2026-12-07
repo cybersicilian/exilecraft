@@ -95,6 +95,35 @@ public final class PollutionGameTest {
      * Smoke follows what is worked (#977): roasting pyrite fills the chunk with sulphur dioxide (and the arsenic pyrite
      * carries), and charcoal smoke is soot and carbon dioxide with no sulphur. The chunk's air and mix are put back.
      */
+    /**
+     * Crops read the soot in the air, not the whole of it (#2639): heavy air that is all sulphur dioxide leaves crops at
+     * full pace, and the same air as soot slows them to the curve's floor. The chunk's air and mix are put back.
+     */
+    @GameTest(template = "empty")
+    public static void sootSlowsCropsSulphurDoesNot(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        long chunk = ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4);
+        PollutionData data = PollutionData.get(level);
+        Map<Long, Double> saved = new HashMap<>(data.air());
+        Map<Compound, Map<Long, Double>> savedMix = copy(data.mix());
+        double heavy = PollutionTable.INSTANCE.effects().heavy();
+        data.set(Map.of());
+        data.setMix(Map.of());
+        data.add(chunk, heavy, Mix.of(Map.of(Compound.SULPHUR_DIOXIDE, 1.0)));
+        double sulphurous = PollutionService.INSTANCE.cropGrowth(level, at);
+        data.set(Map.of());
+        data.setMix(Map.of());
+        data.add(chunk, heavy, Mix.of(Map.of(Compound.SOOT, 1.0)));
+        double sooty = PollutionService.INSTANCE.cropGrowth(level, at);
+        data.set(saved);
+        data.setMix(savedMix);
+        helper.assertTrue(sulphurous >= 1.0, "sulphur dioxide alone does not slow crops (growth " + sulphurous + ")");
+        helper.assertTrue(Math.abs(sooty - PollutionTable.INSTANCE.effects().minCropGrowth()) < 1e-6,
+                "heavy soot slows them to the floor (growth " + sooty + ")");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void roastingIsSulphurousAndCharcoalSooty(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
