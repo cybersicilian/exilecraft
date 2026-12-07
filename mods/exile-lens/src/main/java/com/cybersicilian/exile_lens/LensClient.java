@@ -67,7 +67,7 @@ import java.util.UUID;
  * for checking the FancyMenu title layout (pack/config/fancymenu).
  */
 final class LensClient {
-    private final String autoTour = System.getProperty("exile.lens.autotour", "");
+    private final String autoTour = LensWorld.setting("exile.lens.autotour", "EXILE_LENS_TOUR", "");
     private final Path toursDir = Path.of(System.getProperty("exile.lens.tours", "tours"));
     private boolean autoWorldRequested;
     private boolean autoTourStarted;

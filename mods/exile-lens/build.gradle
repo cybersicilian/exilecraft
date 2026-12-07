@@ -81,6 +81,11 @@ neoForge {
             systemProperty 'exile.lens.seed', (project.findProperty('lensSeed') ?: '2027').toString()
             // -PlensPreset=minecraft:flat (or minecraft:amplified): the fresh world's preset, minecraft:normal unless named.
             systemProperty 'exile.lens.preset', (project.findProperty('lensPreset') ?: '').toString()
+            // The same three as environment variables: the args file above is shared by every queued run in this
+            // checkout, the task's environment is not, so Lens reads the environment first (#1768).
+            environment 'EXILE_LENS_TOUR', (project.findProperty('lensTour') ?: '').toString()
+            environment 'EXILE_LENS_SEED', (project.findProperty('lensSeed') ?: '2027').toString()
+            environment 'EXILE_LENS_PRESET', (project.findProperty('lensPreset') ?: '').toString()
         }
         server {
             server()

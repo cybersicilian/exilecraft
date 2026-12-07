@@ -20,9 +20,15 @@ import net.minecraft.world.level.levelgen.presets.WorldPreset;
 final class LensWorld {
     private LensWorld() {}
 
+    /** A run setting: the environment variable (per queued run) first, then the system property (shared args file). */
+    static String setting(String property, String env, String fallback) {
+        String fromEnv = System.getenv(env);
+        return fromEnv != null && !fromEnv.isBlank() ? fromEnv : System.getProperty(property, fallback);
+    }
+
     static void create(Minecraft mc, String tour) {
-        long seed = Long.parseLong(System.getProperty("exile.lens.seed", "2027"));
-        String id = System.getProperty("exile.lens.preset", "").trim();
+        long seed = Long.parseLong(setting("exile.lens.seed", "EXILE_LENS_SEED", "2027"));
+        String id = setting("exile.lens.preset", "EXILE_LENS_PRESET", "").trim();
         ResourceKey<WorldPreset> preset = ResourceKey.create(Registries.WORLD_PRESET,
                 ResourceLocation.parse(id.isEmpty() ? "minecraft:normal" : id));
         String name = "lens-" + tour + "-" + seed + "-" + System.currentTimeMillis() / 1000;
