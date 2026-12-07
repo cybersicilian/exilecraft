@@ -1,0 +1,10 @@
+{
+  "_comment": "What a cloning vat grows a creature from (#2360): a clone takes 8 from its feed barrel as it starts. Bio-pellets: the biomass line's dense feed.",
+  "replace": false,
+  "values": [
+    {
+      "id": "createbiomass:bio_pellet",
+      "required": false
+    }
+  ]
+}

@@ -91,6 +91,18 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
 
     private GrowRooms() { super(new Gson(), "exile/grow_room"); }
 
+    /**
+     * A formed house that judges itself from its own parts (the formed greenhouse, #2381), asked before the room scan:
+     * its verdict where one stands over {@code pos}, else empty and the scan decides.
+     */
+    @FunctionalInterface
+    public interface Formed { Optional<Verdict> judge(ServerLevel level, BlockPos pos, Set<Test> needs); }
+
+    private static volatile Formed formed = (level, pos, needs) -> Optional.empty();
+
+    /** Called once by the formed greenhouse ({@code Greenhouses}), so this package needs no line for it. */
+    public static void installFormed(Formed judge) { formed = judge; }
+
     /** Called from {@code FieldWater.init}: the data and the process card on tilling. */
     static void init() {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(INSTANCE));
@@ -151,6 +163,10 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
 
     /** The grow room verdict for the room around {@code pos}, fresh, for the tests {@code needs} (commands, tests). */
     public static Verdict judge(Level level, BlockPos pos, Set<Test> needs) {
+        if (level instanceof ServerLevel server) {
+            Optional<Verdict> own = formed.judge(server, pos, needs);
+            if (own.isPresent()) return own.get();
+        }
         return GrowRoom.judge(RoomSummaries.around(level, pos), needs, INSTANCE.spec, CleanRooms.INSTANCE.spec());
     }
 
@@ -171,6 +187,12 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
         long now = level.getGameTime();
         Cached c = cache.get(key);
         if (c == null || now - c.at >= RoomClimates.REFRESH_TICKS || now < c.at) {
+            Optional<Verdict> own = formed.judge(level, pos, needs);
+            if (own.isPresent()) {
+                c = new Cached(now, own.get(), true);
+                cache.put(key, c);
+                return c;
+            }
             RoomSummary room = RoomSummaries.around(level, pos);
             Verdict v = GrowRoom.judge(room, needs, spec, CleanRooms.INSTANCE.spec());
             c = new Cached(now, v, room != null && room.climate().enclosed());

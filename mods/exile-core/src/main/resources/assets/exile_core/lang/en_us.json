@@ -6516,5 +6516,22 @@
   "exile_core.ledger.click_making": "Click: what makes it",
   "exile_core.ledger.history.site_mark": "Click: mark its site with a beam",
   "exile_core.ledger.history.site_unmark": "Click: put its beam out",
-  "exile_core.scribe.needs_resonance": "Scribing this glyph takes %s Resonance."
+  "exile_core.scribe.needs_resonance": "Scribing this glyph takes %s Resonance.",
+  "exile_core.multiblock.cloning_vat": "Cloning Vat",
+  "item.exile_core.gene_swab": "Gene Swab",
+  "exile_core.cloning_vat.panel.unit.kfe": "kFE",
+  "exile_core.cloning_vat.panel.gauge.charge": "Beam charge",
+  "exile_core.cloning_vat.panel.gauge.feed": "Feed",
+  "exile_core.cloning_vat.panel.gauge.growth": "Growth",
+  "exile_core.cloning_vat.panel.why.no_sample": "No sample in the gene reader",
+  "exile_core.cloning_vat.panel.why.vat_full": "A creature stands in the vat: open the door",
+  "exile_core.cloning_vat.panel.why.no_beam": "No laser on the port",
+  "exile_core.cloning_vat.panel.why.no_feed": "Not enough feed in the barrel",
+  "exile_core.cloning_vat.panel.why.growing": "Growing",
+  "exile_core.cloning_vat.panel.flow.sample": "Sample: %s",
+  "exile_core.cloning_vat.panel.flow.no_sample": "No sample",
+  "exile_core.cloning_vat.panel.flow.creature": "Growing: %s",
+  "exile_core.cloning_vat.panel.flow.empty": "Empty vat",
+  "exile_core.greenhouse.panel.gauge.cistern": "Cistern",
+  "exile_core.greenhouse.panel.why.cistern": "The beds are dry and the cistern is empty"
 }

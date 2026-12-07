@@ -30,8 +30,9 @@ import net.minecraft.world.phys.BlockHitResult;
 /**
  * The formed greenhouse (#2381): it holds a climate ({@link Greenhouse}). Fuel used on the {@code stove} part burns
  * for a while; the burn is a deadline in the machine's data ({@link #BURNS_UNTIL}). The {@code vent} is a kept
- * trapdoor the player opens by hand. Later rungs (Act 6 lamps, Act 7 sealed and clean, the Hydroponic Bay) join as
- * parts of the same templates.
+ * trapdoor the player opens by hand; the {@code cistern} is a kept cauldron that waters the beds. Later rungs (Act 6
+ * lamps, Act 7 sealed and clean) are judged from the house's own beds and doors ({@link GreenhouseParts}); the Act 9
+ * hydroponic trays stand in its beds ({@link HydroponicLoop}).
  *
  * <p>Panel (#2582): the stove is the control part, its plate the held climate and the burn ({@link GreenhousePanel}).
  * The master ticks only to make the panel's settings true ({@link GreenhousePanel#apply}, every
@@ -41,7 +42,7 @@ import net.minecraft.world.phys.BlockHitResult;
 final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
     /** Game time the stove's burn ends, in {@link FormedMachine#data()} (the renderer may draw the fire from it). */
     static final String BURNS_UNTIL = "burns_until";
-    static final String STOVE = "stove", VENT = "vent";
+    static final String STOVE = "stove", VENT = "vent", DOOR = "door";
 
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
@@ -70,6 +71,7 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
     public void serverTick(FormedMachine m) {
         if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), GreenhousePanel.CHECK_TICKS) == 0) GreenhousePanel.apply(m);
         if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), HydroponicLoop.FEED_TICKS) == 0) HydroponicLoop.tick(m);   // Act 9 trays (#2348)
+        if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), GreenhouseParts.TICKS) == 0) GreenhouseParts.tick(m);   // cistern, stove smoke
     }
 
     @Override
@@ -132,7 +134,7 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
     }
 
     /** Bed columns the stove warms: the interior's footprint. */
-    private static int beds(FormedMachine m) {
+    static int beds(FormedMachine m) {
         return (int) m.layout().interior().stream().mapToLong(c -> (long) c.dx() << 32 | (c.dz() & 0xFFFFFFFFL)).distinct().count();
     }
 

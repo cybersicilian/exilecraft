@@ -31,7 +31,8 @@ import net.minecraft.world.phys.Vec3;
  * The formed greenhouse's panel and plate (#2582): the climate it holds over the beds (warmth and humidity) and the
  * stove's burn on the plate; the stove's fuel in Flow, where a right-click stokes it with the main-hand fuel. Settings:
  * Run/Hold and redstone bank the stove (its burn kept, the fire out) and light it again with what was banked; Vent
- * opens or shuts the roof's trapdoors. {@link #apply} makes the settings true in the world; the stove's plate is the
+ * opens or shuts the roof's trapdoors. The cistern's water is the fourth gauge; dry beds with the cistern empty read
+ * starved, pointing at it. {@link #apply} makes the settings true in the world; the stove's plate is the
  * control part. Server side.
  */
 final class GreenhousePanel {
@@ -96,7 +97,9 @@ final class GreenhousePanel {
                 new MachinePanel.Gauge(Cue.Gauge.WATER, Items.WATER_BUCKET, (float) Math.max(0, Math.min(1, r.humidity())),
                         Math.round(r.humidity() * 100) + "%", "", KEY + "gauge.humidity"),
                 new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.CHARCOAL, Math.min(1f, left / (float) Greenhouse.MAX_BURN_TICKS),
-                        left > 0 ? Tell.Figure.time((int) left) : "-", "", KEY + "gauge.burn"));
+                        left > 0 ? Tell.Figure.time((int) left) : "-", "", KEY + "gauge.burn"),
+                new MachinePanel.Gauge(Cue.Gauge.WATER, Items.CAULDRON, GreenhouseParts.cisternShare(m),
+                        Math.round(GreenhouseParts.cisternShare(m) * 100) + "%", "", KEY + "gauge.cistern"));
     }
 
     static MachinePanel.State state(FormedMachine m) {
@@ -109,6 +112,10 @@ final class GreenhousePanel {
         boolean lit = level.getGameTime() < h.burnsUntil();
         RoomClimate.Warmth warmth = r.warmth();
         if (warmth == RoomClimate.Warmth.HOT) return MachinePanel.State.of(MachinePanel.Kind.HOT, why("hot")).pointing(vent, ItemStack.EMPTY);
+        if (m.data().getBoolean(GreenhouseParts.THIRSTY)) {
+            BlockPos cistern = GreenhouseParts.cell(m, GreenhouseParts.CISTERN).orElse(m.controllerPos());
+            return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("cistern")).pointing(cistern, new ItemStack(Items.WATER_BUCKET));
+        }
         if (Greenhouse.outOfSeason(r)) return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("warm"));
         if (GreenhouseBehaviour.ventOpen(level, h)) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("vent")).pointing(vent, ItemStack.EMPTY);
         if (!lit) return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("stove")).pointing(m.controllerPos(), new ItemStack(Items.CHARCOAL));

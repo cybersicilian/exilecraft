@@ -41,6 +41,7 @@ public final class Greenhouses {
         @SubscribeEvent
         public static void onTags(TagsUpdatedEvent e) {
             if (e.getUpdateCause() != TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) return;
+            GrowRooms.installFormed(GreenhouseParts::judge);   // the lamp and sealed rungs, judged from the house (#2381)
             FormTable.INSTANCE.all().forEach((id, spec) -> { if (GROUP.equals(spec.group())) FormBehaviours.register(id, BEHAVIOUR); });
         }
     }

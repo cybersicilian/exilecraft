@@ -65,7 +65,20 @@
         "create_confectionery:chocolate",
         "createcafe:drinks"
       ],
-      "status": "built"
+      "status": "built",
+      "also": [
+        {
+          "verb": "Hold a climate: a formed greenhouse of glass on a stove keeps its beds warm through frost and out of season, its cistern waters the soil, and the same house takes grow lights (Act 6) and an iron door with a fan (Act 7).",
+          "materials": [],
+          "gate": "A glass house on a base ring with a smoker or stove, a door, a trapdoor vent and a cauldron cistern, struck with any hammer",
+          "by": [
+            "exile_core:food",
+            "exile_core:climate"
+          ],
+          "status": "wired",
+          "issue": "#2381"
+        }
+      ]
     },
     "4": {
       "verb": "Eat the Nether: the far cuisine cooks sepia fungus, crimson tusk and soul roots, the only dishes from Nether flora.",
@@ -162,7 +175,20 @@
         "exile_core:climate"
       ],
       "status": "designed",
-      "issue": "#1076"
+      "issue": "#1076",
+      "also": [
+        {
+          "verb": "Grow a creature from a genome: a formed cloning vat fed by a laser reads a netted critter or a gene swab wiped on livestock, and grows it again from biomass, a baby in the vat.",
+          "materials": [],
+          "gate": "A quartz-framed glass vat with a gene reader, a feed barrel and a door, struck with any hammer; an Enderic Laser on its roof port; bio-pellets",
+          "by": [
+            "exile_core:food",
+            "oritech:power"
+          ],
+          "status": "wired",
+          "issue": "#2360"
+        }
+      ]
     }
   }
 }

@@ -81,7 +81,7 @@ public final class HydroponicGameTest {
             h.assertTrue(wheat.canSurvive(level, crop), "a crop stands on a tray with no soil");
             level.setBlockAndUpdate(crop, wheat);
 
-            BlockPos glass = controller.offset(2, 0, 0);
+            BlockPos glass = controller.offset(0, 1, 0);   // the pane above the stove
             Player player = h.makeMockPlayer(GameType.SURVIVAL);
             h.assertTrue(FormService.strike(level, glass, player, hammer.get()) == FormService.Outcome.FORMED, "the greenhouse didn't form");
             if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the stove");
