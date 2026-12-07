@@ -175,7 +175,7 @@ mvs,structure:mvs:birch_well,Birch well,structure,-,from wake,,,,cut,datapack,st
 mvs,structure:mvs:blue_stall,Blue stall,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:boulder,Boulder,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly); paced: settling-structures"
 mvs,structure:mvs:campsite,Campsite,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
-mvs,structure:mvs:cart,Cart,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:cart,Cart,structure,-,from wake,,,,cut,datapack,feature:exile_core:wayside_hand_cart,"a cart built of blocks: a real Astikor cart stands there instead, with the same loot (Ian, 2026-12-06; exile_core:wayside_vehicle)"
 mvs,structure:mvs:cartographer_tower,Cartographer tower,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:castle_ruins,Castle ruins,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
 mvs,structure:mvs:cathedral,Cathedral,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
@@ -215,15 +215,15 @@ mvs,structure:mvs:jungle_tower,Jungle tower,structure,3,"from frontier, levels 2
 mvs,structure:mvs:jungle_tree,Jungle tree,structure,-,from frontier,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:jungle_well,Jungle well,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:lamp_chest,Lamp chest,structure,1,"from wake, levels 1-5",,,,keep,none,,"verb: wayside find: a lamp post and a chest with fixed contents (four bread and a charcoal), not a loot table; paced: wayside-structures"
-mvs,structure:mvs:large_cart_1,Large cart 1,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:large_cart_2,Large cart 2,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:large_cart_1,Large cart 1,structure,-,from wake,,,,cut,datapack,feature:exile_core:wayside_supply_cart,"a cart built of blocks: a real Astikor cart stands there instead, with the same loot (Ian, 2026-12-06; exile_core:wayside_vehicle)"
+mvs,structure:mvs:large_cart_2,Large cart 2,structure,-,from wake,,,,cut,datapack,feature:exile_core:wayside_supply_cart,"a cart built of blocks: a real Astikor cart stands there instead, with the same loot (Ian, 2026-12-06; exile_core:wayside_vehicle)"
 mvs,structure:mvs:large_floating_island,Large floating island,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:minor_sky_island,a floating island: our minor floating islands (Ian 2026-12-01)
 mvs,structure:mvs:large_mushroom,Large mushroom,structure,5,"from hardlands, levels 36-45",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:large_warped_tower,Large warped tower,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
 mvs,structure:mvs:lecturn_garden,Lecturn garden,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,"verb: set dressing: a reading corner whose lectern and shelves hold blank books (fixed contents, no loot table); paced: settling-structures"
 mvs,structure:mvs:lil_house,Lil house,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:log_ruin,Log ruin,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:medium_bamboo_cart,Medium bamboo cart,structure,3,"from frontier, levels 20-28",,,,keep,none,,
+mvs,structure:mvs:medium_bamboo_cart,Medium bamboo cart,structure,-,from frontier,,,,cut,datapack,feature:exile_core:wayside_bamboo_cart,"a cart built of blocks: a real Astikor cart stands there instead, with the same loot (Ian, 2026-12-06; exile_core:wayside_vehicle)"
 mvs,structure:mvs:medium_igloo_1,Medium igloo 1,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:trapper_lodge,an igloo: the Trapper's Lodge rebuilt it (#157)
 mvs,structure:mvs:medium_igloo_2,Medium igloo 2,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:trapper_lodge,an igloo: the Trapper's Lodge rebuilt it (#157)
 mvs,structure:mvs:medium_oak_lantern,Medium oak lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
