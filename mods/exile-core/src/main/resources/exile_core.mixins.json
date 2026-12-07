@@ -155,6 +155,7 @@
     "character.WorldListEntrySlotsMixin",
     "character.ServerEntrySlotsMixin",
     "character.DoorWorldsMixin",
+    "MenuBackdropMixin",
     "character.DoorServersMixin",
     "character.PlayerInfoSkinMixin",
     "character.PlayerInfoAccessor",

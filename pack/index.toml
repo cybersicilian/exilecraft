@@ -461,6 +461,10 @@ file = "config/horseman-server.toml"
 hash = "3b1514f8e461b4221b2310d947cda056631c3a928f47e90589c1960372fcdab5"
 
 [[files]]
+file = "config/iceandfire/iaf-client.json"
+hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
+
+[[files]]
 file = "config/immersive_armors.json"
 hash = "1be370212df51ceff27b8c17ef8b9fbe5e28c52702181cb7f1d5a8fb6a5b05ab"
 
