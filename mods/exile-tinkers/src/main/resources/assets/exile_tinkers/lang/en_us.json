@@ -939,5 +939,17 @@
   "item.exile_tinkers.mountain_troll_leather_leggings": "Troll Leather (Mountain) Leggings",
   "item.exile_tinkers.mountain_troll_leather_leggings.description": "Mends slowly; hard to knock back.",
   "item.exile_tinkers.mountain_troll_leather_boots": "Troll Leather (Mountain) Boots",
-  "item.exile_tinkers.mountain_troll_leather_boots.description": "Mends slowly; hard to knock back."
+  "item.exile_tinkers.mountain_troll_leather_boots.description": "Mends slowly; hard to knock back.",
+  "material.exile_tinkers.dragonbone": "Dragon Bone",
+  "material.exile_tinkers.dragonbone.flavor": "Bone that remembers its owner's kin",
+  "material.exile_tinkers.dragonscale": "Dragon Scale",
+  "material.exile_tinkers.dragonscale.flavor": "Fire slides off, and so does magic",
+  "material.exile_tinkers.sea_serpent_scale": "Sea Serpent Scale",
+  "material.exile_tinkers.sea_serpent_scale.flavor": "Light armour for the deep; any colour of scale",
+  "modifier.exile_tinkers.dragonbane": "Dragonbane",
+  "modifier.exile_tinkers.dragonbane.flavor": "A dragon's own bone, turned on its kin",
+  "modifier.exile_tinkers.dragonbane.description": "Extra damage against dragons.",
+  "modifier.exile_tinkers.dragonhide": "Dragonhide",
+  "modifier.exile_tinkers.dragonhide.flavor": "Fire slides off, and so does magic",
+  "modifier.exile_tinkers.dragonhide.description": "Protects against fire and magic damage."
 }

@@ -21,8 +21,8 @@ iceandfire,iceandfire:summoning_crystal_*,Summoning crystals,item,8,Binds a tame
 iceandfire,iceandfire:*_dragon_blood,Dragon blood,item,5,Dropped by dragons; quenches dragonsteel at the dragonforge,,,,keep,none,,
 iceandfire,iceandfire:*_dragon_heart,Dragon heart,item,8,Dropped by elder dragons; chemistry and enchanting reagent,,,,keep,none,,
 iceandfire,iceandfire:*_dragon_flesh,Dragon flesh,item,5,Dropped by dragons; a meat and a dragon's food,,,,keep,none,,
-iceandfire,iceandfire:dragonbone,Dragon bone,item,5,"Dragon skeletons in caves, or an elder's carcass",,,,keep,none,,Becomes a Tinkers material: the bone verb is a weapon that does not break against dragon hide (#2496)
-iceandfire,iceandfire:dragonscales,Dragon scales,item,5,Dropped by dragons as they grow,,,,keep,none,,Becomes a Tinkers material: its verb is element resistance (#2496)
+iceandfire,iceandfire:dragonbone,Dragon bone,item,5,"Dragon skeletons in caves, or an elder's carcass",,,,keep,none,,"Tinkers material exile_tinkers:dragonbone (#2496): verb Dragonbane, extra damage against dragons; any head, handle, grip or limb"
+iceandfire,iceandfire:dragonscales,Dragon scales,item,5,Dropped by dragons as they grow,,,,keep,none,,"Tinkers material exile_tinkers:dragonscale (#2496): verb Dragonhide, fire and magic protection; armour plating"
 iceandfire,iceandfire:dragon_stick,Dragon stick,item,5,Dragon bone and a stick,,,,keep,none,,
 iceandfire,iceandfire:dragonforge_*,Dragonforge,block,8,A multiblock built around a dragon's blood and a tamed dragon's breath; forges dragonsteel,,,,keep,none,,"The forge is the only place dragonsteel is made; one more place for a Tinkers alloy, with Rule 4 reason: it is a room you stand in, not a menu"
 iceandfire,iceandfire:dragonsteel_*_ingot,Dragonsteel ingots,item,8,"At the dragonforge from steel, dragon blood and an ingot of Act 8 alloy",,,,recipe,datapack,,"Base metal uses pack tags, never vanilla iron"
@@ -64,7 +64,7 @@ iceandfire,iceandfire:deathworm_*,Death worm drops,item,2,Dropped by death worms
 iceandfire,mob:iceandfire:hippocampus,Hippocampus,mob,2,Wild in warm oceans from Act 2; a swimming mount,,,,keep,none,,"Verb: breathe and swim fast, a water mount. Level band 200"
 iceandfire,iceandfire:hippocampus_*,Hippocampus drops,item,2,Dropped by hippocampi,,,,keep,none,,
 iceandfire,mob:iceandfire:sea_serpent,Sea Serpent,mob,5,Deep oceans from Act 5; grown as the dragons are,,,,keep,config,,"Body verb: coils and drags a boat under. Seven colours, one mob. Level band 500"
-iceandfire,iceandfire:sea_serpent_*,Sea serpent drops,item,5,Dropped by sea serpents,,,,keep,none,,
+iceandfire,iceandfire:sea_serpent_*,Sea serpent drops,item,5,Dropped by sea serpents,,,,keep,none,,"Scales are the Tinkers material exile_tinkers:sea_serpent_scale (#2496, any colour): respiration and depth strider; armour plating"
 iceandfire,iceandfire:sea_serpent_scale_block*,Scale blocks,block,5,"Scales, nine to the block, every colour",,,,keep,none,,
 iceandfire,mob:iceandfire:siren,Siren,mob,4,Siren islands in the ocean from Act 4,,,,keep,none,,Verb: a song that pulls the boat in; earplugs answer. Level band 400
 iceandfire,iceandfire:siren_*,Siren items,item,4,Siren tear and flute,,,,keep,none,,

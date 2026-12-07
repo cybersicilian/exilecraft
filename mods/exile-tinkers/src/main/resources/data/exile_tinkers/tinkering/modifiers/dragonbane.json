@@ -1,0 +1,14 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "each_level": 4.0,
+      "percent": false,
+      "target": {
+        "type": "mantle:tag",
+        "tag": "exile_tinkers:dragons"
+      }
+    }
+  ]
+}

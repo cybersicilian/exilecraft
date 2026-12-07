@@ -1526,6 +1526,30 @@
    "status": "ok (C7 applied)"
   },
   {
+   "material": "Dragon bone (Ice and Fire)",
+   "act": 5,
+   "acts": "5",
+   "role": "Dragonbane: extra damage against dragons (the Ice and Fire three and the Ender Dragon). A hunter's material: no other trait aims at one kind of foe except Rotbane (the Undergarden's rot) and Smite (the undead)",
+   "where": "gear",
+   "status": "ok (#2496)"
+  },
+  {
+   "material": "Dragon scale (Ice and Fire)",
+   "act": 5,
+   "acts": "5",
+   "role": "Dragonhide: fire and magic turned aside, armour plating only. Fire protection alone is Tinkers' own and magic alone is silk's; the pair is the dragon's",
+   "where": "gear",
+   "status": "ok (#2496)"
+  },
+  {
+   "material": "Sea serpent scale (Ice and Fire)",
+   "act": 5,
+   "acts": "5",
+   "role": "Light plating for the deep: breathe underwater and swim fast (Tinkers' respiration and depth strider together). Bronze faces water by being struck by it; this one lives in it",
+   "where": "gear",
+   "status": "ok (#2496)"
+  },
+  {
    "material": "Moonhorn",
    "act": 9,
    "acts": "9",
