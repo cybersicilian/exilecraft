@@ -1,0 +1,10 @@
+{
+  "dragon": {
+    "griefing": false,
+    "tamedGriefing": false,
+    "softBlockGriefing": false
+  },
+  "misc": {
+    "enableDragonSeeker": false
+  }
+}

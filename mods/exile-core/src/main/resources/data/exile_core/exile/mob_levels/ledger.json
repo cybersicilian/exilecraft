@@ -961,6 +961,139 @@
       ]
     },
     {
+      "entity": "iceandfire:fire_dragon",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:ice_dragon",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:lightning_dragon",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:hippogryph",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "iceandfire:pixie",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "iceandfire:amphithere",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "iceandfire:cockatrice",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "iceandfire:stymphalian_bird",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "iceandfire:deathworm",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "iceandfire:hippocampus",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "iceandfire:sea_serpent",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:siren",
+      "levels": [
+        280,
+        360
+      ]
+    },
+    {
+      "entity": "iceandfire:cyclops",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:gorgon",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:hydra",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "iceandfire:troll",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "iceandfire:ghost",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "iceandfire:dread_lich",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "iceandfire:dread_queen",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
       "entity": "minetorio:behemoth_biter",
       "levels": [
         550,

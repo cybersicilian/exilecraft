@@ -401,8 +401,20 @@ file = "config/fancymenu/assets/exilecraft_splashes.txt"
 hash = "5ea6f15de5251ade9337a9f6315330053dc9449dbbe89a7a6e93e25bb123c08b"
 
 [[files]]
+file = "config/fancymenu/assets/exilecraft_tipbar.png"
+hash = "24a0c533d0e339ebddf49d1c16d0ff0a10d9861207eb78d821ebc3f58b9c035a"
+
+[[files]]
+file = "config/fancymenu/assets/exilecraft_tips.txt"
+hash = "2ca4abf824c443b21f064c0532acfd6cf1d465095f1a32d5960b753b3935342c"
+
+[[files]]
 file = "config/fancymenu/assets/exilecraft_title.jpg"
 hash = "7ad5b83c92582e7941c785ebd0af5df9151c4368b91fbbcac9e4faa8ea58c02c"
+
+[[files]]
+file = "config/fancymenu/assets/exilecraft_vignette.png"
+hash = "7b66b8157b4dba48f9627fda2bb507217f2ebc75f61b8c3d75b949af5c73a17d"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
@@ -410,7 +422,7 @@ hash = "ae1922ff3e34481bfeb856e8b0be55c51168ba9a7bb404f38aca4ee8d6f5bbce"
 
 [[files]]
 file = "config/fancymenu/customization/exilecraft_loading_overlay.txt"
-hash = "ca51ab24843c65da5b838d865b8d79128f4b7c44952fec17ddcb048ac67f9709"
+hash = "dcd2815da6a05551b8755886b6ce18d1d0920d99c3285b0a7915652e84591ce3"
 
 [[files]]
 file = "config/fancymenu/customization/exilecraft_title_screen.txt"
@@ -463,6 +475,10 @@ hash = "3b1514f8e461b4221b2310d947cda056631c3a928f47e90589c1960372fcdab5"
 [[files]]
 file = "config/iceandfire/iaf-client.json"
 hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
+
+[[files]]
+file = "config/iceandfire/iaf-common.json"
+hash = "a706215b070640e5570b4ae8d8ca66f5a7fdb5b5413943381782c1a99e86a00b"
 
 [[files]]
 file = "config/immersive_armors.json"
