@@ -43,7 +43,7 @@ public final class Minimap {
             MinimapTints.shown(false);
             return;
         }
-        ItemStack atlas = AtlasFinder.find(player);
+        ItemStack atlas = AtlasFinder.findThisTick(player);
         MinimapTints.shown(!atlas.isEmpty());
         if (atlas.isEmpty()) {
             return;
