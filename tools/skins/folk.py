@@ -143,7 +143,8 @@ WEARS: dict[str, list[W]] = {
     "gardener": [W("kerchief", "moss")], "hunter": [W("hood", "green")], "salter": [W("kerchief", "blue")],
     "dyer": [W("kerchief", "madder")], "glassblower": [W("goggles")], "brewer": [W("cap", "brown")], "guard": [W("kettle")],
 }
-TRAVELLER_WEARS = {"merchant": [W("wide_brim", "dark_leather")], "refugee": [W("hood", "brown")], "pilgrim": [W("hood", "wool")]}
+TRAVELLER_WEARS = {"merchant": [W("wide_brim", "dark_leather")], "refugee": [W("hood", "brown")], "pilgrim": [W("hood", "wool")],
+                   "bounty_hunter": [W("kettle")]}
 
 # village type -> what its people wear where their role leaves them bare; plains and swamp villages have none
 ACCENTS = {"desert": [W("headscarf", "cream")], "snow": [W("fur_mantle", "white")], "taiga": [W("fur_mantle", "brown")],
@@ -185,6 +186,7 @@ PEOPLE: dict[str, Person] = {
     "zoologist": Person(True, "honey", "green", ("ponytail", "chestnut"), {"hide": "weathered", "face": "round"}, (W("pith_helmet"),)),
     "realtor": Person(True, "olive", "green", ("bun", "dark_brown"), {"face": "smiling", "makeup": ("eye_shadow", "gold")},
                       (W("beret", "plum"), W("waistcoat", "navy")), dress="shopkeeper"),
+    "delver": Person(False, "porcelain", "grey", ("cropped", "grey"), {"beard": "full", "scar": "brow"}, dress="miner"),
 }
 
 
@@ -244,7 +246,7 @@ def local(name: str, ns: str) -> dict:
 def folk() -> dict[Path, bytes]:
     out = {**gear()}
     out.update(outfit_files(COMMONS, [n for entries in D.TOWNSFOLK.values() for n, _ in entries]))
-    out.update(outfit_files(LEGENDS, D.TRAVELLERS))
+    out.update(outfit_files(LEGENDS, sorted({n for entries in D.TRAVELLERS.values() for n, _ in entries})))
     out.update(outfit_files(FRONTIER, [f.__name__ for f in D.SPECIALISTS.values()]))
     out[COMMONS / "exile_looks/townsfolk.json"] = js({
         "casting": casting(),
