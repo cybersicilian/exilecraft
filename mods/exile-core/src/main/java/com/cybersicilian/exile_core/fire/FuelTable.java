@@ -9,6 +9,7 @@ import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.OptionalDouble;
 import java.util.TreeMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -22,6 +23,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import com.cybersicilian.exile.rules.units.EnergyUnits;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraft.world.item.crafting.RecipeType;
 
@@ -30,14 +33,21 @@ import net.minecraft.world.item.crafting.RecipeType;
  * burn time becomes energy, items named outright, and the kiln's and campfire's numbers. The rules and their defaults
  * are {@link FireRules}; this only reads the data and asks the item for its burn time
  * ({@code stack.getBurnTime(RecipeType.SMELTING)}, NeoForge's furnace fuel data map), so any mod's fuel counts.
+ * {@code "fluids"} (#2502) gives liquid and gas fuels their megajoules per bucket, by fluid id or {@code #tag} (the first
+ * match wins, a later file's first): engines burn them at their power over that energy
+ * ({@link com.cybersicilian.exile.rules.units.FluidFuel}; Diesel Generators' engines, {@code
+ * mixin/compat/dieselgenerators/EngineBurnRateMixin}).
  */
 public final class FuelTable extends SimpleJsonResourceReloadListener {
     public static final FuelTable LISTENER = new FuelTable();
 
     private record Named(String match, int energy) {}
 
+    private record NamedFluid(String match, double megajoules) {}
+
     private static volatile double perBurnTick = FireRules.ENERGY_PER_BURN_TICK;
     private static volatile List<Named> overrides = List.of();
+    private static volatile List<NamedFluid> fluids = List.of();
     private static volatile int kilnDefault = FireRules.KILN_DEFAULT_ENERGY;
     private static volatile int kilnMinKindling = FireRules.KILN_MIN_KINDLING;
     private static volatile int campfireLight = FireRules.CAMPFIRE_LIGHT_ENERGY;
@@ -55,6 +65,7 @@ public final class FuelTable extends SimpleJsonResourceReloadListener {
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         double per = FireRules.ENERGY_PER_BURN_TICK;
         List<Named> named = new ArrayList<>();
+        List<NamedFluid> liquids = new ArrayList<>();
         int kDefault = FireRules.KILN_DEFAULT_ENERGY, kKindling = FireRules.KILN_MIN_KINDLING;
         int cLight = FireRules.CAMPFIRE_LIGHT_ENERGY, cTicks = FireRules.CAMPFIRE_TICKS_PER_UNIT, cMax = FireRules.CAMPFIRE_MAX_ENERGY;
         for (Map.Entry<ResourceLocation, JsonElement> file : new TreeMap<>(files).entrySet()) {
@@ -68,6 +79,14 @@ public final class FuelTable extends SimpleJsonResourceReloadListener {
                     }
                     mine.addAll(named); // a later file's names come first
                     named = mine;
+                }
+                if (o.has("fluids")) {
+                    List<NamedFluid> mine = new ArrayList<>();
+                    for (Map.Entry<String, JsonElement> e : GsonHelper.getAsJsonObject(o, "fluids").entrySet()) {
+                        mine.add(new NamedFluid(e.getKey(), Math.max(0, e.getValue().getAsDouble())));
+                    }
+                    mine.addAll(liquids); // a later file's names come first
+                    liquids = mine;
                 }
                 if (o.has("kiln")) {
                     JsonObject k = GsonHelper.getAsJsonObject(o, "kiln");
@@ -86,6 +105,7 @@ public final class FuelTable extends SimpleJsonResourceReloadListener {
         }
         perBurnTick = per;
         overrides = List.copyOf(named);
+        fluids = List.copyOf(liquids);
         kilnDefault = kDefault;
         kilnMinKindling = kKindling;
         campfireLight = cLight;
@@ -144,6 +164,25 @@ public final class FuelTable extends SimpleJsonResourceReloadListener {
         ItemStack left = held.hasCraftingRemainingItem() ? held.getCraftingRemainingItem().copy() : ItemStack.EMPTY;
         held.shrink(1);
         who.receive(left);
+    }
+
+    /** A liquid or gas fuel's energy, megajoules per bucket; empty when the table names no such fuel. */
+    public static OptionalDouble megajoulesPerBucket(FluidStack stack) {
+        return stack.isEmpty() ? OptionalDouble.empty() : megajoulesPerBucket(stack.getFluid());
+    }
+
+    /** As {@link #megajoulesPerBucket(FluidStack)} for a fluid. */
+    @SuppressWarnings("deprecation")   // Fluid.is(TagKey) reads the built-in holder's tags, as FluidStack.is does
+    public static OptionalDouble megajoulesPerBucket(Fluid fluid) {
+        for (NamedFluid f : fluids) {
+            if (f.match().startsWith("#")) {
+                ResourceLocation tag = ResourceLocation.tryParse(f.match().substring(1));
+                if (tag != null && fluid.is(TagKey.create(Registries.FLUID, tag))) return OptionalDouble.of(f.megajoules());
+            } else if (BuiltInRegistries.FLUID.getKey(fluid).toString().equals(f.match())) {
+                return OptionalDouble.of(f.megajoules());
+            }
+        }
+        return OptionalDouble.empty();
     }
 
     public static int kilnDefaultEnergy() { return kilnDefault; }
