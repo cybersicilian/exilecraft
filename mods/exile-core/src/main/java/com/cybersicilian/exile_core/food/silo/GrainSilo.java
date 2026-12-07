@@ -68,6 +68,7 @@ public final class GrainSilo implements FormedBehaviour, MachinePanelSource {
         @SubscribeEvent
         public static void setup(FMLCommonSetupEvent e) {
             for (int h : HEIGHTS) FormBehaviours.register(id(h), INSTANCE);
+            SiloItems.register();
         }
     }
 

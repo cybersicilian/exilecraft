@@ -1,20 +1,11 @@
 package com.cybersicilian.exile_core.food.silo;
 
-import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
-import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.FoodStacks;
-import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
-import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
+import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
-import com.cybersicilian.exile_core.multiblock.form.FormedParts;
-import net.minecraft.core.BlockPos;
+import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
@@ -22,37 +13,22 @@ import net.neoforged.neoforge.items.IItemHandler;
  * grain to a funnel, hopper or belt at the base, by the same rules as a hand: one kind of grain, the store's capacity,
  * and the sealed batch day ({@link SiloStore}). Every other cell of the tower has no item face.
  *
- * <p>Formed cells are the form system's own block entities, shared by every formed machine, so the faces are
- * registered on them and answer only for a grain silo's hatch and chute cells; any other machine's cell gets null and
- * falls through to the next provider. Forming and unforming replace the blocks, which drops any cached face.
+ * <p>The faces go through the shared provider for formed cells ({@link FormedItemFaces}, #2600), which finds the
+ * cell's machine and part; any other machine's cell is not the silo's to answer.
  */
 public final class SiloItems {
     private SiloItems() {}
 
-    /** Registers itself on the mod bus, so {@code ExileCore} needs no line for it. */
-    @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
-    public static final class ModEvents {
-        private ModEvents() {}
-
-        @SubscribeEvent
-        public static void capabilities(RegisterCapabilitiesEvent e) {
-            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FormRegistry.PART_BE.get(),
-                    (be, side) -> at(be.getLevel(), be.getBlockPos()));
-            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FormRegistry.MASTER_BE.get(),
-                    (be, side) -> at(be.getLevel(), be.getBlockPos()));
-        }
+    /** Gives the silo its faces through the shared provider ({@link FormedItemFaces}); called at common setup. */
+    static void register() {
+        FormedItemFaces.register(GrainSilo.INSTANCE, SiloItems::at);
     }
 
-    /** The item face of a formed cell: the hatch's or the chute's for a grain silo, else null. */
-    static IItemHandler at(Level level, BlockPos pos) {
-        if (!(level instanceof ServerLevel server)) return null;
-        FormedMasterBlockEntity m = FormedParts.master(level, pos).orElse(null);
-        if (m == null || FormBehaviours.of(m.definition()).orElse(null) != GrainSilo.INSTANCE) return null;
-        BlockPos o = pos.subtract(m.controllerPos());
-        String part = m.knownLayout().flatMap(l -> l.partAt(o.getX(), o.getY(), o.getZ()))
-                .map(FormLayout.PartCell::part).orElse("");
-        if (GrainSilo.HATCH.equals(part)) return new Face(m, server, true);
-        if (GrainSilo.CHUTE.equals(part)) return new Face(m, server, false);
+    /** The item face of a grain silo's cell: the hatch's or the chute's, else null. */
+    @Nullable
+    static IItemHandler at(FormedMasterBlockEntity m, ServerLevel level, String part) {
+        if (GrainSilo.HATCH.equals(part)) return new Face(m, level, true);
+        if (GrainSilo.CHUTE.equals(part)) return new Face(m, level, false);
         return null;
     }
 
