@@ -350,6 +350,10 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
                 s -> s.is(net.minecraft.world.item.Items.WATER_BUCKET), new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
         if (bottling()) return new com.cybersicilian.exile_core.work.Step.Take(new ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE));
         if (fresh()) return com.cybersicilian.exile_core.work.Step.Load.of("ingredient", s -> !s.isEmpty());
+        AlchemyCauldron c = cauldron();
+        if (c != null && !c.isSludge() && c.catching().isPresent())   // on an effect not yet brewed: pump the bellows (#2627)
+            return new com.cybersicilian.exile_core.work.Step.Stroke("bellows", s -> s.is(AlchemyRegistry.BELLOWS.get()),
+                    List.of(new ItemStack(AlchemyRegistry.BELLOWS.get())));
         return new com.cybersicilian.exile_core.work.Step.Stroke(s -> s.is(AlchemyRegistry.PADDLE.get()),
                 List.of(new ItemStack(AlchemyRegistry.PADDLE.get())));
     }

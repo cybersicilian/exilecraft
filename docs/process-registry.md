@@ -31,7 +31,7 @@ metal, food, science, storage, land, power, town, looks). Any mod may add its ow
 - Words are lang keys, so every surface says the same thing: `exile_core.process.<id>` (name), `.goal` (one plain
   sentence: what it is for), `.step.<n>` (one imperative line each).
 - `lit` (optional): which step the card lights for the step a block says is next, by its key: `load:<what>` (`load:fuel`,
-  `load:piece`), `stroke`, `take`, `wait`, `blocked`. `"lit": {"load:fuel": 2, "stroke": 3, "take": 4}`. Layer 3 of
+  `load:piece`), `stroke` (or a named one, `stroke:bellows`, which falls back to `stroke`), `take`, `wait`, `blocked`. `"lit": {"load:fuel": 2, "stroke": 3, "take": 4}`. Layer 3 of
   docs/diegetic-tells.md.
 - `kit`: the creative test kit in `tools/diegetics/pack`. `tests`: GameTest classes that cover it.
 - Processes that had no card got one in `data/exile_core/exile/hints/process_steps.json`: the card's text is the goal.

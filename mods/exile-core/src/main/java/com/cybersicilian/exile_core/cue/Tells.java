@@ -216,13 +216,14 @@ public final class Tells {
 
     /**
      * The step's key, which a process's card lights its step by ({@code "lit"} in the process registry,
-     * docs/process-registry.md): {@code load:<what>} ({@code load:fuel}, {@code load:piece}), {@code stroke},
+     * docs/process-registry.md): {@code load:<what>} ({@code load:fuel}, {@code load:piece}), {@code stroke} (or
+     * {@code stroke:<what>} for a named one, {@code stroke:bellows}),
      * {@code take}, {@code wait}, {@code blocked}; empty for none.
      */
     public static String key(@Nullable Step step) {
         return switch (step) {
             case Step.Load l -> "load:" + l.what();
-            case Step.Stroke s -> "stroke";
+            case Step.Stroke s -> s.what().isEmpty() ? "stroke" : "stroke:" + s.what();
             case Step.Take t -> "take";
             case Step.Wait w -> "wait";
             case Step.Blocked b -> "blocked";

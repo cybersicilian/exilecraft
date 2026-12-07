@@ -226,9 +226,12 @@
       ],
       "steps": 5,
       "lit": {
+        "blocked": 1,
+        "load:charge": 2,
+        "stroke:lift": 3,
         "load:metal": 4,
-        "wait": 5,
-        "take": 5
+        "take": 5,
+        "wait": 5
       },
       "tests": [
         "CrucibleGameTest",

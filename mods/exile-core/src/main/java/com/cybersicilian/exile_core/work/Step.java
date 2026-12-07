@@ -30,10 +30,19 @@ public sealed interface Step {
         }
     }
 
-    /** A stroke of hand work with a tool {@code tool} accepts; one that accepts an empty stack is bare-handed. */
-    record Stroke(Predicate<ItemStack> tool, List<ItemStack> ghosts) implements Step {
+    /**
+     * A stroke of hand work with a tool {@code tool} accepts; one that accepts an empty stack is bare-handed.
+     * {@code what} names the stroke when a station has more than one kind ({@code "bellows"} beside the paddle), so a
+     * process card can light its own step for it ({@code stroke:<what>}, #2627); empty for the plain stroke.
+     */
+    record Stroke(String what, Predicate<ItemStack> tool, List<ItemStack> ghosts) implements Step {
         public Stroke {
             ghosts = List.copyOf(ghosts);
+        }
+
+        /** The plain, unnamed stroke. */
+        public Stroke(Predicate<ItemStack> tool, List<ItemStack> ghosts) {
+            this("", tool, ghosts);
         }
 
         public static Stroke bareHanded() {

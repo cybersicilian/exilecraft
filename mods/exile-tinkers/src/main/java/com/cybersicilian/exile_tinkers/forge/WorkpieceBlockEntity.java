@@ -296,7 +296,10 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         return Tell.Dial.of(Cue.Gauge.HEAT, Heat.workShare(Heat.of(piece, level.getGameTime()), metal.get().workTemp()), face);
     }
 
-    /** Hot enough to work (or a metal that takes cold work): strike it with a hammer. Too cold: nothing to do here. */
+    /**
+     * Hot enough to work (or a metal that takes cold work): strike it with a hammer. Too cold: lift it off with empty
+     * hands to heat it at a fire, a named stroke ({@code stroke:heat}) the forge's card lights as its heating step.
+     */
     @Override
     public @Nullable Step next() {
         Optional<ForgeTable.Metal> metal = ForgeTable.metalFor(piece);
@@ -304,7 +307,8 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
             return null;
         }
         boolean hot = Heat.of(piece, level.getGameTime()) >= metal.get().workTemp();
-        return hot || metal.get().coldWork() ? new Step.Stroke(s -> s.is(Forge.HAMMERS), hammer()) : null;
+        return hot || metal.get().coldWork() ? new Step.Stroke(s -> s.is(Forge.HAMMERS), hammer())
+                : new Step.Stroke("heat", ItemStack::isEmpty, List.of());
     }
 
     /** A hammer for the WORK mark's ghost: the first in the hammers tag (an empty ghost would read as bare hands). */

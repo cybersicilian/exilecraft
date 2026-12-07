@@ -84,6 +84,35 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         changed();
     }
 
+    /**
+     * The crucible's next step, for its tell and the process card's strip (#2627): no fire under it, the brass mark at
+     * the spot below; molten metal with nothing left melting, lift it (sneak-use with empty hands); room left, add metal
+     * (more of what is melting, or a first piece). Nothing while it is full and melting.
+     */
+    @Override
+    public @Nullable com.cybersicilian.exile_core.work.Step next() {
+        if (level == null) return null;
+        if (!CrucibleBlock.heated(level, worldPosition))
+            return new com.cybersicilian.exile_core.work.Step.Blocked(java.util.List.of(worldPosition.below()));
+        if (amount > 0 && charge.isEmpty())
+            return new com.cybersicilian.exile_core.work.Step.Stroke("lift", ItemStack::isEmpty, java.util.List.of());
+        PotteryTables.Melting m = charge.isEmpty() ? null : PotteryTables.melting(charge);
+        int room = m == null ? CAPACITY - amount : (CAPACITY - amount) / m.amount() - charge.getCount();
+        if (room <= 0) return null;
+        return com.cybersicilian.exile_core.work.Step.Load.of("charge",
+                s -> PotteryTables.melting(s) != null && (charge.isEmpty() || ItemStack.isSameItemSameComponents(charge, s)),
+                charge.isEmpty() ? new ItemStack(net.minecraft.world.item.Items.RAW_COPPER) : charge.copyWithCount(1));
+    }
+
+    /** The sneak-look slip (layer 4): molten metal against room, and pieces still melting. */
+    @Override
+    public java.util.List<Tell.Figure> figures() {
+        java.util.List<Tell.Figure> out = new java.util.ArrayList<>();
+        out.add(Tell.Figure.of(Tell.Figure.COUNT, net.minecraft.world.item.Items.BUCKET, amount + "/" + CAPACITY + " mB"));
+        if (!charge.isEmpty()) out.add(new Tell.Figure(Tell.Figure.COUNT, charge.copyWithCount(1), Component.literal("\u00d7" + charge.getCount())));
+        return out;
+    }
+
     /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
     @Override
     public @Nullable Tell.Dial dial() {

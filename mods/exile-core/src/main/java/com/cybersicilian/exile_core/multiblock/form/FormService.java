@@ -236,6 +236,9 @@ public final class FormService {
         Optional<FormedMasterBlockEntity> found = FormedParts.master(level, pos);
         if (found.isEmpty()) return null;
         FormedMasterBlockEntity master = found.get();
-        return FormBehaviours.of(master.definition()).map(b -> b.tell(master, partAt(master, pos))).orElse(null);
+        return FormBehaviours.of(master.definition()).map(b -> {
+            com.cybersicilian.exile_core.cue.Tell own = b.tell(master, partAt(master, pos));
+            return own != null ? own : FormTells.fromPanel(b, master);   // no tell of its own: its panel's (#2627)
+        }).orElse(null);
     }
 }

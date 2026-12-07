@@ -67,6 +67,7 @@
         "load:water": 1,
         "load:ingredient": 2,
         "stroke": 3,
+        "stroke:bellows": 4,
         "take": 5
       },
       "tests": [

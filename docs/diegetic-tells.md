@@ -77,7 +77,7 @@ left and the steel verb mark (`cue/verb/*.png`, `tools/cue/verb_drafts/`) on the
 past the last reading, and steps aside while a click glance or refusal stands at the same block. Steel says "do this",
 brass says "it won't". Three more since: the cook's table (progress, with the dish), the clay mould (heat while it
 cools, then TAKE the casting; ADD a crucible while empty) and the forging anvil's workpiece (heat toward working heat,
-then WORK with a hammer; no mark while too cold), each with a slip line.
+then WORK with a hammer; while too cold, WORK bare-handed: lift it to heat it), each with a slip line.
 
 Blocks whose state lives elsewhere tell through a source (#2624, not compiled). `Tells.tellAt` asks, in order, the
 block entity (a `Tell`), the block (a `Tell.Source`, which reads its own state), then the registered sources; a
@@ -88,23 +88,29 @@ the catch), greenhouse (stove: burn left, FUEL while it has room), grain silo (h
 fed), abattoir (pen stock), stone yard (saw speed; tables: TAKE), field gantry (row), reclaimer (tank solids), trip-hammer
 forge (forge and bellows: hearth heat); and as block sources: salt pan (water, or ADD a bucket), pickling crock (brine,
 or cure time once sealed), pottery storage (slots used), hydroponic tray (nutrient water), scrubber (air), landfill
-(fill), turret (rounds, or the brass mark without a muzzle). Left on click only: the sawhorse (its strokes live in
-the worktop), and glances made by items or events (mortar, campfire fuel, keg temperature), which have no block to
-look at. Still open on #2541: a look in game, and the FUEL mark, which reads more like an eject sign than a flame at
+(fill), turret (rounds, or the brass mark without a muzzle), sawhorse (sawing progress, read off the worktop with
+`Worktop.worked`). A formed machine whose behaviour gives no tell for the part looked at falls back to its panel
+(`FormTells.fromPanel`, #2627): the first plate gauge is the dial, every gauge a slip line, and the panel's state gives
+the step (starved with a wanted thing: ADD it; blocked: the brass mark at its spot). That covers the latex works, deep
+bore, kiln form, cloning vat, curing chamber and bloomery form, and every other part of the machines above. Left on
+click only: glances made by items or events (mortar, campfire fuel, keg temperature), which have no block to look at. Still open on #2541: a look in game, and the FUEL mark, which reads more like an eject sign than a flame at
 16 px.
 
 ## Layer 3, landed (2026-12-07, not compiled)
 
-Each tell carries its step's key (`Tells.key`: `load:<what>`, `stroke`, `take`, `wait`, `blocked`). A process in the
+Each tell carries its step's key (`Tells.key`: `load:<what>`, `stroke` or a named `stroke:<what>`, `take`, `wait`,
+`blocked`); a named stroke a map doesn't list lights what `stroke` does. A process in the
 registry maps those keys to its numbered steps (`"lit"`, docs/process-registry.md), so the card lights a step from data
 alone. A card by a block whose tell is standing folds its numbered list to a strip (`1 · 2 · 3 · 4`, done steps dim, the
 current one gold) and says only that step in words; the lit step holds when the player glances off the block
 (`HintCards.Card.relight`). **Stuck rule:** `cue/Stuck` counts refusals per player, and the third equal `Why` at one
 block within 60 s stands that block's cards again, as H does (`HowTo.stuck`). The cauldron, which is no station, now
-says its next step itself (`Tell.next()`: water, ingredient, paddle, bottle). Lit maps so far: blast furnace, kiln, pit
+says its next step itself (`Tell.next()`: water, ingredient, paddle, bellows on an effect not yet brewed, bottle). Lit maps so far: blast furnace, kiln, pit
 kiln, cauldron, cook's table, crucible (its moulds), crafting stump, salt pan, forge workpiece and lab; the other
-processes have no block that says a next step yet. Still open on #2542: a look in game, and the cauldron's
-pump-the-bellows step on a draught, which the cauldron doesn't report (it shows the paddle step).
+processes have no block that says a next step yet. Named strokes light their own steps (#2627): the cauldron's
+bellows (`stroke:bellows`, step 4), the crucible's lift (`stroke:lift`, step 3, beside `blocked` with no fire under it
+and `load:charge`), and the forge's heating (`stroke:heat`, step 2, the workpiece too cold to hammer). Still open: a
+look in game, and the forge's quench step, which happens away from the anvil.
 
 ## Layer 4, landed (2026-12-07, not compiled)
 
@@ -114,8 +120,10 @@ Sneaking while a tell stands adds the slip: a strip of Ledger paper under the di
 same rules and Observation's bonus decide who reads it (`LookAtTable.known`, shared with the Jade panel, docs/look-at-panel.md).
 The server sends a figure only for a line the player reads; an unread line goes as its icon alone and the client shows a
 faded ? and the reading skill's icon. Lines so far: blast furnace (heat in °C, fuel, ore, ingots waiting) and kiln
-(pieces against room, then fuel against need or time left once lit). Still open on #2543: a look in game, and
-`figures()` on the other `Tell` blocks.
+(pieces against room, then fuel against need or time left once lit); since then the pit kiln (pieces, then fuel or
+time left), crucible (molten mB against room, pieces still melting), charcoal pit (logs, time left), crank sawmill
+(turns against a batch), workshop appliances (time left, goods waiting), cook's table, clay mould, forging workpiece,
+and every formed machine through its panel's gauges. Still open on #2543: a look in game.
 
 ## Shape in code (reusable, not per block)
 

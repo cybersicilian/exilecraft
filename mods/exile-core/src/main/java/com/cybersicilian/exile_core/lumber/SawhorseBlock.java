@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.lumber;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Lumber;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.part.Turned;
@@ -49,7 +50,7 @@ import org.joml.Vector3f;
  * one and the work trains Logging. An empty hand lifts the log back off. No block entity: the log is a
  * {@link Worktop} item and its stroke count is the worktop's work counter. A townsperson saws through {@link #WORK}.
  */
-public class SawhorseBlock extends HorizontalDirectionalBlock {
+public class SawhorseBlock extends HorizontalDirectionalBlock implements Tell.Source {
     public static final MapCodec<SawhorseBlock> CODEC = simpleCodec(SawhorseBlock::new);
     static final String LOG = "log";
     /** Calories a sawn log costs a player: real work, a little more than a crank (the mill's). */
@@ -191,4 +192,16 @@ public class SawhorseBlock extends HorizontalDirectionalBlock {
             return 15;
         }
     };
+
+    /**
+     * Read at rest while a player looks (cue/Tell, #2627): with a log on the beam, the sawing dial and the planks it
+     * makes, as each stroke's glance shows; the next step (saw it, or lay a log) comes from the horse's station.
+     */
+    @Override
+    public Tell tellAt(ServerLevel level, BlockPos pos) {
+        ItemStack log = Worktop.get(level, pos, LOG);
+        if (log.isEmpty()) return null;
+        int done = Worktop.worked(level, pos, LOG);
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, Lumber.SAWHORSE.progress(done), Sawing.planks(level, log, Lumber.SAWHORSE)));
+    }
 }

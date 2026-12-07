@@ -186,6 +186,11 @@ public final class Worktop {
         }).orElse(0);
     }
 
+    /** The work done so far on {@code slot}'s item, without adding any (a tell reads it, #2627); 0 when empty. */
+    public static int worked(ServerLevel level, BlockPos pos, String slot) {
+        return find(level, pos, slot).map(d -> mark(d).getInt(WORK)).orElse(0);
+    }
+
     /** The blocks inside {@code area} with something on them. */
     static Set<BlockPos> worktopsIn(ServerLevel level, AABB area) {
         Set<BlockPos> out = new HashSet<>();

@@ -82,6 +82,7 @@
       ],
       "steps": 4,
       "lit": {
+        "stroke:heat": 2,
         "stroke": 3
       },
       "tests": [

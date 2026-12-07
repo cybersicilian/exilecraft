@@ -28,9 +28,12 @@ public record Process(String id, String family, int act, String skill, List<Stri
         lit = Map.copyOf(lit);
     }
 
-    /** The step to light for the block's next-step key, counted from 1; 0 when it lights none. */
+    /**
+     * The step to light for the block's next-step key, counted from 1; 0 when it lights none. A named stroke
+     * ({@code stroke:bellows}) not in the map lights what the plain {@code stroke} does.
+     */
     public int litStep(String key) {
-        int n = lit.getOrDefault(key, 0);
+        int n = lit.getOrDefault(key, key.startsWith("stroke:") ? lit.getOrDefault("stroke", 0) : 0);
         return n >= 1 && n <= steps ? n : 0;
     }
 
