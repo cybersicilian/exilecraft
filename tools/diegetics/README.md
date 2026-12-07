@@ -29,9 +29,20 @@ group needs. The kits marked *builds* also place blocks around you, so stand on 
 | `/function diegetics:explosives` | *Builds* a target wall 10 east; charges in plain, sticky and bouncy casings |
 | `/function diegetics:machines` | *Builds* an ore floor 6 below you; Satiscraftory and Manifold machines |
 
+**One kit per process.** Every diegetic process (every how-to card: a hint with `"tooltip": true`) has its own kit,
+`/function diegetics:process/<key>` (`process/list` lists them, clickable). It builds that process in front of you,
+turned to the way you face, gives what you need and says in one line what to do first. The kits are written from
+[processes.json](processes.json) by `gen_processes.py`; edit the JSON, never the generated functions. A card that is a
+moment rather than a process (seen stealing, jailed) is listed under `_situations` with the reason it has no kit.
+`check.py` fails a new card with neither, and a kit left stale:
+
+```bash
+python3 tools/diegetics/gen_processes.py
+```
+
 The kits give only items the pack keeps. Cut items (flint and steel, the vanilla furnace, smoker, anvil, grindstone,
 fletching table, shears, fishing rod) give way to what replaced them. Check after editing a kit (no unknown or cut
-ids):
+ids, every process card has a kit, process kits up to date):
 
 ```bash
 python3 tools/diegetics/check.py

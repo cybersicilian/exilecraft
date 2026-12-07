@@ -6,8 +6,7 @@ gamemode creative @s
 fill ~-4 ~-1 ~-1 ~4 ~-1 ~1 minecraft:stone_bricks
 fill ~-4 ~ ~-1 ~4 ~2 ~1 minecraft:air
 setblock ~2 ~ ~ minecraft:smooth_stone
-setblock ~3 ~ ~ exile_tinkers:iron_anvil
-setblock ~4 ~ ~ exile_tinkers:steel_anvil
+setblock ~3 ~ ~ tconstruct:tinkers_anvil
 setblock ~-2 ~ ~ minecraft:campfire[lit=true]
 setblock ~-3 ~-1 ~ minecraft:lava
 setblock ~-4 ~-1 ~ minecraft:water

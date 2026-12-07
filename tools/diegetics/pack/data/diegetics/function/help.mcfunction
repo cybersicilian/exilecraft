@@ -20,4 +20,5 @@ tellraw @s [{"text":" critters","color":"aqua","clickEvent":{"action":"run_comma
 tellraw @s [{"text":" genomics","color":"aqua","clickEvent":{"action":"run_command","value":"/function diegetics:genomics"}},{"text":"  loupe, seeds, a watered plot (builds)","color":"gray"}]
 tellraw @s [{"text":" explosives","color":"aqua","clickEvent":{"action":"run_command","value":"/function diegetics:explosives"}},{"text":"  charges in three casings, target wall (builds)","color":"gray"}]
 tellraw @s [{"text":" machines","color":"aqua","clickEvent":{"action":"run_command","value":"/function diegetics:machines"}},{"text":"  Satiscraftory miners over an ore floor","color":"gray"}]
+tellraw @s [{"text":" process/list","color":"gold","clickEvent":{"action":"run_command","value":"/function diegetics:process/list"}},{"text":"  one kit per diegetic process (every how-to card)","color":"gray"}]
 tellraw @s [{"text":" survival","color":"yellow","clickEvent":{"action":"run_command","value":"/function diegetics:survival"}},{"text":"  back to survival, clock running","color":"gray"}]
