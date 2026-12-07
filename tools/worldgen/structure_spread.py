@@ -73,9 +73,12 @@ CLEAR = {
 
 
 def discs():
-    """dimension -> (disc radius, clear centre): the overworld's world_border times each dimension's scale
-    (rings/dimensions.json, the rules DimensionBorders applies in game)."""
-    radius = json.load(open(RINGS))["world_border"]
+    """dimension -> (disc radius, clear centre): the overworld's disc times each dimension's scale (rings/dimensions.json,
+    the rules DimensionBorders applies in game). The overworld's disc is the sphere's map out to the south pole (pi x
+    boundary_sea's sphere_radius, rounded: 10,019, so the Nether's is 1,252), else world_border (#2258)."""
+    rings = json.load(open(RINGS))
+    r = (rings.get("boundary_sea") or {}).get("sphere_radius")
+    radius = round(math.pi * r) if r else rings["world_border"]
     rules = json.load(open(os.path.join(WILD, "rings", "dimensions.json")))
     out = {}
     for dim, clear in CLEAR.items():

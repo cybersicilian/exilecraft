@@ -18,7 +18,7 @@ Node names are placeholders to tune in playtests.
 Three systems decide what you can do. Each answers one question, and none re-gates another:
 
 - **Research: do you know it?** The Ledger's one tech tree, filled by studying and tearing down items, unlocks recipes. It never asks for a skill level.
-- **Skill level: how well and how big?** Levels set the grid rings at the skill's stations, and ranges such as Ultimine, vein sense and the survey map. They also set the base quality and the flat bonus. A skill level never unlocks a recipe by itself.
+- **Skill level: how well and how big?** Levels set the grid rings at the skill's stations, and ranges such as Ultimine, vein sense and the survey map. They also set the base quality and the flat bonus. A skill level never unlocks a recipe by itself, with one exception: a `recipe_skills` file can hold a recipe back until a level (Tide's `tide:obsidian_from_fragments` waits for Fishing 46).
 - **Perks: how do you specialise?** Each skill has a perk constellation. Perk points come from your character level, so you choose which skills to specialise in.
 
 The act sits underneath all three: it decides which materials exist for you. A level-60 Smith still can't forge Nether alloys before Act 4.

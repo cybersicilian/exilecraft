@@ -39,12 +39,12 @@ Act is where the system first appears; skill is what its verbs train (`exile/ski
 
 | System | Player does | Blocks and items | Act · skill | In → out | Status | Source |
 |---|---|---|---|---|---|---|
-| Knapping | Lays a stone, strikes chips on an 8x8 grid with a hammerstone (wears it); sneak cycles heads; two can work one piece | `knapping_surface`, `loose_*` stones, `#exile_tinkers:hammerstones` | 0 · Smithing | flint, basalt, granite → Tinkers heads | Built (no strike GameTest) | Tinkers `act0/knapping/`; Tinkers README:152 |
+| Knapping | Lays a stone, strikes chips on an 8x8 grid with a hammerstone (wears it); sneak cycles heads; two can work one piece | `knapping_surface`, `loose_*` stones, `#exile_tinkers:hammerstones` | 0 · Smithing | flint, basalt, granite → Tinkers heads | Built (`KnapStrikeGameTest`) | Tinkers `act0/knapping/`; Tinkers README:152 |
 | Whittling and carving | Holds use with a knife, sweeps a 16x16 outline | `carving`, sticks, bone | 0 · medium's skill | stick, bone → handles, gun stocks | Built | Tinkers `act0/carving/`; gun-forms.md:13 |
 | Crafting stump | Knife on a log top makes the stump; lays cells; buys cells with coins; uses the side to craft; card rack from the side | `<wood>_crafting_stump` | 0 · Construction | logs → first tools and blocks | Built; 7 pack woods missing (#1468) | Core `crafting/`; Core README:321 |
 | Bow drill | Drills sticks with cordage | bow drill, cordage | 0 · Firemaking | → campfire | Built | act0-first-hour.md:25 |
 | Bark, drying rack, tanning | Peels bark by hand; hangs hide, meat, herbs (sun and wind speed it, rain stops it) | bark strip, drying rack | 0 · Tailoring, Cooking | hide + bark → leather; meat → jerky; herbs → tea | Built | act0-first-hour.md:22 |
-| Clay forming | Lays clay, adds or pinches voxels, steps the form | `clay_forming` | 0 · Construction | clay → unfired pots, moulds, olla | Built (no GameTest) | Core `pottery/ClayFormingBlock` |
+| Clay forming | Lays clay, adds or pinches voxels, steps the form | `clay_forming` | 0 · Construction | clay → unfired pots, moulds, olla | Built (`ClayFormingGameTest`) | Core `pottery/ClayFormingBlock` |
 | Pit kiln, charcoal pit | Fills a pit in stages, burns about a day (rain douses it); seals a log pile | `pit_kiln`, `charcoal_pit` | 0 · Pottery | unfired clay → pottery; logs → charcoal | Built | Core `pottery/`; vanilla-rework.md:16 |
 | Crucible and moulds | Melts on a fire, sneak-lifts and pours, breaks the mould | `crucible`, pick/axe/blade/ingot moulds | 0 · Smithing | ore, scrap → cast heads, ingots | Built | Core `CrucibleBlock`, `MouldBlock` |
 | Salt pan | Fills it, waits (fire speeds, rain stops), scrapes the salt | `salt_pan` | 0 · Cooking | brine → salt | Built | Core `food/campfire/SaltPanBlock` |
@@ -304,8 +304,8 @@ with this map.
 
 | System | Deepen by | Links it adds | Issue |
 |---|---|---|---|
-| Knapping | Strike GameTest; the swing animation (`HammerWear.java:29`) | — | #1760 (stump/Act 0 checks) |
-| Clay forming | GameTest; olla for irrigation | Field water | #475, #2147 |
+| Knapping | The swing animation (`HammerWear.java:29`) | — | #1760 (stump/Act 0 checks) |
+| Clay forming | Olla for irrigation | Field water | #475, #2147 |
 | Stump and benches | The grid stays for general crafting; each artisanal family gets its own process, tiers and workroom | Every hand station | #2129-#2136, #723 |
 | Forge | Tongs; melt purity as flaws on the anvil; folding and profiles; cast blanks | Crucible purity → forge | #300, #304, #302, #301 |
 | Smithy | Ladder from anvil to trip hammer; quench trough and bellows as a room | Bellows hub | #2132, #1186 |
@@ -340,7 +340,7 @@ listed so the map is whole; this pass filed only the ones with no issue.
 | **Specimen case** (bug collecting) | Nets an insect, pins it on a board in a case; a full drawer of a family is a collection | `CritterNet`, `SpecimenBlock`, legends `DisplayCase`, bestiary studies | Critters → Curating, Collector, bestiary; insect dyes (cochineal, kermes) and reagents | #2148 |
 | **WorldBoard notice board** | Reads posted jobs and census lines on a standing board, picks one to take it | `WorldBoard`, `NoticeBoardBlock`, Commons jobs | Town jobs, quests, the one-board call | #2146 (with #1365) |
 | **Skill hooks for unpaid hand verbs** | Wiring, wrenching, factory ports, stall and trade-post deals, irrigation pay the skills their files name | `ExileXp.award`, `act_xp` rows | Engineering, Trade, Hydrology | #2145 |
-| **GameTests for untested hand systems** | — | GameTest holders | Clay forming, knapping strikes, WorldBoard picks, factory building, Town Ledger by hand | #2147 |
+| **GameTests for untested hand systems** | — | GameTest holders | WorldBoard picks, factory building, Town Ledger by hand | #2147 |
 | Terrarium room | Keeps critters in jars and tanks; a room type | `RoomType`, critter net | Curating, Leads | #1181, #1480 |
 | Rockhound's kit | Fizzes acid, scratches a streak plate on a specimen | Lab acids, specimens | Lapidary, Mining | #983 |
 | Larder and curing | Salts, smokes, pickles in a cool room | Salt pan, lab lye, room scan | Preserving | #706, #980 |
@@ -378,7 +378,7 @@ blocks). Ranked by value over cost.
 
 - **No `diegetics` GameTest batch.** `diegetics:*` is a creative kit pack for looking by hand, not a test. The
   automated tests are the per-mod GameTest holders.
-- **Systems built with no GameTest:** WorldBoard picking, process cards, clay forming, knapping strikes, the factory
+- **Systems built with no GameTest:** WorldBoard picking, process cards, the factory
   building, the Town Ledger and market stall by hand. Filed with the ranked list.
 - **Screens kept on purpose:** the Ledger, the lockpick, the Command Post, wearable dye slots, Satiscraftory's brass
   panels, Oritech and Manifold machines. Each stays a menu under rule 4's "with a reason"; the shop screen is the one

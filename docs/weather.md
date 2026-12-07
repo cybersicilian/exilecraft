@@ -156,5 +156,5 @@ clears it at the end. Above the clouds the Welkin's own sky answers the same cal
 
 Nothing here has been seen in a client yet.
 
-- [#480](https://github.com/cybersicilian/exilecraft/issues/480): boot the pack with WS&T, a client tour of each storm kind, a spark profile to set the particle rates.
+- ~~[#480](https://github.com/cybersicilian/exilecraft/issues/480)~~ (closed): boot the pack with WS&T, a client tour of each storm kind, a spark profile to set the particle rates.
 - [#511](https://github.com/cybersicilian/exilecraft/issues/511): towns send relief to each other.

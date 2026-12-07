@@ -5,7 +5,7 @@ etc. to support a framework while also being easily manipulatable and distribuat
 modifications." His two conditions: the compiler into Java is written in TypeScript and can also compile to
 TypeScript, and Curve does the validation.
 
-"Skald" is a working name. Status: design, plus two throwaway Curve spikes (§ Curve). Nothing is in the repo yet. Epic: [#1722](https://github.com/cybersicilian/exilecraft/issues/1722).
+"Skald" is a working name. Status: P0 is in the repo at [tools/skald](../tools/skald/README.md) (#1723): the IR's meaning and laws in Curve, and the TypeScript compiler (lexer, parser, lowering, check). Epic: [#1722](https://github.com/cybersicilian/exilecraft/issues/1722).
 
 ## In short
 

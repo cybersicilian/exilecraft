@@ -314,7 +314,7 @@ plus 1 from the frame; placeholder servo +0.5 attack (arms), +0.03 speed (legs);
 - **Monster Expansion hunts** (`FORK.md`, DESIGN-CALLS L4707-4735): Skrythe Act 2, Ignathos 3, Rakoth 4, Leivekilth 5,
   Rhyza 8; coin worth 300-600, 400-800, 600-1,000, 1,500-3,000, 5,000-10,000; one anchor per 60x60-chunk cell, no
   respawn, repeats only by bounty (#1472). No tests; gear to prefabs #1470.
-- **Exile SCP** (`mods/exile-scp/`; cites a missing `docs/exile-scp.md`): carbuncle reach 5, grip 1.0, mouth x2, stun
+- **Exile SCP** (`mods/exile-scp/`; [docs/exile-scp.md](../../exile-scp.md)): carbuncle reach 5, grip 1.0, mouth x2, stun
   40, ranged x2, below y 40; Composer 40 HP, sight 40, gives up after 100 ticks. `MutationTriggerGameTest`,
   `CarbuncleGameTest`, `CarbuncleWardGameTest`, `MutationTest`, `CarbuncleRulesTest`.
 
