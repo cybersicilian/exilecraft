@@ -216,10 +216,10 @@
     },
     {
       "id": "alpinewhispers:arolla_pine_smoker",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {

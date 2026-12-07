@@ -11013,7 +11013,7 @@
     },
     {
       "id": "exile_wilderness:bayberry_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -11194,7 +11194,7 @@
     },
     {
       "id": "exile_wilderness:durian_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -11304,7 +11304,7 @@
     },
     {
       "id": "exile_wilderness:fig_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -11434,7 +11434,7 @@
     },
     {
       "id": "exile_wilderness:hawthorn_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -11534,7 +11534,7 @@
     },
     {
       "id": "exile_wilderness:lychee_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -11619,7 +11619,7 @@
     },
     {
       "id": "exile_wilderness:mango_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -11704,7 +11704,7 @@
     },
     {
       "id": "exile_wilderness:mangosteen_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -11819,7 +11819,7 @@
     },
     {
       "id": "exile_wilderness:peach_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -11904,7 +11904,7 @@
     },
     {
       "id": "exile_wilderness:pear_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -14447,10 +14447,10 @@
     },
     {
       "id": "mysticalagriculture:end_agglomeratio",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "farming",
-      "level": 46
+      "level": 55
     },
     {
       "id": "mysticalagriculture:end_crop",

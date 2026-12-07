@@ -26,7 +26,7 @@ alpinewhispers,alpinewhispers:arolla_pine_privy,Arolla Pine Privy,block,1,"Act 1
 alpinewhispers,alpinewhispers:arolla_pine_sapling,Arolla Pine Sapling,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:arolla_pine_sink,Arolla Pine Sink,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
 alpinewhispers,alpinewhispers:arolla_pine_slab,Arolla Pine Slab,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-alpinewhispers,alpinewhispers:arolla_pine_smoker,Arolla Pine Smoker,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+alpinewhispers,alpinewhispers:arolla_pine_smoker,Arolla Pine Smoker,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 alpinewhispers,alpinewhispers:arolla_pine_sofa,Arolla Pine Sofa,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:arolla_pine_stairs,Arolla Pine Stairs,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:arolla_pine_table,Arolla Pine Table,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,

@@ -497,6 +497,7 @@ mysticalagriculture,mysticalagriculture:infusion_altar,Infusion altar,block,7,"A
 mysticalagriculture,mysticalagriculture:infusion_pedestal,Infusion pedestal,block,7,"Star grit, gold and obsidian",,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:wand,Altar striker,item,7,"Coarse grist, a stick and stone",,farming,46,keep,none,,
 mysticalagriculture,mysticalagriculture:*_agglomeratio,"Compounds (nature, dye, coral, honey...)",item,7,Grist of the crops they name,,farming,46,keep,none,,"verb: the four-of-a-kind ring of its own crop's seed infusion at the Infusion Altar (Mystical Agriculture builds those recipes in code, #1134)"
+mysticalagriculture,mysticalagriculture:end_agglomeratio,End Agglomeratio,item,8,Grist of the crops they name,,farming,55,keep,none,,Split from mysticalagriculture:*_agglomeratio: its materials open at Act 8 (#2512)
 mysticalagriculture,mysticalagriculture:watering_can,Watering can,item,7,"Bronze, a bowl and star grit",,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:fertilized_essence,Fertile grist,item,7,Dropped by ripe resource crops,,farming,46,keep,none,,
 mysticalagriculture,mysticalagriculture:mystical_fertilizer,Star fertilizer,item,7,Sifted grist; Farming 50,,farming,50,recipe,datapack,,The sifted grist verb
@@ -1180,7 +1181,7 @@ exile_wilderness,exile_wilderness:pear_button,Pear Button,block,0,Pear planks,,,
 exile_wilderness,exile_wilderness:pear_pressure_plate,Pear Pressure Plate,block,0,Pear planks,,,,keep,none,,"verb: the pear set's pressure plate, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:pear_sign,Pear Sign,block,0,Pear planks and a stick,,,,keep,none,,verb: the pear set's sign (#1458)
 exile_wilderness,exile_wilderness:pear_wall_sign,Pear Wall Sign,block,0,Pear planks and a stick,,,,keep,none,,verb: the pear set's sign (#1458)
-exile_wilderness,exile_wilderness:pear_hanging_sign,Pear Hanging Sign,block,0,Pear planks and a stick,,,,keep,none,,verb: the pear set's sign (#1458)
+exile_wilderness,exile_wilderness:pear_hanging_sign,Pear Hanging Sign,block,1,Pear planks and a stick,,,,keep,none,,verb: the pear set's sign (#1458); paced: material-acts-2
 exile_wilderness,exile_wilderness:pear_wall_hanging_sign,Pear Wall Hanging Sign,block,0,Pear planks and a stick,,,,keep,none,,verb: the pear set's sign (#1458)
 exile_wilderness,exile_wilderness:pear_boat,Pear Boat,item,0,Pear planks,,,,keep,none,,"verb: the pear set's boat, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:pear_chest_boat,Pear Boat with Chest,item,0,Pear planks,,,,keep,none,,"verb: the pear set's chest boat, as every wood has (logical completion) (#1458)"
@@ -1200,7 +1201,7 @@ exile_wilderness,exile_wilderness:peach_button,Peach Button,block,0,Peach planks
 exile_wilderness,exile_wilderness:peach_pressure_plate,Peach Pressure Plate,block,0,Peach planks,,,,keep,none,,"verb: the peach set's pressure plate, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:peach_sign,Peach Sign,block,0,Peach planks and a stick,,,,keep,none,,verb: the peach set's sign (#1458)
 exile_wilderness,exile_wilderness:peach_wall_sign,Peach Wall Sign,block,0,Peach planks and a stick,,,,keep,none,,verb: the peach set's sign (#1458)
-exile_wilderness,exile_wilderness:peach_hanging_sign,Peach Hanging Sign,block,0,Peach planks and a stick,,,,keep,none,,verb: the peach set's sign (#1458)
+exile_wilderness,exile_wilderness:peach_hanging_sign,Peach Hanging Sign,block,1,Peach planks and a stick,,,,keep,none,,verb: the peach set's sign (#1458); paced: material-acts-2
 exile_wilderness,exile_wilderness:peach_wall_hanging_sign,Peach Wall Hanging Sign,block,0,Peach planks and a stick,,,,keep,none,,verb: the peach set's sign (#1458)
 exile_wilderness,exile_wilderness:peach_boat,Peach Boat,item,0,Peach planks,,,,keep,none,,"verb: the peach set's boat, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:peach_chest_boat,Peach Boat with Chest,item,0,Peach planks,,,,keep,none,,"verb: the peach set's chest boat, as every wood has (logical completion) (#1458)"
@@ -1220,7 +1221,7 @@ exile_wilderness,exile_wilderness:hawthorn_button,Hawthorn Button,block,0,Hawtho
 exile_wilderness,exile_wilderness:hawthorn_pressure_plate,Hawthorn Pressure Plate,block,0,Hawthorn planks,,,,keep,none,,"verb: the hawthorn set's pressure plate, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:hawthorn_sign,Hawthorn Sign,block,0,Hawthorn planks and a stick,,,,keep,none,,verb: the hawthorn set's sign (#1458)
 exile_wilderness,exile_wilderness:hawthorn_wall_sign,Hawthorn Wall Sign,block,0,Hawthorn planks and a stick,,,,keep,none,,verb: the hawthorn set's sign (#1458)
-exile_wilderness,exile_wilderness:hawthorn_hanging_sign,Hawthorn Hanging Sign,block,0,Hawthorn planks and a stick,,,,keep,none,,verb: the hawthorn set's sign (#1458)
+exile_wilderness,exile_wilderness:hawthorn_hanging_sign,Hawthorn Hanging Sign,block,1,Hawthorn planks and a stick,,,,keep,none,,verb: the hawthorn set's sign (#1458); paced: material-acts-2
 exile_wilderness,exile_wilderness:hawthorn_wall_hanging_sign,Hawthorn Wall Hanging Sign,block,0,Hawthorn planks and a stick,,,,keep,none,,verb: the hawthorn set's sign (#1458)
 exile_wilderness,exile_wilderness:hawthorn_boat,Hawthorn Boat,item,0,Hawthorn planks,,,,keep,none,,"verb: the hawthorn set's boat, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:hawthorn_chest_boat,Hawthorn Boat with Chest,item,0,Hawthorn planks,,,,keep,none,,"verb: the hawthorn set's chest boat, as every wood has (logical completion) (#1458)"
@@ -1240,7 +1241,7 @@ exile_wilderness,exile_wilderness:lychee_button,Lychee Button,block,0,Lychee pla
 exile_wilderness,exile_wilderness:lychee_pressure_plate,Lychee Pressure Plate,block,0,Lychee planks,,,,keep,none,,"verb: the lychee set's pressure plate, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:lychee_sign,Lychee Sign,block,0,Lychee planks and a stick,,,,keep,none,,verb: the lychee set's sign (#1458)
 exile_wilderness,exile_wilderness:lychee_wall_sign,Lychee Wall Sign,block,0,Lychee planks and a stick,,,,keep,none,,verb: the lychee set's sign (#1458)
-exile_wilderness,exile_wilderness:lychee_hanging_sign,Lychee Hanging Sign,block,0,Lychee planks and a stick,,,,keep,none,,verb: the lychee set's sign (#1458)
+exile_wilderness,exile_wilderness:lychee_hanging_sign,Lychee Hanging Sign,block,1,Lychee planks and a stick,,,,keep,none,,verb: the lychee set's sign (#1458); paced: material-acts-2
 exile_wilderness,exile_wilderness:lychee_wall_hanging_sign,Lychee Wall Hanging Sign,block,0,Lychee planks and a stick,,,,keep,none,,verb: the lychee set's sign (#1458)
 exile_wilderness,exile_wilderness:lychee_boat,Lychee Boat,item,0,Lychee planks,,,,keep,none,,"verb: the lychee set's boat, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:lychee_chest_boat,Lychee Boat with Chest,item,0,Lychee planks,,,,keep,none,,"verb: the lychee set's chest boat, as every wood has (logical completion) (#1458)"
@@ -1260,7 +1261,7 @@ exile_wilderness,exile_wilderness:mango_button,Mango Button,block,0,Mango planks
 exile_wilderness,exile_wilderness:mango_pressure_plate,Mango Pressure Plate,block,0,Mango planks,,,,keep,none,,"verb: the mango set's pressure plate, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:mango_sign,Mango Sign,block,0,Mango planks and a stick,,,,keep,none,,verb: the mango set's sign (#1458)
 exile_wilderness,exile_wilderness:mango_wall_sign,Mango Wall Sign,block,0,Mango planks and a stick,,,,keep,none,,verb: the mango set's sign (#1458)
-exile_wilderness,exile_wilderness:mango_hanging_sign,Mango Hanging Sign,block,0,Mango planks and a stick,,,,keep,none,,verb: the mango set's sign (#1458)
+exile_wilderness,exile_wilderness:mango_hanging_sign,Mango Hanging Sign,block,1,Mango planks and a stick,,,,keep,none,,verb: the mango set's sign (#1458); paced: material-acts-2
 exile_wilderness,exile_wilderness:mango_wall_hanging_sign,Mango Wall Hanging Sign,block,0,Mango planks and a stick,,,,keep,none,,verb: the mango set's sign (#1458)
 exile_wilderness,exile_wilderness:mango_boat,Mango Boat,item,0,Mango planks,,,,keep,none,,"verb: the mango set's boat, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:mango_chest_boat,Mango Boat with Chest,item,0,Mango planks,,,,keep,none,,"verb: the mango set's chest boat, as every wood has (logical completion) (#1458)"
@@ -1280,7 +1281,7 @@ exile_wilderness,exile_wilderness:mangosteen_button,Mangosteen Button,block,0,Ma
 exile_wilderness,exile_wilderness:mangosteen_pressure_plate,Mangosteen Pressure Plate,block,0,Mangosteen planks,,,,keep,none,,"verb: the mangosteen set's pressure plate, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:mangosteen_sign,Mangosteen Sign,block,0,Mangosteen planks and a stick,,,,keep,none,,verb: the mangosteen set's sign (#1458)
 exile_wilderness,exile_wilderness:mangosteen_wall_sign,Mangosteen Wall Sign,block,0,Mangosteen planks and a stick,,,,keep,none,,verb: the mangosteen set's sign (#1458)
-exile_wilderness,exile_wilderness:mangosteen_hanging_sign,Mangosteen Hanging Sign,block,0,Mangosteen planks and a stick,,,,keep,none,,verb: the mangosteen set's sign (#1458)
+exile_wilderness,exile_wilderness:mangosteen_hanging_sign,Mangosteen Hanging Sign,block,1,Mangosteen planks and a stick,,,,keep,none,,verb: the mangosteen set's sign (#1458); paced: material-acts-2
 exile_wilderness,exile_wilderness:mangosteen_wall_hanging_sign,Mangosteen Wall Hanging Sign,block,0,Mangosteen planks and a stick,,,,keep,none,,verb: the mangosteen set's sign (#1458)
 exile_wilderness,exile_wilderness:mangosteen_boat,Mangosteen Boat,item,0,Mangosteen planks,,,,keep,none,,"verb: the mangosteen set's boat, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:mangosteen_chest_boat,Mangosteen Boat with Chest,item,0,Mangosteen planks,,,,keep,none,,"verb: the mangosteen set's chest boat, as every wood has (logical completion) (#1458)"
@@ -1300,7 +1301,7 @@ exile_wilderness,exile_wilderness:durian_button,Durian Button,block,0,Durian pla
 exile_wilderness,exile_wilderness:durian_pressure_plate,Durian Pressure Plate,block,0,Durian planks,,,,keep,none,,"verb: the durian set's pressure plate, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:durian_sign,Durian Sign,block,0,Durian planks and a stick,,,,keep,none,,verb: the durian set's sign (#1458)
 exile_wilderness,exile_wilderness:durian_wall_sign,Durian Wall Sign,block,0,Durian planks and a stick,,,,keep,none,,verb: the durian set's sign (#1458)
-exile_wilderness,exile_wilderness:durian_hanging_sign,Durian Hanging Sign,block,0,Durian planks and a stick,,,,keep,none,,verb: the durian set's sign (#1458)
+exile_wilderness,exile_wilderness:durian_hanging_sign,Durian Hanging Sign,block,1,Durian planks and a stick,,,,keep,none,,verb: the durian set's sign (#1458); paced: material-acts-2
 exile_wilderness,exile_wilderness:durian_wall_hanging_sign,Durian Wall Hanging Sign,block,0,Durian planks and a stick,,,,keep,none,,verb: the durian set's sign (#1458)
 exile_wilderness,exile_wilderness:durian_boat,Durian Boat,item,0,Durian planks,,,,keep,none,,"verb: the durian set's boat, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:durian_chest_boat,Durian Boat with Chest,item,0,Durian planks,,,,keep,none,,"verb: the durian set's chest boat, as every wood has (logical completion) (#1458)"
@@ -1320,7 +1321,7 @@ exile_wilderness,exile_wilderness:bayberry_button,Bayberry Button,block,0,Bayber
 exile_wilderness,exile_wilderness:bayberry_pressure_plate,Bayberry Pressure Plate,block,0,Bayberry planks,,,,keep,none,,"verb: the bayberry set's pressure plate, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:bayberry_sign,Bayberry Sign,block,0,Bayberry planks and a stick,,,,keep,none,,verb: the bayberry set's sign (#1458)
 exile_wilderness,exile_wilderness:bayberry_wall_sign,Bayberry Wall Sign,block,0,Bayberry planks and a stick,,,,keep,none,,verb: the bayberry set's sign (#1458)
-exile_wilderness,exile_wilderness:bayberry_hanging_sign,Bayberry Hanging Sign,block,0,Bayberry planks and a stick,,,,keep,none,,verb: the bayberry set's sign (#1458)
+exile_wilderness,exile_wilderness:bayberry_hanging_sign,Bayberry Hanging Sign,block,1,Bayberry planks and a stick,,,,keep,none,,verb: the bayberry set's sign (#1458); paced: material-acts-2
 exile_wilderness,exile_wilderness:bayberry_wall_hanging_sign,Bayberry Wall Hanging Sign,block,0,Bayberry planks and a stick,,,,keep,none,,verb: the bayberry set's sign (#1458)
 exile_wilderness,exile_wilderness:bayberry_boat,Bayberry Boat,item,0,Bayberry planks,,,,keep,none,,"verb: the bayberry set's boat, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:bayberry_chest_boat,Bayberry Boat with Chest,item,0,Bayberry planks,,,,keep,none,,"verb: the bayberry set's chest boat, as every wood has (logical completion) (#1458)"
@@ -1340,7 +1341,7 @@ exile_wilderness,exile_wilderness:fig_button,Fig Button,block,0,Fig planks,,,,ke
 exile_wilderness,exile_wilderness:fig_pressure_plate,Fig Pressure Plate,block,0,Fig planks,,,,keep,none,,"verb: the fig set's pressure plate, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:fig_sign,Fig Sign,block,0,Fig planks and a stick,,,,keep,none,,verb: the fig set's sign (#1458)
 exile_wilderness,exile_wilderness:fig_wall_sign,Fig Wall Sign,block,0,Fig planks and a stick,,,,keep,none,,verb: the fig set's sign (#1458)
-exile_wilderness,exile_wilderness:fig_hanging_sign,Fig Hanging Sign,block,0,Fig planks and a stick,,,,keep,none,,verb: the fig set's sign (#1458)
+exile_wilderness,exile_wilderness:fig_hanging_sign,Fig Hanging Sign,block,1,Fig planks and a stick,,,,keep,none,,verb: the fig set's sign (#1458); paced: material-acts-2
 exile_wilderness,exile_wilderness:fig_wall_hanging_sign,Fig Wall Hanging Sign,block,0,Fig planks and a stick,,,,keep,none,,verb: the fig set's sign (#1458)
 exile_wilderness,exile_wilderness:fig_boat,Fig Boat,item,0,Fig planks,,,,keep,none,,"verb: the fig set's boat, as every wood has (logical completion) (#1458)"
 exile_wilderness,exile_wilderness:fig_chest_boat,Fig Boat with Chest,item,0,Fig planks,,,,keep,none,,"verb: the fig set's chest boat, as every wood has (logical completion) (#1458)"

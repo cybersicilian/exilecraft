@@ -160,7 +160,7 @@ ars_nouveau,ars_nouveau:spell_turret,Spell Turret,block,4,"Apparatus: basic turr
 ars_nouveau,ars_nouveau:spell_prism,Spell Prism,block,4,"Gold, quartz block (Act 4), archwood",,arcana,22,keep,none,,
 ars_nouveau,ars_nouveau:void_prism,Void Prism,block,4,Obsidian around a spell prism,,arcana,22,keep,none,,
 ars_nouveau,ars_nouveau:redstone_relay,Redstone Relay,block,3,"Source block, gold and redstone",,arcana,15,keep,none,,"Wireless redstone, not a Source relay; Terraria-style wiring (#22) may retire it"
-ars_nouveau,ars_nouveau:item_detector,Item Detector,block,1,"Glass, an observer, archwood planks",,arcana,5,keep,none,,Redstone from an inventory's count
+ars_nouveau,ars_nouveau:item_detector,Item Detector,block,2,"Glass, an observer, archwood planks",,arcana,10,keep,none,,Redstone from an inventory's count; paced: material-acts-2
 ars_nouveau,recipe:ars_nouveau:spell_write,Spell writing on the apparatus,recipe,4,Apparatus,ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,"sourceCost 3000 (Ars' own, 3000 R): pipes fill jars (#384), restored by #509"
 ars_nouveau,recipe:ars_nouveau:*_armor_upgrade,Armor upgrades,recipe,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Ars armour is cut
 ars_nouveau,ars_nouveau:ritual_*,Ritual tablets,item,5,Tablets crafted from archwood logs and reagents; cast at the brazier,ars_nouveau:ritual_brazier,arcana,30,keep,none,,
@@ -282,6 +282,9 @@ ars_nouveau,ars_nouveau:planarium,Planarium,block,-,Not offered: see replaced_by
 ars_nouveau,ars_nouveau:dim_boundary,Dimension Boundary,block,-,Not offered: see replaced_by,,,,cut,datapack,Iron's pocket dimension,The planarium dimension's wall
 ars_nouveau,dimension:ars_nouveau:jar,Planarium dimension,dimension,-,Not offered: see replaced_by,,,,cut,datapack,Iron's pocket dimension,Unreachable with the planarium cut
 ars_nouveau,ars_nouveau:*archwood*,Archwood wood set,block,0,"Archwood trees (archwood forests, rare mixes in forests); planks at the carpentry bench",exile:carpentry_bench,logging,1,keep,none,,A wood like any other; Every Compat completes the set
+ars_nouveau,ars_nouveau:archwood_chest,Archwood Chest,block,2,"Archwood trees (archwood forests, rare mixes in forests); planks at the carpentry bench",exile:carpentry_bench,logging,10,keep,none,,Split from ars_nouveau:*archwood*: its materials open at Act 2 (#2512)
+ars_nouveau,ars_nouveau:archwood_grate,Archwood Grate,block,1,"Archwood trees (archwood forests, rare mixes in forests); planks at the carpentry bench",exile:carpentry_bench,logging,5,keep,none,,Split from ars_nouveau:*archwood*: its materials open at Act 1 (#2512)
+ars_nouveau,ars_nouveau:archwood_hanging_sign,Archwood Hanging Sign,block,1,"Archwood trees (archwood forests, rare mixes in forests); planks at the carpentry bench",exile:carpentry_bench,logging,5,keep,none,,Split from ars_nouveau:*archwood*: its materials open at Act 1 (#2512)
 ars_nouveau,ars_nouveau:archwood_sconce,Archwood Sconce,block,3,A source gem and archwood,,arcana,15,keep,none,,
 ars_nouveau,biome:ars_nouveau:archwood_forest,Archwood Forest,biome,0,"TerraBlender region, weight 2",,,,keep,none,,World generation family places it in the act rings (#106)
 ars_nouveau,ars_nouveau:*sourcestone*,Sourcestone family,block,3,Stone around a source gem; variants by stonecutting,exile:masonry_table,construction,15,keep,none,,65 stonecutting recipes kept
@@ -406,7 +409,7 @@ not_enough_glyphs,not_enough_glyphs:glyph_feed,Glyph: Feed,item,5,"Tier II glyph
 not_enough_glyphs,not_enough_glyphs:glyph_filter_dark,Glyph: Filter Dark,item,3,"Tier I glyph (novice book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
 not_enough_glyphs,not_enough_glyphs:glyph_filter_light,Glyph: Filter Light,item,3,"Tier I glyph (novice book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
 not_enough_glyphs,not_enough_glyphs:glyph_plow,Plow,item,-,Cut,,,,cut,datapack,ars_nouveau:glyph_harvest and a Tinkers hoe,rule 1: tilling is the hoe's (and Harvest's) job
-not_enough_glyphs,not_enough_glyphs:glyph_propagate_plane,Glyph: Propagate Plane,item,5,"Tier II glyph (apprentice book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
+not_enough_glyphs,not_enough_glyphs:glyph_propagate_plane,Glyph: Propagate Plane,item,6,"Tier II glyph (apprentice book, Act 6)",ars_nouveau:scribes_table,arcana,38,gate,datapack,,exp 0 (XP cost becomes a hook); paced: material-acts-2
 not_enough_glyphs,not_enough_glyphs:glyph_ride,Glyph: Ride,item,3,"Tier I glyph (novice book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
 not_enough_glyphs,not_enough_glyphs:glyph_trail,Glyph: Trail,item,8,"Tier III glyph (archmage book, Act 8)",ars_nouveau:scribes_table,arcana,55,gate,datapack,,exp 0 (XP cost becomes a hook)
 not_enough_glyphs,not_enough_glyphs:spell_binder,Spell Binder,item,-,Cut,,,,cut,datapack,ars_nouveau spell books,rule 1: a second spell book

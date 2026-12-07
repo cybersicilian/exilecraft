@@ -775,18 +775,18 @@
     },
     {
       "id": "crabbersdelight:bucket_of_clam_chum",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "fishing",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "crabbersdelight:bucket_of_clawster_chum",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "fishing",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -796,10 +796,10 @@
     },
     {
       "id": "crabbersdelight:bucket_of_shrimp_chum",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "fishing",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -980,10 +980,10 @@
     },
     {
       "id": "create_integrated_farming:roost",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "farming",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -2561,7 +2561,7 @@
     },
     {
       "id": "tide:chorus_bobber",
-      "act": 0,
+      "act": 8,
       "change": "keep"
     },
     {
@@ -2760,7 +2760,7 @@
     },
     {
       "id": "tide:diamond_bobber",
-      "act": 0,
+      "act": 6,
       "change": "keep"
     },
     {
@@ -2770,7 +2770,7 @@
     },
     {
       "id": "tide:diamond_line",
-      "act": 5,
+      "act": 6,
       "change": "hook"
     },
     {
@@ -2897,7 +2897,7 @@
     },
     {
       "id": "tide:enchanted_golden_apple_bobber",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -2985,7 +2985,7 @@
     },
     {
       "id": "tide:fish_finder",
-      "act": 1,
+      "act": 3,
       "change": "keep"
     },
     {
@@ -3005,7 +3005,7 @@
     },
     {
       "id": "tide:fishing_hook",
-      "act": 0,
+      "act": 1,
       "change": "hook"
     },
     {
@@ -3093,12 +3093,12 @@
     },
     {
       "id": "tide:golden_apple_bobber",
-      "act": 0,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "tide:golden_bobber",
-      "act": 0,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -3108,7 +3108,7 @@
     },
     {
       "id": "tide:golden_line",
-      "act": 1,
+      "act": 2,
       "change": "hook"
     },
     {
@@ -3170,7 +3170,7 @@
     },
     {
       "id": "tide:heart_bobber",
-      "act": 0,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -3220,7 +3220,7 @@
     },
     {
       "id": "tide:iron_bobber",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -3366,7 +3366,7 @@
     },
     {
       "id": "tide:lunar_calendar",
-      "act": 1,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -3542,7 +3542,7 @@
     },
     {
       "id": "tide:nautilus_bobber",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -3581,7 +3581,7 @@
     },
     {
       "id": "tide:netherite_bobber",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -3724,7 +3724,7 @@
     },
     {
       "id": "tide:pocket_watch",
-      "act": 1,
+      "act": 2,
       "change": "keep"
     },
     {

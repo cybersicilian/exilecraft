@@ -46,3 +46,28 @@ Agent defaults made while clearing the ledger's open flags; each can be overturn
    `redstone_randomizer`, `dndesires:*_asphalt`, `cgs:nail_steel` and `round_gatling_piercing`,
    `superbwarfare:defuser`, `botania` and `ore_map`/`travellers_wings` (hook rows). Each takes a reagent of its own act in
    a data pack override, or its ledger act is raised once the recipe is settled.
+
+## Early-rows sweep, 7 Dec 2026 (#2512)
+
+`early_rows_known.tsv` went from 781 findings to 51, each now with its reason (a sixth column that
+`act_audit.py --write-known` keeps).
+
+1. **Glob rows say what the game does.** If every id a glob row places needs a later act, the row is raised (notes
+   "raised: its materials open at Act N (#2512)"). Examples: Macaw's concrete, red sandstone and Act 1 wood roofs, the
+   Handcrafted wood trims, Garnished's nut sacks, Quark's mud and crop sacks. If only some ids need a later act, a
+   narrower row goes right below the glob (notes "Split from GLOB"). That row is a wood or material prefix where a
+   whole prefix shares the act (`handcrafted:spruce_*`), otherwise the exact id (Create's wood windows, Friends & Foes'
+   beehives, Tide's bobbers, AE2's paint balls as `ae2:*paint_ball`). In the vanilla family only oak and birch are Act
+   0 woods. Spruce, acacia, bamboo, cherry, dark oak, jungle and mangrove are Act 1, and crimson and warped are Act 4,
+   so most of the 690 glob ids were furniture and trim made from the Act 1 woods.
+2. **The second sweep's move is applied.** `material-acts-2` had never been applied. `pacing.py apply` now moves its
+   65 rows, and `material-acts-3` takes the one row that a moved row held back again (the bulk item cell).
+3. **Felled wood is a world source** in the audit (`felled` joins the words that mark one). The Mystical Agriculture
+   wood-essence and Twilight giant-log recipes no longer flag the vanilla logs and saplings.
+4. **The audit follows build.py's rule for hidden ids.** A later cut, hide or merge glob beats an earlier row, so an id
+   under one is gone (Design n' Decor's dye-depot velvets, Create Casing's creative and chorium parts). The audit had
+   priced them as live.
+5. **Left on purpose (the 51):** world, loot and boss sources (the list in Act audit flags 2, plus the slime-island
+   enderbark roots, Starfall sky stone, Denizen totems, Nether nylium and stems, coloured archwood saplings). The two
+   hook rows wait on their hooks. The wrong-recipe list (Act audit flags 3, Apotheosis and the rest) stays with #1093's
+   recipe lane, and its rows rise when those recipes are settled.

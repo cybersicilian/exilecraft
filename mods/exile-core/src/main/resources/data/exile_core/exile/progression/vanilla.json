@@ -2144,10 +2144,10 @@
     },
     {
       "id": "minecraft:comparator",
-      "act": 1,
+      "act": 4,
       "change": "hook",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -7397,10 +7397,10 @@
     },
     {
       "id": "minecraft:pumpkin_pie",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8326,10 +8326,10 @@
     },
     {
       "id": "minecraft:smooth_basalt",
-      "act": 2,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 10,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {

@@ -27,6 +27,15 @@ naturalist,naturalist:*froglass*,,item,1,Froglass: froglights and glass,,,,keep,
 friendsandfoes,friendsandfoes:*,,item,0,"Dropped by its mob, or crafted as in the mod",,,,keep,none,,Catch-all; rows below override
 friendsandfoes,friendsandfoes:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
 friendsandfoes,friendsandfoes:*_beehive,,item,0,"Planks and honeycomb, one hive per wood",,,,keep,none,,Decor: beehives for every wood
+friendsandfoes,friendsandfoes:acacia_beehive,Acacia Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:bamboo_beehive,Bamboo Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:cherry_beehive,Cherry Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:crimson_beehive,Crimson Beehive,item,4,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 4 (#2512)
+friendsandfoes,friendsandfoes:dark_oak_beehive,Dark Oak Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:jungle_beehive,Jungle Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:mangrove_beehive,Mangrove Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:spruce_beehive,Spruce Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
+friendsandfoes,friendsandfoes:warped_beehive,Warped Beehive,item,4,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 4 (#2512)
 friendsandfoes,friendsandfoes:*copper_button,,item,1,Copper ingot,,,,keep,none,,The copper golem presses these
 friendsandfoes,friendsandfoes:*lightning_rod,,item,1,Copper ingots,,,,keep,none,,Weathering lightning rods; the copper golem polishes them
 enderzoology,enderzoology:*,,item,1,"Dropped by its mob, or crafted from those drops",,,,keep,none,,Catch-all; rows below override
@@ -72,6 +81,7 @@ alexsmobs,alexsmobs:straddle_*,,item,5,Straddlite from straddlers in the basalt 
 alexsmobs,alexsmobs:echolocator,Echolocator,item,3,Cachalot echo from the deep ocean,,,,keep,none,,Design call: locator; finds caves
 alexsmobs,alexsmobs:endolocator,Endolocator,item,8,Ender residue in the End,,,,keep,none,,Design call: locator; finds End cities
 alexsmobs,alexsmobs:pupfish_locator*,,item,1,A desert pupfish,,,,keep,none,,Design call: locator
+alexsmobs,alexsmobs:pupfish_locator,Strange Fish Finder,item,3,A desert pupfish,,,,keep,none,,Split from alexsmobs:pupfish_locator*: its materials open at Act 3 (#2512)
 alexsmobs,alexsmobs:void_worm_*,,item,8,Void Worm drops (an End mid-boss),,,,keep,none,,Decor and the Void Worm Effigy
 naturalist,naturalist:capture_net,Capture Net,item,-,One catching verb,,,,cut,datapack,supplementaries:jar and supplementaries:cage,Critters go in jars and cages (Bug Collector's Bible)
 naturalist,naturalist:knapsack*,,item,-,One bag,,,,cut,datapack,Sophisticated Backpacks,
@@ -322,7 +332,7 @@ naturalist,naturalist:cooked_egg,Cooked Egg (Naturalist),item,0,Recipes removed,
 naturalist,naturalist:knapsack,Knapsack,item,-,Recipe removed,,,,cut,datapack,sophisticatedbackpacks:backpack,"One backpack system (Sophisticated Backpacks, #95)"
 naturalist,recipe:naturalist:spectral_arrow_from_glow_goop,Spectral arrow from glow goop,recipe,-,Recipe removed,,,,cut,datapack,minecraft:spectral_arrow,Second recipe for the same output (one-mod rule)
 naturalist,recipe:naturalist:leather_from_smelting_hide,Leather from smelting hide,recipe,-,Recipe removed,,,,cut,datapack,minecraft:leather,"Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"
-naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,hook,core-hook,exile:tanning (#21),In #exile_core:raw_hides: barked with two bark strips and dried to leather on a drying rack. Tracked: #2506.
+naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,keep,datapack,,"verb: tans: in #exile_core:raw_hides, barked with two bark strips (exile_core:barked_hide) and dried to leather on a drying rack (food/campfire/DryingRackTakes) (#21, #2506)"
 naturalist,naturalist:fur,Fur,item,0,"Bears, big cats, mammoth, rats, moles",,,,keep,none,,The design's fur lining (cold modifier); gear family to pick it up
 naturalist,naturalist:fat,Fat,item,0,"Boar, mammoth, whale",,,,keep,none,,"Lard and blubber: cooking fat, soap, lamp oil (industry); renders to tallow, a wax (#1631)"
 naturalist,naturalist:antler,Antler,item,0,Deer,,,,keep,none,,"In #tconstruct:bones: Tinkers' bone material (handles), venombone once cast in venom"
@@ -391,6 +401,10 @@ hybrid_birds,mob:hybrid_birds:pelican,Pelican,mob,0,"Spawns: beaches, temperate 
 hybrid_birds,mob:hybrid_birds:albatross,Albatross,mob,1,Spawns: deep oceans,,,,keep,none,,Ambient over open sea
 crittersandcompanions,recipe:crittersandcompanions:ender_pearl_from_pearl,Ender pearl from pearl,recipe,-,Recipe removed,,,,cut,datapack,minecraft:ender_pearl,Ender pearls come from endermen; a river-pearl route would skip the End's gate
 crittersandcompanions,crittersandcompanions:*_dragonfly_armor,Dragonfly armour,item,0,Workbench: three #c:ingots in a line,,,,gate,datapack,,"Pet armour, not player gear; its tier follows the ingot's act. Netherite by smithing at Act 5"
+crittersandcompanions,crittersandcompanions:diamond_dragonfly_armor,Diamond Dragonfly Armor,item,6,Workbench: three #c:ingots in a line,,,,gate,datapack,,Split from crittersandcompanions:*_dragonfly_armor: its materials open at Act 6 (#2512)
+crittersandcompanions,crittersandcompanions:gold_dragonfly_armor,Gold Dragonfly Armor,item,2,Workbench: three #c:ingots in a line,,,,gate,datapack,,Split from crittersandcompanions:*_dragonfly_armor: its materials open at Act 2 (#2512)
+crittersandcompanions,crittersandcompanions:iron_dragonfly_armor,Iron Dragonfly Armor,item,1,Workbench: three #c:ingots in a line,,,,gate,datapack,,Split from crittersandcompanions:*_dragonfly_armor: its materials open at Act 1 (#2512)
+crittersandcompanions,crittersandcompanions:netherite_dragonfly_armor,Netherite Dragonfly Armor,item,6,Workbench: three #c:ingots in a line,,,,gate,datapack,,Split from crittersandcompanions:*_dragonfly_armor: its materials open at Act 6 (#2512)
 crittersandcompanions,crittersandcompanions:grappling_hook,Grappling Hook,item,1,Workbench: silk and #c:ingots/iron,,,,keep,none,,"verb: thrown: the hook flies where you look and sticks in a block, the line holds you within its length, and using it again pulls you to the hook; A traversal tool. Verb: swing to a ledge. Its reach follows Agility (Core GrappleReachMixin, AgilityRules.grappleReach: half the hook's reach at Agility 1, the hook's at 50, half again more at 99); ParCool's grappling hook (gear) is the same job with a fuller swing, locked to Agility 60: both are wired into Core, so which stays is Ian's call (pillars pass, #1403)"
 crittersandcompanions,crittersandcompanions:pearl_necklace_*,Pearl Necklace,item,1,Workbench: pearls,,,,keep,none,,A Curios necklace (its own curios tag); Exile Tinkers' accessory category takes it for affixes (#143)
 crittersandcompanions,crittersandcompanions:silk,Silk,item,1,None: jumping spiders and their cocoons drop the pack's silk,,,,merge,datapack,butterflies:silk,"Rule 1 (#1403): moth silk and spider silk were one material under two ids (both in #c:silk, which no recipe read). Bok's silk is the pack's: the spider and the silk cocoon drop it (crittersandcompanions/loot_table), the grappling hook and silk lead take it (ingredient_swaps/loose_wild.json), and this one's 1-to-2 string recipe is off. The hook's anvil repair names this id in code (GrapplingHookItem.isValidRepairItem), so silk no longer mends a hook"
@@ -423,6 +437,7 @@ crittersandcompanions,crittersandcompanions:koi_fish,Koi Fish,item,0,"Hunting, f
 duckling,mob:duckling:duck,Duck (Duckling),mob,0,Spawns: rivers (#c:is_river),,,,keep,none,,"Owns the duck (Ian, 2026-11-29, #614; one animal, one mod): Hybrid Birds' duck spawn is off and its meat and eggs merge here"
 duckling,mob:duckling:quackling,Quackling,mob,0,"Spawns: swamps, rare",,,,keep,core-hook,,"Fisherman duck of the swamps (keep: it fishes and trades its catch). Its emerald trades become coins through Exile Core's merchant hook (shop/MerchantCoins, #640)"
 duckling,duckling:*,"Duckling items (duck meat, duck egg, holiday fruit cake)",item,0,Livestock and hunting: Duckling ducks; duck cooked at a campfire; fruit cake at the kitchen,,,,keep,none,,The pack's duck meat and duck egg (Hybrid Birds' and Naturalist's merge here). Food rows in foods/duckling.json
+duckling,duckling:holiday_fruit_cake,Holiday Fruit Cake,item,1,Livestock and hunting: Duckling ducks; duck cooked at a campfire; fruit cake at the kitchen,,,,keep,none,,Split from duckling:*: its materials open at Act 1 (#2512)
 duckling,duckling:*_spawn_egg,Duckling spawn eggs,item,0,Creative only,,,,hide,datapack,,
 spawn,spawn:*,,item,0,"Dropped by its mob, found on the coast and Spawn's islands, or crafted from those",,,,keep,none,,Catch-all; rows below override
 spawn,spawn:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
@@ -462,6 +477,7 @@ spawn,spawn:dates,Dates,item,2,Date bunches on date palms,,,,keep,none,,Fruit
 spawn,spawn:abnww/spawn/date_leaf_pile,,item,2,Date leaves (compat block),,,,keep,none,,Decor
 spawn,spawn:q/spawn/date_hedge,,item,2,Date leaves and a log (Quark hedge),,,,keep,none,,Decor
 spawn,spawn:*rotten_*,,item,0,Rotten logs in forests; anthills rot wood,,,,keep,none,,Wood set; Every Compat completes it
+spawn,spawn:rotten_hanging_sign,Rotten Hanging Sign,item,1,Rotten logs in forests; anthills rot wood,,,,keep,none,,Split from spawn:*rotten_*: its materials open at Act 1 (#2512)
 spawn,spawn:fallen_leaves,Fallen Leaves,block,0,Anthills rot leaves,,,,keep,none,,Decor
 spawn,spawn:rotten_boat,Rotten Boat,item,0,Rotten planks,,,,keep,none,,Boat
 spawn,spawn:rotten_chest_boat,Rotten Boat with Chest,item,0,Rotten boat and a chest,,,,keep,none,,Boat

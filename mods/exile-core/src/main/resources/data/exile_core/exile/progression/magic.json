@@ -622,7 +622,7 @@
     },
     {
       "id": "hexalia:heartseed",
-      "act": 1,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -924,7 +924,7 @@
     },
     {
       "id": "hexalia:sage_pendant",
-      "act": 1,
+      "act": 2,
       "change": "keep"
     },
     {

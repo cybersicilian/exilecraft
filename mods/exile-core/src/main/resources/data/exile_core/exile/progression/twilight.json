@@ -11,10 +11,10 @@
     },
     {
       "id": "twilightforest:acacia_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -357,18 +357,18 @@
     },
     {
       "id": "twilightforest:bamboo_banister",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "twilightforest:bamboo_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -919,10 +919,10 @@
     },
     {
       "id": "twilightforest:cherry_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -1094,10 +1094,10 @@
     },
     {
       "id": "twilightforest:crimson_drying_rack",
-      "act": 0,
+      "act": 4,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -1239,10 +1239,10 @@
     },
     {
       "id": "twilightforest:dark_oak_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -2811,10 +2811,10 @@
     },
     {
       "id": "twilightforest:jungle_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -4903,10 +4903,10 @@
     },
     {
       "id": "twilightforest:spruce_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -6173,10 +6173,10 @@
     },
     {
       "id": "twilightforest:vangrove_drying_rack",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -6189,10 +6189,10 @@
     },
     {
       "id": "twilightforest:venison_jerky",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 22,
       "station": "twilightforest:oak_drying_rack"
     },
     {
@@ -6220,10 +6220,10 @@
     },
     {
       "id": "twilightforest:warped_drying_rack",
-      "act": 0,
+      "act": 4,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile_core:crafting_stump"
     },
     {

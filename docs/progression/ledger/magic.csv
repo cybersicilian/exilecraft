@@ -331,6 +331,7 @@ guideme,guideme:*,GuideME guide,item,0,-,,,,hide,datapack,The Ledger (#51),AE2's
 patchouli,patchouli:pamphlet,Pamphlet,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"
 patchouli,patchouli:test_completion,Test Completion,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"
 hexalia,hexalia:*,,item,1,"Herbcraft: Hexalia's own recipes (mortar and pestle, ritual table, censer)",,,,keep,none,,"Catch-all; rows below override. Verb: herbcraft (grind, burn in pairs, offer)"
+hexalia,hexalia:sage_pendant,Sage Pendant,item,2,"Herbcraft: Hexalia's own recipes (mortar and pestle, ritual table, censer)",,,,keep,none,,Split from hexalia:*: its materials open at Act 2 (#2512)
 hexalia,hexalia:mandrake,,item,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
 hexalia,hexalia:sunfire_tomato,,item,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
 hexalia,hexalia:chillberries,,item,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
@@ -405,7 +406,7 @@ hexalia,hexalia:clarity_idol,,item,1,"Herbcraft: Hexalia's own recipes (mortar a
 hexalia,hexalia:rainfall_idol,,item,1,"Herbcraft: Hexalia's own recipes (mortar and pestle, ritual table, censer)",,,,keep,none,,"verb: held and used up: sets the weather (clear sky, rain or a thunderstorm, by idol)"
 hexalia,hexalia:tempest_idol,,item,1,"Herbcraft: Hexalia's own recipes (mortar and pestle, ritual table, censer)",,,,keep,none,,"verb: held and used up: sets the weather (clear sky, rain or a thunderstorm, by idol)"
 hexalia,hexalia:purity_idol,,item,1,"Herbcraft: Hexalia's own recipes (mortar and pestle, ritual table, censer)",,,,keep,none,,verb: held and used up: strips the curses from the items in both hands
-hexalia,hexalia:heartseed,,item,1,"Herbcraft: Hexalia's own recipes (mortar and pestle, ritual table, censer)",,,,keep,none,,verb: used on a tameable animal: tames it at once
+hexalia,hexalia:heartseed,,item,2,"Herbcraft: Hexalia's own recipes (mortar and pestle, ritual table, censer)",,,,keep,none,,verb: used on a tameable animal: tames it at once; paced: material-acts-2
 hexalia,hexalia:verdant_grimoire,,item,1,"Herbcraft: Hexalia's own recipes (mortar and pestle, ritual table, censer)",,,,keep,none,,verb: read: Hexalia's guide book
 hexalia,hexalia:ancient_seed,Ancient Seed,item,1,Not offered: nothing takes it,,,,hide,datapack,exile_tinkers:cinderhew,"Rule 9: its only use was the centre of three ritual recipes, and those tools are now Tinkers prefabs built from parts on the assembly bench (#1497); the pack's jungle temple chest does not hold it"
 hexalia,hexalia:candle_skull,Candle Skull,block,0,Merged into amendments:skull_candle,,,,merge,datapack,amendments:skull_candle,"#1403, rules 1 and 4: one candle on a skull, Amendments' (set a candle on a placed skull: any skull, any candle colour, several candles, and it gives both back); this crafted copy of the same two items had no other use (pure decor in Hexalia's code); recipe off; the Herbalist Hut's one drops its skull and candle"

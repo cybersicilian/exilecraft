@@ -8,7 +8,7 @@
     },
     {
       "id": "immersive_weathering:acacia_leaf_pile",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "id": "immersive_weathering:azalea_leaf_pile",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -175,7 +175,7 @@
     },
     {
       "id": "immersive_weathering:cherry_leaf_pile",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -415,7 +415,7 @@
     },
     {
       "id": "immersive_weathering:dark_oak_leaf_pile",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -646,7 +646,7 @@
     },
     {
       "id": "immersive_weathering:flowering_azalea_leaf_pile",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -751,7 +751,7 @@
     },
     {
       "id": "immersive_weathering:jungle_leaf_pile",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -776,7 +776,7 @@
     },
     {
       "id": "immersive_weathering:mangrove_leaf_pile",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -786,7 +786,7 @@
     },
     {
       "id": "immersive_weathering:mortar",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -942,7 +942,7 @@
     },
     {
       "id": "immersive_weathering:red_sand_layer_block",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -1225,7 +1225,7 @@
     },
     {
       "id": "immersive_weathering:spruce_leaf_pile",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {

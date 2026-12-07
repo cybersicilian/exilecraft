@@ -385,6 +385,14 @@
         {"family": "vitae", "item": "^neovitae:(guide_book|lava_crystal)$"},
         {"family": "weathering", "item": "^immersive_weathering:mortar$"}
       ]
+    },
+    {
+      "id": "material-acts-3",
+      "audit": true,
+      "why": "The early-rows sweep (#2512, 7 Dec): crafted rows held back again by a row this sweep or material-acts-2 raised (the bulk item cell takes the bulk cell component, now Act 9). The glob rows of the sweep are raised or split in the ledgers themselves (notes '(#2512)'); what is left on purpose is listed with its reason in tools/progression/early_rows_known.tsv.",
+      "rows": [
+        {"family": "storage", "item": "^megacells:bulk_item_cell$"}
+      ]
     }
   ]
 }

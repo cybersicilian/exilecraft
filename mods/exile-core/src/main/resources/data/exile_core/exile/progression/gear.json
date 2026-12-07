@@ -437,7 +437,7 @@
     },
     {
       "id": "apotheosis:sigil_of_unnaming",
-      "act": 1,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -1034,10 +1034,10 @@
     },
     {
       "id": "creategoggles:goggle_armor_trim_smithing_template",
-      "act": 1,
+      "act": 2,
       "change": "recipe",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:workbench"
     },
     {
@@ -3833,7 +3833,7 @@
     },
     {
       "id": "minecraft:wolf_armor",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -4112,10 +4112,10 @@
     },
     {
       "id": "tconstruct:bamboo_armor_stand",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -4328,10 +4328,10 @@
     },
     {
       "id": "tconstruct:blood_cake",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
@@ -4516,10 +4516,10 @@
     },
     {
       "id": "tconstruct:bone_armor_stand",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -4740,10 +4740,10 @@
     },
     {
       "id": "tconstruct:cast_chest",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:workbench"
     },
     {
@@ -4837,10 +4837,10 @@
     },
     {
       "id": "tconstruct:clear_armor_stand",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -5040,10 +5040,10 @@
     },
     {
       "id": "tconstruct:diamond_item_frame",
-      "act": 1,
+      "act": 6,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 38,
       "station": "exile:workbench"
     },
     {
@@ -5202,10 +5202,10 @@
     },
     {
       "id": "tconstruct:ender_cake",
-      "act": 0,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
@@ -5617,10 +5617,10 @@
     },
     {
       "id": "tconstruct:gold_platform",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:workbench"
     },
     {
@@ -5681,10 +5681,10 @@
     },
     {
       "id": "tconstruct:greenheart_hanging_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "logging",
-      "level": 1
+      "level": 5
     },
     {
       "id": "tconstruct:greenheart_log",
@@ -5897,10 +5897,10 @@
     },
     {
       "id": "tconstruct:ichor_cake",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
@@ -6295,10 +6295,10 @@
     },
     {
       "id": "tconstruct:magma_cake",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
@@ -7070,10 +7070,10 @@
     },
     {
       "id": "tconstruct:necrotic_bone_armor_stand",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -7086,10 +7086,10 @@
     },
     {
       "id": "tconstruct:netherite_item_frame",
-      "act": 1,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
@@ -7401,7 +7401,7 @@
     },
     {
       "id": "tconstruct:punji",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -7681,10 +7681,10 @@
     },
     {
       "id": "tconstruct:scorched_fluid_cannon",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "smithing",
-      "level": 22,
+      "level": 30,
       "station": "tconstruct:foundry_controller"
     },
     {
@@ -7971,10 +7971,10 @@
     },
     {
       "id": "tconstruct:seared_duct",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "smithing",
-      "level": 5,
+      "level": 10,
       "station": "tconstruct:smeltery_controller"
     },
     {
@@ -8067,10 +8067,10 @@
     },
     {
       "id": "tconstruct:seared_lamp",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "smithing",
-      "level": 5,
+      "level": 22,
       "station": "tconstruct:smeltery_controller"
     },
     {
@@ -8181,10 +8181,10 @@
     },
     {
       "id": "tconstruct:seared_tinted_glass",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "smithing",
-      "level": 5,
+      "level": 10,
       "station": "tconstruct:smeltery_controller"
     },
     {
@@ -8234,10 +8234,10 @@
     },
     {
       "id": "tconstruct:sky_cake",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {

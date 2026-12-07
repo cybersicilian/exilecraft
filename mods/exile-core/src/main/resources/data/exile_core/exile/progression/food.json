@@ -3334,7 +3334,7 @@
     },
     {
       "id": "culturaldelights:avocado_crate",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -3891,7 +3891,7 @@
     },
     {
       "id": "culturaldelights:eggplant_crate",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -4195,7 +4195,7 @@
     },
     {
       "id": "culturaldelights:pickle_crate",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -4484,7 +4484,7 @@
     },
     {
       "id": "culturaldelights:vinegar",
-      "act": 1,
+      "act": 2,
       "change": "recipe",
       "skill": "cooking",
       "level": 10,
@@ -4520,7 +4520,7 @@
     },
     {
       "id": "culturaldelights:white_eggplant_crate",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -9420,10 +9420,10 @@
     },
     {
       "id": "farmers_spell:blood_tofu",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 30,
       "station": "farmers_spell:alchemist_pot"
     },
     {
@@ -9534,10 +9534,10 @@
     },
     {
       "id": "farmers_spell:cinderous_hotpot",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 30,
       "station": "farmers_spell:alchemist_pot"
     },
     {
@@ -9560,10 +9560,10 @@
     },
     {
       "id": "farmers_spell:dragon_pizza",
-      "act": 3,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 55,
       "station": "farmers_spell:alchemist_pot"
     },
     {
@@ -9658,10 +9658,10 @@
     },
     {
       "id": "farmers_spell:evasion_milk",
-      "act": 3,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 55,
       "station": "farmers_spell:alchemist_pot"
     },
     {
@@ -9857,10 +9857,10 @@
     },
     {
       "id": "farmers_spell:hogskin_sausage",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 22,
       "station": "farmers_spell:alchemist_pot"
     },
     {
@@ -10570,10 +10570,10 @@
     },
     {
       "id": "farmersdelight:crimson_cabinet",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10822,10 +10822,10 @@
     },
     {
       "id": "farmersdelight:hanging_canvas_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -11682,10 +11682,10 @@
     },
     {
       "id": "farmersdelight:warped_cabinet",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
@@ -12278,10 +12278,10 @@
     },
     {
       "id": "fruitsdelight:chorus_jello_block",
-      "act": 2,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 10,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
@@ -14225,7 +14225,7 @@
     },
     {
       "id": "garnished:almond_sack",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -14867,7 +14867,7 @@
     },
     {
       "id": "garnished:cashew_sack",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -14924,7 +14924,7 @@
     },
     {
       "id": "garnished:chestnut_sack",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -16953,7 +16953,7 @@
     },
     {
       "id": "garnished:hazelnut_sack",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -17500,7 +17500,7 @@
     },
     {
       "id": "garnished:macadamia_sack",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -18412,7 +18412,7 @@
     },
     {
       "id": "garnished:peanut_sack",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -18456,7 +18456,7 @@
     },
     {
       "id": "garnished:pecan_sack",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -18601,7 +18601,7 @@
     },
     {
       "id": "garnished:pistachio_sack",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -21913,7 +21913,7 @@
     },
     {
       "id": "garnished:walnut_sack",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -22477,10 +22477,10 @@
     },
     {
       "id": "goetydelight:cry_sugar_pack",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "cooking",
-      "level": 30,
+      "level": 38,
       "station": "exile:kitchen"
     },
     {
@@ -22881,18 +22881,18 @@
     },
     {
       "id": "goetydelight:lichs_chaos_stew_block",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 30,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:liquid_void_tea_drink",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 30,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
@@ -23431,10 +23431,10 @@
     },
     {
       "id": "goetydelight:sundae_of_the_philosophers_potion",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 30,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
@@ -23521,10 +23521,10 @@
     },
     {
       "id": "goetydelight:void_gel_jelly_block",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 30,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
@@ -25704,10 +25704,10 @@
     },
     {
       "id": "minersdelight:squid_sandwich",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -30153,26 +30153,26 @@
     },
     {
       "id": "seeddelight:pinenut_cake",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "seeddelight:pinenut_gruel",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "seeddelight:pinenut_with_meatballs",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -30295,10 +30295,10 @@
     },
     {
       "id": "seeddelight:seed_tart",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {

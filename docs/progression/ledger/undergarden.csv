@@ -139,7 +139,9 @@ undergarden,undergarden:veiled_stew,Veiled Stew,item,4,Undergarden plants and ga
 undergarden,undergarden:slop_bowl,Slop Bowl,item,4,Undergarden plants and game,,,,keep,none,,food row
 undergarden,undergarden:*_spawn_egg,Undergarden spawn eggs,item,0,creative only,,,,hide,datapack,,
 undergarden,undergarden:*_boat,Undergarden boats,item,4,Undergarden planks,,,,keep,none,,transport on its seas
+undergarden,undergarden:ancient_root_boat,Ancient Root Boat,item,5,Undergarden planks,,,,keep,none,,Split from undergarden:*_boat: its materials open at Act 5 (#2512)
 undergarden,undergarden:*_chest_boat,Undergarden boats,item,4,Undergarden planks,,,,keep,none,,transport on its seas
+undergarden,undergarden:ancient_root_chest_boat,Ancient Root Boat with Chest,item,5,Undergarden planks,,,,keep,none,,Split from undergarden:*_chest_boat: its materials open at Act 5 (#2512)
 undergarden,enchantment:undergarden:longevity,Longevity,enchantment,-,"slingshot enchantments, gone with the slingshot; not in the enchanting tags (replace:true lists)",,,,cut,datapack,Tinkers modifier (gear family),
 undergarden,enchantment:undergarden:ricochet,Ricochet,enchantment,-,"slingshot enchantments, gone with the slingshot; not in the enchanting tags (replace:true lists)",,,,cut,datapack,Tinkers modifier (gear family),
 undergarden,enchantment:undergarden:self_sling,Self Sling,enchantment,-,"slingshot enchantments, gone with the slingshot; not in the enchanting tags (replace:true lists)",,,,cut,datapack,Tinkers modifier (gear family),

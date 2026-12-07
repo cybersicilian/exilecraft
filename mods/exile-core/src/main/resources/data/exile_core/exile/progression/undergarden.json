@@ -31,7 +31,7 @@
     },
     {
       "id": "undergarden:ancient_root_boat",
-      "act": 4,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "id": "undergarden:ancient_root_chest_boat",
-      "act": 4,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -230,8 +230,8 @@
     },
     {
       "id": "undergarden:catalyst",
-      "act": 4,
-      "change": "recipe"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "undergarden:chiseled_depthrock_bricks",
@@ -403,8 +403,8 @@
     },
     {
       "id": "undergarden:crumbling_catalyst",
-      "act": 5,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "undergarden:deepsoil",

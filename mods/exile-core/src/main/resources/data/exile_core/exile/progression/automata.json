@@ -562,7 +562,7 @@
     },
     {
       "id": "modulargolems:diamond_expansion_template",
-      "act": 1,
+      "act": 6,
       "change": "keep",
       "station": "modulargolems:golem_workbench_simple"
     },
@@ -1457,7 +1457,7 @@
     },
     {
       "id": "modulargolems:netherite_expansion_template",
-      "act": 1,
+      "act": 7,
       "change": "keep",
       "station": "modulargolems:golem_workbench_simple"
     },

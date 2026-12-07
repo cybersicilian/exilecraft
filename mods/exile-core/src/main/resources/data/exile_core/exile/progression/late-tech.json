@@ -3393,10 +3393,10 @@
     },
     {
       "id": "oritech:capacitor_addon_extender",
-      "act": 7,
+      "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -3409,34 +3409,34 @@
     },
     {
       "id": "oritech:carbon_plating_block",
-      "act": 7,
+      "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "oritech:carbon_plating_pressure_plate",
-      "act": 7,
+      "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "oritech:carbon_plating_slab",
-      "act": 7,
+      "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
       "id": "oritech:carbon_plating_stairs",
-      "act": 7,
+      "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -4123,10 +4123,10 @@
     },
     {
       "id": "oritech:machine_extender",
-      "act": 7,
+      "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -4197,10 +4197,10 @@
     },
     {
       "id": "oritech:machine_processing_addon",
-      "act": 7,
+      "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {

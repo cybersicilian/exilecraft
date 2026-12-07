@@ -1658,7 +1658,7 @@
     },
     {
       "id": "neovitae:guide_book",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -1827,10 +1827,10 @@
     },
     {
       "id": "neovitae:lava_crystal",
-      "act": 4,
+      "act": 5,
       "change": "hook",
       "skill": "arcana",
-      "level": 22,
+      "level": 30,
       "station": "exile:arcana_bench"
     },
     {
@@ -2439,13 +2439,13 @@
     },
     {
       "id": "neovitae:obsidian_brick_path",
-      "act": 0,
+      "act": 7,
       "change": "keep",
       "station": "exile:masonry_table"
     },
     {
       "id": "neovitae:obsidian_tile_path",
-      "act": 0,
+      "act": 7,
       "change": "keep",
       "station": "exile:masonry_table"
     },
@@ -3207,13 +3207,13 @@
     },
     {
       "id": "neovitae:stone_brick_path",
-      "act": 0,
+      "act": 6,
       "change": "keep",
       "station": "exile:masonry_table"
     },
     {
       "id": "neovitae:stone_tile_path",
-      "act": 0,
+      "act": 6,
       "change": "keep",
       "station": "exile:masonry_table"
     },
@@ -3880,25 +3880,25 @@
     },
     {
       "id": "neovitae:wood_brick_path",
-      "act": 0,
+      "act": 5,
       "change": "keep",
       "station": "exile:masonry_table"
     },
     {
       "id": "neovitae:wood_tile_path",
-      "act": 0,
+      "act": 5,
       "change": "keep",
       "station": "exile:masonry_table"
     },
     {
       "id": "neovitae:worn_stone_brick_path",
-      "act": 0,
+      "act": 7,
       "change": "keep",
       "station": "exile:masonry_table"
     },
     {
       "id": "neovitae:worn_stone_tile_path",
-      "act": 0,
+      "act": 7,
       "change": "keep",
       "station": "exile:masonry_table"
     }

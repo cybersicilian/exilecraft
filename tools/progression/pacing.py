@@ -281,7 +281,8 @@ def plan(index=None):
                     row.update(sel.get("set", {}))  # a selector's "set" rewrites columns its moved rows outgrew
                     if f"paced: {mv['id']}" not in row.get("notes", ""):
                         row["notes"] = (row["notes"] + "; " if row.get("notes") else "") + f"paced: {mv['id']}"
-                    lines[i], changed = unparse(header, row), True
+                    # a CRLF ledger (the folded generators write some) keeps its line ending (#2512)
+                    lines[i], changed = unparse(header, row) + ("\r" if line.endswith("\r") else ""), True
                     break
             for mv in moves:  # rows already at the move's act and tagged count as moved (for keys)
                 if (mv.get("audit") or row.get("act") == str(mv["to"])) and f"paced: {mv['id']}" in row.get("notes", ""):

@@ -672,10 +672,10 @@
     },
     {
       "id": "createaddition:electrum_spool",
-      "act": 2,
+      "act": 3,
       "change": "keep",
       "skill": "smithing",
-      "level": 10,
+      "level": 15,
       "station": "create:mechanical_mixer"
     },
     {
@@ -706,10 +706,10 @@
     },
     {
       "id": "createaddition:gold_spool",
-      "act": 2,
+      "act": 3,
       "change": "keep",
       "skill": "engineering",
-      "level": 10,
+      "level": 15,
       "station": "createaddition:rolling_mill"
     },
     {
@@ -1786,10 +1786,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:afdd_16a",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -2413,10 +2413,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:power_meter",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -2676,10 +2676,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:transfer_switch",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:workbench"
     },
     {

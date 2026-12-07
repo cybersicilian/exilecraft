@@ -19,7 +19,9 @@ earlier. This is the pacing overlay's cheapest smoothing: moves that only make t
 --globs also audits the ids no exact row names, at the act of the glob row that places them (#1652: Design n' Decor's
 frontlights under dndecor:*copper*, Tide's pearl bobber under tide:*_bobber). --check (run by `pacing.py check
 --index`, so by regen.sh --check) does both and exits 1 on a finding not in early_rows_known.tsv; --write-known
-rewrites that list.
+rewrites that list. Each line of the list may end in a reason (a sixth column: why the finding is left on purpose, e.g.
+a world, loot or boss source the recipe audit can't see, or the issue that settles its recipe); --write-known keeps
+the reasons of the findings still standing (#2512).
 """
 import csv, fnmatch, glob, json, os, re, sys
 from collections import Counter, defaultdict
@@ -33,7 +35,7 @@ DATAPACKS = os.path.join(ROOT, "datapacks")
 HIDDEN = {"cut", "hide", "merge"}
 KNOWN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "early_rows_known.tsv")
 OTHER_SOURCE = re.compile(r"\b(loot|drop|drops|dropped|wild|found|trade|bought|chest|world|mined|fished|caught|bartered|"
-                          r"mob|boss|forag|spawn|structure|harvest)", re.I)
+                          r"mob|boss|forag|spawn|structure|harvest|felled)", re.I)  # felled: a wood set's logs (#2512)
 RESULT_KEYS = {"result", "results", "output", "outputs"}
 
 
@@ -46,6 +48,33 @@ def ledger_rows():
                 r["_family"] = fam
                 rows.append(r)
     return rows
+
+
+def hidden_by_glob(ids):
+    """The ids whose last matching row, glob or exact, is a cut, hide or merge glob: build.py's rule (a later row wins,
+    and a later glob beats an earlier exact row), so Design n' Decor's dye-depot velvets under dndecor:amber_* (hide)
+    are gone however an earlier row placed them (#2512)."""
+    order, globs = {}, defaultdict(list)
+    n = 0
+    for f in sorted(glob.glob(os.path.join(LEDGER, "*.csv"))):
+        for r in csv.DictReader(open(f, newline="", encoding="utf-8")):
+            n += 1
+            it = r.get("item", "")
+            if "*" in it:
+                globs[it.split(":")[0]].append((n, it, r.get("change") in HIDDEN))
+            else:
+                order[it] = n
+    out = set()
+    for it in ids:
+        last = order.get(it, 0)
+        for gn, pat, hid in reversed(globs.get(it.split(":")[0], ())):
+            if gn < last:
+                break
+            if fnmatch.fnmatchcase(it, pat):
+                if hid:
+                    out.add(it)
+                break
+    return out
 
 
 def hidden_ids():
@@ -165,7 +194,9 @@ def audit(index, why=None, fam_only=None, mod_only=None, with_globs=False):
             globs[it.split(":")[0]].append((it, int(r["act"]), r))
         elif ":" in it and not it.split(":")[0] in ("mob", "structure", "loot", "recipe", "mechanic"):
             act[it] = min(act.get(it, 99), int(r["act"]))
-    gone = hidden_ids()
+    gone = hidden_ids() | hidden_by_glob(items | set(act))
+    for it in gone:
+        act.pop(it, None)
     by_glob = {}  # id -> the glob row that places it
     for it in items:  # glob rows cover the ids no exact row names (never one an exact row cuts, hides or merges)
         if it not in act and it not in gone:
@@ -230,7 +261,7 @@ def audit(index, why=None, fam_only=None, mod_only=None, with_globs=False):
         it = r["item"]
         if fam_only and r["_family"] != fam_only or mod_only and r["mod"] != mod_only:
             continue
-        if "*" in it or it not in made or not placed_early(r):
+        if "*" in it or it not in made or it in gone or not placed_early(r):
             continue
         need = inferred.get(it, 0)
         if need > int(r["act"]):
@@ -254,22 +285,24 @@ def check_early(index, write=False):
     materials' act and is not in KNOWN, the findings recorded when the check came in (the sweep is #2512's backlog). A
     known finding that is gone is reported so the list can shrink (--write-known); it does not fail."""
     cur = {(it, a, n): (f, k) for f, _, it, a, n, k in audit(index, with_globs=True)}
-    if write:
-        with open(KNOWN, "w", encoding="utf-8", newline="") as out:
-            out.write("# Rows ledgered before their materials' act, known when the check came in (#1652); the sweep is\n"
-                      "# #2512. act_audit.py --check fails on any finding not listed here. family, item, row, act, material act\n")
-            for (it, a, n), (f, k) in sorted(cur.items(), key=lambda x: (x[1][0], x[0])):
-                out.write(f"{f}\t{it}\t{k}\t{a}\t{n}\n")
-        print(f"wrote {os.path.relpath(KNOWN, ROOT)}: {len(cur)} findings")
-        return 0
-    known = set()
+    known = {}  # (item, act, material act) -> reason ("" when none is given yet)
     if os.path.exists(KNOWN):
         for line in open(KNOWN, encoding="utf-8"):
             if line.strip() and not line.startswith("#"):
-                _, it, _, a, n = line.rstrip("\n").split("\t")
-                known.add((it, int(a), int(n)))
-    new = sorted(set(cur) - known)
-    gone = sorted(known - set(cur))
+                _, it, _, a, n, *why = line.rstrip("\n").split("\t")
+                known[(it, int(a), int(n))] = why[0] if why else ""
+    if write:
+        with open(KNOWN, "w", encoding="utf-8", newline="") as out:
+            out.write("# Rows ledgered before their materials' act, left on purpose (#1652, #2512). act_audit.py --check fails\n"
+                      "# on any finding not listed here. family, item, row, act, material act, reason\n")
+            for (it, a, n), (f, k) in sorted(cur.items(), key=lambda x: (x[1][0], x[0])):
+                why = known.get((it, a, n), "")
+                out.write(f"{f}\t{it}\t{k}\t{a}\t{n}" + (f"\t{why}" if why else "") + "\n")
+        print(f"wrote {os.path.relpath(KNOWN, ROOT)}: {len(cur)} findings, "
+              f"{sum(1 for x in cur if not known.get(x))} without a reason")
+        return 0
+    new = sorted(set(cur) - set(known))
+    gone = sorted(set(known) - set(cur))
     for it, a, n in new:
         f, k = cur[(it, a, n)]
         print(f"early: {it} ({f}, {k} row) is ledgered at Act {a}; its recipes' inputs open at Act {n} "
