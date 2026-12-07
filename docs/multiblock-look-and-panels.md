@@ -106,6 +106,20 @@ A **Works** page in the Ledger (Ian's "tables over cards") lists every machine y
 what it lacks. Sort and filter by column (a reversible filter, applied at once), and one click on a row marks the
 machine in the world with a beam or opens its panel if it's in reach. It reads from the same data the panel does.
 
+As built ([#2553](https://github.com/cybersicilian/exilecraft/issues/2553)): the **Works** page sits in the Home chapter
+(`ledger/client/WorksPage`) and shows once you own a machine. It is one table across the spread: the left page has
+state, machine, place and what it makes; the right page has rate (output per minute over the Record's last five
+minutes), what it lacks (the why-mark's wanted stack, else the why in red), upgrades fitted of slots, mark and panel.
+It is sorted by state at first: starved, blocked, too hot, idle, working. A click on a column head sorts by it, and a
+second click reverses it. The search line finds name, place, state, why, made and lacking items; filters are state
+(or all stopped), within 128 blocks, and mine. A click on a row opens the panel within the panel's reach, else turns
+the machine's beam on or off (`multiblock/works/client/WorksBeam`: a gilt column seen through walls, for you alone,
+out after five minutes or when you get there). The index (`multiblock/works/WorksIndex`, world saved data) keys each
+machine to its owner's character: forming (`FormService`) and placing a block that hosts a panel claim it, and opening
+the panel of one nobody owns adopts it (machines from before the page). Housemates see each other's machines. A
+machine whose chunk isn't loaded shows what was last seen of it; one whose cell is read loaded with no host left
+drops off.
+
 ### Functional, in general
 
 The rule for every screen from here: **a readout comes with its control**. If a screen tells you something you'd act

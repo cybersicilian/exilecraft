@@ -31,6 +31,7 @@ public final class LedgerClient {
     private LedgerClient() {}
 
     public static void init(IEventBus modBus) {
+        WorksPage.install();   // the Works page's lists (#2553)
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(OPEN));
         Ledger.onPages = p -> {
             latest = LedgerView.read(p.data());

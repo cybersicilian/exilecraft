@@ -94,7 +94,7 @@ public final class FormService {
             if (result.isEmpty()) continue;
             switch (result.get()) {
                 case FormSearch.Found f -> {
-                    if (form(level, struck, c, f.placement())) return Outcome.FORMED;
+                    if (form(level, struck, c, f.placement(), player)) return Outcome.FORMED;
                 }
                 case FormSearch.Missing m -> {
                     if (best == null || m.cells().size() < best.cells().size()) { best = m; bestFor = c; }
@@ -135,7 +135,7 @@ public final class FormService {
         return out;
     }
 
-    private static boolean form(ServerLevel level, BlockPos struck, Candidate c, FormSearch.Placement p) {
+    private static boolean form(ServerLevel level, BlockPos struck, Candidate c, FormSearch.Placement p, Player player) {
         BlockPos controller = struck.offset(p.cx(), p.cy(), p.cz());
         FormLayout layout;
         try {
@@ -173,6 +173,7 @@ public final class FormService {
         master.form(c.id(), p.rotation(), c.spec().model(), originals, saved.get(BlockPos.ZERO));
         if (behaviour != null) behaviour.formed(master);
         master.changed();
+        if (player instanceof ServerPlayer sp) com.cybersicilian.exile_core.multiblock.works.Works.claim(sp, controller);   // on its maker's Works page (#2553)
         Cue.burst(level, Vec3.atCenterOf(controller), SoundEvents.ANVIL_USE, 0.8f, 0.8f, ParticleTypes.CLOUD, 16);
         return true;
     }

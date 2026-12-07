@@ -106,6 +106,7 @@ public final class MachinePanels {
 
     public static void init(IEventBus modBus) {
         BlockEntityHost.register(modBus);
+        com.cybersicilian.exile_core.multiblock.works.Works.init(modBus);   // the Ledger's Works page (#2553)
         modBus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
             r.playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg.panel())));
@@ -169,6 +170,7 @@ public final class MachinePanels {
     /** Opens a host's panel for {@code player} and keeps it current. */
     public static void open(ServerPlayer player, MachineHost host) {
         WATCHING.put(player.getUUID(), GlobalPos.of(player.level().dimension(), host.controllerPos().immutable()));
+        com.cybersicilian.exile_core.multiblock.works.Works.adopt(player, host);   // a machine from before Works joins its first user's
         host.refreshPlate();
         ToClient.send(player, new Show(build(host, player, true)));
     }

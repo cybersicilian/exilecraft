@@ -50,7 +50,7 @@ import org.lwjgl.glfw.GLFW;
  * read that width from {@link #pageW()}. Everything a page draws is clipped to the paper. Tooltips are drawn afterwards
  * at the screen's own size. Each page lives in its own class ({@link DiaryPage}, {@link SelfPage}, {@link GrowthPage}, {@link SkillPages},
  * {@link MealsPage}, {@link HomePage}, {@link BodyPage}, {@link LogPages}, {@link BrewsPage}, {@link ChartSpread},
- * {@link HistorySpread}, {@link TonguesSpread}, {@link MarksPage}, {@link LibraryPage}, {@link BestiaryPage}, {@link SpecimenPage}, {@link SettingsPages}).
+ * {@link HistorySpread}, {@link TonguesSpread}, {@link MarksPage}, {@link LibraryPage}, {@link WorksPage}, {@link BestiaryPage}, {@link SpecimenPage}, {@link SettingsPages}).
  */
 public final class LedgerScreen extends Screen {
     // The UI kit: brass, parchment, ink, and Resonance blue for what grows.
@@ -88,7 +88,7 @@ public final class LedgerScreen extends Screen {
     enum Spread {
         DIARY(Chapter.DIARY), TREE(Chapter.DIARY),
         SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF),
-        HOME(Chapter.HOME), MEALS(Chapter.HOME),
+        HOME(Chapter.HOME), MEALS(Chapter.HOME), WORKS(Chapter.HOME),
         SKILLS(Chapter.SKILLS),
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
         BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE),
@@ -132,6 +132,7 @@ public final class LedgerScreen extends Screen {
     private final BrewsPage brewsPage = new BrewsPage();
     private final ProcessesPage processesPage = new ProcessesPage();
     private final MarksPage marksPage = new MarksPage();
+    private final WorksPage worksPage = new WorksPage();
     private final ChartSpread chartSpread = new ChartSpread();
     private final HistorySpread historySpread = new HistorySpread();
     private final CataloguePage cataloguePage = new CataloguePage(this);
@@ -307,6 +308,7 @@ public final class LedgerScreen extends Screen {
             }
             case MEALS -> MealsPage.draw(c);
             case HOME -> HomePage.draw(c);
+            case WORKS -> worksPage.draw(c);
             case BODY -> BodyPage.draw(c);
             case COMPANY -> CompanySpread.draw(c);
             case PLACES -> logPages.places(c);
@@ -394,6 +396,7 @@ public final class LedgerScreen extends Screen {
             case HISTORY -> !HistoryPage.latest.rows().isEmpty();
             case TONGUES -> !TonguesPage.latest.rows().isEmpty();
             case BREWS -> !RememberedBrews.latest.all().isEmpty();
+            case WORKS -> WorksPage.any();
             case CHART -> ChartPage.latest.squares().values().stream().anyMatch(q -> q != ElementChart.Square.EMPTY);
             default -> true;
         };
@@ -444,6 +447,7 @@ public final class LedgerScreen extends Screen {
             case BREWS -> brewsPage.search;
             case PROCESSES -> processesPage.search;
             case HISTORY -> historySpread.search;
+            case WORKS -> worksPage.search;
             default -> settings.search(spread);
         };
     }
