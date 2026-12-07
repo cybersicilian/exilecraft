@@ -29198,6 +29198,10 @@
       "required": false
     },
     {
+      "id": "iceandfire:dragonbone_sword",
+      "required": false
+    },
+    {
       "id": "iceandfire:dragonscale_silver",
       "required": false
     },

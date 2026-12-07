@@ -28,6 +28,10 @@
     "exile_tinkers:troll_weapon_axe",
     "exile_tinkers:troll_weapon_hammer",
     "exile_tinkers:troll_weapon_column",
-    "exile_tinkers:troll_weapon_trunk"
+    "exile_tinkers:troll_weapon_trunk",
+    "exile_tinkers:dragonbone_axe",
+    "exile_tinkers:dragonbone_sword_fire",
+    "exile_tinkers:dragonbone_sword_ice",
+    "exile_tinkers:dragonbone_sword_lightning"
   ]
 }

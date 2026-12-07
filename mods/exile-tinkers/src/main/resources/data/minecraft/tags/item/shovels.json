@@ -1,5 +1,9 @@
 {
   "values": [
-    "exile_tinkers:rootshaper"
+    "exile_tinkers:rootshaper",
+    "exile_tinkers:dragonsteel_fire_shovel",
+    "exile_tinkers:dragonsteel_ice_shovel",
+    "exile_tinkers:dragonsteel_lightning_shovel",
+    "exile_tinkers:dragonbone_shovel"
   ]
 }

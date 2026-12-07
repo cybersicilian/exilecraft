@@ -1,0 +1,18 @@
+{
+  "output": "exile_tinkers:dragonbone_pickaxe",
+  "act": 5,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:pick_head",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:dragonbone"
+    },
+    {
+      "item": "iceandfire:dragonbone"
+    }
+  ]
+}

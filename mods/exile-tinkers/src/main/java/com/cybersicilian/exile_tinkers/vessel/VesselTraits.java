@@ -19,6 +19,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
@@ -43,12 +45,18 @@ import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
  *   <li>Heatsink (scorched stone shaft): your own fire never burns you.</li>
  *   <li>Bright (starglass crystal): bolts light the blocks they pass for a moment.</li>
  *   <li>Unstable (shardglass crystal): the deck plays in a new random order each time round ({@link Vessels#stats}).</li>
+ *   <li>Blighted (born on Ice and Fire's lich and dread queen staffs, #2496): blood spells wither what they hit, one
+ *   level of wither for each level of the trait.</li>
  * </ul>
  */
 public final class VesselTraits {
     public static final ModifierId CONDUCTIVE = trait("conductive"), HALLOWED = trait("hallowed"),
-            HEATSINK = trait("heatsink"), BRIGHT = trait("bright"), UNSTABLE = trait("unstable");
-    static final TagKey<DamageType> LIGHTNING = spellTag("lightning_magic"), HOLY = spellTag("holy_magic");
+            HEATSINK = trait("heatsink"), BRIGHT = trait("bright"), UNSTABLE = trait("unstable"),
+            BLIGHTED = trait("blighted");
+    static final TagKey<DamageType> LIGHTNING = spellTag("lightning_magic"), HOLY = spellTag("holy_magic"),
+            BLOOD = spellTag("blood_magic");
+    /** Blighted: how long a struck foe withers. */
+    static final int BLIGHT_TICKS = 80;
     /** Conductive: how far the leap reaches. */
     static final double LEAP = 6;
     /** Hallowed: how long a struck undead burns. */
@@ -86,22 +94,37 @@ public final class VesselTraits {
         return false;
     }
 
+    /** The highest level of {@code trait} on a vessel in either of {@code who}'s hands (0 if none). */
+    static int level(LivingEntity who, ModifierId trait) {
+        int best = 0;
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack s = who.getItemInHand(hand);
+            if (s.getItem() instanceof VesselItem) best = Math.max(best, ModifierUtil.getModifierLevel(s, trait));
+        }
+        return best;
+    }
+
     /** Whether a vessel stack carries {@code trait} itself. */
     public static boolean has(ItemStack vessel, ModifierId trait) {
         return !vessel.isEmpty() && ModifierUtil.getModifierLevel(vessel, trait) > 0;
     }
 
-    /** Conductive and Hallowed: they answer a spell's hit once its damage has landed. */
+    /** Conductive, Hallowed and Blighted: they answer a spell's hit once its damage has landed. */
     private static void onHurt(LivingDamageEvent.Post e) {
         DamageSource src = e.getSource();
         if (!(src.getEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0) return;
         answer(p, e.getEntity(), src, e.getNewDamage(), src.is(LIGHTNING), src.is(HOLY));
     }
 
-    /** {@code p}'s spell hit {@code hit} for {@code amount}: Conductive leaps a lightning hit, Hallowed burns a holy one. */
+    /**
+     * {@code p}'s spell hit {@code hit} for {@code amount}: Conductive leaps a lightning hit, Hallowed burns a holy one,
+     * Blighted withers on a blood one.
+     */
     static void answer(ServerPlayer p, LivingEntity hit, DamageSource src, float amount, boolean lightning, boolean holy) {
         if (lightning && !leaping && holds(p, CONDUCTIVE)) leap(p, hit, src, amount);
         if (holy && hit.getType().is(EntityTypeTags.UNDEAD) && holds(p, HALLOWED)) hit.igniteForSeconds(HOLY_BURN);
+        int blight = src.is(BLOOD) ? level(p, BLIGHTED) : 0;
+        if (blight > 0) hit.addEffect(new MobEffectInstance(MobEffects.WITHER, BLIGHT_TICKS, blight - 1), p);
     }
 
     /** Conductive: the same hit, once, on the nearest other living thing in reach (never the caster). */

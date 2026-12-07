@@ -27,6 +27,13 @@
     "exile_tinkers:ghost_sword",
     "exile_tinkers:dread_sword",
     "exile_tinkers:dread_knight_sword",
-    "exile_tinkers:dread_queen_sword"
+    "exile_tinkers:dread_queen_sword",
+    "exile_tinkers:dragonbone_pickaxe",
+    "exile_tinkers:dragonbone_axe",
+    "exile_tinkers:dragonbone_shovel",
+    "exile_tinkers:dragonbone_hoe",
+    "exile_tinkers:dragonbone_sword_fire",
+    "exile_tinkers:dragonbone_sword_ice",
+    "exile_tinkers:dragonbone_sword_lightning"
   ]
 }

@@ -74,8 +74,35 @@ TOOLS.update({
                             "Troll Column", "A stone column for a club."),
     "troll_weapon_trunk": ("cleaver", ["tconstruct:jagged"], 3, "smithing", [ia("troll_tusk"), ia("troll_tusk")],
                            "Troll Trunk", "A whole trunk for a club."),
+    # the rest of the pieces (#2496, every piece per #1497): dragonbone's tools and bow, the blooded swords
+    "dragonbone_bow": ("longbow", ["tconstruct:power"], 5, "smithing", [ia("dragonbone"), ia("dragonbone"), ia("dragonscales")],
+                       "Dragonbone Bow", "Bone that bends and does not break; its arrows strike harder."),
 })
-SWINGS = {"sword": "sword", "dagger": "dagger", "hand_axe": "axe", "broad_axe": "axe", "sledge_hammer": "hammer"}
+DRAGONBONE_BASE = {"pickaxe": "pickaxe", "axe": "hand_axe", "shovel": "pickadze", "hoe": "kama"}
+for kind, base in DRAGONBONE_BASE.items():
+    TOOLS[f"dragonbone_{kind}"] = (base, ["tconstruct:sturdy"], 5, "smithing", [ia("dragonbone"), ia("dragonbone")],
+                                   f"Dragonbone {kind.capitalize()}", "Bone that does not break against stone or hide.")
+for el in ELEMENTS:
+    TOOLS[f"dragonbone_sword_{el}"] = (
+        "sword", ["tconstruct:sturdy"] + WEAPON_TRAIT[el], 5, "smithing",
+        [ia("dragonbone"), ia("dragonbone"), ia(f"{el}_dragon_blood")],
+        f"Dragonbone Sword ({el.capitalize()})", f"Bone blooded in {'an' if el[0] in 'aeiou' else 'a'} {el} dragon's blood. {VERB[el]}")
+# Death worm gauntlets (#2496): the worm's tongue on a fishing rod's frame; it hooks a creature and drags it in
+for c in ("red", "white", "yellow"):
+    TOOLS[f"deathworm_gauntlet_{c}"] = (
+        "fishing_rod", ["tconstruct:fishing"], 2, "smithing",
+        [ia("deathworm_tounge"), ia(f"deathworm_chitin_{c}"), ia(f"deathworm_chitin_{c}")],
+        f"Death Worm Gauntlet ({c.capitalize()})", "Lashes out a worm's tongue that hooks a creature and drags it in.")
+
+# --- staffs: vessels (exile_tinkers:staff's parts), two-handed, casting the deck laid in them; born Blighted
+STAFFS = {
+    "lich_staff": (["exile_tinkers:blighted"], 6, "arcana", [ia("dread_shard"), ia("dread_shard"), ia("dread_shard")],
+                   "Lich Staff", "A staff: casts the deck laid in it. Blood spells wither what they hit."),
+    "dread_queen_staff": ([("exile_tinkers:blighted", 2)], 6, "arcana",
+                          [ia("dread_shard"), ia("dread_shard"), ia("dread_key")], "Dread Queen's Staff",
+                          "A staff: casts the deck laid in it. Blood spells wither what they hit, hard."),
+}
+SWINGS = {"sword": "sword", "fishing_rod": None, "dagger": "dagger", "hand_axe": "axe", "broad_axe": "axe", "sledge_hammer": "hammer"}
 
 # --- armour sets: set -> (piece names by slot, born traits, act, skill, fittings, lang name, description)
 ARMOUR = {}
@@ -122,7 +149,8 @@ def define(base, traits, slots):
     for m in mods:
         if m["type"] == "tconstruct:modifier_slots":
             m["slots"] = slots
-    mods.append({"type": "tconstruct:traits", "traits": [{"name": t, "level": 1} for t in traits]})
+    mods.append({"type": "tconstruct:traits", "traits": [
+        {"name": t, "level": 1} if isinstance(t, str) else {"name": t[0], "level": t[1]} for t in traits]})
     d["modules"] = mods
     return d
 
@@ -152,17 +180,30 @@ def main():
     tc_defs = os.path.join(TC, "data/tconstruct/tinkering/tool_definitions")
     lang = {}
     for name, (base, traits, act, skill, fit, title, desc) in TOOLS.items():
-        d = define(read(os.path.join(tc_defs, base + ".json")), traits, {"upgrades": 2})
+        d = define(read(os.path.join(tc_defs, base + ".json")), traits,
+                   {"upgrades": 1} if base == "longbow" else {"upgrades": 2})
         w(f"data/exile_tinkers/tinkering/tool_definitions/{name}.json", d)
         plan(name, d, act, skill, fit)
         w(f"assets/exile_tinkers/models/item/{name}.json", {"parent": f"{I}:item/{name}"})
         join_tags(f"exile_tinkers:{name}", os.path.join(TC, "data"), f"tconstruct:{base}")
-        if base in SWINGS:
+        if SWINGS.get(base):
             w(f"data/exile_tinkers/weapon_attributes/{name}.json", {"parent": f"bettercombat:{SWINGS[base]}"})
         lang[f"item.exile_tinkers.{name}"] = title
         lang[f"item.exile_tinkers.{name}.description"] = desc
-    divine_model = read(os.path.join(R, "assets/exile_tinkers/tinkering/armor_models/divine.json"))
     own = os.path.join(R, "data")
+    for name, (traits, act, skill, fit, title, desc) in STAFFS.items():
+        d = define(read(os.path.join(own, "exile_tinkers/tinkering/tool_definitions/staff.json")), traits, {"upgrades": 2})
+        w(f"data/exile_tinkers/tinkering/tool_definitions/{name}.json", d)
+        plan(name, d, act, skill, fit)
+        w(f"assets/exile_tinkers/models/item/{name}.json", {"parent": f"{I}:item/{name}"})
+        join_tags(f"exile_tinkers:{name}", own, "exile_tinkers:staff")
+        lang[f"item.exile_tinkers.{name}"] = title
+        lang[f"item.exile_tinkers.{name}.description"] = desc
+    lang["modifier.exile_tinkers.blighted"] = "Blighted"
+    lang["modifier.exile_tinkers.blighted.flavor"] = "The dead's own rot"
+    lang["modifier.exile_tinkers.blighted.description"] = ("On a wand or staff: blood spells wither what they hit for 4 "
+                                                           "seconds, one level of wither for each level.")
+    divine_model = read(os.path.join(R, "assets/exile_tinkers/tinkering/armor_models/divine.json"))
     for set_name, (pieces, traits, act, skill, fit, title, desc) in ARMOUR.items():
         w(f"assets/exile_tinkers/tinkering/armor_models/{set_name}.json", divine_model)
         for slot, piece in pieces.items():
@@ -185,6 +226,7 @@ def main():
 if __name__ == "__main__":
     if sys.argv[1] == "--names":
         print("TOOLS", list(TOOLS))
+        print("STAFFS", list(STAFFS))
         print("SETS", {k: list(v[0].values()) for k, v in ARMOUR.items()})
         sys.exit(0)
     TC, R = sys.argv[1], sys.argv[2]

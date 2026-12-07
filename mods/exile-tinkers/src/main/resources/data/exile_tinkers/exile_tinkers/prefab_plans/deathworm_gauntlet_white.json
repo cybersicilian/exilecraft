@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:deathworm_gauntlet_white",
+  "act": 2,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bow_limb",
+    "tconstruct:bowstring",
+    "tconstruct:arrow_head"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:deathworm_tounge"
+    },
+    {
+      "item": "iceandfire:deathworm_chitin_white"
+    },
+    {
+      "item": "iceandfire:deathworm_chitin_white"
+    }
+  ]
+}
