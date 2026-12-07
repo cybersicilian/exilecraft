@@ -6,10 +6,15 @@ import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.List;
 import java.util.function.Supplier;
@@ -37,8 +42,12 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * {@link com.cybersicilian.exile.rules.Curing} rule in the room the chamber makes. Point at a chain: a salted cut or a
  * cheese wheel hangs on it, an empty hand takes down its most-cured cut; a full chain knocks. Unformed, every hook's
  * cut drops under its chain. The master checks about every ten seconds and reads the room once a day.
+ *
+ * <p>Panel (#2582): the wall left of the door is the control part, its plate the hooks filled and the cuts cured
+ * ({@link CuringPanel}). Its Take setting makes an empty hand on a chain take down only cured cuts. The Record counts
+ * cuts taken down cured.
  */
-public final class CuringChamber implements FormedBehaviour {
+public final class CuringChamber implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "curing_chamber");
     /** The chain cells' part name in the definition. */
     public static final String HOOKS = "hooks";
@@ -79,8 +88,14 @@ public final class CuringChamber implements FormedBehaviour {
             level.playSound(null, chain, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8f, 0.9f);
         } else {
             rack.advance(today, room(m, level));
-            ItemStack cut = rack.takeDown(level, cook);
-            if (cut.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            boolean readyOnly = CuringPanel.readyOnly(m);
+            ItemStack cut = readyOnly ? rack.takeDown(level, cook, s -> true, true) : rack.takeDown(level, cook);
+            if (cut.isEmpty()) {
+                if (!readyOnly || rack.marks(false).isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                if (cook != null) Cue.no(cook, chain, Why.TIME);   // set to cured only, and nothing here is cured yet
+                return ItemInteractionResult.CONSUME;
+            }
+            if (cut.has(ExileFood.CURED.get())) MachineRecord.add(m, 1);
             if (!player.getInventory().add(cut)) player.drop(cut, false);
             level.playSound(null, chain, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 0.6f, 1.1f);
         }
@@ -135,8 +150,27 @@ public final class CuringChamber implements FormedBehaviour {
         m.data().remove(ChamberRacks.RACKS);
     }
 
+    // ---- Panel and plate (#2582; CuringPanel) ------------------------------------------------------------------
+
+    @Override
+    public List<MachinePanel.Gauge> gauges(FormedMachine m) { return CuringPanel.gauges(m); }
+
+    @Override
+    public MachinePanel.State state(FormedMachine m) { return CuringPanel.state(m); }
+
+    @Override
+    public MachinePanel.Flow flow(FormedMachine m) { return CuringPanel.flow(m); }
+
+    @Override
+    public List<MachineSettings.Def> settings() { return CuringPanel.SETTINGS; }
+
+    @Override
+    public boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
+        return CuringPanel.act(m, player, action, arg, value);
+    }
+
     /** The chamber's room: read under its first chain, in the space the cuts hang in. */
-    private static Supplier<Spoilage.Storage> room(FormedMachine m, Level level) {
+    static Supplier<Spoilage.Storage> room(FormedMachine m, Level level) {
         BlockPos under = m.layout().cellsOf(HOOKS).stream().findFirst().map(m::worldPos).orElse(m.controllerPos()).below();
         return () -> RoomClimates.at(level, under, RoomClimate.AVERAGE_SUN).storage();
     }

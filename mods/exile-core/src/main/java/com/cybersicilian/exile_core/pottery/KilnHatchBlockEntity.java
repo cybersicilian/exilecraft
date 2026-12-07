@@ -56,6 +56,11 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     private final List<ItemStack> fuel = new ArrayList<>();
     private int energy, kindling, burnLeft, burnTotal;
     private boolean fired;
+    /**
+     * The damper shut (#2582): a formed kiln held from its panel, or by its redstone setting. A lit firing stops counting
+     * down and funnels neither load nor unload it; hands still do. Set by {@code KilnForm}.
+     */
+    private boolean damped;
     /** The chamber when last scanned (synced so the renderer can lay pieces on its floor). */
     @Nullable private Chamber.Box box;
     /** The upgrades on the walls, read at each scan. */
@@ -74,6 +79,38 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     int energy() { return energy; }
     int kindling() { return kindling; }
     public float progress() { return burnTotal <= 0 ? 0f : 1f - (float) burnLeft / burnTotal; }
+
+    // --- read by the formed kiln's panel (#2582, KilnPanel) -----------------------------------------------------
+
+    /** The fuel packed in, one stack per kind. */
+    public List<ItemStack> fuel() { return fuel; }
+
+    /** Pieces in against the chamber's room. */
+    public int pieceCount() { return count(); }
+
+    public int room() { return capacity(); }
+
+    /** Ticks of firing left (0 unlit). */
+    public int burnLeft() { return burnLeft; }
+
+    public boolean damped() { return damped; }
+
+    /** Shuts or opens the damper; false when it already stood so. */
+    public boolean damp(boolean shut) {
+        if (damped == shut) return false;
+        damped = shut;
+        changed();
+        return true;
+    }
+
+    /** Fired stack {@code index} out, or empty (unfired, or no such stack). */
+    public ItemStack takeFired(int index) {
+        if (!fired || index < 0 || index >= pieces.size()) return ItemStack.EMPTY;
+        ItemStack s = pieces.remove(index);
+        if (pieces.isEmpty()) fired = false;
+        changed();
+        return s;
+    }
 
     private int count() {
         int n = 0;
@@ -319,7 +356,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     // --- burning ----------------------------------------------------------------------------------------------
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, KilnHatchBlockEntity kiln) {
-        if (!state.getValue(LIT)) return;
+        if (!state.getValue(LIT) || kiln.damped) return;   // damped: the firing waits where it is (#2582)
         if (level.getGameTime() % 100 == 0) {
             Chamber.Scan s = kiln.scan();
             if (s == null || !s.formed()) {
@@ -423,7 +460,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         }
 
         @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if (slot != 0 || stack.isEmpty() || lit() || fired || level == null) return stack;
+            if (slot != 0 || stack.isEmpty() || lit() || fired || damped || level == null) return stack;
             if (FuelTable.burnable(stack) && !pieces.isEmpty()) {
                 int e = FuelTable.energy(stack), need = need();
                 boolean takes = FireRules.accepts(energy, e, need) || (FuelTable.kindling(stack) && kindling < FuelTable.kilnMinKindling());
@@ -449,7 +486,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         }
 
         @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (!fired || slot == 0 || slot > pieces.size() || amount <= 0) return ItemStack.EMPTY;
+            if (!fired || damped || slot == 0 || slot > pieces.size() || amount <= 0) return ItemStack.EMPTY;
             ItemStack s = pieces.get(slot - 1);
             ItemStack out = s.copyWithCount(Math.min(amount, s.getCount()));
             if (!simulate) {
@@ -478,6 +515,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         tag.putInt("burn_left", burnLeft);
         tag.putInt("burn_total", burnTotal);
         tag.putBoolean("fired", fired);
+        tag.putBoolean("damped", damped);
         if (box != null) {
             tag.putIntArray("box", new int[] {box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()});
         }
@@ -493,6 +531,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         burnLeft = tag.getInt("burn_left");
         burnTotal = tag.getInt("burn_total");
         fired = tag.getBoolean("fired");
+        damped = tag.getBoolean("damped");
         int[] b = tag.getIntArray("box");
         box = b.length == 6 ? new Chamber.Box(b[0], b[1], b[2], b[3], b[4], b[5]) : null;
     }

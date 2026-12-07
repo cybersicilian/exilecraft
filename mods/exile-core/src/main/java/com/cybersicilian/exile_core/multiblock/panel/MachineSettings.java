@@ -58,6 +58,12 @@ public final class MachineSettings {
         return powered(machine) == (redstone == 1);
     }
 
+    /** The State band for a machine {@link #running} stops: held from its panel, or waiting on its redstone setting (#2582). */
+    public static MachinePanel.State stopped(FormedMachine machine) {
+        String why = get(machine, RUN) == 1 ? "held" : "signal";
+        return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable("exile_core.machine.why." + why));
+    }
+
     /** Whether any cell the machine covers has a redstone signal coming in. */
     public static boolean powered(FormedMachine machine) {
         Level level = machine.level();

@@ -74,6 +74,12 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     private UpgradeSearch.Result ups = UpgradeSearch.Result.NONE;
     /** Fuel burned under blast, carried as a fraction so an efficiency upgrade can burn part of a unit a tick. */
     private double burnDebt;
+    /**
+     * The tuyere shut (#2582): a formed bloomery held from its panel, or by its redstone setting. No blast reaches the
+     * hearth, the bellows push nothing, and chutes and funnels neither charge nor tap it; hands still do. Set by
+     * {@code BloomeryForm}.
+     */
+    private boolean shut;
     private final IItemHandler handler = new Handler();
 
     public BlastFurnaceBlockEntity(BlockPos pos, BlockState state) {
@@ -83,6 +89,44 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     public double celsius() { return celsius; }
     public int height() { return height; }
     public IItemHandler handler() { return handler; }
+
+    // --- read by the formed bloomery's panel (#2582, BloomeryPanel) ---------------------------------------------
+
+    List<ItemStack> charge() { return charge; }
+
+    List<ItemStack> metal() { return metal; }
+
+    int fuel() { return fuel; }
+
+    static int maxFuel() { return MAX_FUEL; }
+
+    int blast() { return blast; }
+
+    /** Ore it holds against what the shaft takes. */
+    int chargeCount() { return charged(); }
+
+    int chargeRoom() { return upgrades().scaled(BlastRules.capacity(height)); }
+
+    boolean shut() { return shut; }
+
+    /** How far the ore now in the hearth is to its next ingot, 0 to 1. */
+    float smeltProgress() { return Math.min(1f, work / (float) Math.max(1, upgrades().ticks(BlastRules.SMELT_TICKS))); }
+
+    /** Shuts or opens the tuyere; false when it already stood so. */
+    boolean shut(boolean closed) {
+        if (shut == closed) return false;
+        shut = closed;
+        if (closed) blast = 0;
+        changed();
+        return true;
+    }
+
+    /** Taps metal stack {@code index} for {@code who}, or empty. */
+    ItemStack tap(Worker who, int index) {
+        if (index < 0 || index >= metal.size()) return ItemStack.EMPTY;
+        if (index > 0) metal.add(0, metal.remove(index));
+        return tap(who);
+    }
 
     private int charged() {
         int n = 0;
@@ -157,6 +201,10 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
 
     /** One pump of the bellows; false when there is no shaft to blow through. */
     public boolean pump(Worker who) {
+        if (shut) {   // the tuyere is shut from the panel (#2582)
+            who.cue(p -> Cue.no(p, worldPosition, Why.BUSY));
+            return false;
+        }
         Chamber.Scan s = scan();
         if (!s.formed()) {
             who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));
@@ -271,7 +319,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     public static void serverTick(Level level, BlockPos pos, BlockState state, BlastFurnaceBlockEntity be) {
         long t = level.getGameTime();
         if (t % 40 == 0) be.scan();
-        if (t % 10 == 0) be.takeFalling();
+        if (t % 10 == 0 && !be.shut) be.takeFalling();
         boolean blowing = be.blast > 0 && be.fuel > 0 && be.formed();
         if (be.blast > 0) be.blast--;
         if (blowing) {
@@ -344,14 +392,14 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         }
 
         @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if (slot != 0) return stack;
+            if (slot != 0 || shut) return stack;
             if (height == 0) scan();
             int took = take(stack, simulate);
             return took <= 0 ? stack : stack.copyWithCount(stack.getCount() - took);
         }
 
         @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (slot == 0 || slot > metal.size() || amount <= 0) return ItemStack.EMPTY;
+            if (slot == 0 || shut || slot > metal.size() || amount <= 0) return ItemStack.EMPTY;
             ItemStack s = metal.get(slot - 1);
             ItemStack out = s.copyWithCount(Math.min(amount, s.getCount()));
             if (!simulate) {
@@ -378,6 +426,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         tag.putInt("blast", blast);
         tag.putInt("work", work);
         tag.putInt("height", height);
+        tag.putBoolean("shut", shut);
         tag.putDouble("celsius", celsius);
     }
 
@@ -390,6 +439,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         blast = tag.getInt("blast");
         work = tag.getInt("work");
         height = tag.getInt("height");
+        shut = tag.getBoolean("shut");
         celsius = tag.contains("celsius") ? tag.getDouble("celsius") : BlastRules.AMBIENT;
     }
 

@@ -69,6 +69,15 @@ machines all read the same way. Icons and figures, words on hover (docs/feedback
 | **Crew** | Townsfolk working it, their skill | Assign or release |
 | **Record** | Output over the last 20 minutes as a sparkline | — |
 
+Panels as built ([#2552](https://github.com/cybersicilian/exilecraft/issues/2552),
+[#2582](https://github.com/cybersicilian/exilecraft/issues/2582)): the trip-hammer forge, then the kiln (plate over
+the hatch; Hold shuts the damper), the bloomery (plate on the bellows ring's front; Hold shuts the tuyere), the
+greenhouse (plate on the stove; Hold banks the stove, Vent opens the roof) and the curing chamber (plate left of the
+door; Take picks most-cured or cured-only for an empty hand). In Flow a click takes a stack, a right-click puts in the
+main-hand stack, a shift-click locks a slot; in Recipe a click picks, a right-click moves earlier, a shift-click holds
+(`MachinePanels.TAKE`...`RAISE`, each machine answering in `MachinePanelSource.act`). IE's kept machines are not
+FormedMachines, so they need their own host for the plate and panel; that is still open.
+
 ### Works: one table for the base
 
 A **Works** page in the Ledger (Ian's "tables over cards") lists every machine you own: name, place, state, rate,

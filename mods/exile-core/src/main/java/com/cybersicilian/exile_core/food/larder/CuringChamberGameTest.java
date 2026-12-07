@@ -14,6 +14,8 @@ import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -43,7 +45,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * forming hammer; a salted cut hangs on a chain (an unsalted one doesn't); three cellar days cure it and it comes down
  * Cured; breaking a wall unforms it, gives the chain back and drops the cut still hanging. The days are given to the
  * chamber directly ({@link CuringChamber#advance}), as the room read is the larder's and has its own tests. Without
- * the definition or any hammer the test passes as skipped.
+ * the definition or any hammer the test passes as skipped. The panel (#2582): the plate by the door shows the hooks
+ * filled, and set to take cured cuts only, an empty hand leaves an uncured cut hanging.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -84,6 +87,15 @@ public final class CuringChamberGameTest {
             behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, salted, hit);
             behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, salted, hit);
             h.assertTrue(salted.isEmpty(), "two salted cuts hang on one chain");
+
+            MachinePlates.refresh(master);
+            Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
+            h.assertTrue(plate.isPresent(), "the wall by the door carries the chamber's plate");
+            h.assertTrue(plate.get().gauges().size() == 2 && plate.get().gauges().get(0).share() > 0f, "the plate shows the hooks filled");
+            MachineSettings.set(master, CuringPanel.TAKE, 1);
+            behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
+            h.assertFalse(player.getInventory().items.stream().anyMatch(s -> s.is(Items.BEEF)), "set to cured only, an uncured cut stays up");
+            MachineSettings.set(master, CuringPanel.TAKE, 0);
 
             CuringChamber.advance(master, FoodStacks.today(level) + 3, () -> Spoilage.Storage.CELLAR);
             behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);

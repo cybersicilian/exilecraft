@@ -56,6 +56,15 @@ public final class MachinePanels {
     static final int REFRESH_TICKS = 10;
     static final int MAX_GHOSTS = 8;
     public static final String CLOSE = "close", SETTING = "setting", WHY = "why", GHOST = "ghost";
+    /**
+     * The Flow and Recipe bands' acts, which go to the machine's {@link MachinePanelSource#act} (#2582). Flow: {@code arg}
+     * is {@link #IN} or {@link #OUT}, {@code value} the buffer's index; {@link #TAKE} takes its stack to the player,
+     * {@link #PUT} puts the player's main-hand stack in, {@link #LOCK} locks or frees the slot. Recipe: {@code value} is
+     * the queue index; {@link #PICK} makes it the current recipe, {@link #RECIPE_LOCK} holds or frees the current one,
+     * {@link #RAISE} moves it one place earlier.
+     */
+    public static final String TAKE = "take", PUT = "put", LOCK = "lock", PICK = "pick", RECIPE_LOCK = "recipe_lock", RAISE = "raise";
+    public static final String IN = "in", OUT = "out";
 
     /** Server to client: the panel, opening it or refreshing the one open. */
     public record Show(MachinePanel panel) implements CustomPacketPayload {
@@ -183,6 +192,11 @@ public final class MachinePanels {
                 source.map(s -> s.recipe(m)).orElse(MachinePanel.Recipe.NONE),
                 MachineSettings.shown(m, source.map(MachinePanelSource::settings).orElse(List.of())),
                 upgradeBand(m), source.map(s -> s.crew(m)).orElse(List.of()), MachineRecord.series(m), opens);
+    }
+
+    /** Hands a stack taken from a machine to the player: into the inventory, or at their feet when it is full. */
+    public static void give(ServerPlayer player, ItemStack stack) {
+        if (!stack.isEmpty() && !player.getInventory().add(stack)) player.drop(stack, false);
     }
 
     /** A machine's name: {@code <ns>.multiblock.<path>}. */

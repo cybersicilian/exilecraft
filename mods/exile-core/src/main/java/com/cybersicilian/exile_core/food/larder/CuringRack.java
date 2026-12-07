@@ -18,6 +18,7 @@ import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -141,6 +142,20 @@ public final class CuringRack {
     public ItemStack takeDown(Level level, @Nullable ServerPlayer cook) {
         int i = Curing.pick(hooks);
         return i < 0 ? ItemStack.EMPTY : unhook(i, level, cook);
+    }
+
+    /**
+     * Takes down the most-cured cut that {@code which} accepts (#2582, the curing chamber's panel and its "cured only"
+     * setting); with {@code readyOnly}, only a cured cut or a wheel (a wheel never cures, it only ages). Empty when none.
+     */
+    public ItemStack takeDown(Level level, @Nullable ServerPlayer cook, Predicate<ItemStack> which, boolean readyOnly) {
+        int best = -1;
+        for (int i = 0; i < hooks.length; i++) {
+            Curing.Hook h = hooks[i];
+            if (h == null || !which.test(cuts[i]) || readyOnly && !h.cured() && !cheese(cuts[i])) continue;
+            if (best < 0 || h.coolDays() > hooks[best].coolDays()) best = i;
+        }
+        return best < 0 ? ItemStack.EMPTY : unhook(best, level, cook);
     }
 
     /** Everything on the hooks, taken down with no cook. */

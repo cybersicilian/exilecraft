@@ -8,6 +8,9 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -26,11 +29,16 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * The formed greenhouse (#2381): it holds a climate ({@link Greenhouse}). Fuel used on the {@code stove} part burns
- * for a while; the burn is a deadline in the machine's data ({@link #BURNS_UNTIL}), so the master never ticks. The
- * {@code vent} is a kept trapdoor the player opens by hand. Later rungs (Act 6 lamps, Act 7 sealed and clean, the
- * Hydroponic Bay) join as parts of the same templates.
+ * for a while; the burn is a deadline in the machine's data ({@link #BURNS_UNTIL}). The {@code vent} is a kept
+ * trapdoor the player opens by hand. Later rungs (Act 6 lamps, Act 7 sealed and clean, the Hydroponic Bay) join as
+ * parts of the same templates.
+ *
+ * <p>Panel (#2582): the stove is the control part, its plate the held climate and the burn ({@link GreenhousePanel}).
+ * The master ticks only to make the panel's settings true ({@link GreenhousePanel#apply}, every
+ * {@link GreenhousePanel#CHECK_TICKS}) and keep the plate current: Hold or the redstone rule banks the stove, Vent
+ * opens or shuts the roof.
  */
-final class GreenhouseBehaviour implements FormedBehaviour {
+final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
     /** Game time the stove's burn ends, in {@link FormedMachine#data()} (the renderer may draw the fire from it). */
     static final String BURNS_UNTIL = "burns_until";
     static final String STOVE = "stove", VENT = "vent";
@@ -53,6 +61,31 @@ final class GreenhouseBehaviour implements FormedBehaviour {
         FuelTable.consume(player, stack);
         level.playSound(null, m.controllerPos(), SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 1.0f, 0.9f);
         return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
+    public boolean ticks() { return true; }
+
+    @Override
+    public void serverTick(FormedMachine m) {
+        if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), GreenhousePanel.CHECK_TICKS) == 0) GreenhousePanel.apply(m);
+    }
+
+    @Override
+    public List<MachinePanel.Gauge> gauges(FormedMachine m) { return GreenhousePanel.gauges(m); }
+
+    @Override
+    public MachinePanel.State state(FormedMachine m) { return GreenhousePanel.state(m); }
+
+    @Override
+    public MachinePanel.Flow flow(FormedMachine m) { return GreenhousePanel.flow(m); }
+
+    @Override
+    public List<MachineSettings.Def> settings() { return GreenhousePanel.SETTINGS; }
+
+    @Override
+    public boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
+        return GreenhousePanel.act(this, m, player, action);
     }
 
     @Override

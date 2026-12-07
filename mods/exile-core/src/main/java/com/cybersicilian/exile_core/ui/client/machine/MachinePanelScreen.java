@@ -26,9 +26,21 @@ public final class MachinePanelScreen extends Screen {
     static final int W = 268, HEAD = 22, BAND = 26, H = HEAD + 7 * BAND + 6, LABEL = 62;
     private static final String[] BANDS = {"state", "flow", "recipe", "settings", "upgrades", "crew", "record"};
 
-    /** A spot that says something on hover and may do something on a click. */
-    private record Hit(int x, int y, int w, int h, Component hover, @Nullable Runnable click) {
+    /**
+     * A spot that says something on hover and may do something on a click, a right-click or a shift-click (#2582:
+     * the Flow band takes, puts and locks; the Recipe band picks, raises and locks). {@code hint} is a second hover line
+     * naming those clicks.
+     */
+    private record Hit(int x, int y, int w, int h, Component hover, @Nullable Runnable click, @Nullable Runnable right,
+                       @Nullable Runnable shift, @Nullable Component hint) {
+        Hit(int x, int y, int w, int h, Component hover, @Nullable Runnable click) { this(x, y, w, h, hover, click, null, null, null); }
+
         boolean over(double mx, double my) { return mx >= x && mx < x + w && my >= y && my < y + h; }
+
+        @Nullable Runnable on(int button, boolean shifted) {
+            if (button == 1) return right;
+            return shifted && shift != null ? shift : click;
+        }
     }
 
     private MachinePanel panel;
@@ -93,7 +105,8 @@ public final class MachinePanelScreen extends Screen {
         }
         for (Hit h : hits) {
             if (h.over(mx, my)) {
-                g.renderTooltip(font, h.hover(), mx, my);
+                if (h.hint() == null) g.renderTooltip(font, h.hover(), mx, my);
+                else g.renderComponentTooltip(font, List.of(h.hover(), h.hint()), mx, my);
                 break;
             }
         }
@@ -128,17 +141,20 @@ public final class MachinePanelScreen extends Screen {
             none(g, x, y);
             return;
         }
-        for (MachinePanel.Buffer b : f.in()) x = buffer(g, x, y, b) + 2;
+        for (int i = 0; i < f.in().size(); i++) x = buffer(g, x, y, f.in().get(i), MachinePanels.IN, i) + 2;
         DuskArt.bar(g, x + 4, y + 8, 44, 3, f.progress(), Dusk.GILT, false);
         hits.add(new Hit(x + 3, y + 4, 46, 10, Component.translatable("exile_core.machine.progress", Math.round(f.progress() * 100)), null));
         x += 54;
-        for (MachinePanel.Buffer b : f.out()) x = buffer(g, x, y, b) + 2;
+        for (int i = 0; i < f.out().size(); i++) x = buffer(g, x, y, f.out().get(i), MachinePanels.OUT, i) + 2;
     }
 
-    private int buffer(GuiGraphics g, int x, int y, MachinePanel.Buffer b) {
+    /** One buffer: a click takes its stack, a right-click puts the main-hand stack in, a shift-click locks it (#2582). */
+    private int buffer(GuiGraphics g, int x, int y, MachinePanel.Buffer b, String side, int index) {
         MachineKit.slot(g, font, x, y, b.stack(), b.fill(), b.tint(), b.locked(), false);
         Component hover = b.stack().isEmpty() ? b.hover() : b.stack().getHoverName().copy().append(" · ").append(b.hover());
-        hits.add(new Hit(x, y, MachineKit.SLOT, MachineKit.SLOT, hover, null));
+        hits.add(new Hit(x, y, MachineKit.SLOT, MachineKit.SLOT, hover, () -> send(MachinePanels.TAKE, side, index),
+                () -> send(MachinePanels.PUT, side, index), () -> send(MachinePanels.LOCK, side, index),
+                Component.translatable("exile_core.machine.flow.hint")));
         return x + MachineKit.SLOT;
     }
 
@@ -151,7 +167,10 @@ public final class MachinePanelScreen extends Screen {
         for (int i = 0; i < r.queue().size() && i < 8; i++) {
             ItemStack s = r.queue().get(i);
             MachineKit.slot(g, font, x, y, s, 0f, 0, i == 0 && r.locked(), i == 0);
-            hits.add(new Hit(x, y, MachineKit.SLOT, MachineKit.SLOT, s.getHoverName(), null));
+            int index = i;   // a click picks it, a right-click raises it a place, a shift-click holds the current one (#2582)
+            hits.add(new Hit(x, y, MachineKit.SLOT, MachineKit.SLOT, s.getHoverName(), () -> send(MachinePanels.PICK, "", index),
+                    () -> send(MachinePanels.RAISE, "", index), () -> send(MachinePanels.RECIPE_LOCK, "", index),
+                    Component.translatable("exile_core.machine.recipe.hint")));
             x += MachineKit.SLOT + 3;
         }
     }
@@ -240,10 +259,11 @@ public final class MachinePanelScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        if (button == 0) {
+        if (button == 0 || button == 1) {
             for (Hit h : hits) {
-                if (h.click() != null && h.over(mx, my)) {
-                    h.click().run();
+                Runnable act = h.on(button, hasShiftDown());
+                if (act != null && h.over(mx, my)) {
+                    act.run();
                     if (minecraft != null) minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance
                             .forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1f));
                     return true;

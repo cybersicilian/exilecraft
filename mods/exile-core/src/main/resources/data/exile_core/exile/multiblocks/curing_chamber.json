@@ -1,5 +1,5 @@
 {
-  "_comment": "The curing chamber (#2374; docs/food-systems.md § The curing chamber): the larder's formed upper tier, Act 2. A walled room, 5x5 and 4 high, whose ceiling is a grid of nine chains (H, the hooks: four cuts each, 36 in all, draft). The ridge beam (B) in the roof is the controller; the door is kept, so it still opens. The room is read under the first chain, so the chamber cures by the larder's rule: cool days count, the room and season decide. Formed with any hammer; no model, so the frame's own blocks are drawn and the cuts hang round each chain.",
+  "_comment": "The curing chamber (#2374; docs/food-systems.md § The curing chamber): the larder's formed upper tier, Act 2. A walled room, 5x5 and 4 high, whose ceiling is a grid of nine chains (H, the hooks: four cuts each, 36 in all, draft). The ridge beam (B) in the roof is the controller; the door is kept, so it still opens. The room is read under the first chain, so the chamber cures by the larder's rule: cool days count, the room and season decide. Formed with any hammer; no model, so the frame's own blocks are drawn and the cuts hang round each chain. The wall left of the door at eye height (P) is the control part (#2582): its plate shows the hooks filled and the cuts cured, and opens the panel.",
   "controller": "B",
   "layers": [
     [
@@ -14,7 +14,7 @@
       "WIIIW",
       "WIIIW",
       "WIIIW",
-      "WWDWW"
+      "WPDWW"
     ],
     [
       "WWWWW",
@@ -33,6 +33,15 @@
   ],
   "keys": {
     "W": [
+      "minecraft:mud_bricks",
+      "minecraft:stone_bricks",
+      "minecraft:bricks",
+      "minecraft:cobblestone",
+      "minecraft:packed_mud",
+      "#minecraft:planks",
+      "#minecraft:logs"
+    ],
+    "P": [
       "minecraft:mud_bricks",
       "minecraft:stone_bricks",
       "minecraft:bricks",
@@ -70,7 +79,12 @@
       "H": "hooks",
       "W": "wall",
       "R": "roof",
-      "D": "door"
+      "D": "door",
+      "P": "plate"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
     }
   }
 }
