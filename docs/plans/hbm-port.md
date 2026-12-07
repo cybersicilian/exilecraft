@@ -211,12 +211,12 @@ The fallout layer block is cosmetic and inside the scorch ring only, and rain wa
 - *Protected ground:* home claims (a bed-claimed house, [houses.md](../houses.md)), outpost deeds, town ground (NPC
   towns, Millenaire's and the realms'), boss arenas and ziggurats (`FightBlocks`, `ZigguratProtection`), and the
   structure-guarded blocks.
-- *Default, "shield":* the crater never removes a block on protected ground the device's owner may not build on. The
+- *Outside a war (`war` mode), or in `shield` mode:* the crater never removes a block on protected ground the device's owner may not build on. The
   rays stop at its edge, so a town stands like an island in the crater. Fallout from another player's device settles
   there at a tenth of its level. On land the owner may build on (their own home, their company's outposts, the
   wilderness), the crater and fallout fall in full.
-- *Server choice:* a server config `nukes.claims` = `shield` (default), `war` (shield lifts between companies or houses
-  at war in the realm simulation, R5) or `off`.
+- *Server choice:* a server config `nukes.claims` = `war` (default, Ian 2026-12-07: the shield lifts between companies
+  or houses at war in the realm simulation, R5), `shield` (claims always stand) or `off`.
 - *Towns:* even shielded, a strike on town ground is the worst crime grade: a bounty (`crime/Bounty`), that people's
   and realm's standing crashes, and the realm simulation records an attack, a cause for war.
 - *Warning, so no one dies unseen:* arming takes two steps (load the core, then turn the arming key), and a lit device
@@ -337,11 +337,9 @@ The riskiest unknowns come first: the contamination field everything writes to, 
 | 7 | **Places.** The missile silo and the atomic test range through the structures-from-models pipeline, the crashed bomb to defuse, Artificers lore. Done when both generate on the globe and the test range reads as contaminated | [#2529](https://github.com/cybersicilian/exilecraft/issues/2529) |
 | 8 | **The laser roads and Act 9.** SILEX on the laser grid (Act 8); the ICF; the thermonuclear excavation device. Done when an ICF fed by the laser grid makes electricity, and the device cuts a 112-radius crater within the budget | [#2530](https://github.com/cybersicilian/exilecraft/issues/2530) |
 
-## Ian's calls
+## Ian's calls (settled 2026-12-07)
 
-1. **Nukes on other players' land:** default "shield" (claims stand, fallout a tenth), with `war` as a server option.
-   Should war between houses lift the shield by default?
-2. **Alex's Caves' nuclear bomb** is merged into the gun-type bomb (default). Keep it as a separate cheap device
-   instead?
-3. **The thorium road** in the RBMK needs a thorium ore on the globe's ore table (default: yes, Act 8, the same depths
-   as uranium).
+1. **Nukes on other players' land:** war lifts the shield. `nukes.claims` defaults to `war`; `shield` and `off` stay
+   server options.
+2. **Alex's Caves' nuclear bomb** merges into the gun-type bomb.
+3. **Thorium ore** goes on the globe's ore table at Act 8, at uranium's depths.
