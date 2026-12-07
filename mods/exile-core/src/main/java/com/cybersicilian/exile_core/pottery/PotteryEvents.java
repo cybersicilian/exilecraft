@@ -35,7 +35,8 @@ public final class PotteryEvents {
 
         // lighting a charcoal pit through its top log (not sneaking: it's the igniter's own use). The sealed-pile
         // check needs the world, so it runs on the server; the client lets the use through and gets the result.
-        if (!player.isShiftKeyDown() && face == Direction.UP && held.is(PotteryRegistry.IGNITERS)
+        // A bow drill isn't caught here: its own draw lights the pile (KilnHearths, #2551).
+        if (!player.isShiftKeyDown() && face == Direction.UP && held.is(PotteryRegistry.IGNITERS) && !KilnHearths.drill(held)
                 && clicked.is(PotteryRegistry.CHARCOAL_LOGS) && level.getBlockState(pos.above()).canBeReplaced()) {
             if (!level.isClientSide() && player instanceof ServerPlayer sp && CharcoalPitBlockEntity.tryLight(level, pos, sp)) {
                 if (held.isDamageableItem()) held.hurtAndBreak(1, player, LivingEntity.getSlotForHand(e.getHand()));

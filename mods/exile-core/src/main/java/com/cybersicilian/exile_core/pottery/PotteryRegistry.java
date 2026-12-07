@@ -171,6 +171,7 @@ public final class PotteryRegistry {
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, KILN_HATCH_BE.get(), (be, side) -> be.handler());
         });
         NeoForge.EVENT_BUS.register(new PotteryEvents());
+        KilnHearths.register();
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
             e.addListener(PotteryTables.FORMS_LISTENER);
             e.addListener(PotteryTables.FIRING_LISTENER);

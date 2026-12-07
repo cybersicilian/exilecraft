@@ -114,6 +114,8 @@ public class PitKilnBlock extends BaseEntityBlock {
                 && !FuelTable.burnable(stack);
         boolean fuel = !ignite && !piece && stage <= FUELLED && FuelTable.burnable(stack);
         if (!ignite && !piece && !fuel) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // a bow drill lights it by its draw and roll, as on a campfire (KilnHearths, #2551)
+        if (ignite && KilnHearths.drill(stack)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
         // The same calls a townsperson working the pit makes (Workable.Station; docs/station-work.md).
         Worker who = Worker.of((ServerPlayer) player);

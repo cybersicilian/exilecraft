@@ -8,7 +8,9 @@ import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.KeptUse;
+import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -44,6 +46,12 @@ public final class KilnForm implements FormedBehaviour {
     @Override
     public ItemInteractionResult use(FormedMachine machine, String part, Player player, InteractionHand hand, ItemStack stack,
                                      BlockHitResult hit) {
+        if (FIREBOX.equals(part) && KilnHearths.drill(stack)) {
+            // A drill's draw needs both sides from the start, and the formed cell answers the client at once: it
+            // points at the hatch, which the drill lights by its draw (KilnHearths, #2551).
+            if (player instanceof ServerPlayer sp) KeptUse.pos(machine, HATCH).ifPresent(p -> Cue.mark(sp, p));
+            return ItemInteractionResult.CONSUME;
+        }
         return switch (part) {
             case FIREBOX -> !FormService.isTool(stack) && (stack.is(PotteryRegistry.IGNITERS) || FuelTable.burnable(stack))
                     ? KeptUse.item(machine, HATCH, player, hand, stack, hit)
