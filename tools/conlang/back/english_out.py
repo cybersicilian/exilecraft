@@ -45,6 +45,7 @@ class Out:
     indef: bool = False       # "a" or "an" in front
     evid: str = ""            # "reportedly" and the like, in front of the verb group (an evidential ending)
     two: str = ""             # a dual with no count of its own: "two" before a noun, after a pronoun ("we two")
+    poss: bool = False        # the owner said in front: "the prince's", "the kings'"
 
 
 def spell(o: Out) -> list[str]:
@@ -62,6 +63,8 @@ def spell(o: Out) -> list[str]:
         out.append("the")
     elif o.indef:
         out.append("an" if w[:1].lower() in "aeiou" else "a")
+    if o.poss:
+        w += "'" if o.form == "pl" and w.endswith("s") else "'s"
     out += ["two", w] if o.two == "before" else [w, "two"] if o.two == "after" else [w]
     if o.after:
         out.append(o.after)
@@ -69,6 +72,35 @@ def spell(o: Out) -> list[str]:
         out.append("not")
     if o.cop_after:
         out.append(_aux("be", o.agr))
+    return out
+
+
+def possessives(words: list[tuple[Out, bool, bool]]) -> list[Out]:
+    """English says a lone owner in front (#2195): "the hall of the prince" -> "the prince's hall". Each entry is
+    (word, is_noun, is_owner), an owner being a noun the language marks as the possessor. Only a one-word owner
+    ("the prince", "Einhar") straight after its noun moves, and an owner with an owner of its own keeps its "of"
+    ("the hall of the north's king"); the noun's phrase gives up its "the" and its preposition to the owner, which opens it."""
+    out = [w for w, _, _ in words]
+    for k in range(len(words) - 1, 0, -1):
+        o, _, owner = words[k]
+        nested = k + 1 < len(words) and words[k + 1][2]
+        if not owner or nested or o.prep != "of" or o.indef or o.two or o.after or o.aux or o.neg:
+            continue
+        head, head_noun, _ = words[k - 1]
+        if not head_noun or head.poss or o.cop_after:
+            continue
+        if not (o.art or o.lemma[:1].isupper()):  # "the prince", or a name ("Einhar")
+            continue
+        j = k - 1  # the head phrase opens with "the": on the noun, or on up to two words just in front of it
+        while not out[j].art and j > max(k - 3, 0) and not out[j].prep and not words[j - 1][1]:
+            j -= 1
+        first = out[j]
+        if not first.art or first.aux or first.neg or first.evid or any(x.prep or x.aux for x in out[j + 1:k]):
+            continue
+        o.poss, o.prep, o.comma = True, first.prep, first.comma
+        first.art, first.prep, first.comma = False, "", False
+        out.insert(j, out.pop(k))
+        words.insert(j, words.pop(k))
     return out
 
 
@@ -85,6 +117,8 @@ def _aux(aux: str, agr: str) -> str:
 
 
 def word(lemma: str, form: str, agr: str = "") -> str:
+    if lemma.startswith("<") and form in ("cmp", "sup"):  # a coined adjective nobody has read: "more <kurhol>"
+        return ("more " if form == "cmp" else "most ") + lemma
     if not lemma or not lemma[0].isalpha() or lemma.startswith("<"):
         return lemma
     if lemma == "be":

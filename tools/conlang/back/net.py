@@ -131,7 +131,7 @@ def embed(L: Layout, V, toks: list) -> np.ndarray:
         for k in t.kind:
             if "k_" + k in L.slots:
                 x[i, L.i("k_" + k)] = 1
-        if "slot" in t.kind and not t.kind & {"num", "ord", "name"}:
+        if "slot" in t.kind and not t.kind & {"num", "ord", "name"} and "adj" not in t.lemmas:
             x[i, L.i("k_nounslot")] = 1
         x[i, L.i("m_deriv", DERIVS.index(t.deriv))] = 1
         x[i, L.i("m_tense", TENSES.index(t.tense))] = 1

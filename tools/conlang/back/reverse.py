@@ -26,7 +26,7 @@ from analyse import EVIDS, PERSONAL, POSSESSIVE, Reader, Src, add_dropped, sente
 from clauses import spans, top  # noqa: E402
 from conlang import load  # noqa: E402
 from decide import FIELDS, block_e, decoder, extend, rank  # noqa: E402
-from english_out import AGR, AUX, EVID_WORD, FORMS, Out, render, spell  # noqa: E402
+from english_out import AGR, AUX, EVID_WORD, FORMS, Out, possessives, render, spell  # noqa: E402
 from net import Grammar, block_a, block_b, block_c, block_d, embed, layout  # noqa: E402
 from nn import DT, Model  # noqa: E402
 from progress import Bar  # noqa: E402
@@ -133,7 +133,7 @@ def _decode(model: Model, V: RVocab, toks: list[Src], trace: dict | None) -> lis
     for t in range(P):
         q[t, L.i("outpos", t)] = 1
     o = model.decode(enc, q, trace)
-    words: list[tuple[str, Src | None]] = []
+    outs: list[tuple[Out, Src | None]] = []
     for t in range(P):
         f = {k: o[t, L[k]] for k in FIELDS + ("o_end", "o_src")}
         if f["o_end"][0] > 0.5:
@@ -153,8 +153,11 @@ def _decode(model: Model, V: RVocab, toks: list[Src], trace: dict | None) -> lis
         if src and ("name" in src.kind or "num" in src.kind or "ord" in src.kind):
             w.form = "base"
         said = toks[int(np.argmax(f["o_src"]))] if f["o_src"].max() > 0.5 else None
-        words.append((" ".join(spell(w)), said))
-    return words
+        outs.append((w, said))
+    nounish = lambda x: bool(x) and "pron" not in x.lemmas and ("noun" in x.lemmas or "name" in x.kind)  # noqa: E731
+    marks = [(w, nounish(x), nounish(x) and x.case != "none") for w, x in outs]
+    by_word = {id(w): x for w, x in outs}
+    return [(" ".join(spell(w)), by_word[id(w)]) for w in possessives(marks)]
 
 
 def english(model: Model, V: RVocab, text: str) -> str:

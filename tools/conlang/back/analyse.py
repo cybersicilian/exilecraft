@@ -354,7 +354,9 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
                     t.kind.add("artdef" if t.lemmas["art"] == "the" else "artindef")
                 if t.lemmas.get("noun") and r.spec.known("adjectives", t.lemmas["noun"]):
                     t.kind.add("adjable")
-            elif text[0].isupper():
+            elif text[0].isupper() and not (len(toks) == 1 and text not in r.names and
+                                             (low in r.coined or _strip_unknown(r, low))):
+                # a capital that only opens the sentence (OSV "Ziatsahiz thusa hessa.") is no name
                 strip = r.ending_on_name(text)
                 stem = strip[0] if strip else text
                 if strip:
@@ -365,6 +367,12 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
                 lemma = r.coined[low]
                 t.lemmas = {"poss" if lemma in POSSESSIVE else "pron": lemma}
                 _pronoun_kinds(t)
+            elif strip := _strip_unknown(r, low):  # a coined word with endings, or "<kurhol>" + comparative
+                stem, combo = strip
+                t.neg, t.pl, t.deriv, t.tense, t.case, t.definite = combo[:6]
+                t.kind.add("slot")
+                t.english = r.coined.get(stem, f"<{stem}>")
+                t.lemmas = {"adj" if t.deriv in DEGREE else "noun": t.english}
             else:
                 t.kind.add("slot")
                 t.english = r.coined.get(low, f"<{text}>")
@@ -380,6 +388,24 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
     if nslot > slots:
         raise ValueError(f"more than {slots} names, figures and unknown words: {sent!r}")
     return toks
+
+
+DEGREE = ("cmp", "sup")
+
+
+def _strip_unknown(r: Reader, low: str) -> tuple[str, tuple] | None:
+    """A word no root spells: endings come off a coined stem (busori -> busor + genitive), or, on a stem nobody
+    knows, only the comparative and superlative ("kurholul" -> <kurhol> + -ul), whose endings can't be mistaken."""
+    s = r.spec
+    for k in range(len(low) - 1, 1, -1):
+        stem = low[:k]
+        for combo in _combos(s):
+            if not _cost(combo) or _spell(s, stem, combo) != low:
+                continue
+            degree_only = combo[2] in DEGREE and _cost(combo) == 1
+            if stem in r.coined or degree_only:
+                return stem, combo
+    return None
 
 
 def _pronoun_kinds(t: Src) -> None:

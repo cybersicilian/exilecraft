@@ -57,7 +57,8 @@ a reader can judge it too.
 ## How it works
 
 The analyser (`analyse.py`) and the English speller (`english_out.py`) stay outside the weights. Everything between
-them is in the weights.
+them is in the weights. The speller only says English's own choices: a lone owner goes in front ("the hall of the
+prince" is said "the prince's hall", "the kings' halls"), which reads the same in every language (#2195).
 
 - **Analyser.** It reads each word back into its root and endings by asking the language's own speller
   (`words.inflect`) which root and endings spell the word, so it can never disagree with the forward direction.
@@ -72,7 +73,9 @@ them is in the weights.
     pronouns, it puts a silent subject at the front of the sentence holding the pronoun the ending names ("I",
     "she" for a feminine third singular). The network says it only when the clause has no subject of its own;
   - reads number words as figures;
-  - puts fixed names and unknown words into slots;
+  - puts fixed names and unknown words into slots. An unknown word still sheds its endings when its stem is a
+    coined word, and an unknown stem sheds a comparative or superlative ending (Tazhri *kurhol-ul* reads as
+    "more <kurhol>", or "mightier" once the list has `mighty = kurhol`);
   - keeps a word's readings together when the language spells two roots the same way (Urun "marut" is great-ACC
     or chestnut-ACC), so the network can pick by context.
 - **Complement clauses** ("the king said that the queen slept"). `clauses.py` finds each one from the
@@ -146,5 +149,6 @@ These are tracked in [#2158](https://github.com/cybersicilian/exilecraft/issues/
   round-trips but reads badly.
 - **"a" and none in a language without articles.** Urun and Tazhri phrases always come back with "the" ("of the
   stone" where the source meant "of stone"). Mass nouns and first mentions would need a rule the spec doesn't give.
-- **Coined words.** They come back as `<word>` unless the spec's `coined` table names them.
+- **Coined words.** They come back as `<word>` unless the spec's `coined` table names them; `conlang.py learn` writes
+  a text's coinages into the list.
 - **Size limits.** Sentences longer than 31 words, or with more than 12 names, figures and unknown words.

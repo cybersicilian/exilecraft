@@ -44,6 +44,7 @@ plant = sol
 keep = haz
 stand = ost
 [adjectives]
+mighty = kurhol
 old = ath
 great = mor
 dark = nuv
@@ -84,6 +85,12 @@ The child saw the children. => Ta ved orhor orhoren.
 The king was greater. => Vai rhun morul.
 The king built a greater hall. => Ta mak rhun dovar morul.
 The king built the greatest hall. => Ta mak rhun dovar morulan.
+The prince's hall was old. => Vai dovar busori ath.
+The kings' halls were old. => Vai dovaren rhuneni ath.
+The king was mighty. => Vai rhun kurhol.
+The king was mightier. => Vai rhun kurholul.
+The king was the mightiest. => Vai rhun kurholulan.
+The hall was greater. => Vai dovar morul.
 [culture]
 # Authored (#2176): a people of road-builders and carters under a high king. generate = no keeps only these lines.
 environment = forest

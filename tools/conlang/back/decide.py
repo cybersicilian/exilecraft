@@ -68,6 +68,10 @@ def _flags(L: Layout, G: Grammar):
     s = Logic(L)
     s.term([("R_adj",), ("modh",), ("!", "n_Radj"), ("zh_S",), ("copular",), ("!", "c_comp"), ("!", "h_gen")],
            ("pred", 0, 1))
+    # "Vai dovar busori ath.": an adjective after the subject's owner, in a copular clause with nothing else said
+    # of the subject, is the predicate ("The prince's hall was old"), not the owner's ("of the old prince")
+    s.term([("R_adj",), ("modh",), ("!", "n_Radj"), ("zo_S",), ("copular",), ("!", "c_comp"), ("h_gen",)],
+           ("pred", 0, 1))
     s.term([("zh_S",), ("copular",), ("!", "c_comp")], ("pa", 0, 1))
     s.term([("c_q",), ("!", "a_wh")], ("q_inv", 0, 1))
     any_of(s, [("R_n",), ("modh",), ("npand",)], "gen", [("h_gen",)])
@@ -102,6 +106,9 @@ def _zones(L: Layout, G: Grammar):
     s.term([("R_adj",), ("modh",), ("!", "p_Radj"), ("!", "pred")] + none_before, ("first", 0, 1))
     s.term([("R_n",), ("!", "h_adj")] + none_before, ("first", 0, 1))
     s.term([("R_n",), ("h_adj",), ("!", "h_adj2"), ("pa",)] + none_before, ("first", 0, 1))
+    # the subject's owner whose one adjective went to the predicate opens its own phrase ("of the prince")
+    s.term([("R_n",), ("h_adj",), ("!", "h_adj2"), ("h_gen",), ("zo_S",), ("copular",), ("!", "c_comp")]
+           + none_before, ("first", 0, 1))
     return s.build()
 
 
@@ -198,6 +205,7 @@ def _words(L: Layout, V, G: Grammar):
     for d, f in (("cmp", "cmp"), ("sup", "sup")):
         s.term([("R_adj",), ("m_deriv", dv(d))], ("o_form", F(f), 1))
     s.term([("R_adv",), ("m_deriv", dv("adv"))], ("o_form", F("ly"), 1))
+    s.term([("pred",), ("m_deriv", dv("sup"))], ("o_art", 0, 1))  # "The king was the mightiest."
     # --- the English word: the dictionary entry for the reading the network chose ---
     picks = [([("R_n",), ("r_pron",)], "pron"), ([("R_n",), ("!", "r_pron"), ("!", "R_ger")], "noun"),
              ([("R_n",), ("!", "r_pron"), ("!", "R_ger"), ("!", "r_noun")], "adj"),
@@ -229,7 +237,7 @@ def _place(L: Layout):
         s.term([("R_n",), ("h_gen",), ("h_gown", a)], ("anchor", a, 1))
         for f in ("modh", "npand"):
             s.term([(f,), ("!", "h_gen"), ("!", "pred"), ("head_oh", a)], ("anchor", a, 1))
-            s.term([(f,), ("h_gen",), ("h_gown", a)], ("anchor", a, 1))
+            s.term([(f,), ("h_gen",), ("!", "pred"), ("h_gown", a)], ("anchor", a, 1))
     s.term([("k_close",)], ("anchor", P - 1, 1))
     s.term([("inv",)], ("anchor", P - 1, 1))
     for f in ("k_cop", "k_mod"):
