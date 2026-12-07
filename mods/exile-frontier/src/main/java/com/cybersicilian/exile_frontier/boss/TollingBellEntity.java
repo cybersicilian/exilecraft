@@ -11,6 +11,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
@@ -111,6 +112,8 @@ public class TollingBellEntity extends Monster implements GeoEntity {
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     /** Client: when its last lunge began, and how long it has been falling. */
     private int lungeAt = -100;
+    /** Client: when its hum began, or -1 while it isn't humming. */
+    private int humAt = -1;
     private int fallTicks;
 
     public TollingBellEntity(EntityType<? extends TollingBellEntity> type, Level level) {
@@ -213,13 +216,31 @@ public class TollingBellEntity extends Monster implements GeoEntity {
     public void tick() {
         noPhysics = !grounded() && !falling();
         super.tick();
-        if (level().isClientSide) fallTicks = falling() ? fallTicks + 1 : 0;
+        if (level().isClientSide) {
+            fallTicks = falling() ? fallTicks + 1 : 0;
+            if (!humming()) humAt = -1;
+            else if (humAt < 0) humAt = tickCount;
+        }
     }
 
     /** Client: it is lunging, so its mouth lights. */
     public boolean lunging() {
         return tickCount - lungeAt < 12;
     }
+
+    /**
+     * Client: how far it has drawn back, 0 to 1 (#2168). It leans back through the hum, the tell; once the lunge clip
+     * starts at the dash the lean hands over to the clip's own draw-back over its first {@link #HANDOVER} ticks, so the
+     * bell holds back and swings forward from there instead of springing upright first.
+     */
+    public float drawnBack(float partial) {
+        if (humAt >= 0) return Mth.clamp((tickCount - humAt + partial) / (HUM_TICKS - 3.0F), 0.0F, 1.0F);
+        float since = tickCount - lungeAt + partial;
+        return since >= 0.0F && since < HANDOVER ? 1.0F - since / HANDOVER : 0.0F;
+    }
+
+    /** Ticks the lunge clip takes to reach its own draw-back (its "bell" bone at -30 degrees, 0.25 s). */
+    private static final float HANDOVER = 5.0F;
 
     /** Client: how long it has been falling, for its tumble. */
     public float fallen(float partial) {

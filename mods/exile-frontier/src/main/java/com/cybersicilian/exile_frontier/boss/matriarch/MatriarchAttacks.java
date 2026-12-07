@@ -153,7 +153,8 @@ final class MatriarchAttacks {
             her.loose(Mode.DROP);
             her.windUp(DROP_BITE, null, () -> {
                 if (her.level() instanceof ServerLevel level && her.mode() == Mode.FLOOR) {
-                    strike(level, ring, DROP_RING, DROP_DAMAGE, 1.5);
+                    // fangless, the drop only bruises: the landing without the bite (#2059)
+                    strike(level, ring, DROP_RING, MatriarchBody.fangless(her) ? DROP_DAMAGE * 0.5F : DROP_DAMAGE, 1.5);
                 }
             });
         });
@@ -180,7 +181,7 @@ final class MatriarchAttacks {
             her.act(SplinterMatriarchEntity.Act.BITE);
             her.windUp(BITE_CLIP, null, () -> {
                 if (her.level() instanceof ServerLevel level && her.mode() == Mode.FLOOR) {
-                    strike(level, ahead, BITE_RING, BITE_DAMAGE, 0.8);
+                    strike(level, ahead, BITE_RING, MatriarchBody.fangless(her) ? BITE_DAMAGE * 0.5F : BITE_DAMAGE, 0.8);
                 }
             });
         });

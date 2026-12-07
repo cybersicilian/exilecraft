@@ -13,6 +13,9 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
  * swings wild on its broken chain as it drops.
  */
 public class TollingBellGeoModel extends DefaultedEntityGeoModel<TollingBellEntity> {
+    /** The clip's draw-back, its -30 degrees as the bone holds it (GeckoLib flips a rotation's x into the bone's). */
+    private static final float DRAW_BACK = (float) Math.toRadians(30.0);
+
     public TollingBellGeoModel() {
         super(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "tolling_bell"));
     }
@@ -29,6 +32,9 @@ public class TollingBellGeoModel extends DefaultedEntityGeoModel<TollingBellEnti
             b.setRotX(b.getRotX() + 0.08F * Mth.sin(t * 2.9F));
             b.setRotZ(b.getRotZ() + 0.08F * Mth.cos(t * 3.4F));
         });
+        // The lunge's draw-back: it leans away through the hum, then hands over to the clip's own (#2168).
+        float back = bell.drawnBack(state.getPartialTick());
+        if (back > 0.0F) getBone("bell").ifPresent(b -> b.setRotX(b.getRotX() + DRAW_BACK * back * back * (3.0F - 2.0F * back)));
         if (fallen > 0.0F) getBone("bell").ifPresent(b -> {
             float wild = Math.min(1.0F, fallen / 10.0F);
             b.setRotX(b.getRotX() + 0.9F * wild * Mth.sin(fallen * 0.7F));

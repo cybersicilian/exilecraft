@@ -161,7 +161,7 @@ final class MatriarchStrikes {
     // ---- venom and web ----
 
     private boolean spit(LivingEntity target, long now) {
-        if (now < spitAt || her.distanceTo(target) < 3.0 || !her.hasLineOfSight(target) || !admit(target, now, SPIT_TELL)) {
+        if (now < spitAt || MatriarchBody.fangless(her) || her.distanceTo(target) < 3.0 || !her.hasLineOfSight(target) || !admit(target, now, SPIT_TELL)) {
             return false;
         }
         spitAt = now + SPIT_AGAIN;
@@ -173,7 +173,7 @@ final class MatriarchStrikes {
     }
 
     private boolean web(LivingEntity target, long now) {
-        if (now < webAt || her.distanceTo(target) < 3.0 || !her.hasLineOfSight(target) || !admit(target, now, WEB_TELL)) {
+        if (now < webAt || MatriarchBody.dry(her) || her.distanceTo(target) < 3.0 || !her.hasLineOfSight(target) || !admit(target, now, WEB_TELL)) {
             return false;
         }
         webAt = now + WEB_AGAIN;

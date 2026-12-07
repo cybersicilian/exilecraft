@@ -53,6 +53,9 @@ public class TollingRingGeoModel extends DefaultedEntityGeoModel<TollingRingEnti
                 .mapToObj(TollingRingEntity::bell).toArray(String[]::new);
     }
 
+    /** A Hush turns the bells' mouths out 75 degrees (the plan's "hush" row; outward as the drop's flare is). */
+    private static final float HUSH_TURN = (float) Math.toRadians(75.0);
+
     @Override
     public void setCustomAnimations(TollingRingEntity ring, long instanceId, AnimationState<TollingRingEntity> state) {
         super.setCustomAnimations(ring, instanceId, state);
@@ -66,6 +69,7 @@ public class TollingRingGeoModel extends DefaultedEntityGeoModel<TollingRingEnti
             if (Float.isNaN(ring.deathTurn)) ring.deathTurn = b.getRotY();
             b.setRotY(ring.deathTurn);
         });
+        float hush = dying < 0 ? ring.hushDraw(state.getPartialTick()) : 0.0F;
         for (int i = 0; i < TollingRingBells.COUNT; i++) {
             // Every flag both ways, every frame: the model's bones are shared by every Ring drawn.
             String bell = TollingRingEntity.bell(i);
@@ -75,6 +79,10 @@ public class TollingRingGeoModel extends DefaultedEntityGeoModel<TollingRingEnti
             boolean lastNote = dying >= 0 && Math.abs(dying - silentAt(i)) < NOTE;
             getBone(bell + "_glow").ifPresent(b -> b.setHidden(!lit && !humming && !lastNote));
             // The hum's shiver, on top of the idle's sway (which sets the bell's rotation afresh every frame).
+            // A Hush: the bells turn their mouths out and shiver (#561); the toll clip swings them in its own direction.
+            if (hush > 0.0F && !ring.bellAway(i)) getBone(bell).ifPresent(b -> {
+                b.setRotX(b.getRotX() + HUSH_TURN * hush * hush * (3.0F - 2.0F * hush) + 0.05F * hush * Mth.sin(t * 1.26F));
+            });
             if (humming) getBone(bell).ifPresent(b -> {
                 b.setRotX(b.getRotX() + 0.07F * Mth.sin(t * 2.7F));
                 b.setRotZ(b.getRotZ() + 0.07F * Mth.cos(t * 3.3F));

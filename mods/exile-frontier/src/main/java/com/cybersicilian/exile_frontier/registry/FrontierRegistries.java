@@ -567,6 +567,15 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> OOZE_REGENT_SPAWN_EGG = ITEMS.registerItem("ooze_regent_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(OOZE_REGENT, 0x7fd3d9, 0x2b5f74, p),
             new Item.Properties());
+    // The Splinter Matriarch's drops (03-splinter-matriarch.md § Drops, #2050).
+    /** Her boss core: it hums, and it opens the Harmonizer and the Shardglass parts. */
+    public static final DeferredItem<Item> SPLINTER_CORE = ITEMS.registerItem("splinter_core", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    /** Shardglass, Act 2's Tinkers material ({@code c:gems/shardglass}); its Unbinding trait waits on Exile Tinkers. */
+    public static final DeferredItem<Item> SHARDGLASS = ITEMS.registerItem("shardglass", LoreItem::new, new Item.Properties());
+    /** Her fang (the trophy): a Shardglass small-blade part with its own model, once Exile Tinkers takes it. */
+    public static final DeferredItem<Item> SPLINTER_FANG = ITEMS.registerItem("splinter_fang", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     // The Thrummother's drops (04-thrummother.md § Drops).
     /** Her boss core: it gates queen breeding in the bee system (#54). */
     public static final DeferredItem<Item> ROYAL_COMB = ITEMS.registerItem("royal_comb", LoreItem::new,
@@ -595,7 +604,7 @@ public final class FrontierRegistries {
                         .forEach(i -> out.accept(i.get()));
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 List.of(REGENTS_NUCLEUS, CRYSTAL_CROWN, OOZE_REGENT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
-                out.accept(SPLINTER_MATRIARCH_SPAWN_EGG.get());
+                List.of(SPLINTER_CORE, SHARDGLASS, SPLINTER_FANG, SPLINTER_MATRIARCH_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 List.of(ROYAL_COMB, AMBERWAX, PROPOLIS, ROYAL_STINGER, THRUMMOTHER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 List.of(GEARWORK_HEART, VERDIGRIS_SCRAPINGS, MOSSBACK_PLATING, MOSSBACK_ENGINE_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 List.of(CHARONS_OBOL, VOHR_YM_TERAT_SPAWN_EGG).forEach(i -> out.accept(i.get()));

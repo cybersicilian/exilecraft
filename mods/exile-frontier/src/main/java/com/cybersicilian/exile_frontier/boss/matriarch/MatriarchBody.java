@@ -41,6 +41,12 @@ final class MatriarchBody {
             "leg_r1_femur", "leg_r2_femur", "leg_r3_femur", "leg_r4_femur");
     /** A leg's health, as a share of hers. */
     private static final float LEG_SHARE = 0.03F;
+    /**
+     * Her fangs and spinnerets are parts of their own (#2059): both fangs broken, no more venom spit and a weaker
+     * drop-bite; both spinnerets broken, no more web shots. Each takes this share of her health.
+     */
+    static final List<String> FANGS = List.of("fang_l", "fang_r"), SPINNERETS = List.of("spinneret_l", "spinneret_r");
+    private static final float TOOL_SHARE = 0.02F;
 
     static final BossParts.Spec PARTS = new BossParts.Spec(
             ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "splinter_matriarch"), 1.0F, hitboxes(), zones(),
@@ -57,6 +63,16 @@ final class MatriarchBody {
      */
     static final int GRIP_LEGS = 4;
 
+    /** Both fangs broken: she can't spit venom, and her drop-bite only bruises. */
+    static boolean fangless(SplinterMatriarchEntity her) {
+        return FANGS.stream().allMatch(her.parts()::broken);
+    }
+
+    /** Both spinnerets broken: she can't shoot web. */
+    static boolean dry(SplinterMatriarchEntity her) {
+        return SPINNERETS.stream().allMatch(her.parts()::broken);
+    }
+
     /** Whether she has lost the legs to hold on with ({@link #GRIP_LEGS}). */
     static boolean gripless(SplinterMatriarchEntity her) {
         return LIMBS.lost(her.parts(), Limbs.Kind.LEG) >= GRIP_LEGS;
@@ -69,6 +85,8 @@ final class MatriarchBody {
                 BossParts.Hitbox.of("core")));
         for (String spire : SPIRES) out.add(BossParts.Hitbox.of(spire));
         for (String leg : LEGS) out.add(BossParts.Hitbox.of(leg));
+        for (String tool : FANGS) out.add(BossParts.Hitbox.of(tool));
+        for (String tool : SPINNERETS) out.add(BossParts.Hitbox.of(tool));
         return out;
     }
 
@@ -79,6 +97,8 @@ final class MatriarchBody {
             out.add(BossParts.Zone.breaks(spire, 1.0F, SPIRE_SHARE, 0.0F).chips(Blocks.AMETHYST_CLUSTER.defaultBlockState()));
         }
         for (String leg : LEGS) out.add(BossParts.Zone.breaks(leg, 1.0F, LEG_SHARE, 0.0F));
+        for (String tool : FANGS) out.add(BossParts.Zone.breaks(tool, 1.0F, TOOL_SHARE, 0.0F));
+        for (String tool : SPINNERETS) out.add(BossParts.Zone.breaks(tool, 1.0F, TOOL_SHARE, 0.0F));
         return out;
     }
 

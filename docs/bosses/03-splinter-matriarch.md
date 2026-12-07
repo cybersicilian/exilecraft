@@ -174,9 +174,14 @@ Refined by Ian's cards (2026-12-03):
 - **Phase two is the swarm's own:** shatter-run, volley II, converge, pluck, brood, and her bite when you're at her
   fangs (`MatriarchSwarm.start`). GameTest: `fourLegsGoneDropHer`.
 
+- **Fangs and spinnerets break (#2059):** both fangs gone and she can't spit and her bites do half; both spinnerets
+  gone and she can't shoot web (`MatriarchBody.fangless`, `dry`).
+- **Drops and reveal (#2050):** Splinter Core, Shardglass 5 to 7 (it fills `c:gems/shardglass`, so the Tinkers
+  material works) and the Fang at 20%; the reveal scene `splinter_matriarch_reveal` on her arrive clip's 120 ticks.
+  Every kill drops the repeat amounts for now (no first-kill table yet); Unbinding waits on Exile Tinkers.
 - **Not yet:** pluck, restring and ridges (#2048: ridges blocking the stream and converge lines, and a run breaking
-  ridge); arena rules, reset and Resonance modes (#2049); drops, reveal scene and the peg's own model (#2050); phase
-  three (Dissonant). Until #13 she is called by her egg or `/summon` and strings her web where she stands.
+  ridge); arena rules, reset and Resonance modes (#2049); the peg's own model, the Dissonant gem and coins (#2050);
+  phase three (Dissonant). Until #13 she is called by her egg or `/summon` and strings her web where she stands.
 
 ## Animations
 

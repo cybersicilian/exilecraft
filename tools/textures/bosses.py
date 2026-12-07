@@ -75,7 +75,8 @@ CRACKS = {
     # The Splinter Core, the five spires and her eight legs crack by their own hits (a leg snaps off at the hip, leaving
     # its stump); her chitin splits along glowing Resonance lines.
     "splinter_matriarch": {"zones": ["core", "spire_a", "spire_b1", "spire_b2", "spire_c1", "spire_c2"]
-                           + [f"leg_{s}{i}_femur" for s in "lr" for i in range(1, 5)],
+                           + [f"leg_{s}{i}_femur" for s in "lr" for i in range(1, 5)]
+                           + ["fang_l", "fang_r", "spinneret_l", "spinneret_r"],  # her tools break too (#2059)
                            "origins": ["thorax", "abdomen", "head", "leg_l2_femur", "leg_r3_femur"]},
     # Her brood (a PartedMob): the back crystal and every leg crack by their own hits, as SplinterlingParts names them.
     "splinterling": {"zones": ["crystal"] + [f"leg_{s}{i}" for s in "lr" for i in range(1, 5)], "origins": ["body", "head"]},

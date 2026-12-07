@@ -3,8 +3,9 @@
 **Rung / act / level band:** rung 1, Act 1, levels 5 to 12 (bestiary level 10). **Fight:** about 2.5 minutes,
 2 phases (3 in Dissonant). **Status:** built (phases 1 and 2, Dissonant echo, Hollow lateness, fork summon; the
 GeckoLib model, its idle, toll, break, death and summon clips and the bells as part hitboxes, 2026-12-03, below;
-bell sorties from phase 1 and a breakable frame, #2038, 2026-12-03; the Hush, the toll line and the Last Hour are
-not built yet, #561). This plan is the final fight and lists what changes in that code.
+bell sorties from phase 1 and a breakable frame, #2038, 2026-12-03; the Hush, from 75% Toll, Toll, Hush, with its
+bells turning out in model code (`TollingRingNotes`, 2026-12-07, #561), and the loose bell's lunge drawing back through
+its hum (#2168); the toll line, the Peal and the Last Hour are kept and not built yet, #2592). This plan is the final fight and lists what changes in that code.
 **Signature verb:** be off the ground on the beat. Every toll hits everyone touching the world at once, wherever
 they stand, so you read the Ring's rhythm and jump on it. Its pair, the Hush, hits everyone in the air, so you read
 which note is coming as well as when.

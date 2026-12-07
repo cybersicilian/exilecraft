@@ -76,7 +76,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  */
 public class TollingRingEntity extends PartedBoss implements GeoEntity {
     /** The Ring's own particles (boss_particles/tolling_ring.json). */
-    private static final BossParticles.Set FX = BossParticles.of("tolling_ring");
+    static final BossParticles.Set FX = BossParticles.of("tolling_ring");
     public static final String FLAG = "boss/tolling_ring";
     private static final int TELEGRAPH_TICKS = 20;
     /** Dissonant: the echo toll lands this long after the first, about when a jump comes down. */
@@ -95,10 +95,12 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     private int breakAt = -100;
     /** Client: when the last big swing's tell began, and how long it runs. */
     private int swingAt = -100;
+    /** Client: when the last Hush's tell began. */
+    private int hushAt = -100;
     private int swingTell;
 
     /** Entity event: the telegraph, a second before the toll. Starts the swing. */
-    private static final byte TOLL_EVENT = 70;
+    static final byte TOLL_EVENT = 70;
     /** Entity event: the reveal plays whole, so the summon clip runs on its beat. */
     private static final byte SUMMON_EVENT = 71;
     /** The summon clip's length in ticks: 16 beats of B01 at 138 bpm, its reveal scene's clock. */
@@ -121,6 +123,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     private final TollingRingCombos combos = new TollingRingCombos(this, drop, swoop);
     private final TollingRingPunish punish = new TollingRingPunish(this, combos);
     private final TollingRingDeath death = new TollingRingDeath(this);
+    private final TollingRingNotes notes = new TollingRingNotes(this);
     /** Tolls rung, and the next big swing, taking turns. */
     private int tolls;
     private TollingRingCombos.Move nextSwing = TollingRingCombos.Move.DROP;
@@ -315,7 +318,14 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             float lands = beat * SUMMON_BEAT;
             if (since >= lands - TELEGRAPH_TICKS && since < lands) return true;
         }
-        return tickCount - tollAt < TELEGRAPH_TICKS || tickCount - swingAt < swingTell;
+        return tickCount - tollAt < TELEGRAPH_TICKS || tickCount - hushAt < TELEGRAPH_TICKS || tickCount - swingAt < swingTell;
+    }
+
+    /** Client: how far the bells have turned their mouths out for a Hush, 0 to 1, falling back after it lands. */
+    public float hushDraw(float partial) {
+        float since = tickCount - hushAt + partial;
+        if (since < 0.0F || since > TELEGRAPH_TICKS + 12) return 0.0F;
+        return since <= TELEGRAPH_TICKS ? Math.min(1.0F, since / 8.0F) : 1.0F - (since - TELEGRAPH_TICKS) / 12.0F;
     }
 
     /** The reveal: it wakes out of its hang on the scene's beat when the scene plays whole, else it just tolls. */
@@ -353,6 +363,10 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         if (id == TOLL_EVENT) {
             tollAt = tickCount;
             triggerAnim("action", "toll");
+            return;
+        }
+        if (id == TollingRingNotes.HUSH_EVENT) {
+            hushAt = tickCount;
             return;
         }
         if (id == SUMMON_EVENT) {
@@ -428,10 +442,10 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         if (!(busy || windingUp()) || tollTimer > period - TELEGRAPH_TICKS) {
             tollTimer++;
             if (tollTimer == period - TELEGRAPH_TICKS) {
-                telegraph(level);
+                notes.telegraph(level);
             }
             if (tollTimer >= period + lateBy) {
-                boolean allCleared = toll(level);
+                boolean allCleared = notes.strike(level, notes.told());
                 lateBy = Resonance.hollow(level.getServer()) && allCleared ? 4 + random.nextInt(8) : 0;
                 tollTimer = 0;
                 tolls++;
@@ -448,7 +462,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             }
         }
         if (echoIn > 0 && --echoIn == 0) {
-            toll(level);
+            notes.strike(level, notes.told());
         }
         // its punishes ({@link TollingRingPunish}), never while a toll is told
         punish.tick(!windingUp() && echoIn == 0 && tollTimer < period - TELEGRAPH_TICKS - 5);
@@ -519,40 +533,6 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     List<Player> playersInReach() {
         return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(18.0, 24.0, 18.0),
                 p -> !p.isCreative() && !p.isSpectator());
-    }
-
-    private void telegraph(ServerLevel level) {
-        playSound(SoundEvents.BELL_BLOCK, 3.0F, 0.5F);
-        level.broadcastEntityEvent(this, TOLL_EVENT);
-        parts().play("toll");
-        for (Player p : playersInReach()) {
-            for (int i = 0; i < 16; i++) {
-                double a = i * Math.PI / 8.0;
-                level.sendParticles(FX.get("mark"), p.getX() + Math.cos(a) * 1.5, p.getY() + 0.1,
-                        p.getZ() + Math.sin(a) * 1.5, 1, 0, 0, 0, 0);
-            }
-        }
-    }
-
-    /**
-     * Rings a toll. Returns true if anyone was in reach and nobody was caught on the ground. Every phase's toll strikes
-     * alike: the phases add verbs, not damage.
-     */
-    private boolean toll(ServerLevel level) {
-        playSound(SoundEvents.BELL_BLOCK, 5.0F, 0.8F);
-        BossImpact.shake(level, position(), 24.0, 0.3F, 8);
-        float damage = 6.0F;
-        boolean anyone = false;
-        boolean caught = false;
-        for (Player p : playersInReach()) {
-            anyone = true;
-            if (p.onGround()) {
-                caught = true;
-                p.hurt(damageSources().mobAttack(this), damage);
-                level.sendParticles(FX.get("peal"), p.getX(), p.getY() + 0.5, p.getZ(), 8, 0.5, 0.3, 0.5, 0.05);
-            }
-        }
-        return anyone && !caught;
     }
 
     /** The loose bells rise from where each hung ({@code from}), this Ring's by its UUID. */
