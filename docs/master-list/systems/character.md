@@ -215,10 +215,11 @@ effect applying in play (#97).
   demand: need elasticity 0.15, cap 1 (90% taken at 2x); want 1.0, cap 1.5 (50% at 2x); mood `-12(1 - needs met) + 6 x
   wants met`, outside offsets ±25; wages half the town's pay; a shopkeeper holds back a day of need; daily buys round
   to whole garnets. Inflation (`money.json`, `PriceLevel.Params` L16): elasticity 0.5, P 0.8-4.0, drift 0.1/day, hold
-  30 days, player reserve `500 x level^2.0`, active 30 days. Commodities: grain base 2 (0.5 a day), meat 6, fish 5,
+  30 days, player reserve `500 x step^2.0` (step 1-100 as level runs to 999, #2253), active 30 days. Commodities: grain base 2 (0.5 a day), meat 6, fish 5,
   meals 15, drink 8, with seasonal yields. Caravans: trail 0.10, road 0.15, river 0.20, train 0.60 blocks/tick.
-- **Balance flag (inferred):** the reserve `500 x level^2` was likely tuned for a 100 cap; at level 999 it is about 499
-  million copper per player, which would pin the price level at its 0.8 floor.
+- **Reserve at level 999 (#2253, fixed):** the reserve `500 x level^2` was tuned for a 100 cap; the level is now scaled
+  onto that range first (`reserve_steps` 100 over `level_cap` 999), so a top-level player holds 5 million copper, not 499
+  million (`InflationTest.reserveStaysSensibleAtLevel999`).
 - **Checks:** JUnit `EconomyCurvesTest`, `HouseholdsTest`, `SeasonYieldTest`; Rust `cargo test econ` (season 8, life
   10, steps 4, trade 5). Open: #1459, #1920, #2123-#2128, #2131, #2206-#2212, #2239. Built and unit-tested, unseen in a
   world.

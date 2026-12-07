@@ -105,7 +105,9 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
                 num(o, "drift", d.drift()), num(o, "hold_days", d.holdDays()),
                 o.has("player_reserve") ? o.get("player_reserve").getAsLong() : d.playerReserve(),
                 num(o, "reserve_exponent", d.reserveExponent()),
-                o.has("active_days") ? o.get("active_days").getAsInt() : d.activeDays());
+                o.has("active_days") ? o.get("active_days").getAsInt() : d.activeDays(),
+                o.has("reserve_steps") ? o.get("reserve_steps").getAsInt() : d.reserveSteps(),
+                o.has("level_cap") ? o.get("level_cap").getAsInt() : d.levelCap());
     }
 
     /**
