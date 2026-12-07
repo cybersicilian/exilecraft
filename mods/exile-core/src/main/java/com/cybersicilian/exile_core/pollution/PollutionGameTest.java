@@ -184,6 +184,35 @@ public final class PollutionGameTest {
         helper.succeed();
     }
 
+    /**
+     * Moving air keeps its makeup (#2640, the factory's vent): mercury-heavy air moved to another chunk arrives as the
+     * same mix, the source is left clean, and the cumulative total doesn't move.
+     */
+    @GameTest(template = "empty")
+    public static void movedAirKeepsItsMakeup(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos from = helper.absolutePos(new BlockPos(1, 1, 1)), to = from.offset(64, 0, 0);
+        long src = ChunkPos.asLong(from.getX() >> 4, from.getZ() >> 4), dst = ChunkPos.asLong(to.getX() >> 4, to.getZ() >> 4);
+        PollutionService svc = PollutionService.INSTANCE;
+        PollutionData data = PollutionData.get(level);
+        Map<Long, Double> saved = new HashMap<>(data.air());
+        Map<Compound, Map<Long, Double>> savedMix = copy(data.mix());
+        data.add(src, -1e9);
+        data.add(dst, -1e9);
+        svc.addAir(level, from, 200, Mix.of(Map.of(Compound.MERCURY, 0.6, Compound.SOOT, 0.4)));
+        double before = data.cumulative();
+        double moved = svc.move(level, from, level, to, 1e9);
+        double left = data.at(src), arrived = data.at(dst), hg = data.shares(dst).getOrDefault(Compound.MERCURY, 0.0);
+        double after = data.cumulative();
+        data.set(saved);
+        data.setMix(savedMix);
+        helper.assertTrue(Math.abs(moved - 200) < 1e-6 && left == 0, "all the air moved (" + moved + ", " + left + " left)");
+        helper.assertTrue(Math.abs(arrived - 200) < 1e-6, "it arrived whole (" + arrived + ")");
+        helper.assertTrue(Math.abs(hg - 0.6) < 1e-6, "it kept its mercury share (" + hg + ")");
+        helper.assertTrue(after == before, "a move emits nothing new");
+        helper.succeed();
+    }
+
     private static Map<Compound, Map<Long, Double>> copy(Map<Compound, Map<Long, Double>> mix) {
         Map<Compound, Map<Long, Double>> out = new EnumMap<>(Compound.class);
         mix.forEach((c, m) -> out.put(c, new HashMap<>(m)));

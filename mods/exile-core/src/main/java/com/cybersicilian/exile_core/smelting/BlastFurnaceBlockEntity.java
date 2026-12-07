@@ -62,13 +62,16 @@ import net.neoforged.neoforge.items.IItemHandler;
  * sometimes taps an extra metal.
  */
 @KeepsState.Exempt("A worksite: breaking the hearth drops its charge, fuel is spent, metal is dropped.")
-public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Station, Tell, MachineUpgradeHost {
+public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Station, Tell, MachineUpgradeHost,
+        com.cybersicilian.exile_core.pollution.Burner {
     /** Most fuel energy it banks (about sixteen coke). */
     private static final int MAX_FUEL = 16 * 3200;
     private static final double XP_PER_INGOT = 2.0;
 
     private final List<ItemStack> charge = new ArrayList<>();
     private final List<ItemStack> metal = new ArrayList<>();
+    /** What the banked fuel is, one stack per kind, kept no larger than the fuel left: the smoke follows it (#2640). */
+    private final List<ItemStack> fed = new ArrayList<>();
     private int fuel, blast, work, height;
     private double celsius = BlastRules.AMBIENT;
     /** The upgrades on the shaft and hearth, read at each scan. */
@@ -183,6 +186,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
             int n = Math.min(s.getCount(), Math.max(0, (MAX_FUEL - fuel) / e));
             if (n > 0 && !simulate) {
                 fuel += n * e;
+                feed(s, n);
                 setChanged();
             }
             return n;
@@ -195,6 +199,20 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         }
         return Math.max(0, n);
     }
+
+    /** Notes {@code n} of {@code s} fed in, then scales what is noted down to the fuel still banked (the rest burned). */
+    private void feed(ItemStack s, int n) {
+        add(fed, s.copyWithCount(n));
+        double noted = 0;
+        for (ItemStack f : fed) noted += (double) FuelTable.energy(f) * f.getCount();
+        if (noted <= fuel || noted <= 0) return;
+        double k = fuel / noted;
+        for (ItemStack f : fed) f.setCount(Math.max(1, (int) Math.round(f.getCount() * k)));
+    }
+
+    /** While it holds fuel, it smokes by the fuel fed in ({@code exile/pollution/air_mixes.json} inputs, #2640). */
+    @Override
+    public List<ItemStack> burning() { return fuel > 0 ? List.copyOf(fed) : List.of(); }
 
     /** Banks fuel energy directly, for the GameTest where no coke item is loaded. */
     void stoke(int energy) {
@@ -335,6 +353,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
             be.fuel = Math.max(0, be.fuel - burn);
         }
         else if (be.fuel > 0 && be.celsius > BlastRules.AMBIENT && t % 4 == 0) be.fuel--;
+        if (be.fuel == 0) be.fed.clear();
         be.celsius = BlastRules.step(be.celsius, blowing, be.fuel > 0);
         if (BlastRules.smelting(be.celsius) && !be.charge.isEmpty()) {
             be.work += BlastRules.parallel(be.height);
@@ -428,6 +447,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         super.saveAdditional(tag, registries);
         tag.put("charge", save(charge, registries));
         tag.put("metal", save(metal, registries));
+        tag.put("fed", save(fed, registries));
         tag.putInt("fuel", fuel);
         tag.putInt("blast", blast);
         tag.putInt("work", work);
@@ -441,6 +461,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         super.loadAdditional(tag, registries);
         load(tag.getList("charge", Tag.TAG_COMPOUND), charge, registries);
         load(tag.getList("metal", Tag.TAG_COMPOUND), metal, registries);
+        load(tag.getList("fed", Tag.TAG_COMPOUND), fed, registries);
         fuel = tag.getInt("fuel");
         blast = tag.getInt("blast");
         work = tag.getInt("work");

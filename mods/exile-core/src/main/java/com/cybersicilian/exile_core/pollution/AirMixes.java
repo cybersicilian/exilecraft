@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.pollution;
 import com.cybersicilian.exile.rules.world.AirMix.Compound;
 import com.cybersicilian.exile.rules.world.AirMix.Mix;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.fire.FuelTable;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -24,6 +25,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
 
@@ -36,7 +38,9 @@ import net.neoforged.fml.ModList;
  *   "default_mix": { "carbon_dioxide": 0.7, "soot": 0.3 } }</pre>
  * An emitter block's smoke is its {@code mixes} row, else the default; a workshop recipe's smoke follows what it
  * works, its first ingredient's {@code inputs} row (roasting pyrite gives sulphur dioxide, cinnabar mercury), else
- * the default. A block or item id wins over a tag; among tags the first listed wins. Until the chemistry's
+ * the default. A {@link Burner}'s smoke follows its fuel: the {@code inputs} rows of what it burns, blended by the heat
+ * each gives, a fuel with no row counting as the block's own mix (#2640). A block or item id wins over a tag; among
+ * tags the first listed wins. Until the chemistry's
  * server-side makeup lands (#974) the inputs are listed here; then a row can be read off the item's makeup instead.
  * A file whose {@code "requires"} names a mod that isn't loaded is skipped whole.
  */
@@ -59,6 +63,25 @@ public final class AirMixes extends SimpleJsonResourceReloadListener {
         Mix m = byBlock.get(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
         if (m == null) for (Map.Entry<TagKey<Block>, Mix> t : byBlockTag) if (state.is(t.getKey())) return t.getValue();
         return m != null ? m : fallback;
+    }
+
+    /**
+     * The mix of a block entity's smoke: a {@link Burner}'s fuel blended by the heat each kind gives (a fuel with no
+     * {@code inputs} row counts as the block's own mix), else the block's {@code mixes} row, else the default.
+     */
+    public Mix smoke(BlockEntity be) {
+        Mix own = block(be.getBlockState());
+        if (!(be instanceof Burner b)) return own;
+        Map<Compound, Double> w = new EnumMap<>(Compound.class);
+        double heat = 0;
+        for (ItemStack s : b.burning()) {
+            double e = (double) FuelTable.energy(s) * s.getCount();
+            if (e <= 0) continue;
+            Mix m = item(s);
+            (m != null ? m : own).shares().forEach((c, v) -> w.merge(c, v * e, Double::sum));
+            heat += e;
+        }
+        return heat > 0 ? Mix.of(w) : own;
     }
 
     /** The mix of smoke from working this item, or null when it has no {@code inputs} row. */

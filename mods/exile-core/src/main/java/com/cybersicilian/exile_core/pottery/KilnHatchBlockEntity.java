@@ -52,7 +52,8 @@ import net.neoforged.neoforge.items.IItemHandler;
  * efficiency cuts the fuel it needs, capacity holds more pieces, yield sometimes fires an extra piece.
  */
 @KeepsState.Exempt("A worksite: breaking the hatch drops the pieces and, unlit, the fuel.")
-public class KilnHatchBlockEntity extends BlockEntity implements Workable.Station, Tell, MachineUpgradeHost {
+public class KilnHatchBlockEntity extends BlockEntity implements Workable.Station, Tell, MachineUpgradeHost,
+        com.cybersicilian.exile_core.pollution.Burner {
     private final List<ItemStack> pieces = new ArrayList<>();
     private final List<ItemStack> fuel = new ArrayList<>();
     private int energy, kindling, burnLeft, burnTotal;
@@ -85,6 +86,10 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
 
     /** The fuel packed in, one stack per kind. */
     public List<ItemStack> fuel() { return fuel; }
+
+    /** While lit, it smokes by the fuel packed in (#2640, {@code exile/pollution/air_mixes.json} inputs). */
+    @Override
+    public List<ItemStack> burning() { return lit() ? List.copyOf(fuel) : List.of(); }
 
     /** Pieces in against the chamber's room. */
     public int pieceCount() { return count(); }

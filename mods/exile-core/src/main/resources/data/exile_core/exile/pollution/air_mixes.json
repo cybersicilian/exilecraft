@@ -1,5 +1,5 @@
 {
-  "_comment": "What smoke is made of (#977; AirMixes, exile-rules AirMix). Weights per compound (sulphur_dioxide, carbon_dioxide, soot, mercury, arsenic), normalised, so only the ratio counts. mixes: an emitter block's smoke (an emitter row lives in emitters_<ns>.json). inputs: a workshop recipe's smoke follows the first ingredient with a row here (roasting pyrite gives sulphur dioxide and arsenic, cinnabar mercury). default_mix: everything else, wood-like smoke. Until the chemistry's server-side makeup lands (#974) the inputs are listed by hand. Each compound has one consequence: soot slows crops, sulphur dioxide feeds acid rain and the scrubber's acid, mercury and arsenic build up in food (Toxins: a metal at 5% of the air carries its full load). Coal and coke carry trace mercury and arsenic, wood and charcoal none. All weights are drafts.",
+  "_comment": "What smoke is made of (#977; AirMixes, exile-rules AirMix). Weights per compound (sulphur_dioxide, carbon_dioxide, soot, mercury, arsenic), normalised, so only the ratio counts. mixes: an emitter block's smoke (an emitter row lives in emitters_<ns>.json). inputs: a workshop recipe's smoke follows the first ingredient with a row here (roasting pyrite gives sulphur dioxide and arsenic, cinnabar mercury), and a burner (the kiln hatch, the bloomery's hearth: AirMixes.smoke, #2640) smokes by its fuel's rows, blended by the heat each gives, a fuel with no row counting as the block's own mix. Coke has had most of its sulphur and soot driven off, not its metals. default_mix: everything else, wood-like smoke. Until the chemistry's server-side makeup lands (#974) the inputs are listed by hand. Each compound has one consequence: soot slows crops, sulphur dioxide feeds acid rain and the scrubber's acid, mercury and arsenic build up in food (Toxins: a metal at 5% of the air carries its full load). Coal and coke carry trace mercury and arsenic, wood and charcoal none. All weights are drafts.",
   "default_mix": { "carbon_dioxide": 0.7, "soot": 0.3 },
   "mixes": {
     "#minecraft:campfires": { "carbon_dioxide": 0.7, "soot": 0.3 },
@@ -27,6 +27,7 @@
     "minecraft:bone": { "carbon_dioxide": 0.6, "soot": 0.4 },
     "#c:ores/coal": { "soot": 0.45, "carbon_dioxide": 0.3, "sulphur_dioxide": 0.15, "mercury": 0.05, "arsenic": 0.05 },
     "minecraft:coal": { "soot": 0.45, "carbon_dioxide": 0.3, "sulphur_dioxide": 0.15, "mercury": 0.05, "arsenic": 0.05 },
-    "minecraft:charcoal": { "carbon_dioxide": 0.5, "soot": 0.5 }
+    "minecraft:charcoal": { "carbon_dioxide": 0.5, "soot": 0.5 },
+    "#c:coal_coke": { "carbon_dioxide": 0.75, "soot": 0.1, "sulphur_dioxide": 0.1, "mercury": 0.025, "arsenic": 0.025 }
   }
 }

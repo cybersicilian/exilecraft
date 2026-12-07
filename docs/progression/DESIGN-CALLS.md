@@ -7883,3 +7883,17 @@ The guard and law code already have what these three need, so each became a lean
 - **Still deferred:**
   - Cash Only, Charitable Foundation and Cooked Books: markets take no fee, and there is no tithe or steward audit yet.
   - Smuggling's five Runner perks and its unlocks: they wait on the guard search, which needs Ian's calls on banned goods (options card on #2629).
+
+## Moved air and burners' smoke (2026-12-07, agent defaults, #2640)
+
+- **A factory's vent carries its room's makeup.** `PollutionService.move` takes the source chunk's shares with the air: the default mix where none is on record. Nothing new is emitted, so the cumulative total does not move, and evolution and raids don't count vented air twice. The factory controller vents with it.
+- **A burner smokes by what it burns.** A block entity that implements `pollution.Burner` lists what it burns. Its smoke is that fuel's `inputs` rows, blended by the heat each gives (`FuelTable.energy` times the count). A fuel with no row counts as the block's own `mixes` row, so a kiln fired on logs still smokes like a kiln. Two burners implement it:
+  - the kiln hatch, by the fuel packed in while it is lit;
+  - the bloomery's hearth (`exile_core:blast_furnace`), which now remembers the kinds fed in, scaled down to the fuel it still banks, and forgets them when it runs dry.
+- **The fuel's smoke replaces the block's, it does not add to it.** A coal-fired bloomery smokes like coal. The ore's own sulphur stays a later refinement: it would be the charge's `inputs` row, blended the same way.
+- **Coke gets a row** (`#c:coal_coke`). Coking drives off most of coal's sulphur and soot but not its metals: carbon dioxide 0.75, soot 0.1, sulphur dioxide 0.1, mercury and arsenic 0.025 each. Draft weights.
+- **What #974's makeup read needs.** `AirMixes.item` is the one place an input's mix is decided, so when the chemistry's server-side makeup lands, only that lookup changes. It would read the item's makeup first and turn it into compounds; the hand rows in `air_mixes.json` become the fallback and the override for fuels the chemistry doesn't describe (wood, charcoal). Three things need settling then:
+  - a map from elements to compounds: S to sulphur dioxide, C to carbon dioxide and soot (split by the fuel's burn), Hg to mercury, As to arsenic;
+  - a cache per item, since the scan reads the mix every step for every burner;
+  - who wins when the makeup and a hand row disagree. The hand row should win, so a tuned draft can't be silently replaced.
+

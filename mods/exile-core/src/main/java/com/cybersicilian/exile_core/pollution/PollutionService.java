@@ -126,7 +126,7 @@ public final class PollutionService implements PollutionAccess {
                     out.merge(c.getKey(), a, Double::sum);
                     if (a > 0) {
                         long k = c.getKey();
-                        AirMix.split(a, AirMixes.INSTANCE.block(be.getBlockState()))
+                        AirMix.split(a, AirMixes.INSTANCE.smoke(be))
                                 .forEach((cmp, v) -> emitted.computeIfAbsent(cmp, x -> new HashMap<>()).merge(k, v, Double::sum));
                     } else if (a < 0) {
                         scrubbed.merge(c.getKey(), -a, Double::sum);
@@ -265,6 +265,24 @@ public final class PollutionService implements PollutionAccess {
         PollutionData data = PollutionData.get(sl);
         data.add(chunk(pos), amount, makeup);
         data.addCumulative(amount);
+    }
+
+    /**
+     * Moves up to {@code amount} of air from {@code src}'s chunk in {@code from} to {@code dst}'s chunk in {@code to}
+     * (a factory venting its room, #2640), keeping its makeup: the source's shares go with it (air with none on record
+     * goes as the default mix). Nothing new is emitted, so the cumulative total doesn't move. Returns the air moved.
+     */
+    public double move(Level from, BlockPos src, Level to, BlockPos dst, double amount) {
+        if (!(from instanceof ServerLevel a) || !(to instanceof ServerLevel b) || amount <= 0) return 0;
+        PollutionData in = PollutionData.get(a);
+        long at = chunk(src);
+        double moved = Math.min(amount, in.at(at));
+        if (moved <= 0) return 0;
+        Map<Compound, Double> shares = in.shares(at);
+        Mix makeup = shares.isEmpty() ? AirMixes.INSTANCE.fallback() : Mix.of(shares);
+        in.add(at, -moved);
+        PollutionData.get(b).add(chunk(dst), moved, makeup);
+        return moved;
     }
 
     /** Each compound's share of the air in {@code pos}'s chunk (#977); empty where it has none on record. */
