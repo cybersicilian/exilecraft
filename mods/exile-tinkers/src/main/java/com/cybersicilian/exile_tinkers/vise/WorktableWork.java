@@ -1,18 +1,15 @@
 package com.cybersicilian.exile_tinkers.vise;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.recipe.ITinkerableContainer;
 import slimeknights.tconstruct.library.recipe.RecipeResult;
 import slimeknights.tconstruct.library.recipe.TinkerRecipeTypes;
 import slimeknights.tconstruct.library.recipe.worktable.IModifierWorktableRecipe;
@@ -88,7 +85,8 @@ public final class WorktableWork implements ItemFitter {
         if (key < 0) {
             return Optional.empty();
         }
-        Slots bench = Slots.gather(recipe, held, fitting.copy(), key, smith);
+        HandBench bench = HandBench.gather(recipe.getInputCount(), recipe::getDisplayItems, held, fitting.copy(), key,
+                smith);
         if (bench == null || !recipe.matches(bench, smith.level())) {
             return Optional.empty();
         }
@@ -105,11 +103,11 @@ public final class WorktableWork implements ItemFitter {
         ItemStack out = made.getStack();
         int shrink = recipe.shrinkToolSlotBy(made);
         recipe.updateInputs(made, bench, chosen, true);
-        bench.returnLaid();
+        bench.finish();
         if (ItemStack.isSameItem(out, held)) {
             return Optional.of(out);   // the piece itself, worked
         }
-        give(smith, out);   // a crystal out of a book: the jaws keep what is left of what they held
+        HandBench.give(smith, out);   // a crystal out of a book: the jaws keep what is left of what they held
         return Optional.of(held.getCount() > shrink ? held.copyWithCount(held.getCount() - shrink) : ItemStack.EMPTY);
     }
 
@@ -123,20 +121,7 @@ public final class WorktableWork implements ItemFitter {
      * the first, so a wet sponge laid strips (its own recipe) rather than extracting (where it is the second input).
      */
     private static int keySlot(IModifierWorktableRecipe recipe, ItemStack fitting) {
-        return recipe.getInputCount() > 0 && accepts(recipe.getDisplayItems(0), fitting, 1) ? 0 : -1;
-    }
-
-    /** Whether a stack is one of an input's items, with at least {@code atLeast} of it. */
-    private static boolean accepts(List<ItemStack> shown, ItemStack stack, int atLeast) {
-        if (stack.isEmpty() || stack.getCount() < atLeast) {
-            return false;
-        }
-        for (ItemStack s : shown) {
-            if (ItemStack.isSameItem(s, stack)) {
-                return true;
-            }
-        }
-        return false;
+        return recipe.getInputCount() > 0 && HandBench.accepts(recipe.getDisplayItems(0), fitting, 1) ? 0 : -1;
     }
 
     private static List<IModifierWorktableRecipe> recipes() {
@@ -147,98 +132,5 @@ public final class WorktableWork implements ItemFitter {
         RecipeManager manager = server.getRecipeManager();
         return manager.getAllRecipesFor(TinkerRecipeTypes.MODIFIER_WORKTABLE.get()).stream()
                 .map(RecipeHolder::value).toList();
-    }
-
-    private static void give(ServerPlayer smith, ItemStack stack) {
-        if (!stack.isEmpty() && !smith.getInventory().add(stack)) {
-            smith.drop(stack, false);
-        }
-    }
-
-    /**
-     * The worktable's slots at the vise: the clamped item, the laid fitting in its key slot, and each other input
-     * standing for one of the smith's inventory slots, so what the recipe takes comes out of that slot.
-     */
-    private static final class Slots implements ITinkerableContainer.Mutable {
-        private final ItemStack held;
-        private final ServerPlayer smith;
-        private final int key;
-        /** For each input, the inventory slot it stands for, or -1 for the laid fitting. */
-        private final int[] slots;
-        private ItemStack laid;
-
-        private Slots(ItemStack held, ServerPlayer smith, int key, int[] slots, ItemStack laid) {
-            this.held = held;
-            this.smith = smith;
-            this.key = key;
-            this.slots = slots;
-            this.laid = laid;
-        }
-
-        /** The bench for a recipe, its other inputs found in the smith's inventory; null when one is missing. */
-        static Slots gather(IModifierWorktableRecipe recipe, ItemStack held, ItemStack laid, int key,
-                            ServerPlayer smith) {
-            Inventory inventory = smith.getInventory();
-            int[] slots = new int[recipe.getInputCount()];
-            List<Integer> used = new ArrayList<>();
-            for (int i = 0; i < slots.length; i++) {
-                if (i == key) {
-                    slots[i] = -1;
-                    continue;
-                }
-                List<ItemStack> shown = recipe.getDisplayItems(i);
-                int need = shown.stream().mapToInt(ItemStack::getCount).min().orElse(1);
-                int found = -1;
-                for (int s = 0; s < inventory.items.size() && found < 0; s++) {
-                    if (!used.contains(s) && accepts(shown, inventory.items.get(s), need)) {
-                        found = s;
-                    }
-                }
-                if (found < 0) {
-                    return null;
-                }
-                used.add(found);
-                slots[i] = found;
-            }
-            return new Slots(held, smith, key, slots, laid);
-        }
-
-        /** What is left of the laid fitting once the recipe took its share goes back to the smith. */
-        void returnLaid() {
-            give(smith, laid);
-            laid = ItemStack.EMPTY;
-        }
-
-        @Override
-        public ItemStack getTinkerableStack() {
-            return held;
-        }
-
-        @Override
-        public ItemStack getInput(int index) {
-            if (index < 0 || index >= slots.length) {
-                return ItemStack.EMPTY;
-            }
-            return index == key ? laid : smith.getInventory().items.get(slots[index]);
-        }
-
-        @Override
-        public int getInputCount() {
-            return slots.length;
-        }
-
-        @Override
-        public void setInput(int index, ItemStack stack) {
-            if (index == key) {
-                laid = stack;
-            } else if (index >= 0 && index < slots.length) {
-                smith.getInventory().items.set(slots[index], stack);
-            }
-        }
-
-        @Override
-        public void giveItem(ItemStack stack) {
-            give(smith, stack);
-        }
     }
 }

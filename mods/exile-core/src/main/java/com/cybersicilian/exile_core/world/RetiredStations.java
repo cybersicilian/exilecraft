@@ -17,6 +17,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -24,9 +25,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * Vanilla workstations the pack cuts but the world still places: village and ruin furnaces
  * (docs/progression/vanilla-rework.md s1-2), village smokers (the smoking station smokes, #2409), stonecutters and
  * looms (Chipped's tables do their work, #2411, #2413), cartography tables (a desk is the survey desk, #2414), grindstones and fletching tables (salvage and arrows on an
- * assembly bench, #2415), anvils and smithing tables (the pack's iron anvil forges; repair, renaming and trims are
- * Tinkers', #2410), the Tinkers modifier worktable (its work is done by hand at the gunsmith's vise, #2560), crafting
- * tables and the Tinkers crafting station
+ * assembly bench, #2415), anvils and smithing tables (the pack's iron anvil forges; repair and renaming are done at
+ * the gunsmith's vise, trims on a bench, #2410), the Tinkers modifier worktable (its work is done by hand at the
+ * gunsmith's vise, #2560), the Tinker Station and the Tinkers anvils (tools and armour are put together on a bench,
+ * and repair, modifiers, part swaps and names are struck in at the vise, #2559; they stay assembly benches and forging
+ * anvils, whose hand work runs before this), crafting tables and the Tinkers crafting station
  * (the crafting stump is the grid), enchanting tables (the arcana bench enchants, #2416) and the brewing stands of
  * churches, igloos and End ships
  * (brewing is Exile Core alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
@@ -63,8 +66,8 @@ public final class RetiredStations {
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_fletching_tables"));
 
     /**
-     * Anvils that never open again: the iron anvil forges, the Tinkers anvil repairs, renames and combines, and the
-     * gunsmith's vise strips and extracts modifiers (#2410, #2560).
+     * Anvils that never open again: the iron anvil forges, and the gunsmith's vise repairs, renames and seats, strips
+     * and extracts modifiers (#2410, #2559, #2560).
      */
     public static final TagKey<Block> ANVILS = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_anvils"));
@@ -76,9 +79,17 @@ public final class RetiredStations {
     public static final TagKey<Block> MODIFIER_WORKTABLES = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_modifier_worktables"));
 
-    /** Smithing tables that never open again: trims and upgrades are Tinkers modifiers at the Tinker Station (#2410). */
+    /** Smithing tables that never open again: trims are laid on a bench, upgrades are struck in at the vise (#2410, #2559). */
     public static final TagKey<Block> SMITHING = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_smithing_tables"));
+
+    /**
+     * The Tinker Station and the Tinkers and scorched anvils, whose menu never opens again (#2559): tools and armour are
+     * put together on them as on any assembly bench, and the gunsmith's vise repairs, seats modifiers, swaps parts and
+     * engraves names. Sneak-use with a part still lays it, and hot metal still lies on an anvil to be forged.
+     */
+    public static final TagKey<Block> TINKER_STATIONS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_tinker_stations"));
 
     /**
      * Crafting tables, the Tinkers crafting station included, that never open again: the crafting stump is the grid
@@ -104,9 +115,10 @@ public final class RetiredStations {
             new Retired(CARTOGRAPHY, () -> named("handcrafted", "oak_desk")),
             new Retired(GRINDSTONES, RetiredStations::assemblyBenches),
             new Retired(FLETCHING, RetiredStations::assemblyBenches),
-            new Retired(ANVILS, () -> both(named("tconstruct", "tinkers_anvil"), named("exile_tinkers", "gunsmith_vise"))),
+            new Retired(ANVILS, () -> named("exile_tinkers", "gunsmith_vise")),
             new Retired(MODIFIER_WORKTABLES, () -> named("exile_tinkers", "gunsmith_vise")),
-            new Retired(SMITHING, () -> named("tconstruct", "tinker_station")),
+            new Retired(SMITHING, () -> both(named("exile_core", "oak_crafting_stump"), named("exile_tinkers", "gunsmith_vise"))),
+            new Retired(TINKER_STATIONS, () -> both(named("exile_core", "oak_crafting_stump"), named("exile_tinkers", "gunsmith_vise"))),
             new Retired(CRAFTING, () -> named("exile_core", "oak_crafting_stump")),
             new Retired(ENCHANTING, () -> named("exile_core", "arcana_bench")));
 
@@ -136,8 +148,12 @@ public final class RetiredStations {
                 .<ItemLike>map(i -> i).orElseGet(ExileFood.COOKS_TABLE_ITEM::get));
     }
 
+    /**
+     * Low, so hand work on a retired block runs first and takes the use (a part laid on the Tinker Station, hot metal on
+     * a Tinkers anvil); what is left would open the menu, and this stops it.
+     */
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(RetiredStations::onUse);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, RetiredStations::onUse);
     }
 
     private static void onUse(PlayerInteractEvent.RightClickBlock e) {

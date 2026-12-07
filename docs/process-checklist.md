@@ -144,11 +144,11 @@ Goal: Takes a worn tool apart into its parts.
 
 ### Gunsmith's vise
 
-Goal: Fits gems, sigils and fittings to guns and gear, and strips or extracts Tinkers modifiers.
+Goal: Fits gems, sigils and fittings to guns and gear; repairs, modifies, swaps parts on and names Tinkers pieces; strips or extracts their modifiers.
 
 - [ ] 1. Use a tool, armour, gun or enchanted book on it to clamp it.
-- [ ] 2. Use a gem, sigil or gun part on it; a wet sponge strips the newest modifier, a slime crystal extracts it or reads a book into crystals.
-- [ ] 3. Use a hammer to seat it; the rest of the cost (lapis, gold, a wet sponge) comes from your pack.
+- [ ] 2. Use a gem, sigil, gun part, repair material, modifier item, part or book and quill on it; a wet sponge strips the newest modifier, a slime crystal extracts it or reads a book into crystals.
+- [ ] 3. Use a hammer to seat it; the rest of the cost (more of the same, lapis, gold, a wet sponge) comes from your pack.
 - [ ] 4. Sneak with an empty hand to pry the last one out; below Gemcutting 20 the gem turns to dust.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 

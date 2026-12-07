@@ -133,7 +133,8 @@
       "tests": [
         "ViseGameTest",
         "GemSettingGameTest",
-        "WorktableWorkGameTest"
+        "WorktableWorkGameTest",
+        "StationWorkGameTest"
       ]
     }
   }
