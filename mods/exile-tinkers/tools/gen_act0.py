@@ -11,6 +11,13 @@ def w(path, obj):
     with open(p, 'w') as f:
         json.dump(obj, f, indent=2)
         f.write('\n')
+def read(path, default):
+    """The file as it stands, for keys other generators layer on it; default when it is not there yet."""
+    p = os.path.join(R, path)
+    if not os.path.exists(p):
+        return default
+    with open(p) as f:
+        return json.load(f)
 
 NS = 'exile_tinkers'
 ROCKS = ["stone","andesite","granite","diorite","tuff","deepslate","basalt","sandstone","limestone","calcite"]
@@ -61,24 +68,7 @@ patterns = {
     ".##.....",
     "........",
     "........"], None),
-  "hoe_blade": (4, "tconstruct:small_blade", [
-    "........",
-    ".######.",
-    "########",
-    "......##",
-    "........",
-    "........",
-    "........",
-    "........"], None),
-  "spearhead": (5, "tconstruct:small_blade", [
-    "...##...",
-    "..####..",
-    "..####..",
-    ".######.",
-    "..####..",
-    "...##...",
-    "........",
-    "........"], None),
+  # No hoe blade or spearhead: their previews could not be told apart from the knife blade's (d8a8afeb).
   "arrowhead": (6, "tconstruct:arrow_head", [
     "........",
     "...##...",
@@ -185,9 +175,9 @@ w(f"data/{NS}/recipe/act0/tool_binding_string.json", {"type": "minecraft:craftin
 w(f"data/{NS}/recipe/act0/tool_binding_vine.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
   "ingredients": [{"item": "minecraft:vine"}, {"item": "minecraft:vine"}], "result": part("tconstruct:tool_binding", "tconstruct:vine")})
 w(f"data/{NS}/recipe/act0/tool_binding_rope.json", {
-  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "farmersdelight"}],
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "supplementaries"}],
   "type": "minecraft:crafting_shapeless", "category": "equipment",
-  "ingredients": [{"item": "farmersdelight:rope"}], "result": part("tconstruct:tool_binding", "tconstruct:string")})
+  "ingredients": [{"item": "supplementaries:rope"}], "result": part("tconstruct:tool_binding", "tconstruct:string")})
 w(f"data/{NS}/recipe/act0/arrow_shaft.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
   "ingredients": [{"tag": "c:rods/wooden"}], "result": part("tconstruct:arrow_shaft", "tconstruct:wood", 2)})
 w(f"data/{NS}/recipe/act0/fletching.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
@@ -277,7 +267,9 @@ BINDINGS = {
 for mat, (item, count, order, trait, color, pal) in BINDINGS.items():
     w(f"data/{NS}/tinkering/materials/definition/{mat}.json",
       {"craftable": True, "hidden": False, "sortOrder": order, "tier": 0})
-    w(f"data/{NS}/tinkering/materials/stats/{mat}.json", {"stats": {"tconstruct:binding": {}}})
+    # Other generators layer their keys on this file (vessel_stats.py's exile_tinkers:vessel_binding): keep them.
+    w(f"data/{NS}/tinkering/materials/stats/{mat}.json",
+      {"stats": {**read(f"data/{NS}/tinkering/materials/stats/{mat}.json", {}).get("stats", {}), "tconstruct:binding": {}}})
     traits = trait if isinstance(trait, list) else [trait]
     w(f"data/{NS}/tinkering/materials/traits/{mat}.json", {"default": [{"level": 1, "name": t} for t in traits]})
     w(f"{A}/tinkering/materials/{mat}.json", {
@@ -317,7 +309,8 @@ w("data/exile_core/tags/item/cordage.json", {"replace": False, "values": ["#c:st
 # Plant fibre from grass and ferns (Mantle's add_entry loot modifier, as Tinkers' own lustrous drops use).
 w(f"data/{NS}/tags/block/yields_plant_fibre.json", {"values": [
   "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern"]})
-w(f"data/{NS}/tags/item/fibre_cutters.json", {"values": [
+# A bare knapped blade cuts fibre and so whittles: the first handle needs no handle (#1356).
+w(f"data/{NS}/tags/item/fibre_cutters.json", {"values": [f"#{NS}:bare_blades",
   "tconstruct:dagger", "tconstruct:sword", "tconstruct:cleaver", "tconstruct:scythe", "tconstruct:kama",
   "#minecraft:swords", {"id": "#c:tools/knife", "required": False}]})
 cutter = {"condition": "minecraft:match_tool", "predicate": {"items": f"#{NS}:fibre_cutters"}}
@@ -359,9 +352,11 @@ w(f"data/{NS}/loot_modifiers/rawhide.json", {"type": "mantle:add_entry",
 w(f"data/{NS}/loot_modifiers/raw_hide.json", {"type": "mantle:replace_item",
   "conditions": [{"condition": "tconstruct:has_context_set", "set": "minecraft:entity"}],
   "original": {"item": "minecraft:leather"}, "replacement": "exile_core:raw_hide", "functions": []})
-w("data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": [
-  f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide",
-  f"{NS}:raw_hide"]})  # raw_hide.json (leather becomes Core's raw hide) is hand-written, not generated here
+# raw_hide.json (leather becomes Core's raw hide) is written here too. Other generators append their own entries
+# (gen_gun_forms.py: gun_salvage, gun_relics); ours come first and theirs are kept after them.
+GLM = "data/neoforge/loot_modifiers/global_loot_modifiers.json"
+OWN_GLM = [f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide", f"{NS}:raw_hide"]
+w(GLM, {"replace": False, "entries": OWN_GLM + [e for e in read(GLM, {}).get("entries", []) if e not in OWN_GLM]})
 
 for item in ["plant_fibre", "cordage", "bark_strip", "rawhide_strip"]:
     w(f"{A}/models/item/{item}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{item}"}})
