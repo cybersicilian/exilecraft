@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    " K ",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/brass"
+    },
+    "K": {
+      "item": "minecraft:chain"
+    }
+  },
+  "result": {
+    "id": "exile_core:upgrade_extender",
+    "count": 1
+  }
+}

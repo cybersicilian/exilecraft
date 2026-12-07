@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "addon_used=false": {
+      "model": "exile_core:block/bronze_yield_upgrade"
+    },
+    "addon_used=true": {
+      "model": "exile_core:block/bronze_yield_upgrade"
+    }
+  }
+}

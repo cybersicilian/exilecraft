@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "FCF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/bronze"
+    },
+    "C": {
+      "item": "exile_core:brass_machine_core"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_machine_core",
+    "count": 1
+  }
+}

@@ -4,7 +4,6 @@ import com.cybersicilian.exile.rules.pottery.BlastRules;
 import com.cybersicilian.exile.rules.work.StationPace;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
-import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
 import com.cybersicilian.exile_core.pottery.KilnGameTest;
 import com.cybersicilian.exile_core.work.StationWork;
 import com.cybersicilian.exile_core.work.Worker;
@@ -29,8 +28,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 /**
  * The furnace is retired and the blast furnace is a hearth under a brick shaft (docs/progression/vanilla-rework.md,
  * sections 1 and 2): a furnace with ore and coal cooks nothing; a hearth with coke and ore smelts it only while a
- * bellows keeps the blast going, and an empty hand taps the metal. A speed upgrade against the shaft shortens each
- * smelt (#2405).
+ * bellows keeps the blast going, and an empty hand taps the metal. A brass speed upgrade against the shaft shortens each
+ * smelt (#2405, #2404).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -132,8 +131,8 @@ public final class SmeltingGameTest {
     }
 
     /**
-     * Machine upgrades (#2405): a speed upgrade standing against the shaft's east wall is read at the next scan, and each
-     * smelt takes fewer ticks than {@link BlastRules#SMELT_TICKS}, the bare shaft's.
+     * Machine upgrades (#2405, #2404): a brass (Act 1) speed upgrade standing against the shaft's east wall is read at the
+     * next scan, and each smelt takes fewer ticks than {@link BlastRules#SMELT_TICKS}, the bare shaft's.
      */
     @GameTest(template = "room7")
     public static void aSpeedUpgradeShortensTheSmelt(GameTestHelper helper) {
@@ -142,19 +141,14 @@ public final class SmeltingGameTest {
             helper.fail("A bare shaft read upgrades: " + be.upgrades());
             return;
         }
-        Runnable undo = UpgradeTable.INSTANCE.standIn(Blocks.LAPIS_BLOCK, KilnGameTest.TEST_SPEED);
-        try {
-            helper.setBlock(HEARTH.above(2).east(2), Blocks.LAPIS_BLOCK);
-            be.scan();
-            int smelt = be.upgrades().ticks(BlastRules.SMELT_TICKS);
-            if (be.upgrades().count() != 1 || smelt >= BlastRules.SMELT_TICKS) {
-                helper.fail("A speed upgrade on the shaft left a smelt at " + smelt + " ticks of " + BlastRules.SMELT_TICKS
-                        + " (" + be.upgrades().count() + " upgrades read)");
-                return;
-            }
-            helper.succeed();
-        } finally {
-            undo.run();
+        helper.setBlock(HEARTH.above(2).east(2), KilnGameTest.upgrade("brass_speed_upgrade"));
+        be.scan();
+        int smelt = be.upgrades().ticks(BlastRules.SMELT_TICKS);
+        if (be.upgrades().count() != 1 || smelt >= BlastRules.SMELT_TICKS) {
+            helper.fail("A brass speed upgrade on the shaft left a smelt at " + smelt + " ticks of " + BlastRules.SMELT_TICKS
+                    + " (" + be.upgrades().count() + " upgrades read)");
+            return;
         }
+        helper.succeed();
     }
 }

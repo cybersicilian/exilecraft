@@ -7784,3 +7784,11 @@ Agent defaults made wiring the remaining importance 1-2 perks. Each changes play
 - **The Ooze's nucleus refuses a blow from anyone not inside**, so a lucky line through the gel from outside never reaches it (`OozeRegentEntity.hurtPart`).
 - **The Thrummother's glow flashes by swelling her glow bones** until the renderer drives the glow layer's alpha (#2581).
 - **The Ooze Regent drops no coins yet**: the plan's "30-40 copper" doesn't match the coin value the Mossback's table uses; to settle in #2579.
+
+## Machine upgrade grades and the grade check (2026-12-07, agent defaults, #2404)
+
+- **Grades at Acts 1, 3 and 5**, framed in each age's core metal: brass, bronze and cobalt. Oritech's addons stay the Act 7 grade and CelesTech's chips Acts 8-10. Each grade is crafted from the one before it plus that age's metal; the Act 1 grade uses a key part chosen by role: a cogwheel for speed, a copper plate for efficiency, a chest for capacity, cast iron for processing, a hopper for yield.
+- **Figures stay under Oritech's Act 7 addon of the same kind**: speed +0.15/+0.25/+0.35 (fuel -0.1/-0.15/-0.2), efficiency +0.05/+0.1/+0.15, capacity +0.15/+0.25/+0.35, processing one extra chamber at a fuel cost of -0.9/-0.75/-0.6, and yield 3/5/8%. All are in `exile/machine_upgrades/grades.json`.
+- **One extender, at Act 1.** An extender has no figure to grow, so three grades of it would be copies. How far extenders reach is set by the cores.
+- **A machine's grade is its act, raised by its cores** (`UpgradeSearch.grade`). An upgrade above the grade stands unlit and counts for nothing. An Act 1 kiln takes brass upgrades, not bronze ones or Oritech's addons, until a core in its frame raises its grade. Pack cores are brass (Act 1, quality 2), bronze (Act 3, quality 3) and cobalt (Act 5, quality 4). Oritech's cores keep their own qualities and take their ledger acts (7, 8, 9) as their grade. This gives cores a verb of their own: they raise the grade and extend the reach.
+- **The bloomery and kiln walls take no core**, because their walls must be brick or blast walls. These chamber machines stay at Act 1 grade unless a later change adds cores to their wall tags.

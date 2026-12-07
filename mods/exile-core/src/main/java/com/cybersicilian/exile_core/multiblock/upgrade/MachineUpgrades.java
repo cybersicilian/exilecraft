@@ -51,20 +51,27 @@ public final class MachineUpgrades {
 
     /**
      * The upgrades on the machine occupying {@code footprint}, with {@code slots} base slots, its quality the average of
-     * the core blocks in the footprint (or that of {@code fallbackAct} when it has none).
+     * the core blocks in the footprint (or that of {@code fallbackAct} when it has none). Its grade is
+     * {@code fallbackAct} lifted by its cores' acts ({@link UpgradeSearch#grade}, #2404): an upgrade of a later act
+     * stands unlit and counts for nothing.
      */
     public static Result read(ServerLevel level, Collection<BlockPos> footprint, int slots, int fallbackAct) {
         if (footprint.isEmpty()) return Result.NONE;
         Set<Pos> cells = new HashSet<>(footprint.size() * 2);
         List<Integer> cores = new ArrayList<>();
+        List<Integer> coreActs = new ArrayList<>();
         for (BlockPos p : footprint) {
             cells.add(new Pos(p.getX(), p.getY(), p.getZ()));
-            OptionalInt core = UpgradeTable.INSTANCE.coreQuality(level.getBlockState(p));
+            BlockState state = level.getBlockState(p);
+            OptionalInt core = UpgradeTable.INSTANCE.coreQuality(state);
             if (core.isPresent()) cores.add(core.getAsInt());
+            OptionalInt act = UpgradeTable.INSTANCE.coreAct(state);
+            if (act.isPresent()) coreActs.add(act.getAsInt());
         }
         int quality = UpgradeSearch.coreQuality(cores, UpgradeSearch.quality(fallbackAct));
+        int grade = UpgradeSearch.grade(fallbackAct, coreActs);
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        return UpgradeSearch.search(cells, slots, quality, pos -> {
+        return UpgradeSearch.search(cells, slots, quality, grade, pos -> {
             m.set(pos.x(), pos.y(), pos.z());
             if (!level.isLoaded(m)) return null;
             return UpgradeTable.INSTANCE.upgrade(level.getBlockState(m)).orElse(null);

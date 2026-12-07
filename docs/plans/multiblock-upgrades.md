@@ -36,7 +36,9 @@ machines keep their native addon search, so nothing counts twice.
 ### Grades
 
 Ian chose per-act grades: each upgrade kind comes in a grade per act, Oritech's blocks being the Act 7 grade. Earlier
-grades are pack blocks yet to be drawn ([#2404](https://github.com/cybersicilian/exilecraft/issues/2404)). This is a deliberate exception to rule 2 and to material roles,
+grades are pack blocks at Acts 1, 3 and 5 (brass, bronze, cobalt; `multiblock/upgrade/UpgradeBlocks`,
+`exile/machine_upgrades/grades.json`; [#2404](https://github.com/cybersicilian/exilecraft/issues/2404)), with placeholder textures until drawn. A machine takes upgrades
+up to its grade: its act, raised by its cores (`UpgradeSearch.grade`). This is a deliberate exception to rule 2 and to material roles,
 for upgrades only. The pack's own core blocks per act, for the frames of Exile multiblocks, land in the same issue.
 
 ### Who reads upgrades

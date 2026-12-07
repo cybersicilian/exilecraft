@@ -28,6 +28,7 @@ public final class MultiblockRegistry {
         StorehouseRegistry.init(modBus);
         com.cybersicilian.exile_core.multiblock.factory.FactoryRegistry.init(modBus);
         com.cybersicilian.exile_core.multiblock.form.FormRegistry.init(modBus);
+        com.cybersicilian.exile_core.multiblock.upgrade.UpgradeBlocks.init(modBus);   // #2404
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(StorehouseGameTest.class));
     }
 }

@@ -33,8 +33,10 @@ import net.minecraft.world.level.block.state.BlockState;
  *   "cores":    [ { "blocks": "oritech:machine_core_1", "quality": 1 } ]
  * }</pre>
  * {@code blocks} is one id or tag ({@code "#ns:tag"}) or a list. An upgrade stands against a machine from outside; a
- * core is a frame block whose quality (Oritech's core quality; {@code "act"} instead gives the act's default, see
- * {@code UpgradeSearch.quality}) sets how far the machine's extenders reach, averaged over its cores.
+ * core is a frame block whose quality (Oritech's core quality; with only {@code "act"}, the act's default, see
+ * {@code UpgradeSearch.quality}) sets how far the machine's extenders reach, averaged over its cores. A core's
+ * {@code "act"} is also its grade: a machine takes upgrades up to the highest act among its cores, or its own act
+ * without one ({@code UpgradeSearch.grade}, #2404); a core with no act lifts nothing.
  *
  * <p>An upgrade may be an item that sits in a machine's own slot rather than a block beside it ({@code "items"} in place
  * of {@code "blocks"}): CelesTech's chips are the Act 8-10 grades of the same kinds (#2490 M2), and a drive shard or echo
@@ -47,11 +49,14 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
     private record Entry<T>(BlockMatch blocks, T value) {}
 
     private volatile List<Entry<Upgrade>> upgrades = List.of();
-    private volatile List<Entry<Integer>> cores = List.of();
+    /** A core's quality and grade act (0: lifts no grade). */
+    private record Core(int quality, int act) {}
+
+    private volatile List<Entry<Core>> cores = List.of();
     private volatile Map<ResourceLocation, Upgrade> items = Map.of();
     /** Per block, filled on first use (tags are bound only after the reload), cleared by the next reload. */
     private final Map<Block, Optional<Upgrade>> upgradeCache = new ConcurrentHashMap<>();
-    private final Map<Block, OptionalInt> coreCache = new ConcurrentHashMap<>();
+    private final Map<Block, Optional<Core>> coreCache = new ConcurrentHashMap<>();
 
     private UpgradeTable() { super(new Gson(), "exile/machine_upgrades"); }
 
@@ -59,16 +64,6 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
     public Optional<Upgrade> upgrade(BlockState state) {
         if (state.isAir()) return Optional.empty();
         return upgradeCache.computeIfAbsent(state.getBlock(), b -> last(upgrades, state));
-    }
-
-    /**
-     * GameTests only (#2405): {@code block} counts as {@code upgrade} until the returned undo runs (or the next reload),
-     * so a test can stand an upgrade against a machine whose act has no grade blocks yet (#2404). Leaves the table's
-     * files alone.
-     */
-    public Runnable standIn(Block block, Upgrade upgrade) {
-        upgradeCache.put(block, Optional.of(upgrade));
-        return () -> upgradeCache.remove(block);
     }
 
     /** The upgrade an item in a machine's slot is (a CelesTech chip), if it is one. */
@@ -79,8 +74,17 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
 
     /** The quality of a core block, if it is one. */
     public OptionalInt coreQuality(BlockState state) {
-        if (state.isAir()) return OptionalInt.empty();
-        return coreCache.computeIfAbsent(state.getBlock(), b -> last(cores, state).map(OptionalInt::of).orElseGet(OptionalInt::empty));
+        return core(state).map(c -> OptionalInt.of(c.quality())).orElseGet(OptionalInt::empty);
+    }
+
+    /** The grade act of a core block, if it is one with an act (#2404). */
+    public OptionalInt coreAct(BlockState state) {
+        return core(state).filter(c -> c.act() > 0).map(c -> OptionalInt.of(c.act())).orElseGet(OptionalInt::empty);
+    }
+
+    private Optional<Core> core(BlockState state) {
+        if (state.isAir()) return Optional.empty();
+        return coreCache.computeIfAbsent(state.getBlock(), b -> last(cores, state));
     }
 
     private static <T> Optional<T> last(List<Entry<T>> entries, BlockState state) {
@@ -91,7 +95,7 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         List<Entry<Upgrade>> ups = new ArrayList<>();
-        List<Entry<Integer>> cs = new ArrayList<>();
+        List<Entry<Core>> cs = new ArrayList<>();
         Map<ResourceLocation, Upgrade> its = new java.util.HashMap<>();
         new TreeMap<>(files).forEach((file, json) -> {
             try {
@@ -112,8 +116,9 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
                 }
                 if (o.has("cores")) for (JsonElement e : GsonHelper.getAsJsonArray(o, "cores")) {
                     JsonObject c = e.getAsJsonObject();
-                    int quality = c.has("quality") ? GsonHelper.getAsInt(c, "quality") : UpgradeSearch.quality(GsonHelper.getAsInt(c, "act"));
-                    cs.add(new Entry<>(BlockMatch.parse(c.get("blocks")), Math.max(1, quality)));
+                    int act = GsonHelper.getAsInt(c, "act", 0);
+                    int quality = c.has("quality") ? GsonHelper.getAsInt(c, "quality") : UpgradeSearch.quality(act);
+                    cs.add(new Entry<>(BlockMatch.parse(c.get("blocks")), new Core(Math.max(1, quality), Math.max(0, act))));
                 }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad machine-upgrade file {}: {}", file, ex.getMessage());

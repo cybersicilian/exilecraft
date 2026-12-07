@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    " K ",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/brass"
+    },
+    "K": {
+      "tag": "c:chests/wooden"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_capacity_upgrade",
+    "count": 1
+  }
+}

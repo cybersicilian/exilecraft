@@ -87,4 +87,21 @@ class UpgradeSearchTest {
         assertSame(Result.NONE, UpgradeSearch.search(Set.of(), 4, 1, p -> SPEED));
         assertThrows(IllegalArgumentException.class, () -> new UpgradeEffect(0, 0, 0, 0, 2, false));
     }
+
+    @Test
+    void anUpgradeAboveTheMachinesGradeCountsForNothing() {
+        Upgrade late = new Upgrade("speed", 7, new UpgradeEffect(0.5, 0, 0, 0, 0, false));
+        Upgrade lateExtender = new Upgrade("extender", 7, new UpgradeEffect(0, 0, 0, 0, 0, true));
+        Map<Pos, Upgrade> w = Map.of(new Pos(1, 0, 0), late, new Pos(-1, 0, 0), SPEED, new Pos(0, 1, 0), lateExtender,
+                new Pos(0, 2, 0), CAPACITY);
+        Result low = UpgradeSearch.search(ONE, 4, 3, 2, w::get);
+        assertEquals(1, low.found().size(), "only the Act 2 speed upgrade counts on an Act 2 machine");
+        assertEquals(1, low.count("speed"));
+        assertEquals(3, low.open().size(), "an over-grade upgrade is not an open slot");
+        Result lifted = UpgradeSearch.search(ONE, 4, 3, UpgradeSearch.grade(2, List.of(7)), w::get);
+        assertEquals(4, lifted.found().size(), "an Act 7 core lifts the grade: both speeds, the extender and what it reaches");
+        assertEquals(4, UpgradeSearch.search(ONE, 4, 3, w::get).found().size(), "the old search skips nothing");
+        assertEquals(2, UpgradeSearch.grade(2, List.of()));
+        assertEquals(5, UpgradeSearch.grade(1, List.of(3, 5)));
+    }
 }

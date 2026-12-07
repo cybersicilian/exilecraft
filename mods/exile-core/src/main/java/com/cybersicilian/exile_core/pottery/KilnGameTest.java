@@ -1,10 +1,8 @@
 package com.cybersicilian.exile_core.pottery;
 
-import com.cybersicilian.exile.rules.multiblock.upgrade.Upgrade;
-import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeEffect;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
 import com.cybersicilian.exile_core.ExileCore;
-import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
+import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeBlocks;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -23,8 +21,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * A built kiln (docs/progression/vanilla-rework.md, section 1): a 3x3x3 chamber of brick behind a Kiln Hatch takes a
  * whole stack of pieces, is packed with fuel and kindling, and fires them all; a gap in the wall stops it forming;
- * a pit refuses what only a built kiln fires; ore is turned away to the blast furnace. A speed upgrade standing against
- * the wall shortens the firing (#2405).
+ * a pit refuses what only a built kiln fires; ore is turned away to the blast furnace. A brass (Act 1) speed upgrade
+ * standing against the wall shortens the firing (#2405, #2404); a bronze (Act 3) one, above the kiln's grade, does not.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -33,11 +31,6 @@ public final class KilnGameTest {
             new GameProfile(UUID.fromString("c0a71e00-0000-4000-8000-00000000c072"), "kiln_test");
     /** The hatch, in the north wall of a 5x5x5 brick box whose 3x3x3 inside runs from (1,2,1) to (3,4,3). */
     private static final BlockPos HATCH = new BlockPos(2, 3, 0);
-    /**
-     * A stand-in Act 1 speed upgrade (#2405): no Act 1 grade block exists yet (#2404), so a lapis block counts as one
-     * for the test ({@link UpgradeTable#standIn}). Shared with {@code SmeltingGameTest}.
-     */
-    public static final Upgrade TEST_SPEED = new Upgrade("speed", 1, new UpgradeEffect(0.5, 0, 0, 0, 0, false));
 
     private KilnGameTest() {}
 
@@ -126,8 +119,9 @@ public final class KilnGameTest {
     }
 
     /**
-     * Machine upgrades (#2405): a speed upgrade against the east wall is read when the kiln lights, and the firing is
-     * shorter than the same load's firing with none.
+     * Machine upgrades (#2405, #2404): a bronze speed upgrade (Act 3) against the east wall is above an Act 1 kiln's grade
+     * and counts for nothing; a brass one (Act 1) beside it is read when the kiln lights, and the firing is shorter than
+     * the same load's firing with none.
      */
     @GameTest(template = "room7")
     public static void aSpeedUpgradeFiresTheKilnFaster(GameTestHelper helper) {
@@ -138,26 +132,39 @@ public final class KilnGameTest {
             helper.fail("A bare kiln read " + kiln.upgrades().count() + " upgrades");
             return;
         }
+        BlockPos bronzeAt = new BlockPos(5, 3, 2);
+        helper.setBlock(bronzeAt, upgrade("bronze_speed_upgrade"));
+        kiln.scan();
+        if (kiln.upgrades().count() != 0 || helper.getBlockState(bronzeAt).getValue(UpgradeBlocks.ADDON_USED)) {
+            helper.fail("An Act 1 kiln took an Act 3 speed upgrade (" + kiln.upgrades().count() + " read)");
+            return;
+        }
         kiln.addPiece(p, new ItemStack(Items.SAND, 8));
         PotteryTables.Firing f = KilnRecipes.firing(helper.getLevel(), new ItemStack(Items.SAND), true);
         int bare = KilnRules.ticks(f != null && f.ticks() > 0 ? f.ticks() : PitKilnBlockEntity.DEFAULT_TICKS);
-        Runnable undo = UpgradeTable.INSTANCE.standIn(Blocks.LAPIS_BLOCK, TEST_SPEED);
-        try {
-            helper.setBlock(new BlockPos(5, 3, 2), Blocks.LAPIS_BLOCK);
-            kiln.addFuel(p, new ItemStack(Items.CHARCOAL, 64));
-            kiln.addFuel(p, new ItemStack(Items.WHEAT, 8));
-            if (!kiln.light(p)) {
-                helper.fail("A packed kiln with an upgrade didn't light");
-                return;
-            }
-            if (kiln.upgrades().count() != 1 || kiln.burnLeft() >= bare) {
-                helper.fail("A speed upgrade on the wall left the firing at " + kiln.burnLeft() + " ticks of " + bare
-                        + " (" + kiln.upgrades().count() + " upgrades read)");
-                return;
-            }
-            helper.succeed();
-        } finally {
-            undo.run();
+        BlockPos brassAt = new BlockPos(5, 3, 3);
+        helper.setBlock(brassAt, upgrade("brass_speed_upgrade"));
+        kiln.addFuel(p, new ItemStack(Items.CHARCOAL, 64));
+        kiln.addFuel(p, new ItemStack(Items.WHEAT, 8));
+        if (!kiln.light(p)) {
+            helper.fail("A packed kiln with an upgrade didn't light");
+            return;
         }
+        if (kiln.upgrades().count() != 1 || kiln.burnLeft() >= bare) {
+            helper.fail("A brass speed upgrade on the wall left the firing at " + kiln.burnLeft() + " ticks of " + bare
+                    + " (" + kiln.upgrades().count() + " upgrades read)");
+            return;
+        }
+        if (!helper.getBlockState(brassAt).getValue(UpgradeBlocks.ADDON_USED)) {
+            helper.fail("The brass speed upgrade counts but didn't light");
+            return;
+        }
+        helper.succeed();
+    }
+
+    /** One of the pack's upgrade blocks by id ({@link UpgradeBlocks}); shared with {@code SmeltingGameTest}. */
+    public static net.minecraft.world.level.block.state.BlockState upgrade(String id) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, id)).defaultBlockState();
     }
 }

@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:upgrade_extender",
+    "exile_core:brass_speed_upgrade",
+    "exile_core:brass_efficiency_upgrade",
+    "exile_core:brass_capacity_upgrade",
+    "exile_core:brass_processing_upgrade",
+    "exile_core:brass_yield_upgrade",
+    "exile_core:brass_machine_core",
+    "exile_core:bronze_speed_upgrade",
+    "exile_core:bronze_efficiency_upgrade",
+    "exile_core:bronze_capacity_upgrade",
+    "exile_core:bronze_processing_upgrade",
+    "exile_core:bronze_yield_upgrade",
+    "exile_core:bronze_machine_core",
+    "exile_core:cobalt_speed_upgrade",
+    "exile_core:cobalt_efficiency_upgrade",
+    "exile_core:cobalt_capacity_upgrade",
+    "exile_core:cobalt_processing_upgrade",
+    "exile_core:cobalt_yield_upgrade",
+    "exile_core:cobalt_machine_core"
+  ]
+}

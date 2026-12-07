@@ -68,6 +68,28 @@ public final class UpgradeSearch {
     }
 
     public static Result search(Set<Pos> footprint, int baseSlots, int quality, Function<Pos, Upgrade> upgradeAt) {
+        return search(footprint, baseSlots, quality, ANY_GRADE, upgradeAt);
+    }
+
+    /** A grade above every upgrade's act: nothing is skipped for its grade. */
+    public static final int ANY_GRADE = 10;
+
+    /**
+     * A machine's grade: the act of its build ({@code machineAct}), lifted by the highest act among its machine cores
+     * (#2404: a core lets a frame take a later grade's upgrades). Cores with no act lift nothing.
+     */
+    public static int grade(int machineAct, List<Integer> coreActs) {
+        int g = machineAct;
+        for (int a : coreActs) g = Math.max(g, a);
+        return Math.max(0, Math.min(ANY_GRADE, g));
+    }
+
+    /**
+     * As {@link #search(Set, int, int, Function)}, for a machine of grade {@code grade} ({@link #grade}): an upgrade whose
+     * act is above it stands there but counts for nothing (no slot, no effect, no extender reach) and is not an open
+     * slot either. An Act 1 kiln takes Act 1 upgrades, not Oritech's Act 7 addons, until a core lifts its grade.
+     */
+    public static Result search(Set<Pos> footprint, int baseSlots, int quality, int grade, Function<Pos, Upgrade> upgradeAt) {
         if (footprint.isEmpty() || baseSlots <= 0) return Result.NONE;
         Set<Pos> searched = new HashSet<>(footprint);
         List<Pos> ring = new ArrayList<>();
@@ -85,7 +107,7 @@ public final class UpgradeSearch {
                     if (depth == 0) open.add(p);
                     continue;
                 }
-                if (found.size() >= budget) continue;
+                if (u.act() > grade || found.size() >= budget) continue;
                 if (u.effect().extender()) {
                     if (extenders >= q) continue;
                     extenders++;
