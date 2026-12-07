@@ -28,8 +28,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /**
  * The formed greenhouse's parts past glass and stove (#2381), read from the house itself rather than the room scan:
  * <ul>
- *   <li><b>Cistern</b> (Act 3): the kept cauldron in the front wall. While it holds water, dry farmland in the beds is
- *   wetted; {@link #WETS_PER_LEVEL} wettings spend one level of the cauldron, filled by bucket.</li>
+ *   <li><b>Cistern</b> (Act 3): the kept cauldron in the front wall. While it holds water, farmland in the beds that has
+ *   all but dried out (moisture under {@link #WET_BELOW}) is wetted; {@link #WETS_PER_LEVEL} wettings spend one level
+ *   of the cauldron, filled by bucket. It waters the soil only: the held humidity is the glass's (Greenhouse.hold),
+ *   so one part keeps one verb (#2611).</li>
  *   <li><b>Lit stove cue</b>: smoke rises at the stove's face while its burn lasts ({@code burns_until}).</li>
  *   <li><b>Ladder rungs</b> ({@link #judge}, installed into {@link GrowRooms#installFormed}): Act 6 LIT, lit grow
  *   lights ({@code #exile_core:grow_lights}) in the beds, one per {@code floor_per_lamp} bed columns; Act 7 SEALED,
@@ -42,8 +44,14 @@ final class GreenhouseParts {
     static final String CISTERN = "cistern";
     /** How often {@link #tick} runs: the smoke; the cistern every {@link #WATER_EVERY}th time. */
     static final int TICKS = 20, WATER_EVERY = 5;
-    /** Farmland wettings one cauldron level pays for (draft: a bucket keeps a 7x7 bed's soil for a good while). */
-    static final int WETS_PER_LEVEL = 16;
+    /**
+     * Farmland wettings one cauldron level pays for, and the moisture under which a bed is wetted (#2611). Farmland
+     * loses a step about every 68 s (random ticks), so a cell wetted only once it is nearly dry (under 2) asks for
+     * water about every 7 minutes: a 7x7 bed about 7 wettings a minute. 48 a level makes a bucket (three levels, 144
+     * wettings) last about a day (20 minutes) for a 7x7 bed, three days for the starter 3x3. Wetting at every step, as
+     * the first draft did with 16 a level, emptied a bucket in about a minute.
+     */
+    static final int WETS_PER_LEVEL = 48, WET_BELOW = 2;
     /** Wettings paid but not yet drawn from the cistern, and whether the last pass found dry soil with no water. */
     static final String OWED = "cistern_owed", THIRSTY = "cistern_thirsty";
 
@@ -76,7 +84,7 @@ final class GreenhouseParts {
         for (MultiblockPattern.Cell c : m.layout().interior()) {
             BlockPos p = at(m, c);
             BlockState s = level.getBlockState(p);
-            if (!s.is(Blocks.FARMLAND) || s.getValue(FarmBlock.MOISTURE) >= FarmBlock.MAX_MOISTURE) continue;
+            if (!s.is(Blocks.FARMLAND) || s.getValue(FarmBlock.MOISTURE) >= WET_BELOW) continue;
             if (owed <= 0) {
                 if (!draw(level, cistern)) { thirsty = true; break; }
                 owed += WETS_PER_LEVEL;

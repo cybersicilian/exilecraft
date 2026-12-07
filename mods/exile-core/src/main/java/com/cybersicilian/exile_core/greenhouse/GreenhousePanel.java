@@ -8,7 +8,9 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import java.util.ArrayList;
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -46,6 +48,8 @@ final class GreenhousePanel {
     static final int CHECK_TICKS = 10;
     /** The warmth dial's span, °C: frost at its foot, too hot near its top. */
     private static final double DIAL_LOW = -10, DIAL_HIGH = 35;
+    /** The trays' water dial reads full at this many mB: a Create fluid tank's 8 buckets. */
+    private static final int TANK_SCALE_MB = 8000;
 
     private GreenhousePanel() {}
 
@@ -84,7 +88,23 @@ final class GreenhousePanel {
         m.changed();
     }
 
+    /** The climate's gauges, then the hydroponic loop's where trays stand in the beds (#2609). */
     static List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        List<MachinePanel.Gauge> climate = climateGauges(m);
+        if (!(m.level() instanceof ServerLevel level)) return climate;
+        HydroponicLoop.Reading loop = HydroponicLoop.read(m, level);
+        if (loop.trays() == 0) return climate;
+        List<MachinePanel.Gauge> out = new ArrayList<>(climate);
+        out.add(new MachinePanel.Gauge(Cue.Gauge.LIFE, HydroponicTrays.TRAY_ITEM.get(), loop.dosed() / (float) loop.trays(),
+                loop.dosed() + "/" + loop.trays(), "", KEY + "gauge.trays"));
+        out.add(new MachinePanel.Gauge(Cue.Gauge.WATER, Items.WATER_BUCKET, Math.min(1f, loop.waterMb() / (float) TANK_SCALE_MB),
+                Integer.toString(loop.waterMb()), "exile_core.machine.unit.mb", KEY + "gauge.tray_water"));
+        out.add(new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BONE_MEAL, Math.min(1f, loop.fertiliser() / 64f),
+                Integer.toString(loop.fertiliser()), "", KEY + "gauge.fertiliser"));
+        return out;
+    }
+
+    private static List<MachinePanel.Gauge> climateGauges(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return List.of();
         GreenhouseIndex.House h = GreenhouseIndex.get(level).of(m.controllerPos());
         if (h == null) return List.of();
@@ -116,6 +136,8 @@ final class GreenhousePanel {
             BlockPos cistern = GreenhouseParts.cell(m, GreenhouseParts.CISTERN).orElse(m.controllerPos());
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("cistern")).pointing(cistern, new ItemStack(Items.WATER_BUCKET));
         }
+        MachinePanel.State trays = trayState(m, level);
+        if (trays != null) return trays;
         if (Greenhouse.outOfSeason(r)) return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("warm"));
         if (GreenhouseBehaviour.ventOpen(level, h)) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("vent")).pointing(vent, ItemStack.EMPTY);
         if (!lit) return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("stove")).pointing(m.controllerPos(), new ItemStack(Items.CHARCOAL));
@@ -138,6 +160,23 @@ final class GreenhousePanel {
         BlockPos stove = m.controllerPos();
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(stove), Direction.UP, stove, false);
         return behaviour.use(m, GreenhouseBehaviour.STOVE, player, InteractionHand.MAIN_HAND, held, hit) == ItemInteractionResult.SUCCESS;
+    }
+
+    /**
+     * What keeps the hydroponic trays from being fed (#2609), pointing at the part to fix: the house not sealed in
+     * vacuum (its door), no water in the beds, no fertiliser. Null with no trays or nothing lacking.
+     */
+    @Nullable
+    private static MachinePanel.State trayState(FormedMachine m, ServerLevel level) {
+        HydroponicLoop.Reading loop = HydroponicLoop.read(m, level);
+        if (loop.trays() == 0) return null;
+        BlockPos at = m.layout().cellsOf(GreenhouseBehaviour.DOOR).stream().findFirst().map(m::worldPos).orElse(m.controllerPos());
+        return switch (loop.want()) {
+            case NONE -> null;
+            case SEAL -> MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("trays_seal")).pointing(at, ItemStack.EMPTY);
+            case WATER -> MachinePanel.State.of(MachinePanel.Kind.STARVED, why("trays_water")).pointing(m.controllerPos(), new ItemStack(Items.WATER_BUCKET));
+            case FERTILISER -> MachinePanel.State.of(MachinePanel.Kind.STARVED, why("trays_fertiliser")).pointing(m.controllerPos(), new ItemStack(Items.BONE_MEAL));
+        };
     }
 
     /** The middle of the beds, where the held climate is read. */

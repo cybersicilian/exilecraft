@@ -12,18 +12,22 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -49,6 +53,25 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 @PrefixGameTestTemplate(false)
 public final class CloningVatGameTest {
     private CloningVatGameTest() {}
+
+    /**
+     * The per-creature strip list (#2611, {@link GenomeStrips}): a bee's sample keeps no flower it remembered, nor the
+     * common individual keys (its UUID).
+     */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "cloning_vat")
+    public static void aBeesSampleForgetsItsFlower(GameTestHelper h) {
+        Bee bee = EntityType.BEE.create(h.getLevel());
+        if (bee == null) throw new AssertionError("no bee");
+        bee.setSavedFlowerPos(h.absolutePos(new BlockPos(2, 2, 2)));
+        ItemStack swab = Genomes.sample(bee);
+        CustomData data = swab.get(DataComponents.ENTITY_DATA);
+        h.assertTrue(data != null, "the swab holds no sample");
+        CompoundTag tag = data.copyTag();
+        h.assertTrue("minecraft:bee".equals(tag.getString("id")), "the sample lost what it is: " + tag.getString("id"));
+        h.assertFalse(tag.contains("flower_pos") || tag.contains("FlowerPos"), "the sample kept the bee's flower: " + tag.getAllKeys());
+        h.assertFalse(tag.contains("UUID"), "the sample kept the bee's UUID");
+        h.succeed();
+    }
 
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "cloning_vat", timeoutTicks = 100)
     public static void aVatFormsGrowsACalfAndUnforms(GameTestHelper h) {

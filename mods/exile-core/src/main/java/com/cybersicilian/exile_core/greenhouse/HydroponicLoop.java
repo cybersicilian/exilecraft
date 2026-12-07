@@ -32,6 +32,9 @@ import net.neoforged.neoforge.items.IItemHandler;
  * in, or a Create fluid tank) and any container holding {@link HydroponicTrays#NUTRIENTS} (the reclaimer's
  * fertiliser). Every {@link #FEED_TICKS} each tray with room for a feed takes {@link #WATER_PER_FEED} mB of water and
  * one fertiliser for {@link #DOSES} doses. The greenhouse's master calls {@link #tick}.</p>
+ *
+ * <p>Each feed records what held it back ({@link Want}, in the master's data), and {@link #read} sums the loop for the
+ * greenhouse's panel (#2609): trays, how many hold doses, the water and fertiliser in the beds.</p>
  */
 public final class HydroponicLoop {
     public static final int FEED_TICKS = 200;
@@ -39,6 +42,14 @@ public final class HydroponicLoop {
     /** Doses one feed (a fertiliser and its water) gives a tray. */
     public static final int DOSES = 4;
     private static final Set<GrowRoom.Test> SEALED = Set.copyOf(EnumSet.of(GrowRoom.Test.SEALED));
+    /** What the last feed lacked, by {@link Want} ordinal, in the master's data. */
+    static final String WANT = "hydro_want";
+
+    /** What held the last feed back: nothing, the seal (or no vacuum), water, or fertiliser. */
+    enum Want { NONE, SEAL, WATER, FERTILISER }
+
+    /** The loop at a glance: trays in the beds, those holding a dose, water (mB) and fertiliser there, what it lacks. */
+    record Reading(int trays, int dosed, int waterMb, int fertiliser, Want want) {}
 
     private HydroponicLoop() {}
 
@@ -57,24 +68,55 @@ public final class HydroponicLoop {
 
     /** Feeds every tray with room for a feed while the beds hold water and fertiliser; how many were fed. */
     static int feed(FormedMachine m, ServerLevel level, List<BlockPos> trays, boolean sealedInVacuum) {
-        if (!sealedInVacuum) return 0;
+        if (!sealedInVacuum) return want(m, Want.SEAL, 0);
         IFluidHandler water = water(m, level);
         IItemHandler food = nutrients(m, level);
-        if (water == null || food == null) return 0;
+        if (water == null) return want(m, Want.WATER, 0);
+        if (food == null) return want(m, Want.FERTILISER, 0);
         int fed = 0;
+        Want lacks = Want.NONE;
         for (BlockPos t : trays) {
             BlockState s = level.getBlockState(t);
             if (!(s.getBlock() instanceof HydroponicTrayBlock) || s.getValue(HydroponicTrayBlock.NUTRIENT) > HydroponicTrayBlock.MAX - DOSES) continue;
             int slot = slot(food);
             FluidStack drawn = water.drain(WATER_PER_FEED, IFluidHandler.FluidAction.SIMULATE);
-            if (slot < 0 || drawn.getAmount() < WATER_PER_FEED || !drawn.is(FluidTags.WATER)) break;
+            if (slot < 0 || drawn.getAmount() < WATER_PER_FEED || !drawn.is(FluidTags.WATER)) {
+                lacks = slot < 0 ? Want.FERTILISER : Want.WATER;
+                break;
+            }
             water.drain(WATER_PER_FEED, IFluidHandler.FluidAction.EXECUTE);
             food.extractItem(slot, 1, false);
             level.setBlock(t, s.setValue(HydroponicTrayBlock.NUTRIENT, s.getValue(HydroponicTrayBlock.NUTRIENT) + DOSES), Block.UPDATE_CLIENTS);
             fed++;
         }
         if (fed > 0) level.playSound(null, trays.get(0), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.4f, 1.2f);
+        return want(m, lacks, fed);
+    }
+
+    /** Records what the feed lacked (only on a change) and passes {@code fed} through. */
+    private static int want(FormedMachine m, Want want, int fed) {
+        if (m.data().getInt(WANT) != want.ordinal()) {
+            m.data().putInt(WANT, want.ordinal());
+            m.changed();
+        }
         return fed;
+    }
+
+    /** The loop for the panel; zero trays where none stand in the beds. */
+    static Reading read(FormedMachine m, ServerLevel level) {
+        List<BlockPos> trays = trays(m, level);
+        if (trays.isEmpty()) return new Reading(0, 0, 0, 0, Want.NONE);
+        int dosed = 0;
+        for (BlockPos t : trays) if (level.getBlockState(t).getValue(HydroponicTrayBlock.NUTRIENT) > 0) dosed++;
+        int water = 0;
+        IFluidHandler w = water(m, level);
+        if (w != null) for (int i = 0; i < w.getTanks(); i++) if (w.getFluidInTank(i).is(FluidTags.WATER)) water += w.getFluidInTank(i).getAmount();
+        int fertiliser = 0;
+        IItemHandler f = nutrients(m, level);
+        if (f != null) for (int i = 0; i < f.getSlots(); i++) if (f.getStackInSlot(i).is(HydroponicTrays.NUTRIENTS)) fertiliser += f.getStackInSlot(i).getCount();
+        Want[] wants = Want.values();
+        int want = m.data().getInt(WANT);
+        return new Reading(trays.size(), dosed, water, fertiliser, want >= 0 && want < wants.length ? wants[want] : Want.NONE);
     }
 
     /** The trays standing in the beds. */

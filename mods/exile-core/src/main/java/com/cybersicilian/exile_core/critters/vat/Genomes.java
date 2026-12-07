@@ -102,8 +102,10 @@ public final class Genomes {
         return genome(stack).flatMap(EntityType::by).map(EntityType::getDescription);
     }
 
+    /** The common individual keys, then the creature's own ({@link GenomeStrips}, #2611). */
     private static CompoundTag strip(CompoundTag saved) {
         for (String key : INDIVIDUAL) saved.remove(key);
+        GenomeStrips.strip(saved);
         return saved;
     }
 }

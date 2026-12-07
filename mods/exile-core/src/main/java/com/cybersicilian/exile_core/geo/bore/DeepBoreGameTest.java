@@ -39,7 +39,8 @@ import net.neoforged.neoforge.items.IItemHandler;
  * {@code compat/FormedBeams}), a cut of forty rolls with a hematite lens brings up rubble and raw iron into the spoil
  * barrel and spends the cut's charge; the plate shows the spoil; breaking the roof unforms it, the barrel stands with
  * its spoil and the lens drops. Cuts are run directly, as the clock is the master's. Without the definition, a forming
- * hammer, a frame block or Apotheosis's gems, the test passes as skipped.
+ * hammer, a frame block or Apotheosis's gems, the test passes as skipped. With the Oritech fork loaded it also checks
+ * the beam path: the fork's {@code BeamSinks} hands the bore's port its beam (#2609).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -71,6 +72,13 @@ public final class DeepBoreGameTest {
             if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the port");
 
             h.assertTrue(DeepBore.cut(master, level, 1).step() == DeepBore.Step.NO_BEAM, "no beam, no cut");
+            // The beam path (#2609): with the Oritech fork loaded, what its laser hands BeamSinks for the formed master
+            // reaches the bore's charge through compat/FormedBeams. Then emptied, so the steps below start from nothing.
+            long beamed = beam(master, DeepBore.CUT_FE);
+            if (beamed >= 0) {
+                h.assertTrue(beamed > 0 && BeamCharge.get(master) == beamed, "the laser's beam never reached the bore (took " + beamed + ")");
+                BeamCharge.drain(master, beamed);
+            }
             h.assertTrue(BeamCharge.fill(master, DeepBore.CHARGE_FE, DeepBore.CHARGE_FE) == DeepBore.CHARGE_FE, "the port holds two cuts of charge");
             h.assertTrue(BoreSpec.of(DeepBore.ID).lens(hematite).isPresent(), "a cut hematite is a lens");
             DeepBore.setLens(master, hematite.copy());
@@ -99,6 +107,23 @@ public final class DeepBoreGameTest {
             for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY(), b.minZ() - 1),
                     controller.offset(b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1))) level.removeBlock(q, false);
             h.killAllEntitiesOfClass(ItemEntity.class);
+        }
+    }
+
+    /**
+     * FE the Oritech fork's {@code BeamSinks.deliver} gives {@code be}, as the Enderic Laser's fire does on a
+     * laser-powered block with no energy store; -1 without the fork (called by reflection, as Core has no compile
+     * dependency on it).
+     */
+    private static long beam(FormedMasterBlockEntity be, long fe) {
+        try {
+            Object took = Class.forName("rearth.oritech.api.laser.BeamSinks")
+                    .getMethod("deliver", net.minecraft.world.level.block.entity.BlockEntity.class, long.class).invoke(null, be, fe);
+            return took instanceof Long l ? l : 0;
+        } catch (ClassNotFoundException e) {
+            return -1;
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError("the fork's BeamSinks has no deliver(BlockEntity, long): " + e);
         }
     }
 

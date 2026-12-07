@@ -19,12 +19,11 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * Laser power into formed machines (#2347; docs/progression/design-calls-laser-power.md): one beam sink for the formed
  * master block, which hands the beam to the machine's {@link BeamCharge} when its definition takes a beam
  * ({@link #accept}) and takes nothing otherwise. The master is in {@code #oritech:laser_powered}, so a beam on any
- * formed machine's controller is held, not cut; only machines that accept it store anything. Registered by reflection
- * as {@link BeamCharge#registerSink} does, because the fork's {@code BeamSinks} keeps one sink a block and this one must
- * choose by definition.
+ * formed machine's controller is held, not cut; only machines that accept it store anything. Registered through
+ * {@link BeamCharge#registerSink(Block, ToLongBiFunction)}, the conditional form: the fork's {@code BeamSinks} keeps one
+ * sink a block, and this one chooses by definition.
  */
 public final class FormedBeams {
-    private static final String SINKS = "rearth.oritech.api.laser.BeamSinks";
     private static final Map<ResourceLocation, Long> CAPACITY = new ConcurrentHashMap<>();
 
     private FormedBeams() {}
@@ -48,12 +47,8 @@ public final class FormedBeams {
     }
 
     private static void register() {
-        if (!ModList.get().isLoaded("oritech")) return;
-        ToLongBiFunction<BlockEntity, Long> sink = FormedBeams::sink;
-        try {
-            Class.forName(SINKS).getMethod("register", Block.class, ToLongBiFunction.class).invoke(null, FormRegistry.MASTER.get(), sink);
-        } catch (ReflectiveOperationException | LinkageError ex) {
-            ExileCore.LOGGER.warn("Formed beams: no Oritech laser sink for the formed master ({})", ex.toString());
+        if (ModList.get().isLoaded("oritech") && !BeamCharge.registerSink(FormRegistry.MASTER.get(), FormedBeams::sink)) {
+            ExileCore.LOGGER.warn("Formed beams: no Oritech laser sink for the formed master; formed machines take no beam");
         }
     }
 }
