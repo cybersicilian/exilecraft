@@ -65,7 +65,7 @@ def mobs(pages, targets):
 
 def weapons(targets):
     cfg = json.load(open(os.path.join(OUT, "budgets.json"), encoding="utf-8"))
-    stats, _ = yardstick.material_stats(yardstick.jar_path())
+    stats, _ = yardstick.material_stats(yardstick.yardstick_owed.tinkers_source(cfg["owed"])[0])
     opened = yardstick.role_table_acts(cfg, stats)
     by_act_w, by_act_a = collections.defaultdict(list), collections.defaultdict(list)
     for mid, act in sorted(opened.items()):
