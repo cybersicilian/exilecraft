@@ -32,7 +32,7 @@ import net.neoforged.fml.ModList;
  * Emitters, scrubbers and the model parameters, from {@code data/<ns>/exile/pollution/*.json}:
  * <pre>{ "params": { "step_seconds": 30, "half_life_seconds": 900, "spread": 0.15, "prune": 0.01,
  *                  "clean": 20, "heavy": 400, "min_crop_growth": 0.25 },
- *   "emitters": { "minecraft:furnace": { "per_minute": 2, "when": { "lit": "true" } },
+ *   "emitters": { "exile_core:kiln_hatch": { "per_minute": 2, "when": { "lit": "true" } },
  *                 "#minecraft:campfires": { "per_minute": 0.5, "when": { "lit": "true" } },
  *                 "exile_core:scrubber": { "per_minute": -6 } } }</pre>
  * {@code per_minute} is air added to the block's chunk per minute while the block matches {@code when} (every
@@ -40,7 +40,8 @@ import net.neoforged.fml.ModList;
  * Emitters are found among block entities, so a row only matches blocks that have one. A row with
  * {@code "working": true} counts only while its block entity is at work, for machines whose block state doesn't say
  * (Oritech's): a {@link #workProbe} that knows the entity answers, and an entity no probe knows counts as working.
- * Every key of {@code params}
+ * The emitter rows are generated: tools/pollution/emitters.csv is the one table, and tools/pollution/emitters.py
+ * writes it out as {@code emitters_<namespace>.json} and checks every id (#2490 M19). Every key of {@code params}
  * is optional; files merge, a later row for the same key replacing an earlier one.
  *
  * <p>Land absorption (#1115): {@code "absorbers": { "#minecraft:leaves": 1.5, "minecraft:grass_block": 0.6 }} is air

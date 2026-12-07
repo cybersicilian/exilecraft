@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile_core.body.SicknessSources;
 import com.cybersicilian.exile_core.boost.MachineBoosts;
+import com.cybersicilian.exile_core.pollution.PollutionTable;
 import com.cybersicilian.exile_core.power.ElectricHeater;
 import com.cybersicilian.exile_core.power.GeothermalVents;
 import com.cybersicilian.exile_core.power.VentCapBlock;
@@ -9,6 +10,7 @@ import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.content.equipment.armor.BacktankUtil;
 import com.simibubi.create.content.equipment.armor.DivingHelmetItem;
 import com.simibubi.create.content.equipment.goggles.GogglesItem;
+import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.List;
 import net.minecraft.world.item.ItemStack;
@@ -45,6 +47,10 @@ final class CreateCompat {
             @Override public boolean extraTicks() { return true; }
             @Override public void changed(BlockEntity be) { MachineWrench.refreshStress(be.getLevel(), be.getBlockPos()); }
         });
+        // Smoke (#945, #2490 M19): an engine's "working" pollution row counts only while it turns out speed (the
+        // diesel engines' rows in tools/pollution/emitters.csv); a stopped or dry engine stands clean.
+        PollutionTable.workProbe(be -> be instanceof GeneratingKineticBlockEntity,
+                be -> ((GeneratingKineticBlockEntity) be).getGeneratedSpeed() != 0);
         Thump.init(game);
         // A contraption's chests and vaults are mobile storage, read wherever it stands (#73).
         ContraptionStores.init();

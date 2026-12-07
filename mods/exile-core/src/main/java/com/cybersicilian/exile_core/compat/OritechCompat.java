@@ -14,8 +14,9 @@ import net.neoforged.bus.api.IEventBus;
  * {@code mixin/compat/oritech/OritechFirstRunMixin}, beside the echo-core mixins already on that class, so the fork
  * keeps building without Exile Core.
  *
- * <p>Smoke (#945): {@code pollution/oritech.json}'s rows are marked working, and the probe here answers with
- * {@code MachineBlockEntity.isActivelyWorking} (worked within the last 15 ticks), so an idle generator is clean.
+ * <p>Smoke (#945): {@code pollution/emitters_oritech.json}'s rows (from tools/pollution/emitters.csv) are marked
+ * working, and the probe here answers with {@code MachineBlockEntity.isActivelyWorking} (worked within the last 15
+ * ticks), so an idle foundry or refinery is clean.
  */
 final class OritechCompat {
     private OritechCompat() {}

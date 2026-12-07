@@ -19,18 +19,21 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The pollution loop end to end: emitters raise a chunk's air, scrubbers lower it, with steps forced by the test. */
+/**
+ * The pollution loop end to end: emitters raise a chunk's air, scrubbers lower it, with steps forced by the test. The
+ * campfire stands in for every emitter (the vanilla furnaces are cut; tools/pollution/emitters.csv, #2490 M19).
+ */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class PollutionGameTest {
     private PollutionGameTest() {}
 
     @GameTest(template = "empty")
-    public static void litFurnaceRaisesAir(GameTestHelper helper) {
+    public static void litCampfireRaisesAir(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
         PollutionService svc = PollutionService.INSTANCE;
-        helper.setBlock(new BlockPos(1, 1, 1), Blocks.FURNACE.defaultBlockState().setValue(BlockStateProperties.LIT, true));
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, true));
         double before = svc.airAt(level, at);
         for (int i = 0; i < 3; i++) svc.step(level);
         double after = svc.airAt(level, at);
@@ -39,21 +42,21 @@ public final class PollutionGameTest {
                 + " chunkTracked " + svc.isTracked(level, at);
         helper.setBlock(new BlockPos(1, 1, 1), Blocks.AIR.defaultBlockState());
         if (after <= before) {
-            helper.fail("A lit furnace did not raise the air: " + before + " -> " + after + why);
+            helper.fail("A lit campfire did not raise the air: " + before + " -> " + after + why);
             return;
         }
         helper.succeed();
     }
 
     @GameTest(template = "empty")
-    public static void coldFurnaceDoesNotPollute(GameTestHelper helper) {
+    public static void coldCampfireDoesNotPollute(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
-        helper.setBlock(new BlockPos(1, 1, 1), Blocks.FURNACE.defaultBlockState());
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, false));
         double emitted = PollutionService.INSTANCE.emission(level).getOrDefault(net.minecraft.world.level.ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4), 0.0);
         helper.setBlock(new BlockPos(1, 1, 1), Blocks.AIR.defaultBlockState());
         if (emitted > 0) {
-            helper.fail("An unlit furnace emitted " + emitted);
+            helper.fail("An unlit campfire emitted " + emitted);
             return;
         }
         helper.succeed();
