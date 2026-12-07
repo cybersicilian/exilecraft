@@ -11206,6 +11206,10 @@
       "required": false
     },
     {
+      "id": "chemlib:periodic_table",
+      "required": false
+    },
+    {
       "id": "chemlib:phosphate",
       "required": false
     },
@@ -43898,7 +43902,19 @@
       "required": false
     },
     {
+      "id": "neovitae:activation_crystal_weak",
+      "required": false
+    },
+    {
       "id": "neovitae:advanced_cutting_fluid",
+      "required": false
+    },
+    {
+      "id": "neovitae:air_ritual_stone",
+      "required": false
+    },
+    {
+      "id": "neovitae:air_scribe_tool",
       "required": false
     },
     {
@@ -44366,6 +44382,14 @@
       "required": false
     },
     {
+      "id": "neovitae:earth_ritual_stone",
+      "required": false
+    },
+    {
+      "id": "neovitae:earth_scribe_tool",
+      "required": false
+    },
+    {
       "id": "neovitae:ectoplasmic_residue",
       "required": false
     },
@@ -44395,6 +44419,14 @@
     },
     {
       "id": "neovitae:experience_tome",
+      "required": false
+    },
+    {
+      "id": "neovitae:fire_ritual_stone",
+      "required": false
+    },
+    {
+      "id": "neovitae:fire_scribe_tool",
       "required": false
     },
     {
@@ -44554,6 +44586,10 @@
       "required": false
     },
     {
+      "id": "neovitae:inverted_master_ritual_stone",
+      "required": false
+    },
+    {
       "id": "neovitae:iron_dust",
       "required": false
     },
@@ -44575,6 +44611,10 @@
     },
     {
       "id": "neovitae:lapis_gravel",
+      "required": false
+    },
+    {
+      "id": "neovitae:lava_crystal",
       "required": false
     },
     {
@@ -44994,6 +45034,10 @@
       "required": false
     },
     {
+      "id": "neovitae:master_ritual_stone",
+      "required": false
+    },
+    {
       "id": "neovitae:master_routing_node",
       "required": false
     },
@@ -45226,6 +45270,10 @@
       "required": false
     },
     {
+      "id": "neovitae:ritual_diviner",
+      "required": false
+    },
+    {
       "id": "neovitae:ritual_diviner_deus",
       "required": false
     },
@@ -45239,6 +45287,10 @@
     },
     {
       "id": "neovitae:ritual_reader",
+      "required": false
+    },
+    {
+      "id": "neovitae:ritual_stone",
       "required": false
     },
     {
@@ -45642,6 +45694,14 @@
       "required": false
     },
     {
+      "id": "neovitae:tenebrae_ritual_stone",
+      "required": false
+    },
+    {
+      "id": "neovitae:tenebrae_scribe_tool",
+      "required": false
+    },
+    {
       "id": "neovitae:test_energy_block",
       "required": false
     },
@@ -46039,6 +46099,14 @@
     },
     {
       "id": "neovitae:voiding_anointment_xl",
+      "required": false
+    },
+    {
+      "id": "neovitae:water_ritual_stone",
+      "required": false
+    },
+    {
+      "id": "neovitae:water_scribe_tool",
       "required": false
     },
     {

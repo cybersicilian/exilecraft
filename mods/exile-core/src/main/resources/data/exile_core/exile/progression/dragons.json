@@ -109,27 +109,32 @@
     {
       "id": "iceandfire:dragonbone_axe",
       "act": 5,
-      "change": "cut"
+      "change": "hide"
     },
     {
       "id": "iceandfire:dragonbone_bow",
       "act": 5,
-      "change": "cut"
+      "change": "hide"
     },
     {
       "id": "iceandfire:dragonbone_hoe",
       "act": 5,
-      "change": "cut"
+      "change": "hide"
     },
     {
       "id": "iceandfire:dragonbone_pickaxe",
       "act": 5,
-      "change": "cut"
+      "change": "hide"
     },
     {
       "id": "iceandfire:dragonbone_shovel",
       "act": 5,
-      "change": "cut"
+      "change": "hide"
+    },
+    {
+      "id": "iceandfire:dragonbone_sword",
+      "act": 5,
+      "change": "hide"
     },
     {
       "id": "iceandfire:dragonegg",

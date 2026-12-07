@@ -3422,7 +3422,7 @@
     {
       "id": "chemlib:periodic_table",
       "act": 0,
-      "change": "hook"
+      "change": "hide"
     },
     {
       "id": "chemlib:phosphate",

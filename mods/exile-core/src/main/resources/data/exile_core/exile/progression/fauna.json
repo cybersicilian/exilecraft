@@ -3247,7 +3247,7 @@
     {
       "id": "naturalist:hide",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "naturalist:hippo_spawn_egg",

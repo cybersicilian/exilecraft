@@ -601,7 +601,7 @@
     {
       "id": "minecraft:barrel",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -1838,7 +1838,7 @@
     {
       "id": "minecraft:chest",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -9175,7 +9175,7 @@
     {
       "id": "minecraft:trapped_chest",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 5,
       "station": "exile:carpentry_bench"
