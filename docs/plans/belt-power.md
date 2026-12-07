@@ -120,7 +120,10 @@ For the belt-spike session (#2369), which models the belt in `factory::Line`:
 The game side of the hand-over (#2400) works like this:
 - Manifold's `LineBelts` hook lets a gauge add belts to a line as it is handed over, and restore them when the line comes back. The gauge is Exile Compat's `ManifoldBelts`.
 - Each Create belt is frozen as its chunk unloads, with its length, body, shaft RPM, direction and stacks.
-- It goes with a line when it carries one good and both its ends touch that line: its head touches a store that gives the good, its tail one that takes it.
+- It goes with a line when it carries one good and both its ends touch that line: its head touches a store that gives the good, its tail one that takes it. An empty belt goes with the good its head store gives (#2626).
+- A belt is a link between the places at its two ends, loaded or not, so the lines it joins are one line, handed and taken back together (#2626) A link learnt while a line is away changes its id: the hand-off keeps each held line's places, takes a regrouped line back at once by them, and hands no line that shares a piece with a held one until that settles (#2638).
+- A handed belt holds still if its chunk loads on its own while its line is away: it neither moves nor takes items in (Core's `BeltHolds`, `BeltHoldMixin`). A refused or lost hand-over releases it as it stood (#2626).
+- Frozen belts, their ends and the handed ones are kept with the world (`ManifoldBeltsData`), so a restart hands and takes back what it froze (#2626).
 - At take-back, the stacks the engine left are put back where they stand.
 - A belt that does not qualify stays where it is, as it stood.
 - The pulleys and the Lumen add their own drive kinds when their blocks land: the drive pulley `wire`, the beam pulley `beam`, the Lumen `lens`. The data shape is already in `FactoryBelt.Drive`.
@@ -139,3 +142,4 @@ Satiscraftory's `belt_mk1`-`belt_mk3` (Acts 7-9) are cut and replaced by the dri
 | Mk3 the Lumen | #2419 |
 | The engine's drives and the Lumen span | #2369 (the belt spike) |
 | Belts handed over with their line and taken back | #2400 |
+| Belts between lines, empty belts, held belts, kept through a restart | #2626 |

@@ -665,6 +665,12 @@ public class FactoryNetwork extends SavedData {
                 if (!a.equals(b)) parent.put(a, b);
             }
         }
+        for (LineBelts.Link link : LineBelts.links()) { // another mod's belt between two lines makes them one (#2626)
+            Object head = nodeAmong(link.head(), nodes), tail = nodeAmong(link.tail(), nodes);
+            if (head == null || tail == null) continue;
+            Object a = findRoot(parent, head), b = findRoot(parent, tail);
+            if (!a.equals(b)) parent.put(a, b);
+        }
         Map<Object, Integer> rootPhase = new HashMap<>();
         Map<Object, Integer> phases = new HashMap<>(nodes.size());
         for (Object node : nodes) {
@@ -732,8 +738,17 @@ public class FactoryNetwork extends SavedData {
      * Returns the line as data at that moment, or null if there is no such line or it is already suspended.
      */
     public @Nullable FactoryLine suspend(String lineId, long time) {
-        List<Object> nodes = lineNodes().get(lineId);
-        if (nodes == null || suspendedLines.contains(lineId)) return null;
+        return suspend(lineId, time, null);
+    }
+
+    /**
+     * As {@link #suspend(String, long)}, the line found by the {@code places} it had when it was handed (#2638): a belt
+     * link learnt since may have joined it to another line or split it, so its id no longer names its own pieces.
+     * Without places, the line now under {@code lineId}.
+     */
+    @Nullable FactoryLine suspend(String lineId, long time, @Nullable List<GlobalPos> places) {
+        List<Object> nodes = places != null && !places.isEmpty() ? nodesAt(places) : lineNodes().get(lineId);
+        if (nodes == null || nodes.isEmpty() || suspendedLines.contains(lineId)) return null;
         FactoryLine data = LineExport.exportLine(view(), nodes, time);
         for (Object node : nodes) {
             if (!(node instanceof GlobalPos pos)) continue;
@@ -756,7 +771,12 @@ public class FactoryNetwork extends SavedData {
      * replay ({@code null}), it goes on as it stood when suspended.
      */
     public void resume(String lineId, @Nullable FactoryLine replayed) {
-        List<Object> nodes = lineNodes().get(lineId);
+        resume(lineId, replayed, null);
+    }
+
+    /** As {@link #resume(String, FactoryLine)}, the line found by the places it was handed with (#2638). */
+    void resume(String lineId, @Nullable FactoryLine replayed, @Nullable List<GlobalPos> places) {
+        List<Object> nodes = places != null && !places.isEmpty() ? nodesAt(places) : lineNodes().get(lineId);
         if (nodes == null || !suspendedLines.remove(lineId)) return;
         if (replayed != null) LineExport.write(view(), nodes, replayed);
         for (Object node : nodes) {
@@ -782,6 +802,25 @@ public class FactoryNetwork extends SavedData {
         List<Object> order = new ArrayList<>();
         for (Object start : all) if (!visited.contains(start)) visitIterative(start, order, visited);
         return order;
+    }
+
+    /** The nodes at {@code places} (a line's components and lane blocks), each once, in order. */
+    private List<Object> nodesAt(List<GlobalPos> places) {
+        Set<Object> out = new LinkedHashSet<>();
+        for (GlobalPos p : places) {
+            Object node = resolveNode(p);
+            if (node != null) out.add(node);
+        }
+        return new ArrayList<>(out);
+    }
+
+    /** The first of {@code places} that is one of {@code nodes}, or null. */
+    private @Nullable Object nodeAmong(List<GlobalPos> places, Set<Object> nodes) {
+        for (GlobalPos p : places) {
+            Object node = resolveNode(p);
+            if (node != null && nodes.contains(node)) return node;
+        }
+        return null;
     }
 
         private static Object findRoot(Map<Object, Object> parent, Object node) {

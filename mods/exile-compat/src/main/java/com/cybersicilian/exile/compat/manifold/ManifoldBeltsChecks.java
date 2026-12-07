@@ -2,6 +2,7 @@ package com.cybersicilian.exile.compat.manifold;
 
 import com.cybersicilian.exile.rules.belt.BeltBody;
 import com.cybersicilian.exile_core.compat.belt.BeltBodies;
+import com.cybersicilian.exile_core.compat.belt.BeltHolds;
 import com.google.gson.Gson;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
@@ -70,14 +71,25 @@ final class ManifoldBeltsChecks {
     private record Rig(BlockPos start, BlockPos end, BeltBlockEntity belt, FactoryNetwork network, Keeper keeper) {}
 
     private static Rig rig(GameTestHelper h, boolean empty) {
+        return rig(h, empty, true, true);
+    }
+
+    /**
+     * The rig: {@code linked}, the two containers are one Manifold line (else only the belt joins them, #2626);
+     * {@code cargo}, the belt carries 24 cobblestone (else it is empty and the head container holds the good).
+     */
+    private static Rig rig(GameTestHelper h, boolean empty, boolean linked, boolean cargo) {
         ServerLevel level = h.getLevel();
         BlockPos start = h.absolutePos(new BlockPos(2, 1, 2)), end = start.east(3);
         BeltConnectorItem.createBelts(level, start, end);
         BeltBlockEntity belt = BeltHelper.getControllerBE(level, start);
         if (belt == null) throw new AssertionError("no belt was made");
+        ManifoldBelts.forget(controller(belt));
         BeltBodies.fit(belt, BeltBody.STEEL_MESH);
-        put(belt, 16, 2.5f);
-        put(belt, 8, 0.5f);
+        if (cargo) {
+            put(belt, 16, 2.5f);
+            put(belt, 8, 0.5f);
+        }
 
         // a still belt runs from its controller (offset 0): the head container sits before it, the tail's past its end
         BlockPos first = BeltHelper.getPositionForOffset(belt, 0), last = BeltHelper.getPositionForOffset(belt, belt.beltLength - 1);
@@ -87,15 +99,15 @@ final class ManifoldBeltsChecks {
         GlobalPos b = GlobalPos.of(level.dimension(), last.relative(along));
         Container head = n.getOrCreateContainer(a, () -> new Container(9));
         n.getOrCreateContainer(b, () -> new Container(9));
-        n.linkContainerOutput(a, b, along); // one line
+        if (linked) n.linkContainerOutput(a, b, along); // one line
         head.put(COBBLE, 10);
 
         Keeper k = new Keeper();
         k.empty = empty;
-        k.only = Set.copyOf(n.lineIds());
         ManifoldBelts.install();
         LineHandOff.setKeeper(k);
         ManifoldBelts.freeze(belt); // its chunk would be unloading
+        k.only = Set.copyOf(n.lineIds()); // after the freeze: the belt may have joined two lines
         n.tickHandOff(20, p -> false);
         return new Rig(start, end, belt, n, k);
     }
@@ -111,8 +123,13 @@ final class ManifoldBeltsChecks {
         return belt.getInventory().getTransportedItems().stream().mapToInt(t -> t.stack.getCount()).sum();
     }
 
+    private static GlobalPos controller(BeltBlockEntity belt) {
+        return GlobalPos.of(belt.getLevel().dimension(), belt.getBlockPos());
+    }
+
     private static void tidy(GameTestHelper h, Rig r) {
         LineHandOff.setKeeper(null);
+        ManifoldBelts.forget(controller(r.belt()));
         for (BlockPos p : BlockPos.betweenClosed(r.start(), r.end())) h.getLevel().removeBlock(p, false);
     }
 
@@ -158,5 +175,70 @@ final class ManifoldBeltsChecks {
             if (now != 0) throw new AssertionError("a belt the engine emptied comes back empty, found " + now);
             tidy(h, r);
         });
+    }
+
+    /** #2626 item 1: two lines only a belt joins are one line, and the belt goes with it. */
+    static void joinsTwoLines(GameTestHelper h) {
+        Rig r = rig(h, false, false, true);
+        try {
+            h.assertTrue(r.network().lineIds().size() == 1, "the belt joins the two containers' lines (" + r.network().lineIds() + ")");
+            FactoryLine line = r.keeper().line;
+            h.assertTrue(line != null && line.belts.size() == 1 && line.belts.getFirst().load() == 24, "the joining belt goes with the joined line");
+            ManifoldBelts.forget(controller(r.belt()));
+            h.assertTrue(r.network().lineIds().size() == 2, "without the belt they are two lines again");
+        } finally {
+            tidy(h, r);
+        }
+        h.succeed();
+    }
+
+    /** #2626 item 2: an empty belt goes with its head store's good. */
+    static void emptyBeltGoes(GameTestHelper h) {
+        Rig r = rig(h, false, true, false);
+        try {
+            FactoryLine line = r.keeper().line;
+            h.assertTrue(line != null && line.belts.size() == 1, "the empty belt goes with its line");
+            FactoryBelt.Lane lane = line.belts.getFirst().lanes.getFirst();
+            h.assertTrue(lane.carried.isEmpty() && COBBLE.toString().equals(line.stores.get(lane.from).good),
+                    "it runs the head container's cobblestone, carrying nothing yet");
+        } finally {
+            tidy(h, r);
+        }
+        h.succeed();
+    }
+
+    /** #2626 item 3: a handed belt holds still and takes nothing in until its line comes back. */
+    static void handedBeltHoldsStill(GameTestHelper h) {
+        Rig r = rig(h, false);
+        try {
+            GlobalPos at = controller(r.belt());
+            h.assertTrue(ManifoldBelts.handed(at) && BeltHolds.held(r.belt()), "the handed belt is held");
+            h.assertTrue(!r.belt().getInventory().canInsertAt(0), "a held belt takes nothing in");
+            r.network().tickHandOff(40, p -> true); // a piece loads: taken back
+            h.assertTrue(!ManifoldBelts.handed(at) && !BeltHolds.held(r.belt()), "taken back, it runs again");
+        } finally {
+            tidy(h, r);
+        }
+        h.succeed();
+    }
+
+    /** #2626 item 4: frozen belts, their ends and the handed ones are kept through a save and load. */
+    static void keptThroughARestart(GameTestHelper h) {
+        Rig r = rig(h, false);
+        try {
+            GlobalPos at = controller(r.belt());
+            ManifoldBeltsData d = ManifoldBelts.data();
+            h.assertTrue(d != null, "the world has belt data");
+            var registries = h.getLevel().registryAccess();
+            ManifoldBeltsData back = ManifoldBeltsData.load(d.save(new net.minecraft.nbt.CompoundTag(), registries), registries);
+            ManifoldBelts.Frozen f = back.frozen.get(at);
+            h.assertTrue(f != null && f.length() == r.belt().beltLength && f.good() == Items.COBBLESTONE
+                    && f.carried().stream().mapToInt(p -> p.count).sum() == 24, "the frozen belt comes back whole");
+            h.assertTrue(back.ends.containsKey(at), "its ends come back");
+            h.assertTrue(back.handed.containsKey(at) && !back.handed.get(at).isEmpty(), "and that it is handed, with its line");
+        } finally {
+            tidy(h, r);
+        }
+        h.succeed();
     }
 }

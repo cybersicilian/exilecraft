@@ -58,6 +58,17 @@ public final class SoilFertility {
         return stored.nutrients().recoveredToward(soil.base(), rise, rise * soil.drainage());
     }
 
+    /**
+     * The odds a growth step drawing {@code demand} goes ahead on the soil at {@code pos} ({@link
+     * SoilNutrients#growthOdds} against the soil's comfort level, #2604): 1 where the table names no soil. Dynamic Trees'
+     * rooty soil rolls it each random tick (#2633).
+     */
+    public static double odds(ServerLevel level, BlockPos pos, SoilNutrients demand) {
+        return SoilTable.INSTANCE.soil(level.getBlockState(pos))
+                .map(soil -> nutrients(level, pos, soil).growthOdds(demand, soil.comfortLevel()))
+                .orElse(1.0);
+    }
+
     /** Sets the soil at {@code pos}; a soil back at its base is forgotten (it reads as base untouched). */
     public static void set(ServerLevel level, BlockPos pos, SoilTable.Soil soil, SoilNutrients n) {
         SoilData data = SoilData.get(level);

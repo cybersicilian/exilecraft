@@ -1,10 +1,16 @@
 package io.github.stainlessstasis.manifold.factory;
 
 import io.github.stainlessstasis.manifold.rules.FactoryLine;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
 import net.minecraft.nbt.CompoundTag;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -24,6 +30,11 @@ import java.util.function.Predicate;
  * either has the line (its stores come back) or never got it ({@link Taken#absent}, and the line resumes as it stood).
  * A take that can't reach the keeper is tried again; the line waits, suspended. The handed lines and their numbers are
  * saved with the network, so a restart suspends them again. Runs on the server thread; the keeper's callbacks must too.
+ *
+ * <p>A held line keeps the places it was handed with (#2638). A belt link learnt while it is away ({@link LineBelts})
+ * can join it to another line or split it, so its id no longer names its pieces: it is then taken back at once, found
+ * by those places, and no line that shares a place with a held one is handed until that take settles. The joined line
+ * goes out whole on a later look.
  */
 public final class LineHandOff {
     /** What a take found: the line's stores as the keeper left them, or that it doesn't hold the line under that number. */
@@ -45,6 +56,8 @@ public final class LineHandOff {
     }
 
     private static @Nullable Keeper keeper;
+    /** The save's key for the held lines' places; never a line id (those are places, "dim@x,y,z", or "lane:"). */
+    private static final String PLACES = "#places";
 
     /** Installs the keeper (null: lines stay here). */
     public static void setKeeper(@Nullable Keeper k) {
@@ -52,6 +65,7 @@ public final class LineHandOff {
     }
 
     private final Map<String, Long> held = new LinkedHashMap<>(); // line -> its hand-over's number
+    private final Map<String, List<GlobalPos>> handedAt = new LinkedHashMap<>(); // line -> its places at hand-over (#2638)
     private final Set<String> pending = new HashSet<>();
     private final Set<String> unsure = new HashSet<>();
     private final Map<String, Long> waitUntil = new LinkedHashMap<>(); // after a refusal, no new hand-over before then
@@ -64,21 +78,27 @@ public final class LineHandOff {
         Keeper k = keeper;
         if (k == null && held.isEmpty()) return;
         Map<String, List<GlobalPos>> places = n.linePlaces();
-        if (resuspend) { // after a load, lines the keeper holds are suspended again
+        if (resuspend) { // after a load, lines the keeper holds are suspended again, by the places they went with
             resuspend = false;
-            for (String id : held.keySet()) if (places.containsKey(id)) n.suspend(id, now);
+            for (String id : held.keySet()) n.suspend(id, now, handedAt.get(id));
         }
         if (k == null) return;
+        Set<GlobalPos> away = new HashSet<>(); // every place of a line the keeper holds
+        for (String id : new ArrayList<>(held.keySet())) {
+            Long seq = held.get(id);
+            List<GlobalPos> was = handedAt.getOrDefault(id, places.getOrDefault(id, List.of()));
+            away.addAll(was);
+            if (seq == null || pending.contains(id)) continue;
+            List<GlobalPos> current = places.get(id);
+            boolean regrouped = current == null || !new HashSet<>(was).equals(new HashSet<>(current)); // a belt link changed it (#2638)
+            if (regrouped || unsure.contains(id) || was.stream().anyMatch(loaded)) take(k, n, id, seq);
+        }
         for (var e : places.entrySet()) {
             String id = e.getKey();
-            if (pending.contains(id)) continue;
+            if (held.containsKey(id) || pending.contains(id) || n.isSuspended(id)) continue;
+            if (e.getValue().stream().anyMatch(away::contains)) continue; // shares a piece with a held line: after its take
             boolean near = e.getValue().stream().anyMatch(loaded);
-            Long seq = held.get(id);
-            if (seq != null) {
-                if (near || unsure.contains(id)) take(k, n, id, seq);
-            } else if (!near && !n.isSuspended(id) && now >= waitUntil.getOrDefault(id, Long.MIN_VALUE)) {
-                hand(k, n, id, Math.max(now, 1), e.getValue(), now, loaded);
-            }
+            if (!near && now >= waitUntil.getOrDefault(id, Long.MIN_VALUE)) hand(k, n, id, Math.max(now, 1), e.getValue(), now, loaded);
         }
     }
 
@@ -87,6 +107,7 @@ public final class LineHandOff {
         if (data == null) return;
         LineBelts.measure(n, id, places, data, loaded); // the belts touching it go with it (#2400)
         held.put(id, seq);
+        handedAt.put(id, List.copyOf(places));
         pending.add(id);
         k.hand(id, seq, places.getFirst(), data, handed -> {
             pending.remove(id);
@@ -95,7 +116,8 @@ public final class LineHandOff {
                 case UNKNOWN -> unsure.add(id); // it may have landed: a take settles it
                 case REFUSED -> { // it surely didn't: the line goes on here, on the measured clock
                     held.remove(id);
-                    n.resume(id, null);
+                    n.resume(id, null, handedAt.remove(id));
+                    LineBelts.release(id); // its belts too (#2626)
                     waitUntil.put(id, now + RETRY_TICKS);
                 }
             }
@@ -110,8 +132,9 @@ public final class LineHandOff {
             if (taken.line() == null && !taken.absent()) return; // unreachable: the line waits, suspended
             held.remove(id);
             unsure.remove(id);
-            n.resume(id, taken.line());
+            n.resume(id, taken.line(), handedAt.remove(id));
             if (taken.line() != null) LineBelts.restore(id, taken.line()); // their cargo as the keeper left it (#2400)
+            else LineBelts.release(id); // the keeper never had it: its belts run on as they stood (#2626)
             n.setDirty();
         });
     }
@@ -124,11 +147,30 @@ public final class LineHandOff {
     CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         held.forEach(tag::putLong);
+        CompoundTag at = new CompoundTag(); // each held line's places, as dimension and packed positions (#2638)
+        handedAt.forEach((id, places) -> {
+            if (places.isEmpty()) return;
+            CompoundTag c = new CompoundTag();
+            c.putString("dim", places.getFirst().dimension().location().toString());
+            c.putLongArray("pos", places.stream().mapToLong(p -> p.pos().asLong()).toArray());
+            at.put(id, c);
+        });
+        tag.put(PLACES, at);
         return tag;
     }
 
     void load(CompoundTag tag) {
-        for (String id : tag.getAllKeys()) held.put(id, tag.getLong(id));
+        for (String id : tag.getAllKeys()) if (!id.equals(PLACES)) held.put(id, tag.getLong(id));
+        CompoundTag at = tag.getCompound(PLACES);
+        for (String id : at.getAllKeys()) {
+            CompoundTag c = at.getCompound(id);
+            ResourceLocation dim = ResourceLocation.tryParse(c.getString("dim"));
+            if (dim == null || !held.containsKey(id)) continue;
+            ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, dim);
+            List<GlobalPos> places = new ArrayList<>();
+            for (long p : c.getLongArray("pos")) places.add(GlobalPos.of(key, BlockPos.of(p)));
+            handedAt.put(id, List.copyOf(places));
+        }
         unsure.addAll(held.keySet()); // what happened while the server was off is the keeper's to say
     }
 }

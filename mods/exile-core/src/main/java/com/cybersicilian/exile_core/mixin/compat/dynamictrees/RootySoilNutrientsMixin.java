@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,8 +24,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Dynamic Trees' rooty soil reads and drains the same N-P-K as a field (#2501, {@link SoilFertility}): its fertility
  * (0 to 15) is never more than its nutrients allow against a tree's demand ({@link SoilTable#treeDemand}), and each
  * time a growing tree spends a unit of fertility it draws that demand from the soil. Rooty soil is in the soil table
- * by {@code #dynamictrees:rooty_soil}. Checked against dynamictrees-neoforge-1.21.1-1.7.2 ({@code SoilBlock.getFertility(
- * BlockState, BlockGetter, BlockPos)}, {@code setFertility(Level, BlockPos, int)}, property {@code fertility}). Only
+ * by {@code #dynamictrees:rooty_soil}. Its tree follows the same growth slope as a crop (#2633, {@link
+ * SoilNutrients#growthOdds}): DT rolls each random tick for growth, and below the soil's comfort level that roll goes
+ * ahead only at the soil's odds, so a worn soil slows its tree gradually; the fertility cap stays for a spent soil,
+ * which stops it. Checked against dynamictrees-neoforge-1.21.1-1.7.2 ({@code SoilBlock.getFertility(
+ * BlockState, BlockGetter, BlockPos)}, {@code setFertility(Level, BlockPos, int)}, {@code randomTick(BlockState,
+ * ServerLevel, BlockPos, RandomSource)}, property {@code fertility}). Only
  * vanilla types are named; applied with Dynamic Trees. {@code require = 0}: a DT change leaves rooty soil as it ships.
  */
 @Pseudo
@@ -37,6 +42,14 @@ public abstract class RootySoilNutrientsMixin {
         return SoilFertility.nutrients(level, pos)
                 .map(n -> Math.min(fertility, (int) Math.floor(n.growthFactor(SoilTable.INSTANCE.treeDemand()) * 15)))
                 .orElse(fertility);
+    }
+
+    /** The growth slope (#2633): below comfort, a random tick's growth goes ahead only at the soil's odds. */
+    @Inject(method = "randomTick(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V",
+            at = @At("HEAD"), cancellable = true, require = 0)
+    private void exile$slope(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
+        double odds = SoilFertility.odds(level, pos, SoilTable.INSTANCE.treeDemand());
+        if (odds < 1 && random.nextDouble() >= odds) ci.cancel();
     }
 
     @Inject(method = "setFertility(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;I)V", at = @At("HEAD"), require = 0)

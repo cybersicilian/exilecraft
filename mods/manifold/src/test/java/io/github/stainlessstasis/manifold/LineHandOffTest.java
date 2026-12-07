@@ -2,9 +2,12 @@ package io.github.stainlessstasis.manifold;
 
 import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import io.github.stainlessstasis.manifold.factory.LineHandOff;
+import io.github.stainlessstasis.manifold.factory.LineBelts;
 import io.github.stainlessstasis.manifold.factory.LineHandOff.Taken;
 import io.github.stainlessstasis.manifold.rules.FactoryLine;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -12,6 +15,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Predicate;
+import java.util.List;
 import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -176,5 +181,40 @@ class LineHandOffTest {
         run(n, k, 1401, 1420, true);
         assertTrue(k.lines.isEmpty());
         assertTrue(b.chest().countOf(IRON_INGOT) > waiting, "the keeper's run comes back");
+    }
+
+    /**
+     * #2638: a belt link learnt while both lines are away joins them under one id. The half held under the id that no
+     * longer names it is taken back at once (as is the one whose id survives with other pieces), and the joined line
+     * goes out whole: nothing is held twice or left suspended, and no ingot is lost.
+     */
+    @Test
+    void aBeltLinkLearntWhileAwayTakesBackTheHalvesAndHandsTheJoinedLine() {
+        FakeKeeper k = new FakeKeeper();
+        LineHandOff.setKeeper(k);
+        FactoryNetwork n = FactoryNetwork.create();
+        LineExportTest.Built b = LineExportTest.build(n);
+        run(n, k, 1, 500, true);
+        run(n, k, 501, 600, false);
+        assertEquals(2, k.lines.size(), "both lines are away");
+        int before = b.chest().countOf(IRON_INGOT);
+        GlobalPos chest = GlobalPos.of(Level.OVERWORLD, new BlockPos(10, 64, 0)), leaves = GlobalPos.of(Level.OVERWORLD, new BlockPos(0, 64, 2));
+        LineBelts.install(new LineBelts.Gauge() { // a belt from the chest to the leaf producer, seen for the first time
+            @Override public void measure(String lineId, List<GlobalPos> places, FactoryLine line, LineBelts.Stores stores, Predicate<GlobalPos> loaded) {}
+            @Override public void restore(String lineId, FactoryLine taken) {}
+            @Override public List<LineBelts.Link> links() { return List.of(new LineBelts.Link(List.of(chest), List.of(leaves))); }
+        });
+        try {
+            run(n, k, 601, 700, false);
+            assertEquals(1, n.lineIds().size(), "the belt makes them one line");
+            assertEquals(1, k.lines.size(), "the keeper holds the joined line, once");
+            assertTrue(n.lineIds().stream().allMatch(n.getHandOff()::isHeld), "under its new id");
+            assertTrue(b.chest().countOf(IRON_INGOT) >= before, "nothing lost on the way");
+            run(n, k, 701, 720, true);
+            assertTrue(k.lines.isEmpty(), "loading takes it back");
+            assertTrue(n.lineIds().stream().noneMatch(n::isSuspended), "and nothing stays suspended");
+        } finally {
+            LineBelts.install(null);
+        }
     }
 }

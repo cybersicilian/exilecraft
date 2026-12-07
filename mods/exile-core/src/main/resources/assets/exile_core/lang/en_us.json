@@ -6793,5 +6793,13 @@
   "exile_core.ponder.tag.town.description": "Trade, accounts and memorials",
   "exile_core.ledger.processes.with_scene": "With a scene to watch",
   "exile_core.ledger.processes.watch": "Watch it done",
-  "exile_core.ledger.processes.watch_tip": "Opens its scene; hold the How-to key on its block or card does the same"
+  "exile_core.ledger.processes.watch_tip": "Opens its scene; hold the How-to key on its block or card does the same",
+  "config.jade.plugin_exile_core.soil": "Soil nutrients",
+  "exile_core.jade.soil.n": "N %s",
+  "exile_core.jade.soil.p": "P %s",
+  "exile_core.jade.soil.k": "K %s",
+  "exile_core.jade.soil.comfort": "Full pace above %s%% of its own",
+  "exile_core.jade.soil.drains_fast": "Drains amendments fast (x%s)",
+  "exile_core.jade.soil.drains_slow": "Holds amendments (drains x%s)",
+  "exile_core.jade.soil.drains_even": "Drains amendments at an even pace (x%s)"
 }

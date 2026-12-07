@@ -12,7 +12,8 @@ import java.util.function.Predicate;
  * Other mods' belts in a line handed over (#2400, #2369). Manifold knows nothing of them; a {@link Gauge} installed by
  * whoever does (Exile's Create bridge) adds the belts touching a line to its data as the line is handed to the keeper
  * ({@link FactoryLine#belts}), and puts their cargo back from the line the keeper returns. Without a gauge a line goes
- * with no belts, as before. Runs on the server thread.
+ * with no belts, as before. A gauge also names the belts that join two places ({@link #links}, #2626), so the lines
+ * at their two ends are one line, handed and taken back together. Runs on the server thread.
  */
 public final class LineBelts {
     /** The stores a belt's lanes and drive may name, all of the line being handed; null where it has none. */
@@ -25,7 +26,13 @@ public final class LineBelts {
 
         /** The line's energy store for the power network at a place of the line. */
         @Nullable Integer energy(GlobalPos place);
+
+        /** The good a place of the line gives out (a producer's, a machine's first output, what a container holds), for an empty belt (#2626). */
+        default @Nullable ResourceLocation good(GlobalPos place) { return null; }
     }
+
+    /** A belt joining two ends: the places beside its head and beside its tail, nearest first (#2626). */
+    public record Link(List<GlobalPos> head, List<GlobalPos> tail) {}
 
     /** Measures belts at hand-over and restores them at take-back. */
     public interface Gauge {
@@ -37,6 +44,12 @@ public final class LineBelts {
 
         /** Puts each of {@code taken}'s belts' stacks back where they stand (none, for a lumen that went dark). */
         void restore(String lineId, FactoryLine taken);
+
+        /** The keeper never held the line (refused, or absent at a take): its belts run here again as they stood. */
+        default void release(String lineId) {}
+
+        /** Every belt the gauge knows, loaded or not, as the two ends it joins; the network unions their lines. */
+        default List<Link> links() { return List.of(); }
     }
 
     private static @Nullable Gauge gauge;
@@ -48,13 +61,26 @@ public final class LineBelts {
         gauge = g;
     }
 
+    /** The belts joining places, from the gauge (none without one). */
+    static List<Link> links() {
+        Gauge g = gauge;
+        return g == null ? List.of() : g.links();
+    }
+
     static void measure(FactoryNetwork n, String lineId, List<GlobalPos> places, FactoryLine line, Predicate<GlobalPos> loaded) {
         Gauge g = gauge;
         if (g != null) g.measure(lineId, places, line, n.beltStores(line, places), loaded);
     }
 
+    static void release(String lineId) {
+        Gauge g = gauge;
+        if (g != null) g.release(lineId);
+    }
+
     static void restore(String lineId, FactoryLine taken) {
         Gauge g = gauge;
-        if (g != null && !taken.belts.isEmpty()) g.restore(lineId, taken);
+        if (g == null) return;
+        if (taken.belts.isEmpty()) g.release(lineId); // none came back: any it held run on as they stood
+        else g.restore(lineId, taken);
     }
 }

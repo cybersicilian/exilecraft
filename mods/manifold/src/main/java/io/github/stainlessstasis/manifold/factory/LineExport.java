@@ -90,6 +90,10 @@ final class LineExport {
             @Override public @Nullable Integer energy(GlobalPos place) {
                 return own.contains(place) ? b.energy(place) : null;
             }
+
+            @Override public @Nullable ResourceLocation good(GlobalPos place) {
+                return own.contains(place) ? b.goodOut(place) : null;
+            }
         };
     }
 
@@ -232,6 +236,23 @@ final class LineExport {
         }
 
         /** The store a node gives {@code good} out of: a container's, a machine's output, a producer's buffer. */
+        /** What a place gives out: a producer's good, a machine's first output, the first good a container holds. */
+        @Nullable ResourceLocation goodOut(GlobalPos p) {
+            Producer pr = v.producers().get(p);
+            if (pr != null) return pr.getItemId();
+            Machine m = v.machines().get(p);
+            if (m != null) {
+                List<RecipeIngredient> outs = m.getRecipe().outputs();
+                return outs.isEmpty() ? null : outs.getFirst().itemId();
+            }
+            if (!v.containers().containsKey(p)) return null;
+            String prefix = "container:" + where(p) + ":";
+            for (Store st : line.stores) {
+                if (st.id.startsWith(prefix) && st.amount > 0) return ResourceLocation.tryParse(st.id.substring(prefix.length()));
+            }
+            return null;
+        }
+
         @Nullable Integer output(GlobalPos p, ResourceLocation good) {
             String at = where(p);
             Container c = v.containers().get(p);

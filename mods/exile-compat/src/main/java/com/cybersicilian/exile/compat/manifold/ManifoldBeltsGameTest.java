@@ -33,4 +33,28 @@ public final class ManifoldBeltsGameTest {
         if (active()) ManifoldBeltsChecks.comesBackEmpty(helper);
         else helper.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void aBeltBetweenTwoLinesJoinsThem(GameTestHelper helper) {
+        if (active()) ManifoldBeltsChecks.joinsTwoLines(helper);
+        else helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void anEmptyBeltGoesWithItsHeadStoresGood(GameTestHelper helper) {
+        if (active()) ManifoldBeltsChecks.emptyBeltGoes(helper);
+        else helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void aHandedBeltHoldsStill(GameTestHelper helper) {
+        if (active()) ManifoldBeltsChecks.handedBeltHoldsStill(helper);
+        else helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void beltsAreKeptThroughARestart(GameTestHelper helper) {
+        if (active()) ManifoldBeltsChecks.keptThroughARestart(helper);
+        else helper.succeed();
+    }
 }

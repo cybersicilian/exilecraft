@@ -2,6 +2,7 @@ package com.cybersicilian.exile.compat.manifold;
 
 import com.cybersicilian.exile.rules.belt.BeltBody;
 import com.cybersicilian.exile_core.compat.belt.BeltBodies;
+import com.cybersicilian.exile_core.compat.belt.BeltHolds;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
 import com.simibubi.create.content.kinetics.belt.transport.BeltInventory;
@@ -25,14 +26,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.ChunkEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -49,6 +48,11 @@ import java.util.function.Predicate;
  * of, its tail one that takes it in) and it carries one good; otherwise it stays here as it stood, and nothing on it is
  * lost or doubled. Its id names its controller and its direction, so a take-back after a restart still finds it. The
  * drive pulley (#2383), the beam pulley (#2386) and the Lumen add their drives here when their blocks land.
+ *
+ * <p>#2626: every belt seen (loaded or frozen) is a {@link LineBelts.Link} between the places at its two ends, so the
+ * lines a belt joins are one line and it goes with them; an empty belt goes with its head store's good; a handed belt
+ * holds still ({@link BeltHolds}) if its chunk loads on its own while its line is away; and all of it is kept with the
+ * world ({@link ManifoldBeltsData}), so a restart still hands and takes back what it froze.
  */
 public final class ManifoldBelts implements LineBelts.Gauge {
     /** A belt as its chunk left it: stacks as {count, blocks from the head}, nearest the tail first. */
@@ -56,7 +60,6 @@ public final class ManifoldBelts implements LineBelts.Gauge {
                   @Nullable Item good, boolean mixed, List<FactoryBelt.Parcel> carried) {}
 
     private static final String PREFIX = "belt:";
-    private static final Map<GlobalPos, Frozen> FROZEN = new LinkedHashMap<>();
     private static boolean installed;
 
     private ManifoldBelts() {}
@@ -66,22 +69,48 @@ public final class ManifoldBelts implements LineBelts.Gauge {
         if (installed) return;
         installed = true;
         LineBelts.install(new ManifoldBelts());
+        BeltHolds.install(b -> {
+            ManifoldBeltsData d = data();
+            return d != null && b.getLevel() != null && d.handed.containsKey(GlobalPos.of(b.getLevel().dimension(), b.getBlockPos()));
+        });
         NeoForge.EVENT_BUS.addListener((ChunkEvent.Unload e) -> {
             if (e.getChunk() instanceof LevelChunk c && c.getLevel() instanceof ServerLevel) {
                 for (BlockEntity be : c.getBlockEntities().values()) if (be instanceof BeltBlockEntity b) freeze(b);
             }
         });
-        NeoForge.EVENT_BUS.addListener((ChunkEvent.Load e) -> { // live again: its frozen state is stale
-            if (e.getChunk() instanceof LevelChunk c && c.getLevel() instanceof ServerLevel level) {
-                for (BlockPos p : c.getBlockEntitiesPos()) FROZEN.remove(GlobalPos.of(level.dimension(), p));
+        NeoForge.EVENT_BUS.addListener((ChunkEvent.Load e) -> { // live again: its frozen state is stale, its ends still join
+            if (!(e.getChunk() instanceof LevelChunk c) || !(c.getLevel() instanceof ServerLevel level)) return;
+            ManifoldBeltsData d = data();
+            if (d == null) return;
+            for (BlockEntity be : c.getBlockEntities().values()) {
+                if (!(be instanceof BeltBlockEntity b) || !b.isController() || b.beltLength <= 0) continue;
+                GlobalPos at = GlobalPos.of(level.dimension(), b.getBlockPos());
+                d.frozen.remove(at);
+                d.ends.put(at, ends(b));
+                d.setDirty();
             }
         });
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> FROZEN.clear());
+    }
+
+    /** The world's belt data; null with no server. */
+    static @Nullable ManifoldBeltsData data() {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        return server == null || server.overworld() == null ? null : ManifoldBeltsData.get(server); // none while worlds load
+    }
+
+    /** A controller's head and tail blocks, the way it runs now (still: forward). */
+    private static ManifoldBeltsData.Ends ends(BeltBlockEntity b) {
+        boolean forward = b.getDirectionAwareBeltMovementSpeed() >= 0;
+        return new ManifoldBeltsData.Ends(BeltHelper.getPositionForOffset(b, forward ? 0 : b.beltLength - 1),
+                BeltHelper.getPositionForOffset(b, forward ? b.beltLength - 1 : 0));
     }
 
     /** Keeps a belt controller's state as it stands (its chunk is unloading; GameTests call it directly). */
     static void freeze(BeltBlockEntity b) {
         if (!b.isController() || b.getLevel() == null || b.beltLength <= 0) return;
+        ManifoldBeltsData d = data();
+        GlobalPos controller = GlobalPos.of(b.getLevel().dimension(), b.getBlockPos());
+        if (d == null || d.handed.containsKey(controller)) return; // its cargo is with the engine: the world's copy is stale
         int length = b.beltLength;
         boolean forward = b.getDirectionAwareBeltMovementSpeed() >= 0;
         BlockPos head = BeltHelper.getPositionForOffset(b, forward ? 0 : length - 1);
@@ -96,8 +125,10 @@ public final class ManifoldBelts implements LineBelts.Gauge {
             double at = forward ? t.beltPosition : length - t.beltPosition;
             carried.add(new FactoryBelt.Parcel(t.stack.getCount(), Math.clamp(at, 0, length)));
         }
-        GlobalPos at = GlobalPos.of(b.getLevel().dimension(), b.getBlockPos());
-        FROZEN.put(at, new Frozen(at, length, BeltBodies.of(b), Math.abs(b.getSpeed()), forward, head, tail, good, mixed, spaced(carried, length)));
+        d.frozen.put(controller, new Frozen(controller, length, BeltBodies.of(b), Math.abs(b.getSpeed()), forward, head, tail, good, mixed,
+                spaced(carried, length)));
+        d.ends.put(controller, new ManifoldBeltsData.Ends(head, tail));
+        d.setDirty();
     }
 
     /**
@@ -120,32 +151,71 @@ public final class ManifoldBelts implements LineBelts.Gauge {
 
     @Override
     public void measure(String lineId, List<GlobalPos> places, FactoryLine line, LineBelts.Stores stores, Predicate<GlobalPos> loaded) {
-        if (places.isEmpty()) return;
+        ManifoldBeltsData d = data();
+        if (places.isEmpty() || d == null) return;
         ResourceKey<Level> dim = places.getFirst().dimension();
-        for (Iterator<Frozen> it = FROZEN.values().iterator(); it.hasNext(); ) {
-            Frozen f = it.next();
-            if (!f.controller().dimension().equals(dim) || loaded.test(f.controller()) || f.mixed() || f.good() == null) continue;
-            ResourceLocation good = BuiltInRegistries.ITEM.getKey(f.good());
+        for (Frozen f : d.frozen.values()) {
+            if (!f.controller().dimension().equals(dim) || loaded.test(f.controller()) || f.mixed() || d.handed.containsKey(f.controller())) continue;
+            // an empty belt runs its head store's good (#2626)
+            ResourceLocation good = f.good() != null ? BuiltInRegistries.ITEM.getKey(f.good()) : touching(dim, f.head(), stores::good);
+            if (good == null || !BuiltInRegistries.ITEM.containsKey(good)) continue;
             Integer from = touching(dim, f.head(), p -> stores.from(p, good));
             Integer to = touching(dim, f.tail(), p -> stores.to(p, good));
             if (from == null || to == null || from.equals(to)) continue;
             FactoryBelt belt = new FactoryBelt(id(f), f.length(), f.body().id(), FactoryBelt.Drive.shaft(f.rpm()));
-            FactoryBelt.Lane lane = new FactoryBelt.Lane(from, to, f.body().takes(new ItemStack(f.good()).getMaxStackSize()));
+            int stack = new ItemStack(BuiltInRegistries.ITEM.get(good)).getMaxStackSize();
+            FactoryBelt.Lane lane = new FactoryBelt.Lane(from, to, f.body().takes(stack));
             lane.carried.addAll(f.carried());
             belt.lanes.add(lane);
             line.belts.add(belt);
-            it.remove(); // the keeper's now; the next unload after take-back freezes it afresh
+            // the keeper's now, and it holds still if its chunk loads before take-back (#2626); its frozen state stays
+            // true until then, so a refused hand-over loses nothing
+            d.handed.put(f.controller(), lineId);
+            d.setDirty();
         }
     }
 
-    /** The first store a block beside {@code end} (or beside the block above it, a funnel's place) gives. */
-    private static @Nullable Integer touching(ResourceKey<Level> dim, BlockPos end, Function<GlobalPos, Integer> store) {
-        for (Direction d : Direction.values()) {
-            Integer s = store.apply(GlobalPos.of(dim, end.relative(d)));
-            if (s != null) return s;
+    @Override
+    public void release(String lineId) {
+        ManifoldBeltsData d = data();
+        if (d != null && d.handed.values().removeIf(lineId::equals)) d.setDirty();
+    }
+
+    @Override
+    public List<LineBelts.Link> links() {
+        ManifoldBeltsData d = data();
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (d == null || server == null) return List.of();
+        List<LineBelts.Link> out = new ArrayList<>();
+        for (Iterator<Map.Entry<GlobalPos, ManifoldBeltsData.Ends>> it = d.ends.entrySet().iterator(); it.hasNext(); ) {
+            Map.Entry<GlobalPos, ManifoldBeltsData.Ends> e = it.next();
+            GlobalPos at = e.getKey();
+            ServerLevel level = server.getLevel(at.dimension());
+            if (level == null) continue;
+            if (level.isLoaded(at.pos()) && !(level.getBlockEntity(at.pos()) instanceof BeltBlockEntity b && b.isController())) {
+                it.remove(); // the belt was taken down
+                d.frozen.remove(at);
+                d.setDirty();
+                continue;
+            }
+            out.add(new LineBelts.Link(beside(at.dimension(), e.getValue().head()), beside(at.dimension(), e.getValue().tail())));
         }
-        for (Direction d : Direction.Plane.HORIZONTAL) {
-            Integer s = store.apply(GlobalPos.of(dim, end.above().relative(d)));
+        return out;
+    }
+
+    /** The places beside a belt's end, in the order {@link #touching} tries them. */
+    private static List<GlobalPos> beside(ResourceKey<Level> dim, BlockPos end) {
+        List<GlobalPos> out = new ArrayList<>(10);
+        for (Direction d : Direction.values()) out.add(GlobalPos.of(dim, end.relative(d)));
+        for (Direction d : Direction.Plane.HORIZONTAL) out.add(GlobalPos.of(dim, end.above().relative(d)));
+        return out;
+    }
+
+    /** The first store a block beside {@code end} (or beside the block above it, a funnel's place) gives. */
+    @Nullable
+    private static <T> T touching(ResourceKey<Level> dim, BlockPos end, Function<GlobalPos, T> store) {
+        for (GlobalPos p : beside(dim, end)) {
+            T s = store.apply(p);
             if (s != null) return s;
         }
         return null;
@@ -159,7 +229,8 @@ public final class ManifoldBelts implements LineBelts.Gauge {
     @Override
     public void restore(String lineId, FactoryLine taken) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        if (server == null) return;
+        ManifoldBeltsData d = data();
+        if (server == null || d == null) return;
         for (FactoryBelt belt : taken.belts) {
             if (belt.drive == null || belt.drive.isLens() || belt.id == null || !belt.id.startsWith(PREFIX)) continue;
             int at = belt.id.lastIndexOf('@'), colon = belt.id.lastIndexOf(':');
@@ -171,8 +242,13 @@ public final class ManifoldBelts implements LineBelts.Gauge {
             if (level == null) continue;
             BlockPos pos = new BlockPos(Integer.parseInt(xyz[0]), Integer.parseInt(xyz[1]), Integer.parseInt(xyz[2]));
             level.getChunkAt(pos); // its line's piece has loaded; the belt beside it is all but always loaded too
+            GlobalPos here = GlobalPos.of(level.dimension(), pos);
+            d.handed.remove(here); // it runs here again, and its next unload freezes it afresh
+            d.frozen.remove(here);
+            d.setDirty();
             if (level.getBlockEntity(pos) instanceof BeltBlockEntity b && b.isController()) put(b, belt, taken, belt.id.endsWith("+"));
         }
+        release(lineId); // any of its belts the keeper did not send back runs on as it stood
     }
 
     /** Puts the belt's lanes back on Create's belt, at their places from the head. */
@@ -202,6 +278,23 @@ public final class ManifoldBelts implements LineBelts.Gauge {
 
     /** For the GameTest: what is frozen at a controller. */
     static @Nullable Frozen frozenAt(GlobalPos controller) {
-        return FROZEN.get(controller);
+        ManifoldBeltsData d = data();
+        return d == null ? null : d.frozen.get(controller);
+    }
+
+    /** For the GameTests: forgets a test belt, frozen, joined or handed. */
+    static void forget(GlobalPos controller) {
+        ManifoldBeltsData d = data();
+        if (d == null) return;
+        d.frozen.remove(controller);
+        d.ends.remove(controller);
+        d.handed.remove(controller);
+        d.setDirty();
+    }
+
+    /** For the GameTests: whether a belt's cargo is with the engine. */
+    static boolean handed(GlobalPos controller) {
+        ManifoldBeltsData d = data();
+        return d != null && d.handed.containsKey(controller);
     }
 }

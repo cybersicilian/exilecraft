@@ -4,9 +4,13 @@ import com.cybersicilian.exile.rules.SoilNutrients;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,6 +28,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class SoilGameTest {
     private static final BlockPos SOIL = new BlockPos(0, 1, 0), CROP = new BlockPos(0, 2, 0);
     private static final int TRIES = 300;
+    private static final ResourceLocation ROOTY = ResourceLocation.fromNamespaceAndPath("dynamictrees", "rooty_soil");
     private static final double EPS = 0.0015;   // stored in thousandths (SoilData)
 
     private SoilGameTest() {}
@@ -118,6 +123,42 @@ public final class SoilGameTest {
         if (amended != 1) h.fail("A radius-0 amendment reached " + amended + " soils, not 1");
         else if (!near(here, add)) h.fail("Amended soil held " + here + ", not " + add);
         else if (!near(beside, SoilNutrients.EMPTY)) h.fail("The soil beside was amended too: " + beside);
+        else h.succeed();
+    }
+
+    /**
+     * Dynamic Trees' rooty soil follows the crops' slope (#2633): fresh, its tree's growth roll always goes ahead; worn to
+     * half its comfort, about half the time; spent, never. Skipped when Dynamic Trees is not loaded.
+     */
+    @GameTest(template = "empty")
+    public static void wornRootySoilSlowsItsTree(GameTestHelper h) {
+        Optional<BlockState> rooty = BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK, ROOTY))
+                .flatMap(set -> set.stream().findFirst()).map(b -> b.value().defaultBlockState());
+        if (rooty.isEmpty()) {
+            h.succeed();   // no Dynamic Trees: nothing to check
+            return;
+        }
+        h.setBlock(SOIL, rooty.get());
+        ServerLevel level = h.getLevel();
+        BlockPos at = h.absolutePos(SOIL);
+        SoilTable.Soil soil = SoilTable.INSTANCE.soil(h.getBlockState(SOIL)).orElse(null);
+        if (soil == null) {
+            h.fail("Rooty soil is not in the soil table");
+            return;
+        }
+        SoilNutrients demand = SoilTable.INSTANCE.treeDemand();
+        SoilFertility.set(level, at, soil, soil.base());
+        double fresh = SoilFertility.odds(level, at, demand);
+        SoilFertility.set(level, at, soil, soil.base().scaled(soil.comfort() * 0.75));
+        double worn = SoilFertility.odds(level, at, demand);
+        SoilFertility.set(level, at, soil, soil.base().scaled(soil.comfort() / 2));
+        double more = SoilFertility.odds(level, at, demand);
+        SoilFertility.set(level, at, soil, SoilNutrients.EMPTY);
+        double spent = SoilFertility.odds(level, at, demand);
+        SoilData.get(level).forget(at);
+        if (fresh < 1) h.fail("Fresh rooty soil slowed its tree: odds " + fresh);
+        else if (!(worn < 1 && more < worn && more > 0)) h.fail("Rooty soil did not ease off gradually: " + worn + ", then " + more);
+        else if (spent > 0) h.fail("Spent rooty soil still let its tree grow: odds " + spent);
         else h.succeed();
     }
 
