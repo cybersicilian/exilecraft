@@ -1,0 +1,257 @@
+package com.cybersicilian.exile_core.food.husbandry.abattoir;
+
+import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+/**
+ * The formed abattoir (#2352, docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 4, the Mill era. Its
+ * verb: slaughter and butcher penned livestock in bulk, meat, hide, bone and fat, with no XP. A killing floor
+ * ({@code exile/multiblocks/abattoir.json}) penned by bars, with a kept gate the herd goes in by, cutting tables and a
+ * hook rail along the back over the <b>bin</b> (a kept barrel: the cuts land in it, so hoppers reach it); the iron
+ * <b>post</b> (the controller) holds the plate and opens the panel ({@link AbattoirPanel}).
+ *
+ * <p>Every {@link #CYCLE_TICKS} (shortened by speed upgrades) it kills one carcass (more with jobs upgrades): an adult
+ * of {@link #LIVESTOCK} standing on the floor, never a named, tamed, leashed or ridden one, so wild mobs, townsfolk,
+ * bosses and pets never qualify and it has no mob-farm role. The kill is no player's ({@code genericKill}), so it drops
+ * no XP; the carcass gives its own loot table, as the bestiary lists it, and the cutting tables add
+ * {@code properties.abattoir.cuts} (bone and fat by default), a yield upgrade a chance of one more of each. Everything
+ * goes to the bin; a bin with no empty slot stops it before the kill. Unformed, the gate and bin stand as they were.
+ */
+public final class Abattoir implements FormedBehaviour, MachinePanelSource {
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "abattoir");
+    /** {@code exile_core:livestock}: the husbandry tag of farm animals, the only ones the floor takes. */
+    public static final TagKey<EntityType<?>> LIVESTOCK =
+            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "livestock"));
+    static final String BIN = "bin", GATE = "gate", POST = "post", PEN = "pen", TABLES = "tables";
+    /** Base ticks between kills: thirty seconds, before upgrades. */
+    static final int CYCLE_TICKS = 600;
+    static final int CHECK_TICKS = 20;
+    static final String NEXT = "next", PERIOD = "period", PENNED = "penned";
+    static final Abattoir INSTANCE = new Abattoir();
+
+    private Abattoir() {}
+
+    /** Registers itself on the mod bus, so {@code ExileCore} needs no line for it. */
+    @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
+    public static final class ModEvents {
+        private ModEvents() {}
+
+        @SubscribeEvent
+        public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+    }
+
+    /** One cut the tables dress out of every carcass. */
+    record Cut(Item item, int count) {}
+
+    /** What stopped (or didn't stop) a kill: the panel's state reads the same. */
+    enum Step { BUTCHERED, NO_STOCK, NO_BIN, BIN_FULL }
+
+    record Kill(int carcasses, int items, Step step) {}
+
+    @Override
+    public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
+        if (!PEN.equals(part) || !stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(m.level() instanceof ServerLevel level)) return ItemInteractionResult.SUCCESS;
+        if (player instanceof ServerPlayer sp)
+            Cue.glance(sp, hit.getBlockPos(), Cue.Gauge.FILL, Math.min(1f, stock(m, level).size() / 9f), new ItemStack(Items.BEEF));
+        return ItemInteractionResult.CONSUME;
+    }
+
+    @Override
+    public boolean ticks() { return true; }
+
+    @Override
+    public void serverTick(FormedMachine m) {
+        if (!(m.level() instanceof ServerLevel level)) return;
+        long now = level.getGameTime();
+        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0) return;
+        m.data().putInt(PENNED, stock(m, level).size());
+        if (now < m.data().getLong(NEXT)) return;
+        UpgradeStats ups = MachinePanels.upgrades(m).stats();
+        int period = ups.ticks(CYCLE_TICKS);
+        m.data().putLong(NEXT, now + period);
+        m.data().putInt(PERIOD, period);
+        if (MachineSettings.running(m)) kill(m, level, ups.jobs(), ups.yield());
+        m.changed();
+    }
+
+    /** Kills and dresses up to {@code jobs} carcasses from the floor into the bin. */
+    static Kill kill(FormedMachine m, ServerLevel level, int jobs, double yield) {
+        IItemHandler bin = bin(m, level);
+        if (bin == null) return new Kill(0, 0, Step.NO_BIN);
+        List<Animal> stock = stock(m, level);
+        if (stock.isEmpty()) return new Kill(0, 0, Step.NO_STOCK);
+        int carcasses = 0, items = 0;
+        for (Animal a : stock) {
+            if (carcasses >= Math.max(1, jobs)) break;
+            if (!hasRoom(bin)) return done(m, level, new Kill(carcasses, items, carcasses > 0 ? Step.BUTCHERED : Step.BIN_FULL));
+            List<ItemStack> carcass = slaughter(a, level);
+            if (carcass == null) continue;
+            for (Cut c : cuts(m)) {
+                int n = c.count() + (level.random.nextDouble() < yield ? 1 : 0);
+                if (n > 0) carcass.add(new ItemStack(c.item(), n));
+            }
+            for (ItemStack s : carcass) {
+                items += s.getCount();
+                ItemStack left = ItemHandlerHelper.insertItemStacked(bin, s, false);
+                if (!left.isEmpty()) a.spawnAtLocation(left);
+            }
+            carcasses++;
+        }
+        return done(m, level, new Kill(carcasses, items, carcasses > 0 ? Step.BUTCHERED : Step.NO_STOCK));
+    }
+
+    private static Kill done(FormedMachine m, ServerLevel level, Kill k) {
+        if (k.carcasses() > 0) {
+            MachineRecord.add(m, k.carcasses());
+            level.playSound(null, m.controllerPos(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.BLOCKS, 0.6f, 0.8f);
+            m.data().putInt(PENNED, stock(m, level).size());
+        }
+        m.changed();
+        return k;
+    }
+
+    /**
+     * Kills one animal as no player's kill, so its death runs as usual (its loot table, death events) but drops no XP,
+     * and takes back what fell; null when it didn't die.
+     */
+    @Nullable
+    private static List<ItemStack> slaughter(Animal a, ServerLevel level) {
+        a.hurt(level.damageSources().genericKill(), Float.MAX_VALUE);
+        if (!a.isDeadOrDying()) return null;
+        List<ItemStack> out = new ArrayList<>();
+        for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, a.getBoundingBox().inflate(1.0), it -> it.isAlive() && it.getAge() == 0)) {
+            out.add(e.getItem().copy());
+            e.discard();
+        }
+        return out;
+    }
+
+    /** The animals the floor will take: adult livestock on it, never named, tamed, leashed or ridden. */
+    static List<Animal> stock(FormedMachine m, ServerLevel level) {
+        return level.getEntitiesOfClass(Animal.class, floor(m), Abattoir::takes);
+    }
+
+    static boolean takes(Animal a) {
+        if (!a.isAlive() || a.isBaby() || !a.getType().is(LIVESTOCK)) return false;
+        if (a.hasCustomName() || a.isLeashed() || a.isVehicle()) return false;
+        return !(a instanceof OwnableEntity o) || o.getOwnerUUID() == null;
+    }
+
+    /** The killing floor's box: the interior cells, two blocks high. */
+    static AABB floor(FormedMachine m) {
+        int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
+        for (MultiblockPattern.Cell c : m.layout().interior()) {
+            x0 = Math.min(x0, c.dx()); y0 = Math.min(y0, c.dy()); z0 = Math.min(z0, c.dz());
+            x1 = Math.max(x1, c.dx()); y1 = Math.max(y1, c.dy()); z1 = Math.max(z1, c.dz());
+        }
+        BlockPos o = m.controllerPos();
+        if (x0 == Integer.MAX_VALUE) return new AABB(o);
+        return new AABB(o.getX() + x0, o.getY() + y0, o.getZ() + z0, o.getX() + x1 + 1, o.getY() + y1 + 2, o.getZ() + z1 + 1);
+    }
+
+    /** The cuts the tables add to each carcass, from {@code properties.abattoir.cuts}; items of missing mods are skipped. */
+    static List<Cut> cuts(FormedMachine m) {
+        JsonObject props = MultiblockTable.INSTANCE.get(m.definition()).map(d -> d.properties()).orElseGet(JsonObject::new);
+        JsonObject abattoir = GsonHelper.getAsJsonObject(props, "abattoir", new JsonObject());
+        List<Cut> out = new ArrayList<>();
+        for (JsonElement e : GsonHelper.getAsJsonArray(abattoir, "cuts", new JsonArray())) {
+            if (!e.isJsonObject()) continue;
+            JsonObject o = e.getAsJsonObject();
+            ResourceLocation id = ResourceLocation.tryParse(GsonHelper.getAsString(o, "item", ""));
+            if (id == null) continue;
+            BuiltInRegistries.ITEM.getOptional(id).ifPresent(item -> out.add(new Cut(item, Math.max(0, GsonHelper.getAsInt(o, "count", 1)))));
+        }
+        return out;
+    }
+
+    /** Whether the bin has an empty slot for a carcass. */
+    static boolean hasRoom(IItemHandler h) {
+        for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).isEmpty()) return true;
+        return false;
+    }
+
+    static Optional<BlockPos> cell(FormedMachine m, String part) {
+        return m.layout().cellsOf(part).stream().findFirst().map(m::worldPos);
+    }
+
+    @Nullable
+    static IItemHandler bin(FormedMachine m, Level level) {
+        return cell(m, BIN).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+    }
+
+    @Override
+    public void formed(FormedMachine m) {
+        m.data().putLong(NEXT, m.level().getGameTime() + CYCLE_TICKS);
+        m.data().putInt(PERIOD, CYCLE_TICKS);
+    }
+
+    // ---- Panel and plate (AbattoirPanel) ------------------------------------------------------------------------
+
+    @Override
+    public List<MachinePanel.Gauge> gauges(FormedMachine m) { return AbattoirPanel.gauges(m); }
+
+    @Override
+    public MachinePanel.State state(FormedMachine m) { return AbattoirPanel.state(m); }
+
+    @Override
+    public MachinePanel.Flow flow(FormedMachine m) { return AbattoirPanel.flow(m); }
+
+    @Override
+    public List<MachineSettings.Def> settings() { return AbattoirPanel.SETTINGS; }
+
+    @Override
+    public Optional<BlockPos> workCell(FormedMachine m) { return Optional.empty(); }   // the floor works itself
+
+    @Override
+    public boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
+        return AbattoirPanel.act(m, player, action);
+    }
+}

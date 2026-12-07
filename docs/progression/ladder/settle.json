@@ -46,7 +46,20 @@
       "by": [
         "complicated_bees:mellarium"
       ],
-      "status": "built"
+      "status": "built",
+      "also": [
+        {
+          "verb": "Take a herd's produce without slaughter: a milking parlour, a stall row with feeding troughs, a pail rack and a creep gate, milks, clips and gathers eggs from the animals that ate today and puts the young out.",
+          "materials": [],
+          "gate": "A stall row with three feeding troughs, a barrel rack and a fence gate, struck with any hammer",
+          "by": [
+            "minecraft:farming",
+            "animal_feeding_trough:trough"
+          ],
+          "status": "wired",
+          "issue": "#2350"
+        }
+      ]
     },
     "4": {
       "verb": "Trade with a people below: the Stoneborn barter with travellers who keep the peace, in regalium, the Undergarden's only market.",
@@ -58,7 +71,20 @@
         "undergarden:stoneborn"
       ],
       "status": "built",
-      "notes": "A living fish tank, the terrarium's next size, opens at the same act (betterfishtanks:tanks)."
+      "notes": "A living fish tank, the terrarium's next size, opens at the same act (betterfishtanks:tanks).",
+      "also": [
+        {
+          "verb": "Slaughter penned livestock in bulk: an abattoir, a killing floor with a hook rail and cutting tables, kills adult livestock on its floor and dresses out meat, hide, bone and fat, with no XP.",
+          "materials": [],
+          "gate": "A 3x3 killing floor penned in iron bars, with cutting boards, a barrel bin, a chain hook rail and an iron post, struck with any hammer",
+          "by": [
+            "minecraft:farming",
+            "exile_core:food"
+          ],
+          "status": "wired",
+          "issue": "#2352"
+        }
+      ]
     },
     "5": {
       "verb": "Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads.",

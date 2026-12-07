@@ -1,0 +1,335 @@
+package com.cybersicilian.exile_core.food.husbandry.parlour;
+
+import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.food.husbandry.Livestock;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Predicate;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.MushroomCow;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.IShearable;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+/**
+ * The formed milking parlour (#2350, docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 3, the top
+ * tier of husbandry (#316). Its verb: take a penned herd's produce without slaughter. A stall row
+ * ({@code exile/multiblocks/milking_parlour.json}) whose working parts are kept real blocks:
+ *
+ * <ul>
+ *   <li><b>Troughs</b> (Animal Feeding Troughs in the back wall): the herd eats there, so husbandry's fed day is set the
+ *       usual way ({@link Livestock#ate}); IF's feeder folds in here.</li>
+ *   <li><b>Pail rack</b> (a barrel): pails ({@link Livestock#PAILS}) and shears go in; milk, wool and eggs come out.</li>
+ *   <li><b>Creep gate</b> (a fence gate): the herd goes in through it, and each round the young are put out through it
+ *       (IF's baby separator folds in here). <b>Post</b> (the controller): the plate, and the panel ({@link ParlourPanel}).</li>
+ * </ul>
+ * Every {@link #CYCLE_TICKS} (shortened by speed upgrades) it makes a round of the stalls. Husbandry's trough-first rule
+ * (#2357) holds: only an adult that ate today gives anything. A fed milker gives one pail a day ({@link #MILKED_DAY});
+ * a sheep (or any shearable but a mooshroom) is clipped when its wool has regrown, which it does only on fed days; eggs
+ * laid in the stalls, which fed hens alone lay, are gathered. Up to {@link #HEAD} animals a round, times the jobs
+ * upgrades. A full rack stops it. Unformed, the troughs, rack and gate stand as they were with what they hold.
+ */
+public final class MilkingParlour implements FormedBehaviour, MachinePanelSource {
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "milking_parlour");
+    static final String TROUGH = "trough", RACK = "rack", GATE = "gate", POST = "post";
+    /** Base ticks between rounds: thirty seconds, before upgrades. */
+    static final int CYCLE_TICKS = 600;
+    static final int CHECK_TICKS = 20;
+    /** Animals seen to in a round, before jobs upgrades. */
+    static final int HEAD = 4;
+    /** On an animal's persistent data: the overworld day the parlour last milked it, plus one (0 is never). */
+    static final String MILKED_DAY = "exile_core.parlour_milked";
+    static final String NEXT = "next", PERIOD = "period", FED = "fed", HERD = "herd";
+    static final MilkingParlour INSTANCE = new MilkingParlour();
+
+    private MilkingParlour() {}
+
+    /** Registers itself on the mod bus, so {@code ExileCore} needs no line for it. */
+    @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
+    public static final class ModEvents {
+        private ModEvents() {}
+
+        @SubscribeEvent
+        public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+    }
+
+    /** What one round took; the panel's state reads {@link Step} the same way. */
+    record Round(int milk, int wool, int eggs, int young, Step step) {
+        int taken() { return milk + wool + eggs; }
+    }
+
+    enum Step { TOOK, EMPTY_STALLS, NONE_FED, NOTHING_DUE, NO_RACK, RACK_FULL }
+
+    @Override
+    public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
+        if (!"rail".equals(part) || !stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(m.level() instanceof ServerLevel level)) return ItemInteractionResult.SUCCESS;
+        List<Animal> herd = herd(m, level);
+        long fed = herd.stream().filter(Livestock::fed).count();
+        if (player instanceof ServerPlayer sp)
+            Cue.glance(sp, hit.getBlockPos(), Cue.Gauge.FILL, herd.isEmpty() ? 0f : fed / (float) herd.size(), ParlourPanel.trough());
+        return ItemInteractionResult.CONSUME;
+    }
+
+    @Override
+    public boolean ticks() { return true; }
+
+    @Override
+    public void serverTick(FormedMachine m) {
+        if (!(m.level() instanceof ServerLevel level)) return;
+        long now = level.getGameTime();
+        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0) return;
+        List<Animal> herd = herd(m, level);
+        m.data().putInt(HERD, herd.size());
+        m.data().putInt(FED, (int) herd.stream().filter(Livestock::fed).count());
+        if (now < m.data().getLong(NEXT)) return;
+        UpgradeStats ups = MachinePanels.upgrades(m).stats();
+        int period = ups.ticks(CYCLE_TICKS);
+        m.data().putLong(NEXT, now + period);
+        m.data().putInt(PERIOD, period);
+        if (MachineSettings.running(m)) round(m, level, ups.jobs());
+        m.changed();
+    }
+
+    /** One round of the stalls: put the young out, then milk, clip and gather from up to {@code HEAD * jobs} fed adults. */
+    static Round round(FormedMachine m, ServerLevel level, int jobs) {
+        int young = sortYoung(m, level);
+        IItemHandler rack = rack(m, level);
+        if (rack == null) return new Round(0, 0, 0, young, Step.NO_RACK);
+        int eggs = gatherEggs(m, level, rack);
+        List<Animal> herd = herd(m, level);
+        if (herd.isEmpty()) return done(m, level, new Round(0, 0, eggs, young, eggs > 0 ? Step.TOOK : Step.EMPTY_STALLS));
+        long today = FoodStacks.today(level);
+        int milk = 0, wool = 0, seen = 0, fed = 0;
+        boolean full = false;
+        for (Animal a : herd) {
+            if (seen >= HEAD * Math.max(1, jobs)) break;
+            if (!Livestock.fed(a)) continue;
+            fed++;
+            boolean due = false;
+            if (a.getType().is(Livestock.MILKED) && a.getPersistentData().getLong(MILKED_DAY) != today + 1) {
+                due = true;
+                switch (milk(a, level, rack)) {
+                    case TOOK -> { milk++; a.getPersistentData().putLong(MILKED_DAY, today + 1); }
+                    case FULL -> full = true;
+                    case NONE -> {}
+                }
+            }
+            if (!full && shearable(a, level)) {
+                due = true;
+                switch (shear(a, level, rack)) {
+                    case TOOK -> wool++;
+                    case FULL -> full = true;
+                    case NONE -> {}
+                }
+            }
+            if (due) seen++;
+            if (full) break;
+        }
+        Step step = milk + wool + eggs > 0 ? Step.TOOK : full ? Step.RACK_FULL : fed == 0 ? Step.NONE_FED : Step.NOTHING_DUE;
+        return done(m, level, new Round(milk, wool, eggs, young, step));
+    }
+
+    private static Round done(FormedMachine m, ServerLevel level, Round r) {
+        if (r.taken() > 0) {
+            MachineRecord.add(m, r.taken());
+            level.playSound(null, m.controllerPos(), r.milk() > 0 ? SoundEvents.COW_MILK : SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.6f, 1.0f);
+        }
+        m.changed();
+        return r;
+    }
+
+    private enum Took { TOOK, FULL, NONE }
+
+    /** Milks one fed animal with a pail from the rack, as a hand would ({@code mobInteract}), so Meadow's milkers work too. */
+    private static Took milk(Animal a, ServerLevel level, IItemHandler rack) {
+        int slot = find(rack, it -> it.is(Livestock.PAILS));
+        if (slot < 0) return Took.NONE;
+        if (!hasRoom(rack)) return Took.FULL;
+        ItemStack pail = rack.extractItem(slot, 1, false);
+        FakePlayer hand = FakePlayerFactory.getMinecraft(level);
+        List<ItemStack> got = new ArrayList<>();
+        try {
+            hand.setItemInHand(InteractionHand.MAIN_HAND, pail);
+            a.interact(hand, InteractionHand.MAIN_HAND);
+            got.add(hand.getItemInHand(InteractionHand.MAIN_HAND).copy());
+            for (int i = 0; i < hand.getInventory().getContainerSize(); i++) got.add(hand.getInventory().getItem(i).copy());
+        } finally {
+            hand.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            hand.getInventory().clearContent();
+        }
+        boolean milked = got.stream().anyMatch(s -> !s.isEmpty() && !s.is(Livestock.PAILS));
+        for (ItemStack s : got) put(rack, s, a);
+        return milked ? Took.TOOK : Took.NONE;
+    }
+
+    private static boolean shearable(Animal a, Level level) {
+        return a instanceof IShearable s && !(a instanceof MushroomCow) && s.isShearable(null, new ItemStack(Items.SHEARS), level, a.blockPosition());
+    }
+
+    /** Clips one animal with shears from the rack, which wear as in a hand; the fleece goes to the rack. */
+    private static Took shear(Animal a, ServerLevel level, IItemHandler rack) {
+        int slot = find(rack, it -> it.is(Tags.Items.TOOLS_SHEAR));
+        if (slot < 0 || !(a instanceof IShearable s)) return Took.NONE;
+        if (!hasRoom(rack)) return Took.FULL;
+        ItemStack shears = rack.extractItem(slot, 1, false);
+        if (!s.isShearable(null, shears, level, a.blockPosition())) {
+            put(rack, shears, a);
+            return Took.NONE;
+        }
+        List<ItemStack> fleece = s.onSheared(null, shears, level, a.blockPosition());
+        shears.hurtAndBreak(1, level, (ServerPlayer) null, item -> {});
+        put(rack, shears, a);
+        for (ItemStack f : fleece) put(rack, f.copy(), a);
+        return fleece.isEmpty() ? Took.NONE : Took.TOOK;
+    }
+
+    /** Eggs lying in the stalls go to the rack. */
+    private static int gatherEggs(FormedMachine m, ServerLevel level, IItemHandler rack) {
+        int n = 0;
+        for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, stalls(m).inflate(0.5), it -> it.isAlive() && it.getItem().is(Tags.Items.EGGS))) {
+            ItemStack left = ItemHandlerHelper.insertItemStacked(rack, e.getItem().copy(), false);
+            n += e.getItem().getCount() - left.getCount();
+            if (left.isEmpty()) e.discard();
+            else e.setItem(left);
+        }
+        return n;
+    }
+
+    /** Puts every baby in the stalls out through the creep gate, onto the cell beyond it; how many went. */
+    static int sortYoung(FormedMachine m, ServerLevel level) {
+        Optional<Vec3> out = beyondGate(m);
+        if (out.isEmpty()) return 0;
+        int n = 0;
+        for (Animal a : level.getEntitiesOfClass(Animal.class, stalls(m), Animal::isBaby)) {
+            a.teleportTo(out.get().x, out.get().y, out.get().z);
+            a.getNavigation().stop();
+            n++;
+        }
+        return n;
+    }
+
+    /** The middle of the cell past the gate, on the side away from the stalls. */
+    static Optional<Vec3> beyondGate(FormedMachine m) {
+        Optional<BlockPos> gate = cell(m, GATE);
+        if (gate.isEmpty()) return Optional.empty();
+        BlockPos g = gate.get();
+        for (MultiblockPattern.Cell c : m.layout().interior()) {
+            BlockPos in = m.controllerPos().offset(c.dx(), c.dy(), c.dz());
+            if (in.getY() == g.getY() && in.distManhattan(g) == 1) {
+                BlockPos past = g.offset(g.getX() - in.getX(), 0, g.getZ() - in.getZ());
+                return Optional.of(Vec3.atBottomCenterOf(past));
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** The adults and young penned in the stalls. */
+    static List<Animal> herd(FormedMachine m, ServerLevel level) {
+        return level.getEntitiesOfClass(Animal.class, stalls(m), a -> a.isAlive() && !a.isBaby());
+    }
+
+    /** The stalls' box: the interior cells, two blocks high. */
+    static AABB stalls(FormedMachine m) {
+        int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
+        for (MultiblockPattern.Cell c : m.layout().interior()) {
+            x0 = Math.min(x0, c.dx()); y0 = Math.min(y0, c.dy()); z0 = Math.min(z0, c.dz());
+            x1 = Math.max(x1, c.dx()); y1 = Math.max(y1, c.dy()); z1 = Math.max(z1, c.dz());
+        }
+        BlockPos o = m.controllerPos();
+        if (x0 == Integer.MAX_VALUE) return new AABB(o);
+        return new AABB(o.getX() + x0, o.getY() + y0, o.getZ() + z0, o.getX() + x1 + 1, o.getY() + y1 + 2, o.getZ() + z1 + 1);
+    }
+
+    private static int find(IItemHandler h, Predicate<ItemStack> want) {
+        for (int i = 0; i < h.getSlots(); i++) if (want.test(h.getStackInSlot(i))) return i;
+        return -1;
+    }
+
+    /** Whether the rack has an empty slot for what a round takes. */
+    static boolean hasRoom(IItemHandler h) {
+        for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).isEmpty()) return true;
+        return false;
+    }
+
+    /** Into the rack; what won't fit drops at the animal. */
+    private static void put(IItemHandler rack, ItemStack s, Animal at) {
+        if (s.isEmpty()) return;
+        ItemStack left = ItemHandlerHelper.insertItemStacked(rack, s, false);
+        if (!left.isEmpty()) at.spawnAtLocation(left);
+    }
+
+    static Optional<BlockPos> cell(FormedMachine m, String part) {
+        return m.layout().cellsOf(part).stream().findFirst().map(m::worldPos);
+    }
+
+    @Nullable
+    static IItemHandler rack(FormedMachine m, Level level) {
+        return cell(m, RACK).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+    }
+
+    @Override
+    public void formed(FormedMachine m) {
+        m.data().putLong(NEXT, m.level().getGameTime() + CYCLE_TICKS);
+        m.data().putInt(PERIOD, CYCLE_TICKS);
+    }
+
+    // ---- Panel and plate (ParlourPanel) -------------------------------------------------------------------------
+
+    @Override
+    public List<MachinePanel.Gauge> gauges(FormedMachine m) { return ParlourPanel.gauges(m); }
+
+    @Override
+    public MachinePanel.State state(FormedMachine m) { return ParlourPanel.state(m); }
+
+    @Override
+    public MachinePanel.Flow flow(FormedMachine m) { return ParlourPanel.flow(m); }
+
+    @Override
+    public List<MachineSettings.Def> settings() { return ParlourPanel.SETTINGS; }
+
+    @Override
+    public Optional<BlockPos> workCell(FormedMachine m) { return Optional.empty(); }   // the stalls work themselves
+
+    @Override
+    public boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
+        return ParlourPanel.act(m, player, action);
+    }
+}

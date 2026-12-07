@@ -1,0 +1,91 @@
+{
+  "_comment": "The abattoir (#2352; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 4, the Mill era. Its verb: slaughter and butcher penned livestock in bulk, meat, hide, bone and fat, with no XP. A killing floor, 3x3 inside (I), on a stone floor (S), penned by two courses of iron bars or fences (X); the herd goes in through a kept gate (G). Along the back, two cutting tables (T) flank the bin (B, a kept barrel: the dressed cuts land in it, so hoppers reach it), under a hook rail of chains (H). The iron post in the front corner (C, the controller) is the control part: its plate shows the penned stock, the bin and the next kill, and opens the panel. It takes only adult animals of the husbandry tag exile_core:livestock standing on its floor, never named or tamed ones, so it has no mob-farm role: no wild mobs, no townsfolk, no bosses. What a carcass gives is its own loot table, as the bestiary lists it (docs/bestiary.md), with no player kill and so no XP; properties.abattoir.cuts adds what the cutting tables dress out of each carcass beyond a field kill (bone and fat; an item from a missing mod is skipped). Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "C",
+  "layers": [
+    [
+      "SSSSS",
+      "SSSSS",
+      "SSSSS",
+      "SSSSS",
+      "SSSSS"
+    ],
+    [
+      "XTBTX",
+      "XIIIX",
+      "XIIIX",
+      "XIIIX",
+      "XXGXC"
+    ],
+    [
+      "XHHHX",
+      "X   X",
+      "X   X",
+      "X   X",
+      "XX XX"
+    ]
+  ],
+  "keys": {
+    "S": [
+      "minecraft:smooth_stone",
+      "minecraft:polished_andesite",
+      "minecraft:stone_bricks",
+      "minecraft:polished_deepslate"
+    ],
+    "X": [
+      "minecraft:iron_bars",
+      "#minecraft:fences"
+    ],
+    "T": [
+      "farmersdelight:cutting_board",
+      "minecraft:smooth_stone_slab"
+    ],
+    "B": "minecraft:barrel",
+    "G": [
+      "minecraft:spruce_fence_gate",
+      "#minecraft:fence_gates"
+    ],
+    "H": "minecraft:chain",
+    "C": [
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "I": "any"
+  },
+  "form": {
+    "keep": [
+      "B",
+      "G"
+    ],
+    "parts": {
+      "C": "post",
+      "S": "floor",
+      "X": "pen",
+      "T": "tables",
+      "B": "bin",
+      "G": "gate",
+      "H": "rail"
+    },
+    "control": {
+      "part": "post",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 4
+  },
+  "properties": {
+    "abattoir": {
+      "cuts": [
+        {
+          "item": "minecraft:bone",
+          "count": 2
+        },
+        {
+          "item": "naturalist:fat",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

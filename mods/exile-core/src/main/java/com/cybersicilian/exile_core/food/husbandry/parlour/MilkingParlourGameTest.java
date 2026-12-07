@@ -1,0 +1,163 @@
+package com.cybersicilian.exile_core.food.husbandry.parlour;
+
+import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
+import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.food.husbandry.Livestock;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
+import com.cybersicilian.exile_core.multiblock.form.FormService;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+/**
+ * The milking parlour's done criteria (#2350): the stall row built from its own file forms when a rail is struck with a
+ * forming hammer; a round milks a cow that ate today into a pail from the rack, clips a fed sheep with the rack's shears,
+ * leaves an unfed cow alone and puts a calf out past the creep gate; the post's plate shows the herd fed; breaking a rail
+ * unforms it and leaves the rack standing with what it holds. Rounds are run directly, as the clock is the master's.
+ * Without the definition, a forming hammer or the feeding trough's mod, the test passes as skipped.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class MilkingParlourGameTest {
+    private MilkingParlourGameTest() {}
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "milking_parlour", timeoutTicks = 100)
+    public static void aParlourFormsMilksAndUnforms(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        Optional<MultiblockPattern> pattern = MultiblockTable.INSTANCE.get(MilkingParlour.ID).map(d -> d.pattern());
+        Optional<ItemStack> hammer = BuiltInRegistries.ITEM.getTag(FormRegistry.FORMING_HAMMERS)
+                .flatMap(set -> set.stream().findFirst()).map(item -> new ItemStack(item.value()));
+        boolean present = pattern.isPresent() && pattern.get().keys().values().stream()
+                .allMatch(ms -> ms.isEmpty() || isOpen(ms) || block(ms).isPresent());
+        if (!present || hammer.isEmpty()) {
+            ExileCore.LOGGER.warn("Milking parlour GameTest skipped: definition {}, a hammer or a frame block missing", MilkingParlour.ID);
+            h.succeed();
+            return;
+        }
+        MultiblockPattern p = pattern.get();
+        MultiblockPattern.Bounds b = p.bounds(0);
+        BlockPos controller = h.absolutePos(new BlockPos(1 - b.minX(), 1 - b.minY(), 1 - b.minZ()));
+        try {
+            build(level, p, controller);
+            BlockPos rail = controller.offset(1, 0, 0);
+            Player player = h.makeMockPlayer(GameType.SURVIVAL);
+            h.assertTrue(FormService.strike(level, rail, player, hammer.get()) == FormService.Outcome.FORMED, "the parlour didn't form");
+            if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the post");
+
+            IItemHandler rack = MilkingParlour.rack(master, level);
+            h.assertTrue(rack != null, "the pail rack is a real barrel");
+            h.assertTrue(ItemHandlerHelper.insertItemStacked(rack, new ItemStack(Items.BUCKET, 2), false).isEmpty(), "pails go in the rack");
+            h.assertTrue(ItemHandlerHelper.insertItemStacked(rack, new ItemStack(Items.SHEARS), false).isEmpty(), "shears go in the rack");
+
+            AABB box = MilkingParlour.stalls(master);
+            Vec3 stall = new Vec3(box.getCenter().x, box.minY, box.getCenter().z);
+            Animal cow = spawn(level, EntityType.COW, stall, false);
+            Animal hungry = spawn(level, EntityType.COW, stall, false);
+            Animal sheep = spawn(level, EntityType.SHEEP, stall, false);
+            Animal calf = spawn(level, EntityType.COW, stall, true);
+            Livestock.ate(cow);
+            Livestock.ate(sheep);
+
+            MilkingParlour.Round r = MilkingParlour.round(master, level, 1);
+            h.assertTrue(r.milk() == 1, "the fed cow gives one pail; the hungry one none (got " + r.milk() + ")");
+            h.assertTrue(r.wool() == 1, "the fed sheep is clipped");
+            h.assertTrue(r.young() == 1, "the calf is put out");
+            h.assertTrue(count(rack, Items.MILK_BUCKET) == 1 && count(rack, Items.BUCKET) == 1, "one pail came back full, one stays empty");
+            h.assertTrue(countWool(rack) > 0, "the fleece is in the rack");
+            h.assertFalse(MilkingParlour.stalls(master).contains(calf.position()), "the calf stands outside the stalls");
+            h.assertTrue(MilkingParlour.beyondGate(master).map(v -> v.distanceTo(calf.position()) < 1.0).orElse(false), "past the creep gate");
+
+            MilkingParlour.Round again = MilkingParlour.round(master, level, 1);
+            h.assertTrue(again.milk() == 0, "a cow gives the parlour one pail a day");
+
+            master.data().putInt(MilkingParlour.HERD, 3);
+            master.data().putInt(MilkingParlour.FED, 2);
+            MachinePlates.refresh(master);
+            Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
+            h.assertTrue(plate.isPresent() && plate.get().gauges().get(1).share() > 0f, "the post's plate shows the herd fed");
+
+            BlockPos rackAt = MilkingParlour.cell(master, MilkingParlour.RACK).orElseThrow();
+            level.destroyBlock(rail, true);
+            h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking a rail unforms the parlour");
+            IItemHandler standing = level.getCapability(Capabilities.ItemHandler.BLOCK, rackAt, null);
+            h.assertTrue(standing != null && count(standing, Items.MILK_BUCKET) == 1, "the rack stands with its milk");
+            for (Animal a : List.of(cow, hungry, sheep, calf)) a.discard();
+            h.succeed();
+        } finally {
+            for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY(), b.minZ() - 1),
+                    controller.offset(b.maxX() + 1, b.maxY() + 1, b.maxZ() + 2))) level.removeBlock(q, false);
+            h.killAllEntitiesOfClass(ItemEntity.class);
+            h.killAllEntitiesOfClass(Animal.class);
+        }
+    }
+
+    private static Animal spawn(ServerLevel level, EntityType<? extends Animal> type, Vec3 at, boolean baby) {
+        Animal a = type.create(level);
+        if (a == null) throw new AssertionError("no " + type);
+        a.moveTo(at.x, at.y, at.z, 0f, 0f);
+        a.setNoAi(true);
+        if (baby) a.setBaby(true);
+        level.addFreshEntity(a);
+        return a;
+    }
+
+    private static int count(IItemHandler h, Item item) {
+        int n = 0;
+        for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).is(item)) n += h.getStackInSlot(i).getCount();
+        return n;
+    }
+
+    private static int countWool(IItemHandler h) {
+        int n = 0;
+        for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).is(ItemTags.WOOL)) n += h.getStackInSlot(i).getCount();
+        return n;
+    }
+
+    private static boolean isOpen(List<BlockMatcher> ms) {
+        for (BlockMatcher m : ms) if (m.kind() == BlockMatcher.Kind.AIR || m.kind() == BlockMatcher.Kind.ANY) return true;
+        return false;
+    }
+
+    private static Optional<Block> block(List<BlockMatcher> ms) {
+        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(ms.get(0).value()));
+    }
+
+    private static void build(ServerLevel level, MultiblockPattern pattern, BlockPos controller) {
+        level.setBlockAndUpdate(controller, state(pattern.keys().get(pattern.controller())));
+        for (MultiblockPattern.Cell c : pattern.cells(0))
+            level.setBlockAndUpdate(controller.offset(c.dx(), c.dy(), c.dz()), state(pattern.keys().get(c.key())));
+    }
+
+    private static BlockState state(List<BlockMatcher> ms) {
+        if (isOpen(ms)) return Blocks.AIR.defaultBlockState();
+        return block(ms).orElse(Blocks.AIR).defaultBlockState();
+    }
+}
