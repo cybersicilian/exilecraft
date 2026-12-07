@@ -1176,5 +1176,10 @@
     {"exile_frontier:item/propolis": ["bee_chitin", "honey"]},
     {"exile_frontier:item/royal_stinger": ["bee_chitin", "honey"]},
     {"exile_frontier:item/cogvine": ["foliage", "copper"]}
+  ]},
+  "matriarch_drops": {"grid": [3, 1], "cells": [
+    {"exile_frontier:item/splinter_core": ["shardglass", "violet_chitin", "resonance"]},
+    {"exile_frontier:item/shardglass": ["shardglass"]},
+    {"exile_frontier:item/splinter_fang": ["violet_chitin", "shardglass"]}
   ]}
 }
