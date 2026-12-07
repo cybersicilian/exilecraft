@@ -31,6 +31,7 @@ public final class WorkSitePois {
         site("tailor", "exile_core:cauldron");
         site("cleric", "exile_core:alchemy_bench");
         site("salter", "exile_core:salt_pan");
+        site("preserver", "exile_core:larder"); // cures the town's stores on its hooks (#2363)
         site("glassblower", "chipped:glassblower");
         site("brewer", "brewinandchewin:keg");
         sites("woodcutter", "exile_core", "_crafting_stump"); // every wood's stump

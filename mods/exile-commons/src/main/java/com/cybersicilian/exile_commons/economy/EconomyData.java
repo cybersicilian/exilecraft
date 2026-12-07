@@ -153,6 +153,13 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
         if (stack.is(EMERALDS) || stack.is(Items.EMERALD)) {
             return Optional.empty();
         }
+        // A cured cut is the same item as the raw one, marked: it counts as the town's stores, not its meat (#2363)
+        if (stack.has(com.cybersicilian.exile_core.food.ExileFood.CURED.get())) {
+            Optional<Commodity> stores = DailyTick.goods.get(com.cybersicilian.exile_commons.town.Settlement.STORES);
+            if (stores.isPresent()) {
+                return stores;
+            }
+        }
         return tags.entrySet().stream().sorted(Map.Entry.comparingByKey())
                 .filter(e -> stack.is(e.getValue())).map(e -> DailyTick.goods.get(e.getKey()).orElse(null))
                 .filter(java.util.Objects::nonNull).findFirst();

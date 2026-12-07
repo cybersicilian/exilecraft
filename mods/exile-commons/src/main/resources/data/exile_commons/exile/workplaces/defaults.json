@@ -387,5 +387,18 @@
     "dislikes": [
       "cleric"
     ]
+  },
+  "preserver": {
+    "poi": [
+      "exile_commons:preserver"
+    ],
+    "held": "minecraft:beef",
+    "likes": [
+      "salter",
+      "butcher"
+    ],
+    "dislikes": [
+      "#c:is_desert"
+    ]
   }
 }

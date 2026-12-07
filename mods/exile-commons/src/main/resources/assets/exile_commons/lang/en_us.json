@@ -601,5 +601,8 @@
   "exile_commons.lodging.lacks.room": "no room for their work",
   "exile_commons.lodging.lacks.taken": "already has one of their trade",
   "exile_commons.lodging.sets_out": "%s it is. I'll go now.",
-  "exile_commons.lodging.placed": "%s moves to %s"
+  "exile_commons.lodging.placed": "%s moves to %s",
+  "_file": "mods/exile-commons/src/main/resources/assets/exile_commons/lang/en_us.json",
+  "exile_commons.topic.work.preserver.1": "Three cool days on the hook and it keeps all winter.",
+  "exile_commons.topic.work.preserver.2": "Salt it, hang it, leave it be. Patience is the whole craft."
 }
