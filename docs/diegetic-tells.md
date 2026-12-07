@@ -77,10 +77,21 @@ left and the steel verb mark (`cue/verb/*.png`, `tools/cue/verb_drafts/`) on the
 past the last reading, and steps aside while a click glance or refusal stands at the same block. Steel says "do this",
 brass says "it won't". Three more since: the cook's table (progress, with the dish), the clay mould (heat while it
 cools, then TAKE the casting; ADD a crucible while empty) and the forging anvil's workpiece (heat toward working heat,
-then WORK with a hammer; no mark while too cold), each with a slip line. The other `Cue.glance` callers glance from a
-block class, a multiblock controller, an item or an event, so their state isn't on the looked-at block entity; they
-want a block-level or controller tell (#2624). Still open on #2541: a look in game, and the FUEL mark, which reads more like an eject sign
-than a flame at 16 px.
+then WORK with a hammer; no mark while too cold), each with a slip line.
+
+Blocks whose state lives elsewhere tell through a source (#2624, not compiled). `Tells.tellAt` asks, in order, the
+block entity (a `Tell`), the block (a `Tell.Source`, which reads its own state), then the registered sources; a
+made-up reading is a `Tell.Reading` (dial, next step, slip lines). Formed machines register one
+(`FormService.tellAt`): it finds the part under the crosshair, as a use does, and asks the behaviour's
+`FormedBehaviour.tell(machine, part)`. Wired: biogas digester (tank fill), fish weir (stakes: fish stock; basket: TAKE
+the catch), greenhouse (stove: burn left, FUEL while it has room), grain silo (hatch fill), milking parlour (rail: herd
+fed), abattoir (pen stock), stone yard (saw speed; tables: TAKE), field gantry (row), reclaimer (tank solids), trip-hammer
+forge (forge and bellows: hearth heat); and as block sources: salt pan (water, or ADD a bucket), pickling crock (brine,
+or cure time once sealed), pottery storage (slots used), hydroponic tray (nutrient water), scrubber (air), landfill
+(fill), turret (rounds, or the brass mark without a muzzle). Left on click only: the sawhorse (its strokes live in
+the worktop), and glances made by items or events (mortar, campfire fuel, keg temperature), which have no block to
+look at. Still open on #2541: a look in game, and the FUEL mark, which reads more like an eject sign than a flame at
+16 px.
 
 ## Layer 3, landed (2026-12-07, not compiled)
 

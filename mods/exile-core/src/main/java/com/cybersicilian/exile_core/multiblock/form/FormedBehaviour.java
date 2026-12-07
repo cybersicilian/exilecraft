@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.cue.Tell;
+import javax.annotation.Nullable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -26,4 +28,12 @@ public interface FormedBehaviour {
 
     /** The machine is about to unform: drop or hand back what it holds. */
     default void unforming(FormedMachine machine) {}
+
+    /**
+     * What {@code part} tells a player whose crosshair rests on it (cue/Tell, docs/diegetic-tells.md layer 2, #2624):
+     * mostly the dial its click glance shows, read without the click. Server side, a few times a second; no side
+     * effects. Null for a part that tells nothing.
+     */
+    @Nullable
+    default Tell tell(FormedMachine machine, String part) { return null; }
 }

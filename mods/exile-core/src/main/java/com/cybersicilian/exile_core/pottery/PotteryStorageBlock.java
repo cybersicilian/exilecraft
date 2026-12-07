@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.mojang.serialization.MapCodec;
@@ -31,7 +32,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * fill dial with what it holds. Sneaking with both hands empty is Carry On's, which lifts it full (#1871). Food inside
  * ages slower (a crock more than a jar).
  */
-public class PotteryStorageBlock extends BaseEntityBlock {
+public class PotteryStorageBlock extends BaseEntityBlock implements Tell.Source {
     private static final VoxelShape SHAPE = box(3, 0, 3, 13, 13, 13);
     private final Spoilage.Container container;
     private final int slots;
@@ -130,5 +131,15 @@ public class PotteryStorageBlock extends BaseEntityBlock {
             }
         }
         super.onRemove(state, level, pos, newState, moved);
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the pot shows how many of its slots are used, and with what, as a click shows. */
+    @Override
+    public Tell tellAt(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof PotteryStorageBlockEntity be)) return null;
+        var h = be.handler();
+        int used = 0;
+        for (int i = 0; i < h.getSlots(); i++) if (!h.getStackInSlot(i).isEmpty()) used++;
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, used / (double) Math.max(1, h.getSlots()), contents(be)));
     }
 }

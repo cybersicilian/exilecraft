@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.food.pickle;
 
 import com.cybersicilian.exile.rules.Pickling;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.pottery.PotteryStorageBlockEntity;
@@ -42,7 +43,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * on, an empty hand takes the batch out once it is pickled, or shows how far it is. While it works, the brine fizzes
  * at the lid's rim. Broken, it gives back the plain crock and the batch as it stands.
  */
-public final class PicklingCrockBlock extends BaseEntityBlock {
+public final class PicklingCrockBlock extends BaseEntityBlock implements Tell.Source {
     public static final MapCodec<PicklingCrockBlock> CODEC = simpleCodec(PicklingCrockBlock::new);
     /** The lid: on while a batch pickles (the model draws it). */
     public static final BooleanProperty SEALED = BooleanProperty.create("sealed");
@@ -187,5 +188,14 @@ public final class PicklingCrockBlock extends BaseEntityBlock {
         return BuiltInRegistries.ITEM.getTag(PickleRegistry.VINEGAR)
                 .map(t -> t.stream().map(h -> new ItemStack(h.value())).toArray(ItemStack[]::new))
                 .orElseGet(() -> new ItemStack[0]);
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): an open crock shows its brine and a sealed one how far the batch has cured, as a click shows. */
+    @Override
+    public Tell tellAt(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof PicklingCrockBlockEntity be)) return null;
+        Pickling.Crock c = be.crock();
+        return Tell.Reading.of(c.sealed() ? Tell.Dial.of(Cue.Gauge.TIME, c.progress(be.today()), be.food())
+                : Tell.Dial.of(Cue.Gauge.FILL, (c.pieces() + c.brine()) / (double) Pickling.CAPACITY, be.food()));
     }
 }

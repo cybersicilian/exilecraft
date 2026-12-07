@@ -137,8 +137,8 @@ public final class Tells {
         HitResult hit = p.pick(p.blockInteractionRange(), 1.0f, false);
         if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) return null;
         Show show = read(p.serverLevel(), bh.getBlockPos());
-        if (show == null || !p.isShiftKeyDown() || !(p.level().getBlockEntity(bh.getBlockPos()) instanceof Tell tell)) return show;
-        return show.withSlip(slip(p, tell.figures()));
+        Tell tell = show == null || !p.isShiftKeyDown() ? null : tellAt(p.serverLevel(), bh.getBlockPos());
+        return tell == null ? show : show.withSlip(slip(p, tell.figures()));
     }
 
     /**
@@ -171,10 +171,32 @@ public final class Tells {
         return out;
     }
 
+    /** Sources asked, in order, for a block that is no {@link Tell} itself (formed machines register theirs, #2624). */
+    private static final List<Tell.Source> SOURCES = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    public static void source(Tell.Source source) { SOURCES.add(source); }
+
+    /**
+     * The tell at {@code pos}: its block entity when that is one, else its block when that is a {@link Tell.Source},
+     * else the first registered source that answers; null for none.
+     */
+    @Nullable
+    public static Tell tellAt(ServerLevel level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof Tell t) return t;
+        if (level.getBlockState(pos).getBlock() instanceof Tell.Source s) {
+            Tell t = s.tellAt(level, pos);
+            if (t != null) return t;
+        }
+        for (Tell.Source s : SOURCES) {
+            Tell t = s.tellAt(level, pos);
+            if (t != null) return t;
+        }
+        return null;
+    }
+
     @Nullable
     public static Show read(ServerLevel level, BlockPos pos) {
-        BlockEntity be = level.getBlockEntity(pos);
-        Tell tell = be instanceof Tell t ? t : null;
+        Tell tell = tellAt(level, pos);
         Tell.Dial dial = tell == null ? null : tell.dial();
         Step step = Workables.at(level, pos).map(w -> w.next(level, pos)).orElse(tell == null ? null : tell.next());
         if (dial == null && step == null) return null;

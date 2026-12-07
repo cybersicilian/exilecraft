@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.greenhouse;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,7 +27,7 @@ import net.neoforged.neoforge.common.util.TriState;
  * loop of a formed greenhouse sealed in vacuum ({@link HydroponicLoop}), so there is no soilless growing before the
  * Moon. An empty hand on a tray reads its doses.
  */
-public final class HydroponicTrayBlock extends Block {
+public final class HydroponicTrayBlock extends Block implements Tell.Source {
     /** Doses of nutrient the tray holds: water and the reclaimer's fertiliser, fed by the loop. */
     public static final int MAX = 8;
     public static final IntegerProperty NUTRIENT = IntegerProperty.create("nutrient", 0, MAX);
@@ -64,5 +65,11 @@ public final class HydroponicTrayBlock extends Block {
         if (player instanceof ServerPlayer sp)
             Cue.glance(sp, pos, Cue.Gauge.WATER, state.getValue(NUTRIENT) / (double) MAX, new ItemStack(this));
         return InteractionResult.CONSUME;
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the tray shows its nutrient water, as a click shows. */
+    @Override
+    public Tell tellAt(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.WATER, level.getBlockState(pos).getValue(NUTRIENT) / (double) MAX, new ItemStack(this)));
     }
 }

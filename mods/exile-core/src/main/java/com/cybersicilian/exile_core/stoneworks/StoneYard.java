@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.KineticSpeed;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
@@ -73,6 +74,15 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
 
         @SubscribeEvent
         public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the saw shows its speed and tables with dressed stone ask to be cleared, as a click shows. */
+    @Override
+    public Tell tell(FormedMachine m, String part) {
+        if (SAW.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, Math.min(1.0, speed(m) / 256.0), new ItemStack(Items.STONE_BRICKS)));
+        if (!TABLES.equals(part) || !(m.level() instanceof ServerLevel level)) return null;
+        List<ItemStack> tables = YardStore.read(m.data(), level.registryAccess()).tables();
+        return tables.isEmpty() ? null : Tell.Reading.of(null, new com.cybersicilian.exile_core.work.Step.Take(tables.get(0).copy()));
     }
 
     @Override

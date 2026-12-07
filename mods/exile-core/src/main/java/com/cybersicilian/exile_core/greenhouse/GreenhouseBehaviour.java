@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Greenhouse;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
@@ -43,6 +44,17 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
     /** Game time the stove's burn ends, in {@link FormedMachine#data()} (the renderer may draw the fire from it). */
     static final String BURNS_UNTIL = "burns_until";
     static final String STOVE = "stove", VENT = "vent", DOOR = "door";
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the stove shows how much burn it holds and asks for fuel while it has room, as a click shows. */
+    @Override
+    public Tell tell(FormedMachine m, String part) {
+        if (!STOVE.equals(part)) return null;
+        long left = Math.max(0, m.data().getLong(BURNS_UNTIL) - m.level().getGameTime());
+        ItemStack charcoal = new ItemStack(net.minecraft.world.item.Items.CHARCOAL);
+        Tell.Dial dial = Tell.Dial.of(Cue.Gauge.FUEL, left / (double) Greenhouse.MAX_BURN_TICKS, charcoal);
+        return left >= Greenhouse.MAX_BURN_TICKS ? Tell.Reading.of(dial)
+                : Tell.Reading.of(dial, com.cybersicilian.exile_core.work.Step.Load.of("fuel", FuelTable::burnable, charcoal));
+    }
 
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {

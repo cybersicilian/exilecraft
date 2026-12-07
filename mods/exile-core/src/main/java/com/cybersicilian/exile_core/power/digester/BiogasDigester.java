@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.power.digester;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
@@ -78,6 +79,13 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
 
     /** What stopped (or didn't stop) a digestion: the panel's State reads the same. */
     enum Step { DIGESTED, HELD, NO_GAS, NO_FEED, DOME_FULL, OUTLET_FULL }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the tank shows its fill dial, as a click shows. */
+    @Override
+    public Tell tell(FormedMachine m, String part) {
+        if (!TANK.equals(part)) return null;
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, load(m) / Math.max(1f, loadCap(m)), new ItemStack(ExileFood.ROT.get())));
+    }
 
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {

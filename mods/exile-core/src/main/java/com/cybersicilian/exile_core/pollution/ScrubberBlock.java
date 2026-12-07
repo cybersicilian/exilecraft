@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.pollution;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,7 +19,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * {@code data/<ns>/exile/pollution} is negative, so it lowers the air of its chunk while it stands. The block has
  * an empty block entity only because emitters are found among block entities. Empty-handed use shows the air here.
  */
-public final class ScrubberBlock extends BaseEntityBlock {
+public final class ScrubberBlock extends BaseEntityBlock implements Tell.Source {
     public static final MapCodec<ScrubberBlock> CODEC = simpleCodec(ScrubberBlock::new);
 
     public ScrubberBlock(Properties props) { super(props); }
@@ -41,5 +42,12 @@ public final class ScrubberBlock extends BaseEntityBlock {
             Cue.glance(sp, pos, Cue.Gauge.LIFE, 1 - PollutionTable.INSTANCE.effects().pressure(air));
         }
         return InteractionResult.CONSUME;
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the scrubber shows the air here, full when clean, as a click shows. */
+    @Override
+    public Tell tellAt(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        double air = PollutionService.INSTANCE.airAt(level, pos);
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.LIFE, 1 - PollutionTable.INSTANCE.effects().pressure(air)));
     }
 }

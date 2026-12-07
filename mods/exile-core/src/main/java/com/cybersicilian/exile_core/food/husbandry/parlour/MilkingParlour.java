@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.food.husbandry.Livestock;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
@@ -96,6 +97,15 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
     }
 
     enum Step { TOOK, EMPTY_STALLS, NONE_FED, NOTHING_DUE, NO_RACK, RACK_FULL }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the rail shows how much of the herd in the stalls is fed, as a click shows. */
+    @Override
+    public Tell tell(FormedMachine m, String part) {
+        if (!"rail".equals(part) || !(m.level() instanceof ServerLevel level)) return null;
+        List<Animal> herd = herd(m, level);
+        long fed = herd.stream().filter(Livestock::fed).count();
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, herd.isEmpty() ? 0f : fed / (float) herd.size(), ParlourPanel.trough()));
+    }
 
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {

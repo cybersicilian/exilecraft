@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.cif.TrapWater;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.fishing.NightLines;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
@@ -86,6 +87,17 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
 
         @SubscribeEvent
         public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the stakes show the reach's fish stock and a basket with a catch asks to be lifted, as a click shows. */
+    @Override
+    public Tell tell(FormedMachine m, String part) {
+        if (!(m.level() instanceof ServerLevel level)) return null;
+        if (STAKES.equals(part))
+            return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.LIFE, stock(m, level) / (double) FishingRules.TRAP_STOCK, new ItemStack(Items.COD)));
+        if (!BASKET.equals(part)) return null;
+        WeirBasket basket = WeirBasket.read(m.data(), level.registryAccess());
+        return basket.isEmpty() ? null : Tell.Reading.of(null, new com.cybersicilian.exile_core.work.Step.Take(basket.stacks().get(0).copy()));
     }
 
     @Override

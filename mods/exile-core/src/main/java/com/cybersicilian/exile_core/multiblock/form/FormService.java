@@ -217,9 +217,25 @@ public final class FormService {
         if (found.isEmpty() || behaviour.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
         FormedMasterBlockEntity master = found.get();
+        return behaviour.get().use(master, partAt(master, pos), player, hand, stack, hit);
+    }
+
+    /** The part of {@code master}'s machine at world {@code pos}; the frame for a cell no part names. */
+    static String partAt(FormedMasterBlockEntity master, BlockPos pos) {
         BlockPos o = pos.subtract(master.controllerPos());
-        String part = master.knownLayout().flatMap(l -> l.partAt(o.getX(), o.getY(), o.getZ()))
+        return master.knownLayout().flatMap(l -> l.partAt(o.getX(), o.getY(), o.getZ()))
                 .map(FormLayout.PartCell::part).orElse(FormSpec.FRAME);
-        return behaviour.get().use(master, part, player, hand, stack, hit);
+    }
+
+    /**
+     * The tell of the formed cell at {@code pos}: its machine's behaviour reads the part looked at (#2624). Registered
+     * with {@code cue/Tells} as a source, so every formed machine's part can tell at rest.
+     */
+    @Nullable
+    public static com.cybersicilian.exile_core.cue.Tell tellAt(ServerLevel level, BlockPos pos) {
+        Optional<FormedMasterBlockEntity> found = FormedParts.master(level, pos);
+        if (found.isEmpty()) return null;
+        FormedMasterBlockEntity master = found.get();
+        return FormBehaviours.of(master.definition()).map(b -> b.tell(master, partAt(master, pos))).orElse(null);
     }
 }

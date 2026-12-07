@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.forging.DrawGrid;
 import com.cybersicilian.exile_core.compat.KineticSpeed;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -78,6 +79,15 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
     @SubscribeEvent
     static void setup(FMLCommonSetupEvent event) {
         FormBehaviours.register(ID, new TripHammerForge());
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the forge and bellows show how hot the hearth burns, as a click shows. */
+    @Override
+    public Tell tell(FormedMachine machine, String part) {
+        if (!part.equals(FORGE) && !part.equals(BELLOWS)) {
+            return null;
+        }
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.HEAT, hearth(machine).celsius() / HeatLevel.HOT.celsius()));
     }
 
     @Override

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.food.silo;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
@@ -67,6 +68,14 @@ public final class GrainSilo implements FormedBehaviour, MachinePanelSource {
         public static void setup(FMLCommonSetupEvent e) {
             for (int h : HEIGHTS) FormBehaviours.register(id(h), INSTANCE);
         }
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the hatch shows how full the silo is, and of what, as a click shows. */
+    @Override
+    public Tell tell(FormedMachine m, String part) {
+        if (!HATCH.equals(part) || !(m.level() instanceof ServerLevel level)) return null;
+        SiloStore store = SiloStore.read(m.data(), level.registryAccess());
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, store.count() / (double) Math.max(1, capacity(m)), store.kind().copyWithCount(1)));
     }
 
     @Override

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.defense;
 import net.minecraft.world.phys.shapes.Shapes;
 import com.cybersicilian.exile_core.part.FacingEntityBlock;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -38,7 +39,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * the cannon mount it sits against; the arrow turret never powers. The head turns to its target, the string stands drawn
  * while there is a round to loose, and fire control's dials and lever say the rest; using it says how many rounds it reaches.
  */
-public final class TurretBlock extends FacingEntityBlock {
+public final class TurretBlock extends FacingEntityBlock implements Tell.Source {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     /** What a turret fires. */
@@ -123,5 +124,12 @@ public final class TurretBlock extends FacingEntityBlock {
         super.appendHoverText(stack, context, lines, flag);
         lines.add(Component.translatable("exile_core.turret." + kind.name().toLowerCase(java.util.Locale.ROOT) + ".desc")
                 .withStyle(ChatFormatting.GRAY));
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the turret shows its rounds, or the brass mark when it has no muzzle, as a click shows. */
+    @Override
+    public Tell tellAt(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        if (launcher.muzzle(level, pos) == null) return Tell.Reading.of(null, new com.cybersicilian.exile_core.work.Step.Blocked(java.util.List.of(pos)));
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, Math.min(1.0, TurretBlockEntity.rounds(level, pos, launcher) / (double) TurretBlockEntity.FULL)));
     }
 }

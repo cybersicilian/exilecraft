@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
@@ -94,6 +95,13 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
     enum Step { BUTCHERED, NO_STOCK, NO_BIN, BIN_FULL }
 
     record Kill(int carcasses, int items, Step step) {}
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the pen shows how much stock waits in it, as a click shows. */
+    @Override
+    public Tell tell(FormedMachine m, String part) {
+        if (!PEN.equals(part) || !(m.level() instanceof ServerLevel level)) return null;
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, Math.min(1f, stock(m, level).size() / 9f), new ItemStack(Items.BEEF)));
+    }
 
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.soil.reclaimer;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -77,6 +78,13 @@ public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
     enum Step { PRESSED, NO_PRODUCT, SHORT, OUTLET_FULL }
 
     record Cycle(int sewage, int pressed, Step step) {}
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the tank shows its solids against what it holds, as a click shows. */
+    @Override
+    public Tell tell(FormedMachine m, String part) {
+        if (!TANK.equals(part)) return null;
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, solids(m) / Math.max(1f, loadCap(m)), new ItemStack(Items.BONE_MEAL)));
+    }
 
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {

@@ -49,6 +49,33 @@ public interface Tell {
         }
     }
 
+    /**
+     * A reading made up on the spot, for a block whose state lives elsewhere than its own block entity: a formed
+     * machine's part reads its machine, a plain block its state ({@link Source}).
+     */
+    record Reading(@Nullable Dial dial, @Nullable Step next, List<Figure> figures) implements Tell {
+        public Reading {
+            figures = List.copyOf(figures);
+        }
+
+        public static Reading of(@Nullable Dial dial) { return new Reading(dial, null, List.of()); }
+
+        public static Reading of(@Nullable Dial dial, @Nullable Step next) { return new Reading(dial, next, List.of()); }
+
+        public Reading with(Figure... lines) { return new Reading(dial, next, List.of(lines)); }
+    }
+
+    /**
+     * Where {@link Tells} finds a tell for a block that is not one itself (#2624): a block class implements it to read
+     * its own state, and a system whose blocks share one holder (formed machines) registers one with
+     * {@link Tells#source}. Called a few times a second per looking player; keep it cheap.
+     */
+    @FunctionalInterface
+    interface Source {
+        @Nullable
+        Tell tellAt(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos);
+    }
+
     /** The dial: what it measures, filled to {@code share} (0..1), with what it holds in its face. */
     record Dial(Cue.Gauge gauge, double share, List<ItemStack> holds) {
         public Dial {

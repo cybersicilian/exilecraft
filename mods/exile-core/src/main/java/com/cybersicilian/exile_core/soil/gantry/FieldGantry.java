@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.KineticSpeed;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -96,6 +97,13 @@ public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
     record Pass(int reaped, int sown, Step step) {}
 
     enum Step { WORKED, IDLE_ROW, NO_DRIVE, NO_BIN, BIN_FULL }
+
+    /** Read at rest while a player looks (cue/Tell, #2624): the rail shows how far along its row the gantry is, as a click shows. */
+    @Override
+    public Tell tell(FormedMachine m, String part) {
+        if (!RAIL.equals(part)) return null;
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, rowShare(m), new ItemStack(Items.WHEAT)));
+    }
 
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
