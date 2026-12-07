@@ -26,7 +26,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 
 /**
- * The process registry on the client, from {@code assets/<ns>/exile_processes/*.json} (docs/processes.md). Every mod may
+ * The process registry on the client, from {@code assets/<ns>/exile_processes/*.json} (docs/process-registry.md). Every mod may
  * add a file of its own; one file is one family. Read by the how-to cards ({@code HintCards}), the item tooltip's goal
  * line ({@link ProcessTooltip}) and the Ledger's Processes page; {@code tools/diegetics/audit.py} checks the same files.
  */

@@ -28,7 +28,7 @@ import net.minecraft.world.level.ItemLike;
 /**
  * The Processes page (Craft chapter; Ian, 2026-12-06: "I don't know what block does what, how to do anything, if I have
  * all the processes, what the steps are or the goals are"). On the left every process in the registry
- * (docs/processes.md), by act, ticked once its how-to card has been met; searchable, filtered by family or by met. On
+ * (docs/process-registry.md), by act, ticked once its how-to card has been met; searchable, filtered by family or by met. On
  * the right the one picked: its goal, what goes in and comes out, where it is worked, its steps, and what it feeds.
  */
 final class ProcessesPage {

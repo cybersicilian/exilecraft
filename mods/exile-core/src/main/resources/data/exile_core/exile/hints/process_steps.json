@@ -1,5 +1,5 @@
 {
-  "_note": "How-to cards for the processes that had none (docs/processes.md): the card is the process's goal, and its steps stand under it from the registry.",
+  "_note": "How-to cards for the processes that had none (docs/process-registry.md): the card is the process's goal, and its steps stand under it from the registry.",
   "process_charcoal_pit": {
     "trigger": "look",
     "match": "exile_core:charcoal_pit|exile_core:charcoal_pile",

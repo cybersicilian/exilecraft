@@ -1,5 +1,5 @@
 {
-  "_note": "Process registry (docs/processes.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "_note": "Process registry (docs/process-registry.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
   "family": "town",
   "processes": {
     "market_stall": {
@@ -13,7 +13,7 @@
       "in": [
         "exile_commons:garnet_bead"
       ],
-      "steps": 3,
+      "steps": 4,
       "tests": [
         "MarketSquareGameTest",
         "MarketHourGameTest"

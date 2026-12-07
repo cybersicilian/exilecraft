@@ -10,7 +10,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * One diegetic process from the registry ({@code assets/<ns>/exile_processes/*.json}, docs/processes.md): where it is
+ * One diegetic process from the registry ({@code assets/<ns>/exile_processes/*.json}, docs/process-registry.md): where it is
  * worked, what it is for, and its steps. The words are translation keys ({@code exile_core.process.<id>}, {@code .goal},
  * {@code .step.<n>}), so every surface (the how-to card, the Ledger's Processes page, the block's tooltip) says the same
  * thing. {@code hint} is the text key of its how-to card; {@code in} and {@code out} are item ids or {@code #tags}.

@@ -1,0 +1,61 @@
+# Processes: one registry, every surface
+
+Ian, 2026-12-06: "The diegetics processes are cool, but I don't know what block does what, how to do anything, if I
+have all the processes, what the steps are or the goals are – we really need to refine it because right now I'm not
+even sure if everything I want is working."
+
+Before this there was no list of processes anywhere: each lived only as a hint paragraph (and 19 had none), so nothing
+in the game or the repo could say what exists, what it is for, or whether it works. Now one registry names every
+diegetic process once, and every surface reads it.
+
+## The registry
+
+`mods/exile-core/src/main/resources/assets/exile_core/exile_processes/<family>.json`, one file per family (hand,
+metal, food, science, storage, land, power, town, looks). Any mod may add its own file under its own namespace.
+
+```json
+"crucible": {
+  "act": 0, "skill": "smithing",
+  "blocks": ["exile_core:crucible", "exile_core:*_mould"],
+  "hint": "exile_core.hint.process.crucible",
+  "kit": "pottery",
+  "in": ["minecraft:raw_copper"], "out": ["minecraft:copper_ingot"],
+  "feeds": ["assembly"],
+  "steps": 4,
+  "tests": ["CrucibleGameTest", "CopperCastingGameTest"]
+}
+```
+
+- `blocks`: ids, globs or `#tags` the process is worked at. `hint`: the text key of its how-to card.
+- `in`, `out`: item ids or `#tags`, drawn as icons. `feeds`: other process ids.
+- Words are lang keys, so every surface says the same thing: `exile_core.process.<id>` (name), `.goal` (one plain
+  sentence: what it is for), `.step.<n>` (one imperative line each).
+- `kit`: the creative test kit in `tools/diegetics/pack`. `tests`: GameTest classes that cover it.
+- Processes that had no card got one in `data/exile_core/exile/hints/process_steps.json`: the card's text is the goal.
+
+## What reads it
+
+| Surface | Answers | Code |
+|---|---|---|
+| Block item tooltip | "What does this block do?" In → out as icons (Alt for names), the goal, act and skill | `process/client/ProcessTooltip` |
+| How-to card | "How do I do it?" The goal over numbered steps, instead of a paragraph | `hints/client/HintCards.stepped` |
+| Ledger, Craft chapter, Processes page | "Do I have them all? What are the steps and goals?" Every process by act, ticked when met; searchable, filtered by family or met; the picked one's goal, in → out, blocks, steps, what it feeds | `ledger/client/ProcessesPage` |
+| `tools/diegetics/audit.py` | "Is everything I want working?" Blocks registered, card, words, kit, GameTests, skill, feeds | writes `docs/process-audit.md`, `docs/process-checklist.md` |
+| Playtest checklist | "Does it work in game?" Kit by kit, each step to tick | `docs/process-checklist.md` |
+
+A process counts as met when its card's text key is in the Diary (the card has stood once, or H stood it).
+
+## Adding a process
+
+1. Add its entry to the family file (or a new family file).
+2. Add its English: name, goal, every step. Plain words, one action per step, figures where they matter
+   (docs/feedback.md § Plain words).
+3. If it has no card yet, add one to `process_steps.json` (trigger `look`, match its blocks, text its goal key).
+4. Run `python3 tools/diegetics/audit.py`; fix every FAULT. It rewrites the audit and the checklist.
+
+## Still to come
+
+- **Live step lit** on the card and the **next-step mark at rest** need each block to say where it is (`Tell`, layer 2
+  of docs/diegetic-tells.md, #2541, #2542). The steps are listed now; the current one is not yet lit.
+- **Why-marks** on refusals (layer 1, #2540) are being built in another session.
+- **Ponder scenes** (layer 5, #2544) should follow the registry's step order.
