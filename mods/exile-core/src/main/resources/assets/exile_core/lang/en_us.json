@@ -6548,5 +6548,10 @@
   "exile_core.latex_works.panel.why.no_latex": "Not enough latex in the intake",
   "exile_core.latex_works.panel.why.setting": "Setting latex in the tank",
   "exile_core.latex_works.panel.flow.latex": "Latex: %s",
-  "exile_core.latex_works.panel.flow.sheets": "Sheets: %s"
+  "exile_core.latex_works.panel.flow.sheets": "Sheets: %s",
+  "exile_core.belt_body.card": "%s: up to %s RPM, %s",
+  "exile_core.belt_body.whole_stacks": "whole stacks",
+  "exile_core.belt_body.one_item": "one item at a time",
+  "exile_core.belt_body.card_sealed": "%s, sealed for a clean room",
+  "config.jade.plugin_exile_core.belt_body": "Belt body"
 }

@@ -69,6 +69,7 @@
     "create.BeltBodyMixin",
     "create.BeltSegmentInsertMixin",
     "create.BeltInventoryAccess",
+    "create.BeltExtendMixin",
     "create.SmartTickerMixin",
     "create.BasinBrewMixin",
     "create.ProcessingOutputMixin",
