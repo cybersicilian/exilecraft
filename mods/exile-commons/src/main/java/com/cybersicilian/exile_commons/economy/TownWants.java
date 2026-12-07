@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.economy;
 
+import com.cybersicilian.exile.rules.ask.Errand;
 import com.cybersicilian.exile.rules.economy.Appetite;
 import com.cybersicilian.exile.rules.economy.Appetites;
 import com.cybersicilian.exile.rules.economy.Households;
@@ -149,6 +150,18 @@ public final class TownWants {
     /** What the town's last day of use met, good by good (1 = all it wanted), for boards and talk. */
     public static Provisioning.Day lastDay(Settlement s) {
         return state(s).last;
+    }
+
+    /**
+     * What the town ran short of on its last day, worst first (#2279): each good met below {@code below}, with its
+     * daily use and today's price. Townsfolk's errands are asked from these ({@code Errand}), so what they ask for is
+     * what the town truly lacks. Empty before the town's first day.
+     */
+    public static List<Errand.Shortage> shortages(Settlement s, CommodityRegistry goods, double below) {
+        List<Errand.Shortage> all = new java.util.ArrayList<>();
+        lastDay(s).met().forEach((good, met) -> goods.get(good).ifPresent(c -> all.add(
+                new Errand.Shortage(good, met, perDay(s, c), s.market.price(c, target(s, c))))));
+        return Errand.worst(all, below);
     }
 
     /** Share of the day's worth of their work a townsperson is paid; the town keeps the rest for its stores. */

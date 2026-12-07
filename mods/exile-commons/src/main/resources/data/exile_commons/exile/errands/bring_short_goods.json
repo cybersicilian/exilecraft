@@ -1,0 +1,9 @@
+{
+  "kind": "delivery",
+  "with": "giver",
+  "days": 3,
+  "days_of_use": 1,
+  "below": 0.75,
+  "reward": { "pay": 1.2, "regard": 3 },
+  "penalty": 2
+}

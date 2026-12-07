@@ -26,6 +26,15 @@ public final class Asks {
         default boolean canHandIn(ServerPlayer player, Ask ask) {
             return false;
         }
+
+        /** Hands {@code ask} in for {@code player} (goods taken, reward paid); false when it can't be now. */
+        default boolean handIn(ServerPlayer player, Entity giver, Ask ask) {
+            return false;
+        }
+
+        /** {@code player} takes {@code ask} on: a promise its source may hold them to. */
+        default void take(ServerPlayer player, Entity giver, Ask ask) {
+        }
     }
 
     private static final List<Source> SOURCES = new CopyOnWriteArrayList<>();
@@ -47,6 +56,29 @@ public final class Asks {
         for (Source s : SOURCES) out.addAll(s.of(player, giver));
         out.sort(Comparator.comparing(Ask::kind));
         return out;
+    }
+
+    /**
+     * Hands in everything {@code giver} asks that {@code player} can meet now, as talk or a board does in one action;
+     * returns how many went in.
+     */
+    public static int handIn(ServerPlayer player, Entity giver) {
+        long day = WorldCalendar.today(player.server);
+        int n = 0;
+        for (Source s : SOURCES) {
+            for (Ask a : s.of(player, giver)) {
+                if (a.stands(day) && s.canHandIn(player, a) && s.handIn(player, giver, a)) n++;
+            }
+        }
+        return n;
+    }
+
+    /** {@code player} takes on every ask {@code giver} offers that they can't hand in yet (a promise to come back). */
+    public static void take(ServerPlayer player, Entity giver) {
+        long day = WorldCalendar.today(player.server);
+        for (Source s : SOURCES) {
+            for (Ask a : s.of(player, giver)) if (a.stands(day) && !s.canHandIn(player, a)) s.take(player, giver, a);
+        }
     }
 
     private static Marks.Mark mark(ServerPlayer player, Entity giver) {
