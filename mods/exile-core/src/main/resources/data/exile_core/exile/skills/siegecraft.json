@@ -95,7 +95,7 @@
           "text": "a charge that opens a door or wall without hurting what's inside",
           "level": 5,
           "needs": "a charge",
-          "how": "Place a charge on a door or wall to open it without hurting what's inside."
+          "how": "A charge of yours that goes off against a door or wall opens it without hurting what's inside."
         },
         {
           "id": "fuse_lore",
@@ -116,10 +116,10 @@
         {
           "id": "defuse",
           "name": "Defuse",
-          "text": "disarm raiders' charges and bombs",
+          "text": "disarm lit TNT and hissing creepers",
           "level": 65,
           "needs": "",
-          "how": "Use on a raider's charge or bomb to disarm it."
+          "how": "Use an empty hand on someone else's lit TNT or a hissing creeper to disarm it."
         },
         {
           "id": "undermine",
@@ -141,23 +141,23 @@
           "text": "see a turret's reach before you place it",
           "level": 5,
           "needs": "a turret",
-          "how": "Hold a turret to see its reach before you place it."
+          "how": "Hold a turret and look where it would go to see its reach."
         },
         {
           "id": "ammo_chain",
           "name": "Ammo Chain",
           "text": "turrets that touch share their ammo stores",
           "level": 25,
-          "needs": "turrets",
-          "how": "Works by itself: turrets that touch share their ammo stores."
+          "needs": "turrets you set down",
+          "how": "Works by itself: turrets you set down that touch share their ammo stores."
         },
         {
           "id": "priority",
           "name": "Priority",
-          "text": "choose what a turret shoots first (raiders, flyers, the largest)",
+          "text": "choose what a turret shoots first (raiders, nearest, fliers, strongest)",
           "level": 40,
           "needs": "a turret",
-          "how": "Use a turret to choose what it shoots first."
+          "how": "Sneak and use an empty hand on a turret to choose what it shoots first."
         },
         {
           "id": "patch",

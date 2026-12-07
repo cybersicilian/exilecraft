@@ -144,9 +144,6 @@
  "arcana.twinned_growth": {
   "impl": "Resonance cycle completion: spawn a second crystal growth when the owner has the perk."
  },
- "archery.arc_shot": {
-  "impl": "Client render while drawing: trace the trajectory and draw it."
- },
  "archery.barrage": {
   "impl": "Bow use tick: auto-release at full draw while held, consuming ammo."
  },
@@ -164,9 +161,6 @@
  },
  "archery.piercing": {
   "impl": "Arrow spawn: set pierce level one for holders."
- },
- "archery.quick_draw": {
-  "impl": "Bow use gate: drop the sprint-cancel on drawing for holders."
  },
  "archery.rain": {
   "impl": "Arrow shot at steep upward pitch: spawn several arrows that fall at the landing area."
@@ -1114,20 +1108,11 @@
  "grounding.rubber_soles": {
   "impl": "Cancel slowness applied by shock damage types for holders (MobEffectEvent.Applicable on shock source)."
  },
- "gunnery.backblast": {
-  "impl": "Launcher fire event: apply knockback to the shooter and a rear cone of entities."
- },
  "gunnery.crippling_shot": {
   "impl": "Gun hit on legs hitzone: apply heavy slowness or crawl state."
  },
- "gunnery.fan_the_hammer": {
-  "impl": "Revolver use alternate: fire all loaded rounds in a spread."
- },
  "gunnery.hip_brace": {
   "impl": "Heavy gun use gate: remove the stand-still requirement."
- },
- "gunnery.last_round": {
-  "impl": "Gun kill event: add a round to the weapon's magazine."
  },
  "gunnery.one_shot": {
   "impl": "Gun hit event: if rested, fully aimed, target unaware, target level below, and not a boss, kill it."
@@ -1140,9 +1125,6 @@
  },
  "gunnery.shell_shock": {
   "impl": "Launcher explosion event: apply deafness/target-clear to mobs in the radius."
- },
- "gunnery.snap_shot": {
-  "impl": "Hotbar slot change event to a pistol: trigger one shot at the crosshair."
  },
  "gunnery.spin_up": {
   "impl": "Gatling spin-down timer: extend for holders."
@@ -2188,12 +2170,6 @@
  "shivering.snow_angel": {
   "impl": "Crawl-pose timer on snow for 200 ticks: Truce.call equivalent clearing nearby targets."
  },
- "siegecraft.ammo_chain": {
-  "impl": "Turret block entities: pool ammo among adjacent turrets."
- },
- "siegecraft.breaching_charge": {
-  "impl": "Charge explosion event: break the door or wall block and spare contents."
- },
  "siegecraft.broadside": {
   "impl": "Cannon fire action: trigger every owned loaded cannon at once."
  },
@@ -2206,26 +2182,14 @@
  "siegecraft.crew_call": {
   "impl": "Cannon use: let a second player load while the first aims."
  },
- "siegecraft.defuse": {
-  "impl": "Interact on a charge or bomb entity: remove it as a disarm."
- },
- "siegecraft.field_of_fire": {
-  "impl": "Turret item held render: draw the reach ring."
- },
  "siegecraft.killzone": {
   "impl": "Zone marker: restrict turret and sentry targeting to the marked area during a raid."
  },
  "siegecraft.patch": {
   "impl": "Turret use with the matching metal scrap: restore health."
  },
- "siegecraft.priority": {
-  "impl": "Turret UI: target priority list (raiders, flyers, largest)."
- },
  "siegecraft.ranging_shot": {
   "impl": "Cannon shell landing event: store an aim correction on the cannon."
- },
- "siegecraft.undermine": {
-  "impl": "Charge explosion event under a structure: cascade collapse of connected blocks."
  },
  "skating.blade_kick": {
   "impl": "Kick action while skating: spawn ice shard projectiles."
@@ -2458,9 +2422,6 @@
  "summoning.familiar": {
   "impl": "Mark one construct as the familiar so it persists, with a single chosen trick stored as an attachment."
  },
- "summoning.formation": {
-  "impl": "Marker action storing a guard point; construct AI goal returns and holds within radius of the point."
- },
  "summoning.orchestra": {
   "impl": "Action that despawns nearby owned constructs and spawns a large merged entity for N seconds, then splits back."
  },
@@ -2470,14 +2431,8 @@
  "summoning.relay": {
   "impl": "Sentry tick: line-of-sight pairs share their target list."
  },
- "summoning.rewind": {
-  "impl": "On owned construct death event, give the owner its item form instead of dropping nothing."
- },
  "summoning.salvage": {
   "impl": "A construct goal that collects item entities near a fight and brings them to the owner."
- },
- "summoning.spotter": {
-  "impl": "Construct tick sends visible hostile positions to the owner's map markers."
  },
  "summoning.standing_guard": {
   "impl": "Exempt owned sentries from despawn/unload on owner logout and keep chunk forcing while placed."
@@ -2794,17 +2749,11 @@
  "warding.splint_self": {
   "impl": "Self-use of a splint: mend the limb break state."
  },
- "warding.threshold": {
-  "impl": "Ward spell on a door block: collision rule for hostile mobs while the caster channels."
- },
  "warding.tourniquet": {
   "impl": "Self-use of a bandage: stop bleeding on a chosen limb."
  },
  "warding.triage": {
   "impl": "Client overlay: draw limb health for allies in group, through walls."
- },
- "warding.warded_rest": {
-  "impl": "Sleep end event in a warded room: heal one limb injury."
  },
  "warrior.drop_strike": {
   "impl": "Extend fall-attack checks to wall slides and ledge drops in the melee hit event."

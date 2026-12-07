@@ -318,11 +318,20 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         return false;
     }
 
+    /** The stores touching the turret, then (Siegecraft's Ammo Chain) those touching the turrets chained to it, each once. */
     private static List<IItemHandler> neighbours(ServerLevel level, BlockPos pos) {
         List<IItemHandler> out = new ArrayList<>(6);
-        for (Direction d : Direction.values()) {
-            IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, pos.relative(d), d.getOpposite());
-            if (h != null) out.add(h);
+        java.util.Set<BlockPos> seen = new java.util.HashSet<>();
+        List<BlockPos> turrets = new ArrayList<>();
+        turrets.add(pos);
+        turrets.addAll(com.cybersicilian.exile_core.skills.SiegePerks.chained(level, pos));
+        for (BlockPos t : turrets) {
+            for (Direction d : Direction.values()) {
+                BlockPos at = t.relative(d);
+                if (!seen.add(at) || level.getBlockEntity(at) instanceof TurretBlockEntity) continue;
+                IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, at, d.getOpposite());
+                if (h != null) out.add(h);
+            }
         }
         return out;
     }

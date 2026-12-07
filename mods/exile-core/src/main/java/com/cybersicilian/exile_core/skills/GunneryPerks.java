@@ -11,7 +11,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.projectile.Projectile;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
@@ -44,7 +43,8 @@ public final class GunneryPerks {
 
     /** The player behind a Gunnery shot, or null. */
     private static ServerPlayer gunner(DamageSource source) {
-        if (!(source.getDirectEntity() instanceof Projectile) || !(source.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return null;
+        if (source.getDirectEntity() == null || !(source.getEntity() instanceof ServerPlayer p) || source.getDirectEntity() == p
+                || !NicheActs.real(p)) return null;   // NTGL rounds are plain entities: skillFor reads their tag
         return CombatEvents.skillFor(source, p) == Skill.GUNNERY ? p : null;
     }
 
@@ -60,7 +60,7 @@ public final class GunneryPerks {
             if (target.level() instanceof ServerLevel level)
                 level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY(0.6), target.getZ(), 1, 0, 0, 0, 0);
         }
-        if (ExileSkills.has(p, CRIPPLING_SHOT) && e.getSource().getDirectEntity() instanceof Projectile shot
+        if (ExileSkills.has(p, CRIPPLING_SHOT) && e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.Entity shot
                 && shot.getY() <= target.getY() + LEG_SHARE * target.getBbHeight()) {
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, CRAWL_TICKS, CRAWL_LEVEL), p);
         }

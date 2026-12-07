@@ -91,6 +91,10 @@ public final class ArmsPerks {
             }
         }
         ServerPlayer gunner = gunner(e.getSource().getDirectEntity());
+        if (gunner == null && e.getSource().getEntity() instanceof ServerPlayer shooter && e.getSource().getDirectEntity() != null
+                && e.getSource().getDirectEntity() != shooter && CombatEvents.skillFor(e.getSource(), shooter) == Skill.GUNNERY) {
+            gunner = shooter;   // NTGL rounds are plain entities, not projectiles
+        }
         if (gunner == null || foe.getType().is(Tags.EntityTypes.BOSSES) || !has(gunner, SUPPRESS)) return;
         long now = foe.level().getGameTime();
         long[] fire = UNDER_FIRE.get(foe);

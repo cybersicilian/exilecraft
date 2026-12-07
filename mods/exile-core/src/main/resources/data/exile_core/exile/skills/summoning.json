@@ -63,8 +63,8 @@
           "name": "Formation",
           "text": "constructs guard a point you mark",
           "level": 25,
-          "needs": "",
-          "how": "Mark a point; your constructs guard it."
+          "needs": "a whip",
+          "how": "Sneak and use a whip on a block; your constructs go and guard that spot."
         },
         {
           "id": "baton_mark",
@@ -115,10 +115,10 @@
         {
           "id": "spotter",
           "name": "Spotter",
-          "text": "constructs pin the foes they see on your map",
+          "text": "foes your constructs see glow through walls",
           "level": 40,
           "needs": "your constructs",
-          "how": "Works by itself: constructs pin the foes they see on your map."
+          "how": "Works by itself: foes your constructs can see glow through walls."
         },
         {
           "id": "salvage",

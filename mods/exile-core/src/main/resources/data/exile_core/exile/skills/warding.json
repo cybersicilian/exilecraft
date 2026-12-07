@@ -106,8 +106,8 @@
           "name": "Threshold",
           "text": "ward a doorway so hostiles can't pass while you hold it",
           "level": 25,
-          "needs": "a ward spell",
-          "how": "Ward a doorway so hostiles can't pass while you hold it."
+          "needs": "a door",
+          "how": "Sneak and use an empty hand on a door to ward it; while you stay near, hostiles can't pass."
         },
         {
           "id": "spell_ward",
@@ -122,8 +122,8 @@
           "name": "Warded Rest",
           "text": "allies who sleep in a room you warded wake with one injury healed",
           "level": 65,
-          "needs": "a bed in a warded room",
-          "how": "Ward a room; allies who sleep there wake with one injury healed."
+          "needs": "a bed near a door you warded",
+          "how": "Ward a room's door; allies who sleep the night there wake with their worst injury healed."
         },
         {
           "id": "sanctuary",

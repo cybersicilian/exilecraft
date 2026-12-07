@@ -50,8 +50,8 @@ public final class RangedAim {
         shot.setDeltaMovement(turn(v, Math.toRadians(stray), p.getRandom()));
     }
 
-    /** {@code v} turned by {@code angle} radians off its own line, toward a random side; its length kept. */
-    static Vec3 turn(Vec3 v, double angle, RandomSource r) {
+    /** {@code v} turned by {@code angle} radians off its own line, toward a random side; its length kept (Fan the Hammer's spread too). */
+    public static Vec3 turn(Vec3 v, double angle, RandomSource r) {
         double speed = v.length();
         Vec3 dir = v.scale(1 / speed);
         Vec3 side = Math.abs(dir.y) < 0.99 ? dir.cross(new Vec3(0, 1, 0)).normalize() : dir.cross(new Vec3(1, 0, 0)).normalize();

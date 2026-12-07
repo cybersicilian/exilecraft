@@ -98,7 +98,10 @@ public final class CombatEvents {
 
     /** The skill a hit trains: thrown Throwing, shot from a gun Gunnery, any other shot Archery, else the melee class. */
     public static Skill skillFor(DamageSource source, ServerPlayer attacker) {
-        if (source.getDirectEntity() instanceof Projectile shot) return shotSkill(shot, attacker);
+        Entity direct = source.getDirectEntity();
+        if (direct instanceof Projectile shot) return shotSkill(shot, attacker);
+        // NTGL's rounds are plain entities, not vanilla projectiles: the tag still says they are a gun's shot
+        if (direct != null && direct != attacker && direct.getType().is(ROUNDS)) return Skill.GUNNERY;
         return classOf(attacker.getMainHandItem());
     }
 

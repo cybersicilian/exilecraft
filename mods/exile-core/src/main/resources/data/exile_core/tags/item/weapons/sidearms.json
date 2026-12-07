@@ -1,0 +1,6 @@
+{
+  "values": [
+    { "id": "cgs:flintlock", "required": false },
+    { "id": "cgs:revolver", "required": false }
+  ]
+}

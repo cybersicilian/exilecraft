@@ -1,0 +1,66 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+/**
+ * The fight perks the client acts on itself (#2421), sent to their holder's client when the set changes, so
+ * {@code skills/client/FightClient} can draw or steer without asking the server: Archery's Arc Shot and Quick Draw, and
+ * Siegecraft's Field of Fire. Same shape as {@code combat.AimSync}. Any perk the client must know joins {@link #CLIENT_PERKS}.
+ */
+public record FightSync(List<String> perks) implements CustomPacketPayload {
+    public static final String ARC_SHOT = "archery.arc_shot", QUICK_DRAW = "archery.quick_draw",
+            FIELD_OF_FIRE = "siegecraft.field_of_fire";
+    /** Every perk a client needs to know it holds. */
+    static final List<String> CLIENT_PERKS = List.of(ARC_SHOT, QUICK_DRAW, FIELD_OF_FIRE);
+
+    public static final Type<FightSync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fight_perks"));
+    public static final StreamCodec<FriendlyByteBuf, FightSync> CODEC = StreamCodec.composite(
+            ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), FightSync::perks, FightSync::new).cast();
+    private static final int CHECK_TICKS = 40;
+    private static final Map<UUID, List<String>> SENT = new ConcurrentHashMap<>();
+    /** The local player's client perks; none until the server says. */
+    private static volatile Set<String> client = Set.of();
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() { return TYPE; }
+
+    /** Whether the local player holds this perk (client side; only the ids in {@link #CLIENT_PERKS} are ever known). */
+    public static boolean clientHas(String perk) { return client.contains(perk); }
+
+    public static void init(IEventBus modBus) {
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(TYPE, CODEC,
+                (msg, ctx) -> ctx.enqueueWork(() -> client = Set.copyOf(msg.perks()))));
+        NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
+            if (e.getEntity() instanceof ServerPlayer sp && sp.tickCount % CHECK_TICKS == 0) send(sp, false);
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer sp) send(sp, true);
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
+    }
+
+    private static void send(ServerPlayer sp, boolean always) {
+        List<String> held = new ArrayList<>();
+        for (String perk : CLIENT_PERKS) if (ExileSkills.has(sp, perk)) held.add(perk);
+        if (!always && held.equals(SENT.get(sp.getUUID()))) return;
+        if (ToClient.send(sp, new FightSync(List.copyOf(held)))) SENT.put(sp.getUUID(), held);
+    }
+}

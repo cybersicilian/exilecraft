@@ -261,6 +261,13 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.FarmPerks.init();   // Farming: Shake the Tree, Tree Sense (#2421)
         com.cybersicilian.exile_core.skills.ForagePerks.init();     // Foraging: Poultice, Off the Land (#2421)
         com.cybersicilian.exile_core.skills.HusbandryPerks.init();  // Husbandry: Rotational Grazing, Pollination Routes (#2421)
+        com.cybersicilian.exile_core.skills.FightSync.init(modBus);   // client-side fight perks: Arc Shot, Quick Draw, Field of Fire (#2421)
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.skills.client.FightClient.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("ntgl")) com.cybersicilian.exile_core.compat.guns.NtglPerks.init();   // Gunnery: Snap Shot, Fan the Hammer, Last Round, Backblast (#2421)
+        com.cybersicilian.exile_core.skills.SapperPerks.init();      // Siegecraft: Breaching Charge, Defuse, Undermine (#2421)
+        com.cybersicilian.exile_core.skills.SiegePerks.init();       // Siegecraft: Priority, Ammo Chain (#2421)
+        com.cybersicilian.exile_core.skills.ConstructPerks.init();   // Summoning: Formation, Rewind, Spotter (#2421)
+        com.cybersicilian.exile_core.skills.WardThreshold.init();    // Warding: Threshold, Warded Rest (#2421)
         com.cybersicilian.exile_core.skills.FireworkPerks.init();   // Pyrotechnics: Scatter, Homing Rocket (#2421)
         com.cybersicilian.exile_core.skills.UnseenPerks.init();   // Vanish, Tail, Just a Barrel, Cave Ears (#2421)
         com.cybersicilian.exile_core.skills.StormPerks.init();   // Thunderclap, Charged Up, Lightning Rod (#2421)
