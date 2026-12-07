@@ -55,7 +55,7 @@ public final class DelverCaptive {
         if (level.dimension() != Level.OVERWORLD) return;
         FoundryData data = FoundryData.get(level.getServer());
         if (data.hasFlag(SEATED) || data.hasFlag(RESCUED)) return;
-        StructureStart city = level.structureManager().getStructureWithPieceAt(player.blockPosition(), BuiltinStructures.ANCIENT_CITY);
+        StructureStart city = level.structureManager().getStructureWithPieceAt(player.blockPosition(), h -> h.is(BuiltinStructures.ANCIENT_CITY));
         if (!city.isValid()) return;
         seat(level, city.getBoundingBox()).ifPresent(at -> data.setFlag(SEATED));
     }

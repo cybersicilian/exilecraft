@@ -67,7 +67,8 @@ final class RealmCompanies {
     private static Map<UUID, LandId> seats(MinecraftServer server) {
         String overworld = Level.OVERWORLD.location().toString();
         Map<UUID, LandId> seats = new HashMap<>();
-        List<SettlementData.Town> towns = new ArrayList<>(SettlementData.get(server).towns());
+        List<SettlementData.Town> towns = new ArrayList<>();
+        SettlementData.get(server).towns().forEach(towns::add);
         towns.sort(Comparator.comparing(t -> t.settlement.id.toString()));
         for (SettlementData.Town t : towns) {
             if (t.charteredBy == null || !overworld.equals(t.dimension) || seats.containsKey(t.charteredBy)) continue;

@@ -86,7 +86,7 @@ public final class ArtefactPlans implements PlanSource {
     /** A bare Tinkers item becomes a random-material tool graded as a legendary; anything else passes through. */
     private static ItemStack finishFound(ItemStack stack) {
         if (!(stack.getItem() instanceof IModifiable modifiable) || ToolStack.isInitialized(stack)) return stack;
-        ItemStack built = ToolBuildHandler.buildToolRandomMaterials(modifiable, RandomSource.create());
+        ItemStack built = ToolBuildHandler.buildToolRandomMaterials(modifiable, RandomSource.create()).createStack();
         return LegendaryLoot.grade(built, RandomSource.create());
     }
 

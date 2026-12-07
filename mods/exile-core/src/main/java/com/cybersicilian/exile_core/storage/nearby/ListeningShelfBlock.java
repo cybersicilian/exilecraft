@@ -63,7 +63,7 @@ public class ListeningShelfBlock extends Block {
     public static List<BlockPos> ask(ServerLevel level, BlockPos pos, ItemStack stack) {
         List<BlockPos> found = NearbyStorage.find(level, pos, REACH,
                 Set.of(BuiltInRegistries.ITEM.getKey(stack.getItem())), true);
-        level.playSound(null, pos, SoundEvents.SCULK_SENSOR_CLICKING, SoundSource.BLOCKS, 0.8f, found.isEmpty() ? 0.6f : 1.2f);
+        level.playSound(null, pos, SoundEvents.SCULK_CLICKING, SoundSource.BLOCKS, 0.8f, found.isEmpty() ? 0.6f : 1.2f);
         for (BlockPos at : found) {
             int ticks = Math.max(4, (int) Math.sqrt(pos.distSqr(at)));   // a vibration's own pace: a block a tick
             level.sendParticles(new VibrationParticleOption(new BlockPositionSource(at), ticks),

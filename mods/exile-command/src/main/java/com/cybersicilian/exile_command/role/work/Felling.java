@@ -115,7 +115,7 @@ final class Felling {
             String species = BuiltInRegistries.BLOCK.getKey(level.getBlockState(base).getBlock()).toString();
             WoodlotPlan.Tree t = new WoodlotPlan.Tree(base.getX(), base.getY(), base.getZ(), species, logs.size());
             trees.add(t);
-            logs.sort(Comparator.comparingInt(BlockPos::getY).reversed());
+            logs.sort(Comparator.<BlockPos>comparingInt(BlockPos::getY).reversed());
             // the species peg (#2466): every grown tree is felled, and its stump replanted with the pegged sapling
             String replant = lot.peg().isEmpty() ? species : lot.peg().replace("_sapling", "_log");
             jobs.put(t, new Job(base, logs, replant, stores));

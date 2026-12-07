@@ -104,8 +104,8 @@ final class TownRooms {
         }
         town.settlement.freeBedrooms = Math.max(0, homes.size() - people.size());
         for (int i = people.size(); i < bedroomAt.size(); i++) {   // homes go to people in order: the rest are free
-            SettlementData.Town.PlacedRoom r = placed.get(bedroomAt.get(i));
-            placed.set(bedroomAt.get(i), new SettlementData.Town.PlacedRoom(r.type(), r.min(), r.max(), true));
+            SettlementData.Town.PlacedRoom free = placed.get(bedroomAt.get(i));
+            placed.set(bedroomAt.get(i), new SettlementData.Town.PlacedRoom(free.type(), free.min(), free.max(), true));
         }
         town.placedRooms = List.copyOf(placed);
     }
