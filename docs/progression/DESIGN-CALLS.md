@@ -7660,3 +7660,20 @@ Agent defaults made while merging systems; each can be overturned.
    pollution all read that one figure. CelesTech's chips are the same kinds at Acts 8-10
    (`machine_upgrades/celestech.json`: speed +75/100/125%, efficiency +75/100/125%, capacity +100/150/200%, yield
    +15/20/25%); its throughput, cadence, fleet and hold chips stay its own, as they do not boost a machine's work.
+
+4. **World-update baseline is provisional (#1568, 2026-12-06).** `datapacks/tools/check_world_updates.py` subtracts a
+   baseline of the placed features the first shared world was generated with. Ian has not cut that world, so the
+   baseline (`datapacks/tools/world_update_baseline.json`, `"cut": false`) is today's 113 features and the check fails on
+   any feature added after it without a world update. When the group keeps its first world, re-run
+   `--write-baseline` then. `--warn-only` is there if the check must not block.
+5. **Two systems per flora species is a ratchet (#1879, 2026-12-06).** 126 of 450 species fed fewer than two systems, and
+   giving each a second use is 126 content pieces nobody has asked for. `tools/progression/species_exempt.json` lists
+   those 126 with the reason; `check_foods.py --species` now fails only for a new species that is short and unlisted, and
+   warns when a listed one has since gained a second use. `regen.sh --check` passes again. Shrink the list as families
+   land; never add to it to pass a new species.
+
+6. **Boss health convention (#2254, 2026-12-06).** Every boss plan states health as the solo base, before Exile Core's
+   monster-level multiplier; the group factor 1 + 0.75(n - 1) (x3.25 at four) is code's, and a plan may bracket the
+   four-player figure as a read-out. This matches `AttackDirector` and most plans; the Matriarch, Thrummother and
+   Mossback plans were the ones that quoted four-player figures, and now lead with solo. Default taken; Ian can still
+   rule the other way.

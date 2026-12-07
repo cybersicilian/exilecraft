@@ -16,9 +16,10 @@ on the strip (a hook naming it), every row that names a strip file has one, and 
 Species (--species, needs --index): each species in exile/taxonomy/{flora,species}/<namespace>.json, through the items
 it names, feeds at least two systems: meals (a food row), the kitchen (a kitchen recipe), alchemy (an alchemy
 ingredient), soil (compostable), fuel (a furnace fuel) and crafting (an ingredient of an enabled recipe outside its
-own species' items). Species that feed fewer are listed. Mobs are named in taxonomy/species and feed through their
+own species' items). Species that feed fewer are listed; the ones in species_exempt.json (a ratchet of what was short on
+2026-12-06, #1879) do not fail the run, and a listed species that now feeds two is reported as stale. Mobs are named in taxonomy/species and feed through their
 drops, which the index does not carry, so only flora is checked there for now.
-Exits 1 on any food error, and with --species on any species under two systems.
+Exits 1 on any food error, and with --species on any species under two systems that species_exempt.json does not list.
 """
 import glob, json, os, re, sys
 from collections import defaultdict
@@ -176,18 +177,24 @@ def main(argv):
             print("warn   ", w)
     print(f"{len(foods)} food rows, {len(kitchen)} kitchen recipes: {len(errs)} errors, {len(warns)} warnings"
           + ("" if "--warnings" in argv else " (--warnings lists them)"))
-    short = []
+    short, stale = [], []
     if "--species" in argv:
         if not idx_dir:
             sys.exit("--species needs --index DIR")
         import world as W
         world = W.load(idx_dir)
         feeds = species_systems(world, foods, kitchen, data_maps(idx_dir))
+        exempt = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "species_exempt.json"),
+                                     encoding="utf-8"))["species"])
         for name, (s, items) in sorted(feeds.items()):
-            if len(s) < 2:
+            if len(s) < 2 and name not in exempt:
                 short.append(name)
                 print(f"species {name}: feeds {', '.join(sorted(s)) or 'nothing'} ({', '.join(sorted(items)[:3])})")
-        print(f"{len(feeds)} flora species: {len(short)} feed fewer than two systems")
+        stale = sorted(n for n in exempt if n in feeds and len(feeds[n][0]) >= 2)
+        for n in stale:
+            print(f"warn    species {n} now feeds two systems: remove it from species_exempt.json")
+        print(f"{len(feeds)} flora species: {len(short)} feed fewer than two systems and are not exempt "
+              f"({len([n for n in exempt if n in feeds and len(feeds[n][0]) < 2])} exempt)")
     return 1 if errs or short else 0
 
 
