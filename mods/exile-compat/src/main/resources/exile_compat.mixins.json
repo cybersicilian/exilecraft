@@ -57,6 +57,7 @@
     "electricity.BlockTextureSamplerMixin",
     "electricity.BlockTextureSamplerAccess",
     "cosmonautics.StarPlasmaMixin",
+    "cosmonautics.GroundUniverseMixin",
     "ars.SkyPassGateMixin",
     "ars.SkyWeaveDrawnMixin",
     "superbwarfare.OverlayTraceRateMixin",

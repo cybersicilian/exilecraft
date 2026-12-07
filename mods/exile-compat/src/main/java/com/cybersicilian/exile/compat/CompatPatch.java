@@ -113,6 +113,11 @@ public enum CompatPatch {
      */
     COSMONAUTICS_STAR_PLASMA("StarPlasmaMixin", null, Mods.COSMONAUTICS),
     /**
+     * Create Cosmonautics draws its universe only in space: off the overworld, or above the build limit. The overworld's
+     * stars are the local sky's ({@code cosmonautics.GroundUniverseMixin}, #2490 M15, #1882).
+     */
+    COSMONAUTICS_GROUND_UNIVERSE("GroundUniverseMixin", null, Mods.COSMONAUTICS),
+    /**
      * Resting butterflies search for a perch once a second instead of every tick ({@code butterflies.RestSearchDelayMixin},
      * FPS pass of 30 Nov).
      */
