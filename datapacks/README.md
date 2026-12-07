@@ -12,6 +12,9 @@
   into its parent. Rules and limits: `tools/tags/README.md`.
 - `tools/check_datapacks.py`: run `python3 datapacks/tools/check_datapacks.py` before committing. It checks every
   JSON parses, every feature reference resolves, each ore block is placed once, and no vanilla ore feature is left on.
+- `tools/check_world_updates.py`: fails when a biome modifier adds a placed feature that no world update replays and the
+  baseline (`tools/world_update_baseline.json`) lacks (#1568); `--warn-only` reports without failing. The baseline is
+  provisional (today's features) until Ian cuts it at the first world the group keeps.
 - `tools/feature_order.py`: finds feature-order cycles in the overworld without a boot (vanilla data, the pack's jars,
   our mods and data packs, JSON biome modifiers applied); run it after adding a mod that adds biomes or features.
   Usage in its docstring.
