@@ -12,7 +12,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.Item;
@@ -21,6 +23,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
@@ -29,12 +32,14 @@ import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 
 /**
- * The Artefacts' born verbs (#2585, #2586): every Artefact of Acts 0-7 is built with its verb, and a sample of the verbs
+ * The Artefacts' born verbs (#2585, #2586, #2587): every Artefact of Acts 0-10 is built with its verb, and a sample of the verbs
  * do what their lines say (Acts 0-3: the Toll Hammer's third toll, the Gelcutter's unsplit slime, the Verdigris Blade's
  * moss, the Strand-Spinner's line, the Piston Crossbow's shove, the Hedge-Witch's Rod's poison and the Pier-Breaker's
  * pit; Acts 4-7: the Pourer's Cleaver's pour-off, the Quenchblade's wet hits, the Keeper's knives' foothold, the
  * Disarming Staff, the Wroughtnaut's Maul's unplating, the Echo Blade's echo, the Tithe Blade's tithe, the Brand Staff
- * and the Yoke Mace).
+ * and the Yoke Mace; Acts 8-10: the Rift Axe's banishing, the Chorus Quarterstaff's swap, the Void Lute's lost health,
+ * the Shulker Wand's shell, the Selenarch's Horn's ledge, the Overreach Cleaver's hamstring, the Rewinding Blade's
+ * memory, the Felling Axe's overhead count and the Count Staff's slow time).
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -42,9 +47,9 @@ public final class ArtefactVerbsGameTest {
     private ArtefactVerbsGameTest() {}
 
     @GameTest(template = "empty")
-    public static void everyArtefactOfActs0To7IsBornWithItsVerb(GameTestHelper h) {
+    public static void everyArtefactIsBornWithItsVerb(GameTestHelper h) {
         List<ModifierId> verbs = ArtefactVerbs.ids();
-        h.assertTrue(verbs.size() == 96, "96 born verbs for Acts 0-7, got " + verbs.size());
+        h.assertTrue(verbs.size() == 132, "132 born verbs for Acts 0-10, got " + verbs.size());
         for (int i = 0; i < verbs.size(); i++) {
             Item item = ArtefactItems.items().get(i).get();
             h.assertTrue(item instanceof IModifiable, item + " is a Tinkers tool");
@@ -218,6 +223,103 @@ public final class ArtefactVerbsGameTest {
         h.assertTrue(Act7Verbs.yoke(a, b), "the two are yoked");
         a.hurt(h.getLevel().damageSources().magic(), 4.0F);
         h.assertTrue(b.getHealth() < b.getMaxHealth(), "harm to one reaches the other");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theRiftAxeBanishesOnlyWhatWasSummoned(GameTestHelper h) {
+        Pig by = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        Vex vex = h.spawnWithNoFreeWill(EntityType.VEX, new BlockPos(3, 2, 1));
+        Zombie z = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 3));
+        h.assertTrue(Act8Verbs.banish(vex, by), "a vex is summoned");
+        h.assertTrue(vex.isRemoved(), "and it is gone");
+        h.assertFalse(Act8Verbs.banish(z, by), "a zombie wasn't summoned");
+        h.assertTrue(z.isAlive(), "and it stays");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theChorusQuarterstaffSwapsPlaces(GameTestHelper h) {
+        Zombie a = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        Zombie b = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(4, 1, 1));
+        Vec3 wasA = a.position(), wasB = b.position();
+        h.assertTrue(Act8Verbs.swap(a, b), "they swap");
+        h.assertTrue(a.position().distanceTo(wasB) < 0.01 && b.position().distanceTo(wasA) < 0.01, "each stands where the other stood");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theVoidSongTakesAtMostHalfTheMostHealth(GameTestHelper h) {
+        Zombie z = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        float whole = z.getMaxHealth();
+        int lost = 0;
+        for (int i = 0; i < 30; i++) lost = Act8Verbs.shred(z, h.getLevel().getGameTime());
+        h.assertTrue(lost == (int) (whole * Act8Verbs.VOID_MOST), "half of " + whole + " at most, got " + lost);
+        h.assertTrue(Math.abs(z.getMaxHealth() - (whole - lost)) < 1.0E-3, "its most health is down by that");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aShelledFoeTakesNoHarm(GameTestHelper h) {
+        Zombie z = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        h.assertTrue(Act8Verbs.shell(z), "it shuts in");
+        z.hurt(h.getLevel().damageSources().magic(), 5.0F);
+        h.assertTrue(z.getHealth() == z.getMaxHealth(), "nothing gets through");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theSelenarchsHornFindsOnlyARealDrop(GameTestHelper h) {
+        for (int x = 0; x <= 4; x++) {
+            for (int z = 0; z <= 4; z++) h.setBlock(new BlockPos(x, 5, z), Blocks.STONE);
+        }
+        h.setBlock(new BlockPos(7, 5, 2), Blocks.STONE);
+        Zombie safe = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 6, 2));
+        Zombie edge = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(7, 6, 2));
+        h.assertTrue(Act9Verbs.ledge(safe, safe) == null, "the middle of a wide floor has no ledge in reach");
+        h.assertTrue(Act9Verbs.ledge(edge, edge) != null, "a lone pillar has one");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aHamstrungFoeCannotJumpOrStepUp(GameTestHelper h) {
+        Zombie z = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        h.assertTrue(Act9Verbs.hamstring(z), "it is hamstrung");
+        h.assertTrue(z.getAttributeValue(Attributes.JUMP_STRENGTH) == 0, "no jump");
+        h.assertTrue(z.getAttributeValue(Attributes.STEP_HEIGHT) == 0, "no step up");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theRewindingBladeRemembersTwoSecondsBack(GameTestHelper h) {
+        Zombie z = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        Vec3 a = new Vec3(1, 2, 3), b = new Vec3(4, 5, 6);
+        Act10Verbs.remember(z, a, 100);
+        Act10Verbs.remember(z, b, 130);
+        h.assertTrue(a.equals(Act10Verbs.past(z, 160)), "at 160 ticks, the spot of 100 is the latest 2 seconds back");
+        h.assertTrue(b.equals(Act10Verbs.past(z, 170)), "at 170, the spot of 130");
+        h.assertTrue(Act10Verbs.past(z, 120) == null, "at 120, nothing is old enough");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theFellingAxeCountsWhatHangsOverhead(GameTestHelper h) {
+        Zombie z = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        h.assertTrue(Act10Verbs.overhead(z) == 0, "open sky");
+        h.setBlock(new BlockPos(2, 3, 2), Blocks.OAK_LOG);
+        h.setBlock(new BlockPos(2, 5, 2), Blocks.OAK_LEAVES);
+        h.assertTrue(Act10Verbs.overhead(z) == 2, "a log and leaves, got " + Act10Verbs.overhead(z));
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theCountStaffHalvesAFoesSpeed(GameTestHelper h) {
+        Pig by = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        Zombie z = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 1, 1));
+        double before = z.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        h.assertTrue(Act10Verbs.count(h.getLevel(), z.position(), by) >= 1, "the zombie is caught");
+        h.assertTrue(Math.abs(z.getAttributeValue(Attributes.MOVEMENT_SPEED) - before * (1 - Act10Verbs.COUNT_SLOW)) < 1.0E-4, "at half speed");
+        h.assertTrue(Act10Verbs.counted(z), "and its shots will be slow");
         h.succeed();
     }
 }

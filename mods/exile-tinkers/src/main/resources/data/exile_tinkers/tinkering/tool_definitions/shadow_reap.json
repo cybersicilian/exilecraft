@@ -72,6 +72,10 @@
         {
           "level": 1,
           "name": "tconstruct:harvest"
+        },
+        {
+          "level": 1,
+          "name": "exile_tinkers:shadow_reap"
         }
       ]
     },

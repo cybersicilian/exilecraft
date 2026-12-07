@@ -28,7 +28,7 @@ TINKERS = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources")
 SOURCES = ("craft", "find", "buy")
 ARCHETYPES = ("melee", "ranged", "magic", "summoning")
 PER = 3
-BORN_BY = 7   # the last act whose Artefacts must have their born trait (#2585 Acts 0-3, #2586 Acts 4-7; 8-10 follow)
+BORN_BY = 10  # the last act whose Artefacts must have their born trait (#2585 Acts 0-3, #2586 Acts 4-7, #2587 Acts 8-10)
 VERB_JAVA = os.path.join(ROOT, "mods/exile-tinkers/src/main/java/com/cybersicilian/exile_tinkers/artefact/verb")
 
 
@@ -116,9 +116,9 @@ def doc(src, es):
              "`data/exile_tinkers/exile/artefacts`, `exile_tinkers/prefab_plans`, `loot_table/artefacts`, hooked onto "
              "each act's places by `loot_modifiers/artefacts`; #2510), and each has its `gear.csv` row. Each item is "
              "registered as a Tinkers tool of its form (#2509: `artefact/ArtefactItems`, with the form's tool "
-             "definition, tags, swing and model copied by `artefact_items.py`). The Artefacts of Acts 0-7 are born "
-             "with their verb, a modifier in their tool definition's traits (#2585, #2586: Exile Tinkers "
-             "`artefact/verb`; the Born column); Acts 8-10 still handle as their form. Sprites (#2511) come next: until then each "
+             "definition, tags, swing and model copied by `artefact_items.py`). Every Artefact, Acts 0-10, is born "
+             "with its verb, a modifier in its tool definition's traits (#2585, #2586, #2587: Exile Tinkers "
+             "`artefact/verb`; the Born column). Sprites (#2511) come next: until then each "
              "draws with its form's part textures.", "",
              "A found Artefact drops from its act's places: each boss kill (or, at Act 0, one shipwreck treasure "
              "chest in four) rolls one of the act's four finds, and one that already exists yields nothing "

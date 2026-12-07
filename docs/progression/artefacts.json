@@ -57,7 +57,7 @@
     "wyrm_bead_lash": ["chemlib:tungsten_ingot", "celestech:iridium_plate", "minecraft:glass"]
   },
   "born": {
-    "_note": "#2585: each Artefact's born trait, the modifier that does its verb (Exile Tinkers artefact/verb), as [modifier, name, flavor, what it does with its number]. --emit lists the modifier in the Artefact's tool definition traits and writes the modifier's lang and the item's description line; --check wants one for every Artefact of Acts 0-7 (#2585 Acts 0-3, #2586 Acts 4-7). Acts 8-10 follow.",
+    "_note": "#2585: each Artefact's born trait, the modifier that does its verb (Exile Tinkers artefact/verb), as [modifier, name, flavor, what it does with its number]. --emit lists the modifier in the Artefact's tool definition traits and writes the modifier's lang and the item's description line; --check wants one for every Artefact of Acts 0-10 (#2585 Acts 0-3, #2586 Acts 4-7, #2587 Acts 8-10).",
     "beachcomber_maul": ["breakwater", "Breakwater", "The tide's own blow", "A hit on a foe standing in water stuns it for 1 second."],
     "flintspark_knife": ["flintspark", "Flintspark", "Strike and catch", "Each hit throws a spark: grass under the foe, or the air over leaves, catches fire."],
     "tidebreaker_spear": ["run_through", "Run Through", "One thrust, two foes", "A hit carries on: the nearest foe within 2 blocks behind the one you struck takes the same blow."],
@@ -153,7 +153,43 @@
     "soulfire_staff": ["soulfire_wall", "Soulfire Wall", "Only the living pass", "When it casts, a wall of soul fire 5 blocks wide stands 3 blocks ahead for 10 seconds: allies walk through, foes are thrown back and burn."],
     "skull_lash": ["skull_familiar", "Skull", "Circling skull", "A crack raises a skull that circles you for 20 seconds and spits each second at the nearest foe you can see within 10 blocks: 3 damage and 3 seconds of wither."],
     "bone_horn": ["bone_call", "Bone Call", "Up from where they fell", "Its call raises a skeleton where each mob died within 16 blocks in the last minute, up to 4; they fight for you for 20 seconds."],
-    "tithe_bell_lute": ["tithe_bell", "Tithe-Bell", "The bell takes its due", "While you play, each kill by your summons within 32 blocks heals you 1 heart."]
+    "tithe_bell_lute": ["tithe_bell", "Tithe-Bell", "The bell takes its due", "While you play, each kill by your summons within 32 blocks heals you 1 heart."],
+    "dragon_harpoon": ["harpoon_ride", "Harpoon Ride", "Climb aboard", "Thrown into a creature bigger than you within 16 blocks, it hauls you onto its back: you ride it for 5 seconds. Not bosses."],
+    "rift_axe": ["banish", "Banish", "Back where you came from", "A charged blow on a summoned creature (a vex, a mob's own creature, or one another player brought in) sends it back through a rift, gone at once. Not bosses."],
+    "chorus_quarterstaff": ["chorus_swap", "Chorus Swap", "Your place for mine", "Use it to change places with the foe you face within 12 blocks; then it rests 5 seconds. Not bosses."],
+    "gateway_crossbow": ["gateway", "Gateway", "In one, out the other", "Two of its bolts that strike blocks open a pair of gates for 30 seconds: your shots that pass within a block of one come out of the other, flying on."],
+    "starfall_sling": ["starfall", "Starfall", "From the sky", "Its shots don't fly straight: each falls from the open sky, up to 16 blocks of it, onto the foe you face or the block you aim at, within 32 blocks."],
+    "wyrmbreath_bow": ["wyrmbreath", "Wyrmbreath", "It clings", "An arrow that hits a foe leaves dragon's breath clinging to it for 5 seconds: other foes within 2 blocks of it take 2 a second."],
+    "gate_wand": ["gate_mark", "Gate Mark", "Home by the gate", "Sneak-use marks where you stand; sneak-use again within 128 blocks to bring you and the players and summons within 4 blocks of you back to it. Then it rests 30 seconds."],
+    "crystal_keepers_staff": ["keeper_crystal", "Keeper's Crystal", "The dragon's well", "When it casts, a crystal stands behind you for 20 seconds: while you're within 8 blocks of it you heal half a heart a second, until a foe comes within 2 blocks and shatters it."],
+    "shulker_wand": ["shell", "Shell", "Shut in", "Its spell hit shuts the foe in a shell for 4 seconds: it can't move, shoot or do harm, and nothing can harm it. Not bosses."],
+    "mite_lash": ["itch", "Itch", "Can't settle", "A crack plants a mite in the foe: for 10 seconds, each time it's hurt it drops whatever it was fighting."],
+    "wyrmling_horn": ["wyrmling", "Wyrmling", "A small dragon", "Its call brings a wyrmling for 20 seconds that flies at foes and, every 2 seconds, breathes on the nearest one within 8 blocks for 3."],
+    "void_lute": ["void_song", "Void Song", "Into the void", "While you play, each hit by your summons within 24 blocks takes 1 from the foe's most health, up to half of it, for 30 seconds."],
+    "selenarch_horn": ["ledge_throw", "Ledge Throw", "Over you go", "A blow on a foe within 2 blocks of a drop of 3 or more throws it over the edge. Not bosses."],
+    "overreach_cleaver": ["hamstring", "Hamstring", "Cut at full reach", "A hit at the very end of your reach hamstrings the foe: for 5 seconds it can't jump or step up a block."],
+    "shadow_reap": ["shadow_reap", "Shadow Reap", "All in my shadow", "By day under open sky, a hit on a foe standing in your shadow strikes every other foe in your shadow, within 4 blocks, for the same damage."],
+    "harriers_repeater": ["run_down", "Run Down", "No running", "Its bolt roots a foe that was running from you: it can't move for 2 seconds."],
+    "hook_chakram": ["snatch", "Snatch", "Out of the air", "Thrown, it snatches every arrow, bolt or other shot that isn't yours or an ally's out of the air within 2 blocks of its flight."],
+    "hanging_bow": ["waiting_arrow", "Waiting Arrow", "It waits for you", "An arrow that misses and sticks in a block waits there 30 seconds: the first foe to come within a block of it is struck for 6."],
+    "regolith_staff": ["regolith_dome", "Regolith Dome", "The moon's pull", "When it casts, a dome 6 blocks round where you stand lasts 10 seconds: you, other players and your summons inside jump about twice as high and fall slowly."],
+    "gleam_wand": ["gleam_mend", "Gleam Mend", "It knows a friend", "Its bolts pass harmlessly into other players and your summons and heal them 2 hearts."],
+    "tidal_staff": ["undertow", "Undertow", "Dragged under", "When it casts, foes within 8 blocks that stand in water or rain and can't breathe water are dragged under for 4 seconds: held down, they drown for 2 a second."],
+    "ring_plate_lash": ["pry", "Pry", "Strike at the gap", "A crack pries open the foe's plates for 10 seconds: your summons' hits on it go past its armour."],
+    "crane_horn": ["crane_swing", "Crane Swing", "Swing it round", "Its call hooks the foe you face within 16 blocks and swings it into the nearest other foe within 8 blocks of it: both take 6. Not bosses."],
+    "moonwake_lute": ["moon_leap", "Moon Leap", "Light as the moon", "While you play at night under open sky, your summons within 24 blocks leap at what they fight from 3 to 8 blocks off."],
+    "rewinding_blade": ["rewind_strike", "Rewind", "Back where you were", "A hit sends the foe back to where it stood 2 seconds ago. Not bosses."],
+    "felling_axe": ["felling", "Felling", "Timber", "A charged blow brings down what hangs over the foe: 2 damage for each solid block within 6 above its head, up to 10."],
+    "beadglass_spear": ["bead_burst", "Bead Burst", "Shatter and re-form", "A thrown kill shatters it into shards that strike up to 5 foes within 6 blocks for 4 each; it re-forms in your inventory."],
+    "lightning_rod_crossbow": ["rod_bolt", "Rod Bolt", "Grounded", "A bolt that sticks in a block stands as a rod for 10 seconds, up to 3 at once: each second it arcs to the nearest foe within 5 blocks for 3."],
+    "mirror_bow": ["glance", "Glance", "Off the glass", "An arrow that strikes glass or a pane glances off it toward the nearest foe within 24 blocks on that side, up to 3 times."],
+    "pendulum_sling": ["sway", "Sway", "Tick, tock", "Its shot sets the foe swaying for 3 seconds: each half second it's knocked across your line, one way, then the other."],
+    "hollow_seal_staff": ["hollow_seal", "Hollow Seal", "Nothing gets in", "When it casts, a seal 4 blocks round where you stand lies for 10 seconds: no new harmful effect takes hold on you, other players or your summons inside."],
+    "arc_wand": ["magnetise", "Magnetise", "Iron finds iron", "Its spell hit magnetises the foe for 5 seconds: arrows, bolts and thrown weapons passing within 4 blocks of it bend into it."],
+    "count_staff": ["count", "Count", "The clock runs slow", "When it casts, time runs slow for 3 seconds for foes within 5 blocks of the foe you face, or of you: they move half as fast, and shots they loose fly half as fast."],
+    "wyrm_bead_lash": ["wyrm_bead", "Wyrm Bead", "Glass serpent", "A crack splits off a glass bead that fights as a small serpent for 20 seconds, one at a time; another crack sets it on that foe."],
+    "clockwork_horn": ["wind_back", "Wind Back", "Good as new", "Its call winds your hurt summons within 32 blocks back to full health; then it can't again for 2 minutes."],
+    "choir_lute": ["choir_beam", "Choir", "Three voices", "While you play, when three of your summons within 24 blocks stand within 6 blocks of each other, each second they sing a beam at the nearest foe within 4 blocks of them, for 5."]
   },
   "acts": [
     {
@@ -343,69 +379,69 @@
     {
       "act": 8, "find": "the Ender Dragon", "tables": ["minecraft:entities/ender_dragon"],
       "melee": [
-        ["dragon_harpoon", "Dragon Harpoon", "spear", "Thrown into a flier, it holds fast; use again to reel the flier down."],
-        ["rift_axe", "Rift Axe", "broad_axe", "A charged blow tears a rift that pulls foes near it in."],
-        ["chorus_quarterstaff", "Chorus Quarterstaff", "quarterstaff", "After a kill, use it to step to the spot where the foe fell."]
+        ["dragon_harpoon", "Dragon Harpoon", "spear", "Thrown into a creature bigger than you, it hauls you onto its back to ride for 5 seconds."],
+        ["rift_axe", "Rift Axe", "broad_axe", "A charged blow sends a summoned creature back through a rift, gone at once."],
+        ["chorus_quarterstaff", "Chorus Quarterstaff", "quarterstaff", "Use it to change places with the foe you face within 12 blocks."]
       ],
       "ranged": [
         ["gateway_crossbow", "Gateway Crossbow", "crossbow", "Two shots open a pair of gates; shots through one come out the other."],
-        ["starfall_sling", "Starfall Sling", "sling", "Shots loosed straight up fall on the foe you aim at."],
-        ["wyrmbreath_bow", "Wyrmbreath Bow", "longbow", "Its arrows leave a breath cloud that harms foes, not allies."]
+        ["starfall_sling", "Starfall Sling", "sling", "Its shots fall from the sky onto the foe you face or the block you aim at, over walls."],
+        ["wyrmbreath_bow", "Wyrmbreath Bow", "longbow", "An arrow leaves dragon's breath clinging to the foe, burning the foes beside it."]
       ],
       "magic": [
-        ["gate_wand", "Gate Wand", "wand", "Marks a spot; cast again to bring you and allies near you back to it."],
+        ["gate_wand", "Gate Wand", "wand", "Sneak-use marks a spot; again, it brings you and allies near you back to it."],
         ["crystal_keepers_staff", "Crystal-Keeper's Staff", "staff", "Places a crystal that heals you until a foe breaks it."],
-        ["shulker_wand", "Shulker Wand", "wand", "Its bolt seeks the foe and lifts it into the air."]
+        ["shulker_wand", "Shulker Wand", "wand", "Its spell hit shuts the foe in a shell: it can't move or do harm, nor be harmed."]
       ],
       "summoning": [
-        ["mite_lash", "Mite Lash", "whip", "A crack sends a mite to burrow into the foe and bite from within."],
+        ["mite_lash", "Mite Lash", "whip", "A crack plants a mite in the foe: each time it's hurt, it drops whatever it was fighting."],
         ["wyrmling_horn", "Wyrmling Horn", "brass_horn", "Its call brings a wyrmling for 20 seconds that breathes on foes."],
-        ["void_lute", "Void Lute", "lute", "While you play, your summons blink to the foe you look at."]
+        ["void_lute", "Void Lute", "lute", "While you play, your summons' hits take away the foe's most health, up to half."]
       ]
     },
     {
       "act": 9, "find": "the Selenarch, the Sapper Leviathan, the Crane Foreman, the Iron Harrier, Vohr Ym Terat or the Gleam Consort", "tables": ["exile_frontier:entities/selenarch", "exile_frontier:entities/sapper_leviathan", "exile_frontier:entities/crane_foreman", "exile_frontier:entities/iron_harrier", "exile_frontier:entities/vohr_ym_terat", "exile_frontier:entities/gleam_consort"],
       "melee": [
         ["selenarch_horn", "Selenarch's Horn", "warhammer", "A blow on a foe near a ledge throws it over."],
-        ["overreach_cleaver", "Overreach Cleaver", "cleaver", "Hits at the very end of its reach cut through armour."],
-        ["shadow_reap", "Shadow Reap", "scythe", "Hits on a foe standing in your shadow cut twice."]
+        ["overreach_cleaver", "Overreach Cleaver", "cleaver", "A hit at the very end of its reach hamstrings the foe: it can't jump or step up."],
+        ["shadow_reap", "Shadow Reap", "scythe", "A hit on a foe standing in your shadow strikes every foe in your shadow."]
       ],
       "ranged": [
-        ["harriers_repeater", "Harrier's Repeater", "crossbow", "A flier its bolt hits falls to the ground."],
-        ["hook_chakram", "Hook Chakram", "chakram", "Thrown, it hooks the first foe or item and brings it back to you."],
-        ["hanging_bow", "Hanging Bow", "longbow", "Arrows that miss hang in the air and fall on the next foe beneath."]
+        ["harriers_repeater", "Harrier's Repeater", "crossbow", "Its bolt roots a foe running from you for 2 seconds."],
+        ["hook_chakram", "Hook Chakram", "chakram", "Thrown, it snatches foes' arrows and other shots out of the air as it passes."],
+        ["hanging_bow", "Hanging Bow", "longbow", "An arrow that misses waits where it sticks, and strikes the first foe to come near it."]
       ],
       "magic": [
         ["regolith_staff", "Regolith Staff", "staff", "Cast, it makes a dome where you and allies jump high and fall slow."],
-        ["gleam_wand", "Gleam Wand", "wand", "Its bolt frees an ally from a grab or a swallow."],
-        ["tidal_staff", "Tidal Staff", "staff", "Each cast pulls foes within 8 blocks toward the target."]
+        ["gleam_wand", "Gleam Wand", "wand", "Its bolts heal other players and your summons instead of hurting them."],
+        ["tidal_staff", "Tidal Staff", "staff", "Each cast drags foes in water or rain within 8 blocks under, to drown."]
       ],
       "summoning": [
         ["ring_plate_lash", "Ring-Plate Lash", "whip", "A crack pries open a foe's plate; your summons strike there."],
-        ["crane_horn", "Crane Horn", "brass_horn", "Its call drops a hook that hoists a foe into the air until you call again."],
-        ["moonwake_lute", "Moonwake Lute", "lute", "While you play under the moon, your summons heal."]
+        ["crane_horn", "Crane Horn", "brass_horn", "Its call hooks the foe you face and swings it into another foe: both take the crash."],
+        ["moonwake_lute", "Moonwake Lute", "lute", "While you play under the night sky, your summons leap at foes from afar."]
       ]
     },
     {
       "act": 10, "find": "the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir, the Hollow Star or Kaplan", "tables": ["exile_frontier:entities/escapement", "exile_frontier:entities/crucible_wyrm", "exile_frontier:entities/arc_tyrant", "exile_frontier:entities/prism_choir", "exile_frontier:entities/hollow_star", "exile_frontier:entities/kaplan"],
       "melee": [
-        ["rewinding_blade", "Rewinding Blade", "sword", "A struck foe is sent back along the last 2 seconds of its path."],
-        ["felling_axe", "Felling Axe", "broad_axe", "A charged blow fells a tree or pillar onto the foe."],
+        ["rewinding_blade", "Rewinding Blade", "sword", "A struck foe is sent back to where it stood 2 seconds ago."],
+        ["felling_axe", "Felling Axe", "broad_axe", "A charged blow brings down what hangs over the foe: the more above it, the harder."],
         ["beadglass_spear", "Beadglass Spear", "spear", "A thrown kill shatters it into shards that hit up to five foes; it re-forms in your hand."]
       ],
       "ranged": [
-        ["lightning_rod_crossbow", "Lightning-Rod Crossbow", "crossbow", "Its bolt makes the foe a lightning rod: lightning nearby strikes it."],
+        ["lightning_rod_crossbow", "Lightning-Rod Crossbow", "crossbow", "A bolt stuck in a block stands as a rod that arcs at the nearest foe each second."],
         ["mirror_bow", "Mirror Bow", "longbow", "Its arrows glance off glass and mirrors toward the nearest foe."],
-        ["pendulum_sling", "Pendulum Sling", "sling", "Each shot swings back, striking the foe again on its return."]
+        ["pendulum_sling", "Pendulum Sling", "sling", "Its shot sets the foe swaying from side to side across your line for 3 seconds."]
       ],
       "magic": [
-        ["hollow_seal_staff", "Hollow-Seal Staff", "staff", "Marks a spot: fall to 0 health within 20 seconds and you're put back there."],
-        ["arc_wand", "Arc Wand", "wand", "Its bolt leaps between foes that wear metal."],
+        ["hollow_seal_staff", "Hollow-Seal Staff", "staff", "Cast, it lays a seal where no new harmful effect takes hold on you and allies."],
+        ["arc_wand", "Arc Wand", "wand", "Its spell hit magnetises the foe: arrows and thrown weapons near it bend into it."],
         ["count_staff", "Count Staff", "staff", "Each cast slows time for foes round the target for 3 seconds."]
       ],
       "summoning": [
         ["wyrm_bead_lash", "Wyrm-Bead Lash", "whip", "A crack splits off a glass bead that fights as a small serpent for 20 seconds."],
-        ["clockwork_horn", "Clockwork Horn", "brass_horn", "Its call winds your summons back to full health, once a fight."],
+        ["clockwork_horn", "Clockwork Horn", "brass_horn", "Its call winds your summons back to full health, once every 2 minutes."],
         ["choir_lute", "Choir Lute", "lute", "While you play, three summons near each other sing a beam at the foe between them."]
       ]
     }

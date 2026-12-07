@@ -51,6 +51,15 @@
         "abilities": 1,
         "upgrades": 2
       }
+    },
+    {
+      "type": "tconstruct:traits",
+      "traits": [
+        {
+          "level": 1,
+          "name": "exile_tinkers:glance"
+        }
+      ]
     }
   ]
 }

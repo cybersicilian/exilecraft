@@ -41,7 +41,7 @@ import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 import slimeknights.tconstruct.tools.entity.ThrownTool;
 
 /**
- * The Artefacts' born traits (#2585, #2586, {@code docs/progression/artefacts.json} "born"): each Artefact of Acts 0-7 is born
+ * The Artefacts' born traits (#2585, #2586, #2587, {@code docs/progression/artefacts.json} "born"): each Artefact of Acts 0-10 is born
  * with one modifier, its verb, listed in its tool definition's traits by {@code tools/progression/artefacts.py --emit}.
  * A melee verb is a Tinkers hit hook ({@link HitVerb}); every other one is a marker modifier whose verb the act's class
  * does from game events, for the Artefact in either hand, or for what it launched: a projectile is stamped with the
@@ -87,6 +87,9 @@ public final class ArtefactVerbs {
         Act5Verbs.load();
         Act6Verbs.load();
         Act7Verbs.load();
+        Act8Verbs.load();
+        Act9Verbs.load();
+        Act10Verbs.load();
     }
 
     /** Registers every born verb with Tinkers (mod bus). */
@@ -107,6 +110,9 @@ public final class ArtefactVerbs {
         Act5Verbs.register();
         Act6Verbs.register();
         Act7Verbs.register();
+        Act8Verbs.register();
+        Act9Verbs.register();
+        Act10Verbs.register();
         TempBlocks.register();
         Brought.register();
     }

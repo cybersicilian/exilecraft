@@ -49,6 +49,15 @@
     {
       "type": "tconstruct:fixed_material_name",
       "index": 0
+    },
+    {
+      "type": "tconstruct:traits",
+      "traits": [
+        {
+          "level": 1,
+          "name": "exile_tinkers:rod_bolt"
+        }
+      ]
     }
   ]
 }

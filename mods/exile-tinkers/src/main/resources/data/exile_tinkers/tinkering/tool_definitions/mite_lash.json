@@ -50,6 +50,10 @@
         {
           "level": 1,
           "name": "exile_tinkers:marking"
+        },
+        {
+          "level": 1,
+          "name": "exile_tinkers:itch"
         }
       ]
     },
