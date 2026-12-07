@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.hunt.Ward;
@@ -119,7 +120,7 @@ public final class TrophyWard {
         });
         if (by != null && wards) {
             if (town.isPresent()) Cue.done(level, pos);
-            else Cue.no(by, pos); // The trophy is mounted, but wards no town here.
+            else Cue.no(by, pos, Why.PLACE); // The trophy is mounted, but wards no town here.
         }
         return town;
     }

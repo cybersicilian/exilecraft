@@ -60,8 +60,19 @@ public final class Cue {
 
     static final byte NO = 0, WANT = 1, GLANCE = 2, SPENT = 3, MARK = 4, SHOW = 5;
 
-    /** Server to client: one cue for this player to see. */
-    public record Show(byte kind, Vec3 at, float value, int tint, List<ItemStack> items) implements CustomPacketPayload {
+    /**
+     * Server to client: one cue for this player to see. {@code why} is a refusal's reason ({@link Why} ordinal, -1 for
+     * none); {@code named} asks for the mark's name under it, the first time this player meets it.
+     */
+    public record Show(byte kind, Vec3 at, float value, int tint, List<ItemStack> items, byte why, boolean named)
+            implements CustomPacketPayload {
+        public Show(byte kind, Vec3 at, float value, int tint, List<ItemStack> items) {
+            this(kind, at, value, tint, items, (byte) -1, false);
+        }
+
+        /** The refusal's reason, or null. */
+        public Why reason() { return Why.of(why); }
+
         public static final Type<Show> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "cue"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = StreamCodec.of(
                 (buf, m) -> {
@@ -73,6 +84,8 @@ public final class Cue {
                     buf.writeInt(m.tint);
                     buf.writeVarInt(m.items.size());
                     for (ItemStack s : m.items) ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, s);
+                    buf.writeByte(m.why);
+                    buf.writeBoolean(m.named);
                 },
                 buf -> {
                     byte kind = buf.readByte();
@@ -82,7 +95,7 @@ public final class Cue {
                     int n = Math.min(buf.readVarInt(), 8);
                     List<ItemStack> items = new ArrayList<>(n);
                     for (int i = 0; i < n; i++) items.add(ItemStack.OPTIONAL_STREAM_CODEC.decode(buf));
-                    return new Show(kind, at, value, tint, items);
+                    return new Show(kind, at, value, tint, items, buf.readByte(), buf.readBoolean());
                 });
 
         @Override
@@ -101,6 +114,7 @@ public final class Cue {
             Marks.init(r);
             Made.register(r);
         });
+        Why.init(modBus);
         CueCommand.init();
         Marks.listen();
         Dialogues.init();
@@ -122,17 +136,52 @@ public final class Cue {
     }
 
     /** It won't, from a creature: the knock and dust at its head rather than a block. */
+    public static void no(ServerPlayer player, Entity at, Why why) { no(player, at.getEyePosition().add(0, -0.2, 0), why); }
+
+    /** @deprecated give the reason: {@link #no(ServerPlayer, Entity, Why)} (docs/diegetic-tells.md). */
+    @Deprecated
     public static void no(ServerPlayer player, Entity at) { no(player, at.getEyePosition().add(0, -0.2, 0)); }
 
     // ---- Refusals --------------------------------------------------------------------------------------------
 
-    /** It won't: a dull knock and a puff of dust at the block. */
+    /** It won't, and why: a dull knock, a puff of dust and the reason's brass mark at the block. */
+    public static void no(ServerPlayer player, BlockPos pos, Why why) { no(player, Vec3.atCenterOf(pos), why); }
+
+    public static void no(ServerPlayer player, Vec3 at, Why why) { refuse(player, at, why, List.of()); }
+
+    /** It won't, held item or not: knocked at the player's own hands (an item used in the air), with its reason. */
+    public static void no(ServerPlayer player, Why why) { no(player, hands(player), why); }
+
+    /** @deprecated give the reason: {@link #no(ServerPlayer, BlockPos, Why)}. */
+    @Deprecated
     public static void no(ServerPlayer player, BlockPos pos) { no(player, Vec3.atCenterOf(pos)); }
 
+    /** @deprecated give the reason: {@link #no(ServerPlayer, Vec3, Why)}. */
+    @Deprecated
     public static void no(ServerPlayer player, Vec3 at) { send(player, new Show(NO, at, 0, 0, List.of())); }
 
-    /** It won't, held item or not: knocked at the player's own hands (an item used in the air). */
+    /** @deprecated give the reason: {@link #no(ServerPlayer, Why)}. */
+    @Deprecated
     public static void no(ServerPlayer player) { no(player, hands(player)); }
+
+    /**
+     * It won't, for this reason, and these would answer it: the knock, the mark, and a ghost of each in turn (the right
+     * tool for {@link Why#WRONG_TOOL}, a skill's book for {@link Why#UNSKILLED}). With no things it is a plain refusal.
+     */
+    public static void no(ServerPlayer player, BlockPos pos, Why why, ItemStack... answer) {
+        refuse(player, Vec3.atCenterOf(pos), why, ghosts(answer));
+    }
+
+    static void refuse(ServerPlayer player, Vec3 at, Why why, List<ItemStack> ghosts) {
+        boolean named = Why.firstMeeting(player, why);
+        send(player, new Show(ghosts.isEmpty() ? NO : WANT, at, 0, 0, ghosts, (byte) why.ordinal(), named));
+    }
+
+    static List<ItemStack> ghosts(ItemStack... what) {
+        List<ItemStack> items = new ArrayList<>();
+        for (ItemStack s : what) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(1));
+        return items;
+    }
 
     /** It won't, and this is what it wants: a ghost of each in turn over the block. */
     public static void want(ServerPlayer player, BlockPos pos, ItemStack... what) { want(player, Vec3.atCenterOf(pos), what); }
@@ -140,9 +189,7 @@ public final class Cue {
     public static void want(ServerPlayer player, BlockPos pos, ItemLike... what) { want(player, Vec3.atCenterOf(pos), stacks(what)); }
 
     public static void want(ServerPlayer player, Vec3 at, ItemStack... what) {
-        List<ItemStack> items = new ArrayList<>();
-        for (ItemStack s : what) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(1));
-        send(player, new Show(items.isEmpty() ? NO : WANT, at, 0, 0, items));
+        refuse(player, at, Why.MISSING, ghosts(what));
     }
 
     public static void want(ServerPlayer player, List<ItemStack> what, BlockPos pos) {

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -61,7 +62,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         PotteryTables.Melting m = PotteryTables.melting(stack);
         if (m == null) return;
         if (fluid != null && !fluid.equals(m.fluid())) {
-            Cue.no(player, worldPosition);   // one metal at a time: the molten one in it shows through the top
+            Cue.no(player, worldPosition, Why.FULL);   // one metal at a time: the molten one in it shows through the top
             return;
         }
         if (!charge.isEmpty() && !ItemStack.isSameItemSameComponents(charge, stack)) {

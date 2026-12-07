@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.combat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.UUID;
 import net.minecraft.core.registries.Registries;
@@ -56,6 +57,6 @@ public final class Warband {
         int cap = cap(ExileSkills.level(p, Skill.SUMMONING));
         if (fielded(p) < cap) return;
         e.setCanceled(true);
-        Cue.no(p, entity);   // it won't come: the knock where it would have stood
+        Cue.no(p, entity, Why.FULL);   // it won't come: the knock where it would have stood
     }
 }

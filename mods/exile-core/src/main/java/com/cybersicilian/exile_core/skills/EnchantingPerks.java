@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.ArrayList;
 import java.util.List;
@@ -66,7 +67,7 @@ public final class EnchantingPerks {
             p.level().playSound(null, at, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0.8f, 1.1f);
             Cue.done(p.serverLevel(), at);
         } else {
-            Cue.no(p, at);
+            Cue.no(p, at, Why.MISSING);
         }
     }
 

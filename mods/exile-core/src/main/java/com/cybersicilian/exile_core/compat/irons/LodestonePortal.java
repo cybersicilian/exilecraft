@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat.irons;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import io.redspace.ironsspellbooks.block.portal_frame.PortalFrameBlock;
 import io.redspace.ironsspellbooks.block.portal_frame.PortalFrameBlockEntity;
@@ -68,7 +69,7 @@ public final class LodestonePortal {
         if (!(e.getEntity() instanceof ServerPlayer player)) return;
         GlobalPos lodestone = tracker.target().get();
         if (lodestone.dimension().equals(e.getLevel().dimension())) {
-            Cue.no(player, e.getPos());
+            Cue.no(player, e.getPos(), Why.PLACE);
             ExileHints.fire(player, HINT, "same_world");   // the why, once, in the Ledger's Notes
             return;
         }
@@ -137,7 +138,7 @@ public final class LodestonePortal {
         PortalManager.INSTANCE.addDirectPortalCooldown(entity, frame.getUUID());
         if (why == null || !(entity instanceof ServerPlayer player)) return false;
         BlockPos at = frame.getBlockPos().above();
-        Cue.no(player, at);
+        Cue.no(player, at, why.equals("short") ? Why.EMPTY : Why.PLACE);
         if (why.equals("short")) Cue.glance(player, at, Cue.Gauge.FUEL, ResonancePool.amount(player) / (double) COST);
         ExileHints.fire(player, HINT, why);
         return false;

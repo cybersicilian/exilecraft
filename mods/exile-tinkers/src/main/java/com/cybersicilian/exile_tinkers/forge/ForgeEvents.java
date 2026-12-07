@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 
 import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.Skill;
@@ -171,7 +172,7 @@ public final class ForgeEvents {
                             BlockPos at, long now) {
         ItemStack held = player.getItemInHand(hand);
         if (anvil.tier() < metal.anvil()) {
-            Cue.no(player, at.below());
+            Cue.no(player, at.below(), Why.WRONG_TOOL);
             return;
         }
         // A piece already under way goes down whole; fresh ingots one at a time.
@@ -219,7 +220,7 @@ public final class ForgeEvents {
         }
         if (!metal.quenchIn().contains(bath.id())) {
             held.set(Forge.FORGED.get(), forged.withTemper(Temper.SOFT));
-            Cue.no(player, at);
+            Cue.no(player, at, Why.WRONG_TOOL);
             return true;
         }
         Temper temper = Temper.at(temp, metal.workTemp());

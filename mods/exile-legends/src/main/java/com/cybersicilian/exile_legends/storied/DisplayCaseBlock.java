@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.storied;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -94,7 +95,7 @@ public class DisplayCaseBlock extends BaseEntityBlock {
         }
         if (!player.getMainHandItem().isEmpty()) {
             if (!level.isClientSide) {
-                if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos);   // it shows what it holds; an empty hand takes it
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos, Why.FULL);   // it shows what it holds; an empty hand takes it
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

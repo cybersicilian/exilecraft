@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.commission;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.ask.Ask;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -135,7 +136,7 @@ public final class Commissions extends SimpleJsonResourceReloadListener {
         List<Component> page = new ArrayList<>();
         page.add(Component.translatable("exile_commons.commission.not_yet", Component.translatable(closest.getValue().title())));
         page.addAll(closestMissing);
-        Cue.no(player, speaker);
+        Cue.no(player, speaker, Why.MISSING);
         Cue.read(player, page);
     }
 

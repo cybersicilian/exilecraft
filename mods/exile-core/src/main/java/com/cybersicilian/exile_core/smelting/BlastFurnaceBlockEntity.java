@@ -10,6 +10,7 @@ import com.cybersicilian.exile.rules.pottery.BlastRules;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -156,7 +157,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     public boolean pump(Worker who) {
         Chamber.Scan s = scan();
         if (!s.formed()) {
-            who.cue(p -> Cue.no(p, worldPosition));
+            who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));
             return false;
         }
         blast = BlastRules.pump(blast);
@@ -181,7 +182,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         }
         Chamber.Scan s = scan();
         if (!s.formed()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.MISSING);
             return;
         }
         status(who);

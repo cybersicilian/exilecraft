@@ -5,7 +5,8 @@ so a sheet needs no hand-named materials. General: the sheets file says what eac
 
     python3 tools/textures/whole_icons.py <drafts dir> <out dir> [--sheet preview.png]
 
-<drafts dir>/sheets.json: {"<sheet>": {"grid": [columns, rows], "cells": ["<sprite path>" | null, ...]}}, the draft
+<drafts dir>/sheets.json: {"<sheet>": {"grid": [columns, rows], "cells": ["<sprite path>" | null, ...],
+"ramps": [optional palette ramps for every cell]}}, the draft
 <drafts dir>/<sheet>_raw.png; each icon is written to <out dir>/<sprite path>.png.
 """
 from __future__ import annotations
@@ -56,7 +57,8 @@ def fit_sheet(drafts: Path, sheet: str, spec: dict) -> dict[str, Image.Image]:
             continue
         if part is None:
             raise SystemExit(f"{sheet}: no drawing in the cell for {sprite}")
-        out[sprite] = fit(part, [ramp(RAMPS[n]) for n in materials(part)])
+        names = spec.get("ramps") or materials(part)   # a sheet may fix its ramps, so a redrawn cell matches its set
+        out[sprite] = fit(part, [ramp(RAMPS[n]) for n in names])
     return out
 
 

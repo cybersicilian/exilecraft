@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.lumber;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Lumber;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.part.Turned;
 import com.cybersicilian.exile_core.work.Step;
@@ -91,7 +92,7 @@ public class SawhorseBlock extends HorizontalDirectionalBlock {
         if (saw) {
             if (!saw(sl, pos, held, who)) Cue.want(sp, pos, new ItemStack(Blocks.OAK_LOG));
         } else if (!lay(sl, pos, held, who)) {
-            Cue.no(sp, pos);
+            Cue.no(sp, pos, Why.FULL);
         }
         return ItemInteractionResult.SUCCESS;
     }

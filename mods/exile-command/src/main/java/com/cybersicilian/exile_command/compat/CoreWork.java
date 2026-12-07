@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.StationPace;
 import com.cybersicilian.exile_command.role.Task;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.work.StationWork;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
@@ -107,7 +108,7 @@ public final class CoreWork {
             who.cue(p -> Cue.want(p, turn.wanted(), at));
         } else if (turn.task() == Task.OUTPUT_FULL) {
             BlockPos at = crate(level, station, WorkMark.OUT).orElse(station);
-            who.cue(p -> Cue.no(p, at));
+            who.cue(p -> Cue.no(p, at, Why.FULL));
         }
     }
 

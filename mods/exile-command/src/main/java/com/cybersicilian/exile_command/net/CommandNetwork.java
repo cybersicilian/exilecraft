@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.net;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CoreTurrets;
@@ -304,7 +305,7 @@ public final class CommandNetwork {
                     if (ctx.player() instanceof ServerPlayer p) plan(p, msg);
                 }))
                 .playToServer(SquadEdit.TYPE, SquadEdit.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer p && !SquadEdits.apply(p, msg)) Cue.no(p);
+                    if (ctx.player() instanceof ServerPlayer p && !SquadEdits.apply(p, msg)) Cue.no(p, Why.CHOOSE);
                 }))
                 .playToServer(LeaveView.TYPE, LeaveView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) Sessions.left(p);
@@ -314,7 +315,7 @@ public final class CommandNetwork {
                 }))
                 .playToServer(SetRole.TYPE, SetRole.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p && Orders.setRole(p.serverLevel(), p, msg.units(), msg.role()) == 0) {
-                        Cue.no(p);
+                        Cue.no(p, Why.CHOOSE);
                     }
                 }));
     }
@@ -341,7 +342,7 @@ public final class CommandNetwork {
         } else if (level.isLoaded(msg.at()) && PostRules.lookout(level, player, s.post(), s.range()).reachesBlock(level, msg.at())) {
             Alarms.rally(level, town, Alarms.rallySpot(level, msg.at()));
         } else {
-            Cue.no(player, msg.at());
+            Cue.no(player, msg.at(), Why.PLACE);
         }
     }
 
@@ -352,7 +353,7 @@ public final class CommandNetwork {
         ServerLevel level = player.serverLevel();
         boolean seen = level.isLoaded(msg.at()) && PostRules.lookout(level, player, s.post(), s.range()).reachesBlock(level, msg.at());
         if (!seen || !CoreTurrets.configure(level, msg.at(), msg.priority(), msg.stoodDown(), msg.fed())) {
-            Cue.no(player, msg.at());
+            Cue.no(player, msg.at(), Why.PLACE);
             return;
         }
         Sync.defence(level, Alarms.town(level, s.post()));
@@ -369,7 +370,7 @@ public final class CommandNetwork {
         java.util.UUID town = Alarms.town(level, s.post());
         boolean placing = msg.op() == EditPost.ADD || msg.op() == EditPost.BEAT;
         if (placing && !(level.isLoaded(msg.at()) && PostRules.lookout(level, player, s.post(), s.range()).reachesBlock(level, msg.at()))) {
-            Cue.no(player, msg.at());
+            Cue.no(player, msg.at(), Why.PLACE);
             return;
         }
         BlockPos stand = !placing || level.getBlockState(msg.at()).getCollisionShape(level, msg.at()).isEmpty() ? msg.at() : msg.at().above();
@@ -380,7 +381,7 @@ public final class CommandNetwork {
             case EditPost.STILL -> Posts.standStill(level, town, msg.index());
             default -> false;
         };
-        if (!done) Cue.no(player, msg.at());
+        if (!done) Cue.no(player, msg.at(), Why.PLACE);
     }
 
     /** A wall planned (or cleared) from the view: refused with a knock-out at its far end, else the outlines at once. */
@@ -388,7 +389,7 @@ public final class CommandNetwork {
         Sessions.Session s = Sessions.get(player);
         if (s == null) return;
         if (Planning.wall(player, s, msg.from(), msg.to(), msg.height(), msg.item(), msg.erase()) == 0) {
-            Cue.no(player, msg.to());
+            Cue.no(player, msg.to(), Why.PLACE);
             return;
         }
         PacketDistributor.sendToPlayer(player, new PlanSpots(Planning.spots(player.serverLevel(), s.post(), s.range())));
@@ -399,7 +400,7 @@ public final class CommandNetwork {
         if (s == null || msg.units().isEmpty()) return;
         int n = Orders.issue(player.serverLevel(), PostRules.lookout(player.serverLevel(), player, s.post(), s.range()), player,
                 msg.units(), msg.kind(), msg.target(), msg.targetEntity(), msg.queue(), msg.stance(), msg.facing());
-        if (n == 0 && msg.kind().onGround()) Cue.no(player, msg.target()); // knocked out at the spot, under the camera
-        else if (n == 0) Cue.no(player);
+        if (n == 0 && msg.kind().onGround()) Cue.no(player, msg.target(), Why.PLACE); // knocked out at the spot, under the camera
+        else if (n == 0) Cue.no(player, Why.PLACE);
     }
 }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.spellcraft.Card;
 import com.cybersicilian.exile.rules.spellcraft.Casting;
 import com.cybersicilian.exile.rules.spellcraft.Circles;
@@ -242,7 +243,7 @@ public final class DeckRuntime {
                 s.set(DeckItems.CHARGES.get(), ch.use());
             }
         }
-        if (!spent.isEmpty()) Cue.no(p);   // a spent card fizzles in the hand: the knock, no words
+        if (!spent.isEmpty()) Cue.no(p, Why.EMPTY);   // a spent card fizzles in the hand: the knock, no words
         return spent;
     }
 

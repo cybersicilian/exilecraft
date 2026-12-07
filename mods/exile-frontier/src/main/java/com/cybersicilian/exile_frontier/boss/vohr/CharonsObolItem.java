@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss.vohr;
 
 import com.cybersicilian.exile.rules.sky.Sky;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.List;
@@ -51,7 +52,7 @@ public class CharonsObolItem extends Item {
                 || !server.getEntitiesOfClass(VohrYmTeratEntity.class, player.getBoundingBox().inflate(128.0)).isEmpty()) {
             if (player instanceof ServerPlayer sp) {
                 sp.playNotifySound(SoundEvents.CHAIN_HIT, SoundSource.PLAYERS, 0.6F, 1.4F);
-                Cue.no(sp);
+                Cue.no(sp, Why.PLACE);
             }
             return InteractionResultHolder.fail(stack);
         }

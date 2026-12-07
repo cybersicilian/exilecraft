@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.boost;
 import com.cybersicilian.exile.rules.factory.MachineBoost;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
@@ -179,7 +180,7 @@ public final class MachineBoosts {
         if (held.getItem() instanceof BoostItem) {
             if (adapter(be) == null) return;   // not a machine: the item does nothing here
             if (seat(be, held)) Cue.burst(level, at, SoundEvents.AMETHYST_BLOCK_CHIME, 0.8f, 1.4f, ParticleTypes.ELECTRIC_SPARK, 8);
-            else Cue.no(p, e.getPos());   // full, or the other kind is seated
+            else Cue.no(p, e.getPos(), Why.FULL);   // full, or the other kind is seated
         } else if (held.isEmpty() && p.isSecondaryUseActive() && !get(be).empty()) {
             for (ItemStack s : takeOut(be)) if (!p.getInventory().add(s)) p.drop(s, false);
             Cue.burst(level, at, SoundEvents.AMETHYST_CLUSTER_BREAK, 0.6f, 0.8f, ParticleTypes.SMOKE, 4);

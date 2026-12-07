@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.wiring;
 
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.mojang.serialization.MapCodec;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -101,7 +102,7 @@ public final class WireBundleBlock extends BaseEntityBlock {
         }
         Block paint = stack.get(Wiring.FACADE_PAINT.get());
         if (paint == null) {
-            if (player instanceof ServerPlayer sp) Cue.no(sp, pos);   // the facade's tooltip says it wants paint
+            if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.MISSING);   // the facade's tooltip says it wants paint
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         if (be.look().hasFacade()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

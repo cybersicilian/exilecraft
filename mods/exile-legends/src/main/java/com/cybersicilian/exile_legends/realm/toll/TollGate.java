@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_legends.realm.RealmBorders;
@@ -49,7 +50,7 @@ final class TollGate {
         if (post.passes.getOrDefault(who, 0L) > now) return law != TollPostBlock.Law.SHUT;
         ExileHints.fire(p, "look", state, pos);   // the process card, once
         if (law == TollPostBlock.Law.SHUT) {
-            if (clicked) Cue.no(p, pos);
+            if (clicked) Cue.no(p, pos, Why.OWNED);
             return false;
         }
         if (law == TollPostBlock.Law.FREE) return true;

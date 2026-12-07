@@ -10,6 +10,7 @@ import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.purse.Purse;
@@ -121,7 +122,7 @@ final class Witness {
         long price = price(a, c);
         double chance = chance(a, c, Approach.BRIBE);
         if (!Purse.pay(a.player(), price)) {
-            Cue.no(a.player(), a.entity());
+            Cue.no(a.player(), a.entity(), Why.EMPTY);
             return Ask.line(TalkLines.SHORT);
         }
         if (roll(a) < chance) {

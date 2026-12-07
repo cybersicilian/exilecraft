@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.storage;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stockpiles;
@@ -84,7 +85,7 @@ public final class Ropes {
 
         if (from == null) {
             if (here.ropes().size() >= StickPostBlockEntity.MAX_ROPES) {
-                Cue.no(player, pos);
+                Cue.no(player, pos, Why.FULL);
                 return;
             }
             hold(player, level, pos);
@@ -99,19 +100,19 @@ public final class Ropes {
         }
         int dx = Math.abs(a.getX() - pos.getX()), dz = Math.abs(a.getZ() - pos.getZ());
         if (a.getY() != pos.getY()) {
-            Cue.no(player, pos);
+            Cue.no(player, pos, Why.PLACE);
             return;
         }
         if (dx > reach || dz > reach) {
-            Cue.no(player, pos);   // the rope won't reach (Construction lets it run longer)
+            Cue.no(player, pos, Why.PLACE);   // the rope won't reach (Construction lets it run longer)
             return;
         }
         if (from.ropeTo(pos) != null) {
-            Cue.no(player, pos);
+            Cue.no(player, pos, Why.DONE);
             return;
         }
         if (from.ropes().size() >= StickPostBlockEntity.MAX_ROPES || here.ropes().size() >= StickPostBlockEntity.MAX_ROPES) {
-            Cue.no(player, pos);
+            Cue.no(player, pos, Why.FULL);
             return;
         }
         int cost = StockpileSizeTable.INSTANCE.cordageFor(Math.sqrt((double) dx * dx + (double) dz * dz));
@@ -346,6 +347,6 @@ public final class Ropes {
     /** A loop that won't make a stockpile: dust puffs at each of its posts, and the knock. */
     private static void refuse(ServerPlayer player, List<BlockPos> loop) {
         for (BlockPos p : loop) Cue.mark(player, p);
-        if (!loop.isEmpty()) Cue.no(player, loop.get(loop.size() - 1));
+        if (!loop.isEmpty()) Cue.no(player, loop.get(loop.size() - 1), Why.PLACE);
     }
 }

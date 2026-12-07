@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.compat.TreeTonics;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.AlchemyPotency;
 import com.cybersicilian.exile.rules.alchemy.AlchemySkill;
@@ -67,7 +68,7 @@ public class BrewItem extends Item {
         switch (kind) {
             case FLASK -> {
                 if (brew.charges() <= 0) {
-                    if (player instanceof ServerPlayer sp) Cue.no(sp);   // dry: the flask knocks hollow
+                    if (player instanceof ServerPlayer sp) Cue.no(sp, Why.EMPTY);   // dry: the flask knocks hollow
                     return InteractionResultHolder.fail(stack);
                 }
             }
@@ -83,7 +84,7 @@ public class BrewItem extends Item {
                     if (!AlchemySkill.canDrink(used, lvl, !stats.countsTolerance())) {
                         // too much in you already: your stomach turns it away (tolerance lives on the Ledger's Body page)
                         sp.playNotifySound(SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5f, 0.6f);
-                        Cue.no(sp);
+                        Cue.no(sp, Why.FULL);
                         return InteractionResultHolder.fail(stack);
                     }
                 }
@@ -92,7 +93,7 @@ public class BrewItem extends Item {
                 InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
                 ItemStack weapon = player.getItemInHand(other);
                 if (!coatable(weapon)) {
-                    if (player instanceof ServerPlayer sp) Cue.no(sp);   // a coating goes on a blade held in the other hand
+                    if (player instanceof ServerPlayer sp) Cue.no(sp, Why.WRONG_TOOL);   // a coating goes on a blade held in the other hand
                     return InteractionResultHolder.fail(stack);
                 }
                 if (!level.isClientSide()) {

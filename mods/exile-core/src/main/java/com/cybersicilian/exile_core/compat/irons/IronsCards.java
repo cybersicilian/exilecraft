@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile_core.character.CharacterVerbs;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import com.cybersicilian.exile_core.spellcraft.deck.CardSource;
@@ -133,7 +134,7 @@ public final class IronsCards implements CardSource {
         CastSource src = e.getCastSource();
         if (src == CastSource.SPELLBOOK && Characters.has(p, CharacterVerbs.TOMELESS)) {   // a Runehand reads no tome
             e.setCanceled(true);
-            Cue.no(p);
+            Cue.no(p, Why.WRONG_TOOL);
             return;
         }
         if (src == CastSource.SCROLL || src == CastSource.COMMAND || src == CastSource.MOB) return;

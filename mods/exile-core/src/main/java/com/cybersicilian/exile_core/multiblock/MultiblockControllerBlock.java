@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.multiblock;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -67,7 +68,7 @@ public abstract class MultiblockControllerBlock extends BaseEntityBlock {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof MultiblockControllerBlockEntity be) {
             be.recheck();
             if (be.isFormed()) Cue.done((ServerLevel) level, pos);
-            else if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
+            else if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.MISSING);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.law.Law;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.world.TownStock;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.List;
@@ -57,7 +58,7 @@ final class Amends {
         if (lost <= 0) return Ask.line(TalkLines.ANYTHING);
         long price = Persuasion.amendsCost(lost);
         if (!Purse.pay(a.player(), price)) {
-            Cue.no(a.player(), a.entity());
+            Cue.no(a.player(), a.entity(), Why.EMPTY);
             return Ask.line(TalkLines.SHORT);
         }
         a.town().settlement.market.addTreasury(price);

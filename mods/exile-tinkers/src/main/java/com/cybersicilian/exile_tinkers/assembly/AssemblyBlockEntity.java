@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers.assembly;
 import com.cybersicilian.exile.rules.assembly.Fitting;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.TableEffects;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -75,7 +76,7 @@ public class AssemblyBlockEntity extends BlockEntity {
     /** Lays another part beside the ones there; false when it won't take it (full, or the head is already seated). */
     boolean add(ServerPlayer player, ItemStack stack) {
         if (joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack, parts)) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.FULL);
             return false;
         }
         parts.add(stack.copyWithCount(1));
@@ -92,7 +93,7 @@ public class AssemblyBlockEntity extends BlockEntity {
             if (!preview.isEmpty()) {
                 Cue.show(player, worldPosition, preview);
             } else {
-                Cue.no(player, worldPosition);
+                Cue.no(player, worldPosition, Why.MISSING);
             }
             return;
         }
@@ -114,7 +115,7 @@ public class AssemblyBlockEntity extends BlockEntity {
     boolean strike(ServerPlayer player, double offset, long now) {
         Optional<Plan> chosen = plan == null ? Optional.empty() : ToolPlans.plan(level, parts, plan);
         if (chosen.isEmpty()) {
-            Cue.no(player, worldPosition);   // these parts don't make a tool yet
+            Cue.no(player, worldPosition, Why.MISSING);   // these parts don't make a tool yet
             return false;
         }
         boolean steady = TableEffects.has(player, TableEffects.STEADY_HANDS);
@@ -146,7 +147,7 @@ public class AssemblyBlockEntity extends BlockEntity {
         ItemStack tool = chosen.finish(fit);
         ServerLevel server = (ServerLevel) level;
         if (tool.isEmpty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.MISSING);
             joint = Fitting.Joint.fresh(parts.size());
             sync();
             return;

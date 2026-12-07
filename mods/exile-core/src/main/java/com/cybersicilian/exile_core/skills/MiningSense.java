@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -73,7 +74,7 @@ public final class MiningSense {
         if (last != null && now - last < FLOAT_EVERY) return;
         LAST_FLOAT.put(p, now);
         List<ItemStack> ores = oresUnder(level, e.getPos());
-        if (ores.isEmpty()) Cue.no(p, e.getPos());
+        if (ores.isEmpty()) Cue.no(p, e.getPos(), Why.EMPTY);
         else Cue.show(p, e.getPos(), ores.toArray(ItemStack[]::new));
     }
 

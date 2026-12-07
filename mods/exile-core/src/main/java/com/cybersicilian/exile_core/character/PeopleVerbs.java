@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.character;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.HashSet;
@@ -135,7 +136,7 @@ final class PeopleVerbs {
         // A foe's grip holds even the biggest: it is seated on, but it doesn't carry.
         if (!(e.getEntityBeingMounted() instanceof LivingEntity) || e.getEntityBeingMounted() instanceof Enemy) return;
         e.setCanceled(true);
-        if (p instanceof ServerPlayer sp) Cue.no(sp, e.getEntityBeingMounted());
+        if (p instanceof ServerPlayer sp) Cue.no(sp, e.getEntityBeingMounted(), Why.TURNED);
     }
 
     @SubscribeEvent
@@ -144,7 +145,7 @@ final class PeopleVerbs {
     /** Where the look ends, ten blocks off at most, or as near it as the body fits. */
     static void blink(ServerPlayer p) {
         if (!StrikeVerbs.ready(p, BLINK)) {
-            Cue.no(p);
+            Cue.no(p, Why.TIME);
             return;
         }
         ServerLevel level = p.serverLevel();
@@ -165,6 +166,6 @@ final class PeopleVerbs {
             Cue.burst(level, to.add(0, 1, 0), SoundEvents.ENDERMAN_TELEPORT, 1f, 1f, ParticleTypes.PORTAL, 24);
             return;
         }
-        Cue.no(p);
+        Cue.no(p, Why.PLACE);
     }
 }

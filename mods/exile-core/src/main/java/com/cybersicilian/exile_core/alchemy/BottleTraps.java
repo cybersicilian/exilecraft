@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.alchemy;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.HashMap;
@@ -69,7 +70,7 @@ public final class BottleTraps {
         Hung hung = Hung.of(p.serverLevel());
         long key = e.getPos().asLong();
         if (hung.bottles.containsKey(key)) {   // one bottle to a hook
-            Cue.no(p, e.getPos());
+            Cue.no(p, e.getPos(), Why.FULL);
             return;
         }
         ItemStack held = p.getMainHandItem();

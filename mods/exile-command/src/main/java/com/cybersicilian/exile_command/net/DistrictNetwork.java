@@ -8,6 +8,7 @@ import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.post.Zoning;
 import com.cybersicilian.exile_command.role.work.DistrictStatus;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;
@@ -148,7 +149,7 @@ public final class DistrictNetwork {
         if (s == null) return;
         DistrictKind kind = DistrictKind.of(msg.kind()).orElse(null);
         if (kind == null || Zoning.paint(p, s, kind, msg.from(), msg.to(), msg.erase()) == 0) {
-            Cue.no(p, msg.to());
+            Cue.no(p, msg.to(), Why.PLACE);
             return;
         }
         PacketDistributor.sendToPlayer(p, list(p.serverLevel(), s.post()));
@@ -158,7 +159,7 @@ public final class DistrictNetwork {
         Sessions.Session s = Sessions.get(p);
         if (s == null) return;
         if (Zoning.road(p, s, msg.points(), msg.width()) == 0) {
-            Cue.no(p, msg.points().isEmpty() ? p.blockPosition() : msg.points().getLast());
+            Cue.no(p, msg.points().isEmpty() ? p.blockPosition() : msg.points().getLast(), Why.PLACE);
             return;
         }
         PacketDistributor.sendToPlayer(p, list(p.serverLevel(), s.post()));
@@ -167,14 +168,14 @@ public final class DistrictNetwork {
     private static void peg(ServerPlayer p, Peg msg) {
         Sessions.Session s = Sessions.get(p);
         if (s == null) return;
-        if (!Zoning.peg(p, s, msg.id(), msg.value())) Cue.no(p);
+        if (!Zoning.peg(p, s, msg.id(), msg.value())) Cue.no(p, Why.CHOOSE);
         else PacketDistributor.sendToPlayer(p, list(p.serverLevel(), s.post()));
     }
 
     private static void rename(ServerPlayer p, Rename msg) {
         Sessions.Session s = Sessions.get(p);
         if (s == null) return;
-        if (!Zoning.rename(p, s, msg.id(), msg.name())) Cue.no(p);
+        if (!Zoning.rename(p, s, msg.id(), msg.name())) Cue.no(p, Why.CHOOSE);
         else PacketDistributor.sendToPlayer(p, list(p.serverLevel(), s.post()));
     }
 }

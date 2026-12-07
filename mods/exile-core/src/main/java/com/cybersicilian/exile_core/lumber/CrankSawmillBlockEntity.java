@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.lumber;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Lumber;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.Step;
@@ -112,7 +113,7 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
         if (!(level instanceof ServerLevel sl) || !hasLogs()) return false;
         ItemStack log = items.getStackInSlot(0);
         if (!roomFor(log)) {
-            who.cue(p -> Cue.no(p, worldPosition));
+            who.cue(p -> Cue.no(p, worldPosition, Why.FULL));
             return false;
         }
         turns++;

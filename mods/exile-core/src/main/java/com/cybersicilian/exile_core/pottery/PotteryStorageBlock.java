@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -71,7 +72,7 @@ public class PotteryStorageBlock extends BaseEntityBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (!accepts(stack)) {
             if (stack.getItem() instanceof BlockItem && !level.isClientSide()) {
-                if (player instanceof ServerPlayer sp) Cue.no(sp, pos);   // blocks go on stockpiles
+                if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.WRONG_TOOL);   // blocks go on stockpiles
             }
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
@@ -101,7 +102,7 @@ public class PotteryStorageBlock extends BaseEntityBlock {
             peek(sp, pos, be);   // what's left
             return InteractionResult.CONSUME;
         }
-        Cue.no(sp, pos);   // empty: the lid knocks hollow
+        Cue.no(sp, pos, Why.EMPTY);   // empty: the lid knocks hollow
         return InteractionResult.CONSUME;
     }
 

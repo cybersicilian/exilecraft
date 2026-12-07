@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.defense;
 import net.minecraft.world.phys.shapes.Shapes;
 import com.cybersicilian.exile_core.part.FacingEntityBlock;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -111,7 +112,7 @@ public final class TurretBlock extends FacingEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && player instanceof net.minecraft.server.level.ServerPlayer sp) {
-            if (launcher.muzzle(server, pos) == null) Cue.no(sp, pos);
+            if (launcher.muzzle(server, pos) == null) Cue.no(sp, pos, Why.MISSING);
             else Cue.glance(sp, pos, Cue.Gauge.FILL, Math.min(1.0, TurretBlockEntity.rounds(server, pos, launcher) / (double) TurretBlockEntity.FULL));
         }
         return InteractionResult.sidedSuccess(level.isClientSide());

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
@@ -243,7 +244,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             // a look in: the brew's place is the chart's job; here the pot only says whether a fire is under it
             if (!heated(level, pos)) {
                 Cue.mark(sp, pos.below());
-                Cue.no(sp, pos);
+                Cue.no(sp, pos, Why.HEAT);
             } else {
                 level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.4f, 1.2f);
             }
@@ -309,15 +310,15 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             case "curdled", "sludged" -> {
                 Cue.burst(level, net.minecraft.world.phys.Vec3.atCenterOf(pos).add(0, 0.5, 0), SoundEvents.MUD_BREAK, 0.7f, 0.6f,
                         net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, 6);
-                Cue.no(sp, pos);
+                Cue.no(sp, pos, Why.DONE);
             }
             case "needs_flask" -> Cue.want(sp, pos, new ItemStack(AlchemyRegistry.FLASK_BODY.get()));
             case "needs_vial" -> Cue.want(sp, pos, new ItemStack(Items.GLASS_BOTTLE));
             case "no_fire" -> {
                 Cue.mark(sp, pos.below());
-                Cue.no(sp, pos);
+                Cue.no(sp, pos, Why.HEAT);
             }
-            default -> Cue.no(sp, pos);
+            default -> Cue.no(sp, pos, Why.MISSING);
         }
     }
 

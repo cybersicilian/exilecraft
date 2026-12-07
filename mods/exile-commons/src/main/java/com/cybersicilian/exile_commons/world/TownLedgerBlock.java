@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.part.FixtureBlockEntity;
 import com.cybersicilian.exile_core.part.FacingEntityBlock;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_commons.economy.Coins;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -72,7 +73,7 @@ public final class TownLedgerBlock extends FacingEntityBlock implements Part.Par
                         Component.translatable("command.exile_commons.info.head", s.name,
                         s.tier.name().toLowerCase(java.util.Locale.ROOT), s.population(), Math.round(s.averageMood()),
                         Coins.format(s.market.treasury()), s.freeBedrooms)));
-            }, () -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos); });
+            }, () -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos, Why.PLACE); });
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -87,7 +88,7 @@ public final class TownLedgerBlock extends FacingEntityBlock implements Part.Par
         data.townAt(level, pos).ifPresentOrElse(town -> {
             long have = data.balance(town, account);
             if (have <= 0) {
-                Cue.no(player, pos);
+                Cue.no(player, pos, Why.EMPTY);
                 return;
             }
             town.accounts.remove(account);
@@ -95,6 +96,6 @@ public final class TownLedgerBlock extends FacingEntityBlock implements Part.Par
             com.cybersicilian.exile_core.purse.Purse.add(player, have);
             move(level, pos, DRAWER);
             level.playSound(null, pos, net.minecraft.sounds.SoundEvents.CHAIN_STEP, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.4f);
-        }, () -> Cue.no(player, pos));
+        }, () -> Cue.no(player, pos, Why.PLACE));
     }
 }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -60,7 +61,7 @@ public class CrackedTuningForkItem extends Item {
         if (!(player instanceof net.minecraft.server.level.ServerPlayer sp)) return;
         sp.playNotifySound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASEDRUM.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 0.8f);
         if (wantsRod) Cue.want(sp, Cue.hands(sp), new ItemStack(net.minecraft.world.item.Items.LIGHTNING_ROD));
-        else Cue.no(sp);
+        else Cue.no(sp, Why.PLACE);
     }
 
     @Override

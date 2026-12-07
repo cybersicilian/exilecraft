@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.world;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.List;
 import net.minecraft.network.chat.Component;
@@ -48,7 +49,7 @@ public class CoinCannonItem extends Item {
         if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.consume(cannon);
         ItemStack coin = takeCoin(sp);
         if (coin.isEmpty()) {
-            Cue.no(sp);
+            Cue.no(sp, Why.EMPTY);
             return InteractionResultHolder.fail(cannon);
         }
         CoinShot shot = new CoinShot(level, sp, coin);

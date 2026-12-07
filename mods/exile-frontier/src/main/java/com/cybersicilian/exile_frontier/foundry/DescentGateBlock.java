@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_core.compat.portals.SeeThroughPortals;
 import net.minecraft.core.BlockPos;
@@ -81,7 +82,7 @@ public class DescentGateBlock extends Block {
 
     /** The gate won't open: a knock and the "no" cue, nothing on screen. */
     private static void refuse(ServerPlayer player, ServerLevel level, BlockPos pos) {
-        Cue.no(player, pos);
+        Cue.no(player, pos, Why.OWNED);
         level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 1.0F, 0.6F);
     }
 

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.critters;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -51,7 +52,7 @@ public final class GiltBrushing {
         long now = critter.level().getGameTime();
         CompoundTag data = critter.getPersistentData();
         if (data.contains(LAST) && now - data.getLong(LAST) < EVERY_TICKS) {
-            if (player instanceof ServerPlayer sp) Cue.no(sp, critter);   // its gilt hasn't grown back
+            if (player instanceof ServerPlayer sp) Cue.no(sp, critter, Why.TIME);   // its gilt hasn't grown back
             return false;
         }
         data.putLong(LAST, now);

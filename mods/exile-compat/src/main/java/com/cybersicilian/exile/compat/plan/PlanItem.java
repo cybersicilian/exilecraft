@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.compat.plan;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
@@ -112,7 +113,7 @@ public final class PlanItem extends Item {
         Optional<Integer> planned = PlanBlueprints.stamp(level, id.get(), name.getString(), at, ctx.getHorizontalDirection(), player);
         // Diegetic (docs/feedback.md): the ghosts are the answer; a chime where they stand, or a "no" at the spot.
         if (planned.isPresent()) Cue.done(level, at);
-        else if (player instanceof ServerPlayer sp) Cue.no(sp, at);
+        else if (player instanceof ServerPlayer sp) Cue.no(sp, at, Why.PLACE);
         return InteractionResult.CONSUME;
     }
 

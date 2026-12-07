@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.compat.guns;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -71,7 +72,7 @@ public final class NtglGunsmithing {
                 || !ExileSkills.has(p, SUPPRESSOR)) return;
         e.setCanceled(true);
         if (silenced(gun)) {
-            Cue.no(p);
+            Cue.no(p, Why.DONE);
             return;
         }
         baffle(gun, weapon, p);

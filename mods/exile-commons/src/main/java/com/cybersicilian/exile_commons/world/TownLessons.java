@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.work.Lessons;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.purse.Purse;
@@ -52,7 +53,7 @@ public final class TownLessons implements TownTopics.Provider {
         if (offer.isEmpty()) return Optional.of(Component.translatable("exile_commons.talk.lesson_none"));
         long price = offer.get().lesson.price();
         if (!Purse.pay(player, price)) {
-            Cue.no(player, e);
+            Cue.no(player, e, Why.EMPTY);
             return Optional.of(Component.translatable("exile_commons.talk.lesson_short"));
         }
         e.talkPerson(level).ifPresent(p -> p.purse += price);   // their own coin (docs/economy.md § Purses)

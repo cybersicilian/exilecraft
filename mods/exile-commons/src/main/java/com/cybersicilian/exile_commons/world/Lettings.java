@@ -11,6 +11,7 @@ import com.cybersicilian.exile.rules.HouseScan;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.house.Leases;
 import com.cybersicilian.exile_core.purse.Purse;
@@ -51,7 +52,7 @@ final class Lettings {
         Optional<SettlementData.Town> town = e.talkTown(level);
         if (offer.isEmpty() || town.isEmpty()) return Component.translatable("exile_commons.talk.rent_full");
         if (!Purse.pay(player, offer.get().fee)) {
-            Cue.no(player, e);
+            Cue.no(player, e, Why.EMPTY);
             return Component.translatable("exile_commons.talk.rent_short");
         }
         town.get().settlement.market.addTreasury(offer.get().fee);

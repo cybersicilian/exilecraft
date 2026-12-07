@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
@@ -68,7 +69,7 @@ public final class CuringChamber implements FormedBehaviour {
         long today = FoodStacks.today(level);
         if (hanging) {
             if (!rack.hang(stack, today)) {
-                if (cook != null) Cue.no(cook, chain);   // every hook on this chain is full
+                if (cook != null) Cue.no(cook, chain, Why.FULL);   // every hook on this chain is full
                 return ItemInteractionResult.CONSUME;
             }
             level.playSound(null, chain, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8f, 0.9f);

@@ -4,6 +4,7 @@ import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.room.RoomsAt;
 import com.cybersicilian.exile_commons.world.MarketHalls;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.shop.MerchantCoins;
 import java.util.ArrayList;
@@ -50,7 +51,7 @@ public final class MarketHallPost {
             return true;
         }
         if (player instanceof ServerPlayer p) {
-            Cue.no(p, pos);
+            Cue.no(p, pos, Why.PLACE);
             ExileHints.fire(p, REFUSED, room.map(r -> r.type().id()).orElse("outdoors"));
         }
         return false;

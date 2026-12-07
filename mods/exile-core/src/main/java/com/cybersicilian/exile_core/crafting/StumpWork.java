@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.food.Cooking;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.work.Step;
@@ -146,7 +147,7 @@ final class StumpWork {
         }
         RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(h.id());
         if (rule != null && !rule.allows(who.level(rule.skill()))) {
-            who.cue(p -> Cue.no(p, pos()));
+            who.cue(p -> Cue.no(p, pos(), Why.UNSKILLED));
             return false;
         }
         ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
@@ -154,7 +155,7 @@ final class StumpWork {
         if (rule != null && rule.reach(who.level(rule.skill())).botches(level.random.nextDouble())) {
             // a worker reaching above their skill botches like a player does (ReachRules): the set is spent
             stump.spend(layout, h, who::receive, false);
-            who.cue(p -> Cue.no(p, pos()));
+            who.cue(p -> Cue.no(p, pos(), Why.UNSKILLED));
             stump.changed();
             return true;
         }

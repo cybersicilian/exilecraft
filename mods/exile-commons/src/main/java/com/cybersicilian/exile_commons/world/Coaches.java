@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.economy.trade.CoachFares;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.purse.Purse;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
@@ -182,7 +183,7 @@ public final class Coaches {
         if (at.isEmpty()) return false;
         List<Fare> fares = fares(at.get().data(), at.get().town()).stream().map(Map.Entry::getKey).toList();
         if (fares.isEmpty()) {
-            Cue.no(p, sign);
+            Cue.no(p, sign, Why.EMPTY);
         } else {
             PacketDistributor.sendToPlayer(p, new Stop(sign.immutable(), Purse.spendable(p), fares));
         }
@@ -200,7 +201,7 @@ public final class Coaches {
                     .filter(t -> t.town().equals(ride.town())).findFirst();
             if (go.isEmpty()) return;
             if (!Purse.pay(p, go.get().price())) {
-                Cue.no(p, ride.sign());
+                Cue.no(p, ride.sign(), Why.EMPTY);
                 return;
             }
             at.get().town().settlement.market.addTreasury(go.get().fare()); // the town runs the coach

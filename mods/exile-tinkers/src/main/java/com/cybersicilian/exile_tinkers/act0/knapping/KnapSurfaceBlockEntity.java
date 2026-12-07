@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.act0.knapping;
 
 import com.cybersicilian.exile_tinkers.act0.WorkTarget;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
@@ -101,13 +102,13 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
     void cycle(ServerPlayer player) {
         List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, Medium.STONE);
         if (patterns.isEmpty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return;
         }
         int current = indexOf(patterns, pattern);
         int next = KnapGrid.next(chips, masks(patterns), current);
         if (next < 0) {
-            Cue.no(player, worldPosition);   // no other head fits the chips left
+            Cue.no(player, worldPosition, Why.DONE);   // no other head fits the chips left
             return;
         }
         choose(patterns.get(next));   // the new head's outline appears on the stone
@@ -124,7 +125,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
             // The first chip struck picks the head: the first on the wheel that does not keep it.
             int i = KnapGrid.choose(chips, masks(patterns), x, y);
             if (i < 0) {
-                Cue.no(player, worldPosition);
+                Cue.no(player, worldPosition, Why.PLACE);
                 return false;
             }
             chosen = patterns.get(i);

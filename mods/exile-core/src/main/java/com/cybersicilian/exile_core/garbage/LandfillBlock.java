@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.garbage;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -49,7 +50,7 @@ public final class LandfillBlock extends BaseEntityBlock {
             com.cybersicilian.exile_core.event.NicheActs.credit(player, com.cybersicilian.exile_core.event.NicheActs.LANDFILL, null, taken);
             glance(player, pos, landfill, held);
         } else if (player instanceof ServerPlayer sp) {
-            Cue.no(sp, pos);   // full, or the pit still wants its lining
+            Cue.no(sp, pos, Why.FULL);   // full, or the pit still wants its lining
         }
         return ItemInteractionResult.CONSUME;
     }

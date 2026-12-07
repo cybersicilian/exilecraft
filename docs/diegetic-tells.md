@@ -51,6 +51,16 @@ One meaning each (icons before words). The Ledger keeps the legend on a page in 
 | `DONE` | already done (carved, full-grown, sealed) | — |
 | `TURNED` | a person refuses (banned, shunned, enough gifts) | — |
 
+## Layer 1, landed (2026-12-06, not compiled)
+
+`cue/Why.java` holds the 14 reasons and remembers per player which marks they have met (`why_met` attachment, kept
+through death). `Cue.no(player, pos|Vec3|Entity, Why[, stacks...])` and `Cue.no(player, Why)`; `Cue.want` is `MISSING`.
+The client draws the mark (`cue/client/WhyMark`) with the ghosts to its right and, the first time, the name on a dusk
+strip (`exile_core.why.*`), held 3 s instead of 1.8 s. All 240 bare refusals in mods/ now name their reason;
+`tools/cue/check_bare_refusals.py` fails on a new bare one. Art: `tools/cue/why_drafts/` (prompt, draft, sheet), fitted
+by `tools/textures/whole_icons.py` (sheets may now fix their ramps, so the set shares one brass) into
+`assets/exile_core/textures/cue/why/`. Still open on #2540: the Ledger legend page, and a look in game.
+
 ## Shape in code (reusable, not per block)
 
 - `cue/Why.java`: the enum above; `Cue.no(player, pos, Why, stacks...)`. Bare `Cue.no` stays for one release, then a

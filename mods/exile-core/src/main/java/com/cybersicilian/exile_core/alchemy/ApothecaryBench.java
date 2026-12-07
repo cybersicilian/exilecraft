@@ -11,6 +11,7 @@ import com.cybersicilian.exile.rules.alchemy.AlchemyXp;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.RackPayloads;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.hints.HintTip;
@@ -195,7 +196,7 @@ public final class ApothecaryBench {
             (have ? ready : dimmed).add(card);
         }
         if (ready.isEmpty() && dimmed.isEmpty()) {
-            Cue.no(p, bench);   // no finish fits: its slots are full, or it is sludge
+            Cue.no(p, bench, Why.FULL);   // no finish fits: its slots are full, or it is sludge
             return;
         }
         if (ready.isEmpty()) {
@@ -213,7 +214,7 @@ public final class ApothecaryBench {
     static boolean finish(ServerPlayer p, BlockPos pos, ItemStack stack, AlchemyFinish finish, Runnable spend) {
         ItemStack one = finished(p, stack, finish);
         if (one.isEmpty()) {
-            Cue.no(p, pos);   // a brew in hand and a finish it can still take
+            Cue.no(p, pos, Why.FULL);   // a brew in hand and a finish it can still take
             return false;
         }
         stack.shrink(1);
@@ -262,7 +263,7 @@ public final class ApothecaryBench {
         List<AlchemistCauldronBlockEntity> pots = r == null ? List.of()
                 : fresh(pots(p.level(), Apothecary.room(p.level(), bench))).stream().filter(be -> r.mapId().equals(be.mapId())).toList();
         if (pots.isEmpty()) {
-            Cue.no(p, bench);   // no fresh cauldron of its base in the room any more
+            Cue.no(p, bench, Why.MISSING);   // no fresh cauldron of its base in the room any more
             return;
         }
         int brewed = 0;
@@ -288,7 +289,7 @@ public final class ApothecaryBench {
         ItemStack held = p.getMainHandItem();
         List<String> keys = AlchemyTables.finishes().get(f);
         if (!(held.getItem() instanceof BrewItem) || keys == null) {
-            Cue.no(p, bench);
+            Cue.no(p, bench, Why.WRONG_TOOL);
             return;
         }
         Runnable spend = source(p, keys, Apothecary.shelvesOf(p.level(), Apothecary.room(p.level(), bench)));

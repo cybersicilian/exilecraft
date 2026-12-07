@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.resist.Resist;
 import com.cybersicilian.exile.rules.resist.Resists;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.resist.Resistances;
@@ -62,7 +63,7 @@ public final class ArmourPadding {
                 || !ExileSkills.has(p, PADDING)) return;
         e.setCanceled(true);
         if (lined(armour)) {
-            Cue.no(p);
+            Cue.no(p, Why.DONE);
             return;
         }
         CustomData.update(DataComponents.CUSTOM_DATA, armour, tag -> tag.putBoolean(LINED, true));

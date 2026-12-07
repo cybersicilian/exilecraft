@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.fishing;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -80,7 +81,7 @@ public final class RodHolderBlock extends BaseEntityBlock {
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
         if (!line.rod().isEmpty() || !(player instanceof ServerPlayer sp) || !(level instanceof ServerLevel sl)) return ItemInteractionResult.FAIL;
         if (NightLines.water(sl, pos, state.getValue(FACING)) == null) {
-            Cue.no(sp, pos);   // no water in front to set the line in
+            Cue.no(sp, pos, Why.PLACE);   // no water in front to set the line in
             return ItemInteractionResult.CONSUME;
         }
         line.set(held.split(1), sp);

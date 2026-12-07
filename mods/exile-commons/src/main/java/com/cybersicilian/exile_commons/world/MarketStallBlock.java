@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.part.FacingEntityBlock;
 import com.cybersicilian.exile_core.alchemy.SenseVerbs;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.shop.ShopValues;
 import com.cybersicilian.exile_commons.law.Law;
@@ -130,7 +131,7 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
     private static void refuseStolen(TownspersonEntity merchant, Player player, BlockPos pos, ItemStack stack) {
         Cue.say(merchant, Component.translatable("exile_commons.stall.stolen"));
         if (!(player instanceof ServerPlayer sp)) return;
-        Cue.no(sp, pos);
+        Cue.no(sp, pos, Why.TURNED);
         ExileHints.fire(sp, ShopValues.STOLEN_REFUSED, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
                 com.cybersicilian.exile_core.hints.HintTip.Where.of(merchant));   // the card stands by the merchant
     }

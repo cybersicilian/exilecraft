@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.knapping.CarveGrid;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_tinkers.act0.Act0;
@@ -112,7 +113,7 @@ public class CarvingBlockEntity extends BlockEntity {
     public void cycle(ServerPlayer player) {
         List<KnapTable.Pattern> patterns = carvable(material, medium);
         if (!untouched() || patterns.size() < 2) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.DONE);
             return;
         }
         int at = 0;

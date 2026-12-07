@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.wiring;
 
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.skills.EngineeringPerks;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayDeque;
@@ -51,7 +52,7 @@ public final class TestLamp {
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (!ExileSkills.has(p, EngineeringPerks.TEST_LAMP)) {
-            Cue.no(p, e.getPos());
+            Cue.no(p, e.getPos(), Why.UNSKILLED);
             return;
         }
         Vec3 px = e.getHitVec().getLocation().subtract(Vec3.atLowerCornerOf(e.getPos())).scale(16);

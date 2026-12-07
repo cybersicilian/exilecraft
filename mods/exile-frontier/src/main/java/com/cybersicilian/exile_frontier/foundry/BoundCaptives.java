@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
@@ -46,7 +47,7 @@ public final class BoundCaptives {
             case MECHANIST -> mechanist(level, town, captive, player);
             case com.cybersicilian.exile_frontier.delver.DelverCaptive.ID ->
                     com.cybersicilian.exile_frontier.delver.DelverCaptive.interact(level, town, captive, player);
-            default -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, captive); }
+            default -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, captive, Why.TURNED); }
         }
     }
 

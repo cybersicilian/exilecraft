@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.body;
 
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.Treatments.Treatment;
 import java.util.Optional;
@@ -66,7 +67,7 @@ public final class TreatmentItem extends Item {
     private void apply(ItemStack stack, ServerPlayer healer, ServerPlayer patient) {
         Optional<BodyPart> part = ExileBody.treatNeediest(patient, treatment);
         if (part.isEmpty()) {
-            Cue.no(healer, patient.position().add(0, 1, 0));
+            Cue.no(healer, patient.position().add(0, 1, 0), Why.DONE);
             return;
         }
         ExileHints.fire(healer, "exile_core:limb_treated", stack);   // the progression's "Patched up"

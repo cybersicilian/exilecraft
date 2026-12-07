@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.delver;
 import com.cybersicilian.exile_commons.resident.verbs.Verb;
 import com.cybersicilian.exile_commons.resident.verbs.Verbs;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import java.util.List;
@@ -46,7 +47,7 @@ public final class ChartDeep implements Verb {
         if (city == null) return Component.translatable("exile_frontier.verb.chart.none");
         long fee = fee(c);
         if (!Purse.pay(c.player(), fee)) {
-            Cue.no(c.player(), c.entity());
+            Cue.no(c.player(), c.entity(), Why.EMPTY);
             return Component.translatable("exile_frontier.verb.chart.short");
         }
         c.town().settlement.market.addTreasury(fee);

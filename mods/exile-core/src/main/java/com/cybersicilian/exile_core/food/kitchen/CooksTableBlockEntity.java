@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
@@ -194,7 +195,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         int cookingLevel = cookingLevel(who);
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);
         if (Kitchen.check(kitchen, r.needs(), r.ring(), cookingLevel) != Workshop.Verdict.OK) {
-            who.cue(p -> Cue.no(p, worldPosition));   // a station the dish needs is missing, or the grid is too big
+            who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));   // a station the dish needs is missing, or the grid is too big
             return false;
         }
         Optional<ServerPlayer> player = who.asPlayer();

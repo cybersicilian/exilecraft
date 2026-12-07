@@ -9,6 +9,7 @@ import static com.cybersicilian.exile_core.character.CharacterVerbs.UNNOTICED;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.skills.SkillEffects;
 import java.util.HashMap;
 import java.util.Map;
@@ -173,7 +174,7 @@ final class StrikeVerbs {
     private void breathe(ServerPlayer p) {
         if (!p.isAlive() || p.isSpectator() || !poised(p, InteractionHand.MAIN_HAND, BREATH)) return;
         if (!ready(p, BREATH) || p.isUnderWater()) {
-            Cue.no(p);
+            Cue.no(p, p.isUnderWater() ? Why.WET : Why.TIME);
             Cue.motes(p.serverLevel(), p.getEyePosition(), ParticleTypes.SMOKE, 3, 0.1);
             return;
         }

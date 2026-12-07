@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.sky.Sky;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.ArrayList;
@@ -77,7 +78,7 @@ public final class ChartPerks {
                 ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, p));
         MapItemSavedData data = MapItem.getSavedData(map, level);
         if (hit.getType() != HitResult.Type.BLOCK || data == null || !covers(data, level, hit.getBlockPos())) {
-            Cue.no(p);
+            Cue.no(p, Why.PLACE);
             return;
         }
         BlockPos at = hit.getBlockPos();
@@ -107,7 +108,7 @@ public final class ChartPerks {
         MapItemSavedData data = MapItem.getSavedData(map, level);
         if (data == null || data.locked || data.dimension != level.dimension()) return;
         if (!highPoint(level, p.blockPosition())) {
-            Cue.no(p);
+            Cue.no(p, Why.PLACE);
             return;
         }
         chart(level, map, data);

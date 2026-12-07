@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -54,22 +55,22 @@ public class MouldBlockEntity extends BlockEntity {
         Molten m = crucible.get(PotteryRegistry.MOLTEN.get());
         if (m == null || m.amount() <= 0) return false;
         if (!empty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.FULL);
             return true;
         }
         PotteryTables.Casting c = PotteryTables.casting(getBlockState().getBlock().asItem(), m.fluid());
         if (c == null) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return true;
         }
         if (m.amount() < c.amount()) {
-            Cue.no(player, worldPosition);   // the dial shows how short the crucible is
+            Cue.no(player, worldPosition, Why.EMPTY);   // the dial shows how short the crucible is
             Cue.glance(player, worldPosition, Cue.Gauge.FILL, m.amount() / (double) c.amount(), crucible);
             return true;
         }
         ItemStack result = c.result().make();
         if (result.isEmpty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return true;
         }
         int left = m.amount() - c.amount();
@@ -90,7 +91,7 @@ public class MouldBlockEntity extends BlockEntity {
         if (empty()) {
             // nothing poured yet: a ghost of a crucible asks for metal (or a plain knock if nothing casts here)
             PotteryTables.Casting any = PotteryTables.anyCasting(getBlockState().getBlock().asItem());
-            if (any == null) Cue.no(player, worldPosition);
+            if (any == null) Cue.no(player, worldPosition, Why.WRONG_TOOL);
             else Cue.want(player, worldPosition, new ItemStack(PotteryRegistry.CRUCIBLE.get()));
             return;
         }

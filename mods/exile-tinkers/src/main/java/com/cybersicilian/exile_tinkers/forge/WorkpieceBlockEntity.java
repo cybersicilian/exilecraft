@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.forging.Temper;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
@@ -81,7 +82,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
             return false;
         }
         if (piece.has(Forge.WORK.get())) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.BUSY);
             return true;
         }
         double here = Heat.of(piece, now) * piece.getCount();
@@ -104,12 +105,12 @@ public class WorkpieceBlockEntity extends BlockEntity {
         }
         Work work = piece.get(Forge.WORK.get());
         if (work != null && work.started()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.BUSY);
             return;
         }
         List<ForgeTable.Part> parts = ForgeTable.partsFor(metal.get());
         if (parts.isEmpty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return;
         }
         int at = -1;
@@ -141,7 +142,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         }
         ForgeTable.Metal metal = found.get();
         if (anvil.get().tier() < metal.anvil()) {
-            Cue.no(player, worldPosition.below());
+            Cue.no(player, worldPosition.below(), Why.WRONG_TOOL);
             return Strike.NONE;
         }
         if (now - lastStrike < STRIKE_TICKS) {
@@ -151,7 +152,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         Optional<ForgeTable.Part> part = work == null ? firstFitting(player, metal) : ForgeTable.part(work.part());
         if (part.isEmpty()) {
             if (work == null && !ForgeTable.partsFor(metal).isEmpty()) Cue.want(player, worldPosition, piece.copyWithCount(1));
-            else Cue.no(player, worldPosition);
+            else Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return Strike.NONE;
         }
         if (piece.getCount() < Smith.ingots(player, part.get())) {
@@ -164,7 +165,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         double temp = Heat.of(piece, now);
         DrawGrid.Temp heat = temp >= metal.workTemp() ? DrawGrid.Temp.WORKING
                 : metal.coldWork() ? DrawGrid.Temp.WORK_HARDENING : DrawGrid.Temp.TOO_COLD;
-        if (heat == DrawGrid.Temp.TOO_COLD) Cue.no(player, worldPosition);
+        if (heat == DrawGrid.Temp.TOO_COLD) Cue.no(player, worldPosition, Why.HEAT);
         lastStrike = now;
         DrawGrid.Blow blow = DrawGrid.blow(work.draw(), x, y, heat);
         work = work.with(blow.work());

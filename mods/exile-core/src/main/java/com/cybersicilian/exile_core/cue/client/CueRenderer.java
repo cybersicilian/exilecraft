@@ -26,7 +26,7 @@ import org.joml.Matrix4f;
  * Both face the camera, are small (under half a block) and gone in about two seconds; nothing is drawn on the HUD.
  */
 public final class CueRenderer {
-    static final long WANT_MS = 1800, GLANCE_MS = 2200, CYCLE_MS = 700, POP_MS = 160;
+    static final long WANT_MS = 1800, NAMED_MS = 3000, GLANCE_MS = 2200, CYCLE_MS = 700, POP_MS = 160;
     static final int MAX_LIVE = 6;
 
     record Live(Cue.Show show, long born) {}
@@ -53,7 +53,7 @@ public final class CueRenderer {
                                 s.at().y + 0.45, s.at().z + (Math.random() - 0.5) * 0.4, 0, 0.01, 0);
                     }
                 }
-                if (s.kind() != 1) return;
+                if (s.kind() == 4 || s.kind() == 0 && s.reason() == null) return;
             }
             case 3 -> {
                 shudderUntil = now + 900;
@@ -79,7 +79,7 @@ public final class CueRenderer {
         for (Iterator<Live> it = LIVE.iterator(); it.hasNext(); ) {
             Live l = it.next();
             Cue.Show s = l.show;
-            long life = s.kind() == 2 ? GLANCE_MS : WANT_MS;
+            long life = s.kind() == 2 ? GLANCE_MS : s.named() ? NAMED_MS : WANT_MS;
             long age = now - l.born;
             if (age > life) {
                 it.remove();
@@ -93,7 +93,8 @@ public final class CueRenderer {
             pose.translate(s.at().x - c.x, s.at().y - c.y + 0.75 + rise, s.at().z - c.z);
             pose.mulPose(cam.rotation());   // face the camera
             pose.scale(scale, scale, scale);
-            if (s.kind() == 1 || s.kind() == 5) ghost(pose, buffers, mc, s.items(), age);
+            if (s.reason() != null) WhyMark.draw(pose, buffers, mc, s, age);
+            else if (s.kind() == 1 || s.kind() == 5) ghost(pose, buffers, mc, s.items(), age);
             else dial(pose, buffers, mc, s, age);
             pose.popPose();
         }

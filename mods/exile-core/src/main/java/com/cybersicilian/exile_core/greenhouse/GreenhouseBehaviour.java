@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Greenhouse;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -43,7 +44,7 @@ final class GreenhouseBehaviour implements FormedBehaviour {
         if (energy <= 0 || until - now >= Greenhouse.MAX_BURN_TICKS) {
             // Won't burn: the knock. Stoked full: a full fuel dial (docs/feedback.md).
             if (player instanceof ServerPlayer server) {
-                if (energy <= 0) Cue.no(server, hit.getBlockPos());
+                if (energy <= 0) Cue.no(server, hit.getBlockPos(), Why.WRONG_TOOL);
                 else Cue.glance(server, hit.getBlockPos(), Cue.Gauge.FUEL, 1.0, stack);
             }
             return ItemInteractionResult.CONSUME;

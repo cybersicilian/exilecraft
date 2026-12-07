@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.food.pickle;
 
 import com.cybersicilian.exile.rules.Pickling;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.pottery.PotteryStorageBlockEntity;
 import com.mojang.serialization.MapCodec;
@@ -78,7 +79,7 @@ public final class PicklingCrockBlock extends BaseEntityBlock {
         }
         if (vinegar) {
             if (!be.pour()) {
-                Cue.no(sp, pos);
+                Cue.no(sp, pos, Why.FULL);
                 return ItemInteractionResult.CONSUME;
             }
             player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, new ItemStack(Items.GLASS_BOTTLE)));
@@ -89,7 +90,7 @@ public final class PicklingCrockBlock extends BaseEntityBlock {
         if (be.add(held) <= 0) {
             // no brine: it wants vinegar; under the lid or another kind inside: it won't
             if (!be.crock().sealed() && be.crock().brine() <= 0) Cue.want(sp, pos, vinegars());
-            else Cue.no(sp, pos);
+            else Cue.no(sp, pos, Why.FULL);
             return ItemInteractionResult.CONSUME;
         }
         level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.7f, 0.8f);

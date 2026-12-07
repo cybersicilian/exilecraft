@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile_core.vanity.Vanity;
 import java.util.Map;
@@ -40,6 +41,6 @@ public final class BareBody {
         }
         if (!off) return;
         InventoryLock.evict(p);
-        Cue.no(p);
+        Cue.no(p, Why.TURNED);
     }
 }

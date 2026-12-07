@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.vanity;
 
 import com.cybersicilian.exile_core.character.BareBody;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.vanity.VanityContainer.VanitySlot;
@@ -262,7 +263,7 @@ public final class Vanity {
             Cue.done(player.serverLevel(), player.blockPosition());
         } else {
             toBag.accept(moved);
-            Cue.no(player);
+            Cue.no(player, Why.FULL);
         }
     }
 }

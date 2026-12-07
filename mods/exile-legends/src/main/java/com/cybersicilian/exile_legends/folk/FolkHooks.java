@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.folk;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.town.Relationship;
@@ -264,7 +265,7 @@ public final class FolkHooks implements TownEvents.Listener {
         }
         UUID me = Characters.id(player);   // townsfolk know the character, not the account
         if (f.refuses(me, day)) {
-            Cue.no(player, target);
+            Cue.no(player, target, Why.TURNED);
             e.setCancellationResult(InteractionResult.SUCCESS);
             e.setCanceled(true);
             return;
@@ -405,7 +406,7 @@ public final class FolkHooks implements TownEvents.Listener {
     public static void showCensus(Player player, ServerLevel level, BlockPos pos) {
         Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).townAt(level, pos);
         if (town.isEmpty()) {
-            if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
+            if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.PLACE);
             return;
         }
         if (player instanceof ServerPlayer sp) {

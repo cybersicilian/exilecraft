@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import java.util.Optional;
@@ -111,7 +112,7 @@ public class CoinItem extends Item {
         SettlementData data = SettlementData.get(server.getServer());
         Optional<SettlementData.Town> town = data.townAt(server, pos);
         if (town.isEmpty()) {
-            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos, Why.PLACE);
             return;
         }
         long value = kind.value * stack.getCount();

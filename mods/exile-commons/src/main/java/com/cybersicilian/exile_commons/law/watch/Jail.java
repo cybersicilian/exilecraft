@@ -10,6 +10,7 @@ import com.cybersicilian.exile_commons.world.TownStock;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.lockpick.LockItems;
@@ -270,7 +271,7 @@ final class Jail {
             return;
         }
         e.setCanceled(true);
-        Cue.no(p, pos);
+        Cue.no(p, pos, Why.OWNED);
     }
 
     /** A prisoner's hand on the cell door shows how much of the sentence is left, as a clock dial. */

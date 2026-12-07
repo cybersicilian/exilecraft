@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.event;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -97,7 +98,7 @@ public final class ActUses extends SimpleJsonResourceReloadListener {
         long now = player.level().getGameTime();
         if (now - player.getPersistentData().getLong("exile_core:act_use_cue") < CUE_INTERVAL_TICKS) return;
         player.getPersistentData().putLong("exile_core:act_use_cue", now);
-        if (hold.shows() == net.minecraft.world.item.Items.AIR) Cue.no(player);
+        if (hold.shows() == net.minecraft.world.item.Items.AIR) Cue.no(player, Why.UNSKILLED);
         else Cue.want(player, player.getEyePosition(), new ItemStack(hold.shows()));
     }
 

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile.rules.spellcraft.Card;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckItems;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
@@ -97,7 +98,7 @@ public final class ChannelingPerks {
         Vessel.Stats to = VesselHolder.of(theirs);
         List<ItemStack> give = DeckRuntime.cards(mine);
         if (to == null || give.isEmpty()) {
-            Cue.no(p, friend);
+            Cue.no(p, friend, Why.MISSING);
             return;
         }
         ItemStack card = give.get(give.size() - 1);   // the last laid, as taking a card back at the bench
@@ -106,7 +107,7 @@ public final class ChannelingPerks {
         have.forEach(s -> DeckRuntime.card(s).ifPresent(laid::add));
         Optional<Card> c = DeckRuntime.card(card);
         if (c.isEmpty() || Vessel.accepts(to, laid, c.get(), Integer.MAX_VALUE, false).isPresent()) {
-            Cue.no(p, friend);
+            Cue.no(p, friend, Why.FULL);
             return;
         }
         give.remove(give.size() - 1);

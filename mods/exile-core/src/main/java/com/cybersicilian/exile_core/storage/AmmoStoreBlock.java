@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.storage;
 
 import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.gear.AmmoRefills;
 import com.cybersicilian.exile_core.part.Shows.Shown;
 import com.cybersicilian.exile_core.part.Turned;
@@ -150,7 +151,7 @@ public final class AmmoStoreBlock extends StorageBoxBlock {
         int n = Places.put(box, aimed(state, pos, hit.getLocation()), held, player);
         if (n > 0) level.playSound(null, pos, kind == Kind.SHELLS ? SoundEvents.NETHERITE_BLOCK_PLACE : SoundEvents.BUNDLE_INSERT,
                 SoundSource.BLOCKS, 0.6f, 1.1f);
-        else if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
+        else if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.FULL);
         return ItemInteractionResult.CONSUME;
     }
 
@@ -161,7 +162,7 @@ public final class AmmoStoreBlock extends StorageBoxBlock {
         if (kind.refills != null && AmmoRefills.fromStore(player, kind.refills, box) > 0) return InteractionResult.CONSUME;
         ItemStack got = Places.take(box, aimed(state, pos, hit.getLocation()));
         if (got.isEmpty()) {
-            if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
+            if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.EMPTY);
             return InteractionResult.CONSUME;
         }
         player.getInventory().placeItemBackInInventory(got);

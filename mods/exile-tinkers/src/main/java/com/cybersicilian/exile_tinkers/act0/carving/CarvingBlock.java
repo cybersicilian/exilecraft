@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.act0.carving;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.forge.PixelFace;
 import com.cybersicilian.exile_tinkers.forge.WorkpieceBlock;
@@ -95,7 +96,7 @@ public class CarvingBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hit) {
         if (!level.isClientSide && player instanceof ServerPlayer server) {
-            Cue.no(server, pos);   // it is cut with a knife in hand
+            Cue.no(server, pos, Why.WRONG_TOOL);   // it is cut with a knife in hand
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

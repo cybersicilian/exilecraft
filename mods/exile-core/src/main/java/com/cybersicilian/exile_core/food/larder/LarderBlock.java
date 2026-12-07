@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.food.larder;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.part.FacingEntityBlock;
 import com.mojang.serialization.MapCodec;
@@ -55,7 +56,7 @@ public final class LarderBlock extends FacingEntityBlock {
         if (!CuringRack.hangable(held)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof LarderBlockEntity larder) || !larder.hang(held)) {
-            if (player instanceof ServerPlayer sp) Cue.no(sp, pos);   // every hook full: the knock
+            if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.FULL);   // every hook full: the knock
             return ItemInteractionResult.CONSUME;
         }
         level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8f, 0.9f);

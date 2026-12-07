@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.selenarch;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -47,7 +48,7 @@ public class AirLureItem extends Item {
                 || !server.getEntitiesOfClass(SelenarchEntity.class, player.getBoundingBox().inflate(ALONE)).isEmpty()) {
             if (player instanceof ServerPlayer sp) {
                 sp.playNotifySound(SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.6F, 1.6F);
-                Cue.no(sp);
+                Cue.no(sp, Why.PLACE);
             }
             return InteractionResultHolder.fail(stack);
         }

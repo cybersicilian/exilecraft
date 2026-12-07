@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -89,11 +90,11 @@ public final class ResidentBodies {
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (TownShop.shunned(player)) {
-            Cue.no(player, body);   // grimy and sick (#909)
+            Cue.no(player, body, Why.TURNED);   // grimy and sick (#909)
             return;
         }
         if (!BodyMerchant.open(level, body, player)) {
-            Cue.no(player, body);
+            Cue.no(player, body, Why.TIME);
             Cue.say(body, Component.translatable("exile_commons.body.shop_closed"));
         }
     }

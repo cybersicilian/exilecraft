@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.part.Shows;
 import com.cybersicilian.exile_core.storage.Shelf;
@@ -261,23 +262,23 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     /** Inlays a bare cell, if it touches an owned one and the player can pay its ring's coins. */
     void buy(ServerPlayer player, int row, int col) {
         if (kind.tray()) {
-            Cue.no(player, worldPosition);   // a tray's places come with its tier, not with coins
+            Cue.no(player, worldPosition, Why.MISSING);   // a tray's places come with its tier, not with coins
             return;
         }
         CraftGrid g = grid();
         int ring = CraftGrid.ringOf(row, col);
         if (g.owns(row, col)) return;
         if (ring > size) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.PLACE);
             return;
         }
         refreshTier();
         if (ring > tierRing()) {
-            Cue.no(player, worldPosition);   // the ring past its tier waits for the next one (workroom, parts, block)
+            Cue.no(player, worldPosition, Why.MISSING);   // the ring past its tier waits for the next one (workroom, parts, block)
             return;
         }
         if (!g.canBuy(row, col)) {
-            Cue.no(player, worldPosition);   // a new cell must touch an inlaid one
+            Cue.no(player, worldPosition, Why.PLACE);   // a new cell must touch an inlaid one
             return;
         }
         if (!skilled(player, ring)) return;
@@ -305,7 +306,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (skill == null) return true;
         int have = ExileXp.of(player).level(skill);
         if (have >= need) return true;
-        Cue.no(player, worldPosition);
+        Cue.no(player, worldPosition, Why.UNSKILLED);
         Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, have / (double) need, new ItemStack(getBlockState().getBlock()));
         return false;
     }
@@ -420,7 +421,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             // a tray is worked: strokes at the front edge before the set comes off (more for a bigger bill)
             Match first = matchNow();
             if (first == null || first.fit() == null) {
-                Cue.no(player, worldPosition);
+                Cue.no(player, worldPosition, Why.MISSING);
                 return;
             }
             if (!TrayWork.stroke(player, this, first.fit())) return;
@@ -456,7 +457,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 if (learns != null) ExileXp.award(player, learns, rule != null && rule.xp() > 0 ? rule.xp() : spentSet * station.xpPerIngredient());
                 if (botched++ == 0) {
                     if (rule != null) RecipeSkills.botched(player, worldPosition, rule);
-                    else Cue.no(player, worldPosition);
+                    else Cue.no(player, worldPosition, Why.UNSKILLED);
                 }
                 continue;
             }
@@ -492,7 +493,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         }
         if (made == 0) {
             if (botched > 0) changed();
-            else if (all && last != null) Cue.no(player, worldPosition);
+            else if (all && last != null) Cue.no(player, worldPosition, Why.MISSING);
             return;
         }
         sound(SoundEvents.WOOD_HIT, 0.9f, 0.8f);

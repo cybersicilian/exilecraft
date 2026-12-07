@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
 import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -53,7 +54,7 @@ public final class DeckLaying {
         if (!isCard) return false;
         // Channeling's Field Shuffle (#2421): a campfire or a bed serves as the bench. The server decides; it syncs the slot.
         if (benchOnly && !atBench(player) && !com.cybersicilian.exile_core.skills.ChannelingPerks.fieldShuffle(player)) {
-            no(player);   // the deck is fixed in the field
+            no(player, Why.PLACE);   // the deck is fixed in the field
             return true;
         }
         List<ItemStack> cards = DeckRuntime.cards(vessel);
@@ -65,7 +66,7 @@ public final class DeckLaying {
             List<Card> laid = new ArrayList<>();
             cards.forEach(s -> DeckRuntime.card(s).ifPresent(laid::add));
             if (Vessel.accepts(stats, laid, card.orElseThrow(), Integer.MAX_VALUE, false).isPresent()) {
-                no(player);
+                no(player, Why.FULL);   // the vessel won't take this card
                 return true;
             }
             cards.add(other.split(1));
@@ -76,8 +77,8 @@ public final class DeckLaying {
         return true;
     }
 
-    private static void no(Player player) {
-        if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp);
+    private static void no(Player player, Why why) {
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, why);
     }
 
     /** The vessel's tooltip lines: slots used of its capacity, then its cards, the next one to play marked. */

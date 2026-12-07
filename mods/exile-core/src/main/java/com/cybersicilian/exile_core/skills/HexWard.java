@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -63,7 +64,7 @@ public final class HexWard {
         e.setCancellationResult(InteractionResult.SUCCESS);
         BlockPos at = e.getPos();
         if (warded(held) || CurseSight.cursed(held)) {   // already warded, or a curse to break first (Break Curse)
-            Cue.no(p, at);
+            Cue.no(p, at, Why.DONE);
             return;
         }
         ward(held);

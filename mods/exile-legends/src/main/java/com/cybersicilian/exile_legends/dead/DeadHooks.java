@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.dead;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
@@ -171,7 +172,7 @@ public final class DeadHooks implements TownEvents.Listener, Risen.Listener {
         if (d == null || d.buried()) return;
         Optional<SettlementData.Town> town = SettlementData.get(server).townAt(level, at);
         if (town.isEmpty()) {
-            if (by instanceof ServerPlayer sp) Cue.no(sp, at);   // only a town's ground takes its dead
+            if (by instanceof ServerPlayer sp) Cue.no(sp, at, Why.PLACE);   // only a town's ground takes its dead
             return;
         }
         long day = Towns.day(server);

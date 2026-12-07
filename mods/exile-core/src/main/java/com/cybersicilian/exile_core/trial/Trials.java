@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.trial;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -115,7 +116,7 @@ public final class Trials {
         }
         int n = averted(p) + 1;
         state(p).putInt("averted", n);
-        Cue.no(p);   // death refused: the knock at their hands; the count shows on the trial screen (TrialView)
+        Cue.no(p, Why.DONE);   // death refused: the knock at their hands; the count shows on the trial screen (TrialView)
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

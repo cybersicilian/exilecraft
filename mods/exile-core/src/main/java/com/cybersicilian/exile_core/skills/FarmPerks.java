@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -54,7 +55,7 @@ public final class FarmPerks {
             }
         }
         if (fruit == null) {
-            Cue.no(p, at);
+            Cue.no(p, at, Why.EMPTY);
             return;
         }
         BlockState f = level.getBlockState(fruit);

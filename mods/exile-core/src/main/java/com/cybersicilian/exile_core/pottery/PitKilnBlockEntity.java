@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -119,7 +120,7 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
     public boolean addPiece(Worker who, ItemStack stack) {
         if (stage() != PIECES || filled()) return false;
         if (KilnRecipes.firing(level, stack, false) == null) {
-            who.cue(p -> Cue.no(p, worldPosition));
+            who.cue(p -> Cue.no(p, worldPosition, Why.WRONG_TOOL));
             return false;
         }
         for (int i = 0; i < SLOTS; i++) {
@@ -130,7 +131,7 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
                 return true;
             }
         }
-        who.cue(p -> Cue.no(p, worldPosition));
+        who.cue(p -> Cue.no(p, worldPosition, Why.FULL));
         return false;
     }
 
@@ -150,7 +151,7 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
         boolean isKindling = FuelTable.kindling(stack);
         int e = FuelTable.energy(stack);
         if (!takesFuel(stack, need, min)) {
-            if (e <= 0 && !isKindling) who.cue(p -> Cue.no(p, worldPosition));
+            if (e <= 0 && !isKindling) who.cue(p -> Cue.no(p, worldPosition, Why.WRONG_TOOL));
             else if (FireRules.kilnReady(energy, need, kindling, min)) glance(who);   // packed: the dial reads full
             else who.cue(p -> Cue.want(p, worldPosition, Cue.of(PotteryRegistry.KINDLING)));
             return false;
@@ -209,13 +210,13 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
             List<BlockPos> gaps = PitKilnBlock.gaps(level, worldPosition);
             who.cue(p -> {
                 for (BlockPos gap : gaps) Cue.mark(p, gap);
-                Cue.no(p, worldPosition);
+                Cue.no(p, worldPosition, Why.MISSING);
             });
             return false;
         }
         if (Sky.wetFromSky(level, worldPosition)) {
             level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 1.6f);
-            who.cue(p -> Cue.no(p, worldPosition));   // the spark hisses out in the rain
+            who.cue(p -> Cue.no(p, worldPosition, Why.WET));   // the spark hisses out in the rain
             return false;
         }
         int ticks = 0;

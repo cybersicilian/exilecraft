@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.AimSpread;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.combat.RangedAim;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.StillnessPerks;
@@ -180,7 +181,7 @@ public final class NtglPerks {
         if (e.isClient() || e.getHand() != InteractionHand.OFF_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
                 || !(p.getMainHandItem().getItem() instanceof IWeapon) || ExileSkills.has(p, TWO_GUNS)) return;
         e.setCanceled(true);
-        if (NicheActs.rationed(p, "two_guns", NO_EVERY)) Cue.no(p);
+        if (NicheActs.rationed(p, "two_guns", NO_EVERY)) Cue.no(p, Why.UNSKILLED);
     }
 
     /** Hip Brace: a heavy gun's round fired on the move strays wide, unless its shooter holds the perk. */

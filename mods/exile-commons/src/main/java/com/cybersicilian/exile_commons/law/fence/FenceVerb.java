@@ -8,6 +8,7 @@ import com.cybersicilian.exile_commons.law.Law;
 import com.cybersicilian.exile_commons.resident.verbs.Verb;
 import com.cybersicilian.exile_commons.town.Mood;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Marks;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.purse.Purse;
@@ -55,7 +56,7 @@ final class FenceVerb implements Verb {
 
     private static Component wash(Context c, ItemStack held) {
         if (!Purse.pay(c.player(), fee(c, held))) {
-            Cue.no(c.player(), c.entity());
+            Cue.no(c.player(), c.entity(), Why.EMPTY);
             return line("short");
         }
         Law.launder(held);

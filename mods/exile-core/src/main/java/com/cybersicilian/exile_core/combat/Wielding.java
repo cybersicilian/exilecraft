@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.combat.WieldRules;
 import com.cybersicilian.exile.rules.combat.WieldRules.Wield;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import java.util.Collections;
@@ -97,7 +98,7 @@ public final class Wielding {
         // Felt, not read: too heavy to use at all knocks; merely strained is a dull clank. A dial at the hands, with
         // the weapon in its face, fills to the share of the need the player's skill meets; the tooltip and Ledger
         // say the level it needs.
-        if (w.effectsOff()) Cue.no(player);
+        if (w.effectsOff()) Cue.no(player, Why.UNSKILLED);
         else player.playNotifySound(SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 0.6f, 0.6f);
         int have = ExileXp.of(player).level(classOf(held));
         Cue.glance(player, Cue.hands(player), Cue.Gauge.PROGRESS, (double) have / Math.max(1, have + w.gap()), held);

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.reeve;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
@@ -112,7 +113,7 @@ public final class ReeveHooks implements TownEvents.Listener {
         Optional<SettlementData.Town> town = SettlementData.get(server).townAt(level, pos);
         if (!(player instanceof ServerPlayer sp)) return;
         if (town.isEmpty()) {
-            Cue.no(sp, pos);
+            Cue.no(sp, pos, Why.PLACE);
             return;
         }
         Settlement s = town.get().settlement;
@@ -129,7 +130,7 @@ public final class ReeveHooks implements TownEvents.Listener {
         // The watch's wanted notices, the town's own and its courts' warrants (docs/crime/realm.md): posted with or without a reeve.
         page.addAll(com.cybersicilian.exile_commons.law.watch.WantedNotices.lines(level, s.id));
         if (!ReeveRules.hasReeve(s)) {
-            if (page.isEmpty()) Cue.no(sp, pos);
+            if (page.isEmpty()) Cue.no(sp, pos, Why.EMPTY);
             else Cue.read(sp, page);
             return;
         }

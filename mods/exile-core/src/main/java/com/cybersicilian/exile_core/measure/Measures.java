@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.measure;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -157,7 +158,7 @@ public final class Measures {
                 && level.mayInteract(player, at);
         if (!dip) {
             e.setCancellationResult(InteractionResult.FAIL);
-            if (player instanceof ServerPlayer sp && hit.getType() == HitResult.Type.BLOCK) Cue.no(sp, at);
+            if (player instanceof ServerPlayer sp && hit.getType() == HitResult.Type.BLOCK) Cue.no(sp, at, Why.PLACE);
             return;
         }
         e.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide()));
@@ -180,6 +181,6 @@ public final class Measures {
         if (!(e.getTarget() instanceof Bucketable) || !Measure.part(e.getItemStack())) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.FAIL);
-        if (e.getEntity() instanceof ServerPlayer sp) Cue.no(sp, e.getTarget());
+        if (e.getEntity() instanceof ServerPlayer sp) Cue.no(sp, e.getTarget(), Why.WRONG_TOOL);
     }
 }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.lumber;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.part.Part;
 import com.cybersicilian.exile_core.part.Turned;
 import com.cybersicilian.exile_core.work.Worker;
@@ -88,7 +89,7 @@ public class CrankSawmillBlock extends BaseEntityBlock implements Part.Parted {
         if (!(level instanceof ServerLevel) || !(level.getBlockEntity(pos) instanceof CrankSawmillBlockEntity mill)) {
             return ItemInteractionResult.SUCCESS;
         }
-        if (!mill.offer(worker(player), held) && player instanceof ServerPlayer sp) Cue.no(sp, pos);
+        if (!mill.offer(worker(player), held) && player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.FULL);
         return ItemInteractionResult.SUCCESS;
     }
 
@@ -102,7 +103,7 @@ public class CrankSawmillBlock extends BaseEntityBlock implements Part.Parted {
         boolean onCrank = Part.is(CRANK, state, pos, hit.getLocation());
         if (onTray || !onCrank && !mill.hasLogs()) {
             if (mill.handOut(who)) Cue.took(sl, pos);
-            else if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
+            else if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.EMPTY);
         } else if (!mill.stroke(who, ItemStack.EMPTY) && player instanceof ServerPlayer sp) {
             Cue.want(sp, pos, new ItemStack(net.minecraft.world.level.block.Blocks.OAK_LOG));
         }

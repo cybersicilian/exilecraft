@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -202,11 +203,11 @@ public final class Lodgings extends SavedData {
         Optional<SettlementData.Town> town = data.town(townId);
         ResidentDefinition def = ResidentDefinitions.get(ResourceLocation.parse(id));
         if (town.isEmpty() || def == null || !lacks(town.get(), def, id).isEmpty()) {
-            Cue.no(player, lodger);
+            Cue.no(player, lodger, Why.TURNED);
             return;
         }
         if (!town.get().settlement.settle(new Townsperson(UUID.randomUUID(), id))) {
-            Cue.no(player, lodger);
+            Cue.no(player, lodger, Why.TURNED);
             return;
         }
         data.setDirty();

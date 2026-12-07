@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -44,7 +45,7 @@ public final class CraftingEvents {
         if (state.is(Blocks.CRAFTING_TABLE)) {
             if (sneak && !held.isEmpty()) return; // placing a block against it
             claim(event);
-            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos);   // the old table is shut; the stump is the bench
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos, Why.PLACE);   // the old table is shut; the stump is the bench
             return;
         }
         if (!(state.getBlock() instanceof CraftingStumpBlock)) return;
@@ -60,7 +61,7 @@ public final class CraftingEvents {
             if (stump.kind().tray() && !stump.owns(r, c)) {
                 // past the tray's places: the bare work surface (what a lower tier left there can be taken back)
                 if (!stump.item(r, c).isEmpty()) stump.take(sp, r, c);
-                else Cue.no(sp, pos);
+                else Cue.no(sp, pos, Why.EMPTY);
             } else if (!stump.owns(r, c)) {
                 if (sneak) stump.buy(sp, r, c);
                 else stump.showCost(sp, r, c);
@@ -82,7 +83,7 @@ public final class CraftingEvents {
                     hit.getLocation().subtract(net.minecraft.world.phys.Vec3.atLowerCornerOf(pos)), state.getValue(CraftingStumpBlock.FACING)).scale(16);
             boolean putting = !held.isEmpty();
             if (stump.shelf().use(sp, held, at)) stump.sound(putting ? SoundEvents.BUNDLE_INSERT : SoundEvents.BUNDLE_REMOVE_ONE, 0.6f, 1.0f);
-            else Cue.no(sp, pos);
+            else Cue.no(sp, pos, Why.FULL);
             return;
         }
         if (StumpWork.gather(sp, stump)) return;   // a worker's finished craft, waiting for its out crate

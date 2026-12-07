@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.body.continence;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.body.Continence;
 import com.cybersicilian.exile_core.ExileCore;
@@ -88,7 +89,7 @@ public final class ContinenceEvents {
         if (state.is(Blocks.COMPOSTER)) {
             if (state.getValue(ComposterBlock.LEVEL) >= COMPOSTER_FULL) return;   // full or ready: vanilla's
             if (!meter.canGo(CFG)) {
-                Cue.no(p, pos);
+                Cue.no(p, pos, Why.TIME);
                 return;
             }
             claim(event, p);
@@ -129,7 +130,7 @@ public final class ContinenceEvents {
     /** Goes into a toilet; returns the night soil it now holds. What doesn't fit spills out of the front. */
     public static int goIntoToilet(ServerPlayer p, BlockPos pos, BlockState state) {
         if (!state(p).meter.canGo(CFG)) {
-            Cue.no(p, pos);
+            Cue.no(p, pos, Why.TIME);
             return state.getValue(ToiletBlock.NIGHT_SOIL);
         }
         ServerLevel level = p.serverLevel();
@@ -141,7 +142,7 @@ public final class ContinenceEvents {
             Block.popResourceFromFace(level, pos, state.getValue(ToiletBlock.FACING), nightSoil(was + waste - now));
         }
         level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 1.0f, 0.7f);
-        if (was + waste > now) Cue.no(p, pos);
+        if (was + waste > now) Cue.no(p, pos, Why.FULL);
         else Cue.done(level, pos);
         update(p);
         return now;
@@ -163,7 +164,7 @@ public final class ContinenceEvents {
         Block.popResource(p.serverLevel(), p.blockPosition(), nightSoil(waste));
         p.addEffect(new MobEffectInstance(ExileContinence.SOILED, (int) (CFG.soiledSeconds() * 20)));
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.MUD_STEP, SoundSource.PLAYERS, 1.0f, 0.6f);
-        Cue.no(p);
+        Cue.no(p, Why.TIME);
     }
 
     static ItemStack nightSoil(int count) { return new ItemStack(ExileContinence.NIGHT_SOIL.get(), count); }

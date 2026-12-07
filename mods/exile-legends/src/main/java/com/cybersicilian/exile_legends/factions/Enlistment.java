@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.StockpileAccess;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.List;
 import java.util.Optional;
@@ -63,13 +64,13 @@ public final class Enlistment {
         FactionStandings standings = FactionStandings.get(level.getServer());
         if (town.isEmpty() || f.recruits().isEmpty()
                 || standings.tier(town.get().settlement.id, f) != FactionStanding.Tier.ALLIED) {
-            Cue.no(player, member);
+            Cue.no(player, member, Why.TURNED);
             return false;
         }
         UUID id = town.get().settlement.id;
         if (standings.recruits(id, f) >= f.recruits().get().max()) {
             Cue.say(member, Component.translatable("exile_legends.recruit.enough", town.get().settlement.name));
-            Cue.no(player, member);
+            Cue.no(player, member, Why.TURNED);
             return false;
         }
         want.consume(1, player);

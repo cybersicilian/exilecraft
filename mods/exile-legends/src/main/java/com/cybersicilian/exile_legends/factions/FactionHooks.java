@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_legends.raids.RaidManager;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionManager;
 import com.cybersicilian.exile_legends.world.ChronicleData;
@@ -108,7 +109,7 @@ public final class FactionHooks {
         }
         Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).nearest(level, member.blockPosition(), Double.MAX_VALUE);
         if (town.isEmpty() || !step(level, town.get(), faction.get(), FactionStanding.Event.GIFT, List.of(Characters.id(player))).moved()) {
-            Cue.no(player, member);   // no town to stand for, or enough gifts for today
+            Cue.no(player, member, Why.TURNED);   // no town to stand for, or enough gifts for today
             return;
         }
         if (kin(player, faction.get())) {   // a gift from one of their own counts twice

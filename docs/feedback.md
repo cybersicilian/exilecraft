@@ -113,9 +113,10 @@ the creation sheet and in the Ledger (skills, Diary, bestiary, page labels). How
 
 | Call | When | What the player sees |
 |---|---|---|
-| `Cue.no(player, pos)` | it won't | a dull "doesn't fit" knock (decorated pot) and a puff of dust |
-| `Cue.no(player)` | an item used in the air won't | the same, at the player's hands |
-| `Cue.want(player, pos, stacks...)` | it won't, and needs something | the knock, and a ghost of each needed item in turn over the block |
+| `Cue.no(player, pos, Why)` | it won't, and why | a dull "doesn't fit" knock (decorated pot), a puff of dust and the reason's brass mark (`cue/Why`: 14 reasons, docs/diegetic-tells.md); the first time a player meets a mark its two-word name shows under it. A bare `Cue.no` is deprecated and `tools/cue/check_bare_refusals.py` fails on one |
+| `Cue.no(player, Why)` | an item used in the air won't | the same, at the player's hands |
+| `Cue.no(player, pos, Why, stacks...)` | it won't, and these would answer it | the mark with a ghost of each beside it (the right tool for `WRONG_TOOL`) |
+| `Cue.want(player, pos, stacks...)` | it won't, and needs something | the knock, the `MISSING` mark and a ghost of each needed item in turn |
 | `Cue.show(player, pos, stacks...)` | what this is set to make | the ghost without the knock (a clay form, a dish) |
 | `Cue.glance(player, pos, Gauge, share, holds...)` | how far along | a brass dial over the block, filled to `share`, tinted by `Gauge` (HEAT, FILL, FUEL, WATER, PROGRESS...), the held item in its face |
 | `Cue.mark(player, pos)` | point at a spot | a silent dust puff (a kiln's unlined side, the cold hearth under a crucible) |

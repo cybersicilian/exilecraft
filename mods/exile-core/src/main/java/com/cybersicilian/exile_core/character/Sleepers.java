@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.character.Roster;
 import com.cybersicilian.exile.rules.character.Sheet;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.kit.StarterKits;
 import com.cybersicilian.exile_core.net.ToClient;
@@ -104,7 +105,7 @@ public final class Sleepers {
 
     /** The creation screen for a new sleeper, when there is room for one. */
     static void newSleeper(ServerPlayer p) {
-        if (!roster(p).canAdd(slots()) || refusal(p).isPresent()) Cue.no(p);
+        if (!roster(p).canAdd(slots()) || refusal(p).isPresent()) Cue.no(p, Why.FULL);
         else CharacterNet.openCreation(p, false);
     }
 
@@ -112,7 +113,7 @@ public final class Sleepers {
     static void create(ServerPlayer p, Sheet sheet) {
         Optional<String> problem = Creation.problem(sheet, CharacterTable.catalog());
         if (problem.isPresent()) {
-            Cue.no(p);   // the sheet names the problem itself (CreationScreen)
+            Cue.no(p, Why.CHOOSE);   // the sheet names the problem itself (CreationScreen)
             CharacterNet.openCreation(p, awaitingCreation(p));
             return;
         }
@@ -125,12 +126,12 @@ public final class Sleepers {
             return;
         }
         if (!roster.canAdd(slots())) {
-            Cue.no(p);
+            Cue.no(p, Why.FULL);
             return;
         }
         Optional<String> refused = refusal(p);
         if (refused.isPresent()) {
-            Cue.no(p);
+            Cue.no(p, Why.PLACE);
             return;
         }
         UUID current = Characters.id(p), made = UUID.randomUUID();
@@ -140,7 +141,7 @@ public final class Sleepers {
             body = SleeperSwap.swap(p, current, made, true);
         } catch (IOException e) {
             ExileCore.LOGGER.error("Could not put {} to sleep: {}", p.getGameProfile().getName(), e.getMessage());
-            Cue.no(p);
+            Cue.no(p, Why.BUSY);
             return;
         }
         fill(body, sheet, made);
@@ -159,7 +160,7 @@ public final class Sleepers {
         }
         Optional<String> refused = refusal(p);
         if (refused.isPresent()) {
-            Cue.no(p);
+            Cue.no(p, Why.PLACE);
             return;
         }
         roster.put(Characters.summary(p, System.currentTimeMillis()));
@@ -168,7 +169,7 @@ public final class Sleepers {
             body = SleeperSwap.swap(p, Characters.id(p), target, false);
         } catch (IOException e) {
             ExileCore.LOGGER.error("Could not wake sleeper {} of {}: {}", target, p.getGameProfile().getName(), e.getMessage());
-            Cue.no(p);
+            Cue.no(p, Why.BUSY);
             return;
         }
         body.getData(Characters.DATA).id = target;   // a body saved before ids existed takes the register's

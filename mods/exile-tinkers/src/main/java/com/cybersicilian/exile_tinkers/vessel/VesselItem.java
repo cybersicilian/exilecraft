@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.vessel;
 
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -63,7 +64,7 @@ public final class VesselItem extends ModifiableItem implements com.cybersicilia
         ItemStack stack = player.getItemInHand(hand);
         if (ToolStack.from(stack).isBroken()) return InteractionResultHolder.fail(stack);
         if (staff && !bothHandsFree(player, hand)) {
-            if (player instanceof ServerPlayer sp) com.cybersicilian.exile_core.cue.Cue.no(sp);
+            if (player instanceof ServerPlayer sp) com.cybersicilian.exile_core.cue.Cue.no(sp, Why.WRONG_TOOL);
             return InteractionResultHolder.fail(stack);
         }
         if (!staff || player.isShiftKeyDown()) return DeckRuntime.use(player, hand, stats(stack));

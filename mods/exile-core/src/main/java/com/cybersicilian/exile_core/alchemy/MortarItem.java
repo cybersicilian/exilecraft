@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.alchemy.AlchemyIngredient;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -32,7 +33,7 @@ public class MortarItem extends Item {
         if (ing.isEmpty()) return InteractionResultHolder.pass(mortar);
         if (!level.isClientSide()) {
             if (AlchemyTables.ingredientFor(ing) == null) {
-                if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp);
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, Why.WRONG_TOOL);
                 return InteractionResultHolder.fail(mortar);
             }
             float before = grind(ing);

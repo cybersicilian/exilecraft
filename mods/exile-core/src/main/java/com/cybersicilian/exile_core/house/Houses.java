@@ -14,6 +14,7 @@ import com.cybersicilian.exile.rules.RoomTyper;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.skills.ConstructionPerks;
@@ -195,7 +196,7 @@ public final class Houses {
         boolean lodging = Leases.lodges(level, Characters.id(player), bed, s.house());
         if (!lodging && (OthersBeds.theirs(level, bed, s.house(), player)
                 || OthersBeds.slept(level, bed, s.house(), BedRights.firstRoom(s.house())))) {
-            Cue.no(player, bed);   // a guest here; any home of theirs stays
+            Cue.no(player, bed, Why.OWNED);   // a guest here; any home of theirs stays
             return;
         }
         if (lodging) s = s.lodging();

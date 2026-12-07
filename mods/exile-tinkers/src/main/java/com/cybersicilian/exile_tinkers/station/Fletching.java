@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers.station;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Made;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
@@ -127,7 +128,7 @@ public final class Fletching {
     private static boolean set(ServerLevel level, BlockPos pos, Worker who, ItemStack held, List<IToolPart> parts,
             int index) {
         if (!fits(parts.get(index), held)) {
-            who.cue(p -> Cue.no(p, pos));
+            who.cue(p -> Cue.no(p, pos, Why.WRONG_TOOL));
             return false;
         }
         ItemStack one = held.copyWithCount(1);

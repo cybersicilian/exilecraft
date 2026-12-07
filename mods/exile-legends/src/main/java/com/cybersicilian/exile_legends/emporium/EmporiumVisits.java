@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.emporium;
 
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.scene.Scenes;
 import com.cybersicilian.exile_legends.emporium.DoorRules.Door;
@@ -152,7 +153,7 @@ public final class EmporiumVisits {
         ServerLevel shop = server == null ? null : server.getLevel(EmporiumRoom.DIMENSION);
         if (shop == null) return;
         if (DoorRules.banned(data.bans.get(player.getUUID()), WorldCalendar.today(server))) {
-            Cue.no(player);   // a banned face is turned away: the knock at their hands, no line in chat
+            Cue.no(player, Why.TURNED);   // a banned face is turned away: the knock at their hands, no line in chat
             return;
         }
         // Back out the way they came: the side of the door they faced it from.

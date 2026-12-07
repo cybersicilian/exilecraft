@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.crafting.RackHost;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.pollution.PollutionData;
@@ -122,7 +123,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         WorkshopDomains.Domain d = domain();
         Workshop.Layout w = scan();
         if (Workshop.check(w, r.needs(), r.ring(), ringCap(who, d)) != Workshop.Verdict.OK) {
-            if (loud) who.cue(p -> Cue.no(p, worldPosition));   // an appliance is missing, or the grid is too big
+            if (loud) who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));   // an appliance is missing, or the grid is too big
             return false;
         }
         Optional<ServerPlayer> player = who.asPlayer();
@@ -133,7 +134,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         }
         ApplianceBlockEntity target = idleAppliance(w, r.needs());
         if (target == null && (hasCoreAppliance(w, r.needs()) || held != null)) {
-            if (loud) who.cue(p -> Cue.no(p, worldPosition));   // every appliance it needs is busy
+            if (loud) who.cue(p -> Cue.no(p, worldPosition, Why.BUSY));   // every appliance it needs is busy
             return false;
         }
         if (player.isPresent() && !ExileXp.of(player.get()).calories().trySpend(r.calories())) {

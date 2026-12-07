@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.world;
 import com.cybersicilian.exile.rules.work.DayHire;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.ArrayList;
@@ -53,7 +54,7 @@ public final class HireTalk implements TownTopics.Provider {
     public Optional<Component> answer(ServerPlayer player, TownspersonEntity e, String option) {
         return Optional.of(switch (option) {
             case HIRE, EXTEND -> Payroll.hireForDay(player, e).map(why -> {
-                Cue.no(player, e);
+                Cue.no(player, e, Why.TURNED);
                 return Component.translatable("exile_commons.hire." + why);
             }).orElseGet(() -> Component.translatable(option.equals(HIRE) ? "exile_commons.hire.yes" : "exile_commons.hire.extended"));
             case RELEASE -> Component.translatable(Payroll.releaseHand(player, e) ? "exile_commons.hire.released"

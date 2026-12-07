@@ -6091,5 +6091,19 @@
   "exile_core.ledger.processes.family.town": "Town and money",
   "exile_core.ledger.processes.family.looks": "Looks",
   "exile_core.process.tooltip.act": "Act %s",
-  "exile_core.process.tooltip.ledger": "steps in the Ledger"
+  "exile_core.process.tooltip.ledger": "steps in the Ledger",
+  "exile_core.why.missing": "Needs a thing",
+  "exile_core.why.wrong_tool": "Wrong tool",
+  "exile_core.why.heat": "Needs heat",
+  "exile_core.why.wet": "Too wet",
+  "exile_core.why.full": "Full",
+  "exile_core.why.empty": "Empty",
+  "exile_core.why.unskilled": "Unskilled",
+  "exile_core.why.place": "Wrong place",
+  "exile_core.why.time": "Not now",
+  "exile_core.why.owned": "Not yours",
+  "exile_core.why.busy": "Busy",
+  "exile_core.why.choose": "Choose first",
+  "exile_core.why.done": "Already done",
+  "exile_core.why.turned": "Turned away"
 }

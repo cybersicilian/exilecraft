@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.skills.superskill;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -71,7 +72,7 @@ public final class Lockout {
             return;
         }
         if (!owner.equals(Characters.id(p))) {   // someone else's tag: it won't
-            if (e.getHand() == InteractionHand.MAIN_HAND) Cue.no(p, e.getPos());
+            if (e.getHand() == InteractionHand.MAIN_HAND) Cue.no(p, e.getPos(), Why.OWNED);
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.FAIL);
             return;
@@ -96,7 +97,7 @@ public final class Lockout {
         UUID owner = be == null ? null : owner(be);
         if (owner == null) return;
         if (!owner.equals(Characters.id(p))) {
-            Cue.no(p, e.getPos());
+            Cue.no(p, e.getPos(), Why.OWNED);
             e.setCanceled(true);
             return;
         }

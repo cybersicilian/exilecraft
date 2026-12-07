@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.company.Company.Member;
 import com.cybersicilian.exile.rules.company.Company.Rank;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
@@ -163,7 +164,7 @@ public final class Fellows {
             case ALREADY -> CompanyNet.note(from, "already", them);
             case FULL -> CompanyNet.note(from, "full");
             case NOT_YOURS -> CompanyNet.note(from, "not_yours");
-            default -> Cue.no(from, to);
+            default -> Cue.no(from, to, Why.TURNED);
         }
     }
 
@@ -196,7 +197,7 @@ public final class Fellows {
             case RESTYLE -> c.isPresent() && restyle(p, all, c.get(), a.text());
         };
         if (!ok) {
-            Cue.no(p);
+            Cue.no(p, Why.CHOOSE);
             return;
         }
         String name = c.map(Company::name).orElse("");

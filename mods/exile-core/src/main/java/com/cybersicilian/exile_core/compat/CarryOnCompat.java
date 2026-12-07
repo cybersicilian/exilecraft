@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.CarryWeight;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.carry.Carrying;
@@ -74,7 +75,7 @@ final class CarryOnCompat {
         }
         e.setCanceled(true);
         refused = true;
-        Cue.no(p, e.getPos());
+        Cue.no(p, e.getPos(), Why.UNSKILLED);
     }
 
     private static void afterCarryOn(RightClickBlock e) {

@@ -14,6 +14,7 @@ import java.util.List;
 import com.cybersicilian.exile_core.part.Part;
 import com.cybersicilian.exile_core.part.FacingEntityBlock;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -50,7 +51,7 @@ public final class TradePostBlock extends FacingEntityBlock implements Part.Part
         if (left.getCount() < stack.getCount()) {
             stack.setCount(left.getCount());
             level.playSound(null, pos, SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS, 0.6f, 1f);
-        } else if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
+        } else if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.FULL);
         return ItemInteractionResult.CONSUME;
     }
 
@@ -72,7 +73,7 @@ public final class TradePostBlock extends FacingEntityBlock implements Part.Part
         if (took) {
             level.playSound(null, pos, SoundEvents.SMALL_AMETHYST_BUD_PLACE, SoundSource.BLOCKS, 0.6f, 1.4f);
             com.cybersicilian.exile_core.event.HandActs.traded(player, proceeds);   // Trade for the proceeds taken (#2145)
-        } else if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
+        } else if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.EMPTY);
         return InteractionResult.CONSUME;
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new TradePostBlockEntity(pos, state); }

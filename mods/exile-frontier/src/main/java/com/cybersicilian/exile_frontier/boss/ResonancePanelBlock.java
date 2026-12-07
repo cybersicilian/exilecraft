@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.mojang.serialization.MapCodec;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
@@ -79,7 +80,7 @@ public class ResonancePanelBlock extends HorizontalDirectionalBlock {
         if (to != now && !Resonance.set(server.getServer(), to)) {
             server.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 1.0F, 0.6F);
             if (player instanceof ServerPlayer sp) {
-                Cue.no(sp, pos);
+                Cue.no(sp, pos, Why.TIME);
             }
             return InteractionResult.CONSUME;
         }

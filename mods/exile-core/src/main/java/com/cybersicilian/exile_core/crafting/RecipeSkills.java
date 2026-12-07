@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.recipes.IdPatterns;
 import com.cybersicilian.exile.rules.recipes.ReachRules;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.google.gson.Gson;
@@ -144,13 +145,13 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
 
     /** A craft beyond the player's skill: the station knocks, and the first time the Notes say why. */
     static void refuse(ServerPlayer player, BlockPos at, Rule rule) {
-        Cue.no(player, at);
+        Cue.no(player, at, Why.UNSKILLED);
         ExileHints.fire(player, HINT, rule.skill().id());
     }
 
     /** A craft that botched: the knock at the station, and the first time the Notes say practice steadies it. */
     public static void botched(ServerPlayer player, BlockPos at, Rule rule) {
-        Cue.no(player, at);
+        Cue.no(player, at, Why.UNSKILLED);
         ExileHints.fire(player, HINT, rule.skill().id());
     }
 }

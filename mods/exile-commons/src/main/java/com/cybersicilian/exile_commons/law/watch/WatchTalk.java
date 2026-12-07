@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.world.TownTopics;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -68,7 +69,7 @@ final class WatchTalk implements TownTopics.Provider {
     /** A loaf through the bars, for a few beads. */
     private static Component commissary(ServerPlayer player, TownspersonEntity guard) {
         if (!Purse.pay(player, Jail.COMMISSARY_COPPER)) {
-            Cue.no(player, guard);
+            Cue.no(player, guard, Why.EMPTY);
             return Challenge.line("short");
         }
         ItemStack bread = new ItemStack(Items.BREAD);

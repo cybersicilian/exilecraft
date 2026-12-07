@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.pottery.ClayForm;
@@ -103,7 +104,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
     public void cycle(ServerPlayer player, boolean back) {
         List<PotteryTables.Form> forms = PotteryTables.forms();
         if (forms.isEmpty()) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.EMPTY);
             return;
         }
         int i = -1;
@@ -122,7 +123,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
     /** Lays a voxel at column (x, z), banking a clay ball from {@code held} when the bank is empty. */
     public void add(ServerPlayer player, ItemStack held, int x, int z) {
         if (pattern == null) {
-            Cue.no(player, worldPosition);
+            Cue.no(player, worldPosition, Why.CHOOSE);
             return;
         }
         int y = form.workingLayer(pattern);

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -84,11 +85,11 @@ public class CharcoalPitBlockEntity extends BlockEntity {
         if (!level.getBlockState(fire).canBeReplaced()) return false;
         Set<BlockPos> pile = pile(level, topLog);
         if (pile == null) {
-            Cue.no(player, topLog);
+            Cue.no(player, topLog, Why.PLACE);
             return false;
         }
         if (!sealed(level, pile, fire)) {
-            if (pile.size() >= 2) Cue.no(player, topLog);   // air gets in: the open faces smoke on the pile itself
+            if (pile.size() >= 2) Cue.no(player, topLog, Why.MISSING);   // air gets in: the open faces smoke on the pile itself
             return false;
         }
         BlockState lit = PotteryRegistry.CHARCOAL_PIT.get().defaultBlockState();

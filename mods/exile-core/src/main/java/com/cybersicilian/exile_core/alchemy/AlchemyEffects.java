@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.spellcraft.Stains;
 import com.cybersicilian.exile.rules.spellcraft.Stain;
 
@@ -275,7 +276,7 @@ public final class AlchemyEffects {
             }
             case "scatter" -> {
                 if (level(player, DraughtVerbs.ANCHOR) > 0) {
-                    Cue.no(player);   // anchored: nothing moves you, not even this
+                    Cue.no(player, Why.TURNED);   // anchored: nothing moves you, not even this
                     return;
                 }
                 Level level = player.level();
@@ -293,7 +294,7 @@ public final class AlchemyEffects {
                 for (Animal a : animals) if (a.canFallInLove() && !a.isBaby()) a.setInLove(player);
             }
             default -> {
-                if (!AlchemyInstants.run(player, action, grade)) Cue.no(player);   // an action this build does not know yet
+                if (!AlchemyInstants.run(player, action, grade)) Cue.no(player, Why.MISSING);   // an action this build does not know yet
             }
         }
     }

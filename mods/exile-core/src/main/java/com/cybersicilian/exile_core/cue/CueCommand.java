@@ -71,7 +71,7 @@ public final class CueCommand {
 
     static List<Step> steps(BlockPos at) {
         List<Step> s = new ArrayList<>();
-        s.add(new Step("no", p -> Cue.no(p, at)));
+        s.add(new Step("no", p -> Cue.no(p, at, Why.HEAT)));
         s.add(new Step("want", p -> Cue.want(p, at, new ItemStack(Items.IRON_INGOT), new ItemStack(Items.COPPER_INGOT))));
         s.add(new Step("show", p -> Cue.show(p, at, new ItemStack(Items.BREAD))));
         s.add(new Step("glance_heat", p -> Cue.glance(p, at, Cue.Gauge.HEAT, 0.7, new ItemStack(Items.CHARCOAL))));
@@ -81,7 +81,7 @@ public final class CueCommand {
         s.add(new Step("took", p -> Cue.took(p.serverLevel(), at)));
         s.add(new Step("spent", Cue::spent));
         s.add(new Step("say", p -> Cue.say(speaker(p), Component.literal("Good harvest this year, if the rain holds."))));
-        s.add(new Step("no_entity", p -> Cue.no(p, speaker(p))));
+        s.add(new Step("no_entity", p -> Cue.no(p, speaker(p), Why.TURNED)));
         s.add(new Step("read", p -> {
             List<Component> lines = new ArrayList<>();
             lines.add(Component.literal("Census of Testwick: 12 souls, a hamlet."));

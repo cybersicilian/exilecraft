@@ -13,6 +13,7 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.hints.ExileHints;
@@ -349,7 +350,7 @@ final class Challenge {
     }
 
     private static Component shortOf(ServerPlayer p, TownspersonEntity guard) {
-        Cue.no(p, guard);
+        Cue.no(p, guard, Why.EMPTY);
         return line("short");
     }
 

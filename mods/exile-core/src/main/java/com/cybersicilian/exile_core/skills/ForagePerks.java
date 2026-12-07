@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.body.Treatments;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
@@ -60,7 +61,7 @@ public final class ForagePerks {
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (ExileBody.treatNeediest(p, Treatments.Treatment.BANDAGE).isEmpty()) {
-            Cue.no(p);
+            Cue.no(p, Why.DONE);
             return;
         }
         if (!p.getAbilities().instabuild) herb.shrink(1);
