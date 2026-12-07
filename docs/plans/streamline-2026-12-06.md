@@ -37,7 +37,7 @@ issue links.
 
 ## 2. Tracking hygiene: fewer, truer issues
 
-- **Verification-only issues:** about 170 of the open issues have code on `main` and only a look or a GameTest left.
+- **Verification-only issues (adopted by Ian, 2026-12-07; 137 closed onto the lists that day):** about 170 of the open issues have code on `main` and only a look or a GameTest left.
   Adopt #672's rule pack-wide: close the issue, and put its check on one list per area. #2489 is the first such list;
   the others are crime #1947, alchemy and kitchen #1955, dusk #1769, characters #1978, inventory #1931, townsfolk #1850,
   bosses #1966, and perf #1332.
