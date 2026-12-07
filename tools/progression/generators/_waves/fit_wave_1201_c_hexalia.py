@@ -64,7 +64,7 @@ for _set, (_parts, _act, _traits, _inputs) in _SETS.items():
 # element node -> (the lab salt of its element, the element, why)
 NODES = {"fire": ("chemlib:sulfur_dust", "sulfur", "brimstone, roasted from pyrite on the hearth"),
          "water": ("chemlib:sodium_chloride_dust", "sodium", "the sea's salt, from the salt pan (exile_core:sea_salt is the hidden fallback, so the node could not be made)"),
-         "air": ("exile_core:saltpeter", "nitrogen", "air is four-fifths nitrogen; saltpeter is leached from manure"),
+         "air": ("chemlib:potassium_nitrate_dust", "nitrogen", "air is four-fifths nitrogen; saltpeter is leached from night soil, #1651"),
          "earth": ("chemlib:calcium_oxide_dust", "calcium", "quicklime, burnt from limestone on the hearth")}
 NODE_OFFERINGS = {"fire": ["minecraft:coal", "minecraft:sunflower"], "water": ["minecraft:lily_pad", "minecraft:ink_sac"],
                   "air": ["minecraft:feather", "minecraft:dandelion"], "earth": ["minecraft:clay_ball", "minecraft:brown_mushroom"]}

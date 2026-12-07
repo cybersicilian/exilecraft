@@ -105,7 +105,7 @@ public final class AlchemyRegistry {
     /** Salts (Materials tab chemistry); placeholders until the chemistry thread adds the real ones. */
     public static final DeferredItem<Item> SEA_SALT = ITEMS.registerSimpleItem("sea_salt");
     public static final DeferredItem<Item> ROCK_SALT = ITEMS.registerSimpleItem("rock_salt");
-    public static final DeferredItem<Item> SALTPETER = ITEMS.registerSimpleItem("saltpeter");
+    // Saltpeter is ChemLib's potassium nitrate (#c:dusts/saltpeter, the Chemist's lab nitre bed): one item per compound (#1651)
     public static final DeferredItem<Item> ALUM = ITEMS.registerSimpleItem("alum");
     /** Synthetic ultramarine (#1527): the blue rare ink and glazes take in lapis's place, mixed hot from alumina,
      *  quartz, salt, sulfur and charcoal (Guimet's process). A pigment, not a stone: it cuts nothing. */

@@ -129,6 +129,11 @@ Found on the way, filed: cooking-oil tags and the two fish oils
 ([#1651](https://github.com/cybersicilian/exilecraft/issues/1651)), and recipes ledgered before their reagent's act
 ([#1652](https://github.com/cybersicilian/exilecraft/issues/1652)).
 
+The two saltpeters (#1651) took option (a): `exile_core:saltpeter` and its gunpowder-and-bone-meal recipe are gone,
+and ChemLib's potassium nitrate dust is the one item in `#c:dusts/saltpeter`. Its Act 0 source is the Chemist's lab
+nitre bed (`exile_core:lab/saltpeter`: two night soil and a potash in the leaching tub over a fire); TFMG's crushing of
+dirt stays the Act 1 road. The cauldron's 45-degree turn, the element chart's nitrogen and Hexalia's air node read it.
+
 ## Ian's answers ([#1666](https://github.com/cybersicilian/exilecraft/issues/1666), 2026-12-01)
 
 Ian took every road the survey offered, including those across a gate: lights without glowstone, a second road to

@@ -23986,6 +23986,10 @@
       "required": false
     },
     {
+      "id": "exile_core:saltpeter",
+      "required": false
+    },
+    {
       "id": "exile_core:sea_salt",
       "required": false
     },

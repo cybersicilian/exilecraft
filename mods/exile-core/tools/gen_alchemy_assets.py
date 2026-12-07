@@ -37,7 +37,7 @@ w(f"{A}/models/item/alchemy_bench.json", {"parent": "exile_core:block/alchemy_be
 
 # items: the sprites are tools/textures/core_items.py's; a brew puts its tinted liquid in layer0 under the vessel
 for k in ("paddle", "ladle", "bellows", "mortar_and_pestle", "recipe_card", "flask_body", "sea_salt", "rock_salt",
-          "saltpeter", "alum"):
+          "alum"):
     w(f"{A}/models/item/{k}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"exile_core:item/{k}"}})
 for k, liquid in {"flask": "flask_liquid_3", "draught": "draught_liquid", "coating": "coating_liquid"}.items():
     w(f"{A}/models/item/{k}.json", {"parent": "minecraft:item/generated", "textures": {
@@ -82,7 +82,7 @@ shaped("flask_body", [" G ", "G G", "GGG"], {"G": "minecraft:glass"}, "exile_cor
 shapeless("sea_salt", ["minecraft:water_bucket", "minecraft:sand"], "exile_core:sea_salt", 4,
           [{"type": "neoforge:not", "value": {"type": "neoforge:mod_loaded", "modid": "chemlib"}}])
 shapeless("rock_salt", ["minecraft:calcite"], "exile_core:rock_salt", 4)
-shapeless("saltpeter", ["minecraft:gunpowder", "minecraft:bone_meal"], "exile_core:saltpeter", 2)
+# saltpeter is ChemLib's potassium nitrate, leached from night soil and potash in the Chemist's lab (#1651)
 shapeless("alum", ["minecraft:clay_ball", "minecraft:bone_meal"], "exile_core:alum", 2)
 
 # vanilla brewing is removed: no brewing stand recipe
@@ -108,7 +108,6 @@ new = {
     "item.exile_core.flask_body": "Flask body",
     "item.exile_core.sea_salt": "Sea salt",
     "item.exile_core.rock_salt": "Rock salt",
-    "item.exile_core.saltpeter": "Saltpeter",
     "item.exile_core.alum": "Alum",
     "exile_core.alchemy.map.water": "Water",
     "exile_core.alchemy.map.tincture": "Tincture",

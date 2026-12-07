@@ -151,7 +151,7 @@ COMPOUNDS = OrderedDict([
     ("carbon_monoxide", (1, "CO, reducing iron with coke")),
     ("potassium_carbonate", (1, "potash")),
     ("potassium_hydroxide", (1, "lye")),
-    ("potassium_nitrate", (1, "saltpeter")),
+    ("potassium_nitrate", (0, "saltpeter, leached from night soil and potash (#1651)")),
     ("calcium_oxide", (1, "quicklime, flux")),
     ("calcium_hydroxide", (1, "slaked lime, mortar")),
     ("sulfur_dioxide", (1, "SO2, roasting sulfides; pollution")),

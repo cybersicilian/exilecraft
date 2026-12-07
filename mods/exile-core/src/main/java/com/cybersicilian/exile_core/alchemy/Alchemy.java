@@ -56,7 +56,6 @@ public final class Alchemy {
             e.accept(AlchemyRegistry.FLASK_BODY);
             e.accept(AlchemyRegistry.SEA_SALT);
             e.accept(AlchemyRegistry.ROCK_SALT);
-            e.accept(AlchemyRegistry.SALTPETER);
             e.accept(AlchemyRegistry.ALUM);
             e.accept(AlchemyRegistry.ULTRAMARINE);
             e.accept(AlchemyRegistry.GILT);

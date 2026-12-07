@@ -3625,8 +3625,11 @@
     },
     {
       "id": "chemlib:potassium_nitrate_dust",
-      "act": 1,
-      "change": "keep"
+      "act": 0,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "chemlib:potassium_nugget",

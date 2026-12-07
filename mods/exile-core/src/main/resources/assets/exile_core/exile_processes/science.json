@@ -15,7 +15,7 @@
       "hint": "exile_core.hint.process.workshop_table",
       "kit": "lab",
       "out": [
-        "exile_core:saltpeter"
+        "chemlib:potassium_nitrate_dust"
       ],
       "feeds": [
         "cauldron",

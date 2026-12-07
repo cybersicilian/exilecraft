@@ -81,10 +81,6 @@
       "required": false
     },
     {
-      "id": "exile_core:saltpeter",
-      "required": false
-    },
-    {
       "id": "exile_core:tannin",
       "required": false
     },

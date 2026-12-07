@@ -448,8 +448,8 @@
     },
     {
       "id": "exile_core:saltpeter",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     }
   ]
 }

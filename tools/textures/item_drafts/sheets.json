@@ -53,7 +53,7 @@
     {},
     {},
     {"exile_core:item/rock_salt": ["halite"]},
-    {"exile_core:item/saltpeter": ["salt", "stone"]},
+    {},
     {"exile_core:item/sea_salt": ["salt"]},
     {"exile_core:item/space_ration": ["silver", "sapphire"]},
     {"exile_core:item/spice_mix": ["linen", "spice"]},
