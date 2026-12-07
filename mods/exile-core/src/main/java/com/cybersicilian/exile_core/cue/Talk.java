@@ -100,6 +100,7 @@ public final class Talk {
         } else {
             player.playNotifySound(voice, SoundSource.NEUTRAL, 0.5f, 0.6f + player.getRandom().nextFloat() * 0.15f);
         }
-        ToClient.send(player, new Open(speaker.getId(), speaker.getDisplayName(), line, List.copyOf(shown)));
+        Component heard = TalkStages.compose(player, speaker, line);   // situation, voice, register, tongue (#2490 M5)
+        ToClient.send(player, new Open(speaker.getId(), speaker.getDisplayName(), heard, List.copyOf(shown)));
     }
 }

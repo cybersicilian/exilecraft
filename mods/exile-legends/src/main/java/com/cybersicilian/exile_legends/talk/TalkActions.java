@@ -47,7 +47,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /** What each talk option does (#674). Every choice is checked again here: the client only names it. */
 public final class TalkActions {
@@ -83,26 +82,6 @@ public final class TalkActions {
                 tree.married(me), taken,
                 !(c.target() instanceof LivingEntity l && l.isSleeping()) && TownShop.keeps(c.player().serverLevel(), c.person().id),
                 c.person().relationship(me));
-    }
-
-    /** Sneak-use on a townsperson: offer what can be said to them now. False when they aren't a townsperson. */
-    public static boolean open(ServerPlayer player, Entity target) {
-        Optional<Ctx> c = ctx(player, target);
-        if (c.isEmpty()) return false;
-        if (c.get().folk().refuses(Characters.id(player), c.get().day())) {
-            Cue.no(player, target);
-            return true;
-        }
-        List<String> ids = TalkRules.visible(TalkBook.options(), facts(c.get())).stream().map(TalkRules.Option::id).toList();
-        PacketDistributor.sendToPlayer(player, new TalkNet.Open(target.getId(), c.get().folk().name, ids));
-        return true;
-    }
-
-    public static void choose(ServerPlayer player, TalkNet.Choose msg) {
-        Entity target = player.serverLevel().getEntity(msg.entity());
-        if (target == null || target.distanceToSqr(player) > 64) return;
-        Optional<Ctx> found = ctx(player, target);
-        found.ifPresent(c -> run(c, msg.option()));
     }
 
     /** Runs {@code option} if it may be said now; what they answer goes to the context's voice. */
