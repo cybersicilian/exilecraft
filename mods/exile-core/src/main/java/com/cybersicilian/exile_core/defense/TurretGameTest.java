@@ -90,9 +90,10 @@ public final class TurretGameTest {
 
     /**
      * The target stands two blocks into the chunk next to the turret's, nearer border first, so the shot always
-     * crosses a chunk border, as many of the shoot test's runs did by chance before #530.
+     * crosses a chunk border, as many of the shoot test's runs did by chance before #530. It loads a chunk the other
+     * tests don't, so it gets twice their time: on a loaded machine 400 ticks ran out with it still loading (#2458).
      */
-    @GameTest(template = "empty", batch = "defense_border", timeoutTicks = 400)
+    @GameTest(template = "empty", batch = "defense_border", timeoutTicks = 800)
     public static void arrowTurretHitsAcrossAChunkBorder(GameTestHelper helper) {
         BlockPos across = acrossBorder(helper);
         armed(helper, across, () -> {

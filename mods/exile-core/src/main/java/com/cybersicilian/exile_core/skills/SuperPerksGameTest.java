@@ -200,7 +200,11 @@ public final class SuperPerksGameTest {
             List<ItemEntity> drops = new ArrayList<>(List.of(new ItemEntity(helper.getLevel(), broken.getX(), broken.getY(), broken.getZ(), new ItemStack(Items.DIRT, 3))));
             NeoForge.EVENT_BUS.post(new BlockDropsEvent(helper.getLevel(), broken, Blocks.DIRT.defaultBlockState(), null, drops, p, ItemStack.EMPTY));
             int in = ((Container) helper.getBlockEntity(bin)).countItem(Items.DIRT);
-            return in == 3 && drops.isEmpty() ? null : in + " dirt in the bin, " + drops.size() + " drops left, standing on " + p.getOnPos().subtract(helper.absolutePos(BlockPos.ZERO));
+            if (in == 3 && drops.isEmpty()) return null;
+            var handler = helper.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, p.getOnPos(), net.minecraft.core.Direction.UP);
+            return in + " dirt in the bin, " + drops.size() + " drops left, standing on " + p.getOnPos().subtract(helper.absolutePos(BlockPos.ZERO))
+                    + (handler == null ? ", no item handler there" : ", item handler of " + handler.getSlots() + " slots")
+                    + (ExileSkills.has(p, "industrialist.straight_in_the_bin") ? "" : ", perk not held");
         });
     }
 
