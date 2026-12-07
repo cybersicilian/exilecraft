@@ -7,6 +7,7 @@ import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import com.cybersicilian.exile_frontier.world.StarfallLanding;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
@@ -48,7 +49,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * your feet); anyone standing on the ground when it lands takes a shockwave, so you jump it. Phase two (half
  * health): four bells break off and hunt you, and the ring takes a fifth of the damage while any of them still
  * ring. It passes through walls, so it can't be walled out, and it fades at dawn. Its death sets the
- * {@code boss/tolling_ring} world flag, which starts Starfall craters and lets the Verdant move in.
+ * {@code boss/tolling_ring} world flag, which lets the Verdant move in; its first fall brings a fresh Starfall crater
+ * down near it once its death has played out ({@link StarfallLanding}, #2534).
  *
  * <p>In a Dissonant world ({@link Resonance}) a third phase starts at a quarter health: two more bells break off,
  * and every toll rings twice, the echo landing just after you come down from the first. In a Hollow world it
@@ -81,6 +83,8 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     private static final int ECHO_TICKS = 13;
 
     private int tollTimer;
+    /** Its first fall in this world: once its death plays out, a fresh Starfall crater comes down near it (#2534). */
+    private boolean starfallDue;
     private int fadeTicks;
     /** Ticks until the echo toll, or 0 for none. */
     private int echoIn;
@@ -584,7 +588,9 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         combos.stop();
         super.die(source);
         if (level() instanceof ServerLevel server) {
-            FoundryData.get(server.getServer()).setFlag(FLAG);
+            FoundryData data = FoundryData.get(server.getServer());
+            starfallDue = !data.hasFlag(FLAG);
+            data.setFlag(FLAG);
             Resonance.bossFell(server.getServer());
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.tolling_ring.defeated"), false);
@@ -608,6 +614,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void deathEnd(ServerLevel level) {
         death.end(level);
+        if (starfallDue) StarfallLanding.fall(level, position()); // the fresh crater (#2534)
     }
 
     @Override
