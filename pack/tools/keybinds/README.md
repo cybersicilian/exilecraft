@@ -29,6 +29,9 @@ Balm). Default Options sets defaults only: a player's own changed keys stay, Res
 
 ## When mods change
 
+0. `python3 pack/tools/keybinds/scan_jars.py --missing pack-run/client/mods` lists every binding in the jars that
+   `defaults.txt` lacks, with the mod's constant default key (`?` where it is not a constant). Append the ones worth
+   checking to `defaults.txt` so `keybinds.py` sees their clashes before a boot does (#2219).
 1. Launch the pack client once. Exile Core writes `logs/exile-keys.tsv` (every binding, key, default, own context,
    rule) and logs how many pairs still share a key.
 2. `python3 pack/tools/keybinds/keybinds.py --report <instance>/logs/exile-keys.tsv` takes the real contexts and adds
