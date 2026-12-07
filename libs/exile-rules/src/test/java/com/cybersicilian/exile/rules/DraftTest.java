@@ -22,7 +22,7 @@ class DraftTest {
 
     @Test
     void branchNodesGateOnLevelAndTheNodeBeforeAndTheRootIsNeverDealt() {
-        int[] levels = {15, 30, 50, 70, 90};
+        int[] levels = Perks.FIVE;   // five-node branches sit at 5, 25, 40, 65, 90
         for (String b : List.of("p", "d", "h")) {
             for (int i = 0; i < 5; i++) {
                 Perks.Node n = MINING.node("mining." + b + (i + 1)).orElseThrow();
@@ -33,10 +33,11 @@ class DraftTest {
         Perks.Node root = MINING.root().orElseThrow();
         Perks.Node p1 = MINING.node("mining.p1").orElseThrow(), p2 = MINING.node("mining.p2").orElseThrow();
         assertFalse(Perks.eligible(root, 99, Set.of()));
-        assertFalse(Perks.eligible(p1, 14, Set.of()));
-        assertTrue(Perks.eligible(p1, 15, Set.of()), "a branch's first node needs only the level");
+        assertFalse(Perks.eligible(p1, 4, Set.of()));
+        assertTrue(Perks.eligible(p1, 5, Set.of()), "a branch's first node needs only the level");
         assertFalse(Perks.eligible(p2, 99, Set.of()));
-        assertTrue(Perks.eligible(p2, 30, Set.of("mining.p1")));
+        assertFalse(Perks.eligible(p2, 24, Set.of("mining.p1")));
+        assertTrue(Perks.eligible(p2, 25, Set.of("mining.p1")));
         assertFalse(Perks.eligible(p1, 99, Set.of("mining.p1")), "taken");
     }
 

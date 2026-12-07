@@ -89,8 +89,8 @@ Part of the [master list](../README.md). RULES, CORE and COREDATA as in [progres
 - **Checks:** JUnit `DraftTest` (13), `ProgressTest.focusPicksGrowTheOneBar`. **Gaps:** no GameTest for the Growth page
   or a draft round trip; `check_pool --strict` would fail; `perk_budget.py --check` now holds today's
   figures (745 stat increases left over, 1,194 perks, 57 feats) and `--strict` asserts the 240 aim.
-- **Discrepancies:** `Perks.BRANCH_LEVELS = {15,30,50,70,90}` (L23, used only by `Constellation.standard()`) is the old
-  ladder and still needs a code change to `tools/skills/ladder.py`'s 5/10/15/25/40/65/90 (#2252, open). Fixed in docs:
+- **Discrepancies:** settled (#2252). `Perks.branchLevel` follows `tools/skills/ladder.py`: 5/10/15/25/40/65/90, and
+  5/25/40/65/90 for a branch of five or fewer. Fixed in docs:
   `superskills.md` now says seven perks (15/40/90 plus 5, 10, 25, 65); the flaw buy-off is one whole offer
   (`Draft.FLAW_BUYOFF_DRAFTS = 1`, DESIGN-CALLS: it stands for the old three perk points), and design doc 04 says so.
   `Background.java` L12-13 still says "three perk points" (a comment; needs a code edit).

@@ -10,7 +10,7 @@ import java.util.random.RandomGenerator;
  * A starting background, picked once at Landfall (docs/characters.md); the creation sheet calls it the class, and
  * its Background page is the life before the pod ({@link com.cybersicilian.exile.rules.character.Origin}): two skills start at level 5, a kit is handed
  * over, and one boon and one flaw come with it, from the same tables a character picks its own from. The flaw can be
- * bought off later for three perk points. The list itself is data (Exile Core's backgrounds table), and the kit's items
+ * bought off later for whole draft offers ({@link Draft#FLAW_BUYOFF_DRAFTS}). The list itself is data (Exile Core's backgrounds table), and the kit's items
  * with it.
  *
  * @param group     the heading it is listed under on the creation sheet

@@ -19,8 +19,16 @@ import java.util.Set;
  * ({@link CraftGrid#handRing}). The node list comes from Exile Core's skills table; these are the rules over it.
  */
 public final class Perks {
-    /** The skill level each of a branch's five nodes needs, in order. */
-    public static final int[] BRANCH_LEVELS = {15, 30, 50, 70, 90};
+    /** The perk ladder (Ian, 2026-12-04): the skill level each of a branch's seven nodes needs, in order. */
+    public static final int[] LADDER = {5, 10, 15, 25, 40, 65, 90};
+    /** A branch still written with five nodes or fewer sits here until its two new perks are written (tools/skills/ladder.py). */
+    public static final int[] FIVE = {5, 25, 40, 65, 90};
+
+    /** The level node {@code i} of a branch of {@code size} nodes needs: {@link #LADDER}, or {@link #FIVE} for a short branch. */
+    public static int branchLevel(int i, int size) {
+        int[] ladder = size <= FIVE.length ? FIVE : LADDER;
+        return ladder[Math.min(i, ladder.length - 1)];
+    }
     private Perks() {}
 
     /**
@@ -75,7 +83,7 @@ public final class Perks {
         }
 
         /**
-         * A standard constellation: the root and branches of nodes at {@link #BRANCH_LEVELS}, each needing the one
+         * A standard constellation: the root and branches of nodes on the ladder ({@link #branchLevel}), each needing the one
          * before it (the first needs the root). {@code branches} maps a branch id to its nodes' {id, name, text}.
          */
         public static Constellation standard(Skill skill, String rootName, String rootText,
@@ -87,7 +95,7 @@ public final class Perks {
                 String previous = root.id();
                 for (int i = 0; i < list.size(); i++) {
                     String[] n = list.get(i);
-                    int level = BRANCH_LEVELS[Math.min(i, BRANCH_LEVELS.length - 1)];
+                    int level = branchLevel(i, list.size());
                     String id = skill.id() + "." + n[0];
                     out.add(new Node(id, skill, n[1], n[2], branch, previous, level, level >= 90));
                     previous = id;
