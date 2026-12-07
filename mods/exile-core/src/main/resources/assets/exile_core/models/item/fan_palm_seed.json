@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "bloomingnature:item/fan_palm_sprout"
+    "layer0": "exile_core:item/fan_palm_seed"
   }
 }

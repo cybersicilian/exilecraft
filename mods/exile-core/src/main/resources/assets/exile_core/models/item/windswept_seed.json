@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "goety:block/windswept_sapling"
+    "layer0": "exile_core:item/windswept_seed"
   }
 }

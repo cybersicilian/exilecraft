@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "undergarden:block/wigglewood_sapling"
+    "layer0": "exile_core:item/wigglewood_seed"
   }
 }

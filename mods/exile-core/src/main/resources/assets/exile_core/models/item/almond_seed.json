@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "garnished:block/almond/3"
+    "layer0": "exile_core:item/almond_seed"
   }
 }

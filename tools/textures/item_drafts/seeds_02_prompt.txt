@@ -1,0 +1,29 @@
+Written 2026-12-06 for #2107 (tree seeds still showing their donor mod's sapling), sent with `codex exec -m gpt-6.1-sol --image=../../../docs/art/sprite-style-draft.png < seeds_02_prompt.txt` in this folder. Shown at 16 px beside seeds_01.
+
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./seeds_02_raw.png in the current directory and stop. Do not write code to draw it.
+
+The attached image is the style guide: follow its drawing style.
+
+Draw a sprite sheet of twenty Minecraft-style pixel-art ITEM ICONS of tree nuts, fruit stones and palm seeds, as if each were a 16x16 item drawn by Mojang and enlarged with hard square pixels. One square 1024x1024 image. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no drop shadows. 5 columns by 4 rows, every icon centred in its own equal cell, none touching a neighbour or a cell edge. Draw each seed BIG, filling about 85% of its cell, one whole object by itself (no hand, no soil, no scenery), face on, a long thin thing lying on the diagonal, with a bold silhouette that differs from its neighbours', a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise. One bright accent at most. Details are few and large, at least two sprite pixels wide, so the icon still reads when reduced to 16x16.
+COLOUR RULE: muted natural colours, mostly browns, tans, creams and greens. No magenta, pink or purple in any icon.
+Icons, left to right, top to bottom, exactly one per cell:
+1 almond: one flat teardrop almond in its pale tan shell, dotted with small dark pores, pointed tip.
+2 cashew: one kidney-shaped cashew nut in its grey-green shell, curved like a comma.
+3 chestnut: a glossy red-brown sweet chestnut, flat-bottomed with a broad pale grey-tan base and a small pale tuft at its pointed top.
+4 hazelnut: a round brown hazelnut with a pale rough base, held in a ragged green leafy husk that frames its lower half.
+5 macadamia: a perfectly round smooth hard brown nut with one small pale spot.
+6 peanut: a pale tan peanut pod with two bulges and a waist between them, netted with darker veins, lying on the diagonal.
+7 pecan: a long smooth oval pecan, warm brown with black streaks running lengthwise, pointed at both ends, on the diagonal.
+8 pistachio: a cream pistachio shell split open along one side, the green kernel showing in the gap.
+9 walnut: a round deeply wrinkled light-brown walnut shell with a raised seam down its middle.
+10 nut tree seed: a round smooth green husked nut, like a walnut still in its green fruit hull, with a short woody stalk.
+11 avocado stone: a big round glossy brown avocado pit, its thin dark skin cracked to show the pale tan seed beneath.
+12 date stone: a long slim pale-brown date stone with a deep groove down its length, lying on the diagonal.
+13 coconut: a whole hairy brown husked coconut with three dark eyes at its top.
+14 palm seed: a young green coconut still in its smooth green husk, with a brown woody cap where it hung.
+15 fan palm seed: a short brown stalk bearing a cluster of five small round black glossy palm berries.
+16 baobab seed: a long velvety grey-green baobab pod hanging from a short stalk, lying on the diagonal.
+17 cinnamon seed: one oval blue-black cinnamon berry sitting in a small pale green six-lobed cup.
+18 ebony seed: a small round dark green-black ebony fruit under a large pale-brown star-shaped calyx.
+19 lemon pips: two pale cream teardrop lemon pips lying side by side.
+20 island mango pit: a flat oval mango stone, pale tan and fibrous, with a clinging patch of orange mango flesh on one side.

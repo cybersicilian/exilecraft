@@ -40,6 +40,9 @@ def path(name: str) -> Path:
     ns, rest = name.split(":")
     found = [p for tree in ("src", "common/src") for p in
              ROOT.glob(f"mods/*/{tree}/main/resources/assets/{ns}/textures/{rest}.png")]
+    if not found:  # a new texture goes to the one mod whose resources hold its namespace
+        found = [p / f"textures/{rest}.png" for tree in ("src", "common/src") for p in
+                 ROOT.glob(f"mods/*/{tree}/main/resources/assets/{ns}")]
     if len(found) != 1:
         raise SystemExit(f"{name}: {len(found)} files")
     return found[0]

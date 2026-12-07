@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "spawn:block/date_sapling0"
+    "layer0": "exile_core:item/date_palm_seed"
   }
 }

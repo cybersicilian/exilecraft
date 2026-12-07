@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "undergarden:block/grongle_sapling"
+    "layer0": "exile_core:item/grongle_seed"
   }
 }

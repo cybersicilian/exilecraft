@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "twilightforest:block/darkwood_sapling"
+    "layer0": "exile_core:item/darkwood_seed"
   }
 }

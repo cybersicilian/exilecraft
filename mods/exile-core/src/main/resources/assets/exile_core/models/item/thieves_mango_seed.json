@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "fishofthieves:block/mango_sapling"
+    "layer0": "exile_core:item/thieves_mango_seed"
   }
 }
