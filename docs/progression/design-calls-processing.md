@@ -100,6 +100,10 @@ are recorded under § Ian's answers.
 19. **The ore ladder's Act 6 rung is Mekanism's design, built natively as formed plants** ([#2340](https://github.com/cybersicilian/exilecraft/issues/2340), by Ian's card to
     the multiblocks session): purification ×3 with oxygen, injection ×4 with hydrochloric acid. Mekanism's factory
     tiers and precision sawmill are cut as stat tiers, so the "more lanes" verb stays with the sawmill-to-factory line.
+    **Merged into one plant (#2490 M10, 2026-12-06):** two Act 6 plants that differed only by number were one job
+    twice. The gas-wash plant washes with oxygen (×3) at Act 6, and its Act 7 grade takes hydrochloric acid (×4),
+    as other multiblocks take per-act grades. The Moon's dissolving plant (#2343) extracts tungsten and aluminium;
+    sintering tungsten into carbide stays #1080's. processing-ladders.md § Ore is the one ore-ladder table.
 
 ## Issues
 

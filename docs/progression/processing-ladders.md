@@ -133,13 +133,20 @@ The parts of each built rung:
 
 ### Ore (dressing only; smelting is the materials session's)
 
+This table is the one ore ladder (#2490 M10): every rung that dresses ore or changes its yield is a row here, and
+an issue that adds a yield rung edits this table. Rungs differ by setup or verb, never by number alone: the gas-wash
+plant is one machine whose Act 7 grade swaps oxygen for acid, and the Moon's dissolving plant makes new metals, not
+more of the old.
+
 | Rung | Act | Power | Setup | Verb | State |
 | --- | --- | --- | --- | --- | --- |
 | Spalling | 0 | Hand, hammer | Raw ore on a stone anvil, struck into crushed ore and gangue | Spall | [#2336](https://github.com/cybersicilian/exilecraft/issues/2336) |
 | Rocker box | 0 | Hand | Crushed ore rocked with water in a cradle at a stream; the heavy fraction stays | Wash | [#2336](https://github.com/cybersicilian/exilecraft/issues/2336) |
 | Crank stamp mill | 1 | Crank | Stamps lifted by a cam; a stack of raw ore crushed, with gravel | Crank | [#2336](https://github.com/cybersicilian/exilecraft/issues/2336) |
 | Crushing wheels, fan washing | 1-3 | Rotation | Create's own | Feed | Create |
-| Purification and injection plants | 6 | Electricity | Formed plants after Mekanism's design (no jar): oxygen purification ×3, hydrochloric acid injection ×4, between Create's ×2 and Oritech's Act 7 chain | Purify | [#2340](https://github.com/cybersicilian/exilecraft/issues/2340) (the multiblocks session builds the form step) |
+| Gas-wash plant | 6 (acid grade 7) | Electricity | One formed plant after Mekanism's design (no jar): ore washed with oxygen gives ×3; its Act 7 grade takes hydrochloric acid for ×4 (#2490 M10) | Wash with gas | [#2340](https://github.com/cybersicilian/exilecraft/issues/2340) (the multiblocks session builds the form step) |
+| Oritech's chain | 7 | Electricity | Oritech's pulverizer and its own chain | Feed | Oritech |
+| Dissolving plant | 9 | Electricity | Moon ores (wolframite, bauxite) dissolved and recrystallised into tungsten powder and aluminium: new metals, ×1, no multiplier. Sintering tungsten into carbide is the materials ladder's (#1080) | Dissolve | [#2343](https://github.com/cybersicilian/exilecraft/issues/2343) |
 | Flotation and electrolysis | 3-7 | Electricity | The lab's purity line, toward Act 7's purity signature (the clean room) | Refine | The materials and lab sessions' |
 
 ### Metal stock: plates, rods, wire, screws (the GregTech parts)
