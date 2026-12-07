@@ -19,6 +19,11 @@ public record UpgradeStats(double workTime, double fuel, double capacity, int jo
         return new UpgradeStats(1 / (1 + sum.speed()), fuel, 1 + sum.capacity(), 1 + sum.chambers(), sum.yield(), effects.size());
     }
 
+    /** Draw per tick (stress, energy, smoke) against the machine's own: fuel per job over time per job. */
+    public double draw() {
+        return fuel / workTime;
+    }
+
     /** A duration in ticks under these upgrades, never below one tick. */
     public int ticks(int base) {
         return Math.max(1, (int) Math.round(base * workTime));

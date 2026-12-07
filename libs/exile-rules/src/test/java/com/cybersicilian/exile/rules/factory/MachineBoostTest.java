@@ -44,4 +44,16 @@ class MachineBoostTest {
         assertThrows(IllegalArgumentException.class, () -> new MachineBoost(4, false));
         assertThrows(IllegalArgumentException.class, () -> new MachineBoost(1, true));
     }
+
+    /** A slot is the pack's one upgrade effect (#2490 M2): read through UpgradeStats it gives the same figures. */
+    @Test
+    void aSlotIsAnUpgradeEffect() {
+        for (MachineBoost b : java.util.List.of(new MachineBoost(1, false), new MachineBoost(3, false), new MachineBoost(0, true))) {
+            var stats = com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats.of(java.util.List.of(b.effect()));
+            assertEquals(1 / b.speed(), stats.workTime(), 1e-9);
+            assertEquals(b.power(), stats.draw(), 1e-9);
+            assertEquals(b.output() - 1, stats.yield(), 1e-9);
+        }
+        assertEquals(com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeEffect.NONE, MachineBoost.NONE.effect());
+    }
 }

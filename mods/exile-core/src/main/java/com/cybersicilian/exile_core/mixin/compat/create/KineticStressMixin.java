@@ -19,7 +19,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  *       {@code KineticBlockEntity}'s own {@code calculateStressApplied} (or calls it); an override that skips it is not
  *       doubled.</li>
  *   <li>Drive shards and echo cores (#1116): a boosted block's stress impact is Create's times the boost's power
- *       ({@link MachineBoosts}), on top of Overclock's doubling.</li>
+ *       ({@link MachineBoosts}), on top of Overclock's doubling; both read as one upgrade reading,
+ *       {@code MachineUpgrades.stats} (#2490 M2).</li>
  *   <li>Kick Start (#1280): while its network is kicked, a member hears the network's capacity as at least its stress,
  *       so it isn't overstressed. The capacity is what it saves and sends, so the client agrees.</li>
  *   <li>Jiggle the Handle (#1280): {@link FlickerSettle} clears the flicker tally.</li>
@@ -33,8 +34,8 @@ abstract class KineticStressMixin implements FlickerSettle {
     @Inject(method = "calculateStressApplied", at = @At("RETURN"), cancellable = true)
     private void exile$overclock(CallbackInfoReturnable<Float> cir) {
         KineticBlockEntity self = (KineticBlockEntity) (Object) this;
-        double factor = MachineBoosts.get(self).power();   // drive shards and echo cores draw more (#1116)
-        if (CreateBreaks.overclocked(self.getLevel(), self.getBlockPos())) factor *= 2;
+        // Drive shards, echo cores (#1116) and Overclock (#1274) as one upgrade reading (#2490 M2).
+        double factor = com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades.stats(self).draw();
         if (factor == 1) return;
         lastStressApplied = (float) (cir.getReturnValueF() * factor);
         cir.setReturnValue(lastStressApplied);

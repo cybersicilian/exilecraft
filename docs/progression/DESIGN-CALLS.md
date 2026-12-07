@@ -7653,3 +7653,9 @@ Agent defaults made while merging systems; each can be overturned.
    "!" and "?" marks. Party credit, decided once: bounties, hunts and undertakings credit the whole party (Ian's card of
    2026-12-02: party shares "Questlines and bounties"); goods handed in (relief, deliveries, errands, commissions,
    callings) credit whoever handed them.
+3. **One machine-upgrade reading (M2).** Every boost a machine takes is an `UpgradeEffect` read through
+   `MachineUpgrades.stats`: the multiblock's neighbouring upgrades, Oritech's addons, a drive shard (+50% speed each)
+   and echo core (+1 yield) in a slot, and Overclock (doubles the draw). Create's stress, Oritech's rate and output and
+   pollution all read that one figure. CelesTech's chips are the same kinds at Acts 8-10
+   (`machine_upgrades/celestech.json`: speed +75/100/125%, efficiency +75/100/125%, capacity +100/150/200%, yield
+   +15/20/25%); its throughput, cadence, fleet and hold chips stay its own, as they do not boost a machine's work.

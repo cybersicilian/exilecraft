@@ -27,7 +27,27 @@ public final class MachineUpgrades {
     /** Base slots a machine has when its data names none. */
     public static final int DEFAULT_SLOTS = 4;
 
+    /** What the Overclock perk does to a block (#1274): twice the draw for the same work, on top of any upgrades. */
+    public static final double OVERCLOCK = 2;
+
     private MachineUpgrades() {}
+
+    /**
+     * The one upgrade reading for a single machine block (#2490 M2): what sits in its slot (a drive shard or echo core,
+     * {@code boost/MachineBoosts}) and the Overclock perk's mark, summed as upgrade effects by the same rule Oritech's
+     * addons and a multiblock's footprint use. Every consumer (Create's stress, Oritech's rate and output, pollution)
+     * reads this, never the slot or the perk on its own.
+     */
+    public static com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats stats(net.minecraft.world.level.block.entity.BlockEntity be) {
+        com.cybersicilian.exile.rules.factory.MachineBoost boost = com.cybersicilian.exile_core.boost.MachineBoosts.get(be);
+        var stats = com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats.of(
+                boost.empty() ? List.of() : List.of(boost.effect()));
+        if (be.getLevel() == null || !com.cybersicilian.exile_core.compat.CreateBreaks.overclocked(be.getLevel(), be.getBlockPos())) {
+            return stats;
+        }
+        return new com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats(stats.workTime(), stats.fuel() * OVERCLOCK,
+                stats.capacity(), stats.jobs(), stats.yield(), stats.count() + 1);
+    }
 
     /**
      * The upgrades on the machine occupying {@code footprint}, with {@code slots} base slots, its quality the average of

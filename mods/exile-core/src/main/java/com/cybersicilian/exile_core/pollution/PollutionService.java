@@ -2,10 +2,8 @@ package com.cybersicilian.exile_core.pollution;
 
 import com.cybersicilian.exile.rules.world.AirEvolution;
 import com.cybersicilian.exile.rules.world.AirModel;
-import com.cybersicilian.exile.rules.factory.MachineBoost;
 import com.cybersicilian.exile.rules.world.LandAbsorption;
 import com.cybersicilian.exile_core.api.PollutionAccess;
-import com.cybersicilian.exile_core.boost.MachineBoosts;
 import com.cybersicilian.exile_core.garbage.GarbageRegistry;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -102,8 +100,9 @@ public final class PollutionService implements PollutionAccess {
             if (!level.shouldTickBlocksAt(c.getKey())) continue;
             for (BlockEntity be : c.getValue().getBlockEntities().values()) {
                 PollutionTable.Row row = table.rowFor(be);
-                MachineBoost boost = MachineBoosts.get(be);   // a seated shard or core scales the smoke (#1116)
-                if (row != null || !boost.empty()) out.merge(c.getKey(), p.perStep(table.emitted(row, boost.pollution())), Double::sum);
+                // Smoke follows draw: a seated shard or core, or Overclock, scales it (#1116, #2490 M2).
+                var upgrades = com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades.stats(be);
+                if (row != null || upgrades.count() > 0) out.merge(c.getKey(), p.perStep(table.emitted(row, upgrades.draw())), Double::sum);
                 if (findNests && table.nest(be.getBlockState()) != null) nests.add(be.getBlockPos());
             }
         }

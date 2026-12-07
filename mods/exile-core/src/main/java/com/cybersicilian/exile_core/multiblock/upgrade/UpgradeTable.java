@@ -35,6 +35,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code blocks} is one id or tag ({@code "#ns:tag"}) or a list. An upgrade stands against a machine from outside; a
  * core is a frame block whose quality (Oritech's core quality; {@code "act"} instead gives the act's default, see
  * {@code UpgradeSearch.quality}) sets how far the machine's extenders reach, averaged over its cores.
+ *
+ * <p>An upgrade may be an item that sits in a machine's own slot rather than a block beside it ({@code "items"} in place
+ * of {@code "blocks"}): CelesTech's chips are the Act 8-10 grades of the same kinds (#2490 M2), and a drive shard or echo
+ * core is read from its slot ({@code MachineUpgrades.stats}). A file with {@code "requires": [modids]} loads only with
+ * those mods.
  */
 public final class UpgradeTable extends SimpleJsonResourceReloadListener {
     public static final UpgradeTable INSTANCE = new UpgradeTable();
@@ -43,6 +48,7 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
 
     private volatile List<Entry<Upgrade>> upgrades = List.of();
     private volatile List<Entry<Integer>> cores = List.of();
+    private volatile Map<ResourceLocation, Upgrade> items = Map.of();
     /** Per block, filled on first use (tags are bound only after the reload), cleared by the next reload. */
     private final Map<Block, Optional<Upgrade>> upgradeCache = new ConcurrentHashMap<>();
     private final Map<Block, OptionalInt> coreCache = new ConcurrentHashMap<>();
@@ -53,6 +59,12 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
     public Optional<Upgrade> upgrade(BlockState state) {
         if (state.isAir()) return Optional.empty();
         return upgradeCache.computeIfAbsent(state.getBlock(), b -> last(upgrades, state));
+    }
+
+    /** The upgrade an item in a machine's slot is (a CelesTech chip), if it is one. */
+    public Optional<Upgrade> upgrade(net.minecraft.world.item.ItemStack stack) {
+        if (stack.isEmpty()) return Optional.empty();
+        return Optional.ofNullable(items.get(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())));
     }
 
     /** The quality of a core block, if it is one. */
@@ -70,10 +82,24 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         List<Entry<Upgrade>> ups = new ArrayList<>();
         List<Entry<Integer>> cs = new ArrayList<>();
+        Map<ResourceLocation, Upgrade> its = new java.util.HashMap<>();
         new TreeMap<>(files).forEach((file, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
-                if (o.has("upgrades")) for (JsonElement e : GsonHelper.getAsJsonArray(o, "upgrades")) ups.add(upgrade(e.getAsJsonObject()));
+                if (o.has("requires")) for (JsonElement mod : GsonHelper.getAsJsonArray(o, "requires")) {
+                    if (!net.neoforged.fml.ModList.get().isLoaded(mod.getAsString())) return;
+                }
+                if (o.has("upgrades")) for (JsonElement e : GsonHelper.getAsJsonArray(o, "upgrades")) {
+                    JsonObject u = e.getAsJsonObject();
+                    if (u.has("items")) {
+                        Upgrade up = upgradeOf(u);
+                        for (JsonElement id : u.get("items").isJsonArray() ? u.getAsJsonArray("items") : List.of(u.get("items"))) {
+                            its.put(ResourceLocation.parse(id.getAsString()), up);
+                        }
+                    } else {
+                        ups.add(new Entry<>(BlockMatch.parse(u.get("blocks")), upgradeOf(u)));
+                    }
+                }
                 if (o.has("cores")) for (JsonElement e : GsonHelper.getAsJsonArray(o, "cores")) {
                     JsonObject c = e.getAsJsonObject();
                     int quality = c.has("quality") ? GsonHelper.getAsInt(c, "quality") : UpgradeSearch.quality(GsonHelper.getAsInt(c, "act"));
@@ -85,15 +111,16 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
         });
         upgrades = List.copyOf(ups);
         cores = List.copyOf(cs);
+        items = Map.copyOf(its);
         upgradeCache.clear();
         coreCache.clear();
-        ExileCore.LOGGER.info("Exile Core: {} machine upgrade entries, {} core entries", ups.size(), cs.size());
+        ExileCore.LOGGER.info("Exile Core: {} machine upgrade entries, {} item upgrades, {} core entries", ups.size(), its.size(), cs.size());
     }
 
-    private static Entry<Upgrade> upgrade(JsonObject o) {
+    private static Upgrade upgradeOf(JsonObject o) {
         UpgradeEffect effect = new UpgradeEffect(GsonHelper.getAsDouble(o, "speed", 0), GsonHelper.getAsDouble(o, "efficiency", 0),
                 GsonHelper.getAsDouble(o, "capacity", 0), GsonHelper.getAsInt(o, "chambers", 0), GsonHelper.getAsDouble(o, "yield", 0),
                 GsonHelper.getAsBoolean(o, "extender", false));
-        return new Entry<>(BlockMatch.parse(o.get("blocks")), new Upgrade(GsonHelper.getAsString(o, "kind"), GsonHelper.getAsInt(o, "act"), effect));
+        return new Upgrade(GsonHelper.getAsString(o, "kind"), GsonHelper.getAsInt(o, "act"), effect);
     }
 }
