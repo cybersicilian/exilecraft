@@ -52,6 +52,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String SERENE_SEASONS = "com.cybersicilian.exile_core.mixin.compat.sereneseasons.";
     private static final String DYNAMIC_TREES = "com.cybersicilian.exile_core.mixin.compat.dynamictrees.";
     private static final String DIESEL_GENERATORS = "com.cybersicilian.exile_core.mixin.compat.dieselgenerators.";
+    private static final String OFFROAD = "com.cybersicilian.exile_core.mixin.compat.offroad.";
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
@@ -87,6 +88,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return loaded("dynamictrees") && (mixinClassName.endsWith(".RootySoilNutrientsMixin") || loaded("sereneseasons"));
         }
         if (mixinClassName.startsWith(DIESEL_GENERATORS)) return loaded("createdieselgenerators");
+        if (mixinClassName.startsWith(OFFROAD)) return loaded("offroad");
         return true;
     }
 

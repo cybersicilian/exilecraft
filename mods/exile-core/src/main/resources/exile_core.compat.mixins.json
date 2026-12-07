@@ -93,7 +93,8 @@
     "dynamictrees.SereneSeasonsSeasonProviderMixin",
     "dynamictrees.RootySoilNutrientsMixin",
     "dieselgenerators.EngineBurnRateMixin",
-    "create.GeneratorPowerReadoutMixin"
+    "create.GeneratorPowerReadoutMixin",
+    "offroad.BoreheadMiningMixin"
   ],
   "client": [
     "astikor.client.SupplyCartPileMixin",
