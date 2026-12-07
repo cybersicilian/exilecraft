@@ -1,5 +1,5 @@
 {
-  "_comment": "Cut parts that live recipes of other mods still asked for, found by the content-rules audit (2026-12-01, check_holes.py): each takes the ledger's replaced_by. Tools as ingredients become their Tinkers replacement (rule 6). Tightening pass (#1403): Iron's hogskin is a raw hide (the arcane kitchen's pot needs its slices), Goety's brew any Exile draught, CC:C Bridge's source block a Create display link, the leather cap a Travelers helmet.",
+  "_comment": "Cut parts that live recipes of other mods still asked for, found by the content-rules audit (2026-12-01, check_holes.py): each takes the ledger's replaced_by. Tools as ingredients become their Tinkers replacement (rule 6). Tightening pass (#1403): Iron's hogskin is a raw hide (the arcane kitchen's pot needs its slices), Goety's brew any Exile draught, CC:C Bridge's source block a Create display link, the leather cap a Travelers helmet. The retired Tinker Station is a crafting stump (#2577: the Anvil's and the seared forge's recipes).",
   "swaps": {
     "minecraft:shears": "tconstruct:kama",
     "minecraft:iron_hoe": "tconstruct:kama",
@@ -11,6 +11,7 @@
     "irons_spellbooks:hogskin": "exile_core:raw_hide",
     "goety:brew": "exile_core:draught",
     "cccbridge:source_block": "create:display_link",
-    "minecraft:leather_helmet": "tconstruct:travelers_helmet"
+    "minecraft:leather_helmet": "tconstruct:travelers_helmet",
+    "tconstruct:tinker_station": "#exile_core:crafting_stumps"
   }
 }

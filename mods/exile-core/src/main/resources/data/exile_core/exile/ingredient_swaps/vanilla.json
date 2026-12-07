@@ -1,5 +1,5 @@
 {
-  "_comment": "Cut vanilla parts and what recipes that ask for them take instead (IngredientSwaps; the ledger's replaced_by). The crafting table is #170, the redstone machines Ian's 2026-11-29 call (redstone runs on electricity), the furnaces #410/#411, the smoker #2409, the stonecutter #2411, the cartography table #2414, the grindstone and fletching table #2415, the anvils and smithing table #2410, the loom #2413, the gear rule 6.",
+  "_comment": "Cut vanilla parts and what recipes that ask for them take instead (IngredientSwaps; the ledger's replaced_by). The crafting table is #170, the redstone machines Ian's 2026-11-29 call (redstone runs on electricity), the furnaces #410/#411, the smoker #2409, the stonecutter #2411, the cartography table #2414, the grindstone and fletching table #2415, the anvils and smithing table #2410 (the grindstone and smithing table take a crafting stump since the Tinker Station is retired, #2577), the loom #2413, the gear rule 6.",
   "swaps": {
     "minecraft:crafting_table": "#exile_core:crafting_stumps",
     "minecraft:piston": "create:mechanical_piston",
@@ -13,10 +13,10 @@
     "minecraft:smoker": "smoker:smoking_station",
     "minecraft:stonecutter": "chipped:mason_table",
     "minecraft:cartography_table": "handcrafted:oak_desk",
-    "minecraft:grindstone": "tconstruct:tinker_station",
+    "minecraft:grindstone": "#exile_core:crafting_stumps",
     "minecraft:fletching_table": "exile_core:arrow_rack",
     "minecraft:anvil": "tconstruct:tinkers_anvil",
-    "minecraft:smithing_table": "tconstruct:tinker_station",
+    "minecraft:smithing_table": "#exile_core:crafting_stumps",
     "minecraft:loom": "chipped:loom_table",
     "minecraft:crossbow": "tconstruct:crossbow",
     "minecraft:bow": "tconstruct:longbow",
