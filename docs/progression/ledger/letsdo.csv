@@ -2111,7 +2111,7 @@ meadow,meadow:warped_wooly_cow_spawn_egg,Warped Cattle Spawn Egg,item,0,Creative
 meadow,meadow:water_buffalo_spawn_egg,Water Buffalo Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 meadow,meadow:watering_can,Watering Can,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:watering_can_empty,Watering Can Empty,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-meadow,meadow:wheelbarrow,Wheelbarrow,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
+meadow,meadow:wheelbarrow,Wheelbarrow,block,-,Cut,,,,cut,datapack,exile_core:wheelbarrow,"Cut (#1861): Exile Core has the real, pushable wheelbarrow; a parked one is the same picture. Macaw's pumpkin wheelbarrow stays as seasonal decor"
 meadow,meadow:woodcutter,Woodcutter,block,-,Cut,,,,cut,datapack,chipped:carpenters_table,A wood stonecutter: Chipped's benches and the carpentry bench do it
 meadow,meadow:wooden_amethyst_milk_bucket,Wooden Bucket of Amethyst Milk,item,1,"Act 1: planks, Construction 5",exile:carpentry_bench,construction,5,keep,none,,Wooden buckets carry water and milk before iron (finite early: they break on lava); paced: material-acts
 meadow,meadow:wooden_bucket,Wooden Bucket,item,0,"Act 0: planks, Construction 1",exile:carpentry_bench,construction,1,keep,none,,Wooden buckets carry water and milk before iron (finite early: they break on lava)

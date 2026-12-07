@@ -16312,11 +16312,8 @@
     },
     {
       "id": "meadow:wheelbarrow",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "meadow:woodcutter",
