@@ -338,18 +338,30 @@ public final class Regions {
      * no other place has them: a region whose first name is taken takes its next draw.
      */
     public Region build(Region.Key key, Terrain terrain, Voices voices, SeaShape shape, NameBook names) {
+        return build(draft(key, terrain, shape), voices, names);
+    }
+
+    /** A summit a region's climb reached: its column and height. */
+    public record Summit(int x, int y, int z) {
+    }
+
+    /**
+     * The terrain's part of a region (#2479): its kind, the middle of its land, and the summit its climb reaches when it
+     * is high ground. All that a build reads of the terrain, so it can be worked out on any thread, many at once; it
+     * claims no name, so building from it in a fixed order names regions as building them there would.
+     */
+    public record Draft(Region.Key key, RegionKind kind, int x, int z, Summit summit) {
+    }
+
+    /** As {@link #build}, short of the names: the terrain read alone, on any thread. */
+    public Draft draft(Region.Key key, Terrain terrain, SeaShape shape) {
         if (key.equals(BOUNDARY_SEAS)) {
-            names.reserve("region:boundary_seas", BOUNDARY_SEAS_NAME);
             int[][] probes = cells.boundaryProbes();
             int[] at = probes.length == 0 ? new int[] {0, 0} : probes[0];
-            Voice voice = voices.forRing(cells.ringName(cells.ringCount()), seed);
-            return new Region(key, RegionKind.SEA, voice.id(), "Boundary", BOUNDARY_SEAS_NAME, at[0], at[1], null);
+            return new Draft(key, RegionKind.SEA, at[0], at[1], null);
         }
         List<Sample> samples = samples(key, terrain);
         RegionKind kind = RegionKind.classify(samples, terrain.seaLevel());
-        long h = nameHash(key);
-        Voice voice = voices.forRing(cells.ringName(key.ring()), h);
-        String first = stem(key, voices);
         long sx = 0;
         long sz = 0;
         int n = 0;
@@ -381,18 +393,34 @@ public final class Regions {
         if (kind == RegionKind.SEA) {
             kind = shape.classify(terrain, cx, cz, size);
         }
-        RegionKind as = kind;
+        Summit summit = null;
+        if (top != null && (kind.high() || top.height() >= terrain.seaLevel() + 70)) {
+            summit = climb(key, terrain, top);
+        }
+        return new Draft(key, kind, cx, cz, summit);
+    }
+
+    /** Builds a region from its draft: its name and its peak's claimed in the register, as {@link #build} does. */
+    public Region build(Draft d, Voices voices, NameBook names) {
+        Region.Key key = d.key();
+        if (key.equals(BOUNDARY_SEAS)) {
+            names.reserve("region:boundary_seas", BOUNDARY_SEAS_NAME);
+            Voice voice = voices.forRing(cells.ringName(cells.ringCount()), seed);
+            return new Region(key, RegionKind.SEA, voice.id(), "Boundary", BOUNDARY_SEAS_NAME, d.x(), d.z(), null);
+        }
+        long h = nameHash(key);
+        Voice voice = voices.forRing(cells.ringName(key.ring()), h);
+        String first = stem(key, voices);
+        RegionKind as = d.kind();
         // The kind is in the owner, so a region the terrain now reads differently is named afresh.
         NameBook.Named named = names.claim("region:" + key.id() + ":" + as.id, roll -> {
             String s = roll == 0 ? first : voice.word("stem", Seeded.mix(h, 1000 + roll));
             return new NameBook.Named(s, voices.name(voice, as.id, s, roll == 0 ? Seeded.mix(h, 2) : Seeded.mix(h, 2000 + roll)));
         });
         String stem = named.stem();
-        Region.Peak peak = null;
-        if (top != null && (kind.high() || top.height() >= terrain.seaLevel() + 70)) {
-            peak = climb(key, terrain, top, voices, voice, stem, Seeded.mix(h, 3), names);
-        }
-        return new Region(key, kind, voice.id(), stem, named.name(), cx, cz, peak);
+        Region.Peak peak = d.summit() == null ? null
+                : peak(key, d.summit(), voices, voice, stem, Seeded.mix(h, 3), names);
+        return new Region(key, as, voice.id(), stem, named.name(), d.x(), d.z(), peak);
     }
 
     private long nameHash(Region.Key key) {
@@ -440,9 +468,8 @@ public final class Regions {
         return a.sz() != b.sz() ? a.sz() < b.sz() : a.ring() < b.ring();
     }
 
-    /** Walks uphill from the highest probe in shrinking steps, staying in the region, and names the top. */
-    private Region.Peak climb(Region.Key key, Terrain terrain, Sample from, Voices voices, Voice voice, String stem, long h,
-                              NameBook names) {
+    /** Walks uphill from the highest probe in shrinking steps, staying in the region: the top it reaches. */
+    private Summit climb(Region.Key key, Terrain terrain, Sample from) {
         int x = from.x();
         int z = from.z();
         int y = from.height();
@@ -468,6 +495,11 @@ public final class Regions {
                 }
             }
         }
+        return new Summit(x, y, z);
+    }
+
+    /** Names a region's summit. */
+    private Region.Peak peak(Region.Key key, Summit top, Voices voices, Voice voice, String stem, long h, NameBook names) {
         // Half the peaks share their region's stem (Greywether Pike on the Greywether Fells), half have their own.
         String own = Seeded.unit(h) < 0.5 ? stem : voice.word("stem", Seeded.mix(h, 9));
         NameBook.Named named = names.claim("peak:" + key.id(), roll -> {
@@ -475,6 +507,6 @@ public final class Regions {
             return new NameBook.Named(s, Voice.capitalise(voices.name(voice, "peak", s,
                     roll == 0 ? Seeded.mix(h, 10) : Seeded.mix(h, 1900 + roll))));
         });
-        return new Region.Peak(named.name(), x, y, z);
+        return new Region.Peak(named.name(), top.x(), top.y(), top.z());
     }
 }

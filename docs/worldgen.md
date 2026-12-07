@@ -1221,8 +1221,10 @@ sides, so a dedicated server's start is measured too. A new world's first spawn 
 load together under a region ticket instead of one by one.
 
 **The ages before the Wake** (2026-12-06, a new world measured 183 s, 171 s of it this stage): almost all of it is the
-land survey (Wilderness `RealmSurveyor`, every region's terrain read through `TerrainHeight` and `LevelTerrain`). Three
-things keep it short. `TerrainHeight` keeps its answers by column (`ColumnCache`, 16 MiB at most) and each thread keeps
+land survey (Wilderness `RealmSurveyor`, every region's terrain read through `TerrainHeight` and `LevelTerrain`). Four
+things keep it short. The sweep reads each new region's terrain (its probes and its peak's climb, `Regions.draft`) on
+the survey's threads, and only names them on its own, in order (`Regions.build(Draft, ...)`), where it used to read
+every region's terrain on that one thread; the names come out the same. `TerrainHeight` keeps its answers by column (`ColumnCache`, 16 MiB at most) and each thread keeps
 its last four noise cells open, so a column beside one already read costs the interpolation, not a new fill of the
 noise (`NoiseColumn.moveTo`; the answers are the ones a fresh column gives). A world still owed its history keeps the
 lands it read in its save (`RealmData.surveyed`, versioned by `RealmHistory.SURVEY`: bump it when the survey changes),

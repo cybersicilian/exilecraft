@@ -5,6 +5,7 @@ import com.cybersicilian.exile_wilderness.geo.drainage.Watercourses;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -163,6 +164,11 @@ public final class Geography {
     }
 
     private CompletableFuture<Region> regionFuture(Region.Key key, Executor ex) {
+        return regionFuture(key, ex, () -> regions.build(key, terrain, voices, config.seaShape(), names));
+    }
+
+    /** The region, built by build on ex unless it is cached or under way. */
+    private CompletableFuture<Region> regionFuture(Region.Key key, Executor ex, Supplier<Region> build) {
         CompletableFuture<Region> f = regionCache.get(key);
         if (f != null) {
             return f;
@@ -174,7 +180,7 @@ public final class Geography {
         }
         ex.execute(() -> {
             try {
-                made.complete(regions.build(key, terrain, voices, config.seaShape(), names));
+                made.complete(build.get());
             } catch (Throwable t) {
                 regionCache.remove(key, made);
                 made.completeExceptionally(t);
@@ -435,8 +441,9 @@ public final class Geography {
     }
 
     /**
-     * As above, the sweep's region keys found on the pool's threads (a key is pure: Regions.keyAt, the dear part) and
-     * the regions built on this one in the sweep's order, so their names are claimed as they would be without a pool.
+     * As above, the sweep's region keys found on the pool's threads (a key is pure: Regions.keyAt, the dear part), then
+     * each new region's terrain read there too (Regions.draft: its probes and its peak's climb, #2479), and the regions
+     * built from those on this one in the sweep's order, so their names are claimed as they would be without a pool.
      * found hears the sweep's places whose key is found, of how many.
      */
     public List<Region> regionsWithin(int cx, int cz, int radius, Executor pool, Tally found) {
@@ -464,7 +471,19 @@ public final class Geography {
             }, pool));
         }
         CompletableFuture.allOf(work.toArray(CompletableFuture[]::new)).join();
-        return new LinkedHashSet<>(List.of(keys)).stream().map(this::region).toList();
+        List<Region.Key> distinct = List.copyOf(new LinkedHashSet<>(List.of(keys)));
+        Map<Region.Key, CompletableFuture<Regions.Draft>> drafts = new HashMap<>();
+        for (Region.Key k : distinct) {
+            if (!regionCache.containsKey(k)) {
+                drafts.put(k, CompletableFuture.supplyAsync(() -> regions.draft(k, terrain, config.seaShape()), pool));
+            }
+        }
+        CompletableFuture.allOf(drafts.values().toArray(CompletableFuture[]::new)).exceptionally(t -> null).join();
+        return distinct.stream().map(k -> {
+            CompletableFuture<Regions.Draft> d = drafts.get(k);
+            return d == null ? region(k)
+                    : regionFuture(k, Runnable::run, () -> regions.build(d.join(), voices, names)).join();
+        }).toList();
     }
 
     /** Every river and lake found on a sweep within radius of (cx, cz), nearest first. */
