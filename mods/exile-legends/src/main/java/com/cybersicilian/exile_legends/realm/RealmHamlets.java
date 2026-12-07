@@ -6,6 +6,8 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.ExileLegends;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import com.cybersicilian.exile.rules.realm.model.Site;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -18,7 +20,8 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * Raises the hamlets the world turn founded (docs/realms.md R4 step 2): once a hamlet's chunk and the eight round it
  * are loaded, it becomes a Commons town of a few settlers round a campfire, and grows by Commons' rules from there.
- * Nothing loads a chunk for it. A hamlet whose ground a town already holds joins that town instead.
+ * Nothing loads a chunk for it. A hamlet whose ground a town already holds joins that town instead. A settlement of the
+ * history planned here because a character took it as home keeps the history's name and folk.
  */
 final class RealmHamlets {
     /** Ticks between looks: the list is a few hamlets long. */
@@ -61,7 +64,13 @@ final class RealmHamlets {
         }
         List<String> taken = new ArrayList<>();
         towns.towns().forEach(t -> taken.add(t.settlement.name));
-        SettlementData.Town town = towns.found(level, ground, PlaceNamer.name(level, ground, taken));
+        // A settlement of the history (someone's home, RealmHomes) keeps its own name and folk.
+        long seed = level.getSeed();
+        Optional<Site> history = RealmHomes.site(level.getServer(), h.site());
+        String name = history.map(s -> RealmHomes.name(seed, s)).filter(n -> !n.isEmpty())
+                .orElseGet(() -> PlaceNamer.name(level, ground, taken));
+        SettlementData.Town town = towns.found(level, ground, name);
+        history.ifPresent(s -> town.settlement.folk.addAll(RealmHomes.folk(seed, s)));
         for (int i = 0; i < SETTLERS; i++) {
             Townsperson settler = new Townsperson(UUID.randomUUID(), null);
             settler.spawnPending = true;   // Commons' daily step places them at the centre

@@ -46,6 +46,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.effect.MobEffects;
@@ -76,7 +77,7 @@ public final class BestiaryPage {
 
     /** How wide the list of creatures is; the page takes the rest. */
     public static final int LIST = 118;
-    private static final int GUTTER = 16, ROW = 13, GAP = 4, STRIP_H = 54, WORDS_H = 40, HARM_H = 20, LOCK_H = 24, PLATE_MOST = 240, TEXT_GREEN = 0xFF3E6A2A;
+    private static final int HABIT_LINES = 3, GUTTER = 16, ROW = 13, GAP = 4, STRIP_H = 54, WORDS_H = 40, HARM_H = 20, LOCK_H = 24, PLATE_MOST = 240, TEXT_GREEN = 0xFF3E6A2A;
     private static final StudyInk STUDY = new StudyInk("bestiary");
     private static final Map<String, ItemLike> KINDS = new LinkedHashMap<>();
 
@@ -198,9 +199,10 @@ public final class BestiaryPage {
         STUDY.track(g, font, p.track(), x, top + 28, w, hot);
 
         int half = (w - 10) / 2;
-        List<FormattedCharSequence> habits = lines(font, habits(p), half), lore = lines(font, lore(p), half);
-        // the plates take what the words leave
         int traits = BestiaryEcology.traitsHeight(font, p, half), eco = BestiaryEcology.rowHeight(p);
+        // the words take no more than the smallest plates leave, the rest of a paragraph on hover (#1412); the plates take what the words leave
+        int most = Math.max(2, (bottom - top - 49 - 96 - STRIP_H - 2 * GAP - eco - 2) / font.lineHeight);
+        List<FormattedCharSequence> habits = clip(font, habits(p), half, HABIT_LINES), lore = clip(font, lore(p), half, most);
         int under = traits + (p.shows(Field.BEHAVIOUR) ? habits.size() * font.lineHeight : WORDS_H) + 2, words = Math.max(under + 18 + font.lineHeight, lore.size() * font.lineHeight) + 2;
         int y = top + 49, plateH = Math.max(96, Math.min(PLATE_MOST, bottom - y - STRIP_H - 2 * GAP - words - eco));
         int a = (w - GAP) * 66 / 100, cx = x + a + GAP, foot = y + plateH + GAP, poses = w * 34 / 100, bx = x + poses + GAP, b = w * 20 / 100, fx = bx + b + GAP;
@@ -231,10 +233,10 @@ public final class BestiaryPage {
         drops(g, font, p, fx, foot + 25, x1, hot);
 
         BestiaryEcology.traits(g, font, view, p, x, ty, half, search::find, hot);
-        if (frame(g, font, p, Field.BEHAVIOUR, x, ty + traits, half, WORDS_H, hot, false)) text(g, font, habits, x, ty + traits);
+        if (frame(g, font, p, Field.BEHAVIOUR, x, ty + traits, half, WORDS_H, hot, false)) text(g, font, habits, habits(p), x, ty + traits, half, hot);
         uses.row(g, p, model, links, x, ty + under, x + half, hot);
         BestiaryUses.neighbours(g, font, view, p, x, ty + under + 19, x + half, this::select, hot);
-        if (frame(g, font, p, Field.LORE, rx, ty, half, WORDS_H, hot, false)) text(g, font, lore, rx, ty);
+        if (frame(g, font, p, Field.LORE, rx, ty, half, WORDS_H, hot, false)) text(g, font, lore, lore(p), rx, ty, half, hot);
         if (eco > 0) BestiaryEcology.row(g, font, view, p, x, ey, x1, this::select, hot);
     }
 
@@ -250,8 +252,8 @@ public final class BestiaryPage {
         TaxonTooltips.systema().taxon(p.entity()).filter(t -> p.shows(Field.TAXON)).ifPresent(t ->
                 LedgerInk.text(g, font, Component.literal(t.toString()).withStyle(ChatFormatting.ITALIC), x, top + 13, FADED));
         MutableComponent kind = tr("bestiary.kind." + p.kind());
-        if (p.shows(Field.LEVEL)) kind.append(", ").append(tr("bestiary.level", p.level()));
         LedgerInk.right(g, font, kind.getString(), x1, top + 1, FADED);
+        if (p.shows(Field.LEVEL)) levelPips(g, font, p, x1 - font.width(kind) - 3, top, hot);
         int fx = x1;
         if (p.armour() > 0) fx = figure(g, font, p.armour(), fx, top + 12, "hud/armor_full", hot, "bestiary.armour");
         if (p.damage() > 0) {
@@ -263,6 +265,18 @@ public final class BestiaryPage {
         }
         if (p.health() > 0) figure(g, font, p.health(), fx, top + 12, "hud/heart/full", hot, "bestiary.health");
         g.fill(x, top + 23, x1, top + 24, PAPER_EDGE);
+    }
+
+    /**
+     * The level against yours as skull pips ending at {@code x1} (#2475, {@link com.cybersicilian.exile.rules.LevelGap}):
+     * grey below your band, white on it, yellow a band above, red two or more; the level shows on hover.
+     */
+    private static void levelPips(GuiGraphics g, Font font, Page p, int x1, int top, Hot hot) {
+        var read = com.cybersicilian.exile.rules.LevelGap.Read.values()[Math.max(0, Math.min(3, p.read()))];
+        ResourceLocation pip = com.cybersicilian.exile_core.combat.LevelPips.sprite(read);
+        int x = x1 - read.pips * 9;
+        for (int i = 0; i < read.pips; i++) g.blitSprite(pip, x + i * 9, top + 1, 8, 8);
+        hot.add(x, top, read.pips * 9, 10, null, List.of(tr("bestiary.level", p.level())));
     }
 
     /** A vanilla icon and its figure, right-aligned at {@code x1}; returns the next one's right edge. */
@@ -434,12 +448,20 @@ public final class BestiaryPage {
         return List.of(Component.translatable(Language.getInstance().has(account) ? account : p.lore()));
     }
 
-    private static List<FormattedCharSequence> lines(Font font, List<Component> paragraphs, int w) {
-        return paragraphs.stream().flatMap(c -> font.split(c, w).stream()).toList();
+    /** The paragraphs folded at {@code w}, no more than {@code most} lines; a cut one ends in an ellipsis. */
+    private static List<FormattedCharSequence> clip(Font font, List<Component> paragraphs, int w, int most) {
+        List<FormattedCharSequence> all = paragraphs.stream().flatMap(c -> font.split(c, w).stream()).toList();
+        if (all.size() <= most) return all;
+        List<FormattedCharSequence> out = new ArrayList<>(all.subList(0, most));
+        out.set(most - 1, FormattedCharSequence.composite(out.get(most - 1), FormattedCharSequence.forward("…", Style.EMPTY)));
+        return out;
     }
 
-    private static void text(GuiGraphics g, Font font, List<FormattedCharSequence> lines, int x, int y) {
+    /** Writes the lines; when they were cut short, the whole paragraph is their tooltip. */
+    private static void text(GuiGraphics g, Font font, List<FormattedCharSequence> lines, List<Component> whole, int x, int y, int w, Hot hot) {
         for (int i = 0; i < lines.size(); i++) g.drawString(font, lines.get(i), x, y + i * font.lineHeight, INK, false);
+        int all = whole.stream().mapToInt(c -> font.split(c, w).size()).sum();
+        if (all > lines.size()) hot.add(x, y, w, lines.size() * font.lineHeight, null, whole);
     }
 
     // ---- Names -------------------------------------------------------------------------------------------------

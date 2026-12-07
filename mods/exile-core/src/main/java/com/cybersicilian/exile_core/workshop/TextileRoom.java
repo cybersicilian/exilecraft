@@ -13,10 +13,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The textile room (#1188, docs/workshops.md): Tailoring's room, with the vanilla loom as its hub and no table. The
- * loom is worked as before (each pattern woven pays Tailoring, {@code mixin/LoomResultMixin}); the room is what touches
- * it, or touches a block that does, by the workshop tags {@code exile_core:workshop/textile/*}: Amendments' dye
- * cauldron ({@value #VAT}), Chipped's loom table and Let's Do's sewing kit, and storage. The room's one help: an item
+ * The textile room (#1188, docs/workshops.md): Tailoring's room, with Chipped's loom table as its hub (#2413: the
+ * vanilla loom is cut). The table's sides weave banners (each pattern woven pays Tailoring, {@code world/TableSides},
+ * {@code mixin/LoomResultMixin}); the room is what touches it, or touches a block that does, by the workshop tags
+ * {@code exile_core:workshop/textile/*}: Amendments' dye cauldron ({@value #VAT}), Let's Do's sewing kit, and storage. The room's one help: an item
  * dyed by hand at a dye vat in a room with a loom pays Tailoring XP ({@code mixin/DyeVatMixin}, the act
  * {@code exile_core:dye_vat}). Mixing dye into the water pays nothing; only dyeing a thing does.
  */

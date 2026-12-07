@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:workshop/joinery/bench",
+    "#exile_core:workshop/joinery/carpenters_table",
+    "#exile_core:workshop/joinery/press",
+    "#exile_core:workshop/joinery/arm",
+    "#exile_core:workshop/joinery/storage"
+  ]
+}

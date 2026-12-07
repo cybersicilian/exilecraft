@@ -6,31 +6,45 @@ import com.cybersicilian.exile.rules.sim.SpacetimeLink;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.world.prep.WorldPrep;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Optional;
 import net.minecraft.server.MinecraftServer;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
  * Installs the link to the simulation as {@code ExileServices.sim()} while a server runs, dedicated or integrated
- * (docs/spacetime.md). Its thread does the asking; a tick only takes in what has come back ({@link SimEvents}). With no
- * address in {@code config/exile_core-sim.toml} the link is off.
+ * (docs/spacetime.md). Its thread does the asking; a tick only takes in what has come back ({@link SimEvents}).
+ *
+ * <p>Each server has its own database, {@code exile-<uuid>}, holding its worlds' history and their economy; the
+ * server's {@code config/exile_core-sim.toml} names it, as {@code libs/exile-sim/new-server.sh} wrote it. With no
+ * address or database there, the link is off. The server's key for that database's gate is {@code EXILE_SIM_KEY} in
+ * its environment, else the first line of {@code exile-sim.key} in its game directory (also written by the script).
+ * {@code /exile sim setup} does the script's work from inside the game ({@link SimCommand}).
  */
 public final class SimSetup {
     private static final long RETRY_MS = 1_000;
+    /** The key file in the game directory: never in config/ or the pack. */
+    public static final String KEY_FILE = "exile-sim.key";
     private static final ModConfigSpec.ConfigValue<String> URL;
     private static final ModConfigSpec.ConfigValue<String> DATABASE;
     private static final ModConfigSpec SPEC;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        URL = b.comment("The SpacetimeDB server the world's politics and history live on, such as http://127.0.0.1:3198",
-                "(libs/exile-sim/module/local.sh). Blank: no simulation.").define("url", "");
-        DATABASE = b.define("database", "exile-sim");
+        URL = b.comment("The SpacetimeDB server this server's world database is on: https://maincloud.spacetimedb.com,",
+                "or http://127.0.0.1:3198 for libs/exile-sim/module/local.sh. Blank: no simulation.").define("url", "");
+        DATABASE = b.comment("This server's world database, exile-<uuid> (libs/exile-sim/new-server.sh writes both).",
+                "Blank: no simulation.").define("database", "");
         SPEC = b.build();
     }
 
@@ -47,6 +61,7 @@ public final class SimSetup {
         });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> poll(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> stop());
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> SimCommand.register(e.getDispatcher()));
     }
 
     /** Takes in what has come back; a tick does it, and whoever waits for the history before the first tick. */
@@ -54,13 +69,49 @@ public final class SimSetup {
         if (live != null) live.poll(SimEvents.on(server));
     }
 
+    /** Where this server's world database is. */
+    public record Target(String url, String database) {
+    }
+
+    /** This server's world database, or none when the config names none. */
+    public static Optional<Target> target() {
+        String url = URL.get().strip(), database = DATABASE.get().strip();
+        return url.isEmpty() || database.isEmpty() ? Optional.empty() : Optional.of(new Target(url, database));
+    }
+
+    /** The server's key for its database's gate: its environment's, else its key file's; blank when it has none. */
+    public static String key() {
+        String env = System.getenv("EXILE_SIM_KEY");
+        if (env != null && !env.isBlank()) return env.strip();
+        Path file = FMLPaths.GAMEDIR.get().resolve(KEY_FILE);
+        try {
+            return Files.isReadable(file) ? Files.readString(file).lines().findFirst().orElse("").strip() : "";
+        } catch (IOException e) {
+            ExileCore.LOGGER.warn("Can't read {}: {}", file, e.toString());
+            return "";
+        }
+    }
+
+    /** Names this server's world database in its config, saves it, and links the running server to it now. */
+    static void configure(MinecraftServer server, Target t) {
+        URL.set(t.url());
+        DATABASE.set(t.database());
+        SPEC.save();
+        start(server);
+    }
+
+    /** Whether the history link is running on this server. */
+    static boolean linked() {
+        return live != null;
+    }
+
     private static void start(MinecraftServer server) {
         stop();
-        String url = URL.get().strip();
-        String database = DATABASE.get().strip();
-        if (url.isEmpty()) return;
+        Target t = target().orElse(null);
+        if (t == null) return;
         SimData data = SimData.get(server);
-        live = new SimClient(token -> new SpacetimeLink(url, database, token), data.last(), ExileCore.LOGGER::warn, RETRY_MS);
+        live = new SimClient(token -> new SpacetimeLink(t.url(), t.database(), token), data.last(), ExileCore.LOGGER::warn,
+                RETRY_MS, SimSetup::key);
         data.follow(live);
         ExileServices.installSim(live);
     }

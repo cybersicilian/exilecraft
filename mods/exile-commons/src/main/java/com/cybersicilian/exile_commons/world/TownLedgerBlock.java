@@ -77,16 +77,20 @@ public final class TownLedgerBlock extends FacingEntityBlock implements Part.Par
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    /** The drawer, empty-handed: your account at this town goes into your purse. */
+    /**
+     * The drawer, empty-handed: your account at this town goes into your purse. Sneaking, a house's officer or leader
+     * draws its house's purse instead (docs/companies.md § The house).
+     */
     private static void withdraw(ServerLevel level, net.minecraft.server.level.ServerPlayer player, BlockPos pos) {
         SettlementData data = SettlementData.get(level.getServer());
+        java.util.UUID account = com.cybersicilian.exile_core.company.Fellows.purse(player, true).orElse(Characters.id(player));
         data.townAt(level, pos).ifPresentOrElse(town -> {
-            long have = data.balance(town, Characters.id(player));
+            long have = data.balance(town, account);
             if (have <= 0) {
                 Cue.no(player, pos);
                 return;
             }
-            town.accounts.remove(Characters.id(player));
+            town.accounts.remove(account);
             data.setDirty();
             com.cybersicilian.exile_core.purse.Purse.add(player, have);
             move(level, pos, DRAWER);

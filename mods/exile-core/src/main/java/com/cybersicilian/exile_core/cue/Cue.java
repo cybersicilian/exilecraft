@@ -103,6 +103,7 @@ public final class Cue {
         });
         CueCommand.init();
         Marks.listen();
+        Dialogues.init();
     }
 
     // ---- Words that belong to the world (see Words) ----------------------------------------------------------

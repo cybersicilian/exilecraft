@@ -87,6 +87,16 @@ public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine
 
         tryApplyPendingRecipe();
         retune(pendingPace);
+        resite();
+    }
+
+    /** Re-reads the site pace ({@link MachinePace#site}) over its blocks: its own, and a multiblock's fillers. */
+    public void resite() {
+        if (machine == null || !(level instanceof ServerLevel serverLevel)) return;
+        List<BlockPos> footprint = new java.util.ArrayList<>();
+        footprint.add(getBlockPos());
+        if (this instanceof io.github.stainlessstasis.manifold.multiblock.MultiblockControllerAccess mb) footprint.addAll(mb.getMultiblockFillerPositions());
+        machine.setSitePace(MachinePace.site(serverLevel, footprint));
     }
 
     /**
@@ -96,6 +106,7 @@ public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine
     public void retune(double pace) {
         if (machine == null) pendingPace = Math.max(pendingPace, pace);
         else if (pace > machine.getPace()) machine.setPace(pace);
+        resite();
     }
 
     public void setPendingRecipe(ResourceLocation recipeId) {
@@ -126,6 +137,7 @@ public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine
     public void onNeighborChanged() {
         if (level instanceof ServerLevel serverLevel) {
             relink(FactoryNetwork.get(serverLevel));
+            resite();
         }
     }
 

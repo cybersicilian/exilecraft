@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
 import com.cybersicilian.exile_core.house.Buildings;
+import com.cybersicilian.exile_core.scene.Scenes;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.Privileged;
@@ -20,6 +21,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -88,6 +90,9 @@ public final class PlaceDiscovery {
         // credited in its stead; the generated region under it is neither (docs/grove-of-einhar.md).
         Optional<Privileged> held = PrivilegedPlaces.at(pos.getX(), pos.getZ());
         String heldKey = held.map(Privileged::owner).orElse(null);
+        if (was.held() != null && !was.held().equals(heldKey)) {
+            left(player, was.held());
+        }
         if (held.isPresent()) {
             Privileged p = held.get();
             regionName = p.name();
@@ -171,6 +176,22 @@ public final class PlaceDiscovery {
         }
     }
 
+    /**
+     * Walking out of a privileged place plays its leaving scene, the first time only (the scene's {@code "seen": 0};
+     * Scenes keeps who has seen it), once it is safe to take the view, looking away from the place's centre: out of
+     * the Grove of Einhar, over the world ahead (Ian, 2026-12-03).
+     */
+    private static void left(ServerPlayer player, String owner) {
+        for (Privileged p : PrivilegedPlaces.places()) {
+            ResourceLocation scene = p.owner().equals(owner) && p.leaving() != null ? ResourceLocation.tryParse(p.leaving()) : null;
+            if (scene != null && Scenes.exists(scene)) {
+                Scenes.playWhenSafe(player, scene, at -> Scenes.Anchor.at(at.position(),
+                        (float) Math.toDegrees(Math.atan2(p.x() + 0.5 - at.getX(), at.getZ() - p.z() - 0.5))), (at, played) -> {
+                        });
+            }
+        }
+    }
+
     private static PlaceSync.Building building(ServerPlayer player) {
         return Buildings.at(player).map(b -> new PlaceSync.Building(b.key(), b.what(), b.owner())).orElse(PlaceSync.Building.NONE);
     }
@@ -218,11 +239,13 @@ public final class PlaceDiscovery {
     private static List<PlaceSync.Mark> marks(ServerPlayer player, BlockPos pos) {
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         List<PlaceSync.Mark> out = new ArrayList<>();
+        // Navigation's flat bonus: up to twice as far (docs/progression/skills-niche-12.md).
+        double range = MARK_RANGE * (1 + com.cybersicilian.exile_core.skills.ExileSkills.bonus(player, "navigation.distance_found_places"));
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
             int x = e.getInt("x");
             int z = e.getInt("z");
-            if (Math.abs(x - pos.getX()) <= MARK_RANGE && Math.abs(z - pos.getZ()) <= MARK_RANGE) {
+            if (Math.abs(x - pos.getX()) <= range && Math.abs(z - pos.getZ()) <= range) {
                 out.add(new PlaceSync.Mark("village".equals(e.getString("kind")) ? "village" : "landmark", x, z));
             }
         }

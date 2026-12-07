@@ -45,7 +45,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class Drainage {
     static final ResourceLocation CONFIG = ExileWilderness.id("drainage/overworld.json");
     /** Bump when the plan reads the land differently, so cached readings are dropped. */
-    private static final int VERSION = 3; // 2: the surface from the final density; 3: flat_cache at y = 0, as chunk fill
+    private static final int VERSION = 4; // 2: the surface from the final density; 3: flat_cache at y = 0, as chunk fill;
+    // 4: interpolated between the noise cells' corners, as chunk fill (#1619)
 
     private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ExileWilderness.MODID);
     public static final DeferredHolder<Feature<?>, DrainageFeature> FEATURE = FEATURES.register("drainage", DrainageFeature::new);
@@ -202,7 +203,7 @@ public final class Drainage {
                 check.setPriority(Thread.MIN_PRIORITY);
                 check.start(); // a log line only: the plan doesn't wait on it
             }
-            Channel channel = new Channel(plan, seed);
+            Channel channel = new Channel(plan, seed, land::surfaceNear);
             return Optional.of(new Planned(channel, Watercourses.of(channel, config.riverArea()), config, ms, cached));
         } catch (RuntimeException ex) {
             READ.end();

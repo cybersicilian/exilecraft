@@ -123,6 +123,8 @@ public final class CryoWake {
             BlockPos at = be.getBlockPos();
             Scenes.play(WAKE_SCENE, Scenes.Anchor.at(new Vec3(at.getX() + 0.5, at.getY() + 0.07, at.getZ() + 0.5),
                     be.facing().toYRot()), List.of(player), null);
+            // The hall's old Caretaker limps over to meet them, and greets them as the scene hands over.
+            CaretakerEntity.attend(overworld, at, be.facing(), player);
         }
     }
 

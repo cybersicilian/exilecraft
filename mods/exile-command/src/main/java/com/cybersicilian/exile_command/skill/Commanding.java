@@ -1,16 +1,15 @@
 package com.cybersicilian.exile_command.skill;
 
-import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CoreSkills;
 import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.post.Alarms;
+import com.cybersicilian.exile_command.post.Battles;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.squad.SquadTowns;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -64,8 +63,6 @@ public final class Commanding {
     static final String INVADER = "exile_legends_invasion";
     /** A battle's training counts this many hostiles felled at most. */
     static final int BATTLE_MOST = 5;
-    /** Hostiles felled in each town at battle, by anyone; its end turns the count into training. Only towns at battle. */
-    private static final Map<UUID, Integer> FELLED = new HashMap<>();
 
     private Commanding() {
     }
@@ -119,18 +116,12 @@ public final class Commanding {
     }
 
     /**
-     * The town's alarm moved ({@code post/Alarms}). When a battle begins, the hostiles felled in the town start to be
-     * counted. When it ends, every commander at the town's post trains, more for more felled. A battle where nothing
-     * fell (a bell rung for nothing) trains no one.
+     * The town's alarm moved ({@code post/Alarms}); {@code ended} is the battle that just ended, as {@code post/Battles}
+     * tallied the hostiles felled in the town. Every commander at the town's post trains, more for more felled. A
+     * battle where nothing fell (a bell rung for nothing) trains no one.
      */
-    public static void alarmMoved(ServerLevel level, UUID town, Alarm.State was, Alarm.State next) {
-        if (next == Alarm.State.BATTLE) {
-            FELLED.putIfAbsent(town, 0);
-            return;
-        }
-        if (was != Alarm.State.BATTLE) return;
-        int felled = FELLED.getOrDefault(town, 0);
-        FELLED.remove(town);
+    public static void alarmMoved(ServerLevel level, UUID town, @Nullable Battles.Report ended) {
+        int felled = ended == null ? 0 : ended.felled();
         if (felled == 0) return;
         for (Map.Entry<UUID, Sessions.Session> e : Sessions.open().entrySet()) {
             if (e.getValue().dimension() != level.dimension() || !Alarms.town(level, e.getValue().post()).equals(town)) continue;
@@ -164,9 +155,6 @@ public final class Commanding {
             return;
         }
         boolean raider = raider(dead);
-        if (!FELLED.isEmpty() && (raider || dead instanceof Enemy) && dead.level() instanceof ServerLevel level) {
-            FELLED.computeIfPresent(Alarms.town(level, dead.blockPosition()), (town, n) -> n + 1);
-        }
         if (!(e.getSource().getEntity() instanceof PathfinderMob unit) || !unit.isAlive()) return;
         ServerPlayer p = giver(unit);
         if (p == null || !(raider || dead instanceof Enemy)) return;

@@ -25,8 +25,9 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  *   <li>a <b>cart shed</b>: open to the road, timber posts and a beam, its roof half fallen in, hay and a barrel;</li>
  *   <li>a <b>shrine</b>: a stepped plinth, a broken column, two candles long out;</li>
  *   <li>a <b>colonnade</b>: four columns along the road, two still bearing their lintel, one fallen;</li>
- *   <li>the <b>geode</b>: a boulder of smooth basalt split open to the road, calcite inside it and a lining of
- *       depleted Resonance crystal, the Resonance in it long gone, clusters still standing in the hollow.</li>
+ *   <li>the <b>geode</b>: a boulder of smooth basalt sunk half into the ground (Ian, 2026-12-03) and split open to
+ *       the road, calcite inside it and a lining of depleted Resonance crystal, the Resonance in it long gone,
+ *       clusters still standing in the hollow, whose floor dips below the road's.</li>
  * </ul>
  */
 final class WakeRuins {
@@ -41,6 +42,15 @@ final class WakeRuins {
         }
     }
 
+    /**
+     * The rows the four ruins' middles are meant for, counted from the road's first row. The road is laid first, to
+     * the land, and each ruin then takes the row nearest its own where the road runs level ({@link WakeRoad}).
+     */
+    static final int[] MIDDLES = {18, 27, 37, 45};
+    /** Which side of the road each site stands on (+1 east), alternating. */
+    static final int[] SIDES = {-1, 1, -1, 1};
+    /** How many rows each site's pad runs either way from its middle; the second is the geode's. */
+    static final int[] HALVES = {3, 5, 3, 3};
     /** The farthest any pad reaches from the road's middle. */
     static final int OUT = WakeRoad.VERGE + Kind.GEODE.out;
     private static final double GEODE_R = 5.5;
@@ -66,8 +76,11 @@ final class WakeRuins {
     private WakeRuins() {
     }
 
-    /** The sites along the road, alternating sides, given the road's full-block level at each row. */
-    static List<Site> sites(FoundryBuilder b, IntUnaryOperator base) {
+    /**
+     * The sites along the road, alternating sides, their middles at the given rows (counted from the road's first),
+     * given the road's full-block level at each row.
+     */
+    static List<Site> sites(FoundryBuilder b, int[] middles, IntUnaryOperator base) {
         Kind[] pool = {Kind.WAYSTATION, Kind.CART_SHED, Kind.SHRINE, Kind.COLONNADE};
         for (int i = pool.length - 1; i > 0; i--) {
             int j = b.roll(i, 0, 1843, i + 1);
@@ -75,13 +88,13 @@ final class WakeRuins {
             pool[i] = pool[j];
             pool[j] = t;
         }
-        int s = WakeRoad.START;
-        return List.of(site(pool[0], -1, s + 18, 3, base), site(Kind.GEODE, 1, s + 27, 5, base),
-                site(pool[1], -1, s + 37, 3, base), site(pool[2], 1, s + 45, 3, base));
-    }
-
-    private static Site site(Kind kind, int side, int zc, int half, IntUnaryOperator base) {
-        return new Site(kind, side, zc, half, base.applyAsInt(zc));
+        Kind[] kinds = {pool[0], Kind.GEODE, pool[1], pool[2]};
+        Site[] sites = new Site[kinds.length];
+        for (int i = 0; i < kinds.length; i++) {
+            int zc = WakeRoad.START + middles[i];
+            sites[i] = new Site(kinds[i], SIDES[i], zc, HALVES[i], base.applyAsInt(zc));
+        }
+        return List.of(sites);
     }
 
     static void build(FoundryBuilder b, Site s) {
@@ -257,14 +270,14 @@ final class WakeRuins {
         }
     }
 
-    /** The open geode: a basalt boulder split along the road, its lining depleted Resonance crystal. */
+    /** The open geode: a basalt boulder sunk to its middle and split along the road, lined with depleted Resonance. */
     private static void geode(FoundryBuilder b, Site s) {
         int mid = s.kind().out / 2;
-        int lift = 4; // the hollow's middle, over the pad
+        int lift = 0; // the hollow's middle, at the pad: the lower half is in the ground
         BlockState crystal = FrontierRegistries.DEPLETED_RESONANCE_CRYSTAL.get().defaultBlockState();
         for (int u = mid; u < s.kind().out; u++) { // the half toward the road is gone: it opens to it
             for (int v = -s.half(); v <= s.half(); v++) {
-                for (int dy = -2; dy <= lift + 6; dy++) {
+                for (int dy = lift - 6; dy <= lift + 6; dy++) {
                     double d = Math.sqrt((u - mid) * (u - mid) + (dy - lift) * (dy - lift) + v * v);
                     if (d > GEODE_R) {
                         continue;
@@ -277,7 +290,7 @@ final class WakeRuins {
         }
         for (int u = mid; u < s.kind().out; u++) { // clusters on the lining, standing into the hollow
             for (int v = -s.half(); v <= s.half(); v++) {
-                for (int dy = 0; dy <= lift + 3; dy++) {
+                for (int dy = lift - 3; dy <= lift + 3; dy++) {
                     double d = Math.sqrt((u - mid) * (u - mid) + (dy - lift) * (dy - lift) + v * v);
                     if (d > GEODE_R - 3 || roll(b, s, u, v * 31 + dy, 3) != 0) {
                         continue;

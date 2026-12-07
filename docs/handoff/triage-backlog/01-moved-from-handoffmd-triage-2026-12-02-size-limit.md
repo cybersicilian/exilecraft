@@ -1,5 +1,40 @@
 [← Triage backlog (index)](../triage-backlog.md)
 
+## Moved from HANDOFF.md Triage (2026-12-03, boss limbs)
+
+- Agents (one game slot): #1711 small: Barrens petrified trunks in the `ring-biomes` Lens tour, screenshots.
+- Agents (one game slot): [#1423](https://github.com/cybersicilian/exilecraft/issues/1423) small: the world check in its last comment; done when a succession is told, a hamlet raised and a rumour pins a place.
+- Agents (one game slot): [#1789](https://github.com/cybersicilian/exilecraft/issues/1789) small: one client look at the F3 roll, compass bar and outline atlas; done when its list is seen.
+- Agents (one game slot): [#1858](https://github.com/cybersicilian/exilecraft/issues/1858) small: one client look at the wheelbarrow (push, tip, per-wood paint) and a town yard with townsfolk wheeling barrows; done when its seven steps are seen.
+- Agents (one game slot): [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) small: see the levels and the room sketch on the Home page (home tour stops levels to turned), then a showing from the talk box; done when its boxes are ticked.
+- Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) small: look at it in a client; done when its checks are seen.
+- Agents: [#2161](https://github.com/cybersicilian/exilecraft/issues/2161) medium: Vohr's and the Orrery's death clips still clip (up to 1.2 px) and jerk (up to 39°); done when `boss_checks.py` is clean for both and no added turn jerks past about 10°.
+
+## Moved from HANDOFF.md Triage (2026-12-03, boss deaths)
+
+- Agents (one game slot): [#71](https://github.com/cybersicilian/exilecraft/issues/71) small: `(cd mods/exile-lens && ../../gradlew runClient -PlensTour=redwoods)` after `build.py :exile-wilderness:jar`; done when the tour finds a grove (no "isn't in the overworld's climate map" for the grove and the three other swap biomes), the shots show great and elder trees, and a 7x7 sapling square grows an elder.
+
+## Moved from HANDOFF.md Triage (2026-12-03, Skald P0)
+
+- Human (Ian): [#1877](https://github.com/cybersicilian/exilecraft/issues/1877) small: look at a wild bee nest in game; done when its four checks hold.
+- Human (Ian): [#79](https://github.com/cybersicilian/exilecraft/issues/79) small: on the server host with `TYPESAFE_API_KEY`, run `java -cp exile_core-<version>.jar com.cybersicilian.exile.rules.judge.JevLiveCheck --probe-rejection` (mods/exile-core/README.md); done when it prints PASS. Blocked until a server host is chosen.
+- Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk; level up, #1816); agents fix what he reports.
+
+## Moved from HANDOFF.md Triage (2026-12-03, sea lanes)
+
+- Human (Ian): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: open the Bestiary in the playtest (no tours); done when the page, notes, filters, traits and folds look right.
+- Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
+
+## Moved from HANDOFF.md Triage (2026-12-03, history realm roads)
+
+- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
+- Human (Ian): [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) small: once the playtest runs 5992a4e5 or later, a new character: Landfall shows Awake and Stockpile, an unearned node lists its +/x steps, the Wayfinder names a useful next step; agents fix what he reports.
+
+## Moved from HANDOFF.md Triage (2026-12-03, Commanding)
+
+- Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
+- Human (Ian): [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) small: look at the species in a client; agents fix what he reports.
+
 ## Moved from HANDOFF.md Triage (2026-12-03, Command Post alarm)
 
 - Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: judge the new Exploration pace (52f30e34) on the server.

@@ -2,7 +2,7 @@
   "entity": "endermanoverhaul:cave_enderman",
   "kind": "monster",
   "act": 3,
-  "level": 30,
+  "level": 300,
   "habitat": [
     "#endermanoverhaul:cave_spawns"
   ],

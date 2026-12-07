@@ -192,20 +192,24 @@ inventory change. CelesTech's implant table is not hooked yet. No judge call: th
 
 ## Vanity (2026-11-29)
 
-Cosmetic slots in every inventory menu. Four vanity places (head, chest, legs, feet) mirror the armour rows and a
-cape place holds a cloak, each with its row's dye slot; what sits in a vanity place is drawn instead of the armour
-under it and gives nothing. Each view places them by its `vanity/VanityLayout` (#1564):
+Cosmetic slots in every inventory menu. Four vanity places (head, chest, legs, feet) mirror the armour rows, four
+more stand beside them (face, neck, waist, hands; 2026-12-03) for what armour has no slot for, and a cape place holds a
+cloak, each with its row's dye slot; what sits in a vanity place is drawn instead of the armour under it and gives
+nothing. Each place has an eye left of it that hides its row (`VanityHidePayload`, the `Hidden` bits of
+`VanityItems`): a hidden row draws nothing, not even the armour under it, and still gives its resistances. Each view places them by its `vanity/VanityLayout` (#1564):
 
-- Exile's inventory (`ExileInventoryMenu`, what survival opens): a two-column strip right of the panel, each place
-  beside its armour row with its dye, the cape's pair last (`InventoryLayout.VANITY`).
+- Exile's inventory (`ExileInventoryMenu`, what survival opens): a four-column strip right of the panel, each place
+  beside its armour row with its dye, the places beside the armour in the second pair of columns, the cape's pair last
+  (`InventoryLayout.VANITY`, `VanityLayout.strip`).
 - A worn backpack's (`PackInventoryMenu`): the same strip beside the body band for the four body rows (the band holds
   four; Sophisticated's settings tabs start below it), the cape's pair in the band's free row under the arrow and result.
-- Vanilla's (`InventoryMenuVanityMixin`, rarely shown now): the places right of the narrowed preview, the dyes left of
+- Vanilla's (`InventoryMenuVanityMixin`, rarely shown now; no room for the face, neck, waist and hand places, whose
+  slots are inactive there): the places right of the narrowed preview, the dyes left of
   them, the cape's pair under the crafting grid and the offhand moved beside it (152,62). Its recipe-book button,
   which stood over the cape's dye, is gone (the Ledger shows recipes; `InventoryScreenDyeMixin`).
 
 - Storage: the `exile_core:vanity` attachment (`vanity/VanityItems`, copied on death), read through
-  `VanityContainer` by ten slots (`Vanity.slots`) each menu adds after its own, so none of its indices move.
+  `VanityContainer` by eighteen slots (`Vanity.slots`) each menu adds after its own, so none of its indices move.
   Shift-click is one rule for all three (`Vanity.quickMove`): out of a vanity or dye slot to the bag; from the bag a
   vanity-only cosmetic or a cloak to its free place, a dye to the first empty dye slot, one per click. A double-click
   gathering a stack leaves them alone. The creative inventory leaves the slots out (it lays slots out by index).
@@ -216,24 +220,27 @@ under it and gives nothing. Each view places them by its `vanity/VanityLayout` (
   `VanityPayload` sends a player's vanity to everyone tracking them on start-tracking and on every change.
 - Cloaks: `exile_core:cloak` carries a banner's `base_color` and `banner_patterns`. Design the banner at the loom,
   then craft it with one `#exile_core:cordage` (special recipe `exile_core:cloak`). `CloakLayer` draws the banner flag
-  at cape size with vanilla's cape motion; a worn cloak hides the account cape. Cloaks are `#exile_core:capes`, the
+  at cape size with vanilla's cape motion; a worn cloak hides the account cape. Shears recut it (special recipe
+  `exile_core:cloak_cut`, the shears kept): cape, short, long, mantle, wide, round again (`CloakItem.Cut`, the
+  `exile_core:cloak_cut` component). Cloaks are `#exile_core:capes`, the
   only thing the cape slot takes.
-- Clothes ([docs/characters.md](../../docs/characters.md) § The Clothes page): 48 items for the other four places
+- Clothes ([docs/characters.md](../../docs/characters.md) § The Clothes page): 157 items for the other eight places
   (`Clothes`, read from `exile_core/clothes.json` in the jar; `ClothesItem`, using one wears it; `DyeClothesRecipe`).
   `ClothesLayer` draws them as three-dimensional meshes (`look/client/WornMesh`), each row in its dye. Written by
   `tools/skins/clothes.py`.
 - `#exile_core:vanity_only` (written by the fauna generator): the clothes, and cosmetic hats and hoods from the mob mods. Put on as
   armour, one moves to its vanity place, or back to the bag if that place is full.
-- `VanityGameTest`: the menu has the ten slots after vanilla's with the offhand moved; survival's inventory has them
+- `VanityGameTest`: the menu has the eighteen slots after vanilla's with the offhand moved; survival's inventory has them
   last and shift-clicks a dye into the first empty dye slot, a cloak onto the back, never a helmet into a vanity
   place, and a dye back out; vanity is shown over armour and only cloaks go on the back; a banner plus cordage makes
-  a cloak of its design.
+  a cloak of its design, and shears recut it; a hidden row shows nothing; the places beside the armour take their own
+  clothes.
 - Not checked in a client yet: the slot frames, the cloak's look (pattern side and mirroring), and how other players
   see it.
 
 ## Wearable dyes (2026-12-01)
 
-Five dye slots, one per vanity row, and the `exile_core:wearable_dye` vial ([docs/dyes.md](../../docs/dyes.md), #1534,
+Nine dye slots, one per vanity row, and the `exile_core:wearable_dye` vial ([docs/dyes.md](../../docs/dyes.md), #1534,
 #1535). The kinds are data written by `tools/progression/gen_dyes.py`; the vial art by `tools/textures/layered_drafts.py`.
 
 - `vanity/dye/Dyes`: registration (item, `dye_kind` and `dye_blend` components, the blend recipe, the synced

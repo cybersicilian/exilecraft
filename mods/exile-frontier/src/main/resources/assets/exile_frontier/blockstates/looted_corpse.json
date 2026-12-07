@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "exile_frontier:block/looted_corpse" },
+    "facing=east": { "model": "exile_frontier:block/looted_corpse" },
+    "facing=south": { "model": "exile_frontier:block/looted_corpse" },
+    "facing=west": { "model": "exile_frontier:block/looted_corpse" }
+  }
+}

@@ -23,7 +23,9 @@ public enum Task {
     /** A guard running to the nearest alarm bell to ring it: it saw an invader. */
     RINGING,
     /** A townsperson walking back toward home under an alert. */
-    HOMEWARD;
+    HOMEWARD,
+    /** A guard standing or walking the guard post a commander set (#1923). */
+    ON_POST;
 
     public static final StreamCodec<ByteBuf, Task> STREAM_CODEC = ByteBufCodecs.idMapper(i -> values()[i], Task::ordinal);
 

@@ -1,9 +1,18 @@
 # The Ender Dragon
 
 **Rung / act / level band:** rung 8 / Act 8 / levels 65-75 (the dragon is level 72). **Fight:** 4 minutes, 2 phases
-(a third in Dissonant). **Status:** new (a rework of the vanilla Ender Dragon).
+(a third in Dissonant). **Status:** new (a rework of the vanilla Ender Dragon, on YUNG's Better End Island; #2295).
 **Signature verb:** haul it out of the sky: harpoon the dragon from the artificers' Seal winches and crank it down
 together, because it only takes full damage pinned to the ground.
+
+## The base: YUNG's Better End Island (Ian, 2026-12-05, by card on #2372)
+
+The fight is built on YUNG's Better End Island. It is the arena and its structures: the island's shape, the ten
+pillars and their cages, the exit portal and the tower round it. The arena builder captures the pillars as templates
+at first wake (Summon and arena), places the four Seal winches on that ground, and restores it from those templates.
+We add the winches, the Seal ceiling and the fight. Its code and assets are not copied: the mod is used as installed,
+through its config and, only where needed, a mixin. Any of its settings that change the dragon fight itself
+(respawning, crystals, drops) are set so this plan's rules hold, and #2295's route spike lists them first.
 
 ## Who it is
 

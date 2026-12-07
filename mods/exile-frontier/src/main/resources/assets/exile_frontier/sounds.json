@@ -34,5 +34,33 @@
       {"name": "exile_frontier:block/cryopod/hiss_1", "volume": 0.4, "pitch": 1.4},
       {"name": "exile_frontier:block/cryopod/hiss_2", "volume": 0.4, "pitch": 1.4}
     ]
+  },
+  "entity.selenarch.rise": {
+    "subtitle": "subtitles.exile_frontier.entity.selenarch.rise",
+    "sounds": ["exile_frontier:entity/selenarch/rise"]
+  },
+  "entity.selenarch.charge": {
+    "subtitle": "subtitles.exile_frontier.entity.selenarch.charge",
+    "sounds": ["exile_frontier:entity/selenarch/charge"]
+  },
+  "entity.selenarch.skid": {
+    "subtitle": "subtitles.exile_frontier.entity.selenarch.skid",
+    "sounds": ["exile_frontier:entity/selenarch/skid"]
+  },
+  "entity.selenarch.fall": {
+    "subtitle": "subtitles.exile_frontier.entity.selenarch.fall",
+    "sounds": ["exile_frontier:entity/selenarch/fall"]
+  },
+  "entity.selenarch.land": {
+    "subtitle": "subtitles.exile_frontier.entity.selenarch.land",
+    "sounds": ["exile_frontier:entity/selenarch/land"]
+  },
+  "entity.selenarch.ring": {
+    "subtitle": "subtitles.exile_frontier.entity.selenarch.ring",
+    "sounds": ["exile_frontier:entity/selenarch/ring"]
+  },
+  "entity.selenarch.death": {
+    "subtitle": "subtitles.exile_frontier.entity.selenarch.death",
+    "sounds": ["exile_frontier:entity/selenarch/death"]
   }
 }

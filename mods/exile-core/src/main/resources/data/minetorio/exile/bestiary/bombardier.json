@@ -2,7 +2,7 @@
   "entity": "minetorio:bombardier",
   "kind": "monster",
   "act": 6,
-  "level": 45,
+  "level": 450,
   "habitat": [
     "minecraft:overworld",
     "minetorio:biter_dimension"

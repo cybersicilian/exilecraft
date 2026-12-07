@@ -45,11 +45,12 @@ import org.jetbrains.annotations.Nullable;
  * <p>A hint about a diegetic process ({@code "tooltip": true}; Ian, 2026-12-02: "For diegetic processes, you should
  * show in game tooltips for the first time the player encounters them", "I'd like them to appear in space") also
  * stands in the world that once, as a card by the thing it tells of ({@link HintTip}; drawn by
- * {@code hints/client/HintCards}). A trigger fired with a {@link HintTip.Where} says which thing that is.
+ * {@code hints/client/HintCards}). A trigger fired with a {@link HintTip.Where} says which thing that is. The How-to
+ * key (H) stands a looked-at block's cards again, or else the last card shown ({@link HowTo}).
  *
  * <p>Core fires these triggers ({@link HintEvents}): {@code pickup} and {@code craft} and {@code eat} (subject: the
  * item), {@code place} and {@code look} (subject: the block; {@code look} when the crosshair first rests on it within
- * reach), {@code stockpile} (a stockpile formed; subject {@code exile_core:stockpile}), {@code night}, {@code hungry}
+ * reach), {@code look_entity} (subject: the creature or vehicle the crosshair first rests on), {@code stockpile} (a stockpile formed; subject {@code exile_core:stockpile}), {@code night}, {@code hungry}
  * and {@code respawn} (no subject). Other mods fire their own with {@link #fire(ServerPlayer, String, String)}, such as
  * Frontier's {@code exile_frontier:wake} (subject: the Iteration). The Ledger's Diary lists every hint seen, newest
  * first.
@@ -94,7 +95,10 @@ public final class ExileHints {
     public static void init(IEventBus modBus, ModContainer container) {
         ATTACHMENTS.register(modBus);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
-                .playToClient(HintTip.TYPE, HintTip.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onTip.accept(msg))));
+                .playToClient(HintTip.TYPE, HintTip.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onTip.accept(msg)))
+                .playToServer(HowTo.TYPE, HowTo.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) HowTo.recall(p);
+                })));
         container.registerConfig(ModConfig.Type.COMMON, SPEC, "exile_core-hints.toml");
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(HintTable.INSTANCE));
         NeoForge.EVENT_BUS.register(new HintEvents());
@@ -160,18 +164,35 @@ public final class ExileHints {
         fire(player, trigger, blockMatcher(state), 1, HintTip.Where.titled(state.getBlock().getName()));
     }
 
-    /** The same, for a block at {@code pos}: a tooltip hint it fires stands over that block. */
+    /**
+     * The same, for a block at {@code pos}: a tooltip hint it fires stands over that block. A block of a formed machine
+     * also answers {@code formed:<definition>} (#2457), so a hint can name one machine rather than every formed part.
+     */
     public static void fire(ServerPlayer player, String trigger, BlockState state, BlockPos pos) {
-        fire(player, trigger, blockMatcher(state), 1, HintTip.Where.of(state, pos));
+        Predicate<String> matches = blockMatcher(state);
+        String formed = com.cybersicilian.exile_core.multiblock.form.FormedParts.master(player.level(), pos)
+                .map(m -> "formed:" + m.definition()).orElse(null);
+        if (formed != null) matches = matches.or(m -> m.startsWith("formed:") && HintBook.glob(m, formed));
+        fire(player, trigger, matches, 1, HintTip.Where.of(state, pos));
     }
 
-    private static Predicate<String> blockMatcher(BlockState state) {
+    static Predicate<String> blockMatcher(BlockState state) {
         String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
         return m -> {
             if (!m.startsWith("#")) return HintBook.glob(m, id);
             ResourceLocation tag = ResourceLocation.tryParse(m.substring(1));
             return tag != null && state.is(TagKey.create(Registries.BLOCK, tag));
         };
+    }
+
+    /** Fires a trigger for a creature or vehicle: matches are entity type ids, globs or {@code #entity_type} tags; a card stands by it. */
+    public static void fire(ServerPlayer player, String trigger, net.minecraft.world.entity.Entity entity) {
+        String id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
+        fire(player, trigger, m -> {
+            if (!m.startsWith("#")) return HintBook.glob(m, id);
+            ResourceLocation tag = ResourceLocation.tryParse(m.substring(1));
+            return tag != null && entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, tag));
+        }, 1, HintTip.Where.of(entity));
     }
 
     /** Fires a trigger; {@code matches} answers each hint's match pattern. */
@@ -221,13 +242,21 @@ public final class ExileHints {
         Hint next = waiting.queue().poll(player.serverLevel().getGameTime(), gapTicks());
         if (next == null) return;
         HintTip.Where where = waiting.where().remove(next.id());
-        HintsSeen seen = player.getData(SEEN);
-        if (seen.has(next.id()) || !enabled()) return;
-        seen.add(next.id(), WorldCalendar.today(player.server));
-        player.setData(SEEN, seen);
-        // written into the Ledger's Diary; never HUD text (one-mod rule), but a process's card stands in the world
-        com.cybersicilian.exile_core.ledger.Ledger.noted(player);
+        if (!enabled() || !markSeen(player, next)) return;
         if (next.tooltip()) showCard(player, new HintTip(next.text(), where != null ? where : HintTip.Where.NOWHERE));
+    }
+
+    /**
+     * Records a hint as seen today and writes it into the Ledger's Diary (never HUD text, one-mod rule; a process's card
+     * stands in the world besides). False when it was seen already.
+     */
+    static boolean markSeen(ServerPlayer player, Hint hint) {
+        HintsSeen seen = player.getData(SEEN);
+        if (seen.has(hint.id())) return false;
+        seen.add(hint.id(), WorldCalendar.today(player.server));
+        player.setData(SEEN, seen);
+        com.cybersicilian.exile_core.ledger.Ledger.noted(player);
+        return true;
     }
 
     /** How near another player must be to see someone's card, in blocks. */
@@ -240,6 +269,7 @@ public final class ExileHints {
     static void showCard(ServerPlayer learner, HintTip tip) {
         HintTip card = tip.where().at().kind() == HintTip.Kind.FREE
                 ? new HintTip(tip.text(), new HintTip.Where(tip.where().title(), HintTip.Anchor.entity(learner))) : tip;
+        HowTo.shown(learner, tip);
         ToClient.send(learner, card);
         for (ServerPlayer other : learner.serverLevel().players()) {
             if (other != learner && other.distanceToSqr(learner) <= SEEN_WITHIN * SEEN_WITHIN) ToClient.send(other, card);
@@ -248,5 +278,6 @@ public final class ExileHints {
 
     static void forget(UUID player) {
         QUEUES.remove(player);
+        HowTo.forget(player);
     }
 }

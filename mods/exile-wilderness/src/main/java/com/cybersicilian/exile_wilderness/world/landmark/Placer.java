@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.landmark;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
@@ -191,7 +193,7 @@ public final class Placer {
     public void set(int x, int y, int z, BlockState s) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            level.setBlock(p, s, 2);
+            level.setBlock(p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(s), 2);   // a vanilla work block becomes the pack's station (#2417)
         }
     }
 
@@ -219,6 +221,18 @@ public final class Placer {
         if (chunkBox.isInside(p)) {
             level.setBlock(p, container, 2);
             RandomizableContainer.setBlockEntityLootTable(level, rnd, p, table);
+        }
+    }
+
+    /**
+     * Loads saved data into the block entity at a local block, as a structure's block NBT would: how a piece places
+     * another mod's block by id and sets it up by that mod's data contract (a boss omen's boss, say).
+     */
+    public void data(int x, int y, int z, CompoundTag tag) {
+        BlockPos p = world(x, y, z);
+        if (chunkBox.isInside(p) && level.getBlockEntity(p) instanceof BlockEntity be) {
+            be.loadCustomOnly(tag, level.registryAccess());
+            be.setChanged();
         }
     }
 
@@ -263,7 +277,7 @@ public final class Placer {
     public void decor(ResourceLocation style, String role, int x, int y, int z, Direction localFacing, RandomSource rnd, BlockState fallback) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            level.setBlock(p, decor(style, role, localFacing, rnd, fallback), 2);
+            level.setBlock(p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(decor(style, role, localFacing, rnd, fallback)), 2);
         }
     }
 

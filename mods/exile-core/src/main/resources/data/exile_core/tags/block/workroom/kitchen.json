@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:prep_table",
+    {
+      "id": "exile_core:cooks_table",
+      "required": false
+    },
+    "exile_core:larder"
+  ]
+}

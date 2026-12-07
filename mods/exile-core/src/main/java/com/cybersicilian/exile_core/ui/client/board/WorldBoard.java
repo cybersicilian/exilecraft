@@ -26,22 +26,24 @@ public abstract class WorldBoard {
     public static final BoardGrid GRID = new BoardGrid(6, 5, 3, 14, 11);
 
     /**
-     * What a board is made of: where its face is on the sheet, the colours written on it, whether things hang on it as
-     * cards, and whether its plate shows the search lens while nothing is written there (a board whose head is bare).
+     * What a board is made of: where its face is on the sheet, the colours written on it (its figures are drawn in
+     * {@code figure} edged with {@code rim}, so they read over any picture), whether things hang on it as cards, and
+     * whether its plate shows the search lens while nothing is written there (a board whose head is bare).
      */
     public enum Look {
-        /** A wooden rack of parchment cards, its name plate inked. */
-        RACK(0, 0xFF3A2A1C, 0xFF2B1C12, true, true),
+        /** A wooden rack of parchment cards, its name plate inked, its figures pale edged in ink. */
+        RACK(0, 0xFF3A2A1C, 0xFFF6EBCF, 0xFF2B1C12, true, true),
         /** A slate, chalked. */
-        TALLY(80, 0xFFE6E2D6, 0xFFE6E2D6, false, false);
+        TALLY(80, 0xFFE6E2D6, 0xFFE6E2D6, 0xFF1C2028, false, false);
 
-        final int v, ink, figure;
+        final int v, ink, figure, rim;
         final boolean cards, lens;
 
-        Look(int v, int ink, int figure, boolean cards, boolean lens) {
+        Look(int v, int ink, int figure, int rim, boolean cards, boolean lens) {
             this.v = v;
             this.ink = ink;
             this.figure = figure;
+            this.rim = rim;
             this.cards = cards;
             this.lens = lens;
         }

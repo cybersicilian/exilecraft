@@ -13,10 +13,15 @@ import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_core.sim.SimEvents;
 import com.cybersicilian.exile_legends.ExileLegends;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
@@ -36,6 +41,8 @@ final class RealmSeasons {
     private static final int MAJOR = 80;
     /** Seasons reported in one day at most, so a world far behind its calendar catches up without a flood. */
     private static final int CATCH_UP = 4;
+    /** Blocks from a town's centre within which a player makes its siege an on-screen one. */
+    private static final double NEAR = 2.0 * SettlementData.TOWN_RADIUS;
 
     /** The records the next season begins from, and the teller that has heard every season since. */
     private static Optional<RealmState> opened = Optional.empty();
@@ -77,17 +84,43 @@ final class RealmSeasons {
         if (ages.isEmpty() || RealmData.get(server).made().isEmpty() || sim.records().isEmpty()) return 0;
         int due = ages.get().turnOn(WorldCalendar.reckoning(), day);
         int n = 0;
+        Optional<SimService.EconomyReport> economy = economy(server);
         while (sim.turn() < due && n < most) {
-            sim.turn(Optional.empty());   // the rules' own towns until Commons reports its own (#1845)
+            if (economy.isPresent()) sim.turn(economy.get());
+            else sim.turn(Optional.<SimService.Report>empty());   // the rules' own towns while Commons runs its towns here
             n++;
         }
         return n;
     }
 
+    /**
+     * The season's towns when the database runs Commons' towns (#1845): it reads their people, treasuries, food and mood
+     * from its own economy, so the game names only the land each stands in and the towns a player is near. Empty while
+     * Commons runs its towns here, or none of them stands in a land the history surveyed.
+     */
+    static Optional<SimService.EconomyReport> economy(MinecraftServer server) {
+        Map<String, Integer> lands = new TreeMap<>();
+        Set<String> near = new TreeSet<>();
+        String overworld = Level.OVERWORLD.location().toString();
+        for (SettlementData.Town t : SettlementData.get(server).towns()) {
+            if (!Settlement.SIMULATED.test(t.settlement) || !overworld.equals(t.dimension)) continue;
+            RealmTrade.land(server, t.settlement.id).ifPresent(l -> lands.put(t.settlement.id.toString(), l.v()));
+            BlockPos c = t.center;
+            if (server.overworld().getNearestPlayer(c.getX(), c.getY(), c.getZ(), NEAR, false) != null) {
+                near.add(t.settlement.id.toString());
+            }
+        }
+        if (lands.isEmpty()) return Optional.empty();
+        return Optional.of(new SimService.EconomyReport(server.getWorldData().getLevelName(), lands, near,
+                RealmCompanies.report(server)));   // the players' houses and seats (#2309)
+    }
+
     /** Forces the next season, whatever the calendar says ({@code /legends realm turn}). */
     static boolean force(MinecraftServer server) {
         if (RealmData.get(server).made().isEmpty() || ExileServices.sim().records().isEmpty()) return false;
-        ExileServices.sim().turn(Optional.empty());
+        Optional<SimService.EconomyReport> economy = economy(server);
+        if (economy.isPresent()) ExileServices.sim().turn(economy.get());
+        else ExileServices.sim().turn(Optional.<SimService.Report>empty());
         return true;
     }
 

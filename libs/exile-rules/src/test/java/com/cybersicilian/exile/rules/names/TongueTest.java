@@ -35,10 +35,11 @@ class TongueTest {
 
     @Test
     void everyTongueLoadsAndItsKinExist() {
-        assertEquals(8, TONGUES.size());
+        assertEquals(9, TONGUES.size());
         for (Tongue t : TONGUES.values()) {
             for (String k : t.kin()) assertTrue(TONGUES.containsKey(k), t.id() + " is kin to no tongue: " + k);
-            assertTrue(!t.speakers().isEmpty() || !t.cultures().isEmpty(), t.id() + " is nobody's tongue");
+            // a dead tongue (Urun) has no speakers left, only the tongues that grew from it
+            assertTrue(!t.speakers().isEmpty() || !t.cultures().isEmpty() || !t.kin().isEmpty(), t.id() + " is nobody's tongue");
         }
     }
 
@@ -52,6 +53,19 @@ class TongueTest {
             }
         }
         assertNotEquals(TONGUES.get("warren").word("water"), TONGUES.get("deepsong").word("water"));
+    }
+
+    @Test
+    void aLineWrittenInTheTongueKeepsItsOrderAndShowsTheWordsKnown() {
+        Tongue urun = TONGUES.get("urun");
+        String line = "Einhar rukut|oak piraka|plant ruk|oak hos|under, Dunla_Hosash|Sunken_Foundry sel|beside.";
+        assertEquals("Einhar rukut piraka ruk hos, Dunla Hosash sel.", urun.heard(line, 0));
+        assertEquals("Einhar oak plant oak under, Sunken Foundry beside.", urun.heard(line, 1));
+        String some = urun.heard(line, 0.5);
+        assertTrue(some.startsWith("Einhar ") && some.endsWith("."), some);
+        assertEquals(urun.rank("oak") < 0.5, some.contains("oak"), "a word is known by the word of ours it stands for");
+        assertEquals("Ruk", urun.heard("Ruk|oak", 0));
+        assertEquals("Oak", urun.heard("Ruk|oak", 1), "a capital stays a capital");
     }
 
     @Test

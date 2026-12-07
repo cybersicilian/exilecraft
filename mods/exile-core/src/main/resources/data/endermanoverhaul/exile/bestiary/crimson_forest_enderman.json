@@ -2,7 +2,7 @@
   "entity": "endermanoverhaul:crimson_forest_enderman",
   "kind": "monster",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "#endermanoverhaul:crimson_forest_spawns"
   ],

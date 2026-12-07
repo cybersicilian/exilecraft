@@ -1,6 +1,7 @@
 {
   "skill": "bushcraft",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Bushcraft. You slept outside on purpose. Again.",
   "trained_by": "sleeping in a camp you pitched more than 64 blocks from any home or town",
   "stations": "None",
@@ -10,14 +11,14 @@
   },
   "bonuses": [
     {
-      "stat": "bushcraft.rest_nights_camp",
-      "at99": 0.3,
-      "text": "rest from nights at camp"
-    },
-    {
-      "stat": "bushcraft.camp_gear_weighs",
-      "at99": 0.5,
-      "text": "camp gear weighs less"
+      "stat": "bushcraft.wild_rest",
+      "at99": 0.6,
+      "text": "stamina back faster off the roads",
+      "kind": "stamina",
+      "regen": true,
+      "when": [
+        "offroad"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +48,41 @@
           "id": "bear_bag",
           "name": "Bear Bag",
           "text": "food hung from a tree at camp can't be raided by animals",
-          "level": 15
+          "level": 5,
+          "needs": "food and a tree at camp",
+          "how": "Hang food from a tree at your camp; animals cannot raid it."
         },
         {
           "id": "trench_the_tent",
           "name": "Trench the Tent",
           "text": "rain doesn't soak a tent you pitched",
-          "level": 30
+          "level": 25,
+          "needs": "a tent",
+          "how": "Works by itself: rain does not soak a tent you pitched."
         },
         {
           "id": "camp_kitchen",
           "name": "Camp Kitchen",
           "text": "cook any campfire dish at camp without a pan",
-          "level": 50
+          "level": 40,
+          "needs": "a campfire",
+          "how": "Cook any campfire dish at camp without a pan."
         },
         {
           "id": "leave_no_trace",
           "name": "Leave No Trace",
           "text": "strike camp and nothing can track you from it",
-          "level": 70
+          "level": 65,
+          "needs": "a camp",
+          "how": "Strike your camp; nothing can track you from it."
         },
         {
           "id": "old_haunt",
           "name": "Old Haunt",
           "text": "wild animals near a camp you use often grow used to you and stay close",
-          "level": 90
+          "level": 90,
+          "needs": "a camp you use often",
+          "how": "Works by itself: wild animals near a camp you use often grow used to you and stay close."
         }
       ]
     }

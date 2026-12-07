@@ -45,7 +45,16 @@ class InflationTest {
         double hamlet = PriceLevel.dailySpend(goods.all(), Tier.HAMLET);
         double city = PriceLevel.dailySpend(goods.all(), Tier.CITY);
         assertTrue(city > hamlet && hamlet > 0);
-        assertTrue(PriceLevel.playerReserve(P, 30) > PriceLevel.playerReserve(P, 1) * 100);
+        assertTrue(PriceLevel.playerReserve(P, 300) > PriceLevel.playerReserve(P, 1) * 100);
+    }
+
+    /** The reserve stays on its tuned curve with the level cap at 999 (#2253): 500 at 1, 500 x 100^2 at the cap. */
+    @Test
+    void reserveStaysSensibleAtLevel999() {
+        assertEquals(500, PriceLevel.playerReserve(P, 1), 1e-9);
+        assertEquals(500 * Math.pow(100 * 100 / 999.0, 2), PriceLevel.playerReserve(P, 100), 1e-6);
+        assertEquals(5_000_000, PriceLevel.playerReserve(P, 999), 1e-6);
+        assertEquals(5_000_000, PriceLevel.playerReserve(P, 5_000), 1e-6); // past the cap holds there
     }
 
     @Test

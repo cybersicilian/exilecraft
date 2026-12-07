@@ -31,8 +31,10 @@ final class WireEnergy {
     /** One tick: pull from every block connection that gives energy into the wire. */
     void pull() {
         Level level = be.getLevel();
-        if (level == null || breaker(level)) return;
+        if (level == null) return;
         WireLook look = be.look();
+        // most bundles take no energy from any block: say so before the breaker's six signal reads (FPS pass, 4 Dec)
+        if (!extractsAnywhere(look) || breaker(level)) return;
         for (WireColour c : WireColour.values()) {
             for (Direction d : Direction.values()) {
                 if (!look.toBlock(c, d) || !be.mode(c, d).extracts()) continue;
@@ -55,6 +57,15 @@ final class WireEnergy {
             if (look.toBlock(c, side) && be.mode(c, side).extracts()) return new Face(side);
         }
         return null;
+    }
+
+    private boolean extractsAnywhere(WireLook look) {
+        for (WireColour c : WireColour.values()) {
+            for (Direction d : Direction.values()) {
+                if (look.toBlock(c, d) && be.mode(c, d).extracts()) return true;
+            }
+        }
+        return false;
     }
 
     private boolean breaker(Level level) { return level.hasNeighborSignal(be.getBlockPos()); }

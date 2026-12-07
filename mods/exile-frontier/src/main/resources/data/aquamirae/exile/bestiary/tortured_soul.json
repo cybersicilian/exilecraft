@@ -2,7 +2,7 @@
   "entity": "aquamirae:tortured_soul",
   "kind": "monster",
   "act": 4,
-  "level": 32,
+  "level": 320,
   "habitat": [
     "aquamirae:pirate_shelter"
   ],

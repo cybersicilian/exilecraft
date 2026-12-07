@@ -1,0 +1,86 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.event.NicheActs;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
+
+/**
+ * Perks of grit and bad hours (#2421), each on one event:
+ * <ul>
+ *   <li><b>Improvised Weapons' Haymaker</b>: a fully charged swing with a tool knocks the struck creature's held item
+ *       out of its hand (never a boss).</li>
+ *   <li><b>Insomnia's Witching Hour</b>: from three in the morning, for a minute, every melee blow is a critical.</li>
+ *   <li><b>Last Legs' Bite the Bullet</b>: under a quarter health, new slowness and mining fatigue don't take.</li>
+ *   <li><b>Last Legs' Death Grip</b>: under half health nothing knocks you off a mount; you still get off by crouching.</li>
+ * </ul>
+ */
+public final class GritPerks {
+    public static final String HAYMAKER = "improvised_weapons.haymaker", WITCHING_HOUR = "insomnia.witching_hour",
+            BITE_THE_BULLET = "last_legs.bite_the_bullet", DEATH_GRIP = "last_legs.death_grip";
+    /** Haymaker: the swing's charge it takes. */
+    static final float CHARGED = 0.9F;
+    /** Witching Hour: three in the morning in day ticks (0 is six o'clock), and how long it lasts. */
+    static final long WITCHING = 21000, WITCHING_TICKS = 1200;
+    /** Bite the Bullet and Death Grip: the health shares under which they hold. */
+    static final float QUARTER = 0.25F, HALF = 0.5F;
+
+    private GritPerks() {}
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(GritPerks::onAttack);
+        NeoForge.EVENT_BUS.addListener(GritPerks::onCrit);
+        NeoForge.EVENT_BUS.addListener(GritPerks::onEffect);
+        NeoForge.EVENT_BUS.addListener(GritPerks::onMount);
+    }
+
+    private static boolean under(ServerPlayer p, float share) {
+        return p.getHealth() < p.getMaxHealth() * share;
+    }
+
+    /** Haymaker: read before the blow lands, while the swing's charge still stands. */
+    private static void onAttack(AttackEntityEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getTarget() instanceof Mob m) || !NicheActs.real(p)) return;
+        if (!p.getMainHandItem().is(Tags.Items.TOOLS) || p.getAttackStrengthScale(0.5F) < CHARGED) return;
+        ItemStack held = m.getMainHandItem();
+        if (held.isEmpty() || m.getType().is(Tags.EntityTypes.BOSSES) || !ExileSkills.has(p, HAYMAKER)) return;
+        m.spawnAtLocation(held.copy());
+        m.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        p.level().playSound(null, m.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.7F, 1.4F);
+    }
+
+    /** Witching Hour: a critical every blow in the minute after three. */
+    private static void onCrit(CriticalHitEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.isCriticalHit()) return;
+        long hour = p.level().getDayTime() % 24000L - WITCHING;
+        if (hour < 0 || hour >= WITCHING_TICKS || !ExileSkills.has(p, WITCHING_HOUR)) return;
+        e.setCriticalHit(true);
+        e.setDamageMultiplier(Math.max(e.getDamageMultiplier(), 1.5F));
+    }
+
+    /** Bite the Bullet: slowness and fatigue don't take on a body down to its last quarter. */
+    private static void onEffect(MobEffectEvent.Applicable e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !under(p, QUARTER)) return;
+        MobEffect effect = e.getEffectInstance().getEffect().value();
+        if ((effect == MobEffects.MOVEMENT_SLOWDOWN.value() || effect == MobEffects.DIG_SLOWDOWN.value()) && ExileSkills.has(p, BITE_THE_BULLET))
+            e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+    }
+
+    /** Death Grip: below half health a dismount you didn't ask for (not crouching) is refused while the mount lives. */
+    private static void onMount(EntityMountEvent e) {
+        if (!e.isDismounting() || !(e.getEntityMounting() instanceof ServerPlayer p) || p.isShiftKeyDown()) return;
+        if (e.getEntityBeingMounted() == null || !e.getEntityBeingMounted().isAlive() || !under(p, HALF)) return;
+        if (ExileSkills.has(p, DEATH_GRIP)) e.setCanceled(true);
+    }
+}

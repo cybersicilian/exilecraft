@@ -2,7 +2,7 @@
   "entity": "spawn:sunfish",
   "kind": "creature",
   "act": 3,
-  "level": 30,
+  "level": 300,
   "habitat": [
     "minecraft:cold_ocean",
     "minecraft:lukewarm_ocean",

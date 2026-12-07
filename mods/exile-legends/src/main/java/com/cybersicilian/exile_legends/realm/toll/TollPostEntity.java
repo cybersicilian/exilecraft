@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.realm.calc.Arms;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.trade.TollPost;
 import com.cybersicilian.exile.rules.realm.trade.TradeLaw;
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_legends.realm.RealmBorders;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -38,6 +39,7 @@ import net.minecraft.world.phys.Vec3;
  * pact shows at the border as soon as the records turn. Players at the boom pay or pass ({@link TollGate}); road
  * walkers and townsfolk lift it (merchants pay in their own reckoning, {@code roads/MerchantCircuits}).
  */
+@KeepsState.Exempt("Its law is read from the lands on either side of where it stands, and a hand-fixed law belongs to that crossing.")
 public class TollPostEntity extends BlockEntity {
     static final int SCAN_TICKS = 5;
     static final int REFRESH_TICKS = 100;

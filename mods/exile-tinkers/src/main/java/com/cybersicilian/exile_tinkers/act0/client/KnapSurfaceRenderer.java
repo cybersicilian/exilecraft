@@ -93,8 +93,8 @@ public class KnapSurfaceRenderer implements BlockEntityRenderer<KnapSurfaceBlock
             outline(pose, buffers.getBuffer(RenderType.lines()), mask, BED + CHIP + 0.004F);
         }
         if (surface.getLevel() != null) {
-            TargetGhost.render(surface.target(), BED + CHIP, partialTick, surface.getLevel(), pose, buffers, light,
-                    overlay);
+            TargetGhost.render(surface.target(), surface.headName(), surface.getBlockPos(), BED + CHIP, partialTick,
+                    surface.getLevel(), pose, buffers, light, overlay);
         }
     }
 

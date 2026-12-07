@@ -61,6 +61,14 @@ public final class CleanRoom {
         public boolean clean() { return failed.isEmpty(); }
     }
 
+    /**
+     * The SEALED test alone: enclosed, with an airlock's few doors ({@link Spec#maxDoors} or fewer). Also what makes a
+     * room liveable in vacuum (#1075): a home on the Moon scores only when sealed.
+     */
+    public static boolean sealed(RoomSummary room, Spec spec) {
+        return room.climate().enclosed() && room.doors() <= spec.maxDoors();
+    }
+
     public static Verdict judge(RoomSummary room, Spec spec) {
         int filters = room.hints().getOrDefault(spec.filterHint(), 0);
         int shell = 0, clean = 0;
@@ -75,7 +83,7 @@ public final class CleanRoom {
         int needed = Math.max(1, ceilDiv(room.volume(), Math.max(1, spec.volumePerFilter())));
         double share = shell == 0 ? 0.0 : (double) clean / shell;
         Test failed = null;
-        if (!room.climate().enclosed() || room.doors() > spec.maxDoors()) failed = Test.SEALED;
+        if (!sealed(room, spec)) failed = Test.SEALED;
         else if (filters < needed) failed = Test.FILTERED;
         else if (room.crops() > 0 || share < spec.cleanShare()) failed = Test.SURFACES;
         return new Verdict(Optional.ofNullable(failed), filters, needed, share);

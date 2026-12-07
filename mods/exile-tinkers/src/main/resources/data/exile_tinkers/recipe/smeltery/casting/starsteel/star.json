@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:casting_basin",
+  "cast": {
+    "item": "minecraft:nether_star"
+  },
+  "cast_consumed": true,
+  "cooling_time": 180,
+  "fluid": {
+    "amount": 720,
+    "tag": "c:molten_steel"
+  },
+  "result": {
+    "item": "exile_tinkers:starsteel_ingot",
+    "count": 8
+  }
+}

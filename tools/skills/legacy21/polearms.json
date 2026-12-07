@@ -41,7 +41,7 @@
         {
           "id": "brace",
           "name": "Brace",
-          "text": "set a spear against a charge",
+          "text": "crouched with a polearm, a foe that strikes you takes half the blow back and is thrown back",
           "level": 15
         },
         {
@@ -119,7 +119,7 @@
         {
           "id": "charge",
           "name": "Charge",
-          "text": "a running thrust that carries you through the line",
+          "text": "a sprinting polearm hit deals half again the damage and shoves the foe",
           "level": 30
         },
         {
@@ -137,7 +137,7 @@
         {
           "id": "dragoon",
           "name": "Dragoon",
-          "text": "a leaping strike from above",
+          "text": "a polearm hit while falling two blocks or more deals double, and half of it hurts the foes beside",
           "level": 90
         }
       ]

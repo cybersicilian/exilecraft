@@ -160,6 +160,8 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                         0.25, 0.03, 0.25, 0.05);
                 server.removeBlock(worldPosition, false);
                 if (!head.isEmpty()) {
+                    // graded by its nicks, as a whittled piece is ("Plain, knapped by Ian")
+                    Medium.STONE.stamp(player, head, material, KnapGrid.nicks(strike.chips(), chosen.mask()), true);
                     com.cybersicilian.exile_core.hints.ExileHints.acquiredHint(player, head);
                     if (!player.getInventory().add(head)) {
                         player.drop(head, false);
@@ -205,9 +207,10 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         sync();
     }
 
-    private static Component headName(@Nullable ResourceLocation id) {
-        return id == null ? Component.empty()
-                : Component.translatable("exile_tinkers.knapping.pattern." + id.getNamespace() + "." + id.getPath());
+    /** The chosen head's own name ("Knife Blade"), for the preview's label; empty before one is chosen. */
+    public Component headName() {
+        return pattern == null ? Component.empty()
+                : Component.translatable("exile_tinkers.knapping.pattern." + pattern.getNamespace() + "." + pattern.getPath());
     }
 
     private static int indexOf(List<KnapTable.Pattern> patterns, @Nullable ResourceLocation id) {
@@ -239,9 +242,6 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         writeShared(tag);
         tag.putString("Material", material);
-        if (pattern != null) {
-            tag.putString("Pattern", pattern.toString());
-        }
         if (!source.isEmpty()) {
             tag.put("Source", source.save(registries));
         }
@@ -258,9 +258,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         if (tag.contains("Material")) {
             material = tag.getString("Material");
         }
-        if (tag.contains("Pattern")) {
-            pattern = ResourceLocation.tryParse(tag.getString("Pattern"));
-        }
+        pattern = tag.contains("Pattern") ? ResourceLocation.tryParse(tag.getString("Pattern")) : null;
         if (tag.contains("Source")) {
             source = ItemStack.parse(registries, tag.getCompound("Source")).orElse(ItemStack.EMPTY);
         }
@@ -270,6 +268,9 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
     private void writeShared(CompoundTag tag) {
         tag.putLong("Chips", chips);
         tag.putLong("PatternMask", patternMask);
+        if (pattern != null) {
+            tag.putString("Pattern", pattern.toString());   // the client names the head over its preview
+        }
         tag.putString("Display", BuiltInRegistries.BLOCK.getKey(display).toString());
         target.write(tag);
     }

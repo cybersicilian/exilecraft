@@ -86,6 +86,14 @@ planning pass (one agent per boss); `README.md` is the index and the cross-boss 
 11. **Planning only.** Write only your own plan file. Do not edit code, data or other docs, do not commit, and do
     not start Minecraft (one game per machine, `tools/game-slot`). Reading code and git history is fine.
 
+**The epithet** under a boss's name on its bar is short and hard-hitting: mostly adjective and noun (the *Molten
+Tyrant*, the *Shimmering Brood*), a named person's title (*Lieutenant of Einhar*), never a lore clause. Take it from [epithets.md](epithets.md), or add a row there in the same shape.
+
+**The finisher** (Ian, 2026-12-03): every boss has one, a seize-and-kill it may use only on a spent player (a quarter of
+their health or less), with the one shared tell (a crimson ring closing on the ground, the marked player's heartbeat)
+and its own signature verb as a way out. Name it, what it looks like and what frees them in a row of
+[finishers.md](finishers.md), which holds the shared rule.
+
 ## A plan's sections
 
 Use these headings in this order, so the plans compare side by side.

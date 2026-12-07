@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.shop;
 
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -90,7 +91,11 @@ public final class ShopValues {
         long coin = Purse.value(stack);
         if (coin > 0) return Optional.of(new Quote(coin * stack.getCount(), false));
         Optional<Fence> fence = fenceOf(player, m);
-        if (fence.isPresent()) return ShopPrice.marked(stack) ? fence.get().quote(player, stack) : Optional.empty();
+        if (fence.isPresent()) {
+            return ShopPrice.marked(stack)
+                    ? fence.get().quote(player, stack).map(q -> new Quote(lifted(player, q.copper()), q.market()))
+                    : Optional.empty();
+        }
         if (ShopPrice.marked(stack)) return Optional.empty();
         long paid = 0;
         int rest = stack.getCount();
@@ -145,7 +150,7 @@ public final class ShopValues {
         }
         Optional<Fence> fence = fenceOf(player, m);
         if (fence.isPresent()) {
-            long got = ShopPrice.marked(stack) ? fence.get().sell(player, stack) : 0;
+            long got = ShopPrice.marked(stack) ? lifted(player, fence.get().sell(player, stack)) : 0;
             Purse.add(player, got);
             return got;
         }
@@ -167,6 +172,14 @@ public final class ShopValues {
             paid += got;
         }
         return paid;
+    }
+
+    /**
+     * A fence's price for marked goods with Pickpocketing's "lifted items sell" bonus (+20% at 99, #1447): the
+     * bonus pays on goods that still carry a mark, so it is a fence's premium, not a counter's.
+     */
+    static long lifted(ServerPlayer player, long copper) {
+        return Math.round(copper * (1 + ExileSkills.bonus(player, "pickpocketing.lifted_items_sell")));
     }
 
     /** What one unit fetches as a market good (0 when it isn't one), so a stingier offer is passed over. */

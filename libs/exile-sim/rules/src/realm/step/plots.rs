@@ -25,10 +25,10 @@ const SECRET_PERMILLE: i32 = 12;
 /// Chance a ripe plot on a figure succeeds, permille; failing, the plotter is caught.
 const STRIKE_PERMILLE: i32 = 700;
 /// A grudge must run this hot to be worth a murder.
-const GRUDGE_HEAT: i32 = 30;
+pub(super) const GRUDGE_HEAT: i32 = 30;
 /// Seasons from hatching to ripeness: the least, and the spread above it.
-const RIPE_MIN: i32 = 4;
-const RIPE_SPREAD: usize = 8;
+pub(super) const RIPE_MIN: i32 = 4;
+pub(super) const RIPE_SPREAD: usize = 8;
 /// Lands per plot in the making at once.
 const LANDS_PER_PLOT: usize = 8;
 
@@ -308,6 +308,6 @@ fn heirloom(ix: &Index, mine: HouseId, marks: &BTreeSet<Mark>) -> Option<Design>
     })
 }
 
-fn home(ix: &Index, h: HouseId) -> LandId {
+pub(super) fn home(ix: &Index, h: HouseId) -> LandId {
     ix.realm(h).map_or(LandId::NONE, |r| ix.seat(r))
 }

@@ -7,11 +7,8 @@ import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.Villager;
@@ -22,36 +19,31 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 /**
- * The flat skill bonuses that act on vanilla actions (Skills and perks tab, Flat bonuses), beside {@link SkillEffects}'
- * speeds and damage. A fractional bonus is a chance of one more (0.2 is a 20% chance of an extra log), so nothing
- * fractional is ever made. Fake players (deployers, machines) earn nothing here.
+ * The flat skill bonuses that act on vanilla actions with a system's own rules (Skills and perks tab, Flat bonuses),
+ * beside {@link SkillEffects}' damage. A fractional bonus is a chance (0.2 is a 20% chance), so nothing fractional is
+ * ever made. Fake players (deployers, machines) earn nothing here.
  * <ul>
- *   <li>{@code farming.yield}: a ripe crop, or a farm animal a player kills (no pet), may drop one more of its first
- *   drop (#744).</li>
- *   <li>{@code logging.logs}: a log may drop one more.</li>
- *   <li>{@code mining.hand_ore}: an ore broken with a pickaxe may drop one more (never under silk touch).</li>
- *   <li>{@code arcana.crystal_yield}: a crystal cluster (amethyst, {@code #c:clusters}) may drop one more shard, never
- *   under silk touch (#1266).</li>
+ *   <li>{@code farming.replant}: a ripe crop may set itself again for one of its seeds.</li>
  *   <li>{@code tailoring.dye}: a loom pattern may leave its dye ({@code mixin/LoomResultMixin}, #1266).</li>
- *   <li>{@code exploration.finds}: a chest's loot opened first may hold one more of a find ({@link ChestFinds}).</li>
- *   <li>{@code farming.breeding}: a breeding may bring twins.</li>
+ *   <li>{@code husbandry.breeding}: a breeding may bring twins.</li>
  *   <li>{@code archery.draw_speed}: bows and crossbows draw faster.</li>
- *   <li>{@code defense.block}: a shield block wears the shield less.</li>
+ *   <li>{@code sentinel.block}: a shield block wears the shield less.</li>
  *   <li>{@code trade.prices}: a villager's prices drop while you trade (vanilla clears it when trading stops).</li>
+ * </ul>
+ * The yields (one more log, ore, crop, shard, beast's drop) are data-read passives now ({@code skills/passive/},
+ * docs/progression/passives.md).
  * </ul>
  * {@link #spareOne} is the "less material" verb the crafting stations call (Cook's Table, crafting stump); an
  * Engineering station's is {@code engineering.spare_parts} (#1266).
@@ -99,42 +91,23 @@ public final class SkillPassives {
                 .isPresent();
     }
 
+    /**
+     * {@code farming.replant}: a ripe crop a player harvests may set itself again, paid with one seed from its own drops
+     * (no seed among them, no replanting). The block is already gone when its drops are decided.
+     */
     @SubscribeEvent
-    public void onDrops(BlockDropsEvent e) {
-        if (!(e.getBreaker() instanceof ServerPlayer p) || p instanceof FakePlayer || e.getDrops().isEmpty()) return;
-        String stat = dropStat(e.getState(), e.getTool(), e.getDrops());
-        if (stat == null || !chance(p, stat)) return;
-        ItemEntity first = e.getDrops().get(0);
-        ItemEntity extra = new ItemEntity(e.getLevel(), first.getX(), first.getY(), first.getZ(), first.getItem().copyWithCount(1));
-        extra.setDefaultPickUpDelay();
-        e.getDrops().add(extra);
-    }
-
-    /** The animal half of {@code farming.yield}: last, so the drops are final. */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onAnimalDrops(LivingDropsEvent e) {
-        if (e.isCanceled() || !(e.getSource().getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
-        if (!(e.getEntity() instanceof Animal a) || a instanceof OwnableEntity pet && pet.getOwnerUUID() != null) return;
-        if (e.getDrops().isEmpty() || !chance(p, "farming.yield")) return;
-        ItemEntity first = e.getDrops().iterator().next();
-        ItemEntity extra = new ItemEntity(a.level(), first.getX(), first.getY(), first.getZ(), first.getItem().copyWithCount(1));
-        extra.setDefaultPickUpDelay();
-        e.getDrops().add(extra);
-    }
-
-    /** Which yield bonus a broken block earns, or null. */
-    @Nullable
-    static String dropStat(BlockState state, ItemStack tool, List<ItemEntity> drops) {
-        if (state.is(BlockTags.LOGS)) return "logging.logs";
-        if (state.is(BlockTags.CROPS)) return SkillXpTable.fullyGrown(state) ? "farming.yield" : null;
-        if (state.is(Tags.Blocks.CLUSTERS)) return dropsItself(state, drops) ? null : "arcana.crystal_yield";
-        if (!state.is(Tags.Blocks.ORES) || !(tool.is(ItemTags.PICKAXES) || tool.canPerformAction(ItemAbilities.PICKAXE_DIG))) return null;
-        return dropsItself(state, drops) ? null : "mining.hand_ore";
-    }
-
-    /** Silk touch: the block dropped itself, so there is no yield to add to. */
-    private static boolean dropsItself(BlockState state, List<ItemEntity> drops) {
-        return drops.stream().anyMatch(d -> d.getItem().is(state.getBlock().asItem()));
+    public void onHarvest(BlockDropsEvent e) {
+        if (!(e.getBreaker() instanceof ServerPlayer p) || p instanceof FakePlayer || !(e.getState().getBlock() instanceof CropBlock crop)
+                || !SkillXpTable.fullyGrown(e.getState()) || !e.getLevel().getBlockState(e.getPos()).isAir()) return;
+        BlockState sprout = crop.defaultBlockState();
+        if (!sprout.canSurvive(e.getLevel(), e.getPos()) || !chance(p, "farming.replant")) return;
+        for (ItemEntity drop : e.getDrops()) {
+            if (!drop.getItem().is(crop.asItem())) continue;
+            drop.getItem().shrink(1);
+            if (drop.getItem().isEmpty()) e.getDrops().remove(drop);
+            e.getLevel().setBlockAndUpdate(e.getPos(), sprout);
+            return;
+        }
     }
 
     /** Last, so a breeding another rule refuses (a crowded pen) brings no twin. */

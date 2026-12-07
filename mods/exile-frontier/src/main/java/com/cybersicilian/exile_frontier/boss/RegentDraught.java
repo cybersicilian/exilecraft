@@ -1,8 +1,8 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.Draught;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -17,12 +17,15 @@ import net.minecraft.world.phys.Vec3;
  * stack (a ring of flame marks its reach), then blasts round itself and bangs every flue open.
  */
 final class RegentDraught {
+    /** The Regent's own particles (boss_particles/slag_regent.json). */
+    private static final BossParticles.Set FX = BossParticles.of("slag_regent");
     private static final double BACKDRAFT_RADIUS = 8.0;
     private static final double STACK_BURST_RADIUS = 3.0;
 
     private final Draught draught = new Draught();
     private final RegentFlues flues = new RegentFlues();
     private BlockPos stokeTarget;
+    private int openMask = RegentFlues.ALL_OPEN;
 
     Draught rule() {
         return draught;
@@ -40,9 +43,16 @@ final class RegentDraught {
         return draught.stands();
     }
 
-    void tick(SlagRegentEntity regent, ServerLevel level) {
+    /** Which flues drew at the last tick (bit per vent), for the crown the Regent wears. */
+    int openMask() {
+        return openMask;
+    }
+
+    /** One tick of the draught; returns what happened, so the Regent can show it. */
+    Draught.Event tick(SlagRegentEntity regent, ServerLevel level) {
         long now = level.getGameTime();
-        Draught.Event event = draught.tick(flues.open(level), flues.vents().size());
+        openMask = flues.openMask(level);
+        Draught.Event event = draught.tick(flues.vents().isEmpty() ? 0 : Integer.bitCount(openMask), flues.vents().size());
         if (now % 5 == 0) {
             flues.show(level, now);
         }
@@ -69,6 +79,7 @@ final class RegentDraught {
             }
         }
         showState(regent, level, now);
+        return event;
     }
 
     private void showState(SlagRegentEntity regent, ServerLevel level, long now) {
@@ -76,16 +87,16 @@ final class RegentDraught {
             return;
         }
         if (draught.state() == Draught.State.GUTTERING) {
-            level.sendParticles(ParticleTypes.LARGE_SMOKE, regent.getX(), regent.getY() + 2.0, regent.getZ(), 4, 0.6, 0.6, 0.6, 0.01);
+            level.sendParticles(FX.get("soot"), regent.getX(), regent.getY() + 2.0, regent.getZ(), 4, 0.6, 0.6, 0.6, 0.01);
         } else if (draught.state() == Draught.State.BACKDRAFT) {
             // The draw: flame streams in from every stack, and a ring shows how far the blast will reach.
             for (BlockPos vent : flues.vents()) {
                 Vec3 in = regent.position().subtract(Vec3.atCenterOf(vent)).scale(0.08);
-                level.sendParticles(ParticleTypes.FLAME, vent.getX() + 0.5, vent.getY() + 0.5, vent.getZ() + 0.5, 0, in.x, in.y, in.z, 1.0);
+                level.sendParticles(FX.get("slagfire"), vent.getX() + 0.5, vent.getY() + 0.5, vent.getZ() + 0.5, 0, in.x, in.y, in.z, 1.0);
             }
             for (int i = 0; i < 32; i++) {
                 double a = i * Math.PI / 16.0;
-                level.sendParticles(ParticleTypes.FLAME, regent.getX() + Math.cos(a) * BACKDRAFT_RADIUS, regent.getY() + 0.1,
+                level.sendParticles(FX.get("slagfire"), regent.getX() + Math.cos(a) * BACKDRAFT_RADIUS, regent.getY() + 0.1,
                         regent.getZ() + Math.sin(a) * BACKDRAFT_RADIUS, 1, 0, 0, 0, 0);
             }
         } else if (stokeTarget != null) {
@@ -94,7 +105,7 @@ final class RegentDraught {
             Vec3 to = Vec3.atCenterOf(stokeTarget);
             for (int i = 0; i <= 10; i++) {
                 Vec3 p = from.add(to.subtract(from).scale(i / 10.0));
-                level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.0);
+                level.sendParticles(FX.get("slagfire"), p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.0);
             }
         }
     }
@@ -102,7 +113,7 @@ final class RegentDraught {
     /** The backdraft: a blast round the Regent, a burst at the foot of every stack, and every flue banged open. */
     private void backdraft(SlagRegentEntity regent, ServerLevel level) {
         regent.playSound(SoundEvents.GENERIC_EXPLODE.value(), 4.0F, 0.5F);
-        level.sendParticles(ParticleTypes.EXPLOSION, regent.getX(), regent.getY() + 1, regent.getZ(), 8, 3, 0.5, 3, 0.0);
+        level.sendParticles(FX.get("blast"), regent.getX(), regent.getY() + 1, regent.getZ(), 8, 3, 0.5, 3, 0.0);
         burst(regent, level, regent.position(), BACKDRAFT_RADIUS, 18.0F);
         for (BlockPos vent : flues.vents()) {
             RegentFlues.blowOpen(level, vent);

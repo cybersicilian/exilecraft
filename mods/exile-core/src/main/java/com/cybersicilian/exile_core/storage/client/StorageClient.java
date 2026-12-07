@@ -20,10 +20,10 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Client side of storage: stick posts (ropes, floor, tally slate), piles, gear racks, and your own locked inventory rows. In play
- * your own rows stop at one and the backpack you wear carries the rest (#16), and the inventory shows the pack's rows
- * as its own; so in any other screen your locked rows show blocked out ({@link BlockedSlot}), and pointing at one says
- * where the rest of your things are.
+ * Client side of storage: stick posts (ropes, floor, tally slate) and the roping guide ({@link RopeGuide}), piles, gear
+ * racks, and your own locked inventory rows. In play your own rows stop at one and the backpack you wear carries the
+ * rest (#16), and the inventory shows the pack's rows as its own; so in any other screen your locked rows show blocked
+ * out ({@link BlockedSlot}), and pointing at one says where the rest of your things are.
  */
 public final class StorageClient {
     /** Where this frame's blocked slots are, in screen pixels, for the hover text. */
@@ -37,6 +37,12 @@ public final class StorageClient {
             e.registerBlockEntityRenderer(StockpileRegistry.PILE_BE.get(), PileRenderer::new);
             e.registerBlockEntityRenderer(StorageRegistry.STORAGE_BOX_BE.get(), GearRackRenderer::new);   // draws racks only
         });
+        // The parts pouch swaps to its filled model as vanilla's bundle does, by count out of 512.
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() ->
+                net.minecraft.client.renderer.item.ItemProperties.register(StorageRegistry.PARTS_POUCH.get(),
+                        net.minecraft.resources.ResourceLocation.withDefaultNamespace("filled"),
+                        (stack, level, entity, seed) -> com.cybersicilian.exile_core.storage.pouch.PartsPouchItem.fullness(stack))));
+        RopeGuide.init();
         NeoForge.EVENT_BUS.addListener(StorageClient::drawLocks);
         NeoForge.EVENT_BUS.addListener(StorageClient::hover);
     }

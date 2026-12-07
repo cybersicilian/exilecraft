@@ -6,6 +6,16 @@
   "description": "Make electricity and string it between buildings, store in drawers and vaults, cook by machine, write your own spells, and empty the Monument.",
   "icon": "minecraft:lightning_rod",
   "background": "exile_core:textures/gui/advancements/backgrounds/first_spark.png",
+  "signature": {
+    "node": "overhead",
+    "type": "transmission",
+    "challenge": "Power leaves the building it is made in: an alternator turns rotation into current, and wire on posts carries it to another building.",
+    "keystones": [
+      "createaddition:alternator",
+      "immersiveengineering:connector_lv",
+      "immersiveengineering:wirecoil_copper"
+    ]
+  },
   "nodes": {
     "splinter_core": {
       "pillar": "fight",
@@ -176,9 +186,15 @@
       "pillar": "power",
       "parent": "wiring",
       "icon": "immersiveengineering:wirecoil_copper",
-      "title": "Overhead Lines",
-      "description": "4 copper wire round a stick make 4 LV wire coils. Posts are treated wood: at the Carpentry Bench, planks soak up creosote from the coke oven. String coils post to post.",
+      "title": "Power Across the Yard",
+      "description": "An Alternator (neodymium magnets, copper spools, graphite) turned by your engine makes current. String LV wire coils on treated-wood posts to a machine in another building.",
       "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "createaddition:alternator",
+          "say": "Place an alternator"
+        },
         {
           "kind": "have",
           "match": "immersiveengineering:wirecoil_copper",
@@ -191,6 +207,11 @@
           "match": "immersiveengineering:treated_post",
           "say": "Place a wooden post"
         }
+      ],
+      "frame": "challenge",
+      "after": [
+        "spark",
+        "magnet"
       ]
     },
     "wheels": {
@@ -239,7 +260,7 @@
     "magnet": {
       "pillar": "make",
       "parent": "wheels",
-      "required": false,
+      "required": true,
       "icon": "alexscaves:scarlet_magnet",
       "title": "Magnets",
       "description": "Bring raw neodymium up from the Magnetic Caves, make it into ingots with iron, and make a magnet at the Workbench. Red ones pull, blue ones push.",
@@ -458,6 +479,7 @@
         "computer",
         "drawers",
         "drawer_controller",
+        "magnet",
         "overhead",
         "wheels",
         "machine_kitchen",

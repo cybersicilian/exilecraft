@@ -36,6 +36,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
     private int measuredWindow = 0; // ticks between steps while measured, 0 while live
     private RunMeter meter = RunMeter.NONE;
     private double pace = 0; // how much faster than the recipe's time it runs (MachinePace), 0 at the recipe's time
+    private double sitePace = 0; // from what stands against it (MachinePace.site); not saved, re-read on load
 
     public Machine(MachineRecipe recipe, Scheduler scheduler, List<Port> initialOutputPorts) {
         this(recipe, scheduler, initialOutputPorts, 8);
@@ -96,9 +97,14 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
         return pace;
     }
 
-    /** One craft's time at this machine's pace. */
+    /** Its site pace ({@link MachinePace#site}): what stands against it now; replaces the last, takes effect from the next craft. */
+    public void setSitePace(double sitePace) {
+        this.sitePace = Math.max(0, sitePace);
+    }
+
+    /** One craft's time at this machine's pace and site pace. */
     public long durationTicks() {
-        return MachinePace.ticks(recipe.durationTicks(), pace);
+        return MachinePace.ticks(recipe.durationTicks(), pace + sitePace);
     }
 
     public void assignInputFace(Direction face, int slotIndex) {
@@ -264,6 +270,20 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
             }
         }
         if (freedSpace) tryStartCrafting();
+    }
+
+    /**
+     * Sets the buffers to what a line replayed elsewhere left in them (#2215) and drops any craft under way (the
+     * replay carried it), then starts the next craft if it can.
+     */
+    public void restoreBuffers(int[] inputs, int[] outputs) {
+        cancelScheduledTask();
+        crafting = false;
+        stalled = false;
+        pausedRemainingTicks = -1;
+        for (int i = 0; i < inputCounts.length && i < inputs.length; i++) inputCounts[i] = Math.max(0, inputs[i]);
+        for (int i = 0; i < outputCounts.length && i < outputs.length; i++) outputCounts[i] = Math.max(0, outputs[i]);
+        tryStartCrafting();
     }
 
     public void cancelScheduledTask() {

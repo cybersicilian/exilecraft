@@ -1,6 +1,7 @@
 {
   "skill": "snowball_fights",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Snowball Fights. War is hell. This is just cold.",
   "trained_by": "hitting other players with snowballs",
   "stations": "None",
@@ -11,13 +12,10 @@
   "bonuses": [
     {
       "stat": "snowball_fights.snowball_range",
-      "at99": 0.3,
-      "text": "snowball range"
-    },
-    {
-      "stat": "snowball_fights.chill_being_hit",
       "at99": 0.5,
-      "text": "less chill from being hit"
+      "text": "snowball speed and range",
+      "kind": "launch",
+      "shots": "minecraft:snowball"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "ice_core",
           "name": "Ice Core",
           "text": "a snowball with ice in it slows the friend it hits",
-          "level": 15
+          "level": 5,
+          "needs": "a snowball and ice",
+          "how": "Pack ice into a snowball; it slows the friend it hits."
         },
         {
           "id": "down_the_collar",
           "name": "Down the Collar",
           "text": "a hit leaves a friend shivering for a moment",
-          "level": 30
+          "level": 25,
+          "needs": "snowballs",
+          "how": "Works by itself: a snowball hit leaves a friend shivering for a moment."
         },
         {
           "id": "snowman_decoy",
           "name": "Snowman Decoy",
           "text": "a snowman you build draws snowballs and mobs",
-          "level": 50
+          "level": 40,
+          "needs": "snow blocks",
+          "how": "Build a snowman; it draws snowballs and mobs."
         },
         {
           "id": "avalanche",
           "name": "Avalanche",
           "text": "a snowball at a snowy slope brings the snow down on whoever is below",
-          "level": 70
+          "level": 65,
+          "needs": "a snowball and a snowy slope",
+          "how": "Throw a snowball at a snowy slope to bring the snow down on whoever is below."
         },
         {
           "id": "truce",
           "name": "Truce",
           "text": "call a truce and every snowball in the air drops harmless",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Call a truce; every snowball in the air drops harmless."
         }
       ]
     }

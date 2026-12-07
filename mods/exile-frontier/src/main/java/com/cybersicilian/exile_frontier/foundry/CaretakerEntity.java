@@ -1,14 +1,20 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Dialogues;
+import com.cybersicilian.exile_core.cue.Talker;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -31,13 +37,23 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The Caretaker (Ian, 2026-12-02): the Wake Hall's old steam automaton, one arm gone and its boiler cold, still
- * shuffling from pod to pod. It does nothing else and has four lines to say; as often as not it only creaks. Part of
- * the hall, like the pods: nothing hurts it, leads it off or shoves it about. {@link WakeDevices} seats it.
+ * shuffling from pod to pod. Talk to it and it answers from a short dialogue tree
+ * ({@code data/exile_frontier/exile/dialogue/caretaker.json}, Ian 2026-12-03): what it is, where you are, where the
+ * others went, and, once you have died, that it kept your pod warm. It remembers what each character asked, across
+ * Iterations. When a sleeper wakes for the first time it limps to their pod ({@link #attend}) and greets them as the
+ * Wake's scene hands over. Part of the hall, like the pods: nothing hurts it, leads it off or shoves it about.
+ * {@link WakeDevices} seats it.
  */
-public class CaretakerEntity extends PathfinderMob {
-    /** How many lines it has, {@code exile_frontier.caretaker.line.1} and on. */
-    private static final int LINES = 4;
+public class CaretakerEntity extends PathfinderMob implements Talker, Dialogues.Host {
+    static final ResourceLocation TALK = ResourceLocation.fromNamespaceAndPath("exile_frontier", "caretaker");
+    private static final String KEYS = "exile_frontier.caretaker.talk.";
+    /** An Iteration from which it stops pretending this is unusual. */
+    private static final int MANY = 5;
     private static final double SHUFFLE = 0.55;
+    /** How far it hears a pod open, and how near the sleeper must stand for it to greet them. */
+    private static final double ATTEND_RANGE = 64, GREET_RANGE = 6;
+    /** Ticks after a first wake before it greets: the Wake's scene (W1) is 22 s and holds the view until then. */
+    private static final int GREET_AFTER = 460, GREET_GIVE_UP = 2400;
     /** Ticks it stands at a pod before moving on to another: one to three minutes. */
     private static final int STAND_MIN = 1200, STAND_MAX = 3600;
     /** Ticks before it answers again. */
@@ -48,7 +64,11 @@ public class CaretakerEntity extends PathfinderMob {
     /** Client-side, read by the model. */
     public final AnimationState idleAnimation = new AnimationState();
     private int answersAt;
-    private int said;
+    /** Made in {@link #registerGoals}, which Mob's constructor calls before this class's fields are set. */
+    private Rounds rounds;
+    /** The sleeper it was sent to greet, and the game time it was sent; not saved (a greeting is for that wake only). */
+    private UUID greet;
+    private long sentAt;
 
     public CaretakerEntity(EntityType<? extends CaretakerEntity> type, Level level) {
         super(type, level);
@@ -69,32 +89,110 @@ public class CaretakerEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(1, new Rounds());
+        rounds = new Rounds();
+        goalSelector.addGoal(1, rounds);
+    }
+
+    /**
+     * A sleeper is waking for the first time at {@code pod}: the nearest Caretaker leaves what it was doing and limps
+     * there to stand three out from the door, and greets them once the Wake's scene is over.
+     */
+    static void attend(ServerLevel level, BlockPos pod, Direction out, ServerPlayer sleeper) {
+        List<CaretakerEntity> near = level.getEntitiesOfClass(CaretakerEntity.class,
+                new net.minecraft.world.phys.AABB(pod).inflate(ATTEND_RANGE), CaretakerEntity::isAlive);
+        near.stream().min(java.util.Comparator.comparingDouble(c -> c.distanceToSqr(Vec3.atCenterOf(pod))))
+                .ifPresent(c -> {
+                    c.rounds.goTo(pod, out);
+                    c.greet = sleeper.getUUID();
+                    c.sentAt = level.getGameTime();
+                });
     }
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (hand == InteractionHand.MAIN_HAND && level() instanceof ServerLevel level && tickCount >= answersAt) {
+        if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp && tickCount >= answersAt) {
             answersAt = tickCount + SLOW;
             getLookControl().setLookAt(player);
-            Vec3 top = chimney();
-            level.sendParticles(ParticleTypes.WHITE_SMOKE, top.x, top.y, top.z, 4, 0.05, 0.05, 0.05, 0.01);
-            playSound(FrontierRegistries.CARETAKER_STEAM.get(), 0.6F, 1.0F);
-            if (random.nextBoolean()) {
-                Cue.say(this, Component.translatable("exile_frontier.caretaker.line." + (said + 1)),
-                        FrontierRegistries.CARETAKER_CREAK.get());
-                said = (said + 1) % LINES;
-            } else {
-                playAmbientSound();
+            if (!Dialogues.open(sp, this, TALK, this)) {
+                puff();
+                playAmbientSound(); // no tree loaded: it only creaks
             }
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
     }
 
+    // ---- Its side of the talk (Dialogues.Host) ---------------------------------------------------------------------
+
+    @Override
+    public void choose(ServerPlayer player, String option) {
+        Dialogues.choose(player, this, TALK, this, option);
+    }
+
+    /** {@code returned}: this character has died and woken again; {@code many}: it has, often. */
+    @Override
+    public boolean fact(ServerPlayer player, String name) {
+        int iteration = iteration(player);
+        return switch (name) {
+            case "returned" -> iteration > 1;
+            case "many" -> iteration >= MANY;
+            default -> false;
+        };
+    }
+
+    @Override
+    public Object arg(ServerPlayer player, String name) {
+        return "iteration".equals(name) ? iteration(player) : name;
+    }
+
+    @Override
+    public void act(ServerPlayer player, String action) {
+        getLookControl().setLookAt(player);
+        switch (action) {
+            case "steam" -> puff();
+            case "creak" -> playAmbientSound();
+            case "pods" -> rounds.lookAtPod();
+            default -> { }
+        }
+    }
+
+    @Override
+    public SoundEvent voice() {
+        return FrontierRegistries.CARETAKER_CREAK.get();
+    }
+
+    private int iteration(ServerPlayer player) {
+        return Math.max(1, CryoData.get(player.getServer()).iteration(Characters.id(player)));
+    }
+
+    private void puff() {
+        if (!(level() instanceof ServerLevel level)) return;
+        Vec3 top = chimney();
+        level.sendParticles(ParticleTypes.WHITE_SMOKE, top.x, top.y, top.z, 4, 0.05, 0.05, 0.05, 0.01);
+        playSound(FrontierRegistries.CARETAKER_STEAM.get(), 0.6F, 1.0F);
+    }
+
+    /** Greets the sleeper it was sent to, once they have stepped out and the Wake's scene has let go of the view. */
+    private void greetIfDue(ServerLevel level) {
+        if (greet == null) return;
+        long since = level.getGameTime() - sentAt;
+        if (since > GREET_GIVE_UP) {
+            greet = null;
+            return;
+        }
+        if (since < GREET_AFTER) return;
+        Player sleeper = level.getPlayerByUUID(greet);
+        if (sleeper == null || sleeper.distanceToSqr(this) > GREET_RANGE * GREET_RANGE) return;
+        greet = null;
+        getLookControl().setLookAt(sleeper);
+        puff();
+        Cue.say(this, Component.translatable(KEYS + "greet"), FrontierRegistries.CARETAKER_CREAK.get());
+    }
+
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide) {
+        if (level() instanceof ServerLevel level) {
+            greetIfDue(level);
             return;
         }
         idleAnimation.startIfStopped(tickCount);
@@ -130,7 +228,7 @@ public class CaretakerEntity extends PathfinderMob {
         return false;
     }
 
-    // ---- Sounds and saving ------------------------------------------------------------------------------------
+    // ---- Sounds --------------------------------------------------------------------------------------------------
 
     @Override
     protected SoundEvent getAmbientSound() {
@@ -157,25 +255,31 @@ public class CaretakerEntity extends PathfinderMob {
         playSound(SoundEvents.COPPER_STEP, 0.3F, 0.6F);
     }
 
-    @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("Said", said);
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        said = Math.floorMod(tag.getInt("Said"), LINES);
-    }
-
-    /** Its one habit: shuffles to a pod, stands looking at it (or at whoever is near), then goes on to another. */
+    /**
+     * Its one habit: shuffles to a pod, stands looking at it (or at whoever is near), then goes on to another. A first
+     * wake sends it to that pod at once ({@link #goTo}).
+     */
     private final class Rounds extends Goal {
         private long standUntil;
-        private CryoData.Pod pod;
+        private BlockPos pod;
+        private Direction out;
+        private boolean sent;
 
         Rounds() {
             setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        /** Drops what it is doing and goes to stand at {@code at}'s door. */
+        void goTo(BlockPos at, Direction door) {
+            pod = at;
+            out = door;
+            sent = true;
+            standUntil = 0;
+            stop();
+        }
+
+        void lookAtPod() {
+            if (pod != null) getLookControl().setLookAt(Vec3.atCenterOf(pod).add(0, 0.6, 0));
         }
 
         @Override
@@ -185,13 +289,18 @@ public class CaretakerEntity extends PathfinderMob {
                 return false;
             }
             standUntil = level.getGameTime() + STAND_MIN + random.nextInt(STAND_MAX - STAND_MIN);
-            List<CryoData.Pod> pods = CryoData.get(level.getServer()).pods();
-            if (pods.isEmpty()) {
-                return false;
+            if (!sent) {
+                List<CryoData.Pod> pods = CryoData.get(level.getServer()).pods();
+                if (pods.isEmpty()) {
+                    return false;
+                }
+                CryoData.Pod next = pods.get(random.nextInt(pods.size()));
+                pod = next.at();
+                out = next.out();
             }
-            pod = pods.get(random.nextInt(pods.size()));
+            sent = false;
             // Three out from the door, so a sleeper can step out past it.
-            Path path = getNavigation().createPath(pod.at().relative(pod.out(), 3), 1);
+            Path path = getNavigation().createPath(pod.relative(out, 3), 1);
             return path != null && path.canReach() && getNavigation().moveTo(path, SHUFFLE);
         }
 
@@ -209,7 +318,7 @@ public class CaretakerEntity extends PathfinderMob {
             if (near != null) {
                 getLookControl().setLookAt(near);
             } else {
-                getLookControl().setLookAt(Vec3.atCenterOf(pod.at()).add(0, 0.6, 0));
+                lookAtPod();
             }
         }
 

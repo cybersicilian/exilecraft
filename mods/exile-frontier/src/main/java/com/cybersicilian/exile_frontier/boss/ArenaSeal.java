@@ -1,9 +1,9 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -17,7 +17,8 @@ import net.minecraft.world.phys.Vec3;
  * where the fight began, that nobody inside can leave until the fight ends. It forms when the boss first takes a
  * player as its target, and every player inside it is sealed in, including anyone who walks in later. Fair from
  * the player's side: the wall shows as a ring of motes on the stretch near each sealed player, so nobody meets it
- * unseen; walking into it pushes you back in with a chime; leaving by pearl or Recall puts you back on its inside
+ * unseen (Hollow's own {@code wall} particle, the same in every boss's arena and seen at any particle setting);
+ * walking into it pushes you back in with a chime; leaving by pearl or Recall puts you back on its inside
  * edge. Death lets you go (you wake in your pod and may walk back in). When no sealed player is left inside, the
  * wall drops. The seal keeps no save data: after a reload it forms again on the boss's next target.
  */
@@ -119,11 +120,12 @@ public final class ArenaSeal {
     private void draw(ServerLevel level, ServerPlayer p) {
         double toward = Math.atan2(p.getZ() - centre.z, p.getX() - centre.x);
         double span = DRAW_REACH / radius;
+        var wall = BossParticles.of("hollow").get("wall");
         for (double a = toward - span; a <= toward + span; a += 1.5 / radius) {
             double x = centre.x + Math.cos(a) * radius;
             double z = centre.z + Math.sin(a) * radius;
             for (int h = 0; h < 3; h++) {
-                level.sendParticles(ParticleTypes.END_ROD, x, p.getY() + h * 1.2, z, 1, 0, 0.2, 0, 0);
+                level.sendParticles(wall, x, p.getY() + h * 1.2, z, 1, 0, 0.2, 0, 0);
             }
         }
     }

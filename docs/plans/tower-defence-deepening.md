@@ -54,7 +54,7 @@ code on 2026-12-02.
 | Pollution draws attacks; nests spread | Factorio | **Keep** (built) | Smog Night, the polluter target, nest blight |
 | Biters evolve over time | Factorio | **Merge** | A roster kind's `act` sets when it joins the muster |
 | Turret creep onto nests | Factorio | **Keep** (built) | Turrets and fire control already reach nests |
-| Construction bots rebuild walls | Factorio | **Merge** | Command menders. MineTorio's robots where #1336 keeps them |
+| Construction bots rebuild walls | Factorio | **Merge** | Command menders. MineTorio's construction robots, which Ian kept for repairs and blueprints (#1336) |
 | Ammo logistics | Factorio | **Keep** (built) | Turrets draw from containers they touch, refilled by haulers |
 | Sieges with sappers and siege engines | Dwarf Fortress | **Keep** (phase 1, 5, 8) | The sapper role, on-screen sieges, bombards |
 | Cage and weapon traps | Dwarf Fortress | **Merge** | Superb Warfare's barbed wire and claymores. The survey counts them (phase 7) |
@@ -101,11 +101,11 @@ Command or Core, with a GameTest where the behaviour happens in the world.
 
 Order: phase 1 first because mob goals on arbitrary mobs are the biggest unknown (pathing cost, modded mobs that
 ignore goals). If climbing or digging can't be made reliable on modded mobs, phases 2, 3 and 7 shrink to the roles
-that work. Phases 3 and 4 can run beside phase 2. Phase 5 needs the CK3 lane's trigger, phase 6 needs #1336.
+that work. Phases 3 and 4 can run beside phase 2. Phase 5 needs the CK3 lane's trigger, phase 6's robots no longer wait: #1336 is answered.
 
 ## 5. Calls for Ian
 
-**Decided by Ian, 2026-12-02 (card):** an on-screen siege is won by breaking the attackers' bar or holding to the second dawn, and lost if the town's standard falls (#1910). The other calls stand at their defaults.
+**Decided by Ian, 2026-12-02 (card):** an on-screen siege is won by breaking the attackers' bar or holding to the second dawn, and lost if the town's standard falls (#1910). **2026-12-05 (cards):** the player's own sieges stay off screen for now (call 3), and MineTorio's robots repair and build blueprints (call 5, #1336). The other calls stand at their defaults.
 
 Only choices that are his. Every one has a default already in effect or planned.
 
@@ -113,9 +113,9 @@ Only choices that are his. Every one has a default already in effect or planned.
 | --- | --- | --- | --- |
 | 1 | How do waves pick their side? | (a) read the defences: each wave after the first goes where its roles pull hardest, warned by its horn; (b) the old fixed 135° turn; (c) the herald names every wave's side ahead | **(a)**, as built. It is what makes walls a puzzle. The horn still warns each wave, and with no walls it is the same as (b) |
 | 2 | How is an on-screen siege won? | (a) break the bar; (b) hold until the second dawn; (c) either. In every option it is lost if the town's standard falls | **(c)** |
-| 3 | When the player's house besieges a town, is that played too? | (a) no, it stays off screen; (b) a siege camp the players lead, the same mechanics reversed | **(a)** for now. (b) as a later issue |
+| 3 | When the player's house besieges a town, is that played too? | (a) no, it stays off screen; (b) a siege camp the players lead, the same mechanics reversed | **Ian, 2026-12-05: (a)**, off screen for now |
 | 4 | Two #556 names are taken | Strongbox (a Plundering perk) and storm lens (the Gale Orrery's item): (a) rename the defence pieces to **bound chest** and **sky sight**; (b) the Orrery's storm lens becomes the turret fitting itself | **(a)**. One name per thing; the Orrery's lens keeps its verb |
-| 5 | MineTorio defence (#1336, still open) | Radar keep/cut; electric poles; robots repair only; two magazines or three | #1336's defaults: keep the radar, poles stay cut, robots only repair, two magazines |
+| 5 | MineTorio defence (#1336) | Radar keep/cut; electric poles; robots repair only; two magazines or three | **Ian, 2026-11-30 and 2026-12-05:** one radar (Create Things and Misc's), poles stay cut, robots repair and build blueprints, uranium rounds added. Built in 423b6599 |
 
 Already decided, so not asked again: the four calls in [invasions-and-defense.md](../invasions-and-defense.md) § Open
 calls (the roster, losing, war banners, how much Hollowed).
@@ -186,7 +186,7 @@ Phase 0 (built, the muster reads the walls): [#1929](https://github.com/cybersic
   construction robots share one repair list.
 - Why: the factory-sim direction keeps biters for base defence. Today they ignore the walls.
 - Where: `raids/RaidForce`, `raids/RaidManager` (band muster side); Command `role/Repairs`, `DamageLedger`.
-- Done when: a biter band musters on the unguarded side (GameTest); a broken block is mended once. Waits on #1336.
+- Done when: a biter band musters on the unguarded side (GameTest); a broken block is mended once. The band half landed 2026-12-05; the robots' half is open (#1336 is answered).
 
 **P7. Killing grounds and lures** [#1912](https://github.com/cybersicilian/exilecraft/issues/1912)
 - What: `Front` counts traps (wire, claymores) on a stretch. They lower the fighters' pull. A rung alarm bell or a
@@ -210,3 +210,22 @@ Phase 0 (built, the muster reads the walls): [#1929](https://github.com/cybersic
 | `relief/ReliefHooks.java` (relief) | Add `sacked(server, town, stolen)`; `InvasionManager.end` calls it on LOST | 4 |
 | Realm glue (CK3 lane) | Hand `SiegeRaised` to `raids/siege/` and take `SiegeOutcome` back | 5 |
 | `assets/exile_legends/lang/en_us.json` (another session) | No step needed yet. The herald's role words are Chronicle data, not lang keys | — |
+
+## 8. Gap list (2026-12-05)
+
+Checked against the code for Ian's "Round out base defense and rts components" (2026-12-05). The whole loop, with the
+Command Post's side, is in [command-post-rts.md](command-post-rts.md) §12.
+
+| Phase | State on 2026-12-05 | Issue |
+| --- | --- | --- |
+| 0. The muster reads the walls | Reachable; GameTests unrun | #1929 |
+| 1. Roles act, bands share them | Reachable; `RoleGameTest` unrun; bombards not built | #1906 closed, #1913 |
+| 2. Pieces that answer roles | Coping, listening drum, bound chest and alarm bell reachable; pitch arrows, storm lens, damper, spotter's glass doc | #1907, #556 |
+| 3. Weak points layer | Reachable. **Landed 2026-12-05:** a Core turret with nothing to fire no longer counts as a gun (`WallSurvey.armed`), the §3 gap "the survey counts a turret with no ammo" | #1908 closed, #1924 |
+| 4. Aftermath | Doc | #1909 |
+| 5. On-screen siege | Doc; waits on the CK3 lane's `SiegeRaised` hand-over | #1910 |
+| 6. Biters and robots | **Landed 2026-12-05:** every nightly band, biters included, musters on the side its roles pull hardest toward (`Approach.weakest`, `raids/defence/BandMuster`), and its horn and end move the town's alarm. Robots sharing the repair list is open (#1336 answered) | #1911 |
+| 7. Killing grounds and lures | Doc | #1912 |
+| 8. War engines and crews | Doc | #1913 |
+
+`RaidManager` is over the 600-line limit; the band changes live in `BandMuster` and the split is #2308.

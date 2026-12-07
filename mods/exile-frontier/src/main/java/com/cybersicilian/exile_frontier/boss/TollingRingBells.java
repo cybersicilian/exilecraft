@@ -13,6 +13,12 @@ public final class TollingRingBells {
     public static final float BREAK_SECONDS = 1.0F;
     /** Phase each bell breaks off in: alternate bells at two (four loose bells), two more at three (two). */
     private static final int[] BROKEN_AT = {2, 3, 2, Integer.MAX_VALUE, 2, 3, 2, Integer.MAX_VALUE};
+    /**
+     * Its death's clock in ticks, the rig's {@code DEATH_*} (#2084): bell N rings its last note and falls silent at
+     * {@code DEATH_SILENT_EVERY * (N + 1)}, and the hoop cracks at {@code DEATH_CRACK}.
+     */
+    public static final int DEATH_SILENT_EVERY = 4;
+    public static final int DEATH_CRACK = 36;
 
     private TollingRingBells() {
     }

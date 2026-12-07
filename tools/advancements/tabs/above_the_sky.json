@@ -6,6 +6,15 @@
   "description": "I have stood above the sky and on the Moon, and I know where the stars come from.",
   "icon": "minecraft:firework_rocket",
   "background": "exile_core:textures/gui/advancements/backgrounds/above_the_sky.png",
+  "signature": {
+    "node": "rocket",
+    "type": "life_support",
+    "challenge": "Go where the world kills you: a rocket must lift you out of the air and a sealed suit keep you breathing on the far side.",
+    "keystones": [
+      "rocketnautics:rocket_thruster",
+      "rocketnautics:space_helmet"
+    ]
+  },
   "nodes": {
     "dragons_breath": {
       "pillar": "fight",
@@ -123,7 +132,7 @@
     },
     "rocket": {
       "pillar": "move",
-      "frame": "goal",
+      "frame": "challenge",
       "icon": "rocketnautics:rocket_thruster",
       "title": "A crewed rocket",
       "description": "The little rockets fly blind. One big enough to sit in, with thrust enough to leave the sky, would take me with it.",
@@ -134,7 +143,10 @@
           "match": "rocketnautics:rocket_thruster"
         }
       ],
-      "parent": "titanium_alloy"
+      "parent": "titanium_alloy",
+      "after": [
+        "space_suit"
+      ]
     },
     "orbit": {
       "pillar": "explore",

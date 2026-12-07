@@ -3,6 +3,10 @@
   "values": [
     "exile_wilderness:chalk_stairs",
     "exile_wilderness:polished_chalk_stairs",
-    "exile_wilderness:chalk_brick_stairs"
+    "exile_wilderness:chalk_brick_stairs",
+    "exile_wilderness:cobbled_petrified_wood_stairs",
+    "exile_wilderness:polished_petrified_wood_stairs",
+    "exile_wilderness:petrified_wood_brick_stairs",
+    "exile_wilderness:petrified_wood_tile_stairs"
   ]
 }

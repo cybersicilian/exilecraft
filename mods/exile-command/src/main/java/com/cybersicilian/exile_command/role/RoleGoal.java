@@ -69,6 +69,7 @@ public final class RoleGoal extends Goal {
             case GUARD -> new Guard(mob);
             case MEDIC -> new Medic(mob);
             case WORKER -> new StationHand(mob);
+            case DISTRICT -> new com.cybersicilian.exile_command.role.work.DistrictHand(mob);
             case CIVILIAN -> null;
         };
     }

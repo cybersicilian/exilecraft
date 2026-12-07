@@ -58150,7 +58150,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "copycats:copycat_glass_fluid_pipe",
@@ -103295,6 +103295,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_legends:disco_ball",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_legends:display_case",
       "act": 0,
       "change": "keep"
@@ -103302,6 +103307,11 @@
     {
       "id": "exile_legends:headstone",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:lawn_flamingo",
+      "act": 1,
       "change": "keep"
     },
     {

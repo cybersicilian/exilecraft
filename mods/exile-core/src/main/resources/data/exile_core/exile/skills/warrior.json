@@ -1,6 +1,7 @@
 {
   "skill": "warrior",
   "area": "fight",
+  "importance": 1,
   "trained_by": "fighting with melee weapons",
   "stations": "None",
   "root": {
@@ -11,12 +12,14 @@
     {
       "stat": "warrior.damage",
       "at99": 0.5,
-      "text": "melee damage"
+      "text": "melee damage",
+      "kind": "custom"
     },
     {
       "stat": "warrior.attack_speed",
       "at99": 0.2,
-      "text": "attack speed"
+      "text": "attack speed",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -39,34 +42,60 @@
       "name": "Sharp",
       "nodes": [
         {
+          "id": "whet",
+          "name": "Whet",
+          "text": "sneak and draw a blade along any stone block to give back a little of its edge",
+          "level": 5,
+          "needs": "a sword or other blade",
+          "how": "Crouch and right-click stone with a worn blade to hone back a little of its wear."
+        },
+        {
+          "id": "flourish",
+          "name": "Flourish",
+          "text": "a blade kill staggers hostile foes within 6 blocks for 1.5 seconds",
+          "level": 10,
+          "needs": "a sword or other blade",
+          "how": "Kill a foe with a blade: foes within six blocks falter for a moment."
+        },
+        {
           "id": "riposte",
           "name": "Riposte",
           "text": "a parry opens a free strike",
-          "level": 15
+          "level": 15,
+          "needs": "a shield",
+          "how": "Block a blow with your shield, then strike within two seconds for double damage."
         },
         {
           "id": "bleed",
           "name": "Bleed",
           "text": "cuts bleed",
-          "level": 30
+          "level": 25,
+          "needs": "a sword or other blade",
+          "how": "Hit a foe with a blade: it bleeds a little each second for four seconds."
         },
         {
           "id": "cleave",
           "name": "Cleave",
-          "text": "hits strike a second target",
-          "level": 50
+          "text": "a blade or blunt hit also strikes the nearest other foe within 2.5 blocks for half",
+          "level": 40,
+          "needs": "a blade or a blunt weapon",
+          "how": "Hit a foe: the nearest other foe beside it takes half the blow."
         },
         {
           "id": "execution",
           "name": "Execution",
-          "text": "finish a staggered foe with a takedown",
-          "level": 70
+          "text": "a staggered foe at a quarter health or less dies to any melee hit",
+          "level": 65,
+          "needs": "",
+          "how": "Hit a staggered foe at a quarter health or less and it dies."
         },
         {
           "id": "swordsaint",
           "name": "Swordsaint",
           "text": "parries reflect projectiles",
-          "level": 90
+          "level": 90,
+          "needs": "a sword or other blade",
+          "how": "Swing at an arrow as it reaches you to knock it aside."
         }
       ]
     },
@@ -75,34 +104,60 @@
       "name": "Blunt",
       "nodes": [
         {
+          "id": "knock_loose",
+          "name": "Knock Loose",
+          "text": "a blunt blow has a 15% chance to knock what an armed foe holds out of its hands",
+          "level": 5,
+          "needs": "a hammer, mace or club",
+          "how": "Hit an armed foe with a blunt weapon: sometimes it drops what it holds."
+        },
+        {
+          "id": "ring_the_helm",
+          "name": "Ring the Helm",
+          "text": "a blunt blow to a helmeted foe dazes it, and its aim wanders for a moment",
+          "level": 10,
+          "needs": "a hammer, mace or club",
+          "how": "Hit a foe wearing a helmet with a blunt weapon to daze and blind it briefly."
+        },
+        {
           "id": "heavy_hand",
           "name": "Heavy Hand",
           "text": "charged swings stagger",
-          "level": 15
+          "level": 15,
+          "needs": "",
+          "how": "Wait for a full swing before you strike: the hit staggers the foe."
         },
         {
           "id": "drop_strike",
           "name": "Drop Strike",
           "text": "smash from ledges and walls, not only falls",
-          "level": 30
+          "level": 25,
+          "needs": "a hammer, mace or club",
+          "how": "Fall onto foes and strike as you land to smash the ground around you."
         },
         {
           "id": "sunder",
           "name": "Sunder",
           "text": "armour you break stays broken until it's repaired",
-          "level": 50
+          "level": 40,
+          "needs": "a hammer, mace or club",
+          "how": "Hit an armoured foe with a blunt weapon to break its armour."
         },
         {
           "id": "shatter",
           "name": "Shatter",
-          "text": "shields break",
-          "level": 70
+          "text": "a blunt blow on a raised shield cracks it by a quarter of its durability and drops its guard",
+          "level": 65,
+          "needs": "a hammer, mace or club",
+          "how": "Hit a foe behind its shield with a blunt weapon to crack the shield and drop its guard."
         },
         {
           "id": "earthsplitter",
           "name": "Earthsplitter",
           "text": "the smash cracks the ground in a line",
-          "level": 90
+          "level": 90,
+          "needs": "a hammer, mace or club",
+          "how": "Strike the ground to send a crack running out ahead of you."
         }
       ]
     },
@@ -111,34 +166,60 @@
       "name": "Polearm",
       "nodes": [
         {
+          "id": "keep_back",
+          "name": "Keep Back",
+          "text": "a polearm hit shoves a foe back",
+          "level": 5,
+          "needs": "a spear or other polearm",
+          "how": "Hit a foe with a polearm and it is pushed back out of reach."
+        },
+        {
+          "id": "pole_vault",
+          "name": "Pole Vault",
+          "text": "sprint and right-click lower ground ahead with a polearm to vault forward",
+          "level": 10,
+          "needs": "a spear or other polearm",
+          "how": "Sprint and right-click the ground ahead with a polearm to vault forward."
+        },
+        {
           "id": "brace",
           "name": "Brace",
-          "text": "set a spear against a charge",
-          "level": 15
+          "text": "crouched with a polearm, a foe that strikes you takes half the blow back and is thrown back",
+          "level": 15,
+          "needs": "a spear or other polearm",
+          "how": "Crouch with a polearm in hand: a foe that strikes you takes half the blow and is thrown back."
         },
         {
           "id": "mounted",
           "name": "Mounted",
           "text": "fight from a mount or vehicle",
-          "level": 30
+          "level": 25,
+          "needs": "a spear or other polearm, and a horse",
+          "how": "Ride at a foe and strike it with your polearm."
         },
         {
           "id": "pin",
           "name": "Pin",
           "text": "a thrust pins a target",
-          "level": 50
+          "level": 40,
+          "needs": "a spear or other polearm",
+          "how": "Hit a foe with a polearm and it is pinned, barely able to move for a second."
         },
         {
           "id": "charge",
           "name": "Charge",
-          "text": "a running thrust that carries you through the line",
-          "level": 70
+          "text": "a sprinting polearm hit deals half again the damage and shoves the foe",
+          "level": 65,
+          "needs": "a spear or other polearm",
+          "how": "Sprint into a foe and hit it with a polearm for half again the damage and a shove."
         },
         {
           "id": "dragoon",
           "name": "Dragoon",
-          "text": "a leaping strike from above",
-          "level": 90
+          "text": "a polearm hit while falling two blocks or more deals double, and half of it hurts the foes beside",
+          "level": 90,
+          "needs": "a spear or other polearm",
+          "how": "Hit a foe while falling from two blocks or more: double damage, and foes around it are hurt too."
         }
       ]
     }

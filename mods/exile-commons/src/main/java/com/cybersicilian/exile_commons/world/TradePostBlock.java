@@ -61,14 +61,18 @@ public final class TradePostBlock extends FacingEntityBlock implements Part.Part
         String part = Part.at(state, pos, hit.getLocation()).map(Part::name).orElse("");
         int from = part.equals("tray") ? 0 : 1, to = part.equals("tray") ? 1 : post.items().getSlots();
         boolean took = false;
+        long proceeds = 0;
         for (int i = from; i < to; i++) {
             ItemStack got = post.take(i);
             if (got.isEmpty()) continue;
+            if (got.getItem() instanceof CoinItem coin) proceeds += (long) coin.kind.value * got.getCount();
             player.getInventory().placeItemBackInInventory(got);
             took = true;
         }
-        if (took) level.playSound(null, pos, SoundEvents.SMALL_AMETHYST_BUD_PLACE, SoundSource.BLOCKS, 0.6f, 1.4f);
-        else if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
+        if (took) {
+            level.playSound(null, pos, SoundEvents.SMALL_AMETHYST_BUD_PLACE, SoundSource.BLOCKS, 0.6f, 1.4f);
+            com.cybersicilian.exile_core.event.HandActs.traded(player, proceeds);   // Trade for the proceeds taken (#2145)
+        } else if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
         return InteractionResult.CONSUME;
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new TradePostBlockEntity(pos, state); }

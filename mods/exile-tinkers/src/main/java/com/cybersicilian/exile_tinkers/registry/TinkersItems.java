@@ -43,9 +43,11 @@ public final class TinkersItems {
     public static final DeferredItem<ModifiableItem> WHIP = tool("whip");
     public static final DeferredItem<ModifiableItem> BRASS_HORN = tool("brass_horn");
     public static final DeferredItem<ModifiableItem> LUTE = tool("lute");
+    /** The craft tools (docs/progression/processing-ladders.md): the saw saws logs on the sawhorse. */
+    public static final DeferredItem<ModifiableItem> SAW = tool("saw");
 
     public static final List<DeferredItem<ModifiableItem>> TOOLS = List.of(SPEAR, WARHAMMER, SLING, QUARTERSTAFF, MACE,
-            THROWING_KNIFE, CHAKRAM, WHIP, BRASS_HORN, LUTE);
+            THROWING_KNIFE, CHAKRAM, WHIP, BRASS_HORN, LUTE, SAW);
 
     /**
      * The End-ship frame's prize in place of the elytra (#936): Lootr's {@code lootr:chests/elytra} pays it, and it
@@ -53,12 +55,20 @@ public final class TinkersItems {
      */
     public static final DeferredItem<Item> WING_MEMBRANE = ITEMS.registerSimpleItem("wing_membrane");
 
+    /**
+     * Starsteel (Act 7, #934): steel poured over a Nether Star in a casting basin (the star is used up), eight ingots a
+     * star. It is the Tinkers material whose trait spends the mana bar ({@code exile_tinkers:resonant}).
+     */
+    public static final DeferredItem<Item> STARSTEEL_INGOT = ITEMS.registerSimpleItem("starsteel_ingot");
+
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_tinkers"))
             .icon(() -> ToolBuildHandler.buildToolForRendering(WARHAMMER.get(), WARHAMMER_DEFINITION))
             .displayItems((params, out) -> {
                 TOOLS.forEach(tool -> ToolBuildHandler.addVariants(out::accept, tool.get(), ""));
+                com.cybersicilian.exile_tinkers.vessel.Vessels.fillTab(out::accept);   // wands and staves (#736)
                 out.accept(WING_MEMBRANE.get());
+                out.accept(STARSTEEL_INGOT.get());
                 com.cybersicilian.exile_tinkers.molten.MoltenMetals.ALL.forEach(out::accept);
             })
             .build());

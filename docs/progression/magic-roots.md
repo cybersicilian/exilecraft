@@ -6,9 +6,11 @@ and complex mechanics."
 
 This file is that system. It overrides the Magic tab's "Ars Nouveau is out" and the pack plan's "Botania: skip,
 borrow". Everything else in the Magic tab stands: Iron's Spells is the combat engine, mana is Resonance your body holds,
-schools open with places, gear is Tinkers, and nothing is infinite before Act 7. Tracked in #382; the act-by-act pass of
+schools open with places, gear is Tinkers, and nothing is infinite before Act 7 except Liquid Resonance itself (Ian,
+2026-12-05: liquid XP is harvested and made from Act 3; README rule 5). Tracked in #382; the act-by-act pass of
 Iron's Spells is [magic-by-act.md](magic-by-act.md) (#368). How a mage makes their own spells (Skyrim, Terraria and D&D
-as sources, and Ars' damage glyphs coming back) is [spellcraft.md](spellcraft.md), a proposal waiting on Ian. Where magic meets the late industry mods (Acts 4-10) is [magic-industry.md](magic-industry.md) (#558).
+as sources, and Ars' damage glyphs coming back) is [spellcraft.md](spellcraft.md), a proposal waiting on Ian. Where magic meets the late industry mods (Acts 4-10) is [magic-industry.md](magic-industry.md) (#558). Psi and ChromatiCraft are further sources (Ian, 2026-12-05):
+mechanics to borrow, not mods to add, in #2393.
 
 ## The idea in one paragraph
 
@@ -31,7 +33,8 @@ does is cut, and so is anything that needs its own currency, rune grammar or mul
 
 | Source | Owner | Act | What it costs | What's cut because it duplicates this |
 | --- | --- | --- | --- | --- |
-| Refining | Exile Core and Create (Resonium salts → Liquid Resonance) | 3 | Starfall ore, heat, pollution | CEI's mob-XP fluid (already cut), Iron's arcane essence (merged, #121 hook 8) |
+| Refining | Exile Core and Create (Resonium salts → Liquid Resonance; Resonance Berries in the heated mixer) | 3 | Starfall ore, heat, pollution; or a berry patch | Iron's arcane essence (merged, #121 hook 8) |
+| Harvest | CEI's Experience Lantern (Exile Core pours in what an XP orb would have carried) | 3 | A lantern within 8 blocks of the kill, the ore, the furnace or the pen | CEI's orb-pulling and the Experience Hatch (no orbs or player XP exist) |
 | The garden | Botania's generating flowers | 3 | Fuel, water, leaves, food, lava: real things a finite world runs short of | Ars Nouveau's five sourcelinks; Botania's novelty flowers (see below) |
 | Blood | Neo Vitae's blood altar | 5 | Your health, cut from a limb (First Aid), or a living mob | Ars' vitalic sourcelink; Neo Vitae's Demon Will (a second blood currency) |
 
@@ -106,7 +109,7 @@ Summoning belongs to Iron's summons and our constructs.
 | --- | --- | --- | --- | --- |
 | 1 | none | the mana bar | inscription table, scroll forge, common ink | Iron's evocation and lightning; Spark wand, Gale staff |
 | 2 | none | none | uncommon ink, Field tome | ice, nature, holy |
-| 3 | Resonium refining; the garden (Endoflame, Hydroangeas, Munchdew, Gourmaryllis) | tanks and pipes, mana spreader and pool, Source jar | mana pool infusion; petal apothecary; scribe's table; Ars novice book | Ars tier I glyphs |
+| 3 | Resonium refining; Resonance Berries; the Experience Lantern; the garden (Endoflame, Hydroangeas, Munchdew, Gourmaryllis) | tanks and pipes, mana spreader and pool, Source jar | mana pool infusion; petal apothecary; scribe's table; Ars novice book | Ars tier I glyphs |
 | 4 | Thermalily (lava) | none | enchanting apparatus (manasteel, runes) | fire; Ars glyphs of fire |
 | 5 | blood altar, tiers 1 and 2 | none | ritual brazier | blood; Ars apprentice book, tier II glyphs; first sigils |
 | 6 | blood altar tier 3 | none | elementium, terrasteel and the Alfheim materials, on the apparatus | eldritch |

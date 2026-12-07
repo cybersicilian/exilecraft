@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.pottery.BlastRules;
 import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.heat.Heat;
+import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_core.pottery.KilnRecipes;
 import com.cybersicilian.exile_core.work.Worker;
 import com.mojang.serialization.MapCodec;
@@ -91,7 +92,7 @@ public class BlastFurnaceBlock extends BaseEntityBlock implements Heat.Source {
 
             @Override public boolean wall(int x, int y, int z) {
                 BlockPos p = new BlockPos(x, y, z);
-                return level.isLoaded(p) && level.getBlockState(p).is(SmeltingRegistry.BLAST_WALLS);
+                return level.isLoaded(p) && FormedParts.originalState(level, p).is(SmeltingRegistry.BLAST_WALLS);
             }
         };
         return Chamber.shaft(grid, pos.getX(), pos.getY(), pos.getZ(), BlastRules.MIN_HEIGHT, BlastRules.MAX_HEIGHT);

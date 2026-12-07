@@ -1,5 +1,5 @@
 {
-  "_note": "The textile room (#1188, docs/workshops.md): Tailoring's room has no table. Its hub is the vanilla loom, worked as before (each pattern woven pays Tailoring); the room is what touches it, or touches a block that does, by the tags workshop/textile/*: Amendments' dye cauldron (vat), Chipped's loom table and Let's Do's sewing kit (bench) and the shared chests, barrels and cabinets (storage). An item dyed by hand at a dye vat in a room with a loom pays Tailoring XP (act_xp exile_core:dye_vat). No workshop recipes, no heat kind, so nothing new is required.",
+  "_note": "The textile room (#1188, docs/workshops.md): Tailoring's room has no table. Its hub is Chipped's loom table (#2413: the vanilla loom is cut), whose sides weave banners (each pattern woven pays Tailoring); the room is what touches it, or touches a block that does, by the tags workshop/textile/*: Amendments' dye cauldron (vat), Let's Do's sewing kit (bench) and the shared chests, barrels and cabinets (storage). An item dyed by hand at a dye vat in a room with a loom pays Tailoring XP (act_xp exile_core:dye_vat). No workshop recipes, no heat kind, so nothing new is required.",
   "skill": "tailoring",
   "skills": [
     "tailoring"

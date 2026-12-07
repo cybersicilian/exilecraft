@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.rings;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Privileged;
+import com.cybersicilian.exile_wilderness.world.WildBiomes;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
@@ -226,7 +227,8 @@ public final class RingBiomeSource extends BiomeSource {
 
     /**
      * The biomes that share an allowed biome's climate slot in a ring: itself first, then the ring's other biomes of its
-     * kind within the sharing reach of its niche, nearest first, up to the sharing's most. Only itself when it keeps
+     * kind within the sharing reach of its niche, palette-only ones first and then nearest first, up to the
+     * sharing's most. Only itself when it keeps
      * its own slot, when sharing is off, or when nothing else fits.
      */
     private List<Holder<Biome>> shares(RingLayout l, int ring, Holder<Biome> b, Kind kind) {
@@ -243,7 +245,9 @@ public final class RingBiomeSource extends BiomeSource {
                     .toList();
             List<Holder<Biome>> pool = new ArrayList<>();
             pool.add(b);
-            pool.addAll(ClimateMatch.within(nicheOf(b), candidates, this::nicheOf, s.reach(), s.most() - 1));
+            // Palette-only biomes first: sharing is their only way into the world (#1659).
+            pool.addAll(ClimateMatch.within(nicheOf(b), candidates, this::nicheOf, s.reach(), s.most() - 1,
+                    c -> c.is(WildBiomes.PALETTE_ONLY)));
             return List.copyOf(pool);
         });
     }

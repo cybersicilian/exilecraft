@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ledger.client;
 
+import com.cybersicilian.exile_core.skills.PerkGuide;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
@@ -35,7 +36,7 @@ final class GrowthPage {
     private final ListScroll scroll = new ListScroll();
 
     /** A perk or feat as the right page shows it. */
-    private record Held(String id, String name, String text, boolean taken) {}
+    private record Held(String id, String name, String text, boolean taken, PerkGuide.Guide guide) {}
 
     /** A line of the right page: whose perks these are (empty when the line above says), and up to a line of them. */
     private record Row(Component whose, Skill skill, List<Held> held) {}
@@ -62,12 +63,27 @@ final class GrowthPage {
 
     boolean scrolled(double mx, double my, double dy) { return scroll.scrolled(mx, my, dy); }
 
+    /**
+     * Picks or unpicks a card. A perk or feat toggles and takes the place of the one picked before it (one stat raise
+     * is always kept). A stat cycles once, twice (the same stat may fill both mounts), then back to none.
+     */
     private void toggle(String key) {
-        if (!picked.remove(key)) {
+        if (Draft.isStat(key)) {
+            if (count(key) >= Draft.PICKS) {
+                picked.removeIf(key::equals);
+                return;
+            }
+            if (picked.size() >= Draft.PICKS) picked.stream().filter(k -> !k.equals(key)).findFirst().ifPresent(picked::remove);
             picked.add(key);
-            if (picked.size() > Draft.PICKS) picked.remove(0);
+            return;
         }
+        if (picked.remove(key)) return;
+        picked.removeIf(k -> !Draft.isStat(k));
+        picked.add(key);
+        if (picked.size() > Draft.PICKS) picked.remove(0);
     }
+
+    private int count(String key) { return (int) picked.stream().filter(key::equals).count(); }
 
     // ---- The offer -------------------------------------------------------------------------------------------
 
@@ -77,17 +93,20 @@ final class GrowthPage {
         if (cards.isEmpty()) return y;
         int cw = (w() - 4 * (cards.size() - 1)) / cards.size();
         for (LedgerView.Card card : cards) {
-            boolean on = picked.contains(card.key());
+            int n = count(card.key());
+            boolean on = n > 0;
             LedgerInk.slip(c.g(), x, y, cw, CARD_H, on);
-            int left = x, width = cw;
+            int left = x, width = cw, times = Math.max(1, n);
             Attribute.byId(card.id()).ifPresent(a -> {
                 LedgerInk.attribute(c.g(), a, left + 5, y + 5);
                 LedgerInk.text(c.g(), c.font(), Component.literal("×" + c.view().character().attributes()[a.ordinal()]), left + 24, y + 10, FADED);
-                LedgerInk.gains(c.g(), c.font(), a, a.limbHealth, a.stamina, a.carry, a.mana, left + 5, y + 25, on ? GOLD : INK);
+                LedgerInk.gains(c.g(), c.font(), a, a.limbHealth * times, a.stamina * times, a.carry * times, a.mana * times,
+                        left + 5, y + 25, on ? GOLD : INK);
             });
             Component name = Component.translatable("exile_core.attribute." + card.id());
+            String hint = n == 0 ? "draft.pick" : n < Draft.PICKS ? "draft.again" : "draft.unpick";
             c.hot().add(x, y, cw, CARD_H, () -> toggle(card.key()), List.of(name.copy().withStyle(ChatFormatting.GOLD),
-                    tr("attribute." + card.id()), tr(on ? "draft.unpick" : "draft.pick").copy().withStyle(ChatFormatting.GRAY)));
+                    tr("attribute." + card.id()), tr(hint).copy().withStyle(ChatFormatting.GRAY)));
             x += width + 4;
         }
         return y + CARD_H;
@@ -122,6 +141,7 @@ final class GrowthPage {
             ly += c.font().lineHeight;
         }
         List<Component> tip = new ArrayList<>(List.of(Component.literal(card.name()).withStyle(ChatFormatting.GOLD), Component.literal(card.text())));
+        PerkGuide.tip(tip, card.guide());
         if (card.fresh()) tip.add(tr("draft.fresh").copy().withStyle(ChatFormatting.AQUA));
         tip.add(tr(on ? "draft.unpick" : "draft.pick").copy().withStyle(ChatFormatting.GRAY));
         c.hot().add(x, y, w(), h, () -> toggle(card.key()), tip);
@@ -136,11 +156,11 @@ final class GrowthPage {
             c.g().blitSprite(LedgerScreen.sprite("pick"), at, y, 20, 20);
             if (i < picked.size()) {
                 String key = picked.get(i);
-                int px = at;
+                int px = at, slot = i;
                 offer.stream().filter(card -> card.key().equals(key)).findFirst().ifPresent(card -> {
                     if (card.attribute()) Attribute.byId(card.id()).ifPresent(a -> LedgerInk.attribute(c.g(), a, px + 2, y + 2));
                     else LedgerInk.perk(c.g(), card.id(), px + 2, y + 2);
-                    c.hot().add(px, y, 20, 20, () -> toggle(key), List.of(tr("draft.unpick")));
+                    c.hot().add(px, y, 20, 20, () -> picked.remove(slot), List.of(tr("draft.unpick")));
                 });
             }
             at += 23;
@@ -184,8 +204,11 @@ final class GrowthPage {
             for (Held h : r.held()) {
                 LedgerInk.perk(c.g(), h.id(), ix, y);
                 if (!h.taken()) c.g().fill(ix, y, ix + 16, y + 16, 0xA8EADCB8);
-                c.hot().add(ix, y, 16, 16, null, List.of(Component.literal(h.name()).withStyle(h.taken() ? ChatFormatting.GOLD : ChatFormatting.GRAY),
-                        Component.literal(h.text()), tr(h.taken() ? "taken" : "glimpsed").copy().withStyle(ChatFormatting.GRAY)));
+                List<Component> tip = new ArrayList<>(List.of(Component.literal(h.name()).withStyle(h.taken() ? ChatFormatting.GOLD : ChatFormatting.GRAY),
+                        Component.literal(h.text())));
+                PerkGuide.tip(tip, h.guide());
+                tip.add(tr(h.taken() ? "taken" : "glimpsed").copy().withStyle(ChatFormatting.GRAY));
+                c.hot().add(ix, y, 16, 16, null, tip);
                 ix += ICON;
             }
             y += ICON + 3;
@@ -194,10 +217,10 @@ final class GrowthPage {
 
     private static List<Row> rows(LedgerCtx c, int perLine) {
         List<Row> rows = new ArrayList<>();
-        lines(rows, tr("feats"), null, c.view().feats().stream().map(f -> new Held(f.id(), f.name(), f.text(), f.taken())).toList(), perLine);
+        lines(rows, tr("feats"), null, c.view().feats().stream().map(f -> new Held(f.id(), f.name(), f.text(), f.taken(), PerkGuide.Guide.NONE)).toList(), perLine);
         for (LedgerView.SkillPage p : c.view().skills()) {
             lines(rows, SkillPages.skillName(p.skill()), p.skill(),
-                    p.perks().stream().map(l -> new Held(l.id(), l.name(), l.text(), l.taken())).toList(), perLine);
+                    p.perks().stream().filter(LedgerView.PerkLine::known).map(l -> new Held(l.id(), l.name(), l.text(), l.taken(), l.guide())).toList(), perLine);
         }
         return rows;
     }

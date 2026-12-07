@@ -8,8 +8,9 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Perk constellations (Skills and perks tab, third draft), now hidden from the player (Ian, 2026-11-29): they are
- * the eligibility rules behind the level-up {@link Draft}, never drawn as a tree. Each skill has a root (the skill
+ * Perk constellations (Skills and perks tab, third draft): the eligibility rules behind the level-up {@link Draft}
+ * (Ian, 2026-11-29). The Ledger draws a found skill's branches as rows of icons, a perk not yet dealt as a silhouette
+ * over the level it needs (Ian, 2026-12-04); its name stays hidden until it is dealt. Each skill has a root (the skill
  * itself, never dealt) and three branches of five nodes at skill 15, 30, 50, 70 and 90 (the 90s are capstones). A
  * node is eligible once the skill reaches its level and the node before it in its branch is taken; a branch's first
  * node needs only the level. Every perk is a verb: something new you can do. Perks never unlock a recipe or a station's grid ring. One exception (Ian, 2026-11-29): a few nodes grant room,

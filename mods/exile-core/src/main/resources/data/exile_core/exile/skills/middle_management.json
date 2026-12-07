@@ -1,6 +1,7 @@
 {
   "skill": "middle_management",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Middle Management. You don't make anything. You make other people make things.",
   "trained_by": "paying hired workers, and keeping them at their stations",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "middle_management.wages",
       "at99": 0.2,
-      "text": "lower wages"
-    },
-    {
-      "stat": "middle_management.workers_quit",
-      "at99": 0.5,
-      "text": "workers quit less"
+      "text": "lower wages",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "pep_rally",
           "name": "Pep Rally",
           "text": "a speech lifts every worker's mood in earshot",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Give a speech to lift every worker's mood in earshot."
         },
         {
           "id": "team_building",
           "name": "Team Building",
           "text": "two workers at neighbouring stations share one crate",
-          "level": 30
+          "level": 25,
+          "needs": "two workers",
+          "how": "Place two workers at neighbouring stations to share one crate."
         },
         {
           "id": "casual_friday",
           "name": "Casual Friday",
           "text": "once a week, workers take half pay and are happier for it",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Once a week, workers take half pay and are happier for it."
         },
         {
           "id": "restructuring",
           "name": "Restructuring",
           "text": "move a worker to another station without them quitting",
-          "level": 70
+          "level": 65,
+          "needs": "a worker",
+          "how": "Move a worker to another station without them quitting."
         },
         {
           "id": "hostile_takeover",
           "name": "Hostile Takeover",
           "text": "hire a worker away from another town without its grudge",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Hire a worker away from another town without its grudge."
         }
       ]
     }

@@ -2,7 +2,7 @@
   "entity": "alexsmobs:mungus",
   "kind": "creature",
   "act": 7,
-  "level": 70,
+  "level": 700,
   "habitat": [
     "minecraft:mushroom_fields"
   ],

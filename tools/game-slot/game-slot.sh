@@ -26,22 +26,37 @@ if [ -e "$hold" ]; then
   echo "game-slot: launches are on hold ($hold): Ian runs the tests himself. $label not started." >&2
   exit 1
 fi
-# Dev runs carry -Dfml.modFolders; pack servers and clients start from NeoForge's unix_args.txt or the bootstrap launcher.
-pattern='fml\.modFolders=|neoforge/[^ ]+/unix_args\.txt|cpw\.mods\.bootstraplauncher'
+# Dev runs carry -Dfml.modFolders, or start from the @-files of arguments ModDevGradle writes (build/moddev/
+# <run>RunVmArgs.txt), so the JVM's own command line shows none of its -D flags; pack servers and clients start from
+# NeoForge's unix_args.txt or the bootstrap launcher.
+pattern='fml\.modFolders=|moddev/[A-Za-z0-9_]+RunVmArgs\.txt|neoforge/[^ ]+/unix_args\.txt|cpw\.mods\.bootstraplauncher'
 # A short launch lock closes the gap between "slot is free" and the new JVM showing up, so queued waiters that wake
 # together do not all start at once. It expires on its own after LOCK_TTL seconds.
 lock="${XDG_CACHE_HOME:-$HOME/.cache}/exile-$kind-slot.lock"
 LOCK_TTL=90
 mkdir -p "$(dirname "$lock")"
 
-# A GameTest server's JVM carries -Dneoforge.gameTestServer=true; each pool counts only its own kind.
-gametests() { pgrep -f 'neoforge\.gameTestServer=true' 2>/dev/null; }
-holders() {
-  local all gt pid
-  all="$(pgrep -f "$pattern" 2>/dev/null)"; gt=" $(gametests | tr '\n' ' ') "
-  for pid in $all; do
-    case "$gt" in *" $pid "*) [ "$kind" = gametest ] && echo "$pid" ;; *) [ "$kind" = game ] && echo "$pid" ;; esac
+# A GameTest server's JVM carries -Dneoforge.gameTestServer=true, on its command line or in the @-file of VM arguments
+# ModDevGradle starts it from (#1965: read from the command line alone, no dev run was ever counted); each pool counts
+# only its own kind.
+gametest() {
+  local args word
+  args="$(ps -ww -o command= -p "$1" 2>/dev/null)"
+  case "$args" in *neoforge.gameTestServer=true*) return 0 ;; esac
+  read -ra words <<< "$args"
+  for word in "${words[@]}"; do
+    case "$word" in @*RunVmArgs.txt) grep -q 'neoforge\.gameTestServer=true' "${word#@}" 2>/dev/null && return 0 ;; esac
   done
+  return 1
+}
+holders() {
+  local all pid s
+  all="$(pgrep -f "$pattern" 2>/dev/null)"; s=$?
+  [ "$s" -gt 1 ] && return "$s"
+  for pid in $all; do
+    if gametest "$pid"; then [ "$kind" = gametest ] && echo "$pid"; else [ "$kind" = game ] && echo "$pid"; fi
+  done
+  return 0
 }
 
 # Exit rather than treating a failed process listing as an empty machine.

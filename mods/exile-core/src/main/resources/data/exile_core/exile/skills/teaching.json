@@ -1,6 +1,7 @@
 {
   "skill": "teaching",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Teaching. Those who can, do. Those who can also explain, get a skill.",
   "trained_by": "friends nearby training a skill you're at least ten levels ahead in",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "teaching.teaching_range",
       "at99": 0.3,
-      "text": "teaching range"
-    },
-    {
-      "stat": "teaching.friends_near_waste",
-      "at99": 0.3,
-      "text": "friends near you waste less when they fail"
+      "text": "teaching range",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "patience",
           "name": "Patience",
           "text": "a friend who fails near you keeps the ingredients",
-          "level": 15
+          "level": 5,
+          "needs": "a friend",
+          "how": "Works by itself: a friend who fails near you keeps the ingredients."
         },
         {
           "id": "pop_quiz",
           "name": "Pop Quiz",
           "text": "quiz a friend on a skill, and you each glimpse one of its perk cards",
-          "level": 30
+          "level": 25,
+          "needs": "a friend",
+          "how": "Quiz a friend on a skill and you each glimpse one of its perk cards."
         },
         {
           "id": "hands_on",
           "name": "Hands-On",
           "text": "guide a friend's hand, and for one action your level sets the result instead of theirs",
-          "level": 50
+          "level": 40,
+          "needs": "a friend",
+          "how": "Guide a friend's hand and for one action your level sets the result."
         },
         {
           "id": "field_trip",
           "name": "Field Trip",
           "text": "lead friends to a place tied to a skill, a forge or a reef, and each learns what it's good for",
-          "level": 70
+          "level": 65,
+          "needs": "friends",
+          "how": "Lead friends to a place tied to a skill and each learns what it's good for."
         },
         {
           "id": "legacy",
           "name": "Legacy",
           "text": "when you make a skill Legendary, your apprentice is dealt its capstone as a card",
-          "level": 90
+          "level": 90,
+          "needs": "an apprentice",
+          "how": "Make a skill Legendary and your apprentice is dealt its capstone as a card."
         }
       ]
     }

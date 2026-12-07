@@ -2,7 +2,7 @@
   "entity": "alexsmobs:alligator_snapping_turtle",
   "kind": "creature",
   "act": 1,
-  "level": 10,
+  "level": 100,
   "habitat": [
     "#c:is_swamp"
   ],

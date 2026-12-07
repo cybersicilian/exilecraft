@@ -1,9 +1,34 @@
 # The Wither
 
 **Rung / act / level band:** rung 7 / Act 7 / levels 55-65. **Fight:** 4 minutes, 2 phases (a third in Dissonant).
-**Status:** new (a rework of the vanilla Wither).
+**Status:** new (a rework of the vanilla Wither, built on Wither: Reincarnated; #2293).
 **Signature verb:** settle the tithe: the Wither brands one of you at a time with a timed debt, and the group
 clears it by touching hands (each contact resets its fuse) or banks it at a Tithe Post before it comes due.
+
+## The base: Wither: Reincarnated (Ian, 2026-12-05, by card on #2372)
+
+The rework is built on top of Wither: Reincarnated. That mod already gives the Wither the right bones for this rung: a
+first phase that wrecks terrain, a laser, a charge a shield stuns, skulls you can knock back, and undead nearby taken
+over. Our fight adds what is ours: the tithe brand and its posts, the Tithe Court and its rules, the leash, the
+Collection, the Resonance modes and the pack's drops.
+
+- **Extend it, never copy it.** Wither: Reincarnated is ARR, so none of its code or assets are copied into ours. We
+  reach it through its config (`witherreincarnated-common.toml`: which of its attacks run, their numbers), through
+  NeoForge events on the vanilla `WitherBoss` it works on, and through mixins on its own goals where a hook is missing.
+- **One entity:** the vanilla `WitherBoss` as Wither: Reincarnated runs it. The `TheWitherEntity` in the Build plan
+  below is replaced by `WitherTithe`, a server-side layer attached to that entity (data attachment plus event handlers)
+  that holds the brands, phases, leash and Collection.
+- **Its attacks against ours:** each of its moves is kept, tuned or turned off by config so that the attack table
+  below holds. The verb stays the brand. Its moves fill the attack slots where they fit (its laser is the beam slot,
+  its shield-stunned charge stays as its own, and its knock-back skulls are the ash skulls). A move that would steal
+  the verb, or break the court's rules (terrain wrecking inside the court's protected brick), is turned off or held to
+  placed blocks.
+- **The look:** our redrawn yoke, cage and jaws are a render layer over its renderer or a renderer registered over
+  it, whichever its client code leaves room for. #2293's first step is to read its renderer and goals and list the
+  hooks.
+
+The rest of this plan is the fight as designed. Where a section says "ours" for a move Wither: Reincarnated already
+has, read it as "its move, tuned".
 
 ## Who it is
 
@@ -300,9 +325,10 @@ All under `exile_frontier:boss.the_wither.*`, hostile category.
 ## Build plan
 
 **Classes** (Exile Frontier, `boss/wither/`; each kept short):
-- `TheWitherEntity` (extends `Monster`, flying move control): synced `PHASE`, `STATE`, three head-target ids,
-  the brand holders' ids; health, phases, leash, the Collection and pin, drops, save and load. It does not extend
-  vanilla `WitherBoss`, whose block breaking, random blue skulls and ranged goal we would only fight.
+- `WitherTithe` (a data attachment and event handlers on the vanilla `WitherBoss` that Wither: Reincarnated runs;
+  see "The base"): synced `PHASE`, `STATE`, three head-target ids, the brand holders' ids; phases, leash, the
+  Collection and pin, drops, save and load. Superseded 2026-12-05: the first draft's own `TheWitherEntity`, which
+  avoided vanilla's goals, is dropped now that Ian keeps Wither: Reincarnated as the base.
 - `WitherAttacks`: the attack table per phase and each attack's targeting rule (nearest, farthest, most-crowded
   quadrant, closest pair), run through the shared scheduler; no rule reads the brand.
 - `TitheBrand`: the fight's brands (fuse, debt, eligibility, banking, passing, the Hollow fuse cut).

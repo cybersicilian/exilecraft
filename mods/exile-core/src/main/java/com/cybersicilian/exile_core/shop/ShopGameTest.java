@@ -242,4 +242,23 @@ public final class ShopGameTest {
         else if (Purse.value(forged) != 0) helper.fail("The purse values a refused stack");
         else helper.succeed();
     }
+
+    /** Pickpocketing's "lifted items sell" (#1447): at 99 a fence's price for marked goods is a fifth higher. */
+    @GameTest(template = "empty")
+    public static void liftedGoodsFetchMoreAtTheFence(GameTestHelper helper) {
+        ServerPlayer thief = com.cybersicilian.exile_core.api.MockPlayers.join(helper, "lifted_sell");
+        try {
+            long novice = ShopValues.lifted(thief, 100);
+            com.cybersicilian.exile.rules.Skill pick = com.cybersicilian.exile.rules.Skill.byId("pickpocketing").orElseThrow();
+            com.cybersicilian.exile_core.data.ExileXp.of(thief).progress().addXp(pick, com.cybersicilian.exile.rules.XpCurve.xpForLevel(99));
+            long master = ShopValues.lifted(thief, 100);
+            if (master <= novice) {
+                helper.fail("a fence pays " + novice + " at level 1 and " + master + " at 99 for 100 copper of lifted goods");
+                return;
+            }
+            helper.succeed();
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(thief);
+        }
+    }
 }

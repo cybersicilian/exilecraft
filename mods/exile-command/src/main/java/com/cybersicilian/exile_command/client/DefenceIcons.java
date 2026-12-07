@@ -55,6 +55,11 @@ final class DefenceIcons {
         };
     }
 
+    /** A turret: the pack's own when a raid mod tags one. */
+    static ItemStack turret() {
+        return tagged(TURRETS, Items.DISPENSER);
+    }
+
     /** A prep line's picture: its answer, or the need's own. */
     static ItemStack line(Readiness.Line l) {
         return switch (l.need()) {
@@ -62,6 +67,7 @@ final class DefenceIcons {
             case DRY_TURRETS -> tagged(TURRETS, Items.DISPENSER);
             case REPAIRS -> new ItemStack(Items.BRICKS);
             case GUARDS -> new ItemStack(Items.IRON_HELMET);
+            case POSTS -> new ItemStack(Items.ARMOR_STAND);
             case RALLY -> new ItemStack(Items.RED_BANNER);
         };
     }

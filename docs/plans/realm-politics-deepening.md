@@ -5,6 +5,8 @@ this lane: "I'm more interested in economic and diplomatic gameplay for the Ck3 
 So this plan is about **goods, coin and standing moving between towns, realms and the players' house**, as players
 feel them, mostly in multiplayer. Internal affairs (court, council, vassal petitions) are parked (§ Parked). The NPC
 lane (townsfolk) and the defence lane (sieges, invading factions and tribute to them) have their own plans.
+The houses, titles, claims, succession and schemes that players live in (Ian, 2026-12-05: "Build out CK3 layer")
+have their own plan with its gap list: [ck3-layer.md](ck3-layer.md).
 
 **Done when** prices along the roads answer the realms' wars and pacts, players can profit from, carry and change
 that trade, and the players' house deals with NPC houses (pacts, tribute, gifts, envoys, marriages) by the same rules

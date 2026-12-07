@@ -2,7 +2,7 @@
   "entity": "aether:valkyrie",
   "kind": "creature",
   "act": 6,
-  "level": 45,
+  "level": 450,
   "habitat": [
     "aether:silver_dungeon"
   ],

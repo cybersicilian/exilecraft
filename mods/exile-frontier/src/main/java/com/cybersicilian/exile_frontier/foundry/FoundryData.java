@@ -35,6 +35,8 @@ public final class FoundryData extends SavedData {
     /** The Foundry's vertical extent, for its spawns. */
     private int foundryTop;
     private int foundryBottom;
+    /** The Wake Hall's floor, where its lodge stands (#2483); {@link Integer#MIN_VALUE} in a world built without one. */
+    private int lodgeFloor = Integer.MIN_VALUE;
 
     public static FoundryData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -75,6 +77,16 @@ public final class FoundryData extends SavedData {
         seals.clear();
         setDirty();
         return out;
+    }
+
+    public void recordLodge(int floor) {
+        lodgeFloor = floor;
+        setDirty();
+    }
+
+    /** The lodge's floor, when this world was built with one. */
+    public java.util.OptionalInt lodgeFloor() {
+        return lodgeFloor == Integer.MIN_VALUE ? java.util.OptionalInt.empty() : java.util.OptionalInt.of(lodgeFloor);
     }
 
     public int foundryTop() {
@@ -140,6 +152,7 @@ public final class FoundryData extends SavedData {
         tag.putLongArray("Seals", seals.stream().mapToLong(Long::longValue).toArray());
         tag.putInt("FoundryTop", foundryTop);
         tag.putInt("FoundryBottom", foundryBottom);
+        if (lodgeFloor != Integer.MIN_VALUE) tag.putInt("LodgeFloor", lodgeFloor);
         return tag;
     }
 
@@ -166,6 +179,7 @@ public final class FoundryData extends SavedData {
         }
         data.foundryTop = tag.getInt("FoundryTop");
         data.foundryBottom = tag.getInt("FoundryBottom");
+        if (tag.contains("LodgeFloor", Tag.TAG_INT)) data.lodgeFloor = tag.getInt("LodgeFloor");
         return data;
     }
 }

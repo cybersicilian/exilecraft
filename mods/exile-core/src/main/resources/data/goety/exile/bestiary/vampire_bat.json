@@ -2,7 +2,7 @@
   "entity": "goety:vampire_bat",
   "kind": "monster",
   "act": 5,
-  "level": 42,
+  "level": 420,
   "habitat": [
     "goety:blighted_shack"
   ],

@@ -1,8 +1,8 @@
 {
  "summary": {
-  "tables": 1101,
+  "tables": 1103,
   "by_place": {
-   "overworld": 862,
+   "overworld": 864,
    "the Aether": 59,
    "the End": 44,
    "the Nether": 86,
@@ -10,7 +10,7 @@
    "the Twilight Forest": 44
   },
   "hand_made_bases": 74,
-  "graded_by_ring": 806
+  "graded_by_ring": 796
  },
  "tables": {
   "abridged:chests/badlands_mining": {
@@ -28,6 +28,8 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:dead_bush",
+    "filler minecraft:red_sand",
     "gear minecraft:dune_armor_trim_smithing_template",
     "gear minecraft:iron_pickaxe",
     "late minecraft:anvil",
@@ -37,7 +39,6 @@
     "late minecraft:raw_gold",
     "late minecraft:raw_gold_block",
     "late minecraft:raw_iron",
-    "late minecraft:red_sand",
     "late minecraft:redstone"
    ]
   },
@@ -57,6 +58,7 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:cobbled_deepslate",
     "gear minecraft:crossbow",
     "gear minecraft:sentry_armor_trim_smithing_template",
     "late minecraft:dark_oak_log",
@@ -628,6 +630,8 @@
     8
    ],
    "changes": [
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:rotten_flesh",
     "late alexscaves:cave_tablet",
     "late alexscaves:cinder_block",
     "late alexscaves:cinder_brick",
@@ -657,6 +661,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobblestone",
     "gear minecraft:iron_helmet",
     "gear minecraft:iron_pickaxe",
     "gear minecraft:stone_pickaxe",
@@ -790,6 +795,7 @@
    "changes": [
     "cut minecraft:brewing_stand",
     "enchant stripped minecraft:book",
+    "filler minecraft:stick",
     "late minecraft:glistering_melon_slice",
     "late minecraft:glowstone_dust",
     "late minecraft:golden_carrot",
@@ -914,6 +920,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "late aquamirae:pirate_pouch",
     "late aquamirae:sharp_bones"
    ]
@@ -1078,7 +1085,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:rotten_flesh"
+   ]
   },
   "artifacts:chests/campsite_barrel/cobblestone": {
    "from": "artifacts-neoforge-13.2.5.jar",
@@ -1093,7 +1102,10 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:cobbled_deepslate",
+    "filler minecraft:cobblestone"
+   ]
   },
   "artifacts:chests/campsite_barrel/cobwebs": {
    "from": "artifacts-neoforge-13.2.5.jar",
@@ -1108,7 +1120,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:cobweb"
+   ]
   },
   "artifacts:chests/campsite_barrel/crops": {
    "from": "artifacts-neoforge-13.2.5.jar",
@@ -1160,7 +1174,6 @@
    ],
    "changes": [
     "emerald->coin",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond"
    ]
   },
@@ -1259,7 +1272,8 @@
     7
    ],
    "changes": [
-    "late minecraft:red_sand",
+    "filler minecraft:red_sand",
+    "filler minecraft:sand",
     "late minecraft:tnt"
    ]
   },
@@ -1278,6 +1292,8 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "gear minecraft:chainmail_boots",
     "gear minecraft:chainmail_chestplate",
     "gear minecraft:chainmail_helmet",
@@ -1736,6 +1752,13 @@
     "cut beachparty:sunglasses",
     "cut beachparty:swim_wings",
     "cut beachparty:trunks",
+    "late beachparty:beach_ball",
+    "late beachparty:music_disc_beachparty",
+    "late beachparty:music_disc_caribbean_beach",
+    "late beachparty:music_disc_pridelands",
+    "late beachparty:music_disc_vocalista",
+    "late beachparty:music_disc_wild_veins",
+    "late beachparty:overgrown_disc",
     "late beachparty:palm_torch_item",
     "late beachparty:radio"
    ]
@@ -1753,7 +1776,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late beachparty:overgrown_disc"
+   ]
   },
   "beachparty:chests/shipwreck_supply": {
    "from": "letsdo-beachparty-neoforge-2.1.5.jar",
@@ -1782,6 +1807,8 @@
     "cut beachparty:sunglasses",
     "cut beachparty:swim_wings",
     "cut beachparty:trunks",
+    "late beachparty:beach_ball",
+    "late beachparty:overgrown_disc",
     "late beachparty:palm_torch_item",
     "late beachparty:radio"
    ]
@@ -1813,6 +1840,8 @@
     "cut beachparty:sunglasses",
     "cut beachparty:swim_wings",
     "cut beachparty:trunks",
+    "late beachparty:beach_ball",
+    "late beachparty:overgrown_disc",
     "late beachparty:palm_torch_item",
     "late beachparty:radio"
    ]
@@ -1831,7 +1860,8 @@
     7
    ],
    "changes": [
-    "cut beachparty:pool_noodle"
+    "cut beachparty:pool_noodle",
+    "late beachparty:overgrown_disc"
    ]
   },
   "beachparty:chests/underwater_ruin_big": {
@@ -1861,6 +1891,8 @@
     "cut beachparty:sunglasses",
     "cut beachparty:swim_wings",
     "cut beachparty:trunks",
+    "late beachparty:beach_ball",
+    "late beachparty:overgrown_disc",
     "late beachparty:palm_torch_item",
     "late beachparty:radio"
    ]
@@ -1892,6 +1924,8 @@
     "cut beachparty:sunglasses",
     "cut beachparty:swim_wings",
     "cut beachparty:trunks",
+    "late beachparty:beach_ball",
+    "late beachparty:overgrown_disc",
     "late beachparty:palm_torch_item",
     "late beachparty:radio"
    ]
@@ -1909,7 +1943,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late beachparty:overgrown_disc"
+   ]
   },
   "betterdeserttemples:chests/food_storage": {
    "from": "YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
@@ -1925,6 +1961,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:poisonous_potato",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:golden_apple",
     "late minecraft:melon_seeds"
@@ -1944,6 +1981,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
+    "filler minecraft:stick",
     "late minecraft:glistering_melon_slice",
     "late minecraft:golden_carrot",
     "late minecraft:melon_slice"
@@ -1982,6 +2021,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:sand",
     "gear minecraft:golden_sword"
    ]
   },
@@ -2000,6 +2040,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:dirt",
     "late minecraft:melon_seeds"
    ]
   },
@@ -2037,6 +2078,8 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:sand",
     "gear minecraft:diamond_horse_armor",
     "gear minecraft:golden_horse_armor",
     "gear minecraft:iron_horse_armor",
@@ -2060,6 +2103,9 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:cobweb",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:sand",
     "late minecraft:gold_ingot"
    ]
   },
@@ -2079,6 +2125,8 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:sand",
     "gear minecraft:diamond_horse_armor",
     "gear minecraft:golden_sword",
     "late minecraft:diamond",
@@ -2144,6 +2192,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "late minecraft:diamond"
    ]
   },
@@ -2160,7 +2209,11 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:cobblestone",
+    "filler minecraft:cobweb",
+    "filler minecraft:dirt"
+   ]
   },
   "betterdungeons:small_nether_dungeon/chests/common": {
    "from": "YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
@@ -2173,6 +2226,7 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:chainmail_boots",
     "gear minecraft:chainmail_chestplate",
     "gear minecraft:chainmail_helmet",
@@ -2203,6 +2257,7 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:cobweb",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:golden_apple",
@@ -2225,6 +2280,9 @@
    "changes": [
     "cut minecraft:experience_bottle",
     "enchant stripped minecraft:book",
+    "filler minecraft:dead_bush",
+    "filler minecraft:poppy",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:diamond_axe",
     "gear minecraft:diamond_shovel",
     "gear minecraft:diamond_sword",
@@ -2260,6 +2318,9 @@
    "changes": [
     "cut minecraft:experience_bottle",
     "enchant stripped minecraft:book",
+    "filler minecraft:dead_bush",
+    "filler minecraft:poppy",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:diamond_axe",
     "gear minecraft:diamond_shovel",
     "gear minecraft:diamond_sword",
@@ -2437,9 +2498,7 @@
    "kind": "archaeology",
    "tier": 3,
    "acts": [
-    0,
-    2,
-    5
+    0
    ],
    "changes": [
     "emerald->coin"
@@ -2459,6 +2518,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "gear minecraft:diamond_horse_armor",
     "gear minecraft:golden_horse_armor",
     "gear minecraft:iron_horse_armor",
@@ -2502,228 +2562,6 @@
     "late minecraft:nautilus_shell",
     "late minecraft:prismarine_crystals",
     "late minecraft:prismarine_shard"
-   ]
-  },
-  "betterstrongholds:chests/armoury": {
-   "from": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 4,
-   "acts": [
-    0,
-    2,
-    4,
-    5,
-    7
-   ],
-   "changes": [
-    "gear minecraft:bow",
-    "gear minecraft:chainmail_boots",
-    "gear minecraft:chainmail_chestplate",
-    "gear minecraft:chainmail_helmet",
-    "gear minecraft:chainmail_leggings",
-    "gear minecraft:diamond_boots",
-    "gear minecraft:diamond_chestplate",
-    "gear minecraft:diamond_helmet",
-    "gear minecraft:diamond_leggings",
-    "gear minecraft:diamond_sword",
-    "gear minecraft:iron_boots",
-    "gear minecraft:iron_chestplate",
-    "gear minecraft:iron_helmet",
-    "gear minecraft:iron_leggings",
-    "gear minecraft:iron_sword",
-    "gear minecraft:leather_boots",
-    "gear minecraft:leather_chestplate",
-    "gear minecraft:leather_helmet",
-    "gear minecraft:leather_leggings",
-    "gear minecraft:shield",
-    "gear minecraft:wooden_sword"
-   ]
-  },
-  "betterstrongholds:chests/cmd_yung": {
-   "from": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 4,
-   "acts": [
-    0,
-    2,
-    4,
-    5,
-    7
-   ],
-   "changes": [
-    "gear minecraft:diamond_sword"
-   ]
-  },
-  "betterstrongholds:chests/common": {
-   "from": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 4,
-   "acts": [
-    0,
-    2,
-    4,
-    5,
-    7
-   ],
-   "changes": [
-    "enchant stripped minecraft:book",
-    "gear minecraft:diamond_horse_armor",
-    "gear minecraft:golden_horse_armor",
-    "gear minecraft:iron_horse_armor",
-    "gear minecraft:iron_pickaxe",
-    "gear minecraft:wooden_pickaxe",
-    "late minecraft:ender_pearl",
-    "late minecraft:gold_ingot",
-    "late minecraft:iron_ingot",
-    "late minecraft:redstone"
-   ]
-  },
-  "betterstrongholds:chests/crypt": {
-   "from": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 4,
-   "acts": [
-    0,
-    2,
-    4,
-    5,
-    7
-   ],
-   "changes": [
-    "gear minecraft:iron_sword",
-    "late minecraft:diamond",
-    "late minecraft:ender_pearl"
-   ]
-  },
-  "betterstrongholds:chests/grand_library": {
-   "from": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 4,
-   "acts": [
-    0,
-    2,
-    4,
-    5,
-    7
-   ],
-   "changes": [
-    "enchant stripped minecraft:book",
-    "late minecraft:compass",
-    "late minecraft:map"
-   ]
-  },
-  "betterstrongholds:chests/library_md": {
-   "from": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 4,
-   "acts": [
-    0,
-    2,
-    4,
-    5,
-    7
-   ],
-   "changes": [
-    "enchant stripped minecraft:book",
-    "late minecraft:compass",
-    "late minecraft:map"
-   ]
-  },
-  "betterstrongholds:chests/mess": {
-   "from": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 4,
-   "acts": [
-    0,
-    2,
-    4,
-    5,
-    7
-   ],
-   "changes": [
-    "late minecraft:cookie",
-    "late minecraft:golden_apple",
-    "late minecraft:melon_slice"
-   ]
-  },
-  "betterstrongholds:chests/prison_lg": {
-   "from": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 4,
-   "acts": [
-    0,
-    2,
-    4,
-    5,
-    7
-   ],
-   "changes": [
-    "emerald->coin",
-    "late minecraft:chain",
-    "late minecraft:diamond",
-    "late minecraft:iron_bars"
-   ]
-  },
-  "betterstrongholds:chests/trap": {
-   "from": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 4,
-   "acts": [
-    0,
-    2,
-    4,
-    5,
-    7
-   ],
-   "changes": [
-    "emerald->coin",
-    "late minecraft:diamond",
-    "late minecraft:ender_pearl",
-    "late minecraft:gold_ingot",
-    "late minecraft:golden_apple",
-    "late minecraft:iron_ingot"
-   ]
-  },
-  "betterstrongholds:chests/treasure": {
-   "from": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 4,
-   "acts": [
-    0,
-    2,
-    4,
-    5,
-    7
-   ],
-   "changes": [
-    "emerald->coin",
-    "late minecraft:diamond",
-    "late minecraft:gold_ingot",
-    "late minecraft:gold_nugget",
-    "late minecraft:iron_ingot",
-    "late minecraft:iron_nugget",
-    "late minecraft:lapis_lazuli",
-    "late minecraft:redstone"
    ]
   },
   "betterwitchhuts:chests/hut_0": {
@@ -2912,7 +2750,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late farm_and_charm:barley"
+   ]
   },
   "brewery:chests/village/village_taiga_house": {
    "from": "letsdo-brewery-neoforge-2.1.14.jar",
@@ -3145,6 +2985,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "late minecraft:golden_carrot",
     "late minecraft:rail",
     "late minecraft:raw_gold",
@@ -3190,7 +3031,6 @@
    "changes": [
     "late create:golden_sheet",
     "late create:iron_sheet",
-    "late minecraft:amethyst_shard",
     "late minecraft:gold_ingot",
     "late minecraft:golden_carrot",
     "late minecraft:iron_ingot",
@@ -3211,6 +3051,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:sand",
+    "filler minecraft:stick",
     "gear minecraft:dune_armor_trim_smithing_template",
     "late minecraft:raw_gold"
    ]
@@ -3272,6 +3114,9 @@
     7
    ],
    "changes": [
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "late create:zinc_ingot",
     "late minecraft:iron_ingot"
    ]
@@ -3309,6 +3154,7 @@
    ],
    "changes": [
     "brewed potion cut",
+    "filler minecraft:rotten_flesh",
     "late minecraft:music_disc_cat",
     "late minecraft:music_disc_far"
    ]
@@ -3398,7 +3244,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:cobweb"
+   ]
   },
   "create_ltab:snow/basic_loot": {
    "from": "create_ltab-4.1.1.jar",
@@ -3415,6 +3263,8 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:snow_block",
+    "filler minecraft:snowball",
     "gear minecraft:vex_armor_trim_smithing_template",
     "late minecraft:iron_ingot"
    ]
@@ -3494,6 +3344,8 @@
     6
    ],
    "changes": [
+    "filler minecraft:cobblestone",
+    "filler minecraft:cobweb",
     "gear minecraft:diamond_sword"
    ]
   },
@@ -3508,7 +3360,8 @@
    ],
    "changes": [
     "cut deeperdarker:sculk_transmitter",
-    "cut deeperdarker:warden_upgrade_smithing_template"
+    "cut deeperdarker:warden_upgrade_smithing_template",
+    "filler minecraft:cobweb"
    ]
   },
   "deeperdarker:chests/ancient_temple_storage": {
@@ -3521,7 +3374,8 @@
     6
    ],
    "changes": [
-    "emerald->coin"
+    "emerald->coin",
+    "filler minecraft:cobblestone"
    ]
   },
   "deeperdarker:chests/crystallized_amber": {
@@ -4134,6 +3988,7 @@
    ],
    "changes": [
     "late minecraft:map",
+    "merge fishofthieves:banana",
     "merge fishofthieves:mango"
    ]
   },
@@ -4191,7 +4046,8 @@
     7
    ],
    "changes": [
-    "emerald->coin"
+    "emerald->coin",
+    "filler minecraft:cobweb"
    ]
   },
   "friendsandfoes:barrels/illusioner_shack_attic": {
@@ -4208,7 +4064,8 @@
     7
    ],
    "changes": [
-    "emerald->coin"
+    "emerald->coin",
+    "filler minecraft:cobweb"
    ]
   },
   "friendsandfoes:barrels/illusioner_shack_basement": {
@@ -4225,6 +4082,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
     "late minecraft:iron_nugget"
    ]
   },
@@ -4342,7 +4200,6 @@
     "emerald->coin",
     "late goety:cross_pottery_sherd",
     "late goety:forbidden_piece",
-    "late minecraft:amethyst_shard",
     "late minecraft:brewer_pottery_sherd",
     "late minecraft:ender_pearl",
     "late minecraft:heart_pottery_sherd",
@@ -4367,7 +4224,6 @@
    "changes": [
     "cut minecraft:experience_bottle",
     "emerald->coin",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:gold_ingot",
     "late minecraft:iron_ingot",
@@ -4501,13 +4357,13 @@
    "changes": [
     "cut minecraft:experience_bottle",
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:iron_pickaxe",
     "gear minecraft:iron_shovel",
     "gear minecraft:iron_sword",
     "late goety:ectoplasm",
     "late goety:forbidden_piece",
     "late goety:grave_dust",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:ender_pearl",
@@ -4555,6 +4411,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "late goety:ectoplasm",
     "late goety:forbidden_piece",
     "late goety:grave_dust",
@@ -4598,6 +4455,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
     "late goety:spider_egg",
     "late minecraft:melon_seeds"
    ]
@@ -4616,6 +4474,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "late goety:ectoplasm",
     "late goety:savage_tooth",
@@ -4658,6 +4518,7 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
     "late minecraft:bucket",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:gold_ingot",
@@ -4685,8 +4546,9 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:dirt",
+    "filler minecraft:rotten_flesh",
     "late goety:grave_dust",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:gold_ingot",
@@ -4710,13 +4572,13 @@
    "changes": [
     "cut minecraft:experience_bottle",
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:iron_pickaxe",
     "gear minecraft:iron_shovel",
     "gear minecraft:iron_sword",
     "late goety:ectoplasm",
     "late goety:forbidden_piece",
     "late goety:grave_dust",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:ender_pearl",
@@ -4786,6 +4648,8 @@
    "changes": [
     "brewed potion cut",
     "cut minecraft:experience_bottle",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "late goety:ectoplasm",
     "late minecraft:glowstone_dust",
     "late minecraft:gold_ingot",
@@ -4811,6 +4675,7 @@
    ],
    "changes": [
     "cut minecraft:experience_bottle",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:iron_boots",
     "gear minecraft:iron_chestplate",
     "gear minecraft:iron_helmet",
@@ -4838,7 +4703,6 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:ender_pearl",
@@ -4863,6 +4727,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:rotten_flesh",
     "late minecraft:glistering_melon_slice",
     "late minecraft:golden_apple",
     "late minecraft:golden_carrot",
@@ -4887,6 +4753,7 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:diamond_hoe",
     "late goety:forbidden_piece",
     "late minecraft:bucket",
@@ -4951,6 +4818,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "late minecraft:ghast_tear",
     "late minecraft:glistering_melon_slice",
     "late minecraft:glowstone_dust",
@@ -5016,8 +4884,6 @@
     "late goety:highrock",
     "late goety:jade",
     "late goety:marble",
-    "late goety:pine_log",
-    "late goety:pine_sapling",
     "late goety:steep_wood",
     "late goety:windswept_log",
     "late goety:windswept_sapling",
@@ -5028,7 +4894,9 @@
     "late minecraft:goat_horn",
     "late minecraft:gold_ingot",
     "late minecraft:lapis_lazuli",
-    "late minecraft:redstone"
+    "late minecraft:redstone",
+    "merge goety:pine_log",
+    "merge goety:pine_sapling"
    ]
   },
   "goety:chests/shrine_treasure": {
@@ -5108,6 +4976,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:rotten_flesh",
     "late goety:ectoplasm",
     "late goety:savage_tooth",
     "late minecraft:ender_pearl",
@@ -5135,7 +5004,6 @@
     "late goety:ectoplasm",
     "late goety:grave_dust",
     "late goety:savage_tooth",
-    "late minecraft:amethyst_shard",
     "late minecraft:lapis_lazuli"
    ]
   },
@@ -5154,6 +5022,8 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "gear minecraft:iron_horse_armor",
     "late minecraft:gold_ingot",
@@ -5176,6 +5046,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "late goety:spider_egg"
    ]
   },
@@ -5309,11 +5180,12 @@
    ],
    "changes": [
     "gear minecraft:elytra",
-    "late goety:dark_ingot",
+    "late goety:cursed_ingot",
     "late goety:forbidden_fragment",
     "late goety:forbidden_piece",
     "late goety:soul_emerald",
-    "late minecraft:enchanted_golden_apple"
+    "late minecraft:enchanted_golden_apple",
+    "merge goety:dark_ingot"
    ]
   },
   "goety:gameplay/void_spawner_key": {
@@ -5625,12 +5497,165 @@
     7
    ],
    "changes": [
-    "emerald->coin",
+    "filler minecraft:cobblestone",
+    "filler minecraft:stick",
     "late goety:ectoplasm",
     "late goetydelight:ectoplasmic_melon",
     "late goetydelight:ectoplasmic_melon_seeds",
     "late minecraft:iron_nugget"
    ]
+  },
+  "hexalia:accessories/accessory": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late hexalia:green_omen",
+    "late hexalia:moonward_ring",
+    "late hexalia:seafoam_talisman",
+    "late hexalia:witchheart_cluster",
+    "late hexalia:wyrd_feather"
+   ]
+  },
+  "hexalia:chests/herbalist_hut_chest": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "hand-made override (butterflies:silk, chemlib:sodium_chloride_dust, herbalbrews:lavender, minecraft:glass_bottle)",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late herbalbrews:lavender",
+    "late hexalia:ghost_powder",
+    "late hexalia:herb_jar",
+    "late hexalia:spirit_powder",
+    "late hexalia:tree_resin"
+   ]
+  },
+  "hexalia:inject/abandoned_mineshaft": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0
+   ],
+   "changes": []
+  },
+  "hexalia:inject/ancient_city": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0
+   ],
+   "changes": []
+  },
+  "hexalia:inject/desert_pyramid": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0
+   ],
+   "changes": []
+  },
+  "hexalia:inject/jungle_temple": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0
+   ],
+   "changes": []
+  },
+  "hexalia:inject/ruined_portal": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0
+   ],
+   "changes": []
+  },
+  "hexalia:inject/simple_dungeon": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0
+   ],
+   "changes": []
+  },
+  "hexalia:inject/stronghold_corridor": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0
+   ],
+   "changes": []
+  },
+  "hexalia:inject/stronghold_crossing": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0
+   ],
+   "changes": []
+  },
+  "hexalia:inject/stronghold_library": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0
+   ],
+   "changes": []
+  },
+  "hexalia:inject/woodland_mansion": {
+   "from": "hexalia-1.3.8.3-1.21.1+neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0
+   ],
+   "changes": []
   },
   "immersiveengineering:chests/engineers_house": {
    "from": "ImmersiveEngineering-1.21.1-12.4.2-194.jar",
@@ -5683,6 +5708,7 @@
     5
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "gear minecraft:spectral_arrow"
    ]
@@ -5713,6 +5739,7 @@
     5
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "gear minecraft:iron_pickaxe",
     "gear minecraft:iron_sword"
    ]
@@ -5726,7 +5753,9 @@
    "acts": [
     5
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:rotten_flesh"
+   ]
   },
   "incendium:castle/barrel/generic": {
    "from": "Incendium_1.21.x_v5.4.4.jar",
@@ -5756,6 +5785,9 @@
     5
    ],
    "changes": [
+    "filler minecraft:ice",
+    "filler minecraft:snow_block",
+    "filler minecraft:snowball",
     "gear minecraft:diamond_pickaxe",
     "gear minecraft:diamond_shovel"
    ]
@@ -5961,7 +5993,10 @@
    "acts": [
     4
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:cobweb",
+    "filler minecraft:red_sand"
+   ]
   },
   "incendium:quartz_flats/kitchen_basic": {
    "from": "Incendium_1.21.x_v5.4.4.jar",
@@ -6000,6 +6035,7 @@
     4
    ],
    "changes": [
+    "filler minecraft:cobweb",
     "gear minecraft:arrow"
    ]
   },
@@ -6725,6 +6761,7 @@
    ],
    "changes": [
     "brewed potion cut",
+    "filler minecraft:cobweb",
     "late minecraft:blaze_powder",
     "late minecraft:nether_brick",
     "late minecraft:netherite_scrap",
@@ -6816,6 +6853,7 @@
    "changes": [
     "cut irons_spellbooks:rotten_spell_book",
     "emerald->coin",
+    "filler minecraft:cobweb",
     "gear minecraft:diamond_boots",
     "gear minecraft:diamond_chestplate",
     "gear minecraft:diamond_helmet",
@@ -6896,6 +6934,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:cobweb",
     "late irons_spellbooks:arcane_essence",
     "late irons_spellbooks:music_disc_dead_king_lullaby",
     "late minecraft:diamond"
@@ -6918,6 +6957,8 @@
     "cut irons_spellbooks:blank_rune",
     "cut irons_spellbooks:rotten_spell_book",
     "emerald->coin",
+    "filler minecraft:cobweb",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:chainmail_chestplate",
     "gear minecraft:chainmail_helmet",
     "gear minecraft:diamond_sword",
@@ -7142,6 +7183,8 @@
    "changes": [
     "cut irons_spellbooks:blank_rune",
     "emerald->coin",
+    "filler minecraft:cobweb",
+    "filler minecraft:rotten_flesh",
     "late irons_spellbooks:arcane_essence",
     "late irons_spellbooks:scroll"
    ]
@@ -7196,6 +7239,9 @@
     "cut irons_spellbooks:blank_rune",
     "cut irons_spellbooks:ice_venom_vial",
     "emerald->coin",
+    "filler minecraft:cobweb",
+    "filler minecraft:ice",
+    "filler minecraft:snowball",
     "late irons_spellbooks:arcane_essence",
     "late irons_spellbooks:frozen_bone",
     "late minecraft:diamond"
@@ -7215,6 +7261,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:ice",
     "late minecraft:sweet_berries"
    ]
   },
@@ -7235,6 +7282,9 @@
     "cut irons_spellbooks:blank_rune",
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:cobweb",
+    "filler minecraft:ice",
+    "filler minecraft:snowball",
     "late irons_spellbooks:arcane_essence",
     "late irons_spellbooks:frozen_bone",
     "late irons_spellbooks:invisibility_elixir",
@@ -7258,6 +7308,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:cobweb",
     "late irons_spellbooks:arcane_essence",
     "late irons_spellbooks:frozen_bone",
     "late minecraft:iron_ingot"
@@ -7295,6 +7346,9 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
+    "filler minecraft:ice",
+    "filler minecraft:snowball",
     "late irons_spellbooks:arcane_essence",
     "late irons_spellbooks:scroll",
     "late minecraft:spyglass"
@@ -7314,7 +7368,6 @@
     7
    ],
    "changes": [
-    "emerald->coin",
     "late irons_spellbooks:permafrost_shard",
     "late irons_spellbooks:uncommon_ink",
     "late minecraft:bundle",
@@ -7430,6 +7483,8 @@
    ],
    "changes": [
     "cut irons_spellbooks:affinity_ring",
+    "filler minecraft:ice",
+    "filler minecraft:snowball",
     "late irons_spellbooks:frostward_ring",
     "late irons_spellbooks:scroll"
    ]
@@ -7452,7 +7507,6 @@
     "late irons_spellbooks:frozen_bone",
     "late irons_spellbooks:furled_map",
     "late irons_spellbooks:scroll",
-    "late minecraft:amethyst_shard",
     "late minecraft:goat_horn"
    ]
   },
@@ -7562,6 +7616,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:cobweb",
     "late irons_spellbooks:arcane_essence",
     "late irons_spellbooks:fire_ale",
     "late minecraft:gold_ingot"
@@ -7582,6 +7637,7 @@
    ],
    "changes": [
     "cut irons_spellbooks:blank_rune",
+    "filler minecraft:cobweb",
     "late irons_spellbooks:arcane_essence",
     "late irons_spellbooks:magic_cloth",
     "late irons_spellbooks:scroll"
@@ -7622,6 +7678,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:rotten_flesh",
     "late irons_spellbooks:arcane_essence",
     "late minecraft:diamond",
     "late minecraft:slime_ball",
@@ -7963,7 +8020,6 @@
     "gear minecraft:diamond_axe",
     "gear minecraft:diamond_chestplate",
     "gear minecraft:diamond_leggings",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:diamond_block",
     "late minecraft:enchanted_golden_apple",
@@ -8214,7 +8270,10 @@
    "acts": [
     8
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:cobweb",
+    "filler minecraft:rotten_flesh"
+   ]
   },
   "mes:mega_ship_barrel_empty": {
    "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
@@ -8225,7 +8284,9 @@
    "acts": [
     8
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:cobweb"
+   ]
   },
   "mes:mega_ship_barrel_empty_rare": {
    "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
@@ -8237,7 +8298,8 @@
     8
    ],
    "changes": [
-    "cut minecraft:experience_bottle"
+    "cut minecraft:experience_bottle",
+    "filler minecraft:cobweb"
    ]
   },
   "mes:mega_ship_crate": {
@@ -8299,7 +8361,6 @@
     "gear minecraft:iron_hoe",
     "gear minecraft:silence_armor_trim_smithing_template",
     "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
     "late minecraft:arms_up_pottery_sherd",
     "late minecraft:burn_pottery_sherd",
     "late minecraft:compass",
@@ -8334,6 +8395,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:stick",
     "gear minecraft:stone_axe",
     "gear minecraft:stone_pickaxe",
     "gear minecraft:stone_shovel",
@@ -8437,6 +8499,7 @@
     "cut trailandtales_delight:mud_stove",
     "cut trailandtales_delight:pottery_cooking_pot",
     "emerald->coin",
+    "filler minecraft:stick",
     "late minecraft:arms_up_pottery_sherd",
     "late minecraft:brewer_pottery_sherd"
    ]
@@ -8494,6 +8557,7 @@
     2
    ],
    "changes": [
+    "filler minecraft:dead_bush",
     "late minecraft:blue_stained_glass_pane",
     "late minecraft:gold_nugget",
     "late minecraft:light_blue_stained_glass_pane",
@@ -8577,7 +8641,6 @@
     "gear minecraft:diamond_horse_armor",
     "gear minecraft:silence_armor_trim_smithing_template",
     "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
     "late minecraft:compass",
     "late minecraft:disc_fragment_5",
     "late minecraft:echo_shard",
@@ -8631,7 +8694,6 @@
     "gear minecraft:iron_sword",
     "gear minecraft:silence_armor_trim_smithing_template",
     "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:disc_fragment_5",
     "late minecraft:dragon_breath",
@@ -8663,6 +8725,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:snowball",
     "late minecraft:golden_carrot",
     "late minecraft:packed_ice"
    ]
@@ -8766,6 +8829,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:sand",
     "gear minecraft:dune_armor_trim_smithing_template",
     "gear minecraft:golden_horse_armor",
     "gear minecraft:iron_horse_armor",
@@ -8805,6 +8870,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "late minecraft:gold_nugget",
     "late minecraft:golden_apple",
     "late tconstruct:small_axe_head_cast"
@@ -8827,7 +8893,6 @@
     "cut minecraft:experience_bottle",
     "enchant stripped minecraft:book",
     "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:echo_shard",
     "late minecraft:gold_ingot",
@@ -8881,7 +8946,6 @@
    "changes": [
     "emerald->coin",
     "gear minecraft:sentry_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
     "late minecraft:dark_oak_sapling",
     "late minecraft:gold_ingot",
     "late minecraft:golden_apple",
@@ -8902,6 +8966,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:poisonous_potato",
     "late minecraft:cake",
     "late minecraft:cookie",
     "late minecraft:melon_slice",
@@ -8925,7 +8990,6 @@
    "changes": [
     "enchant stripped minecraft:book",
     "gear minecraft:vex_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
     "late minecraft:lapis_lazuli"
    ]
   },
@@ -8967,6 +9031,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:poppy",
     "gear minecraft:arrow",
     "gear minecraft:crossbow",
     "gear minecraft:sentry_armor_trim_smithing_template",
@@ -9012,7 +9077,6 @@
     "enchant stripped minecraft:book",
     "gear minecraft:sentry_armor_trim_smithing_template",
     "gear minecraft:vex_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:lapis_lazuli"
    ]
@@ -9114,6 +9178,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "gear minecraft:golden_horse_armor",
     "gear minecraft:iron_horse_armor",
     "gear minecraft:wild_armor_trim_smithing_template",
@@ -9278,6 +9343,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:coast_armor_trim_smithing_template",
     "late minecraft:bamboo",
     "late minecraft:tnt",
@@ -9321,6 +9388,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "gear minecraft:iron_horse_armor",
     "late minecraft:bucket",
     "late minecraft:iron_ingot",
@@ -9345,6 +9413,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "late minecraft:acacia_log",
     "late minecraft:dark_oak_log",
     "late minecraft:jungle_log",
@@ -9462,6 +9531,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "late minecraft:trial_key",
     "late tconstruct:small_axe_head_cast"
@@ -9481,7 +9551,6 @@
     7
    ],
    "changes": [
-    "late minecraft:amethyst_shard",
     "late minecraft:cake",
     "late minecraft:gold_block",
     "late minecraft:iron_block",
@@ -9727,6 +9796,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "late minecraft:map",
     "late tconstruct:chestplate_plating_cast",
     "late tconstruct:helmet_plating_cast",
@@ -9783,6 +9853,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "late minecraft:compass",
     "late minecraft:map"
    ]
@@ -9801,7 +9872,8 @@
     7
    ],
    "changes": [
-    "emerald->coin"
+    "emerald->coin",
+    "filler minecraft:dead_bush"
    ]
   },
   "minecraft:chests/village/village_fisher": {
@@ -9837,6 +9909,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:stick",
     "gear minecraft:arrow"
    ]
   },
@@ -9879,7 +9952,8 @@
     7
    ],
    "changes": [
-    "emerald->coin"
+    "emerald->coin",
+    "filler minecraft:stone"
    ]
   },
   "minecraft:chests/village/village_plains_house": {
@@ -9896,6 +9970,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:dandelion",
+    "filler minecraft:poppy",
     "late minecraft:iron_nugget"
    ]
   },
@@ -9951,6 +10027,8 @@
    "changes": [
     "cut minecraft:furnace",
     "emerald->coin",
+    "filler minecraft:snow_block",
+    "filler minecraft:snowball",
     "late minecraft:blue_ice"
    ]
   },
@@ -9969,6 +10047,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:vine",
     "late minecraft:iron_nugget"
    ]
   },
@@ -10028,6 +10107,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "late minecraft:iron_ingot",
     "late minecraft:redstone"
    ]
@@ -10046,6 +10126,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "late minecraft:iron_ingot",
     "late tconstruct:adze_head_cast",
     "late tconstruct:pick_head_cast"
@@ -10089,6 +10170,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "gear minecraft:vex_armor_trim_smithing_template",
     "late minecraft:bucket",
     "late minecraft:gold_ingot",
@@ -10117,6 +10199,7 @@
    ],
    "changes": [
     "brewed potion cut",
+    "filler minecraft:snowball",
     "gear minecraft:arrow",
     "late minecraft:fire_charge",
     "late minecraft:water_bucket"
@@ -10290,13 +10373,14 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:cobweb",
+    "filler minecraft:stone",
     "gear mowziesmobs:geomancer_beads",
     "gear mowziesmobs:geomancer_belt",
     "gear mowziesmobs:geomancer_robe",
     "gear mowziesmobs:geomancer_sandals",
     "gear mowziesmobs:sand_rake",
-    "gear mowziesmobs:sculptor_staff",
-    "late minecraft:amethyst_shard"
+    "gear mowziesmobs:sculptor_staff"
    ]
   },
   "mowziesmobs:chests/umvuthana_grove_chest": {
@@ -10338,6 +10422,8 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:cobweb",
+    "filler minecraft:rotten_flesh",
     "late minecraft:gold_nugget",
     "late minecraft:iron_nugget"
    ]
@@ -10416,7 +10502,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:cobweb"
+   ]
   },
   "mvs:floating_islands": {
    "from": "MoogsVoyagerStructures-universal-1.21-5.1.3.jar",
@@ -10433,7 +10521,7 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
-    "late minecraft:amethyst_shard",
+    "filler minecraft:poppy",
     "late minecraft:glow_berries"
    ]
   },
@@ -10487,6 +10575,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "late minecraft:blaze_powder",
     "late minecraft:ghast_tear",
     "late minecraft:glistering_melon_slice",
@@ -10512,6 +10601,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:stick",
     "late minecraft:gold_nugget"
    ]
   },
@@ -10529,7 +10619,8 @@
     7
    ],
    "changes": [
-    "emerald->coin"
+    "emerald->coin",
+    "filler minecraft:dead_bush"
    ]
   },
   "mvs:houses_flower": {
@@ -10582,7 +10673,6 @@
     7
    ],
    "changes": [
-    "late minecraft:amethyst_shard",
     "late minecraft:azalea_leaves",
     "late minecraft:diamond",
     "late minecraft:flowering_azalea_leaves",
@@ -10645,6 +10735,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "late minecraft:horn_coral",
     "late minecraft:prismarine_shard",
     "late minecraft:sea_pickle",
@@ -10805,6 +10896,8 @@
    ],
    "changes": [
     "cut minecraft:experience_bottle",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "late minecraft:dark_oak_log",
     "late minecraft:tripwire_hook"
@@ -10895,6 +10988,7 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:diamond_horse_armor",
     "gear minecraft:golden_horse_armor",
     "gear minecraft:iron_horse_armor",
@@ -10968,7 +11062,6 @@
     "gear minecraft:netherite_pickaxe",
     "gear minecraft:netherite_shovel",
     "gear minecraft:netherite_sword",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:lapis_lazuli",
     "late minecraft:netherite_scrap",
@@ -10998,6 +11091,7 @@
     "cut neovitae:strong_tau",
     "cut neovitae:tau_oil",
     "cut neovitae:weak_tau",
+    "filler minecraft:rotten_flesh",
     "late minecraft:melon_seeds",
     "late minecraft:netherite_scrap",
     "late minecraft:raw_gold",
@@ -11053,7 +11147,6 @@
     "gear minecraft:netherite_pickaxe",
     "gear minecraft:netherite_shovel",
     "gear minecraft:netherite_sword",
-    "late minecraft:amethyst_shard",
     "late minecraft:chorus_fruit",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
@@ -11202,7 +11295,8 @@
    "changes": [
     "cut neovitae:strong_tau",
     "cut neovitae:tau_oil",
-    "cut neovitae:weak_tau"
+    "cut neovitae:weak_tau",
+    "filler minecraft:rotten_flesh"
    ]
   },
   "neovitae:chests/simple_dungeon/entrance_chest": {
@@ -11577,6 +11671,7 @@
    "changes": [
     "cut neovitae:strong_tau",
     "cut neovitae:weak_tau",
+    "filler minecraft:rotten_flesh",
     "late minecraft:diamond",
     "late minecraft:iron_ingot",
     "late minecraft:raw_iron",
@@ -11624,6 +11719,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:stick",
     "gear minecraft:fishing_rod",
     "gear minecraft:wooden_hoe",
     "gear minecraft:wooden_shovel",
@@ -11656,6 +11753,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:fishing_rod",
     "gear minecraft:stone_axe",
     "gear minecraft:stone_hoe",
@@ -11750,6 +11848,7 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:stick",
     "gear minecraft:dune_armor_trim_smithing_template",
     "gear minecraft:golden_hoe",
     "gear minecraft:golden_shovel",
@@ -11801,7 +11900,6 @@
     "gear minecraft:iron_sword",
     "gear minecraft:silence_armor_trim_smithing_template",
     "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
     "late minecraft:compass",
     "late minecraft:diamond",
     "late minecraft:disc_fragment_5",
@@ -11836,6 +11934,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:snowball",
     "gear minecraft:silence_armor_trim_smithing_template",
     "gear minecraft:ward_armor_trim_smithing_template",
     "late minecraft:golden_carrot",
@@ -11948,6 +12047,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:coast_armor_trim_smithing_template",
     "gear minecraft:fishing_rod",
     "gear minecraft:stone_axe",
@@ -11973,6 +12073,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "gear minecraft:fishing_rod",
     "gear minecraft:tide_armor_trim_smithing_template",
     "late minecraft:nautilus_shell"
@@ -12012,6 +12113,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "gear minecraft:arrow",
     "gear minecraft:iron_boots",
     "gear minecraft:iron_chestplate",
@@ -12097,6 +12199,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:dune_armor_trim_smithing_template",
     "late minecraft:diamond",
     "late minecraft:gold_ingot",
@@ -12119,6 +12222,9 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:dead_bush",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:sand",
     "late minecraft:bucket",
     "late minecraft:compass",
     "late minecraft:gold_ingot",
@@ -12144,6 +12250,7 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:sand",
     "gear minecraft:dune_armor_trim_smithing_template",
     "late minecraft:diamond",
     "late minecraft:gold_ingot",
@@ -12167,6 +12274,7 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:dune_armor_trim_smithing_template",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
@@ -12190,7 +12298,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:rotten_flesh"
+   ]
   },
   "nova_structures:chests/dungeon_2": {
    "from": "dungeons-and-taverns-v4.4.4.jar",
@@ -12367,6 +12477,7 @@
    "changes": [
     "brewed potion cut",
     "enchant stripped minecraft:book",
+    "filler minecraft:stick",
     "gear minecraft:crossbow",
     "gear minecraft:diamond_sword",
     "gear minecraft:eye_armor_trim_smithing_template",
@@ -12403,6 +12514,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:stick",
     "gear minecraft:crossbow"
    ]
   },
@@ -12518,6 +12630,7 @@
     "brewed potion cut",
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:stick",
     "gear minecraft:eye_armor_trim_smithing_template"
    ]
   },
@@ -12824,7 +12937,10 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick"
+   ]
   },
   "nova_structures:chests/illager_hideout_tresure": {
    "from": "dungeons-and-taverns-v4.4.4.jar",
@@ -12906,6 +13022,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "gear minecraft:bow",
     "gear minecraft:crossbow",
@@ -12936,6 +13053,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:vine",
     "late minecraft:bamboo",
     "late minecraft:cocoa_beans",
     "late minecraft:jungle_log",
@@ -12958,8 +13076,9 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:wild_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
     "late minecraft:cocoa_beans",
     "late minecraft:cookie",
     "late minecraft:diamond",
@@ -12983,8 +13102,9 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:wild_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
     "late minecraft:cocoa_beans",
     "late minecraft:cookie",
     "late minecraft:diamond",
@@ -13028,6 +13148,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:snow_block",
+    "filler minecraft:snowball",
     "gear minecraft:tipped_arrow",
     "late minecraft:blue_ice",
     "late minecraft:packed_ice",
@@ -13049,6 +13171,7 @@
    ],
    "changes": [
     "brewed potion cut",
+    "filler minecraft:snowball",
     "gear minecraft:tipped_arrow",
     "late minecraft:wind_charge"
    ]
@@ -13067,6 +13190,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:chainmail_boots",
     "gear minecraft:chainmail_chestplate",
     "gear minecraft:chainmail_helmet",
@@ -13148,6 +13272,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:rotten_flesh",
     "gear minecraft:arrow",
     "gear minecraft:chainmail_boots",
     "gear minecraft:chainmail_chestplate",
@@ -13202,6 +13327,7 @@
    "changes": [
     "cut minecraft:experience_bottle",
     "emerald->coin",
+    "filler minecraft:snowball",
     "gear minecraft:arrow",
     "gear minecraft:iron_axe",
     "gear minecraft:iron_helmet",
@@ -13310,6 +13436,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "late minecraft:glowstone_dust",
     "late minecraft:redstone"
    ]
@@ -13328,10 +13455,10 @@
     7
    ],
    "changes": [
+    "filler minecraft:red_sand",
     "gear minecraft:stone_pickaxe",
     "gear minecraft:stone_shovel",
-    "late minecraft:rail",
-    "late minecraft:red_sand"
+    "late minecraft:rail"
    ]
   },
   "nova_structures:chests/nether_keep/vault_keep": {
@@ -13423,6 +13550,7 @@
     4
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:bow",
     "gear minecraft:rib_armor_trim_smithing_template",
     "gear minecraft:stone_sword"
@@ -13438,6 +13566,7 @@
     4
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:bow",
     "gear minecraft:golden_boots",
     "gear minecraft:golden_chestplate",
@@ -13457,7 +13586,9 @@
    "acts": [
     4
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:stick"
+   ]
   },
   "nova_structures:chests/piglin_camp/chest": {
    "from": "dungeons-and-taverns-v4.4.4.jar",
@@ -13482,6 +13613,7 @@
     4
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:arrow"
    ]
   },
@@ -13522,6 +13654,7 @@
     4
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:arrow"
    ]
   },
@@ -13597,7 +13730,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:poisonous_potato"
+   ]
   },
   "nova_structures:chests/pillager_outpost_treasure": {
    "from": "dungeons-and-taverns-v4.4.4.jar",
@@ -13965,6 +14100,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "gear minecraft:bow",
     "gear minecraft:tipped_arrow"
@@ -13985,6 +14121,9 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:ice",
+    "filler minecraft:snow_block",
+    "filler minecraft:snowball",
     "gear minecraft:stone_axe",
     "late minecraft:blue_ice",
     "late minecraft:gold_ingot",
@@ -14053,6 +14192,8 @@
    "changes": [
     "brewed potion cut",
     "enchant stripped minecraft:book",
+    "filler minecraft:cobweb",
+    "filler minecraft:stone",
     "late minecraft:glowstone_dust",
     "late minecraft:ominous_bottle",
     "late minecraft:redstone",
@@ -14095,7 +14236,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:poisonous_potato"
+   ]
   },
   "nova_structures:chests/toxic_lair/toxic_boss_vault": {
    "from": "dungeons-and-taverns-v4.4.4.jar",
@@ -14175,6 +14318,7 @@
     "brewed potion cut",
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:poisonous_potato",
     "gear minecraft:bow",
     "gear minecraft:iron_boots",
     "gear minecraft:iron_chestplate",
@@ -14272,6 +14416,8 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "gear minecraft:chainmail_chestplate",
     "gear minecraft:iron_axe",
     "gear minecraft:iron_pickaxe",
@@ -14377,6 +14523,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:vine",
     "gear minecraft:iron_hoe",
     "gear minecraft:iron_shovel",
     "gear minecraft:sentry_armor_trim_smithing_template",
@@ -14504,6 +14651,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:sentry_armor_trim_smithing_template",
     "late minecraft:ghast_tear",
     "late minecraft:glistering_melon_slice",
@@ -14810,6 +14958,7 @@
    "changes": [
     "brewed potion cut",
     "emerald->coin",
+    "filler minecraft:snowball",
     "gear minecraft:arrow",
     "late minecraft:blue_ice",
     "late minecraft:diamond",
@@ -14839,7 +14988,7 @@
     "cut minecraft:experience_bottle",
     "emerald->coin",
     "enchant stripped minecraft:book",
-    "late minecraft:amethyst_shard",
+    "filler minecraft:snowball",
     "late minecraft:diamond",
     "late minecraft:echo_shard",
     "late minecraft:gold_ingot",
@@ -14867,6 +15016,8 @@
    "changes": [
     "brewed potion cut",
     "emerald->coin",
+    "filler minecraft:cobblestone",
+    "filler minecraft:stick",
     "late minecraft:diamond",
     "late minecraft:gold_nugget",
     "late minecraft:lapis_lazuli",
@@ -14912,6 +15063,10 @@
    "changes": [
     "brewed potion cut",
     "emerald->coin",
+    "filler minecraft:cobblestone",
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "late minecraft:ender_pearl",
     "late minecraft:gold_ingot",
@@ -14936,6 +15091,8 @@
    "changes": [
     "brewed potion cut",
     "emerald->coin",
+    "filler minecraft:gravel",
+    "filler minecraft:rotten_flesh",
     "late minecraft:diamond",
     "late minecraft:glow_ink_sac",
     "late minecraft:nautilus_shell",
@@ -14959,6 +15116,8 @@
    "changes": [
     "brewed potion cut",
     "emerald->coin",
+    "filler minecraft:cobweb",
+    "filler minecraft:rotten_flesh",
     "late minecraft:diamond",
     "late minecraft:gold_nugget",
     "late minecraft:iron_nugget",
@@ -14983,11 +15142,13 @@
     "brewed potion cut",
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:red_sand",
+    "filler minecraft:sand",
     "gear minecraft:arrow",
     "late minecraft:diamond",
     "late minecraft:gold_ingot",
     "late minecraft:lapis_lazuli",
-    "late minecraft:red_sand",
     "late minecraft:sea_pickle"
    ]
   },
@@ -15008,6 +15169,7 @@
     "brewed potion cut",
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "late minecraft:gold_nugget",
     "late minecraft:iron_ingot"
@@ -15029,6 +15191,7 @@
    "changes": [
     "brewed potion cut",
     "emerald->coin",
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "late minecraft:iron_ingot",
     "late minecraft:iron_nugget"
@@ -15079,7 +15242,6 @@
     "brewed potion cut",
     "emerald->coin",
     "gear minecraft:arrow",
-    "late minecraft:amethyst_shard",
     "late minecraft:cookie",
     "late minecraft:glowstone",
     "late minecraft:lapis_lazuli",
@@ -15153,6 +15315,9 @@
    "changes": [
     "brewed potion cut",
     "emerald->coin",
+    "filler minecraft:ice",
+    "filler minecraft:snowball",
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "gear minecraft:tipped_arrow",
     "late minecraft:blue_ice",
@@ -15167,13 +15332,13 @@
    "kind": "pot",
    "tier": null,
    "acts": [
-    0,
-    3,
-    5
+    0
    ],
    "changes": [
     "brewed potion cut",
-    "emerald->coin"
+    "emerald->coin",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick"
    ]
   },
   "nova_structures:pots/pot_toxic": {
@@ -15191,6 +15356,8 @@
    "changes": [
     "brewed potion cut",
     "emerald->coin",
+    "filler minecraft:cobweb",
+    "filler minecraft:stick",
     "late minecraft:glowstone",
     "late minecraft:mud",
     "late minecraft:redstone"
@@ -15212,6 +15379,8 @@
    "changes": [
     "brewed potion cut",
     "emerald->coin",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "late minecraft:diamond",
     "late minecraft:gold_nugget",
     "late minecraft:iron_nugget"
@@ -15226,13 +15395,14 @@
    "acts": [
     0,
     1,
-    3,
-    5
+    3
    ],
    "changes": [
     "brewed potion cut",
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "late minecraft:gold_nugget",
     "late minecraft:iron_nugget"
    ]
@@ -15324,6 +15494,7 @@
    ],
    "changes": [
     "brewed potion cut",
+    "filler minecraft:snowball",
     "gear minecraft:arrow",
     "gear minecraft:tipped_arrow"
    ]
@@ -15429,9 +15600,7 @@
    "tier": null,
    "acts": [
     0,
-    1,
-    3,
-    5
+    1
    ],
    "changes": [
     "brewed potion cut",
@@ -15625,8 +15794,7 @@
    "acts": [
     0,
     1,
-    3,
-    5
+    3
    ],
    "changes": [
     "brewed potion cut",
@@ -15646,8 +15814,7 @@
    "acts": [
     0,
     1,
-    3,
-    5
+    3
    ],
    "changes": [
     "emerald->coin",
@@ -15665,8 +15832,7 @@
    "acts": [
     0,
     1,
-    3,
-    5
+    3
    ],
    "changes": [
     "emerald->coin",
@@ -15684,8 +15850,7 @@
    "acts": [
     0,
     1,
-    3,
-    5
+    3
    ],
    "changes": [
     "brewed potion cut",
@@ -15939,8 +16104,7 @@
    "acts": [
     0,
     1,
-    3,
-    5
+    3
    ],
    "changes": [
     "brewed potion cut",
@@ -15958,8 +16122,7 @@
    "acts": [
     0,
     1,
-    3,
-    5
+    3
    ],
    "changes": [
     "emerald->coin",
@@ -15976,8 +16139,7 @@
    "acts": [
     0,
     1,
-    3,
-    5
+    3
    ],
    "changes": [
     "brewed potion cut",
@@ -16023,9 +16185,7 @@
    "tier": null,
    "acts": [
     0,
-    1,
-    3,
-    5
+    1
    ],
    "changes": [
     "brewed potion cut",
@@ -16042,8 +16202,7 @@
    "acts": [
     0,
     1,
-    3,
-    5
+    3
    ],
    "changes": [
     "brewed potion cut",
@@ -16099,7 +16258,6 @@
     7
    ],
    "changes": [
-    "late minecraft:amethyst_shard",
     "late minecraft:nautilus_shell",
     "late ribbits:giant_lilypad"
    ]
@@ -16118,7 +16276,6 @@
     7
    ],
    "changes": [
-    "late minecraft:amethyst_shard",
     "late ribbits:giant_lilypad"
    ]
   },
@@ -16136,8 +16293,7 @@
     7
    ],
    "changes": [
-    "late minecraft:amethyst_block",
-    "late minecraft:amethyst_shard"
+    "late minecraft:amethyst_block"
    ]
   },
   "ribbits:chests/nitwit": {
@@ -16154,7 +16310,6 @@
     7
    ],
    "changes": [
-    "late minecraft:amethyst_shard",
     "late ribbits:giant_lilypad"
    ]
   },
@@ -16172,7 +16327,7 @@
     7
    ],
    "changes": [
-    "late minecraft:amethyst_shard",
+    "filler minecraft:cobweb",
     "late minecraft:slime_ball"
    ]
   },
@@ -16235,7 +16390,9 @@
    "acts": [
     8
    ],
-   "changes": []
+   "changes": [
+    "cut sophisticatedbackpacks:advanced_magnet_upgrade"
+   ]
   },
   "sophisticatedbackpacks:inject/chests/nether_bridge": {
    "from": "sophisticatedbackpacks-1.21.1-3.26.23.2263.jar",
@@ -16262,7 +16419,7 @@
     7
    ],
    "changes": [
-    "late sophisticatedbackpacks:advanced_magnet_upgrade",
+    "cut sophisticatedbackpacks:advanced_magnet_upgrade",
     "late sophisticatedbackpacks:gold_backpack",
     "late sophisticatedbackpacks:iron_backpack"
    ]
@@ -16311,7 +16468,7 @@
     7
    ],
    "changes": [
-    "late sophisticatedbackpacks:advanced_magnet_upgrade",
+    "cut sophisticatedbackpacks:advanced_magnet_upgrade",
     "late sophisticatedbackpacks:gold_backpack",
     "late sophisticatedbackpacks:iron_backpack"
    ]
@@ -16325,11 +16482,11 @@
    "acts": [
     0,
     1,
-    3,
-    5
+    3
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:dead_bush",
     "late minecraft:gold_nugget"
    ]
   },
@@ -16412,6 +16569,7 @@
    ],
    "changes": [
     "cut minecraft:experience_bottle",
+    "filler minecraft:sand",
     "late minecraft:cocoa_beans",
     "late minecraft:gold_nugget",
     "late minecraft:iron_nugget",
@@ -16448,6 +16606,7 @@
    ],
    "changes": [
     "cut minecraft:experience_bottle",
+    "filler minecraft:sand",
     "late minecraft:bamboo_raft",
     "late minecraft:black_banner",
     "late minecraft:cocoa_beans",
@@ -16604,7 +16763,6 @@
     3
    ],
    "changes": [
-    "late minecraft:amethyst_shard",
     "late minecraft:nautilus_shell",
     "late minecraft:raw_gold",
     "late minecraft:raw_iron",
@@ -17851,6 +18009,9 @@
     7
    ],
    "changes": [
+    "filler minecraft:ice",
+    "filler minecraft:snow_block",
+    "filler minecraft:snowball",
     "gear minecraft:leather_boots",
     "gear minecraft:leather_chestplate",
     "gear minecraft:leather_helmet",
@@ -17879,6 +18040,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:ice",
+    "filler minecraft:snow_block",
     "gear minecraft:leather_boots",
     "gear minecraft:leather_chestplate",
     "gear minecraft:leather_helmet",
@@ -17907,6 +18070,7 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:snowball",
     "gear tag terralith:spire/common_tools",
     "late minecraft:blue_ice",
     "late minecraft:diamond",
@@ -17933,6 +18097,11 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
+    "filler minecraft:ice",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:snow_block",
+    "filler minecraft:snowball",
     "gear minecraft:leather_boots",
     "gear minecraft:leather_chestplate",
     "gear minecraft:leather_helmet",
@@ -17961,6 +18130,8 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:snow_block",
+    "filler minecraft:snowball",
     "gear tag terralith:spire/rare_tools",
     "late minecraft:blue_ice",
     "late minecraft:diamond",
@@ -17985,6 +18156,8 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:snow_block",
+    "filler minecraft:snowball",
     "gear minecraft:diamond_axe",
     "gear minecraft:diamond_boots",
     "gear minecraft:diamond_chestplate",
@@ -18016,6 +18189,7 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:vine",
     "gear minecraft:diamond_helmet",
     "gear minecraft:diamond_pickaxe",
     "gear minecraft:golden_boots",
@@ -18032,8 +18206,6 @@
     "gear minecraft:iron_shovel",
     "gear minecraft:iron_sword",
     "late minecraft:amethyst_block",
-    "late minecraft:amethyst_cluster",
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:diamond_ore",
     "late minecraft:glow_berries",
@@ -18062,6 +18234,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "gear minecraft:bow",
     "gear minecraft:crossbow",
@@ -18085,6 +18258,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:stick",
     "gear minecraft:leather_boots",
     "late minecraft:bundle",
     "late minecraft:compass",
@@ -18106,6 +18280,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobbled_deepslate",
     "gear minecraft:diamond_pickaxe",
     "late minecraft:deepslate_diamond_ore",
     "late minecraft:deepslate_lapis_ore",
@@ -18132,6 +18307,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobblestone",
+    "filler minecraft:stone",
     "gear minecraft:iron_pickaxe",
     "late minecraft:diamond",
     "late minecraft:gold_ingot",
@@ -18178,6 +18355,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "gear minecraft:bow",
     "gear minecraft:crossbow",
@@ -18218,6 +18396,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:stick",
     "gear minecraft:leather_boots",
     "late minecraft:bundle",
     "late minecraft:compass",
@@ -18239,6 +18418,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:golden_apple"
    ]
@@ -18258,6 +18438,8 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:dandelion",
+    "filler minecraft:poppy",
     "late minecraft:gold_nugget"
    ]
   },
@@ -18276,6 +18458,8 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:dandelion",
+    "filler minecraft:poppy",
     "late minecraft:gold_nugget"
    ]
   },
@@ -18312,6 +18496,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobbled_deepslate",
     "gear minecraft:diamond_pickaxe",
     "late minecraft:deepslate_diamond_ore",
     "late minecraft:deepslate_lapis_ore",
@@ -18338,6 +18523,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobblestone",
+    "filler minecraft:stone",
     "gear minecraft:iron_pickaxe",
     "late minecraft:diamond",
     "late minecraft:gold_ingot",
@@ -18398,6 +18585,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:poppy",
     "late minecraft:iron_block"
    ]
   },
@@ -18415,7 +18603,6 @@
     7
    ],
    "changes": [
-    "emerald->coin",
     "late minecraft:diamond",
     "late minecraft:wither_skeleton_skull",
     "late tconstruct:plate_boots",
@@ -18433,7 +18620,9 @@
    "acts": [
     4
    ],
-   "changes": []
+   "changes": [
+    "late terramity:brimslag"
+   ]
   },
   "terramity:chests/fire_lookout_tower_loot": {
    "from": "terramity.jar",
@@ -18449,7 +18638,6 @@
     7
    ],
    "changes": [
-    "late minecraft:amethyst_shard",
     "late minecraft:glow_berries",
     "late minecraft:spyglass",
     "late minecraft:sweet_berries"
@@ -18469,6 +18657,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobblestone",
     "late minecraft:iron_ingot",
     "late minecraft:spruce_planks",
     "late minecraft:spruce_sapling"
@@ -18547,7 +18736,9 @@
     6,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:poisonous_potato"
+   ]
   },
   "tlc:chests/hided": {
    "from": "tlc-neoforge-1.21.1-2.1.0.jar",
@@ -18670,6 +18861,7 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:vine",
     "gear minecraft:iron_horse_armor",
     "gear minecraft:leather_horse_armor",
     "late minecraft:golden_apple",
@@ -18706,7 +18898,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:cobweb"
+   ]
   },
   "trek:overworld/common/well": {
    "from": "trek-B0.6.2.jar",
@@ -18723,6 +18917,8 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:sand",
     "late minecraft:iron_bars",
     "late minecraft:iron_nugget"
    ]
@@ -18741,6 +18937,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
     "gear minecraft:leather_boots",
     "gear minecraft:leather_helmet",
     "gear minecraft:leather_leggings",
@@ -18797,6 +18994,7 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
+    "filler minecraft:stick",
     "gear minecraft:chainmail_boots",
     "gear minecraft:chainmail_chestplate",
     "gear minecraft:chainmail_helmet",
@@ -18822,6 +19020,7 @@
    ],
    "changes": [
     "brewed potion cut",
+    "filler minecraft:cobweb",
     "late minecraft:golden_apple"
    ]
   },
@@ -18896,6 +19095,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:stick",
     "late minecraft:gold_nugget",
     "late minecraft:golden_apple",
     "late minecraft:nautilus_shell"
@@ -19002,6 +19202,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:dead_bush",
     "late minecraft:bucket"
    ]
   },
@@ -19019,6 +19220,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "gear minecraft:wooden_pickaxe"
    ]
   },
@@ -19105,6 +19307,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "gear minecraft:bow",
     "late minecraft:lantern",
     "late minecraft:tnt"
@@ -19124,6 +19327,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "late minecraft:redstone"
    ]
   },
@@ -19177,6 +19381,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:ice",
     "gear minecraft:bow",
     "gear minecraft:tipped_arrow",
     "late minecraft:blue_ice",
@@ -19197,6 +19402,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:ice",
+    "filler minecraft:snowball",
     "late minecraft:blue_ice",
     "late minecraft:golden_apple",
     "late minecraft:powder_snow_bucket"
@@ -19216,6 +19423,9 @@
     7
    ],
    "changes": [
+    "filler minecraft:ice",
+    "filler minecraft:snowball",
+    "filler minecraft:stick",
     "late minecraft:packed_ice"
    ]
   },
@@ -19234,6 +19444,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:vine",
     "late minecraft:cocoa_beans"
    ]
   },
@@ -19266,6 +19477,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "late minecraft:diamond",
     "late minecraft:spyglass"
    ]
@@ -19285,6 +19497,8 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:poppy",
+    "filler minecraft:vine",
     "late minecraft:gold_ingot"
    ]
   },
@@ -19354,7 +19568,6 @@
     7
    ],
    "changes": [
-    "late minecraft:amethyst_shard",
     "late minecraft:diamond",
     "late minecraft:gold_nugget",
     "late minecraft:golden_apple"
@@ -19410,6 +19623,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:rotten_flesh",
     "late minecraft:diamond",
     "late minecraft:golden_apple",
     "late minecraft:golden_carrot",
@@ -19487,6 +19701,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:snow_block",
+    "filler minecraft:snowball",
     "gear minecraft:wooden_shovel",
     "late minecraft:blue_ice",
     "late minecraft:cookie",
@@ -19507,6 +19723,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
     "late minecraft:golden_apple",
     "late minecraft:music_disc_13",
     "late minecraft:music_disc_blocks",
@@ -19533,6 +19750,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "late minecraft:golden_apple"
    ]
   },
@@ -19550,6 +19768,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
+    "filler minecraft:vine",
     "late minecraft:bucket"
    ]
   },
@@ -19567,6 +19787,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
+    "filler minecraft:rotten_flesh",
     "late minecraft:diamond"
    ]
   },
@@ -19584,7 +19806,9 @@
     7
    ],
    "changes": [
-    "emerald->coin"
+    "emerald->coin",
+    "filler minecraft:cobweb",
+    "filler minecraft:rotten_flesh"
    ]
   },
   "trek:overworld/medium/strange_house/basement_gold": {
@@ -19601,6 +19825,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
+    "filler minecraft:rotten_flesh",
     "late minecraft:gold_ingot"
    ]
   },
@@ -19618,6 +19844,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
+    "filler minecraft:rotten_flesh",
     "late minecraft:golden_apple",
     "late minecraft:redstone_block"
    ]
@@ -19636,6 +19864,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
     "late minecraft:redstone"
    ]
   },
@@ -19653,6 +19882,8 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
+    "filler minecraft:poisonous_potato",
     "late minecraft:redstone"
    ]
   },
@@ -19670,6 +19901,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:dead_bush",
     "gear minecraft:stone_sword",
     "late minecraft:gold_ingot",
     "late minecraft:golden_apple",
@@ -19731,6 +19963,9 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
+    "filler minecraft:ice",
+    "filler minecraft:snowball",
     "gear minecraft:tipped_arrow",
     "late minecraft:blue_ice",
     "late minecraft:golden_apple"
@@ -19751,6 +19986,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:rotten_flesh",
     "late minecraft:iron_ingot"
    ]
   },
@@ -19769,6 +20005,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:rotten_flesh",
     "late minecraft:gold_ingot"
    ]
   },
@@ -19821,6 +20058,7 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:stick",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:gold_ingot",
@@ -19843,6 +20081,7 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:cobweb",
     "gear minecraft:chainmail_boots",
     "gear minecraft:chainmail_chestplate",
     "gear minecraft:chainmail_helmet",
@@ -19878,6 +20117,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobblestone",
     "late minecraft:lantern",
     "late minecraft:map",
     "late minecraft:melon_slice"
@@ -19963,6 +20203,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:gold_block"
@@ -19982,6 +20223,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:cobweb",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:ender_eye",
@@ -20123,7 +20365,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:cobweb"
+   ]
   },
   "trek:overworld/rare/villager_castle/defending_tower": {
    "from": "trek-B0.6.2.jar",
@@ -20158,7 +20402,8 @@
     7
    ],
    "changes": [
-    "enchant stripped minecraft:book"
+    "enchant stripped minecraft:book",
+    "filler minecraft:cobweb"
    ]
   },
   "trek:overworld/rare/villager_castle/potions": {
@@ -20175,7 +20420,8 @@
     7
    ],
    "changes": [
-    "brewed potion cut"
+    "brewed potion cut",
+    "filler minecraft:cobweb"
    ]
   },
   "trek:overworld/rare/villager_island/bottom_barrels": {
@@ -20213,6 +20459,7 @@
    "changes": [
     "cut minecraft:experience_bottle",
     "emerald->coin",
+    "filler minecraft:stick",
     "gear minecraft:iron_pickaxe",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
@@ -20273,6 +20520,7 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:stick",
     "late minecraft:gold_nugget",
     "late minecraft:iron_ingot"
    ]
@@ -20292,7 +20540,6 @@
    ],
    "changes": [
     "enchant stripped minecraft:book",
-    "late minecraft:amethyst_shard",
     "late minecraft:golden_apple"
    ]
   },
@@ -20312,6 +20559,7 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:poppy",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple"
    ]
@@ -20372,6 +20620,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:stick",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:gold_ingot",
     "late minecraft:golden_carrot",
@@ -20392,6 +20641,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "late minecraft:bucket",
     "late minecraft:melon_slice"
    ]
@@ -20454,6 +20704,7 @@
    "changes": [
     "cut minecraft:experience_bottle",
     "emerald->coin",
+    "filler minecraft:poisonous_potato",
     "gear minecraft:arrow",
     "gear minecraft:sentry_armor_trim_smithing_template",
     "late minecraft:dark_oak_log",
@@ -20480,6 +20731,7 @@
    "changes": [
     "cut minecraft:experience_bottle",
     "emerald->coin",
+    "filler minecraft:dead_bush",
     "late minecraft:goat_horn",
     "late minecraft:lantern"
    ]
@@ -20580,6 +20832,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:dandelion",
     "late minecraft:cherry_sapling",
     "late minecraft:iron_nugget",
     "late minecraft:pink_petals"
@@ -20600,6 +20853,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:dandelion",
     "late minecraft:glow_ink_sac",
     "late minecraft:iron_nugget",
     "late minecraft:lantern"
@@ -20621,6 +20875,7 @@
    "changes": [
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "filler minecraft:dandelion",
     "late minecraft:glow_ink_sac",
     "late minecraft:iron_nugget",
     "late minecraft:lantern"
@@ -20641,6 +20896,7 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:vine",
     "late minecraft:iron_nugget",
     "late minecraft:slime_ball"
    ]
@@ -20657,6 +20913,8 @@
    "changes": [
     "enchant stripped minecraft:book",
     "enchanted book->book",
+    "filler minecraft:ice",
+    "filler minecraft:stick",
     "gear minecraft:arrow"
    ]
   },
@@ -20670,7 +20928,8 @@
     6
    ],
    "changes": [
-    "enchant stripped minecraft:book"
+    "enchant stripped minecraft:book",
+    "filler minecraft:ice"
    ]
   },
   "twilightforest:camp_armor_rack": {
@@ -20732,6 +20991,7 @@
    "changes": [
     "cut minecraft:shears",
     "cut twilightforest:tannin",
+    "filler minecraft:stick",
     "gear minecraft:leather_boots",
     "gear minecraft:leather_chestplate",
     "gear minecraft:leather_helmet",
@@ -20748,7 +21008,9 @@
     4
    ],
    "changes": [
-    "cut twilightforest:charm_of_keeping_1"
+    "cut twilightforest:charm_of_keeping_1",
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:rotten_flesh"
    ]
   },
   "twilightforest:chests/casket_loot": {
@@ -20760,7 +21022,9 @@
    "acts": [
     4
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:rotten_flesh"
+   ]
   },
   "twilightforest:chests/hut_junk": {
    "from": "twilightforest-1.21.1-4.8.3345-universal.jar",
@@ -20771,7 +21035,11 @@
    "acts": [
     4
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:cobweb",
+    "filler minecraft:sand",
+    "filler minecraft:stick"
+   ]
   },
   "twilightforest:chests/just_bones": {
    "from": "twilightforest-1.21.1-4.8.3345-universal.jar",
@@ -20819,6 +21087,8 @@
    ],
    "changes": [
     "cut twilightforest:charm_of_keeping_1",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "late minecraft:diamond"
    ]
   },
@@ -20860,7 +21130,9 @@
    "acts": [
     4
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:rotten_flesh"
+   ]
   },
   "twilightforest:chests/tower_library": {
    "from": "twilightforest-1.21.1-4.8.3345-universal.jar",
@@ -20938,6 +21210,7 @@
    "changes": [
     "cut minecraft:redstone_lamp",
     "cut twilightforest:charm_of_keeping_1",
+    "filler minecraft:stick",
     "gear minecraft:arrow"
    ]
   },
@@ -20973,6 +21246,7 @@
     4
    ],
    "changes": [
+    "filler minecraft:poisonous_potato",
     "late twilightforest:darkwood_sapling"
    ]
   },
@@ -20990,6 +21264,7 @@
     "cut twilightforest:charm_of_keeping_2",
     "cut twilightforest:charm_of_life_1",
     "emerald->coin",
+    "filler minecraft:stick",
     "late minecraft:diamond"
    ]
   },
@@ -21004,7 +21279,9 @@
    ],
    "changes": [
     "brewed potion cut",
-    "cut twilightforest:charm_of_keeping_1"
+    "cut twilightforest:charm_of_keeping_1",
+    "filler minecraft:poisonous_potato",
+    "filler minecraft:rotten_flesh"
    ]
   },
   "twilightforest:graveyard": {
@@ -21043,6 +21320,8 @@
    ],
    "changes": [
     "cut minecraft:shears",
+    "filler minecraft:cobweb",
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "gear minecraft:bow",
     "gear minecraft:diamond_hoe",
@@ -21113,6 +21392,7 @@
    "changes": [
     "cut twilightforest:charm_of_keeping_1",
     "enchant stripped minecraft:book",
+    "filler minecraft:stick",
     "gear minecraft:arrow"
    ]
   },
@@ -21200,6 +21480,7 @@
     "cut twilightforest:steeleaf_sword",
     "enchant stripped minecraft:book",
     "enchanted book->book",
+    "filler minecraft:stick",
     "gear minecraft:arrow",
     "gear minecraft:bow",
     "gear minecraft:iron_sword"
@@ -21240,6 +21521,7 @@
     4
    ],
    "changes": [
+    "filler minecraft:poisonous_potato",
     "late twilightforest:darkwood_sapling"
    ]
   },
@@ -21287,7 +21569,11 @@
    "acts": [
     4
    ],
-   "changes": []
+   "changes": [
+    "filler minecraft:dandelion",
+    "filler minecraft:poppy",
+    "filler minecraft:sand"
+   ]
   },
   "twilightforest:well": {
    "from": "twilightforest-1.21.1-4.8.3345-universal.jar",
@@ -21301,6 +21587,7 @@
    "changes": [
     "cut minecraft:experience_bottle",
     "cut minecraft:shears",
+    "filler minecraft:stick",
     "late minecraft:diamond"
    ]
   },
@@ -21358,6 +21645,7 @@
     7
    ],
    "changes": [
+    "filler minecraft:stick",
     "late undergarden:ancient_root",
     "late undergarden:ancient_root_planks",
     "late undergarden:denizen_mask",
@@ -21404,6 +21692,7 @@
    "changes": [
     "cut undergarden:cloggrum_pickaxe",
     "cut undergarden:cloggrum_shovel",
+    "filler minecraft:stick",
     "late undergarden:dweller_steak",
     "late undergarden:raw_cloggrum",
     "late undergarden:raw_froststeel",
@@ -21438,6 +21727,80 @@
     "late undergarden:utheric_shard"
    ]
   },
+  "underground_bunkers:chests/underground_bunker/underground_bunker_normal": {
+   "from": "UndergroundBunkers-1.0.4-1.21.x-neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 3,
+   "acts": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "filler minecraft:cobweb",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:iron_boots",
+    "gear minecraft:iron_chestplate",
+    "gear minecraft:iron_helmet",
+    "gear minecraft:iron_leggings",
+    "gear minecraft:iron_sword",
+    "late minecraft:diamond",
+    "late minecraft:gold_ingot",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget"
+   ]
+  },
+  "underground_bunkers:chests/underground_bunker/underground_bunker_supply": {
+   "from": "UndergroundBunkers-1.0.4-1.21.x-neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 3,
+   "acts": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut minecraft:flint_and_steel",
+    "filler minecraft:cobweb",
+    "late minecraft:diamond",
+    "late minecraft:iron_ingot",
+    "late minecraft:slime_ball",
+    "late minecraft:spruce_planks"
+   ]
+  },
+  "underground_bunkers:chests/underground_bunker/underground_bunker_treasure": {
+   "from": "UndergroundBunkers-1.0.4-1.21.x-neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 4,
+   "acts": [
+    0,
+    2,
+    4,
+    5,
+    7
+   ],
+   "changes": [
+    "gear minecraft:diamond_boots",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_helmet",
+    "gear minecraft:diamond_leggings",
+    "late minecraft:diamond",
+    "late minecraft:gold_block",
+    "late minecraft:gold_ingot",
+    "late minecraft:iron_ingot"
+   ]
+  },
   "wildernature:chests/hollow_cache": {
    "from": "letsdo-wildernature-neoforge-1.1.9.jar",
    "base": "mod",
@@ -21453,6 +21816,8 @@
    ],
    "changes": [
     "cut wildernature:loot_bag",
+    "filler minecraft:rotten_flesh",
+    "filler minecraft:stick",
     "late minecraft:sweet_berries"
    ]
   },
@@ -21563,79 +21928,8 @@
    ],
    "changes": [
     "emerald->coin",
+    "filler minecraft:sand",
     "late minecraft:gold_ingot"
-   ]
-  },
-  "underground_bunkers:chests/underground_bunker/underground_bunker_normal": {
-   "from": "UndergroundBunkers-1.0.4-1.21.x-neoforge.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 3,
-   "acts": [
-    0,
-    2,
-    3,
-    5,
-    7
-   ],
-   "changes": [
-    "emerald->coin",
-    "gear minecraft:diamond_chestplate",
-    "gear minecraft:iron_boots",
-    "gear minecraft:iron_chestplate",
-    "gear minecraft:iron_helmet",
-    "gear minecraft:iron_leggings",
-    "gear minecraft:iron_sword",
-    "late minecraft:diamond",
-    "late minecraft:gold_ingot",
-    "late minecraft:iron_ingot",
-    "late minecraft:iron_nugget"
-   ]
-  },
-  "underground_bunkers:chests/underground_bunker/underground_bunker_supply": {
-   "from": "UndergroundBunkers-1.0.4-1.21.x-neoforge.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 3,
-   "acts": [
-    0,
-    2,
-    3,
-    5,
-    7
-   ],
-   "changes": [
-    "cut minecraft:flint_and_steel",
-    "late minecraft:diamond",
-    "late minecraft:iron_ingot",
-    "late minecraft:slime_ball",
-    "late minecraft:spruce_planks"
-   ]
-  },
-  "underground_bunkers:chests/underground_bunker/underground_bunker_treasure": {
-   "from": "UndergroundBunkers-1.0.4-1.21.x-neoforge.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 4,
-   "acts": [
-    0,
-    2,
-    4,
-    5,
-    7
-   ],
-   "changes": [
-    "gear minecraft:diamond_boots",
-    "gear minecraft:diamond_chestplate",
-    "gear minecraft:diamond_helmet",
-    "gear minecraft:diamond_leggings",
-    "late minecraft:diamond",
-    "late minecraft:gold_block",
-    "late minecraft:gold_ingot",
-    "late minecraft:iron_ingot"
    ]
   }
  }

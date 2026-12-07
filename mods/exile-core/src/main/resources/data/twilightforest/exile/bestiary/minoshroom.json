@@ -2,7 +2,7 @@
   "entity": "twilightforest:minoshroom",
   "kind": "boss",
   "act": 5,
-  "level": 32,
+  "level": 320,
   "habitat": [
     "twilightforest:labyrinth"
   ],

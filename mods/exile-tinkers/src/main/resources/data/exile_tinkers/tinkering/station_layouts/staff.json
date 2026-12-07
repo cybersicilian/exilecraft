@@ -1,0 +1,36 @@
+{
+  "icon": {
+    "item": "exile_tinkers:staff"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "exile_tinkers:focus_crystal"
+      },
+      "icon": "exile_tinkers:focus_crystal",
+      "translation_key": "item.exile_tinkers.focus_crystal",
+      "x": 48,
+      "y": 26
+    },
+    {
+      "filter": {
+        "item": "exile_tinkers:wand_binding"
+      },
+      "icon": "exile_tinkers:wand_binding",
+      "translation_key": "item.exile_tinkers.wand_binding",
+      "x": 31,
+      "y": 44
+    },
+    {
+      "filter": {
+        "item": "exile_tinkers:wand_shaft"
+      },
+      "icon": "exile_tinkers:wand_shaft",
+      "translation_key": "item.exile_tinkers.wand_shaft",
+      "x": 14,
+      "y": 62
+    }
+  ],
+  "sortIndex": 44,
+  "translation_key": "item.exile_tinkers.staff"
+}

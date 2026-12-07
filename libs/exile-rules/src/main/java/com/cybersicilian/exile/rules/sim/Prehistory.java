@@ -60,7 +60,7 @@ public final class Prehistory {
         }
 
         /** The year of the Fall a season of history lay in (0 and below are before it). */
-        long year(int turn) {
+        public long year(int turn) {
             return Math.floorDiv(turn, SEASONS) - before + 1;
         }
 
@@ -74,7 +74,7 @@ public final class Prehistory {
         }
 
         /** The calendar day that season opened on. */
-        long day(Reckoning r, int turn) {
+        public long day(Reckoning r, int turn) {
             return r.seasonStart(year(turn), Season.values()[Math.floorMod(turn, SEASONS)]);
         }
     }

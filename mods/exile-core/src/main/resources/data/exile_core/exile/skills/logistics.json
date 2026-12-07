@@ -1,6 +1,7 @@
 {
   "skill": "logistics",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Logistics. Things arrive. You get the credit.",
   "trained_by": "your trains reaching their scheduled stops",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "logistics.speed_trains_schedules",
       "at99": 0.2,
-      "text": "speed for trains on schedules you wrote"
-    },
-    {
-      "stat": "logistics.package_handling_time",
-      "at99": 0.3,
-      "text": "less package handling time"
+      "text": "speed for trains on schedules you wrote",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "sealed",
           "name": "Sealed",
           "text": "a package you seal opens for its addressee only",
-          "level": 15
+          "level": 5,
+          "needs": "a package",
+          "how": "Seal a package so it opens for its addressee only."
         },
         {
           "id": "consolidate",
           "name": "Consolidate",
           "text": "merge two half-full packages bound for one place",
-          "level": 30
+          "level": 25,
+          "needs": "two packages",
+          "how": "Merge two half-full packages bound for one place."
         },
         {
           "id": "milk_run",
           "name": "Milk Run",
           "text": "a schedule you write stops only at stations with something waiting",
-          "level": 50
+          "level": 40,
+          "needs": "a schedule",
+          "how": "Write a schedule that stops only at stations with something waiting."
         },
         {
           "id": "cross_dock",
           "name": "Cross-Dock",
           "text": "a package passing a station you mark is readdressed by what it holds",
-          "level": 70
+          "level": 65,
+          "needs": "a station you mark",
+          "how": "Mark a station; a package passing it is readdressed by what it holds."
         },
         {
           "id": "just_in_time",
           "name": "Just in Time",
           "text": "a station you supply holds only what it needs, and the rest waits at the depot",
-          "level": 90
+          "level": 90,
+          "needs": "a station and a depot",
+          "how": "Supply a station; it holds only what it needs and the rest waits at the depot."
         }
       ]
     }

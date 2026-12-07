@@ -2,7 +2,7 @@
   "entity": "ars_nouveau:wilden_boss",
   "kind": "boss",
   "act": 5,
-  "level": 42,
+  "level": 420,
   "habitat": [
     "minecraft:overworld"
   ],

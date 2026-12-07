@@ -1,0 +1,40 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        " ": 4
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "exile_core:font/urun.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "pbmfvtdnszʃkgŋhr",
+        "lyiueoaPBMFVTDNS",
+        "ZKGHRLYIUEOA0123",
+        "456789↊↋.,;:?!-'"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "exile_core:font/urun_bound.png",
+      "ascent": 9,
+      "height": 10,
+      "chars": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "\u0000\u0000\u0000\u0000\u0000\u0000"
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

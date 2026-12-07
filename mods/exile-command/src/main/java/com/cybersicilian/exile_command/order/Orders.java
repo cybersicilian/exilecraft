@@ -13,6 +13,8 @@ import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.skill.Commanding;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -71,9 +73,16 @@ public final class Orders {
             });
             case WORK -> {
                 List<PathfinderMob> hands = units.stream().filter(Orders::canWork).toList();
-                if (hands.isEmpty() || !CoreWork.loaded() || !CoreWork.isStation(level, target)
-                        || !look.reachesBlock(level, target)) return 0;
-                hands.forEach(u -> Roles.assign(u, target, CoreWork.employer(player)));
+                if (hands.isEmpty() || !look.reachesBlock(level, target)) return 0;
+                UUID employer = CoreWork.loaded() ? CoreWork.employer(player) : player.getUUID();
+                if (CoreWork.loaded() && CoreWork.isStation(level, target)) {
+                    hands.forEach(u -> Roles.assign(u, target, employer));
+                    return hands.size();
+                }
+                // District ground (#2465): hired as its hands on the daily wage, paid from the district's in crate.
+                Optional<BlockPos> pay = com.cybersicilian.exile_command.role.work.DistrictHand.hiring(level, target);
+                if (pay.isEmpty()) return 0;
+                hands.forEach(u -> Roles.hireForDistrict(u, target, pay.get(), employer));
                 return hands.size();
             }
             case HOLD -> units.forEach(u -> put(u, Order.hold(u.blockPosition()).withStance(stanceOf(u)), player));

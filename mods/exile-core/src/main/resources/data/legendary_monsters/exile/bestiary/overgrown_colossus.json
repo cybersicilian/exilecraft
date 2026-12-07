@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:overgrown_colossus",
   "kind": "boss",
   "act": 4,
-  "level": 28,
+  "level": 280,
   "habitat": [
     "legendary_monsters:mossy_temple"
   ],

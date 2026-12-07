@@ -23,11 +23,15 @@ final class LogStraps implements Motif {
         return template.is(Blocks.RAIL);
     }
 
+    /** A curved or sloped rail is track, not a strap: {@code fromRail} has no strap for it and it stays a rail. */
     @Override
     public void apply(PieceView view, BlockPos pos, BlockState state) {
         BlockState below = view.at(pos.below());
         if (below != null && below.is(BlockTags.LOGS)) {
-            view.put(pos, WildBlocks.LOG_STRAP.get().fromRail(state.getValue(RailBlock.SHAPE)));
+            BlockState strap = WildBlocks.LOG_STRAP.get().fromRail(state.getValue(RailBlock.SHAPE));
+            if (strap != null) {
+                view.put(pos, strap);
+            }
         }
     }
 }

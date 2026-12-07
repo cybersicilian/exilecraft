@@ -4371,7 +4371,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 1,
-      "station": "minecraft:smoker"
+      "station": "smoker:smoking_station"
     },
     {
       "id": "culturaldelights:smoked_eggplant",
@@ -4379,15 +4379,15 @@
       "change": "keep",
       "skill": "cooking",
       "level": 1,
-      "station": "minecraft:smoker"
+      "station": "smoker:smoking_station"
     },
     {
       "id": "culturaldelights:smoked_tomato",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
       "level": 1,
-      "station": "minecraft:smoker"
+      "station": "smoker:smoking_station"
     },
     {
       "id": "culturaldelights:smoked_white_eggplant",
@@ -4395,7 +4395,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 1,
-      "station": "minecraft:smoker"
+      "station": "smoker:smoking_station"
     },
     {
       "id": "culturaldelights:snag",
@@ -4484,7 +4484,7 @@
     },
     {
       "id": "culturaldelights:vinegar",
-      "act": 2,
+      "act": 1,
       "change": "recipe",
       "skill": "cooking",
       "level": 10,

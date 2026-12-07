@@ -82,6 +82,32 @@ public final class SpacetimeLink implements SimWire {
         http.shutdownNow();
     }
 
+    /**
+     * Publishes a module to {@code database}: made if new, updated in place if not (a breaking schema change is refused).
+     * Maincloud makes and updates databases only for a SpacetimeDB account, so {@code accountToken} is an account's
+     * ({@link SpacetimeLogin}); the database is that account's.
+     */
+    public static void publish(String base, String database, byte[] wasm, String accountToken) throws IOException {
+        String at = base.endsWith("/") ? base.substring(0, base.length() - 1) : base;
+        HttpClient http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(CONNECT)
+                .followRedirects(HttpClient.Redirect.NEVER).build();
+        try {
+            HttpResponse<String> r = http.send(HttpRequest.newBuilder(URI.create(at + "/v1/database/" + database))
+                    .timeout(Duration.ofMinutes(3)).header("Authorization", "Bearer " + accountToken)
+                    .header("Content-Type", "application/wasm").PUT(HttpRequest.BodyPublishers.ofByteArray(wasm)).build(),
+                    HttpResponse.BodyHandlers.ofString());
+            if (r.statusCode() / 100 != 2) {
+                String why = r.body().strip();
+                throw new IOException("publish: HTTP " + r.statusCode() + (why.isEmpty() ? "" : ": " + why));
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IOException("interrupted", e);
+        } finally {
+            http.shutdownNow();
+        }
+    }
+
     private HttpRequest.Builder asMe(String path) {
         return HttpRequest.newBuilder(URI.create(base + "/v1/database/" + database + path))
                 .header("Authorization", "Bearer " + token).header("Content-Type", "application/json");

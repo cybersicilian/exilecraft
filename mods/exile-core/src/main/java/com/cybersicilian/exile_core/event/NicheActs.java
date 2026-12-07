@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.event;
 
+import com.cybersicilian.exile_core.skills.passive.OddJobs;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.character.Characters;
@@ -346,6 +347,7 @@ public final class NicheActs {
         for (ServerPlayer p : level.players()) {
             if (real(p) && p.isSleepingLongEnough()) {
                 pay(p, SLEEP, null, 0);
+                OddJobs.slept(p);
                 memo(p).putLong(NicheTicks.SLEPT, level.getDayTime() / 24_000L + 1);
                 p.getSleepingPos().ifPresent(bed -> guest(p, bed));
             }
@@ -365,6 +367,8 @@ public final class NicheActs {
             if (lights) pay(e.getEntity(), LIGHT_FIRE, block(state), 0);
         } else if (emptyHanded(e) && rationed(e.getEntity(), "lick", LICK_GAP)) {
             pay(e.getEntity(), LICK, block(state), 0);
+            OddJobs.licked((ServerPlayer) e.getEntity(), state);
+            com.cybersicilian.exile_core.skills.HugLickPerks.licked((ServerPlayer) e.getEntity(), state);
         }
     }
 
@@ -376,13 +380,18 @@ public final class NicheActs {
         ItemStack held = e.getItemStack();
         if (emptyHanded(e)) {
             if (target instanceof Animal && oncePerDay(target, "petted")) pay(e.getEntity(), PET, type(target), 0);
-            else if (real(target) && rationed(e.getEntity(), "hug:" + target.getUUID(), HOUR)) pay(e.getEntity(), HUG, null, 0);
+            else if (real(target) && rationed(e.getEntity(), "hug:" + target.getUUID(), HOUR)) {
+                pay(e.getEntity(), HUG, null, 0);
+                OddJobs.hugged((ServerPlayer) e.getEntity(), (ServerPlayer) target);
+                com.cybersicilian.exile_core.skills.HugLickPerks.hugged((ServerPlayer) e.getEntity(), (ServerPlayer) target);
+            }
             return;
         }
         boolean wildBird = target instanceof Parrot parrot && !parrot.isTame() && held.is(ItemTags.PARROT_FOOD)
                 || target instanceof Chicken && held.is(ItemTags.CHICKEN_FOOD);
         if (wildBird && !(target instanceof OwnableEntity o && o.getOwnerUUID() != null) && oncePerDay(target, "fed")) {
             pay(e.getEntity(), FEED_BIRD, type(target), 0);
+            OddJobs.fedBird((ServerPlayer) e.getEntity(), target);
         }
     }
 

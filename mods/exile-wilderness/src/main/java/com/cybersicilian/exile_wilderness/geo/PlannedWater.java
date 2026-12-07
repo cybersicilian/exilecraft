@@ -70,6 +70,12 @@ final class PlannedWater {
         return r == null ? null : body(w, r);
     }
 
+    /** Whether the plan has water at (x, z), without naming it (at() claims the body's name). */
+    boolean has(int x, int z) {
+        Watercourses w = courses();
+        return w != null && w.at(x, z, MARGIN) != null;
+    }
+
     /** The nearest planned body of a kind within radius, or null. */
     WaterBody near(int x, int z, WaterBody.Kind kind, int radius) {
         Watercourses w = courses();

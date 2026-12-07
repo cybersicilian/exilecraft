@@ -26,7 +26,7 @@ LANG = os.path.join(ROOT, "mods/exile-core/src/main/resources/assets/exile_core/
 KINDS = ("monster", "boss", "creature", "critter", "townsfolk")
 DAMAGE = ("blunt", "blades", "piercing", "ranged", "fire", "cold", "lightning")  # the kinds docs/bestiary.md names
 MAX_ACT = 12
-MAX_LEVEL = 100
+MAX_LEVEL = 999  # Scaling.MAX_LEVEL (#1835)
 SUFFIXES = ("lore", "behaviour")
 ACCOUNTS = os.path.join(ROOT, "mods/exile-core/src/main/resources/assets/exile_bestiary/lang/en_us.json")
 ACCOUNT = "exile_bestiary.account."  # a page whose lore starts with this is written by hand
@@ -35,7 +35,7 @@ KEPT = ("prey", "flees")  # written by hand on the page, not in a table
 
 @dataclass(frozen=True)
 class Species:
-    """One row: what a page says. Name and health come from the entity; level is act x 10 unless given."""
+    """One row: what a page says. Name and health come from the entity; level is act x 100 (to 999) unless given."""
     id: str
     kind: str
     act: int

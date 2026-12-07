@@ -5,8 +5,12 @@ import com.cybersicilian.exile_core.ExileCore;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
@@ -36,6 +40,10 @@ import org.jetbrains.annotations.Nullable;
  * chosen sleeper's file (or a newborn's body) is read in its place. Nothing has entered the world yet, so no respawn
  * is needed: the player simply arrives as that character, where it lay down.
  *
+ * <p>Characters deleted from the lists since the last join come with the answer and are retired here, before anyone
+ * arrives: a sleeper's files go, and a deleted awake character's body is dropped as an unfinished one's is, its place
+ * taken by the one chosen (a plain join brings the sleeper awake most lately, or a new character).
+ *
  * <p>Inside the world, sleepers still hand over only at the Wake Hall's pods ({@link Sleepers}); this is the choice
  * of who comes through the door, made while no one of the account is awake.
  */
@@ -50,6 +58,8 @@ public final class SleeperArrival {
 
     /** Choices made at the door, by account, until the player's file is read. */
     private static final Map<UUID, Choice> PENDING = new ConcurrentHashMap<>();
+    /** Characters deleted from the lists, by account, likewise. */
+    private static final Map<UUID, Set<UUID>> RETIRING = new ConcurrentHashMap<>();
 
     private SleeperArrival() {}
 
@@ -66,7 +76,9 @@ public final class SleeperArrival {
     }
 
     /** Keeps an account's answer for the moment its file is read. */
-    static void answered(UUID account, Choice choice) {
+    static void answered(UUID account, Choice choice, List<UUID> retire) {
+        if (retire.isEmpty()) RETIRING.remove(account);
+        else RETIRING.put(account, Set.copyOf(retire));
         if (choice.kind() == Kind.KEEP || (choice.kind() == Kind.WAKE && choice.sleeper() == null)) PENDING.remove(account);
         else PENDING.put(account, choice);
     }
@@ -74,20 +86,26 @@ public final class SleeperArrival {
     /**
      * {@code PlayerList#load} for an account that chose someone other than whoever was awake: the awake body goes to
      * its sleeper file and the chosen one is loaded instead. Null leaves the vanilla load to run (no choice, the
-     * one awake, or a choice the register no longer allows: a full roster, an unmade or retired sleeper).
+     * one awake, or a choice the register no longer allows: a full roster, an unmade or retired sleeper). Deleted
+     * sleepers are retired first, whatever the choice.
      */
     public static @Nullable Optional<CompoundTag> load(MinecraftServer server, PlayerDataStorage io, ServerPlayer player) {
         UUID account = player.getUUID();
         Choice choice = PENDING.remove(account);
-        if (choice == null) return null;
+        Set<UUID> gone = Objects.requireNonNullElse(RETIRING.remove(account), Set.of());
+        if (choice == null && gone.isEmpty()) return null;
+        if (choice == null) choice = Choice.KEEP;
         Roster roster = SleeperRegister.get(server).find(account);
         if (roster == null) return null;   // a first login makes its character anyway
         CompoundTag awake = awakeBody(server, player);
+        UUID current = awake == null ? roster.awake() : idIn(awake, account);   // the body is the truth, as at login (Sleepers#onLogin)
+        retireAsleep(server, account, roster, gone, current);
         if (awake == null) return null;
-        UUID current = idIn(awake, account);   // the body is the truth, as at login (Sleepers#onLogin)
         Optional<Roster.Sleeper> line = roster.find(current);
         if (line.isEmpty()) return null;
-        boolean unmade = !line.get().created();
+        boolean unmade = !line.get().created(), deleted = gone.contains(current);
+        boolean leaving = unmade || deleted;   // the awake body leaves no sleeper behind
+        if (deleted && choice.kind() == Kind.KEEP) choice = successor(roster, current);
         UUID target;
         Optional<CompoundTag> stored = Optional.empty();
         if (choice.kind() == Kind.WAKE && choice.sleeper() != null && !choice.sleeper().equals(current)
@@ -95,14 +113,16 @@ public final class SleeperArrival {
             target = choice.sleeper();
             stored = SleeperStore.readBody(server, account, target);
             if (stored.isEmpty()) return null;
-        } else if (choice.kind() == Kind.NEW && !unmade && roster.canAdd(Sleepers.slots(server))) {
+        } else if (choice.kind() == Kind.NEW && deleted) {
+            target = UUID.randomUUID();   // the deleted one's slot is free
+        } else if (choice.kind() == Kind.NEW && !unmade && roster.canAdd(Sleepers.slots())) {
             target = UUID.randomUUID();   // an unmade awake body is already the new character: it finishes its sheet
         } else {
             return null;
         }
         try {
-            if (unmade) {
-                SleeperStore.delete(server, account, current);   // a sheet never finished leaves no sleeper behind
+            if (leaving) {
+                SleeperStore.delete(server, account, current);   // a sheet never finished, or a deleted character, leaves no sleeper
             } else {
                 SleeperStore.stashAdvancements(server, account, current);
                 SleeperStore.writeBody(server, account, current, awake);
@@ -119,11 +139,35 @@ public final class SleeperArrival {
         EventHooks.firePlayerLoadingEvent(player, io, account.toString());
         CharacterData d = player.getData(Characters.DATA);
         if (d.id == null || choice.kind() == Kind.NEW) d.id = target;   // a body saved before ids existed takes the register's
-        if (choice.kind() == Kind.WAKE) roster.wake(target);           // a newborn joins the roster at login (Sleepers)
-        if (unmade) roster.retire(current);                              // after the wake: the one awake can't be retired
+        if (choice.kind() == Kind.WAKE) {
+            roster.wake(target);
+        } else if (leaving) {   // the newborn's line now, so the one leaving isn't awake; otherwise it joins at login (Sleepers)
+            roster.put(Characters.summary(player, System.currentTimeMillis()));
+            roster.wake(target);
+        }
+        if (leaving) roster.retire(current);   // after the wake: the one awake can't be retired
         SleeperRegister.get(server).setDirty();
         ExileCore.LOGGER.info("{} arrives as sleeper {} ({})", player.getGameProfile().getName(), target, choice.kind());
         return Optional.of(body);
+    }
+
+    /** Retires the sleepers deleted from the lists, all but the one awake (it leaves as its body is replaced, above). */
+    private static void retireAsleep(MinecraftServer server, UUID account, Roster roster, Set<UUID> gone, @Nullable UUID current) {
+        boolean changed = false;
+        for (UUID id : gone) {
+            if (id.equals(current) || !roster.retire(id)) continue;
+            SleeperStore.delete(server, account, id);
+            ExileCore.LOGGER.info("Sleeper {} of {} deleted from the lists", id, account);
+            changed = true;
+        }
+        if (changed) SleeperRegister.get(server).setDirty();
+    }
+
+    /** Who a plain join brings when the one awake was deleted: the sleeper awake most lately, or a new character. */
+    private static Choice successor(Roster roster, UUID leaving) {
+        return roster.sleepers().stream().filter(s -> s.created() && !s.id().equals(leaving))
+                .max(Comparator.comparingLong(Roster.Sleeper::lastAwake))
+                .map(s -> new Choice(Kind.WAKE, s.id())).orElse(new Choice(Kind.NEW, null));
     }
 
     /** The character id kept in a saved body, or the account's for a body from before ids (the first character's). */

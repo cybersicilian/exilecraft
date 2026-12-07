@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
 import com.cybersicilian.exile_core.inventory.InventoryRows;
 import com.cybersicilian.exile_core.inventory.PackRows;
 import com.cybersicilian.exile_core.ledger.client.LedgerButton;
+import com.cybersicilian.exile_core.inventory.BodySlots;
 import com.cybersicilian.exile_core.mixin.SlotPositionAccess;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
@@ -23,6 +24,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
@@ -114,6 +116,10 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         for (int n = 0; n < column.size(); n++) {
             if (!column.get(n).open()) each.at(rows.columnX(n), rows.columnY(n), "exile_core.inventory.accessory_closed");
         }
+        for (Slot s : menu.slots) {
+            EquipmentSlot bare = BodySlots.bare(s);
+            if (bare != null) each.at(s.x, s.y, BlockedSlot.BARE + bare.getName());
+        }
     }
 
     @FunctionalInterface
@@ -170,6 +176,9 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         super.render(g, mouseX, mouseY, partial);
+        blocked((x, y, why) -> {
+            if (BlockedSlot.bare(why)) BlockedSlot.strike(g, leftPos + x, topPos + y);
+        });
         List<Component> why = menu.getCarried().isEmpty() ? blockedAt(mouseX - leftPos, mouseY - topPos) : List.of();
         if (!why.isEmpty()) g.renderComponentTooltip(font, why, mouseX, mouseY);
         else renderTooltip(g, mouseX, mouseY);

@@ -69,6 +69,10 @@ public final class StorageRegistry {
     public static final Supplier<BlockEntityType<StockpileStakeBlockEntity>> STAKE_BE = BLOCK_ENTITIES.register("stockpile_stake",
             () -> BlockEntityType.Builder.of(StockpileStakeBlockEntity::new, STAKE.get()).build(null));
 
+    // --- the parts pouch: vanilla's bundle, filled by count with up to 512 small items (Ian, 2026-12-06) ---
+    public static final DeferredItem<com.cybersicilian.exile_core.storage.pouch.PartsPouchItem> PARTS_POUCH =
+            ITEMS.registerItem("parts_pouch", com.cybersicilian.exile_core.storage.pouch.PartsPouchItem::new);
+
     // --- item storage ---
     public static final DeferredBlock<StorageBoxBlock> BASKET = BLOCKS.registerBlock("basket",
             p -> new StorageBoxBlock(1, 3, false, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.8f)
@@ -122,6 +126,12 @@ public final class StorageRegistry {
     public static final DeferredBlock<BoundChestBlock> BOUND_CHEST = BLOCKS.registerBlock("bound_chest", BoundChestBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.5f, 6.0f).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> BOUND_CHEST_ITEM = ITEMS.registerSimpleBlockItem(BOUND_CHEST);
+
+    /** The listening shelf (#1589): asked for an item, the stores within 32 blocks holding it answer. Act 6, the Warden. */
+    public static final DeferredBlock<com.cybersicilian.exile_core.storage.nearby.ListeningShelfBlock> LISTENING_SHELF =
+            BLOCKS.registerBlock("listening_shelf", com.cybersicilian.exile_core.storage.nearby.ListeningShelfBlock::new,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(1.5f).sound(SoundType.SCULK_SENSOR));
+    public static final DeferredItem<BlockItem> LISTENING_SHELF_ITEM = ITEMS.registerSimpleBlockItem(LISTENING_SHELF);
 
     /** {@code #exile_core:racks/<kind>}: what a gear rack holds. */
     public static TagKey<Item> rackTag(String kind) {
@@ -179,7 +189,10 @@ public final class StorageRegistry {
         modBus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STORAGE_BOX_BE.get(), (be, side) -> new InvWrapper(be)));
         modBus.addListener(StorageRegistry::creativeTabs);
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(GearRackGameTest.class));
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
+            e.register(GearRackGameTest.class);
+            e.register(com.cybersicilian.exile_core.storage.pouch.PouchGameTest.class);
+        });
 
         NeoForge.EVENT_BUS.register(new StorageEvents());
         NeoForge.EVENT_BUS.addListener(SetDown::onRightClickBlock);
@@ -201,6 +214,8 @@ public final class StorageRegistry {
             e.accept(ARMOUR_RACK_ITEM);
             e.accept(BREW_SHELF_ITEM);
             e.accept(BOUND_CHEST_ITEM);
+            e.accept(LISTENING_SHELF_ITEM);
         }
+        if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(PARTS_POUCH);
     }
 }

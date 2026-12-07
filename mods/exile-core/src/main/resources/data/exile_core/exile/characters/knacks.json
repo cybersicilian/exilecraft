@@ -1,0 +1,21 @@
+{
+  "_doc": "What each knack from exile/feats/knacks.json does: a lever, or a verb with code of its own (character/KnackVerbs).",
+  "feats": {
+    "ember_soles": {"damage": {"minecraft:hot_floor": 0}},
+    "soft_tread": {"attributes": [{"attribute": "minecraft:player.sneaking_speed", "amount": 0.3, "operation": "add_value"}]},
+    "pincushion": {"verbs": ["pincushion"]},
+    "steady_gaze": {"verbs": ["steady_gaze"]},
+    "gravewarden": {"verbs": ["gravewarden"]},
+    "spider_kin": {"verbs": ["spider_kin"]},
+    "unwithering": {"damage": {"minecraft:wither": 0}},
+    "goat_kin": {"verbs": ["goat_kin"]},
+    "slime_kin": {"verbs": ["slime_kin"]},
+    "polar_kin": {"verbs": ["polar_kin"]},
+    "puffer_proof": {"verbs": ["puffer_proof"]},
+    "spit_shy": {"verbs": ["spit_shy"]},
+    "fang_dancer": {"verbs": ["fang_dancer"]},
+    "clear_sighted": {"verbs": ["clear_sighted"]},
+    "tireless": {"verbs": ["tireless"]},
+    "frostproof": {"damage": {"minecraft:freeze": 0}}
+  }
+}

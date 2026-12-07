@@ -101,6 +101,12 @@
     "Lepidoptera",
     "Nymphalidae"
   ],
+  "Ailuranthropus": [
+    "Animalia",
+    "Mammalia",
+    "Carnivora",
+    "Felidae"
+  ],
   "Ailuropoda": [
     "Animalia",
     "Mammalia",
@@ -407,6 +413,12 @@
     "Forcipulatida",
     "Asteriidae"
   ],
+  "Astranthropus": [
+    "Sidera",
+    "Astrozoa",
+    "Carbunculiformes",
+    "Astranthropidae"
+  ],
   "Astrylis": [
     "Plantae",
     "Magnoliopsida",
@@ -491,6 +503,12 @@
     "Aulopiformes",
     "Ipnopidae"
   ],
+  "Batrachanthropus": [
+    "Animalia",
+    "Amphibia",
+    "Anura",
+    "Ranidae"
+  ],
   "Begonia": [
     "Plantae",
     "Magnoliopsida",
@@ -569,6 +587,12 @@
     "Artiodactyla",
     "Bovidae"
   ],
+  "Bovanthropus": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Bovidae"
+  ],
   "Brachylagus": [
     "Animalia",
     "Mammalia",
@@ -592,6 +616,12 @@
     "Mammalia",
     "Artiodactyla",
     "Suidae"
+  ],
+  "Bryanthropus": [
+    "Plantae",
+    "Bryopsida",
+    "Hypnales",
+    "Hypnaceae"
   ],
   "Bubalus": [
     "Animalia",
@@ -646,6 +676,12 @@
     "Reptilia",
     "Crocodylia",
     "Alligatoridae"
+  ],
+  "Calamus": [
+    "Plantae",
+    "Liliopsida",
+    "Arecales",
+    "Arecaceae"
   ],
   "Callophrys": [
     "Animalia",
@@ -1210,6 +1246,12 @@
     "Liliopsida",
     "Poales",
     "Poaceae"
+  ],
+  "Cynanthropus": [
+    "Animalia",
+    "Mammalia",
+    "Carnivora",
+    "Canidae"
   ],
   "Cyprinodon": [
     "Animalia",
@@ -2351,6 +2393,12 @@
     "Sapindales",
     "Sapindaceae"
   ],
+  "Lithanthropus": [
+    "Elementa",
+    "Lithozoa",
+    "Lapidiformes",
+    "Lithanthropidae"
+  ],
   "Lithodasypus": [
     "Animalia",
     "Mammalia",
@@ -2801,6 +2849,12 @@
     "Chiroptera",
     "Vespertilionidae"
   ],
+  "Myrmecanthropus": [
+    "Animalia",
+    "Insecta",
+    "Hymenoptera",
+    "Formicidae"
+  ],
   "Myrmecophaga": [
     "Animalia",
     "Mammalia",
@@ -2926,6 +2980,12 @@
     "Magnoliopsida",
     "Asterales",
     "Asteraceae"
+  ],
+  "Octanthropus": [
+    "Animalia",
+    "Cephalopoda",
+    "Octopoda",
+    "Octopodidae"
   ],
   "Octopus": [
     "Animalia",
@@ -3545,6 +3605,12 @@
     "Scorpaeniformes",
     "Psychrolutidae"
   ],
+  "Pteranthropus": [
+    "Animalia",
+    "Aves",
+    "Accipitriformes",
+    "Accipitridae"
+  ],
   "Punica": [
     "Plantae",
     "Magnoliopsida",
@@ -4121,6 +4187,12 @@
     "Artiodactyla",
     "Suidae"
   ],
+  "Swietenia": [
+    "Plantae",
+    "Magnoliopsida",
+    "Sapindales",
+    "Meliaceae"
+  ],
   "Syringa": [
     "Plantae",
     "Magnoliopsida",
@@ -4540,6 +4612,12 @@
     "Magnoliopsida",
     "Vitales",
     "Vitaceae"
+  ],
+  "Vitraranea": [
+    "Animalia",
+    "Arachnida",
+    "Araneae",
+    "Vitraraneidae"
   ],
   "Vivaradix": [
     "Plantae",

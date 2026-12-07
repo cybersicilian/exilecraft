@@ -2,8 +2,10 @@ package com.cybersicilian.exile_wilderness.world.landmark;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import java.util.Locale;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.BannerBlock;
@@ -14,6 +16,7 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.storage.loot.LootTable;
 
@@ -31,6 +34,8 @@ final class SummitBuilders {
 
     /** How far out the storm pins strike (the Gale Orrery's, docs/bosses/08-gale-orrery.md). */
     static final int PIN_RADIUS = 7;
+    /** Blocks over its rod at which the Storm Lens raises the Gale Orrery (exile-frontier's {@code StormLensItem}). */
+    static final int ORRERY_RISE = 14;
 
     /**
      * A climbers' cairn: dry stone heaped in a tapering cone (stairs round each course, so it reads as a heap and not
@@ -116,6 +121,7 @@ final class SummitBuilders {
         }
         p.set(0, 1, 0, Blocks.WEATHERED_CUT_COPPER.defaultBlockState());
         p.set(0, 2, 0, Blocks.LIGHTNING_ROD.defaultBlockState());
+        orreryOmen(p);
         // The pin footings and the paving out to them, laid flush in the summit.
         double start = rnd.nextDouble() * Math.PI * 2;
         for (int i = 0; i < 3; i++) {
@@ -144,6 +150,29 @@ final class SummitBuilders {
             double a = ringAt + Math.PI * (0.75 + 0.5 * w) + (rnd.nextDouble() - 0.5) * 0.3;
             windbreak(piece, p, rnd, a, 13 + rnd.nextInt(2));
         }
+    }
+
+    /**
+     * The Gale Orrery's omen (exile-frontier's {@code boss_omen}, placed by id and its data contract, so only when that
+     * mod is installed): the Orrery shown {@link #ORRERY_RISE} blocks over the rod, where a Storm Lens raises it. The
+     * block itself is set on the dais beside the socket, since anything in the rod's column would keep the lightning
+     * off it.
+     */
+    private static void orreryOmen(Placer p) {
+        BlockState omen = Placer.modBlock("exile_frontier:boss_omen", Blocks.AIR);
+        if (omen.isAir()) {
+            return;
+        }
+        if (omen.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+            omen = omen.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH); // as the Lens turns it
+        }
+        p.set(0, 1, 1, omen);
+        BlockPos from = p.world(0, 1, 1);
+        BlockPos to = p.world(0, 2 + ORRERY_RISE, 0);
+        CompoundTag data = new CompoundTag();
+        data.putString("boss", "exile_frontier:gale_orrery");
+        data.putIntArray("stand", new int[]{to.getX() - from.getX(), to.getY() - from.getY(), to.getZ() - from.getZ()});
+        p.data(0, 1, 1, data);
     }
 
     /** A broken copper ring standing on edge, its plane turned to {@code bearing}, its centre a block underground. */

@@ -2,7 +2,7 @@
   "entity": "naturalist:great_white_shark",
   "kind": "monster",
   "act": 3,
-  "level": 30,
+  "level": 300,
   "habitat": [
     "#c:is_ocean",
     "minecraft:deep_lukewarm_ocean",

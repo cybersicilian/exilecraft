@@ -16,6 +16,7 @@
             {"from": "manifold:engine", "via": "hook", "what": "a component on the engine"},
             {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 6 materials"},
             {"from": "satiscraftory:miner", "via": "carry", "what": "a miner's output"},
+            {"from": "manifold:machines", "via": "carry", "what": "a constructor's output"},
             {"from": "create:logistics", "via": "carry", "what": "Create funnels, chutes and belts move items in and out"},
             {"from": "ae2:network", "via": "carry", "what": "an ME network touching it moves items in and out (Act 7+)"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel plates"}
@@ -26,7 +27,7 @@
             {"from": "manifold:engine", "via": "hook", "what": "a component on the engine"},
             {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 7 materials"},
             {"from": "satiscraftory:power", "via": "power", "what": "40 kW from the engine grid"},
-            {"from": "satiscraftory:lanes", "via": "carry", "what": "inputs and outputs on lane belts"},
+            {"from": "create:logistics", "via": "carry", "what": "inputs and outputs on Create belts, funnels and arms at its ports (#2369)"},
             {"from": "manifold:container", "via": "carry", "what": "inputs from a container"},
             {"from": "chemlib:elements", "via": "material", "what": "nickel plates in the constructor, merger and grid interface"}
           ]},
@@ -40,7 +41,7 @@
             {"from": "createaddition:power", "via": "part", "what": "a capacitor and copper wire"}
           ]},
         "research": {"name": "Research: labs, kits and the tech tree", "pillar": "make", "act": 1,
-          "role": "A lab is an engine consumer that eats one kit per act (brass, Shardglass, gearwork, foundry, echo, star, seal, orbit) from lanes or containers, reading technologies in MineTorio's JSON format; progress is world-wide.",
+          "role": "A lab is an engine consumer that eats one kit per act (brass, Shardglass, gearwork, foundry, echo, star, seal, orbit) from Create belts or containers, reading technologies in MineTorio's JSON format; progress is world-wide.",
           "gap": "#1145",
           "takes": [
             {"from": "manifold:engine", "via": "hook", "what": "a lab is a consumer on the engine"}
@@ -71,7 +72,8 @@
             {"from": "manifold:engine", "via": "hook", "what": "runs on the measured clock while unloaded"},
             {"from": "satiscraftory:power", "via": "power", "what": "50 kW from the engine grid"},
             {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 6 materials: steel, screws, echo shards"},
-            {"from": "alloyed:alloys", "via": "material", "what": "steel plates in the miner, the biomass burner and the lane belt Mk1"}
+            {"from": "alloyed:alloys", "via": "material", "what": "steel plates in the miner and the biomass burner"},
+            {"from": "create:logistics", "via": "carry", "what": "its output leaves through Create funnels, belts and arms at its ports (#2369)"}
           ]},
         "power": {"name": "Biomass burner, power poles and cable", "pillar": "power", "act": 6,
           "role": "The engine's own grid in watts: the biomass burner burns the harvest, poles and cable carry it to miners and machines, loaded or not.",
@@ -81,18 +83,7 @@
             {"from": "manifold:engine", "via": "hook", "what": "the engine's power grid"},
             {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 6 materials"},
             {"from": "manifold:grid_interface", "via": "power", "what": "FE from the Act 7 network", "optional": true},
-            {"from": "tfmg:industry", "via": "material", "what": "TFMG's rebar (#c:rods/steel) in the power pole and the miner; rubber on the lane belt Mk2"}
-          ]},
-        "lanes": {"name": "Lane belts Mk1-3, splitters and mergers", "pillar": "store", "act": 7,
-          "role": "Simulated long-haul throughput from Act 7 (Create's belts before): two lanes at a measured rate that keep moving while unloaded; Manifold's splitters and mergers route them.",
-          "takes": [
-            {"from": "manifold:engine", "via": "hook", "what": "lanes are engine components"},
-            {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 7-9 materials"},
-            {"from": "oritech:machines", "via": "material", "what": "plastic in every lane belt"},
-            {"from": "satiscraftory:miner", "via": "carry", "what": "a miner's output"},
-            {"from": "manifold:machines", "via": "carry", "what": "a constructor's output"},
-            {"from": "manifold:container", "via": "carry", "what": "items from a container"},
-            {"from": "chemlib:elements", "via": "material", "what": "titanium plates in the lane belt Mk3 (Act 9)"}
+            {"from": "tfmg:industry", "via": "material", "what": "TFMG's rebar (#c:rods/steel) in the power pole and the miner"}
           ]}
       }
     },

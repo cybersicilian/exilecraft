@@ -126,6 +126,14 @@ class StaticTreeTests(unittest.TestCase):
         p.f[("worldgen/placed_feature", "mod:giant")] = {"feature": {"type": "mod:mega_oak", "config": {"trunk_provider": {}}}}
         self.assertEqual(p.tree_type("mod:giant"), "mod:mega_oak")
 
+    def test_a_tree_placed_from_java_must_be_overridden(self):
+        p, key = pack([]), ("worldgen/configured_feature", "bloomingnature:trees/fan_palm/fan_palm")
+        self.assertEqual(list(p.code_trees()), [])   # the mod is absent
+        p.f[key] = TREE
+        self.assertEqual(len(list(p.code_trees())), 1)
+        p.f[key] = {"type": "exile_core:species", "config": {"species": "exile_core:fan_palm"}}
+        self.assertEqual(list(p.code_trees()), [])
+
     def test_tags_nest(self):
         p = pack([])
         p.f[(TAG, "mod:all")] = {"values": ["#minecraft:is_overworld", "#c:is_overworld"]}

@@ -1,6 +1,7 @@
 {
   "skill": "digging",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Digging. You found the floor. Then you kept going.",
   "trained_by": "digging with a shovel, and brushing suspicious blocks",
   "stations": "None",
@@ -11,13 +12,17 @@
   "bonuses": [
     {
       "stat": "digging.shovel_speed",
-      "at99": 0.5,
-      "text": "shovel speed"
+      "at99": 0.75,
+      "text": "digging speed with a shovel",
+      "kind": "break_speed",
+      "tool": "#minecraft:shovels"
     },
     {
-      "stat": "digging.finds_brushing",
-      "at99": 0.3,
-      "text": "finds from brushing"
+      "stat": "digging.finds",
+      "at99": 0.75,
+      "text": "chance of one more find from gravel and clay",
+      "kind": "drops",
+      "blocks": "#exile_core:dig_finds"
     }
   ],
   "unlocks": [
@@ -47,31 +52,41 @@
           "id": "steady_brush",
           "name": "Steady Brush",
           "text": "a brush never breaks a find",
-          "level": 15
+          "level": 5,
+          "needs": "a brush",
+          "how": "Works by itself: a brush never breaks a find."
         },
         {
           "id": "clay_nose",
           "name": "Clay Nose",
           "text": "clay beds and dig sites glint within 16 blocks",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: clay beds and dig sites glint within 16 blocks."
         },
         {
           "id": "backfill",
           "name": "Backfill",
           "text": "one swing refills a hole you dug",
-          "level": 50
+          "level": 40,
+          "needs": "a shovel",
+          "how": "Hit the floor of a hole you dug with a shovel and it fills back in."
         },
         {
           "id": "mole",
           "name": "Mole",
           "text": "dig through dirt and sand at a sprint without stopping",
-          "level": 70
+          "level": 65,
+          "needs": "a shovel",
+          "how": "Sprint while digging dirt and sand without stopping."
         },
         {
           "id": "sinkhole",
           "name": "Sinkhole",
           "text": "stamp three times and the ground under a foe gives way, dropping it two blocks down",
-          "level": 90
+          "level": 90,
+          "needs": "a shovel",
+          "how": "Crouch three times fast while looking at a foe within 12 blocks: the dirt or sand under it gives way."
         }
       ]
     }

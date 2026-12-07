@@ -13,12 +13,14 @@ import com.hollingsworth.arsnouveau.api.item.IScribeable;
 import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
 import com.hollingsworth.arsnouveau.api.spell.AbstractAugment;
 import com.hollingsworth.arsnouveau.api.spell.AbstractCaster;
+import com.hollingsworth.arsnouveau.api.spell.AbstractEffect;
 import com.hollingsworth.arsnouveau.api.spell.AbstractSpellPart;
 import com.hollingsworth.arsnouveau.api.spell.Spell;
 import com.hollingsworth.arsnouveau.api.spell.SpellContext;
 import com.hollingsworth.arsnouveau.api.spell.SpellResolver;
 import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.PlayerCaster;
 import com.hollingsworth.arsnouveau.common.items.SpellParchment;
+import com.hollingsworth.arsnouveau.common.spell.augment.AugmentAmplify;
 import com.hollingsworth.arsnouveau.common.spell.method.MethodProjectile;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
@@ -72,19 +74,70 @@ public final class ArsCards implements CardSource {
         return sentence(card).map(ArsCards::card);
     }
 
+    /** Ars sends a projectile from the caster (the runtime moves it) and resolves anything else on the origin's target. */
+    @Override
+    public boolean placesItself() { return true; }
+
+    /** The mana a charged staff's free Amplifies add to the sentence being fired, taken back off its cost (#2460). */
+    private static int free;
+
+    /** What {@link ArsSpellcraft}'s cost hook takes off: the free Amplifies' share of the sentence being fired. */
+    static int free() { return free; }
+
     @Override
     public boolean fire(ServerPlayer caster, ItemStack card, Origin origin) {
-        Optional<Spell> spell = sentence(card);
-        if (spell.isEmpty()) return false;
-        SpellResolver r = new SpellResolver(new SpellContext(caster.serverLevel(), spell.get(), caster,
-                new PlayerCaster(caster), card));
-        if (origin.atCaster() || spell.get().getCastMethod() instanceof MethodProjectile) {
-            return r.onCast(card, caster.serverLevel());
+        Optional<Spell> written = sentence(card);
+        if (written.isEmpty()) return false;
+        Spell spell = empowered(written.get(), DeckRuntime.empowered());
+        int outer = free;
+        free = Math.max(0, spell.getCost() - written.get().getCost());
+        try {
+            SpellResolver r = new SpellResolver(new SpellContext(caster.serverLevel(), spell, caster,
+                    new PlayerCaster(caster), card));
+            if (origin.atCaster() || spell.getCastMethod() instanceof MethodProjectile) {
+                return r.onCast(card, caster.serverLevel());
+            }
+            if (!r.canCast(caster) || r.postEvent().isCanceled()) return false;
+            r.onResolveEffect(caster.serverLevel(), origin.target());
+            r.expendMana();
+            return true;
+        } finally {
+            free = outer;
         }
-        if (!r.canCast(caster) || r.postEvent().isCanceled()) return false;
-        r.onResolveEffect(caster.serverLevel(), origin.target());
-        r.expendMana();
-        return true;
+    }
+
+    /**
+     * A charged staff's Empowered levels on a sentence (#2460): that many Amplifies right after its first effect, so
+     * the first word hits harder; the sentence on the parchment is unchanged.
+     */
+    static Spell empowered(Spell spell, int levels) {
+        if (levels <= 0) return spell;
+        int at = -1, i = 0;
+        for (AbstractSpellPart part : spell.recipe()) {
+            if (part instanceof AbstractEffect) { at = i; break; }
+            i++;
+        }
+        if (at < 0) return spell;
+        Spell.Mutable m = spell.mutable();
+        for (int n = 0; n < levels; n++) m.add(at + 1, AugmentAmplify.INSTANCE);
+        return m.immutable();
+    }
+
+    /**
+     * A found wand's sentence (#2403): a projectile carrying one enabled effect no higher in tier than the act allows
+     * (Iron's rarity 0-1 is tier 1, 2-3 tier 2, then tier 3), written on a spell parchment.
+     */
+    @Override
+    public Optional<ItemStack> roll(net.minecraft.util.RandomSource random, int highestRarity) {
+        int tier = highestRarity <= 1 ? 1 : highestRarity <= 3 ? 2 : 3;
+        java.util.List<AbstractEffect> effects = com.hollingsworth.arsnouveau.api.registry.GlyphRegistry.getSpellpartMap()
+                .values().stream().filter(p -> p instanceof AbstractEffect && p.isEnabled() && p.getConfigTier().value <= tier)
+                .map(p -> (AbstractEffect) p).toList();
+        if (effects.isEmpty()) return Optional.empty();
+        ItemStack s = new ItemStack(com.hollingsworth.arsnouveau.setup.registry.ItemsRegistry.SPELL_PARCHMENT.get());
+        Spell spell = new Spell(MethodProjectile.INSTANCE, effects.get(random.nextInt(effects.size())));
+        SpellCasterRegistry.from(s).setSpell(spell).saveToStack(s);
+        return Optional.of(s);
     }
 
     private static void onCast(SpellCastEvent e) {

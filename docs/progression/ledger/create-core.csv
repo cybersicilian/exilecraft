@@ -261,7 +261,7 @@ create,create:track_observer,Train Observer,block,5,"Engineering 30; train casin
 create,create:controls,Train Controls,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,ring 5 recipe (#700)
 create,create:small_bogey,,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
 create,create:large_bogey,,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
-create,create:schedule,Train Schedule,item,4,Engineering 22; obsidian sheet and paper,exile:workbench,engineering,22,keep,none,,
+create,create:schedule,Train Schedule,item,5,Engineering 30; obsidian sheet and paper,exile:workbench,engineering,30,keep,none,,paced: train-schedule
 create,create:fake_track,,block,4,Internal,,,,hide,datapack,,
 create,create:packager,Packager,block,4,"Engineering 22; cardboard, iron, redstone and steel",exile:workbench,engineering,22,gate,datapack,,Steel added so package logistics open at Act 4 (storage ladder); ring 4 recipe (#700)
 create,create:repackager,,block,4,Engineering 22; from a packager,exile:workbench,engineering,22,keep,none,,

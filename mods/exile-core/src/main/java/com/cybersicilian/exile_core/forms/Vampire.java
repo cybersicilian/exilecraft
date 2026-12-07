@@ -65,7 +65,7 @@ public final class Vampire {
     }
 
     /** Whether this vampire may drink from {@code target}: a living creature that has blood (no players, no undead). */
-    static boolean drinkable(LivingEntity target) {
+    public static boolean drinkable(LivingEntity target) {
         return target.isAlive() && !(target instanceof Player) && !target.getType().is(EntityTypeTags.UNDEAD);
     }
 
@@ -73,19 +73,31 @@ public final class Vampire {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || e.getHand() != InteractionHand.MAIN_HAND) return;
         if (!p.isShiftKeyDown() || !p.getMainHandItem().isEmpty() || !Forms.has(p, FORM)) return;
         if (!(e.getTarget() instanceof LivingEntity target) || !drinkable(target)) return;
-        FormState s = Forms.state(p);
-        long now = p.level().getGameTime();
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
-        if (now - s.lastFed < FEED_GAP) return;
+        feed(p, target);
+    }
+
+    /**
+     * A vampire drinks from {@code target}, at most once a second: it is hurt, the vampire healed, the thirst slaked.
+     * Also Crimson Lash's drink from afar (#2421). False when it was too soon or not drinkable.
+     */
+    public static boolean feed(ServerPlayer p, LivingEntity target) {
+        if (!Forms.has(p, FORM) || !drinkable(target)) return false;
+        FormState s = Forms.state(p);
+        long now = p.level().getGameTime();
+        if (now - s.lastFed < FEED_GAP) return false;
         boolean wasThirsty = thirsty(p);
         s.lastFed = now;
         target.hurt(p.damageSources().playerAttack(p), FEED_DAMAGE);
-        p.heal(FEED_HEAL * (float) (1 + ExileSkills.bonus(p, "vampire.feed_heal")));
+        float heal = FEED_HEAL * (float) (1 + ExileSkills.bonus(p, "vampire.feed_heal"));
+        p.heal(heal);
+        com.cybersicilian.exile_core.skills.VampirePerks.fed(p, target, FEED_DAMAGE, heal, Vampire::drinkable);   // Hemorrhage, Sanguine Tide, thralls (#2421)
         if (wasThirsty) {   // the thirst's own weakness lifts at once; anything else's runs its course
             p.removeEffect(MobEffects.WEAKNESS);
             p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         }
         ActXpTable.award(p, Forms.act("feed"), null, 0);
+        return true;
     }
 }

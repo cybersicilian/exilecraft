@@ -2,7 +2,7 @@
   "entity": "species:ghoul",
   "kind": "monster",
   "act": 3,
-  "level": 30,
+  "level": 300,
   "habitat": [
     "minecraft:overworld"
   ],

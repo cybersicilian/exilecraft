@@ -29,6 +29,20 @@ class MusterTest {
     static final Front ANSWERED = new Front(3, true, true, Front.DEEP, 0);
     static final Front SOFT = new Front(2, false, true, Front.DEEP, 0);
 
+    @Test
+    void aBandMustersOnTheSideTheTownIsLeastReadyFor() {
+        Map<RaidRole, Integer> climbers = Map.of(RaidRole.CLIMBER, 4, RaidRole.FIGHTER, 2);
+        List<Front> fronts = new java.util.ArrayList<>(all(ANSWERED));
+        fronts.set(5, LIPLESS);
+        assertEquals(5, Approach.weakest(fronts, climbers), "climbers muster facing the lipless stretch");
+        Map<RaidRole, Integer> biters = Map.of(RaidRole.FIGHTER, 6, RaidRole.ERUPTER, 2);
+        List<Front> guns = new java.util.ArrayList<>(all(Front.OPEN.withGuns(2)));
+        guns.set(2, Front.OPEN);
+        assertEquals(2, Approach.weakest(guns, biters), "a biter band comes where no gun reaches");
+        assertEquals(-1, Approach.weakest(all(ANSWERED), climbers), "where every side is alike the band keeps its own");
+        assertEquals(-1, Approach.weakest(List.of(), climbers), "an unread edge chooses nothing");
+    }
+
     static List<Front> all(Front f) {
         return Collections.nCopies(Approach.SIDES, f);
     }

@@ -112,6 +112,8 @@ final class TacticalInput {
             case GLFW.GLFW_KEY_TAB -> screen.roster.open = !screen.roster.open;
             case GLFW.GLFW_KEY_T -> TerritoryLayer.toggle();
             case GLFW.GLFW_KEY_L -> DefenceLayer.toggle();
+            case GLFW.GLFW_KEY_G -> WatchTool.toggle();
+            case GLFW.GLFW_KEY_Y -> TownLayer.toggle();
             case GLFW.GLFW_KEY_ESCAPE -> {
                 if (armed == null) return false;
                 armed = null;
@@ -127,6 +129,7 @@ final class TacticalInput {
         if (screen.selected.isEmpty()) return;
         armed = kind;
         screen.plans.drop();
+        screen.districts.drop();
     }
 
     /** Whether the right button has moved far enough since it went down to be a turn, not a click. */
@@ -281,7 +284,8 @@ final class TacticalInput {
             screen.mark(foe.position(), ATTACK_MARK);
         } else if (ground != null && CoreWork.loaded() && CoreWork.isInCrate(mc.level, ground.getBlockPos())) {
             supply(ground.getBlockPos());
-        } else if (ground != null && CoreWork.loaded() && CoreWork.isStation(mc.level, ground.getBlockPos())) {
+        } else if (ground != null && (CoreWork.loaded() && CoreWork.isStation(mc.level, ground.getBlockPos())
+                || screen.districts.hires(ground.getBlockPos()))) {     // a station, or district ground with the tray out (#2465)
             send(OrderKind.WORK, ground.getBlockPos(), -1, false, Stance.DEFENSIVE);
             screen.mark(Vec3.atCenterOf(ground.getBlockPos()), WORK_MARK);
         } else {

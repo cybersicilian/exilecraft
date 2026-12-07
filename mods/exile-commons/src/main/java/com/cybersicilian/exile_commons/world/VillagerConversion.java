@@ -37,6 +37,9 @@ public final class VillagerConversion {
     /** Off for tests or a pack that wants vanilla villagers. */
     public static volatile boolean enabled = true;
     private static final int PER_TICK = 8;
+    /** Structures that are one town whatever their size: a town founded inside one stands at its middle. */
+    static final net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure> ONE_TOWN =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.STRUCTURE, ExileCommons.id("one_town"));
 
     /**
      * {@code profession} is a vanilla villager profession id, or {@code duty} is a Commons duty to take up;
@@ -100,6 +103,7 @@ public final class VillagerConversion {
             e.setHome(town.center);
             e.setOutfit(person.profession);
             e.setVillage(town.village);
+            e.setSpecies(TownFolk.species(level.getServer(), town, person));
             e.moveTo(p.pos().getX() + 0.5, p.pos().getY(), p.pos().getZ() + 0.5, p.yaw(), 0F);
         }
         if (e == null || !level.addFreshEntity(e)) person.spawnPending = true; // DailyTick places them at the centre
@@ -107,13 +111,28 @@ public final class VillagerConversion {
     }
 
     private static SettlementData.Town found(ServerLevel level, SettlementData data, BlockPos near) {
-        BlockPos center = level.getPoiManager().findClosest(h -> h.is(PoiTypes.MEETING), near, 48,
-                PoiManager.Occupancy.ANY).orElse(near);
+        BlockPos center = oneTown(level, near).orElseGet(() -> level.getPoiManager().findClosest(
+                h -> h.is(PoiTypes.MEETING), near, 48, PoiManager.Occupancy.ANY).orElse(near));
         List<String> taken = new ArrayList<>();
         data.towns().forEach(t -> taken.add(t.settlement.name));
         String name = PlaceNamer.name(level, center, taken); // the place's own name when the world has one
         ExileCommons.LOG.info("Villagers at {} became the town of {}", center.toShortString(), name);
         return data.found(level, center, name);
+    }
+
+    /**
+     * The middle of the {@link #ONE_TOWN} structure {@code at} stands in, on the ground, or empty. A faction capital is
+     * one town however its people load in (Ian, 2026-12-05: "towns need merchants"): founded at the city's middle,
+     * every villager inside its wall is within {@link SettlementData#TOWN_RADIUS} of it and joins (#1686).
+     */
+    static java.util.Optional<BlockPos> oneTown(ServerLevel level, BlockPos at) {
+        net.minecraft.world.level.levelgen.structure.StructureStart start =
+                level.structureManager().getStructureWithPieceAt(at, ONE_TOWN);
+        if (!start.isValid()) return java.util.Optional.empty();
+        BlockPos mid = start.getBoundingBox().getCenter();
+        int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                mid.getX(), mid.getZ());
+        return java.util.Optional.of(new BlockPos(mid.getX(), y, mid.getZ()));
     }
 
     /** Beds the POI index knows near a town's centre: its bedrooms until the room scanner counts them. */

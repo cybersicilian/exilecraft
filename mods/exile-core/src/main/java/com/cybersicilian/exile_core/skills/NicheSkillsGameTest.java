@@ -68,7 +68,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NicheSkillsGameTest {
     private NicheSkillsGameTest() {}
 
-    static final int NICHE = 110, NODES = 6, UNLOCKS = 4, HURTABLE = 80;
+    static final int NICHE = 117, NODES = 6, UNLOCKS = 4, HURTABLE = 80;
 
     private static Skill skill(String id) { return Skill.require(id); }
 
@@ -80,7 +80,7 @@ public final class NicheSkillsGameTest {
         if (odd.size() != NICHE) { helper.fail("niche skills with tables: " + odd.size()); return; }
         for (Skill s : odd) {
             var def = SkillTable.def(s).orElseThrow();
-            if (def.constellation().nodes().size() != NODES) { helper.fail(s.id() + ": " + def.constellation().nodes().size() + " nodes"); return; }
+            if (def.constellation().nodes().size() != NODES && def.constellation().nodes().size() != NODES + 2) { helper.fail(s.id() + ": " + def.constellation().nodes().size() + " nodes"); return; } // five perks, or seven (ladder.py)
             if (def.unlocks().size() != UNLOCKS) { helper.fail(s.id() + ": " + def.unlocks().size() + " unlocks"); return; }
             if (def.discovered().isEmpty() || def.bonuses().isEmpty()) { helper.fail(s.id() + ": no line or bonus"); return; }
         }

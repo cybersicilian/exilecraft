@@ -2,7 +2,7 @@
   "entity": "alexsmobs:sunbird",
   "kind": "creature",
   "act": 2,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "#c:is_mountain"
   ],

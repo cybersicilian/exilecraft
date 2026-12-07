@@ -52,9 +52,11 @@ public final class SpecialistArrivals {
     private SpecialistArrivals() {
     }
 
-    /** Lets a content mod answer progression flags ("boss/foundry_keeper") without Commons depending on it. */
-    public static void setFlagPredicate(BiPredicate<ServerLevel, String> predicate) {
+    /** Lets a content mod answer progression flags ("boss/foundry_keeper") without Commons depending on it; returns the one it replaced. */
+    public static BiPredicate<ServerLevel, String> setFlagPredicate(BiPredicate<ServerLevel, String> predicate) {
+        BiPredicate<ServerLevel, String> was = flags;
         flags = Objects.requireNonNull(predicate);
+        return was;   // so a GameTest can put it back
     }
 
     /** Lets a content mod answer the arrival kind {@code kind} ({@code "arrival": {"kind": kind, ...}}). */
@@ -84,8 +86,24 @@ public final class SpecialistArrivals {
         return out;
     }
 
+    /**
+     * A rescued resident's trade, once they are freed, comes to any other town only on about one day in this many
+     * that it is otherwise ready (Ian, 2026-12-06: "those become professions that seldom show up in other settlements
+     * as well"). The rescued one themselves never comes by the daily step: they lodge until placed ({@link Lodgings}).
+     */
+    static final int SELDOM = 30;
+
+    /** Is today one of the town's rare days for this rescued trade? The same answer all day, on the board too. */
+    static boolean seldomDay(SettlementData.Town town, ResourceLocation id) {
+        long seed = town.settlement.id.getLeastSignificantBits() ^ (31L * id.hashCode()) ^ (0x9E3779B97F4A7C15L * town.settlement.day);
+        return net.minecraft.util.RandomSource.create(seed).nextInt(SELDOM) == 0;
+    }
+
     static List<Need> needs(ServerLevel level, SettlementData.Town town, ResourceLocation id, ResidentDefinition def) {
         List<Need> needs = new ArrayList<>();
+        if (Lodgings.rescued(def) && Lodgings.freed(level, def)) {
+            needs.add(new Need(Component.translatable("exile_commons.arrival.seldom"), seldomDay(town, id)));
+        }
         long back = town.specialistReturnDay.getOrDefault(id.toString(), 0L);
         if (back > town.settlement.day) {
             needs.add(new Need(Component.translatable("exile_commons.arrival.away", back - town.settlement.day), false));

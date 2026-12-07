@@ -2,7 +2,7 @@
   "entity": "irons_spellbooks:magehunter_vindicator",
   "kind": "monster",
   "act": 2,
-  "level": 18,
+  "level": 180,
   "habitat": [
     "irons_spellbooks:evoker_fort"
   ],

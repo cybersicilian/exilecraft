@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.motif;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -31,6 +32,7 @@ public final class PieceView {
     private final Long2IntOpenHashMap index;
     private final BlockState[] world;
     private final Long2ObjectOpenHashMap<BlockState> writes = new Long2ObjectOpenHashMap<>();
+    private final LongOpenHashSet judged = new LongOpenHashSet();
 
     PieceView(List<StructureBlockInfo> infos, Mirror mirror, Rotation rotation) {
         this.infos = infos;
@@ -94,9 +96,25 @@ public final class PieceView {
         return writes.containsKey(pos.asLong());
     }
 
-    /** Stand {@code state} (in world facing) at {@code pos}; ignored where the piece places nothing. */
-    public void put(BlockPos pos, BlockState state) {
-        if (index.get(pos.asLong()) >= 0) {
+    /**
+     * Whether a motif that judges blocks as a group (a floor) has already judged {@code pos} with its group, rewritten
+     * or not, so a group is judged once however many of its blocks start the motif.
+     */
+    public boolean judged(BlockPos pos) {
+        return judged.contains(pos.asLong());
+    }
+
+    /** Note {@code pos} as judged with its group; no block changes. */
+    public void judge(BlockPos pos) {
+        judged.add(pos.asLong());
+    }
+
+    /**
+     * Stand {@code state} (in world facing) at {@code pos}; ignored where the piece places nothing, and for a null
+     * state (a lookup that found no replacement), which would otherwise crash the piece's placement.
+     */
+    public void put(BlockPos pos, @Nullable BlockState state) {
+        if (state != null && index.get(pos.asLong()) >= 0) {
             writes.put(pos.asLong(), state);
         }
     }

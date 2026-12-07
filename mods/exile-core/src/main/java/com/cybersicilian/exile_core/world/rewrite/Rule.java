@@ -31,7 +31,7 @@ import net.minecraft.world.level.block.state.properties.Property;
  * A rule none of whose targets resolve leaves the block to the next rule.
  */
 record Rule(BlockMatch from, List<String> to, @Nullable BlockMatch near, int radius,
-            List<Map.Entry<String, String>> materials) {
+            List<Map.Entry<String, String>> materials, List<Stamp> stamps) {
     /** How far around a block its building's wood and stone are read. */
     private static final int AROUND = 2;
     /** Endings of a wood's block ids, longest first, so {@code _wall_hanging_sign} wins over {@code _sign}. */
@@ -51,8 +51,10 @@ record Rule(BlockMatch from, List<String> to, @Nullable BlockMatch near, int rad
             GsonHelper.getAsJsonObject(json, "materials").entrySet()
                     .forEach(e -> materials.add(Map.entry(e.getKey(), e.getValue().getAsString())));
         }
+        List<Stamp> stamps = new ArrayList<>();
+        if (json.has("stamps")) GsonHelper.getAsJsonArray(json, "stamps").forEach(e -> stamps.add(Stamp.parse(e.getAsJsonObject())));
         return new Rule(BlockMatch.parse(json.get("from")), List.copyOf(to), near,
-                GsonHelper.getAsInt(json, "radius", 3), List.copyOf(materials));
+                GsonHelper.getAsInt(json, "radius", 3), List.copyOf(materials), List.copyOf(stamps));
     }
 
     /** Whether this rule may take the block at {@code i}: it matches, and the condition it names is nearby. */
@@ -62,22 +64,54 @@ record Rule(BlockMatch from, List<String> to, @Nullable BlockMatch near, int rad
 
     /** The block this rule puts at {@code i}, or empty when none of its targets resolve there. */
     Optional<Block> target(Piece piece, int i, Map<String, List<String>> aliases) {
-        List<String> woods = null;
-        List<String> stones = null;
+        Fills fills = new Fills(piece, i, aliases);
         for (String pattern : to) {
-            Optional<Block> b;
-            if (pattern.contains("{wood}")) {
-                if (woods == null) woods = woods(piece, i, aliases);
-                b = first(pattern, "{wood}", woods);
-            } else if (pattern.contains("{material}")) {
-                if (stones == null) stones = piece.around(piece.pos(i), AROUND, id -> material(id.getPath()));
-                b = first(pattern, "{material}", stones);
-            } else {
-                b = resolve(pattern);
-            }
+            Optional<Block> b = fills.block(pattern);
             if (b.isPresent()) return b;
         }
         return Optional.empty();
+    }
+
+    /** The first target that needs no building to fill it (no placeholder), for blocks placed outside a template. */
+    Optional<Block> plainTarget() {
+        for (String pattern : to) {
+            if (pattern.contains("{")) continue;
+            Optional<Block> b = resolve(pattern);
+            if (b.isPresent()) return b;
+        }
+        return Optional.empty();
+    }
+
+    Fills fills(Piece piece, int i, Map<String, List<String>> aliases) {
+        return new Fills(piece, i, aliases);
+    }
+
+    /** Fills a target's placeholders from the building around index {@code i}, each list read once. */
+    final class Fills {
+        private final Piece piece;
+        private final int i;
+        private final Map<String, List<String>> aliases;
+        private List<String> woods;
+        private List<String> stones;
+
+        Fills(Piece piece, int i, Map<String, List<String>> aliases) {
+            this.piece = piece;
+            this.i = i;
+            this.aliases = aliases;
+        }
+
+        /** The block a pattern names here ({@code {wood}} and {@code {material}} filled), or empty. */
+        Optional<Block> block(String pattern) {
+            if (pattern.contains("{wood}")) {
+                if (woods == null) woods = woods(piece, i, aliases);
+                return first(pattern, "{wood}", woods);
+            }
+            if (pattern.contains("{material}")) {
+                if (stones == null) stones = piece.around(piece.pos(i), AROUND, id -> material(id.getPath()));
+                return first(pattern, "{material}", stones);
+            }
+            return resolve(pattern);
+        }
     }
 
     @Nullable
@@ -146,7 +180,7 @@ record Rule(BlockMatch from, List<String> to, @Nullable BlockMatch near, int rad
         return p.getName(s.getValue(p));
     }
 
-    private static <T extends Comparable<T>> BlockState set(BlockState state, Property<T> p, String value) {
+    static <T extends Comparable<T>> BlockState set(BlockState state, Property<T> p, String value) {
         Optional<T> v = p.getValue(value);
         return v.isPresent() ? state.setValue(p, v.get()) : state;
     }

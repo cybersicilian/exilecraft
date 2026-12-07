@@ -1,6 +1,7 @@
 {
   "skill": "performance",
   "area": "fight",
+  "importance": 3,
   "trained_by": "playing instruments in a fight",
   "stations": "None",
   "root": {
@@ -11,12 +12,16 @@
     {
       "stat": "performance.song_duration",
       "at99": 0.5,
-      "text": "song duration"
+      "text": "song duration",
+      "kind": "custom",
+      "pending": "#2421"
     },
     {
       "stat": "performance.inspiration",
       "at99": 0.3,
-      "text": "Inspiration gain"
+      "text": "Inspiration gain",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -46,31 +51,41 @@
           "id": "charge_call",
           "name": "Charge Call",
           "text": "allies who hear it sprint without stamina for a few seconds",
-          "level": 15
+          "level": 5,
+          "needs": "an instrument",
+          "how": "Play a call: allies who hear it sprint without spending stamina for a few seconds."
         },
         {
           "id": "warning_note",
           "name": "Warning Note",
           "text": "every hostile within 32 blocks shows to your group for a moment",
-          "level": 30
+          "level": 25,
+          "needs": "an instrument",
+          "how": "Play a warning note: hostiles within 32 blocks glow for your group."
         },
         {
           "id": "stand_fast",
           "name": "Stand Fast",
           "text": "allies can't be staggered for a few seconds",
-          "level": 50
+          "level": 40,
+          "needs": "an instrument",
+          "how": "Play a call: allies cannot be staggered for a few seconds."
         },
         {
           "id": "shatter_note",
           "name": "Shatter Note",
           "text": "a high call breaks the guard of glass and crystal foes",
-          "level": 70
+          "level": 65,
+          "needs": "an instrument",
+          "how": "Play a high call to break the guard of glass and crystal foes."
         },
         {
           "id": "dawn_horn",
           "name": "Dawn Horn",
           "text": "once a fight, a call that refills every ally's stamina",
-          "level": 90
+          "level": 90,
+          "needs": "a horn",
+          "how": "Sound the horn once a fight to refill every ally's stamina."
         }
       ]
     },
@@ -82,31 +97,41 @@
           "id": "lullaby",
           "name": "Lullaby",
           "text": "a song that puts animals and unalert mobs to sleep",
-          "level": 15
+          "level": 5,
+          "needs": "an instrument",
+          "how": "Play a song to put animals and unalert mobs to sleep."
         },
         {
           "id": "work_song",
           "name": "Work Song",
           "text": "your group mines and fells faster while it plays",
-          "level": 30
+          "level": 25,
+          "needs": "an instrument",
+          "how": "Play a song and your group mines and fells faster while it plays."
         },
         {
           "id": "dirge",
           "name": "Dirge",
           "text": "a song that slows foes in earshot",
-          "level": 50
+          "level": 40,
+          "needs": "an instrument",
+          "how": "Play a song to slow foes in earshot."
         },
         {
           "id": "medley",
           "name": "Medley",
           "text": "hold two songs at once, at twice the Inspiration",
-          "level": 70
+          "level": 65,
+          "needs": "an instrument",
+          "how": "Play a second song while another holds, at twice the Inspiration."
         },
         {
           "id": "anthem",
           "name": "Anthem",
           "text": "one song holds for a whole boss fight",
-          "level": 90
+          "level": 90,
+          "needs": "an instrument",
+          "how": "Play a song and it holds for a whole boss fight."
         }
       ]
     },
@@ -118,31 +143,41 @@
           "id": "harmony",
           "name": "Harmony",
           "text": "players in earshot fill each other's Inspiration",
-          "level": 15
+          "level": 5,
+          "needs": "an instrument",
+          "how": "Play with other players in earshot to fill each other's Inspiration."
         },
         {
           "id": "duet",
           "name": "Duet",
           "text": "two bards' songs join into a chorus with a third effect",
-          "level": 30
+          "level": 25,
+          "needs": "an instrument",
+          "how": "Play a different song beside another bard to join a chorus."
         },
         {
           "id": "call_and_response",
           "name": "Call and Response",
           "text": "an ally's hit on the beat fills your Inspiration",
-          "level": 50
+          "level": 40,
+          "needs": "an instrument",
+          "how": "Have an ally hit a foe on the beat of your song to fill your Inspiration."
         },
         {
           "id": "townsong",
           "name": "Townsong",
           "text": "townsfolk who hear you play work faster and warm to you",
-          "level": 70
+          "level": 65,
+          "needs": "an instrument",
+          "how": "Play near townsfolk and they work faster and warm to you."
         },
         {
           "id": "grand_chorus",
           "name": "Grand Chorus",
           "text": "with three players in one song, everyone gets every song's effect",
-          "level": 90
+          "level": 90,
+          "needs": "an instrument",
+          "how": "Play in one song with three players so everyone gets every song's effect."
         }
       ]
     }

@@ -270,6 +270,12 @@
       "reason": "Deepslate mines to cobbled deepslate; the cobbled form feeds the crafting and stonecutting recipes"
     },
     {
+      "family": "stones",
+      "member": "minecraft:deepslate",
+      "trait": "block_tag:exile_core:soft_stone",
+      "reason": "Deepslate is too hard for Mining's Tunneler to cut in one swing (#98, #1764)"
+    },
+    {
       "family": "flowers",
       "member": "minecraft:*leaves",
       "trait": "recipe_in:minecraft:crafting",

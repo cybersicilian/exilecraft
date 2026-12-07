@@ -2,7 +2,7 @@
   "entity": "mowziesmobs:ferrous_wroughtnaut",
   "kind": "boss",
   "act": 4,
-  "level": 28,
+  "level": 280,
   "habitat": [
     "mowziesmobs:wrought_chamber"
   ],

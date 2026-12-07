@@ -20,7 +20,8 @@
   },
   "shepherd": {
     "poi": [
-      "minecraft:shepherd"
+      "minecraft:shepherd",
+      "exile_commons:shepherd"
     ],
     "held": "minecraft:shears",
     "villagers": [
@@ -58,7 +59,8 @@
   "cook": {
     "poi": [
       "minecraft:butcher",
-      "kaleidoscope_cookery:stove"
+      "kaleidoscope_cookery:stove",
+      "exile_commons:butcher"
     ],
     "held": "minecraft:bread",
     "villagers": [
@@ -67,7 +69,8 @@
   },
   "butcher": {
     "poi": [
-      "minecraft:butcher"
+      "minecraft:butcher",
+      "exile_commons:butcher"
     ],
     "held": "minecraft:porkchop",
     "villagers": [
@@ -84,7 +87,8 @@
   },
   "miner": {
     "poi": [
-      "minecraft:mason"
+      "minecraft:mason",
+      "exile_commons:mason"
     ],
     "held": "minecraft:torch",
     "vehicle": "exile_core:wheelbarrow",
@@ -92,7 +96,8 @@
   },
   "mason": {
     "poi": [
-      "minecraft:mason"
+      "minecraft:mason",
+      "exile_commons:mason"
     ],
     "held": "minecraft:bricks",
     "vehicle": "exile_core:wheelbarrow",
@@ -111,14 +116,16 @@
   "smith": {
     "poi": [
       "exile_commons:armorer",
-      "minecraft:toolsmith"
+      "minecraft:toolsmith",
+      "exile_commons:toolsmith"
     ],
     "held": "minecraft:iron_ingot",
     "villagers": []
   },
   "toolsmith": {
     "poi": [
-      "minecraft:toolsmith"
+      "minecraft:toolsmith",
+      "exile_commons:toolsmith"
     ],
     "held": "minecraft:iron_ingot",
     "villagers": [
@@ -152,7 +159,8 @@
   },
   "weaponsmith": {
     "poi": [
-      "minecraft:weaponsmith"
+      "minecraft:weaponsmith",
+      "exile_commons:weaponsmith"
     ],
     "held": "minecraft:iron_ingot",
     "villagers": [
@@ -169,14 +177,16 @@
   },
   "mechanic": {
     "poi": [
-      "minecraft:toolsmith"
+      "minecraft:toolsmith",
+      "exile_commons:toolsmith"
     ],
     "held": "create:wrench",
     "villagers": []
   },
   "builder": {
     "poi": [
-      "minecraft:mason"
+      "minecraft:mason",
+      "exile_commons:mason"
     ],
     "held": "minecraft:bricks",
     "vehicle": "exile_core:wheelbarrow",
@@ -200,7 +210,8 @@
   },
   "fletcher": {
     "poi": [
-      "minecraft:fletcher"
+      "minecraft:fletcher",
+      "exile_commons:fletcher"
     ],
     "held": "minecraft:arrow",
     "villagers": [
@@ -235,7 +246,8 @@
   },
   "cartographer": {
     "poi": [
-      "minecraft:cartographer"
+      "minecraft:cartographer",
+      "exile_commons:cartographer"
     ],
     "held": "minecraft:map",
     "villagers": [
@@ -308,7 +320,8 @@
   },
   "hunter": {
     "poi": [
-      "minecraft:fletcher"
+      "minecraft:fletcher",
+      "exile_commons:fletcher"
     ],
     "held": "minecraft:leather",
     "likes": [

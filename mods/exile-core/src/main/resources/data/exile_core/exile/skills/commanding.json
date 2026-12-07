@@ -1,6 +1,7 @@
 {
   "skill": "commanding",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Commanding. You pointed at a hill from a tower, and somebody walked up it. Power is strange.",
   "trained_by": "foes that fall to units under your orders, blocks your builders raise from plans you drew, and battles you see out at the town's Command Post",
   "stations": "None",
@@ -12,12 +13,14 @@
     {
       "stat": "commanding.harm_dealt_units",
       "at99": 0.3,
-      "text": "harm dealt by units under your orders"
+      "text": "harm dealt by units under your orders",
+      "kind": "custom"
     },
     {
       "stat": "commanding.harm_taken_units",
       "at99": 0.2,
-      "text": "less harm taken by units under your orders"
+      "text": "less harm taken by units under your orders",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -46,32 +49,42 @@
         {
           "id": "double_time",
           "name": "Double Time",
-          "text": "units you send to a spot run there",
-          "level": 15
+          "text": "units you send to a spot go there 30% faster",
+          "level": 5,
+          "needs": "units under your orders",
+          "how": "Send a unit to a spot and it runs there."
         },
         {
           "id": "steady_ranks",
           "name": "Steady Ranks",
           "text": "units under your orders can't be knocked back",
-          "level": 30
+          "level": 25,
+          "needs": "units under your orders",
+          "how": "Works by itself: units under your orders cannot be knocked back."
         },
         {
           "id": "pay_parade",
           "name": "Pay Parade",
           "text": "on a payday you spend at their town's post, squads take a quarter less pay",
-          "level": 50
+          "level": 40,
+          "needs": "a town's Command Post",
+          "how": "Works by itself: be at a town's Command Post on payday and its squads take a quarter less pay."
         },
         {
           "id": "second_wind",
           "name": "Second Wind",
           "text": "a unit under your orders that kills a foe heals two hearts",
-          "level": 70
+          "level": 65,
+          "needs": "units under your orders",
+          "how": "Works by itself: a unit under your orders that kills a foe heals two hearts."
         },
         {
           "id": "not_today",
           "name": "Not Today",
-          "text": "once every five minutes, a unit under your orders that would die is left at one heart",
-          "level": 90
+          "text": "once every five minutes for each unit, a unit under your orders that would die is left at one heart",
+          "level": 90,
+          "needs": "units under your orders",
+          "how": "Works by itself: a unit that would die is left at one heart, once every five minutes."
         }
       ]
     }

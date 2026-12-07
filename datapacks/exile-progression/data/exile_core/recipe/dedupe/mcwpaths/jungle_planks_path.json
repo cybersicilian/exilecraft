@@ -1,0 +1,17 @@
+{
+  "_comment": "#2231: replaces mcwpaths:jungle_planks_path, which took the same items as another mod's recipe.",
+  "group": "wooden_paths",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:jungle_slab"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "mcwpaths:jungle_planks_path"
+  }
+}

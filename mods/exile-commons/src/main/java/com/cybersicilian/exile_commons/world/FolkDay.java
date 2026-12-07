@@ -59,12 +59,14 @@ final class FolkDay {
         BlockPos anchor = switch (now) {
             case WORK -> Payroll.station(level, person).or(() -> work(level)).orElse(person.home()); // a hired hand's station
             case SLEEP -> watch ? person.home() : bed(level).orElse(person.home());
-            case MARKET, WAKE, EVENING -> person.home();
+            case MARKET -> market(level).orElse(person.home());
+            case WAKE, EVENING -> person.home();
         };
         Optional<BlockPos> hall = watch ? Optional.empty() : hall(level, now);
         if (!watch && now != DayPlan.Phase.SLEEP && person.haunt() != null) hall = Optional.of(person.haunt());
         if (hall.isPresent()) anchor = hall.get();
         int roam = hall.isPresent() ? MarketHalls.ROAM
+                : now == DayPlan.Phase.MARKET && marketRoam > 0 ? marketRoam
                 : now == DayPlan.Phase.WORK && work == null ? DayPlan.roam(DayPlan.Phase.WAKE) : DayPlan.roam(now);
         if (watch) roam = now == DayPlan.Phase.SLEEP ? WATCH_ROAM : Math.max(roam, 8); // the night watch walks the town
         Optional<BlockPos> errand = watch ? Optional.empty() : TownVehicles.errand(level, person, now == DayPlan.Phase.WORK);
@@ -79,6 +81,24 @@ final class FolkDay {
         }
         holdTools(watch ? DayPlan.Phase.WORK : now);
         if (now == DayPlan.Phase.SLEEP && !watch) trySleep(level);
+    }
+
+    /** How far the market hour's crowd wanders round the commercial district's middle; 0 with no district. */
+    private int marketRoam;
+
+    /**
+     * The middle of the town's commercial district, on the ground (docs/plans/districts.md § 6, D6, #2448): the market
+     * hour gathers there instead of round the person's home. Empty when the town has painted none.
+     */
+    private Optional<BlockPos> market(ServerLevel level) {
+        marketRoam = 0;
+        return person.town(level).flatMap(t -> t.districts.largest(com.cybersicilian.exile.rules.district.DistrictKind.COMMERCIAL))
+                .map(d -> {
+                    marketRoam = com.cybersicilian.exile.rules.district.Districts.roam(d);
+                    int[] m = d.cells.middle();
+                    return level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                            new BlockPos(m[0], 0, m[1]));
+                });
     }
 
     /** The town's Market Hall at the market hour, for a person who keeps shop (#1006). */

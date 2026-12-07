@@ -1,0 +1,10 @@
+{
+  "type": "exile_core:tool_shapeless",
+  "category": "misc",
+  "group": "sticks",
+  "ingredients": [
+    { "tag": "minecraft:planks" },
+    { "tag": "exile_core:tools/saws" }
+  ],
+  "result": { "id": "minecraft:stick", "count": 4 }
+}

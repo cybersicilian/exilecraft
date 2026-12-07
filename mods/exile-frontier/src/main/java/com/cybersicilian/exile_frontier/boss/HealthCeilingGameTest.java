@@ -12,8 +12,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * #1020: bosses keep health above vanilla's 1024 ceiling. The Slag Regent spawns at its own 1400, and a Gale Orrery
- * scaled for four players reaches 480 x 3.25 = 1560 with its share of health kept.
+ * #1020: bosses keep health above vanilla's 1024 ceiling. The Slag Regent spawns at its own 2400, and a Gale Orrery
+ * scaled for four players reaches 2100 x 3.25 = 6825 with its share of health kept.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -26,11 +26,11 @@ public final class HealthCeilingGameTest {
         SlagRegentEntity regent = helper.spawn(FrontierRegistries.SLAG_REGENT.get(), new BlockPos(1, 2, 1));
         GaleOrreryEntity orrery = helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(3, 2, 3));
         helper.runAtTickTime(5, () -> {
-            helper.assertTrue(regent.getMaxHealth() == 1400F, "the Regent's max health is " + regent.getMaxHealth());
-            helper.assertTrue(regent.getHealth() == 1400F, "the Regent spawned with " + regent.getHealth());
+            helper.assertTrue(regent.getMaxHealth() == 2400F, "the Regent's max health is " + regent.getMaxHealth());
+            helper.assertTrue(regent.getHealth() == 2400F, "the Regent spawned with " + regent.getHealth());
 
             PartyScaling.scale(orrery, Scaling.partyHealthFactor(4, PlayerData.CFG));
-            float expected = (float) (480 * Scaling.partyHealthFactor(4, PlayerData.CFG));
+            float expected = (float) (2100 * Scaling.partyHealthFactor(4, PlayerData.CFG));
             helper.assertTrue(orrery.getMaxHealth() > Scaling.VANILLA_MAX_HEALTH,
                     "the four-player Orrery is clamped at " + orrery.getMaxHealth());
             helper.assertTrue(Math.abs(orrery.getMaxHealth() - expected) < 1.0E-3F,

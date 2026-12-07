@@ -6,7 +6,7 @@
       "cap": "plain"
     },
     {
-      "blocks": "#minecraft:anvil",
+      "blocks": "exile_tinkers:iron_anvil",
       "tier": 1
     },
     {

@@ -101,15 +101,43 @@ public final class Survey {
 
     /** Whether a player carries or wears an instrument, alone or fused into something. Works on either side. */
     public static boolean carries(Player player, Instrument instrument) {
+        if (player.level().isClientSide()) return clientInstruments(player).contains(instrument);
+        return scan(player, instrument);
+    }
+
+    private static boolean scan(Player player, Instrument instrument) {
         Predicate<ItemStack> any = s -> has(s, INSTRUMENTS.get(instrument));
         return player.getInventory().hasAnyMatching(any) || worn.test(player, any);
     }
 
-    /** Every instrument a player carries or wears. */
+    /** Every instrument a player carries or wears (read-only on the client). */
     public static Set<Instrument> instruments(Player player) {
+        if (player.level().isClientSide()) return clientInstruments(player);
+        return scanAll(player);
+    }
+
+    private static Set<Instrument> scanAll(Player player) {
         Set<Instrument> out = EnumSet.noneOf(Instrument.class);
-        for (Instrument i : Instrument.values()) if (carries(player, i)) out.add(i);
+        for (Instrument i : Instrument.values()) if (scan(player, i)) out.add(i);
         return out;
+    }
+
+    /**
+     * The client's answer, worked out once a game tick: the compass bar, the minimap and the instrument roll each asked
+     * several times a frame, and each ask walked the inventory and the worn slots (FPS pass, 4 Dec). Client thread only.
+     */
+    private static java.lang.ref.WeakReference<Player> clientFor = new java.lang.ref.WeakReference<>(null);   // weak: never keeps a left world
+    private static long clientTick = Long.MIN_VALUE;
+    private static Set<Instrument> clientSet = Set.of();
+
+    private static Set<Instrument> clientInstruments(Player player) {
+        long tick = player.level().getGameTime();
+        if (player != clientFor.get() || tick != clientTick) {
+            clientSet = java.util.Collections.unmodifiableSet(scanAll(player));
+            clientFor = new java.lang.ref.WeakReference<>(player);
+            clientTick = tick;
+        }
+        return clientSet;
     }
 
     private static TagKey<Item> part(String name) {

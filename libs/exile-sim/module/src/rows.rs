@@ -97,3 +97,19 @@ pub struct Slice {
     #[index(btree)]
     pub world: u64,
 }
+
+/// The gate on making worlds (#1773): the key a server must show to be let in, and who set it. Private, one row.
+#[table(accessor = gate)]
+pub struct Gate {
+    #[primary_key]
+    pub id: u32,
+    pub key: String,
+    pub keeper: Identity,
+}
+
+/// An identity let in by the key: it may make worlds.
+#[table(accessor = admitted)]
+pub struct Admitted {
+    #[primary_key]
+    pub who: Identity,
+}

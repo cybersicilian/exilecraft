@@ -6,6 +6,16 @@
   "description": "Smelt iron, set up the first machines, take to the road and trade in town. It ends when you call down the Tolling Ring with a Cracked Tuning Fork and kill it.",
   "icon": "exile_frontier:bell_shard",
   "background": "exile_core:textures/gui/advancements/backgrounds/tolling_ring.png",
+  "signature": {
+    "node": "brass",
+    "type": "combining",
+    "challenge": "Brass needs two systems meeting in one machine: rotation turning the mixer and coal heat under the basin, both at once.",
+    "keystones": [
+      "create:blaze_burner",
+      "create:mechanical_mixer",
+      "create:brass_ingot"
+    ]
+  },
   "nodes": {
     "heat": {
       "pillar": "power",
@@ -169,12 +179,18 @@
     "brass": {
       "pillar": "make",
       "parent": "press",
-      "frame": "goal",
+      "frame": "challenge",
       "required": true,
       "icon": "create:brass_ingot",
       "title": "Brass",
       "description": "A Blaze Burner is 4 iron sheets round a campfire at the Workbench, then a coal block; feed it coal. Set a Mechanical Mixer over a basin on it: 2 copper and 1 zinc ingot make 3 brass. Zinc ore lies at y -16 to 64.",
       "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:blaze_burner",
+          "say": "Place a blaze burner"
+        },
         {
           "kind": "hint",
           "trigger": "place",

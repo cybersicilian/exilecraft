@@ -60,6 +60,7 @@ public final class ExileCompat {
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesAddon.setup(modBus);   // species for every other wood (#812)
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
+        if (mods.isLoaded("apothic_enchanting")) com.cybersicilian.exile_core.compat.apothic.ArcanaEnchanting.init(game);   // #2416
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosAmmo.init();
         if (mods.isLoaded(TWILIGHT) && com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.get().isPresent()) {
@@ -121,6 +122,8 @@ public final class ExileCompat {
         }
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.irons.IronsMana.MODID)) {
             com.cybersicilian.exile_core.compat.irons.IronsMana.init();
+            com.cybersicilian.exile_core.compat.irons.ManaSkin.init();   // Channeling's Mana Skin (#2421)
+            com.cybersicilian.exile_core.compat.irons.SpellshockPerks.init();   // Dead Air, Drink It In, Prickle (#2421)
         }
         if (resonance && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.ars.SourceJars.init(modBus);
         if (resonance && mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarFaces.init(modBus);

@@ -1,0 +1,10 @@
+{
+  "_comment": "What makes a crock brine for pickling (#980): the pack's vinegar, from the keg.",
+  "replace": false,
+  "values": [
+    {
+      "id": "culturaldelights:vinegar",
+      "required": false
+    }
+  ]
+}

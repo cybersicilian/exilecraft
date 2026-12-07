@@ -10,7 +10,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Apotheosis | `apotheosis` | 1.21.1-8.9.0 | LicenseRef-All-Rights-Reserved | Enchanting module off; spawners and potion charms cut by config |
 | Apothic Attributes | `apothic-attributes` | 1.21.1-2.11.0 | LicenseRef-All-Rights-Reserved |  |
 | Apothic-Enchanting | `apothic-enchanting` | 1.21.1-1.6.4 | LicenseRef-All-Rights-Reserved |  |
-| Applied Energistics 2 | `ae2` | 19.2.20 | LicenseRef-Multiple | Storage network; AE2 screens are an allowed menu (#38) |
+| Applied Energistics 2 | `ae2` | 19.2.20 | LicenseRef-Multiple | Storage network; AE2 screens are an allowed menu (#38); strict channels and 4x power (config/ae2-common.toml), ring 5 recipes for cable, buses, terminals and cell housings (#2394) |
 | Applied Energistics 2 Wireless Terminals | `applied-energistics-2-wireless-terminals` | 19.5.1 | MIT |  |
 | Schematic Energistics | `schematic-energistics` | 1.5.6 | MIT | The Cannon Interface: Create's schematicannon prints from the ME network and autocrafts what it lacks. Act 8 (Engineering 55); late building on the one copy tool, no second builder (#866, DESIGN-CALLS "Mod verdicts, wave 3 mods-a") |
 | MEGA Cells | `mega` | 4.11.0 | LGPL-3.0-only | Late tier, Acts 8-9 |
@@ -63,7 +63,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | YUNG's Better Jungle Temples | `yungs-better-jungle-temples` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only |  |
 | YUNG's Better Witch Huts | `yungs-better-witch-huts` | 1.21.1-NeoForge-4.1.1 | LGPL-3.0-only |  |
 | YUNG's Better Nether Fortresses | `yungs-better-nether-fortresses` | 1.21.1-NeoForge-3.1.5 | LGPL-3.0-only |  |
-| YUNG's Better End Island | `yungs-better-end-island` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only |  |
+| YUNG's Better End Island | `yungs-better-end-island` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only | Kept as the base of our Act 8 Ender Dragon rework (Ian, 2026-12-05, #2295) |
 | Abridged | `abridged` | 2.0.2-neoforge-21.1 | MIT | Eleven bridges over creeks, rivers and canyons; replaced YUNG's Bridges (Ian, 2026-11-29). Needs Lithostitched. The pillager and badlands mining bridges keep chests, rewritten to Acts 1 and 3; its page warns of odd placement on Tectonic terrain (checked in the #632 boot) |
 | YUNG's Extras | `yungs-extras` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
 | Aquamirae | `aquamirae` | 7.2.13 | LicenseRef-Obscuria-Modding-License (OML 1.3: modpacks, configs and data packs allowed; no re-hosting, no rebranding of the mod itself) | The oceans at Acts 3-5 (#327): the Ice Maze, Maze Mother (Act 4 mini), Captain Cornelia (Act 5, the Shell Horn); all its gear cut, materials kept for Tinkers (#347). Ledger: depths family |
@@ -78,7 +78,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Trek | `trek` | B0.6.2+mod | MIT | **On trial** (Ian, 2026-11-29: "villages off"). 150+ vanilla-style structures from a datapack shipped as a jar. Its village replacement is overridden off, because villages are Commons'. Its structures go through the #158 adoption tour, then it is kept, trimmed or cut (#573) |
 | Explorify | `explorify` | v1.6.6 | LicenseRef-All-Rights-Reserved | Small vanilla-style structures across the overworld (Ian, 2026-11-29). ARR, kept as a download reference. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569) |
 | Eternal Nether | `eternal-nether` | v21.1.3-1.21.1-NeoForge | MIT | Ian asked for Bygone Nether (2026-11-29), which has no 1.21.1 build; this is its continuation. Nether mobs (Wither Skeleton Knights, Wex, Wraithers, Corpors, Piglin Hunters) and three structures at Act 4, spaced 28-32 chunks apart so they don't crowd Incendium and YUNG's fortresses. Cutlass and shield cut. Bygone's fortress intersects YUNG's (Ian): YUNG's layout, with the Knights and Wex in its spawn pool (`docs/progression/families/nether.md`, #647) |
-| Wither: Reincarnated | `wither-reincarnated` | 1.0.5 | ARR | On trial: the Act 7 Wither fight reworked (terrain-wrecking first phase, laser, a charge a shield stuns, deflectable skulls). Drops stay the Nether Star. The first phase against the arena and land claims is a playtest check (#869, #672) |
+| Wither: Reincarnated | `wither-reincarnated` | 1.0.5 | ARR | Kept as the base of our Act 7 Wither rework (Ian, 2026-12-05, #2293). Was on trial: the Act 7 Wither fight reworked (terrain-wrecking first phase, laser, a charge a shield stuns, deflectable skulls). Drops stay the Nether Star. The first phase against the arena and land claims is a playtest check (#869, #672) |
 | MVS - Moog's Voyager Structures | `moogs-voyager-structures` | 5.1.3 | MIT | Large and small structures across the overworld (Ian, 2026-11-29). Needs Moog's Structure Lib. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569); its config pack can thin it |
 | MES - Moog's End Structures | `mes-moogs-end-structures` | 2.1.1 | LGPL-3.0 | 25 vanilla-block End structures (Phantom Citadel, Ender Spire, crashed mega ships, Manuscript Shrine): Act 8's things to find, kept to the outer islands (its biome tag narrowed). Loot rebuilt to Act 8 by structure_loot.py; Lootr makes chests per player. Placement on Nullscape's islands is a playtest check (#867, #672) |
 
@@ -154,7 +154,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create Crafts & Additions | `createaddition` | neoforge-1.21.1-1.7.2 | MIT |  |
 | Immersive Engineering | `immersiveengineering` | 12.4.2-194 | LicenseRef-Blus-License-of-Common-Sense | Acts 3 to 6 (Ian, 2026-11-29, #329): overhead wire (LV 3, MV 4, HV 9 with aluminum), treated wood, the coke oven and blast furnace (the one steel, Act 4), core samples and the excavator (finite veins, Act 6). Every other machine, its guns, tools, armour, logistics, hemp and fluids are cut; its metals merge into the pack's (ledger family `immersive-engineering`, #796). Recipe dedup is #797 |
 | Create: Diesel Generators | `create-diesel-generators` | 1.21.1-1.3.16 | MIT |  |
-| Create Horse Power | `create-horse-power` | mc1.21.1-1.1.0 | MIT | The Horse Crank, Act 1: a leashed draft animal walking a path turns a shaft (donkeys, mules and llamas too, `pack/config/createhorsepower-server.toml`). Modrinth lists JEI as required, but its `neoforge.mods.toml` (tag mc1.21.1-1.1.0) requires only Create and it has no JEI plugin; JEI is in the pack anyway, hidden under EMI (DESIGN-CALLS, #338) |
+| Create Horse Power | `create-horse-power` | mc1.21.1-1.1.0 | MIT | The Horse Crank, Act 1: a leashed draft animal walking a path turns a shaft (donkeys, mules and llamas too, `pack/config/createhorsepower-server.toml`). Modrinth lists JEI as required, but its `neoforge.mods.toml` (tag mc1.21.1-1.1.0) requires only Create and it has no JEI plugin; JEI is in the pack anyway, headless under the Ledger (#1758) |
 
 ## Create addons: processing and materials
 
@@ -383,7 +383,7 @@ are not part of this set.
 | TrashSlot | `trashslot` | 21.1.11+neoforge-1.21.1 | ARR | Both sides. A delete slot in the inventory screen (Ian, 2026-11-29); Trash Cans, the block, stays cut. UI kit check (#592). Needs Balm |
 | Mouse Tweaks | `mouse-tweaks` | 2.26.1 | BSD-3-Clause | Client only (#882). Drag to spread or gather a stack, scroll to move items, in every screen we keep (inventory, chests, stations with slots). Defaults kept. Check it beside the 1x1 inventory and pack frames at #672 (Inventory Profiles Next was left out for clashing with them) |
 | Fast Scrolling | `fast-scrolling` | 3.0.1 | Apache-2.0 | Client only. Smooth, fast scrolling in lists and recipe viewers (Ian, 2026-11-29). Needs Kiwi |
-| Flerovium | `flerovium` | 1.2.0 (alpha) | LGPL-3.0-only | **On trial.** Client only (Ian, 2026-11-29). Faster item, particle and entity rendering (backface culling, fast math, LOD); needs Sodium, already in. Held at 1.2.0: 1.2.1 needs Sodium 0.8.14 (beta) and the pack pins the 0.8.13 release, so the game would not start (Ian's launch, 2026-11-29). Check it with Iris and Exile Lantern, Create's Flywheel contraptions and EMI's item lists (#588) |
+| Flerovium | `flerovium` | 1.2.0 (alpha) | LGPL-3.0-only | **On trial.** Client only (Ian, 2026-11-29). Faster item, particle and entity rendering (backface culling, fast math, LOD); needs Sodium, already in. Held at 1.2.0: 1.2.1 needs Sodium 0.8.14 (beta) and the pack pins the 0.8.13 release, so the game would not start (Ian's launch, 2026-11-29). Check it with Iris and Exile Lantern, Create's Flywheel contraptions and the Ledger's Catalogue (#588) |
 | Immersive UI | `immersive-ui` | 0.3.3 | ARR | Client only. Cursor item trails and wiggle, smooth hotbar selector (Ian, 2026-11-29). UI kit check (#592). Needs OctoLib |
 | Simple Hats | `simple-hats` | 1.21.1-Neo-0.4.1 | LicenseRef-Multiple | Cosmetic hats from hat bags (Ian, 2026-11-29). Slot vs the accessory pool, loot by act (#592). Needs owo-lib |
 | Chat Heads | `chat-heads` | 0.15.7 | MPL-2.0 | Client only. The speaker's head beside each chat line (Ian, 2026-11-29) |
@@ -566,7 +566,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 |---|---|---|
 | Create: Protection Pixel | Modrinth has 1.20.1 only | Out unless a CurseForge 1.21.1 build turns up; its armor would be reshaped to Tinkers anyway |
 | Create: Overdrive | Only modpacks by that name on Modrinth (no addon) | Out until the addon is identified |
-| Destroy, Northstar, Interactive, Steam 'n' Rails official, Dynamic Village, Blazing Hot | 1.20.1 only (design doc) | Out unless ported |
+| Destroy, Interactive, Steam 'n' Rails official, Dynamic Village | 1.20.1 only (design doc) | Out unless ported |
 | Debugify | Modrinth's 1.21.1 builds are Fabric only (Forge builds stop before 1.21) | Out (asked for 2026-11-29). It patches vanilla bugs from Mojira; no NeoForge port exists to take its place |
 | Euphonium | Its NeoForge build is a Fabric jar that needs Sinytra Connector and Forgified Fabric API | Port it natively and let it replace AmbientSounds (Ian, 2026-11-29, [#612](https://github.com/cybersicilian/exilecraft/issues/612)) |
 | Exordium | Modrinth's 1.21.1 builds are Fabric only | Out (asked for 2026-11-29) until a NeoForge port appears |
@@ -576,6 +576,17 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | Biomancy | Forge 1.20.1 only (Modrinth), MIT | Out as a mod (Ian, 2026-11-29): its ideas (flesh machines, bio-mutation) fold into Exile: SCP instead of a port (#757) |
 | Convenient Name Tags | Fabric only, stops at 1.20.1 (Apache-2.0) | Asked for 2026-11-29: renaming a name tag from the hand becomes an Exile Core feature (#897) |
 | Trackwork | Forge 1.18.2 and 1.20.1 only, and built on Valkyrien Skies 2, which the pack doesn't use | Out (asked for 2026-11-29): Create Aeronautics bundles Offroad (wheels and suspension on Sable), which does the job |
+
+## Has a NeoForge 1.21.1 build now, not taken
+
+Once listed as 1.20.1 only; the 5 Dec capability audit (`docs/plans/mod-capabilities-1205.md`, #2372) found NeoForge 1.21.1 builds. None is in the pack.
+
+| Mod | Build | Verdict |
+|---|---|---|
+| Northstar Redux | NeoForge 1.21.1 | Skip: a second space spine beside Cosmonautics and CelesTech (rule 1) |
+| Create: Vintage Improvements (unofficial port) | 1.6.5 | Consider only its helve hammer and lathe for the factory rungs; the port's contents are unverified |
+| Create: Blazing Hot | NeoForge 1.21.1 | Not taken; would need a ledger pass against the heat sources the pack already has before it comes in |
+| Bosses of Mass Destruction | 1.3.3 (Forge port) | Consider as side bosses by ring; its XP drops would be turned off (no XP rule) |
 
 ## Not added on purpose
 
@@ -630,7 +641,7 @@ Pinned by `packwiz modrinth add` on branch `claude/mod-wave-1129c`; ledger, gati
 | Effortless Building | `effortless-building` | 4.2 | LGPL-3.0 | Mirrors, arrays and build modes, survival places from the inventory. Pending: reach and block caps by config, gated by Construction like FTB Ultimine by Mining |
 
 - Players Drop Heads (asked for 2026-11-29): its 1.21.1 build is a data pack (the mod jar is Forge/Fabric only), and the pack ships no loader for third-party data packs (datapacks/README.md), so Exile Core does the same job: a player killed by another player drops their own head (`hunt/HuntEvents.onPlayerDrops`).
-- Cyberspace (asked for 2026-11-29; Ian: "Gate at Act 7+"): pinned. A per-player 4096x4096 pocket dimension with survival flight, ARR. Opens at Act 7 at the earliest: its dimensions go behind Exile Core's dimension lock as the Aether's do, and its Virtual Machine's parts at Act 7 in the late-tech ledger (fit pending).
+- Cyberspace (asked for 2026-11-29; Ian: "Gate at Act 7+"): pinned. Ian, 2026-12-05: the pack's one pocket world, made an extension of AE2; Iron's pocket dimension is cut (#2375). A per-player 4096x4096 pocket dimension with survival flight, ARR. Opens at Act 7 at the earliest: its dimensions go behind Exile Core's dimension lock as the Aether's do, and its Virtual Machine's parts at Act 7 in the late-tech ledger (fit pending).
 - Minerally (asked for 2026-11-29, "add support for naturally all the ores"): Fabric 1.20/1.21 only and ARR, so no port. Its idea, ore piles mined several times, crystals, mineral rocks and geodes, is to be built in the pack for every ore in `datapacks/exile-ores`'s act table.
 - More Mob Variants: Renewed (V1.0.0, set aside 2026-11-29, #631): its common code registers payload handlers that load a client class (`RenderLayerParent`, `MoreMobVariants.registerPayloads`), so the dedicated server cannot start. V1.0.0 is the only NeoForge build on Modrinth. It comes back when upstream fixes the dist leak (https://github.com/nyuppo/MobVariantsForge/issues) or an Exile Compat patch moves those handlers to the client.
 - Create Aeronautics, Sable and Create Cosmonautics were set aside on 2026-11-29 for tick lag and brought back the same day (Ian: "we like them"): Sable steps once per tick and `exile_compat`'s `SABLE_IDLE_PHYSICS` patch skips the physics step in a dimension with no sub-level (#203).

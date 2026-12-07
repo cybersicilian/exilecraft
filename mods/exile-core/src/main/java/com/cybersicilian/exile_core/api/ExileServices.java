@@ -20,9 +20,12 @@ public final class ExileServices {
     private static volatile Sight sight = Sight.PLAIN;
     private static volatile CrimeAccess crimes = CrimeAccess.NONE;
     private static volatile ChronicleAccess chronicle = ChronicleAccess.NONE;
+    private static volatile ChronicleAccess realmHistory = ChronicleAccess.NONE;
+    private static volatile ChronicleAccess both = ChronicleAccess.NONE;
     private static volatile SimService sim = SimService.NONE;
     private static volatile LandSurveyor lands = LandSurveyor.NONE;
     private static volatile Function<String, SurfaceMetric> surfaces = d -> SurfaceMetric.FLAT;
+    private static volatile java.util.function.BiFunction<net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos, String> rings = (l, p) -> null;
 
     private ExileServices() {}
 
@@ -84,11 +87,27 @@ public final class ExileServices {
     }
 
     /** What the world has recorded (docs/history-skill.md); {@link ChronicleAccess#NONE} until Exile Legends installs it. */
-    public static ChronicleAccess chronicle() { return chronicle; }
+    public static ChronicleAccess chronicle() { return both; }
 
     /** Exile Legends calls this once at construction; null turns it back to {@link ChronicleAccess#NONE}. */
     public static void installChronicle(ChronicleAccess c) {
         chronicle = c == null ? ChronicleAccess.NONE : c;
+        both = merge();
+    }
+
+    /**
+     * The realms' own 300 years (#1421, #1726), as events whose ids carry {@link com.cybersicilian.exile.rules.annals.Event#REALM}
+     * so they never clash with the Chronicle's; read with it on the one timeline. Null removes it.
+     */
+    public static void installRealmHistory(ChronicleAccess c) {
+        realmHistory = c == null ? ChronicleAccess.NONE : c;
+        both = merge();
+    }
+
+    private static ChronicleAccess merge() {
+        if (realmHistory == ChronicleAccess.NONE) return chronicle;
+        if (chronicle == ChronicleAccess.NONE) return realmHistory;
+        return ChronicleAccess.combine(java.util.List.of(chronicle, realmHistory));
     }
 
     /** The off-screen world (docs/spacetime.md); {@link SimService#NONE} when there is no link to it. */
@@ -113,6 +132,24 @@ public final class ExileServices {
      */
     public static SurfaceMetric surface(String dimension) {
         return surfaces.apply(dimension);
+    }
+
+    /**
+     * The globe ring a place stands in ({@code wake}, {@code settling}, ... {@code default}), or null where the level
+     * has no ring layout (#2474: mob levels follow the rings). Exile Wilderness installs its layout.
+     */
+    public static String ring(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos at) {
+        return rings.apply(level, at);
+    }
+
+    /** The ring lookup in place now (a GameTest swaps it and puts it back). */
+    public static java.util.function.BiFunction<net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos, String> ringLookup() {
+        return rings;
+    }
+
+    /** Exile Wilderness calls this once at construction; null turns every place back to ringless. */
+    public static void installRings(java.util.function.BiFunction<net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos, String> r) {
+        rings = r == null ? (l, p) -> null : r;
     }
 
     /** Exile Wilderness calls this once at construction; null turns every dimension back to flat. */
