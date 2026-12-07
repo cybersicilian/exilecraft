@@ -30,7 +30,7 @@ FRONTIER = os.path.join(ROOT, "mods/exile-frontier/src/main/java")
 SKILLS = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile/skills")
 ACTS = range(11)
 ARMOUR_SLOTS = ("helmet", "chestplate", "leggings", "boots")
-STILL_OWED = ["Create Gunsmithing's guns (numbers in code, not read)", "Tinkers arrows' own heads and fletching",
+STILL_OWED = ["Tinkers arrows' own heads and fletching",
               "spells other than the reference bolt, and schools' damage types", "Apotheosis gems and enchanting",
               "trophy parts' and Artefacts' verbs (their damage is a verb, not a number)",
               "Paraglider's Heart Containers (up to 10 more hearts from Spirit Orbs; their pacing by act is open, #2482)"]

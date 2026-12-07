@@ -89,13 +89,13 @@ open; the reference bolt; the usual constructs; healing per fighting minute; hea
 | 1 | 16.3 (none; common) | 1.34 | 5.9 (bellbronze) | 10.0 (flintlock) | 7.2 (3) | 3.1 (humanoid_golem (modulargolems:copper) x1) | 19 (6+12+0) | 20 (20) |
 | 2 | 21.1 (none; uncommon) | 1.68 | 6.2 (bellbronze) | 28.9 (blunderbuss) | 8.4 (5) | 9.4 (dog_golem (modulargolems:iron) x1) | 36 (9+12+15) | 21.5 (21.5) |
 | 3 | 21.8 (none; uncommon) | 1.68 | 6.6 (bronze) | 29.6 (blunderbuss) | 9.7 (7) | 16.1 (metal_golem (modulargolems:iron) x1) | 41 (9+13+19) | 21.5 (21.5) |
-| 4 | 32.2 (sharpness 2; rare) | 2.20 | 7.6 (ironwood) | 30.6 (blunderbuss) | 10.0 (7) | 16.7 (metal_golem (modulargolems:iron) x1) | 44 (10+13+20) | 23 (23) |
-| 5 | 36.7 (sharpness 3; rare) | 2.25 | 14.5 (knightmetal) | 31.7 (blunderbuss) | 11.5 (9) | 46.1 (metal_golem (twilightforest:knightmetal) x2) | 61 (11+27+23) | 26 (31.2) |
-| 6 | 58.9 (sharpness 3; epic) | 3.43 | 16.3 (knightmetal) | 32.8 (blunderbuss) | 11.9 (9) | 71.5 (metal_golem (modulargolems:netherite) x2) | 63 (11+28+24) | 29 (34.8) |
-| 7 | 73.0 (sharpness 3; epic) | 3.02 | 21.9 (starsteel) | 33.9 (blunderbuss) | 12.9 (10) | 73.9 (metal_golem (modulargolems:sculk) x2) | 69 (11+28+30) | 29 (34.8) |
-| 8 | 98.3 (sharpness 3; epic) | 2.65 | 23.6 (enderite) | 35.1 (blunderbuss) | 13.4 (10) | 102.2 (metal_golem (legendary_monsters:obliterator) x2) | 72 (12+29+31) | 33.5 (40.2) |
-| 9 | 141.6 (sharpness 3; epic) | 2.37 | 26.4 (moonhorn) | 36.5 (blunderbuss) | 13.9 (10) | 159.4 (metal_golem (legendary_monsters:obliterator) x3) | 74 (12+30+32) | 33.5 (40.2) |
-| 10 | 149.6 (sharpness 3; epic) | 2.37 | 27.4 (moonhorn) | 37.9 (blunderbuss) | 14.5 (10) | 165.4 (metal_golem (legendary_monsters:obliterator) x3) | 77 (12+31+33) | 33.5 (40.2) |
+| 4 | 32.2 (sharpness 2; rare) | 2.20 | 7.6 (ironwood) | 32.3 (gatling) | 10.0 (7) | 16.7 (metal_golem (modulargolems:iron) x1) | 44 (10+13+20) | 23 (23) |
+| 5 | 36.7 (sharpness 3; rare) | 2.25 | 14.5 (knightmetal) | 33.5 (gatling) | 11.5 (9) | 46.1 (metal_golem (twilightforest:knightmetal) x2) | 61 (11+27+23) | 26 (31.2) |
+| 6 | 58.9 (sharpness 3; epic) | 3.43 | 16.3 (knightmetal) | 34.7 (gatling) | 11.9 (9) | 71.5 (metal_golem (modulargolems:netherite) x2) | 63 (11+28+24) | 29 (34.8) |
+| 7 | 73.0 (sharpness 3; epic) | 3.02 | 21.9 (starsteel) | 35.9 (gatling) | 12.9 (10) | 73.9 (metal_golem (modulargolems:sculk) x2) | 69 (11+28+30) | 29 (34.8) |
+| 8 | 98.3 (sharpness 3; epic) | 2.65 | 23.6 (enderite) | 37.2 (gatling) | 13.4 (10) | 102.2 (metal_golem (legendary_monsters:obliterator) x2) | 72 (12+29+31) | 33.5 (40.2) |
+| 9 | 141.6 (sharpness 3; epic) | 2.37 | 26.4 (moonhorn) | 38.6 (gatling) | 13.9 (10) | 159.4 (metal_golem (legendary_monsters:obliterator) x3) | 74 (12+30+32) | 33.5 (40.2) |
+| 10 | 149.6 (sharpness 3; epic) | 2.37 | 27.4 (moonhorn) | 40.1 (gatling) | 14.5 (10) | 165.4 (metal_golem (legendary_monsters:obliterator) x3) | 77 (12+31+33) | 33.5 (40.2) |
 
 Gap melee is the sword with its picks alone, gap bow the longbow alone: each class against the road (#2482).
 
@@ -105,7 +105,7 @@ Gap melee is the sword with its picks alone, gap bow the longbow alone: each cla
 | 1 | 19.4 / 12.3 | 1.57 | 0.98 | 1.32 | 0.48 | 1.33 | 1.33 |
 | 2 | 38.3 / 16.7 | 2.30 | 0.75 | 1.26 | 0.37 | 1.19 | 1.11 |
 | 3 | 45.7 / 22.5 | 2.03 | 0.58 | 0.97 | 0.29 | 1.19 | 1.11 |
-| 4 | 48.9 / 30.4 | 1.61 | 0.48 | 1.06 | 0.25 | 1.15 | 1.00 |
+| 4 | 49.0 / 30.4 | 1.61 | 0.48 | 1.06 | 0.25 | 1.15 | 1.00 |
 | 5 | 82.7 / 41.0 | 2.02 | 0.40 | 0.89 | 0.35 | 1.59 | 1.22 |
 | 6 | 130.4 / 55.3 | 2.36 | 0.31 | 1.06 | 0.29 | 1.48 | 1.02 |
 | 7 | 146.9 / 74.7 | 1.97 | 0.32 | 0.98 | 0.29 | 1.23 | 0.85 |
@@ -117,7 +117,6 @@ Later gear: prefab plans opening by act 0: 5, 1: 23, 2: 23, 3: 24, 4: 8, 5: 22, 
 
 ## Not counted yet
 
-- Create Gunsmithing's guns (numbers in code, not read)
 - Tinkers arrows' own heads and fletching
 - spells other than the reference bolt, and schools' damage types
 - Apotheosis gems and enchanting

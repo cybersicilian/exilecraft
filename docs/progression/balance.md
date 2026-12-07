@@ -114,8 +114,9 @@ table now sets this all-in kit (the best single damage source plus constructs) a
 - **With them, damage is on or above the road at every act** (all-in gap 1.3 to 2.4, against plain 0.12 at Act 10).
   The road's damage target is met by affixes and constructs, not by materials. Constructs are the biggest late
   source (two to three golems, 70-165 DPS from Act 6), so summoning is the archetype to watch in boss trials.
-- **Guns jump early.** The blunderbuss (a gun plan at Act 2) gives about 29 DPS, twice the road at Act 2; Iron's
-  Artifice numbers are recorded from its code, and whether its damage is per pellet is not certain. Bows lag
+- **Guns jump early.** The blunderbuss (a gun plan at Act 2) gives about 29 DPS, twice the road at Act 2. Its 22 is
+  the whole shot, settled from the code (#2623): 8 pellets share it and all of them land at point blank. From Act 4
+  Create Gunsmithing's gatling is the best gun open (32 to 40 DPS); all four of its guns are read now. Bows lag
   every other source (6 to 23 DPS), so plain archery needs its verbs (the broadhead, Gale limb, Displace) or a limb
   ladder.
 - **Health falls off the road late.** Hearts reach 33.5 by Act 8 (hearty accessories only: no species or implant
@@ -126,7 +127,7 @@ table now sets this all-in kit (the best single damage source plus constructs) a
 - **Later gear:** starsteel is a Tinkers material (Act 7); platinum and tungsten are not yet. Prefab plans open in
   every act, fewest in Acts 7, 9 and 10 (four each).
 
-Still not counted (the output's "still_owed"): Create Gunsmithing's guns, Tinkers arrows' own heads, other spells
+Still not counted (the output's "still_owed"): Tinkers arrows' own heads, other spells
 and schools, gems and enchanting, the verbs of trophy parts and Artefacts, and Paraglider's Heart Containers.
 
 **Each class on the road (#2482, 2026-12-07).** Like Terraria's, the road is met by each class alone, not by the sum:

@@ -1,0 +1,343 @@
+{
+  "_note": "Written by tools/progression/yardstick_owed.py --record from the jars named here (#2623): the values the yardstick's owed columns read, so its check needs no jars. Do not edit; re-record when a jar or a pick changes.",
+  "apotheosis": {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "files": {
+      "data/apotheosis/rarities/common.json": {
+        "weights": {
+          "haven": {
+            "weight": 600
+          },
+          "frontier": {
+            "weight": 290
+          },
+          "ascent": {
+            "weight": 100
+          },
+          "summit": {
+            "weight": 0
+          },
+          "pinnacle": {
+            "weight": 0
+          }
+        },
+        "rules": [
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": null
+          }
+        ]
+      },
+      "data/apotheosis/rarities/uncommon.json": {
+        "weights": {
+          "haven": {
+            "quality": 2.5,
+            "weight": 360
+          },
+          "frontier": {
+            "weight": 600
+          },
+          "ascent": {
+            "weight": 300
+          },
+          "summit": {
+            "weight": 120
+          },
+          "pinnacle": {
+            "weight": 0
+          }
+        },
+        "rules": [
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": null
+          },
+          {
+            "affix_type": null
+          }
+        ]
+      },
+      "data/apotheosis/rarities/rare.json": {
+        "weights": {
+          "haven": {
+            "quality": 5.0,
+            "weight": 40
+          },
+          "frontier": {
+            "quality": 5.0,
+            "weight": 100
+          },
+          "ascent": {
+            "quality": 2.5,
+            "weight": 500
+          },
+          "summit": {
+            "quality": 2.5,
+            "weight": 290
+          },
+          "pinnacle": {
+            "weight": 100
+          }
+        },
+        "rules": [
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": "basic_effect"
+          },
+          {
+            "affix_type": null
+          },
+          {
+            "affix_type": null
+          },
+          {
+            "affix_type": null
+          }
+        ]
+      },
+      "data/apotheosis/rarities/epic.json": {
+        "weights": {
+          "haven": {
+            "weight": 0
+          },
+          "frontier": {
+            "weight": 10
+          },
+          "ascent": {
+            "quality": 5.0,
+            "weight": 100
+          },
+          "summit": {
+            "quality": 5.0,
+            "weight": 540
+          },
+          "pinnacle": {
+            "quality": 2.5,
+            "weight": 650
+          }
+        },
+        "rules": [
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": "basic_effect"
+          },
+          {
+            "affix_type": null
+          },
+          {
+            "affix_type": "ability"
+          },
+          {
+            "affix_type": null
+          },
+          {
+            "affix_type": null
+          }
+        ]
+      },
+      "data/apotheosis/rarities/mythic.json": {
+        "weights": {
+          "haven": {
+            "weight": 0
+          },
+          "frontier": {
+            "weight": 0
+          },
+          "ascent": {
+            "weight": 0
+          },
+          "summit": {
+            "quality": 5.0,
+            "weight": 50
+          },
+          "pinnacle": {
+            "quality": 10.0,
+            "weight": 250
+          }
+        },
+        "rules": [
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": "stat"
+          },
+          {
+            "affix_type": "basic_effect"
+          },
+          {
+            "affix_type": "basic_effect"
+          },
+          {
+            "affix_type": "ability"
+          },
+          {
+            "affix_type": null
+          },
+          {
+            "affix_type": null
+          }
+        ]
+      },
+      "data/apotheosis/affixes/melee/attribute/violent.json": {
+        "values": {
+          "apotheosis:common": {
+            "min": 2.0,
+            "max": 3.0,
+            "step": 0.25
+          },
+          "apotheosis:uncommon": {
+            "min": 2.0,
+            "max": 3.0,
+            "step": 0.25
+          },
+          "apotheosis:rare": {
+            "min": 3.0,
+            "max": 5.0,
+            "step": 0.25
+          },
+          "apotheosis:epic": {
+            "min": 4.0,
+            "max": 6.0,
+            "step": 0.25
+          },
+          "apotheosis:mythic": {
+            "min": 5.0,
+            "max": 8.0,
+            "step": 0.25
+          }
+        }
+      },
+      "data/apotheosis/affixes/melee/attribute/graceful.json": {
+        "values": {
+          "apotheosis:common": {
+            "min": 0.15,
+            "max": 0.25
+          },
+          "apotheosis:uncommon": {
+            "min": 0.2,
+            "max": 0.3
+          },
+          "apotheosis:rare": {
+            "min": 0.2,
+            "max": 0.35
+          },
+          "apotheosis:epic": {
+            "min": 0.25,
+            "max": 0.5
+          },
+          "apotheosis:mythic": {
+            "min": 0.4,
+            "max": 0.85
+          }
+        }
+      },
+      "data/apotheosis/affixes/melee/attribute/murderous.json": {
+        "values": {
+          "apotheosis:rare": {
+            "min": 0.15,
+            "max": 0.43
+          },
+          "apotheosis:epic": {
+            "min": 0.18,
+            "max": 0.48
+          },
+          "apotheosis:mythic": {
+            "min": 0.25,
+            "max": 0.55
+          }
+        }
+      },
+      "data/apotheosis/affixes/ranged/attribute/elven.json": {
+        "values": {
+          "apotheosis:common": {
+            "min": 0.15,
+            "max": 0.2
+          },
+          "apotheosis:uncommon": {
+            "min": 0.15,
+            "max": 0.25
+          },
+          "apotheosis:rare": {
+            "min": 0.2,
+            "max": 0.3
+          },
+          "apotheosis:epic": {
+            "min": 0.25,
+            "max": 0.35
+          },
+          "apotheosis:mythic": {
+            "min": 0.25,
+            "max": 0.4
+          }
+        }
+      }
+    }
+  },
+  "modulargolems": {
+    "jar": "modulargolems-3.2.1.jar",
+    "stats": {
+      "legendary_monsters:obliterator": {
+        "modulargolems:attack": 40.0,
+        "modulargolems:attack_knockback": 1.0,
+        "modulargolems:dynamic_reduction": 2.0,
+        "modulargolems:knockback_resistance": 2.0,
+        "modulargolems:max_health": 450.0,
+        "modulargolems:sweep": 2.0
+      },
+      "modulargolems:copper": {
+        "modulargolems:attack": 10.0,
+        "modulargolems:max_health": 50.0
+      },
+      "modulargolems:iron": {
+        "modulargolems:attack": 15.0,
+        "modulargolems:max_health": 100.0
+      },
+      "modulargolems:netherite": {
+        "modulargolems:attack": 30.0,
+        "modulargolems:knockback_resistance": 1.0,
+        "modulargolems:max_health": 300.0,
+        "modulargolems:sweep": 2.0,
+        "modulargolems:weight": -0.4
+      },
+      "modulargolems:sculk": {
+        "modulargolems:attack": 30.0,
+        "modulargolems:knockback_resistance": 1.0,
+        "modulargolems:max_health": 500.0,
+        "modulargolems:speed": 0.5
+      },
+      "twilightforest:knightmetal": {
+        "modulargolems:attack": 20.0,
+        "modulargolems:knockback_resistance": 1.0,
+        "modulargolems:max_health": 300.0,
+        "modulargolems:weight": -0.4
+      }
+    }
+  }
+}

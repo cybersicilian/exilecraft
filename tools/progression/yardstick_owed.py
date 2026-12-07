@@ -3,21 +3,26 @@
 Read by tools/progression/yardstick.py. Each column is worked from data where the data exists, and from the act's
 usual picks (budgets.json "owed") where a choice is the player's:
 - modifiers and affixes: Tinkers' modifier stat boosts (the Neo Tinkers jar) at the act's usual levels, and Apotheosis
-  affixes (the Apotheosis jar in pack-run/server/mods) at the act's most likely rarity for its world tier;
-- ranged: a Tinkers longbow of the act's best limb, and the best gun plan open (Iron's Artifice numbers, recorded);
+  affixes at the act's most likely rarity for its world tier;
+- ranged: a Tinkers longbow of the act's best limb, and the best gun plan open (Iron's Artifice and Create
+  Gunsmithing numbers, recorded in budgets.json "guns");
 - magic: the act's reference bolt at its spell level (Iron's Spells numbers, recorded) with Channeling;
-- summoning: the act's usual construct from Modular Golems' material stats (its jar), with Summoning;
+- summoning: the act's usual construct from Modular Golems' material stats, with Summoning;
 - healing per minute: food, the Mending flask (Exile Core's alchemy roster) and the Warding heal;
 - hearts: species and implant data, hearty accessory affixes and the Vigor flask;
 - later gear: prefab plans opening each act and the named metals that are not Tinkers materials yet.
-A jar that is not on disk leaves its numbers out (None) rather than guessing.
+Apotheosis and Modular Golems values come from jar_values.json beside budgets.json, so the check gives the same answer
+on every machine (#2623). `python3 tools/progression/yardstick_owed.py --record` rewrites that file from the jars in
+pack-run/server/mods (budgets.json "apotheosis_jar", "modulargolems_jar"): only the rarity weights, the affixes the
+picks name and the golem materials' stats. A value missing there is left out (None) rather than guessed.
 """
-import glob, json, math, os, zipfile
+import glob, json, math, os, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile")
 TINKERS = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/data")
 RARITIES = ("common", "uncommon", "rare", "epic", "mythic")
+JAR_VALUES = os.path.join(ROOT, "docs/progression/balance/jar_values.json")
 
 
 def jar(pattern):
@@ -26,8 +31,11 @@ def jar(pattern):
 
 
 def zjson(path, name):
+    """A JSON file from a jar, or from recorded files (a dict of name -> JSON, jar_values.json's)."""
     if not path:
         return None
+    if isinstance(path, dict):
+        return path.get(name)
     with zipfile.ZipFile(path) as z:
         return json.loads(z.read(name)) if name in z.namelist() else None
 
@@ -199,14 +207,9 @@ def later_gear(stats, opened, cfg):
 
 def columns(rows, stats, opened, sword, cfg, levels, bonus, tinkers_jar):
     """The owed columns for every act's row, the later gear, and the jars read."""
-    o = cfg["owed"]
-    apoth, golem_jar = jar(o["apotheosis_jar"]), jar(o["modulargolems_jar"])
-    golems = {}
-    if golem_jar:
-        with zipfile.ZipFile(golem_jar) as z:
-            for n in z.namelist():
-                if "/modulargolems_config/materials/" in n and n.endswith(".json"):
-                    golems.update(json.loads(z.read(n)).get("stats", {}))
+    rec = json.load(open(JAR_VALUES, encoding="utf-8")) if os.path.exists(JAR_VALUES) else {}
+    apoth = rec.get("apotheosis", {}).get("files") or None
+    golems = rec.get("modulargolems", {}).get("stats", {})
     roster = json.load(open(os.path.join(CORE, "alchemy_effects/roster.json"), encoding="utf-8"))["effects"]
     out = []
     for row in rows:
@@ -217,6 +220,43 @@ def columns(rows, stats, opened, sword, cfg, levels, bonus, tinkers_jar):
                     "magic": magic(act, cfg, bonus, level), "summoning": summoning(act, cfg, golems, bonus, level),
                     "healing": healing(act, cfg, roster, bonus, level), "hearts": hearts(act, cfg, roster, apoth)})
     prefabs, metals = later_gear(stats, opened, cfg)
-    read = {"apotheosis": os.path.basename(apoth) if apoth else None,
-            "modulargolems": os.path.basename(golem_jar) if golem_jar else None}
+    read = {"apotheosis": rec.get("apotheosis", {}).get("jar"), "modulargolems": rec.get("modulargolems", {}).get("jar")}
     return out, {"prefab_plans_by_act": {str(k): v for k, v in sorted(prefabs.items())}, "metals": metals}, read
+
+
+def record():
+    """Reads what the owed columns need from the Apotheosis and Modular Golems jars into jar_values.json."""
+    o = json.load(open(os.path.join(ROOT, "docs/progression/balance/budgets.json"), encoding="utf-8"))["owed"]
+    apoth, golem_jar = jar(o["apotheosis_jar"]), jar(o["modulargolems_jar"])
+    if not apoth or not golem_jar:
+        sys.exit(f"jars missing: {o['apotheosis_jar']} {apoth}, {o['modulargolems_jar']} {golem_jar}")
+    files = {}
+    for r in RARITIES:
+        name = f"data/apotheosis/rarities/{r}.json"
+        d = zjson(apoth, name)
+        if d:
+            files[name] = {"weights": d["weights"], "rules": [{"affix_type": x.get("affix_type")} for x in d["rules"]]}
+    for a in o["melee_affixes"] + o["ranged_affixes"] + [o["accessory_affix"]]:
+        ns, path = a.split(":")
+        name = f"data/{ns}/affixes/{path}.json"
+        d = zjson(apoth, name)
+        if d:
+            files[name] = {"values": d["values"]}
+    wanted = {c["material"] for c in o["constructs"].values() if isinstance(c, dict)}
+    golems = {}
+    with zipfile.ZipFile(golem_jar) as z:
+        for n in sorted(z.namelist()):
+            if "/modulargolems_config/materials/" in n and n.endswith(".json"):
+                golems.update({k: v for k, v in json.loads(z.read(n)).get("stats", {}).items() if k in wanted})
+    out = {"_note": "Written by tools/progression/yardstick_owed.py --record from the jars named here (#2623): the "
+                    "values the yardstick's owed columns read, so its check needs no jars. Do not edit; re-record "
+                    "when a jar or a pick changes.",
+           "apotheosis": {"jar": os.path.basename(apoth), "files": files},
+           "modulargolems": {"jar": os.path.basename(golem_jar), "stats": dict(sorted(golems.items()))}}
+    with open(JAR_VALUES, "w", encoding="utf-8") as f:
+        f.write(json.dumps(out, indent=2) + "\n")
+    print(f"recorded {len(files)} Apotheosis files and {len(golems)} golem materials into {os.path.relpath(JAR_VALUES, ROOT)}")
+
+
+if __name__ == "__main__" and "--record" in sys.argv:
+    record()

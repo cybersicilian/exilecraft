@@ -52,7 +52,7 @@
     "_ranged_modifiers": "power takes ichor slime crystals (Act 5)",
     "ranged_modifiers": {"0": {}, "5": {"power": 2}, "7": {"power": 3}},
     "ranged_affixes": ["apotheosis:ranged/attribute/elven"],
-    "_guns": "Iron's Artifice 1.2.0's gun profiles (io.redspace.irons_artifice.gun.Guns, read with javap; damage per shot, magazine, ticks between shots, reload ticks). Create Gunsmithing keeps its numbers in code too and is not read yet: its plans are listed as guns_not_read",
+    "_guns": "Iron's Artifice 1.2.0's gun profiles (io.redspace.irons_artifice.gun.Guns, read with javap; damage per shot, magazine, ticks between shots, reload ticks). The blunderbuss's 22 is the whole shot, not a pellet: it fires 8 pellets (projectileCount), each doing damage x speed factor / projectile count (Bullet.resolveDamage), and every pellet lands since a bullet hit clears the target's invulnerability (ServerEvents.onDamage); so 22 at point blank with all 8 on, less as the shot spreads (#2623). Create Gunsmithing 1.4.9's guns are data (data/cgs/weapons/*.json on NTGL 3.2.0, read #2623) with the first listed ammo: rate is ticks between shots, damage is the whole shot (NTGL divides it over projectileAmount, ProjectileEntity.getDamage) and every hit clears invulnerability. Nailgun: plain nails 5 (steel 8), 40 a load refilled 10 at a time (15 + 4 x 15 + 20 ticks). Gatling: 8 (piercing 12). Blazegun: 2 a fireball every 3 ticks, 200 of its 20000 fuel a shot (100 shots), fire on top not counted. Launcher: a rocket's 5 on impact plus its 20 explosion at the centre (radius 4), 4 a load",
     "guns": {
       "irons_artifice:flintlock": {"damage": 20.0, "magazine": 1, "fire_delay_ticks": 1, "reload_ticks": 40},
       "irons_artifice:musket": {"damage": 18.0, "magazine": 1, "fire_delay_ticks": 1, "reload_ticks": 60},
@@ -60,7 +60,11 @@
       "irons_artifice:six_shooter": {"damage": 8.0, "magazine": 6, "fire_delay_ticks": 3, "reload_ticks": 20},
       "irons_artifice:blunderbuss": {"damage": 22.0, "magazine": 2, "fire_delay_ticks": 1, "reload_ticks": 30},
       "irons_artifice:arquebus": {"damage": 12.0, "magazine": 4, "fire_delay_ticks": 20, "reload_ticks": 50},
-      "irons_artifice:clockwork_rifle": {"damage": 7.0, "magazine": 10, "fire_delay_ticks": 4, "reload_ticks": 30}
+      "irons_artifice:clockwork_rifle": {"damage": 7.0, "magazine": 10, "fire_delay_ticks": 4, "reload_ticks": 30},
+      "cgs:nailgun": {"damage": 5.0, "magazine": 40, "fire_delay_ticks": 2, "reload_ticks": 95},
+      "cgs:gatling": {"damage": 8.0, "magazine": 100, "fire_delay_ticks": 5, "reload_ticks": 50},
+      "cgs:blazegun": {"damage": 2.0, "magazine": 100, "fire_delay_ticks": 3, "reload_ticks": 40},
+      "cgs:launcher": {"damage": 25.0, "magazine": 4, "fire_delay_ticks": 4, "reload_ticks": 70}
     },
     "_magic": "the reference bolt: Iron's Spells 3.16.4 firebolt (FireboltSpell, javap): power 12 + 1 a level, damage half the power, 1 s cooldown, mana 10 + 2 a level, a 100-mana bar. Spell level by act follows the ink (magic-by-act: common 1, uncommon 2, rare 3, epic 5, legendary 7) at the top of its rarity band",
     "magic": {"reference_spell": "irons_spellbooks:firebolt", "base_power": 12, "power_per_level": 1, "damage_per_power": 0.5,

@@ -5,7 +5,6 @@
     "modulargolems": "modulargolems-3.2.1.jar"
   },
   "still_owed": [
-    "Create Gunsmithing's guns (numbers in code, not read)",
     "Tinkers arrows' own heads and fletching",
     "spells other than the reference bolt, and schools' damage types",
     "Apotheosis gems and enchanting",
@@ -177,12 +176,7 @@
           "power": 0,
           "affix": null,
           "dps": 4.82,
-          "guns_not_read": [
-            "cgs:blazegun",
-            "cgs:gatling",
-            "cgs:launcher",
-            "cgs:nailgun"
-          ]
+          "guns_not_read": []
         },
         "magic": {
           "spell_level": 0,
@@ -361,12 +355,7 @@
           "power": 0,
           "affix": 0.175,
           "dps": 10.0,
-          "guns_not_read": [
-            "cgs:blazegun",
-            "cgs:gatling",
-            "cgs:launcher",
-            "cgs:nailgun"
-          ]
+          "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
@@ -549,12 +538,7 @@
           "power": 0,
           "affix": 0.2,
           "dps": 28.89,
-          "guns_not_read": [
-            "cgs:blazegun",
-            "cgs:gatling",
-            "cgs:launcher",
-            "cgs:nailgun"
-          ]
+          "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
@@ -736,12 +720,7 @@
           "power": 0,
           "affix": 0.2,
           "dps": 29.58,
-          "guns_not_read": [
-            "cgs:blazegun",
-            "cgs:gatling",
-            "cgs:launcher",
-            "cgs:nailgun"
-          ]
+          "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
@@ -919,18 +898,13 @@
             "dps": 7.61
           },
           "gun": {
-            "gun": "irons_artifice:blunderbuss",
-            "dps": 30.56
+            "gun": "cgs:gatling",
+            "dps": 32.32
           },
           "power": 0,
           "affix": 0.25,
-          "dps": 30.56,
-          "guns_not_read": [
-            "cgs:blazegun",
-            "cgs:gatling",
-            "cgs:launcher",
-            "cgs:nailgun"
-          ]
+          "dps": 32.32,
+          "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
@@ -1109,18 +1083,13 @@
             "dps": 14.48
           },
           "gun": {
-            "gun": "irons_artifice:blunderbuss",
-            "dps": 31.67
+            "gun": "cgs:gatling",
+            "dps": 33.5
           },
           "power": 2,
           "affix": 0.25,
-          "dps": 31.67,
-          "guns_not_read": [
-            "cgs:blazegun",
-            "cgs:gatling",
-            "cgs:launcher",
-            "cgs:nailgun"
-          ]
+          "dps": 33.5,
+          "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
@@ -1300,18 +1269,13 @@
             "dps": 16.27
           },
           "gun": {
-            "gun": "irons_artifice:blunderbuss",
-            "dps": 32.78
+            "gun": "cgs:gatling",
+            "dps": 34.67
           },
           "power": 2,
           "affix": 0.3,
-          "dps": 32.78,
-          "guns_not_read": [
-            "cgs:blazegun",
-            "cgs:gatling",
-            "cgs:launcher",
-            "cgs:nailgun"
-          ]
+          "dps": 34.67,
+          "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
@@ -1491,18 +1455,13 @@
             "dps": 21.85
           },
           "gun": {
-            "gun": "irons_artifice:blunderbuss",
-            "dps": 33.89
+            "gun": "cgs:gatling",
+            "dps": 35.85
           },
           "power": 3,
           "affix": 0.3,
-          "dps": 33.89,
-          "guns_not_read": [
-            "cgs:blazegun",
-            "cgs:gatling",
-            "cgs:launcher",
-            "cgs:nailgun"
-          ]
+          "dps": 35.85,
+          "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
@@ -1682,18 +1641,13 @@
             "dps": 23.56
           },
           "gun": {
-            "gun": "irons_artifice:blunderbuss",
-            "dps": 35.14
+            "gun": "cgs:gatling",
+            "dps": 37.17
           },
           "power": 3,
           "affix": 0.3,
-          "dps": 35.14,
-          "guns_not_read": [
-            "cgs:blazegun",
-            "cgs:gatling",
-            "cgs:launcher",
-            "cgs:nailgun"
-          ]
+          "dps": 37.17,
+          "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
@@ -1870,18 +1824,13 @@
             "dps": 26.37
           },
           "gun": {
-            "gun": "irons_artifice:blunderbuss",
-            "dps": 36.53
+            "gun": "cgs:gatling",
+            "dps": 38.64
           },
           "power": 3,
           "affix": 0.3,
-          "dps": 36.53,
-          "guns_not_read": [
-            "cgs:blazegun",
-            "cgs:gatling",
-            "cgs:launcher",
-            "cgs:nailgun"
-          ]
+          "dps": 38.64,
+          "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
@@ -2058,18 +2007,13 @@
             "dps": 27.38
           },
           "gun": {
-            "gun": "irons_artifice:blunderbuss",
-            "dps": 37.92
+            "gun": "cgs:gatling",
+            "dps": 40.11
           },
           "power": 3,
           "affix": 0.3,
-          "dps": 37.92,
-          "guns_not_read": [
-            "cgs:blazegun",
-            "cgs:gatling",
-            "cgs:launcher",
-            "cgs:nailgun"
-          ]
+          "dps": 40.11,
+          "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
@@ -2384,7 +2328,7 @@
       "effective_health_now": 43.5,
       "damage_gap": 0.48,
       "health_gap": 1.0,
-      "dps_all_in": 48.9,
+      "dps_all_in": 49.0,
       "damage_gap_all_in": 1.61,
       "health_gap_all_in": 1.15,
       "damage_gap_melee": 1.06,
