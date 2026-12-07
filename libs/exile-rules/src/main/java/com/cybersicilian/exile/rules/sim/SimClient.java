@@ -98,6 +98,12 @@ public final class SimClient implements SimService, AutoCloseable {
     private Status status;
     private RealmState records;
     private boolean closed;
+    /**
+     * Something was asked since the worker last looked (a spec, a report, a look). The worker reads what to do, then talks
+     * to the database unlocked, then sleeps: a notify in between would be lost and it would sleep through the ask, so
+     * the ask is kept here until a sleep sees it.
+     */
+    private boolean poked;
 
     // The worker's own.
     private SimWire wire;
@@ -131,7 +137,7 @@ public final class SimClient implements SimService, AutoCloseable {
     public synchronized void make(Spec s) {
         if (taken >= 0 || spec != null) return;
         spec = s;
-        notifyAll();
+        poke();
     }
 
     @Override
@@ -176,7 +182,7 @@ public final class SimClient implements SimService, AutoCloseable {
         if (status.state() != State.LIVE) return CompletableFuture.completedFuture(List.of());
         Look l = new Look(from, to, new CompletableFuture<>());
         looks.add(l);
-        notifyAll();
+        poke();
         return l.answer();
     }
 
@@ -215,7 +221,7 @@ public final class SimClient implements SimService, AutoCloseable {
     private synchronized void report(Pending p) {
         if (taken < 0) return;
         outbox.add(p);
-        notifyAll();
+        poke();
     }
 
     private synchronized Arrived take() {
@@ -268,9 +274,16 @@ public final class SimClient implements SimService, AutoCloseable {
         }
     }
 
-    /** Sleeps; a new report cuts an idle sleep short. False once closed. */
+    /** Wakes the worker, or keeps its next sleep from starting. */
+    private synchronized void poke() {
+        poked = true;
+        notifyAll();
+    }
+
+    /** Sleeps; a new ask cuts an idle sleep short, and one made while the worker was busy skips it. False once closed. */
     private synchronized boolean sleep(long ms) {
-        boolean more = opened && status.state() == State.LIVE && (sent < outbox.size() || !looks.isEmpty());
+        boolean more = poked || opened && status.state() == State.LIVE && (sent < outbox.size() || !looks.isEmpty());
+        poked = false;
         try {
             if (!closed && ms > 0 && !more) wait(ms == Long.MAX_VALUE ? 0 : ms);
         } catch (InterruptedException e) {
