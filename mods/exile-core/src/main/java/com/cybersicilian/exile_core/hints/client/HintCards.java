@@ -186,6 +186,17 @@ public final class HintCards {
         return b.toString();
     }
 
+    /** The process of the newest card still standing, for hold H (#2631); null when no process card stands. */
+    @javax.annotation.Nullable
+    static Process standing() {
+        Process newest = null;
+        for (Deque<Card> queue : CARDS.values()) {
+            Card c = queue.peekFirst();
+            if (c != null && c.process != null && c.doneAt < 0) newest = c.process;
+        }
+        return newest;
+    }
+
     static void arrive(HintTip tip) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;

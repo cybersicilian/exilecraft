@@ -4,7 +4,8 @@
 Each scene's .nbt goes beside scenes.json: the ground layers plus every block a beat shows, in its first state (later
 states are set as the scene plays, compat/ponder/ProcessScene.java). A cell belongs to the first entry naming it, and
 a ground cell a beat shows is left out of the ground, the same rule the Java applies. The text is the process card's:
-exile_core.ponder.<scene>.header is the process name and .text_<N> its step N, so a scene says what the card says.
+exile_core.ponder.<scene>.header is the process name and the text lines its steps, in order, so a scene says what the
+card says. A beat with a why-mark adds one line after its step's: the mark's two-word name and the scene's say line.
 
     gen_ponder.py                      write the schematics; print the lang lines
     gen_ponder.py --lang out.json      also write the lang lines to out.json
@@ -31,6 +32,19 @@ LANG = ASSETS / "lang" / "en_us.json"
 PROCESSES = ASSETS / "exile_processes"
 
 Pos = tuple[int, int, int]
+# The why-marks (cue/Why.java), whose two-word names (exile_core.why.<mark>) head a beat's why line.
+WHY = {"missing", "wrong_tool", "heat", "wet", "full", "empty", "unskilled", "place", "time", "owned", "busy",
+       "choose", "done", "turned"}
+# Ponder index tags, one per process family, until their lines are in en_us.json.
+TAGS = {
+    "hand": ("By hand", "Work done with your hands, clay and a fire"),
+    "metal": ("Metalwork", "Smelting ore and working metal"),
+    "food": ("Cooking", "Cooking and brewing at the hearth"),
+    "science": ("Science", "Chemistry, alchemy and the arcane at their benches"),
+    "storage": ("Storage", "Keeping, counting and handing out stock"),
+    "power": ("Power", "Wiring, pollution and defences"),
+    "town": ("Town", "Trade, accounts and memorials"),
+}
 
 
 def parse_state(text: str) -> tuple[str, dict[str, str]]:
@@ -104,8 +118,21 @@ def problems(scenes: dict, lang: dict) -> list[str]:
         for n in range(1, len(scene["beats"]) + 1):
             if f"exile_core.process.{proc}.step.{n}" not in lang:
                 bad.append(f"{sid}: no card line for step {n}")
-        plate = scene["plate"]
+        plate, shown, ground = scene["plate"], claims(scene), len(scene["ground"])
+        for state in [*scene["ground"], *(e["id"] for b in scene["beats"] for k in ("show", "set") for e in b.get(k, []))]:
+            name = parse_state(state)[0]
+            ns, path = name.split(":", 1)
+            if ns.startswith("exile_") and not glob.glob(str(ROOT / "mods" / "*" / "src" / "main" / "resources" / "assets"
+                                                               / ns / "blockstates" / f"{path}.json")):
+                bad.append(f"{sid}: no block {name}")
         for n, beat in enumerate(scene["beats"], 1):
+            for entry in beat.get("set", []):
+                for c in cells(entry):
+                    if c[1] >= ground and (c not in shown or shown[c][0] > n) and entry["id"] != "minecraft:air":
+                        bad.append(f"{sid} beat {n}: sets {c}, which no beat so far shows, so it would not be seen")
+            why = beat.get("why")
+            if why and (why.get("mark") not in WHY or not why.get("say")):
+                bad.append(f"{sid} beat {n}: a why needs a mark ({', '.join(sorted(WHY))}) and a say line")
             for key in ("show", "set", "dig"):
                 for entry in beat.get(key, []):
                     for c in (cells(entry) if isinstance(entry, dict) else [tuple(entry)]):
@@ -126,12 +153,18 @@ def lang_lines(scenes: dict, lang: dict) -> dict[str, str]:
     for sid, scene in scenes.items():
         proc = scene.get("process", sid)
         out[f"exile_core.ponder.{sid}.header"] = lang.get(f"exile_core.process.{proc}", sid)
-        for n in range(1, len(scene["beats"]) + 1):
-            out[f"exile_core.ponder.{sid}.text_{n}"] = lang.get(f"exile_core.process.{proc}.step.{n}", "")
+        text = 0
+        for n, beat in enumerate(scene["beats"], 1):
+            text += 1
+            out[f"exile_core.ponder.{sid}.text_{text}"] = lang.get(f"exile_core.process.{proc}.step.{n}", "")
+            if beat.get("why"):  # the why-mark's line follows its step's, in the order ProcessScene shows them
+                text += 1
+                mark = lang.get(f"exile_core.why.{beat['why']['mark']}", beat["why"]["mark"])
+                out[f"exile_core.ponder.{sid}.text_{text}"] = f"{mark}: {beat['why']['say']}"
     for family in sorted({s["family"] for s in scenes.values()}):
-        out[f"exile_core.ponder.tag.{family}"] = lang.get(f"exile_core.ponder.tag.{family}", family.title())
-        out[f"exile_core.ponder.tag.{family}.description"] = lang.get(
-            f"exile_core.ponder.tag.{family}.description", "")
+        title, about = TAGS.get(family, (family.title(), ""))
+        out[f"exile_core.ponder.tag.{family}"] = lang.get(f"exile_core.ponder.tag.{family}", title)
+        out[f"exile_core.ponder.tag.{family}.description"] = lang.get(f"exile_core.ponder.tag.{family}.description", about)
     return out
 
 

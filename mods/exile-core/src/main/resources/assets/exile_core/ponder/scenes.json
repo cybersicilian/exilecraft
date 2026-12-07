@@ -1,96 +1,378 @@
 {
   "_doc": [
-    "Ponder scenes for the diegetic processes (#2544, docs/diegetic-tells.md layer 5). One scene per process; beat N is",
-    "the process card's step N, and its text is that step's line (lang exile_core.process.<process>.step.<N>, copied",
-    "to exile_core.ponder.<scene>.text_<N> by tools/diegetics/gen_ponder.py, which also writes each <scene>.nbt here).",
-    "plate: the square base's side. ground: one block per layer from y 0 (layer 0 is the base plate). A beat may",
-    "show blocks (a cell goes to the first entry naming it, and a ground cell a beat shows is left out of the ground),",
-    "dig a cell, set blocks to a new state, hide what earlier beats showed (by beat number), puff smoke at its focus, and show the hand: item, click",
-    "(right or left) and sneak. requires: a mod the scene needs; without it the scene is not registered.",
-    "Read by compat/ponder/ExilePonderPlugin; checked by gen_ponder.py --check."
+    "Ponder scenes for the diegetic processes (#2544, #2631; docs/diegetic-tells.md layer 5). One scene per process;",
+    "beat N is the process card's step N and says that step's line, copied to the lang by tools/diegetics/gen_ponder.py,",
+    "which also writes each <scene>.nbt here. plate: the square base's side. ground: one block per layer from y 0 (layer",
+    "0 is the base plate). A beat may show blocks (a cell goes to the first entry naming it, and a ground cell a beat",
+    "shows is left out of the ground), dig a cell, set shown blocks to a new state, hide what earlier beats showed (by",
+    "beat number), puff smoke at its focus, and show the hand: item, click (right or left) and sneak. why: a why-mark",
+    "(cue/Why) drawn where it would knock, with its two-word name and a say line, after the step's. requires: a mod the",
+    "scene needs; without it the scene is not registered. Read by compat/ponder/ExilePonderPlugin; checked by",
+    "gen_ponder.py --check."
   ],
   "scenes": {
     "pit_kiln": {
-      "family": "hand",
-      "components": ["exile_core:unfired_bricks", "exile_core:unfired_roof_shingles", "exile_core:unfired_clay_cauldron"],
-      "plate": 5,
-      "ground": ["minecraft:coarse_dirt", "minecraft:grass_block"],
+      "family": "hand", "components": ["exile_core:unfired_bricks", "exile_core:unfired_roof_shingles", "exile_core:unfired_clay_cauldron"], "plate": 5, "ground": ["minecraft:coarse_dirt", "minecraft:grass_block"],
       "beats": [
         {"dig": [[2, 1, 2]], "focus": [2, 1, 2], "click": "left"},
-        {"set": [{"id": "exile_core:pit_kiln[stage=0,lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2],
-         "item": "exile_core:unfired_bricks", "sneak": true},
-        {"set": [{"id": "exile_core:pit_kiln[stage=3,lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2],
-         "item": "minecraft:stick"},
-        {"set": [{"id": "exile_core:pit_kiln[stage=4,lit=true]", "at": [2, 1, 2]}], "focus": [2, 1, 2],
-         "item": "minecraft:flint_and_steel", "smoke": true},
+        {"set": [{"id": "exile_core:pit_kiln[stage=0,lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "item": "exile_core:unfired_bricks", "sneak": true},
+        {"set": [{"id": "exile_core:pit_kiln[stage=3,lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "item": "minecraft:stick"},
+        {"set": [{"id": "exile_core:pit_kiln[stage=4,lit=true]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "item": "minecraft:flint_and_steel", "smoke": true},
         {"set": [{"id": "exile_core:pit_kiln[stage=5,lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2]}
       ]
     },
     "charcoal_pit": {
-      "family": "hand",
-      "components": ["exile_core:charcoal_pile", "minecraft:charcoal"],
-      "plate": 5,
-      "ground": ["minecraft:coarse_dirt"],
+      "family": "hand", "components": ["exile_core:charcoal_pile", "minecraft:charcoal"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
       "beats": [
-        {"show": [{"id": "minecraft:oak_log[axis=y]", "from": [1, 1, 1], "to": [3, 2, 3]},
-                  {"id": "minecraft:oak_log[axis=y]", "at": [2, 3, 2]}],
-         "focus": [2, 3, 2], "item": "minecraft:oak_log"},
-        {"show": [{"id": "minecraft:dirt", "from": [0, 1, 0], "to": [4, 3, 4]}], "focus": [2, 3, 2],
-         "item": "minecraft:dirt"},
-        {"show": [{"id": "exile_core:charcoal_pit", "at": [2, 4, 2]}], "focus": [2, 4, 2],
-         "item": "minecraft:flint_and_steel", "smoke": true},
-        {"hide": [2, 3],
-         "set": [{"id": "exile_core:charcoal_pile", "from": [1, 1, 1], "to": [3, 2, 3]},
-                 {"id": "exile_core:charcoal_pile", "at": [2, 3, 2]}],
-         "focus": [2, 3, 2], "click": "left"}
+        {"show": [{"id": "minecraft:oak_log[axis=y]", "from": [1, 1, 1], "to": [3, 2, 3]}, {"id": "minecraft:oak_log[axis=y]", "at": [2, 3, 2]}], "focus": [2, 3, 2], "item": "minecraft:oak_log"},
+        {"show": [{"id": "minecraft:dirt", "from": [0, 1, 0], "to": [4, 3, 4]}], "focus": [2, 3, 2], "item": "minecraft:dirt"},
+        {"show": [{"id": "exile_core:charcoal_pit", "at": [2, 4, 2]}], "focus": [2, 4, 2], "item": "minecraft:flint_and_steel", "smoke": true},
+        {"hide": [2, 3], "set": [{"id": "exile_core:charcoal_pile", "from": [1, 1, 1], "to": [3, 2, 3]}, {"id": "exile_core:charcoal_pile", "at": [2, 3, 2]}], "focus": [2, 3, 2], "click": "left"}
       ]
     },
     "crucible": {
-      "family": "hand",
-      "components": ["exile_core:crucible", "exile_core:ingot_mould", "exile_core:pick_head_mould",
-                     "exile_core:axe_head_mould", "exile_core:blade_mould"],
-      "plate": 5,
-      "ground": ["minecraft:coarse_dirt"],
+      "family": "hand", "components": ["exile_core:crucible", "exile_core:ingot_mould", "exile_core:pick_head_mould", "exile_core:axe_head_mould", "exile_core:blade_mould"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
       "beats": [
-        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [1, 1, 2]},
-                  {"id": "exile_core:crucible", "at": [1, 2, 2]}], "focus": [1, 2, 2],
-         "item": "exile_core:crucible", "smoke": true},
-        {"focus": [1, 2, 2], "item": "exile_lapidary:native_copper"},
+        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [1, 1, 2]}, {"id": "exile_core:crucible", "at": [1, 2, 2]}], "focus": [1, 2, 2], "item": "exile_core:crucible", "smoke": true},
+        {"focus": [1, 2, 2], "item": "exile_lapidary:native_copper", "why": {"mark": "heat", "at": [1, 2, 2], "say": "on a cold fire it won't take the metal."}},
         {"set": [{"id": "minecraft:air", "at": [1, 2, 2]}], "focus": [1, 2, 2], "sneak": true},
-        {"show": [{"id": "exile_core:ingot_mould", "at": [3, 1, 2]}], "focus": [3, 1, 2],
-         "item": "exile_core:crucible", "smoke": true},
+        {"show": [{"id": "exile_core:ingot_mould", "at": [3, 1, 2]}], "focus": [3, 1, 2], "item": "exile_core:crucible", "smoke": true},
         {"focus": [3, 1, 2]}
       ]
     },
     "blast_furnace": {
-      "family": "metal",
-      "components": ["exile_core:blast_furnace", "exile_core:bellows"],
-      "plate": 5,
-      "ground": ["minecraft:stone_bricks"],
+      "family": "metal", "components": ["exile_core:blast_furnace", "exile_core:bellows"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_core:blast_furnace[facing=south,heat=0]", "at": [2, 1, 2]},
-                  {"id": "minecraft:air", "from": [2, 2, 2], "to": [2, 4, 2]},
-                  {"id": "minecraft:bricks", "from": [1, 2, 1], "to": [3, 4, 3]}],
-         "focus": [2, 4, 2], "item": "minecraft:bricks"},
+        {"show": [{"id": "exile_core:blast_furnace[facing=south,heat=0]", "at": [2, 1, 2]}, {"id": "minecraft:air", "from": [2, 2, 2], "to": [2, 4, 2]}, {"id": "minecraft:bricks", "from": [1, 2, 1], "to": [3, 4, 3]}], "focus": [2, 4, 2], "item": "minecraft:bricks"},
         {"focus": [2, 4, 2], "item": "tfmg:coal_coke"},
-        {"set": [{"id": "exile_core:blast_furnace[facing=south,heat=3]", "at": [2, 1, 2]}], "focus": [2, 1, 2],
-         "item": "exile_core:bellows", "smoke": true},
+        {"set": [{"id": "exile_core:blast_furnace[facing=south,heat=3]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "item": "exile_core:bellows", "smoke": true},
         {"set": [{"id": "exile_core:blast_furnace[facing=south,heat=0]", "at": [2, 1, 2]}], "focus": [2, 1, 2]}
       ]
     },
     "cooking_pot": {
-      "family": "food",
-      "requires": "farmersdelight",
-      "components": ["farmersdelight:cooking_pot"],
-      "plate": 5,
-      "ground": ["minecraft:stone_bricks"],
+      "family": "food", "requires": "farmersdelight", "components": ["farmersdelight:cooking_pot"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]},
-                  {"id": "farmersdelight:cooking_pot[facing=south]", "at": [2, 2, 2]}], "focus": [2, 2, 2],
-         "item": "farmersdelight:cooking_pot", "smoke": true},
+        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]}, {"id": "farmersdelight:cooking_pot[facing=south]", "at": [2, 2, 2]}], "focus": [2, 2, 2], "item": "farmersdelight:cooking_pot", "smoke": true},
         {"focus": [2, 2, 2], "item": "farmersdelight:onion"},
         {"focus": [2, 2, 2], "smoke": true},
         {"focus": [2, 2, 2], "item": "minecraft:bowl"}
+      ]
+    },
+    "kiln": {
+      "family": "metal", "components": ["exile_core:kiln_hatch"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:air", "at": [2, 2, 2]}, {"id": "exile_core:kiln_hatch[facing=south,lit=false]", "at": [2, 2, 3]}, {"id": "minecraft:bricks", "from": [1, 1, 1], "to": [3, 3, 3]}], "item": "minecraft:bricks", "focus": [2, 2, 3]},
+        {"item": "exile_core:unfired_bricks", "focus": [2, 2, 3]},
+        {"set": [{"id": "exile_core:kiln_hatch[facing=south,lit=true]", "at": [2, 2, 3]}], "item": "minecraft:flint_and_steel", "smoke": true, "why": {"mark": "place", "at": [2, 3, 2], "say": "a gap in the chamber lets the heat out."}, "focus": [2, 2, 3]},
+        {"set": [{"id": "exile_core:kiln_hatch[facing=south,lit=false]", "at": [2, 2, 3]}], "sneak": true, "focus": [2, 2, 3]}
+      ]
+    },
+    "forge": {
+      "family": "metal", "components": ["exile_tinkers:iron_anvil", "exile_tinkers:steel_anvil"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_tinkers:iron_anvil[facing=south]", "at": [2, 1, 2]}, {"id": "exile_tinkers:workpiece", "at": [2, 2, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [0, 1, 2]}], "item": "minecraft:iron_ingot", "focus": [2, 2, 2]},
+        {"set": [{"id": "minecraft:air", "at": [2, 2, 2]}], "sneak": true, "smoke": true, "focus": [0, 1, 2]},
+        {"set": [{"id": "exile_tinkers:workpiece", "at": [2, 2, 2]}], "item": "minecraft:flint", "why": {"mark": "heat", "at": [2, 2, 2], "say": "too cold to work: it can crack, so heat it again."}, "focus": [2, 2, 2]},
+        {"show": [{"id": "minecraft:water_cauldron[level=3]", "at": [4, 1, 2]}], "set": [{"id": "minecraft:air", "at": [2, 2, 2]}], "smoke": true, "focus": [4, 1, 2]}
+      ]
+    },
+    "vise": {
+      "family": "metal", "components": ["exile_tinkers:gunsmith_vise"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_tinkers:gunsmith_vise[facing=south]", "at": [2, 1, 2]}], "item": "exile_tinkers:throwing_knife", "focus": [2, 1, 2]},
+        {"item": "minecraft:lapis_lazuli", "focus": [2, 1, 2]},
+        {"item": "minecraft:flint", "focus": [2, 1, 2]},
+        {"sneak": true, "why": {"mark": "unskilled", "at": [2, 1, 2], "say": "below Gemcutting 20 the gem turns to dust."}, "focus": [2, 1, 2]}
+      ]
+    },
+    "assembly": {
+      "family": "metal", "requires": "tconstruct", "components": ["tconstruct:tinker_station"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "tconstruct:tinker_station", "at": [2, 1, 2]}], "sneak": true, "item": "tconstruct:pick_head", "focus": [2, 1, 2]},
+        {"item": "tconstruct:tool_handle", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]},
+        {"item": "minecraft:flint", "focus": [2, 1, 2]},
+        {"item": "minecraft:flint", "why": {"mark": "wrong_tool", "at": [2, 1, 2], "say": "hitting breaks the block; use the hammer."}, "focus": [2, 1, 2]}
+      ]
+    },
+    "salvage": {
+      "family": "metal", "requires": "tconstruct", "components": ["tconstruct:tinker_station"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "tconstruct:tinker_station", "at": [2, 1, 2]}], "sneak": true, "item": "tconstruct:pickaxe", "focus": [2, 1, 2]},
+        {"item": "minecraft:flint", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]}
+      ]
+    },
+    "knapping": {
+      "family": "hand", "components": ["minecraft:flint"], "plate": 5, "ground": ["minecraft:stone"],
+      "beats": [
+        {"show": [{"id": "exile_tinkers:knapping_surface", "at": [2, 1, 2]}], "sneak": true, "item": "minecraft:flint", "focus": [2, 1, 2]},
+        {"sneak": true, "focus": [2, 1, 2]},
+        {"item": "minecraft:flint", "why": {"mark": "done", "at": [2, 1, 2], "say": "a third strike inside the outline breaks the stone."}, "focus": [2, 1, 2]},
+        {"set": [{"id": "minecraft:air", "at": [2, 1, 2]}], "focus": [2, 1, 2]}
+      ]
+    },
+    "carving": {
+      "family": "hand", "components": ["minecraft:stick", "minecraft:bone"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_tinkers:carving", "at": [2, 1, 2]}], "sneak": true, "item": "minecraft:stick", "focus": [2, 1, 2]},
+        {"item": "farmersdelight:flint_knife", "focus": [2, 1, 2]},
+        {"sneak": true, "item": "minecraft:stick", "set": [{"id": "minecraft:air", "at": [2, 1, 2]}], "focus": [2, 1, 2]}
+      ]
+    },
+    "clay_forming": {
+      "family": "hand", "components": ["minecraft:clay_ball"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_core:clay_forming", "at": [2, 1, 2]}], "sneak": true, "item": "minecraft:clay_ball", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]},
+        {"item": "minecraft:clay_ball", "focus": [2, 1, 2]},
+        {"set": [{"id": "minecraft:air", "at": [2, 1, 2]}], "focus": [2, 1, 2]}
+      ]
+    },
+    "salt_pan": {
+      "family": "hand", "components": ["exile_core:salt_pan", "exile_core:sea_salt"], "plate": 5, "ground": ["minecraft:sand"],
+      "beats": [
+        {"show": [{"id": "exile_core:salt_pan", "at": [2, 1, 2]}], "item": "minecraft:water_bucket", "focus": [2, 1, 2]},
+        {"why": {"mark": "wet", "at": [2, 1, 2], "say": "rain stops it drying."}, "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]}
+      ]
+    },
+    "salt_line": {
+      "family": "hand", "components": ["exile_core:sea_salt"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_sapling", "at": [2, 1, 2]}, {"id": "exile_core:salt_line", "at": [1, 1, 1]}], "item": "exile_core:sea_salt", "focus": [1, 1, 1]},
+        {"show": [{"id": "exile_core:salt_line", "from": [1, 1, 1], "to": [3, 1, 3]}], "item": "exile_core:sea_salt", "focus": [3, 1, 3]},
+        {"item": "exile_core:sea_salt", "why": {"mark": "wet", "at": [1, 1, 1], "say": "rain washes the line away."}, "focus": [1, 1, 1]}
+      ]
+    },
+    "bow_drill": {
+      "family": "hand", "components": ["exile_core:bow_drill"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire[lit=false]", "at": [2, 1, 2]}], "item": "minecraft:stick", "focus": [2, 1, 2]},
+        {"set": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]}], "item": "exile_core:bow_drill", "smoke": true, "focus": [2, 1, 2]},
+        {"item": "minecraft:stick", "why": {"mark": "wet", "at": [2, 1, 2], "say": "rain puts it out."}, "focus": [2, 1, 2]}
+      ]
+    },
+    "stump": {
+      "family": "hand", "components": ["exile_core:oak_crafting_stump"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_log[axis=y]", "at": [2, 1, 2]}], "item": "farmersdelight:flint_knife", "focus": [2, 1, 2]},
+        {"set": [{"id": "exile_core:oak_crafting_stump[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:stick", "focus": [2, 1, 2]},
+        {"sneak": true, "focus": [2, 1, 2]},
+        {"item": "exile_commons:garnet_bead", "focus": [2, 1, 2]}
+      ]
+    },
+    "prep_table": {
+      "family": "food", "components": ["exile_core:prep_table"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:prep_table[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:wheat", "focus": [2, 1, 2]},
+        {"item": "exile_core:mortar_and_pestle", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]}
+      ]
+    },
+    "pickling": {
+      "family": "food", "components": ["exile_core:crock"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:crock", "at": [2, 1, 2]}], "item": "minecraft:potion", "focus": [2, 1, 2]},
+        {"set": [{"id": "exile_core:pickling_crock[sealed=false]", "at": [2, 1, 2]}], "item": "minecraft:carrot", "focus": [2, 1, 2]},
+        {"set": [{"id": "exile_core:pickling_crock[sealed=true]", "at": [2, 1, 2]}], "focus": [2, 1, 2]},
+        {"why": {"mark": "time", "at": [2, 1, 2], "say": "it stays shut until three days have passed."}, "focus": [2, 1, 2]}
+      ]
+    },
+    "larder": {
+      "family": "food", "components": ["exile_core:larder"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:oak_crafting_stump[facing=south]", "at": [1, 1, 2]}], "item": "exile_core:sea_salt", "focus": [1, 1, 2]},
+        {"show": [{"id": "exile_core:larder[facing=south]", "at": [3, 1, 2]}], "item": "minecraft:porkchop", "focus": [3, 1, 2]},
+        {"why": {"mark": "heat", "at": [3, 1, 2], "say": "warm days don't count toward the cure."}, "focus": [3, 1, 2]},
+        {"focus": [3, 1, 2]}
+      ]
+    },
+    "keg": {
+      "family": "food", "requires": "brewinandchewin", "components": ["brewinandchewin:keg"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "brewinandchewin:keg[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:water_bucket", "focus": [2, 1, 2]},
+        {"item": "minecraft:wheat", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]},
+        {"item": "brewinandchewin:tankard", "focus": [2, 1, 2]}
+      ]
+    },
+    "fermentation_barrel": {
+      "family": "food", "requires": "vinery", "components": ["vinery:fermentation_barrel"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "vinery:fermentation_barrel", "at": [2, 1, 2]}], "item": "vinery:apple_juice", "focus": [2, 1, 2]},
+        {"item": "minecraft:sugar", "focus": [2, 1, 2]},
+        {"item": "vinery:wine_bottle", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]}
+      ]
+    },
+    "tea_kettle": {
+      "family": "food", "requires": "herbalbrews", "components": ["herbalbrews:tea_kettle", "herbalbrews:copper_tea_kettle"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]}, {"id": "herbalbrews:tea_kettle", "at": [2, 2, 2]}], "item": "herbalbrews:tea_kettle", "smoke": true, "focus": [2, 2, 2]},
+        {"item": "minecraft:water_bucket", "focus": [2, 2, 2]},
+        {"item": "herbalbrews:green_tea_leaf", "focus": [2, 2, 2]},
+        {"focus": [2, 2, 2]}
+      ]
+    },
+    "stove": {
+      "family": "food", "requires": "farm_and_charm", "components": ["farm_and_charm:stove"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "farm_and_charm:stove", "at": [2, 1, 2]}], "item": "minecraft:charcoal", "focus": [2, 1, 2]},
+        {"item": "minecraft:wheat", "focus": [2, 1, 2]},
+        {"smoke": true, "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]}
+      ]
+    },
+    "cauldron": {
+      "family": "science", "components": ["exile_core:cauldron", "exile_core:clay_cauldron"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]}, {"id": "exile_core:cauldron", "at": [2, 2, 2]}], "item": "minecraft:water_bucket", "smoke": true, "focus": [2, 2, 2]},
+        {"item": "minecraft:sugar", "focus": [2, 2, 2]},
+        {"item": "exile_core:paddle", "focus": [2, 2, 2]},
+        {"item": "exile_core:bellows", "focus": [2, 2, 2]},
+        {"item": "minecraft:glass_bottle", "focus": [2, 2, 2]}
+      ]
+    },
+    "flame_test": {
+      "family": "science", "components": ["exile_core:roasting_hearth", "exile_core:cupel_hearth"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:roasting_hearth[facing=south]", "at": [2, 1, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [1, 1, 2]}], "item": "minecraft:flint_and_steel", "smoke": true, "focus": [1, 1, 2]},
+        {"item": "minecraft:glowstone_dust", "focus": [2, 1, 2]},
+        {"smoke": true, "focus": [2, 1, 2]}
+      ]
+    },
+    "lab": {
+      "family": "science", "components": ["exile_core:chemists_bench"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:chemists_bench", "at": [2, 1, 2]}, {"id": "exile_core:roasting_hearth[facing=south]", "at": [3, 1, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [3, 1, 3]}], "item": "minecraft:flint_and_steel", "smoke": true, "focus": [2, 1, 2]},
+        {"sneak": true, "focus": [2, 1, 2]},
+        {"item": "exile_core:bellows", "focus": [3, 1, 2]},
+        {"focus": [3, 1, 2]}
+      ]
+    },
+    "apothecary": {
+      "family": "science", "components": ["exile_core:alchemy_bench"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:alchemy_bench", "at": [2, 1, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [3, 1, 2]}, {"id": "exile_core:cauldron", "at": [3, 2, 2]}, {"id": "minecraft:chest[facing=south]", "at": [1, 1, 2]}], "smoke": true, "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]},
+        {"item": "minecraft:potion", "focus": [2, 1, 2]}
+      ]
+    },
+    "arcana": {
+      "family": "science", "components": ["exile_core:arcana_bench"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:arcana_bench[facing=south]", "at": [2, 1, 2]}, {"id": "minecraft:lectern[facing=south]", "at": [1, 1, 2]}, {"id": "minecraft:candle[candles=3,lit=true]", "at": [3, 1, 2]}], "item": "minecraft:candle", "focus": [2, 1, 2]},
+        {"item": "minecraft:paper", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]}
+      ]
+    },
+    "stockpile": {
+      "family": "storage", "components": ["exile_tinkers:cordage", "exile_core:stockpile_stake"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_core:stick_post", "at": [0, 1, 0]}, {"id": "exile_core:stick_post", "at": [3, 1, 0]}, {"id": "exile_core:stick_post", "at": [0, 1, 3]}, {"id": "exile_core:stick_post", "at": [3, 1, 3]}], "item": "minecraft:stick", "focus": [0, 1, 0]},
+        {"item": "exile_tinkers:cordage", "focus": [0, 1, 0]},
+        {"show": [{"id": "minecraft:oak_planks", "from": [1, 1, 1], "to": [2, 2, 2]}], "item": "minecraft:oak_planks", "focus": [1, 2, 1]},
+        {"focus": [0, 1, 0]}
+      ]
+    },
+    "recipe_rack": {
+      "family": "storage", "components": ["exile_core:workbench"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:workbench[facing=south]", "at": [2, 1, 2]}], "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]},
+        {"sneak": true, "focus": [2, 1, 2]},
+        {"click": "left", "focus": [2, 1, 2]}
+      ]
+    },
+    "gear_racks": {
+      "family": "storage", "components": ["exile_core:weapon_rack", "exile_core:armour_rack"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:weapon_rack[facing=south]", "at": [2, 1, 2]}], "item": "exile_tinkers:throwing_knife", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]}
+      ]
+    },
+    "ammo_stores": {
+      "family": "storage", "components": ["exile_core:arrow_rack", "exile_core:munitions_rack"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:arrow_rack[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 1, 2]},
+        {"why": {"mark": "empty", "at": [2, 1, 2], "say": "an empty rack has nothing to hand out."}, "focus": [2, 1, 2]},
+        {"show": [{"id": "exile_core:arrow_turret[facing=south]", "at": [3, 1, 2]}], "focus": [3, 1, 2]}
+      ]
+    },
+    "work_crates": {
+      "family": "storage", "components": ["exile_core:work_crate"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:prep_table[facing=south]", "at": [2, 1, 2]}, {"id": "exile_core:work_crate", "at": [1, 1, 2]}], "item": "exile_core:work_crate", "focus": [1, 1, 2]},
+        {"focus": [1, 1, 2]},
+        {"item": "minecraft:wheat", "focus": [1, 1, 2]},
+        {"focus": [2, 1, 2]}
+      ]
+    },
+    "rod_holder": {
+      "family": "storage", "components": ["exile_core:rod_holder"], "plate": 5, "ground": ["minecraft:sand"],
+      "beats": [
+        {"show": [{"id": "exile_core:rod_holder[facing=south,has_rod=false]", "at": [2, 1, 2]}, {"id": "minecraft:water", "from": [0, 1, 3], "to": [4, 1, 4]}], "focus": [2, 1, 2]},
+        {"set": [{"id": "exile_core:rod_holder[facing=south,has_rod=true]", "at": [2, 1, 2]}], "item": "minecraft:fishing_rod", "focus": [2, 1, 2]},
+        {"why": {"mark": "time", "at": [2, 1, 2], "say": "the catch comes overnight."}, "focus": [2, 1, 2]}
+      ]
+    },
+    "market_stall": {
+      "family": "town", "components": ["exile_commons:market_stall"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_commons:market_stall[facing=south]", "at": [2, 1, 2]}], "focus": [2, 1, 2]},
+        {"item": "exile_commons:garnet_bead", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]},
+        {"item": "minecraft:wheat", "focus": [2, 1, 2]}
+      ]
+    },
+    "town_ledger": {
+      "family": "town", "components": ["exile_commons:town_ledger"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_commons:town_ledger[facing=south]", "at": [2, 1, 2]}], "focus": [2, 1, 2]},
+        {"item": "exile_commons:garnet_bead", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]}
+      ]
+    },
+    "trade_post": {
+      "family": "town", "components": ["exile_commons:trade_post"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_commons:trade_post[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:wheat", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]}
+      ]
+    },
+    "memorial": {
+      "family": "town", "components": ["exile_legends:memorial_stone"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_legends:memorial_stone[carved=false,facing=south]", "at": [2, 1, 2]}], "focus": [2, 1, 2]},
+        {"set": [{"id": "exile_legends:memorial_stone[carved=true,facing=south]", "at": [2, 1, 2]}], "item": "exile_legends:carving_chisel", "focus": [2, 1, 2]},
+        {"focus": [2, 1, 2]}
+      ]
+    },
+    "pollution": {
+      "family": "power", "components": ["exile_core:scrubber", "exile_core:landfill"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:scrubber", "at": [1, 1, 2]}], "item": "exile_core:scrubber", "smoke": true, "focus": [1, 1, 2]},
+        {"show": [{"id": "exile_core:landfill", "at": [3, 1, 2]}], "item": "minecraft:gravel", "focus": [3, 1, 2]}
+      ]
+    },
+    "defence": {
+      "family": "power", "components": ["exile_core:arrow_turret", "exile_core:barbed_coping", "exile_core:listening_drum"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:arrow_turret[facing=south]", "at": [1, 1, 1]}, {"id": "exile_core:arrow_rack[facing=south]", "at": [2, 1, 1]}], "item": "minecraft:arrow", "focus": [1, 1, 1]},
+        {"show": [{"id": "minecraft:stone_bricks", "from": [0, 1, 4], "to": [4, 2, 4]}, {"id": "exile_core:barbed_coping[facing=south]", "from": [0, 3, 4], "to": [4, 3, 4]}], "item": "exile_core:barbed_coping", "focus": [2, 3, 4]},
+        {"show": [{"id": "exile_core:listening_drum", "at": [2, 1, 3]}], "item": "exile_core:listening_drum", "focus": [2, 1, 3]}
+      ]
+    },
+    "wiring": {
+      "family": "power", "components": ["exile_core:breaker", "exile_core:red_wire"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:wire_bundle", "from": [0, 1, 2], "to": [3, 1, 2]}, {"id": "exile_core:breaker[facing=west]", "at": [4, 1, 2]}], "item": "exile_core:red_wire", "focus": [1, 1, 2]},
+        {"item": "create:wrench", "focus": [1, 1, 2]},
+        {"item": "exile_core:conduit_facade", "focus": [1, 1, 2]},
+        {"focus": [4, 1, 2]}
       ]
     }
   }

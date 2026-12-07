@@ -7,6 +7,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.GOLD;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 
+import com.cybersicilian.exile_core.hints.client.HowToKey;
 import com.cybersicilian.exile_core.ledger.LedgerNotes;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
@@ -30,6 +31,7 @@ import net.minecraft.world.level.ItemLike;
  * all the processes, what the steps are or the goals are"). On the left every process in the registry
  * (docs/process-registry.md), by act, ticked once its how-to card has been met; searchable, filtered by family or by met. On
  * the right the one picked: its goal, what goes in and comes out, where it is worked, its steps, and what it feeds.
+ * A process with a Ponder scene is marked ▶ and can be watched from here (#2631; filter "with a scene").
  */
 final class ProcessesPage {
     private static final Map<String, ItemLike> FAMILIES = new LinkedHashMap<>();
@@ -65,6 +67,7 @@ final class ProcessesPage {
         FAMILIES.forEach((id, icon) -> filters.add(new Filter<>("family", id, icon, tr("processes.family." + id), p -> p.family().equals(id))));
         filters.add(new Filter<>("met", "met", Items.WRITABLE_BOOK, tr("processes.met_only"), p -> met.contains(p.hint())));
         filters.add(new Filter<>("met", "unmet", Items.BOOK, tr("processes.unmet_only"), p -> !met.contains(p.hint())));
+        filters.add(new Filter<>("scene", "scene", Items.SPYGLASS, tr("processes.with_scene"), p -> HowToKey.hasScene(p.id())));
         int y = search.draw(c.g(), c.font(), x, c.top() + 16, w(), all, filters, c.hot());
         List<Process> kept = search.kept();
         Process open = all.stream().filter(p -> p.id().equals(selected)).findFirst().orElse(kept.isEmpty() ? all.get(0) : kept.get(0));
@@ -75,6 +78,7 @@ final class ProcessesPage {
             c.g().drawString(c.font(), ticked ? "✔" : "·", x, y, ticked ? TICK : FADED, false);
             String name = c.font().plainSubstrByWidth(p.name().getString(), w() - 40);
             c.g().drawString(c.font(), name, x + 9, y, p == open ? GOLD : ticked ? INK : FADED, false);
+            if (HowToKey.hasScene(p.id())) c.g().drawString(c.font(), "▶", x + 11 + c.font().width(name), y, RED_INK, false);
             c.right(tr("processes.act", p.act()).getString(), x + w(), y, FADED);
             c.hot().add(x, y - 1, w(), 10, () -> selected = p.id(), List.of(p.name(), p.goal()));
             y += ROW;
@@ -111,6 +115,13 @@ final class ProcessesPage {
                 c.hot().add(fx, y - 1, c.font().width(name), 10, () -> selected = q.id(), List.of(q.goal()));
                 fx += c.font().width(name) + 6;
             }
+            y += 12;
+        }
+        if (HowToKey.hasScene(p.id()) && y < c.bottom() - 32) {   // its Ponder scene (#2631)
+            Component watch = tr("processes.watch");
+            c.g().drawString(c.font(), "▶ " + watch.getString(), x, y, RED_INK, false);
+            c.hot().add(x, y - 1, c.font().width("▶ " + watch.getString()), 10, () -> HowToKey.openScene(p.id()),
+                    List.of(watch, tr("processes.watch_tip")));
             y += 12;
         }
         c.wrap(seen ? tr("processes.seen") : tr("processes.unseen"), x, Math.max(y, c.bottom() - 20), seen ? TICK : FADED);

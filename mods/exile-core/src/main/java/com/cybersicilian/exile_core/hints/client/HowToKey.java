@@ -7,6 +7,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import javax.annotation.Nullable;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -76,10 +77,22 @@ public final class HowToKey {
         opened = false;
     }
 
+    /** The looked-at block's scene; else the scene of the newest card still standing (#2631). */
     private static boolean watchLooked(Minecraft mc) {
-        if (watch == null || mc.level == null || !(mc.hitResult instanceof BlockHitResult hit)
-                || hit.getType() != HitResult.Type.BLOCK) return false;
-        BlockState state = mc.level.getBlockState(hit.getBlockPos());
-        return watch.open(Processes.forBlock(state).map(Process::id).orElse(null), state);
+        if (watch == null || mc.level == null) return false;
+        if (mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
+            BlockState state = mc.level.getBlockState(hit.getBlockPos());
+            if (watch.open(Processes.forBlock(state).map(Process::id).orElse(null), state)) return true;
+        }
+        Process card = HintCards.standing();
+        return card != null && openScene(card.id());
+    }
+
+    /** Whether {@code process} has a scene to watch (the Ledger's Processes page marks them). */
+    public static boolean hasScene(String process) { return watch != null && watch.has(process); }
+
+    /** Opens {@code process}'s scene; false when it has none. */
+    public static boolean openScene(String process) {
+        return watch != null && watch.has(process) && watch.open(process, Blocks.AIR.defaultBlockState());
     }
 }

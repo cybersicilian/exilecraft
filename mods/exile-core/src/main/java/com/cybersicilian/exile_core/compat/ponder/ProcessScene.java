@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.function.Function;
 import javax.annotation.Nullable;
 import net.createmod.catnip.math.Pointing;
+import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.InputElementBuilder;
 import net.createmod.ponder.api.scene.PonderStoryBoard;
 import net.createmod.ponder.api.scene.SceneBuilder;
@@ -43,7 +44,13 @@ record ProcessScene(String id, String process, String family, @Nullable String r
 
     /** One step of the card: what appears, changes and goes, where the eye goes and what the hand does. */
     record Beat(List<Cells> show, List<BlockPos> dig, List<Cells> set, List<Integer> hide, BlockPos focus,
-                @Nullable String item, boolean left, boolean sneak, boolean smoke) {}
+                @Nullable String item, boolean left, boolean sneak, boolean smoke, @Nullable WhyMark why) {}
+
+    /**
+     * A why-mark the step can meet ({@code cue/Why}), shown once where it would knock: the brass mark, and in red its
+     * two-word name and the scene's line ({@code say}, copied to the lang by gen_ponder.py).
+     */
+    record WhyMark(String mark, BlockPos at, String say) {}
 
     @Override
     public void program(SceneBuilder scene, SceneBuildingUtil util) {
@@ -89,6 +96,17 @@ record ProcessScene(String id, String process, String family, @Nullable String r
             scene.effects().emitParticles(at.add(0, 0.5, 0), scene.effects().simpleParticleEmitter(
                     ParticleTypes.CAMPFIRE_COSY_SMOKE, new Vec3(0, 0.05, 0)), 1f, 30);
         }
+        scene.idle(TEXT_TICKS + 10);
+        if (beat.why() != null) why(scene, util, beat.why());
+    }
+
+    private static void why(SceneBuilder scene, SceneBuildingUtil util, WhyMark why) {
+        ResourceLocation sprite = ResourceLocation.fromNamespaceAndPath("exile_core", "textures/cue/why/" + why.mark() + ".png");
+        scene.overlay().showControls(util.vector().topOf(why.at()), Pointing.DOWN, TEXT_TICKS)
+                .showing((g, x, y) -> g.blit(sprite, x, y, 0, 0, 16, 16, 16, 16));
+        scene.overlay().showText(TEXT_TICKS).colored(PonderPalette.RED)
+                .text(I18n.get("exile_core.why." + why.mark()) + ": " + why.say())
+                .pointAt(util.vector().centerOf(why.at())).placeNearTarget();
         scene.idle(TEXT_TICKS + 10);
     }
 
@@ -137,7 +155,12 @@ record ProcessScene(String id, String process, String family, @Nullable String r
     private static Beat beat(JsonObject o) {
         return new Beat(cellsList(o, "show"), list(o.getAsJsonArray("dig"), ProcessScene::pos), cellsList(o, "set"),
                 list(o.getAsJsonArray("hide"), JsonElement::getAsInt), pos(o.get("focus")), str(o, "item", null),
-                "left".equals(str(o, "click", "right")), bool(o, "sneak"), bool(o, "smoke"));
+                "left".equals(str(o, "click", "right")), bool(o, "sneak"), bool(o, "smoke"),
+                o.has("why") ? whyMark(o.getAsJsonObject("why")) : null);
+    }
+
+    private static WhyMark whyMark(JsonObject o) {
+        return new WhyMark(str(o, "mark", "missing"), pos(o.get("at")), str(o, "say", ""));
     }
 
     private static List<Cells> cellsList(JsonObject o, String key) {

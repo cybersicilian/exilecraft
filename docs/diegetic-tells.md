@@ -162,17 +162,25 @@ a process gets an animated Ponder scene, the deep explanation behind the four qu
   beat shows, digs, sets, hides, where it points, the hand's item, click and sneak, smoke), and one storyboard
   (`compat/ponder/ProcessScene`) plays any of them. Beat N is card step N and says that step's line, so the scene can't
   drift from the card: `tools/diegetics/gen_ponder.py` writes each scene's structure NBT beside the JSON and copies
-  the card lines to `exile_core.ponder.<scene>.text_<N>`; `--check` fails when beats and steps disagree or an NBT is
-  stale. Tags group them by family (hand, metal, food so far; science and storage with their first scenes). A scene
-  may name a mod it `requires`; without it the scene is left out. Other Exile mods add theirs to the same JSON.
-- **Hold H** (`hints/client/HowToKey`): a tap stands the cards as before, now on release; held 8 ticks while looking at
-  a block it opens that block's process scene, or the block's own Ponder scene (Create's machines). A card whose
-  process has a scene reads `again · hold to watch` at its foot.
+  the card lines, in order, to `exile_core.ponder.<scene>.text_<N>`; `--check` fails when beats and steps disagree or an NBT is
+  stale, a set block would not be seen, or a pack block is unknown. Tags group them by family (hand, metal, food,
+  science, storage, power, town). A scene may name a mod it `requires`; without it the scene is left out. Other Exile
+  mods add theirs to the same JSON.
+- **Why-marks:** a beat may carry `why` (a `cue/Why` mark, where, and a say line). After the step it shows the brass
+  mark where the knock would come and, in red, the mark's two-word name and the line (the crucible on a cold fire,
+  the workpiece too cold to hammer, the kiln with a gap, rain on the salt pan and salt line, the vise below
+  Gemcutting 20).
+- **Hold H** (`hints/client/HowToKey`): a tap stands the cards as before, now on release; held 8 ticks it opens the
+  looked-at block's process scene, or the block's own Ponder scene (Create's machines), or else the scene of the newest
+  process card still standing. A card whose process has a scene reads `again · hold to watch` at its foot.
+- **Ledger:** the Processes page (Craft chapter) marks a process with a scene ▶, filters to them, and its detail has
+  "Watch it done", which opens the scene.
 - **First scenes:** the processes whose cards are thinnest (#1885): blast furnace, forge and quench, charcoal pit, pit
   kiln, crucible and moulds, built kiln, cooking pot, keg; then knapping, alchemy cauldron, stockpile. **In (#2544,
-  2026-12-07, not yet compiled or watched):** pit kiln, charcoal pit, crucible and moulds, blast furnace, cooking pot.
-  Still to write: forge and quench, built kiln, keg, knapping, alchemy cauldron, stockpile, then the rest; the
-  why-mark moments; the Ledger's Craft chapter listing the scenes; hold H while a card stands ([#2631](https://github.com/cybersicilian/exilecraft/issues/2631)).
+  #2631, 2026-12-07, not yet compiled or watched):** 42 of the 53 processes. Still without one: cooks table, textile,
+  factory, storehouse (rooms and multiblocks), genomics, critter net, paint, explosives (no block of their own),
+  tanning, coppice, toll post; and every scene still wants a look in game
+  ([#2636](https://github.com/cybersicilian/exilecraft/issues/2636)).
 
 ## Ian's picks (2026-12-06, by card)
 
