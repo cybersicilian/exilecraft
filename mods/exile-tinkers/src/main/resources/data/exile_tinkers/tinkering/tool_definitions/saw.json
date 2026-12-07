@@ -30,7 +30,7 @@
     },
     {
       "type": "tconstruct:multiply_stats",
-      "stats": {
+      "multipliers": {
         "tconstruct:durability": 1.5
       }
     },
