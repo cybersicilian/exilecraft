@@ -12,6 +12,7 @@ import it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
@@ -64,7 +65,7 @@ final class Carve {
             while (y > floor) {
                 BlockState s = level.getBlockState(m.set(x, y, z));
                 boolean water = s.getFluidState().is(FluidTags.WATER) || s.is(BlockTags.ICE);
-                if (!water && !s.is(BlockTags.LEAVES) && !s.is(BlockTags.LOGS) && !s.canBeReplaced() && !plant(s)) {
+                if (!water && !growth(s) && !s.canBeReplaced()) {
                     break;
                 }
                 wet |= water;
@@ -116,13 +117,10 @@ final class Carve {
             return shored + cut;
         }
         letForeignWaterIn(level, cols, work, m);
-        for (long p : work.water) {
-            BlockState s = level.getBlockState(m.set(p));
-            if (!s.is(BlockTags.LOGS)) {
-                byte heading = work.headings.getOrDefault(p, (byte) -1);
-                level.setBlock(m, heading < 0 ? WATER
-                        : WildBlocks.STREAM_WATER.get().defaultBlockState().setValue(StreamWaterBlock.FLOW, (int) heading), 2);
-            }
+        for (long p : work.water) { // a trunk standing in the water goes with it, or it stands as a pole in the stream
+            byte heading = work.headings.getOrDefault(p, (byte) -1);
+            level.setBlock(m.set(p), heading < 0 ? WATER
+                    : WildBlocks.STREAM_WATER.get().defaultBlockState().setValue(StreamWaterBlock.FLOW, (int) heading), 2);
         }
         for (long p : work.open) {
             if (level.getBlockState(m.set(p)).getFluidState().isEmpty()) {
@@ -200,22 +198,66 @@ final class Carve {
         }
         for (int y = waterTop + 1; y <= top + 2; y++) {
             BlockState s = level.getBlockState(m.set(x, y, z));
-            if (y <= top || (s.canBeReplaced() || plant(s)) && s.getFluidState().isEmpty()) {
+            if (y <= top || (s.canBeReplaced() || growth(s)) && s.getFluidState().isEmpty()) {
                 work.open.add(BlockPos.asLong(x, y, z));
             }
+        }
+        // A trunk rooted in the cut goes all the way up, so no tree is left standing on nothing over the water; the
+        // crown's leaves stay, as a bank's trees overhang a stream.
+        for (int y = top + 3; trunk(level.getBlockState(m.set(x, y, z))); y++) {
+            work.open.add(BlockPos.asLong(x, y, z));
         }
         work.surface.add(BlockPos.asLong(x, waterTop, z));
         work.beds.add(BlockPos.asLong(x, bed - 1, z));
         return true;
     }
 
-    /** Ground the carving may change: the land itself, plants (flowers too), snow, ice and water, never what something built. */
+    /**
+     * Ground the carving may change: the land itself (boulders of cobble and base stone too), trees, plants, snow, ice
+     * and water, never what something built. A column with anything else in it is left standing whole, so a tree or a
+     * boulder this didn't know left a pole of land in the stream.
+     */
     static boolean natural(BlockState s) {
         return s.isAir() || s.canBeReplaced() || !s.getFluidState().isEmpty()
                 || s.is(BlockTags.OVERWORLD_CARVER_REPLACEABLES) || s.is(Tags.Blocks.STONES) || s.is(Tags.Blocks.ORES)
-                || s.is(Tags.Blocks.GRAVELS) || s.is(Tags.Blocks.SANDS) || s.is(BlockTags.DIRT)
-                || s.is(BlockTags.LEAVES) || s.is(BlockTags.LOGS) || s.is(BlockTags.ICE) || s.is(BlockTags.SNOW)
-                || plant(s);
+                || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(Tags.Blocks.COBBLESTONES)
+                || s.is(Tags.Blocks.SANDSTONE_BLOCKS) || s.is(BlockTags.TERRACOTTA)
+                || s.is(Tags.Blocks.GRAVELS) || s.is(Tags.Blocks.SANDS) || s.is(BlockTags.DIRT) || rooty(s)
+                || s.is(BlockTags.ICE) || s.is(BlockTags.SNOW) || growth(s);
+    }
+
+    /**
+     * What grows on the ground, not part of it: logs, leaves, wild plants, and every block of Dynamic Trees and its
+     * add-ons (branches, thick trunks, roots, their leaves) but the rooty soil a tree stands in. Branches carry no log
+     * tag, so a tree read as a structure and its whole column stood uncut.
+     */
+    static boolean growth(BlockState s) {
+        return s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || plant(s) || treeMod(s) && !rooty(s);
+    }
+
+    /** A tree's trunk or branch (a log, or Dynamic Trees' wood): never its leaves or its rooty soil. */
+    static boolean trunk(BlockState s) {
+        return !s.is(BlockTags.LEAVES) && (s.is(BlockTags.LOGS) || treeMod(s) && !rooty(s));
+    }
+
+    /**
+     * Clears the trunk (or a tall plant's top) standing in a column from y up, so what grew on ground that was cut away
+     * doesn't hang in the air.
+     */
+    static void fell(WorldGenLevel level, int x, int y, int z, BlockPos.MutableBlockPos m) {
+        for (BlockState s; trunk(s = level.getBlockState(m.set(x, y, z))) || plant(s); y++) {
+            level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
+        }
+    }
+
+    /** Dynamic Trees' rooty soil: ground a tree is rooted in. */
+    private static boolean rooty(BlockState s) {
+        return treeMod(s) && BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().contains("rooty");
+    }
+
+    private static boolean treeMod(BlockState s) {
+        String ns = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace();
+        return ns.startsWith("dynamictrees") || ns.startsWith("dt");
     }
 
     /** A wild plant standing on the ground, not part of it: flowers, saplings, cane, a coppice stool's regrowth. */
@@ -293,8 +335,8 @@ final class Carve {
             if (s.is(BlockTags.DIRT)) {
                 return Blocks.DIRT.defaultBlockState();
             }
-            if (!open(s) && !s.getFluidState().is(FluidTags.WATER) && natural(s) && !s.is(BlockTags.LEAVES)
-                    && !s.is(BlockTags.LOGS) && !s.is(BlockTags.ICE)) {
+            if (!open(s) && !s.getFluidState().is(FluidTags.WATER) && natural(s) && !growth(s)
+                    && !s.is(BlockTags.ICE)) {
                 return s;
             }
         }

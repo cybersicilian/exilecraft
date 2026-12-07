@@ -6,7 +6,6 @@ import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
 import com.cybersicilian.exile_wilderness.geo.drainage.Reach;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
@@ -57,9 +56,6 @@ final class Banks {
 
     /** Lowers the column's ground from top to bank, keeping its surface block on top; false when it must be left. */
     private static boolean cutColumn(WorldGenLevel level, int x, int z, int bank, int top, BlockPos.MutableBlockPos m) {
-        if (level.getBlockState(m.set(x, top + 1, z)).is(BlockTags.LOGS)) {
-            return false; // a tree stands here
-        }
         for (int y = bank + 1; y <= top + 1; y++) {
             if (!Carve.natural(level.getBlockState(m.set(x, y, z)))) {
                 return false;
@@ -74,9 +70,8 @@ final class Banks {
         for (int y = bank + 1; y <= top + 1; y++) {
             level.setBlock(m.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
         }
-        if (Carve.plant(level.getBlockState(m.set(x, top + 2, z)))) {
-            level.setBlock(m, Blocks.AIR.defaultBlockState(), 2); // a tall plant's top half, left hanging
-        }
+        // A tree or a tall plant on the cut ground goes with it: left standing, its column stood as a pole by the water.
+        Carve.fell(level, x, top + 2, z, m);
         level.setBlock(m.set(x, bank, z), surface, 2);
         return true;
     }

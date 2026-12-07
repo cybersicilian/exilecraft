@@ -82,7 +82,7 @@ final class LakeShores {
     private static boolean fill(WorldGenLevel level, int x, int z, int top, int target, BlockPos.MutableBlockPos m) {
         for (int y = top + 1; y <= target + 1; y++) {
             BlockState s = level.getBlockState(m.set(x, y, z));
-            if (s.is(BlockTags.LOGS) || !Carve.natural(s) || !s.getFluidState().isEmpty()) {
+            if (Carve.trunk(s) || !Carve.natural(s) || !s.getFluidState().isEmpty()) {
                 return false;
             }
         }
