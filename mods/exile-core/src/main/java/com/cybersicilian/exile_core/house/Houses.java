@@ -16,6 +16,7 @@ import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.ledger.Ledger;
+import com.cybersicilian.exile_core.skills.ConstructionPerks;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
 import com.cybersicilian.exile_core.world.RoomSummaries;
@@ -202,7 +203,7 @@ public final class Houses {
         h.dimension = level.dimension().location().toString();
         h.bed = bed;
         h.lodging = lodging;
-        apply(h, s);
+        apply(h, s, ConstructionPerks.of(h.owner, player));
         h.settleAtMs = System.currentTimeMillis() + SETTLE_AFTER_MS;
         data.setDirty();
         LAST_SCAN.put(Characters.id(player), System.currentTimeMillis());
@@ -216,17 +217,21 @@ public final class Houses {
         }
     }
 
-    /** Takes a scan for the home's, its looks as the Realtor assessed them: a room nobody has assessed has none. */
-    private static void apply(HouseData.House h, Scanned s) {
+    /**
+     * Takes a scan for the home's, its looks as the Realtor assessed them: a room nobody has assessed has none. The
+     * owner's Construction perks ({@link ConstructionPerks}: Leaded Lights, Skylights, Heirloom) score their rooms.
+     */
+    private static void apply(HouseData.House h, Scanned s, ConstructionPerks.Builder builder) {
         List<HouseData.Room> rooms = new ArrayList<>();
         List<HomeScore.HouseRoom> scored = new ArrayList<>();
         for (int i = 0; i < s.rooms().size(); i++) {
             HouseData.Room r = s.rooms().get(i);
-            RoomScore counted = s.scores().get(i);
+            RoomScore counted = ConstructionPerks.lit(s.scores().get(i), s.summaries().get(i), builder);
             Assessment a = h.assessment(r.bounds());
             RoomScore score = counted.assessed(a == null ? 0 : Aesthetics.worth(a.verdict().grade(), a.looks(), counted.looks()));
             boolean changed = a != null && !a.fingerprint().equals(s.summaries().get(i).fingerprint());
-            HouseData.Room read = r.read(r.problems().isEmpty() ? score.total() : 0, r.reading().judged(score, a, changed));
+            double total = score.total() + ConstructionPerks.heirloom(score, builder);
+            HouseData.Room read = r.read(r.problems().isEmpty() ? total : 0, r.reading().judged(score, a, changed));
             rooms.add(read);
             scored.add(new HomeScore.HouseRoom(read.type(), read.score(), read.bed()));
         }
@@ -287,7 +292,7 @@ public final class Houses {
         }
         if (lodging) s = s.lodging();
         h.lodging = lodging;
-        apply(h, s);
+        apply(h, s, ConstructionPerks.of(h.owner, owner));
         data.setDirty();
         if (h.rooms.stream().anyMatch(r -> r.source().equals("pending")) && h.pendingChecks < PENDING_CHECKS) {
             h.pendingChecks++;

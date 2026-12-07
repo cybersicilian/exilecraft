@@ -88,6 +88,19 @@ public final class TreeWork {
 
     private static boolean mark(Stopped s) { s.setDirty(); return true; }
 
+    /**
+     * A Dynamic Trees branch's radius: 1 to 8 on an ordinary tree, more on a giant's thick trunk; 0 when {@code s} is not
+     * a branch or the API did not answer. Logging's Lumberlord reads it to know a giant.
+     */
+    public static int radius(BlockState s) {
+        if (IS_BRANCH == null || RADIUS == null) return 0;
+        try {
+            return (boolean) IS_BRANCH.invoke(s) ? (int) RADIUS.invoke((Object) s.getBlock(), s) : 0;
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
     /** The species of the tree rooted at {@code root} (a Dynamic Trees {@code Species}), or null. */
     static Object speciesAt(Level level, BlockPos root) {
         try { return SPECIES_AT == null ? null : SPECIES_AT.invoke(level, root); } catch (Throwable t) { return null; }

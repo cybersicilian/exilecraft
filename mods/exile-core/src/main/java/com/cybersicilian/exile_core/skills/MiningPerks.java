@@ -30,8 +30,9 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 /**
  * Mining's hand perks: Stone Stairs (crouch-dig a step down), Clean Break (stone comes out cut), Tap Test (knock on
  * stone and listen) and Masonry's Hollow Knock (knock on a built stone wall for the rooms behind it). Pebble Drop is in
- * {@link ThrownStones}. Tunneler, Dust Mask and Stoneheart live in {@link SettlePerks}; the survey and Ultimine perks wait
- * in perk_status/deferred.json.
+ * {@link ThrownStones}. Tunneler, Dust Mask and Stoneheart live in {@link SettlePerks}; Float and Cave Sense in
+ * {@link MiningSense}; Vein Chaser and Blast Charges in {@link MiningVeins} (both started from {@link #init}). The map
+ * perks and the rest wait in perk_status/deferred.json.
  */
 public final class MiningPerks {
     public static final String STONE_STAIRS = "mining.stone_stairs", CLEAN_BREAK = "mining.clean_break", TAP_TEST = "mining.tap_test",
@@ -51,6 +52,8 @@ public final class MiningPerks {
         NeoForge.EVENT_BUS.addListener(MiningPerks::onBreak);
         NeoForge.EVENT_BUS.addListener(MiningPerks::onDrops);
         NeoForge.EVENT_BUS.addListener(MiningPerks::onKnock);
+        MiningSense.init();
+        MiningVeins.init();
     }
 
     private static boolean stone(BlockState s) { return s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(Tags.Blocks.STONES); }

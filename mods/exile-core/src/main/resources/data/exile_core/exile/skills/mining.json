@@ -82,7 +82,7 @@
           "text": "pick up a loose stone on the surface and you know which ores lie under that ground",
           "level": 5,
           "needs": "",
-          "how": "Pick up a loose stone on the surface to learn which ores lie under that ground."
+          "how": "Pick up a loose rock and the ores under that ground show over it."
         },
         {
           "id": "gossan",
@@ -235,18 +235,18 @@
         {
           "id": "vein_chaser",
           "name": "Vein Chaser",
-          "text": "Ultimine follows a vein through stone",
+          "text": "crouch-mine an ore and the vein follows through stone",
           "level": 40,
           "needs": "a pickaxe",
-          "how": "Mine an ore and the multi-block mining follows the vein through stone."
+          "how": "Crouch and mine an ore with a pickaxe: the rest of the vein comes out too, even with a block of rock between pieces."
         },
         {
           "id": "blast_charges",
           "name": "Blast Charges",
           "text": "break a 3x3x3 at once, for calories and wear",
           "level": 65,
-          "needs": "a charge",
-          "how": "Break a 3x3x3 at once, costing calories and tool wear."
+          "needs": "a charge and a pickaxe",
+          "how": "Mine rock with a pickaxe and a charge in your off hand: the 3x3x3 round it breaks at once, for calories and tool wear."
         },
         {
           "id": "survey_stakes",

@@ -105,6 +105,27 @@ public final class FormService {
         return Outcome.NONE;
     }
 
+    /**
+     * Plumb Line ({@code engineering.plumb_line}): the ghosts of what the nearest frame {@code placed} belongs to still
+     * lacks, whatever tool forms it, and never forms it. False when the block is in no frame, or the frame is whole.
+     */
+    public static boolean show(ServerLevel level, BlockPos placed, ServerPlayer player) {
+        BlockLookup around = MultiblockService.lookup(level, placed);
+        Candidate bestFor = null;
+        FormSearch.Missing best = null;
+        for (Candidate c : candidates(spec -> true)) {
+            int r = 2 * c.def().reach();
+            if (!level.hasChunksAt(placed.offset(-r, 0, -r), placed.offset(r, 0, r))) continue;
+            Optional<FormSearch.Result> result = FormSearch.strike(c.def().pattern(), around);
+            if (result.isPresent() && result.get() instanceof FormSearch.Missing m
+                    && (best == null || m.cells().size() < best.cells().size())) {
+                best = m;
+                bestFor = c;
+            }
+        }
+        return best != null && ghosts(level, player, placed, bestFor, best);
+    }
+
     private static List<Candidate> candidates(Predicate<FormSpec> struckWith) {
         List<Candidate> out = new ArrayList<>();
         FormTable.INSTANCE.all().forEach((id, spec) -> {

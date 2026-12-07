@@ -106,7 +106,7 @@
           "text": "one piece per room counts double",
           "level": 40,
           "needs": "furniture in a room",
-          "how": "Works by itself: one piece of furniture in each room counts double for its value."
+          "how": "Works by itself: the best piece of furniture in each room of your home counts double for its value."
         },
         {
           "id": "fine_work",
@@ -214,10 +214,10 @@
         {
           "id": "leaded_lights",
           "name": "Leaded Lights",
-          "text": "glazed windows count as windows for room light",
+          "text": "glazed windows light your rooms twice as much",
           "level": 15,
           "needs": "glazed windows",
-          "how": "Works by itself: glazed windows count as windows when a room's light is read."
+          "how": "Works by itself: each glazed window in your home counts twice when a room's light is read."
         },
         {
           "id": "stained_glass",
@@ -232,8 +232,8 @@
           "name": "Skylights",
           "text": "rooms lit by day need no lamps",
           "level": 40,
-          "needs": "a skylight",
-          "how": "Works by itself: a room lit by daylight through a skylight needs no lamps."
+          "needs": "glass in the roof, open to the sky",
+          "how": "Works by itself: a room of your home with glass in its roof under open sky counts as fully lit, lamps or none."
         },
         {
           "id": "lamplighter",

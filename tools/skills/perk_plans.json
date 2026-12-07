@@ -478,14 +478,8 @@
  "construction.grand_hall": {
   "impl": "In the home-score scan add hall rooms to the score of each resident of the settlement."
  },
- "construction.heirloom": {
-  "impl": "In the room furniture-value scan (furniture/ room score), double the best single piece when the room's builder holds the node."
- },
  "construction.lamplighter": {
   "impl": "A timer block or tag on lamps (dusk tick toggles LIT), recipe or placement gated on the node."
- },
- "construction.leaded_lights": {
-  "impl": "In the room light scan, count glazed panes the holder placed as sky-light openings."
  },
  "construction.master_builder": {
   "impl": "A furniture designer screen at the carpentry station composing a piece from part blocks, stored as a furniture data entry."
@@ -501,9 +495,6 @@
  },
  "construction.rubble_fill": {
   "impl": "In the wall and room-shell test, treat gravel/rubble cores between two stone faces as solid for breach and strength checks."
- },
- "construction.skylights": {
-  "impl": "In the room light check, treat open sky above a skylight block as lit during the day."
  },
  "construction.stained_glass": {
   "impl": "Register stained glass as a decor style in the room decor scan, gated on the node."
@@ -805,14 +796,8 @@
  "engineering.insulation": {
   "impl": "LivingIncomingDamageEvent: cancel the electric damage type for holders."
  },
- "engineering.lightning_tamer": {
-  "impl": "Lightning strike event on a rod: if its owner has the perk, push energy into a connected battery."
- },
  "engineering.logic": {
   "impl": "Wiring block gate capacity: raise the cap per block for owners with the perk."
- },
- "engineering.plumb_line": {
-  "impl": "Client render of multiblock ghost when holding a piece; gate on the perk."
  },
  "engineering.shear_pin": {
   "impl": "Create overstress/over-speed break path (CreateBreaks): if the block holds a pin item/flag, stop instead of popping."
@@ -822,9 +807,6 @@
  },
  "engineering.substations": {
   "impl": "Grid linking rule: allow a transformer to join grids beyond the normal range for holders."
- },
- "engineering.test_lamp": {
-  "impl": "Item use on a power block: read the grid's live/strength state and show it as lamp glow."
  },
  "engineering.tolerances": {
   "impl": "Recipe gating for mechanical crafter: allow smithing-grade recipes when the player who built or fed it holds the perk."
@@ -1672,9 +1654,6 @@
  "logging.curved_timber": {
   "impl": "Bucking output variant: curved beam item for hulls, arches and bridges."
  },
- "logging.domino": {
-  "impl": "Tree feller falling path: if it meets another tree, trigger a fell on it with the same player credit."
- },
  "logging.fine_grain": {
   "impl": "Tag planks bucked by the player with a fine grade component; furniture materials read it."
  },
@@ -1687,9 +1666,6 @@
  "logging.living_timber": {
   "impl": "Sapling interaction with a shape choice; growth places the trained block shape."
  },
- "logging.lumberlord": {
-  "impl": "Tree feller: for giant tree blocks, collapse the whole trunk on the first break."
- },
  "logging.notch": {
   "impl": "Block break on a log marks the notch face; tree feller uses it as the fall direction."
  },
@@ -1701,15 +1677,6 @@
  },
  "logging.quarter_sawing": {
   "impl": "Bucking menu choice stored on planks as a grain component; furniture recipes read it."
- },
- "logging.sawdust": {
-  "impl": "Saw crafting/bucking output adds sawdust; add recipes for tinder and fuel bricks."
- },
- "logging.seed_pocket": {
-  "impl": "Drop table for leaf/cone blocks adding foreign-climate seeds; nursery bed accepts them."
- },
- "logging.stump_puller": {
-  "impl": "BreakEvent on a stump block: remove connected root blocks and drop root wood."
  },
  "logging.thinning": {
   "impl": "On tree fell, mark nearby trees' growth speed upward (random-tick bonus) if the felled tree was the weakest."
@@ -1786,12 +1753,6 @@
  "mining.assayer": {
   "impl": "Item tooltip event on ore items: add the grade line when the perk is held."
  },
- "mining.blast_charges": {
-  "impl": "BlockEvent.BreakEvent: break a 3x3x3 volume and add exhaustion and extra durability damage."
- },
- "mining.cave_sense": {
-  "impl": "Player tick: scan for air pockets and send ping particles or sounds to the player."
- },
  "mining.chalk_marks": {
   "impl": "Sneak interact on stone: place a decal block entity facing the way back."
  },
@@ -1800,9 +1761,6 @@
  },
  "mining.dowsing": {
   "impl": "Survey map layer: add fluid pockets for players with the perk."
- },
- "mining.float": {
-  "impl": "Item pickup event on a loose-stone item: reveal the surveyed ore list for the chunk."
  },
  "mining.gas_nose": {
   "impl": "Gas field check near the player: send a warning cue."
@@ -1827,12 +1785,6 @@
  },
  "mining.survey_stakes": {
   "impl": "Stake block pair defines a region; a queued job breaks it over time."
- },
- "mining.tap_test": {
-  "impl": "Left-click on stone with a pickaxe: play a sound by what lies within a few blocks."
- },
- "mining.vein_chaser": {
-  "impl": "Extend the multi-block mining shape to follow connected ore blocks through stone."
  },
  "mining.vein_map": {
   "impl": "Map decoration layer: draw surveyed veins with their size."

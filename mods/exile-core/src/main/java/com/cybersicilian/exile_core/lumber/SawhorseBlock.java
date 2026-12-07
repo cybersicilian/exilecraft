@@ -149,6 +149,7 @@ public class SawhorseBlock extends HorizontalDirectionalBlock {
         Cue.done(level, pos);
         if (player.isPresent()) {
             Block.popResource(level, pos.above(), planks);
+            com.cybersicilian.exile_core.skills.LoggingPerks.sawn(player.get(), level, pos.above());
             ExileXp.award(player.get(), Skill.LOGGING, XP);
         } else {
             who.receive(planks);

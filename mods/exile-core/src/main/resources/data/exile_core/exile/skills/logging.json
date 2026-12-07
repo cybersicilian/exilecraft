@@ -89,7 +89,7 @@
           "text": "a falling tree fells the next one it hits",
           "level": 40,
           "needs": "an axe",
-          "how": "Works by itself: a tree you fell knocks down the next tree it hits."
+          "how": "Works by itself: a tree you fell knocks down the next tree in its path, the way you face."
         },
         {
           "id": "stump_puller",
@@ -97,7 +97,7 @@
           "text": "pull a stump whole, roots and all, for root wood",
           "level": 65,
           "needs": "a shovel or axe",
-          "how": "Dig out a stump to pull it whole with its roots."
+          "how": "Break the top of a stump with a shovel or axe to pull it out whole with its rooty soil; the roots give wood."
         },
         {
           "id": "lumberlord",
@@ -105,7 +105,7 @@
           "text": "giant trees fall in one cut",
           "level": 90,
           "needs": "an axe",
-          "how": "Chop a giant tree and it falls in one cut."
+          "how": "Chop a giant tree's thick trunk with an axe and it falls in one cut."
         }
       ]
     },
@@ -116,10 +116,10 @@
         {
           "id": "sawdust",
           "name": "Sawdust",
-          "text": "the sawdust from your bucking packs into tinder and fuel bricks",
+          "text": "sawing a log on the sawhorse also gives sawdust",
           "level": 5,
           "needs": "a saw",
-          "how": "Buck a log with a saw to get sawdust that packs into tinder and fuel bricks."
+          "how": "Saw a log on a sawhorse and it gives sawdust as well, for fuel."
         },
         {
           "id": "froe_work",
@@ -197,7 +197,7 @@
           "text": "gather cones and nuts to raise trees from other climates in a nursery bed",
           "level": 15,
           "needs": "",
-          "how": "Break leaves or gather cones and nuts to get seeds from other climates."
+          "how": "Break leaves and now and then a seed of a tree from another climate falls out."
         },
         {
           "id": "grove_sense",

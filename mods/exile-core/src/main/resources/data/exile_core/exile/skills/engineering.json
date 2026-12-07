@@ -124,8 +124,8 @@
           "name": "Test Lamp",
           "text": "touch a test lamp to a line and its glow shows whether it's live, and how strongly",
           "level": 5,
-          "needs": "a test lamp",
-          "how": "Touch a test lamp to a line to read its glow."
+          "needs": "a redstone lamp in hand",
+          "how": "Touch a redstone lamp to a wire to read its glow: how full the batteries feeding that line are, and whether it is live."
         },
         {
           "id": "fuse_box",
@@ -173,7 +173,7 @@
           "text": "lightning rods that charge your batteries in storms",
           "level": 90,
           "needs": "a lightning rod wired to a battery",
-          "how": "Wire a lightning rod to your batteries; storms charge them."
+          "how": "Set a battery, or a wire taking energy in, beside a lightning rod; a strike on it while you are near charges them."
         }
       ]
     },
@@ -186,8 +186,8 @@
           "name": "Plumb Line",
           "text": "ghost preview for multiblocks",
           "level": 5,
-          "needs": "a multiblock piece in hand",
-          "how": "Hold a multiblock piece to see a ghost of the whole build."
+          "needs": "a multiblock frame piece",
+          "how": "Place a block of a machine's frame; ghosts show the blocks the frame still lacks."
         },
         {
           "id": "stencils",
