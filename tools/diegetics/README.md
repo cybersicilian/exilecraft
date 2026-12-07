@@ -36,7 +36,8 @@ turned to the way you face, gives what you need and says in one line what to do 
 moment rather than a process (seen stealing, jailed) is listed under `_situations` with the reason it has no kit.
 State a datapack can't set (townsfolk, a sapper at work, a perk, a filled need, a death record, a loot table) comes
 from `/exile demo_state <name>` (operators; Exile Core's `demo/DemoStates`, each mod registering its own), called from
-the kit's `commands`. What even that can't set (the Foundry gates need a whole run) stays a yellow `gap` line.
+the kit's `commands`; a run's state too (the Keeper fallen, the landing below, a ziggurat run with floor 1 cleared),
+which acts on the world itself, so use those kits in a test world. What even that can't set stays a yellow `gap` line.
 `check.py` fails a new card with neither, and a kit left stale:
 
 ```bash

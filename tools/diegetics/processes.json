@@ -848,22 +848,16 @@
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_frontier:descent_gate"}
     ],
-    "note": "use the gate to see its refusal",
-    "gap": "a real descent needs a Foundry's Descent chamber after the Foundry Keeper falls (#2573)"
+    "commands": ["exile demo_state keeper_fallen"],
+    "note": "the Keeper has fallen (for good, in this world): use the gate and the floor breaks open into a drop to the landing below (a plain trip down without a portal mod)"
   },
   "exile_frontier:ascent_gate": {
-    "blocks": [
-      {"at": [0, 0, 0], "block": "exile_frontier:ascent_gate"}
-    ],
-    "note": "use the gate to see its refusal",
-    "gap": "it takes you up only on a layer below the Foundry with a landing recorded (#2573)"
+    "commands": ["exile demo_state foundry_landing"],
+    "note": "you stand in the Descent's landing below: use the Ascent gate two blocks west to go back up to the Descent chamber"
   },
   "exile_frontier:egress_stone": {
-    "blocks": [
-      {"at": [0, 0, 0], "block": "exile_frontier:egress_stone[lit=true]"}
-    ],
-    "note": "use the lit stone to see its refusal",
-    "gap": "it takes a party out only from inside a ziggurat run (#2573)"
+    "commands": ["exile demo_state ziggurat_run"],
+    "note": "you are a ziggurat's party, floor 1 cleared (one rises ahead first if none stands near): use the lit Egress Stone to take everyone out; the ziggurat is spent"
   },
   "exile_frontier:cast_lock": {
     "blocks": [
@@ -876,8 +870,8 @@
     "blocks": [
       {"at": [-1, 0, 1], "to": [1, 1, 1], "block": "exile_frontier:keeper_seal"}
     ],
-    "note": "use the seal: an iron knock until the Foundry Keeper has fallen, then it opens",
-    "gap": "opening it needs the Foundry Keeper fallen (#2573)"
+    "commands": ["exile demo_state keeper_fallen"],
+    "note": "the Keeper has fallen (for good, in this world): use the seal and every seal block touching it opens; before, it only knocked"
   },
   "exile_frontier:cryopod": {
     "blocks": [

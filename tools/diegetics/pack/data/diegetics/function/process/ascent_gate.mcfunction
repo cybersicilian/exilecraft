@@ -1,9 +1,5 @@
-# exile_frontier:ascent_gate: use the gate to see its refusal
+# exile_frontier:ascent_gate: you stand in the Descent's landing below: use the Ascent gate two blocks west to go back up to the Descent chamber
 # Written by tools/diegetics/gen_processes.py from processes.json; edit that, not this.
 gamemode creative @s
-execute if entity @s[y_rotation=-45..45] rotated 0 0 run function diegetics:process/setup/ascent_gate
-execute if entity @s[y_rotation=45..135] rotated 90 0 run function diegetics:process/setup/ascent_gate
-execute if entity @s[y_rotation=135..-135] rotated 180 0 run function diegetics:process/setup/ascent_gate
-execute if entity @s[y_rotation=-135..-45] rotated -90 0 run function diegetics:process/setup/ascent_gate
-tellraw @s [{"text": "ascent_gate: ", "color": "aqua"}, {"text": "use the gate to see its refusal", "color": "gray"}]
-tellraw @s [{"text": "not set up: ", "color": "yellow"}, {"text": "it takes you up only on a layer below the Foundry with a landing recorded (#2573)", "color": "gray"}]
+exile demo_state foundry_landing
+tellraw @s [{"text": "ascent_gate: ", "color": "aqua"}, {"text": "you stand in the Descent's landing below: use the Ascent gate two blocks west to go back up to the Descent chamber", "color": "gray"}]
