@@ -5246,6 +5246,7 @@
   "exile_core.hint.process.salt_pan": "Fill it with a water bucket and let it dry. Use it to scrape out the salt.",
   "exile_core.hint.process.market_stall": "A merchant must stand by it. Use a tray with an empty hand to ask its price. To buy, put beads on the counter (sneak for as many as fit), then use the tray; change comes back. Use it with a good in hand to sell.",
   "exile_core.hint.process.town_ledger": "Use the book to read the town's ledger. Use the drawer to draw your account into your purse. Use beads on it to deposit them.",
+  "exile_core.hint.process.tinker_station": "Tools aren't built in this menu. Sneak-use a part on the top to lay it down, use the other parts on it to lay them beside it, then strike the joint with a hammer or hammerstone until it locks. The menu still repairs and modifies tools.",
   "exile_core.hint.process.assembly": "Use more parts on it to lay them beside the first. Use it with an empty hand to turn to another tool these parts make. Strike it with a hammer or hammerstone until the joint locks. Sneak with an empty hand to take the parts back.",
   "exile_core.hint.process.workpiece": "Strike the spot you aim at with a hammer to shape it. Sneak-use it with an item to turn to another part; sneak with an empty hand to lift the piece.",
   "exile_core.hint.process.vise": "Use a piece with a socket on it to clamp it. Use a cut gem or a sigil to lay it on, then strike with a hammer to seat it. Sneak with an empty hand to pry the last gem out; an empty hand unclamps the piece.",

@@ -127,6 +127,12 @@
     "text": "exile_core.hint.process.town_ledger",
     "tooltip": true
   },
+  "tinker_station": {
+    "trigger": "look",
+    "match": "tconstruct:tinker_station|tconstruct:tinkers_anvil|tconstruct:scorched_anvil",
+    "text": "exile_core.hint.process.tinker_station",
+    "tooltip": true
+  },
   "assembly": {
     "trigger": "look",
     "match": "exile_tinkers:assembly",

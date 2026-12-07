@@ -7,9 +7,11 @@ import com.cybersicilian.exile_tinkers.forge.ForgedTools;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +20,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
@@ -121,6 +124,20 @@ public final class ToolPlans {
         Item out = recipe.getOutput().asItem();
         return recipe.getExtraRequirements().isEmpty() && recipe.getOutputCount() == 1 && !(out instanceof ArmorItem)
                 && !recipe.getToolParts().isEmpty();
+    }
+
+    /**
+     * The tools put together by hand ({@link #byHand}), for which the Tinker Station shows no layout button
+     * ({@code mixin/client/TinkerStationLayoutsMixin}).
+     */
+    public static Set<Item> assembledByHand(RecipeManager recipes) {
+        Set<Item> out = new HashSet<>();
+        for (RecipeHolder<ITinkerStationRecipe> holder : recipes.getAllRecipesFor(TinkerRecipeTypes.TINKER_STATION.get())) {
+            if (holder.value() instanceof ToolBuildingRecipe recipe && byHand(recipe)) {
+                out.add(recipe.getOutput().asItem());
+            }
+        }
+        return out;
     }
 
     /** Whether the stack is a Tinkers part with a material, so it can be laid on a bench. */
