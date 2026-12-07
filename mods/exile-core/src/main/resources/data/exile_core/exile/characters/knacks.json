@@ -7,6 +7,15 @@
     "steady_gaze": {"verbs": ["steady_gaze"]},
     "gravewarden": {"verbs": ["gravewarden"]},
     "spider_kin": {"verbs": ["spider_kin"]},
-    "unwithering": {"damage": {"minecraft:wither": 0}}
+    "unwithering": {"damage": {"minecraft:wither": 0}},
+    "goat_kin": {"verbs": ["goat_kin"]},
+    "slime_kin": {"verbs": ["slime_kin"]},
+    "polar_kin": {"verbs": ["polar_kin"]},
+    "puffer_proof": {"verbs": ["puffer_proof"]},
+    "spit_shy": {"verbs": ["spit_shy"]},
+    "fang_dancer": {"verbs": ["fang_dancer"]},
+    "clear_sighted": {"verbs": ["clear_sighted"]},
+    "tireless": {"verbs": ["tireless"]},
+    "frostproof": {"damage": {"minecraft:freeze": 0}}
   }
 }
