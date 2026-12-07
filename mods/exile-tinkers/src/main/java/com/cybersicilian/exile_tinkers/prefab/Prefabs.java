@@ -170,7 +170,9 @@ public final class Prefabs {
             ITEMS_MADE.add(ITEMS.<Item>register(tool.name(), () -> switch (tool.kind()) {
                 case BOW -> new ModifiableBowItem(new Item.Properties().stacksTo(1), definition);
                 case STAFF -> new VesselItem(new Item.Properties().stacksTo(1), definition, true);
-                case TOOL -> new ModifiableItem(new Item.Properties().stacksTo(1), definition);
+                case TOOL -> HELD_AS.containsKey(tool.name())
+                        ? new HeldAsItem(new Item.Properties().stacksTo(1), definition)
+                        : new ModifiableItem(new Item.Properties().stacksTo(1), definition);
             }));
         }
         for (Set set : SETS) {

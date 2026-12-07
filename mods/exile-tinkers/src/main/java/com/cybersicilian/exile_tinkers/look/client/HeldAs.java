@@ -1,11 +1,8 @@
 package com.cybersicilian.exile_tinkers.look.client;
 
-import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.prefab.Prefabs;
 import com.mojang.blaze3d.vertex.PoseStack;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
@@ -17,11 +14,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import slimeknights.tconstruct.library.client.item.ModifiableItemClientExtension;
 
 /**
  * Prefab tools drawn as another mod's item ({@link Prefabs#HELD_AS}): the source item has no baked model (its model's
@@ -54,35 +48,25 @@ public final class HeldAs extends BlockEntityWithoutLevelRenderer {
         return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
     }
 
-    @EventBusSubscriber(modid = ExileTinkers.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-    public static final class Setup {
-        private Setup() {
-        }
+    /**
+     * The client extension for a held-as prefab ({@code prefab/HeldAsItem#initializeClient}): Tinkers' own, so hand
+     * transforms while using the tool stay, with this renderer added. One renderer serves every such prefab.
+     */
+    public static IClientItemExtensions extension() {
+        return Extension.INSTANCE;
+    }
 
-        @SubscribeEvent
-        public static void onClientExtensions(RegisterClientExtensionsEvent event) {
-            List<Item> prefabs = new ArrayList<>();
-            for (String name : Prefabs.HELD_AS.keySet()) {
-                Item item = BuiltInRegistries.ITEM.get(ExileTinkers.id(name));
-                if (item != Items.AIR) {
-                    prefabs.add(item);
-                }
-            }
-            if (prefabs.isEmpty()) {
-                return;
-            }
-            event.registerItem(new IClientItemExtensions() {
-                @Nullable
-                private HeldAs renderer;
+    private static final class Extension extends ModifiableItemClientExtension {
+        static final Extension INSTANCE = new Extension();
+        @Nullable
+        private HeldAs renderer;
 
-                @Override
-                public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                    if (renderer == null) {
-                        renderer = new HeldAs();
-                    }
-                    return renderer;
-                }
-            }, prefabs.toArray(Item[]::new));
+        @Override
+        public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+            if (renderer == null) {
+                renderer = new HeldAs();
+            }
+            return renderer;
         }
     }
 }
