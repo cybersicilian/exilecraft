@@ -28,6 +28,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Clay being formed on the ground: the voxels laid so far ({@link ClayForm}, from the rules), the clay banked, and
@@ -43,6 +46,8 @@ public class ClayFormingBlockEntity extends BlockEntity {
     private int count = 1;
     /** Set when the piece is finished, so removing the block hands back no clay. */
     boolean finished;
+    /** {@link #aimShape}, built when first asked for after a change. */
+    private VoxelShape aim;
 
     public ClayFormingBlockEntity(BlockPos pos, BlockState state) {
         super(PotteryRegistry.CLAY_FORMING_BE.get(), pos, state);
@@ -54,8 +59,30 @@ public class ClayFormingBlockEntity extends BlockEntity {
 
     public ResourceLocation result() { return result; }
 
-    /** Layers of the work's outline (the shape you aim at): the working layer is its top. */
-    public int outlineLayers() { return form.outlineLayers(pattern); }
+    /**
+     * The shape you aim at: every laid voxel, and the working layer's cells still to fill. Aim lands on the clay you
+     * see, not on a slab over the whole spot, so the column a pinch or an add picks is the one under the crosshair.
+     */
+    public VoxelShape aimShape() {
+        if (aim != null) return aim;
+        VoxelShape shape = Shapes.empty();
+        int working = pattern == null ? -1 : form.workingLayer(pattern);
+        for (int y = 0; y < ClayPattern.MAX_LAYERS; y++) {
+            long cells = form.layer(y) | (y == working ? form.missing(pattern, y) : 0L);
+            for (int z = 0; z < ClayPattern.SIZE; z++) {
+                // one box per run along x keeps the union small
+                for (int x = 0; x < ClayPattern.SIZE; x++) {
+                    if ((cells & ClayPattern.bit(x, z)) == 0) continue;
+                    int end = x;
+                    while (end + 1 < ClayPattern.SIZE && (cells & ClayPattern.bit(end + 1, z)) != 0) end++;
+                    shape = Shapes.joinUnoptimized(shape, Block.box(x * 2, y * 2, z * 2, (end + 1) * 2, (y + 1) * 2, (z + 1) * 2), BooleanOp.OR);
+                    x = end;
+                }
+            }
+        }
+        aim = shape.isEmpty() ? Block.box(0, 0, 0, 16, 1, 16) : shape.optimize();
+        return aim;
+    }
 
     /** Picks the first form when the clay is first laid. */
     public void start() {
@@ -151,6 +178,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
     }
 
     private void changed() {
+        aim = null;
         setChanged();
         if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }
@@ -181,6 +209,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
         pattern = p.length > 0 ? new ClayPattern(p) : null;
         result = tag.contains("result") ? ResourceLocation.tryParse(tag.getString("result")) : null;
         count = tag.contains("count") ? tag.getInt("count") : 1;
+        aim = null;
     }
 
     @Override

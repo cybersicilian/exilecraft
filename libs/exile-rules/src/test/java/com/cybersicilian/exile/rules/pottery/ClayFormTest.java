@@ -99,4 +99,21 @@ class ClayFormTest {
         g.addBall();
         assertEquals(1, g.ballsCost(), "even an empty piece costs a ball");
     }
+
+    @Test
+    void namesTheVoxelAPinchTakesAndTheCellAnAddFills() {
+        ClayForm f = new ClayForm();
+        f.addBall();
+        assertEquals(-1, f.top(0, 0), "an empty column has nothing to pinch");
+        assertEquals(0, f.addLayer(SMALL, 0, 0));
+        for (int[] c : new int[][]{{0, 0}, {1, 0}, {0, 1}, {1, 1}}) f.add(SMALL, c[0], c[1]);
+        f.add(SMALL, 1, 0); // clay the rim doesn't want
+        assertEquals(1, f.top(1, 0), "a pinch takes the top voxel");
+        assertEquals(0, f.top(0, 1));
+        assertEquals(-1, f.addLayer(SMALL, 1, 0), "an add can't go on a filled cell");
+        assertEquals(1, f.addLayer(SMALL, 0, 0));
+        assertEquals(-1, f.addLayer(null, 0, 0));
+        assertEquals(1, f.pinch(1, 0));
+        assertEquals(0, f.top(1, 0));
+    }
 }
