@@ -1,0 +1,76 @@
+{
+  "_comment": "The latex works (#2351; docs/multiblocks.md \u00a7 Mekanism and Industrial Foregoing, formed): Act 7, IF's latex processing and dryer, a second road to plastic beside Oritech's refinery (rule 13). Its verb: cure plantation latex into plastic. A line 5 long, 3 deep, 2 high on an andesite-casing frame (F): latex from rubber taps (exile-wilderness, a bowl at a full tap) goes into the kept intake barrel (I); the coagulation tank (C, a cauldron, the controller) takes water from the kept Create fluid tank (W) and sets each batch; the batch hangs on the drying racks (R, fences, two high: one batch a rack cell) until dry; the press (P, a Create mechanical press over the depot D) presses dry sheets into the kept output barrel (O). The plate (V, front) is the control part. Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "C",
+  "layers": [
+    [
+      "FFFFF",
+      "WCRRD",
+      "IFVFO"
+    ],
+    [
+      "     ",
+      "  RRP",
+      "     "
+    ]
+  ],
+  "keys": {
+    "F": [
+      "create:andesite_casing",
+      "minecraft:stone_bricks",
+      "minecraft:bricks"
+    ],
+    "V": [
+      "create:andesite_casing",
+      "minecraft:stone_bricks",
+      "minecraft:bricks"
+    ],
+    "C": [
+      "minecraft:cauldron",
+      "minecraft:water_cauldron"
+    ],
+    "W": "create:fluid_tank",
+    "I": "minecraft:barrel",
+    "O": "minecraft:barrel",
+    "R": [
+      "minecraft:oak_fence",
+      "#minecraft:wooden_fences"
+    ],
+    "D": "create:depot",
+    "P": "create:mechanical_press"
+  },
+  "form": {
+    "keep": [
+      "W",
+      "I",
+      "O"
+    ],
+    "parts": {
+      "C": "tank",
+      "W": "water",
+      "I": "intake",
+      "O": "output",
+      "R": "racks",
+      "D": "bed",
+      "P": "press",
+      "V": "plate",
+      "F": "frame"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 7
+  },
+  "properties": {
+    "latex_works": {
+      "latex": "exile_wilderness:latex",
+      "latex_per_sheet": 4,
+      "water_mb": 250,
+      "sheet": "oritech:plastic_sheet",
+      "dry_ticks": 1200
+    }
+  }
+}

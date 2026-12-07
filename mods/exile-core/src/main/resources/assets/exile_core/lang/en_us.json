@@ -6537,5 +6537,15 @@
   "exile_core.belt_body.kelp": "Kelp belt",
   "exile_core.belt_body.brass_laced": "Brass-laced belt",
   "exile_core.belt_body.steel_mesh": "Steel mesh belt",
-  "exile_core.belt_body.sealed": "Sealed belt"
+  "exile_core.belt_body.sealed": "Sealed belt",
+  "exile_core.multiblock.latex_works": "Latex Works",
+  "exile_core.latex_works.panel.gauge.latex": "Latex waiting",
+  "exile_core.latex_works.panel.gauge.racks": "Batches on the racks",
+  "exile_core.latex_works.panel.gauge.dry": "Drying",
+  "exile_core.latex_works.panel.why.drying": "Drying on the racks",
+  "exile_core.latex_works.panel.why.output_full": "The output barrel is full",
+  "exile_core.latex_works.panel.why.no_latex": "Not enough latex in the intake",
+  "exile_core.latex_works.panel.why.setting": "Setting latex in the tank",
+  "exile_core.latex_works.panel.flow.latex": "Latex: %s",
+  "exile_core.latex_works.panel.flow.sheets": "Sheets: %s"
 }
