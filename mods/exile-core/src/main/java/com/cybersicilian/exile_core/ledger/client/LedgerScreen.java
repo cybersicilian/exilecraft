@@ -50,7 +50,7 @@ import org.lwjgl.glfw.GLFW;
  * read that width from {@link #pageW()}. Everything a page draws is clipped to the paper. Tooltips are drawn afterwards
  * at the screen's own size. Each page lives in its own class ({@link DiaryPage}, {@link SelfPage}, {@link GrowthPage}, {@link SkillPages},
  * {@link MealsPage}, {@link HomePage}, {@link BodyPage}, {@link LogPages}, {@link BrewsPage}, {@link ChartSpread},
- * {@link HistorySpread}, {@link TonguesSpread}, {@link LibraryPage}, {@link BestiaryPage}, {@link SpecimenPage}, {@link SettingsPages}).
+ * {@link HistorySpread}, {@link TonguesSpread}, {@link MarksPage}, {@link LibraryPage}, {@link BestiaryPage}, {@link SpecimenPage}, {@link SettingsPages}).
  */
 public final class LedgerScreen extends Screen {
     // The UI kit: brass, parchment, ink, and Resonance blue for what grows.
@@ -92,7 +92,7 @@ public final class LedgerScreen extends Screen {
         SKILLS(Chapter.SKILLS),
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
         BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE),
-        PROCESSES(Chapter.CRAFT), CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT),
+        PROCESSES(Chapter.CRAFT), CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT), MARKS(Chapter.CRAFT),
         SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), VIDEO(Chapter.SETTINGS), PACKS(Chapter.SETTINGS), KEYS(Chapter.SETTINGS),
         CHAT(Chapter.SETTINGS), COMFORT(Chapter.SETTINGS), EXTRAS(Chapter.SETTINGS), GAME(Chapter.SETTINGS);
 
@@ -131,6 +131,7 @@ public final class LedgerScreen extends Screen {
     private final LibraryPage libraryPage = new LibraryPage();
     private final BrewsPage brewsPage = new BrewsPage();
     private final ProcessesPage processesPage = new ProcessesPage();
+    private final MarksPage marksPage = new MarksPage();
     private final ChartSpread chartSpread = new ChartSpread();
     private final HistorySpread historySpread = new HistorySpread();
     private final CataloguePage cataloguePage = new CataloguePage(this);
@@ -313,6 +314,7 @@ public final class LedgerScreen extends Screen {
             case CATALOGUE, RECIPES, PLAN -> things().draw(c);
             case BREWS -> brewsPage.draw(g, font, lx, rx, top, bottom, this::hot, this::send);
             case PROCESSES -> processesPage.draw(c);
+            case MARKS -> marksPage.draw(c);
             case CHART -> chartSpread.draw(g, font, lx, rx, top, bottom, this::hot);
             case HISTORY -> historySpread.draw(c);
             case TONGUES -> TonguesSpread.draw(c);

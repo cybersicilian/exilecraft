@@ -59,7 +59,9 @@ The client draws the mark (`cue/client/WhyMark`) with the ghosts to its right an
 strip (`exile_core.why.*`), held 3 s instead of 1.8 s. All 240 bare refusals in mods/ now name their reason;
 `tools/cue/check_bare_refusals.py` fails on a new bare one. Art: `tools/cue/why_drafts/` (prompt, draft, sheet), fitted
 by `tools/textures/whole_icons.py` (sheets may now fix their ramps, so the set shares one brass) into
-`assets/exile_core/textures/cue/why/`. Still open on #2540: the Ledger legend page, and a look in game.
+`assets/exile_core/textures/cue/why/`. The legend is the Ledger's **Marks** page in the Craft chapter
+(`ledger/client/MarksPage`): the 14 marks with their names on the left, the one picked large on the right with a plain
+line on what it means and what answers it (`exile_core.ledger.marks.*`). Still open on #2540: a look in game.
 
 ## Shape in code (reusable, not per block)
 

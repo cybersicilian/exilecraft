@@ -6126,5 +6126,20 @@
   "exile_core.hint.process.keystone_herb": "Use the open flower to pick its bloom; it rests until its moment comes again. Each opens at its own time: sunwort in the noon sun, nightlace at night, flickerroot on and off, rainleaf in rain, frostspine on a frosty morning, gravebell under a full moon, cinderbloom by day near lava. Break it to take the plant.",
   "exile_core.hint.process.kiln_form": "Load and empty the kiln at its hatch. Use fuel, then something to light it, on the floor. While it burns, use the roof with an empty hand to see how far the firing has come.",
   "exile_core.hint.process.bloomery": "Use ore or fuel on the top ring to charge it. Use bellows on the lowest ring to pump it hot. Tap it at the hearth.",
-  "exile_core.hint.process.greenhouse": "Use fuel on the stove to keep the house warm. Crops inside grow out of season and are safe from frost."
+  "exile_core.hint.process.greenhouse": "Use fuel on the stove to keep the house warm. Crops inside grow out of season and are safe from frost.",
+  "exile_core.ledger.tab.marks": "Marks",
+  "exile_core.ledger.marks.missing": "It needs something it hasn't got. The ghost beside the mark shows what.",
+  "exile_core.ledger.marks.wrong_tool": "Not with this. Use another tool or item, or the other hand; a ghost may show which.",
+  "exile_core.ledger.marks.heat": "It needs heat: light a fire under it or stoke it. Or the work has gone cold.",
+  "exile_core.ledger.marks.wet": "Rain or water spoils it. Roof it over or wait for dry weather.",
+  "exile_core.ledger.marks.full": "It holds no more. Take something out first.",
+  "exile_core.ledger.marks.empty": "It has run out: fuel, water, stock or coin.",
+  "exile_core.ledger.marks.unskilled": "Your skill is too low for this yet. Train the skill it uses.",
+  "exile_core.ledger.marks.place": "Not here: off a town's ground, outside the right room, out of reach or the wrong spot.",
+  "exile_core.ledger.marks.time": "Not now: wait for the hour, the season or the cooldown.",
+  "exile_core.ledger.marks.owned": "Not yours: it belongs to someone else, or the law or a seal keeps it shut.",
+  "exile_core.ledger.marks.busy": "It is already working. Wait for it to finish.",
+  "exile_core.ledger.marks.choose": "Choose first: pick its recipe, line or shape, then use it.",
+  "exile_core.ledger.marks.done": "Already done: it is carved, finished or full-grown.",
+  "exile_core.ledger.marks.turned": "They won't: a person turns you away, or has had enough for today."
 }
