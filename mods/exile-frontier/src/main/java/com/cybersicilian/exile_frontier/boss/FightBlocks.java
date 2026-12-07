@@ -151,7 +151,14 @@ public final class FightBlocks {
 
         /** Notes a block something else laid at {@code pos} (a projectile's slag), to go at game time {@code until}. */
         public void lay(BlockPos pos, long until) {
-            this.until.put(pos.immutable(), until);
+            BlockPos at = pos.immutable();
+            this.until.remove(at); // laid again: it is the newest now, for undoOldest
+            this.until.put(at, until);
+        }
+
+        /** Whether it holds a block laid at {@code pos}. */
+        public boolean has(BlockPos pos) {
+            return until.containsKey(pos);
         }
 
         /** Sets {@code state} at {@code pos} and notes it, to go at game time {@code until}. */
@@ -181,6 +188,24 @@ public final class FightBlocks {
 
         public boolean isEmpty() {
             return until.isEmpty();
+        }
+
+        /** How many laid blocks it holds now. */
+        public int size() {
+            return until.size();
+        }
+
+        /**
+         * Undoes the {@code count} blocks laid longest ago, as if their time had come (a cap on how much a fight may lay:
+         * the oldest goes first). Those in an unloaded chunk are forgotten.
+         */
+        public void undoOldest(ServerLevel level, int count) {
+            Iterator<Map.Entry<BlockPos, Long>> it = until.entrySet().iterator();
+            for (int i = 0; i < count && it.hasNext(); i++) {
+                BlockPos p = it.next().getKey();
+                if (level.isLoaded(p)) undo.undo(level, p, false);
+                it.remove();
+            }
         }
 
         public void save(CompoundTag tag, String key) {

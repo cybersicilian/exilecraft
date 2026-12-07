@@ -24,7 +24,8 @@ import org.jetbrains.annotations.Nullable;
  * <ul>
  *   <li>Walk into an open face and you are <b>inside</b>: {@link #SLOW} of your speed, {@link #PRESSURE} of your health
  *   a second, and your blows reach the nucleus. At most {@link #ROOM} at once: the next is pushed back.</li>
- *   <li>A closed face pushes you back out. You may always walk out through any face.</li>
+ *   <li>A closed face pushes you back out, and so does an open one a gel cork sits on ({@link OozeCorks}). You may
+ *   always walk out through any face.</li>
  *   <li>A Clench expels everyone inside {@link #EXPEL} blocks out through the nearest open face (the front when none),
  *   and those still inside take its damage ({@link #clench}). A Half-Clench does it to the half behind the septum.</li>
  * </ul>
@@ -131,7 +132,7 @@ final class OozeInside {
             }
             if (!in) continue;
             Face face = nearest(l);
-            if (open.contains(face) && inside.size() < ROOM && regent.alive()) enter(p);
+            if (open.contains(face) && inside.size() < ROOM && regent.alive() && !regent.corks().corked(face)) enter(p);
             else push(p, l, face);
         }
         inside.removeIf(id -> {

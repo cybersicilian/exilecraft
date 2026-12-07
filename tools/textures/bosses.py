@@ -148,7 +148,8 @@ MODELS: list[str] = []
 # boss: its own projectiles (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"), flown by
 # Exile Frontier's BossShot and drawn by BossShotRenderer. Each is drafted by ``<model>_rig.py`` (``shot_rig.py``),
 # painted from its boss's materials plus its own ``<model>.materials.json``, with one looping ``flight`` clip.
-SHOTS = {"slag_regent": ["molten_glob", "flue_jet"], "splinter_matriarch": ["matriarch_glob", "matriarch_shard"]}
+SHOTS = {"slag_regent": ["molten_glob", "flue_jet"], "splinter_matriarch": ["matriarch_glob", "matriarch_shard"],
+         "ooze_regent": ["gel_glob"]}
 
 
 def retimed(clip: dict, factor: float) -> dict:

@@ -21,15 +21,17 @@ import org.jetbrains.annotations.Nullable;
  * fair one through {@code FrontierBoss.windup} with its tell drawn, and the gel's own shape: nothing throws you outward
  * more than a block (the rim rule).
  * <ul>
- *   <li><b>Phase one</b>, {@link #CYCLE_ONE} ticks: the front gapes (tell {@code t0}, open {@code t30}); the Clench's
- *   tell at {@code t130} lands at {@code t170}; then Settle lands at {@code t220}, or on every second cycle the Surge.
- *   A player hugging a closed face gets the Buffet.</li>
- *   <li><b>Phase two</b>, {@link #CYCLE_TWO} ticks: front and back gape together ({@code t30} to {@code t150}), the
- *   Half-Clench lands at {@code t100}, the Undertow pulls {@code t110} to {@code t140}, the Clench at {@code t190}; then
- *   the Double Settle lands at {@code t240} and {@code t270}, or on every second cycle the Sky Slam at {@code t240}.</li>
+ *   <li><b>Phase one</b>, {@link #CYCLE_ONE} ticks: the front gapes (tell {@code t0}, open {@code t30}); two corks pop
+ *   at {@code t40}; Spit at {@code t50} and {@code t110}; the Clench's tell at {@code t130} lands at {@code t170}; then
+ *   Settle lands at {@code t220}, or on every second cycle the Surge; Spit again at {@code t240}. A player hugging a
+ *   closed face gets the Buffet.</li>
+ *   <li><b>Phase two</b>, {@link #CYCLE_TWO} ticks: front and back gape together ({@code t30} to {@code t150}), Spray at
+ *   {@code t50}, three corks at {@code t60}, the Half-Clench lands at {@code t100}, the Undertow pulls {@code t110} to
+ *   {@code t140}, the Clench at {@code t190}; then the Double Settle lands at {@code t240} and {@code t270} (each leaves a
+ *   6 x 6 puddle), or on every second cycle the Sky Slam at {@code t240} (a 3 x 3 puddle); Spray again at
+ *   {@code t280}.</li>
  * </ul>
- * Not yet (later slices of #55): Spit and Spray (their glob flies as its own projectile, #2065), the gel corks and
- * their seats, puddles of gel film, and Dissonant's third phase (the Pulse rides the film).
+ * Not yet: Dissonant's third phase (the Pulse rides the film).
  */
 final class OozeCycle {
     static final int CYCLE_ONE = 260, CYCLE_TWO = 300;
@@ -38,8 +40,11 @@ final class OozeCycle {
     static final double SETTLE_FOOT = 2.0, SETTLE_SHADOW = 3.0, SURGE_LENGTH = 6.0, SURGE_HALF = 2.0, SLAM_HALF = 1.5,
             UNDERTOW_REACH = 12.0, UNDERTOW_PULL = 0.09, RIM_MARGIN = 4.0;
     static final int BUFFET_COOLDOWN = 40;
+    /** Corks a gape pops, by phase; the puddle a Double Settle leaves (blocks across). */
+    static final int CORKS_ONE = 2, CORKS_TWO = 3, SETTLE_PUDDLE = 6, SLAM_PUDDLE = 3;
 
     private final OozeRegentEntity regent;
+    private final OozeSpit spit;
     private int t, cycles, buffetIn;
     private boolean pulling;
     private @Nullable Player slamTarget;
@@ -47,6 +52,7 @@ final class OozeCycle {
 
     OozeCycle(OozeRegentEntity regent) {
         this.regent = regent;
+        this.spit = new OozeSpit(regent);
     }
 
     /** Starts the phase's cycle over from {@code t0} (a phase begins, a reset). */
@@ -73,6 +79,8 @@ final class OozeCycle {
     private void one(ServerLevel level) {
         switch (t) {
             case 0 -> gape(level, false);
+            case 40 -> corks(level, CORKS_ONE);
+            case 50, 110, 240 -> spit.spit(level);
             case 130 -> clenchTell(level, false);
             case 180 -> {
                 if (cycles % 2 == 0) settle(level, 0);
@@ -89,6 +97,8 @@ final class OozeCycle {
     private void two(ServerLevel level) {
         switch (t) {
             case 0 -> gape(level, true);
+            case 50, 280 -> spit.spray(level);
+            case 60 -> corks(level, CORKS_TWO);
             case 70 -> halfClench(level);
             case 90 -> undertow(level);
             case 150 -> clenchTell(level, true);
@@ -137,6 +147,13 @@ final class OozeCycle {
         regent.windUp(OozeRig.HALF_TELL, () -> regent.inside().clench(level, HALF, half));
     }
 
+    /** The top pumps twice and corks pop off it, to land beside the open faces and seat on them. */
+    private void corks(ServerLevel level, int count) {
+        if (!regent.inside().anyOpen() || regent.corks().room() == 0) return;
+        regent.act(Act.CORKS);
+        regent.windUp(OozeRig.CORKS_POP, () -> regent.corks().pop(level, count));
+    }
+
     // ---- Settle, Surge, Buffet ----
 
     /** A hop at the nearest player: a shadow marks its landing, which it never moves; only the footprint hurts. */
@@ -162,6 +179,7 @@ final class OozeCycle {
         OozeRig.sound(level, at, "land", 2.0F, 0.7F);
         level.sendParticles(OozeRig.fx(OozeRig.P_GLOB), at.x, at.y + 0.5, at.z, 24, 2.0, 0.4, 2.0, 0.2);
         BossImpact.shake(level, at, 16.0, 0.4F, 8);
+        if (regent.phase() >= 2) regent.film().puddle(level, at, SETTLE_PUDDLE);
     }
 
     /** It draws back, then throws itself down a lane drawn the moment it is cued, and reforms where it stood. */
@@ -261,6 +279,7 @@ final class OozeCycle {
                     }
                 }
                 level.sendParticles(OozeRig.fx(OozeRig.P_GLOB), slamAt.x, slamAt.y + 0.4, slamAt.z, 30, 1.2, 0.3, 1.2, 0.2);
+                regent.film().puddle(level, slamAt, SLAM_PUDDLE);
                 OozeRig.sound(level, slamAt, "land", 2.0F, 0.6F);
                 BossImpact.shake(level, slamAt, 16.0, 0.5F, 8);
             });

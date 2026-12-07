@@ -15,8 +15,17 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
  * cracks and break through {@link BossWear}.
  */
 public class OozeRegentGeoModel extends DefaultedEntityGeoModel<OozeRegentEntity> {
+    /** The earth islands' skin (same UVs), worn when a Sounding Weight raised it from an earth island's pool. */
+    private static final ResourceLocation EARTH =
+            ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "textures/entity/ooze_regent_earth.png");
+
     public OozeRegentGeoModel() {
         super(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "ooze_regent"), false);
+    }
+
+    @Override
+    public ResourceLocation getTextureResource(OozeRegentEntity regent) {
+        return regent.variant() == OozeRegentEntity.Variant.EARTH ? EARTH : super.getTextureResource(regent);
     }
 
     @Override

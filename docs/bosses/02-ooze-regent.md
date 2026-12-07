@@ -3,8 +3,14 @@
 **Rung / act / level band:** proposed side rung 1b, Act 1 into 2 (after the Tolling Ring, before the Splinter
 Matriarch), level band 5-12; the boss is level 10. **Fight:** 2.5 minutes (2-3), 2 phases (Dissonant adds a third).
 **Status:** slice 1 built, not yet compiled or seen in a game (2026-12-07, `boss/ooze/`): go inside, the fixed
-cycles of both phases, the Drink, reset, loot and a GameTest; the spawn egg raises it anywhere. Slice 2 (the sounding
-pool summon, corks, film, Spit and Spray, Dissonant) is #2579. Modelled and animated on GeckoLib (2026-12-03).
+cycles of both phases, the Drink, reset, loot and a GameTest; the spawn egg raises it anywhere. Slice 2 written, not
+compiled (2026-12-07, #2579): the Sounding Weight raises it from a slime island's pool (`SoundingWeightItem`, the
+arena sized from the island, held to 12-16 blocks while the leash stays 20; the earth skin on an earth island), Spit
+and Spray throw its own `gel_glob` (`OozeSpit`, `GelGlobProjectile`), gel corks pop, hop and seat on open faces
+(`OozeCorks`, `GelCorkEntity`), and the film (`regent_gel`, `GelFilm`) lies under the 40% cap; GameTests for corks,
+the film cap and a Spray volley. Left: Dissonant's third phase and the Pulse, the Drink's terrain, softening placed
+blocks, the Seep and the Hollow curtain, its own sounds, and the film's own texture. Modelled and animated on GeckoLib
+(2026-12-03).
 **Signature verb:** go inside. Its heart can only be struck from within its gel, so the group chooses who dives in
 through the opening, and gets them out again before it clenches.
 

@@ -52,7 +52,8 @@ final class OozeRig {
     /** Ticks into a clip its blow lands (the clips' impact frames, § Animations). */
     static final int GAPE_TELL = 30, CLENCH_TELL = 40, HALF_TELL = 30, SETTLE_LANDS = 40, SURGE_LANDS = 30,
             SLAM_LOCKS = 24, SLAM_LANDS = 40, BUFFET_LANDS = 8, INHALE_PULL = 20, INHALE_ENDS = 80, ERUPT_BURST = 6,
-            SUMMON_TICKS = 60, DRINK_TICKS = 60, WAKE_TICKS = 40, DEATH_TICKS = 70;
+            SUMMON_TICKS = 60, DRINK_TICKS = 60, WAKE_TICKS = 40, DEATH_TICKS = 70, SPIT_GLOB = 15, SPRAY_FAN = 20,
+            CORKS_POP = 10;
 
     // ---- zones ----
     static final String GEL_ZONE = "gel", NUCLEUS_ZONE = "nucleus", CROWN_ZONE = "crown";
@@ -105,7 +106,11 @@ final class OozeRig {
             Map.entry("gurgle", SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT), Map.entry("land", SoundEvents.SLIME_BLOCK_FALL),
             Map.entry("slosh", SoundEvents.BUCKET_EMPTY), Map.entry("slap", SoundEvents.SLIME_ATTACK),
             Map.entry("hiss", SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT), Map.entry("geyser", SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE),
-            Map.entry("drink", SoundEvents.GENERIC_DRINK), Map.entry("death", SoundEvents.SLIME_DEATH));
+            Map.entry("drink", SoundEvents.GENERIC_DRINK), Map.entry("death", SoundEvents.SLIME_DEATH),
+            Map.entry("gulp", SoundEvents.HONEY_DRINK), Map.entry("spray", SoundEvents.SLIME_JUMP),
+            Map.entry("splat", SoundEvents.HONEY_BLOCK_FALL), Map.entry("cork_pop", SoundEvents.SLIME_JUMP_SMALL),
+            Map.entry("cork_seat", SoundEvents.HONEY_BLOCK_PLACE), Map.entry("cork_squish", SoundEvents.SLIME_HURT_SMALL),
+            Map.entry("line", SoundEvents.LEASH_KNOT_PLACE), Map.entry("tug", SoundEvents.FISHING_BOBBER_RETRIEVE));
 
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {
         SoundEvent sound = SOUND.get(name);

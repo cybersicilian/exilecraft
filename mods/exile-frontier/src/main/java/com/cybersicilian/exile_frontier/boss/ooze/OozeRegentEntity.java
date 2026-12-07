@@ -47,8 +47,11 @@ import net.saksolm.monsterexpansion.entity.custom.MonsterPartEntity;
  * strikes the nucleus before the Clench throws them out. At half health it drinks itself into the island
  * ({@link OozeDrink}) and comes up with two faces open.
  *
- * <p>Slice 1: the spawn egg raises it anywhere and the arena's centre is where it rose (no pool, Sounding Weight or
- * plinth yet); no corks, film or Dissonant phase; Spit and Spray wait for their projectile (#2065). The rest is #2579.
+ * <p>Slice 2 (#2579): a Sounding Weight lowered into a slime island's pool raises it there ({@link SoundingWeightItem},
+ * {@link #sound}), its arena sized from the island; the spawn egg still raises it anywhere, the arena's centre where it
+ * rose. It Spits and Sprays its own globs ({@link GelGlobProjectile}), pops gel corks that seat on its open faces
+ * ({@link OozeCorks}), and leaves puddles of film ({@link GelFilm}). Still to come: Dissonant's third phase (the Pulse
+ * rides the film), the Drink's terrain, softening placed blocks, and its own sounds.
  */
 public class OozeRegentEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/ooze_regent";
@@ -56,22 +59,45 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
     /** The pool's rim (its hops stay inside it), its leash, how far players count, and the Hollow seal. */
     static final double RIM = 14.0, LEASH = 20.0, PRESENT = 24.0, SEAL = 16.0;
     static final int RESET = 200;
+    /** After a reset, empty ticks until a weight-raised Regent is gone and leaves its weight at the pool's edge. */
+    static final int GONE = 600;
+    /** The Sounding Weight's line pays out, goes taut and tugs twice; then the pool heaves (ticks). */
+    static final int LINE = 60, HEAVE = 40;
+    /** The arena's radius from a weight is the island's top less 2, within these (the leash stays rim + 4). */
+    static final double RIM_LEAST = 12.0, RIM_MOST = LEASH - 4.0;
+
+    /** Its skin: the sky islands' gel or the earth islands' (the same UVs, {@code ooze_regent_earth}). */
+    public enum Variant {
+        SKY, EARTH;
+
+        public static Variant of(int ordinal) {
+            return ordinal == EARTH.ordinal() ? EARTH : SKY;
+        }
+    }
 
     private static final EntityDataAccessor<Float> AIM =
             SynchedEntityData.defineId(OozeRegentEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> BENEATH =
             SynchedEntityData.defineId(OozeRegentEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Byte> VARIANT =
+            SynchedEntityData.defineId(OozeRegentEntity.class, EntityDataSerializers.BYTE);
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final BossArena arena = new BossArena(LEASH);
     private final OozeInside inside = new OozeInside(this);
     private final OozeCycle cycle = new OozeCycle(this);
     private final OozeDrink drink = new OozeDrink(this);
+    private final GelFilm film = new GelFilm(this);
+    private final OozeCorks corks = new OozeCorks(this);
+    private double rim = RIM;
+    /** Ticks left of the weight's sounding before it rises (0: risen); whether a weight raised it. */
+    private int sounding, gone;
+    private boolean weighed;
     private @Nullable Leap hop;
     private int hopTick, hopIn = -1, shadowFor, empty;
     private @Nullable Player shadowOf;
     private double shadowRadius;
-    private boolean woke, testing;
+    private boolean woke, testing, still;
 
     public OozeRegentEntity(EntityType<? extends OozeRegentEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
@@ -106,6 +132,7 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
         super.defineSynchedData(builder);
         builder.define(AIM, 0.0F);
         builder.define(BENEATH, false);
+        builder.define(VARIANT, (byte) 0);
     }
 
     // ---- what its parts ask ----
@@ -116,6 +143,42 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
 
     OozeCycle cycle() {
         return cycle;
+    }
+
+    GelFilm film() {
+        return film;
+    }
+
+    OozeCorks corks() {
+        return corks;
+    }
+
+    /** The arena's radius: its hops and the film's cap are measured inside it. */
+    double rim() {
+        return rim;
+    }
+
+    public Variant variant() {
+        return Variant.of(entityData.get(VARIANT));
+    }
+
+    /** Its share {@code weight} of the Settle's blow (25% of an on-band player): the damage every attack scales. */
+    float blow(float weight) {
+        return (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * weight;
+    }
+
+    /**
+     * Raised by a Sounding Weight from the pool at {@code centre}: its arena that pool's island, {@code rim} out (held to
+     * {@link #RIM_LEAST}-{@link #RIM_MOST}), its skin the island's. It waits hidden under the pool while the line pays
+     * out and the pool heaves ({@link #LINE} + {@link #HEAVE} ticks), then rises.
+     */
+    public void sound(BlockPos centre, double rim, Variant variant) {
+        arena.setCentre(centre);
+        this.rim = Mth.clamp(rim, RIM_LEAST, RIM_MOST);
+        entityData.set(VARIANT, (byte) variant.ordinal());
+        weighed = true;
+        sounding = LINE + HEAVE;
+        setBeneath(true);
     }
 
     /** The aim bone's yaw (degrees, world): where its pseudopods reach, apart from the quarter its body faces. */
@@ -155,7 +218,7 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
     Vec3 inArena(Vec3 at, double margin) {
         Vec3 c = centre();
         Vec3 off = new Vec3(at.x - c.x, 0.0, at.z - c.z);
-        double max = Math.max(0.0, RIM - margin);
+        double max = Math.max(0.0, rim - margin);
         if (off.length() > max) off = off.normalize().scale(max);
         return new Vec3(c.x + off.x, getY(), c.z + off.z);
     }
@@ -231,6 +294,11 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
         testing = true; // nobody near is no reason to reset
     }
 
+    /** GameTests: it keeps its cycle still (no gapes, blows, corks or globs of its own), so a test drives it by hand. */
+    void stillForTest() {
+        still = true;
+    }
+
     boolean drinking() {
         return drink.running();
     }
@@ -239,7 +307,7 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return beneath() || super.isInvulnerableTo(source);
+        return beneath() || sounding > 0 || super.isInvulnerableTo(source);
     }
 
     /** The nucleus is reached only from inside: a blow from outside meets the gel first, and the nucleus refuses it. */
@@ -267,8 +335,17 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level)) return;
         if (arena.centre().equals(BlockPos.ZERO)) arena.setCentre(blockPosition()); // where it rose
+        film.tick(level);
+        if (sounding > 0) {
+            tickSounding(level);
+            return;
+        }
         if (!woke) {
-            if (players(PRESENT).isEmpty()) return;
+            if (players(PRESENT).isEmpty()) {
+                if (weighed && ++gone >= GONE) leaveWeight(level);
+                return;
+            }
+            gone = 0;
             reveal();
             woke = true;
         }
@@ -285,10 +362,36 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
             setPhase(2);
             return;
         }
-        cycle.tick(level);
+        if (!still) cycle.tick(level);
         if (tickCount % 20 == 0 && !windingUp()) {
             arena.pullHome(this);
         }
+    }
+
+    /** The weight's line pays out (a creak every 10 ticks), tugs twice, then the pool heaves; at the end it rises. */
+    private void tickSounding(ServerLevel level) {
+        int t = LINE + HEAVE - sounding--;
+        Vec3 c = centre();
+        if (t < LINE && t % 10 == 0) OozeRig.sound(level, c, "line", 1.0F, 0.8F + t / 200.0F);
+        if (t == LINE - 10 || t == LINE) {
+            OozeRig.sound(level, c, "tug", 1.4F, 0.7F);
+            level.sendParticles(OozeRig.fx(OozeRig.P_SPRAY), c.x, c.y + 0.2, c.z, 12, 0.6, 0.1, 0.6, 0.08);
+        }
+        if (t >= LINE) {
+            if (t % 8 == 0) OozeRig.sound(level, c, "gurgle", 1.6F, 0.6F);
+            level.sendParticles(OozeRig.fx(OozeRig.P_BUBBLE), c.x, c.y + 0.1, c.z, 4, 2.5, 0.1, 2.5, 0.02);
+        }
+        if (sounding == 0) setBeneath(false); // it rises: the reveal (the summon clip) runs once a player is near
+    }
+
+    /** Nobody came back: it sinks for good, and the weight lies at the pool's edge, so a wipe never costs the summon. */
+    private void leaveWeight(ServerLevel level) {
+        Vec3 edge = centre().add(4.0, 0.5, 0.0);
+        level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(level, edge.x, edge.y, edge.z,
+                new net.minecraft.world.item.ItemStack(OozeRegistry.SOUNDING_WEIGHT.get())));
+        film.clear(level);
+        corks.dissolve(level);
+        discard();
     }
 
     private void tickHop() {
@@ -330,6 +433,8 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
         if (empty < RESET) return false;
         empty = 0;
         inside.release(level);
+        film.clear(level);
+        corks.dissolve(level);
         director().clear();
         if (hop != null) Leap.release(this);
         hop = null;
@@ -371,6 +476,8 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
         super.die(source);
         if (level() instanceof ServerLevel server) {
             inside.release(server);
+            film.clear(server);
+            corks.pacify();
             OozeRig.sound(server, position(), "death", 3.0F, 0.5F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -381,7 +488,11 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void remove(RemovalReason reason) {
-        if (reason.shouldDestroy() && level() instanceof ServerLevel server) inside.release(server);
+        if (reason.shouldDestroy() && level() instanceof ServerLevel server) {
+            inside.release(server);
+            film.clear(server);
+            if (!isDeadOrDying()) corks.dissolve(server);
+        }
         super.remove(reason);
     }
 
@@ -405,7 +516,12 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
         super.addAdditionalSaveData(tag);
         arena.save(tag);
         cycle.save(tag);
+        film.save(tag);
         tag.putBoolean("Woke", woke);
+        tag.putDouble("Rim", rim);
+        tag.putByte("Variant", entityData.get(VARIANT));
+        tag.putBoolean("Weighed", weighed);
+        tag.putInt("Sounding", sounding);
     }
 
     @Override
@@ -413,9 +529,14 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
         super.readAdditionalSaveData(tag);
         arena.load(tag);
         cycle.load(tag);
+        film.load(tag);
         woke = tag.getBoolean("Woke");
+        if (tag.contains("Rim")) rim = Mth.clamp(tag.getDouble("Rim"), RIM_LEAST, RIM_MOST);
+        entityData.set(VARIANT, tag.getByte("Variant"));
+        weighed = tag.getBoolean("Weighed");
+        sounding = tag.getInt("Sounding");
         Leap.release(this); // a hop or a Drink is not saved: it stands where it was
-        setBeneath(false);
+        setBeneath(sounding > 0);
     }
 
     @Override
