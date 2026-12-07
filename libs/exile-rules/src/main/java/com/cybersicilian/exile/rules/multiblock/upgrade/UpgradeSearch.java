@@ -39,9 +39,15 @@ public final class UpgradeSearch {
     /** One upgrade that counts, and where it stands. */
     public record Found(Pos pos, Upgrade upgrade) {}
 
-    /** The upgrades that count, their summed stats, and the empty slots (for a ghost cue). */
-    public record Result(List<Found> found, UpgradeStats stats, List<Pos> open) {
-        public static final Result NONE = new Result(List.of(), UpgradeStats.NONE, List.of());
+    /**
+     * The upgrades that count, their summed stats, the empty slots (for a ghost cue), and the upgrades the search
+     * reached that stand above the machine's grade ({@code overGrade}: unlit, counting for nothing; the why-mark's
+     * subject, #2602).
+     */
+    public record Result(List<Found> found, UpgradeStats stats, List<Pos> open, List<Found> overGrade) {
+        public static final Result NONE = new Result(List.of(), UpgradeStats.NONE, List.of(), List.of());
+
+        public Result(List<Found> found, UpgradeStats stats, List<Pos> open) { this(found, stats, open, List.of()); }
 
         public int count(String kind) {
             int n = 0;
@@ -87,7 +93,7 @@ public final class UpgradeSearch {
     /**
      * As {@link #search(Set, int, int, Function)}, for a machine of grade {@code grade} ({@link #grade}): an upgrade whose
      * act is above it stands there but counts for nothing (no slot, no effect, no extender reach) and is not an open
-     * slot either. An Act 1 kiln takes Act 1 upgrades, not Oritech's Act 7 addons, until a core lifts its grade.
+     * slot either ({@link Result#overGrade} lists it). An Act 1 kiln takes Act 1 upgrades, not Oritech's Act 7 addons, until a core lifts its grade.
      */
     public static Result search(Set<Pos> footprint, int baseSlots, int quality, int grade, Function<Pos, Upgrade> upgradeAt) {
         if (footprint.isEmpty() || baseSlots <= 0) return Result.NONE;
@@ -97,6 +103,7 @@ public final class UpgradeSearch {
 
         List<Found> found = new ArrayList<>();
         List<Pos> open = new ArrayList<>();
+        List<Found> over = new ArrayList<>();
         int budget = baseSlots, extenders = 0, q = Math.max(1, quality);
         for (int depth = 0; depth < q + 1 && !ring.isEmpty(); depth++) {
             ring.sort(ORDER);
@@ -107,7 +114,11 @@ public final class UpgradeSearch {
                     if (depth == 0) open.add(p);
                     continue;
                 }
-                if (u.act() > grade || found.size() >= budget) continue;
+                if (u.act() > grade) {
+                    over.add(new Found(p, u));
+                    continue;
+                }
+                if (found.size() >= budget) continue;
                 if (u.effect().extender()) {
                     if (extenders >= q) continue;
                     extenders++;
@@ -122,6 +133,6 @@ public final class UpgradeSearch {
         }
         List<UpgradeEffect> effects = new ArrayList<>(found.size());
         for (Found f : found) effects.add(f.upgrade().effect());
-        return new Result(List.copyOf(found), UpgradeStats.of(effects), List.copyOf(open));
+        return new Result(List.copyOf(found), UpgradeStats.of(effects), List.copyOf(open), List.copyOf(over));
     }
 }

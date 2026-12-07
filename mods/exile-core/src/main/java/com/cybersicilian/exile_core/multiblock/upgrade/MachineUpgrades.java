@@ -79,6 +79,19 @@ public final class MachineUpgrades {
     }
 
     /**
+     * The grade of the machine occupying {@code footprint}: {@code fallbackAct} lifted by its cores' acts, exactly as
+     * {@link #read} searches with ({@link UpgradeSearch#grade}), so the panel and the search agree (#2602).
+     */
+    public static int grade(ServerLevel level, Collection<BlockPos> footprint, int fallbackAct) {
+        List<Integer> coreActs = new ArrayList<>();
+        for (BlockPos p : footprint) {
+            OptionalInt act = UpgradeTable.INSTANCE.coreAct(level.getBlockState(p));
+            if (act.isPresent()) coreActs.add(act.getAsInt());
+        }
+        return UpgradeSearch.grade(fallbackAct, coreActs);
+    }
+
+    /**
      * The cells of a box from (x0, y0, z0) to (x1, y1, z1) grown by one on every side: a chamber machine's inside and
      * its walls (a built kiln, a bloomery's shaft), so an upgrade stands against the walls.
      */
@@ -88,8 +101,12 @@ public final class MachineUpgrades {
         return out;
     }
 
-    /** Lights the upgrades that count and dims the ones that stopped counting (Oritech's {@code addon_used}). */
+    /**
+     * Lights the upgrades that count and dims the ones that stopped counting (Oritech's {@code addon_used}); the ones over
+     * the machine's grade are kept for their why-mark ({@link UpgradeGrades}, #2602).
+     */
     public static void mark(ServerLevel level, Result before, Result now) {
+        UpgradeGrades.mark(level, before, now);
         Set<Pos> on = new HashSet<>();
         for (UpgradeSearch.Found f : now.found()) on.add(f.pos());
         for (UpgradeSearch.Found f : before.found()) if (!on.contains(f.pos())) setUsed(level, f.pos(), false);

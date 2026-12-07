@@ -57,6 +57,7 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
     /** Per block, filled on first use (tags are bound only after the reload), cleared by the next reload. */
     private final Map<Block, Optional<Upgrade>> upgradeCache = new ConcurrentHashMap<>();
     private final Map<Block, Optional<Core>> coreCache = new ConcurrentHashMap<>();
+    private final Map<Integer, Optional<Block>> coreForCache = new ConcurrentHashMap<>();
 
     private UpgradeTable() { super(new Gson(), "exile/machine_upgrades"); }
 
@@ -80,6 +81,29 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
     /** The grade act of a core block, if it is one with an act (#2404). */
     public OptionalInt coreAct(BlockState state) {
         return core(state).filter(c -> c.act() > 0).map(c -> OptionalInt.of(c.act())).orElseGet(OptionalInt::empty);
+    }
+
+    /**
+     * The core that lifts a machine to {@code act}'s grade (#2602, the why-mark's answer): the registered block whose core
+     * act is the lowest at or above {@code act}, the lowest quality among those; empty when no core reaches it. Found
+     * once per act by a pass over the block registry, kept until the next reload.
+     */
+    public Optional<Block> coreFor(int act) {
+        return coreForCache.computeIfAbsent(act, a -> {
+            Block best = null;
+            int bestAct = Integer.MAX_VALUE, bestQuality = Integer.MAX_VALUE;
+            for (Block b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+                Optional<Core> c = last(cores, b.defaultBlockState());   // not core(): that would cache every block
+                if (c.isEmpty() || c.get().act() < a) continue;
+                int ca = c.get().act(), cq = c.get().quality();
+                if (ca < bestAct || (ca == bestAct && cq < bestQuality)) {
+                    best = b;
+                    bestAct = ca;
+                    bestQuality = cq;
+                }
+            }
+            return Optional.ofNullable(best);
+        });
     }
 
     private Optional<Core> core(BlockState state) {
@@ -129,6 +153,7 @@ public final class UpgradeTable extends SimpleJsonResourceReloadListener {
         items = Map.copyOf(its);
         upgradeCache.clear();
         coreCache.clear();
+        coreForCache.clear();
         ExileCore.LOGGER.info("Exile Core: {} machine upgrade entries, {} item upgrades, {} core entries", ups.size(), its.size(), cs.size());
     }
 
