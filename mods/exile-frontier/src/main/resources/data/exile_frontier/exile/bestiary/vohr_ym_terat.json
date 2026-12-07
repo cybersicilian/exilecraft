@@ -1,0 +1,19 @@
+{
+  "entity": "exile_frontier:vohr_ym_terat",
+  "kind": "boss",
+  "act": 9,
+  "level": 840,
+  "habitat": ["minecraft:overworld"],
+  "drops": "exile_frontier:entities/vohr_ym_terat",
+  "weaknesses": ["blunt"],
+  "resistances": ["poison", "piercing"],
+  "lore": "exile_frontier.bestiary.vohr_ym_terat.lore",
+  "behaviour": "exile_frontier.bestiary.vohr_ym_terat.behaviour",
+  "stages": [
+    {"at": 1, "reveals": ["name", "sketch"]},
+    {"at": 2, "reveals": ["habitat", "level", "health"]},
+    {"at": 3, "reveals": ["drops"]},
+    {"at": 5, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 8, "reveals": ["lore"]}
+  ]
+}

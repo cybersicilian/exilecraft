@@ -1,6 +1,7 @@
 {
   "skill": "tidying",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Tidying. A place for everything, and you in your place.",
   "trained_by": "sorting containers, and adding items to chests that already hold them",
   "stations": "None",
@@ -11,13 +12,10 @@
   "bonuses": [
     {
       "stat": "tidying.quick_stack_range",
-      "at99": 0.3,
-      "text": "Quick Stack range"
-    },
-    {
-      "stat": "tidying.sorting_instant",
-      "at99": 1,
-      "text": "sorting is instant"
+      "at99": 0.5,
+      "text": "Quick Stack range",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "dust_off",
           "name": "Dust Off",
           "text": "an item you pick up in your home flies to the chest that holds its kind",
-          "level": 15
+          "level": 5,
+          "needs": "a chest that holds the item's kind",
+          "how": "Works by itself: an item you pick up in your home flies to the chest that holds its kind."
         },
         {
           "id": "stocktake",
           "name": "Stocktake",
           "text": "the Ledger lists everything in your home's chests",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: the Ledger lists everything in your home's chests."
         },
         {
           "id": "matching_set",
           "name": "Matching Set",
           "text": "chests of a kind standing together sort as one",
-          "level": 50
+          "level": 40,
+          "needs": "chests of a kind standing together",
+          "how": "Place chests of a kind together and they sort as one."
         },
         {
           "id": "found_it",
           "name": "Found It",
           "text": "crafting in your home takes what it needs straight from nearby chests",
-          "level": 70
+          "level": 65,
+          "needs": "chests nearby",
+          "how": "Craft at home and it takes what it needs straight from nearby chests."
         },
         {
           "id": "assigned_seating",
           "name": "Assigned Seating",
           "text": "name a chest for one item, and that item never goes anywhere else in your home",
-          "level": 90
+          "level": 90,
+          "needs": "a chest",
+          "how": "Name a chest for one item and that item goes nowhere else in your home."
         }
       ]
     }

@@ -35,6 +35,8 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
     @Nullable UUID id;
     String name = "";
     String species = "";
+    /** The origin picked on the sheet's Background page; "" for a character made before it. */
+    String origin = "";
     final List<String> flaws = new ArrayList<>();
     /** Made: creation finished (or the character predates creation). Until then the body waits in the pod. */
     boolean created;
@@ -57,6 +59,8 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
     /** Number of completed turnings, available to client-side appearance rendering. */
     public int turnings() { return turnings; }
 
+    public String origin() { return origin; }
+
     public List<String> flaws() { return List.copyOf(flaws); }
 
     public boolean created() { return created; }
@@ -69,6 +73,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         if (id != null) t.putUUID("id", id);
         t.putString("name", name);
         t.putString("species", species);
+        if (!origin.isEmpty()) t.putString("origin", origin);
         ListTag fl = new ListTag();
         for (String f : flaws) fl.add(StringTag.valueOf(f));
         t.put("flaws", fl);
@@ -85,6 +90,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         id = t.hasUUID("id") ? t.getUUID("id") : null;
         name = Naming.clean(t.getString("name")).orElse("");
         species = t.getString("species");
+        origin = t.getString("origin");
         flaws.clear();
         for (Tag f : t.getList("flaws", Tag.TAG_STRING)) flaws.add(f.getAsString());
         created = t.getBoolean("created");

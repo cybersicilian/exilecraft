@@ -1,6 +1,7 @@
 {
   "skill": "property",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Property. You own a house you don't live in. Congratulations on joining the problem.",
   "trained_by": "townsfolk moving into houses you built, and staying",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "property.rent",
       "at99": 0.3,
-      "text": "rent"
-    },
-    {
-      "stat": "property.tenants_moods_rise",
-      "at99": 0.3,
-      "text": "tenants' moods rise faster in homes you built"
+      "text": "rent",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "show_round",
           "name": "Show Round",
           "text": "walk a newcomer through a house and they know whether it suits them",
-          "level": 15
+          "level": 5,
+          "needs": "a newcomer",
+          "how": "Walk a newcomer through a house to see whether it suits them."
         },
         {
           "id": "fix_it",
           "name": "Fix It",
           "text": "mend a tenant's broken bed, door or light and their mood lifts",
-          "level": 30
+          "level": 25,
+          "needs": "a tenant's broken bed, door or light",
+          "how": "Mend a tenant's broken bed, door or light and their mood lifts."
         },
         {
           "id": "rent_holiday",
           "name": "Rent Holiday",
           "text": "waive a week's rent and the tenant's liking jumps",
-          "level": 50
+          "level": 40,
+          "needs": "a tenant",
+          "how": "Waive a week's rent and the tenant's liking jumps."
         },
         {
           "id": "notice",
           "name": "Notice",
           "text": "ask a tenant to leave without the town holding a grudge",
-          "level": 70
+          "level": 65,
+          "needs": "a tenant",
+          "how": "Ask a tenant to leave without the town holding a grudge."
         },
         {
           "id": "boarding_house",
           "name": "Boarding House",
           "text": "a big house you built takes four tenants as easily as one, and they become friends",
-          "level": 90
+          "level": 90,
+          "needs": "a big house",
+          "how": "Works by itself: a big house you built takes four tenants and they become friends."
         }
       ]
     }

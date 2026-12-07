@@ -172,8 +172,11 @@ the thing. It is the one place how-to words appear outside the Ledger.
 - **Data, not code**: a first-steps hint (`exile/hints/*.json`) with `"tooltip": true`. Its line is written into the
   Diary as always, and that once it also stands in the world (`hints/HintTip`, drawn by `hints/client/HintCards`).
 - **Where it stands**: over the block it tells of, over a creature's head, or (a thing picked up or made, with no block
-  of its own) floating before the learner a little right of the crosshair. It faces the viewer, keeps one size on
-  screen like a tooltip, and shows through walls. Name at its head, the line under it, dusk ground, gilt frame.
+  of its own) where it first appears, before the learner a little right of the crosshair. Every card stays put in the
+  world and never follows the view (Ian, 2026-12-04: "Tooltips aren't remaining anchored in space"); the learner's own
+  card is stood before them again only once they walk more than 6 blocks off without reading it. It faces the viewer,
+  keeps one size on screen like a tooltip, and shows through walls. Name at its head, the line under it, dusk ground,
+  gilt frame, and at its foot the How-to key in a key cap with "again" beside it, so the way back is on the card.
 - **Everyone near sees it** (within 24 blocks of the learner); someone else's floating card stands over their head.
 - **How long**: about three words a second (5 to 22 s, `Hint.readingMillis`), counted only while the thing is in view
   and no screen is open; then it fades. No click to dismiss. One card per thing at a time.
@@ -182,6 +185,12 @@ the thing. It is the one place how-to words appear outside the Ledger.
   says where with `ExileHints.fire(player, trigger, state, pos)` or `fire(player, trigger, subject, HintTip.Where.of(...))`.
 - **Only processes**: news, states and story lines (a form gained, night falling, a law broken) stay Diary-only. The
   line follows "Plain words": what to do, in order, with which hand and key.
+- **Called back with H**: looking at a block, the How-to key (H) stands every card that block has again, by it, for you
+  and everyone near, as the first time did (Ian, 2026-12-03: "we need some way to bring up tooltips of blocks we're
+  looking at again"; `hints/HowTo`, `hints/client/HowToKey`). A block's cards are its `look` and `place` hints with a
+  match; one not seen yet is seen then and goes into the Diary. Looking at no block, or at one with no card, H stands
+  the last card you were shown again, before you, so an item's or a craft's card comes back too (Ian, 2026-12-04: "I
+  don't know how to reopen them"). H was free in every situation and reads as "how to".
 
 ## Other homes for information
 
@@ -191,8 +200,8 @@ the thing. It is the one place how-to words appear outside the Ledger.
 - **The Ledger** (J, or the book on the inventory; `ledger/client/LedgerBook`) is an open journal filling the screen, in eight chapters (Diary, Self,
   Home, Skills, World, Nature, Craft, Settings): a cloth tab each, the chapter's pages on slips along the top, and every
   page one click away by hovering a tab. A new page joins a chapter (`LedgerScreen.Spread`); it is not a ninth tab. Its
-  art is `tools/gui/ledger_sprites.py`, and the Body page's plate, one per species, `tools/gui/body_plates.py` (its
-  `--check` fails for a species with no plate).
+  art is `tools/gui/ledger_sprites.py`, and the Body page's plate, one per species and dressed from its look-kit form,
+  `tools/gui/body_plates.py` (its `--check` fails on a stale plate).
 - **Recipes are the Ledger's** (EMI is out, #1758): Catalogue, Recipes and Plan in the Craft chapter, drawn on its paper
   (`recipes/`, `ledger/client/{CataloguePage,RecipesPage,PlanPage}`). Over a thing on any screen R, U and A open what
   makes it, what it makes, and mark it; J opens the Catalogue and Escape goes back. A recipe is laid out, put on the Plan

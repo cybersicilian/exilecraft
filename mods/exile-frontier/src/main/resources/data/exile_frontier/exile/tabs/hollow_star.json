@@ -10,6 +10,7 @@
     "exile_frontier:hollow_star/crucible_wyrm",
     "exile_frontier:hollow_star/arc_tyrant",
     "exile_frontier:hollow_star/prism_choir",
+    "exile_frontier:hollow_star/lens",
     "exile_frontier:hollow_star/hollow_star"
   ],
   "required": [
@@ -21,6 +22,7 @@
     "exile_frontier:hollow_star/crucible_wyrm",
     "exile_frontier:hollow_star/arc_tyrant",
     "exile_frontier:hollow_star/prism_choir",
+    "exile_frontier:hollow_star/lens",
     "exile_frontier:hollow_star/hollow_star"
   ],
   "notes": {},

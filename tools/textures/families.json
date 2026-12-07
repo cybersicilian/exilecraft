@@ -18,6 +18,9 @@
   "needle": ["1d3b22", "2a5030", "3a6840", "4f8550"],
   "salt": ["6b6660", "8f8a82", "b3aea5", "d2cec6", "e8e5df", "f7f5f1"],
   "chalk": ["6c6d6e", "8a8a86", "a6a5a0", "bdbcb5", "d0cec6", "e0ded5", "eeece3"],
+  "petrified": ["3b2620", "5a372b", "7a4b37", "965f43", "b07852", "c99a6c", "e0c08f"],
+  "petrified_bark": ["2b2724", "3d3631", "524840", "685c51", "7d7062", "948573", "ab9c88"],
+  "opal": ["5f6f94", "8aa6c4", "b7cfe0", "dfe3f0", "f7f3fb"],
   "flint": ["14161b", "20242b", "2e343e", "414a58", "5d6878", "8893a3", "f5f3ea"],
   "hazel": ["302821", "42382f", "544a3f", "665b4e", "776c5d", "89806f", "9d9584"],
   "hazel_wood": ["5e4b33", "7a6446", "958060", "ad9876", "c2ae8b", "d3c19f", "e0d1b2"],
@@ -218,6 +221,23 @@
    {"out": "block/polished_chalk", "draw": "polished_chalk", "compare": "block/polished_diorite", "ctm": true},
    {"out": "block/chalk_bricks", "draw": "chalk_bricks", "compare": "block/stone_bricks"},
    {"out": "block/cassiterite_ore", "draw": "cassiterite_ore", "compare": "block/iron_ore"}
+  ]},
+  {"name": "petrified_wood", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "chipped": "petrified_wood", "_doc": "The Stonewood Barrens' stone (#1711): designs_petrified.py. The log is the raw stone (a pillar), the heart a log that gives a specimen (gen_ring_biomes.py's stonewood specimens) and gives the log under Silk Touch.", "blocks": {"loot": "plain", "java": "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/RingBlocks.java", "tags": ["minecraft:mineable/pickaxe"], "shapes": {"cobbled_petrified_wood": "cobbled_petrified_wood", "polished_petrified_wood": "polished_petrified_wood", "petrified_wood_bricks": "petrified_wood_brick", "petrified_wood_tiles": "petrified_wood_tile"}, "drops": {"petrified_log": "cobbled_petrified_wood", "petrified_heart": "cobbled_petrified_wood"}, "silk": {"petrified_heart": "petrified_log"}, "smelting": {"cobbled_petrified_wood": "petrified_log", "petrified_wood_bricks": "cracked_petrified_wood_bricks"}, "mossy": {"mossy_petrified_wood_bricks": "petrified_wood_bricks"}, "crafting_2x2": {"polished_petrified_wood": "petrified_log", "petrified_wood_bricks": "polished_petrified_wood"}, "stonecutting": {"petrified_log": ["polished_petrified_wood", "petrified_wood_bricks", "petrified_wood_tiles", "petrified_wood_shingles", "petrified_wood_pillar", "chiseled_petrified_wood", "cut_petrified_wood"]}, "shape_cuts": true, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "petrified_wood", "stairs_of": "petrified_wood_brick", "chisel_variants": "chiseled_petrified_wood"}}, "members": [
+   {"out": "block/petrified_log", "block": "petrified_log", "draw": "petrified_log", "compare": "block/oak_log", "role": "raw", "kind": "pillar", "end": "block/petrified_log_top"},
+   {"out": "block/petrified_log_top", "draw": "petrified_log_top", "compare": "block/oak_log_top"},
+   {"out": "block/petrified_heart", "block": "petrified_heart", "draw": "petrified_heart", "compare": "block/oak_log", "kind": "pillar", "end": "block/petrified_heart_top", "chipped": false},
+   {"out": "block/petrified_heart_top", "draw": "petrified_heart_top", "compare": "block/oak_log_top"},
+   {"out": "block/cobbled_petrified_wood", "block": "cobbled_petrified_wood", "draw": "cobbled_petrified_wood", "compare": "block/cobblestone", "role": "cobbled", "chipped": false},
+   {"out": "block/polished_petrified_wood", "block": "polished_petrified_wood", "draw": "polished_petrified_wood", "compare": "block/polished_granite", "role": "polished", "ctm": true},
+   {"out": "block/petrified_wood_bricks", "block": "petrified_wood_bricks", "draw": "petrified_wood_bricks", "compare": "block/stone_bricks", "role": "bricks"},
+   {"out": "block/cracked_petrified_wood_bricks", "block": "cracked_petrified_wood_bricks", "draw": "cracked_petrified_wood_bricks", "compare": "block/cracked_stone_bricks", "role": "cracked_bricks"},
+   {"out": "block/mossy_petrified_wood_bricks", "block": "mossy_petrified_wood_bricks", "draw": "mossy_petrified_wood_bricks", "compare": "block/mossy_stone_bricks", "role": "mossy_bricks", "chipped": false},
+   {"out": "block/petrified_wood_tiles", "block": "petrified_wood_tiles", "draw": "petrified_wood_tiles", "compare": "block/deepslate_tiles", "role": "tiles"},
+   {"out": "block/petrified_wood_shingles", "block": "petrified_wood_shingles", "draw": "petrified_wood_shingles", "compare": "block/deepslate_tiles", "role": "shingles"},
+   {"out": "block/petrified_wood_pillar", "block": "petrified_wood_pillar", "draw": "petrified_wood_pillar", "compare": "block/quartz_pillar", "role": "pillar", "kind": "pillar", "end": "block/petrified_wood_pillar_top"},
+   {"out": "block/petrified_wood_pillar_top", "draw": "petrified_wood_pillar_top", "compare": "block/quartz_pillar_top"},
+   {"out": "block/chiseled_petrified_wood", "block": "chiseled_petrified_wood", "draw": "chiseled_petrified_wood", "compare": "block/chiseled_stone_bricks", "role": "chiseled"},
+   {"out": "block/cut_petrified_wood", "block": "cut_petrified_wood", "draw": "cut_petrified_wood", "compare": "block/smooth_stone", "role": "create_cut"}
   ]},
   {"name": "deep_ores", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
    {"out": "block/echo_ore", "draw": "echo_ore", "compare": "block/deepslate_diamond_ore"}

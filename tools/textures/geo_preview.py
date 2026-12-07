@@ -91,6 +91,24 @@ def transforms(geo: dict, pose: dict) -> dict[str, Mat]:
     return done
 
 
+def extent(geo: dict, pose: dict, skip: set[str] | None = None) -> tuple[float, float]:
+    """The lowest and highest corners of the posed model, model pixels (the cubes of bones in ``skip`` left out). A
+    pose gives each bone its rotation, or ``{"rotation": ..., "position": ...}``."""
+    at = transforms(geo, {k: (v if isinstance(v, dict) else {"rotation": v}) for k, v in pose.items()})
+    low, high = math.inf, -math.inf
+    for b in geo["bones"]:
+        if skip and b["name"] in skip:
+            continue
+        for cb in b.get("cubes", []):
+            (x0, y0, z0), (w, h, d) = cb["origin"], cb["size"]
+            corners = np.array([[x, y, z, 1.0] for x in (x0, x0 + w) for y in (y0, y0 + h) for z in (z0, z0 + d)]).T
+            if "rotation" in cb:
+                corners = affine(cb["pivot"], rot(*cb["rotation"])) @ corners
+            ys = (at[b["name"]] @ corners)[1]
+            low, high = min(low, float(ys.min())), max(high, float(ys.max()))
+    return low, high
+
+
 def faces(cube: dict):
     """Each face of a box-UV cube: its texture rect and its 3D origin and edge vectors (s across, t down)."""
     (x0, y0, z0), (w, h, d), (u, v) = cube["origin"], cube["size"], cube["uv"]

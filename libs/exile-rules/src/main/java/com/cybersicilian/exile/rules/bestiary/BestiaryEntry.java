@@ -18,7 +18,7 @@ import java.util.Set;
  * @param entity      the entity type id, {@code namespace:path}
  * @param kind        {@link Kind}
  * @param act         the act the creature belongs to (0 to 12)
- * @param level       its usual Exile level (1 to 100); monsters that spawn with a level tag show that instead
+ * @param level       its usual Exile level (1 to 999, #1835); monsters that spawn with a level tag show that instead
  * @param habitat     dimension, biome or structure ids where it is found
  * @param drops       the loot table the drops page lists, or empty when it drops nothing
  * @param weaknesses  damage kinds it takes more from
@@ -60,7 +60,7 @@ public record BestiaryEntry(String entity, Kind kind, int act, int level, List<S
     public record Stage(int at, Set<Field> reveals) {}
 
     public static final int MAX_ACT = 12;
-    public static final int MAX_LEVEL = 100;
+    public static final int MAX_LEVEL = com.cybersicilian.exile.rules.Scaling.MAX_LEVEL;
     /** The highest reveal: a study count at or past the last stage shows the whole page. */
     private static final List<List<Field>> DEFAULT_REVEALS = List.of(
             List.of(Field.NAME, Field.SKETCH), List.of(Field.HABITAT, Field.TAXON, Field.SIZE, Field.LEVEL, Field.HEALTH),
@@ -101,7 +101,7 @@ public record BestiaryEntry(String entity, Kind kind, int act, int level, List<S
         String entity = str(m, "entity", "");
         Kind kind = kindOf(str(m, "kind", "monster"));
         int act = (int) num(m, "act", 0);
-        int level = (int) num(m, "level", Math.max(1, Math.min(MAX_LEVEL, act * 10)));
+        int level = (int) num(m, "level", Math.max(1, Math.min(MAX_LEVEL, act * 100)));
         BestiaryEntry e = new BestiaryEntry(entity, kind, act, level, strings(m, "habitat"), str(m, "drops", ""),
                 strings(m, "weaknesses"), strings(m, "resistances"), strings(m, "prey"), strings(m, "flees"),
                 str(m, "lore", ""), str(m, "behaviour", ""),

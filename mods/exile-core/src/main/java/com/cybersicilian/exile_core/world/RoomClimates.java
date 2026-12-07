@@ -35,6 +35,8 @@ public final class RoomClimates {
     public static final TagKey<Block> COLD = tag("room_cold");
     /** Shell blocks that insulate well (wool, earth, terracotta); glass insulates not at all, the rest halfway. */
     public static final TagKey<Block> INSULATING = tag("room_insulating");
+    /** Bright lamps that burn nothing, counted when lit for the grow room's LIT test ({@link GrowRooms}). */
+    public static final TagKey<Block> GROW_LIGHTS = tag("grow_lights");
 
     private RoomClimates() {}
 
@@ -126,7 +128,7 @@ public final class RoomClimates {
     /** Counts one room's climate effects while {@link RoomSummaries} walks its interior and shell. */
     static final class Tally {
         private final Level level;
-        private int heat, cold, water, skyGlass, shellBlocks, topY = Integer.MIN_VALUE;
+        private int heat, cold, water, skyGlass, lamps, shellBlocks, topY = Integer.MIN_VALUE;
         private long sumX, sumZ, cells;
         private double insulation;
 
@@ -152,6 +154,7 @@ public final class RoomClimates {
         private void block(BlockPos at, BlockState s) {
             if (s.is(HEAT) && (!s.hasProperty(BlockStateProperties.LIT) || s.getValue(BlockStateProperties.LIT))) heat++;
             if (s.is(COLD)) cold++;
+            if (s.is(GROW_LIGHTS) && GrowRooms.lit(s)) lamps++;
             if (s.is(Blocks.WATER_CAULDRON) || (level.getFluidState(at).is(FluidTags.WATER) && level.getFluidState(at).isSource())) {
                 water++;
             }
@@ -165,7 +168,7 @@ public final class RoomClimates {
             int cover = Math.max(0, surface - topY - 2);
             double ins = shellBlocks == 0 ? 0.0 : insulation / shellBlocks;
             return new RoomClimate.Effects(room.enclosed(), room.volume(), room.floorArea(), heat, cold, water, crops,
-                    skyGlass, cover, ins);
+                    skyGlass, cover, ins, lamps);
         }
     }
 }

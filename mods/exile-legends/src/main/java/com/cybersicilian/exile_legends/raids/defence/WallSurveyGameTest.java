@@ -54,6 +54,11 @@ public final class WallSurveyGameTest {
         BlockPos center = h.absolutePos(new BlockPos(0, 2, 0));
         Front guarded = WallSurvey.front(level, center, 0, 4, 0, WallSurvey.turrets(level, center));
         h.assertTrue(guarded.guns() >= 1, "the arrow turret beside it covers it: " + guarded);
+        h.assertTrue(WallSurvey.armed(level, WallSurvey.turrets(level, center)).isEmpty(), "a turret with no arrows is no gun (#1924)");
+        h.setBlock(new BlockPos(1, 3, 1), Blocks.BARREL);
+        ((net.minecraft.world.level.block.entity.BarrelBlockEntity) h.getBlockEntity(new BlockPos(1, 3, 1)))
+                .setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW, 8));
+        h.assertTrue(WallSurvey.armed(level, WallSurvey.turrets(level, center)).size() == 1, "fed arrows, it is a gun again");
         h.succeed();
     }
 

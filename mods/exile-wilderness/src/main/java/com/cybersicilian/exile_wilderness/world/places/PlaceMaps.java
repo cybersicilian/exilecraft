@@ -106,20 +106,32 @@ public final class PlaceMaps {
 
     /**
      * Maps in the hotbar keep drawing as you walk, as one in hand does (vanilla draws only the held one). Each draws a
-     * sixteenth of its columns a tick, as vanilla's does, so a hotbar of maps costs what holding them would.
+     * sixteenth of its columns per update, as vanilla's does. One carried map is drawn a tick, in turn, and only one whose
+     * area you stand in or near (FPS pass, 4 Dec: a hotbar of maps drew every one of them every tick, each pixel through
+     * the map inking), so a hotbar of maps costs what holding one would.
      */
     private static void drawCarried(ServerPlayer player) {
         Inventory inv = player.getInventory();
-        for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
+        int size = Inventory.getSelectionSize();
+        for (int k = 0; k < size; k++) {
+            int slot = (player.tickCount + k) % size;
             ItemStack stack = inv.getItem(slot);
             if (slot == inv.selected || !(stack.getItem() instanceof MapItem map)) {
                 continue;
             }
             MapItemSavedData data = MapItem.getSavedData(stack, player.level());
-            if (data != null && !data.locked && data.dimension.equals(player.level().dimension())) {
+            if (data != null && !data.locked && data.dimension.equals(player.level().dimension()) && within(data, player)) {
                 map.update(player.level(), player, data);
+                return;
             }
         }
+    }
+
+    /** Whether the player stands within a map's area or the reach it draws round them (vanilla's 128 / scale). */
+    private static boolean within(MapItemSavedData data, ServerPlayer player) {
+        int scale = 1 << data.scale;
+        double reach = 64.0 * scale + 128.0;
+        return Math.abs(player.getX() - data.centerX) <= reach && Math.abs(player.getZ() - data.centerZ) <= reach;
     }
 
     /** Letters one map (the atlas's maps come here too): its geography once worked out, and the holder's finds. */

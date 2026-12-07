@@ -47,7 +47,11 @@ public final class BreakerBlock extends FacingEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel sl && level.getBlockEntity(pos) instanceof BreakerBlockEntity be) be.throwHandle(sl);
+        if (level instanceof ServerLevel sl && level.getBlockEntity(pos) instanceof BreakerBlockEntity be) {
+            boolean reset = state.getValue(TRIPPED);
+            be.throwHandle(sl);
+            if (reset) com.cybersicilian.exile_core.event.HandActs.breakerReset(player);   // Engineering (#2145)
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 

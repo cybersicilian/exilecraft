@@ -30,6 +30,12 @@ import net.neoforged.neoforge.client.event.ModelEvent;
  * ({@link Shows}); the rest of the block is its plain model. One renderer for every block: each gives its {@link Moving}s.
  */
 public class PartRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
+    /**
+     * Blocks within which what a block holds is drawn. Past it each thing is three pixels or less, and a town's stalls,
+     * posts and stores drew dozens of items a frame each (Exilecraft FPS passes, 2 and 4 Dec); moving parts show to the
+     * block entity's full range.
+     */
+    public static final double DETAIL = 24;
     private final Function<BlockState, List<Moving>> moving;
 
     /** {@code moving}: the parts of a block in that state (several blocks may share a block entity type). */
@@ -61,8 +67,13 @@ public class PartRenderer<T extends BlockEntity> implements BlockEntityRenderer<
         pose.pushPose();
         face(be, pose);
         if (be instanceof Moves moves) for (Moving m : moving.apply(be.getBlockState())) part(moves, m, now, pose, buffers, light);
-        if (be instanceof Shows shows) for (Shows.Shown s : shows.shown()) item(be, s, pose, buffers, light);
+        if (be instanceof Shows shows && near(be)) for (Shows.Shown s : shows.shown()) item(be, s, pose, buffers, light);
         pose.popPose();
+    }
+
+    /** Whether the camera is within {@link #DETAIL} of the block, so the things it holds are worth drawing. */
+    public static boolean near(BlockEntity be) {
+        return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().closerThan(be.getBlockPos().getCenter(), DETAIL);
     }
 
     /** What a {@link Shows} block holds, where it is kept: for a block whose renderer is its own (a bench's shelf). */

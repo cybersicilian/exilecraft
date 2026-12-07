@@ -56,8 +56,7 @@ final class HistorySpread {
             if (open == o) c.g().fill(bx - 1, up, bx + bw + 1, down + BAND, PAPER_SHADE);
             stack(c, bx, bw, axis, -1, h, here.tallest());
             stack(c, bx, bw, down, 1, o, world.tallest());
-            long year = o.from();
-            c.hot().add(bx, up, Math.max(2, bw + 1), down + BAND - up, () -> choose(open == o ? null : year), tip(h, o));
+            c.hot().add(bx, up, Math.max(2, bw + 1), down + BAND - up, () -> choose(open == o ? null : o), tip(h, o));
         }
         c.g().fill(x0, axis, x1, axis + 1, PAPER_EDGE);
         c.g().fill(x0, down - 1, x1, down, PAPER_EDGE);
@@ -71,8 +70,11 @@ final class HistorySpread {
         list(c, page, open, false, c.rx(), top);
     }
 
-    private void choose(Long year) {
-        chosen = year;
+    /** Picks a stretch (or none) and asks the server for those years' events: it sends only the chosen years' rows. */
+    private void choose(Timeline.Bin bin) {
+        chosen = bin == null ? null : bin.from();
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.cybersicilian.exile_core.ledger.Ledger.Act(
+                com.cybersicilian.exile_core.ledger.Ledger.Action.HISTORY_YEARS, bin == null ? "" : bin.from() + "," + bin.to()));
         search.scroll(0).home();
         search.scroll(1).home();
     }

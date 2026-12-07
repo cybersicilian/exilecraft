@@ -5,12 +5,17 @@
   "birch_seed": "Betula pendula",
   "cherry_seed": "Prunus serrulata",
   "cocoa_seed": "Theobroma cacao",
+  "crimson_seed": "Crimsomyces infernalis",
   "dark_oak_seed": "Quercus velutina",
   "jungle_seed": "Dipterocarpus grandis",
   "mangrove_seed": "Rhizophora mangle",
+  "mega_crimson_seed": "Crimsomyces infernalis",
   "mega_jungle_seed": "Dipterocarpus grandis",
   "mega_spruce_seed": "Picea abies",
+  "mega_warped_seed": "Distortomyces infernalis",
   "oak_seed": "Quercus robur",
+  "root_branch": "Rhizophora mangle",
   "spruce_seed": "Picea abies",
-  "swamp_oak_sapling": "Quercus palustris"
+  "swamp_oak_sapling": "Quercus palustris",
+  "warped_seed": "Distortomyces infernalis"
 }

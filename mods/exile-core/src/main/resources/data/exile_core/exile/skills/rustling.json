@@ -1,6 +1,7 @@
 {
   "skill": "rustling",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Rustling. The cow came willingly.",
   "trained_by": "leading owned animals off their owner's land",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "rustling.speed_leading_animals",
       "at99": 0.3,
-      "text": "speed leading animals"
-    },
-    {
-      "stat": "rustling.noise_them",
-      "at99": 0.3,
-      "text": "less noise from them"
+      "text": "speed leading animals",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "quiet_gate",
           "name": "Quiet Gate",
           "text": "a pen gate you open and shut makes no sound",
-          "level": 15
+          "level": 5,
+          "needs": "a pen gate",
+          "how": "Open and shut a pen gate quietly."
         },
         {
           "id": "hush",
           "name": "Hush",
           "text": "an animal on your lead makes no noise",
-          "level": 30
+          "level": 25,
+          "needs": "an animal on a lead",
+          "how": "Works by itself: an animal on your lead makes no noise."
         },
         {
           "id": "hide_in_the_herd",
           "name": "Hide in the Herd",
           "text": "crouched among animals, you're unseen",
-          "level": 50
+          "level": 40,
+          "needs": "animals around you",
+          "how": "Crouch among animals to go unseen."
         },
         {
           "id": "horse_thief",
           "name": "Horse Thief",
           "text": "pull a raider off its horse and ride away on it",
-          "level": 70
+          "level": 65,
+          "needs": "a raider on a horse",
+          "how": "Pull a raider off its horse and ride away on it."
         },
         {
           "id": "long_rope",
           "name": "Long Rope",
           "text": "lead five animals at once",
-          "level": 90
+          "level": 90,
+          "needs": "leads",
+          "how": "Lead five animals at once."
         }
       ]
     }

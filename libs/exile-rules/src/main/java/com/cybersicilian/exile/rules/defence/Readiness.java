@@ -108,7 +108,7 @@ public final class Readiness {
     }
 
     /** What a line is about. */
-    public enum Need { ANSWER, DRY_TURRETS, REPAIRS, GUARDS, RALLY }
+    public enum Need { ANSWER, DRY_TURRETS, REPAIRS, GUARDS, POSTS, RALLY }
 
     /**
      * One line of the prep list.
@@ -127,6 +127,11 @@ public final class Readiness {
 
     /** The prep list for {@code t}, ranked (see the class comment). */
     public static List<Line> lines(Town t) {
+        return lines(t, 0);
+    }
+
+    /** The prep list for {@code t} with {@code unmannedPosts} guard posts (#1923) standing empty, ranked. */
+    public static List<Line> lines(Town t, int unmannedPosts) {
         List<Line> out = new ArrayList<>();
         Map<Answer, List<RaidRole>> wanted = new EnumMap<>(Answer.class);
         for (RaidRole r : RaidRole.values()) {
@@ -147,6 +152,7 @@ public final class Readiness {
         if (t.dryTurrets() > 0) out.add(new Line(Need.DRY_TURRETS, null, List.of(), t.dryTurrets(), -1, false));
         if (t.repairs() > 0) out.add(new Line(Need.REPAIRS, null, List.of(), t.repairs(), -1, false));
         if (t.guards() < t.guardsWanted()) out.add(new Line(Need.GUARDS, null, List.of(), t.guardsWanted() - t.guards(), -1, false));
+        if (unmannedPosts > 0) out.add(new Line(Need.POSTS, null, List.of(), unmannedPosts, -1, false));
         if (!t.rally()) out.add(new Line(Need.RALLY, null, List.of(), 1, -1, false));
         out.sort(Comparator.comparingInt((Line l) -> tier(l, t.side())).thenComparingInt(l -> -l.count()));
         return List.copyOf(out);
@@ -186,7 +192,7 @@ public final class Readiness {
             case ANSWER -> side >= 0 && l.stretch() == side ? 0 : 2;
             case DRY_TURRETS -> 1;
             case REPAIRS -> 3;
-            case GUARDS -> 4;
+            case GUARDS, POSTS -> 4;
             case RALLY -> 5;
         };
     }

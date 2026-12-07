@@ -18,6 +18,7 @@ public final class RealmInit {
         WorldPrep.beforeSpawn(RealmHistory::beforeSpawn);
         RealmSeasons.init();
         RealmHamlets.init();
+        RealmHomes.init();    // the history's settlements as homes for new characters
         RealmTrade.init();
         RealmRoads.init();    // a realm's towns joined by roads to its capitals (Ian, 2026-12-03)
         RealmCourts.init();   // the courts over each town, for the law's warrants (docs/crime/realm.md)

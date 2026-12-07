@@ -35,42 +35,59 @@ import org.joml.Matrix4f;
  * The cards a diegetic process is taught on (Ian, 2026-12-02: "show in game tooltips for the first time the player
  * encounters them", "I'd like them to appear in space", "visible to everyone"). A card is a dusk tooltip standing in
  * the world: over the block it tells of, over a creature's head, or, for your own lesson with no thing of its own,
- * floating before you a little right of the crosshair (others see that one over your head). It turns to face you and
- * keeps one size on screen however far it is, like a tooltip. It counts its reading time only while it is in view and
- * no screen is open, then fades; the Ledger's Diary keeps the line. One card per thing at a time; the next waits.
+ * standing where it first appears, a little right of the crosshair (others see that one over your head). Every card
+ * stays put in the world (Ian, 2026-12-04: "Tooltips aren't remaining anchored in space"); your own is stood before
+ * you again only once you have walked off without it. It turns to face you and keeps one size on screen however far
+ * it is, like a tooltip. It counts its reading time only while it is in view and no screen is open, then fades; the
+ * Ledger's Diary keeps the line, and its foot names the How-to key that stands it again ({@link HowToKey}). One card
+ * per thing at a time; the next waits.
  */
 public final class HintCards {
-    static final int WRAP = 150, PAD = 5, ROW = 10, TITLE_GAP = 4;
+    static final int WRAP = 150, PAD = 5, ROW = 10, TITLE_GAP = 4, FOOT_GAP = 3, KEY_PAD = 2;
     static final long FADE_MS = 300, GIVE_UP_MS = 120_000;
     /** Seen when the thing is within this angle of the view's centre and this many blocks. */
     static final double IN_VIEW_COS = Math.cos(Math.toRadians(38)), IN_VIEW_FAR = 20;
     /** Pixels-to-blocks per block of distance, so a row stays about the same height on screen at any range. */
     static final float SCALE_PER_BLOCK = 0.0024f;
-    /** Your own lesson floats this far before your eyes and this far to the right, in blocks. */
+    /** Your own lesson first stands this far before your eyes and this far to the right, in blocks. */
     static final double FLOAT_AHEAD = 2.2, FLOAT_RIGHT = 0.85, FLOAT_DOWN = 0.15;
+    /** Walked this far from your own unread lesson, out of sight, and it stands before you again. */
+    static final double LEFT_BEHIND = 6;
 
     /** One card: its words laid out, how long it wants to be read, and how long it has been. */
     static final class Card {
         final HintTip.Anchor at;
+        final String text;
         final FormattedCharSequence title;
         final List<FormattedCharSequence> rows;
+        /** The foot: the How-to key, and what it does; null when the key is unbound. */
+        final FormattedCharSequence key, again;
         final int width;
         final long readMs, born;
         long shownMs, doneAt = -1;
         Vec3 pos;
+        /** Your own lesson, stood in the world where it first appeared. */
+        boolean stood;
 
         Card(HintTip tip, Font font, long now) {
             at = tip.where().at();
+            text = tip.text();
             Component name = tip.where().title();
             title = name.getString().isBlank() ? null : name.getVisualOrderText();
             Component line = Component.translatable(tip.text());
             rows = font.split(line, WRAP);
-            width = Math.max(title == null ? 0 : font.width(title), rows.stream().mapToInt(font::width).max().orElse(0));
+            boolean bound = !HowToKey.KEY.isUnbound();
+            key = bound ? HowToKey.KEY.getTranslatedKeyMessage().getVisualOrderText() : null;
+            again = bound ? Component.translatable("hint.exile_core.card.again").getVisualOrderText() : null;
+            int widest = Math.max(title == null ? 0 : font.width(title), rows.stream().mapToInt(font::width).max().orElse(0));
+            width = key == null ? widest : Math.max(widest, footWidth(font));
             readMs = Hint.readingMillis(Hint.words(line.getString()));
             born = now;
         }
 
-        int height() { return rows.size() * ROW + (title == null ? 0 : ROW + TITLE_GAP); }
+        int footWidth(Font font) { return font.width(key) + KEY_PAD * 2 + 4 + font.width(again); }
+
+        int height() { return rows.size() * ROW + (title == null ? 0 : ROW + TITLE_GAP) + (key == null ? 0 : ROW + FOOT_GAP); }
 
         float alpha(long now) {
             float in = Mth.clamp(shownMs / (float) FADE_MS, 0f, 1f);
@@ -93,7 +110,10 @@ public final class HintCards {
     static void arrive(HintTip tip) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
-        CARDS.computeIfAbsent(tip.where().at(), k -> new ArrayDeque<>()).add(new Card(tip, mc.font, System.currentTimeMillis()));
+        Deque<Card> queue = CARDS.computeIfAbsent(tip.where().at().thing(), k -> new ArrayDeque<>());
+        // called back (H) while it still stands or waits there: it stays one card
+        for (Card c : queue) if (c.text.equals(tip.text()) && c.doneAt < 0) return;
+        queue.add(new Card(tip, mc.font, System.currentTimeMillis()));
     }
 
     static void render(RenderLevelStageEvent e) {
@@ -118,9 +138,11 @@ public final class HintCards {
                 if (queue.isEmpty()) it.remove();
                 continue;
             }
-            boolean mine = place(c, mc, pt, dt);
+            place(c, mc, pt);
             Vec3 to = c.pos.subtract(eye);
-            boolean seen = mine || (to.length() <= IN_VIEW_FAR && to.normalize().dot(look) >= IN_VIEW_COS);
+            boolean seen = to.length() <= IN_VIEW_FAR && to.normalize().dot(look) >= IN_VIEW_COS;
+            // your own lesson, walked away from unread: it stands before you again next frame
+            if (!seen && c.stood && c.doneAt < 0 && to.length() > LEFT_BEHIND) c.stood = false;
             if (!seen && c.doneAt < 0) continue;
             if (mc.screen == null && c.doneAt < 0) {
                 c.shownMs += dt;
@@ -143,36 +165,46 @@ public final class HintCards {
         }
     }
 
-    /** Moves the card to where its thing is now; true when it is your own lesson, floating before you. */
-    private static boolean place(Card c, Minecraft mc, float pt, long dt) {
+    /**
+     * Puts the card where its thing is now. Your own lesson, in first person, is stood once before your eyes and a
+     * little right, and stays there in the world: it no longer follows your view.
+     */
+    private static void place(Card c, Minecraft mc, float pt) {
         switch (c.at.kind()) {
             case BLOCK -> c.pos = Vec3.atBottomCenterOf(c.at.pos()).add(0, 1.25, 0);
             case ENTITY -> {
+                if (c.stood) return;
                 Entity who = mc.level.getEntity(c.at.entity());
                 if (who == mc.player && mc.options.getCameraType().isFirstPerson()) {
-                    Vec3 view = mc.player.getViewVector(pt), right = view.cross(new Vec3(0, 1, 0));
-                    right = right.lengthSqr() < 1e-4 ? Vec3.ZERO : right.normalize();
-                    Vec3 target = mc.player.getEyePosition(pt).add(view.scale(FLOAT_AHEAD)).add(right.scale(FLOAT_RIGHT)).add(0, -FLOAT_DOWN, 0);
-                    double k = 1 - Math.exp(-dt / 220.0);
-                    c.pos = c.pos == null ? target : c.pos.add(target.subtract(c.pos).scale(k));
-                    return true;
+                    c.pos = beforeEyes(mc, pt);
+                    c.stood = true;
+                } else if (who != null && !who.isRemoved()) {
+                    c.pos = who.getPosition(pt).add(0, who.getBbHeight() + (who.isCustomNameVisible() ? 0.9 : 0.6), 0);
+                } else if (c.pos == null) {
+                    c.pos = Vec3.atBottomCenterOf(c.at.pos()).add(0, 2.2, 0);
                 }
-                if (who != null && !who.isRemoved()) c.pos = who.getPosition(pt).add(0, who.getBbHeight() + (who.isCustomNameVisible() ? 0.9 : 0.6), 0);
-                else if (c.pos == null) c.pos = Vec3.atBottomCenterOf(c.at.pos()).add(0, 2.2, 0);
             }
             case FREE -> {
-                if (c.pos == null) c.pos = mc.player.getEyePosition(pt).add(mc.player.getViewVector(pt).scale(FLOAT_AHEAD));
+                if (c.pos == null) c.pos = beforeEyes(mc, pt);
             }
         }
-        return false;
+    }
+
+    /** A little before your eyes, right of the crosshair and below it. */
+    private static Vec3 beforeEyes(Minecraft mc, float pt) {
+        Vec3 view = mc.player.getViewVector(pt), right = view.cross(new Vec3(0, 1, 0));
+        right = right.lengthSqr() < 1e-4 ? Vec3.ZERO : right.normalize();
+        return mc.player.getEyePosition(pt).add(view.scale(FLOAT_AHEAD)).add(right.scale(FLOAT_RIGHT)).add(0, -FLOAT_DOWN, 0);
     }
 
     /**
      * A tooltip card in the world: the dusk ground, a gilt frame with a diamond at each corner, the thing's name over a
-     * rule and the line under it. Drawn through walls, the ground first and the words on it after.
+     * rule and the line under it, and at its foot the How-to key in a key cap with "again" beside it. Drawn through
+     * walls, the ground first and the words on it after.
      */
     static void card(Matrix4f m, MultiBufferSource.BufferSource buffers, Font font, Card c, float top, float fade) {
-        float half = c.width / 2f + PAD, y0 = top - PAD, y1 = top + c.height() + PAD - 2;
+        float half = c.width / 2f + PAD, y0 = top - PAD, y1 = top + c.height() + PAD - 2, left = -c.width / 2f;
+        float foot = top + c.height() - ROW;
         int ground = DuskArt.argb(Dusk.PANEL, (int) (fade * 0xF0)), gilt = DuskArt.argb(Dusk.GILT, (int) (fade * 255));
         VertexConsumer back = buffers.getBuffer(RenderType.textBackgroundSeeThrough());
         quad(back, m, -half, y0, half, y1, ground);
@@ -183,6 +215,11 @@ public final class HintCards {
         for (float cx : new float[]{-half, half}) for (float cy : new float[]{y0, y1}) quad(back, m, cx - 1.5f, cy - 1.5f, cx + 1.5f, cy + 1.5f, gilt);
         float y = top;
         if (c.title != null) quad(back, m, -half + PAD, y + ROW + TITLE_GAP / 2f - 1, half - PAD, y + ROW + TITLE_GAP / 2f, DuskArt.argb(Dusk.LINE, (int) (fade * 255)));
+        float capRight = c.key == null ? left : left + font.width(c.key) + KEY_PAD * 2;
+        if (c.key != null) {
+            quad(back, m, left, foot - 2, capRight, foot + 9, DuskArt.argb(Dusk.GILT_DIM, (int) (fade * 255)));
+            quad(back, m, left + 1, foot - 1, capRight - 1, foot + 8, DuskArt.argb(Dusk.SLOT, (int) (fade * 255)));
+        }
         buffers.endBatch(RenderType.textBackgroundSeeThrough());
         int alpha = Math.max(8, (int) (fade * 255));
         if (c.title != null) {
@@ -190,8 +227,12 @@ public final class HintCards {
             y += ROW + TITLE_GAP;
         }
         for (FormattedCharSequence row : c.rows) {
-            text(font, buffers, m, row, -c.width / 2f, y, DuskArt.argb(Dusk.TEXT, alpha));
+            text(font, buffers, m, row, left, y, DuskArt.argb(Dusk.TEXT, alpha));
             y += ROW;
+        }
+        if (c.key != null) {
+            text(font, buffers, m, c.key, left + KEY_PAD, foot, DuskArt.argb(Dusk.HEADING, alpha));
+            text(font, buffers, m, c.again, capRight + 4, foot, DuskArt.argb(Dusk.MUTED, alpha));
         }
         buffers.endBatch();
     }

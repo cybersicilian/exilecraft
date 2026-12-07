@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.compat.TopPacks;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.Jotter;
 import com.cybersicilian.exile_core.recipes.Known;
+import com.cybersicilian.exile_core.recipes.Met;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
 import com.cybersicilian.exile_core.recipes.Thing;
@@ -46,6 +47,9 @@ public final class RecipeKeys {
         });
         TopPacks.register(modBus, "ledger_paper", "Exile: recipes drawn on the Ledger's paper");
         NeoForge.EVENT_BUS.addListener(RecipeKeys::onKey);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> {
+            if (e.getPlayer().connection.hasChannel(Met.Sync.TYPE)) Known.await();
+        });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> Known.forget());
         SketchCarry.init();
     }

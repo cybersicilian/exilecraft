@@ -89,8 +89,15 @@ public final class FightPerks {
     private static String kind(DamageSource source, ServerPlayer p, boolean spell) {
         if (spell) return "spell";
         Skill s = CombatEvents.skillFor(source, p);
-        if (s == null) return null;
-        return s == Skill.WARRIOR ? CombatEvents.meleeKind(p.getMainHandItem()) : s.id();
+        String kind = s == null ? null : s == Skill.WARRIOR ? CombatEvents.meleeKind(p.getMainHandItem()) : s.id();
+        return kind != null || !SuperPerks.has(p, "combat.scrapper") ? kind : scrap(source, p);
+    }
+
+    /** Scrapper: a bare fist, a tool swung in anger, or a thrown thing each count as a kind of weapon. */
+    @Nullable
+    static String scrap(DamageSource source, ServerPlayer p) {
+        if (source.getDirectEntity() == p) return p.getMainHandItem().isEmpty() ? "fist" : "tool";
+        return source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.ThrowableItemProjectile ? "thrown" : null;
     }
 
     private static void stagger(LivingEntity hit) {

@@ -59,6 +59,8 @@ final class TownRooms {
         BlockPos tavern = null;
         Set<Pos> visited = new HashSet<>();
         LevelBlockGrid grid = new LevelBlockGrid(level);
+        List<SettlementData.Town.PlacedRoom> placed = new ArrayList<>();
+        List<Integer> bedroomAt = new ArrayList<>();   // indexes into placed, in the order homes are handed out
         int[][] sides = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         for (BlockPos door : doors) for (int[] side : sides) {
             Pos seed = new Pos(door.getX() + side[0], door.getY(), door.getZ() + side[1]);
@@ -78,9 +80,13 @@ final class TownRooms {
                 RoomType type = typed == null ? RoomType.UNKNOWN : RoomType.byId(typed.type());
                 if (type == null) type = RoomType.UNKNOWN;
                 counts.merge(type, 1, Integer::sum);
+                placed.add(box(type.id(), room));
                 if (type == RoomType.TAVERN && tavern == null) tavern = floor(room);
                 boolean bed = HomeScore.bedroomProblems(room).isEmpty();
-                if (bed) bedrooms++;
+                if (bed) {
+                    bedrooms++;
+                    bedroomAt.add(placed.size() - 1);
+                }
                 scores.add(new HomeScore.HouseRoom(type.id(), HomeScore.houseRoomScore(room, 0), bed));
             }
             double score = HomeScore.houseScore(scores);
@@ -97,6 +103,21 @@ final class TownRooms {
             person.homeValue = person.housed ? homes.get(i) : 0;
         }
         town.settlement.freeBedrooms = Math.max(0, homes.size() - people.size());
+        for (int i = people.size(); i < bedroomAt.size(); i++) {   // homes go to people in order: the rest are free
+            SettlementData.Town.PlacedRoom r = placed.get(bedroomAt.get(i));
+            placed.set(bedroomAt.get(i), new SettlementData.Town.PlacedRoom(r.type(), r.min(), r.max(), true));
+        }
+        town.placedRooms = List.copyOf(placed);
+    }
+
+    /** A room's interior as a box. */
+    private static SettlementData.Town.PlacedRoom box(String type, RoomScan.Room room) {
+        int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
+        for (Pos p : room.interior()) {
+            x0 = Math.min(x0, p.x()); y0 = Math.min(y0, p.y()); z0 = Math.min(z0, p.z());
+            x1 = Math.max(x1, p.x()); y1 = Math.max(y1, p.y()); z1 = Math.max(z1, p.z());
+        }
+        return new SettlementData.Town.PlacedRoom(type, new BlockPos(x0, y0, z0), new BlockPos(x1, y1, z1), false);
     }
 
     /** The lowest open spot nearest the middle of a room: somewhere to stand in it. */

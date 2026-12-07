@@ -2,7 +2,7 @@
   "entity": "mobs_of_mythology:kobold_warrior",
   "kind": "monster",
   "act": 2,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "#c:is_wet/overworld",
     "#c:is_swamp"

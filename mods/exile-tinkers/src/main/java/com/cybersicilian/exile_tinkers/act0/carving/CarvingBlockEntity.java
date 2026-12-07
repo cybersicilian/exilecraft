@@ -1,24 +1,19 @@
 package com.cybersicilian.exile_tinkers.act0.carving;
 
-import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_tinkers.act0.WorkTarget;
-import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.knapping.CarveGrid;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
-import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapTable;
 import com.cybersicilian.exile_tinkers.act0.knapping.Medium;
 import com.cybersicilian.exile_tinkers.forge.Carved;
 import com.cybersicilian.exile_tinkers.forge.Forge;
-import com.cybersicilian.exile_tinkers.forge.Forged;
 import com.cybersicilian.exile_tinkers.forge.PixelFace;
-import com.cybersicilian.exile_tinkers.forge.Smith;
 import com.cybersicilian.exile_tinkers.gunsmith.GunForms;
 import java.util.HashMap;
 import java.util.List;
@@ -198,16 +193,7 @@ public class CarvingBlockEntity extends BlockEntity {
 
     /** The part's grade (nicks, whether the grain tore) and its pixels' record, which it shows. */
     private void stamp(ServerPlayer player, ItemStack part) {
-        medium.craft().ifPresent(craft -> {
-            boolean clean = !work.tore();
-            boolean masterwork = clean && work.nicks() == 0
-                    && ExileSkills.level(player, medium.skill()) >= Smith.MASTERWORK_LEVEL
-                    && player.getRandom().nextDouble() < Smith.MASTERWORK_CHANCE;
-            ForgeQuality grade = CarveGrid.grade(work.nicks(), clean, masterwork);
-            int hash = material.indexOf('#');
-            ResourceLocation base = ResourceLocation.parse(hash < 0 ? material : material.substring(0, hash));
-            part.set(Forge.FORGED.get(), Forged.byHand(grade, Characters.name(player), base, craft));
-        });
+        medium.stamp(player, part, material, work.nicks(), !work.tore());
         Carved marks = new Carved(work.piece(), work.missing(), work.rough());
         if (marks.marked()) {
             part.set(Forge.CARVED.get(), marks);

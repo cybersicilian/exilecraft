@@ -42,6 +42,34 @@ public final class Seasons {
         com.cybersicilian.exile_core.calendar.WorldCalendar.installSource(Seasons::dayOfYear);
         LocalSky.installDayOfYear(Seasons::yearClock);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Seasons::onHarvest);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Seasons::onWildGrow);
+        com.cybersicilian.exile_core.food.WildHarvest.installSeasons(Seasons::seasonTag);   // wild patches' harvest (#2390)
+    }
+
+    /**
+     * Forage in season (#2361, docs/food-systems.md): a wild food plant (one in a season tag, not on farmland) fruits
+     * only in its own season where it stands. Serene Seasons' "grow slowly" still lets farmed crops creep out of season;
+     * a wild bush stops outright, so a winter bush bears nothing new. Year-round plants are never held.
+     */
+    static void onWildGrow(net.neoforged.neoforge.event.level.block.CropGrowEvent.Pre e) {
+        if (!(e.getLevel() instanceof net.minecraft.server.level.ServerLevel level)
+                || e.getResult() == net.neoforged.neoforge.event.level.block.CropGrowEvent.Pre.Result.DO_NOT_GROW) return;
+        BlockState state = e.getState();
+        if (state.is(YEAR_ROUND_CROPS) || !(state.is(SPRING_CROPS) || state.is(SUMMER_CROPS) || state.is(AUTUMN_CROPS)
+                || state.is(WINTER_CROPS))) return;
+        if (com.cybersicilian.exile_core.world.FieldWater.fieldAt(level, e.getPos(), state) != null) return;
+        if (!state.is(seasonTag(level, e.getPos())))
+            e.setResult(net.neoforged.neoforge.event.level.block.CropGrowEvent.Pre.Result.DO_NOT_GROW);
+    }
+
+    /** The season tag of the season where {@code pos} stands. */
+    static TagKey<Block> seasonTag(Level level, BlockPos pos) {
+        return switch (season(level, pos, SeasonHelper.getSeasonState(level).getSeason())) {
+            case SPRING -> SPRING_CROPS;
+            case SUMMER -> SUMMER_CROPS;
+            case AUTUMN -> AUTUMN_CROPS;
+            case WINTER -> WINTER_CROPS;
+        };
     }
 
     /**
@@ -53,13 +81,7 @@ public final class Seasons {
         if (e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer player) || !(e.getLevel() instanceof Level level)) return;
         BlockState state = e.getState();
         if (!(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)) return;
-        TagKey<Block> tag = switch (season(level, e.getPos(), SeasonHelper.getSeasonState(level).getSeason())) {
-            case SPRING -> SPRING_CROPS;
-            case SUMMER -> SUMMER_CROPS;
-            case AUTUMN -> AUTUMN_CROPS;
-            case WINTER -> WINTER_CROPS;
-        };
-        if (state.is(tag)) ExileHints.fire(player, "exile_core:in_season", BuiltInRegistries.BLOCK.getKey(crop).toString());
+        if (state.is(seasonTag(level, e.getPos()))) ExileHints.fire(player, "exile_core:in_season", BuiltInRegistries.BLOCK.getKey(crop).toString());
     }
 
     private static TagKey<Block> crops(String season) {
@@ -67,7 +89,7 @@ public final class Seasons {
     }
 
     static final TagKey<Block> SPRING_CROPS = crops("spring"), SUMMER_CROPS = crops("summer"), AUTUMN_CROPS = crops("autumn"),
-            WINTER_CROPS = crops("winter");
+            WINTER_CROPS = crops("winter"), YEAR_ROUND_CROPS = crops("year_round");
 
     /**
      * The outdoor temperature with the season: Serene Seasons' own seasonal biome temperature at the spot, which

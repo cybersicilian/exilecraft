@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "twilightforest:mangrove_log",
+          "name": "minecraft:mangrove_log",
           "functions": [
             {
               "function": "dynamictrees:multiply_logs_count"

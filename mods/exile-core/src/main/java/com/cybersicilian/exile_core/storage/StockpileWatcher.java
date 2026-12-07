@@ -55,14 +55,17 @@ public final class StockpileWatcher {
         OLD_STAKES.computeIfAbsent(level.dimension(), k -> new LinkedHashSet<>()).add(pos.asLong());
     }
 
+    /** Each level's stockpiles, kept for the block-update path (#2261); a level's data lives as long as the level. */
+    private static final Map<ServerLevel, StockpileData> DATA = new java.util.WeakHashMap<>();
+
     @SubscribeEvent
     public void onNeighborNotify(BlockEvent.NeighborNotifyEvent e) {
         if (!(e.getLevel() instanceof ServerLevel sl)) return;
-        StockpileData data = StockpileData.get(sl);
-        List<Stockpiles.Area> areas = data.view();
-        if (areas.isEmpty()) return;
+        StockpileData data = DATA.computeIfAbsent(sl, StockpileData::get);
         BlockPos p = e.getPos();
         int x = p.getX(), y = p.getY(), z = p.getZ();
+        List<Stockpiles.Area> areas = data.near(x, z);
+        if (areas.isEmpty()) return;
         for (Stockpiles.Area a : areas) {
             if (x < a.minX() || x > a.maxX() || z < a.minZ() || z > a.maxZ() || y < a.y()) continue;
             if (y > a.y() + Math.max(data.cap(a), a.height())) continue;

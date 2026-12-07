@@ -160,6 +160,26 @@
     {
       "id": "#culturaldelights:seasons/spring_crops",
       "required": false
+    },
+    {
+      "id": "ubesdelight:garlic_crop",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:lemongrass_crop",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:budding_beans",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:rope_beans",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:stick_beans",
+      "required": false
     }
   ]
 }

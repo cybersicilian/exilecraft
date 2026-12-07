@@ -27,7 +27,7 @@ Act 1 counts 16 since its press and brass were split (#1406). Acts 4-7 are in [a
 | Survive | **first_night, fire, table**, bandage | **stove** | **feast** | **machine_kitchen** |
 | Settle | **roof, sown** | **market** | deed | mellarium |
 | Build | **roof**, shingles, furnished | concrete, chisel | printer | **facade** |
-| Make | **edge, hafted, inlay, clay, copper**, mortar | **press, brass, wire, smeltery, cast iron**, crushing | **grey_metals**, cupel | **computer**, magnet |
+| Make | **edge, hafted, inlay, clay, copper**, mortar | **press, brass, wire, smeltery, cast iron**, crushing | **grey_metals**, cupel | **computer, magnet** |
 | Power | **charcoal, turning**, bellows, windmill | **heat (coal coke), blast**, fireclay, coke_oven, horse_crank | **precision, steam, battery** | **spark, wiring, overhead**, diesel |
 | Store | **keep** | **pipes** (tanks) | **arm, ejector**, backpack | **drawers, drawer_controller, vault** |
 | Move | **glide**, ride | **cart** | flight | **wheels** |
@@ -81,9 +81,9 @@ act. Act 2's Move (subterranodon flight) and Build (the bit printer) are optiona
 
 | Strand | Head | Required | Optional |
 | --- | --- | --- | --- |
-| The spark | **spark** | bronze, facade, computer, wiring, overhead | diesel |
+| The spark | **spark** | bronze, facade, computer, wiring, overhead (the act's signature challenge, after magnet) | diesel |
 | Storage | **drawers** | drawer_controller, vault | |
-| Afield | **wheels** | | cannon, magnet, magnetic, frozen_sea |
+| Afield | **wheels** | magnet | cannon, magnetic, frozen_sea |
 | Kitchen | **machine_kitchen** | | mellarium |
 | Glyphs | **novice** | | resonance |
 | The sea | **monument** | | jungle_temple |
@@ -141,3 +141,18 @@ taught it:
 - **The electron tube** took polished rose quartz (Act 4, Engineering 22), which put Act 2's Precision Mechanism
   (deployers), Mechanical Arm and Act 3's Computer out of reach in their act. It now has an Act 2 road, glass pane over
   copper wire over an iron sheet (DESIGN-CALLS § The electron tube has an Act 2 road, #1896).
+
+## Signature challenges (2026-12-05)
+
+Ian: "Each act should have a signature technological challenge", and "Each act in the pacing should require a new
+type of challenge as well, not just 'get more resources'." Each act tab names one required node as its signature,
+framed as a challenge, and each poses a kind of problem no earlier act posed: Act 0 siting (`turning`), Act 1
+combining (`brass`: heat and rotation in one machine), Act 2 balancing (`steam`: two engines on one boiler), Act 3
+transmission (`overhead`, now "Power Across the Yard": an alternator's current carried on posts to another building).
+The full list, all eleven acts, is [signatures.md](../signatures.md); the calls are in
+[design-calls-signatures.md](../design-calls-signatures.md). Two changes here followed:
+
+- **The alternator was held at Act 5** by an `act_audit.py` glob-order bug (graphite read as Act 5), which left First
+  Spark with no generator. It is Act 3 again, Engineering 15.
+- **Magnets are required.** The alternator's poles are scarlet and azure neodymium from the Magnetic Caves, so
+  `magnet` is a required step of the Afield strand and the signature waits on it.

@@ -99,9 +99,17 @@ public final class RoadsManager {
         walk(server, data);
     }
 
-    /** A walker loaded from an old chunk save, or for a traveler that has arrived, never joins the world. */
+    /**
+     * A walker loaded from an old chunk save, or for a traveler that has arrived, never joins the world; nor does a
+     * traveller's boat saved with a chunk ({@link Ferry}: it is tagged only once it has joined).
+     */
     public static void onJoin(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof TravelerEntity t)) return;
+        if (event.getLevel().isClientSide()) return;
+        if (Ferry.is(event.getEntity())) {
+            event.setCanceled(true);
+            return;
+        }
+        if (!(event.getEntity() instanceof TravelerEntity t)) return;
         UUID id = t.travelerId().orElse(null);
         boolean known = id != null && (t.getUUID().equals(WALKERS.get(id))
                 || FOLLOWERS.getOrDefault(id, List.of()).contains(t.getUUID()));
@@ -114,7 +122,8 @@ public final class RoadsManager {
         for (SettlementData.Town t : towns.towns()) views.put(t.settlement.id, view(t));
         List<RoadPlanner.LinkView> links = RoadLinks.source.links(towns);
         List<RoadPlanner.Landmark> landmarks = landmarks(server);
-        List<Traveler> onRoad = data.travelers.stream().filter(t -> t.status == Traveler.Status.ON_ROAD).toList();
+        List<Traveler> onRoad = data.travelers.stream()
+                .filter(t -> t.status == Traveler.Status.ON_ROAD && t.merchant == null && t.caravan == null).toList(); // merchants and caravans have their own caps
         List<Traveler> leaving = RoadPlanner.plan(day, views.values(), links, landmarks, onRoad, data.lastRefugees, RNG);
         for (Traveler t : leaving) depart(server, towns, t, links).ifPresent(data.travelers::add);
         data.travelers.removeIf(t -> t.status != Traveler.Status.ON_ROAD);
@@ -205,7 +214,9 @@ public final class RoadsManager {
      */
     public static Optional<UUID> walkOutTo(MinecraftServer server, SettlementData.Town from, Townsperson p) {
         if (p.keepsRole() || p.employed() || Absences.away(from.settlement, p)) return Optional.empty();
-        if (RoadsData.get(server).travelers.size() >= RoadPlanner.MAX_ON_ROAD) return Optional.empty();
+        if (RoadsData.get(server).travelers.stream().filter(t -> t.merchant == null && t.caravan == null).count() >= RoadPlanner.MAX_ON_ROAD) {
+            return Optional.empty();
+        }
         SettlementData towns = SettlementData.get(server);
         UUID id = from.settlement.id;
         List<Migration.Place> places = new ArrayList<>();
@@ -310,21 +321,24 @@ public final class RoadsManager {
         if (dirty || !next.isEmpty()) data.setDirty();
     }
 
-    private static void spawn(ServerLevel level, Traveler t, double x, double z) {
+    /** Puts the traveler's walker (and its group) on the road at (x, z); the lead, or null if none could stand there. */
+    @Nullable
+    static TravelerEntity spawn(ServerLevel level, Traveler t, double x, double z) {
         int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
         BlockPos probe = new BlockPos(bx, level.getSeaLevel(), bz);
-        if (!level.isPositionEntityTicking(probe)) return;
+        if (!level.isPositionEntityTicking(probe)) return null;
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
         TravelerEntity e = RoadsInit.walkerType(t.role).create(level);
-        if (e == null) return;
+        if (e == null) return null;
         float yaw = (float) Math.toDegrees(Math.atan2(t.toZ - t.fromZ, t.toX - t.fromX)) - 90F;
         e.moveTo(bx + 0.5, y, bz + 0.5, yaw, 0F);
         e.bind(t, MerchantCircuits.merchant(RoadsData.get(level.getServer()), t.merchant).orElse(null));
         WALKERS.put(t.id, e.getUUID());
         if (!level.addFreshEntity(e)) {
             WALKERS.remove(t.id);
-            return;
+            return null;
         }
+        if (t.caravan != null) CaravanRoads.dress(level, e, t); // a carter and their cart (#2212)
         // A group walks as a group: up to MAX_GROUP of its people on the road together, a step or two apart.
         int others = t.role == Traveler.Role.PEDDLER || t.merchant != null ? 0 : Math.min(t.people, MAX_GROUP) - 1;
         List<UUID> group = new ArrayList<>();
@@ -339,12 +353,16 @@ public final class RoadsManager {
             group.add(f.getUUID());
             if (!level.addFreshEntity(f)) group.remove(f.getUUID());
         }
+        return e;
     }
 
     /** Takes a traveler's walkers off the road (the lead, if given, and its group); the record walks on alone. */
-    private static void takeAway(ServerLevel level, UUID traveler, @Nullable Entity lead) {
+    static void takeAway(ServerLevel level, UUID traveler, @Nullable Entity lead) {
         WALKERS.remove(traveler);
-        if (lead != null) lead.discard();
+        if (lead != null) {
+            CaravanRoads.dropCart(lead, traveler); // a carter's cart goes with them
+            lead.discard();
+        }
         for (UUID f : FOLLOWERS.getOrDefault(traveler, List.of())) {
             Entity e = level.getEntity(f);
             if (e != null) e.discard();
@@ -365,6 +383,7 @@ public final class RoadsManager {
         String escortNames = names(server, escorts);
         com.cybersicilian.exile_core.event.NicheMods.caravanArrived(server, escorts);   // Caravaneering (#1000)
         if (t.merchant != null) return MerchantCircuits.legEnded(server, t, escorts);
+        if (t.caravan != null) return CaravanRoads.arrived(server, t, escorts);
         switch (t.role) {
             case PEDDLER -> {
                 Optional<SettlementData.Town> to = towns.town(t.to);
@@ -441,6 +460,7 @@ public final class RoadsManager {
                         : Component.translatable("message.exile_legends.merchant.road", m.get().name, t.fromName, t.toName));
                 return;
             }
+            if (CaravanRoads.talk(e, t)) return;
             String key = switch (t.role) {
                 case PEDDLER -> "message.exile_legends.peddler.talk";
                 case REFUGEE -> t.walker != null ? "message.exile_legends.walker.talk" : "message.exile_legends.refugees.talk";
@@ -488,6 +508,7 @@ public final class RoadsManager {
         found.ifPresent(t -> RoadGoods.INSTANCE.commodity(offer.getResult().getItem())
                 .ifPresent(c -> {
                     t.take(c, 1);
+                    if (t.caravan != null) CaravanRoads.sold(level.getServer(), t, c);
                     RoadsData.get(level.getServer()).setDirty();
                 }));
     }
@@ -525,6 +546,7 @@ public final class RoadsManager {
                 RoadGoods.INSTANCE.item(c.getKey()).ifPresent(item -> e.spawnAtLocation(new ItemStack(item, Math.min(MAX_DROP, c.getValue()))));
             }
         }
+        if (t.caravan != null) CaravanRoads.lost(e, t); // the economy database loses the load too
         if (t.merchant != null) {
             MerchantCircuits.died(level, t, at, killer);
             if (killer == null) return;

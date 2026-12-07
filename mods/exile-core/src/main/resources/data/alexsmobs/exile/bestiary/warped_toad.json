@@ -2,7 +2,7 @@
   "entity": "alexsmobs:warped_toad",
   "kind": "critter",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "minecraft:warped_forest"
   ],

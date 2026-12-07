@@ -53,17 +53,17 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:amethyst_shard",
           "functions": [
             {
-              "function": "minecraft:set_count",
+              "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+                "max": 2.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
             }
           ]
         },
@@ -127,17 +127,17 @@
           "name": "minecraft:suspicious_stew"
         },
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy"
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:beetroot"
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -189,7 +189,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/copper",
+          "name": "c:nuggets/copper",
           "expand": true,
           "functions": [
             {

@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.character.client.ChoiceRows.Choice;
 import com.cybersicilian.exile_core.character.client.ChoiceRows.Colour;
 import com.cybersicilian.exile_core.character.client.ChoiceRows.Picture;
 import com.cybersicilian.exile_core.vanity.CloakItem;
+import com.cybersicilian.exile_core.vanity.Clothes;
 import com.cybersicilian.exile_core.vanity.ClothesItem;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.client.CloakLayer;
@@ -36,8 +37,9 @@ final class ClothesPage {
     void render(GuiGraphics g, Font font, int mx, int my) {
         rows.begin(g, font, mx, my);
         rows.words(List.of(new Choice(tr("roll"), false, draft::rollClothes)));
+        if (draft.barred(open)) open = Place.TOP_DOWN.stream().filter(p -> !draft.barred(p)).findFirst().orElse(Place.CAPE);
         List<Choice> tabs = new ArrayList<>();
-        for (Place p : Place.values()) tabs.add(new Choice(tr(Wardrobe.id(p)), p == open, () -> {
+        for (Place p : Place.TOP_DOWN) if (!draft.barred(p)) tabs.add(new Choice(tr(Wardrobe.id(p)), p == open, () -> {
             open = p;
             rows.top();
         }));
@@ -48,6 +50,7 @@ final class ClothesPage {
         rows.label(tr(Wardrobe.id(open)), worn.isEmpty() ? tr("none") : worn.getHoverName());
         items(now, worn);
         if (Wardrobe.dyeable(worn.getItem())) colours(now, worn);
+        if (worn.getItem() instanceof ClothesItem c && c.piece().second()) seconds(now, c.piece());
         if (worn.getItem() instanceof CloakItem) designs(now, worn);
         rows.end();
     }
@@ -74,6 +77,18 @@ final class ClothesPage {
                     d.getTextureDiffuseColor() & 0xFFFFFF));
         }
         rows.label(tr("colour"), colours.stream().filter(c -> c.choice().on()).map(c -> c.choice().name()).findFirst().orElse(Component.empty()));
+        rows.colours(colours);
+    }
+
+    /** The second cloth's colour (a pointed hat's stars): its own, or a dye. */
+    private void seconds(Garment now, Clothes.Piece piece) {
+        List<Colour> colours = new ArrayList<>();
+        colours.add(new Colour(pick(tr("undyed"), now.second().isEmpty(), now.withSecond("")), piece.secondNatural()));
+        for (DyeColor d : DyeColor.values()) {
+            colours.add(new Colour(pick(Component.translatable("color.minecraft." + d.getName()), d.getName().equals(now.second()),
+                    now.withSecond(d.getName())), d.getTextureDiffuseColor() & 0xFFFFFF));
+        }
+        rows.label(tr("second"), colours.stream().filter(c -> c.choice().on()).map(c -> c.choice().name()).findFirst().orElse(Component.empty()));
         rows.colours(colours);
     }
 

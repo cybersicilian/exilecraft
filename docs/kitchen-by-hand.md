@@ -30,7 +30,7 @@ of appliances you can see and use.
 | Grind | Core's mortar and pestle (the alchemy one) on the Prep Table | Core | Built: wheat to flour, the Act 0 flour (#169); Garnished nuts shelled (#709); chili, cinnamon or ginger to spice mix, the Act 2 curries' seasoning (#1373) |
 | Stir and mix, butter | Farm & Charm crafting bowl | Let's Do | Joins the kitchen as `prep`; fit in #579 |
 | Make cheese | Expanded Delight's cheese cask | Expanded Delight | The kitchen's `dairy`: milk in, a wheel out by hand; the one cheese maker (DESIGN-CALLS food item 4 cut Meadow's cheese form for it; #1384) |
-| Cure meat with salt | Larder | **Core gap** | Issue |
+| Cure meat with salt | **Larder** | Core | Built (#706, [food-systems.md](food-systems.md) § The slice): salted cuts hang on four hooks and cure after three cool days |
 | Smoke meat and fish | Let's Do Smoker's smoking station | Smoker | Joins the kitchen as `smoker`; fit in #579 |
 | Dry | Twilight Forest drying rack | Twilight Forest | In-world already; Cooking XP (#169) |
 | Stew, soup, pot dishes | Farmer's Delight cooking pot | Farmer's Delight | Menu: goes in-world by the vessel rule |

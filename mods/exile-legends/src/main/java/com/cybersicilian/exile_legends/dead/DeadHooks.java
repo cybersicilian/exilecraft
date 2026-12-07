@@ -61,6 +61,7 @@ public final class DeadHooks implements TownEvents.Listener, Risen.Listener {
         Departed departed = new Departed(p.id, s.id, name, day, how);
         departed.specialist = p.specialist == null ? "" : p.specialist;
         departed.trade = p.profession == null ? "" : p.profession;
+        departed.species = p.species == null ? "" : p.species;
         departed.risen = Risen.rising(p.id);
         data.dead.put(p.id, departed);
         data.setDirty();

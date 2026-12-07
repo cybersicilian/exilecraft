@@ -1,6 +1,7 @@
 {
   "skill": "shivering",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Shivering. Your body's way of saying 'jacket'.",
   "trained_by": "being cold",
   "stations": "None",
@@ -11,13 +12,9 @@
   "bonuses": [
     {
       "stat": "shivering.chill_gained",
-      "at99": 0.5,
-      "text": "less chill gained"
-    },
-    {
-      "stat": "shivering.warmth_fires",
-      "at99": 0.3,
-      "text": "warmth from fires"
+      "at99": 0.6,
+      "text": "less chill gained",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +44,41 @@
           "id": "snow_angel",
           "name": "Snow Angel",
           "text": "lie in snow for ten seconds and whatever is hunting you loses you",
-          "level": 15
+          "level": 5,
+          "needs": "snow",
+          "how": "Lie in snow for ten seconds; whatever is hunting you loses you."
         },
         {
           "id": "pity",
           "name": "Pity",
           "text": "a townsfolk who sees you cold gives you a hot drink",
-          "level": 30
+          "level": 25,
+          "needs": "a townsfolk",
+          "how": "Stand where it snows near a townsperson and they give you a herb tea, once a day."
         },
         {
           "id": "frosted_breath",
           "name": "Frosted Breath",
           "text": "in a blizzard, foes lose sight of you sooner",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: in a blizzard, foes lose sight of you sooner."
         },
         {
           "id": "brain_freeze",
           "name": "Brain Freeze",
           "text": "a cold drink clears confusion and Drunk",
-          "level": 70
+          "level": 65,
+          "needs": "a cold drink",
+          "how": "Drink a cold drink to clear confusion and Drunk."
         },
         {
           "id": "frostbite",
           "name": "Frostbite",
           "text": "while you're cold, your hits slow foes",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: while you're cold, your hits slow foes."
         }
       ]
     }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:cobbled_petrified_wood"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:cobbled_petrified_wood_slab",
+    "count": 6
+  }
+}

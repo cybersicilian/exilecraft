@@ -2,7 +2,7 @@
   "entity": "enderzoology:wither_witch",
   "kind": "monster",
   "act": 4,
-  "level": 40,
+  "level": 400,
   "habitat": [
     "#c:is_swamp"
   ],

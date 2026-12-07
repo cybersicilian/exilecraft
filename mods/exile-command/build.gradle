@@ -76,6 +76,9 @@ dependencies {
     // Exile Core is optional too: roles take from and store into its stockpiles (compat/CoreStores).
     compileOnly project(':exile-core')
     localRuntime project(':exile-core')
+    // Exile Ramps is optional: a pit's ramp is laid as its RampUnits (compat/RampsCompat, #2443); without it, plain steps.
+    compileOnly project(':exile-ramps')
+    localRuntime project(':exile-ramps')
 
     // Plain JUnit for the pure rules in logic/ (formation, selection, elevation), which have no Minecraft types.
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'

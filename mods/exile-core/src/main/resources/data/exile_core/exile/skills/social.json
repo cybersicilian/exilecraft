@@ -1,0 +1,86 @@
+{
+  "skill": "social",
+  "area": "odd",
+  "discovered": "New skill: Social. You did something with other people and everyone came back. Mostly.",
+  "trained_by": "any skill XP you earn with a party member near; a tenth of it trains Social",
+  "stations": "None",
+  "root": {
+    "name": "Social",
+    "text": "Free: names Social as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "social.party_xp",
+      "at99": 0.1,
+      "text": "more skill XP for party members near you",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Headcount: your party members' health shows beside them on the compass bar"
+    },
+    {
+      "level": 45,
+      "text": "Shared Plate: a meal you eat with a party member near gives them a quarter of its calories too"
+    },
+    {
+      "level": 70,
+      "text": "Second Wind: when a party member near you goes down, you get a burst of stamina"
+    },
+    {
+      "level": 99,
+      "text": "Old Friends: a party member you've travelled with for ten hours keeps your Social bonus wherever they are"
+    }
+  ],
+  "branches": [
+    {
+      "id": "company",
+      "name": "Company",
+      "nodes": [
+        {
+          "id": "warm_welcome",
+          "name": "Warm Welcome",
+          "text": "someone who joins your party gets your map markers",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: someone who joins your party gets your map markers."
+        },
+        {
+          "id": "watch_your_back",
+          "name": "Watch Your Back",
+          "text": "a foe that hits a party member near you glows for you for five seconds",
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: a foe that hits a party member near you glows for you for five seconds."
+        },
+        {
+          "id": "pass_it_over",
+          "name": "Pass It Over",
+          "text": "an item you throw toward a party member within 16 blocks lands in their hands",
+          "level": 40,
+          "needs": "",
+          "how": "Look at a party member within 16 blocks and drop an item: it goes into their pack."
+        },
+        {
+          "id": "tag_team",
+          "name": "Tag Team",
+          "text": "a foe a party member hit in the last two seconds takes 10% more from you",
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: a foe a party member hit in the last two seconds takes 10% more from you."
+        },
+        {
+          "id": "never_alone",
+          "name": "Never Alone",
+          "text": "once a day, going down with a party member near brings you back up with a third of your health",
+          "level": 90,
+          "needs": "a party member nearby",
+          "how": "Works by itself: once a day, going down with a party member near brings you back with a third of your health."
+        }
+      ]
+    }
+  ],
+  "character_level": false
+}

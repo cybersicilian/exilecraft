@@ -35,6 +35,9 @@ public final class InstrumentRoll {
     private static final ResourceLocation ROLL = rl("survey/roll");
     private static final ResourceLocation NEEDLE = rl("survey/needle");
     private static final ResourceLocation HAND = rl("survey/hand");
+    /** Each instrument's face sprite, by ordinal (built once, not per instrument per frame). */
+    private static final ResourceLocation[] FACES = java.util.Arrays.stream(Instrument.values())
+            .map(i -> rl("survey/" + i.id())).toArray(ResourceLocation[]::new);
     /** The roll's art (tools/gui/instrument_roll.py): its size, the first hollow's middle and the step to the next. */
     private static final int WIDTH = 250, HEIGHT = 64, FIRST = 25, HOLLOW_Y = 25;
     private static final float STEP = 33.6f;
@@ -85,7 +88,7 @@ public final class InstrumentRoll {
         for (Instrument i : Instrument.values()) {
             if (!carried.contains(i)) continue;
             int x = x0 + FIRST + Math.round(i.ordinal() * STEP) - FACE / 2, y = y0 + HOLLOW_Y - FACE / 2;
-            g.blitSprite(rl("survey/" + i.id()), x, y, FACE, FACE);
+            g.blitSprite(FACES[i.ordinal()], x, y, FACE, FACE);
             if (Readings.reads(i, carried, sight)) reading(g, mc.font, player, i, carried, sight, x, y, y0 + PLATE, tick);
         }
         g.disableScissor();

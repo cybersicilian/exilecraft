@@ -39,6 +39,10 @@ final class DefenceLayer {
         shown = !shown;
     }
 
+    static boolean shown() {
+        return shown;
+    }
+
     static void render(GuiGraphics g, int w, int h) {
         DefenceView v = UnitBook.defence();
         Level level = Minecraft.getInstance().level;

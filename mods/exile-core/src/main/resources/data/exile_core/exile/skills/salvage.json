@@ -1,6 +1,7 @@
 {
   "skill": "salvage",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Salvage. One person's wreck is another person's parts bin.",
   "trained_by": "breaking down worn gear, broken machines and wrecks",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "salvage.parts_salvage",
       "at99": 0.3,
-      "text": "parts from salvage"
-    },
-    {
-      "stat": "salvage.time_strip_wreck",
-      "at99": 0.3,
-      "text": "less time to strip a wreck"
+      "text": "parts from salvage",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "pick_clean",
           "name": "Pick Clean",
           "text": "stripping a shipwreck or ruin gives up its nails, hinges and fittings",
-          "level": 15
+          "level": 5,
+          "needs": "a crowbar or tool",
+          "how": "Strip a shipwreck or ruin to get its nails, hinges and fittings."
         },
         {
           "id": "sort_the_scrap",
           "name": "Sort the Scrap",
           "text": "salvage sorts itself by metal as it comes off",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: salvage sorts itself by metal as it comes off."
         },
         {
           "id": "jury_rig",
           "name": "Jury Rig",
           "text": "a broken tool works one more time when you need it",
-          "level": 50
+          "level": 40,
+          "needs": "a broken tool",
+          "how": "Use a broken tool one more time when you need it."
         },
         {
           "id": "parts_catalogue",
           "name": "Parts Catalogue",
           "text": "the Ledger lists every part you've salvaged and what it fits",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Open the Ledger to see every part you have salvaged and what it fits."
         },
         {
           "id": "rebuilt",
           "name": "Rebuilt",
           "text": "a machine you salvaged can be rebuilt from its own parts, nothing new needed",
-          "level": 90
+          "level": 90,
+          "needs": "a salvaged machine",
+          "how": "Rebuild a machine you salvaged from its own parts, nothing new needed."
         }
       ]
     }

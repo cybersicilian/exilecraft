@@ -59,7 +59,7 @@ public final class ExileBody {
      * the legs). Kills the player if the torso reaches zero.
      */
     public static void hurt(ServerPlayer player, BodyPart part, float amount, HitLocator.Kind cause) {
-        if (amount <= 0) return;
+        if (amount <= 0 || !player.isAlive()) return;   // the dead take no more hurts
         DamageSource source = switch (cause) {
             case STARVATION -> player.damageSources().starve();
             case FALL -> player.damageSources().fall();

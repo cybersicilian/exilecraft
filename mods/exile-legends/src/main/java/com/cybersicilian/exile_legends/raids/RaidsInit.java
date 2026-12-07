@@ -76,7 +76,7 @@ public final class RaidsInit {
         game.addListener(ForceHabits::onServerTick);
         game.addListener(RaidManager::onDeath);
         // Plundering and Arson read a leader's camp as a hostile camp (#1501).
-        com.cybersicilian.exile_core.event.CrimeActs.provideLeaderCamps(RaidManager::inLeaderCamp);
+        com.cybersicilian.exile_core.event.CrimeActs.provideLeaderCamps(RaidLairs::inLeaderCamp);
         com.cybersicilian.exile_core.event.CrimeActs.provideRaiders(RaidManager::inBand);
         com.cybersicilian.exile_legends.raids.roles.RaiderRoles.register(game); // roles on any mob, and the shields (#1906)
         // A sapper's every dig is heard by the listening drums near it (#1907).

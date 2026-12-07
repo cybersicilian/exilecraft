@@ -112,17 +112,28 @@ public final class CritterNet {
             player.level().playSound(null, critter.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.6f, 1.2f);
             return false;
         }
+        ItemStack full = bag(net, critter);
+        if (full.isEmpty()) return false;
+        player.setItemInHand(InteractionHand.MAIN_HAND, full);
+        player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1f, 1f);
+        NetSweep.sweep(player, critter);
+        return true;
+    }
+
+    /**
+     * Takes a critter off the world into one empty net: the full net, or empty if it couldn't be saved. The caller has
+     * checked {@link #catchable} and the fire rule; {@code net} itself is left as it is.
+     */
+    public static ItemStack bag(ItemStack net, LivingEntity critter) {
         if (critter.isPassenger()) critter.stopRiding();
         critter.ejectPassengers();
         if (critter instanceof Leashable leashed && leashed.isLeashed()) leashed.dropLeash(true, true);
         CompoundTag saved = new CompoundTag();
-        if (!critter.save(saved)) return false;
+        if (!critter.save(saved)) return ItemStack.EMPTY;
         ItemStack full = new ItemStack(NETTED_CRITTER.get());
         full.set(NETTED.get(), new NettedCritterItem.Netted(CustomData.of(saved), critter.getName(), net.copyWithCount(1)));
         critter.discard();
-        player.setItemInHand(InteractionHand.MAIN_HAND, full);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1f, 1f);
-        return true;
+        return full;
     }
 
     /**

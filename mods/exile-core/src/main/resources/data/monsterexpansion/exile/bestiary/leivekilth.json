@@ -2,7 +2,7 @@
   "entity": "monsterexpansion:leivekilth",
   "kind": "boss",
   "act": 5,
-  "level": 36,
+  "level": 360,
   "habitat": [
     "minecraft:frozen_ocean",
     "minecraft:deep_frozen_ocean",

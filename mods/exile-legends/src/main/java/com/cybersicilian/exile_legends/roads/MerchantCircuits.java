@@ -74,7 +74,7 @@ final class MerchantCircuits {
             if (onLeg) continue;
             RoadPlanner.TownView at = views.getOrDefault(m.town, views.values().iterator().next());
             m.reached(at.id(), at.name(), now + MerchantRules.STAY_DAYS);
-            data.travelers.add(stay(m, at, now, Map.of()));
+            data.travelers.add(stay(server, m, at, now, Map.of()));
         }
         List<RoadPlanner.TownView> linked = views.values().stream()
                 .filter(v -> links.stream().anyMatch(l -> l.a().equals(v.id()) || l.b().equals(v.id())))
@@ -85,7 +85,7 @@ final class MerchantCircuits {
             Merchant m = new Merchant(id, name(id), at.dimension(), at.id(), at.name(), MerchantRules.START_PURSE);
             m.reached(at.id(), at.name(), now + MerchantRules.STAY_DAYS * RNG.nextDouble());
             data.merchants.add(m);
-            data.travelers.add(stay(m, at, now, Map.of()));
+            data.travelers.add(stay(server, m, at, now, Map.of()));
             ServerLevel level = RoadsManager.level(server, at.dimension());
             RoadsManager.record(level != null ? level : server.overworld(), "merchant_began",
                     BlockPos.containing(at.x(), 64, at.z()), Map.of("name", m.name, "town", at.name()), List.of(), false);
@@ -97,10 +97,20 @@ final class MerchantCircuits {
         return PeopleNames.peoples().person("merchants", Sex.of(Looks.female(id)), new Random(id.getMostSignificantBits()));
     }
 
+    /**
+     * Where a merchant stands in a town: its market district's middle when it has painted one (#2464), else the centre
+     * the roads see.
+     */
+    static double[] square(MinecraftServer server, RoadPlanner.TownView at) {
+        return SettlementData.get(server).town(at.id()).map(t -> new double[] {t.square().getX(), t.square().getZ()})
+                .orElse(new double[] {at.x(), at.z()});
+    }
+
     /** A half day at a town's square, with whatever is left in the pack. */
-    private static Traveler stay(Merchant m, RoadPlanner.TownView at, double now, Map<String, Integer> pack) {
+    private static Traveler stay(MinecraftServer server, Merchant m, RoadPlanner.TownView at, double now, Map<String, Integer> pack) {
+        double[] sq = square(server, at);
         Traveler t = new Traveler(UUID.randomUUID(), Traveler.Role.PEDDLER, at.id(), at.id(), at.name(), at.name(),
-                at.dimension(), at.x(), at.z(), at.x(), at.z(), now, Math.max(0.05, m.stayUntil - now));
+                at.dimension(), sq[0], sq[1], sq[0], sq[1], now, Math.max(0.05, m.stayUntil - now));
         t.merchant = m.id;
         t.people = 1;
         t.cargo.putAll(pack);
@@ -130,7 +140,7 @@ final class MerchantCircuits {
             payToll(towns, m, t, sold);
             arrived(server, m, t, escorts, s);
             m.reached(here.id(), here.name(), now + MerchantRules.STAY_DAYS);
-            return Optional.of(stay(m, here, now, sold.left()));
+            return Optional.of(stay(server, m, here, now, sold.left()));
         }
         // What players sold them at the square goes to the town first; then a fresh load for the road.
         Map<String, Integer> pack = sell(m, s, t.cargo).left();
@@ -138,11 +148,11 @@ final class MerchantCircuits {
         Optional<MerchantRules.Plan> plan = MerchantRules.next(m, here, views.values(), links, law(towns));
         if (plan.isEmpty()) {
             m.stayUntil = now + MerchantRules.STAY_DAYS;
-            return Optional.of(stay(m, here, now, pack));
+            return Optional.of(stay(server, m, here, now, pack));
         }
         RoadPlanner.TownView to = plan.get().to();
         Traveler leg = new Traveler(UUID.randomUUID(), Traveler.Role.PEDDLER, here.id(), to.id(), here.name(), to.name(),
-                here.dimension(), here.x(), here.z(), to.x(), to.z(), now,
+                here.dimension(), square(server, here)[0], square(server, here)[1], square(server, to)[0], square(server, to)[1], now,
                 RoadPlanner.travelDays(plan.get().link().length(), plan.get().link().kind()));
         leg.merchant = m.id;
         leg.people = 1;

@@ -22,8 +22,18 @@ public final class ExileCompat {
         if (CompatPatch.TRADING_POST.active()) NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile.compat.tradingpost.MarketHallPost::onPlace);
         if (CompatPatch.ELECTRICITY_LAZY_TEXTURES.active()) com.cybersicilian.exile.compat.electricity.CameraTextures.install(modBus);
         if (CompatPatch.MANIFOLD_POLLUTION.active()) com.cybersicilian.exile.compat.manifold.ManifoldAir.install();
+        if (CompatPatch.MANIFOLD_LINES.active()) {
+            NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent e) ->
+                    com.cybersicilian.exile.compat.manifold.ManifoldKeeper.start(e.getServer()));
+            NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                    com.cybersicilian.exile.compat.manifold.ManifoldKeeper.stop());
+        }
         if (CompatPatch.MANIFOLD_PACE.active()) com.cybersicilian.exile.compat.manifold.ManifoldPace.install();
-        if (CompatPatch.ONE_DODGE.active()) com.cybersicilian.exile.compat.monsterexpansion.OneDodge.install();
+        if (CompatPatch.ONE_DODGE.active()) {
+            com.cybersicilian.exile.compat.monsterexpansion.OneDodge.install();
+            com.cybersicilian.exile.compat.monsterexpansion.DodgePerks.install();   // Dance Partner, Taunt, Roll With It (#2421)
+        }
+        if (com.cybersicilian.exile.compat.plan.Plans.active()) com.cybersicilian.exile.compat.plan.Plans.install(modBus);  // #2376
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {  // its test names Commons types (#1129)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile.compat.tradingpost.TradingPostGameTest.class));

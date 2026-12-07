@@ -18,8 +18,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 /**
  * A world's link to its simulation (libs/exile-sim/module): one thread that does the asking, and a game side that never
@@ -79,6 +82,8 @@ public final class SimClient implements SimService, AutoCloseable {
     private final Wires wires;
     private final Consumer<String> log;
     private final long retryMs;
+    /** The server's key for its database's gate (#1773), or blank. */
+    private final Supplier<String> key;
     private final Thread worker;
 
     // Shared, under this.
@@ -102,9 +107,14 @@ public final class SimClient implements SimService, AutoCloseable {
     private int unmoved;
 
     public SimClient(Wires wires, Save save, Consumer<String> log, long retryMs) {
+        this(wires, save, log, retryMs, () -> System.getenv("EXILE_SIM_KEY"));
+    }
+
+    public SimClient(Wires wires, Save save, Consumer<String> log, long retryMs, Supplier<String> key) {
         this.wires = wires;
         this.log = log;
         this.retryMs = retryMs;
+        this.key = key;
         token = save.token();
         taken = save.taken();
         outbox = new ArrayList<>(save.outbox());
@@ -142,6 +152,16 @@ public final class SimClient implements SimService, AutoCloseable {
     @Override
     public synchronized void turn(Optional<Report> report) {
         report(new Pending.Turn(turn() + 1, report.map(r -> Json.write(Tree.encode(r))).orElse("")));
+    }
+
+    @Override
+    public synchronized void turn(EconomyReport r) {
+        Map<String, Object> o = new LinkedHashMap<>();
+        o.put("economy", r.economy());
+        o.put("lands", new TreeMap<>(r.lands()));
+        o.put("near", new ArrayList<>(new TreeSet<>(r.near())));
+        if (!r.companies().isEmpty()) o.put("companies", Tree.encode(r.companies()));   // players' houses (#2309)
+        report(new Pending.Turn(turn() + 1, Json.write(o)));
     }
 
     @Override
@@ -322,6 +342,7 @@ public final class SimClient implements SimService, AutoCloseable {
         if (row.isEmpty()) {
             if (at >= 0) throw new Refused("the ledger has no such world");
             if (asked == null) return Long.MAX_VALUE;
+            admit();
             done(wire.call("create_world", List.of(NAME, json(asked))));
             return 0;
         }
@@ -333,6 +354,7 @@ public final class SimClient implements SimService, AutoCloseable {
             progress = turn;
             if (unmoved >= STALLED && asked != null) {
                 unmoved = 0;
+                admit();
                 done(wire.call("create_world", List.of(NAME, json(asked))));
             }
             synchronized (this) {
@@ -374,6 +396,15 @@ public final class SimClient implements SimService, AutoCloseable {
         }
         out.sort(Comparator.comparingInt(Past::turn));
         return out;
+    }
+
+    /**
+     * Shows the server's key before making a world (#1773): the database lets in only identities that know it. The key
+     * comes from the server (its environment or its key file), never from config or the pack; with none, nothing is sent.
+     */
+    private void admit() throws IOException, Refused {
+        String k = key.get();
+        if (k != null && !k.isBlank()) done(wire.call("admit", List.of(k.strip())));
     }
 
     private static void done(SimWire.Answer a) throws Refused {

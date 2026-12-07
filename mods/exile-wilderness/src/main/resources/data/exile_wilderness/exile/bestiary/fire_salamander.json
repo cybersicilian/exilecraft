@@ -2,7 +2,7 @@
   "entity": "exile_wilderness:fire_salamander",
   "kind": "critter",
   "act": 0,
-  "level": 2,
+  "level": 20,
   "habitat": [
     "#minecraft:is_forest",
     "#minecraft:is_taiga"

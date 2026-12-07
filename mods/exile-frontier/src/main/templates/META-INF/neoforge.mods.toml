@@ -69,3 +69,11 @@ Frontier biomes, and the Sunken Foundry at the world's center.
     versionRange="[0,)"
     ordering="AFTER"
     side="BOTH"
+
+# The Wake Road's gradients are cart ramps (foundry/WakeRoad; Ian, 2026-12-03).
+[[dependencies.${mod_id}]]
+    modId="exile_ramps"
+    type="required"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

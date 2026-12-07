@@ -6,6 +6,7 @@
     "exile_core:crucible",
     "exile_core:clay_cauldron",
     "exile_core:crock",
+    "exile_core:pickling_crock",
     "exile_core:storage_jar",
     "exile_core:pick_head_mould",
     "exile_core:axe_head_mould",
@@ -26,6 +27,7 @@
     "exile_core:retort",
     "exile_core:roasting_hearth",
     "exile_core:cupel_hearth",
+    "exile_core:electrolysis_cell",
     "exile_core:vent_cap",
     {
       "id": "exile_core:electric_heater",

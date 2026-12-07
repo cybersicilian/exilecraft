@@ -15,13 +15,6 @@
       "heat": "fire"
     },
     {
-      "block": "minecraft:smoker",
-      "state": {
-        "lit": "true"
-      },
-      "heat": "fire"
-    },
-    {
       "block": "minecraft:lava",
       "heat": "hot"
     },

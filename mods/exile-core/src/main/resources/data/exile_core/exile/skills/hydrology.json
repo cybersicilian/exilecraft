@@ -1,6 +1,7 @@
 {
   "skill": "hydrology",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Hydrology. Water goes downhill. You have been informed.",
   "trained_by": "fields drawing water from channels, wells and cisterns you made",
   "stations": "None",
@@ -10,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "hydrology.water_drawn_fields",
-      "at99": 0.3,
-      "text": "less water drawn by fields on your channels"
-    },
-    {
       "stat": "hydrology.well_yield",
       "at99": 0.5,
-      "text": "well yield"
+      "text": "well yield",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "cut_a_ditch",
           "name": "Cut a Ditch",
           "text": "a hoe pulls a one-block channel behind you as you walk",
-          "level": 15
+          "level": 5,
+          "needs": "a hoe",
+          "how": "Walk with a hoe in hand to pull a one-block channel behind you."
         },
         {
           "id": "sluice",
           "name": "Sluice",
           "text": "open and shut a channel by hand at a gate you set",
-          "level": 30
+          "level": 25,
+          "needs": "a gate",
+          "how": "Right-click a gate you set to open or shut a channel."
         },
         {
           "id": "both_banks",
           "name": "Both Banks",
           "text": "one channel waters the fields on either side of it",
-          "level": 50
+          "level": 40,
+          "needs": "a channel",
+          "how": "Works by itself: one channel waters the fields on either side of it."
         },
         {
           "id": "dew_trap",
           "name": "Dew Trap",
           "text": "a cauldron in the open gathers dew overnight, even in a dry place",
-          "level": 70
+          "level": 65,
+          "needs": "a cauldron",
+          "how": "Put a cauldron in the open and it gathers dew overnight."
         },
         {
           "id": "oasis",
           "name": "Oasis",
           "text": "a well you dig in a dry biome dampens the ground around it, so the band there reads moderate",
-          "level": 90
+          "level": 90,
+          "needs": "a well",
+          "how": "Dig a well in a dry biome to dampen the ground around it."
         }
       ]
     }

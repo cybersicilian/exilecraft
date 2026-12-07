@@ -2,7 +2,7 @@
   "entity": "goety:border_wraith",
   "kind": "monster",
   "act": 5,
-  "level": 42,
+  "level": 420,
   "habitat": [
     "goety:crypt",
     "goety:crypt_wing_a",

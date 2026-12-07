@@ -56,6 +56,8 @@ public final class Assembly {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         ToolPlans.register(TrimPlans.INSTANCE);
+        ToolPlans.register(com.cybersicilian.exile_tinkers.station.ArrowPlans.INSTANCE);
+        ToolPlans.register(com.cybersicilian.exile_tinkers.station.Salvage.INSTANCE);   // salvage is assembly backwards (#2415)
         // High: before the Tinker Station (or a stump) takes the sneak-use.
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, AssemblyEvents::onRightClickBlock);
     }

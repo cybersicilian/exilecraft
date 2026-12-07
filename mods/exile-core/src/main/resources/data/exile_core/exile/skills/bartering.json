@@ -1,6 +1,7 @@
 {
   "skill": "bartering",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Bartering. Pigs drive a hard bargain.",
   "trained_by": "trading gold with piglins",
   "stations": "None",
@@ -10,14 +11,18 @@
   },
   "bonuses": [
     {
-      "stat": "bartering.barter_returns",
-      "at99": 0.3,
-      "text": "barter returns"
+      "stat": "bartering.piglin_calm",
+      "at99": 0.5,
+      "text": "less distance piglins notice you from",
+      "kind": "unseen",
+      "by": "#exile_core:piglins"
     },
     {
       "stat": "bartering.gold_armour_wears",
-      "at99": 0.3,
-      "text": "gold armour wears slower"
+      "at99": 0.6,
+      "text": "chance gold gear takes no wear",
+      "kind": "wear",
+      "items": "#minecraft:piglin_loved"
     }
   ],
   "unlocks": [
@@ -47,31 +52,41 @@
           "id": "shiny",
           "name": "Shiny",
           "text": "drop a gold nugget and piglins gather round it",
-          "level": 15
+          "level": 5,
+          "needs": "a gold nugget",
+          "how": "Drop a gold nugget and piglins gather round it."
         },
         {
           "id": "bulk_deal",
           "name": "Bulk Deal",
           "text": "trade a stack of gold at once",
-          "level": 30
+          "level": 25,
+          "needs": "a stack of gold",
+          "how": "Offer a stack of gold to a piglin to trade it all at once."
         },
         {
           "id": "hoglin_calm",
           "name": "Hoglin Calm",
           "text": "piglins you've traded with keep their hoglins off you",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: piglins you have traded with keep their hoglins off you."
         },
         {
           "id": "brute_respect",
           "name": "Brute Respect",
           "text": "piglin brutes let you pass if you've traded with their bastion",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: piglin brutes let you pass once you have traded with their bastion."
         },
         {
           "id": "gold_standard",
           "name": "Gold Standard",
           "text": "piglins take coins as well as gold",
-          "level": 90
+          "level": 90,
+          "needs": "a coin",
+          "how": "Offer a coin to a piglin as you would gold."
         }
       ]
     }

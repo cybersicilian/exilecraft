@@ -149,7 +149,7 @@ final class TownVehicles {
         return Optional.empty();
     }
 
-    private static WoodType wood(ServerLevel level, BlockPos at) {
+    static WoodType wood(ServerLevel level, BlockPos at) {
         Holder<Biome> biome = level.getBiome(at);
         return GROVES.stream().filter(g -> g.where().test(biome)).map(Grove::wood).findFirst().orElse(WoodType.OAK);
     }

@@ -1,0 +1,171 @@
+package com.cybersicilian.exile.rules.realm;
+
+import com.cybersicilian.exile.rules.realm.calc.Geo;
+import com.cybersicilian.exile.rules.realm.calc.Index;
+import com.cybersicilian.exile.rules.realm.codec.RealmCodec;
+import com.cybersicilian.exile.rules.realm.event.Apply;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent;
+import com.cybersicilian.exile.rules.realm.history.History;
+import com.cybersicilian.exile.rules.realm.model.Claim;
+import com.cybersicilian.exile.rules.realm.model.CompanyHouse;
+import com.cybersicilian.exile.rules.realm.model.Holding;
+import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
+import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
+import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
+import com.cybersicilian.exile.rules.realm.model.Person;
+import com.cybersicilian.exile.rules.realm.model.RealmState;
+import com.cybersicilian.exile.rules.realm.world.CompanyView;
+import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
+import com.cybersicilian.exile.rules.realm.world.WorldView;
+import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Players in the realm records (docs/plans/ck3-layer.md): companies get houses and characters people; joining moves a
+ * person, a new leader takes the house's titles, a disbanded company's house ends, a company's seat on wild land is
+ * chartered as a free barony, seated people never die of age, a forged claim needs reach, and a player's war needs
+ * a reason. Every season folds exactly, and records without players read and write as before.
+ */
+class RealmPlayersTest {
+    private static final String A = "00000000-0000-4000-8000-00000000000a";
+    private static final String B = "00000000-0000-4000-8000-00000000000b";
+    private static final String C = "00000000-0000-4000-8000-00000000000c";
+
+    private record Run(RealmState s, WorldView w, TurnConfig c, Geo geo) {
+        Run turn(List<CompanyView> companies, List<PlayerOrder> orders, List<RealmEvent> out) {
+            WorldView in = new WorldView(w.lands(), w.towns(), w.ties(), List.of(), List.of(), orders, companies);
+            TurnResult r = WorldTurn.run(s, in, c, geo);
+            assertEquals(r.next(), Apply.fold(s, r.events()), "the season folds");
+            out.addAll(r.events());
+            return new Run(r.next(), in.withTowns(w.towns(), w.ties()), c, geo);
+        }
+
+        Index ix() {
+            return new Index(s, w, geo, c);
+        }
+
+        PersonId person(String character) {
+            return s.seats().stream().filter(x -> x.character().equals(character)).findFirst().orElseThrow().person();
+        }
+
+        HouseId house(String company) {
+            return s.companies().stream().filter(x -> x.company().equals(company)).map(CompanyHouse::house)
+                    .findFirst().orElseThrow();
+        }
+    }
+
+    private static Run start() {
+        RealmFixture.Setup f = RealmFixture.setup(7, 40);
+        History.Outcome o = History.run(f.genesis(), f.world(), f.config(), 40, (r, w) -> { });
+        return new Run(o.state(), o.world(), f.config(), Geo.of(f.lands()));
+    }
+
+    private static CompanyView.Member m(String who, boolean leader) {
+        return new CompanyView.Member(who, Person.Sex.FEMALE, leader);
+    }
+
+    private static LandId wild(Run r) {
+        Index ix = r.ix();
+        return r.w().lands().stream().map(l -> l.id()).filter(l -> ix.barony(l).isEmpty()).findFirst().orElseThrow();
+    }
+
+    private static <T extends RealmEvent> long count(List<RealmEvent> es, Class<T> k) {
+        return es.stream().filter(k::isInstance).count();
+    }
+
+    @Test
+    void companiesJoinChartersLeadersAndDisbanding() {
+        Run r = start();
+        LandId land = wild(r);
+        List<RealmEvent> e1 = new ArrayList<>();
+        r = r.turn(List.of(new CompanyView("c:" + C, Optional.empty(), List.of(m(C, true))),
+                new CompanyView("house-1", Optional.of(land), List.of(m(A, true), m(B, false)))), List.of(), e1);
+        assertEquals(2, count(e1, RealmEvent.CompanyRaised.class));
+        assertEquals(3, count(e1, RealmEvent.PlayerSeated.class));
+        assertEquals(1, count(e1, RealmEvent.Chartered.class));
+        Holding barony = r.ix().barony(land).orElseThrow();
+        assertTrue(barony.chartered() && barony.liege().isEmpty(), "a free chartered barony");
+        assertEquals(Optional.of(r.person(A)), barony.holder(), "the leader holds it");
+        assertTrue(r.ix().house(r.house("house-1")).player());
+
+        List<RealmEvent> e2 = new ArrayList<>();
+        HouseId h1 = r.house("house-1");
+        r = r.turn(List.of(new CompanyView("house-1", Optional.of(land), List.of(m(A, false), m(B, true), m(C, false)))),
+                List.of(), e2);
+        assertEquals(1, count(e2, RealmEvent.HouseJoined.class), "the lone character joins");
+        assertEquals(h1, r.ix().person(r.person(C)).house());
+        assertEquals(Optional.of(r.person(B)), r.ix().barony(land).orElseThrow().holder(), "the new leader holds it");
+        assertEquals(1, count(e2, RealmEvent.HouseEnded.class), "the lone character's own house ends with its company");
+
+        List<RealmEvent> e3 = new ArrayList<>();
+        r = r.turn(List.of(new CompanyView("c:" + A, Optional.empty(), List.of(m(A, true))),
+                new CompanyView("c:" + B, Optional.empty(), List.of(m(B, true))),
+                new CompanyView("c:" + C, Optional.empty(), List.of(m(C, true)))), List.of(), e3);
+        assertTrue(e3.stream().anyMatch(e -> e instanceof RealmEvent.HouseEnded he && he.house().equals(h1)));
+        assertEquals(3, count(e3, RealmEvent.HouseJoined.class));
+        assertFalse(r.ix().house(h1).living());
+        assertEquals(Optional.of(r.person(B)), r.ix().barony(land).orElseThrow().holder(), "titles go with the person");
+    }
+
+    @Test
+    void seatedPeopleOutliveTheirAgeAndRecordsRoundTrip() {
+        Run r = start();
+        List<CompanyView> roster = List.of(new CompanyView("house-1", Optional.of(wild(r)), List.of(m(A, true))));
+        List<RealmEvent> all = new ArrayList<>();
+        for (int i = 0; i < 400; i++) r = r.turn(roster, List.of(), all);
+        assertTrue(r.ix().person(r.person(A)).alive(), "a seated person never dies of age");
+        assertEquals(r.s(), RealmCodec.decode(RealmCodec.encode(r.s())), "seats and companies round-trip");
+        RealmState none = start().s();
+        assertFalse(RealmCodec.encode(none).containsKey("seats"), "records without players carry no seats");
+    }
+
+    /** A wild land with a held holding within reach, so a forged claim has somewhere to land. */
+    private static LandId wildNearHeld(Run r) {
+        Index ix = r.ix();
+        int reach = r.c().tuning().reachHops();
+        return r.w().lands().stream().map(l -> l.id()).filter(l -> ix.barony(l).isEmpty())
+                .filter(l -> r.s().holdings().stream().anyMatch(g -> !g.lands().isEmpty()
+                        && r.geo().hops(l, ix.seat(g)) <= reach))
+                .findFirst().orElseThrow();
+    }
+
+    @Test
+    void forgedClaimsNeedReachAndWarsNeedAReason() {
+        Run r = start();
+        LandId land = wildNearHeld(r);
+        List<CompanyView> roster = List.of(new CompanyView("house-1", Optional.of(land), List.of(m(A, true))));
+        r = r.turn(roster, List.of(), new ArrayList<>());
+        HouseId h = r.house("house-1");
+        Index ix = r.ix();
+        Run at = r;
+        Holding home = ix.barony(land).orElseThrow();
+        Holding near = r.s().holdings().stream().filter(g -> !g.id().equals(home.id()) && !g.lands().isEmpty())
+                .filter(g -> at.geo().hops(land, ix.seat(g)) <= at.c().tuning().reachHops()).findFirst().orElseThrow();
+        Holding far = r.s().holdings().stream().filter(g -> !g.lands().isEmpty())
+                .filter(g -> at.geo().hops(land, ix.seat(g)) > at.c().tuning().reachHops() + 2).findFirst().orElseThrow();
+        List<RealmEvent> e = new ArrayList<>();
+        r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.FABRICATE, far.id().v())), e);
+        assertEquals(0, count(e, RealmEvent.ClaimGained.class), "no forged claim out of reach");
+        e.clear();
+        r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.DECLARE, far.id().v())), e);
+        assertFalse(e.stream().anyMatch(x -> x instanceof RealmEvent.WarDeclared w && w.war().attacker().equals(h)),
+                "no war without a claim or a hated border");
+        e.clear();
+        r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.FABRICATE, near.id().v())), e);
+        Run after = r;
+        assertTrue(after.s().claims().stream().anyMatch(cl -> cl.house().equals(h) && cl.on().equals(near.id())
+                && cl.kind() == Claim.Kind.FORGED), "a forged claim in reach");
+        e.clear();
+        r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.DECLARE, near.id().v())), e);
+        e.stream().filter(x -> x instanceof RealmEvent.WarDeclared w && w.war().attacker().equals(h))
+                .forEach(x -> assertEquals(com.cybersicilian.exile.rules.realm.model.War.Casus.CLAIM,
+                        ((RealmEvent.WarDeclared) x).war().casus(), "a pressed claim"));
+    }
+}

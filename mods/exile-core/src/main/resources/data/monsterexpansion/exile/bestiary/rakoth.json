@@ -2,7 +2,7 @@
   "entity": "monsterexpansion:rakoth",
   "kind": "boss",
   "act": 4,
-  "level": 28,
+  "level": 280,
   "habitat": [
     "minecraft:desert",
     "minecraft:badlands",

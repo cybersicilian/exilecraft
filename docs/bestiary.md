@@ -159,7 +159,7 @@ The client gets only the creatures the player has studied by name; the rest of t
 
 | Part | Field | What it is |
 | --- | --- | --- |
-| Title | `name`, `taxon`, `level`, `health` | The name and Latin name, the kind and level, and icons with figures for health, attack damage and armour |
+| Title | `name`, `taxon`, `level`, `health` | The name and Latin name, the kind, the level as skull pips against yours (grey below your band, white on it, yellow a band above, red two or more; the number on hover, #2475), and icons with figures for health, attack damage and armour |
 | Unlock track | | One segment per stage (`StudyTrack` in `libs/exile-rules`), the one being filled part full, with the studies it has and needs; on hover, what each stage reveals |
 | Sketch | `sketch`, `weaknesses`, `resistances` | The model in pencil, with a harm icon per weakness and per resistance called out from it (`tools/textures/stat_icons.py` draws `ledger/harm/<kind>`) |
 | Size | `size` | The creature beside you, on one scale, against a ruler in blocks |
@@ -248,6 +248,11 @@ lineage and notes are the Bestiary's (`StudyInk`, `PlateNotes`, `PlateInk`), and
   crop's stages, its items, the cut gem, the plant in a pot); the Mohs scale, with what it scratches on hover; where it is
   found; its items, which a click opens in the Ledger's recipes; the habit, over icons for what it is good for (eaten, composted, burned,
   what it does set as a gem and how it is grown) and the skill it feeds; what else grows in the same places; the account.
+- **Grass and shrubs go unlabelled until studied** (Ian, 2026-12-04): a page of kind `wild` (grass, ferns, vines, moss)
+  or `shrub` shows its Latin line on Jade's panel and the item's tooltip only once the player's page has reached its
+  lineage stage (`Specimen.Kind.namedByStudy`, `bestiary/PlantLatin`, which sends each player the names they have yet
+  to learn on joining, on a reload and when such a study reaches a new stage). Trees, flowers, crops, fungi, water
+  plants and minerals wear their names from the start.
 - **Tables** (`tools/bestiary/`): `flora.csv` (`ids`, `name`, `kind`, `taxon`, `found`; one page for a taxon),
   `minerals.csv` (a gem's blanks come from `docs/progression/gems.json`), `cabinet.csv` (`id`, `habits`, `account`) and
   `cabinet_notes.csv` (`of`, `part`, `term`, `note`; `of` is a page, or a genus, family, class or kind for a note they

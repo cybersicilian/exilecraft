@@ -23,7 +23,9 @@ import net.minecraft.world.level.saveddata.SavedData;
  * What the overworld's save keeps of its history: whether it is owed one, the lands it ran on, and the sites it left, so
  * the ground can be built to it before the simulation is heard from (#1677), and the hamlets the world turn founded
  * that are not yet raised. The records themselves stay in the
- * simulation. Kept as bytes: an NBT string holds 64 KB.
+ * simulation. While the history is still owed, the lands already read are kept too ({@link #surveyed}), so a start that
+ * could not finish it (the simulation out of reach or refusing) does not read the whole map again. Kept as bytes: an
+ * NBT string holds 64 KB.
  */
 public final class RealmData extends SavedData {
     private static final String NAME = "exile_legends_realm";
@@ -41,6 +43,9 @@ public final class RealmData extends SavedData {
 
     private boolean owed;
     private Optional<Made> made = Optional.empty();
+    /** The lands read for a history still owed, and the survey's version they were read by. */
+    private Optional<LandSurvey> surveyed = Optional.empty();
+    private int surveyedBy;
     private final List<Hamlet> hamlets = new ArrayList<>();
     /** The heirlooms' titles as the Chronicle has told them (Annals#titles), for the teller of the next season. */
     private final Map<Integer, String> titles = new HashMap<>();
@@ -65,6 +70,18 @@ public final class RealmData extends SavedData {
     void make(Made m) {
         owed = false;
         made = Optional.of(m);
+        surveyed = Optional.empty();
+        setDirty();
+    }
+
+    /** The lands read earlier for the history still owed, if a survey of this version read them. */
+    Optional<LandSurvey> surveyed(int version) {
+        return surveyedBy == version ? surveyed : Optional.empty();
+    }
+
+    void surveyed(LandSurvey survey, int version) {
+        surveyed = Optional.of(survey);
+        surveyedBy = version;
         setDirty();
     }
 
@@ -106,6 +123,10 @@ public final class RealmData extends SavedData {
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("owed", owed);
         made.ifPresent(m -> tag.putByteArray("made", Json.write(Tree.encode(m)).getBytes(StandardCharsets.UTF_8)));
+        surveyed.ifPresent(s -> {
+            tag.putByteArray("surveyed", Json.write(Tree.encode(s)).getBytes(StandardCharsets.UTF_8));
+            tag.putInt("surveyed_by", surveyedBy);
+        });
         ListTag planned = new ListTag();
         hamlets.forEach(h -> planned.add(new IntArrayTag(new int[] {h.site(), h.x(), h.z()})));
         tag.put("hamlets", planned);
@@ -130,6 +151,14 @@ public final class RealmData extends SavedData {
                 d.made = Optional.of((Made) Tree.decode(Json.parse(new String(tag.getByteArray("made"), StandardCharsets.UTF_8)), Made.class));
             } catch (RuntimeException ex) {
                 ExileLegends.LOG.error("Can't read the history's sites", ex);
+            }
+        }
+        if (tag.contains("surveyed", Tag.TAG_BYTE_ARRAY)) {
+            try {
+                d.surveyed = Optional.of((LandSurvey) Tree.decode(Json.parse(new String(tag.getByteArray("surveyed"), StandardCharsets.UTF_8)), LandSurvey.class));
+                d.surveyedBy = tag.getInt("surveyed_by");
+            } catch (RuntimeException ex) {
+                ExileLegends.LOG.warn("Can't read the lands read for the history; they are read again", ex);
             }
         }
         return d;

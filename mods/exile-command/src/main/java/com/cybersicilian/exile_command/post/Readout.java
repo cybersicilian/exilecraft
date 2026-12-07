@@ -1,9 +1,10 @@
 package com.cybersicilian.exile_command.post;
 
 import com.cybersicilian.exile.rules.command.Alarm;
+import com.cybersicilian.exile.rules.defence.Approach;
 import com.cybersicilian.exile.rules.defence.Readiness;
 import com.cybersicilian.exile_command.compat.CommonsPosts;
-import com.cybersicilian.exile_command.compat.CoreStores;
+import com.cybersicilian.exile_command.compat.CoreTurrets;
 import com.cybersicilian.exile_command.net.DefenceView;
 import com.cybersicilian.exile_command.net.Sync;
 import com.cybersicilian.exile_command.role.Repairs;
@@ -28,6 +29,8 @@ import net.neoforged.fml.ModList;
  */
 public final class Readout {
     static final int SURVEY_EVERY = 200;
+    /** Without the raiders' survey, the post counts Exile Core's turrets this far round the hall. */
+    static final int GUNS = 64;
 
     private record Cached(long at, Optional<Defences.Survey> survey) {
     }
@@ -43,24 +46,44 @@ public final class Readout {
         Optional<AlarmBook.Entry> alarm = AlarmBook.get(level).find(town);
         BlockPos center = Alarms.center(level, town).orElse(s.post());
         Optional<Defences.Survey> survey = survey(level, center, town);
-        List<BlockPos> dry = survey.map(v -> v.turrets().stream().filter(p -> CoreStores.dryTurret(level, p)).toList()).orElse(List.of());
+        // The raiders' survey counts every tagged turret; without it, the post reads Exile Core's own round the hall.
+        List<BlockPos> turrets = survey.map(Defences.Survey::turrets).orElseGet(() -> CoreTurrets.near(level, center, GUNS));
+        List<DefenceView.Gun> guns = turrets.stream().map(p -> CoreTurrets.gun(level, p)).toList();
+        int dry = (int) guns.stream().filter(DefenceView.Gun::dry).count();
+        Optional<Battles.Report> battle = Battles.report(level, town);
         int guards = (int) near.stream().filter(m -> Roles.role(m) == RoleKind.GUARD).count();
         int wanted = ModList.get().isLoaded("exile_commons") ? CommonsPosts.guardsWanted(level, town) : 0;
         Optional<BlockPos> rally = alarm.flatMap(AlarmBook.Entry::rally);
+        List<DefenceView.Post> posts = posts(alarm);
+        int unmanned = (int) posts.stream().filter(p -> !p.manned()).count();
+        DefenceView.Ward ward = new DefenceView.Ward(guards, wanted,
+                ModList.get().isLoaded("exile_commons") ? CommonsPosts.safety(level, town) : -1);
         Readiness.Town t = new Readiness.Town(survey.map(Defences.Survey::fronts).orElse(List.of()),
                 survey.map(Defences.Survey::side).orElse(-1), survey.map(Defences.Survey::named).orElse(Set.of()),
                 survey.map(Defences.Survey::openStores).orElse(Readiness.UNREAD),
-                survey.map(Defences.Survey::burningRoofs).orElse(Readiness.UNREAD), dry.size(),
+                survey.map(Defences.Survey::burningRoofs).orElse(Readiness.UNREAD), dry,
                 Repairs.pending(level, s.post(), s.range()), guards, wanted, rally.isPresent());
-        List<Readiness.Line> lines = Readiness.lines(t);
+        List<Readiness.Line> lines = Readiness.lines(t, unmanned);
         if (survey.isEmpty()) {
             // With nothing reading the edge, nobody is coming that the post knows of: only what it reads itself.
             return new DefenceView(state(alarm), heralded(alarm), rally, center, 0, List.of(), List.of(), -1, Set.of(), Map.of(),
-                    dry, lines.stream().filter(l -> l.need() != Readiness.Need.ANSWER).toList());
+                    guns, lines.stream().filter(l -> l.need() != Readiness.Need.ANSWER).toList(), battle, posts, ward);
         }
         Defences.Survey v = survey.get();
         return new DefenceView(state(alarm), heralded(alarm), rally, center, v.first(), v.fronts(), v.barriers(), v.side(),
-                v.named(), v.aims(), dry, List.copyOf(lines));
+                v.named(), v.aims(), guns, List.copyOf(lines), battle, posts, ward);
+    }
+
+    /** The town's guard posts as the view draws them (#1923). */
+    private static List<DefenceView.Post> posts(Optional<AlarmBook.Entry> alarm) {
+        if (alarm.isEmpty()) return List.of();
+        AlarmBook.Entry e = alarm.get();
+        List<DefenceView.Post> out = new java.util.ArrayList<>(e.posts().size());
+        for (int i = 0; i < e.posts().size(); i++) {
+            var p = e.posts().get(i);
+            out.add(new DefenceView.Post(Posts.pos(p.at()), p.beat().stream().map(Posts::pos).toList(), e.held().containsKey(i)));
+        }
+        return out;
     }
 
     private static Alarm.State state(Optional<AlarmBook.Entry> e) {
@@ -79,6 +102,16 @@ public final class Readout {
             SURVEYS.put(town, c);
         }
         return c.survey();
+    }
+
+    /**
+     * The bearing (radians, 0 east) a coming wave strikes from, as the town's last survey read it; NaN when none is
+     * coming or no view has read the edge lately. Reads the cache only: it never walks the edge itself.
+     */
+    static double strike(UUID town) {
+        Cached c = SURVEYS.get(town);
+        return c == null ? Double.NaN
+                : c.survey().filter(v -> v.side() >= 0).map(v -> Approach.angle(v.first(), v.side())).orElse(Double.NaN);
     }
 
     /** The town's alarm or rally moved: every open post over it hears at once, and the next survey reads afresh. */

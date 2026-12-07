@@ -73,6 +73,15 @@
         ],
         "any": false
       }
+    },
+    "after:exile_frontier:hollow_star/lens": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/lens"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -93,6 +102,9 @@
     ],
     [
       "after:exile_frontier:hollow_star/stellar_cannon"
+    ],
+    [
+      "after:exile_frontier:hollow_star/lens"
     ]
   ]
 }

@@ -2,6 +2,8 @@ package com.cybersicilian.exile_wilderness.world.motif;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.WorldGenRegion;
@@ -12,6 +14,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Every structure piece, from any mod, after its own processors: blocks misused for a look become the decorative block
@@ -21,16 +25,21 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * {@code config/exile_wilderness-motifs.toml}.
  */
 public final class StructureMotifs {
-    /** In order: seats and tables claim their trapdoors before railings and shutters look at them. */
+    /**
+     * In order, each over the whole piece before the next: seats and tables claim their trapdoors before railings and
+     * shutters look at them, and floors judge only the shut trapdoors no other motif took.
+     */
     private static final List<Motif> MOTIFS = List.of(new Seats(), new Tables(), new Railings(), new Shutters(),
-            new LogStraps());
+            new LogStraps(), new Floors());
+    private static final Logger LOG = LoggerFactory.getLogger("exile_wilderness/motifs");
+    private static final Set<String> FAILED = ConcurrentHashMap.newKeySet();
     private static final ModConfigSpec SPEC;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> OFF;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         OFF = builder.comment("Structure motifs to leave as the structure's own blocks, by id: "
-                        + "seat, table, railing, shutter, log_strap.")
+                        + "seat, table, railing, shutter, log_strap, floor.")
                 .defineListAllowEmpty("off", List.of(), () -> "", o -> o instanceof String);
         SPEC = builder.build();
     }
@@ -56,16 +65,28 @@ public final class StructureMotifs {
             return infos;
         }
         PieceView view = new PieceView(infos, settings.getMirror(), settings.getRotation());
-        for (int i = 0; i < view.size(); i++) {
-            BlockState template = view.info(i).state();
-            BlockPos pos = view.info(i).pos();
+        Motif current = null;
+        try {
             for (Motif motif : on) {
-                if (motif.starts(template) && !view.taken(pos)) {
-                    motif.apply(view, pos, view.at(pos));
+                current = motif;
+                for (int i = 0; i < view.size(); i++) {
+                    BlockState template = view.info(i).state();
+                    BlockPos pos = view.info(i).pos();
+                    if (motif.starts(template) && !view.taken(pos)) {
+                        motif.apply(view, pos, view.at(pos));
+                    }
                 }
             }
+            current = null;
+            return view.result();
+        } catch (RuntimeException e) {
+            // Decor is never worth a world-generation crash: the piece keeps its own mod's blocks.
+            String id = current == null ? "result" : current.id();
+            if (FAILED.add(id)) {
+                LOG.error("Structure motif '{}' failed; pieces it touches keep their own blocks", id, e);
+            }
+            return infos;
         }
-        return view.result();
     }
 
     private static boolean anyStart(List<StructureBlockInfo> infos, List<Motif> on) {

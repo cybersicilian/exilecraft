@@ -32,6 +32,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
  *   <li><b>Room to breed.</b> Two animals don't breed while their kind is already crowded around them. Feed stays
  *   vanilla's breeding food; feed upkeep and regional populations are #21's.</li>
  *   <li><b>Dry fields.</b> In a dry place, watering a field costs water ({@link FieldWater}, #475).</li>
+ *   <li><b>Measured buckets.</b> A bucket holds what is in it, in mB: pouring into a vessel that takes less leaves
+ *   the rest in the bucket, and a part-full one places no source ({@link com.cybersicilian.exile_core.measure.Measure}).</li>
  *   <li><b>Spawners run dry.</b> A monster spawner stops after a set number of mobs ({@link DrySpawners}, #778).</li>
  *   <li><b>Cut mobs.</b> Types in {@code #exile_core:never_spawns} never spawn ({@link NeverSpawns}, #716).</li>
  * </ul>
@@ -46,9 +48,12 @@ public final class FiniteWorld {
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(FiniteWorldGameTest.class));
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(FieldWaterGameTest.class));
         FieldWater.init();
+        com.cybersicilian.exile_core.measure.Measures.init(modBus);
         DrySpawners.init();
         NeverSpawns.init();
         RetiredStations.init();
+        NameTagWriting.init();   // a name tag takes a sign's writing (#2481)
+        TableSides.init();
         DropFreeBuild.init();
         SaltLicks.init();
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FiniteWorldTable.INSTANCE));

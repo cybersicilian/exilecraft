@@ -266,12 +266,16 @@ public final class RecipeBook {
 
     // ---- what shows --------------------------------------------------------------------------------------------
 
-    /** Not dropped, not only making hidden things, and wholly of what the character has met, made where they have met. */
+    /**
+     * Not dropped, not only making hidden things, and wholly of what the character has met, made where they have met,
+     * making at least one thing they have met (as {@link MakeNow} asks): a recipe for only unmet things stays hidden.
+     */
     public static boolean shows(Leaf leaf) {
         if (!(leaf instanceof Page) && written().drops.stream().anyMatch(d -> d.test(leaf))) return false;
         List<Things> out = leaf.outputs();
         if (!out.isEmpty() && out.stream().allMatch(o -> !o.isEmpty() && o.options().stream().allMatch(RecipeBook::hidden))) return false;
         if (!Known.on()) return true;
+        if (!out.isEmpty() && out.stream().noneMatch(Known::knows)) return false;
         if (!leaf.inputs().stream().allMatch(Known::knows)) return false;
         List<Things> needs = leaf.catalysts();
         if (!needs.isEmpty() && needs.stream().noneMatch(Known::knows)) return false;

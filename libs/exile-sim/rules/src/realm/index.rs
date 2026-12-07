@@ -11,7 +11,7 @@ use super::people::Culture;
 use super::relations::Relations;
 use super::world::{TownView, WorldView};
 use std::cell::{OnceCell, RefCell};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
 type Memo<K, V> = RefCell<BTreeMap<K, V>>;
@@ -27,6 +27,7 @@ pub struct Index<'a> {
     children: BTreeMap<PersonId, Vec<&'a Person>>,
     towns: BTreeMap<LandId, Vec<&'a TownView>>,
     members: BTreeMap<HouseId, Vec<&'a Person>>,
+    seated: BTreeSet<PersonId>,
     tops: Vec<&'a Holding>,
     realms: OnceCell<BTreeMap<HouseId, Vec<&'a Holding>>>,
     relations: OnceCell<Relations>,
@@ -90,6 +91,7 @@ impl<'a> Index<'a> {
             children,
             towns,
             members,
+            seated: s.seats.values().map(|x| x.person).collect(),
             tops: s.holdings.values().filter(|h| h.liege.is_none()).collect(),
             realms: OnceCell::new(),
             relations: OnceCell::new(),
@@ -100,6 +102,11 @@ impl<'a> Index<'a> {
             seats: Memo::default(),
             realm_house: Memo::default(),
         }
+    }
+
+    /// Whether a player's character stands for this person (docs/plans/ck3-layer.md).
+    pub fn seated(&self, p: PersonId) -> bool {
+        self.seated.contains(&p)
     }
 
     pub(super) fn relations(&self) -> &Relations {

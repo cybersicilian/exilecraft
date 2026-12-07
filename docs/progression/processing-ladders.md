@@ -1,0 +1,191 @@
+# Processing ladders and the craft tools
+
+Ian, 2026-12-05: "resource processing should be increasingly skeumorphized - saws -> crank powered sawmills ->
+sawmill factories for example for increased throughput. Thus, we should implement the GregTech tool suite", and
+"Parts bin for gregtech pieces?"
+
+This doc sets out, for each raw resource, a ladder of ways to process it. Each rung is more physical and handles more
+than the one before, and each changes **how the work is set up**, not only how fast it goes. It also covers the hand
+tools that work those rungs (the GregTech-style tool suite) and the parts pouch. The calls are in
+[design-calls-processing.md](design-calls-processing.md). The station ladders in
+[docs/crafting-stations.md](../crafting-stations.md) are the other half: they tier the artisan stations (joinery,
+kitchen, smithy, textile, lab). These ladders tier the raw processing that feeds those stations.
+
+## The rule
+
+1. **Four kinds of rung, in order:** by hand with a tool, by crank, on rotation (Create), then a factory. The factory
+   rung is both, by act (Ian's card, [#2365](https://github.com/cybersicilian/exilecraft/issues/2365)): at Acts 1-2 it is Create's machine on a belt; from Act 4 it is a formed
+   factory on electricity, or on a beam from Act 7. This follows the power ladder (README § Acts: rotation, then
+   electricity, then laser).
+2. **Each rung changes the setup or the verb:**
+   - Hand: you hold the tool and stroke one piece, and the tool wears.
+   - Crank: you load a batch and turn a crank. No tool wears. By-products start here, and a townsperson or a Create
+     deployer can turn the crank for you.
+   - Rotation: belt-fed and unattended.
+   - Factory: a formed building (Exile Core's form step, struck with any hammer, #2298) that adds a step
+     the rungs below lack, such as grading, offcuts into parts or sorting by species. It never adds only throughput,
+     and while unformed it works as the rung below.
+
+   A rung that only adds speed or yield is cut (rule 2). The extra yield a rung gives comes with its new setup and is
+   never its whole reason.
+3. **A rung's yield is measured against the hand recipe** (`libs/exile-rules` `rules/work/Rung`). If the grid recipe
+   changes, every rung moves with it.
+4. **Upgrade in place, one rung to the next** ([design-calls-power-tiers.md](design-calls-power-tiers.md)):
+   - The crank rung takes Create's logistics from the start (an item handler, a deployer on the crank).
+   - The rotation rung keeps those belts and funnels.
+   - The factory re-powers the line, or replaces one machine in it.
+5. **One mod per job (rule 1).** A rung that a pack mod already does well is that mod's: Create's saw, press, millstone
+   and crushing wheels, and Create Crafts & Additions' rolling mill. We build only the rungs below them (hand and
+   crank) and the factories above them.
+6. **Create's belt carries every item** between rungs ([#2369](https://github.com/cybersicilian/exilecraft/issues/2369)). Ladders feed and drain on Create belts only, and
+   Satiscraftory's Mk1-3 are upgrades fitted to those belts at Acts 7-9.
+6. **Soft gates (rule 12).** Every rung is reachable at its act. The lower rungs stay usable for ever, and the grid
+   recipe always stays as the no-tool fallback.
+
+## The craft tools (the GregTech suite, reimplemented)
+
+GregTech is not ported. The reasons are the call of 2026-11-29 (DESIGN-CALLS: "I don't just want to add
+gregtech for the sake of gregtech; I'd like it to weave"):
+
+- GregTech CEu's materials, EU, voltage tiers and machine line break rules 1, 2 and 11 and the pack's one unit system.
+- There is no 1.21.1 build to port from. A port would bring the whole material system with it.
+
+Only the idea of the tool suite is taken: **a crafting tool is a verb**, used on a work surface and worn by the work.
+
+- **Every tool is a Tinkers tool, in every material** (rule 6; Ian: "like tinkers where there are multiple
+  materials, of course"): parts, materials, modifiers, repair and grade. The parts are the ones
+  Tinkers already casts, so each tool is a new tool definition, not a new part.
+- **Each verb is an item tag**, `#exile_core:tools/<verb>` (`saws` is built). Any item with the verb joins by tag, so
+  a mod's own tool or a prefab can stand in. Code checks the tag and never an item.
+- **Wear:**
+  - On a work surface, a tool wears by one for each finished piece (`Worker.use`: Tinkers' own damage for a Tinkers
+    tool).
+  - In a grid recipe, a tool comes back worn by one instead of used up: recipe type `exile_core:tool_shapeless`
+    (`crafting/ToolShapelessRecipe`, [#2334](https://github.com/cybersicilian/exilecraft/issues/2334)) hands back every ingredient in `#exile_core:tools`
+    (the verb tags join it; shears too) through the item's own damage, so a Tinkers tool breaks to a broken tool. It
+    works in every grid, Create's crafter and AE2 included. Recipes on it: `exile_core:sawn_sticks` (a plank and a
+    saw, four sticks). The crank sawmill's own recipe still takes a saw as its blade, used up on purpose.
+
+| Tool | Call | Verb | Item | Act | Where it works |
+| --- | --- | --- | --- | --- | --- |
+| **Saw** | **Built** | Rip a log into boards | `exile_tinkers:saw` (small blade + tool handle) | 0 | The sawhorse; it is the crank sawmill's blade |
+| Knife | Exists | Cut soft things: open the stump, whittle, cut food and hide | `#exile_tinkers:carving_knives` (knapped blade, Tinkers dagger) | 0 | Stump, carving, cutting board |
+| Hammer | Exists | Beat a workpiece; spall ore; strike a frame to form it | hammerstones and Tinkers hammers; every hammer is in `#exile_core:forming_hammers` | 0 | Forge anvil; the ore and metal ladders' hand rung; forming multiblocks |
+| Mortar | Exists | Grind | `exile_core:mortar_and_pestle` (`#exile_core:kitchen_tools/mortar`) | 0 | Prep table handwork, alchemy |
+| Wrench | Exists | Turn, set and take down machines | Create's wrench (`compat/MachineWrench`) | 1 | Every machine |
+| **File** | New ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | True up: cut a thread on a rod (screws and bolts), deburr a casting, put an edge on a blade | Tinkers tool | 1 | The Tinkers vise; the metal ladder's hand rung |
+| **Wire cutters** | New ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Cut and strip wire: drawn wire to lengths, insulation off a wire bundle | Tinkers tool | 3 | Wiring (docs/wiring.md), the metal ladder |
+| **Chisel** | New, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Dress stone: rough block to ashlar, brick or carved face | Tinkers tool | 0 | The stone ladder's banker |
+| **Screwdriver** | New, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Drive screws: fasten a casing shut, open a machine's panel | Tinkers tool | 3 | Machines; the metal ladder's screws |
+| **Soft mallet** | New, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Knock: start or stop a machine by hand, seat a bearing or a soft part without denting it | Tinkers tool | 1 | Machines; the metal ladder's fitting |
+| Crowbar, plunger, scoop | Cut | GregTech's cover removal, fluid unclogging, bee catching | none | - | The wrench, pipes, and the bug net already cover these |
+
+The sprites follow [docs/sprite-style.md](../sprite-style.md): `tools/textures/tinkers_tool_drafts/craft_raw.png`
+(ChatGPT, prompt beside it) draws the saw, file, wire cutters and screwdriver as one set. `tinkers_tool_drafts.py`
+fits the saw now (`craft` sheet), and the other cells are filled in when their tools land.
+
+## The ladders
+
+Act, power and the rung's verb. **Built** marks code in the tree. Each open rung has an issue (§ Tracking).
+
+### Wood (built through the rotation rung)
+
+| Rung | Act | Power | Setup | Verb | One log gives | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| Grid | 0 | Hand | A log in your own grid or on the stump | Split | Its planks recipe (four in vanilla) | Vanilla |
+| **Sawhorse** | 0 | Hand, saw | Lay a log across the horse; a stroke of the saw a use, five a log; the saw wears by one | Saw | 6 planks | **Built** |
+| **Crank sawmill** | 0 | Crank (hand, townsperson, Create deployer) | Load up to a stack on the carriage; four turns of the crank a log; take the tray, or let a funnel empty it | Crank | 6 planks + 1 sawdust | **Built** |
+| Mechanical saw | 1 | Rotation | Over a belt, unattended; fells trees on a contraption | Feed | Create's cutting recipes | Create |
+| Lumber mill | 4 | Electricity | A formed factory: log deck, debarker, gang saw, sorting table. One log comes out as every product of a cutting plan in one pass (planks, slabs, beams, sticks, bark and sawdust), graded and sorted by species, offcuts into parts | Plan the cut | the plan's products | [#2332](https://github.com/cybersicilian/exilecraft/issues/2332); the multiblock call is the multiblocks session's |
+
+No laser rung: a beam that fells trees is the laser arm's separate road ([design-calls-power-tiers.md](design-calls-power-tiers.md)).
+
+The parts of each built rung:
+
+- **Sawhorse** (`exile_core:sawhorse`): three planks and four sticks, at the stump.
+  - Code: `exile_core` `lumber/SawhorseBlock`. The log is a `Worktop` item and its stroke count is the worktop's work
+    counter, so the block needs no block entity.
+  - Each log costs 3 calories and gives 2 Logging XP.
+  - A townsperson saws through `SawhorseBlock.WORK` (docs/station-work.md).
+- **Crank sawmill** (`exile_core:crank_sawmill`): two logs, a saw (it becomes the blade), two cordage, a stick and
+  three planks.
+  - It has three parts, pointed at and never chosen by sneaking (Ian, 2026-12-02): the **crank** turns, the **tray**
+    hands out, and the carriage takes logs.
+  - Its item handler takes only logs that saw onto the carriage, and gives only from the tray, so Create's funnels and
+    chutes feed and empty it.
+  - A log is sawn only when the tray holds everything it gives, so nothing spills.
+  - Each log costs 2 calories and gives 1.5 Logging XP. A deployer's fake player never tires and earns nothing.
+- **Yields** come from the log's own planks recipe (`lumber/Sawing.handPlanks`), so every wood with a planks recipe
+  saws, modded woods included (rule 3). The rungs are `Lumber.SAWHORSE` and `Lumber.CRANK_SAWMILL`.
+  - Sawdust is `#c:dusts/wood`, Create Diesel Generators' wood chip: fuel from the one fuel table.
+- **Tests:** `lumber/LumberGameTest` (a log saws into six planks and the saw wears by one; two logs fed through the
+  handler come out as twelve planks) and `LumberTest` (the yields).
+
+### Stone
+
+| Rung | Act | Power | Setup | Verb | State |
+| --- | --- | --- | --- | --- | --- |
+| Knapping | 0 | Hand | Flint and stone knapped into blades and heads | Knap | Built (act0) |
+| Banker | 0 | Hand, chisel | A stone block on a banker (a mason's bench block); chisel strokes dress it into the chosen face: ashlar, brick, or carved | Dress | [#2335](https://github.com/cybersicilian/exilecraft/issues/2335) (the chisel is kept) |
+| Crank stone saw | 1 | Crank | A frame saw fed sand and water; a stack of blocks cut into slabs and tiles; gravel and sand as by-products | Crank | [#2335](https://github.com/cybersicilian/exilecraft/issues/2335) |
+| Mechanical saw, crushing wheels | 1 | Rotation | Create's saw runs the stonecutting recipes; the wheels make gravel, sand and dust | Feed | Create |
+| Quarry and stone mill | 4 | Electricity | A building that cuts blocks out of a face and dresses them to a plan | Plan the cut | [#2335](https://github.com/cybersicilian/exilecraft/issues/2335), with the multiblock call |
+
+### Ore (dressing only; smelting is the materials session's)
+
+| Rung | Act | Power | Setup | Verb | State |
+| --- | --- | --- | --- | --- | --- |
+| Spalling | 0 | Hand, hammer | Raw ore on a stone anvil, struck into crushed ore and gangue | Spall | [#2336](https://github.com/cybersicilian/exilecraft/issues/2336) |
+| Rocker box | 0 | Hand | Crushed ore rocked with water in a cradle at a stream; the heavy fraction stays | Wash | [#2336](https://github.com/cybersicilian/exilecraft/issues/2336) |
+| Crank stamp mill | 1 | Crank | Stamps lifted by a cam; a stack of raw ore crushed, with gravel | Crank | [#2336](https://github.com/cybersicilian/exilecraft/issues/2336) |
+| Crushing wheels, fan washing | 1-3 | Rotation | Create's own | Feed | Create |
+| Purification and injection plants | 6 | Electricity | Formed plants after Mekanism's design (no jar): oxygen purification ×3, hydrochloric acid injection ×4, between Create's ×2 and Oritech's Act 7 chain | Purify | [#2340](https://github.com/cybersicilian/exilecraft/issues/2340) (the multiblocks session builds the form step) |
+| Flotation and electrolysis | 3-7 | Electricity | The lab's purity line, toward Act 7's purity signature (the clean room) | Refine | The materials and lab sessions' |
+
+### Metal stock: plates, rods, wire, screws (the GregTech parts)
+
+| Rung | Act | Power | Setup | Verb | State |
+| --- | --- | --- | --- | --- | --- |
+| Hand stock | 0-1 | Hand, hammer, file, wire cutters | Hammer an ingot to a plate on the anvil; draw wire through a draw plate; file a rod into screws in the vise | Beat, draw, file | [#2337](https://github.com/cybersicilian/exilecraft/issues/2337) (with the file and wire cutters, [#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) |
+| Crank bench | 1 | Crank | A drawing bench and hand rolls: a stack of ingots to plates or wire by crank | Crank | [#2337](https://github.com/cybersicilian/exilecraft/issues/2337) |
+| Press, rolling mill | 1 | Rotation | Create's press (sheets) and Crafts & Additions' rolling mill (rods, wire) | Feed | Create, Additions |
+| Machine shop | 4-7 | Electricity, then beam | A building that makes a bill of parts to a drawing (a plan) in one pass; laser cutting from Act 7 | Plan the parts | [#2337](https://github.com/cybersicilian/exilecraft/issues/2337), with the multiblock call |
+
+### Grain (mostly built)
+
+| Rung | Act | Power | Setup | State |
+| --- | --- | --- | --- | --- |
+| Mortar and pestle | 0 | Hand | Wheat on the prep table, six strokes to flour (`food/kitchen/Handwork`) | Built |
+| Quern | 1 | Crank | A batch of grain, a crank, flour by the stack | [#169](https://github.com/cybersicilian/exilecraft/issues/169) |
+| Millstone | 3 | Rotation | Create's | Create |
+
+### Fibre (the textile ladder owns it)
+
+The textile station ladder ([#2135](https://github.com/cybersicilian/exilecraft/issues/2135), crafting-stations.md §
+Textile) already runs from hand loom to spinning wheel by crank to power loom on rotation. No second ladder is made. If
+fibre needs a preparation rung (retting and breaking flax or hemp before spinning), it goes on #2135.
+
+## The parts pouch
+
+Ian, 2026-12-06, replacing the parts bin he had kept by card the day before: "reuse bundles code for parts pouches,
+and when crafting, craft from bundles inside of storage. We won't use vanilla bundles", then "let's just have one
+pouch, and it should hold up to 512 'small items' like screws, gemstones, etc."
+
+- **The item:** one Parts Pouch (`exile_core:parts_pouch`), vanilla's bundle with a different fill rule. It holds up
+  to 512 small items of any mix, counted by item, where a bundle holds 64 by weight. Right-click puts in and takes out
+  as a bundle does, and use tips it out. The tooltip grid, saved form and drop-when-destroyed are the bundle's own
+  (`BUNDLE_CONTENTS`). Vanilla's bundle stays hidden.
+- **What fits:** `#exile_core:small_items`: `#c:gems`, `#c:nuggets`, and the screws, bolts, rivets and springs the
+  metal stock ladder makes (#2337) as `#c:screws`, `#c:bolts`, `#c:rivets`, `#c:springs`. A pouch never holds a pouch.
+- **Serving:** a pouch carried, or lying in a chest, crate, basket or a pack animal's pack, is storage of its own
+  (`storage/pouch/Pouches`). Craft-from-nearby (`RecipeRack.sources`), workshop stations (`WorkshopScanner.sources`),
+  the nearby panel and `StockpileAccess` (towns, porters) all read and draw from it, so the screws come straight out
+  of the pouch in the chest by the bench.
+- **When:** Act 0, from hide and cordage at the stump, since gems and nuggets turn up from the start.
+
+The parts bin's *file by form* cabinet is dropped; the pouch does its job with less ([#2338](https://github.com/cybersicilian/exilecraft/issues/2338)).
+
+## Tracking
+
+The umbrella issue ([#2331](https://github.com/cybersicilian/exilecraft/issues/2331)) and one issue per open rung are listed in [design-calls-processing.md](design-calls-processing.md)
+§ Issues and in HANDOFF.md's Open work.

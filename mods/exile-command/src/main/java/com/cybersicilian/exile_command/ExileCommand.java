@@ -36,11 +36,14 @@ public final class ExileCommand {
         modBus.addListener((RegisterGameTestsEvent e) -> {
             e.register(CommandGameTest.class);
             e.register(com.cybersicilian.exile_command.post.AlarmGameTest.class);
+            if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.post.ZoningGameTest.class);
+            if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.post.TownReadoutGameTest.class);
         });
         NeoForge.EVENT_BUS.addListener(OrderGoal::onJoin);
         NeoForge.EVENT_BUS.addListener(OrderGoal::onShieldBlock);
         Sessions.registerEvents(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_command.post.Alarms::onTick);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_command.post.Posts::onTick);
         com.cybersicilian.exile_command.role.RolesInit.init(modBus, NeoForge.EVENT_BUS);
         com.cybersicilian.exile_command.squad.SquadsInit.init(modBus, NeoForge.EVENT_BUS);
     }

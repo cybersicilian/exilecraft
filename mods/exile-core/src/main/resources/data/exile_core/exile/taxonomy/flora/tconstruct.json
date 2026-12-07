@@ -3,6 +3,7 @@
   "blood_slime_grass_seeds": "Myxodendron sanguineum",
   "blood_slime_sapling": "Myxodendron sanguineum",
   "blood_slime_tall_grass": "Myxodendron sanguineum",
+  "bloodshroom_log": "Myxodendron sanguineum",
   "earth_slime_fern": "Myxodendron viride",
   "earth_slime_grass_seeds": "Myxodendron viride",
   "earth_slime_sapling": "Myxodendron viride",
@@ -12,7 +13,9 @@
   "ender_slime_sapling": "Myxodendron enderianum",
   "ender_slime_tall_grass": "Myxodendron enderianum",
   "ender_slime_vine": "Myxodendron enderianum",
+  "enderbark_log": "Myxodendron enderianum",
   "enderbark_roots": "Myxodendron enderianum",
+  "greenheart_log": "Myxodendron viride",
   "ichor_slime_fern": "Myxodendron ichorosum",
   "ichor_slime_grass_seeds": "Myxodendron ichorosum",
   "ichor_slime_sapling": "Myxodendron ichorosum",
@@ -20,5 +23,6 @@
   "sky_slime_grass_seeds": "Myxodendron caeruleum",
   "sky_slime_sapling": "Myxodendron caeruleum",
   "sky_slime_tall_grass": "Myxodendron caeruleum",
-  "sky_slime_vine": "Myxodendron caeruleum"
+  "sky_slime_vine": "Myxodendron caeruleum",
+  "skyroot_log": "Myxodendron caeruleum"
 }

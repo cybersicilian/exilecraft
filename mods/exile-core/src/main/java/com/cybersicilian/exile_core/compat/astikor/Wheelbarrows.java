@@ -50,6 +50,7 @@ public final class Wheelbarrows {
         COMPONENTS.register(modBus);
         modBus.addListener(Wheelbarrows::tab);
         Vehicles.setBackend(new AstikorVehicles());
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(CartControls::onInteract);   // use the cart itself, Eco's way
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.compat.astikor.client.WheelbarrowClient.init(modBus);
     }
 

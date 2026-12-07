@@ -10,6 +10,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Predicate;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.WorldGenRegion;
@@ -46,10 +49,21 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 public final class StructureRewrites extends SimpleJsonResourceReloadListener {
     private static final StructureRewrites INSTANCE = new StructureRewrites();
     private static final AtomicBoolean FAILED = new AtomicBoolean();
+    /** Blocks a stamp never takes besides containers and stations: doors, beds, ladders, jigsaws and the like. */
+    private static final TagKey<Block> GUARDED = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "structure_rewrites/guarded"));
 
     /** One load of the tables. */
     private record Table(List<Rule> rules, Map<Block, Block> swaps, Map<String, List<String>> aliases) {
         static final Table EMPTY = new Table(List.of(), Map.of(), Map.of());
+
+        /** Whether a block is a station some rule rewrites (a stamp never takes one). */
+        boolean isStation(BlockState s) {
+            for (Rule r : rules) {
+                if (r.from().test(s)) return true;
+            }
+            return false;
+        }
 
         boolean touches(BlockState s) {
             if (swaps.containsKey(s.getBlock())) return true;
@@ -61,6 +75,8 @@ public final class StructureRewrites extends SimpleJsonResourceReloadListener {
     }
 
     private volatile Table table = Table.EMPTY;
+    /** One block's rewrite outside a template, per state, filled on first use and cleared by a reload. */
+    private final Map<BlockState, BlockState> singles = new java.util.concurrent.ConcurrentHashMap<>();
 
     private StructureRewrites() {
         super(new Gson(), "exile/structure_rewrites");
@@ -99,8 +115,43 @@ public final class StructureRewrites extends SimpleJsonResourceReloadListener {
             }
         });
         table = new Table(List.copyOf(rules), Map.copyOf(swaps), Map.copyOf(aliases));
+        singles.clear();
         FAILED.set(false);
         ExileCore.LOGGER.info("Structure rewrites: {} rules, {} swaps", rules.size(), swaps.size());
+    }
+
+    /**
+     * One block a code-built structure piece places ({@code mixin.world.StructurePieceRewriteMixin}: YUNG's mineshafts,
+     * Twilight Forest's towers and the like), rewritten without a building to read: the ledger swap, else the first
+     * station rule without a {@code near} condition, taking its first target that has no placeholder. Unchanged when
+     * nothing applies.
+     */
+    public static BlockState rewriteOne(BlockState state) {
+        Table t = INSTANCE.table;
+        if (t.rules().isEmpty() && t.swaps().isEmpty()) return state;
+        return INSTANCE.singles.computeIfAbsent(state, s -> {
+            Block swap = t.swaps().get(s.getBlock());
+            if (swap != null) return Rule.carry(s, swap);
+            for (Rule r : t.rules()) {
+                if (r.near() != null || !r.from().test(s)) continue;
+                java.util.Optional<Block> to = r.plainTarget();
+                if (to.isPresent()) return Rule.carry(s, to.get());
+            }
+            return s;
+        });
+    }
+
+    /**
+     * Tries the rule's multiblock stamps at {@code i}, in order (docs/plans/multiblock-upgrades.md): the first that
+     * fits is placed, reworking the building around it.
+     */
+    private static boolean stamped(Rule rule, Piece p, int i, Map<String, List<String>> aliases, Predicate<BlockState> guarded) {
+        if (rule.stamps().isEmpty()) return false;
+        Rule.Fills fills = rule.fills(p, i, aliases);
+        for (Stamp s : rule.stamps()) {
+            if (s.place(p, i, fills, guarded)) return true;
+        }
+        return false;
     }
 
     /** A piece's processed blocks with the pack's rewrites in; the same list when none apply. */
@@ -116,9 +167,11 @@ public final class StructureRewrites extends SimpleJsonResourceReloadListener {
                 Block to = t.swaps().get(p.world(i).getBlock());
                 if (to != null) p.set(i, Rule.carry(p.world(i), to), true);
             }
+            Predicate<BlockState> guarded = s -> s.hasBlockEntity() || s.is(GUARDED) || t.isStation(s);
             for (Rule rule : t.rules()) {
                 for (int i = 0; i < p.size(); i++) {
                     if (p.done(i) || !rule.applies(p, i)) continue;
+                    if (stamped(rule, p, i, t.aliases(), guarded)) continue;
                     final int at = i;
                     rule.target(p, i, t.aliases()).ifPresent(to -> p.claim(at, Rule.carry(p.world(at), to)));
                 }

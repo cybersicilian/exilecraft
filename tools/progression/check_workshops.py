@@ -38,6 +38,9 @@ HIDDEN = {"cut", "hide", "merge"}
 SOURCES = [os.path.join(REPO, "mods/*/src/main/resources"), os.path.join(REPO, "datapacks/*")]
 WORKSHOPS_JAVA = os.path.join(REPO, "mods/exile-core/src/main/java/com/cybersicilian/exile_core/workshop/Workshops.java")
 HEAT = "minecraft:campfire"
+# "power": an electric appliance whose wire covers its draw (WorkshopScanner.POWER, #2294); the wire comes with the
+# first alternator, so the kind is as early as the alternator's ledger row.
+POWER = "createaddition:alternator"
 
 
 def ledger_acts():
@@ -130,6 +133,9 @@ def need(domain, key, r, tags, acts, table_of):
     for kind in r.get("needs", []):
         if kind == "heat":
             parts.append(("heat", act_of(HEAT, acts)))
+            continue
+        if kind == "power":
+            parts.append(("power", act_of(POWER, acts)))
             continue
         tag = f"exile_core:kitchen/{kind}" if domain == "kitchen" else f"exile_core:workshop/{domain}/{kind}"
         parts.append((kind, earliest(members(tag, tags["block"]), acts)))

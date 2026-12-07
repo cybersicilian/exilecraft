@@ -2,7 +2,7 @@
   "entity": "aether:slider",
   "kind": "boss",
   "act": 5,
-  "level": 40,
+  "level": 400,
   "habitat": [
     "aether:bronze_dungeon"
   ],

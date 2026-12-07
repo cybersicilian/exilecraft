@@ -111,6 +111,8 @@ pub fn build(lands: &Arc<Vec<Land>>, founders: &[Founder], c: &TurnConfig) -> Re
         beasts: BTreeMap::new(),
         plots: BTreeMap::new(),
         de_jure,
+        seats: BTreeMap::new(),
+        companies: BTreeMap::new(),
     }
 }
 
@@ -270,7 +272,7 @@ pub fn world(lands: &Arc<Vec<Land>>, s: &RealmState, c: &TurnConfig) -> WorldVie
     });
     let towns = towns.collect();
     let (ties, fought, shocks, orders) = (vec![], vec![], vec![], vec![]);
-    let mut w = WorldView { lands: lands.clone(), towns, ties, fought, shocks, orders };
+    let mut w = WorldView { lands: lands.clone(), towns, ties, fought, shocks, orders, companies: vec![] };
     w.ties = towns::ties(&[], &w, s, c, &geo, -1);
     w
 }

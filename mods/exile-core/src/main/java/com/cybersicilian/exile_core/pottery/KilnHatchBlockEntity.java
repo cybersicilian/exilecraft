@@ -5,7 +5,10 @@ import static com.cybersicilian.exile_core.pottery.KilnHatchBlock.LIT;
 
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile.rules.pottery.Chamber;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
+import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -41,7 +44,9 @@ import net.neoforged.neoforge.items.IItemHandler;
  * walls. The chamber is any hollow box up to {@link KilnRules#MAX_INNER} a side; a bigger one holds more pieces and
  * fires each for less fuel ({@link KilnRules}). Loading is the pit kiln's: pieces, then fuel energy to the firing's
  * need with at least one kindling, then an igniter. The walls keep rain off; a wall broken mid-firing lets the heat
- * out and the fire dies (the fuel is spent, the pieces wait). An empty hand takes fired pieces out.
+ * out and the fire dies (the fuel is spent, the pieces wait). An empty hand takes fired pieces out. Upgrades standing
+ * against the walls count as on any machine (#2405, {@link MachineUpgrades}, Act 1 quality): speed shortens the firing,
+ * efficiency cuts the fuel it needs, capacity holds more pieces, yield sometimes fires an extra piece.
  */
 @KeepsState.Exempt("A worksite: breaking the hatch drops the pieces and, unlit, the fuel.")
 public class KilnHatchBlockEntity extends BlockEntity implements Workable.Station {
@@ -51,6 +56,8 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     private boolean fired;
     /** The chamber when last scanned (synced so the renderer can lay pieces on its floor). */
     @Nullable private Chamber.Box box;
+    /** The upgrades on the walls, read at each scan. */
+    private UpgradeSearch.Result ups = UpgradeSearch.Result.NONE;
     private final IItemHandler handler = new Handler();
 
     public KilnHatchBlockEntity(BlockPos pos, BlockState state) {
@@ -80,8 +87,20 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         Chamber.Box was = box;
         box = s != null && s.formed() ? s.box() : null;
         if (!java.util.Objects.equals(was, box)) changed();
+        if (level instanceof net.minecraft.server.level.ServerLevel sl) {
+            UpgradeSearch.Result now = box == null ? UpgradeSearch.Result.NONE : MachineUpgrades.read(sl,
+                    MachineUpgrades.shell(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()), MachineUpgrades.DEFAULT_SLOTS, 1);
+            MachineUpgrades.mark(sl, ups, now);
+            ups = now;
+        }
         return s;
     }
+
+    /** What the upgrades on the walls do to this kiln (none until the chamber is scanned). */
+    public UpgradeStats upgrades() { return ups.stats(); }
+
+    /** How many pieces the chamber holds, with its capacity upgrades. */
+    private int capacity() { return upgrades().scaled(KilnRules.capacity(volume())); }
 
     private int volume() { return box == null ? 0 : box.volume(); }
 
@@ -92,7 +111,8 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             PotteryTables.Firing f = KilnRecipes.firing(level, s, true);
             if (f != null) base = Math.max(base, f.energy() > 0 ? f.energy() : FuelTable.kilnDefaultEnergy());
         }
-        return KilnRules.need(base > 0 ? base : FuelTable.kilnDefaultEnergy(), Math.max(1, volume()));
+        int need = KilnRules.need(base > 0 ? base : FuelTable.kilnDefaultEnergy(), Math.max(1, volume()));
+        return Math.max(1, (int) Math.ceil(need * upgrades().fuel()));
     }
 
     // --- loading: the player's clicks and a worker's actions both come here (docs/station-work.md) --------------
@@ -108,14 +128,14 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         if (KilnRecipes.firing(level, stack, true) == null) {
             return say(who, KilnRecipes.refusal(level, stack, true));
         }
-        int room = KilnRules.capacity(volume()) - count();
+        int room = capacity() - count();
         if (room <= 0) return say(who, "exile_core.kiln.full");
         int n = Math.min(room, stack.getCount()); // one use sets the whole held stack in (fewer clicks)
         merge(pieces, stack.copyWithCount(n));
         if (who.spends()) stack.shrink(n);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 0.7f, 1f);
         changed();
-        double fill = count() / (double) KilnRules.capacity(volume());
+        double fill = count() / (double) capacity();
         ItemStack[] shown = pieces.toArray(ItemStack[]::new);
         who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.FILL, fill, shown));
         return true;
@@ -175,7 +195,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             PotteryTables.Firing f = KilnRecipes.firing(level, p, true);
             if (f != null) ticks = Math.max(ticks, f.ticks());
         }
-        burnTotal = KilnRules.ticks(ticks > 0 ? ticks : PitKilnBlockEntity.DEFAULT_TICKS);
+        burnTotal = upgrades().ticks(KilnRules.ticks(ticks > 0 ? ticks : PitKilnBlockEntity.DEFAULT_TICKS));
         burnLeft = burnTotal;
         setLit(true);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
@@ -244,7 +264,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
                 ? new Step.Stroke(st -> st.is(PotteryRegistry.IGNITERS), List.of(Cue.of(PotteryRegistry.IGNITERS)))
                 : Step.Load.of("fuel", st -> takesFuel(st, need, min),
                         kindling < min && energy >= need ? Cue.of(PotteryRegistry.KINDLING) : new ItemStack[] {new ItemStack(Items.CHARCOAL)});
-        boolean loading = energy == 0 && kindling == 0 && count() < KilnRules.capacity(volume());
+        boolean loading = energy == 0 && kindling == 0 && count() < capacity();
         if (!loading) return fuelOrLight;
         Step.Load pieceStep = Step.Load.of("piece", st -> KilnRecipes.firing(level, st, true) != null, Cue.of(PotteryRegistry.FIRABLE));
         return pieces.isEmpty() ? pieceStep : pieceStep.orElse(fuelOrLight);
@@ -323,7 +343,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         for (ItemStack s : pieces) {
             PotteryTables.Firing f = KilnRecipes.firing(level, s, true);
             if (f == null) out.add(s);
-            else merge(out, new ItemStack(BuiltInRegistries.ITEM.get(f.result()), f.count() * s.getCount()));
+            else merge(out, new ItemStack(BuiltInRegistries.ITEM.get(f.result()), f.count() * s.getCount() + extra(s.getCount())));
         }
         pieces.clear();
         for (ItemStack s : out) splitInto(pieces, s);
@@ -332,6 +352,15 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         fired = true;
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 0.8f);
         setLit(false);
+    }
+
+    /** Extra pieces a yield upgrade fires out of {@code fired}: each has the yield's chance of a twin. */
+    private int extra(int fired) {
+        double y = upgrades().yield();
+        if (y <= 0 || level == null) return 0;
+        int n = 0;
+        for (int i = 0; i < fired; i++) if (level.random.nextDouble() < y) n++;
+        return n;
     }
 
     private void clearFuel() {
@@ -407,7 +436,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             }
             if (energy > 0 || kindling > 0 || KilnRecipes.firing(level, stack, true) == null) return stack;
             if (box == null) scan();
-            int room = KilnRules.capacity(volume()) - count();
+            int room = capacity() - count();
             int n = Math.min(room, stack.getCount());
             if (n <= 0) return stack;
             if (!simulate) {

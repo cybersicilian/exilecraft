@@ -1,0 +1,18 @@
+{
+ "_doc": "What a loosed planet's clips throw off (anim_fx.py bakes it into orrery_planet.animation.json; BossFx plays it). The server breaks it with shards, an anvil and glass when it is knocked out; these are the planet's own: it brightens as it takes aim and kicks off, and lands when it drops. Seconds.",
+ "points": {
+ },
+ "clips": {
+  "aim": [
+   {"t": 0.0, "sound": "minecraft:block.respawn_anchor.charge", "volume": 1.2, "pitch": 1.4, "note": "it holds and brightens"},
+   {"t": [0.2, 1.0], "every": 0.2, "particle": "exile_frontier:gale_orrery/mote", "bone": "planet", "count": 2, "spread": 0.45, "speed": 0.02},
+   {"t": 1.05, "sound": "minecraft:entity.breeze.shoot", "volume": 1.5, "pitch": 0.9, "note": "and kicks off"},
+   {"t": 1.15, "particle": "exile_frontier:gale_orrery/stormcloud", "bone": "planet", "count": 8, "spread": 0.3, "speed": 0.12}
+  ],
+  "knockout": [
+   {"t": [0.0, 0.6], "every": 0.15, "particle": "exile_frontier:gale_orrery/static", "bone": "planet", "count": 2, "spread": 0.4, "speed": 0.08, "note": "it wobbles and sputters"},
+   {"t": 1.0, "sound": "minecraft:block.anvil.land", "volume": 1.0, "pitch": 0.8, "note": "and drops"},
+   {"t": 1.0, "particle": "exile_frontier:gale_orrery/stormcloud", "bone": "planet", "ground": 1, "ring": 0.7, "count": 8, "speed": 0.06}
+  ]
+ }
+}

@@ -1,5 +1,9 @@
 package com.cybersicilian.exile.rules.realm.codec;
 
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.RecordComponent;
@@ -12,12 +16,19 @@ import java.util.*;
  * carry). Optional is a value or null; enums are names; maps are lists of [key, value] pairs; a record that
  * implements a sealed interface carries an {@code "@type"} with its simple name. Decoding is driven by the declared
  * generic types, so it needs no schema of its own; a generic record ({@code Pick<Want>}) takes its components' types
- * from the declared arguments.
+ * from the declared arguments. A component marked {@link Sparse} is left out while it is an empty list and reads as
+ * empty when absent, so records that gained it still read and write as they did before.
  */
 public final class Tree {
     static final String TYPE = "@type";
 
     private Tree() {
+    }
+
+    /** A list component written only when it holds something (players' companies and seats: most records have none). */
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.RECORD_COMPONENT)
+    public @interface Sparse {
     }
 
     public static Object encode(Object o) {
@@ -40,7 +51,9 @@ public final class Tree {
             for (Class<?> i : o.getClass().getInterfaces()) if (i.isSealed()) out.put(TYPE, o.getClass().getSimpleName());
             try {
                 for (RecordComponent rc : o.getClass().getRecordComponents()) {
-                    out.put(rc.getName(), encode(rc.getAccessor().invoke(o)));
+                    Object v = rc.getAccessor().invoke(o);
+                    if (rc.isAnnotationPresent(Sparse.class) && v instanceof Collection<?> c && c.isEmpty()) continue;
+                    out.put(rc.getName(), encode(v));
                 }
             } catch (ReflectiveOperationException ex) {
                 throw new IllegalStateException(ex);
@@ -107,7 +120,8 @@ public final class Tree {
             }
             Type t = rc[i].getGenericType();
             if (t instanceof TypeVariable<?> tv && bind.containsKey(tv.getName())) t = bind.get(tv.getName());
-            args[i] = decode(m.get(rc[i].getName()), t);
+            Object v = m.get(rc[i].getName());
+            args[i] = v == null && rc[i].isAnnotationPresent(Sparse.class) ? List.of() : decode(v, t);
         }
         try {
             Constructor<?> ctor = c.getDeclaredConstructor(types);

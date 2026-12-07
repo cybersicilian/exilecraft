@@ -1,0 +1,27 @@
+{
+  "color": "FFA888CC",
+  "fallbacks": [
+    "crystal",
+    "rock"
+  ],
+  "generator": {
+    "supported_stats": [
+      "exile_tinkers:crystal"
+    ],
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": {
+          "000": "FF160C24",
+          "063": "FF34204E",
+          "102": "FF56387A",
+          "140": "FF7E5AA6",
+          "178": "FFA888CC",
+          "216": "FFD2BCEC",
+          "255": "FFF6EEFF"
+        }
+      }
+    }
+  }
+}

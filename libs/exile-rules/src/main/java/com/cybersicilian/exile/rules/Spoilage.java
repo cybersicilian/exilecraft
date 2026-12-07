@@ -63,13 +63,7 @@ public final class Spoilage {
 
         public boolean neverSpoils() { return freshDays <= 0 && rotDays <= 0; }
 
-        /** As {@link #leaveStorage(long, long, Storage)}, at an explicit rate (perks such as Root Cellar change it). */
-    public static long leaveStorage(long batchDay, long daysStored, double rate) {
-        if (rate > 1.0) return batchDay - (long) Math.floor(daysStored * (rate - 1.0));
-        return batchDay + (long) Math.floor(daysStored * (1.0 - Math.max(0, rate)));
-    }
-
-    /** Preserving multiplies the days a food lasts (salting x3, smoking or drying x4, pickling x6). */
+        /** Preserving multiplies the days a food lasts (salting x3, smoking or drying x4, pickling x6). */
         public Shelf times(double factor) {
             if (neverSpoils()) return this;
             if (Double.isInfinite(factor)) return NEVER;
@@ -125,6 +119,19 @@ public final class Spoilage {
         }
         if (!shelf.rots() && s.ordinal() > Stage.STALE.ordinal()) return Stage.STALE;
         return s;
+    }
+
+    /**
+     * How many days old a food is in the middle of {@code stage} on this shelf: what loot found long after it was
+     * packed is aged by ({@code exile_core:spoil}). Fresh is 0; Rotten is the rot day. A food that never rots can't
+     * get past Stale, and one that never spoils stays Fresh, so both answer what they can reach.
+     */
+    public static double ageAt(Stage stage, Shelf shelf) {
+        if (shelf.neverSpoils() || stage == Stage.FRESH) return 0;
+        Stage reach = !shelf.rots() && stage.ordinal() > Stage.STALE.ordinal() ? Stage.STALE : stage;
+        if (reach == Stage.ROTTEN) return shelf.rotDays();
+        double third = (shelf.rotDays() - shelf.freshDays()) / 3.0;
+        return shelf.freshDays() + third * (reach.ordinal() - Stage.GOOD.ordinal() + 0.5);
     }
 
     /** The stage of a stack with batch day {@code batchDay} on day {@code today}. */

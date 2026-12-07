@@ -2,7 +2,7 @@
   "entity": "tide:iron_tetra",
   "kind": "critter",
   "act": 1,
-  "level": 5,
+  "level": 50,
   "habitat": [
     "minecraft:overworld"
   ],

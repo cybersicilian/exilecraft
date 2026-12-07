@@ -109,20 +109,19 @@ public final class DuskBanner {
 
     /** The heading, its letters {@link #GAP} apart, each dropping into place from the middle out. */
     private static void letters(GuiGraphics g, Font font, String text, int cx, int y, int rgb, long age, float alpha) {
-        int[] points = text.codePoints().toArray();
-        int x = cx - spacedWidth(font, text) / 2;
-        float mid = (points.length - 1) / 2f;
-        for (int i = 0; i < points.length; i++) {
-            String letter = Character.toString(points[i]);
+        Spaced sp = spaced(font, text);
+        int x = cx - sp.width() / 2;
+        float mid = (sp.letters().length - 1) / 2f;
+        for (int i = 0; i < sp.letters().length; i++) {
             float k = clamp((age - Math.round(Math.abs(i - mid) * LETTER_STEP_MS)) / (float) LETTER_MS);
             int a = Math.round(255 * alpha * k);
             if (a > 4) {
                 g.pose().pushPose();
                 g.pose().translate(0, -3f * (1f - easeOut(k)), 0);
-                g.drawString(font, letter, x, y, DuskArt.argb(rgb, a), true);
+                g.drawString(font, sp.letters()[i], x, y, DuskArt.argb(rgb, a), true);
                 g.pose().popPose();
             }
-            x += font.width(letter) + GAP;
+            x += sp.widths()[i] + GAP;
         }
     }
 
@@ -140,9 +139,35 @@ public final class DuskBanner {
     }
 
     private static int spacedWidth(Font font, String text) {
+        return spaced(font, text).width();
+    }
+
+    /** A heading split into letters and measured, kept while it shows (#2261: it was split and measured every frame). */
+    private record Spaced(String[] letters, int[] widths, int width) {}
+
+    /** Headings showing now (a few banners at most stand at once); cleared when it grows or the font changes. */
+    private static final java.util.Map<String, Spaced> SPACED = new java.util.HashMap<>();
+    private static Font spacedFont;
+
+    private static Spaced spaced(Font font, String text) {
+        if (font != spacedFont || SPACED.size() > 8) {
+            SPACED.clear();
+            spacedFont = font;
+        }
+        Spaced known = SPACED.get(text);
+        if (known != null) return known;
+        int[] points = text.codePoints().toArray();
+        String[] letters = new String[points.length];
+        int[] widths = new int[points.length];
         int w = -GAP;
-        for (int p : text.codePoints().toArray()) w += font.width(Character.toString(p)) + GAP;
-        return Math.max(0, w);
+        for (int i = 0; i < points.length; i++) {
+            letters[i] = Character.toString(points[i]);
+            widths[i] = font.width(letters[i]);
+            w += widths[i] + GAP;
+        }
+        Spaced made = new Spaced(letters, widths, Math.max(0, w));
+        SPACED.put(text, made);
+        return made;
     }
 
     /**

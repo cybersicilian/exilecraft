@@ -2,7 +2,7 @@
   "entity": "ribbits:ribbit",
   "kind": "townsfolk",
   "act": 1,
-  "level": 5,
+  "level": 50,
   "habitat": [
     "minecraft:swamp",
     "#c:is_swamp",

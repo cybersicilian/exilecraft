@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Moves the earth round whatever the Foundry's builders set on the land (the Wake Hall, the Wake Road, its ruins), so
@@ -87,9 +88,14 @@ final class Earthworks {
         return s.isAir() || s.canBeReplaced() || !s.blocksMotion() || s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES);
     }
 
-    /** Clears the column from {@code from} up to its top block: earth, stone, trunks and leaves. */
+    /**
+     * Clears the column from {@code from} up to its top block: earth, stone, trunks, leaves and the plants on them.
+     * From the world-surface heightmap, not {@link #sky}'s motion-blocking one: grass, flowers and coppice stools block
+     * no motion, so a cutting cleared from under them left them hanging in the air.
+     */
     static void clear(FoundryBuilder b, int x, int z, int from) {
-        for (int y = sky(b.level(), x, z); y >= from; y--) {
+        int top = b.level().getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15);
+        for (int y = top; y >= from; y--) {
             if (!b.level().getBlockState(new BlockPos(x, y, z)).isAir()) {
                 b.set(x, y, z, Blocks.AIR);
             }

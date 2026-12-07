@@ -115,7 +115,7 @@ public final class SleeperArrival {
             if (stored.isEmpty()) return null;
         } else if (choice.kind() == Kind.NEW && deleted) {
             target = UUID.randomUUID();   // the deleted one's slot is free
-        } else if (choice.kind() == Kind.NEW && !unmade && roster.canAdd(Sleepers.slots(server))) {
+        } else if (choice.kind() == Kind.NEW && !unmade && roster.canAdd(Sleepers.slots())) {
             target = UUID.randomUUID();   // an unmade awake body is already the new character: it finishes its sheet
         } else {
             return null;

@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:endersent",
   "kind": "boss",
   "act": 8,
-  "level": 65,
+  "level": 650,
   "habitat": [
     "legendary_monsters:ancient_tower_remains"
   ],

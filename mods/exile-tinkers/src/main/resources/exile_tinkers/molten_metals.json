@@ -15,6 +15,7 @@
     {"metal": "elementium", "act": 6, "temperature": 900, "color": "F080D0"},
     {"metal": "terrasteel", "act": 6, "temperature": 1000, "color": "70E070"},
     {"metal": "refined_radiance", "act": 7, "temperature": 1000, "color": "F0F4E0"},
+    {"metal": "starsteel", "act": 7, "temperature": 1300, "color": "B4C0D8"},
     {"metal": "enderite", "act": 8, "temperature": 1250, "color": "7A68D8"},
     {"metal": "gaia", "act": 8, "temperature": 1300, "color": "D0C8E0"},
     {"metal": "shadow_steel", "act": 8, "temperature": 1100, "color": "5A4A78"},

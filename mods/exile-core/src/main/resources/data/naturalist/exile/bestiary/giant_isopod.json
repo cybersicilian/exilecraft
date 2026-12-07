@@ -2,7 +2,7 @@
   "entity": "naturalist:giant_isopod",
   "kind": "critter",
   "act": 3,
-  "level": 30,
+  "level": 300,
   "habitat": [
     "#c:is_deep_ocean",
     "#minecraft:is_ocean"

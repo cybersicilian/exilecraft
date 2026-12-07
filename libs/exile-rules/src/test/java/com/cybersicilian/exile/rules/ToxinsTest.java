@@ -1,0 +1,94 @@
+package com.cybersicilian.exile.rules;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.cybersicilian.exile.rules.GrowRoom.Test;
+import com.cybersicilian.exile.rules.Toxins.Load;
+import com.cybersicilian.exile.rules.Toxins.Spec;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+
+class ToxinsTest {
+    static final Spec SPEC = Spec.DEFAULT;
+
+    @org.junit.jupiter.api.Test
+    void atOrUnderTheTaintLineNothingIsStamped() {
+        assertEquals(Load.NONE, Toxins.harvest(0, false, SPEC));
+        assertEquals(Load.NONE, Toxins.harvest(0.25, false, SPEC), "the line itself is clean");
+        assertFalse(Toxins.tainted(0.25, SPEC));
+        assertTrue(Toxins.tainted(0.2501, SPEC));
+    }
+
+    @org.junit.jupiter.api.Test
+    void pastTheLineTheLoadFollowsThePressureRoundedUp() {
+        Load justPast = Toxins.harvest(0.26, false, SPEC);
+        assertEquals(new Load(2, 2), justPast, "ceil(6 * 0.26) and ceil(4 * 0.26): a stamped harvest carries some of each");
+        assertEquals(new Load(3, 2), Toxins.harvest(0.5, false, SPEC));
+        assertEquals(new Load(6, 4), Toxins.harvest(1.0, false, SPEC));
+        assertEquals(new Load(6, 4), Toxins.harvest(7.0, false, SPEC), "pressure past 1 is full");
+    }
+
+    @org.junit.jupiter.api.Test
+    void theLoadNeverFallsAsTheAirWorsens() {
+        int last = 0;
+        for (double p = 0; p <= 1.0001; p += 0.01) {
+            int total = Toxins.harvest(p, false, SPEC).total();
+            assertTrue(total >= last, "at pressure " + p);
+            last = total;
+        }
+    }
+
+    @org.junit.jupiter.api.Test
+    void aCleanGreenhouseGrowsCleanAndAtFullSpeed() {
+        assertEquals(Load.NONE, Toxins.harvest(1.0, true, SPEC));
+        assertEquals(1.0, Toxins.growth(0.25, true));
+        assertEquals(0.25, Toxins.growth(0.25, false));
+        assertEquals(0.0, Toxins.growth(-1, false), "growth is clamped");
+    }
+
+    @org.junit.jupiter.api.Test
+    void loadsAddUpAndMergeToTheWorse() {
+        Load a = new Load(3, 1), b = new Load(1, 2);
+        assertEquals(new Load(4, 3), a.plus(b));
+        assertEquals(new Load(3, 2), Load.worse(a, b));
+        assertTrue(Load.NONE.clean());
+        assertFalse(a.clean());
+        assertEquals(4, a.total());
+        assertEquals(Load.NONE, new Load(-2, -5), "negative amounts clamp to none");
+    }
+
+    @org.junit.jupiter.api.Test
+    void badSpecsAreClamped() {
+        Spec odd = new Spec(3, -1, -1);
+        assertEquals(1.0, odd.taintLine());
+        assertEquals(Load.NONE, Toxins.harvest(5, false, odd), "nothing is past a line of 1");
+        assertEquals(Load.NONE, Toxins.harvest(0.9, false, new Spec(0.1, 0, 0)), "zero amounts stamp nothing");
+    }
+
+    @org.junit.jupiter.api.Test
+    void cleanAirIsTheCleanRoomsSealedAndFiltered() {
+        assertEquals(Set.of(Test.SEALED, Test.FILTERED), GrowRoom.CLEAN_AIR);
+        // A closed glass room with one door: sealed. 64 open blocks need one filter.
+        RoomSummary noFan = GrowRoomTest.room(true, 32, 0, 1, Map.of("glass", 60));
+        assertEquals(Optional.of(Test.FILTERED),
+                GrowRoom.judge(noFan, GrowRoom.CLEAN_AIR, GrowRoom.Spec.DEFAULT, GrowRoomTest.CLEAN).failed());
+        RoomSummary threeDoors = GrowRoomTest.room(true, 32, 0, 3, Map.of("glass", 60));
+        assertEquals(Optional.of(Test.SEALED),
+                GrowRoom.judge(threeDoors, GrowRoom.CLEAN_AIR, GrowRoom.Spec.DEFAULT, GrowRoomTest.CLEAN).failed());
+        RoomSummary clean = GrowRoomTest.room(true, 32, 0, 2, Map.of("glass", 60, "encased_fan", 1));
+        assertTrue(GrowRoom.judge(clean, GrowRoom.CLEAN_AIR, GrowRoom.Spec.DEFAULT, GrowRoomTest.CLEAN).passes(),
+                "sealed and filtered; no lamps needed under the sun");
+        assertFalse(GrowRoom.judge(null, GrowRoom.CLEAN_AIR, GrowRoom.Spec.DEFAULT, GrowRoomTest.CLEAN).passes(),
+                "an open field is no greenhouse");
+    }
+
+    @org.junit.jupiter.api.Test
+    void aDishCarriesItsIngredientsLoadSharedOverWhatItMakes() {
+        Toxins.Load potato = new Toxins.Load(3, 2);
+        java.util.List<Toxins.Load> in = java.util.List.of(potato, potato, Toxins.Load.NONE);
+        org.junit.jupiter.api.Assertions.assertEquals(new Toxins.Load(6, 4), Toxins.Load.dish(in, 1));
+        org.junit.jupiter.api.Assertions.assertEquals(new Toxins.Load(2, 2), Toxins.Load.dish(in, 3), "rounded up");
+        org.junit.jupiter.api.Assertions.assertTrue(Toxins.Load.dish(java.util.List.of(Toxins.Load.NONE), 2).clean());
+    }
+}

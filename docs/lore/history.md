@@ -51,9 +51,10 @@ tuning towers with bells.
 | The same night | **One star did not fall**: the Hollow Star. It has been drawing Resonance back out of the world ever since | The Starwatch; everyone else only sees a star | Never: the sky and the Starwatch show it |
 | Autumn and winter, year 1 | The order's survey: posts raised facing the crater line, bells hung on towers and tuned to the Foundry's note | The order, and the villages that grew from it | The Founding Record |
 
-Whether the order **rang the stars down** is open ([#533](https://github.com/cybersicilian/exilecraft/issues/533), call 1). "A Measure of Bells" says
-the bells only measured Resonance; the story proposal says the bells called the stars, and that is the order's crime.
-This history says the stars came down, and keeps both readings open.
+**Maserrinth rang the stars down** (Ian, 2026-12-03, settling [#533](https://github.com/cybersicilian/exilecraft/issues/533) call 1): the Starfall was his doing.
+By default he was a master of the order's bells, and the order named him **the Great Betrayer**; "A Measure of
+Bells", which says the bells only measured Resonance, is the order's own account. The world shows it at the Vigil
+and says it nowhere ([../stellar-cannon.md](../stellar-cannon.md)).
 
 ### The Sixty Years: years 1 to 60
 
@@ -81,6 +82,8 @@ What the world shows from these years without the Chronicle saying it (each reve
 | Years 1 to 60 | The Hollowed: settlers who lived through the Starfall and the drought after it. Their creed says the stars were stolen and the Hollow Star is only taking them back. They keep Hearthwatch as **the Taking** | Acts 1 to 7 |
 | Years 1 to 60 | **The colliers go below.** Kaplan, Einhar's lieutenant and their master, takes them down after the heat, under the Nether to the Core ([../bosses/23-kaplan.md](../bosses/23-kaplan.md)) | Act 10 (Kaplan's Keep) |
 | Autumn of year 59 | **Einhar's grave is empty** (Ian, 2026-12-03). The woodward goes below after his colliers, and Kaplan serves him still. The burial line is what the order wrote | Act 10 (Kaplan's Keep) |
+| Years 1 to 60 (proposed) | **The Stellar Cannon**: the Archon's gun, built down the polar axis from a breech in the Core to a muzzle in the southern sea ([../stellar-cannon.md](../stellar-cannon.md)) | Act 9 (reaching it) |
+| Years 1 to 60 | **The Vigil**: Maserrinth's acolytes settle round the muzzle to wait for the Cannon to fire, which they hold will be the end. They die waiting and wait still | Act 9 |
 | Late in year 60 (proposed) | **The Archon seals the Wake Hall**: eleven chosen, their memories taken, sealed in pods fed by the relay pylons; himself in a twelfth pod under the floor, to wake when the Hollow Star falls | Act 4 (the Wake Hall ledger), Afterlight (the twelfth pod) |
 | Before the Wake (proposed) | **Early wakers.** Some pods opened before the eleven's time; their wakers made the cold camps by the south door and did not last | Act 0 (the cold camps). Whether they were earlier Iterations waits on [#533](https://github.com/cybersicilian/exilecraft/issues/533) call 2 |
 
@@ -92,6 +95,7 @@ What the world shows from these years without the Chronicle saying it (each reve
 | Every 1st of Thaw | **Bellmorn**: the bells of every town ring in the new year | `year_rung`, or `year_unrung` with no town yet |
 | As players reach them | The boss rungs fall, towns are founded and sacked, people are born, marry and die, raids and invasions come and go | Every Legends system |
 | When the Ender Dragon dies (Act 8) | **The Second Starfall**: the seal on the sky breaks, stars fall again and make the four Reaches | The boss's line |
+| When the Stellar Cannon fires (Act 10) | The Vigil's dead go up with the shot as ash; the city stays empty | The flag `exile_frontier:cannon_fired` |
 | When the Hollow Star falls (Act 10) | The sky fills with stars. Afterlight follows | The boss's line |
 
 These dates are the players' own. Two worlds share the years up to the Wake's anchors and nothing after it.

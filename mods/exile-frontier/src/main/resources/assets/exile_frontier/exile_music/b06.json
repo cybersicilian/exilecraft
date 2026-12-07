@@ -1,0 +1,20 @@
+{
+  "id": "b06",
+  "title": "The Foundry Keeper",
+  "suno": "https://suno.com/song/b1b4546f-83f9-4ba7-a339-4e157287b9a0",
+  "model": "v6",
+  "take": 2,
+  "date": "2026-12-03",
+  "style_sha": "3603836c",
+  "bpm": 140,
+  "beats_per_bar": 4,
+  "bed": false,
+  "sections": [
+    {
+      "name": "loop",
+      "start": 0.0,
+      "end": 118.286
+    }
+  ],
+  "source": "Suno's M4A download (Opus, 128 kbps): its WAV would not prepare in Safari on 2026-12-03; recut from the WAV when one is downloaded"
+}

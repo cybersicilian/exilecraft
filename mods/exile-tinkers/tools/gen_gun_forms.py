@@ -85,6 +85,10 @@ RELICS = [
      "Find the lee.",
      [("always", "gravity", "multiply", 0.3), ("always", "blowback", "add", 1.5),
       ("airborne", "projectiles", "add", 1), ("airborne", "seeking", "add", 0.5)]),
+    ("rimshot", "barrel", "exile_frontier:selenarch", "Rimshot %s",
+     "A muzzle whose rounds throw the target back twice as far",
+     "Make it fall farther.",
+     [("always", "knockback", "multiply", 2.0)]),
 ]
 
 SALVAGE_MATERIALS = ["tconstruct:iron", "tconstruct:copper", "tconstruct:bronze", "tconstruct:steel",

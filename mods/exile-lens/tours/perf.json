@@ -26,6 +26,8 @@
       {"commands": ["@perf herd-high 20"], "wait_ticks": 1}]},
     {"name": "herd-ultra", "settle": false, "phases": [{"commands": ["graphics ultra"], "wait_ticks": 600}, {"commands": ["@perf herd-ultra 20"], "wait_ticks": 1}]},
     {"name": "flight-high", "settle": false, "phases": [{"commands": ["graphics high"], "wait_ticks": 300}, {"commands": ["tp @s ~ ~20 ~400", "@perf flight-high 20"], "wait_ticks": 1}]},
+    {"name": "night-high", "settle": false, "phases": [{"commands": ["time set 18000"], "wait_ticks": 300}, {"commands": ["@perf night-high 20"], "wait_ticks": 1}]},
+    {"name": "snow-rain-high", "settle": false, "phases": [{"commands": ["time set 6000", "@biome minecraft:snowy_taiga", "@ground 3 45 5", "weather rain"], "wait_ticks": 600}, {"commands": ["@perf snow-rain-high 20"], "wait_ticks": 1}]},
     {"name": "done", "settle": false, "phases": [{"commands": ["graphics auto"], "wait_ticks": 100}]}
   ]
 }

@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:ambusher",
   "kind": "monster",
   "act": 2,
-  "level": 12,
+  "level": 120,
   "habitat": [
     "legendary_monsters:ancient_stronghold"
   ],

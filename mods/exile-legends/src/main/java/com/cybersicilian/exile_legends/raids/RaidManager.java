@@ -13,6 +13,7 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.factions.FactionHooks;
 import com.cybersicilian.exile_legends.pace.TownPace;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
+import com.cybersicilian.exile_legends.raids.defence.BandMuster;
 import com.cybersicilian.exile_legends.raids.roles.RaiderRoles;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import com.mojang.brigadier.CommandDispatcher;
@@ -26,10 +27,8 @@ import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -53,10 +52,6 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CampfireBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -75,12 +70,10 @@ public final class RaidManager {
     public static final double WATCH_RANGE = 128;
     /** The band gathers this far out from the town's centre. */
     private static final int MUSTER = 48;
-    /** A player this close to a lair finds the camp. */
-    private static final double LAIR_SIGHT = 64;
 
     private static final String RAID_TAG = "exile_legends_raid";
     private static final String LEADER_TAG = "exile_legends_leader";
-    private static final String LAIR_TAG = "exile_legends_lair";
+    static final String LAIR_TAG = "exile_legends_lair";
     private static final Random RNG = new Random();
 
     private RaidManager() {
@@ -101,7 +94,7 @@ public final class RaidManager {
             data.setDirty();
             roll(server, data, day);
         }
-        lairs(server, data);
+        RaidLairs.build(server, data);
     }
 
     private static void roll(MinecraftServer server, RaidData data, long day) {
@@ -163,8 +156,8 @@ public final class RaidManager {
         if (data.active != null) return Optional.of(Component.translatable("commands.exile_legends.raid.busy"));
         ServerLevel level = level(server, town.dimension);
         if (level == null) return Optional.of(Component.translatable("commands.exile_legends.raid.no_level"));
-        BlockPos muster = muster(level, town.center);
-        if (muster == null) return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
+        BlockPos drawn = muster(level, town.center);
+        if (drawn == null) return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
         Settlement s = town.settlement;
         ThreatPressure.TownThreat threat = threat(level, town);
         int act = act(level, town.center);
@@ -194,6 +187,8 @@ public final class RaidManager {
         Optional<RaidForce> force = RaidsInit.Forces.INSTANCE.get(leader.force);
         double pressure = RaidDirector.pressure(threat, TownPace.PACE, TownPace.get(server).tension(s.id));
         List<RaidRole> roles = RaidDirector.band(RaidDirector.bandSize(pressure), leader.trick);
+        BlockPos weak = BandMuster.weakSide(level, town.center, roles, MUSTER, RNG); // the least-ready side (#1911)
+        BlockPos muster = weak != null ? weak : drawn;
         RaidData.Active raid = new RaidData.Active(UUID.randomUUID(), leader.id, s.id, town.dimension,
                 town.center.getX(), town.center.getY(), town.center.getZ());
         raid.startDay = day;
@@ -218,6 +213,7 @@ public final class RaidManager {
         }
         raid.bandTotal = raid.band.size();
         data.active = raid;
+        BandMuster.arrived(level, raid, town.center, muster, roles); // the post reads its side; the town goes to battle
         TownPace.get(server).blow(s.id, Blow.RAID, raid.id.toString());
         data.setDirty();
 
@@ -261,7 +257,7 @@ public final class RaidManager {
         return null;
     }
 
-    private static BlockPos surface(ServerLevel level, BlockPos p) {
+    static BlockPos surface(ServerLevel level, BlockPos p) {
         return new BlockPos(p.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getX(), p.getZ()), p.getZ());
     }
 
@@ -269,7 +265,7 @@ public final class RaidManager {
      * Spawns the leader's entity (a vindicator, or its force's leader at this act); its id is recorded first, so
      * {@link #onJoin} lets it in.
      */
-    private static Mob spawnLeader(ServerLevel level, BlockPos at, RaidLeader leader, RaidData data, boolean atLair,
+    static Mob spawnLeader(ServerLevel level, BlockPos at, RaidLeader leader, RaidData data, boolean atLair,
                                    Optional<RaidForce> force, int act) {
         Mob chief = force.flatMap(f -> f.leader(act)).map(id -> mob(level, id)).orElseGet(() -> EntityType.VINDICATOR.create(level));
         if (chief == null) return null;
@@ -393,100 +389,12 @@ public final class RaidManager {
         }
         data.active = null;
         data.setDirty();
+        BandMuster.gone(level, raid.town); // the town's posts stand down
     }
 
     private static void vanish(ServerLevel level, Entity e) {
         level.sendParticles(ParticleTypes.POOF, e.getX(), e.getY() + 1, e.getZ(), 12, 0.4, 0.6, 0.4, 0.02);
         e.discard();
-    }
-
-    // --- lairs ---
-
-    private static void lairs(MinecraftServer server, RaidData data) {
-        for (RaidLeader l : data.leaders.values()) {
-            if (l.status != RaidLeader.Status.ESCAPED || !l.hasLair || l.lairBuilt) continue;
-            Optional<SettlementData.Town> town = SettlementData.get(server).town(l.town);
-            ServerLevel level = level(server, town.map(t -> t.dimension).orElse("minecraft:overworld"));
-            if (level == null) continue;
-            BlockPos probe = new BlockPos(l.lairX, level.getSeaLevel(), l.lairZ);
-            boolean seen = false;
-            for (ServerPlayer p : level.players()) {
-                double dx = p.getX() - l.lairX, dz = p.getZ() - l.lairZ;
-                if (!p.isSpectator() && dx * dx + dz * dz <= LAIR_SIGHT * LAIR_SIGHT) seen = true;
-            }
-            if (!seen || !level.isPositionEntityTicking(probe)) continue;
-            BlockPos at = surface(level, probe);
-            Optional<RaidForce> force = RaidsInit.Forces.INSTANCE.get(l.force);
-            if (!force.flatMap(RaidForce::lair).map(lair -> nest(level, at, lair)).orElse(false)) camp(level, at);
-            int act = act(level, at);
-            Mob chief = spawnLeader(level, at.offset(2, 0, 2), l, data, true, force, act);
-            if (chief == null) continue;
-            if (chief instanceof PathfinderMob pm) pm.restrictTo(at, 12);
-            for (RaidRole role : RaidDirector.band(2, l.trick)) {
-                // Guards keep their role's verbs (a shield, a climb) but march nowhere: their goal is the lair itself.
-                Mob guard = spawnRaider(level, surface(level, at.offset(RNG.nextInt(7) - 3, 0, RNG.nextInt(7) - 3)), role, l.trick,
-                        force, act, null, at);
-                if (guard != null) {
-                    guard.getPersistentData().putUUID(LAIR_TAG + "_of", l.id);
-                    guard.setPersistenceRequired();
-                    if (guard instanceof PathfinderMob pm) pm.restrictTo(at, 12);
-                }
-            }
-            l.lairBuilt = true;
-            data.setDirty();
-            ChronicleData.record(level, "raid_lair_found", at, Map.of("who", l.name, "town", l.townName), List.of(), false);
-        }
-    }
-
-    /**
-     * A force's own lair (#1277): its ground over the dirt round the middle and its core block there (for biters, a
-     * MineTorio spawner, a real nest the player has to clear). False, and nothing placed, when the core isn't registered.
-     */
-    private static boolean nest(ServerLevel level, BlockPos at, RaidForce.Lair lair) {
-        Optional<Block> core = block(lair.core());
-        if (core.isEmpty()) return false;
-        block(lair.ground()).ifPresent(ground -> {
-            for (int dx = -3; dx <= 3; dx++) {
-                for (int dz = -3; dz <= 3; dz++) {
-                    if (dx * dx + dz * dz > 10) continue;
-                    BlockPos below = surface(level, at.offset(dx, 0, dz)).below();
-                    if (level.getBlockState(below).is(net.minecraft.tags.BlockTags.DIRT)) level.setBlock(below, ground.defaultBlockState(), 3);
-                }
-            }
-        });
-        place(level, at, core.get().defaultBlockState());
-        return true;
-    }
-
-    static Optional<Block> block(String id) {
-        ResourceLocation rl = id.isEmpty() ? null : ResourceLocation.tryParse(id);
-        return rl == null ? Optional.empty() : BuiltInRegistries.BLOCK.getOptional(rl);
-    }
-
-    /** A small camp: a ring of trodden earth, a fire, two log seats and a hide lean-to. Only replaces air and plants. */
-    private static void camp(ServerLevel level, BlockPos at) {
-        for (int dx = -3; dx <= 3; dx++) {
-            for (int dz = -3; dz <= 3; dz++) {
-                if (dx * dx + dz * dz > 10) continue;
-                BlockPos ground = surface(level, at.offset(dx, 0, dz)).below();
-                if (level.getBlockState(ground).is(net.minecraft.tags.BlockTags.DIRT)) {
-                    level.setBlock(ground, Blocks.COARSE_DIRT.defaultBlockState(), 3);
-                }
-            }
-        }
-        place(level, at, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true));
-        place(level, at.offset(2, 0, 0), Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z));
-        place(level, at.offset(-2, 0, 0), Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z));
-        for (int dx = -1; dx <= 1; dx++) {
-            place(level, at.offset(dx, 0, -3), Blocks.SPRUCE_FENCE.defaultBlockState());
-            place(level, at.offset(dx, 1, -3), Blocks.BROWN_WOOL.defaultBlockState());
-            place(level, at.offset(dx, 1, -2), Blocks.BROWN_CARPET.defaultBlockState());
-        }
-        place(level, at.offset(0, 0, -2), Blocks.BARREL.defaultBlockState());
-    }
-
-    private static void place(ServerLevel level, BlockPos p, net.minecraft.world.level.block.state.BlockState state) {
-        if (level.getBlockState(p).canBeReplaced()) level.setBlock(p, state, 3);
     }
 
     // --- events ---
@@ -512,7 +420,13 @@ public final class RaidManager {
                         ChronicleData.day(level.getServer())));
                 dead.spawnAtLocation(trophy);
                 // Bounty Hunting (#1501): each escape it made raises the bounty; one run to ground at its lair escaped.
-                com.cybersicilian.exile_core.event.CrimeActs.bountyHunted((Player) killer, l.raidsLed - 1 + (atLair ? 1 : 0));
+                // The killer's party near the body shares the bounty (docs/companies.md § The party).
+                List<net.minecraft.server.level.ServerPlayer> hunters = killer instanceof net.minecraft.server.level.ServerPlayer sp
+                        ? com.cybersicilian.exile_core.company.Fellows.partyNear(sp, dead.position(),
+                                com.cybersicilian.exile_core.company.CompanyConfig.shareRange())
+                        : List.of();
+                if (hunters.isEmpty()) com.cybersicilian.exile_core.event.CrimeActs.bountyHunted((Player) killer, l.raidsLed - 1 + (atLair ? 1 : 0));
+                for (Player hunter : hunters) com.cybersicilian.exile_core.event.CrimeActs.bountyHunted(hunter, l.raidsLed - 1 + (atLair ? 1 : 0));
             }
             ChronicleData.record(level, atLair ? "raid_leader_ended" : "raid_leader_slain", dead.blockPosition(),
                     Map.of("who", l.name, "by", who, "town", l.townName), people, true);
@@ -526,29 +440,9 @@ public final class RaidManager {
         }
     }
 
-    /** How far from a lair's middle its camp reaches (the camp is a ring of radius ~3; its guards keep within 12). */
-    static final int CAMP_REACH = 8;
-
     /** Whether {@code e} marches in a raid band or leads one (Looting's Battlefield reaches its body, #1501). */
     public static boolean inBand(Entity e) {
         return e.getPersistentData().hasUUID(RAID_TAG) || e.getPersistentData().hasUUID(LEADER_TAG);
-    }
-
-    /**
-     * Whether {@code pos} lies in a raid leader's built camp (for Core's Plundering and Arson, #1501): within
-     * {@link #CAMP_REACH} of a built lair, in its town's dimension. The camp stays a camp after its leader falls.
-     */
-    public static boolean inLeaderCamp(ServerLevel level, BlockPos pos) {
-        RaidData data = RaidData.get(level.getServer());
-        String dim = level.dimension().location().toString();
-        for (RaidLeader l : data.leaders.values()) {
-            if (!l.hasLair || !l.lairBuilt) continue;
-            double dx = pos.getX() - l.lairX, dz = pos.getZ() - l.lairZ;
-            if (dx * dx + dz * dz > CAMP_REACH * CAMP_REACH) continue;
-            String lairDim = SettlementData.get(level.getServer()).town(l.town).map(t -> t.dimension).orElse("minecraft:overworld");
-            if (lairDim.equals(dim)) return true;
-        }
-        return false;
     }
 
     /** Whether an entity is a band member or a band's leader. */

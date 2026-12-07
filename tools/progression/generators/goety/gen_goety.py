@@ -155,12 +155,12 @@ VANILLA_GEAR = re.compile(r"^minecraft:(\w+_(sword|pickaxe|axe|shovel|hoe|helmet
 
 # --- bosses and their acts (side bosses beside the ladder; first-kill drops are the bosses family's #566) ---------
 BOSSES = {
-    "vizier": (5, "Illager raids and the Sorcerous Keep (Hardlands ring); level band 36-45", "boss"),
-    "skull_lord": (5, "the Crypt's boss wing, Hardlands ring; level band 36-45", "boss"),
-    "crone": (5, "the Blighted Shack's witch, Frontier taigas and swamps; level band 36-45", "boss"),
-    "heresiarch": (6, "the Black Assembly, Hardlands ring; level band 45-55", "boss"),
-    "apostle": (7, "the sabbath ritual at a dark altar in the Nether, lit with a Nether Star (after the Wither); level band 55-65", "boss"),
-    "ender_keeper": (8, "the Final Terminal, outer End islands; level band 60-70", "boss"),
+    "vizier": (5, "Illager raids and the Sorcerous Keep (Hardlands ring); level band 360-450", "boss"),
+    "skull_lord": (5, "the Crypt's boss wing, Hardlands ring; level band 360-450", "boss"),
+    "crone": (5, "the Blighted Shack's witch, Frontier taigas and swamps; level band 360-450", "boss"),
+    "heresiarch": (6, "the Black Assembly, Hardlands ring; level band 450-550", "boss"),
+    "apostle": (7, "the sabbath ritual at a dark altar in the Nether, lit with a Nether Star (after the Wither); level band 550-650", "boss"),
+    "ender_keeper": (8, "the Final Terminal, outer End islands; level band 600-700", "boss"),
     "brood_mother": (3, "the Spider Den, Frontier ring (mini)", "boss"),
     "hostile_redstone_monstrosity": (6, "the Ominous Blacksmith, Hardlands mountains (mini)", "boss"),
     "obsidian_monolith": (5, "raised by the Vizier's waves (mini)", "boss"),

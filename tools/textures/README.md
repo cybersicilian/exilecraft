@@ -21,6 +21,7 @@ So the textures are our own designs drawn by Mojang's rules, and a family's vari
 - `designs_wild.py` holds the Wake ring's designs (Exile Wilderness), merged into the same table by `build_families.py`:
   - Chalk: soft lumps with faint bedding and flint grit, the same chalk with flint nodules (white cortex, glint, cast shadow), a polished slab, and small ashlar.
   - Wetland and coppice: a rush tuft with lateral seed heads, smooth hazel bark with lenticels, a stool top ringed with cut stubs, hazel shoots at three heights, woven wattle (withies in front of one stake and behind the next), and the withy item.
+- `designs_petrified.py` holds the Stonewood Barrens' petrified wood (#1711), a stone family with a wood grain: grey stone bark with the rust stone in its fissures and a clean cross fracture, rust and cream banded rounds with a radial check, the heart's opal glints, and dressed forms that keep the grain (parquet tiles, shakes for shingles, a fluted pillar, agate-banded polish, a carved fern). Its block data uses `blockdata.py`'s `silk`, `crafting_2x2`, `stonecutting` and `shape_cuts`.
 - `designs_town.py` holds the town buildings' designs (Exile Command), merged the same way:
   - Command Post: a campaign table, an oak top in mitred boards around a pinned parchment map (inked shore, river, compass cross, copper and brass pins), plank aprons, square legs shod in brass, and a brass pointer rod (#752).
 - `designs_redwood_items.py` draws the redwood door, sign, hanging sign, boat and chest boat item icons (#297). Only the boat and sign entity textures and the hanging-sign screen stay recolours, because they are UV atlases.
@@ -70,7 +71,7 @@ python3 tools/textures/style_audit.py mods/exile-*/src/main/resources/assets --o
 
 ## How Chipped variants work
 
-Chipped 4.0.2 pools every `chipped:workbench` recipe, and any Chipped bench takes the first recipe whose ingredient list matches the item. So a mod adds its own group with one item tag and one recipe over it, without overriding Chipped's `mason_table.json`. Keep each item in only one group. Chipped's art is All Rights Reserved; we never copy or recolour it. Groups now: `exile_frontier:chipped/foundry_stone` and `exile_frontier:chipped/forge_stone` (every full-block member except cobbled and mossy, which are crafted, not chiselled). Every Compat's Chipped modules are disabled for modded woods, including redwood, following Ian's 2026-12-01 vanilla-only decision (see `docs/progression/design-calls-tightening-1201.md`, call 49).
+Chipped 4.0.2 pools every `chipped:workbench` recipe, and any Chipped bench takes the first recipe whose ingredient list matches the item. So a mod adds its own group with one item tag and one recipe over it, without overriding Chipped's `mason_table.json`. Keep each item in only one group. Chipped's art is All Rights Reserved; we never copy or recolour it. Groups now: `exile_frontier:chipped/foundry_stone`, `exile_frontier:chipped/forge_stone` and `exile_wilderness:chipped/petrified_wood` (every full-block member except cobbled and mossy, which are crafted, not chiselled). Every Compat's Chipped modules are disabled for modded woods, including redwood, following Ian's 2026-12-01 vanilla-only decision (see `docs/progression/design-calls-tightening-1201.md`, call 49).
 
 ## Logical completion
 
@@ -86,7 +87,10 @@ Ian (2026-11-29, #297): a stone family carries every member of Exile Core's `sto
 
 Boss entity models are painted here too, by `geo_paint.py` and `skin.py` from the same `palette.json` ramps, with
 their own tools: `geo_build.py` (rings and rods out of rotated cubes), `anim.py` (choreography baked into clips),
-`geo_preview.py` (a still or a strip of a clip, without a game), `bosses.py` (writes them into Exile Frontier) and
+`anim_fx.py` (a clip's particles and sounds, `<model>.effects.json`, baked in as GeckoLib keyframes),
+`geo_preview.py` (a still or a strip of a clip, without a game), `geo_cracks.py` (a parted boss's damage crack map),
+`geo_zfight.py` (stands flush faces apart so joints don't flicker),
+`bosses.py` (writes them into Exile Frontier) and
 `geo_viewer/` (a browser page that plays the mod's clips as the game layers them, with the server's timings on the
 timeline; serve the repository with the `geo-viewer` entry in `.claude/launch.json`).
 Drafts and rig scripts live in `boss_drafts/`. The whole pipeline is in `docs/bosses/README.md` § Building a boss's

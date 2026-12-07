@@ -100,8 +100,9 @@ one click.
 | --- | --- | --- | --- |
 | Mender | builder, mechanic | Puts back blocks that mobs and explosions took out of the town, as they were | The block itself, from the stores within 32 blocks of the gap |
 | Hauler | farmer, herder, fisher, miner | Picks up loose items in town (a fight's drops, a blast's rubble) and carries them home into the stores | Stores, never takes |
-| Guard | smith, iron golems | Walks between home and the town's centre and fights what it sees within 16 blocks; never shelters | Nothing |
+| Guard | iron golems | Walks between home and the town's centre and fights what it sees within 16 blocks; never shelters | Nothing |
 | Medic | scribe | Tends hurt townspeople and players (below 3/4 health): one food from the stores near the patient heals 6 | One food per tending |
+| Worker | smith, cook, tailor, cartographer, cleric, fletcher, toolsmith, armorer, weaponsmith, salter, dyer, glassblower, brewer, preserver | In the work phase works a station of its town that trains its trade's skill (a smith at a forge), unpaid; while it does, its trade makes no abstract daily figure (#2467). With no such station it keeps its routine and the figure goes on | What the station takes, from the Work Crates beside it |
 | Civilian | everyone else | Its own routine | Nothing |
 
 Every role but the guard drops its work and goes home while hostiles are within 12 blocks. A standing order from

@@ -67,11 +67,13 @@
   "exile_core:cut_stone": { "skill": "masonry", "xp": 2, "per_level": 0.5 },
   "exile_core:dye": { "skill": "dyeing", "xp": 3 },
   "exile_core:read": { "skill": "reading", "xp": 6 },
+  "exile_core:read_sign": { "skill": "reading", "xp": 2 },
   "exile_core:barter": { "skill": "bartering", "xp": 4 },
   "exile_core:ferment": { "skill": "fermentation", "xp": 8 },
   "exile_core:preserve": { "skill": "preserving", "xp": 2, "per_level": 0.5 },
   "exile_core:rummage": { "skill": "rummaging", "xp": 4 },
   "exile_core:photo": { "skill": "photography", "xp": 2, "per_level": 4 },
+  "exile_core:look": { "skill": "observation", "xp": 20 },
   "exile_core:train_stop": { "skill": "logistics", "xp": 3 },
   "exile_core:caravan": { "skill": "caravaneering", "xp": 12 },
   "exile_core:program": { "skill": "programming", "xp": 6 },
@@ -93,5 +95,9 @@
   "exile_core:get_better": { "skill": "recovery", "xp": 4 },
   "exile_core:jump_far": { "skill": "jumping", "xp": 4 },
   "exile_core:sneak_past": { "skill": "sneaking", "xp": 5 },
-  "exile_core:sprint": { "skill": "sprinting", "xp": 3 }
+  "exile_core:sprint": { "skill": "sprinting", "xp": 3 },
+  "exile_core:navigate": { "skill": "navigation", "xp": 3 },
+  "exile_core:hurt": { "skill": "self_awareness", "xp": 2, "per_level": 0.5 },
+  "exile_core:winded": { "skill": "self_awareness", "xp": 4 },
+  "exile_core:read_figures": { "skill": "precision", "xp": 3 }
 }

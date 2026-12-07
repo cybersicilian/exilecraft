@@ -174,8 +174,8 @@ rest the count starts over, so what always wants to come falls on seen days 5, 1
 `pace/TownPace` saves each town's. Raid bands and invasions ask it: a raid's five-day rest is now the town's shared
 one, and an invasion asks before its herald. A toll (the Long Toll) is the players' own choice, so it is counted and
 not asked. Hurts: a lost invasion 1, a disaster a half, lapsed relief a quarter, each townsperson killed under attack a
-fifth. `PacingTest` runs 20 seeded years. Still to ask it: plots' strikes and events
-([#1698](https://github.com/cybersicilian/exilecraft/issues/1698)), the seasonal pass ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662)), beasts' raids as blows ([#1694](https://github.com/cybersicilian/exilecraft/issues/1694)).
+fifth. `PacingTest` runs 20 seeded years. Events and plots' signs ask it
+([#1698](https://github.com/cybersicilian/exilecraft/issues/1698), rules; not in play). Still to ask it: the seasonal pass ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662)), beasts' raids as blows ([#1694](https://github.com/cybersicilian/exilecraft/issues/1694)).
 
 **Built ([#1719](https://github.com/cybersicilian/exilecraft/issues/1719); rules tested, not booted).** Riches are Commons' `Settlement.riches`: the treasury plus each
 good's stock over its own target, at base value. `ThreatPressure.WEALTH` reads them on a log curve: ten topaz draw
@@ -461,6 +461,41 @@ talk option. The Journal spread records each. No event window.
 near them at most, a quiet day after a loud one, and one plot a season per rival). Events carry a tone and ask the
 town's tension before they come (§ The pace).
 
+**Built, the rules ([#1698](https://github.com/cybersicilian/exilecraft/issues/1698), `story`; tested, play not wired).**
+`Happenings.find` reads a player's `Circle` (ledger, ties, titles, home, name, deeds, townsfolk's `Word`s, the
+calendar's `Gathering`s) and offers the season's events; `Checks` passes each first. Twenty-five kinds, each citing
+`Fact`s that are there, with two or three replies that each `Does` something different:
+
+| From | Kinds |
+| --- | --- |
+| A rival (`Rivalries`) | slander, a bid against a title, a challenge, a sign, a strike |
+| A friend (`Happenings`) | a gift, an ask (the strongest lead the ledger holds with them as patron; going opens it) |
+| A death (`Passings`) | a will, a funeral, an orphan's plea, a widow's claim |
+| A secret (`Echoes`) | leverage: a proof buried is spent once (remit, back a claim, take an heirloom) or shown after all |
+| Townsfolk (Legends sends them) | a quarrel, a courtship, an ambition, a sickness, a haunting, a parting (#1720's letter) |
+| A gathering | a feast, a court day, a wedding |
+| The player's deeds (`Echoes`) | weregild, a song, a challenger, a lord's summons, the fence |
+
+- **The budget.** `Storyteller.day` brings the heaviest that may come: one a day, a quiet day after trouble or a
+  threat, one move a season per rival, the town's tension by tone, a kindness first while a place is hurt. A rival
+  never makes the same move twice in a year.
+- **Signs and strikes.** The just and the pious only challenge. The cruel, and any nemesis who is neither, scheme: the
+  sign is told, and the strike comes the next season or later, never held by a rest, never without its sign. Proof
+  shown to a judge, coin, or facing the plotter ends the scheme; a guard or an empty bed makes ready. The realm's own
+  plots on a player's house (#1697) come the same way. A strike is a scene with two ways to meet it (poison: an
+  antidote, or leave the cup).
+- **Letters.** `Letter.of` is the page: who writes, title and body keys, and a line per reply with its price (wrongs a
+  house, slights a townsperson, costs weregild or relief or a levy, risks someone's blades), worked out from the
+  reply's own terms so it cannot hide one. A reply without a road lands when picked; one with a road when it is walked
+  (`land`). It lands as an ending does: deeds, standing, `Bonds.after`. Eight days unanswered, silence is the last
+  reply, which takes no road. After a world turn `Storyteller.season` drops replies whose people have died.
+- **Memories.** `Happening.folk` are the townsfolk it touched, and `Does.kind` says whether they remember it kindly.
+
+`StoryEventsTest` lives 24 seasons over five seeded histories: 5.2 events a season in a busy town; 41 strikes, each
+with its sign a season before. Not yet: freeing a prisoner with leverage (R10's prisoners are not in the ledger).
+`EventBudget` (landed separately for #1698) keeps the same one-a-day, quiet-after-loud and one-plot-a-season rules
+as a per-player state; `Storyteller.day` keeps them in the `Diary`. Play should wire one of them, not both.
+
 ### Questlines from events
 
 An event left open, or answered in a way that opens a road, becomes a questline through the director's archetypes. A
@@ -594,7 +629,8 @@ wired in.
    [#1697](https://github.com/cybersicilian/exilecraft/issues/1697), landed 2026-12-01 (§ Events, Built).
 10. **Events and letters you answer**: the event catalogue and budget, `Words.letter` with replies, gatherings,
     reactions to deeds. Done when a season of events stays in budget and one letter is answered in game.
-    [#1698](https://github.com/cybersicilian/exilecraft/issues/1698)
+    [#1698](https://github.com/cybersicilian/exilecraft/issues/1698), pure rules landed 2026-12-02 (§ Events, Built);
+    play is left
 11. **Road encounters**: scenes on Via Romana roads from the season's ledger. Done when a road shows two kinds in
     game. [#1699](https://github.com/cybersicilian/exilecraft/issues/1699)
 12. **The DF yardstick** (`tools/df-yardstick/`): any time, beside the others. Done when it prints its three tables for

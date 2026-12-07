@@ -31,7 +31,8 @@ class PrivilegedTest {
         assertEquals("exile_wilderness:grove_of_einhar", grove.biome());
         assertEquals("privileged:grove_of_einhar", grove.owner());
         assertEquals("privileged/grove", grove.recordKind());
-        assertTrue(grove.radius() <= 300, "inside the home land the globe lifts round the Foundry (boundary_sea.home)");
+        assertEquals(64, grove.radius(), "Ian, 2026-12-03: the Grove is only about a 64-block radius");
+        assertEquals("exile_frontier:grove_leaving", grove.leaving(), "Ian, 2026-12-03: a scene on first leaving it");
     }
 
     @Test

@@ -1,0 +1,24 @@
+{
+ "glob": {
+  "material": "slag",
+  "finish": [
+   "cracks"
+  ]
+ },
+ "glob_core": {
+  "material": "ember",
+  "finish": [
+   "hot"
+  ]
+ },
+ "glob_crust": {
+  "material": "slag",
+  "finish": [
+   "cracks"
+  ]
+ },
+ "glob_drip": {
+  "material": "ember",
+  "finish": []
+ }
+}

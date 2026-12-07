@@ -1,23 +1,36 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
-    "a": {
+    "A": {
       "item": "ae2:annihilation_core"
     },
-    "b": {
-      "tag": "c:ingots/iron"
+    "M": {
+      "item": "create:precision_mechanism"
     },
-    "c": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "p": {
       "item": "create:mechanical_piston"
     }
   },
   "pattern": [
-    " a ",
-    "bcb"
+    "S A S",
+    " pMp "
   ],
   "result": {
     "count": 1,
     "id": "ae2:import_bus"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

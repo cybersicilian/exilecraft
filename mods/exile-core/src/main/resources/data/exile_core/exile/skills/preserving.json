@@ -1,6 +1,7 @@
 {
   "skill": "preserving",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Preserving. Food goes bad. You've decided to fight time itself.",
   "trained_by": "smoking and drying food",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "preserving.spoilage_food_preserved",
       "at99": 0.3,
-      "text": "less spoilage on food you preserved"
-    },
-    {
-      "stat": "preserving.smoker_drying_rack",
-      "at99": 0.3,
-      "text": "smoker and drying-rack speed"
+      "text": "less spoilage on food you preserved",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "brine",
           "name": "Brine",
           "text": "a pail of salt water cures fish as they sit in it",
-          "level": 15
+          "level": 5,
+          "needs": "a pail of salt water",
+          "how": "Put fish in a pail of salt water to cure them."
         },
         {
           "id": "jerky",
           "name": "Jerky",
           "text": "meat you smoke weighs almost nothing in your pack",
-          "level": 30
+          "level": 25,
+          "needs": "a smoker",
+          "how": "Smoke meat to make jerky that weighs almost nothing in your pack."
         },
         {
           "id": "waxed_rind",
           "name": "Waxed Rind",
           "text": "cheese and sausage you've waxed keep hung in any room",
-          "level": 50
+          "level": 40,
+          "needs": "wax",
+          "how": "Wax cheese and sausage so they keep hung in any room."
         },
         {
           "id": "cut_away",
           "name": "Cut Away",
           "text": "trim the turned part off spoiling food and keep the rest",
-          "level": 70
+          "level": 65,
+          "needs": "a knife",
+          "how": "Trim the turned part off spoiling food to keep the rest."
         },
         {
           "id": "siege_stores",
           "name": "Siege Stores",
           "text": "a full larder you stocked feeds the town through a siege, and no townsfolk go hungry while it lasts",
-          "level": 90
+          "level": 90,
+          "needs": "a full larder",
+          "how": "Works by itself: a full larder you stocked feeds the town through a siege."
         }
       ]
     }

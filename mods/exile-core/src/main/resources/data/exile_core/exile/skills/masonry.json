@@ -1,6 +1,8 @@
 {
   "skill": "masonry",
   "area": "odd",
+  "importance": 3,
+  "foundation": "construction",
   "discovered": "New skill: Masonry. Rock, but more so.",
   "trained_by": "cutting stone at the stonecutter and other masonry stations",
   "stations": "None",
@@ -12,12 +14,9 @@
     {
       "stat": "masonry.stonecutter_output",
       "at99": 0.3,
-      "text": "stonecutter output"
-    },
-    {
-      "stat": "masonry.stone_walls_cut",
-      "at99": 0.3,
-      "text": "stone walls you cut take Breachers longer"
+      "text": "stonecutter output",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +46,41 @@
           "id": "slab_split",
           "name": "Slab Split",
           "text": "strike a stone block along its grain and it splits into two slabs",
-          "level": 15
+          "level": 5,
+          "needs": "a chisel",
+          "how": "Break a stone block with a chisel in your off hand and it splits into two of its slabs."
         },
         {
           "id": "seam_read",
           "name": "Seam Read",
           "text": "see the size of a stone seam before you quarry it",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: you see the size of a stone seam before you quarry it."
         },
         {
           "id": "mortar",
           "name": "Mortar",
           "text": "pistons can't push a wall you've mortared",
-          "level": 50
+          "level": 40,
+          "needs": "mortar",
+          "how": "Mortar a wall so pistons can't push it."
         },
         {
           "id": "hollow_knock",
           "name": "Hollow Knock",
           "text": "knock on a stone wall and hear the hidden rooms and passages behind it",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Knock on a stone wall to hear hidden rooms and passages behind it."
         },
         {
           "id": "living_rock",
           "name": "Living Rock",
           "text": "a wall you built mends one block a night from its own rubble",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: a wall you built mends one block a night from its own rubble."
         }
       ]
     }

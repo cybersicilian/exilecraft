@@ -40,14 +40,13 @@
           "name": "minecraft:rabbit_stew"
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
-          "weight": 6
+          "type": "minecraft:item",
+          "weight": 6,
+          "name": "minecraft:amethyst_shard"
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/copper",
+          "name": "c:nuggets/copper",
           "expand": true,
           "weight": 8
         }
@@ -66,8 +65,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy"
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
         }
       ],
       "conditions": [
@@ -87,9 +87,8 @@
       },
       "entries": [
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 1
         }
       ],
@@ -108,7 +107,7 @@
       "entries": [
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/copper",
+          "name": "c:nuggets/copper",
           "expand": true
         }
       ],

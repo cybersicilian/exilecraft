@@ -1,0 +1,18 @@
+{
+  "_note": "The grow room (#2382, docs/food-late.md): where the sky fails a crop on farmland, it grows only in a closed room lit by grow lights (#exile_core:grow_lights). sunless: dimensions the sky never lights. vacuum: airless dimensions, where every crop (plants of the dark too) grows only in a room that passes the clean room's SEALED test, and a home scores only when sealed (#1075; the Rocketnautics ids are unverified against the jar). min_sky_light: sky light at the crop under which it needs the room (underground, low sun; draft). floor_per_lamp: floor columns one lit grow light covers (draft). shows: the ghost cued over a failing crop, per test.",
+  "sunless": [
+    "deeperdarker:otherside",
+    "minecraft:the_end"
+  ],
+  "vacuum": [
+    "rocketnautics:moon",
+    "rocketnautics:deep_space"
+  ],
+  "min_sky_light": 10,
+  "floor_per_lamp": 16,
+  "shows": {
+    "lit": "minecraft:glowstone",
+    "sealed": "minecraft:iron_door",
+    "filtered": "create:encased_fan"
+  }
+}

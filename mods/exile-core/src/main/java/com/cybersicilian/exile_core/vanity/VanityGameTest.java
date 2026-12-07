@@ -28,7 +28,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The inventory gains the vanity and dye slots without moving vanilla's, and so does survival's; vanity shows over
- * armour; a banner becomes a cloak.
+ * armour unless its row is hidden; the places beside the armour take their own clothes; a banner becomes a cloak, and
+ * shears recut it.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -101,6 +102,40 @@ public final class VanityGameTest {
         helper.assertFalse(Vanity.fits(Place.CAPE, look, player), "a helmet is not a cape");
         helper.assertFalse(Vanity.fits(Place.HEAD, cloak, player), "a cloak is not a hat");
         helper.assertFalse(Vanity.fits(Place.FEET, look, player), "a helmet is not boots");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aHiddenRowShowsNothingAndBesidePlacesTakeTheirClothes(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        VanityItems items = player.getData(Vanity.ITEMS.get());
+        ItemStack worn = new ItemStack(Items.IRON_HELMET);
+        items.toggle(Place.HEAD);
+        helper.assertTrue(Vanity.shown(player, EquipmentSlot.HEAD, worn).isEmpty(), "a hidden head row hides the helmet too");
+        items.toggle(Place.HEAD);
+        helper.assertTrue(Vanity.shown(player, EquipmentSlot.HEAD, worn) == worn, "shown again");
+        ItemStack monocle = new ItemStack(BuiltInRegistries.ITEM.get(Vanity.id("clothes/monocle")));
+        helper.assertTrue(Vanity.fits(Place.FACE, monocle, player), "a monocle goes on the face");
+        helper.assertFalse(Vanity.fits(Place.WAIST, monocle, player), "a monocle is not a belt");
+        helper.assertFalse(Vanity.fits(Place.NECK, worn, player), "a helmet is not a necklace");
+        items.set(Place.FACE.ordinal(), monocle);
+        items.toggle(Place.FACE);
+        helper.assertTrue(Vanity.worn(player, Place.FACE).isEmpty() && items.get(Place.FACE) == monocle,
+                "a hidden face row is still worn, only not shown");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void shearsRecutACloakAndAreKept(GameTestHelper helper) {
+        ItemStack cloak = CloakItem.of(DyeColor.RED);
+        CloakCutRecipe recipe = new CloakCutRecipe(CraftingBookCategory.EQUIPMENT);
+        CraftingInput input = CraftingInput.of(2, 1, List.of(cloak, new ItemStack(Items.SHEARS)));
+        helper.assertTrue(recipe.matches(input, helper.getLevel()), "cloak + shears matches");
+        ItemStack cut = recipe.assemble(input, helper.getLevel().registryAccess());
+        helper.assertTrue(CloakItem.cut(cut) == CloakItem.cut(cloak).next(), "the next cut");
+        helper.assertTrue(CloakItem.color(cut) == DyeColor.RED, "the cloak keeps its colour");
+        helper.assertTrue(recipe.getRemainingItems(input).get(1).is(Items.SHEARS), "the shears are kept");
+        helper.assertFalse(recipe.matches(CraftingInput.of(1, 1, List.of(cloak)), helper.getLevel()), "no shears, no cut");
         helper.succeed();
     }
 

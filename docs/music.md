@@ -44,7 +44,9 @@ carry the energy.
   fade, so loops can be cut.
 - **Append the group's house tail** (next section) to every Style, word for word.
 - **On Suno v6** (the score's model, rule 6): use Advanced mode. It has no Instrumental switch, so every Style starts
-  `instrumental` and Lyrics holds only the bracketed Shape; Exclude Styles is under More Options. Download WAV.
+  `instrumental` and Lyrics holds only the bracketed Shape; Exclude Styles is under More Options. Download WAV;
+  when its WAV won't prepare, the M4A (Opus, about 140 kbps) will do, noted as the cue sheet's `source`, until a WAV
+  replaces it.
 - Default Shape for an ambient track: `[Intro] [Theme] [Breakdown] [Theme] [Outro]`. For a boss:
   `[Intro: tell] [Phase 1] [Build] [Phase 2] [Break] [Phase 3] [End: hard stop]`. For an ambient bed:
   `[Intro] [Drift] [Drift] [Outro]`.
@@ -269,6 +271,7 @@ needs nothing new.
 | B20 | The Hollow Star | Finale | 3 | 5:00 | Toll against Draw; four phases |
 | B21 | The Echoes | Afterlight | 3 | 3:30 | The Toll remembered, out of order |
 | B22 | The Archon | Afterlight | 3 | 4:00 | The title theme as a march, sung |
+| B23 | Vohr Ym Terat | 9 side | 3 | 3:00 | A danse macabre on a music box that winds down |
 
 ### A: Ambient beds
 
@@ -719,6 +722,11 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Style: `epic final boss, 132 bpm, D minor, the title melody as a grand march, full orchestra and choir, tower bells, pulse synths, a scholar who wants to ring every star down, majestic and terrifying, ends on a single bell`
 - Exclude: `EDM, rock, pop`
 - Lyrics: `[Intro: bell] [March: choir "ah"] [Build] [Choir: "oh"] [Climax: full] [Outro: single bell]`
+
+**B23 Vohr Ym Terat**
+- Style: `instrumental, gothic boss battle, 90 bpm, B minor, a danse macabre waltz led by a music box and harpsichord, pizzicato strings, theatre organ, low brass swells, a lone wordless soprano, the music holds its breath before every strike, stretched and uncanny, a masked white dancer of death with a scythe`
+- Exclude: `vocals with words, EDM, rock`
+- Shape: `[Intro: music box, four bars] [Act 1: waltz] [Lights out: silence, one clap] [Act 2: full waltz, faster] [Outro: the music box winds down and stops]`
 
 ### A: Ambient beds
 

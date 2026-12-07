@@ -2,7 +2,7 @@
   "entity": "goety:haunted_armor",
   "kind": "monster",
   "act": 5,
-  "level": 42,
+  "level": 420,
   "habitat": [
     "goety:crypt",
     "goety:crypt_boss",

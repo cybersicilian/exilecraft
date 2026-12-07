@@ -2,6 +2,7 @@
 
 mod beasts;
 mod claims;
+mod court;
 mod ctx;
 mod founding;
 mod heirs;
@@ -44,10 +45,11 @@ pub enum Step {
     Making,
     Places,
     Telling,
+    Court,
 }
 
 impl Step {
-    pub const ALL: [Step; 16] = [
+    pub const ALL: [Step; 17] = [
         Self::Vitals,
         Self::Plots,
         Self::Tithe,
@@ -64,6 +66,7 @@ impl Step {
         Self::Making,
         Self::Places,
         Self::Telling,
+        Self::Court,
     ];
 
     pub fn run(self, x: &mut Ctx) {
@@ -84,6 +87,7 @@ impl Step {
             Self::Making => making::run(x),
             Self::Places => places::run(x),
             Self::Telling => telling::run(x),
+            Self::Court => court::run(x),
         }
     }
 }

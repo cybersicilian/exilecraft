@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:hovering_hurricane",
   "kind": "monster",
   "act": 3,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "legendary_monsters:cloudy_temple"
   ],

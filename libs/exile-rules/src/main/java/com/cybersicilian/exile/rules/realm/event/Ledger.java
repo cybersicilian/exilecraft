@@ -28,6 +28,8 @@ public final class Ledger {
     private final TreeMap<Integer, Site> sites = new TreeMap<>();
     private final TreeMap<Integer, Beast> beasts = new TreeMap<>();
     private final TreeMap<Integer, Plot> plots = new TreeMap<>();
+    private final TreeMap<String, Seat> seats = new TreeMap<>();
+    private final TreeMap<String, CompanyHouse> companies = new TreeMap<>();
     private final DeJure deJure;
 
     private Ledger(RealmState s) {
@@ -48,6 +50,8 @@ public final class Ledger {
         s.sites().forEach(x -> sites.put(x.id().v(), x));
         s.beasts().forEach(b -> beasts.put(b.id().v(), b));
         s.plots().forEach(p -> plots.put(p.id().v(), p));
+        s.seats().forEach(x -> seats.put(x.character(), x));
+        s.companies().forEach(x -> companies.put(x.company(), x));
     }
 
     public static Ledger of(RealmState s) {
@@ -59,7 +63,8 @@ public final class Ledger {
                 List.copyOf(people.values()), List.copyOf(lineages.values()), List.copyOf(claims.values()),
                 List.copyOf(grudges.values()), List.copyOf(wars.values()), List.copyOf(pacts.values()),
                 List.copyOf(pending.values()), List.copyOf(artifacts.values()), List.copyOf(sites.values()),
-                List.copyOf(beasts.values()), List.copyOf(plots.values()), deJure);
+                List.copyOf(beasts.values()), List.copyOf(plots.values()), deJure, List.copyOf(seats.values()),
+                List.copyOf(companies.values()));
     }
 
     /** Ends the season: the turn advances and pacts past their term lapse. */
@@ -176,7 +181,10 @@ public final class Ledger {
             case ArtifactMoved m -> artifacts.computeIfPresent(m.artifact().v(),
                     (k, a) -> a.moved(m.to(), m.lostAt(), m.head().site(), e.cause()));
             case EpithetEarned ep -> person(ep.person(), p -> p.withEpithet(ep.epithet()));
-            case HouseEnded h -> houses.computeIfPresent(h.house().v(), (k, x) -> x.ended(turn));
+            case HouseEnded h -> {
+                houses.computeIfPresent(h.house().v(), (k, x) -> x.ended(turn));
+                companies.values().removeIf(c -> c.house().equals(h.house()));
+            }
             case HouseRaised r -> {
                 houses.put(r.house().id().v(), r.house());
                 people.put(r.founder().id().v(), r.founder());
@@ -215,6 +223,18 @@ public final class Ledger {
             case PlotFound f -> plots.remove(f.plot().v());
             case PlotAbandoned a -> plots.remove(a.plot().v());
             case Drifted d -> drift(d);
+            case CompanyRaised r -> {
+                houses.put(r.house().id().v(), r.house());
+                companies.put(r.company(), new CompanyHouse(r.company(), r.house().id()));
+                bump(r.house().id().v());
+            }
+            case PlayerSeated p -> {
+                people.put(p.person().id().v(), p.person());
+                seats.put(p.seat().character(), p.seat());
+                bump(p.person().id().v());
+            }
+            case HouseJoined j -> person(j.person(), p -> p.inHouse(j.to()));
+            case Chartered c -> put(c.barony());
         }
     }
 

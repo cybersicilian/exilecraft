@@ -241,20 +241,20 @@
           "weight": 10
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true,
+          "weight": 10,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
+                "min": 1,
+                "max": 5
+              }
             }
-          ],
-          "name": "kaleidoscope_cookery:oil",
-          "weight": 10
+          ]
         },
         {
           "type": "minecraft:item",
@@ -353,24 +353,20 @@
           "weight": 8
         },
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "kaleidoscope_cookery:recipe_randomly"
-            }
-          ],
-          "name": "kaleidoscope_cookery:recipe_item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true,
           "weight": 8
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/zinc",
+          "name": "c:ingots/brass",
           "expand": true,
           "weight": 5
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/tin",
+          "name": "c:ingots/iron",
           "expand": true,
           "weight": 5
         }

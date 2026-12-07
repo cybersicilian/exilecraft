@@ -1,6 +1,7 @@
 {
   "skill": "dyeing",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Dyeing. Your hands are blue. They will be blue for some time.",
   "trained_by": "dyeing cloth, wool, leather, glass and banners",
   "stations": "None",
@@ -11,13 +12,10 @@
   "bonuses": [
     {
       "stat": "dyeing.dye_used",
-      "at99": 0.3,
-      "text": "less dye used"
-    },
-    {
-      "stat": "dyeing.dyed_cloth_sells",
-      "at99": 0.3,
-      "text": "dyed cloth sells for more"
+      "at99": 0.4,
+      "text": "chance a dyeing craft hands back one ingredient",
+      "kind": "save",
+      "outputs": "#c:dyed"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "wash_out",
           "name": "Wash Out",
           "text": "wash anything dyed back to its base colour in a cauldron",
-          "level": 15
+          "level": 5,
+          "needs": "a cauldron",
+          "how": "Use a dyed block or bed on a water cauldron: the stack washes back to its base colour for one level of water."
         },
         {
           "id": "dip",
           "name": "Dip",
           "text": "dye a whole stack at once",
-          "level": 30
+          "level": 25,
+          "needs": "a dye vat",
+          "how": "Dip a whole stack at once."
         },
         {
           "id": "banner_mark",
           "name": "Banner Mark",
           "text": "a banner you design flies as your group's mark, and allies see it on their maps",
-          "level": 50
+          "level": 40,
+          "needs": "a banner",
+          "how": "Design a banner; it flies as your group's mark and allies see it on their maps."
         },
         {
           "id": "camouflage",
           "name": "Camouflage",
           "text": "cloth dyed to a biome's colours hides you a little there",
-          "level": 70
+          "level": 65,
+          "needs": "cloth dyed to the biome",
+          "how": "Wear cloth dyed to a biome's colours to be hidden a little there."
         },
         {
           "id": "colourfast",
           "name": "Colourfast",
           "text": "gear you dye keeps its colour through every repair and reforge",
-          "level": 90
+          "level": 90,
+          "needs": "dyed gear",
+          "how": "Works by itself: gear you dye keeps its colour through every repair and reforge."
         }
       ]
     }

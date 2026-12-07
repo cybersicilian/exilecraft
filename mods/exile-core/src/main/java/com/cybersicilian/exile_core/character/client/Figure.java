@@ -133,13 +133,17 @@ final class Figure {
 
     /** A character standing whole in a cell {@code h} pixels tall: the world and server lists' cards ({@link SlotStrip}). */
     static void standing(GuiGraphics g, Appearance look, String species, int x, int y, int w, int h) {
-        cell(g, look, Draft.kit().form(species).build(), View.BODY, x, y, w, h);
+        cell(g, look, Draft.kit().build(species, look), View.BODY, x, y, w, h);
     }
 
     /** The portraits are the kit's: forgotten when it reloads. */
     static void forgetPortraits() { PORTRAITS.clear(); }
 
     private static void cell(GuiGraphics g, Appearance look, Build build, View v, int x, int y, int w, int h) {
+        if (!SleeperSkins.ready(look)) {   // baked in a later frame: the dotted slot until then
+            Icon.SLOT.draw(g, x + (w - Icon.SIZE) / 2, y + (h - Icon.SIZE) / 2);
+            return;
+        }
         float px = h * v.zoom;
         g.enableScissor(x, y, x + w, y + h);
         draw(g, body(look, null), build, Map.of(), x + w / 2f, y + h / 2f + (v == View.BODY ? v.middle : v.middle - build.neck() / 17) * px, px,
@@ -151,6 +155,7 @@ final class Figure {
                              float headYaw, float headPitch, float age) {
         PlayerModel<LivingEntity> model = model(b.slim());
         pose(model, build, age, headYaw, headPitch);
+        if (Legless.of(b.shapes())) Legless.hide(model);
         PoseStack pose = g.pose();
         pose.pushPose();
         pose.translate(cx, feetY, 150);
@@ -180,8 +185,9 @@ final class Figure {
                 age, 0, false, light, overlay);
         ItemStack cloak = clothes.getOrDefault(Place.CAPE, ItemStack.EMPTY);
         FeatureLayer.draw(pose, buffer, model, b.shapes(), b.slim(), new FeatureLayer.Hidden(
-                ClothesLayer.coversCrown(clothes.getOrDefault(Place.HEAD, ItemStack.EMPTY)), !cloak.isEmpty()), age, 0, light, overlay);
-        clothes.values().forEach(s -> ClothesLayer.draw(pose, buffer, model, s, b.slim(), age, 0, light));
+                ClothesLayer.coversCrown(clothes.getOrDefault(Place.HEAD, ItemStack.EMPTY)), !cloak.isEmpty()), age, 0, light, overlay,
+                ClothesLayer.shapes(clothes.values()));
+        clothes.values().forEach(s -> ClothesLayer.draw(pose, buffer, model, s, b.slim(), age, 0, light, b.shapes()));
         if (!cloak.isEmpty()) CloakLayer.still(pose, buffer, light, cloak);
     }
 

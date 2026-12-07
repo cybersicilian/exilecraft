@@ -1,6 +1,7 @@
 {
   "skill": "plundering",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Plundering. Yo ho, et cetera.",
   "trained_by": "taking goods from the stores of hostile factions and towns at war with yours",
   "stations": "None",
@@ -12,12 +13,8 @@
     {
       "stat": "plundering.plunder_store",
       "at99": 0.3,
-      "text": "plunder in a store"
-    },
-    {
-      "stat": "plundering.slow_full_sack",
-      "at99": 0.3,
-      "text": "less slow from a full sack"
+      "text": "plunder in a store",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +44,41 @@
           "id": "grab_and_go",
           "name": "Grab and Go",
           "text": "open a camp's store with foes near and what fits tips straight into your pack",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Open a hostile camp's store with foes near and what fits goes straight into your pack."
         },
         {
           "id": "load_up",
           "name": "Load Up",
           "text": "plunder taken beside your chest boat, chest minecart or pack animal goes straight into it",
-          "level": 30
+          "level": 25,
+          "needs": "a chest boat, chest minecart or pack animal",
+          "how": "Take plunder from a store beside your chest boat, chest minecart or pack animal."
         },
         {
           "id": "divide_the_spoils",
           "name": "Divide the Spoils",
           "text": "plunder you carry off splits evenly with groupmates within 16 blocks",
-          "level": 50
+          "level": 40,
+          "needs": "a group",
+          "how": "Carry plunder off with groupmates within 16 blocks and it splits evenly."
         },
         {
           "id": "trophy",
           "name": "Trophy",
           "text": "take a camp's or ship's banner; while it hangs in your hall, that faction raids your town less",
-          "level": 70
+          "level": 65,
+          "needs": "a banner",
+          "how": "Take a camp's or ship's banner and hang it in your hall to cut that faction's raids."
         },
         {
           "id": "dread_name",
           "name": "Dread Name",
           "text": "a faction you've plundered three times abandons a camp when you ride up, leaving its stores",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: a faction you've plundered three times abandons a camp when you ride up, leaving its stores."
         }
       ]
     }

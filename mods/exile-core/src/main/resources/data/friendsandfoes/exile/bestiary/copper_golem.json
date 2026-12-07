@@ -2,7 +2,7 @@
   "entity": "friendsandfoes:copper_golem",
   "kind": "creature",
   "act": 1,
-  "level": 10,
+  "level": 100,
   "habitat": [
     "minecraft:overworld"
   ],

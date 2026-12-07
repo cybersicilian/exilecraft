@@ -32,7 +32,11 @@ public final class Shrouded {
         NeoForge.EVENT_BUS.addListener(Shrouded::onVisibility);
     }
 
+    /** Players only (#2261): the event fires for every targeting check on any living thing. */
     static void onVisibility(LivingEvent.LivingVisibilityEvent event) {
+        if (!(event.getEntity() instanceof net.minecraft.world.entity.player.Player)) {
+            return;
+        }
         if (hidden(event.getEntity())) {
             event.modifyVisibility(SEEN);
         }

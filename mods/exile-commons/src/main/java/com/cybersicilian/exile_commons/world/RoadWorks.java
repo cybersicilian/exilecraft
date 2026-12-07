@@ -32,7 +32,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * with lengths counted on the ground the map stands for: {@code ExileServices.surface});
  * as {@link Transport} lays a road, this paves the route three blocks wide in the chunks that are loaded (gaps fill
  * when their chunks next load), with plank bridges over water; a finished road is charted on the {@link #network}
- * with a signpost at each town; and a road a player charted between two towns makes their link a road at once. Each
+ * with a signpost at each town; and a road a player charted between two towns makes their link a road at once, with
+ * our signpost (a coach stop) put up at each town end as it loads. Each
  * route is read for open sea as it is planned ({@link RoutePlanner#crossesSea}, #1950): a link across the sea is a sea
  * lane, which boats carry and nobody paves.
  * Runs from {@link DailyTick} once a minute and after each day.
@@ -82,6 +83,8 @@ public final class RoadWorks {
         int paved = pave(level, link, budget);
         if (!link.charted && link.built == Transport.Kind.ROAD && link.paved.cardinality() >= link.route.size()) {
             chart(level, link, a, b);
+        } else if (link.charted && (link.signA == Transport.Link.NO_SIGN || link.signB == Transport.Link.NO_SIGN)) {
+            signposts(level, link, a, b); // a player charted it: only ours are charted with both signposts up
         }
         return paved;
     }
@@ -146,6 +149,7 @@ public final class RoadWorks {
                     || !level.isLoaded(new BlockPos(link.route.x(nx), 0, link.route.z(nx)))) continue;
             paveSegment(level, link.route.x(i), link.route.z(i), link.route.x(nx), link.route.z(nx));
             link.paved.set(i);
+            heights(link)[i] = ground(level, link.route.x(i), link.route.z(i));
             done++;
         }
         return done;
@@ -181,32 +185,77 @@ public final class RoadWorks {
         return state.is(BlockTags.DIRT) || state.is(BlockTags.SAND) || state.is(Blocks.GRAVEL) || state.is(Blocks.DIRT_PATH);
     }
 
-    private static BlockState surface() {
+    /** The road surface town roads are paved with (a district road's too, #2446). */
+    public static BlockState surface() {
         return BuiltInRegistries.BLOCK.getOptional(SURFACE).map(Block::defaultBlockState)
                 .orElse(Blocks.DIRT_PATH.defaultBlockState());
     }
 
-    /** Charts the finished road, with a signpost at each end naming the town it stands in. */
+    /** The link's height per route point, made (all unread) when first asked for. */
+    static int[] heights(Transport.Link link) {
+        if (link.heights == null || link.heights.length != link.route.size()) {
+            link.heights = new int[link.route.size()];
+            java.util.Arrays.fill(link.heights, Transport.Link.NO_HEIGHT);
+        }
+        return link.heights;
+    }
+
+    private static int ground(ServerLevel level, int x, int z) {
+        return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+    }
+
+    private static boolean loaded(ServerLevel level, int x, int z) {
+        return level.isLoaded(new BlockPos(x, 0, z));
+    }
+
+    /**
+     * Charts the finished road, with a signpost at each end naming the town it stands in. Each end's signpost goes up
+     * when that end is loaded, and each point's height is read when its chunk is (paving reads it too), so the road is
+     * charted once both are known, never needing both towns loaded at once (2026-12-05: they are a road's length
+     * apart, more than any one player's view).
+     */
     private static void chart(ServerLevel level, Transport.Link link, SettlementData.Town a, SettlementData.Town b) {
         Route r = link.route;
-        if (!level.isLoaded(new BlockPos(r.x(0), 0, r.z(0))) || !level.isLoaded(new BlockPos(r.x(r.size() - 1), 0, r.z(r.size() - 1)))) {
-            return; // both ends must be in loaded chunks to set their signposts
+        int[] h = heights(link);
+        int last = r.size() - 1;
+        signposts(level, link, a, b);
+        boolean known = true;
+        for (int i = 0; i <= last; i++) {
+            if (h[i] != Transport.Link.NO_HEIGHT) continue;
+            if (loaded(level, r.x(i), r.z(i))) h[i] = ground(level, r.x(i), r.z(i));
+            else known = false;
         }
+        if (!known || link.signA == Transport.Link.NO_SIGN || link.signB == Transport.Link.NO_SIGN) return;
         List<BlockPos> points = new ArrayList<>(r.size());
-        for (int i = 0; i < r.size(); i++) {
-            points.add(new BlockPos(r.x(i), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, r.x(i), r.z(i)), r.z(i)));
-        }
-        Optional<BlockPos> signA = signpost(level, points.get(0), a.settlement.name);
-        Optional<BlockPos> signB = signpost(level, points.get(points.size() - 1), b.settlement.name);
-        if (signA.isEmpty() || signB.isEmpty()) return;
-        network.chart(level, points, new RoadNetwork.End(a.settlement.name, signA.get()),
-                new RoadNetwork.End(b.settlement.name, signB.get()));
+        for (int i = 0; i <= last; i++) points.add(new BlockPos(r.x(i), h[i], r.z(i)));
+        network.chart(level, points, new RoadNetwork.End(a.settlement.name, BlockPos.of(link.signA)),
+                new RoadNetwork.End(b.settlement.name, BlockPos.of(link.signB)));
         link.charted = true;
     }
 
+    /**
+     * Puts up whichever of the road's two signposts is missing, each when its end is loaded: a road the towns built as
+     * it is charted, and a road a player charted between two towns the next time each town end loads, so it is a
+     * coach stop too ({@link Coaches}, #2330). The route runs from town a's end.
+     */
+    private static void signposts(ServerLevel level, Transport.Link link, SettlementData.Town a,
+                                  SettlementData.Town b) {
+        Route r = link.route;
+        int last = r.size() - 1;
+        if (link.signA == Transport.Link.NO_SIGN && loaded(level, r.x(0), r.z(0))) {
+            link.signA = signpost(level, new BlockPos(r.x(0), ground(level, r.x(0), r.z(0)), r.z(0)), a.settlement.name)
+                    .map(BlockPos::asLong).orElse(Transport.Link.NO_SIGN);
+        }
+        if (link.signB == Transport.Link.NO_SIGN && loaded(level, r.x(last), r.z(last))) {
+            link.signB = signpost(level, new BlockPos(r.x(last), ground(level, r.x(last), r.z(last)), r.z(last)),
+                    b.settlement.name).map(BlockPos::asLong).orElse(Transport.Link.NO_SIGN);
+        }
+    }
+
     /** A standing sign beside the road's end point, with the town's name on it. */
-    private static Optional<BlockPos> signpost(ServerLevel level, BlockPos end, String town) {
+    public static Optional<BlockPos> signpost(ServerLevel level, BlockPos end, String town) {
         for (BlockPos at : List.of(end.east(2), end.west(2), end.north(2), end.south(2))) {
+            if (!loaded(level, at.getX(), at.getZ())) continue;
             BlockPos ground = new BlockPos(at.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()), at.getZ());
             if (!level.getBlockState(ground).isAir() || !level.getBlockState(ground.below()).isSolid()) continue;
             int facing = Math.floorMod(Math.round((float) Math.toDegrees(Math.atan2(end.getX() - ground.getX(),

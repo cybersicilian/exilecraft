@@ -42,6 +42,26 @@ public final class Approach {
     }
 
     /**
+     * The side a nightly band musters on (#1911): the stretch its roles pull hardest toward among all eight, so a band
+     * finds the town's least-ready side as an invasion's later waves do; -1 when the edge wasn't read or every side
+     * pulls alike (the band keeps its own side then).
+     */
+    public static int weakest(List<Front> fronts, Map<RaidRole, Integer> points) {
+        if (fronts.size() != SIDES) return -1;
+        int best = -1;
+        double most = -1, least = Double.MAX_VALUE;
+        for (int s = 0; s < SIDES; s++) {
+            double p = pull(points, fronts.get(s));
+            least = Math.min(least, p);
+            if (p > most + EVEN) {
+                best = s;
+                most = p;
+            }
+        }
+        return most - least <= EVEN ? -1 : best;
+    }
+
+    /**
      * The side wave {@code wave} (from 0) strikes: the herald's (0) for the first; after it, not {@code last} (the side
      * the wave before came from), the side its {@code points} pull hardest among the town's {@code fronts} (eight, from
      * the herald's side; any other count is unread), ties going to the side met first stepping {@link #STEP} eighths at

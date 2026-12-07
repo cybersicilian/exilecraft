@@ -1,0 +1,9 @@
+# Exilecraft: crops stop out of season (Ian's card, 2026-12-06, #2390; docs/seasons.md). Only changed keys; GlitchCore
+# fills the rest. A lit grow room (#2382) or a glass greenhouse still grows a crop out of its season; wild plants stop
+# by Exile Core's own hook (Seasons.onWildGrow, #2361).
+[general]
+	#How crops behave when out of season.
+	#0 = Grow slowly
+	#1 = Can't grow
+	#2 = Break when trying to grow
+	out_of_season_crop_behavior = 1

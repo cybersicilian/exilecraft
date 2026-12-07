@@ -140,7 +140,7 @@ public final class RaiderRoles {
      * give no aim.
      */
     public static Map<RaidRole, BlockPos> aims(ServerLevel level, BlockPos center, double side) {
-        List<EdgeWalk.Reach> fan = WallSurvey.fan(level, center, side, WallSurvey.turrets(level, center));
+        List<EdgeWalk.Reach> fan = WallSurvey.fan(level, center, side, WallSurvey.armed(level, WallSurvey.turrets(level, center)));
         List<Front> fronts = fan.stream().map(EdgeWalk.Reach::front).toList();
         Map<RaidRole, BlockPos> out = new EnumMap<>(RaidRole.class);
         for (RaidRole r : RaidRole.values()) {

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "c:ingots/starsteel"
+  },
+  "material": "exile_tinkers:starsteel",
+  "needed": 1,
+  "value": 1
+}

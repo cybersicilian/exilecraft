@@ -40,7 +40,11 @@ public final class CharterItem extends BlockItem {
             if (result.consumesAction()) {
                 String name = customName != null ? customName.getString()
                         : context.getPlayer() != null ? Characters.name(context.getPlayer()) + "'s Town" : "Town";
-                data.found(level, context.getClickedPos(), name);
+                SettlementData.Town town = data.found(level, context.getClickedPos(), name);
+                if (town != null && context.getPlayer() != null) {   // its charterer's company seats here (#2309)
+                    town.charteredBy = Characters.id(context.getPlayer());
+                    data.setDirty();
+                }
                 Cue.done(level, context.getClickedPos());   // founded: the hall's charter stands
                 Item statue = BuiltInRegistries.ITEM.get(WAYSIDE_STATUE);
                 if (statue != Items.AIR) Block.popResource(level, context.getClickedPos().above(), new ItemStack(statue));

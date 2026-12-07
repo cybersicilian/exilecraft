@@ -44,16 +44,16 @@ public final class SkillsGameTest {
         for (Skill s : Skill.core()) {
             var def = SkillTable.def(s).orElse(null);
             if (def == null) { helper.fail("no table for " + s.id()); return; }
-            int nodes = def.constellation().nodes().size(); // a root and three branches of up to five (#1154)
-            if (nodes < 2 || nodes > 16) {
-                helper.fail(s.id() + " has " + nodes + " nodes, not a root and one to fifteen");
+            int nodes = def.constellation().nodes().size(); // a root and three branches of up to seven (#1154, tools/skills/ladder.py)
+            if (nodes < 2 || nodes > 22) {
+                helper.fail(s.id() + " has " + nodes + " nodes, not a root and one to twenty-one");
                 return;
             }
         }
         for (String old : List.of("blades", "blunt", "polearms", "defense")) {
             if (Skill.byId(old).isPresent()) { helper.fail(old + " is still a skill"); return; }
         }
-        if (SkillTable.backgrounds().size() != 27) { helper.fail("backgrounds: " + SkillTable.backgrounds().size()); return; }
+        if (SkillTable.backgrounds().size() < 30) { helper.fail("backgrounds: " + SkillTable.backgrounds().size()); return; }   // 30 first, more since (DCSS backgrounds)
         helper.succeed();
     }
 

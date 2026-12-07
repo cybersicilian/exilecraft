@@ -5,8 +5,9 @@ import java.util.Set;
 import javax.annotation.Nullable;
 
 /**
- * What the character at this client has met ({@link Met}), so what the Ledger can show them. Off until the server has
- * said, which a server without Exile Core never does.
+ * What the character at this client has met ({@link Met}), so what the Ledger can show them. Off (everything known) on
+ * a server without Exile Core, which never says; on one with it, nothing is known from joining until it has said
+ * ({@link #await}), so the Catalogue never shows the whole registry for the first moments of a session.
  */
 public final class Known {
     @Nullable
@@ -18,6 +19,13 @@ public final class Known {
         if (news.whole()) met = new HashSet<>();
         if (met == null) return;
         if (met.addAll(news.ids()) || news.whole()) Catalogue.reload();
+    }
+
+    /** Joined a server that keeps what is met: until its first word, nothing that is met is known. */
+    public static void await() {
+        if (met != null) return;
+        met = new HashSet<>();
+        Catalogue.reload();
     }
 
     public static void forget() {

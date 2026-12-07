@@ -17,33 +17,34 @@ import net.minecraft.world.level.material.Fluids;
 /**
  * Where the keep is drawn: keep coordinates ({@link KeepPlan}: x east, z south, y absolute) clipped to the chunk
  * being generated, with the few shapes the masons use. Every pick that varies is a hash of its position, so a block is
- * the same whichever chunk draws it.
+ * the same whichever chunk draws it. Shared by every one-copy structure drawn from a fixed plan, one piece per chunk
+ * column: Kaplan's Keep and the Stellar Cannon (world/cannon).
  */
-final class KeepCanvas {
-    static final BlockState AIR = Blocks.AIR.defaultBlockState();
+public final class KeepCanvas {
+    public static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
     private final WorldGenLevel level;
     private final BoundingBox box;
     private final BlockPos origin;
 
-    KeepCanvas(WorldGenLevel level, BoundingBox box, BlockPos origin) {
+    public KeepCanvas(WorldGenLevel level, BoundingBox box, BlockPos origin) {
         this.level = level;
         this.box = box;
         this.origin = origin;
     }
 
     /** Whether any column of r falls in this chunk. */
-    boolean touches(Rect r) {
+    public boolean touches(Rect r) {
         int x0 = box.minX() - origin.getX();
         int z0 = box.minZ() - origin.getZ();
         return r.maxX() >= x0 && r.minX() <= x0 + 15 && r.maxZ() >= z0 && r.minZ() <= z0 + 15;
     }
 
-    boolean touches(int cx, int cz, int r) {
+    public boolean touches(int cx, int cz, int r) {
         return touches(new Rect(cx - r, cx + r, cz - r, cz + r));
     }
 
-    void set(int x, int y, int z, BlockState s) {
+    public void set(int x, int y, int z, BlockState s) {
         BlockPos p = origin.offset(x, y, z);
         if (box.isInside(p)) {
             level.setBlock(p, s, 2);
@@ -54,17 +55,17 @@ final class KeepCanvas {
         }
     }
 
-    BlockState get(int x, int y, int z) {
+    public BlockState get(int x, int y, int z) {
         return level.getBlockState(origin.offset(x, y, z));
     }
 
-    boolean inside(int x, int z) {
+    public boolean inside(int x, int z) {
         BlockPos p = origin.offset(x, box.minY(), z);
         return p.getX() >= box.minX() && p.getX() <= box.maxX() && p.getZ() >= box.minZ() && p.getZ() <= box.maxZ();
     }
 
     /** Fills the box from (x0, y0, z0) to (x1, y1, z1), inclusive, with what {@code pick} chooses per block. */
-    void fill(int x0, int y0, int z0, int x1, int y1, int z1, Pick pick) {
+    public void fill(int x0, int y0, int z0, int x1, int y1, int z1, Pick pick) {
         int ax = Math.max(x0, box.minX() - origin.getX());
         int bx = Math.min(x1, box.maxX() - origin.getX());
         int az = Math.max(z0, box.minZ() - origin.getZ());
@@ -81,12 +82,12 @@ final class KeepCanvas {
         }
     }
 
-    void fill(int x0, int y0, int z0, int x1, int y1, int z1, BlockState s) {
+    public void fill(int x0, int y0, int z0, int x1, int y1, int z1, BlockState s) {
         fill(x0, y0, z0, x1, y1, z1, (x, y, z) -> s);
     }
 
     /** Lays rock under a column from just below y down to the first solid block (at most depth), so nothing floats. */
-    void found(int x, int y, int z, int depth, BlockState s) {
+    public void found(int x, int y, int z, int depth, BlockState s) {
         if (!inside(x, z)) {
             return;
         }
@@ -100,7 +101,7 @@ final class KeepCanvas {
     }
 
     /** Merlons along the top edge of a wall box: every other block on its rim, one course up. */
-    void crenels(Rect r, int y, Pick pick, IntPredicate skipX) {
+    public void crenels(Rect r, int y, Pick pick, IntPredicate skipX) {
         for (int x = r.minX(); x <= r.maxX(); x++) {
             for (int z = r.minZ(); z <= r.maxZ(); z++) {
                 boolean rim = x == r.minX() || x == r.maxX() || z == r.minZ() || z == r.maxZ();
@@ -112,13 +113,13 @@ final class KeepCanvas {
     }
 
     /** An eternal brazier: netherrack burning on a stone, as the Core's infiniburn allows. */
-    void brazier(int x, int y, int z) {
+    public void brazier(int x, int y, int z) {
         set(x, y, z, Blocks.NETHERRACK.defaultBlockState());
         set(x, y + 1, z, Blocks.FIRE.defaultBlockState());
     }
 
     /** A lava source that falls from (x, y, z); its flow is scheduled so it runs once the chunk is live. */
-    void lavaSource(int x, int y, int z) {
+    public void lavaSource(int x, int y, int z) {
         BlockPos p = origin.offset(x, y, z);
         if (box.isInside(p)) {
             level.setBlock(p, Blocks.LAVA.defaultBlockState(), 2);
@@ -127,7 +128,7 @@ final class KeepCanvas {
     }
 
     /** Hangs a chain from y up to the cavern roof (the first solid block, no higher than top). */
-    void chainUp(int x, int y, int z, int top) {
+    public void chainUp(int x, int y, int z, int top) {
         if (!inside(x, z)) {
             return;
         }
@@ -142,7 +143,7 @@ final class KeepCanvas {
     }
 
     /** Blocks within radius of the segment from a to b: arms, hafts, straps. */
-    void limb(double ax, double ay, double az, double bx, double by, double bz, double radius, Pick pick) {
+    public void limb(double ax, double ay, double az, double bx, double by, double bz, double radius, Pick pick) {
         int x0 = (int) Math.floor(Math.min(ax, bx) - radius);
         int x1 = (int) Math.ceil(Math.max(ax, bx) + radius);
         int y0 = (int) Math.floor(Math.min(ay, by) - radius);
@@ -162,11 +163,11 @@ final class KeepCanvas {
         });
     }
 
-    static BlockState axis(BlockState log, Direction.Axis a) {
+    public static BlockState axis(BlockState log, Direction.Axis a) {
         return log.hasProperty(BlockStateProperties.AXIS) ? log.setValue(BlockStateProperties.AXIS, a) : log;
     }
 
-    static BlockState facing(BlockState s, Direction d) {
+    public static BlockState facing(BlockState s, Direction d) {
         if (s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
             return s.setValue(BlockStateProperties.HORIZONTAL_FACING, d);
         }
@@ -174,7 +175,7 @@ final class KeepCanvas {
     }
 
     /** A position hash in [0, 100). */
-    static int roll(int x, int y, int z) {
+    public static int roll(int x, int y, int z) {
         int h = x * 73856093 ^ y * 83492791 ^ z * 19349663;
         h ^= h >>> 13;
         h *= 0x5bd1e995;
@@ -184,7 +185,7 @@ final class KeepCanvas {
 
     /** What a shape lays at one block; null leaves it as it is. */
     @FunctionalInterface
-    interface Pick {
+    public interface Pick {
         BlockState at(int x, int y, int z);
     }
 }

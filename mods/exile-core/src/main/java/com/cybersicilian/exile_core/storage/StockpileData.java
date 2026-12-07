@@ -45,6 +45,26 @@ public final class StockpileData extends SavedData {
     /** The live list, read-only, for the block-update path (no copy per update). */
     List<Stockpiles.Area> view() { return Collections.unmodifiableList(areas); }
 
+    /** Stockpiles by the chunks their ground overlaps, built on first use after a change (#2261: block updates ask). */
+    private Map<Long, List<Stockpiles.Area>> byChunk;
+
+    /** The stockpiles whose ground overlaps the chunk holding block column (x, z); empty for most of the world. */
+    List<Stockpiles.Area> near(int x, int z) {
+        if (areas.isEmpty()) return List.of();
+        if (byChunk == null) {
+            Map<Long, List<Stockpiles.Area>> index = new HashMap<>();
+            for (Stockpiles.Area a : areas) {
+                for (int cx = a.minX() >> 4; cx <= a.maxX() >> 4; cx++) {
+                    for (int cz = a.minZ() >> 4; cz <= a.maxZ() >> 4; cz++) {
+                        index.computeIfAbsent(net.minecraft.world.level.ChunkPos.asLong(cx, cz), k -> new ArrayList<>(1)).add(a);
+                    }
+                }
+            }
+            byChunk = index;
+        }
+        return byChunk.getOrDefault(net.minecraft.world.level.ChunkPos.asLong(x >> 4, z >> 4), List.of());
+    }
+
     private static long key(Stockpiles.Area a) { return block(a.stakeA()).asLong(); }
 
     /** How high this stockpile may grow when nothing is overhead. */
@@ -94,6 +114,7 @@ public final class StockpileData extends SavedData {
 
     public void add(Stockpiles.Area area, int cap) {
         areas.add(area);
+        byChunk = null;
         caps.put(key(area), Math.max(1, cap));
         byStake.put(block(area.stakeA()).asLong(), area);
         byStake.put(block(area.stakeB()).asLong(), area);
@@ -106,6 +127,7 @@ public final class StockpileData extends SavedData {
         Stockpiles.Area a = byStake.get(stake.asLong());
         if (a == null) return null;
         areas.remove(a);
+        byChunk = null;
         byStake.remove(block(a.stakeA()).asLong());
         byStake.remove(block(a.stakeB()).asLong());
         caps.remove(key(a));
@@ -119,6 +141,7 @@ public final class StockpileData extends SavedData {
         int i = areas.indexOf(old);
         if (i < 0) return false;
         areas.set(i, now);
+        byChunk = null;
         byStake.put(block(now.stakeA()).asLong(), now);
         byStake.put(block(now.stakeB()).asLong(), now);
         setDirty();

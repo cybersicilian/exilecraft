@@ -2,7 +2,7 @@
   "entity": "irons_spellbooks:ice_spider",
   "kind": "monster",
   "act": 2,
-  "level": 18,
+  "level": 180,
   "habitat": [
     "#c:is_snowy",
     "#c:is_icy",

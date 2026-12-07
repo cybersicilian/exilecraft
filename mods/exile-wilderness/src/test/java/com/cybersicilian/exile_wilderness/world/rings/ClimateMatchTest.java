@@ -72,4 +72,19 @@ class ClimateMatchTest {
         assertFalse(sharers.contains("snowy_plains"));
         assertEquals(List.of("wet_flats"), ClimateMatch.within(SWAMP, n.keySet(), n::get, ClimateMatch.FITS, 1));
     }
+
+    @Test
+    void paletteOnlyBiomesTakeTheirPlacesFirst() {
+        // #1659: an unseen biome with the slot's very climate scores 0 (own part doubled), so a palette-only biome on
+        // the slot's own ground, a little warmer, lost every place to such lookalikes and never appeared.
+        Niche unseen = new Niche(null, SWAMP.temperature(), SWAMP.downfall(), SWAMP.snowy());
+        Niche fen = new Niche(SWAMP.map(), SWAMP.temperature() - 0.4, SWAMP.downfall(), SWAMP.snowy());
+        Map<String, Niche> n = Map.of("lookalike_a", unseen, "lookalike_b", unseen, "fen", fen, "desert", DESERT);
+        List<String> names = List.of("desert", "fen", "lookalike_a", "lookalike_b");
+        assertEquals(List.of("lookalike_a", "lookalike_b"), ClimateMatch.within(SWAMP, names, n::get, ClimateMatch.FITS, 2));
+        assertEquals(List.of("fen", "lookalike_a"),
+                ClimateMatch.within(SWAMP, names, n::get, ClimateMatch.FITS, 2, "fen"::equals));
+        // Going first is no way past the reach: the desert stays out even when it is preferred.
+        assertFalse(ClimateMatch.within(SWAMP, names, n::get, ClimateMatch.FITS, 4, c -> true).contains("desert"));
+    }
 }

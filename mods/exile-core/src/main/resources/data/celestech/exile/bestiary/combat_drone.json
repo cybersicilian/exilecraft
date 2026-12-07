@@ -2,7 +2,7 @@
   "entity": "celestech:combat_drone",
   "kind": "creature",
   "act": 9,
-  "level": 45,
+  "level": 450,
   "habitat": [
     "minecraft:overworld"
   ],

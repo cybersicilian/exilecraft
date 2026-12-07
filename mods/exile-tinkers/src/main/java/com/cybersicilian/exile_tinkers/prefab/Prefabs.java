@@ -123,6 +123,7 @@ public final class Prefabs {
     public static void register(IEventBus modBus) {
         ITEMS.register(modBus);
         ToolPlans.register(PrefabPlans.INSTANCE);
+        com.cybersicilian.exile_tinkers.artefact.ArtefactPlans.register();   // crafted, found and bought Artefacts (#2485)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(PrefabPlans.INSTANCE));
         modBus.addListener(Prefabs::creativeTab);
         for (Set set : SETS) {

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
+import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile.rules.world.FeederTree;
@@ -21,6 +22,7 @@ import net.minecraft.nbt.Tag;
  * best kind they could have, then planned and built every day by {@link Transport}, and saved with the settlements.
  * Towns of one realm are joined whatever the distance (Ian, 2026-12-03): each feeds the town its realm's
  * {@link FeederTree} names, nearer the capital, by a realm road the nearer town builds ({@link Transport.Link#trunk}).
+ * Between realms, and for towns in no realm, links open only by reach (Ian's card, 2026-12-05: "By reach only").
  * Other mods read them through {@link SettlementData#links()} (Legends' roads send travelers along the ones in range).
  */
 public final class TownLinks {
@@ -30,6 +32,8 @@ public final class TownLinks {
     static final int ACT = 0;
     /** The profession whose people lay roads. */
     static final String BUILDER = "builder";
+    /** A town puts one hand on its road for every this many townsfolk, when it has fewer builders than that. */
+    static final int GANG_PER = 8;
 
     private TownLinks() {
     }
@@ -39,8 +43,17 @@ public final class TownLinks {
         return a.compareTo(b) <= 0 ? a + "|" + b : b + "|" + a;
     }
 
+    /** What went along the links on the last daily step, for the economy's web view (docs/economy.md). */
+    static volatile List<TownTrade.Shipment> lastHaul = List.of();
+
+    /** The goods that went along the links on the last daily step. */
+    public static List<TownTrade.Shipment> lastHaul() {
+        return lastHaul;
+    }
+
     /** The daily step: open new links, drop those whose towns are gone, plan and build the rest. */
     static void step(SettlementData data, Map<String, Transport.Link> links) {
+        List<TownTrade.Shipment> hauled = new ArrayList<>();
         List<SettlementData.Town> towns = new ArrayList<>();
         data.towns().forEach(towns::add);
         links.values().removeIf(l -> data.town(l.a).isEmpty() || data.town(l.b).isEmpty());
@@ -72,9 +85,12 @@ public final class TownLinks {
                 SettlementData.Town from = link.a.equals(a.settlement.id) ? a : b;
                 Transport.day(link, ends, builders(from), from.settlement.market);
                 // the realms' law on the roads (docs/realms.md R3): free, tolled or shut each way; free with no history
-                TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law());
+                // towns the economy's database runs trade by its caravans (docs/economy.md § What runs where)
+                if (Settlement.SIMULATED.test(a.settlement) && Settlement.SIMULATED.test(b.settlement)) continue;
+                hauled.addAll(TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law()));
             }
         }
+        lastHaul = List.copyOf(hauled);
     }
 
     /**
@@ -108,10 +124,18 @@ public final class TownLinks {
         return new TownTrade.Stall(t.settlement.id, t.settlement.market, t.settlement::target);
     }
 
-    private static int builders(SettlementData.Town t) {
+    /**
+     * Hands on the town's road: its builders, or a road gang of one per {@link #GANG_PER} townsfolk (at least one) when
+     * that is more (Ian's card, 2026-12-05: "Gang scales with size", like the watch). A builder is a market trade
+     * (furniture, in a workshop) that a fresh village rarely has, and without one its links stayed trails for good:
+     * never paved, charted or walked as roads. Hamlets lay no road either way ({@code Transport.Kind.ROAD} wants a
+     * village).
+     */
+    static int builders(SettlementData.Town t) {
         int n = 0;
         for (Townsperson p : t.settlement.people) if (BUILDER.equals(p.profession)) n++;
-        return n;
+        int people = t.settlement.people.size();
+        return Math.max(n, people == 0 ? 0 : (people + GANG_PER - 1) / GANG_PER);
     }
 
     static ListTag write(Map<String, Transport.Link> links) {
@@ -127,6 +151,9 @@ public final class TownLinks {
             if (l.route != null) c.putIntArray("route", l.route.flat());
             if (!l.paved.isEmpty()) c.putLongArray("paved", l.paved.toLongArray());
             if (l.charted) c.putBoolean("charted", true);
+            if (l.heights != null) c.putIntArray("heights", l.heights);
+            if (l.signA != Transport.Link.NO_SIGN) c.putLong("signA", l.signA);
+            if (l.signB != Transport.Link.NO_SIGN) c.putLong("signB", l.signB);
             if (l.trunk) c.putBoolean("trunk", true);
             if (l.sea) c.putBoolean("sea", true);
             if (l.surveyed) c.putBoolean("surveyed", true);
@@ -148,6 +175,10 @@ public final class TownLinks {
             if (l.route != null) {
                 l.paved.or(java.util.BitSet.valueOf(c.getLongArray("paved")));
                 l.charted = c.getBoolean("charted");
+                int[] h = c.getIntArray("heights");
+                if (h.length == l.route.size()) l.heights = h;
+                if (c.contains("signA")) l.signA = c.getLong("signA");
+                if (c.contains("signB")) l.signB = c.getLong("signB");
             }
             l.owed = c.getLong("owed");
             l.trunk = c.getBoolean("trunk");

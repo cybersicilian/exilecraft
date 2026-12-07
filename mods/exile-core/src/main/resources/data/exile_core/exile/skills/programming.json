@@ -1,6 +1,8 @@
 {
   "skill": "programming",
   "area": "odd",
+  "importance": 3,
+  "foundation": "engineering",
   "discovered": "New skill: Programming. It works on your machine.",
   "trained_by": "running programs you wrote",
   "stations": "None",
@@ -12,12 +14,9 @@
     {
       "stat": "programming.fuel_item_turtles",
       "at99": 0.3,
-      "text": "fuel per item for your turtles"
-    },
-    {
-      "stat": "programming.computers_built_boot",
-      "at99": 0.5,
-      "text": "computers you built boot faster"
+      "text": "fuel per item for your turtles",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +46,41 @@
           "id": "rubber_duck",
           "name": "Rubber Duck",
           "text": "talk a program through to an Animatronic and it points at the wrong line",
-          "level": 15
+          "level": 5,
+          "needs": "an animatronic",
+          "how": "Talk a program through to an animatronic and it points at the wrong line."
         },
         {
           "id": "watchdog",
           "name": "Watchdog",
           "text": "a program of yours that crashes restarts itself once",
-          "level": 30
+          "level": 25,
+          "needs": "a program",
+          "how": "Works by itself: a program of yours that crashes restarts itself once."
         },
         {
           "id": "turtle_recall",
           "name": "Turtle Recall",
           "text": "call your turtles home from wherever they are, with what they carry",
-          "level": 50
+          "level": 40,
+          "needs": "a turtle",
+          "how": "Call your turtles home from wherever they are, with what they carry."
         },
         {
           "id": "puppet_show",
           "name": "Puppet Show",
           "text": "an Animatronic running your program performs, and townsfolk gather to watch and like you for it",
-          "level": 70
+          "level": 65,
+          "needs": "an animatronic running your program",
+          "how": "Run a program on an animatronic and townsfolk gather to watch and like you for it."
         },
         {
           "id": "remote_hands",
           "name": "Remote Hands",
           "text": "once a day, take a turtle's view and drive it yourself for a minute",
-          "level": 90
+          "level": 90,
+          "needs": "a turtle",
+          "how": "Once a day, take a turtle's view and drive it yourself for a minute."
         }
       ]
     }

@@ -1,0 +1,262 @@
+package com.cybersicilian.exile.rules.realm.step;
+
+import com.cybersicilian.exile.rules.realm.calc.Dice;
+import com.cybersicilian.exile.rules.realm.calc.Index;
+import com.cybersicilian.exile.rules.realm.event.Cause;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.Chartered;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.ClaimGained;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.CompanyRaised;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.HeirSucceeded;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.HouseEnded;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.HouseJoined;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlayerSeated;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlotHatched;
+import com.cybersicilian.exile.rules.realm.model.Artifact;
+import com.cybersicilian.exile.rules.realm.model.Claim;
+import com.cybersicilian.exile.rules.realm.model.CompanyHouse;
+import com.cybersicilian.exile.rules.realm.model.Grudge;
+import com.cybersicilian.exile.rules.realm.model.Holding;
+import com.cybersicilian.exile.rules.realm.model.House;
+import com.cybersicilian.exile.rules.realm.model.Ids.ArtifactId;
+import com.cybersicilian.exile.rules.realm.model.Ids.CultureId;
+import com.cybersicilian.exile.rules.realm.model.Ids.HoldingId;
+import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
+import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
+import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
+import com.cybersicilian.exile.rules.realm.model.Ids.PlotId;
+import com.cybersicilian.exile.rules.realm.model.Person;
+import com.cybersicilian.exile.rules.realm.model.Plot;
+import com.cybersicilian.exile.rules.realm.model.Rank;
+import com.cybersicilian.exile.rules.realm.model.Seat;
+import com.cybersicilian.exile.rules.realm.world.CompanyView;
+import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+
+/**
+ * The last step: players in the realm records (docs/plans/ck3-layer.md). The game reports its companies each season
+ * ({@code WorldView.companies}); this step gives each a house and each character a person in it, moves characters who
+ * changed company, hands a house's titles to its leader, ends houses whose company disbanded, and charters a free
+ * barony on wild land where a company's seat town stands. Then it reads the orders only players give: FABRICATE a
+ * claim, SCHEME a murder, STEAL an heirloom, each with the same motives an NPC's plot needs. It runs last so no
+ * other step's salt or ids move in a world without players; what it records takes effect from the next season.
+ */
+final class Court {
+    /** A character comes into the records this many seasons past coming of age. */
+    static final int SEATED_PAST_ADULT = 8;
+    /** Seasons a house waits between forged claims. */
+    static final int FORGE_GAP = 4;
+    /** Chance a forgery is found out and the wronged house swears a grudge, permille. */
+    static final int FORGE_FOUND_PERMILLE = 250;
+    /** How hot a forgery's grudge runs. */
+    static final int FORGE_HEAT = 40;
+
+    private Court() {
+    }
+
+    static void run(Ctx x) {
+        Index ix = x.ix;
+        Map<String, HouseId> house = new HashMap<>();
+        for (CompanyHouse c : ix.s.companies()) if (ix.house(c.house()).living()) house.put(c.company(), c.house());
+        Map<String, PersonId> seat = new HashMap<>();
+        for (Seat s : ix.s.seats()) seat.put(s.character(), s.person());
+        Map<HouseId, CultureId> cultures = new HashMap<>();
+        Map<HouseId, PersonId> leader = new HashMap<>();
+        Map<HouseId, LandId> seats = new HashMap<>();
+        for (CompanyView cv : ix.w.companies()) {
+            if (cv.members().isEmpty() || house.containsKey(cv.company())) continue;
+            int id = x.newId();
+            CultureId cu = culture(ix, cv);
+            House h = new House(new HouseId(id), cu, "company", Dice.hash(x.c.seed(), id, x.turn, x.step.ordinal()),
+                    true, x.turn, 0);
+            x.emit(new CompanyRaised(x.head(10, cv.seat().orElse(LandId.NONE), id), h, cv.company()));
+            house.put(cv.company(), h.id());
+            cultures.put(h.id(), cu);
+        }
+        Set<String> done = new HashSet<>();
+        for (CompanyView cv : ix.w.companies()) {
+            HouseId to = house.get(cv.company());
+            if (to == null) continue;
+            cv.seat().ifPresent(l -> seats.put(to, l));
+            LandId where = cv.seat().orElse(LandId.NONE);
+            for (CompanyView.Member m : cv.members()) {
+                if (!done.add(m.character())) continue;
+                PersonId p = seat.get(m.character());
+                if (p == null) {
+                    p = new PersonId(x.newId());
+                    Person born = new Person(p, to, "", 1, x.turn - x.t.adultTurns() - SEATED_PAST_ADULT, 0, m.sex(),
+                            Optional.empty(), Optional.empty(), Optional.empty(), Set.of(), List.of(), Optional.empty());
+                    x.emit(new PlayerSeated(x.head(5, where, p.v(), to.v()), new Seat(m.character(), p), born));
+                    seat.put(m.character(), p);
+                } else {
+                    Person was = ix.person(p);
+                    if (was == null || !was.alive()) continue;
+                    if (!was.house().equals(to)) {
+                        x.emit(new HouseJoined(x.head(10, where, p.v(), was.house().v(), to.v()), p, was.house(), to));
+                    }
+                }
+                if (m.leader() || !leader.containsKey(to)) leader.put(to, p);
+            }
+        }
+        titles(x, leader);
+        if (!ix.w.companies().isEmpty()) {
+            Set<String> reported = new HashSet<>();
+            ix.w.companies().forEach(cv -> reported.add(cv.company()));
+            for (CompanyHouse c : ix.s.companies()) {
+                if (reported.contains(c.company()) || !ix.house(c.house()).living()) continue;
+                x.emit(new HouseEnded(x.head(10, LandId.NONE, c.house().v()), c.house()));
+            }
+        }
+        charters(x, leader, seats, cultures);
+        orders(x, leader, seats);
+    }
+
+    /** The culture of the realm the seat stands in, else the first landed people's. */
+    private static CultureId culture(Index ix, CompanyView cv) {
+        Optional<Holding> b = cv.seat().flatMap(ix::barony);
+        if (b.isPresent()) return b.get().culture();
+        return ix.c.cultures().values().stream().filter(c -> c.landed()).findFirst()
+                .orElse(ix.c.cultures().values().iterator().next()).id();
+    }
+
+    /** A title held by a player's character who no longer leads its house goes to the house's leader. */
+    private static void titles(Ctx x, Map<HouseId, PersonId> leader) {
+        Index ix = x.ix;
+        for (Holding h : ix.s.holdings()) {
+            if (h.holder().isEmpty() || !ix.seated(h.holder().get())) continue;
+            Person from = ix.person(h.holder().get());
+            PersonId to = leader.get(from.house());
+            if (to == null || to.equals(from.id())) continue;
+            x.emit(new HeirSucceeded(x.head(Ctx.sal(20, h.rank()), ix.seat(h), to.v(), h.id().v()), h.id(),
+                    Optional.of(from.id()), from.house(), to, from.house(), h.legitimacy(), false, false));
+        }
+    }
+
+    /** Wild land under a company's seat town becomes a free barony its leader holds. */
+    private static void charters(Ctx x, Map<HouseId, PersonId> leader, Map<HouseId, LandId> seats,
+                                 Map<HouseId, CultureId> cultures) {
+        Index ix = x.ix;
+        Set<LandId> taken = new HashSet<>();
+        for (CompanyHouse c : companies(x)) {
+            LandId land = seats.get(c.house());
+            PersonId p = leader.get(c.house());
+            if (land == null || p == null || ix.barony(land).isPresent() || !taken.add(land)) continue;
+            if (ix.w.lands().stream().noneMatch(l -> l.id().equals(land))) continue;
+            CultureId cu = cultures.containsKey(c.house()) ? cultures.get(c.house()) : ix.house(c.house()).culture();
+            Holding b = new Holding(new HoldingId(x.newId()), Rank.BARONY, List.of(land), Optional.empty(),
+                    Optional.of(p), cu, 0, 0, 0, 100, true, 0);
+            x.emit(new Chartered(x.head(Ctx.sal(30, Rank.BARONY), land, p.v(), c.house().v()), b));
+        }
+    }
+
+    /** The links as they stand after this step's raising, by company key. */
+    private static List<CompanyHouse> companies(Ctx x) {
+        Map<String, CompanyHouse> all = new java.util.TreeMap<>();
+        x.ix.s.companies().forEach(c -> all.put(c.company(), c));
+        for (var e : x.events()) if (e instanceof CompanyRaised r) all.put(r.company(), new CompanyHouse(r.company(), r.house().id()));
+        return List.copyOf(all.values());
+    }
+
+    // --- orders only players give ---
+
+    private static void orders(Ctx x, Map<HouseId, PersonId> leader, Map<HouseId, LandId> seats) {
+        Index ix = x.ix;
+        Set<String> once = new HashSet<>();
+        for (PlayerOrder o : ix.w.orders()) {
+            House h = ix.house(o.house());
+            if (h == null || !h.living() || !h.player() || !once.add(o.house().v() + ":" + o.kind())) continue;
+            switch (o.kind()) {
+                case FABRICATE -> fabricate(x, o.house(), new HoldingId(o.target()), seats.get(o.house()));
+                case SCHEME -> scheme(x, o.house(), plotter(ix, o.house(), leader), new PersonId(o.target()));
+                case STEAL -> steal(x, o.house(), plotter(ix, o.house(), leader), new ArtifactId(o.target()));
+                default -> { }
+            }
+        }
+    }
+
+    private static Optional<Person> plotter(Index ix, HouseId h, Map<HouseId, PersonId> leader) {
+        PersonId p = leader.get(h);
+        Optional<Person> who = p != null ? Optional.ofNullable(ix.person(p)) : ix.ruler(h);
+        return who.filter(Person::alive).filter(q -> ix.s.plots().stream()
+                .noneMatch(pl -> pl.plotter().equals(q.id()) && !pl.struck()));
+    }
+
+    /** A forged claim on a holding in reach of the house's seat; found out, the holder's house swears a grudge. */
+    private static void fabricate(Ctx x, HouseId h, HoldingId on, LandId companySeat) {
+        Index ix = x.ix;
+        Holding g = ix.holding(on);
+        if (g == null || ix.houseOf(ix.top(g)).equals(Optional.of(h)) || ix.houseOf(g).equals(Optional.of(h))) return;
+        for (Claim c : ix.s.claims()) {
+            if (!c.house().equals(h)) continue;
+            if (c.on().equals(on) || c.kind() == Claim.Kind.FORGED && c.sinceTurn() > x.turn - FORGE_GAP) return;
+        }
+        Optional<LandId> home = ix.realm(h).map(ix::seat).or(() -> Optional.ofNullable(companySeat));
+        if (home.isEmpty() || ix.geo.hops(home.get(), ix.seat(g)) > x.t.reachHops()) return;
+        ClaimGained made = x.claim(h, on, Claim.Kind.FORGED, 1, null);
+        Optional<HouseId> wronged = ix.houseOf(g);
+        if (wronged.isPresent() && x.roll(on.v(), 1) * 1000 < FORGE_FOUND_PERMILLE) {
+            x.grudge(wronged.get(), h, Grudge.Tag.BETRAYED, FORGE_HEAT, Optional.empty(), made.cause(), ix.seat(g));
+        }
+    }
+
+    /** A murder plot, for a claim the house holds on one of the victim's titles or a hot grudge on the victim's house. */
+    private static void scheme(Ctx x, HouseId h, Optional<Person> plotter, PersonId victim) {
+        Index ix = x.ix;
+        Person v = ix.person(victim);
+        if (plotter.isEmpty() || v == null || !v.alive() || v.house().equals(h) || !ix.house(v.house()).living()) return;
+        if (ix.s.plots().stream().anyMatch(p -> p.victim().equals(Optional.of(victim)))) return;
+        Optional<Cause> why = Optional.empty();
+        Plot.Motive motive = Plot.Motive.CLAIM;
+        for (Claim c : ix.s.claims()) {
+            if (c.house().equals(h) && ix.heldBy(victim).stream().anyMatch(t -> t.id().equals(c.on()))) {
+                why = Optional.of(c.cause());
+                break;
+            }
+        }
+        if (why.isEmpty()) {
+            why = hot(ix, h, v.house());
+            motive = Plot.Motive.GRUDGE;
+        }
+        if (why.isEmpty()) return;
+        Plot.Method[] ways = {Plot.Method.BLADES, Plot.Method.POISON, Plot.Method.KNIFE};
+        hatch(x, plotter.get(), h, v.house(), Plot.Kind.MURDER, ways[x.pick(h.v(), 2, ways.length)], motive,
+                Optional.of(victim), Optional.empty(), why.get());
+    }
+
+    /** A theft of an heirloom the house's forebear made, or one held by a house it bears a hot grudge. */
+    private static void steal(Ctx x, HouseId h, Optional<Person> plotter, ArtifactId prize) {
+        Index ix = x.ix;
+        Artifact a = ix.s.artifacts().stream().filter(r -> r.id().equals(prize)).findFirst().orElse(null);
+        if (plotter.isEmpty() || a == null || a.holder().isEmpty() || a.holder().get().equals(h)) return;
+        HouseId from = a.holder().get();
+        if (!ix.house(from).living() || ix.s.plots().stream().anyMatch(p -> p.prize().equals(Optional.of(prize)))) return;
+        Person maker = ix.person(a.maker());
+        boolean forebear = maker != null ? maker.house().equals(h)
+                : ix.s.lineages().stream().anyMatch(l -> l.id().equals(a.maker()) && l.house().equals(h));
+        Optional<Cause> why = forebear ? Optional.of(a.life().isEmpty() ? Cause.GENESIS : a.life().get(0))
+                : hot(ix, h, from);
+        if (why.isEmpty()) return;
+        hatch(x, plotter.get(), h, from, Plot.Kind.THEFT, Plot.Method.HAND,
+                forebear ? Plot.Motive.HEIRLOOM : Plot.Motive.GRUDGE, Optional.empty(), Optional.of(prize), why.get());
+    }
+
+    /** The cause of the hottest grudge the house bears {@code against}, if hot enough for a plot. */
+    private static Optional<Cause> hot(Index ix, HouseId h, HouseId against) {
+        return ix.s.grudges().stream().filter(g -> g.holder().equals(h) && g.against().equals(against)
+                && g.heat() >= Plots.GRUDGE_HEAT).max(java.util.Comparator.comparingInt(Grudge::heat)
+                .thenComparing(g -> -g.id().v())).map(Grudge::cause);
+    }
+
+    private static void hatch(Ctx x, Person plotter, HouseId h, HouseId against, Plot.Kind kind, Plot.Method m,
+                              Plot.Motive motive, Optional<PersonId> victim, Optional<ArtifactId> prize, Cause why) {
+        int ripe = x.turn + Plots.RIPE_MIN + x.pick(plotter.id().v(), 6, Plots.RIPE_SPREAD);
+        Plot plot = new Plot(new PlotId(x.newId()), kind, m, motive, plotter.id(), h, against, victim, prize, x.turn,
+                ripe, Optional.empty(), 0, 0, why);
+        x.emit(new PlotHatched(x.head(0, Plots.home(x.ix, against), List.of(why), plotter.id().v(), against.v()), plot));
+    }
+}

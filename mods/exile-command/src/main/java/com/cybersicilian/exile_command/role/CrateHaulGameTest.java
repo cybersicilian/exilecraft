@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role;
 
+import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
@@ -24,7 +25,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Haulers and Work Crates (docs/station-work.md, #691): a hauler carries what an out crate holds into the town's
  * stores, and tops up an in crate to a stack of its lid sample from them. The hauler is a farmer (farmers haul) with
- * no home, so the stores it uses are the ones round the town's centre.
+ * no home, so the stores it uses are the ones round the town's centre. With a stockpile district painted (#2447) the
+ * goods go to the yard first: into the containers at its middle, or a barrel the hauler takes from the stores and sets
+ * down there. (Woodlot logs reach the yard the same way once D2's woodcutters fill out crates.)
  */
 @GameTestHolder(ExileCommand.MODID)
 @PrefixGameTestTemplate(false)
@@ -69,6 +72,41 @@ public final class CrateHaulGameTest {
         h.succeedWhen(() -> {
             h.assertTrue(count(stores, Items.BOWL) == 4, "the fired bowls should be in the stores, has " + count(stores, Items.BOWL));
             h.assertTrue(out.isEmpty(), "the out crate should be empty");
+        });
+    }
+
+    /** Paints a stockpile over the field's far corner, x 8-10, z 0-2 (odd sides, so its middle is exactly (9, 1)) in the test's frame. */
+    private static void yard(GameTestHelper h) {
+        BlockPos a = h.absolutePos(new BlockPos(8, 1, 0)), b = h.absolutePos(new BlockPos(10, 1, 2)), c = h.absolutePos(CENTER);
+        SettlementData.get(h.getLevel().getServer()).townAt(h.getLevel(), c).orElseThrow().districts
+                .paint(DistrictKind.STOCKPILE, a.getX(), a.getZ(), b.getX(), b.getZ(), (x, z) -> true, c.getX(), c.getZ());
+    }
+
+    @GameTest(template = "field", timeoutTicks = 600)
+    public static void aHaulerFillsTheStockpilesBarrelBeforeTheStores(GameTestHelper h) {
+        BarrelBlockEntity stores = town(h, "Logpile", ItemStack.EMPTY);
+        yard(h);
+        h.setBlock(new BlockPos(9, 1, 1), Blocks.BARREL);
+        BarrelBlockEntity pile = (BarrelBlockEntity) h.getBlockEntity(new BlockPos(9, 1, 1));
+        WorkCrateBlockEntity out = crate(h, WorkMark.OUT);
+        out.worker().setStackInSlot(0, new ItemStack(Items.OAK_LOG, 8));
+        h.succeedWhen(() -> {
+            h.assertTrue(count(pile, Items.OAK_LOG) == 8, "the logs should be in the stockpile's barrel, has " + count(pile, Items.OAK_LOG));
+            h.assertTrue(count(stores, Items.OAK_LOG) == 0, "the stores should not have the logs");
+        });
+    }
+
+    @GameTest(template = "field", timeoutTicks = 600)
+    public static void aHaulerSetsDownABarrelOnAnEmptyStockpile(GameTestHelper h) {
+        BarrelBlockEntity stores = town(h, "Barrelby", new ItemStack(Items.BARREL, 2));
+        yard(h);
+        WorkCrateBlockEntity out = crate(h, WorkMark.OUT);
+        out.worker().setStackInSlot(0, new ItemStack(Items.OAK_LOG, 8));
+        h.succeedWhen(() -> {
+            h.assertBlockPresent(Blocks.BARREL, new BlockPos(9, 1, 1));
+            BarrelBlockEntity pile = (BarrelBlockEntity) h.getBlockEntity(new BlockPos(9, 1, 1));
+            h.assertTrue(count(pile, Items.OAK_LOG) == 8, "the set-down barrel should hold the logs, has " + count(pile, Items.OAK_LOG));
+            h.assertTrue(count(stores, Items.BARREL) == 1, "one barrel should have come out of the stores");
         });
     }
 

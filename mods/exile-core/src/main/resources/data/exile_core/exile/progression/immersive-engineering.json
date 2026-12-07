@@ -1420,11 +1420,8 @@
     },
     {
       "id": "immersiveengineering:hammer",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "immersiveengineering:hatch",

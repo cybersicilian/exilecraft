@@ -2,7 +2,7 @@
   "entity": "deeperdarker:sculk_snapper",
   "kind": "monster",
   "act": 6,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "deeperdarker:otherside"
   ],

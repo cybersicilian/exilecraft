@@ -2,7 +2,7 @@
   "entity": "species:flaminco",
   "kind": "creature",
   "act": 1,
-  "level": 10,
+  "level": 100,
   "habitat": [
     "minecraft:swamp",
     "minecraft:mangrove_swamp",

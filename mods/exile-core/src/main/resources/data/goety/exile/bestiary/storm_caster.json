@@ -2,7 +2,7 @@
   "entity": "goety:storm_caster",
   "kind": "monster",
   "act": 6,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "goety:wind_shrine",
     "goety:ominous_blacksmith"

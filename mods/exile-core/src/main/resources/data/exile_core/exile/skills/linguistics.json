@@ -1,6 +1,7 @@
 {
   "skill": "linguistics",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Linguistics. You understood a word of that. It was the rude one.",
   "trained_by": "overhearing and reading foreign tongues",
   "stations": "None",
@@ -12,12 +13,14 @@
     {
       "stat": "linguistics.ear",
       "at99": 0.5,
-      "text": "of any tongue understood without study"
+      "text": "of any tongue understood without study",
+      "kind": "custom"
     },
     {
       "stat": "linguistics.study",
       "at99": 1.0,
-      "text": "more learned from each line"
+      "text": "more learned from each line",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +50,41 @@
           "id": "good_ear",
           "name": "Good Ear",
           "text": "a speech bubble in a foreign tongue names the tongue",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: a speech bubble in a foreign tongue names the tongue."
         },
         {
           "id": "interpreter",
           "name": "Interpreter",
           "text": "players within 8 blocks understand what you understand",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: players within 8 blocks understand what you understand."
         },
         {
           "id": "marginalia",
           "name": "Marginalia",
           "text": "a page in another tongue teaches you three times as much",
-          "level": 50
+          "level": 40,
+          "needs": "a book or page",
+          "how": "Read a page in another tongue and learn three times as much."
         },
         {
           "id": "cognates",
           "name": "Cognates",
           "text": "studying a tongue teaches you half as much of its kin",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: studying a tongue teaches you half as much of its kin."
         },
         {
           "id": "fair_speech",
           "name": "Fair Speech",
           "text": "a people whose tongue you speak well hold half their first dislike of you",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Talk to a people whose tongue you speak well to hold half their first dislike."
         }
       ]
     }
