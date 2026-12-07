@@ -5,7 +5,9 @@
 GeckoLib model, its idle, toll, break, death and summon clips and the bells as part hitboxes, 2026-12-03, below;
 bell sorties from phase 1 and a breakable frame, #2038, 2026-12-03; the Hush, from 75% Toll, Toll, Hush, with its
 bells turning out in model code (`TollingRingNotes`, 2026-12-07, #561), and the loose bell's lunge drawing back through
-its hum (#2168); the toll line, the Peal and the Last Hour are kept and not built yet, #2592). This plan is the final fight and lists what changes in that code.
+its hum (#2168); the toll line, the Peal, the leash and rest, and the Last Hour with its stars, 2026-12-07, #2592:
+`TollingRingLine`, `TollingRingLastHour`, `StarStreak`; links 2 to 5, the Ring's own sounds and its line and star sprites are
+still stand-ins). This plan is the final fight and lists what changes in that code.
 **Signature verb:** be off the ground on the beat. Every toll hits everyone touching the world at once, wherever
 they stand, so you read the Ring's rhythm and jump on it. Its pair, the Hush, hits everyone in the air, so you read
 which note is coming as well as when.
@@ -278,6 +280,13 @@ The death plays the same whether it comes in the Last Hour or after it:
 
 It's built from the synced `STATE` LAST_HOUR, event 76, the reused toll and Hush tells, and a `StarStreak` effect
 entity (server-spawned, client-drawn, no hitbox) that the crater event takes its direction from.
+
+As built (#2592): the Ring hangs 3.5 blocks over the anchor through the Last Hour, not 10, so that its tenor, dropped
+24 px in model code, has its lip 2 blocks off the ground and in reach (its hitbox is the hub and tenor). The Hour lands
+40 ticks after the eleventh stroke, not 20, so its 40-tick tell starts as the eleventh lands and never runs over another
+tell; the twelve take 350 ticks. The strokes are shares of each player's health, so the Ring's damage types
+(`toll`, `hush`, `peal`) never scale with difficulty, and a shield doesn't stop them. All twelve stars streak on one
+bearing, and the crater comes down that way.
 
 ## Difficulty and fairness
 

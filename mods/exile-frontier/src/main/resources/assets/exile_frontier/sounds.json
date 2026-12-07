@@ -62,5 +62,30 @@
   "entity.selenarch.death": {
     "subtitle": "subtitles.exile_frontier.entity.selenarch.death",
     "sounds": ["exile_frontier:entity/selenarch/death"]
+  },
+  "boss.tolling_ring.stroke": {
+    "_doc": "Vanilla stand-in until the Ring's own sound (#2592 follow-up).",
+    "subtitle": "subtitles.exile_frontier.boss.tolling_ring.stroke",
+    "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.tolling_ring.the_hour": {
+    "_doc": "Vanilla stand-in until the Ring's own sound (#2592 follow-up).",
+    "subtitle": "subtitles.exile_frontier.boss.tolling_ring.the_hour",
+    "sounds": [{"name": "minecraft:block.bell.resonate", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.tolling_ring.star_fall": {
+    "_doc": "Vanilla stand-in until the Ring's own sound (#2592 follow-up).",
+    "subtitle": "subtitles.exile_frontier.boss.tolling_ring.star_fall",
+    "sounds": [{"name": "minecraft:entity.firework_rocket.launch", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.tolling_ring.line_contract": {
+    "_doc": "Vanilla stand-in until the Ring's own sound (#2592 follow-up).",
+    "subtitle": "subtitles.exile_frontier.boss.tolling_ring.line_contract",
+    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.tolling_ring.peal": {
+    "_doc": "Vanilla stand-in until the Ring's own sound (#2592 follow-up).",
+    "subtitle": "subtitles.exile_frontier.boss.tolling_ring.peal",
+    "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 1.4, "volume": 1.0}]
   }
 }

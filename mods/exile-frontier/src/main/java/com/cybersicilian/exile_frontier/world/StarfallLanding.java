@@ -49,6 +49,14 @@ public final class StarfallLanding {
      * an overworld player instead, or not at all with none there. Returns whether one came down.
      */
     public static boolean fall(ServerLevel level, Vec3 near) {
+        return fall(level, near, Float.NaN);
+    }
+
+    /**
+     * As {@link #fall(ServerLevel, Vec3)}, the crater landing the way {@code bearing} points (radians from +x toward +z,
+     * the Tolling Ring's stars, #2592), give or take a quarter turn's tenth; any way at all when it is NaN.
+     */
+    public static boolean fall(ServerLevel level, Vec3 near, float bearing) {
         ServerLevel overworld = level.getServer().overworld();
         Vec3 at = near;
         if (level != overworld) {
@@ -62,7 +70,8 @@ public final class StarfallLanding {
         // First pass: only ground already loaded round the party; second pass loads what it needs.
         for (int pass = 0; pass < 2; pass++) {
             for (int i = 0; i < TRIES; i++) {
-                double angle = random.nextDouble() * Mth.TWO_PI;
+                double angle = Float.isNaN(bearing) ? random.nextDouble() * Mth.TWO_PI
+                        : bearing + random.nextGaussian() * 0.15 * (1 + pass + i / 8); // wider as tries fail
                 double dist = Mth.nextDouble(random, NEAR, FAR);
                 ChunkPos chunk = new ChunkPos(SectionPos.blockToSectionCoord(at.x + Math.cos(angle) * dist),
                         SectionPos.blockToSectionCoord(at.z + Math.sin(angle) * dist));

@@ -1,21 +1,17 @@
 package com.cybersicilian.exile_frontier.boss;
 
-import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
-import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_frontier.world.StarfallLanding;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
@@ -29,7 +25,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -42,37 +37,24 @@ import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
- * The Tolling Ring, the first Frontier boss: a crown of cracked bronze bells on an iron hoop, a tenor bell under its
- * hub, that wakes on clear nights.
+ * The Tolling Ring, the first Frontier boss (docs/bosses/01-tolling-ring.md): a crown of cracked bronze bells on an iron
+ * hoop, a tenor bell under its hub, that wakes on clear nights and fades at dawn. Its verb is <i>be off the ground on
+ * the beat</i>: a toll ({@link TollingRingNotes}) hits everyone touching the world, a Hush everyone off it, and anyone
+ * outside the toll line ({@link TollingRingLine}) is caught by the Peal either way. It orbits its anchor inside that
+ * line, rests when nobody is in the fight, and passes through walls. Its death sets {@code boss/tolling_ring}; its first
+ * fall brings a Starfall crater down where its stars pointed ({@link StarfallLanding}, #2534).
  *
- * <p>Phase one: it circles its target and tolls. A toll is telegraphed a second early (a low bell and sparks at
- * your feet); anyone standing on the ground when it lands takes a shockwave, so you jump it. Phase two (half
- * health): four bells break off and hunt you, and the ring takes a fifth of the damage while any of them still
- * ring. It passes through walls, so it can't be walled out, and it fades at dawn. Its death sets the
- * {@code boss/tolling_ring} world flag, which lets the Verdant move in; its first fall brings a fresh Starfall crater
- * down near it once its death has played out ({@link StarfallLanding}, #2534).
+ * <p>Its phrase (Ian, 2026-12-03: fights that aren't flat): after an odd toll a bell goes out on a sortie
+ * ({@link TollingRingSorties}), after an even one a big slow swing, the crown drop ({@link TollingRingDrop}) and the
+ * swoop ({@link TollingRingSwoop}) in turn, strung by {@link TollingRingCombos}; its punishes are
+ * {@link TollingRingPunish}. Each is told by a low warning toll and a mark on the ground. At half health (the
+ * Breaking) four bells break off and hunt ({@link TollingBellEntity}), shielding it while they ring, and the line grinds
+ * in; a Dissonant world ({@link Resonance}) adds a third phase and echo tolls, a Hollow one late tolls. At 15% comes
+ * the Last Hour ({@link TollingRingLastHour}), once. Its death is {@link TollingRingDeath}.
  *
- * <p>In a Dissonant world ({@link Resonance}) a third phase starts at a quarter health: two more bells break off,
- * and every toll rings twice, the echo landing just after you come down from the first. In a Hollow world it
- * learns your timing: after a toll everyone cleared, the next one lands a little late.
- *
- * <p>Its body is Monster Expansion's part hitboxes on its GeckoLib model ({@link #PARTS}): each bell on the hoop is a
- * hitbox, turning with the ring (its idle runs on the world clock, {@link WorldClockController}), and a hit on a bell
- * is a hit on the Ring. The six cracked bells break off at 7.5% of its health taken on them; one broken off before
- * its phase comes never rises as a loose bell, as the Gale Orrery's planets never fly once knocked off.
- *
- * <p>From the first phase its bells go out on sorties ({@link TollingRingSorties}, #2038): one hums, flies the line
- * its sparks drew, rests where it lands and flies home. Its frame is parts too: the eight hoop segments and four
- * spokes crack by their own hits and are destroyed at full damage, and bell N hangs on hoop segment N, so cutting a
- * segment grounds its bell, on the hoop or out on the wing.
- *
- * <p>Its phrase (Ian, 2026-12-03: fights that aren't flat): it hovers {@link #HOVER} over its target, out of a sword's
- * reach, and tolls; the beat after an odd toll it sends a sortie, after an even one a big slow swing, the crown drop
- * ({@link TollingRingDrop}) and the swoop ({@link TollingRingSwoop}) in turn, strung by {@link TollingRingCombos}: one
- * move in phase one, two from the Breaking, three Dissonant. Each is told by a low warning toll and a mark on the
- * ground, and each ends with the Ring hanging low and limp, its bells in reach. Whoever hides under the crown gets the
- * drop; whoever hangs back gets the swoop. Its loose bells are its own by UUID ({@link TollingBellEntity}) and ask it
- * before each lunge ({@link #admitLunge}). Its death is {@link TollingRingDeath}.
+ * <p>Its body is Monster Expansion's part hitboxes on its GeckoLib model ({@link TollingRingFrame}): each bell, hoop
+ * segment and spoke, turning with the ring (its idle runs on the world clock, {@link WorldClockController}). Bell N
+ * hangs on hoop segment N, so cutting a segment grounds its bell; a bell knocked off before its phase never rises.
  */
 public class TollingRingEntity extends PartedBoss implements GeoEntity {
     /** The Ring's own particles (boss_particles/tolling_ring.json). */
@@ -124,13 +106,14 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     private final TollingRingPunish punish = new TollingRingPunish(this, combos);
     private final TollingRingDeath death = new TollingRingDeath(this);
     private final TollingRingNotes notes = new TollingRingNotes(this);
+    /** The toll line and the leash (#2592), and the Last Hour. */
+    private final TollingRingLine line = new TollingRingLine(this);
+    private final TollingRingLastHour lastHour = new TollingRingLastHour(this, notes, line);
     /** Tolls rung, and the next big swing, taking turns. */
     private int tolls;
     private TollingRingCombos.Move nextSwing = TollingRingCombos.Move.DROP;
     private boolean wasBusy;
     private long nextLungeAt;
-    /** The phase beat's peal round the hoop: notes left. */
-    private int pealLeft;
     /** Client: the idle's turn of the ring when it died, held through the death clip (the model's). */
     public float deathTurn = Float.NaN;
 
@@ -138,6 +121,9 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     private static final EntityDataAccessor<Integer> SORTIE = SynchedEntityData.defineId(TollingRingEntity.class,
             EntityDataSerializers.INT);
     private final TollingRingSorties sorties = new TollingRingSorties(this);
+    /** Its Last Hour: {@link TollingRingLastHour#NONE}, {@code STRIKING} or {@code STRUCK}, for the model's tenor. */
+    private static final EntityDataAccessor<Integer> HOUR = SynchedEntityData.defineId(TollingRingEntity.class,
+            EntityDataSerializers.INT);
 
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.tolling_ring.idle");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
@@ -152,45 +138,9 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         return "hoop_" + index;
     }
 
-    /** The spokes from the hub to the hoop, at 0, 90, 180 and 270 degrees. */
-    private static final int SPOKES = 4;
-    /**
-     * A hoop segment's or spoke's health, as a share of the Ring's: the Slag Regent's plates' 6%, so a group can cut a
-     * segment while its bell is out on one sortie.
-     */
-    private static final float FRAME_SHARE = 0.06F;
-
+    /** Each spoke's bone and zone, {@code spoke_0} to {@code spoke_3}, at 0, 90, 180 and 270 degrees. */
     public static String spoke(int index) {
         return "spoke_" + index;
-    }
-
-    /**
-     * Its body as hitboxes: every bell on the hoop, plain (1.0), so a hit on one is a hit on the Ring. The six that ever
-     * break off (cracked, their Resonance showing) break at 7.5% of its health taken on them; bells 3 and 7 never come
-     * loose, but are destroyed at full damage like every part (20%, {@link BossParts#WEAK_SPAN}).
-     */
-    private static final BossParts.Spec PARTS = new BossParts.Spec(
-            ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "tolling_ring"), 1.0F, hitboxes(), zones(),
-            Blocks.RAW_COPPER_BLOCK.defaultBlockState(), SoundEvents.BELL_BLOCK, SoundEvents.ANVIL_DESTROY);
-
-    private static List<BossParts.Hitbox> hitboxes() {
-        List<BossParts.Hitbox> out = new ArrayList<>();
-        for (int i = 0; i < TollingRingBells.COUNT; i++) out.add(BossParts.Hitbox.of(bell(i)));
-        for (int i = 0; i < TollingRingBells.COUNT; i++) out.add(BossParts.Hitbox.of(hoop(i)));
-        for (int i = 0; i < SPOKES; i++) out.add(BossParts.Hitbox.of(spoke(i)));
-        return out;
-    }
-
-    private static List<BossParts.Zone> zones() {
-        List<BossParts.Zone> out = new ArrayList<>();
-        for (int i = 0; i < TollingRingBells.COUNT; i++) {
-            boolean breaks = TollingRingBells.brokenAt(i) != Integer.MAX_VALUE;
-            out.add(breaks ? BossParts.Zone.breaks(bell(i), 1.0F, 0.075F, 0.0F) : BossParts.Zone.weak(bell(i), 1.0F));
-        }
-        // The frame: plain iron (1.0), each bar destroyed once FRAME_SHARE of the Ring's health has landed on it.
-        for (int i = 0; i < TollingRingBells.COUNT; i++) out.add(BossParts.Zone.breaks(hoop(i), 1.0F, FRAME_SHARE, 0.0F));
-        for (int i = 0; i < SPOKES; i++) out.add(BossParts.Zone.breaks(spoke(i), 1.0F, FRAME_SHARE, 0.0F));
-        return out;
     }
 
     public TollingRingEntity(EntityType<? extends TollingRingEntity> type, Level level) {
@@ -212,13 +162,35 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
 
     @Override
     protected BossParts.Spec partSpec() {
-        return PARTS;
+        return TollingRingFrame.PARTS;
     }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(SORTIE, 0);
+        builder.define(HOUR, TollingRingLastHour.NONE);
+    }
+
+    public int hourState() {
+        return entityData.get(HOUR);
+    }
+
+    void hourState(int state) {
+        entityData.set(HOUR, state);
+    }
+
+    /** Client: how far its tenor has dropped on its chain for the Last Hour, 0 to 1. */
+    public float tenorDrop(float partial) {
+        return lastHour.tenorDrop(partial);
+    }
+
+    TollingRingLine line() {
+        return line;
+    }
+
+    TollingRingSorties sorties() {
+        return sorties;
     }
 
     /** Bell {@code i} is out on a sortie, so its hook hangs empty. */
@@ -369,6 +341,10 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             hushAt = tickCount;
             return;
         }
+        if (id == TollingRingLastHour.EVENT) {
+            lastHour.began(tickCount);
+            return;
+        }
         if (id == SUMMON_EVENT) {
             summonAt = tickCount;
             triggerAnim("action", "summon");
@@ -402,36 +378,45 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         }
         fadeTicks = 0;
 
+        boolean dissonant = Resonance.dissonant(level.getServer());
+        boolean resting = line.tick(level, lastHour.restTop(dissonant)); // nobody in the fight: home, healing
         boolean carried = combos.tick(level); // a drop or swoop carries it, its blows already landed this tick
         sorties.tick(level);
-        peal(level);
+        notes.peal(level);
+        if (lastHour.due(dissonant)) {
+            combos.stop();
+            echoIn = 0;
+            lastHour.start(level);
+        }
+        if (lastHour.tick(level)) { // the twelve: low over the anchor, nothing else
+            steer(lastHour.hang());
+            return;
+        }
         LivingEntity target = getTarget();
-        if (target == null || !target.isAlive()) {
-            if (!carried) setDeltaMovement(getDeltaMovement().scale(0.8));
+        if (resting || target == null || !target.isAlive()) {
+            if (!carried) steer(resting ? line.orbit(0.0, 0.0, TollingRingLine.ORBIT_UP) : position());
             return;
         }
 
         if (!carried && windingUp()) { // reeling (its phase beat): it sways where it hangs
             setDeltaMovement(getDeltaMovement().scale(0.6));
-        } else if (!carried) {
-            double angle = tickCount * Math.PI / 90.0; // once around every 180 ticks
-            double radius = phase() == 1 ? 6.0 : 5.0;
-            Vec3 goal = target.position().add(Math.cos(angle) * radius, HOVER, Math.sin(angle) * radius);
-            Vec3 toGoal = goal.subtract(position());
-            setDeltaMovement(getDeltaMovement().scale(0.7)
-                    .add(toGoal.normalize().scale(Math.min(0.35, toGoal.length() * 0.1))));
+        } else if (!carried) { // round the anchor, once every 180 ticks, never past the line; low once its hour is struck
+            Vec3 goal = shieldOff() ? lastHour.hang() : line.orbit(tickCount * Math.PI / 90.0,
+                    phase() == 1 ? TollingRingLine.ORBIT : TollingRingLine.ORBIT - 1.0, TollingRingLine.ORBIT_UP);
+            steer(goal);
             getLookControl().setLookAt(target, 30.0F, 30.0F);
         }
 
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
             combos.stop();
             setPhase(2);
-            spawnBells(level, target, loosen(2));
+            line.contract(level, TollingRingLine.BREAKING);
+            sorties.spawnLoose(level, target, sorties.loosen(2));
         }
-        if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
+        if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && dissonant) {
             combos.stop();
             setPhase(3);
-            spawnBells(level, target, loosen(3));
+            sorties.spawnLoose(level, target, sorties.loosen(3));
         }
 
         int period = tollPeriod();
@@ -455,7 +440,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             } else if (tollTimer == 1 && tolls > 0) { // the beat after a toll: a sortie, or a big swing
                 if (tolls % 2 == 1) {
                     sorties.send(level, phase() >= 2);
-                } else if (combos.open(target, nextSwing)) {
+                } else if (!line.outside(target) && combos.open(target, nextSwing)) { // never past the line
                     nextSwing = nextSwing == TollingRingCombos.Move.DROP ? TollingRingCombos.Move.SWOOP
                             : TollingRingCombos.Move.DROP;
                 }
@@ -478,36 +463,19 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         reel(PHASE_REEL);
         BossImpact.shake(level, position(), 32.0, 0.5F, 30);
         playSound(SoundEvents.BELL_RESONATE, 5.0F, to >= 3 ? 0.4F : 0.6F);
-        pealLeft = TollingRingBells.COUNT * 2;
+        notes.pealRound();
     }
 
-    /** The phase beat's peal: a note every two ticks round the hoop, each lower. */
-    private void peal(ServerLevel level) {
-        if (pealLeft <= 0) return;
-        pealLeft--;
-        if (pealLeft % 2 != 0) return;
-        int i = TollingRingBells.COUNT - 1 - pealLeft / 2;
-        Vec3 at = parts().restAt(bell(i));
-        if (at == null || parts().broken(bell(i)) || bellAway(i)) return; // only silence where it hung
-        level.sendParticles(FX.get("spark"), at.x, at.y, at.z, 6, 0.2, 0.25, 0.2, 0.12);
-        level.sendParticles(FX.get("peal"), at.x, at.y - 0.4, at.z, 1, 0.0, 0.0, 0.0, 0.0);
-        playSound(SoundEvents.BELL_BLOCK, 2.5F, 1.4F - i * 0.1F);
+    /** Flies toward {@code goal}, easing in. */
+    private void steer(Vec3 goal) {
+        Vec3 toGoal = goal.subtract(position());
+        setDeltaMovement(getDeltaMovement().scale(0.7)
+                .add(toGoal.normalize().scale(Math.min(0.35, toGoal.length() * 0.1))));
     }
 
-    /**
-     * Breaks off the bells that go at {@code phase} and are still on the hoop (their fall is the break clip), and
-     * returns where each hung: those are the loose bells that rise. A bell already knocked off by blows never rises.
-     */
-    private List<Vec3> loosen(int phase) {
-        List<Vec3> from = new ArrayList<>();
-        for (int i = 0; i < TollingRingBells.COUNT; i++) {
-            if (TollingRingBells.brokenAt(i) == phase && !parts().broken(bell(i))) {
-                Vec3 at = parts().restAt(bell(i));
-                parts().shatter(bell(i), true);
-                if (!sorties.snap(i)) from.add(at != null ? at : position()); // one out on a sortie hunts from where it is
-            }
-        }
-        return from;
+    /** Its shield is off for good: the Last Hour has come. */
+    private boolean shieldOff() {
+        return lastHour.shieldOff();
     }
 
     /**
@@ -529,35 +497,14 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         }
     }
 
-    /** Everyone the Ring's tolls reach, and its sorties aim at. */
+    /** Everyone the Ring's tolls reach, and its sorties aim at: everyone in the fight ({@link TollingRingLine}). */
     List<Player> playersInReach() {
-        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(18.0, 24.0, 18.0),
-                p -> !p.isCreative() && !p.isSpectator());
-    }
-
-    /** The loose bells rise from where each hung ({@code from}), this Ring's by its UUID. */
-    private void spawnBells(ServerLevel level, LivingEntity target, List<Vec3> from) {
-        for (Vec3 at : from) {
-            TollingBellEntity bell = FrontierRegistries.TOLLING_BELL.get().create(level);
-            if (bell == null) {
-                continue;
-            }
-            bell.moveTo(at.x, at.y - bell.getBbHeight() / 2.0, at.z, 0.0F, 0.0F);
-            bell.tether(this);
-            bell.setTarget(target);
-            level.addFreshEntity(bell);
-        }
-    }
-
-    /** Any of its own loose bells still ring: its shield holds. */
-    private boolean bellsRinging() {
-        return !level().getEntitiesOfClass(TollingBellEntity.class, getBoundingBox().inflate(48.0),
-                b -> b.ringing() && b.ownedBy(this)).isEmpty();
+        return line.fighters();
     }
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (phase() >= 2 && !level().isClientSide && bellsRinging()) {
+        if (phase() >= 2 && !level().isClientSide && !shieldOff() && sorties.looseRinging()) {
             amount *= 0.2F;
         }
         return super.hurt(source, amount);
@@ -594,12 +541,21 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void deathEnd(ServerLevel level) {
         death.end(level);
-        if (starfallDue) StarfallLanding.fall(level, position()); // the fresh crater (#2534)
+        if (starfallDue) StarfallLanding.fall(level, position(), lastHour.lastStar(level)); // the crater (#2534), where the stars pointed
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        line.save(tag);
+        lastHour.save(tag);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        line.load(tag);
+        lastHour.load(tag);
         // A Ring saved past its Breaking before bells were parts: those bells are already gone.
         for (int i = 0; i < TollingRingBells.COUNT; i++) {
             if (TollingRingBells.brokenAt(i) <= phase()) parts().shatter(bell(i), true);

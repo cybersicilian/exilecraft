@@ -117,6 +117,66 @@ public final class TollingRingGameTest {
                 .thenSucceed();
     }
 
+    /** #2592: a player in the fight but past the toll line is caught by the Peal, though in the air. */
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "tolling_ring_peal")
+    public static void pealCatchesThePlayerPastTheLine(GameTestHelper helper) {
+        Arena arena = Arena.open(helper, "peal");
+        TestPlayer past = TestPlayers.spawn(helper, arena.grounded.position().add(TollingRingLine.FULL + 4.0, 0, 0),
+                "peal_past");
+        past.setOnGround(false);
+        helper.startSequence()
+                .thenWaitUntil(arena::night)
+                .thenExecute(() -> arena.summon(arena.grounded))
+                .thenWaitUntil(() -> helper.assertTrue(tolled(arena.grounded), "no toll landed"))
+                .thenExecute(() -> {
+                    helper.assertTrue(arena.ring().line().outside(past), "the player 24 blocks out is inside the line");
+                    helper.assertTrue(tolled(past), "the Peal missed the airborne player past the line");
+                    helper.assertFalse(tolled(arena.jumping), "a toll hit the airborne player inside the line");
+                })
+                .thenSucceed();
+    }
+
+    /** #2592: at 15% the Ring strikes twelve once (ten tolls, two Hushes), then goes back to its bar. */
+    @GameTest(template = "empty", timeoutTicks = 1000, batch = "tolling_ring_hour")
+    public static void lastHourStrikesTwelveOnce(GameTestHelper helper) {
+        Arena arena = Arena.open(helper, "hour");
+        int[] before = new int[2];
+        helper.startSequence()
+                .thenWaitUntil(arena::night)
+                .thenExecute(() -> {
+                    TollingRingEntity ring = arena.summon(arena.grounded);
+                    ring.setHealth(ring.getMaxHealth() * 0.14F);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(arena.ring().hourState() == TollingRingLastHour.STRIKING,
+                        "the Last Hour did not start at 14%"))
+                .thenExecute(() -> {
+                    before[0] = tolls(arena.grounded);
+                    before[1] = tolls(arena.jumping);
+                })
+                .thenWaitUntil(() -> {
+                    arena.heal(); // the strokes would kill them, and the dead are not in the fight
+                    helper.assertTrue(arena.ring().hourState() == TollingRingLastHour.STRUCK, "the twelve never ended");
+                })
+                .thenExecute(() -> {
+                    helper.assertTrue(tolls(arena.grounded) - before[0] == 10,
+                            "expected ten tolls on the grounded player, found " + (tolls(arena.grounded) - before[0]));
+                    helper.assertTrue(tolls(arena.jumping) - before[1] == 2,
+                            "expected two Hushes on the airborne player, found " + (tolls(arena.jumping) - before[1]));
+                    before[0] = tolls(arena.grounded);
+                })
+                .thenWaitUntil(() -> {
+                    arena.heal();
+                    helper.assertTrue(tolls(arena.grounded) > before[0], "no toll after the Last Hour");
+                })
+                .thenExecute(() -> helper.assertTrue(arena.ring().hourState() == TollingRingLastHour.STRUCK,
+                        "the Last Hour ran again"))
+                .thenSucceed();
+    }
+
+    private static int tolls(TestPlayer player) {
+        return (int) player.hits.stream().filter(s -> s.getDirectEntity() instanceof TollingRingEntity).count();
+    }
+
     /** A hit from the Ring itself (its toll), not from one of its bells. */
     private static boolean tolled(TestPlayer player) {
         return player.hits.stream().anyMatch(s -> s.getDirectEntity() instanceof TollingRingEntity);
@@ -148,6 +208,11 @@ public final class TollingRingGameTest {
                 forceArena(level, centre, false);
             });
             return new Arena(helper, level, grounded, jumping, around);
+        }
+
+        void heal() {
+            grounded.setHealth(grounded.getMaxHealth());
+            jumping.setHealth(jumping.getMaxHealth());
         }
 
         /** isNight() follows the sky darkness, which the level recomputes on its next tick. */

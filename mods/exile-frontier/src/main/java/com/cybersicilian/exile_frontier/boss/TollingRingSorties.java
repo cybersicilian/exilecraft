@@ -222,4 +222,48 @@ final class TollingRingSorties {
         out.ground();
         ring.syncSortie();
     }
+
+    /** The loose bells rise from where each hung ({@code from}), the Ring's own by its UUID. */
+    void spawnLoose(ServerLevel level, LivingEntity target, List<Vec3> from) {
+        for (Vec3 at : from) {
+            TollingBellEntity bell = FrontierRegistries.TOLLING_BELL.get().create(level);
+            if (bell == null) continue;
+            bell.moveTo(at.x, at.y - bell.getBbHeight() / 2.0, at.z, 0.0F, 0.0F);
+            bell.tether(ring);
+            bell.setTarget(target);
+            level.addFreshEntity(bell);
+        }
+    }
+
+    /** Its loose bells still hunting, the Ring's own. */
+    private List<TollingBellEntity> loose() {
+        return ring.level().getEntitiesOfClass(TollingBellEntity.class, ring.getBoundingBox().inflate(48.0),
+                b -> b.ringing() && b.ownedBy(ring));
+    }
+
+    /** Any of its loose bells still ring: its shield holds. */
+    boolean looseRinging() {
+        return !loose().isEmpty();
+    }
+
+    /** The Last Hour: every loose bell stops hunting and flies home into the Ring. */
+    void recallLoose() {
+        for (TollingBellEntity bell : loose()) bell.recall();
+    }
+
+    /**
+     * Breaks off the bells that go at {@code phase} and are still on the hoop (their fall is the break clip), and
+     * returns where each hung: those are the loose bells that rise. A bell already knocked off by blows never rises.
+     */
+    List<Vec3> loosen(int phase) {
+        List<Vec3> from = new ArrayList<>();
+        for (int i = 0; i < TollingRingBells.COUNT; i++) {
+            if (TollingRingBells.brokenAt(i) == phase && !ring.parts().broken(TollingRingEntity.bell(i))) {
+                Vec3 at = ring.parts().restAt(TollingRingEntity.bell(i));
+                ring.parts().shatter(TollingRingEntity.bell(i), true);
+                if (!snap(i)) from.add(at != null ? at : ring.position()); // one out on a sortie hunts from where it is
+            }
+        }
+        return from;
+    }
 }

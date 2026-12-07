@@ -53,6 +53,9 @@ public class TollingRingGeoModel extends DefaultedEntityGeoModel<TollingRingEnti
                 .mapToObj(TollingRingEntity::bell).toArray(String[]::new);
     }
 
+    /** The Last Hour's tenor drop, in model pixels (the plan's 24 px). */
+    private static final float TENOR_DROP = 24.0F;
+
     /** A Hush turns the bells' mouths out 75 degrees (the plan's "hush" row; outward as the drop's flare is). */
     private static final float HUSH_TURN = (float) Math.toRadians(75.0);
 
@@ -88,6 +91,9 @@ public class TollingRingGeoModel extends DefaultedEntityGeoModel<TollingRingEnti
                 b.setRotZ(b.getRotZ() + 0.07F * Mth.cos(t * 3.3F));
             });
         }
+        // The Last Hour (#2592): the tenor drops on its chain, its lip in reach; links 2 to 5 are the model's still to come.
+        float drop = ring.tenorDrop(state.getPartialTick());
+        if (drop > 0.0F) getBone("tenor").ifPresent(b -> b.setPosY(-TENOR_DROP * drop));
         float since = (t % BEAT) / BEAT;
         swell = (1.0F - since) * (1.0F - since);
         float scale = 1.0F + 0.3F * swell;

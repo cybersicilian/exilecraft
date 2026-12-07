@@ -40,6 +40,7 @@ public final class FrontierClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(FrontierRegistries.TOLLING_RING.get(), c -> new BossGeoRenderer<>(c, new TollingRingGeoModel(), 1.6F));
         event.registerEntityRenderer(FrontierRegistries.TOLLING_BELL.get(), c -> new BossGeoRenderer<>(c, new TollingBellGeoModel(), 0.35F));
+        event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.StarStreak.TYPE.get(), NoopRenderer::new); // drawn as its particles
         event.registerEntityRenderer(FrontierRegistries.FOUNDRY_KEEPER.get(), c -> new BossGeoRenderer<>(c, new FoundryKeeperGeoModel(), 1.3F));
         event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), CastCopyRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.SLAG_REGENT.get(), c -> new BossGeoRenderer<>(c, new SlagRegentGeoModel(), 1.2F));

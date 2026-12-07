@@ -43,6 +43,7 @@ public final class ExileFrontier {
 
     public ExileFrontier(IEventBus modBus, ModContainer container) {
         FrontierRegistries.register(modBus);
+        com.cybersicilian.exile_frontier.boss.StarStreak.register(modBus);
         com.cybersicilian.exile_frontier.foundry.BreakerLoot.register(modBus);
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
         modBus.addListener(this::attributes);

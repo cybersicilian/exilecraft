@@ -41,6 +41,17 @@
    "_doc": "Where the Ring itself will come down (the crown drop's circle, the swoop's lane): a Resonance-white ripple lying flat on the ground, so its own body's blows read apart from the toll's bronze rings.",
    "frames": 3, "pick": "age", "life": [10, 20], "size": [0.16, 0.2],
    "alpha": [1, 0.9, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
+  },
+  "line": {
+   "_doc": "The toll line (#2592): blue-white sparks on the ground every 1.5 blocks round the anchor, drawn again every 10 ticks; past them the Peal takes you, on the ground or off it. A burst of them marks a Peal's hit. Sprites: the spark's for now, tinted (art in the follow-up).",
+   "frames": 4, "pick": "flicker", "life": [10, 14], "size": [0.08, 0.12],
+   "tint": ["ffffff", "cfe8ff", "7fb8ff"], "friction": 0.8, "glow": true, "far": true
+  },
+  "star": {
+   "_doc": "A star's trail across the night sky, one with each of the Last Hour's strokes and a long one at its death (StarStreak): white at the head, cooling to blue as the tail thins. Sprites: the spark's for now, tinted (art in the follow-up).",
+   "frames": 4, "pick": "age", "life": [12, 20], "size": [0.5, 0.8],
+   "scale": [1.0, 0.7, 0.3], "alpha": [1, 0.8, 0], "tint": ["ffffff", "e8f2ff", "9fc4ff"], "friction": 0.9,
+   "glow": true, "far": true
   }
  }
 }

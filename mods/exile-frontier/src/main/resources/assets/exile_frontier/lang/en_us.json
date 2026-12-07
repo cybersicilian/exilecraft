@@ -1448,5 +1448,14 @@
   "exile_frontier.reckoning.marked": "Marked with a beam: %s of %s",
   "exile_frontier.reckoning.unmarked": "Beam put out",
   "exile_frontier.reckoning.unseen": "No one has seen where it waits yet",
-  "exile_frontier.reckoning.none": "Every boss on the board has fallen"
+  "exile_frontier.reckoning.none": "Every boss on the board has fallen",
+  "death.attack.exile_frontier.toll": "%1$s was on the ground when %2$s tolled",
+  "death.attack.exile_frontier.hush": "%1$s was in the air when %2$s hushed",
+  "death.attack.exile_frontier.peal": "%1$s stood past the toll line when %2$s rang",
+  "entity.exile_frontier.star_streak": "Falling Star",
+  "subtitles.exile_frontier.boss.tolling_ring.stroke": "Tolling Ring strikes the hour",
+  "subtitles.exile_frontier.boss.tolling_ring.the_hour": "Tolling Ring's Last Hour",
+  "subtitles.exile_frontier.boss.tolling_ring.star_fall": "Star whistles overhead",
+  "subtitles.exile_frontier.boss.tolling_ring.line_contract": "Toll line grinds in",
+  "subtitles.exile_frontier.boss.tolling_ring.peal": "Peal rings past the line"
 }

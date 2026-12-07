@@ -182,6 +182,14 @@ public class TollingBellEntity extends Monster implements GeoEntity {
         playSound(SoundEvents.ANVIL_LAND, 1.0F, 0.5F);
     }
 
+    /** Server: the Last Hour calls it home (#2592): it stops hunting and flies back into its Ring. */
+    void recall() {
+        stage = Stage.HOMING;
+        stageTicks = 0;
+        hook = -1;
+        entityData.set(LOOK, PLAIN);
+    }
+
     /** A loose bell, hunting: the Ring's shield holds while any rings. */
     public boolean ringing() {
         return stage == Stage.LOOSE;
@@ -445,11 +453,11 @@ public class TollingBellEntity extends Monster implements GeoEntity {
                 }
             }
             case HOMING -> {
-                Vec3 hookAt = r.hookAt(hook);
+                Vec3 hookAt = hook < 0 ? null : r.hookAt(hook); // a recalled loose bell: into the hub
                 Vec3 home = hookAt == null ? r.position() : hookAt.subtract(0.0, getBbHeight() / 2.0, 0.0);
                 Vec3 way = home.subtract(position());
                 if (way.length() < 1.0 || stageTicks > 40) {
-                    r.rehang(hook);
+                    if (hook >= 0) r.rehang(hook);
                     discard();
                     return;
                 }
