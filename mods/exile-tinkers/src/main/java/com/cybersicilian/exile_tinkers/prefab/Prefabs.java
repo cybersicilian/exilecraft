@@ -94,8 +94,9 @@ public final class Prefabs {
             Set.worn("ghostveil", "hexalia", Map.of(ArmorItem.Type.CHESTPLATE, "ghostveil")),
             // Ice and Fire's gear (#2496, tools/gen_iceandfire_prefabs.py), wearing its own models; one set per colour
             iaf("dragonsteel_fire", "dragonsteel_fire_%s"), iaf("dragonsteel_ice", "dragonsteel_ice_%s"),
-            iaf("dragonsteel_lightning", "dragonsteel_lightning_%s"), iaf("dragonscale", "dragon_%s"),
-            iaf("sea_serpent", "sea_serpent_%s"), iaf("deathworm_red", "deathworm_red_%s"),
+            // scale sets take any colour of scale; they wear one colour's pieces, red dragon and blue sea serpent (#2566)
+            iaf("dragonsteel_lightning", "dragonsteel_lightning_%s"), iaf("dragonscale", "dragon_%s", "armor_red_%s"),
+            iaf("sea_serpent", "sea_serpent_%s", "tide_blue_%s"), iaf("deathworm_red", "deathworm_red_%s"),
             iaf("deathworm_white", "deathworm_white_%s"), iaf("deathworm_yellow", "deathworm_yellow_%s"),
             iaf("troll_leather_forest", "forest_troll_leather_%s"), iaf("troll_leather_frost", "frost_troll_leather_%s"),
             iaf("troll_leather_mountain", "mountain_troll_leather_%s"));
@@ -219,11 +220,13 @@ public final class Prefabs {
 
     /** An Ice and Fire armour set: its four pieces are named {@code pattern} with the slot name in place of %s. */
     private static Set iaf(String set, String pattern) {
-        Map<ArmorItem.Type, String> pieces = new EnumMap<>(ArmorItem.Type.class);
-        for (ArmorItem.Type type : ModifiableArmorMaterial.ARMOR_TYPES) {
-            pieces.put(type, pattern.formatted(type.getName()));
-        }
-        return Set.worn(set, "iceandfire", pieces);
+        return iaf(set, pattern, pattern);
+    }
+
+    /** As {@link #iaf(String, String)}, each piece wearing the Ice and Fire item {@code look} names (%s the slot). */
+    private static Set iaf(String set, String pattern, String look) {
+        return new Set(set, Stream.of(ModifiableArmorMaterial.ARMOR_TYPES).map(t -> new Piece(
+                pattern.formatted(t.getName()), t, iafId(look.formatted(t.getName())))).toList());
     }
 
     private static ResourceLocation iafId(String path) {

@@ -128,6 +128,9 @@ for c in ("forest", "frost", "mountain"):
                                     ["tconstruct:revitalizing", "tconstruct:knockback_resistance"], 3, "tailoring",
                                     [ia(f"troll_leather_{c}")] * 3, f"Troll Leather ({c.capitalize()})",
                                     "Mends slowly; hard to knock back.")
+# The Ice and Fire item each piece draws as (item model, and its look in prefab/Prefabs.java), where its name isn't one:
+# the scale sets take any colour of scale and wear one colour's pieces, red dragon and blue sea serpent (#2566)
+LOOK = {**{f"dragon_{s}": f"armor_red_{s}" for s in SLOTS}, **{f"sea_serpent_{s}": f"tide_blue_{s}" for s in SLOTS}}
 
 
 def read(path):
@@ -211,9 +214,10 @@ def main():
                        traits, {"defense": 2, "upgrades": 1})
             w(f"data/exile_tinkers/tinkering/tool_definitions/{piece}.json", d)
             plan(piece, d, act, skill, fit)
-            w(f"assets/exile_tinkers/models/item/{piece}.json", {"parent": f"{I}:item/{piece}"})
+            w(f"assets/exile_tinkers/models/item/{piece}.json", {"parent": f"{I}:item/{LOOK.get(piece, piece)}"})
             join_tags(f"exile_tinkers:{piece}", own, f"exile_tinkers:divine_{slot}")
             lang[f"item.exile_tinkers.{piece}"] = f"{title} {slot.capitalize()}"
+            lang[f"exile_tinkers.look.{I}.{LOOK.get(piece, piece)}"] = f"{title} {slot.capitalize()}"   # tooltip (#2566)
             lang[f"item.exile_tinkers.{piece}.description"] = desc
     path = os.path.join(R, "assets/exile_tinkers/lang/en_us.json")
     d = read(path)
