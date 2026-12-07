@@ -734,6 +734,28 @@
     "items": ["minecraft:water_bucket", "minecraft:wheat 4", "minecraft:wheat_seeds 4", "minecraft:brown_mushroom 2", "brewinandchewin:tankard 4"],
     "note": "pour water in, then wheat, seeds and a brown mushroom one by one (beer, Cooking 5), close it and wait, pour with a tankard"
   },
+  "exile_core:process_fermentation_barrel": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "vinery:fermentation_barrel"}
+    ],
+    "items": ["vinery:apple_juice 16", "vinery:wine_bottle 4"],
+    "note": "use apple juice on the barrel's top to pour it in, then one apple juice on its side (apple wine), wait, then take the wine bare-handed; no screen opens"
+  },
+  "exile_core:process_tea_kettle": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "minecraft:campfire[lit=true]"},
+      {"at": [0, 1, 0], "block": "herbalbrews:tea_kettle"}
+    ],
+    "items": ["minecraft:water_bucket", "herbalbrews:dried_green_tea 2", "minecraft:glass_bottle 2"],
+    "note": "pour water in, then dried green tea and a glass bottle one by one, wait, then take the green tea bare-handed; no screen opens"
+  },
+  "exile_core:process_stove": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "farm_and_charm:stove"}
+    ],
+    "items": ["minecraft:coal 4", "minecraft:fire_charge 2", "create:dough 2", "minecraft:potion[potion_contents={potion:\"minecraft:water\"}] 2"],
+    "note": "use coal on the stove, light it with a fire charge, then dough and a water bottle one by one (farmer's bread), wait, take it bare-handed; no screen opens"
+  },
   "exile_core:process_gear_racks": {
     "blocks": [
       {"at": [-1, 0, 0], "block": "exile_core:weapon_rack[facing=toward]"},

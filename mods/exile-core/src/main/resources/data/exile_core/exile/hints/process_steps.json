@@ -30,6 +30,24 @@
     "text": "exile_core.process.keg.goal",
     "tooltip": true
   },
+  "process_fermentation_barrel": {
+    "trigger": "look",
+    "match": "vinery:fermentation_barrel",
+    "text": "exile_core.process.fermentation_barrel.goal",
+    "tooltip": true
+  },
+  "process_tea_kettle": {
+    "trigger": "look",
+    "match": "herbalbrews:tea_kettle|herbalbrews:copper_tea_kettle",
+    "text": "exile_core.process.tea_kettle.goal",
+    "tooltip": true
+  },
+  "process_stove": {
+    "trigger": "look",
+    "match": "farm_and_charm:stove",
+    "text": "exile_core.process.stove.goal",
+    "tooltip": true
+  },
   "process_gear_racks": {
     "trigger": "look",
     "match": "exile_core:weapon_rack|exile_core:armour_rack",

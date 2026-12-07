@@ -19,10 +19,11 @@ import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
  * there is no compile dependency and a missing mod is skipped.
  */
 public final class WorldlyVessels {
-    /** HerbalBrews' tea kettle and Vinery's fermentation barrel. */
+    /** HerbalBrews' tea kettle (both looks), Vinery's fermentation barrel and Farm & Charm's stove (#2561). */
     static final List<ResourceLocation> VESSELS = List.of(
             ResourceLocation.fromNamespaceAndPath("herbalbrews", "tea_kettle"),
-            ResourceLocation.fromNamespaceAndPath("vinery", "fermentation_barrel"));
+            ResourceLocation.fromNamespaceAndPath("vinery", "fermentation_barrel"),
+            ResourceLocation.fromNamespaceAndPath("farm_and_charm", "stove_block"));
 
     private WorldlyVessels() {}
 

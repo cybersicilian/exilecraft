@@ -4,6 +4,26 @@
     {
       "id": "farmersdelight:cooking_pot",
       "required": false
+    },
+    {
+      "id": "brewinandchewin:keg",
+      "required": false
+    },
+    {
+      "id": "vinery:fermentation_barrel",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:tea_kettle",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:copper_tea_kettle",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:stove",
+      "required": false
     }
   ]
 }

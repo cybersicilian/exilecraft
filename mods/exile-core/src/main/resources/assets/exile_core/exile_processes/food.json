@@ -52,6 +52,46 @@
         "HandFedGameTest"
       ]
     },
+    "fermentation_barrel": {
+      "act": 1,
+      "skill": "fermentation",
+      "blocks": [
+        "vinery:fermentation_barrel"
+      ],
+      "hint": "exile_core.process.fermentation_barrel.goal",
+      "kit": "kitchen",
+      "steps": 4,
+      "tests": [
+        "HandFedGameTest"
+      ]
+    },
+    "tea_kettle": {
+      "act": 1,
+      "skill": "cooking",
+      "blocks": [
+        "herbalbrews:tea_kettle",
+        "herbalbrews:copper_tea_kettle"
+      ],
+      "hint": "exile_core.process.tea_kettle.goal",
+      "kit": "kitchen",
+      "steps": 4,
+      "tests": [
+        "HandFedGameTest"
+      ]
+    },
+    "stove": {
+      "act": 1,
+      "skill": "cooking",
+      "blocks": [
+        "farm_and_charm:stove"
+      ],
+      "hint": "exile_core.process.stove.goal",
+      "kit": "kitchen",
+      "steps": 4,
+      "tests": [
+        "HandFedGameTest"
+      ]
+    },
     "cooks_table": {
       "act": 1,
       "skill": "cooking",

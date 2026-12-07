@@ -34,7 +34,7 @@ of appliances you can see and use.
 | Smoke meat and fish | Let's Do Smoker's smoking station | Smoker | Joins the kitchen as `smoker`; fit in #579 |
 | Dry | Twilight Forest drying rack | Twilight Forest | In-world already; Cooking XP (#169) |
 | Stew, soup, pot dishes | Farmer's Delight cooking pot | Farmer's Delight | Menu: goes in-world by the vessel rule |
-| Ferment, brew, tea | Brewin' and Chewin' keg, Vinery barrel, HerbalBrews kettle | Those mods | Menus: go in-world by the vessel rule (#498) |
+| Ferment, brew, tea | Brewin' and Chewin' keg, Vinery barrel, HerbalBrews kettle | Those mods | By hand, no menus (#498, #2561) |
 | Keep cold | Ice box, then cold room | **Core gap** | #84 |
 
 ## The Prep Table
@@ -84,6 +84,16 @@ Built so far: the pot is used by hand (#704, `HandFed`); its inputs float over i
 vessel's block entity type) and, on the fire, an empty hand with nothing finished to take stirs it (`Vessels.stirs`,
 `Cue.stirred`, #1097). The tag is `exile_core:kitchen/in_world_vessels`. Off the fire, the empty hand takes the last
 ingredient back instead, so taking back means lifting the pot off the heat.
+
+The keg (#498), Vinery's fermentation barrel, HerbalBrews' tea kettle (both looks) and Farm & Charm's stove (#2561) are
+used by hand the same way (`KegHandUseMixin`, `FermentationBarrelHandUseMixin`, `TeaKettleHandUseMixin`,
+`StoveHandUseMixin`); the Let's Do vessels get their item handlers from `WorldlyVessels`. Each lays a held item in
+through the faces its own rules allow: the barrel through the face used, then the other (juice and bottles on top,
+other ingredients from a side); the stove fuel through the side first, anything else through the top first. The keg,
+barrel and kettle show their inputs floating over them; the stove draws its own. Using the keg also shows its warmth as
+a dial (`KegTemperature`, frigid to hot), the one thing its screen showed. Limits: the barrel and kettle keep
+ingredients once laid in (their rules give back only the finished goods), so a wrong one comes back only by breaking the
+vessel; each has a how-to card (`process_steps.json`, the food family in `exile_processes`).
 
 ## What is reusable
 
