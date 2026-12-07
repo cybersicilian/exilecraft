@@ -22,8 +22,10 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * (IE's kept machines, #2588). The panel's saved state ({@link PanelHost#data()}: settings, record) lives in a block
  * entity attachment, so no block entity needs a field of its own for it and a foreign one can host a panel untouched.
  * The attachment is saved with the block entity, not synced. A host that names a plate ({@link #plateAt}, IE's kept
- * furnaces, #2588) keeps it in a second attachment, {@link #PLATE}, synced to clients near it and never saved: it is
- * read again as the host loads and ticks ({@link BlockPlates}).
+ * furnaces, #2588) keeps it in a second attachment, {@link #PLATE}, synced to clients near it and saved, so a host that
+ * reads it again only when something happens (a bench, the Cook's Table, #2589) still shows it after a reload
+ * ({@link BlockPlates}). A host on a block with no block entity (Chipped's carpenter's table) keeps both in its chunk
+ * ({@link #CELLS}, {@link CellHost}).
  */
 public abstract class BlockEntityHost<B extends BlockEntity> implements MachineHost {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
@@ -33,23 +35,38 @@ public abstract class BlockEntityHost<B extends BlockEntity> implements MachineH
             () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC, t -> !t.isEmpty()).build());
     /**
      * The plate a host shows in the world (#2588): {@link MachinePlates.Plate} as a tag, synced to every client that has
-     * the block entity, so the plate is drawn with no packet of its own; not saved. A client that reads one notes the
-     * block entity for the plate renderer ({@link BlockPlates#seen}).
+     * the block entity, so the plate is drawn with no packet of its own, and saved (#2589). A client that reads one
+     * notes the block entity for the plate renderer ({@link BlockPlates#seen}).
      */
     public static final Supplier<AttachmentType<CompoundTag>> PLATE = ATTACHMENTS.register("machine_plate",
-            () -> AttachmentType.builder(() -> new CompoundTag()).sync(new AttachmentSyncHandler<CompoundTag>() {
-                @Override
-                public void write(RegistryFriendlyByteBuf buf, CompoundTag plate, boolean initialSync) {
-                    ByteBufCodecs.COMPOUND_TAG.encode(buf, plate);
-                }
+            () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC, t -> !t.isEmpty())
+                    .sync(synced()).build());
+    /**
+     * Panels on blocks with no block entity (#2589, {@link CellHost}): one tag per chunk, each cell's panel state and
+     * plate under its packed position. Saved, and synced to the clients that have the chunk, who note it for the plate
+     * renderer ({@link BlockPlates#seen(net.minecraft.world.level.chunk.LevelChunk)}).
+     */
+    public static final Supplier<AttachmentType<CompoundTag>> CELLS = ATTACHMENTS.register("machine_cells",
+            () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC, t -> !t.isEmpty())
+                    .sync(synced()).build());
 
-                @Override
-                public CompoundTag read(IAttachmentHolder holder, RegistryFriendlyByteBuf buf, CompoundTag previous) {
-                    CompoundTag plate = ByteBufCodecs.COMPOUND_TAG.decode(buf);
-                    if (holder instanceof BlockEntity be) BlockPlates.seen(be);
-                    return plate;
-                }
-            }).build());
+    /** Syncs a tag whole; the client notes the holder that carries a plate. */
+    private static AttachmentSyncHandler<CompoundTag> synced() {
+        return new AttachmentSyncHandler<>() {
+            @Override
+            public void write(RegistryFriendlyByteBuf buf, CompoundTag tag, boolean initialSync) {
+                ByteBufCodecs.COMPOUND_TAG.encode(buf, tag);
+            }
+
+            @Override
+            public CompoundTag read(IAttachmentHolder holder, RegistryFriendlyByteBuf buf, CompoundTag previous) {
+                CompoundTag tag = ByteBufCodecs.COMPOUND_TAG.decode(buf);
+                if (holder instanceof BlockEntity be) BlockPlates.seen(be);
+                else if (holder instanceof net.minecraft.world.level.chunk.LevelChunk chunk) BlockPlates.seen(chunk);
+                return tag;
+            }
+        };
+    }
 
     protected final B be;
 

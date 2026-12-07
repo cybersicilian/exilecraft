@@ -25,9 +25,42 @@ public final class MachinePlates {
     public static final int REFRESH_TICKS = 20;
     /** The plate fits this many dials. */
     public static final int MAX_GAUGES = 3;
+    /** A full plate's half width and half height, in blocks, before its {@link Mount#scale}. */
+    public static final float HALF_W = 0.42f, HALF_H = 0.28f;
+
+    /**
+     * How a plate sits on its face (#2589): a full plate is centred on the cell's face; a slate or a small plate hung on
+     * a part of a block is smaller ({@code scale}), raised or lowered from the cell's middle ({@code rise}, blocks) and
+     * set back from the face when the part stands inside the cell ({@code inset}, blocks: an anvil's base).
+     */
+    public record Mount(float scale, float rise, float inset) {
+        public static final Mount FULL = new Mount(1f, 0f, 0f);
+
+        /** A mount from a part's box in texels as the block faces north: its middle height and the size that fits it. */
+        public static Mount ofTexels(float scale, float midY, float inset) { return new Mount(scale, midY / 16f - 0.5f, inset / 16f); }
+    }
 
     /** A plate as the client reads it: the control cell (offset from the controller), its face in world axes. */
-    public record Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges) {
+    public record Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges, Mount mount) {
+        /** A full plate, centred on the face (a formed machine's control part, IE's kept machines). */
+        public Plate(BlockPos control, Direction face, MachinePanel.Era era, List<MachinePanel.Gauge> gauges) {
+            this(control, face, era, gauges, Mount.FULL);
+        }
+
+        /** The same plate showing other readings (the kitchen's clock between full reads). */
+        public Plate withGauges(List<MachinePanel.Gauge> now) { return new Plate(control, face, era, List.copyOf(now), mount); }
+
+        /**
+         * Whether a point, as an offset from the plate cell's centre, lies on the plate's face area (a click's hit, which
+         * lands on the block's shape; its depth is not checked).
+         */
+        public boolean covers(net.minecraft.world.phys.Vec3 fromCentre) {
+            Direction across = face.getClockWise();
+            double a = fromCentre.x * across.getStepX() + fromCentre.z * across.getStepZ();
+            double slack = 0.5 / 16;
+            return Math.abs(a) <= HALF_W * mount.scale() + slack && Math.abs(fromCentre.y - mount.rise()) <= HALF_H * mount.scale() + slack;
+        }
+
         CompoundTag save() {
             CompoundTag t = new CompoundTag();
             t.putLong("control", control.asLong());
@@ -36,6 +69,11 @@ public final class MachinePlates {
             ListTag list = new ListTag();
             for (MachinePanel.Gauge g : gauges) list.add(g.save());
             t.put("gauges", list);
+            if (!mount.equals(Mount.FULL)) {
+                t.putFloat("scale", mount.scale());
+                t.putFloat("rise", mount.rise());
+                t.putFloat("inset", mount.inset());
+            }
             return t;
         }
 
@@ -51,7 +89,8 @@ public final class MachinePlates {
             for (Tag g : t.getList("gauges", Tag.TAG_COMPOUND)) {
                 if (gauges.size() < MAX_GAUGES) gauges.add(MachinePanel.Gauge.load((CompoundTag) g));
             }
-            return new Plate(BlockPos.of(t.getLong("control")), face.getAxis().isHorizontal() ? face : Direction.SOUTH, era, gauges);
+            Mount mount = t.contains("scale") ? new Mount(t.getFloat("scale"), t.getFloat("rise"), t.getFloat("inset")) : Mount.FULL;
+            return new Plate(BlockPos.of(t.getLong("control")), face.getAxis().isHorizontal() ? face : Direction.SOUTH, era, gauges, mount);
         }
     }
 

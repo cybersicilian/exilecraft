@@ -243,6 +243,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         Smith.train(player, part.id() + "/" + metal.id(), part.ingots(), grade.ordinal());
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.9F, 1.4F);
         Cue.done((ServerLevel) level, worldPosition);
+        SmithyPanel.made(level, worldPosition.below());   // the smithy panel's Record (#2589)
         level.removeBlock(worldPosition, false);
     }
 
@@ -312,6 +313,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         } else {
             level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
         }
+        SmithyPanel.refresh(level, worldPosition.below());   // the anvil's plate: heat and the part drawn (#2589)
     }
 
     @Override

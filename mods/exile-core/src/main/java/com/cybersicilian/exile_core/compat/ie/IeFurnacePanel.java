@@ -108,7 +108,8 @@ final class IeFurnacePanel extends BlockEntityHost<MultiblockBlockEntityMaster<?
         return master(level, pos).flatMap(IeFurnacePanel::of).map(MachineHost.class::cast);
     }
 
-    private static Optional<BlockEntity> master(Level level, BlockPos pos) {
+    /** The IE master block entity at {@code pos}, or the master of the multiblock part there (any kept machine). */
+    static Optional<BlockEntity> master(Level level, BlockPos pos) {
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof MultiblockBlockEntityMaster<?>) return Optional.of(be);
         if (!(be instanceof IMultiblockBE<?> part)) return Optional.empty();

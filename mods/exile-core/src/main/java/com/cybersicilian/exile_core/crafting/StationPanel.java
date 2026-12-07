@@ -7,8 +7,10 @@ import com.cybersicilian.exile_core.crafting.tier.StationTiers;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost;
+import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +18,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -23,7 +26,9 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
 /**
@@ -33,7 +38,8 @@ import net.minecraft.world.level.block.Block;
  * bench); the gauges are the tier and the grid it works to. Recipe holds what lies on the grid, else the last recipe
  * worked, which a click lays out again from reach. Upgrades are the station's own four slots
  * ({@link StationTiers.Standing#upgrades}), Crew the bench itself, Record the crafts made here. The hand verbs (the
- * grid, the side, the shelf) stay on the bench.
+ * grid, the side, the shelf) stay on the bench. The slate shows the two gauges in the world (#2589), read again with
+ * the tier ({@link #refreshSlate}); {@link #ladderState} and {@link #tierGauge} serve any station on a ladder.
  */
 public final class StationPanel extends BlockEntityHost<CraftingStumpBlockEntity> {
     static final String KEY = "exile_core.station.panel.";
@@ -52,11 +58,9 @@ public final class StationPanel extends BlockEntityHost<CraftingStumpBlockEntity
 
     @Override
     public List<MachinePanel.Gauge> gauges() {
-        StationLadder ladder = standing.ladder();
         StationTier tier = standing.tier();
         List<MachinePanel.Gauge> out = new ArrayList<>(2);
-        out.add(new MachinePanel.Gauge(Cue.Gauge.PROGRESS, be.getBlockState().getBlock().asItem(),
-                standing.built() / (float) ladder.top(), standing.built() + "/" + ladder.top(), "", KEY + "gauge.tier"));
+        out.add(tierGauge(be.getBlockState().getBlock().asItem(), standing));
         if (be.kind().tray()) {
             out.add(new MachinePanel.Gauge(Cue.Gauge.FILL, be.getBlockState().getBlock().asItem(), tier.places() / 36f,
                     String.valueOf(tier.places()), "", KEY + "gauge.places"));
@@ -67,11 +71,37 @@ public final class StationPanel extends BlockEntityHost<CraftingStumpBlockEntity
         return out;
     }
 
+    /** The slate on the bench's right flank ({@link CraftingStumpBlock#PLATE}: 6 texels square, its middle 7 up). */
+    static final MachinePlates.Mount SLATE = MachinePlates.Mount.ofTexels(0.45f, 7, 0);
+
+    @Override
+    protected Optional<BlockPlates.Placing> plateAt() { return Optional.of(BlockPlates.Placing.onSide(be.getBlockState(), Direction.EAST, SLATE)); }
+
+    /** Reads a station's slate again as its tier is read ({@link CraftingStumpBlockEntity#refreshTier}); off a ladder, none. */
+    static void refreshSlate(CraftingStumpBlockEntity be, Optional<StationTiers.Standing> standing) {
+        if (standing.isPresent()) new StationPanel(be, standing.get()).refreshPlate();
+        else BlockPlates.refresh(be, Optional.empty());
+    }
+
     @Override
     public MachinePanel.State state() {
-        BlockPos at = be.getBlockPos();
         if (!be.result().isEmpty())
             return MachinePanel.State.of(MachinePanel.Kind.WORKING, Component.translatable(KEY + "why.laid", be.result().getHoverName()));
+        return ladderState(be.getLevel(), be.getBlockPos(), standing);
+    }
+
+    /** The ladder's gauge for any station on one: the tier its room carries of the ladder's top (the smithy's too). */
+    public static MachinePanel.Gauge tierGauge(Item icon, StationTiers.Standing standing) {
+        int top = standing.ladder().top();
+        return new MachinePanel.Gauge(Cue.Gauge.PROGRESS, icon, standing.built() / (float) top, standing.built() + "/" + top, "", KEY + "gauge.tier");
+    }
+
+    /**
+     * The State band of any station on a ladder with nothing in hand (the benches here, the smithy's anvil in Exile
+     * Tinkers, #2589): what the next tier the block could stand at lacks (its workroom, or a part, ghosted at the
+     * station), else the tier it stands at.
+     */
+    public static MachinePanel.State ladderState(Level level, BlockPos at, StationTiers.Standing standing) {
         StationLadder ladder = standing.ladder();
         if (standing.built() < standing.blockRank()) {
             StationTier next = ladder.tier(standing.built() + 1);
@@ -79,7 +109,7 @@ public final class StationPanel extends BlockEntityHost<CraftingStumpBlockEntity
                 return MachinePanel.State.of(MachinePanel.Kind.STARVED, Component.translatable(KEY + "why.workroom", next.rank()))
                         .pointing(at, ItemStack.EMPTY);
             Set<String> missing = new TreeSet<>(next.parts());
-            missing.removeAll(StationTiers.kinds(be.getLevel(), at, ladder));
+            missing.removeAll(StationTiers.kinds(level, at, ladder));
             if (!missing.isEmpty()) {
                 String first = missing.iterator().next();
                 return MachinePanel.State.of(MachinePanel.Kind.STARVED,

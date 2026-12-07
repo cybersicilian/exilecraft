@@ -73,6 +73,9 @@ public final class Batch {
     List<ItemStack> finish(ServerLevel level) {
         WorkshopRecipes.Recipe r = recipe();
         if (r == null) return List.of();
+        if (level.isLoaded(table) && level.getBlockEntity(table) instanceof WorkshopTableBlockEntity t)
+            com.cybersicilian.exile_core.multiblock.panel.MachineRecord.add(
+                    com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost.store(t), 1);   // the room panel's Record (#2589)
         List<ItemStack> out = r.results();
         ServerPlayer p = worker == null ? null : Characters.awake(level.getServer(), worker);
         if (p == null) return out;   // a townsperson's batch, or a worker who left or sleeps: the products, no share

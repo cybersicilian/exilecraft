@@ -112,6 +112,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
             if (!ItemStack.isSameItemSameComponents(now, onBoard)) {
                 onBoard = now.copy();
                 level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+                new KitchenPanel(this).refreshPlate();   // a dish went on or off: the plate read whole (#2589)
             }
         }
     }
@@ -259,6 +260,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         if (be.cooking == null) return;
         if (be.ticksLeft % 20 == 0 && level instanceof ServerLevel sl) {
             sl.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 2, 0.2, 0.05, 0.2, 0.01);
+            KitchenPanel.tickPlate(be);   // the plate's clock (#2589)
         }
         if (--be.ticksLeft > 0) return;
         WorkshopRecipes.Recipe r = KitchenRecipes.INSTANCE.get(be.cooking);

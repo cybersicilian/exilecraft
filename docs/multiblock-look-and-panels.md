@@ -83,7 +83,14 @@ tank (coke oven) or the fuel's burn (blast furnaces), and the output; Flow takes
 redstone rule stop IE's tick where it is (`MultiblockMasterPanelMixin`); Upgrades read the furnace's own blocks. A block
 entity host's plate lives in the synced `exile_core:machine_plate` attachment (`BlockPlates`) and is drawn by
 `HostPlateRenderer`. A formed machine reads its plate again as it loads, so one formed before its definition named a
-control part gets a plate without re-forming. The excavator and sample drill have no panel yet.
+control part gets a plate without re-forming. The **excavator** and **sample drill**
+([#2591](https://github.com/cybersicilian/exilecraft/issues/2591), `compat/ie/IeExcavatorPanel`, `IeSampleDrillPanel`)
+join them. The excavator's plate stands outward on the cell of IE's own redstone control (template 0,1,5); its gauges
+are power, the vein under the wheel (what is left) and the wheel's swing to its next bucket, Recipe shows the vein's
+ores, and a hold skips IE's tick and stills the wheel (`ExcavatorStateAccess`). The drill's plate is on its bottom
+block's front; its gauges are power, the core's progress and the vein, shown only once the core is up so the drill
+still names it; Flow holds the finished core (a click takes it), and a hold skips its tick (`SampleDrillPanelMixin`).
+Starting a core stays the hand's use on the drill.
 
 Crew ([#2583](https://github.com/cybersicilian/exilecraft/issues/2583)): a machine's crew works its **work cell**, the
 first kept cell that is a station (the kiln's hatch, the bloomery's hearth; `MachinePanelSource.workCell` may name
@@ -105,7 +112,23 @@ workroom, or a part, ghosted at the bench); Recipe is what lies on the grid, els
 out again; Upgrades the bench's own four slots; Crew the bench; Record the crafts. The **kitchen** opens its panel from
 the plate on the Cook's Table's front edge (`KitchenPanel`): the dish cooking or waiting (a click takes it), the dishes
 the kitchen makes (a click puts one on the board), Run/Hold (Hold stops townsfolk starting dishes), Crew, Record. What
-the room is stays on its room card (`house/RoomFacts`, #2454). These single-block hosts draw no plate in the world yet.
+the room is stays on its room card (`house/RoomFacts`, #2454).
+
+Plates on single-block hosts ([#2589](https://github.com/cybersicilian/exilecraft/issues/2589)): a plate can be smaller
+than a machine's and sit on a part of the block (`MachinePlates.Mount`: scale, rise, inset), and a click counts only
+on the plate itself. The bench's slate shows its tier and grid, read again whenever its tier is; the Cook's Table's
+plate shows the dish's clock (moved on each second while it cooks), the appliance kinds and the dishes. Plates are
+saved with the block entity, and any use or placing of a host reads its plate again, so one shows from the first
+touch. The **smithy** (Exile Tinkers' `forge/SmithyPanel`, registered as a finder): a Tinkers' anvil on the smithy
+ladder has a plate on the heel of its top showing the tier, the piece's heat and how much of the part is drawn; State
+is the part forged, a piece too cold or too hard for the anvil, else what the next tier lacks; a click lifts the
+piece; Record counts finished parts. The **lab** (`workshop/WorkshopPanel`, on any workshop table): a plate on a free
+side of the Chemist's bench shows the batch, the appliances busy and the products waiting; Flow takes a waiting
+product, Recipe starts a batch as the rack's card does, Run/Hold stops townsfolk starting batches, Record counts
+batches finished. The **carpenter's shop** (`crafting/CarpenterShopPanel`): its hub, Chipped's carpenter's table, has
+no block entity, so its panel state and plate live in the chunk (`multiblock/panel/CellHost`, the synced
+`exile_core:machine_cells` attachment). The plate on the table's front shows the stations served, the shelves lent and
+the room's size; Recipe lists each station's last recipe, a click laying one set out at that station.
 
 ### Works: one table for the base
 

@@ -1561,5 +1561,13 @@
   "item.exile_tinkers.tithe_bell_lute.description": "While you play, each kill by your summons within 32 blocks heals you 1 heart.",
   "modifier.exile_tinkers.tithe_bell": "Tithe-Bell",
   "modifier.exile_tinkers.tithe_bell.flavor": "The bell takes its due",
-  "modifier.exile_tinkers.tithe_bell.description": "While you play, each kill by your summons within 32 blocks heals you 1 heart."
+  "modifier.exile_tinkers.tithe_bell.description": "While you play, each kill by your summons within 32 blocks heals you 1 heart.",
+  "exile_tinkers.smithy.panel.unit.celsius": "°C",
+  "exile_tinkers.smithy.panel.gauge.heat": "Heat",
+  "exile_tinkers.smithy.panel.gauge.drawn": "Drawn out",
+  "exile_tinkers.smithy.panel.why.too_hard": "%s is too hard for this anvil.",
+  "exile_tinkers.smithy.panel.why.cold": "%s is too cold to work. Heat it again.",
+  "exile_tinkers.smithy.panel.why.forging": "Forging %s: %s drawn.",
+  "exile_tinkers.smithy.panel.why.ready": "%s is hot. Strike it to begin a part.",
+  "exile_tinkers.smithy.panel.flow.piece": "The piece"
 }

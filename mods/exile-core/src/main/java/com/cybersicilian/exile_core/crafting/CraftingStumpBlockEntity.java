@@ -113,6 +113,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     public void refreshTier() {
         if (level == null || level.isClientSide) return;
         var standing = com.cybersicilian.exile_core.crafting.tier.StationTiers.at(level, worldPosition, station());
+        StationPanel.refreshSlate(this, standing);   // the slate's gauges in the world (#2589)
         if (kind.tray()) {
             int now = standing.map(s -> s.tier().places()).orElse(places);
             if (now != places) {

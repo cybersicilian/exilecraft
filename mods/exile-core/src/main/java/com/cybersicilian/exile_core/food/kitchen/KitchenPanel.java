@@ -5,8 +5,10 @@ import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost;
+import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.workshop.WorkshopRecipes;
@@ -15,6 +17,7 @@ import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,7 +30,8 @@ import net.minecraft.world.item.Items;
  * ({@code house/RoomFacts}, #2454): State is the dish on the fire, the one waiting or what the kitchen lacks; Flow the
  * waiting dish, which a click takes; Recipe the dish on the board, then every dish this kitchen makes, a click putting
  * one on the board (a use on the board cooks it, as before); Settings Run/Hold, which stops a townsperson starting
- * dishes; Crew the table; Record the dishes served. The kitchen reads no upgrades, so that band stays empty.
+ * dishes; Crew the table; Record the dishes served. The kitchen reads no upgrades, so that band stays empty. The plate
+ * shows the three gauges in the world (#2589).
  */
 final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
     static final String KEY = "exile_core.kitchen.panel.";
@@ -52,12 +56,37 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
     @Override
     public MachinePanel.Era era() { return MachinePanel.Era.HEARTH; }
 
+    /** The plate on the top's front edge ({@link CooksTableBlock#PLATE}: 6 by 4 texels, its middle 13 up). */
+    static final MachinePlates.Mount EDGE = MachinePlates.Mount.ofTexels(0.44f, 13, 0);
+
+    @Override
+    protected Optional<BlockPlates.Placing> plateAt() { return Optional.of(BlockPlates.Placing.onSide(be.getBlockState(), Direction.NORTH, EDGE)); }
+
+    /**
+     * While a dish cooks (from the table's tick): moves the plate's clock on without scanning the kitchen again; the
+     * appliance and dish counts are read whole when the board changes ({@link CooksTableBlockEntity#setChanged}).
+     */
+    static void tickPlate(CooksTableBlockEntity be) {
+        KitchenPanel panel = new KitchenPanel(be);
+        Optional<MachinePlates.Plate> shown = BlockPlates.of(be);
+        if (shown.isEmpty() || shown.get().gauges().isEmpty()) {
+            panel.refreshPlate();
+            return;
+        }
+        List<MachinePanel.Gauge> now = new ArrayList<>(shown.get().gauges());
+        now.set(0, panel.cookingGauge());
+        BlockPlates.refresh(be, Optional.of(shown.get().withGauges(now)));
+    }
+
+    private MachinePanel.Gauge cookingGauge() {
+        return new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.CLOCK, progress(),
+                be.cooking() == null ? "-" : Tell.Figure.time(be.ticksLeft()), "", KEY + "gauge.cooking");
+    }
+
     @Override
     public List<MachinePanel.Gauge> gauges() {
         int kinds = kitchen().kinds().size(), dishes = dishes().size();
-        return List.of(
-                new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.CLOCK, progress(),
-                        be.cooking() == null ? "-" : Tell.Figure.time(be.ticksLeft()), "", KEY + "gauge.cooking"),
+        return List.of(cookingGauge(),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.FURNACE, Math.min(1f, kinds / 8f), String.valueOf(kinds), "", KEY + "gauge.appliances"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BOWL, Math.min(1f, dishes / 24f), String.valueOf(dishes), "", KEY + "gauge.dishes"));
     }

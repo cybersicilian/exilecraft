@@ -31,7 +31,7 @@ import org.joml.Matrix4f;
 public final class MachinePlate {
     /** Beyond this, the plate isn't drawn. */
     static final double SEEN = 24;
-    static final float HALF_W = 0.42f, HALF_H = 0.28f, BORDER = 0.03f, OUT = 0.502f;
+    static final float HALF_W = MachinePlates.HALF_W, HALF_H = MachinePlates.HALF_H, BORDER = 0.03f, OUT = 0.502f;
 
     /** The plate's look by era: rim, face, rivets, lettering (ARGB). */
     private record Look(int rim, int face, int rivet, int ink) {}
@@ -70,7 +70,9 @@ public final class MachinePlate {
         pose.pushPose();
         pose.translate(plate.control().getX() + 0.5, plate.control().getY() + 0.5, plate.control().getZ() + 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(-plate.face().toYRot()));   // the plate's +z out of the face
-        pose.translate(0, 0, OUT);
+        MachinePlates.Mount mount = plate.mount();   // a slate or small plate on a part of the block (#2589)
+        pose.translate(0, mount.rise(), OUT - mount.inset());
+        pose.scale(mount.scale(), mount.scale(), 1f);
         VertexConsumer v = buffers.getBuffer(RenderType.debugQuads());
         Matrix4f m = pose.last().pose();
         rect(v, m, -HALF_W, -HALF_H, HALF_W, HALF_H, 0f, dim(look.rim(), lit));

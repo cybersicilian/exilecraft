@@ -27,6 +27,15 @@ public final class Turned {
         };
     }
 
+    /** A side of the block as it faces north ({@code EAST} for its right flank), turned to the side it faces now. */
+    public static Direction side(Direction north, Direction facing) {
+        if (!north.getAxis().isHorizontal()) return north;
+        Direction out = north;
+        // 2D values run S, W, N, E: each step past north is a quarter turn clockwise (as toNorth undoes)
+        for (int i = 0; i < Math.floorMod(facing.get2DDataValue() - Direction.NORTH.get2DDataValue(), 4); i++) out = out.getClockWise();
+        return out;
+    }
+
     /** A north-facing box, turned. */
     public static AABB box(AABB b, Direction facing) {
         return switch (facing) {

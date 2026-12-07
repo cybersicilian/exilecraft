@@ -11,6 +11,10 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.pollution.PollutionData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.work.Step;
@@ -50,11 +54,13 @@ import net.neoforged.neoforge.items.IItemHandler;
  * workshop's boosts (#1159), never slows it. A townsperson works it as a station (#1160): the lid sample of an
  * <i>out</i> crate touching the table names what to make.
  */
-@KeepsState.Exempt("A worksite: the recipe it last showed and a batch it holds belong to its room and appliances; it "
-        + "has no settings.")
-public final class WorkshopTableBlockEntity extends BlockEntity implements RackHost, Workable.Station {
+@KeepsState.Exempt("A worksite: the recipe it last showed and a batch it holds belong to its room and appliances; its "
+        + "panel's Run/Hold lives in the block entity's panel attachment.")
+public final class WorkshopTableBlockEntity extends BlockEntity implements RackHost, Workable.Station, MachineHost.Hosted {
     /** A worker's ring cap when no worker is known yet (a townsperson's next step); {@link #start} checks the real one. */
-    private static final int ANY_RING = 6;
+    static final int ANY_RING = 6;
+    /** How often the bench's plate is read again (#2589): it scans the room, so slower than a machine's. */
+    private static final int PLATE_TICKS = 2 * MachinePlates.REFRESH_TICKS;
 
     @Nullable private ResourceLocation shown;
     @Nullable private Batch held;
@@ -101,6 +107,19 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         int started = 0;
         while (started < (max ? 16 : 1) && start(Worker.of(player), r, started == 0)) started++;
     }
+
+    /** The room's panel (#2589, {@link WorkshopPanel}): opened from the plate on a free side of the bench. */
+    @Override
+    public Optional<MachineHost> machineHost() { return Optional.of(new WorkshopPanel(this)); }
+
+    /** The last recipe picked here, or null. */
+    @Nullable ResourceLocation shown() { return shown; }
+
+    /** The batch the table works itself (no Core appliance holds it), or null. */
+    @Nullable Batch held() { return held; }
+
+    /** Whether the panel lets a townsperson start a batch (Run/Hold, #2589). */
+    private boolean running() { return MachineSettings.running(BlockEntityHost.store(this)); }
 
     /** Remembers a recipe as the one to make again (and for GameTests). */
     void choose(ResourceLocation id) {
@@ -161,7 +180,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     }
 
     /** The Core appliances in the room, by position. */
-    private List<ApplianceBlockEntity> appliances(Workshop.Layout w, @Nullable List<String> ofKinds) {
+    List<ApplianceBlockEntity> appliances(Workshop.Layout w, @Nullable List<String> ofKinds) {
         List<ApplianceBlockEntity> out = new ArrayList<>();
         for (Map.Entry<Pos, Set<String>> e : w.blocks().entrySet()) {
             if (ofKinds != null && ofKinds.stream().noneMatch(e.getValue()::contains)) continue;
@@ -185,6 +204,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     // ---- A batch the table holds itself (no Core appliance to hold it) ---------------------------------------
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, WorkshopTableBlockEntity be) {
+        if (Math.floorMod(level.getGameTime() + pos.asLong(), PLATE_TICKS) == 0) new WorkshopPanel(be).refreshPlate();   // #2589
         if (be.held == null || !(level instanceof ServerLevel sl)) return;
         if (be.held.ticksLeft() % 20 == 0) {
             sl.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 2, 0.2, 0.05, 0.2, 0.01);
@@ -220,10 +240,10 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         for (ApplianceBlockEntity a : appliances(w, null)) {
             if (!a.shownDone().isEmpty()) return new Step.Take(a.shownDone().get(0).copy());
         }
-        WorkshopRecipes.Recipe order = order(w);
+        WorkshopRecipes.Recipe order = running() ? order(w) : null;   // held from the panel: nothing new starts
         if (order != null && startable(order, w)) return Step.Stroke.bareHanded();   // the stroke starts it
         if (held != null || appliances(w, null).stream().anyMatch(ApplianceBlockEntity::working)) return Step.Stroke.bareHanded();
-        if (order == null) return new Step.Blocked(List.of(worldPosition));
+        if (order == null) return new Step.Blocked(List.of(worldPosition));   // no order, or held from the panel
         return WorkshopCraft.fetch(order);
     }
 
@@ -234,7 +254,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     @Override
     public boolean stroke(Worker who, ItemStack tool) {
         Workshop.Layout w = scan();
-        WorkshopRecipes.Recipe order = order(w);
+        WorkshopRecipes.Recipe order = running() ? order(w) : null;
         if (order != null && startable(order, w)) return start(who, order, true);
         for (ApplianceBlockEntity a : appliances(w, null)) if (a.working()) return a.stroke(who, tool);
         if (held != null) {
