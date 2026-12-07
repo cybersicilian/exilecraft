@@ -230,6 +230,15 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
         turns = tag.getInt("turns");
     }
 
+    /** The sneak-look slip (layer 4): turns of the crank against the turns a batch takes. */
+    @Override
+    public java.util.List<Tell.Figure> figures() {
+        ItemStack log = items.getStackInSlot(0);
+        if (log.isEmpty()) return java.util.List.of();
+        return java.util.List.of(new Tell.Figure(Tell.Figure.COUNT, log.copyWithCount(1),
+                net.minecraft.network.chat.Component.literal(turns + "/" + Lumber.CRANK_SAWMILL.strokes())));
+    }
+
     /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
     @Override
     public @Nullable Tell.Dial dial() {

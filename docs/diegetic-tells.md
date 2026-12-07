@@ -158,10 +158,21 @@ a process gets an animated Ponder scene, the deep explanation behind the four qu
 - **Look:** Ponder's screen as it is for now; a Dusk skin is a later pass.
 - **Code:** one client `PonderPlugin` in Exile Core (`compat/ponder/ExilePonderPlugin`), registered only when Ponder is
   loaded; it already compiles against Ponder (the `createPonder` task in `mods/exile-core/build.gradle`). Scenes are
-  structure NBT in `assets/exile_core/ponder/` plus a scene method each. Tags group them by family (Act 0 hand-work,
-  metal, food, science, storage). Other Exile mods register theirs through the same plugin.
+  data, not a method each: `assets/exile_core/ponder/scenes.json` lists each scene's plate, ground and beats (what a
+  beat shows, digs, sets, hides, where it points, the hand's item, click and sneak, smoke), and one storyboard
+  (`compat/ponder/ProcessScene`) plays any of them. Beat N is card step N and says that step's line, so the scene can't
+  drift from the card: `tools/diegetics/gen_ponder.py` writes each scene's structure NBT beside the JSON and copies
+  the card lines to `exile_core.ponder.<scene>.text_<N>`; `--check` fails when beats and steps disagree or an NBT is
+  stale. Tags group them by family (hand, metal, food so far; science and storage with their first scenes). A scene
+  may name a mod it `requires`; without it the scene is left out. Other Exile mods add theirs to the same JSON.
+- **Hold H** (`hints/client/HowToKey`): a tap stands the cards as before, now on release; held 8 ticks while looking at
+  a block it opens that block's process scene, or the block's own Ponder scene (Create's machines). A card whose
+  process has a scene reads `again · hold to watch` at its foot.
 - **First scenes:** the processes whose cards are thinnest (#1885): blast furnace, forge and quench, charcoal pit, pit
-  kiln, crucible and moulds, built kiln, cooking pot, keg; then knapping, alchemy cauldron, stockpile.
+  kiln, crucible and moulds, built kiln, cooking pot, keg; then knapping, alchemy cauldron, stockpile. **In (#2544,
+  2026-12-07, not yet compiled or watched):** pit kiln, charcoal pit, crucible and moulds, blast furnace, cooking pot.
+  Still to write: forge and quench, built kiln, keg, knapping, alchemy cauldron, stockpile, then the rest; the
+  why-mark moments; the Ledger's Craft chapter listing the scenes; hold H while a card stands ([#2631](https://github.com/cybersicilian/exilecraft/issues/2631)).
 
 ## Ian's picks (2026-12-06, by card)
 

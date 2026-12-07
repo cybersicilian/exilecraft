@@ -1,0 +1,97 @@
+{
+  "_doc": [
+    "Ponder scenes for the diegetic processes (#2544, docs/diegetic-tells.md layer 5). One scene per process; beat N is",
+    "the process card's step N, and its text is that step's line (lang exile_core.process.<process>.step.<N>, copied",
+    "to exile_core.ponder.<scene>.text_<N> by tools/diegetics/gen_ponder.py, which also writes each <scene>.nbt here).",
+    "plate: the square base's side. ground: one block per layer from y 0 (layer 0 is the base plate). A beat may",
+    "show blocks (a cell goes to the first entry naming it, and a ground cell a beat shows is left out of the ground),",
+    "dig a cell, set blocks to a new state, hide what earlier beats showed (by beat number), puff smoke at its focus, and show the hand: item, click",
+    "(right or left) and sneak. requires: a mod the scene needs; without it the scene is not registered.",
+    "Read by compat/ponder/ExilePonderPlugin; checked by gen_ponder.py --check."
+  ],
+  "scenes": {
+    "pit_kiln": {
+      "family": "hand",
+      "components": ["exile_core:unfired_bricks", "exile_core:unfired_roof_shingles", "exile_core:unfired_clay_cauldron"],
+      "plate": 5,
+      "ground": ["minecraft:coarse_dirt", "minecraft:grass_block"],
+      "beats": [
+        {"dig": [[2, 1, 2]], "focus": [2, 1, 2], "click": "left"},
+        {"set": [{"id": "exile_core:pit_kiln[stage=0,lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2],
+         "item": "exile_core:unfired_bricks", "sneak": true},
+        {"set": [{"id": "exile_core:pit_kiln[stage=3,lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2],
+         "item": "minecraft:stick"},
+        {"set": [{"id": "exile_core:pit_kiln[stage=4,lit=true]", "at": [2, 1, 2]}], "focus": [2, 1, 2],
+         "item": "minecraft:flint_and_steel", "smoke": true},
+        {"set": [{"id": "exile_core:pit_kiln[stage=5,lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2]}
+      ]
+    },
+    "charcoal_pit": {
+      "family": "hand",
+      "components": ["exile_core:charcoal_pile", "minecraft:charcoal"],
+      "plate": 5,
+      "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_log[axis=y]", "from": [1, 1, 1], "to": [3, 2, 3]},
+                  {"id": "minecraft:oak_log[axis=y]", "at": [2, 3, 2]}],
+         "focus": [2, 3, 2], "item": "minecraft:oak_log"},
+        {"show": [{"id": "minecraft:dirt", "from": [0, 1, 0], "to": [4, 3, 4]}], "focus": [2, 3, 2],
+         "item": "minecraft:dirt"},
+        {"show": [{"id": "exile_core:charcoal_pit", "at": [2, 4, 2]}], "focus": [2, 4, 2],
+         "item": "minecraft:flint_and_steel", "smoke": true},
+        {"hide": [2, 3],
+         "set": [{"id": "exile_core:charcoal_pile", "from": [1, 1, 1], "to": [3, 2, 3]},
+                 {"id": "exile_core:charcoal_pile", "at": [2, 3, 2]}],
+         "focus": [2, 3, 2], "click": "left"}
+      ]
+    },
+    "crucible": {
+      "family": "hand",
+      "components": ["exile_core:crucible", "exile_core:ingot_mould", "exile_core:pick_head_mould",
+                     "exile_core:axe_head_mould", "exile_core:blade_mould"],
+      "plate": 5,
+      "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [1, 1, 2]},
+                  {"id": "exile_core:crucible", "at": [1, 2, 2]}], "focus": [1, 2, 2],
+         "item": "exile_core:crucible", "smoke": true},
+        {"focus": [1, 2, 2], "item": "exile_lapidary:native_copper"},
+        {"set": [{"id": "minecraft:air", "at": [1, 2, 2]}], "focus": [1, 2, 2], "sneak": true},
+        {"show": [{"id": "exile_core:ingot_mould", "at": [3, 1, 2]}], "focus": [3, 1, 2],
+         "item": "exile_core:crucible", "smoke": true},
+        {"focus": [3, 1, 2]}
+      ]
+    },
+    "blast_furnace": {
+      "family": "metal",
+      "components": ["exile_core:blast_furnace", "exile_core:bellows"],
+      "plate": 5,
+      "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:blast_furnace[facing=south,heat=0]", "at": [2, 1, 2]},
+                  {"id": "minecraft:air", "from": [2, 2, 2], "to": [2, 4, 2]},
+                  {"id": "minecraft:bricks", "from": [1, 2, 1], "to": [3, 4, 3]}],
+         "focus": [2, 4, 2], "item": "minecraft:bricks"},
+        {"focus": [2, 4, 2], "item": "tfmg:coal_coke"},
+        {"set": [{"id": "exile_core:blast_furnace[facing=south,heat=3]", "at": [2, 1, 2]}], "focus": [2, 1, 2],
+         "item": "exile_core:bellows", "smoke": true},
+        {"set": [{"id": "exile_core:blast_furnace[facing=south,heat=0]", "at": [2, 1, 2]}], "focus": [2, 1, 2]}
+      ]
+    },
+    "cooking_pot": {
+      "family": "food",
+      "requires": "farmersdelight",
+      "components": ["farmersdelight:cooking_pot"],
+      "plate": 5,
+      "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]},
+                  {"id": "farmersdelight:cooking_pot[facing=south]", "at": [2, 2, 2]}], "focus": [2, 2, 2],
+         "item": "farmersdelight:cooking_pot", "smoke": true},
+        {"focus": [2, 2, 2], "item": "farmersdelight:onion"},
+        {"focus": [2, 2, 2], "smoke": true},
+        {"focus": [2, 2, 2], "item": "minecraft:bowl"}
+      ]
+    }
+  }
+}

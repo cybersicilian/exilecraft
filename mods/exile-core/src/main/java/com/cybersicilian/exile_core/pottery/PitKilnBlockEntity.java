@@ -192,6 +192,20 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station,
      * and once the fuel is in but it still won't catch, a ghost of kindling asks for it. The stage model already
      * shows the pile growing.
      */
+    /** The sneak-look slip (docs/diegetic-tells.md, layer 4): pieces in the pit, then fuel against need or time left once lit. */
+    @Override
+    public java.util.List<Tell.Figure> figures() {
+        java.util.List<Tell.Figure> out = new java.util.ArrayList<>();
+        int n = 0;
+        ItemStack first = ItemStack.EMPTY;
+        for (ItemStack p : pieces) if (!p.isEmpty()) { n++; if (first.isEmpty()) first = p; }
+        out.add(new Tell.Figure(Tell.Figure.COUNT, first.isEmpty() ? new ItemStack(net.minecraft.world.item.Items.CLAY_BALL) : first.copyWithCount(1),
+                net.minecraft.network.chat.Component.literal(n + "/" + SLOTS)));
+        if (stage() >= BURNING) out.add(Tell.Figure.of(Tell.Figure.TIME, net.minecraft.world.item.Items.CLOCK, Tell.Figure.time(burnLeft)));
+        else out.add(Tell.Figure.of(Tell.Figure.FUEL, net.minecraft.world.item.Items.CHARCOAL, energy + "/" + need()));
+        return out;
+    }
+
     /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
     @Override
     public @Nullable Tell.Dial dial() {

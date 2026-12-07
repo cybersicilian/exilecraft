@@ -107,6 +107,14 @@ public class CharcoalPitBlockEntity extends BlockEntity implements Tell {
         return true;
     }
 
+    /** The sneak-look slip (layer 4): logs in the pile, and time left while it smoulders. */
+    @Override
+    public java.util.List<Tell.Figure> figures() {
+        if (logs.isEmpty()) return java.util.List.of();
+        return java.util.List.of(Tell.Figure.of(Tell.Figure.COUNT, Items.OAK_LOG, String.valueOf(logs.size())),
+                Tell.Figure.of(Tell.Figure.TIME, Items.CLOCK, Tell.Figure.time(left)));
+    }
+
     /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
     @Override
     public @Nullable Tell.Dial dial() {

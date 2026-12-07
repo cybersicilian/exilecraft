@@ -90,7 +90,8 @@ public final class HintCards {
             rows = process.map(p -> stepped(font, p, 0)).orElseGet(() -> font.split(line, WRAP));
             boolean bound = !HowToKey.KEY.isUnbound();
             key = bound ? HowToKey.KEY.getTranslatedKeyMessage().getVisualOrderText() : null;
-            again = bound ? Component.translatable("hint.exile_core.card.again").getVisualOrderText() : null;
+            again = bound ? Component.translatable(HowToKey.canWatch(this.process)   // hold H plays its scene (#2544)
+                    ? "hint.exile_core.card.again_watch" : "hint.exile_core.card.again").getVisualOrderText() : null;
             width = measure(font);
             readMs = Hint.readingMillis(Hint.words(process.map(HintCards::allWords).orElse(line.getString())));
             born = now;

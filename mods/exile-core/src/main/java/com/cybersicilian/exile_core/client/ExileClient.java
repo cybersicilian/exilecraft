@@ -90,6 +90,9 @@ public final class ExileClient {
             com.cybersicilian.exile_core.compat.client.ClipboardLists.init();
             com.cybersicilian.exile_core.part.client.CoreWorks.heater(modBus);
         }
+        if (net.neoforged.fml.ModList.get().isLoaded("ponder")) {
+            com.cybersicilian.exile_core.compat.ponder.ExilePonderPlugin.init();   // the processes' scenes, hold W (#2544)
+        }
     }
 
     /**

@@ -1,9 +1,15 @@
 package com.cybersicilian.exile_core.hints.client;
 
 import com.cybersicilian.exile_core.hints.HowTo;
+import com.cybersicilian.exile_core.process.Process;
+import com.cybersicilian.exile_core.process.client.Processes;
 import com.mojang.blaze3d.platform.InputConstants;
+import javax.annotation.Nullable;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -13,23 +19,67 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * The How-to key: H stands how-to cards again ({@link HowTo}): the looked-at block's, or else the last card you were
- * shown. H because it was free in every situation and reads as "how to" (docs/feedback.md, "How a process is
- * taught"). Every card names the key at its foot, so it can be found.
+ * The How-to key: tap H to stand how-to cards again ({@link HowTo}): the looked-at block's, or else the last card you
+ * were shown. Hold it while looking at a block to watch its process's scene (#2544, docs/diegetic-tells.md layer 5),
+ * when one is there ({@link Watch}, given by compat/ponder). H because it was free in every situation and reads as
+ * "how to" (docs/feedback.md, "How a process is taught"). Every card names the key at its foot, so it can be found.
+ * A tap acts when the key comes up, so a hold is never also a tap.
  */
 public final class HowToKey {
     static final KeyMapping KEY = new KeyMapping("key.exile_core.how_to", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, "key.categories.exile_core");
+    /** Ticks the key is held before it opens a scene instead of standing the cards. */
+    static final int HOLD_TICKS = 8;
+
+    /** The scenes behind hold H; none until a scene source is there. */
+    public interface Watch {
+        /** Whether {@code process} has a scene to watch. */
+        boolean has(String process);
+
+        /** Opens the scene for {@code process}, or else for the block itself; false when there is none. */
+        boolean open(@Nullable String process, BlockState at);
+    }
+
+    @Nullable private static Watch watch;
+    private static int held;
+    private static boolean opened;
 
     private HowToKey() {}
 
+    public static void watchWith(Watch scenes) { watch = scenes; }
+
+    /** Whether a card for {@code process} can say "hold to watch". */
+    static boolean canWatch(@Nullable Process process) {
+        return process != null && watch != null && watch.has(process.id());
+    }
+
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(KEY));
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
-            Minecraft mc = Minecraft.getInstance();
-            boolean pressed = false;
-            while (KEY.consumeClick()) pressed = true;
-            if (pressed && mc.player != null && mc.screen == null) PacketDistributor.sendToServer(new HowTo());
-        });
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick(Minecraft.getInstance()));
+    }
+
+    private static void tick(Minecraft mc) {
+        while (KEY.consumeClick()) {
+            // presses are read from isDown below: a tap acts on release, a hold opens a scene
+        }
+        if (mc.player == null || mc.screen != null) {
+            held = 0;
+            opened = false;
+            return;
+        }
+        if (KEY.isDown()) {
+            if (++held == HOLD_TICKS) opened = watchLooked(mc);
+            return;
+        }
+        if (held > 0 && !opened) PacketDistributor.sendToServer(new HowTo());
+        held = 0;
+        opened = false;
+    }
+
+    private static boolean watchLooked(Minecraft mc) {
+        if (watch == null || mc.level == null || !(mc.hitResult instanceof BlockHitResult hit)
+                || hit.getType() != HitResult.Type.BLOCK) return false;
+        BlockState state = mc.level.getBlockState(hit.getBlockPos());
+        return watch.open(Processes.forBlock(state).map(Process::id).orElse(null), state);
     }
 }

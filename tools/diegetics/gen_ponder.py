@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Builds the Ponder scenes' schematics and text from assets/exile_core/ponder/scenes.json (#2544).
+
+Each scene's .nbt goes beside scenes.json: the ground layers plus every block a beat shows, in its first state (later
+states are set as the scene plays, compat/ponder/ProcessScene.java). A cell belongs to the first entry naming it, and
+a ground cell a beat shows is left out of the ground, the same rule the Java applies. The text is the process card's:
+exile_core.ponder.<scene>.header is the process name and .text_<N> its step N, so a scene says what the card says.
+
+    gen_ponder.py                      write the schematics; print the lang lines
+    gen_ponder.py --lang out.json      also write the lang lines to out.json
+    gen_ponder.py --check              exit non-zero if a scene's beats don't match its card or a schematic is stale
+
+Stdlib only; run from anywhere.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "structures"))
+from nbt_write import dump, template, write_template  # noqa: E402
+import gzip  # noqa: E402
+
+ASSETS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "assets" / "exile_core"
+SCENES = ASSETS / "ponder" / "scenes.json"
+LANG = ASSETS / "lang" / "en_us.json"
+PROCESSES = ASSETS / "exile_processes"
+
+Pos = tuple[int, int, int]
+
+
+def parse_state(text: str) -> tuple[str, dict[str, str]]:
+    """'ns:block[a=b,c=d]' as its id and properties."""
+    if "[" not in text:
+        return text, {}
+    name, rest = text.split("[", 1)
+    props = dict(kv.split("=", 1) for kv in rest.rstrip("]").split(",") if kv)
+    return name, props
+
+
+def cells(entry: dict) -> list[Pos]:
+    """The cells an entry names: one "at", or the box "from".."to"."""
+    if "at" in entry:
+        return [tuple(entry["at"])]  # type: ignore[list-item]
+    (x0, y0, z0), (x1, y1, z1) = entry["from"], entry["to"]
+    return [(x, y, z) for y in range(min(y0, y1), max(y0, y1) + 1)
+            for x in range(min(x0, x1), max(x0, x1) + 1) for z in range(min(z0, z1), max(z0, z1) + 1)]
+
+
+def claims(scene: dict) -> dict[Pos, tuple[int, str]]:
+    """Each shown cell's beat (from 1) and state: the first entry naming a cell keeps it."""
+    out: dict[Pos, tuple[int, str]] = {}
+    for n, beat in enumerate(scene["beats"], 1):
+        for entry in beat.get("show", []):
+            for c in cells(entry):
+                out.setdefault(c, (n, entry["id"]))
+    return out
+
+
+def blocks(scene: dict) -> list[tuple[Pos, str, dict[str, str]]]:
+    shown = claims(scene)
+    plate = scene["plate"]
+    out = []
+    for y, ground in enumerate(scene["ground"]):
+        name, props = parse_state(ground)
+        out += [((x, y, z), name, props) for x in range(plate) for z in range(plate) if (x, y, z) not in shown]
+    for c, (_, state) in sorted(shown.items()):
+        name, props = parse_state(state)
+        if name != "minecraft:air":
+            out.append((c, name, props))
+    return out
+
+
+def size(scene: dict) -> Pos:
+    top = len(scene["ground"])
+    for beat in scene["beats"]:
+        for key in ("show", "set"):
+            for entry in beat.get(key, []):
+                top = max(top, *(c[1] + 1 for c in cells(entry)))
+        top = max(top, beat["focus"][1] + 1)
+    return scene["plate"], top + 1, scene["plate"]
+
+
+def card_steps() -> dict[str, int]:
+    out = {}
+    for path in glob.glob(str(PROCESSES / "*.json")):
+        for k, v in json.load(open(path))["processes"].items():
+            out[k] = v.get("steps", 0)
+    return out
+
+
+def problems(scenes: dict, lang: dict) -> list[str]:
+    steps, bad = card_steps(), []
+    for sid, scene in scenes.items():
+        proc = scene.get("process", sid)
+        if proc not in steps:
+            bad.append(f"{sid}: no process {proc}")
+        elif len(scene["beats"]) != steps[proc]:
+            bad.append(f"{sid}: {len(scene['beats'])} beats, its card has {steps[proc]} steps")
+        for n in range(1, len(scene["beats"]) + 1):
+            if f"exile_core.process.{proc}.step.{n}" not in lang:
+                bad.append(f"{sid}: no card line for step {n}")
+        plate = scene["plate"]
+        for n, beat in enumerate(scene["beats"], 1):
+            for key in ("show", "set", "dig"):
+                for entry in beat.get(key, []):
+                    for c in (cells(entry) if isinstance(entry, dict) else [tuple(entry)]):
+                        if not (0 <= c[0] < plate and 0 <= c[2] < plate) or c[1] < (1 if key == "show" else 0):
+                            bad.append(f"{sid} beat {n}: {key} cell {c} off the plate")
+            for h in beat.get("hide", []):
+                if not 1 <= h < n:
+                    bad.append(f"{sid} beat {n}: hides beat {h}, which is not an earlier one")
+        nbt = SCENES.parent / f"{sid}.nbt"
+        want = dump(template(size(scene), blocks(scene)))
+        if not nbt.exists() or gzip.decompress(nbt.read_bytes()) != want:
+            bad.append(f"{sid}: {nbt.name} is stale; run gen_ponder.py")
+    return bad
+
+
+def lang_lines(scenes: dict, lang: dict) -> dict[str, str]:
+    out = {}
+    for sid, scene in scenes.items():
+        proc = scene.get("process", sid)
+        out[f"exile_core.ponder.{sid}.header"] = lang.get(f"exile_core.process.{proc}", sid)
+        for n in range(1, len(scene["beats"]) + 1):
+            out[f"exile_core.ponder.{sid}.text_{n}"] = lang.get(f"exile_core.process.{proc}.step.{n}", "")
+    for family in sorted({s["family"] for s in scenes.values()}):
+        out[f"exile_core.ponder.tag.{family}"] = lang.get(f"exile_core.ponder.tag.{family}", family.title())
+        out[f"exile_core.ponder.tag.{family}.description"] = lang.get(
+            f"exile_core.ponder.tag.{family}.description", "")
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--lang", type=Path)
+    args = ap.parse_args()
+    scenes = json.load(open(SCENES))["scenes"]
+    lang = json.load(open(LANG, encoding="utf-8"))
+    if args.check:
+        bad = problems(scenes, lang)
+        print("\n".join(bad) if bad else f"{len(scenes)} ponder scenes match their cards")
+        return 1 if bad else 0
+    for sid, scene in scenes.items():
+        write_template(SCENES.parent / f"{sid}.nbt", size(scene), blocks(scene))
+    lines = lang_lines(scenes, lang)
+    if args.lang:
+        args.lang.write_text(json.dumps(lines, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    else:
+        print(json.dumps(lines, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

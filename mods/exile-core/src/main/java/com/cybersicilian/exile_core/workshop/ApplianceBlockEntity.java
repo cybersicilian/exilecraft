@@ -105,6 +105,16 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
         stroke(who, held);
     }
 
+    /** The sneak-look slip (layer 4): time left on the batch, and finished goods waiting. */
+    @Override
+    public java.util.List<Tell.Figure> figures() {
+        java.util.List<Tell.Figure> out = new java.util.ArrayList<>();
+        if (batch != null) out.add(Tell.Figure.of(Tell.Figure.TIME, net.minecraft.world.item.Items.CLOCK, Tell.Figure.time(batch.ticksLeft())));
+        if (!done.isEmpty()) out.add(new Tell.Figure(Tell.Figure.COUNT, done.get(0).copyWithCount(1),
+                net.minecraft.network.chat.Component.literal(String.valueOf(done.stream().mapToInt(ItemStack::getCount).sum()))));
+        return out;
+    }
+
     /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
     @Override
     public @Nullable Tell.Dial dial() {
