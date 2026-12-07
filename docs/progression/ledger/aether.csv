@@ -500,9 +500,6 @@ aether,mob:aether:sentry,Sentry,mob,5,The Aether; level band 360-450,,,,loot,dat
 aether,mob:aether:mimic,Mimic,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
 aether,mob:aether:valkyrie,Valkyrie,mob,6,The Aether; level band 450-550,,,,loot,datapack,,drops: no gear
 aether,mob:aether:fire_minion,Fire Minion,mob,7,The Aether; level band 550-650,,,,loot,datapack,,drops: no gear
-aether,mob:aether:slider,Slider,boss,5,"bronze dungeon; side boss beside rung 5, level 40 (band 36-45)",,,,loot,datapack,,"Side boss, its own fight scaled for four; a plan to the boss BRIEF is #635"
-aether,mob:aether:valkyrie_queen,Valkyrie Queen,boss,6,"silver dungeon; ten Victory Medals; side boss beside rung 6, level 50 (band 45-55)",,,,loot,datapack,,"Side boss, its own fight scaled for four; a plan to the boss BRIEF is #635"
-aether,mob:aether:sun_spirit,Sun Spirit,boss,7,"gold dungeon; side boss beside rung 7, level 60 (band 55-65)",,,,loot,datapack,,"Side boss, its own fight scaled for four; a plan to the boss BRIEF is #635"
 aether,structure:aether:bronze_dungeon,Bronze Dungeon,structure,5,The Aether; reshaped by Integrated Aether,,,,loot,datapack,,gear out of every chest
 aether,structure:aether:silver_dungeon,Silver Dungeon,structure,6,The Aether; reshaped by Integrated Aether,,,,loot,datapack,,gear out of every chest
 aether,structure:aether:gold_dungeon,Gold Dungeon,structure,7,The Aether; reshaped by Integrated Aether,,,,loot,datapack,,gear out of every chest

@@ -39,6 +39,7 @@ The design source is the design document (https://claude.ai/artifact/JQE1ytuzYsV
 | `mechanism` | no | How the change is made: `datapack`, `config`, `core-hook`, `fork`, `none` |
 | `replaced_by` | for cut/merge | What does the job instead (an id or a system) |
 | `notes` | no | Anything else, short |
+| `slot` | bosses.csv only | A boss's drop manifest, on its `mob:` row: `trophy=…; painting=…; disc=…; dye=…; material=…; artefact=…`, each an item id or `todo #N` (the issue that makes it); only `artefact` may be `none`. Every boss planned in `docs/bosses/` has one; `tools/textures/boss_checks.py --drops` checks the ids, the dye against `dyes.json`, the Artefact against `artefacts.json` and the loot table against the material and trophy (#2518) |
 
 One row can cover many ids with a glob. Use globs for big decorative sets (Chipped, Create Deco, Macaw's), and
 single rows wherever an item has its own place on the ladder.

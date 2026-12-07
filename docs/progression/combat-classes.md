@@ -162,6 +162,10 @@ lash. It's the ladder's one hybrid step, and it needs no new item.
 | 10 | Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir | Sentinel, Summoning, Ranged, Healer | Escapement plate, Wyrm core, Tyrant's coil, Choir prism |
 | 11 | The Echoes | Magic | Echo focus |
 
+Each boss's trophy is one slot of its drop manifest (the `slot` column of its row in `ledger/bosses.csv`, beside its
+painting, disc, dye, material and Artefact): an item id once the part exists, `todo #543` until then.
+`tools/textures/boss_checks.py --drops` checks it, and that a built loot table drops it (#2518).
+
 **Who gets which (fewer clicks).** Each player's drop is the trophy for their most-trained archetype: the one whose
 skills hold the most XP. The boss's trophy goes to that player if it matches; otherwise they get the boss's material
 and core as usual. The Tinker-Smith trades a trophy part for another boss's part of the same rung for coin, so nobody

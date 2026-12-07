@@ -739,9 +739,6 @@ minecraft,mob:minecraft:villager,Villager,mob,0,Villages; becomes Commons' towns
 minecraft,mob:minecraft:wandering_trader,Wandering Trader,mob,1,Wanders in near players,,,,hook,core-hook,Commons caravan merchant between settlements (#29),Tracked: #2504.
 minecraft,mob:minecraft:iron_golem,Iron Golem,mob,1,Villages,,,,hook,core-hook,Commons town guards; no villager-summoned golems (#25),"Golem farms would be infinite iron before Act 7. Iron, the guard (docs/automata.md): with a charged Resonance cell each one in a town adds 5 Safety (25 at most), and any iron golem takes Command Post orders. Tracked: #2504."
 minecraft,mob:minecraft:elder_guardian,Elder Guardian,boss,3,Ocean monuments (three each),,,,keep,none,,The monument's mini-boss; wet sponges and the tide trim
-minecraft,mob:minecraft:warden,The Warden,boss,6,"Ancient cities, called by a Sculk Tuning Bell",,,,hook,core-hook,"Frontier boss fight: fixed arena, boss bar, guaranteed core",The Act 6 boss; #562
-minecraft,mob:minecraft:wither,The Wither,boss,7,The Nether fortress altar,,,,hook,core-hook,"Frontier boss fight: fixed arena, guaranteed Nether Star",The Act 7 boss; #562
-minecraft,mob:minecraft:ender_dragon,The Ender Dragon,boss,8,The End,,,,hook,core-hook,Frontier boss fight; its death starts Hardmode (the Second Starfall),The Act 8 boss; #562
 minecraft,structure:minecraft:village_plains,Village Plains,structure,0,Replaced by Commons-ready pools (#44); vanilla village chests are act 1,,,,worldgen,datapack,,World generation's datapack
 minecraft,structure:minecraft:village_desert,Village Desert,structure,1,Commons pools (#44),,,,worldgen,datapack,,World generation's datapack
 minecraft,structure:minecraft:village_savanna,Village Savanna,structure,1,Commons pools (#44),,,,worldgen,datapack,,World generation's datapack

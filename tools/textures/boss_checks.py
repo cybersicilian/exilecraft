@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Check every boss model the way a fight will show it: whole, broken and moving.
 
-    python3 tools/textures/boss_checks.py [--only MODEL ...] [--collide] [--parts] [--tol PX] [--step S] [-v]
+    python3 tools/textures/boss_checks.py [--only MODEL ...] [--collide] [--parts] [--drops] [--tol PX] [--step S] [-v]
 
-Two checks, both run unless one is named, over the models ``bosses.py`` writes (``BOSSES``), as written to the mod:
+Three checks, all run unless some are named. The first two go over the models ``bosses.py`` writes (``BOSSES``), as
+written to the mod; the third, **drops** (``boss_drops.py``, #2518), over every boss planned in ``docs/bosses/``: its
+drop manifest in the ledger (trophy, painting, disc, dye, material and Artefact slots, each an id or ``todo #N``) and
+the loot table that must drop what it names.
 
 **Self-collision** (Ian, 2026-12-03: "don't collide into themselves in animations"). Every clip is posed every
 ``step`` seconds (``geo_collide.world``), every cube becomes an oriented box, and each pair of bones is tested by
@@ -40,6 +43,7 @@ import numpy as np
 
 from bosses import ASSETS, BOSSES, CRACKS
 from bosses import HIDDEN
+from boss_drops import report as drop_report
 from geo_unclip import Body, pose_at, still
 from geo_stumps import LIMB
 
@@ -188,13 +192,16 @@ def main() -> int:
     ap.add_argument("--only", action="append", default=[], help="models to check (default every boss model)")
     ap.add_argument("--collide", action="store_true", help="only the self-collision check")
     ap.add_argument("--parts", action="store_true", help="only the destructible / limb-loss check")
+    ap.add_argument("--drops", action="store_true", help="only the drop manifest check (boss_drops.py)")
     ap.add_argument("--tol", type=float, default=1.0, help="model pixels deeper than at rest to let pass")
     ap.add_argument("--joint", type=float, default=0.5, help="share of the thicker cube two bones at a joint may dig")
     ap.add_argument("--step", type=float, default=0.05)
     ap.add_argument("-v", "--verbose", action="store_true", help="every overlapping frame count too")
     args = ap.parse_args()
-    both = not args.collide and not args.parts
+    both = not args.collide and not args.parts and not args.drops
     models = [m for ms in BOSSES.values() for m in ms if not args.only or m in args.only]
+    if args.drops and not (args.collide or args.parts):
+        models = []  # the drop check alone needs no model
     problems = 0
     fought = {m for boss, ms in BOSSES.items() if any(f in FIGHTS for f in ms) for m in ms}
     todo = 0
@@ -225,7 +232,15 @@ def main() -> int:
                 print(f"{mark}{model} {clip}: {a} x {b} {worst:.1f} px too deep at {t:.2f}s{extra}")
                 problems += not mark
                 todo += bool(mark)
-    print(f"{problems} problems and {todo} todo in {len(models)} models")
+    if both or args.drops:
+        lost, held = drop_report(args.only or None)
+        for line in lost:
+            print(line)
+        for line in held:
+            print("todo: " + line)
+        problems += len(lost)
+        todo += len(held)
+    print(f"{problems} problems and {todo} todo in {len(models)} models" + (" and the drop manifests" if both or args.drops else ""))
     return 1 if problems else 0
 
 
