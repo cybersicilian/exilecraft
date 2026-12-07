@@ -63,6 +63,8 @@ public final class EconomyLink {
     private static volatile SpacetimeLink link;
     private static volatile int lastSent;
     private static volatile boolean warned;
+    /** The last round found the link off (not live, or no target): rounds only re-read the setting, building nothing (#2261). */
+    private static volatile boolean idle;
 
     static {
         Settlement.SIMULATED = s -> RUN.contains(s.id);
@@ -81,8 +83,28 @@ public final class EconomyLink {
     static void onTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
         if (server.getTickCount() % EVERY != 0 || server instanceof GameTestServer) return;
+        if (BUSY.get()) return;   // last round still out: don't build a snapshot it can't send (#2261)
+        if (idle) {
+            recheck(server);
+            return;
+        }
         long day = server.overworld().getDayTime() / 24_000L;
         push(server, EconomyExport.snapshot(server, SettlementData.get(server), day));
+    }
+
+    /** With the link off, only whether it has been switched on since is read, off the server thread. */
+    private static void recheck(MinecraftServer server) {
+        if (!BUSY.compareAndSet(false, true)) return;
+        Path file = server.getWorldPath(LevelResource.ROOT).resolve("exile").resolve("economy-link.json");
+        OUT.execute(() -> {
+            try {
+                idle = !settings(file).live || SimSetup.target().isEmpty();
+            } catch (IOException | RuntimeException ex) {
+                idle = true;
+            } finally {
+                BUSY.set(false);
+            }
+        });
     }
 
     @SubscribeEvent
@@ -91,6 +113,7 @@ public final class EconomyLink {
         link = null;
         settings = null;
         lastSent = 0;
+        idle = false;
         RUN.clear();
         BASE.clear();
         Caravans.clear();
@@ -106,10 +129,6 @@ public final class EconomyLink {
         Map<UUID, EconomySync.Figures> captured = new HashMap<>();
         data.towns().forEach(t -> captured.put(t.settlement.id, EconomySync.Figures.of(t.settlement)));
         String deltas = EconomySync.deltas(captured, BASE).toString();
-        JsonObject shape = snapshot.deepCopy();
-        shape.remove("time");
-        int hash = shape.toString().hashCode();
-        String json = snapshot.toString();
         String name = server.getWorldData().getLevelName();
         Path file = server.getWorldPath(LevelResource.ROOT).resolve("exile").resolve("economy-link.json");
         OUT.execute(() -> {
@@ -117,9 +136,16 @@ public final class EconomyLink {
                 Settings s = settings(file);
                 SimSetup.Target at = SimSetup.target().orElse(null);
                 if (!s.live || at == null) {
+                    idle = true;
                     server.execute(EconomyLink::standDown);
                     return;
                 }
+                idle = false;
+                // The snapshot is this round's own: shaped, hashed and written out here, off the server thread.
+                JsonObject shape = snapshot.deepCopy();
+                shape.remove("time");
+                int hash = shape.toString().hashCode();
+                String json = snapshot.toString();
                 SpacetimeLink l = link(at, s, file);
                 if (!deltas.equals("{}")) l.call("econ_sync", List.of(name, deltas));
                 String refused = hash != lastSent ? l.call("econ_push", List.of(name, json)).refusal()
