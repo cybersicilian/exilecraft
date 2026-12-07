@@ -7761,3 +7761,9 @@ Agent defaults made wiring the remaining importance 1-2 perks. Each changes play
 
 - **A trial spawner runs 3 trials, then rests for good** (`world/DryTrialSpawners`, `trial_spawners` in `finite_world/rules.json`): it pays its last trial's reward and stays in cooldown, smoking, with no reset and no Bad Omen re-trigger. Options: 1, 3, 5 trials, or unlimited (`enabled: false`); or break or empty it when spent.
 - **Mob spawning stays a hook on #21** (regional populations) rather than being cut; levels by ring and the never-spawn list are built.
+
+## Demon Realm from the brazier (2026-12-07, agent defaults, #2505)
+
+- **Two Ars tablets keep both of Neo Vitae's dungeon rites:** Breaching the Edge (`exile_core:ritual_edge_breach`, the Antechamber: blood-stained glass, certus quartz, obsidian) and Highway to Hell (`exile_core:ritual_hell_highway`, the endless dungeon: bloodstone bricks, certus quartz, crying obsidian), both Act 7 at the brazier (`compat/vitae/DemonRealmRites`). The tablet is the cost; no Source drawn. Other roads: one tablet for both; a Source cost once #2499 settles draining rituals.
+- **The way in is an inversion pillar 3 blocks north of the brazier** (bloodstone, caps), which needs those 4 blocks clear; the jar's carved ritual floor is not built. Other road: build Neo Vitae's ritual structure round the brazier.
+- **Neo Vitae's ritual stones, inscription tools, diviner, weak activation crystal and lava crystal are cut;** its two dungeon rituals are unpayable in `ritual_stats`; the inverted master ritual stone is hidden (the Realm's rooms place it). The tablet icons are Ars' cut tablets as stand-ins until drawn to docs/sprite-style.md.

@@ -1,27 +1,8 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "building",
-  "key": {
-    "c": {
-      "item": "neovitae:blood_stained_glass"
-    },
-    "o": {
-      "item": "minecraft:obsidian"
-    },
-    "q": {
-      "tag": "c:gems/certus_quartz"
-    },
-    "s": {
-      "item": "neovitae:ritual_stone"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
     }
-  },
-  "pattern": [
-    "oqo",
-    "scs",
-    "oqo"
   ],
-  "result": {
-    "count": 1,
-    "id": "neovitae:master_ritual_stone"
-  }
+  "_comment": "Cut (#2505): the Demon Realm opens from Ars ritual tablets (exile_core:ritual_edge_breach, exile_core:ritual_hell_highway)."
 }

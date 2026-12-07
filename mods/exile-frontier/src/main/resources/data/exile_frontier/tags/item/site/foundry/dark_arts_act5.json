@@ -63,10 +63,6 @@
     {
       "id": "neovitae:blood_sweat_and_tears",
       "required": false
-    },
-    {
-      "id": "neovitae:lava_crystal",
-      "required": false
     }
   ]
 }

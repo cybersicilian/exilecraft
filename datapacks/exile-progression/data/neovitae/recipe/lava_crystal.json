@@ -1,36 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "ars_nouveau"
+      "type": "neoforge:false"
     }
   ],
-  "category": "misc",
-  "key": {
-    "a": {
-      "tag": "c:glass_blocks"
-    },
-    "b": {
-      "item": "minecraft:lava_bucket"
-    },
-    "c": {
-      "item": "neovitae:sands_of_vitae"
-    },
-    "d": {
-      "tag": "c:obsidians"
-    },
-    "e": {
-      "item": "ars_nouveau:fire_essence"
-    }
-  },
-  "pattern": [
-    "aba",
-    "bcb",
-    "ded"
-  ],
-  "result": {
-    "count": 1,
-    "id": "neovitae:lava_crystal"
-  },
-  "type": "minecraft:crafting_shaped"
+  "_comment": "Cut (#2505): the Demon Realm opens from Ars ritual tablets (exile_core:ritual_edge_breach, exile_core:ritual_hell_highway)."
 }

@@ -1,24 +1,8 @@
 {
-  "category": "building",
-  "key": {
-    "c": {
-      "item": "neovitae:rune_blank"
-    },
-    "o": {
-      "tag": "c:obsidians"
-    },
-    "s": {
-      "item": "neovitae:tabula_robur"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
     }
-  },
-  "pattern": [
-    "oso",
-    "scs",
-    "oso"
   ],
-  "result": {
-    "count": 4,
-    "id": "neovitae:ritual_stone"
-  },
-  "type": "minecraft:crafting_shaped"
+  "_comment": "Cut (#2505): the Demon Realm opens from Ars ritual tablets (exile_core:ritual_edge_breach, exile_core:ritual_hell_highway)."
 }
