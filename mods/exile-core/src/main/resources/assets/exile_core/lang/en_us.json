@@ -6598,5 +6598,7 @@
   "exile_core.configuration.placement": "Room card placement",
   "exile_core.configuration.placement.tooltip": "Where the card of the room you stand in shows: top left, or centred under the compass and the place banner.",
   "exile_core.configuration.folded": "Folded room card",
-  "exile_core.configuration.folded.tooltip": "After the card has shown in full: stay folded to the room's name and icons, or vanish until you enter another room."
+  "exile_core.configuration.folded.tooltip": "After the card has shown in full: stay folded to the room's name and icons, or vanish until you enter another room.",
+  "exile_core.reclaimer.panel.gauge.charge": "Laser charge (pressings)",
+  "exile_core.reclaimer.panel.why.no_beam": "No laser on the valve"
 }

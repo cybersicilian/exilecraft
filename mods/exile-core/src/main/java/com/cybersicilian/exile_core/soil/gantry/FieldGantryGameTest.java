@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -23,7 +24,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.AttachedStemBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.NetherWartBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -31,6 +35,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The field gantry's done criteria (#2353): the shortest gantry built from its own file forms when a fence is struck
@@ -103,6 +108,50 @@ public final class FieldGantryGameTest {
                     controller.offset(b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1))) level.removeBlock(q, false);
             h.killAllEntitiesOfClass(ItemEntity.class);
         }
+    }
+
+    /**
+     * The other crop kinds (#2606), worked cell by cell into a plain bin: ripe nether wart is reaped and resown from its
+     * own drops, a ripe berry bush is picked and stays, a pumpkin stem gives its fruit and stays, nether wart is sown on
+     * bare soul sand from the bin, and a cell beside a stem is left bare for its fruit.
+     */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "field_gantry", timeoutTicks = 60)
+    public static void theGantryWorksOtherCropKinds(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        IItemHandler bin = new ItemStackHandler(9);
+        BlockPos wart = h.absolutePos(new BlockPos(1, 2, 1)), bush = h.absolutePos(new BlockPos(3, 2, 1));
+        BlockPos stem = h.absolutePos(new BlockPos(1, 2, 3)), pumpkin = stem.east(), bare = h.absolutePos(new BlockPos(5, 2, 1));
+        BlockPos besideStem = stem.west();
+        level.setBlockAndUpdate(wart.below(), Blocks.SOUL_SAND.defaultBlockState());
+        level.setBlockAndUpdate(wart, Blocks.NETHER_WART.defaultBlockState().setValue(NetherWartBlock.AGE, 3));
+        level.setBlockAndUpdate(bush.below(), Blocks.GRASS_BLOCK.defaultBlockState());
+        level.setBlockAndUpdate(bush, Blocks.SWEET_BERRY_BUSH.defaultBlockState().setValue(SweetBerryBushBlock.AGE, 3));
+        for (BlockPos q : List.of(stem, pumpkin, besideStem)) level.setBlockAndUpdate(q.below(), Blocks.FARMLAND.defaultBlockState());
+        level.setBlockAndUpdate(pumpkin, Blocks.PUMPKIN.defaultBlockState());
+        level.setBlockAndUpdate(stem, Blocks.ATTACHED_PUMPKIN_STEM.defaultBlockState().setValue(AttachedStemBlock.FACING, Direction.EAST));
+        level.setBlockAndUpdate(bare.below(), Blocks.SOUL_SAND.defaultBlockState());
+
+        h.assertTrue(GantryCrops.reap(level, wart, bin), "ripe nether wart is reaped");
+        BlockState w = level.getBlockState(wart);
+        h.assertTrue(w.is(Blocks.NETHER_WART) && w.getValue(NetherWartBlock.AGE) == 0, "the wart is resown from its own drops");
+        h.assertTrue(count(bin, Items.NETHER_WART) >= 1, "the spare wart is in the bin");
+        h.assertFalse(GantryCrops.reap(level, wart, bin), "young wart is left alone");
+
+        ItemEntity lying = new ItemEntity(level, bush.getX() + 0.5, bush.getY() + 0.2, bush.getZ() + 0.5, new ItemStack(Items.COBBLESTONE));
+        level.addFreshEntity(lying);
+        h.assertTrue(GantryCrops.reap(level, bush, bin), "the ripe berry bush is picked");
+        h.assertTrue(lying.isAlive() && count(bin, Items.COBBLESTONE) == 0, "an item already lying by the bush is not swept into the bin");
+        h.assertTrue(level.getBlockState(bush).is(Blocks.SWEET_BERRY_BUSH) && level.getBlockState(bush).getValue(SweetBerryBushBlock.AGE) == 1, "the bush stays, picked");
+        h.assertTrue(count(bin, Items.SWEET_BERRIES) >= 1, "the berries are gathered into the bin");
+
+        h.assertTrue(GantryCrops.reap(level, stem, bin), "the stem gives its pumpkin");
+        h.assertTrue(level.getBlockState(pumpkin).isAir() && count(bin, Items.PUMPKIN) == 1, "the pumpkin is in the bin");
+        h.assertFalse(level.getBlockState(stem).isAir(), "the stem stays to fruit again");
+
+        h.assertTrue(GantryCrops.sow(level, bare, bin) && level.getBlockState(bare).is(Blocks.NETHER_WART), "bare soul sand is sown with wart from the bin");
+        h.assertFalse(GantryCrops.sow(level, besideStem, bin), "a cell beside a stem is left bare for its fruit");
+        h.killAllEntitiesOfClass(ItemEntity.class);
+        h.succeed();
     }
 
     private static int count(IItemHandler h, Item item) {

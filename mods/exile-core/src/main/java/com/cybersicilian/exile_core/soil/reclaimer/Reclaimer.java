@@ -1,7 +1,10 @@
 package com.cybersicilian.exile_core.soil.reclaimer;
 
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.FormedBeams;
+import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
@@ -27,6 +30,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -51,7 +55,9 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * </ul>
  * Every {@link #CYCLE_TICKS} (shortened by speed upgrades) it draws the inlet into the drum, up to its load (capacity
  * upgrades), settling each sewage's water into the tank (a full tank leaves the sewage waiting in the inlet), then
- * presses one product (more with jobs upgrades) into the outlet. The figures are {@link ReclaimerSpec}'s. Unformed,
+ * presses one product (more with jobs upgrades) into the outlet, each pressing spending {@link #PRESS_FE} of the laser
+ * charge an Enderic Laser aimed at the valve keeps ({@link FormedBeams}; Act 9 runs on the laser grid, #2606). Settling
+ * is passive and needs no power. The figures are {@link ReclaimerSpec}'s. Unformed,
  * the inlet, tank and outlet stand as they were with what they hold; the drum's solids and sludge are lost.
  */
 public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
@@ -61,6 +67,10 @@ public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
     static final int CYCLE_TICKS = 200;
     static final int CHECK_TICKS = 20;
     static final String NEXT = "next", PERIOD = "period", SOLIDS = "solids", SLUDGE = "sludge";
+    /** What one pressing spends: a quarter of a laser over a base cycle (#2606, Act 9 draws the laser grid). */
+    static final long PRESS_FE = (long) CYCLE_TICKS * LaserPower.LASER_FE_PER_TICK / 4;
+    /** The charge the valve holds: four pressings. */
+    static final long CHARGE_FE = 4 * PRESS_FE;
     static final Reclaimer INSTANCE = new Reclaimer();
 
     private Reclaimer() {}
@@ -71,11 +81,14 @@ public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
         private ModEvents() {}
 
         @SubscribeEvent
-        public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+        public static void setup(FMLCommonSetupEvent e) {
+            FormBehaviours.register(ID, INSTANCE);
+            FormedBeams.accept(ID, CHARGE_FE);   // laser power at the valve (#2606)
+        }
     }
 
     /** What stopped (or didn't stop) a pressing: the panel's state reads the same. */
-    enum Step { PRESSED, NO_PRODUCT, SHORT, OUTLET_FULL }
+    enum Step { PRESSED, NO_PRODUCT, SHORT, OUTLET_FULL, NO_BEAM }
 
     record Cycle(int sewage, int pressed, Step step) {}
 
@@ -121,11 +134,16 @@ public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
         int pressed = 0;
         Step step = Step.SHORT;
         while (pressed < Math.max(1, jobs) && solids(m) >= p.solids() && sludge(m) >= p.sludge()) {
+            if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, PRESS_FE)) {
+                step = Step.NO_BEAM;
+                break;
+            }
             if (outlet == null || !ItemHandlerHelper.insertItemStacked(outlet, new ItemStack(p.item()), true).isEmpty()) {
                 step = Step.OUTLET_FULL;
                 break;
             }
             ItemHandlerHelper.insertItemStacked(outlet, new ItemStack(p.item()), false);
+            BeamCharge.drain(be, PRESS_FE);
             m.data().putFloat(SOLIDS, solids(m) - p.solids());
             m.data().putInt(SLUDGE, sludge(m) - p.sludge());
             pressed++;
@@ -180,6 +198,9 @@ public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
         }
         return sewage;
     }
+
+    /** The laser charge the valve holds, FE (0 off a block entity). */
+    static long charge(FormedMachine m) { return m instanceof BlockEntity be ? BeamCharge.get(be) : 0L; }
 
     static float solids(FormedMachine m) { return m.data().getFloat(SOLIDS); }
 

@@ -7,7 +7,9 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -19,7 +21,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * The reclaimer's panel and plate (#2349): on the plate, the solids in the drum, the water in the tank and the next
- * pressing. Flow: solids and sludge in (a right-click puts the main hand in the inlet), water and the pressed product
+ * pressing, and the laser charge in pressings. Flow: solids and sludge in (a right-click puts the main hand in the inlet), water and the pressed product
  * out. Settings: Press (fertiliser or soil), then the shared Run/Hold and redstone rule. The inlet, tank and outlet are
  * real blocks, so pipes, hoppers and hands reach them too. Server side.
  */
@@ -58,6 +60,8 @@ final class ReclaimerPanel {
         return List.of(
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.COMPOSTER, solids / Math.max(1f, cap), Math.round(solids) + "/" + cap, "", KEY + "gauge.solids"),
                 new MachinePanel.Gauge(Cue.Gauge.WATER, Items.WATER_BUCKET, t.share(), Integer.toString(t.amount()), KEY + "unit.mb", KEY + "gauge.water"),
+                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, Reclaimer.charge(m) / (float) Reclaimer.CHARGE_FE,
+                        Long.toString(Reclaimer.charge(m) / Reclaimer.PRESS_FE), "", KEY + "gauge.charge"),
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.CLOCK, progress(m), Math.round(progress(m) * 100) + "%", "", KEY + "gauge.next"));
     }
 
@@ -72,10 +76,23 @@ final class ReclaimerPanel {
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_solids")).pointing(at(m, Reclaimer.INLET), new ItemStack(Items.ROTTEN_FLESH));
         if (Reclaimer.sludge(m) < p.sludge())
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_sludge")).pointing(at(m, Reclaimer.INLET), new ItemStack(Items.BONE_MEAL));
+        if (Reclaimer.charge(m) < Reclaimer.PRESS_FE)
+            return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_beam")).pointing(at(m, Reclaimer.VALVE), laserGhost());
         Tank t = tank(m);
         if (t.capacity() > 0 && t.amount() >= t.capacity())
             return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("water_full")).pointing(at(m, Reclaimer.WATER), ItemStack.EMPTY);
         return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("reclaiming"));
+    }
+
+    /** Oritech's laser arm, the ghost a reclaimer with no charge asks for (#2606: Act 9 presses on the laser grid). */
+    private static final ResourceLocation LASER_ARM = ResourceLocation.fromNamespaceAndPath("oritech", "laser_arm_block");
+
+    /**
+     * The laser the uncharged valve asks for, so a reclaimer formed before it drew laser power shows a missing mark at
+     * rest and a look names what it lacks; empty without Oritech.
+     */
+    static ItemStack laserGhost() {
+        return BuiltInRegistries.ITEM.getOptional(LASER_ARM).map(ItemStack::new).orElse(ItemStack.EMPTY);
     }
 
     static MachinePanel.Flow flow(FormedMachine m) {

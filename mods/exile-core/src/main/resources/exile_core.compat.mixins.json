@@ -70,6 +70,7 @@
     "create.BeltSegmentInsertMixin",
     "create.BeltInventoryAccess",
     "create.BeltExtendMixin",
+    "create.FormedStressMixin",
     "create.SmartTickerMixin",
     "create.BasinBrewMixin",
     "create.ProcessingOutputMixin",

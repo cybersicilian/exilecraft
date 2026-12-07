@@ -29,24 +29,15 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.FarmBlock;
-import net.minecraft.world.level.block.LevelEvent;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * The formed field gantry (#2353, docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 6. Its verb:
@@ -60,9 +51,9 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  *   <li><b>Bin</b> (a kept barrel): seed in, harvest out, so hoppers and funnels reach it.</li>
  *   <li><b>Head</b> (the controller): the plate, bin, drive and the row it is on; it opens the panel ({@link GantryPanel}).</li>
  * </ul>
- * Each pass works one row (more with jobs upgrades): a ripe crop ({@link CropBlock#isMaxAge}) is reaped by its own drops
- * and resown at once from one of its seeds (from the bin if the drops held none); bare farmland is sown from the bin
- * with the first seed that will grow there. The harvest goes to the bin; a bin with no empty slot stops it. It is the
+ * Each pass works one row (more with jobs upgrades): a ripe crop is reaped by its own drops and resown at once from one
+ * of its seeds (from the bin if the drops held none); picked plants (berry bushes) are picked and stay, stems give their
+ * fruit, and an empty cell is sown from the bin with the first plant that will grow there ({@link GantryCrops}, #2606). The harvest goes to the bin; a bin with no empty slot stops it. It is the
  * second road beside Create's harvester, which only reaps (rule 13). Unformed, the drive and bin stand as they were.
  */
 public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
@@ -148,8 +139,8 @@ public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
             int row = Math.floorMod(m.data().getInt(ROW), plot.size());
             for (BlockPos p : plot.get(row)) {
                 if (!hasRoom(bin)) { full = true; break; }
-                if (reap(level, p, bin)) reaped++;
-                else if (sow(level, p, bin)) sown++;
+                if (GantryCrops.reap(level, p, bin)) reaped++;
+                else if (GantryCrops.sow(level, p, bin)) sown++;
             }
             if (!full) m.data().putInt(ROW, (row + 1) % plot.size());
         }
@@ -160,44 +151,6 @@ public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
         m.changed();
         Step step = reaped + sown > 0 ? Step.WORKED : full ? Step.BIN_FULL : Step.IDLE_ROW;
         return new Pass(reaped, sown, step);
-    }
-
-    /** Reaps a ripe crop at {@code p} by its own drops and resows it with one of its seeds; false when nothing was ripe. */
-    private static boolean reap(ServerLevel level, BlockPos p, IItemHandler bin) {
-        BlockState state = level.getBlockState(p);
-        if (!(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)) return false;
-        List<ItemStack> drops = new ArrayList<>(Block.getDrops(state, level, p, null));
-        boolean seeded = false;
-        for (ItemStack d : drops) {
-            if (d.is(crop.asItem()) && !d.isEmpty()) { d.shrink(1); seeded = true; break; }
-        }
-        if (!seeded) {
-            int slot = find(bin, crop.asItem());
-            seeded = slot >= 0 && !bin.extractItem(slot, 1, false).isEmpty();
-        }
-        level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, p, Block.getId(state));
-        level.setBlockAndUpdate(p, seeded ? crop.getStateForAge(0) : Blocks.AIR.defaultBlockState());
-        for (ItemStack d : drops) {
-            if (d.isEmpty()) continue;
-            ItemStack left = ItemHandlerHelper.insertItemStacked(bin, d, false);
-            if (!left.isEmpty()) Block.popResource(level, p, left);
-        }
-        return true;
-    }
-
-    /** Sows bare, tilled soil at {@code p} with the first seed in the bin that will grow there. */
-    private static boolean sow(ServerLevel level, BlockPos p, IItemHandler bin) {
-        if (!level.getBlockState(p).isAir() || !(level.getBlockState(p.below()).getBlock() instanceof FarmBlock)) return false;
-        for (int i = 0; i < bin.getSlots(); i++) {
-            ItemStack s = bin.getStackInSlot(i);
-            if (!(s.getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof CropBlock)) continue;
-            BlockState plant = bi.getBlock().defaultBlockState();
-            if (!plant.canSurvive(level, p)) continue;
-            if (bin.extractItem(i, 1, false).isEmpty()) continue;
-            level.setBlockAndUpdate(p, plant);
-            return true;
-        }
-        return false;
     }
 
     /** The plot's crop cells (the top interior layer) in rows across its long side, nearest the head first. */
@@ -234,11 +187,6 @@ public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
 
     static float speed(FormedMachine m) {
         return cell(m, DRIVE).map(p -> KineticSpeed.at(m.level(), p)).orElse(0f);
-    }
-
-    private static int find(IItemHandler h, Item item) {
-        for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).is(item)) return i;
-        return -1;
     }
 
     /** Whether the bin has an empty slot for a row's harvest. */

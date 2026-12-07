@@ -13,7 +13,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.CropBlock;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
@@ -27,9 +26,9 @@ final class GantryPanel {
 
     private GantryPanel() {}
 
-    /** A seed the gantry sows: an item that places a crop. */
+    /** A seed the gantry sows: an item that places a crop, a stem or an aged crop ({@link GantryCrops#seed}). */
     static boolean seed(ItemStack s) {
-        return s.getItem() instanceof BlockItem bi && bi.getBlock() instanceof CropBlock;
+        return s.getItem() instanceof BlockItem bi && GantryCrops.seed(bi.getBlock().defaultBlockState());
     }
 
     /** The bin's seed count, slots in use, slots in all and its largest harvest stack. */

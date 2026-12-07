@@ -4,11 +4,13 @@ import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.continence.ExileContinence;
+import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
@@ -77,8 +79,13 @@ public final class ReclaimerGameTest {
             h.assertTrue(ItemHandlerHelper.insertItemStacked(inlet, new ItemStack(ExileContinence.NIGHT_SOIL.get(), 4), false).isEmpty(), "night soil goes in");
             h.assertTrue(ItemHandlerHelper.insertItemStacked(inlet, new ItemStack(Items.BONE_MEAL, 2), false).isEmpty(), "the digester's sludge goes in");
 
+            Reclaimer.Cycle dark = Reclaimer.cycle(master, level, 1);
+            h.assertTrue(dark.pressed() == 0 && dark.step() == Reclaimer.Step.NO_BEAM, "with no laser charge the press waits (got " + dark.step() + ")");
+            h.assertTrue(dark.sewage() == 4, "settling needs no power: four night soil settle (got " + dark.sewage() + ")");
+            h.assertTrue(ReclaimerPanel.state(master).kind() == MachinePanel.Kind.STARVED, "an uncharged reclaimer shows it starves for a laser");
+            BeamCharge.fill(master, Reclaimer.CHARGE_FE, Reclaimer.CHARGE_FE);
             Reclaimer.Cycle c = Reclaimer.cycle(master, level, 1);
-            h.assertTrue(c.sewage() == 4, "four night soil settle (got " + c.sewage() + ")");
+            h.assertTrue(c.step() == Reclaimer.Step.PRESSED && BeamCharge.get(master) == Reclaimer.CHARGE_FE - Reclaimer.PRESS_FE, "the pressing spends its charge");
             IFluidHandler tank = Reclaimer.water(master, level);
             h.assertTrue(tank != null && tank.getFluidInTank(0).getAmount() == 4 * spec.waterPerSewage(), "their water stands in the tank");
             h.assertTrue(c.pressed() == 1, "the press makes one fertiliser");

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.stoneworks;
 
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.FormedStress;
 import com.cybersicilian.exile_core.compat.KineticSpeed;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -50,7 +51,9 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  *       whose Form setting picks bricks, polished or tiles.</li>
  * </ul>
  * With the drive at {@link #MIN_RPM} or more, each cut dresses {@link #BATCH} blocks (times the jobs upgrades give)
- * every {@link #cutTicks} ticks: faster with the drive and speed upgrades. Unformed, the bed and the tables drop.
+ * every {@link #cutTicks} ticks: faster with the drive and speed upgrades. While it has work the drive carries
+ * {@link #STRESS} su per RPM ({@link FormedStress}). Funnels and chutes reach the bed and the tables ({@link YardItems}).
+ * Unformed, the bed and the tables drop.
  */
 public final class StoneYard implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stoneworks_yard");
@@ -62,6 +65,8 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
     /** Blocks one cut dresses, before jobs upgrades. */
     static final int BATCH = 4;
     static final int CHECK_TICKS = 10;
+    /** Create stress the yard draws through its drive while it has work, units per RPM: a saw's and a crusher's (#2600). */
+    static final float STRESS = 8f;
     static final String NEXT = "next", PERIOD = "period";
     static final StoneYard INSTANCE = new StoneYard();
 
@@ -73,7 +78,10 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
         private ModEvents() {}
 
         @SubscribeEvent
-        public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+        public static void setup(FMLCommonSetupEvent e) {
+            FormBehaviours.register(ID, INSTANCE);
+            YardItems.register();   // funnels on the bed and the tables (#2600)
+        }
     }
 
     /** Read at rest while a player looks (cue/Tell, #2624): the saw shows its speed and tables with dressed stone ask to be cleared, as a click shows. */
@@ -142,7 +150,21 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
         if (MachineSettings.running(m)) cut(m, level, rpm, ups.jobs());
+        stress(m, level);
         m.changed();
+    }
+
+    /**
+     * The drive carries the yard's stress while it has work (running, rubble on the bed, room on the tables), whatever
+     * its speed, so an overstressed drive stays stalled until it gets more power, rather than flickering (#2600).
+     */
+    static void stress(FormedMachine m, ServerLevel level) {
+        Optional<BlockPos> drive = m.layout().cellsOf(DRIVE).stream().findFirst().map(m::worldPos);
+        if (drive.isEmpty()) return;
+        YardStore y = YardStore.read(m.data(), level.registryAccess());
+        ItemStack product = y.count() == 0 ? ItemStack.EMPTY : StoneDressing.product(level, ID, y.kind(), YardPanel.form(m));
+        boolean work = MachineSettings.running(m) && !product.isEmpty() && y.room(product) > 0;
+        FormedStress.set(level, drive.get(), work ? STRESS : 0f);
     }
 
     /** Ticks a cut takes at {@code rpm}: {@link #BASE_TICKS} at 64 RPM, halved at 128, under the speed upgrades. */
@@ -197,6 +219,7 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
     @Override
     public void unforming(FormedMachine m) {
         Level level = m.level();
+        m.layout().cellsOf(DRIVE).stream().findFirst().map(m::worldPos).ifPresent(p -> FormedStress.set(level, p, 0f));
         YardStore y = YardStore.read(m.data(), level.registryAccess());
         BlockPos at = m.controllerPos();
         for (ItemStack s : y.clearBed()) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, s);

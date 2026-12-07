@@ -13,6 +13,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -22,6 +23,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -53,7 +55,8 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * Every {@link #CYCLE_TICKS} (shortened by speed upgrades) the tank draws feed from the hatch up to its load
  * ({@link #LOAD} units times the capacity upgrades), then digests a unit (more with jobs upgrades) into gas in the dome
  * and sludge, as {@link DigesterFeed} says. A full dome or a full outlet stops it. Without ChemLib's methane it makes
- * nothing. Unformed, the hatch, dome and outlet stand as they were with what they hold; the load in the tank is lost.
+ * nothing. A cold tank digests slower ({@link #warmth}). Unformed, the hatch, dome and outlet stand as they were with
+ * what they hold, and the load in the tank comes out as rot.
  */
 public final class BiogasDigester implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "biogas_digester");
@@ -64,6 +67,8 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
     /** Units of feed the tank holds, before capacity upgrades. */
     static final int LOAD = 64;
     static final String NEXT = "next", PERIOD = "period", LOAD_TAG = "load", SLUDGE = "sludge";
+    /** Digestion is at full pace from this warm (°C), and at a tenth from {@link #COLD_C} down (mesophilic, #2600). */
+    static final double WARM_C = 30, COLD_C = 5;
     static final BiogasDigester INSTANCE = new BiogasDigester();
 
     private BiogasDigester() {}
@@ -105,7 +110,7 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
         long now = level.getGameTime();
         if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
-        int period = ups.ticks(CYCLE_TICKS);
+        int period = Math.round(ups.ticks(CYCLE_TICKS) / (float) warmth(level, m.controllerPos()));
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
         if (MachineSettings.running(m)) cycle(m, level, ups.jobs());
@@ -178,6 +183,20 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
 
     static float load(FormedMachine m) { return m.data().getFloat(LOAD_TAG); }
 
+    /**
+     * How fast the tank digests at its temperature (#2600): the room around the valve, or outdoors under open sky
+     * ({@link RoomClimates#nearby}). Full pace at {@link #WARM_C} and above, slowing to a tenth at {@link #COLD_C} and
+     * below: a tank in a heated room or a warm climate works, one out in the snow barely does.
+     */
+    static double warmth(ServerLevel level, BlockPos valve) {
+        return warmth(RoomClimates.nearby(level, valve, level.canSeeSky(valve.above())).tempC());
+    }
+
+    /** {@link #warmth(ServerLevel, BlockPos)} at {@code celsius}: 0.1 to 1. */
+    static double warmth(double celsius) {
+        return Math.clamp((celsius - COLD_C) / (WARM_C - COLD_C), 0.1, 1.0);
+    }
+
     /** What the tank holds: {@link #LOAD} units times the capacity upgrades. */
     static int loadCap(FormedMachine m) { return MachinePanels.upgrades(m).stats().scaled(LOAD); }
 
@@ -199,6 +218,20 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
     public void formed(FormedMachine m) {
         m.data().putLong(NEXT, m.level().getGameTime() + CYCLE_TICKS);
         m.data().putInt(PERIOD, CYCLE_TICKS);
+    }
+
+    /** The undigested load comes out as rot, a whole item a unit, at the valve (#2600); a fraction of a unit is lost. */
+    @Override
+    public void unforming(FormedMachine m) {
+        int units = (int) Math.floor(load(m));
+        m.data().putFloat(LOAD_TAG, 0);
+        BlockPos at = m.controllerPos();
+        int max = new ItemStack(ExileFood.ROT.get()).getMaxStackSize();
+        for (int left = units; left > 0; ) {
+            ItemStack rot = new ItemStack(ExileFood.ROT.get(), Math.min(left, max));
+            left -= rot.getCount();
+            Containers.dropItemStack(m.level(), at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, rot);
+        }
     }
 
     // ---- Panel and plate (DigesterPanel) ------------------------------------------------------------------------

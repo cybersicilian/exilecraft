@@ -88,6 +88,17 @@ public final class StoneYardGameTest {
             Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
             h.assertTrue(plate.isPresent() && plate.get().gauges().get(0).share() > 0f, "the plate shows the bed");
 
+            // #2600: a funnel loads the bed and empties the tables; the drive carries the yard's stress while it has work
+            net.neoforged.neoforge.items.IItemHandler bedFace = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, bed, Direction.UP);
+            h.assertTrue(bedFace != null && bedFace.insertItem(0, new ItemStack(Items.COBBLESTONE, 4), false).isEmpty(), "a funnel loads the bed");
+            h.assertTrue(bedFace.insertItem(0, new ItemStack(Items.IRON_INGOT), true).getCount() == 1, "and not with iron");
+            net.neoforged.neoforge.items.IItemHandler tableFace = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                    controller.offset(1, 0, 0), Direction.UP);
+            h.assertTrue(tableFace != null && tableFace.extractItem(0, 64, true).is(Items.STONE_BRICKS), "a funnel can take the bricks");
+            StoneYard.stress(master, level);
+            h.assertTrue(com.cybersicilian.exile_core.compat.FormedStress.at(level, controller.offset(0, 0, -1)) == StoneYard.STRESS,
+                    "the drive carries the yard's stress while it has work");
+
             BlockPos table = controller.offset(1, 0, 0);
             behaviour.use(master, StoneYard.TABLES, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY,
                     new BlockHitResult(Vec3.atCenterOf(table), Direction.UP, table, false));
@@ -99,7 +110,8 @@ public final class StoneYardGameTest {
             h.assertTrue(level.getBlockState(controller.offset(0, 0, -1)).getBlock() == firsts(p).get().get(0), "the drive shaft stays");
             int rubble = level.getEntitiesOfClass(ItemEntity.class, new AABB(controller).inflate(3)).stream()
                     .filter(e -> e.getItem().is(Items.COBBLESTONE)).mapToInt(e -> e.getItem().getCount()).sum();
-            h.assertTrue(rubble == 8 - StoneYard.BATCH, "the bed's rubble drops");
+            h.assertTrue(rubble == 8 - StoneYard.BATCH + 4, "the bed's rubble drops");
+            h.assertTrue(com.cybersicilian.exile_core.compat.FormedStress.at(level, controller.offset(0, 0, -1)) == 0, "unformed, the drive carries no load");
             h.succeed();
         } finally {
             for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY(), b.minZ() - 1),

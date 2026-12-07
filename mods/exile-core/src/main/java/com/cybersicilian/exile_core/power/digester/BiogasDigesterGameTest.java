@@ -36,7 +36,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * The biogas digester's done criteria (#2356): the tank built from its own file forms when its shell is struck with a
  * forming hammer; rot put in the feed hatch (a real barrel) is drawn in and digested, one unit a cycle, into 250 mB of
  * methane in the dome (a real Create tank) and, after four units, one bone meal in the outlet (a real barrel); the plate
- * shows the load; breaking the shell unforms it and leaves the hatch, dome and outlet standing with what they hold.
+ * shows the load; breaking the shell unforms it and leaves the hatch, dome and outlet standing with what they hold,
+ * and the tank's undigested load comes out as rot (#2600).
  * Cycles are run directly, as the clock is the master's. Without the definition, a forming hammer, Create's tank or
  * ChemLib's methane, the test passes as skipped.
  */
@@ -97,6 +98,11 @@ public final class BiogasDigesterGameTest {
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking the shell unforms the tank");
             IFluidHandler standing = level.getCapability(Capabilities.FluidHandler.BLOCK, domeAt, null);
             h.assertTrue(standing != null && standing.getFluidInTank(0).getAmount() == 4 * 250, "the dome stands with its gas");
+            int rot = level.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(controller).inflate(3))
+                    .stream().filter(e -> e.getItem().is(ExileFood.ROT.get())).mapToInt(e -> e.getItem().getCount()).sum();
+            h.assertTrue(rot == 3, "the tank's undigested load (3 units) comes out as rot, found " + rot);
+            h.assertTrue(BiogasDigester.warmth(35) == 1 && BiogasDigester.warmth(-10) == 0.1
+                    && Math.abs(BiogasDigester.warmth(17.5) - 0.5) < 1e-9, "a cold tank digests slower");
             h.succeed();
         } finally {
             for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY(), b.minZ() - 1),
