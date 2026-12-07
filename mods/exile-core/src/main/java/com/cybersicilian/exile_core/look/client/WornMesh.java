@@ -115,11 +115,22 @@ public final class WornMesh {
      */
     public void draw(PoseStack pose, VertexConsumer out, HumanoidModel<?> model, float age, float walk, boolean hatted,
                      int light, int overlay) {
+        draw(pose, out, model, age, walk, hatted, light, overlay, 1);
+    }
+
+    /** Scale boxes around the crown after applying the bone pose, for features that grow in play. */
+    public void draw(PoseStack pose, VertexConsumer out, HumanoidModel<?> model, float age, float walk, boolean hatted,
+                     int light, int overlay, float scale) {
         for (Part p : parts) {
             ModelPart bone = p.bone.of(model);
             if (!bone.visible || hatted && p.crown) continue;
             pose.pushPose();
             bone.translateAndRotate(pose);
+            if (scale != 1) {
+                pose.translate(0, -0.5, 0);
+                pose.scale(scale, scale, scale);
+                pose.translate(0, 0.5, 0);
+            }
             if (p.sway != 0) {
                 float a = p.sway * (Mth.sin(age * 0.08f) + 1.5f * walk * Mth.sin(age * 0.35f));
                 pose.translate(p.pivot.x / 16, p.pivot.y / 16, p.pivot.z / 16);

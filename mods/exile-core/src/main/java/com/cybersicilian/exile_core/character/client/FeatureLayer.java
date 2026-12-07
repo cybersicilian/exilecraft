@@ -42,17 +42,24 @@ final class FeatureLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
         ItemStack chest = Vanity.shown(p, EquipmentSlot.CHEST, p.getItemBySlot(EquipmentSlot.CHEST));
         Hidden hidden = new Hidden(ClothesLayer.coversCrown(Vanity.shown(p, EquipmentSlot.HEAD, p.getItemBySlot(EquipmentSlot.HEAD))),
                 !Vanity.cape(p).isEmpty() || chest.is(Items.ELYTRA));
+        var data = p.getData(Characters.DATA);
+        float horns = data.species().equals("fellborn") ? 0.55f + 0.15f * Math.min(3, Math.max(0, data.turnings())) : 1;
         draw(pose, buffer, getParentModel(), shapes, look.slender(), hidden, ageInTicks, Math.min(limbSwingAmount, 1), light,
-                LivingEntityRenderer.getOverlayCoords(p, 0));
+                LivingEntityRenderer.getOverlayCoords(p, 0), horns);
     }
 
     static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, List<LookKit.Worn> shapes, boolean slim,
                      Hidden hidden, float age, float walk, int light, int overlay) {
+        draw(pose, buffer, model, shapes, slim, hidden, age, walk, light, overlay, 1);
+    }
+
+    private static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, List<LookKit.Worn> shapes, boolean slim,
+                     Hidden hidden, float age, float walk, int light, int overlay, float horns) {
         for (LookKit.Worn w : shapes) {
             if (hidden.back && w.slot().equals(BACK)) continue;
             Shapes.mesh(w.shape(), slim).ifPresent(mesh -> mesh.draw(pose,
                     buffer.getBuffer(RenderType.entityCutoutNoCull(LookBaker.texture(w.layers(), null))), model, age, walk,
-                    hidden.crown && w.slot().equals(HAIR), light, overlay));
+                    hidden.crown && w.slot().equals(HAIR), light, overlay, w.slot().equals("horns") ? horns : 1));
         }
     }
 }

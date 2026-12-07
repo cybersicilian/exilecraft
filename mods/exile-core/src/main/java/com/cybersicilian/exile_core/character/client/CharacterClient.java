@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.character.client;
 
 import com.cybersicilian.exile_core.character.CharacterNet;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.cybersicilian.exile_core.look.client.Shapes;
 import net.minecraft.client.Minecraft;
@@ -8,9 +9,11 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -31,6 +34,7 @@ public final class CharacterClient {
 
     public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(CharacterClient::onPause);
+        NeoForge.EVENT_BUS.addListener(CharacterClient::smoke);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> KnownFaces.forget());
         modBus.addListener((RegisterClientReloadListenersEvent e) -> {
             e.registerReloadListener(LookKitLoader.INSTANCE);
@@ -43,6 +47,19 @@ public final class CharacterClient {
         });
         LookBaker.init();
         CharacterSenses.init();
+    }
+
+    private static void smoke(ClientTickEvent.Post event) {
+        var level = Minecraft.getInstance().level;
+        if (level == null || level.getGameTime() % 8 != 0) return;
+        for (var player : level.players()) {
+            if (player.isInvisible() || !player.hasData(Characters.DATA.get())
+                    || !player.getData(Characters.DATA).species().equals("smokeborn")) continue;
+            var random = level.random;
+            level.addParticle(ParticleTypes.SMOKE, player.getX() + (random.nextDouble() - 0.5) * 0.45,
+                    player.getY() + player.getBbHeight() * (0.55 + random.nextDouble() * 0.35),
+                    player.getZ() + (random.nextDouble() - 0.5) * 0.45, 0, 0.01, 0);
+        }
     }
 
     /** In a world where sleepers hand over anywhere, the pause menu carries their register in its top-left corner. */
