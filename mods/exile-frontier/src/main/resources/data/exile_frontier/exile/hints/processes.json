@@ -1,0 +1,45 @@
+{
+  "_note": "How-to cards for this mod's hand-worked blocks (docs/feedback.md, \"How a process is taught\"); tools/pack-audit/howto_coverage.py lists blocks still without one.",
+  "descent_gate": {
+    "trigger": "look",
+    "match": "exile_frontier:descent_gate",
+    "text": "exile_frontier.hint.process.descent_gate",
+    "tooltip": true
+  },
+  "ascent_gate": {
+    "trigger": "look",
+    "match": "exile_frontier:ascent_gate",
+    "text": "exile_frontier.hint.process.ascent_gate",
+    "tooltip": true
+  },
+  "egress_stone": {
+    "trigger": "look",
+    "match": "exile_frontier:egress_stone",
+    "text": "exile_frontier.hint.process.egress_stone",
+    "tooltip": true
+  },
+  "cast_lock": {
+    "trigger": "look",
+    "match": "exile_frontier:cast_lock",
+    "text": "exile_frontier.hint.process.cast_lock",
+    "tooltip": true
+  },
+  "keeper_seal": {
+    "trigger": "look",
+    "match": "exile_frontier:keeper_seal",
+    "text": "exile_frontier.hint.process.keeper_seal",
+    "tooltip": true
+  },
+  "cryopod": {
+    "trigger": "look",
+    "match": "exile_frontier:cryopod",
+    "text": "exile_frontier.hint.process.cryopod",
+    "tooltip": true
+  },
+  "resonance_panel": {
+    "trigger": "look",
+    "match": "exile_frontier:resonance_panel",
+    "text": "exile_frontier.hint.process.resonance_panel",
+    "tooltip": true
+  }
+}

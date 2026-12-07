@@ -951,5 +951,8 @@
   "modifier.exile_tinkers.dragonbane.description": "Extra damage against dragons.",
   "modifier.exile_tinkers.dragonhide": "Dragonhide",
   "modifier.exile_tinkers.dragonhide.flavor": "Fire slides off, and so does magic",
-  "modifier.exile_tinkers.dragonhide.description": "Protects against fire and magic damage."
+  "modifier.exile_tinkers.dragonhide.description": "Protects against fire and magic damage.",
+  "exile_tinkers.hint.process.carving": "Hold use with a knife and sweep it to cut away the wood outside the outline. Sneak-use an untouched piece to switch to the next part. Three cuts into the part split it.",
+  "exile_tinkers.hint.process.knapping_surface": "Use it with a hammerstone to strike off the chips outside the outline. Sneak-use to switch to the next head. Three strikes into the head break the stone.",
+  "exile_tinkers.hint.process.trip_hammer_forge": "Use metal on the hearth to heat it; use the hearth or the fan to see its heat. Lay the piece on the anvil in front: while the shaft turns, the hammer strikes it if you stand within 5 blocks."
 }

@@ -467,5 +467,9 @@
   "block.exile_wilderness.petrified_wood_tile_stairs": "Petrified Wood Tile Stairs",
   "block.exile_wilderness.petrified_wood_tile_slab": "Petrified Wood Tile Slab",
   "block.exile_wilderness.petrified_wood_tile_wall": "Petrified Wood Tile Wall",
-  "block.exile_wilderness.wild_garden": "Wild Garden"
+  "block.exile_wilderness.wild_garden": "Wild Garden",
+  "exile_wilderness.hint.process.rubber_log": "When the cut in the bark shows white latex, use a bowl on it to fill the bowl. The log weeps again after a while.",
+  "exile_wilderness.hint.process.spore_paper": "Leave it out through a night. Use it the next day to lift the cap, named by its print. To lay one, hold a cap in your main hand and paper in the other and use the top of a block.",
+  "exile_wilderness.hint.process.wild_garden": "When it ripens in its season, use it with an empty hand to forage seeds and crops. It ripens again later.",
+  "exile_wilderness.hint.process.wild_mushroom": "When caps are up, use it to pick 1 to 2. The threads put up caps again after rain in season."
 }

@@ -383,6 +383,13 @@ blocks). Ranked by value over cost.
 - **Screens kept on purpose:** the Ledger, the lockpick, the Command Post, wearable dye slots, Satiscraftory's brass
   panels, Oritech and Manifold machines. Each stays a menu under rule 4's "with a reason"; the shop screen is the one
   meant to go (#26).
+- **Menus cut where the hand does the job (Ian, 2026-12-06: "remove unnecessary menus").** Crafting tables, the
+  Tinkers crafting station and enchanting tables join `world/RetiredStations` (ghosts point at the stump and the
+  arcana bench); the Tinker Station no longer builds or lists arrows (`ToolPlans.offStation`; the bench fletches).
+  Still in a menu until a hand path exists: the Tinker Station's repair, modifiers, part swap, armour and renaming
+  (#2559), the Part Builder and Modifier Worktable (#2560), three Let's Do vessels (#2561), crates and baskets (#167).
+  Key-opened screens for cut features are unbound in `pack/tools/keybinds/keybinds.py` (REMAP, "no menus"). Every
+  hand-worked block of ours has a how-to card, held there by `tools/pack-audit/howto_coverage.py` (CI).
 - **Skill table drift:** `docs/progression/README.md:87-98` still says 21 skills; the data holds 157.
 
 ## 8. Office copies

@@ -1,6 +1,7 @@
-# The Aether in the pack (docs/progression/families/aether.md). Only keys the pack changes.
+# The Aether in the pack (docs/progression/families/aether.md). Only keys the pack changes; the names are the ones
+# Aether writes (the old snake_case names were never read, so both buttons still showed).
 [Gui]
 	# Aether accessories are cut (accessories are Curios), so its accessory tab has nothing to hold.
-	disable_accessory_button = true
+	"Disables the accessories button" = true
 	# The Patreon skins and perks button.
-	disable_skins_button = true
+	"Disables the Moa Skins button" = true

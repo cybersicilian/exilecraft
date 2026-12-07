@@ -1,0 +1,33 @@
+{
+  "_note": "How-to cards for this mod's hand-worked blocks (docs/feedback.md, \"How a process is taught\"); tools/pack-audit/howto_coverage.py lists blocks still without one.",
+  "census_board": {
+    "trigger": "look",
+    "match": "exile_legends:census_board",
+    "text": "exile_legends.hint.process.census_board",
+    "tooltip": true
+  },
+  "burial": {
+    "trigger": "look",
+    "match": "exile_legends:coffin|exile_legends:headstone",
+    "text": "exile_legends.hint.process.burial",
+    "tooltip": true
+  },
+  "display_case": {
+    "trigger": "look",
+    "match": "exile_legends:display_case",
+    "text": "exile_legends.hint.process.display_case",
+    "tooltip": true
+  },
+  "notice_board": {
+    "trigger": "look",
+    "match": "exile_legends:notice_board",
+    "text": "exile_legends.hint.process.notice_board",
+    "tooltip": true
+  },
+  "rat_trap": {
+    "trigger": "look",
+    "match": "exile_legends:rat_trap",
+    "text": "exile_legends.hint.process.rat_trap",
+    "tooltip": true
+  }
+}

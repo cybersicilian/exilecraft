@@ -17,7 +17,8 @@ import slimeknights.tconstruct.tables.client.inventory.TinkerStationScreen;
 /**
  * The Tinker Station (and the Tinkers anvils, same screen) shows no button for a tool it can't build: tools put
  * together by hand on the bench ({@link ToolPlans#byHand}, {@code mixin/ToolBuildingRecipeMixin}) lose their layout
- * here, so the menu never offers a pickaxe it won't make. Repair and modify, armor and arrows keep theirs. The layouts
+ * here, and so do arrows, which a bench fletches ({@link ToolPlans#offStation}), so the menu never offers a pickaxe
+ * or arrow it won't make. Repair and modify and armor keep theirs. The layouts
  * stay loaded; only this list of buttons drops them.
  */
 @Mixin(value = TinkerStationScreen.class, remap = false)

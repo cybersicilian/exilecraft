@@ -25,7 +25,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * (docs/progression/vanilla-rework.md s1-2), village smokers (the smoking station smokes, #2409), stonecutters and
  * looms (Chipped's tables do their work, #2411, #2413), cartography tables (a desk is the survey desk, #2414), grindstones and fletching tables (salvage and arrows on an
  * assembly bench, #2415), anvils and smithing tables (the pack's iron anvil forges; repair, renaming and trims are
- * Tinkers', #2410) and the brewing stands of churches, igloos and End ships
+ * Tinkers', #2410), crafting tables and the Tinkers crafting station
+ * (the crafting stump is the grid), enchanting tables (the arcana bench enchants, #2416) and the brewing stands of
+ * churches, igloos and End ships
  * (brewing is Exile Core alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
  * ({@code mixin.RetiredFurnaceMixin}, {@code mixin.RetiredBrewingStandMixin}, so a funnel can't feed one either), and
  * using one shows where the work went. A station is retired by its block tag, so another mod's variant joins by tag.
@@ -67,6 +69,17 @@ public final class RetiredStations {
     public static final TagKey<Block> SMITHING = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_smithing_tables"));
 
+    /**
+     * Crafting tables, the Tinkers crafting station included, that never open again: the crafting stump is the grid
+     * (its recipe is cut and structures rewrite tables to it; Ian, 2026-12-06: "remove unnecessary menus").
+     */
+    public static final TagKey<Block> CRAFTING = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_crafting_tables"));
+
+    /** Enchanting tables that never open again: the arcana bench takes lapis and enchants (#2416). */
+    public static final TagKey<Block> ENCHANTING = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_enchanting_tables"));
+
     /** A retired kind: its blocks, and the stations that do its work now (shown as a cue). */
     private record Retired(TagKey<Block> blocks, Supplier<List<ItemLike>> where) {}
 
@@ -81,7 +94,9 @@ public final class RetiredStations {
             new Retired(GRINDSTONES, RetiredStations::assemblyBenches),
             new Retired(FLETCHING, RetiredStations::assemblyBenches),
             new Retired(ANVILS, () -> both(named("tconstruct", "tinkers_anvil"), named("tconstruct", "modifier_worktable"))),
-            new Retired(SMITHING, () -> named("tconstruct", "tinker_station")));
+            new Retired(SMITHING, () -> named("tconstruct", "tinker_station")),
+            new Retired(CRAFTING, () -> named("exile_core", "oak_crafting_stump")),
+            new Retired(ENCHANTING, () -> named("exile_core", "arcana_bench")));
 
     private RetiredStations() {}
 

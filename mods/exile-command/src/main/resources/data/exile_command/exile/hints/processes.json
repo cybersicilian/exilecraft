@@ -1,0 +1,9 @@
+{
+  "_note": "How-to cards for this mod's hand-worked blocks (docs/feedback.md, \"How a process is taught\"); tools/pack-audit/howto_coverage.py lists blocks still without one.",
+  "alarm_bell": {
+    "trigger": "look",
+    "match": "exile_command:alarm_bell",
+    "text": "exile_command.hint.process.alarm_bell",
+    "tooltip": true
+  }
+}

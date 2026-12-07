@@ -11,8 +11,8 @@ import slimeknights.tconstruct.library.recipe.tinkerstation.building.ToolBuildin
 
 /**
  * Tools and weapons are put together by hand on a bench ({@code assembly/}), so the Tinker Station no longer builds
- * them: a tool-building recipe that assembly covers ({@link ToolPlans#byHand}) never matches at the station. Armor,
- * arrows and recipes with extra ingredients still build there. The recipes stay loaded: assembly reads them as its
+ * them: a tool-building recipe a bench covers ({@link ToolPlans#offStation}: hand-assembled tools and arrows) never matches
+ * at the station. Armor and recipes with extra ingredients still build there. The recipes stay loaded: assembly reads them as its
  * catalogue, and recipe viewers still list them.
  */
 @Mixin(value = ToolBuildingRecipe.class, remap = false)
@@ -21,7 +21,7 @@ abstract class ToolBuildingRecipeMixin {
             at = @At("HEAD"), cancellable = true)
     private void exile_tinkers$assembledByHand(ITinkerStationContainer inv, Level level,
                                                CallbackInfoReturnable<Boolean> cir) {
-        if (ToolPlans.byHand((ToolBuildingRecipe) (Object) this)) {
+        if (ToolPlans.offStation((ToolBuildingRecipe) (Object) this)) {
             cir.setReturnValue(false);
         }
     }

@@ -156,5 +156,101 @@
     "match": "exile_core:listening_shelf",
     "text": "exile_core.hint.process.listening_shelf",
     "tooltip": true
+  },
+  "ammo_store": {
+    "trigger": "look",
+    "match": "exile_core:ammo_crate",
+    "text": "exile_core.hint.process.ammo_store",
+    "tooltip": true
+  },
+  "brew_shelf": {
+    "trigger": "look",
+    "match": "exile_core:brew_shelf",
+    "text": "exile_core.hint.process.brew_shelf",
+    "tooltip": true
+  },
+  "storage_jar": {
+    "trigger": "look",
+    "match": "exile_core:storage_jar",
+    "text": "exile_core.hint.process.storage_jar",
+    "tooltip": true
+  },
+  "clay_forming": {
+    "trigger": "look",
+    "match": "exile_core:clay_forming",
+    "text": "exile_core.hint.process.clay_forming",
+    "tooltip": true
+  },
+  "pit_kiln": {
+    "trigger": "look",
+    "match": "exile_core:pit_kiln",
+    "text": "exile_core.hint.process.pit_kiln",
+    "tooltip": true
+  },
+  "mould": {
+    "trigger": "look",
+    "match": "exile_core:pick_head_mould|exile_core:axe_head_mould|exile_core:blade_mould|exile_core:ingot_mould",
+    "text": "exile_core.hint.process.mould",
+    "tooltip": true
+  },
+  "crank_sawmill": {
+    "trigger": "look",
+    "match": "exile_core:crank_sawmill",
+    "text": "exile_core.hint.process.crank_sawmill",
+    "tooltip": true
+  },
+  "sawhorse": {
+    "trigger": "look",
+    "match": "exile_core:sawhorse",
+    "text": "exile_core.hint.process.sawhorse",
+    "tooltip": true
+  },
+  "toilet": {
+    "trigger": "look",
+    "match": "exile_core:toilet",
+    "text": "exile_core.hint.process.toilet",
+    "tooltip": true
+  },
+  "arrow_turret": {
+    "trigger": "look",
+    "match": "exile_core:arrow_turret",
+    "text": "exile_core.hint.process.arrow_turret",
+    "tooltip": true
+  },
+  "coin_turret": {
+    "trigger": "look",
+    "match": "exile_core:coin_turret",
+    "text": "exile_core.hint.process.coin_turret",
+    "tooltip": true
+  },
+  "fire_control": {
+    "trigger": "look",
+    "match": "exile_core:fire_control",
+    "text": "exile_core.hint.process.fire_control",
+    "tooltip": true
+  },
+  "keystone_herb": {
+    "trigger": "look",
+    "match": "exile_core:sunwort|exile_core:nightlace|exile_core:flickerroot|exile_core:rainleaf|exile_core:frostspine|exile_core:gravebell|exile_core:cinderbloom",
+    "text": "exile_core.hint.process.keystone_herb",
+    "tooltip": true
+  },
+  "kiln_form": {
+    "trigger": "look",
+    "match": "formed:exile_core:kiln_*",
+    "text": "exile_core.hint.process.kiln_form",
+    "tooltip": true
+  },
+  "bloomery": {
+    "trigger": "look",
+    "match": "formed:exile_core:bloomery_*",
+    "text": "exile_core.hint.process.bloomery",
+    "tooltip": true
+  },
+  "greenhouse": {
+    "trigger": "look",
+    "match": "formed:exile_core:greenhouse_*",
+    "text": "exile_core.hint.process.greenhouse",
+    "tooltip": true
   }
 }

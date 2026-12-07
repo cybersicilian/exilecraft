@@ -24,6 +24,11 @@ FamilyGameTest (`./gradlew :exile-core:runGameTestServer`, full pack for full pr
   gear. Without `--redundancy` it also runs the family audit (#90).
 
 - `python3 tools/pack-audit/action_bar.py` (#518): fails on any action-bar or title-card call (`displayClientMessage`, `setOverlayMessage`, `ClientboundSetActionBarTextPacket`, title packets) and any chat to a player (`.sendSystemMessage(`, #665) in `mods/exile-*` Java outside the allow-list in the script, each entry with its reason, and on allow-list entries that no longer match anything. Feedback goes through Exile Core's Cue kit (`docs/feedback.md`). Runs in CI (`.github/workflows/checks.yml`) with the unit tests above.
+- `python3 tools/pack-audit/howto_coverage.py [--report]`: every block of ours worked by hand (its class overrides
+  `useWithoutItem` or `useItemOn`) has a how-to card: a hint with `"tooltip": true` whose `match` names it (an id, a
+  glob, or a tag our sources fill; a bare `*` is no card), so it stands by the block the first time and H calls it
+  back. Blocks that need none (a plain chest, an item-frame rack) are in its `EXEMPT` with their reason. `--report`
+  also lists blocks registered in loops it can't map to an id; give those cards by hand. Runs in CI.
 - `python3 tools/pack-audit/keeps_state.py`: every block entity keeps its state on the item or is `@KeepsState.Exempt`. A mod that doesn't depend on Exile Core (Ramps, the Tide fork) can't name the annotation, so its exemptions and reasons sit in the script's `EXEMPT`. Runs in CI (`.github/workflows/checks.yml`).
 - `python3 tools/pack-audit/mixin_statics.py` (#2283): fails on any non-private static field or method in one of our mixin classes that isn't `@Shadow` or `@Overwrite` (mixin interfaces and nested types are exempt). Mixin refuses such a class at load, its mod's construction fails, and no mod gets its registry events, so the crash lands somewhere unrelated (Immersive Armors' "Registry is already frozen", 5 Dec). Shared constants go in a plain class outside the mixin package. Runs in CI.
 - `python3 tools/pack-audit/lang_keys.py` (#536): fails when any of our lang JSONs (mods/, datapacks/, resourcepacks/) names a key twice: the JSON still parses, but the game keeps only the last text. Runs in CI with the others.

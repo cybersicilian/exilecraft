@@ -228,5 +228,6 @@
   "layers.exile_command.feature.mill": "mill",
   "layers.exile_command.feature.smithy": "smithy",
   "layers.exile_command.feature.train_station": "train station",
-  "layers.exile_command.feature.powered_workshop": "powered workshop"
+  "layers.exile_command.feature.powered_workshop": "powered workshop",
+  "exile_command.hint.process.alarm_bell": "Use it, shoot it with an arrow, or power it with redstone to call the town to arms. Guards gather at the bell, everyone else takes shelter, and invaders within 48 blocks glow."
 }

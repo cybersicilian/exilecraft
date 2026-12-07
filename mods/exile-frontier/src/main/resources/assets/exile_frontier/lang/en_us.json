@@ -1392,5 +1392,12 @@
   "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/silicon": "After: Silicon",
   "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/processor": "After: Printed in a clean room",
   "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/catenary": "After: Under the wire",
-  "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/extruder": "After: Stone without end"
+  "betteradvancements.criterion.exile_frontier:wither/wither_falls.after:exile_frontier:wither/extruder": "After: Stone without end",
+  "exile_frontier.hint.process.descent_gate": "It stays shut until the Foundry Keeper falls. Then use it to go down to the layer below.",
+  "exile_frontier.hint.process.ascent_gate": "Use it to go back up to the Descent chamber.",
+  "exile_frontier.hint.process.egress_stone": "It lights when your floor is cleared. Use it then to take your whole party out to the foot of the ziggurat; the ziggurat is left for good.",
+  "exile_frontier.hint.process.cast_lock": "Use a Cast Key on it to open the whole lock. The key is used up.",
+  "exile_frontier.hint.process.keeper_seal": "It breaks when the Foundry Keeper falls. Use any seal still standing after that to open it.",
+  "exile_frontier.hint.process.cryopod": "When the pod isn't waking anyone, use it to hand over to another sleeper.",
+  "exile_frontier.hint.process.resonance_panel": "Press it to raise the world's danger one step: one tube lit for Standard, two for Dissonant, three for Hollow, then back to Standard. Once a boss has fallen it won't go lower."
 }

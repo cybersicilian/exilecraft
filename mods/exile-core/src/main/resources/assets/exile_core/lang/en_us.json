@@ -6110,5 +6110,21 @@
   "exile_core.process.apothecary.step.1": "Set heated cauldrons, drying racks and chests touching the bench or in its room.",
   "exile_core.process.apothecary.step.2": "With an empty hand, use the bench for your known brews.",
   "exile_core.process.apothecary.step.3": "Pick one to brew it in the room's cauldrons from the chests.",
-  "exile_core.process.apothecary.step.4": "Holding a brew in your main hand, use the bench to finish the vial."
+  "exile_core.process.apothecary.step.4": "Holding a brew in your main hand, use the bench to finish the vial.",
+  "exile_core.hint.process.ammo_store": "Use arrows on it to stand them where you point (bullets and rounds for the crate). Use it with an empty hand to fill your worn ammo slots from it; when they are full, you take the stack you point at.",
+  "exile_core.hint.process.brew_shelf": "Use brews on it to shelve the stack, up to 16 to a spot. Use it with an empty hand to take one; use again at once to take the rest of that spot.",
+  "exile_core.hint.process.storage_jar": "Use a stack on it to put it in, up to six stacks. Use it with an empty hand to take the last stack out. Food keeps longer inside.",
+  "exile_core.hint.process.clay_forming": "Use clay on it to add where you aim; hit it to pinch clay away. With both hands empty, use it to pick the shape (sneak to step back). Match the shape to finish the piece.",
+  "exile_core.hint.process.pit_kiln": "Use unfired pieces on it, up to four. Pack in kindling and anything that burns until it is full, then light it with flint and steel or a torch. Keep rain off it. When it burns down, use it with an empty hand to take the pieces out.",
+  "exile_core.hint.process.mould": "Use a crucible of molten metal on it to pour: two ingots' worth for a head or blade, one for an ingot. When it stops smoking, use it with an empty hand to break it open and take the casting.",
+  "exile_core.hint.process.crank_sawmill": "Use logs on it to load a stack. Use the crank with an empty hand to saw, four turns a log. Use the tray at the front with an empty hand to take the planks and sawdust.",
+  "exile_core.hint.process.sawhorse": "Use a log on it to lay it across. Use a saw on it five times to cut it into planks. Use it with an empty hand to lift the log back off.",
+  "exile_core.hint.process.toilet": "Use it to go. It holds 8 night soil and spills the rest. Sneak-use it with an empty hand to scoop it out, or put a hopper under it.",
+  "exile_core.hint.process.arrow_turret": "Set a container of arrows touching it; it shoots hostiles within 16 blocks. Use it to see how many arrows it can reach.",
+  "exile_core.hint.process.coin_turret": "Set a container of beads touching it; it fires them at hostiles within 16 blocks, and each bead fired is spent. Use it to see how many it can reach.",
+  "exile_core.hint.process.fire_control": "Face it toward a built cannon mount and set a munitions rack touching it; it fires the cannon at hostiles within 48 blocks. Use it to see how many rounds it can reach.",
+  "exile_core.hint.process.keystone_herb": "Use the open flower to pick its bloom; it rests until its moment comes again. Each opens at its own time: sunwort in the noon sun, nightlace at night, flickerroot on and off, rainleaf in rain, frostspine on a frosty morning, gravebell under a full moon, cinderbloom by day near lava. Break it to take the plant.",
+  "exile_core.hint.process.kiln_form": "Load and empty the kiln at its hatch. Use fuel, then something to light it, on the floor. While it burns, use the roof with an empty hand to see how far the firing has come.",
+  "exile_core.hint.process.bloomery": "Use ore or fuel on the top ring to charge it. Use bellows on the lowest ring to pump it hot. Tap it at the hearth.",
+  "exile_core.hint.process.greenhouse": "Use fuel on the stove to keep the house warm. Crops inside grow out of season and are safe from frost."
 }

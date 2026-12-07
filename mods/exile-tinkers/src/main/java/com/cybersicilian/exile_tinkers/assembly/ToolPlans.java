@@ -48,7 +48,7 @@ public final class ToolPlans {
         List<Plan> out = new ArrayList<>();
         for (RecipeHolder<ITinkerStationRecipe> holder
                 : level.getRecipeManager().getAllRecipesFor(TinkerRecipeTypes.TINKER_STATION.get())) {
-            if (holder.value() instanceof ToolBuildingRecipe recipe && byHand(recipe)) {
+            if (holder.value() instanceof ToolBuildingRecipe recipe && offStation(recipe)) {
                 match(partsOf(recipe), laid).ifPresent(ordered -> out.add(new TinkersPlan(holder.id(), recipe, ordered)));
             }
         }
@@ -126,8 +126,19 @@ public final class ToolPlans {
                 && !recipe.getToolParts().isEmpty();
     }
 
+    /** Tinkers' arrows: fletched on a bench ({@code station/ArrowPlans}, #2415), so never at the station either. */
+    private static final ResourceLocation ARROWS = ResourceLocation.fromNamespaceAndPath("tconstruct", "arrow");
+
     /**
-     * The tools put together by hand ({@link #byHand}), for which the Tinker Station shows no layout button
+     * Whether the Tinker Station refuses a tool-building recipe because a bench makes it: tools put together by hand
+     * ({@link #byHand}) and arrows, which a bench fletches (Ian, 2026-12-06: "remove unnecessary menus").
+     */
+    public static boolean offStation(ToolBuildingRecipe recipe) {
+        return byHand(recipe) || BuiltInRegistries.ITEM.getKey(recipe.getOutput().asItem()).equals(ARROWS);
+    }
+
+    /**
+     * The tools a bench makes ({@link #offStation}), for which the Tinker Station shows no layout button
      * ({@code mixin/client/TinkerStationLayoutsMixin}).
      */
     public static Set<Item> assembledByHand(RecipeManager recipes) {
