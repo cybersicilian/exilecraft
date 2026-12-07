@@ -37,6 +37,8 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.world.WorkSitePois.register(modBus); // core trades' sites on Exile Core's blocks
         com.cybersicilian.exile_commons.town.MoodModifiers.register(com.cybersicilian.exile_commons.town.Affinities::offset);
         com.cybersicilian.exile_commons.world.TownTopics.register(new com.cybersicilian.exile_commons.world.TownLessons()); // paid lessons (docs/station-work.md)
+        com.cybersicilian.exile_commons.world.TownTopics.register(new com.cybersicilian.exile_commons.world.HireTalk()); // hire for a day (#2508)
+        com.cybersicilian.exile_commons.world.HiredHands.init();   // hired hands follow, fight and report their death (#2508)
         modBus.addListener(Keeping::registerController);
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);

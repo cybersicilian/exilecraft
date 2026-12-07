@@ -119,6 +119,55 @@ class FamilyRulesTest {
     }
 
     @Test
+    void aFineSupperRaisesTheChanceAndIsEaten() {
+        Settlement s = fedTown();
+        s.market.setStock("fish", 3);
+        assertEquals("meals", FamilyRules.conceptionFood(s, GOODS).orElseThrow().id(), "the dearest fare first");
+        assertEquals(FamilyRules.FOOD_BONUS_CAP, FamilyRules.foodBonus(GOODS.require("meals")), 1e-9);
+        assertTrue(FamilyRules.foodBonus(GOODS.require("fish")) < FamilyRules.FOOD_BONUS_CAP);
+        s.market.setStock("meals", 0);
+        s.market.setStock("stores", 0);
+        assertEquals("fish", FamilyRules.conceptionFood(s, GOODS).orElseThrow().id());
+        s.market.setStock("fish", 0);
+        s.market.setStock("grain", 500);
+        assertTrue(FamilyRules.conceptionFood(s, GOODS).isEmpty(), "a staple is no conception food");
+
+        Settlement t = fedTown();
+        Townsperson a = resident(t), b = resident(t);
+        Map<UUID, Folk> folk = new HashMap<>();
+        Folk fa = new Folk(a.id, t.id, "Mara Reed"), fb = new Folk(b.id, t.id, "Tobin Reed");
+        folk.put(a.id, fa);
+        folk.put(b.id, fb);
+        FolkRules.tie(fa, fb, Tie.Kind.COUPLE, Tie.Kind.COUPLE, 0);
+        Random justOver = new Random() { @Override public double nextDouble() { return FamilyRules.CONCEIVE_CHANCE + 0.01; } };
+        assertEquals(1, FamilyRules.conceive(t, folk, new FamilyTree(), GOODS, 10, justOver).size(), "the meal tipped it");
+        assertEquals(499, t.market.stock("meals"), 1e-9, "and was eaten");
+    }
+
+    @Test
+    void aGrownChildTakesTheTradeTheTownLacks() {
+        Settlement s = fedTown();
+        s.workSites.addAll(List.of("baker", "smith"));
+        Townsperson smith = resident(s);
+        smith.profession = "smith";
+        assertEquals("baker", FamilyRules.missingTrade(s).orElseThrow());
+        Townsperson baker = resident(s);
+        baker.profession = "baker";
+        resident(s).profession = "baker";
+        assertEquals("smith", FamilyRules.missingTrade(s).orElseThrow(), "the fewest hands next");
+        s.workSites.clear();
+        assertTrue(FamilyRules.missingTrade(s).isEmpty());
+    }
+
+    @Test
+    void theFamilyNamePassesOnlyWhereTheCustomHasOne() {
+        assertEquals("Ana Reed", FamilyRules.inherit("Ana Saltmarsh", "Tobin Reed"));
+        assertEquals("Ana of Saltmarsh", FamilyRules.inherit("Ana of Saltmarsh", "Tobin Reed"), "a place name stays");
+        assertEquals("Ana", FamilyRules.inherit("Ana", "Tobin Reed"), "a people of single names");
+        assertEquals("Ana Saltmarsh", FamilyRules.inherit("Ana Saltmarsh", "Tobin the Bold"));
+    }
+
+    @Test
     void theTreeKnowsCloseKinAndKeepsTheDead() {
         FamilyTree tree = new FamilyTree();
         UUID gran = UUID.randomUUID(), mum = UUID.randomUUID(), kid = UUID.randomUUID(), sib = UUID.randomUUID();

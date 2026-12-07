@@ -62,6 +62,10 @@ public final class FamilyHooks implements TownEvents.Listener {
         }
         for (Townsperson p : s.people) {
             if (p.grownOn > 0 && p.grownOn == s.day) {
+                if (!p.keepsRole() && !p.employed()) {
+                    FamilyRules.missingTrade(s).ifPresent(trade -> p.profession = trade);   // the trade the town lacks
+                    SettlementData.get(server).setDirty();
+                }
                 town.ifPresent(t -> Towns.chronicle(server, t, "townsfolk_came_of_age",
                         Map.of("who", tree.name(p.id), "town", s.name), List.of(p.id), false));
             }
