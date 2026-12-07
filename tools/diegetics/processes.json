@@ -819,8 +819,8 @@
     "blocks": [
       {"at": [0, 0, 0], "block": "minecraft:oak_log"}
     ],
-    "items": ["minecraft:stick 8", "minecraft:bone 4", "tconstruct:small_blade[tconstruct:material=\"tconstruct:flint\"]"],
-    "note": "sneak-use a stick on the log's top to lay it, then hold use with the flint blade and sweep off the wood outside the outline"
+    "items": ["minecraft:stick 8", "minecraft:bone 4", "minecraft:leather 4", "minecraft:string 4", "minecraft:feather 4", "minecraft:crimson_planks 2", "tconstruct:small_blade[tconstruct:material=\"tconstruct:flint\"]"],
+    "note": "sneak-use a stick, leather or a feather on the log's top to lay it (planks and string with the blade in the other hand), then hold use with the flint blade and sweep off the stock outside the outline"
   },
   "exile_tinkers:knapping_surface": {
     "blocks": [

@@ -87,7 +87,7 @@ patterns = {
     ".##..##.",
     "........",
     "........",
-    "........"], ["tconstruct:flint"]),
+    "........"], None),   # flint's, and slime crystals' and prismarine's (#2574): TinkersParts.canMake decides
 }
 for name, (order, result, rows, mats) in patterns.items():
     obj = {"order": order, "result": result, "pattern": rows}
@@ -118,13 +118,16 @@ w(f"data/{NS}/exile/knapping/stones/stick.json", {"tag": "c:rods/wooden", "mediu
   "material": "tconstruct:wood", "display": "minecraft:stripped_oak_log", "knappable": True})
 w(f"data/{NS}/exile/knapping/stones/bone.json", {"items": ["minecraft:bone"], "medium": "bone",
   "material": "tconstruct:bone", "display": "minecraft:bone_block", "knappable": True})
-w(f"data/{NS}/tags/item/carving_stock.json", {"values": ["#c:rods/wooden", "minecraft:bone"]})
+# The other stock rows (wood, bone, hide, fibre, crystal, hard blocks; their tags) are tools/gen_carving.py's (#2574).
+w(f"data/{NS}/tags/item/carving_stock.json", {"values": ["#c:rods/wooden", "minecraft:bone",
+    *[f"#{NS}:carving_stock/{n}" for n in ["wood_stock", "bone_stock", "hide", "fibre"]]]})
 w(f"data/{NS}/tags/item/carving_knives.json", {"values": [f"#{NS}:fibre_cutters"]})
 
 # ---- tags
 w(f"data/{NS}/tags/item/loose_rocks.json", {"values": [f"{NS}:loose_{r}" for r in ROCKS]})
 w(f"data/{NS}/tags/item/hard_knapping_stones.json", {"values": ["minecraft:flint",
-    *[f"{NS}:loose_{r}" for r in ["basalt", "andesite", "granite"]]]})
+    *[f"{NS}:loose_{r}" for r in ["basalt", "andesite", "granite"]],
+    *[f"#{NS}:knapping_stock/{n}" for n in ["crystal", "hard_blocks"]]]})
 w(f"data/{NS}/tags/item/soft_knapping_stones.json", {"values": [
     f"{NS}:loose_{r}" for r in ["stone", "diorite", "tuff", "deepslate", "sandstone", "limestone", "calcite"]]})
 w(f"data/{NS}/tags/item/knapping_stones.json", {"values": [

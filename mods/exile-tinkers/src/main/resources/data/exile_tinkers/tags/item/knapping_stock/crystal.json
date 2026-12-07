@@ -1,0 +1,29 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:earth_slime_crystal",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_crystal",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_crystal",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_slime_crystal",
+      "required": false
+    },
+    "#c:gems/prismarine",
+    {
+      "id": "#c:gems/shardglass",
+      "required": false
+    },
+    {
+      "id": "#c:gems/starglass",
+      "required": false
+    }
+  ]
+}

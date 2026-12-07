@@ -97,12 +97,17 @@ public class CarvingBlockEntity extends BlockEntity {
 
     /** Sets up freshly laid stock as the first part its row can be cut into; false when there is none. */
     public boolean lay(ItemStack stock, KnapTable.Stone row) {
-        List<KnapTable.Pattern> patterns = carvable(row.material(), row.medium());
+        return lay(stock, row, KnapTable.materialOf(row, stock));
+    }
+
+    /** As {@link #lay(ItemStack, KnapTable.Stone)}, of a material already read ({@link KnapTable#materialOf}). */
+    public boolean lay(ItemStack stock, KnapTable.Stone row, String material) {
+        List<KnapTable.Pattern> patterns = carvable(material, row.medium());
         if (patterns.isEmpty()) {
             return false;
         }
         source = stock.copyWithCount(1);
-        material = row.material();
+        this.material = material;
         display = row.display();
         medium = row.medium();
         choose(patterns.getFirst());

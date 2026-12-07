@@ -20,7 +20,8 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * What a laid-down piece is made of, and so how it is worked. Stone is knapped with a hammerstone ({@code KnapGrid});
- * wood is whittled and bone carved with a knife ({@code CarveGrid}), and wood tears along its grain. All three forgive
+ * wood is whittled, bone carved and soft stock (leather, hide, string, vines, feathers, paper, wool) cut with a knife
+ * ({@code CarveGrid}), and wood tears along its grain (#2574). All of them forgive
  * alike (Ian, 2026-12-04): a strike or cut into the piece nicks it, the third nick spoils it, and the finished piece is
  * graded by its nicks ({@link #stamp}). A knapping row names its medium ({@code "medium"} in {@link KnapTable}, stone
  * when absent) and a pattern the media it can be cut from ({@code "media"}).
@@ -28,7 +29,9 @@ import net.minecraft.world.item.ItemStack;
 public enum Medium {
     STONE(false, Craft.KNAPPED, Skill.SMITHING),
     WOOD(true, Craft.WHITTLED, Skill.CONSTRUCTION),
-    BONE(false, Craft.CARVED, Skill.CONSTRUCTION);
+    BONE(false, Craft.CARVED, Skill.CONSTRUCTION),
+    /** Leather, hide, string, vines, feathers, paper, wool and leaves: cut to shape, as a tailor cuts (#2574). */
+    CUT(false, Craft.CUT, Skill.TAILORING);
 
     private final boolean grain;
     private final Craft craft;

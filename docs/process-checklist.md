@@ -265,19 +265,19 @@ Goal: A line of salt the undead will not cross.
 
 ### Knapping
 
-Goal: Strikes stone into blades and tool heads. Your first knife comes from here.
+Goal: Strikes stone, crystal and glass into blades, tool heads and focus crystals. Your first knife comes from here.
 
-- [ ] 1. Sneak-use flint, basalt, andesite or granite on a block's top to lay it.
-- [ ] 2. Sneak-use it to step through the heads: pick, axe, shovel, knife, arrowhead.
+- [ ] 1. Sneak-use flint, basalt, andesite, granite, a slime crystal or glass gem on a block's top to lay it; end stone, packed ice and glowstone need a hammerstone in your other hand.
+- [ ] 2. Sneak-use it to step through the heads: pick, axe, shovel, knife, arrowhead, then the bigger heads and plates.
 - [ ] 3. Use a hammerstone on each chip outside the outline; a third strike inside breaks the stone.
 - [ ] 4. The head pops into your pack when only the outline is left.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Whittling
 
-Goal: Whittles sticks and bone into handles, bindings, bow limbs and grips, arrow shafts, repair kits, shield cores, gun stocks and wand shafts.
+Goal: Whittles wood, carves bone and shell, and cuts leather, string, vines and feathers into every tool part: heads, handles, bindings, bow limbs, grips and strings, arrow shafts and fletching, maille, repair kits, shield cores, gun stocks and wand parts.
 
-- [ ] 1. Sneak-use a stick or bone on a block's top to lay it.
+- [ ] 1. Sneak-use a stick, bone, leather or feather on a block's top to lay it; string, planks, logs, wool and other placeable stock need a knife in your other hand.
 - [ ] 2. Hold use with a knife and sweep along the outline; a third nick breaks it.
 - [ ] 3. Sneak-use an uncut piece to pick the next part; the part drops when the outline is cut.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met

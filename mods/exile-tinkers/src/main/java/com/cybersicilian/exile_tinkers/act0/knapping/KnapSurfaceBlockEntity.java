@@ -88,8 +88,13 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
 
     /** Sets up a freshly laid surface. */
     void lay(ItemStack stone, KnapTable.Stone row) {
+        lay(stone, row, KnapTable.materialOf(row, stone));
+    }
+
+    /** As {@link #lay(ItemStack, KnapTable.Stone)}, of a material already read ({@link KnapTable#materialOf}). */
+    void lay(ItemStack stone, KnapTable.Stone row, String material) {
         this.source = stone.copyWithCount(1);
-        this.material = row.material();
+        this.material = material;
         this.display = row.display();
         this.chips = KnapGrid.FULL;
         this.pattern = null;

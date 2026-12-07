@@ -15,6 +15,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -28,9 +29,12 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *   <li>on a knapping surface: turn to the next head on the wheel; on an untouched carving, to the next part;</li>
  *   <li>with a stone from {@code #exile_tinkers:knapping_stones} on the top of any solid block: lay the stone down
  *       as a knapping surface, or, for a soft stone, watch it crumble;</li>
- *   <li>with a stick or a bone ({@code #exile_tinkers:carving_stock}): lay it down to whittle or carve
- *       ({@link CarvingBlock}), its part's top away from the carver; no knife needed until the cutting. A plain use
- *       with a stick plants a stockpile post instead (Exile Core's {@code StockpileEvents}).</li>
+ *   <li>with a stick, a bone or soft stock such as leather or string ({@code #exile_tinkers:carving_stock}): lay it
+ *       down to whittle, carve or cut ({@link CarvingBlock}), its part's top away from the carver; no knife needed
+ *       until the cutting. A plain use with a stick plants a stockpile post instead (Exile Core's
+ *       {@code StockpileEvents}).</li>
+ *   <li>stock that is itself a block (planks, logs, wool, packed ice; not a loose rock) is laid only with its
+ *       medium's tool (a knife, a hammerstone) in the other hand, so sneaking to place it still builds (#2574).</li>
  * </ul>
  * Both sides cancel (the client from the synced tag, so the stone isn't placed as a block); the server does the work.
  */
@@ -69,13 +73,27 @@ public final class KnapEvents {
             return;
         }
         BlockPos above = pos.above();
-        if (!level.getBlockState(above).canBeReplaced()) {
+        if (!level.getBlockState(above).canBeReplaced() || !layable(player, event.getHand(), stack)) {
             return;
         }
         consume(event);
         if (player instanceof ServerPlayer server) {
             lay(server, (ServerLevel) level, above, stack);
         }
+    }
+
+    /**
+     * Whether this stock is laid rather than placed: a block item that is not a loose rock needs its medium's tool in
+     * the other hand. Decided from item tags only, as the client must decide it too (it has no knapping table): a block
+     * in the carving stock is cut with a knife, one in the knapping stones struck with a hammerstone.
+     */
+    private static boolean layable(Player player, InteractionHand hand, ItemStack stack) {
+        if (!(stack.getItem() instanceof BlockItem) || stack.is(Act0.LOOSE_ROCKS)) {
+            return true;
+        }
+        ItemStack other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND
+                : InteractionHand.MAIN_HAND);
+        return stack.is(Act0.CARVING_STOCK) ? other.is(Act0.CARVING_KNIVES) : other.is(Act0.HAMMERSTONES);
     }
 
     private static void consume(PlayerInteractEvent.RightClickBlock event) {
@@ -89,11 +107,15 @@ public final class KnapEvents {
             return;
         }
         KnapTable.Stone stone = row.get();
+        String material = KnapTable.materialOf(stone, stack);
+        if (material.isEmpty() && stone.knappable()) {
+            return;   // a row's item with no Tinkers material: nothing to make of it
+        }
         if (stone.medium().carved()) {
             BlockState carving = Act0.CARVING.get().defaultBlockState().setValue(CarvingBlock.FACING,
                     player.getDirection());
             level.setBlock(at, carving, Block.UPDATE_ALL);
-            if (level.getBlockEntity(at) instanceof CarvingBlockEntity piece && piece.lay(stack, stone)) {
+            if (level.getBlockEntity(at) instanceof CarvingBlockEntity piece && piece.lay(stack, stone, material)) {
                 level.playSound(null, at, stone.display().defaultBlockState().getSoundType().getPlaceSound(),
                         SoundSource.BLOCKS, 0.8F, 1.0F);
                 stack.consume(1, player);
@@ -113,7 +135,7 @@ public final class KnapEvents {
         }
         level.setBlock(at, Act0.KNAP_SURFACE.get().defaultBlockState(), Block.UPDATE_ALL);
         if (level.getBlockEntity(at) instanceof KnapSurfaceBlockEntity surface) {
-            surface.lay(stack, stone);
+            surface.lay(stack, stone, material);
             level.playSound(null, at, stone.display().defaultBlockState().getSoundType().getPlaceSound(),
                     SoundSource.BLOCKS, 0.8F, 1.0F);
             stack.consume(1, player);

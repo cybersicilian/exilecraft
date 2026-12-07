@@ -3,7 +3,8 @@
   "result": "tconstruct:repair_kit",
   "media": [
     "wood",
-    "bone"
+    "bone",
+    "cut"
   ],
   "pattern": [
     "................",

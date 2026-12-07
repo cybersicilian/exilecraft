@@ -202,6 +202,7 @@
   "exile_tinkers.forging.tooltip.whittled": "%1$s, whittled by %2$s",
   "exile_tinkers.forging.tooltip.carved": "%1$s, carved by %2$s",
   "exile_tinkers.forging.tooltip.knapped": "%1$s, knapped by %2$s",
+  "exile_tinkers.forging.tooltip.cut": "%1$s, cut by %2$s",
   "modifier.exile_tinkers.fit_loose": "Loose Fit",
   "modifier.exile_tinkers.fit_loose.flavor": "A gap at the joint",
   "modifier.exile_tinkers.fit_loose.description": "The head was driven on off true. It shows at the joint; the fit already took its share of the tool's grade.",

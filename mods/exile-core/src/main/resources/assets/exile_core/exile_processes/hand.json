@@ -33,7 +33,10 @@
       "kit": "knapping",
       "in": [
         "minecraft:stick",
-        "minecraft:bone"
+        "minecraft:bone",
+        "minecraft:leather",
+        "minecraft:string",
+        "minecraft:feather"
       ],
       "feeds": [
         "assembly"
@@ -41,7 +44,8 @@
       "steps": 3,
       "tests": [
         "WhittleGameTest",
-        "WorktableWorkGameTest"
+        "WorktableWorkGameTest",
+        "PartBuilderByHandGameTest"
       ]
     },
     "stump": {

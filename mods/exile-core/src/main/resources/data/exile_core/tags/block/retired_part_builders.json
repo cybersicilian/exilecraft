@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tconstruct:part_builder",
+      "required": false
+    }
+  ]
+}

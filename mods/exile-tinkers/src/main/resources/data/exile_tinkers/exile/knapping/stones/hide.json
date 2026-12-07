@@ -1,0 +1,7 @@
+{
+  "tag": "exile_tinkers:carving_stock/hide",
+  "medium": "cut",
+  "material": "*",
+  "display": "minecraft:brown_wool",
+  "knappable": true
+}

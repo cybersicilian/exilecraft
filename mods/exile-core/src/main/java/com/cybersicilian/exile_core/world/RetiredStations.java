@@ -29,7 +29,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * the gunsmith's vise, trims on a bench, #2410), the Tinkers modifier worktable (its work is done by hand at the
  * gunsmith's vise, #2560), the Tinker Station and the Tinkers anvils (tools and armour are put together on a bench,
  * and repair, modifiers, part swaps and names are struck in at the vise, #2559; they stay assembly benches and forging
- * anvils, whose hand work runs before this), crafting tables and the Tinkers crafting station
+ * anvils, whose hand work runs before this), the Tinkers Part Builder (parts are knapped, whittled, carved and cut by
+ * hand, #2574), crafting tables and the Tinkers crafting station
  * (the crafting stump is the grid), enchanting tables (the arcana bench enchants, #2416) and the brewing stands of
  * churches, igloos and End ships
  * (brewing is Exile Core alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
@@ -92,6 +93,14 @@ public final class RetiredStations {
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_tinker_stations"));
 
     /**
+     * Tinkers Part Builders that never open again: every part is knapped from stone or glass, whittled from wood,
+     * carved from bone and shell, or cut from leather, string, vines and feathers with a knife on any block's top
+     * (#2560, #2574); sand casts are pressed on a casting table.
+     */
+    public static final TagKey<Block> PART_BUILDERS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_part_builders"));
+
+    /**
      * Crafting tables, the Tinkers crafting station included, that never open again: the crafting stump is the grid
      * (its recipe is cut and structures rewrite tables to it; Ian, 2026-12-06: "remove unnecessary menus").
      */
@@ -119,6 +128,7 @@ public final class RetiredStations {
             new Retired(MODIFIER_WORKTABLES, () -> named("exile_tinkers", "gunsmith_vise")),
             new Retired(SMITHING, () -> both(named("exile_core", "oak_crafting_stump"), named("exile_tinkers", "gunsmith_vise"))),
             new Retired(TINKER_STATIONS, () -> both(named("exile_core", "oak_crafting_stump"), named("exile_tinkers", "gunsmith_vise"))),
+            new Retired(PART_BUILDERS, () -> both(named("minecraft", "stick"), named("tconstruct", "small_blade"))),
             new Retired(CRAFTING, () -> named("exile_core", "oak_crafting_stump")),
             new Retired(ENCHANTING, () -> named("exile_core", "arcana_bench")));
 
