@@ -1,7 +1,5 @@
 {
   "variants": {
-    "": {
-      "model": "exile_core:block/pick_head_mould"
-    }
+    "": {"model": "exile_core:block/pick_head_mould"}
   }
 }

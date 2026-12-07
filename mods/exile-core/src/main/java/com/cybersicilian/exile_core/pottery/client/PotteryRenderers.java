@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.AABB;
 
 /** The small renderers: pieces laid in a pit kiln, metal in a crucible, metal or a casting in a mould. */
@@ -73,17 +74,23 @@ final class PotteryRenderers {
         }
     }
 
+    /**
+     * The metal in an open mould: a surface over the slab's inside at 3.6, under the rim's top (4), so the rim hides it
+     * and it shows only in the cavity, in the cavity's own shape (models from tools/textures/works_pottery.py). A cold
+     * casting is the metal's colour on a plain cast face; while hot its glow lies over that, fading as it cools.
+     */
     static final class Mould implements BlockEntityRenderer<MouldBlockEntity> {
+        private static final ResourceLocation CAST = ResourceLocation.withDefaultNamespace("block/iron_block");
+        private static final float LO = 2 / 16f, HI = 14 / 16f, LEVEL = 3.6f / 16f;
+
         @Override
         public void render(MouldBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-            if (be.empty()) return;
-            if (be.hot()) {
-                int c = Molten.colour(be.fluid());
-                int alpha = (int) (0x60 + 0x90 * be.heat());
-                molten(pose, buffers, (alpha << 24) | (c & 0xFFFFFF), 3 / 16f, 3 / 16f, 13 / 16f, 13 / 16f, 3.6f / 16f);
-            } else {
-                flatItem(be.cast(), pose, buffers, light, 0.5f, 4.2f / 16f, 0.5f, 0.6f, 0, be.getLevel());
-            }
+            if (be.empty() || be.fluid() == null) return;
+            int c = Molten.colour(be.fluid()) & 0xFFFFFF;
+            Boxes.box(buffers.getBuffer(RenderType.translucent()), pose.last(), Boxes.sprite(CAST),
+                    LO, LEVEL - 0.02f, LO, HI, LEVEL - 0.01f, HI, 0xFF000000 | c, light, OverlayTexture.NO_OVERLAY,
+                    1 << net.minecraft.core.Direction.UP.ordinal());
+            if (be.hot()) molten(pose, buffers, ((int) (0xF0 * be.heat()) << 24) | c, LO, LO, HI, HI, LEVEL);
         }
     }
 
