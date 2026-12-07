@@ -91,8 +91,8 @@ def kit(hint_id, entry):
             snbt = ",".join(f'{w}:"{c}"' for w, c in words.items())
             args = f" {{{snbt},rot:{yaw}}}" if uses_args else ""
             head.append(f"execute if entity @s[y_rotation={selector}] rotated {yaw} 0 "
-                        f"run function diegetics:process/build/{k}{args}")
-        files[os.path.join("build", k + ".mcfunction")] = "\n".join(
+                        f"run function diegetics:process/setup/{k}{args}")
+        files[os.path.join("setup", k + ".mcfunction")] = "\n".join(
             [f"# Builds {hint_id} before the player; called by process/{k} turned to their heading."] + build) + "\n"
     for item in entry.get("items", []):
         ident, _, count = item.partition(" ")
