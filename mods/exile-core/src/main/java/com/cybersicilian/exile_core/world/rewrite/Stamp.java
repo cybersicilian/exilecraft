@@ -39,11 +39,17 @@ import net.minecraft.world.level.block.state.properties.Property;
  * from walls and ceilings or set on posts, blocks with no open face. Those get the rule's single block. A turn that
  * would carve more than {@code max_cost} (default 8: two solid blocks) is refused, so a stamp reworks a room, never
  * tears through a building.
+ *
+ * <p>Tuned from the census (#2418): a full block laid over a full block (bricks into a wall, a bookshelf into the
+ * wall behind) is masonry and costs 1, since the wall stays a wall; carving a solid block to air or putting a part
+ * over a non-full block still costs 4. {@code absorbs} names the stations of the same room a stamp may build over
+ * (a kitchen's run of furnaces and smokers becomes one counter): such a cell costs nothing, and the station it takes
+ * is claimed, so no later rule rewrites it.
  */
-record Stamp(String name, List<Cell> cells, boolean support, int maxCost) {
+record Stamp(String name, List<Cell> cells, boolean support, int maxCost, BlockMatch absorbs) {
     record Cell(int dx, int dy, int dz, String block) {}
 
-    private static final int COST_VOID = 1, COST_SOLID = 4, DEFAULT_MAX_COST = 8;
+    private static final int COST_VOID = 1, COST_MASONRY = 1, COST_SOLID = 4, DEFAULT_MAX_COST = 8;
     private static final Direction[] SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
 
     static Stamp parse(JsonObject json) {
@@ -58,7 +64,8 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost) {
         }
         if (!origin) throw new IllegalArgumentException("stamp needs a cell at [0, 0, 0], where the station stood");
         return new Stamp(GsonHelper.getAsString(json, "name", "stamp"), List.copyOf(cells), GsonHelper.getAsBoolean(json, "support", true),
-                GsonHelper.getAsInt(json, "max_cost", DEFAULT_MAX_COST));
+                GsonHelper.getAsInt(json, "max_cost", DEFAULT_MAX_COST),
+                json.has("absorbs") ? BlockMatch.parse(json.get("absorbs")) : BlockMatch.NONE);
     }
 
     /**
@@ -78,7 +85,7 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost) {
         int best = -1, bestCost = Integer.MAX_VALUE;
         for (int k = 0; k < 4; k++) {
             int turns = (first + k) % 4;
-            int cost = cost(piece, i, origin, turns, guarded);
+            int cost = cost(piece, origin, turns, guarded, states);
             if (cost >= 0 && cost <= maxCost && cost < bestCost) { best = turns; bestCost = cost; }
         }
         if (best < 0) return false;
@@ -117,9 +124,10 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost) {
     }
 
     /** What a turn would disturb, or -1 when it may not be used. */
-    private int cost(Piece piece, int i, BlockPos origin, int turns, Predicate<BlockState> guarded) {
+    private int cost(Piece piece, BlockPos origin, int turns, Predicate<BlockState> guarded, Map<Cell, BlockState> states) {
         int cost = 0;
-        for (Cell c : cells) {
+        for (Map.Entry<Cell, BlockState> e : states.entrySet()) {
+            Cell c = e.getKey();
             if (c.dx() == 0 && c.dy() == 0 && c.dz() == 0) continue;
             BlockPos p = at(origin, c, turns);
             if (!piece.inside(p)) return -1;
@@ -128,8 +136,9 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost) {
             BlockState s = piece.worldAt(p);
             if (s == null) { cost += COST_VOID; continue; }
             if (s.isAir()) continue;
+            if (j >= 0 && c.dy() == 0 && absorbs.test(s)) continue;
             if (guarded.test(s)) return -1;
-            cost += COST_SOLID;
+            cost += s.canOcclude() && e.getValue().canOcclude() ? COST_MASONRY : COST_SOLID;
         }
         return cost;
     }

@@ -35,17 +35,18 @@ Ian, 2026-12-05: no vanilla work block in world generation; structures build the
 where one doesn't fit, "rework the structure altogether" (docs/plans/multiblock-upgrades.md,
 docs/progression/design-calls-upgrades.md). A rule may carry `stamps`, tried before its single blocks
 (`world/rewrite/Stamp`): a multiblock written with the station's front to the south, its cell `[0, 0, 0]` where the
-station stood. It turns to the side that disturbs the building least (air free, a void cell 1, a solid block 4),
+station stood. It turns to the side that disturbs the building least (air free, a void cell 1, masonry 1, a solid block 4),
 never takes a guarded block (`#exile_core:structure_rewrites/guarded`, any block entity, any other station), never
 leaves the piece's box, and fills the floor under ground cells that would stand on air.
 
 | Placed by the structure | Stamp first | Then |
 |---|---|---|
 | `minecraft:crafting_table` | carpenter's corner: the stump and a sawhorse | the stump |
-| a smithy's furnace, `minecraft:blast_furnace` | the bloomery: the hearth under a 3-high brick shaft, open on top | the hearth |
-| any other furnace | a kitchen: the stove between a cook's table and a prep table | the stove |
+| a smithy's furnace, `minecraft:blast_furnace` | the bloomery: the hearth under a 3-high brick shaft, open on top (`max_cost` 12) | the hearth |
+| a kitchen's furnace (`near` `#exile_core:structure_rewrites/kitchen`, radius 4) | a kitchen counter: the stove between a cook's table and a prep table, folding in the furnaces and smokers beside it; else the stove and a cook's table | the stove |
+| any other furnace | a cooking corner: the stove and a prep table | the stove |
 | `minecraft:brewing_stand` | the apothecary: the Alchemy bench and a cauldron | the bench |
-| `minecraft:smoker` | a kitchen around Let's Do Smoker's smoking station | the smoking station |
+| `minecraft:smoker` | a kitchen counter around Let's Do Smoker's smoking station, folding in its neighbours; else the station and a cook's table | the smoking station |
 | anvils, `minecraft:smithing_table` | — | `exile_tinkers:steel_anvil` |
 | `minecraft:grindstone` | — | the Tinker Station (a stump without Tinkers) |
 | `minecraft:fletching_table` | — | `exile_core:arrow_rack` |
@@ -74,12 +75,42 @@ damaged anvil 51, crafter 49, enchanting table 26, chipped anvil 12. By mod: Tre
   a shaft that would tear through a building falls back to the hearth.
 - Vanilla villages need no hand rework: of 108 work places, 102 take a pair and 84 a row.
 
-Left in [#2418](https://github.com/cybersicilian/exilecraft/issues/2418): stamps per room class (a row3 counter
-merging a kitchen's run of furnaces and smokers, a smithy's hearth line merging its cluster), and hand reworks in a
-data pack of the crowded templates the census names (smithies such as `incendium:castle/rooms/2x1/blacksmith`,
-`neovitae:mini_dungeon/armoury`; one-of-everything rooms such as `trek:overworld/common/mushroom_house`; the TLC lost
-castle's kitchens of 8 to 11 furnaces; `trek:overworld/rare/pillager_mansion`, `goety:dark_manor/dark_manor`). The
-full report, definitions and tables: [structures/station-census.md](structures/station-census.md); the scripts in
+- **By room class** (roofed work places, keywords within 3 blocks): crafting tables sit in workshops (215 of 357, 84
+  outdoors), smokers in kitchens (102 of 175), brewing stands in apothecaries (59 of 118), looms in textile rooms (72
+  of 125). Furnaces split: workshop 96, kitchen 54, smithy 33, other 54, outdoor 43. 123 furnace and 39 smoker
+  corners fit only by folding in a neighbouring station (rows of furnaces, stove-and-smoker counters).
+
+| Class | Stamp | Fit in the census (work places) |
+|---|---|---|
+| workshop | carpenter's corner (pair) | 329 of 357 crafting tables take a pair, 268 a row3 |
+| kitchen | counter (row3) folding in neighbours, then a pair | smokers 126 of 175 row3 or merge |
+| smithy | bloomery (shaft) | blast furnaces 4 of 81 shaft in place, 9 through the roof; 68 of 81 a row3 |
+| apothecary | bench and cauldron (pair) | 113 of 118 |
+| library | study (bench, three shelves behind) | 16 of 21 enchanting tables |
+
+**Tuned from the census (#2418, 2026-12-07).** Not rerun: the scan above is of the same 417 jars, and the machine was
+at load ~300. What changed in `Stamp` and `stations.json`:
+
+- *Masonry is cheap.* A full block laid over a full block (bricks into a wall, a bookshelf into the wall behind) costs
+  1, not 4: the wall stays a wall. Carving a block to air, or a part over a non-full block, still costs 4. The bloomery
+  may carve up to 12 (its shaft opens the ceiling: the census found 9 of 81 blast furnaces fit only that way); the
+  study is back to the default 8, since its shelves going into a wall now cost 3.
+- *Kitchens fold their runs.* A stamp's `absorbs` names stations of the same room it may build over: such a cell costs
+  nothing and claims the station, so a kitchen's run of furnaces and smokers becomes counters, not 8 to 11 stoves (the
+  TLC lost castle). The kitchen counter and the smoker's counter absorb `#exile_core:retired_furnaces` and smokers.
+- *Shapes per room class.* A furnace near a kitchen block (`#exile_core:structure_rewrites/kitchen`: smokers,
+  cauldrons, Farmer's Delight's cutting board, pot, skillet and basket) takes the counter, else a stove and a cook's
+  table; a furnace anywhere else takes a cooking corner (stove and prep table), never a three-wide counter in a
+  workshop; a smithy's takes the bloomery. The smoker takes its counter, else a pair.
+
+Left in [#2418](https://github.com/cybersicilian/exilecraft/issues/2418): hand reworks in a data pack of the crowded
+templates the census names (smithies such as `incendium:castle/rooms/2x1/blacksmith`,
+`neovitae:mini_dungeon/armoury`; one-of-everything rooms such as `trek:overworld/common/mushroom_house`;
+`trek:overworld/rare/pillager_mansion`, `goety:dark_manor/dark_manor`). They wait on a lossless template rewriter:
+`tools/structures/nbt_write.py` writes blocks only, so an override written with it would drop the templates' chest
+loot tables, entities and typed NBT. The Incendium blacksmith, for one, is a lava forge (two blast furnaces flanking
+lava falls, six anvils, a grindstone) whose rework is a design job, best done from a look in the game. The full
+report, definitions and tables: [structures/station-census.md](structures/station-census.md); the scripts in
 `tools/structures/station_census/` rebuild it (`collect.py` then `stations_census.py`).
 
 **Outside templates.** Code-built pieces (YUNG's mineshaft rooms, Twilight Forest's Dark Tower and Knight

@@ -182,7 +182,8 @@
               ],
               "block": "minecraft:bricks"
             }
-          ]
+          ],
+          "max_cost": 12
         }
       ]
     },
@@ -329,7 +330,8 @@
               ],
               "block": "minecraft:bricks"
             }
-          ]
+          ],
+          "max_cost": 12
         }
       ]
     },
@@ -381,6 +383,10 @@
               ],
               "block": "exile_core:prep_table[facing=south]"
             }
+          ],
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
           ]
         },
         {
@@ -401,6 +407,127 @@
                 0
               ],
               "block": "exile_core:cooks_table[facing=south]"
+            },
+            {
+              "at": [
+                -1,
+                0,
+                0
+              ],
+              "block": "exile_core:prep_table[facing=south]"
+            }
+          ],
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
+          ]
+        },
+        {
+          "name": "kitchen_pair",
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
+          ],
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "candlelight:{material}_stove[facing=south]"
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "block": "exile_core:cooks_table[facing=south]"
+            }
+          ]
+        },
+        {
+          "name": "kitchen_pair",
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
+          ],
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "farmersdelight:stove[facing=south]"
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "block": "exile_core:cooks_table[facing=south]"
+            }
+          ]
+        }
+      ],
+      "near": "#exile_core:structure_rewrites/kitchen",
+      "radius": 4
+    },
+    {
+      "from": "#exile_core:retired_furnaces",
+      "materials": {
+        "red_nether": "red_nether_bricks",
+        "end_stone": "end",
+        "sandstone": "sandstone",
+        "deepslate": "deepslate",
+        "blackstone": "basalt",
+        "basalt": "basalt",
+        "granite": "granite",
+        "quartz": "quartz",
+        "mud": "mud",
+        "stone_brick": "stone_bricks",
+        "cobble": "cobblestone",
+        "bamboo": "bamboo"
+      },
+      "to": [
+        "candlelight:{material}_stove",
+        "farmersdelight:stove"
+      ],
+      "stamps": [
+        {
+          "name": "cooking_corner",
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "candlelight:{material}_stove[facing=south]"
+            },
+            {
+              "at": [
+                -1,
+                0,
+                0
+              ],
+              "block": "exile_core:prep_table[facing=south]"
+            }
+          ]
+        },
+        {
+          "name": "cooking_corner",
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "farmersdelight:stove[facing=south]"
             },
             {
               "at": [
@@ -471,6 +598,35 @@
               ],
               "block": "exile_core:prep_table[facing=south]"
             }
+          ],
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
+          ]
+        },
+        {
+          "name": "kitchen_pair",
+          "absorbs": [
+            "#exile_core:retired_furnaces",
+            "minecraft:smoker"
+          ],
+          "cells": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "block": "smoker:smoking_station[facing=south]"
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "block": "exile_core:cooks_table[facing=south]"
+            }
           ]
         }
       ],
@@ -520,7 +676,7 @@
       "stamps": [
         {
           "name": "study",
-          "max_cost": 12,
+          "max_cost": 8,
           "cells": [
             {
               "at": [
