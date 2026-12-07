@@ -51,6 +51,19 @@ public final class PartyMobs {
         }
     }
 
+    /**
+     * Apotheosis' elite chance for a mob spawning here (#2484, compat mixin {@code apotheosis.EliteChanceMixin}): plus
+     * {@link Scaling#PARTY_ELITE_CHANCE} per extra player near, for the same spawns and mobs the party's health counts.
+     */
+    public static float eliteChance(float chance, FinalizeSpawnEvent event) {
+        Mob mob = event.getEntity();
+        MobSpawnType type = event.getSpawnType();
+        if (type != MobSpawnType.NATURAL && type != MobSpawnType.PATROL) return chance;
+        if (mob.getType().getCategory() != MobCategory.MONSTER || mob.getType().is(PartyScaling.SCALED)) return chance;
+        int players = playersNear(event.getLevel().getLevel(), mob.position().x, mob.position().y, mob.position().z);
+        return players <= 1 ? chance : (float) Scaling.partyEliteChance(chance, players);
+    }
+
     /** Players alive and in play within the radius of a point. */
     public static int playersNear(ServerLevel level, double x, double y, double z) {
         double r = PartyScaling.RADIUS;

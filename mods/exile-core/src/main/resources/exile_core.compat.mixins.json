@@ -33,6 +33,7 @@
     "vitae.AnimaBodyBarMixin",
     "botania.ManaItemHandlerBodyBarMixin",
     "apothic.ArcanaBenchMenuMixin",
+    "apotheosis.EliteChanceMixin",
     "ars.ApparatusActMixin",
     "ars.ScribeActMixin",
     "ars.RitualActMixin",

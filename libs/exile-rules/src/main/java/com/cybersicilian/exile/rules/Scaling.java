@@ -73,6 +73,14 @@ public final class Scaling {
     /** Per extra player near a spawn: the pack grows by this share (+35% each, so x2.05 for four). */
     public static final double PARTY_MOB_GROUP = 0.35;
 
+    /** Per extra player near a spawn: the chance to become an elite (Apotheosis) rises by this many points (#2484). */
+    public static final double PARTY_ELITE_CHANCE = 0.05;
+
+    /** An elite chance with this many players near: plus {@link #PARTY_ELITE_CHANCE} per extra player, at most 1. */
+    public static double partyEliteChance(double chance, int players) {
+        return Math.min(1.0, chance + PARTY_ELITE_CHANCE * partyExtras(players));
+    }
+
     /** The extra players an ordinary mob counts: the players near it at spawn, less one, capped at {@link #PARTY_MOB_CAP}. */
     public static int partyExtras(int players) {
         return Math.max(0, Math.min(PARTY_MOB_CAP, players) - 1);

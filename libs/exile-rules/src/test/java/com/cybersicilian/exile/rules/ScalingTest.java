@@ -76,6 +76,14 @@ class ScalingTest {
     }
 
     @Test
+    void eliteChanceRisesFivePointsPerExtraPlayer() {
+        assertEquals(0.1, Scaling.partyEliteChance(0.1, 1), 1e-9, "solo: Apotheosis' own chance");
+        assertEquals(0.25, Scaling.partyEliteChance(0.1, 4), 1e-9, "four players: 15 points more (#2484)");
+        assertEquals(0.25, Scaling.partyEliteChance(0.1, 9), 1e-9, "capped at four, as health is");
+        assertEquals(1.0, Scaling.partyEliteChance(0.99, 4), 1e-9);
+    }
+
+    @Test
     void partyMobsGrowWithPlayersNear() {
         assertEquals(1.0, Scaling.partyMobHealth(1), 1e-9);
         assertEquals(1.75, Scaling.partyMobHealth(4), 1e-9);

@@ -45,6 +45,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String MONSTER_EXPANSION = "com.cybersicilian.exile_core.mixin.compat.monsterexpansion.";
     private static final String QUARK = "com.cybersicilian.exile_core.mixin.compat.quark.";
     private static final String APOTHIC = "com.cybersicilian.exile_core.mixin.compat.apothic.";
+    private static final String APOTHEOSIS = "com.cybersicilian.exile_core.mixin.compat.apotheosis.";
     private static final String IE = "com.cybersicilian.exile_core.mixin.compat.ie.";
     private static final String TFMG = "com.cybersicilian.exile_core.mixin.compat.tfmg.";
 
@@ -77,6 +78,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(MONSTER_EXPANSION)) return loaded("monsterexpansion");
         if (mixinClassName.startsWith(QUARK)) return loaded("quark");
         if (mixinClassName.startsWith(APOTHIC)) return loaded("apothic_enchanting");
+        if (mixinClassName.startsWith(APOTHEOSIS)) return loaded("apotheosis");
         if (mixinClassName.startsWith(IE)) return loaded("immersiveengineering");
         if (mixinClassName.startsWith(TFMG)) return loaded("tfmg");
         if (mixinClassName.startsWith(SERENE_SEASONS)) return loaded("sereneseasons");
