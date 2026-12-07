@@ -15,14 +15,14 @@ culture (docs/naming.md) or the tongue's own `sounds`.
 
 | Tongue | Spoken by | Born to it | Kin |
 |---|---|---|---|
-| Vigil (`starwatch`) | written by the Starwatch | Sirvaelan, Kyrellis, Xeiveshi | the Order's Cant |
-| the Order's Cant (`cant`) | written by the order's artificers | Ferrovanti, Saxumen | Vigil |
-| Hollowtongue (`hollowed`) | pillagers, vindicators, evokers, the Hollowed's other casters | Vragdokkar | Cinderspeech |
-| Warren (`warren`) | kobolds | Skitchiki | the Order's Cant |
-| Deepsong (`deepsong`) | Deep Ones | Glumoolan | |
+| Vigil (`starwatch`) | written by the Starwatch | Astrali, Kristari, Endling | the Order's Cant |
+| the Order's Cant (`cant`) | written by the order's artificers | Automari, Lithari | Vigil |
+| Hollowtongue (`hollowed`) | pillagers, vindicators, evokers, the Hollowed's other casters | Illager | Cinderspeech |
+| Warren (`warren`) | kobolds | Kobold | the Order's Cant |
+| Deepsong (`deepsong`) | Deep Ones | Deep One | |
 | Umvuthi (`umvuthi`) | the Umvuthana | Umvuthana | |
-| Cinderspeech (`cinder`) | piglins and brutes | Grobrunka | Hollowtongue |
-| Between-speech (`between`) | endermen, spirits | Xeiveshi | |
+| Cinderspeech (`cinder`) | piglins and brutes | Piglin | Hollowtongue |
+| Between-speech (`between`) | endermen, spirits | Endling | |
 | Urun (`urun`) | nobody now: the order's old speech, cut on stones, posts and bells | | the Order's Cant, Vigil |
 
 Urun is a real language with its own grammar ([urun.md](urun.md)). Its texts are written in it by `tools/urun`,
