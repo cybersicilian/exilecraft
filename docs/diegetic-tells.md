@@ -1,0 +1,97 @@
+# Diegetic tells: clearer without leaving the world
+
+**Status: decided by Ian (2026-12-06), to build:** layer 1 [#2540](https://github.com/cybersicilian/exilecraft/issues/2540), 2 [#2541](https://github.com/cybersicilian/exilecraft/issues/2541), 3 [#2542](https://github.com/cybersicilian/exilecraft/issues/2542), 4 [#2543](https://github.com/cybersicilian/exilecraft/issues/2543). Mockup: [media/gui/diegetic-tells-mock.html](media/gui/diegetic-tells-mock.html)
+(render: [diegetic-tells-mock.jpg](media/gui/diegetic-tells-mock.jpg)).
+
+Ian, 2026-12-06: "For all the diegetic processes we need a clearer way to communicate information while still
+preserving the cool factor."
+
+## Where clarity breaks today
+
+Measured in `mods/` on 2026-12-06:
+
+- **Refusals don't say why.** 286 refusals in all: 240 are a bare `Cue.no` (knock and dust); only 46 are `Cue.want`
+  with a ghost of what's missing. The reason nearly always exists, in a code comment beside the call ("already carved",
+  "choose a line first", "only a town's ground takes its dead", "banned").
+- **State is hidden until you act.** `Cue.glance` (55 calls) draws the brass dial for 2.2 s after a click, then it's
+  gone. Looking at a working kiln tells you nothing.
+- **What next is never shown.** The process card (`hints/HintTip`) is one paragraph, shown once or on H. A player halfway
+  through a five-step process can't see which step they're on.
+- **Figures have no home.** Temperatures, times left and counts live in Jade lines or nowhere.
+
+## The proposal: four layers on the cue kit
+
+No HUD, no chat, no sentences at rest. Each layer is a thing in the world, and each adds depth only when the player asks.
+
+| Layer | Trigger | What shows | Built on |
+|---|---|---|---|
+| 1. **Why-marks** | A refusal | The knock, plus one brass mark from a fixed set of 14 (below). The first time a player meets a mark, its two-word name shows under it; after that, the mark alone. `MISSING` keeps the ghosts, `UNSKILLED` adds the skill icon and level | `Cue.no` |
+| 2. **Tells at rest** | Crosshair rests on a working thing within reach | The dial (how far, how hot) and one **next-step mark** (the verb to do next: pump, stir, fuel, tap, take, wait), held while you look, folded when you look away | `Cue.glance`, `Cue.show` |
+| 3. **Step strip** | First meeting, H, or **stuck** (refused the same way 3 times in 60 s) | The process card as a row of step icons, the current one lit (read live from the block), only that step in words | `HintTip`, `HintCards` |
+| 4. **Sneak-look slip** | Sneak while looking | A paper slip: one icon + figure per line. Lines your skills can't read show `?` and the skill that reads them | Look-at rules (`LookAtRules`) |
+
+### The 14 why-marks
+
+One meaning each (icons before words). The Ledger keeps the legend on a page in the Craft chapter.
+
+| Mark | Means | Extra beside it |
+|---|---|---|
+| `MISSING` | needs a thing | ghost of it (today's `want`) |
+| `WRONG_TOOL` | wrong tool or hand | ghost of the right tool |
+| `HEAT` | needs heat, or too hot | — |
+| `WET` | rain, flood, too wet | — |
+| `FULL` | full, take out first | — |
+| `EMPTY` | fuel, water or stock out | dial at zero |
+| `UNSKILLED` | skill too low | skill icon + level |
+| `PLACE` | wrong place: town ground, room, biome, depth | — |
+| `TIME` | wrong hour or season, cooldown, once a day | — |
+| `OWNED` | not yours: owner, claim, law | — |
+| `BUSY` | already working | dial |
+| `CHOOSE` | set it before use | — |
+| `DONE` | already done (carved, full-grown, sealed) | — |
+| `TURNED` | a person refuses (banned, shunned, enough gifts) | — |
+
+## Shape in code (reusable, not per block)
+
+- `cue/Why.java`: the enum above; `Cue.no(player, pos, Why, stacks...)`. Bare `Cue.no` stays for one release, then a
+  check (`tools/cue/check_bare_refusals.py`) fails new bare calls. The 240 call sites are a mechanical sweep: most
+  comments already name the reason.
+- `cue/Tell.java`: an interface a block entity implements: `gauge()` (kind and share), `next()` (a verb mark and an
+  item), `figures(player)` (slip lines, each with the skill that reads it). Blocks that already call `Cue.glance` get it
+  first; the renderer polls the block under the crosshair, server-checked, a few times a second.
+- Process hints gain `"steps": [{ "icon": ..., "line": ... }]` and a `step` read from the block's `Tell.next()`.
+- Stuck detection lives in `Cue`: three equal `Why` at one block in 60 s fires the card again.
+- Art: why-marks and verb marks are 16 px icons under docs/sprite-style.md, stamped on a brass token; the slip uses the
+  Ledger paper.
+
+## What stays the same
+
+Knock sound, dust, ghosts, the dial's look, `made` popups, cards seen by everyone near, H. Successes stay sound and
+motes. Bubbles stay dialogue only.
+
+## Layer 5: Ponder scenes for every process
+
+Ian, 2026-12-06: "let's also use Create's ponder mechanism to help communicate shit too." This lifts the cohesion
+table's "Conditional" on Ponder (docs/handoff/design-doc/02-whats-in-the-pack/01-goals-and-the-cohesion-rule.md):
+a process gets an animated Ponder scene, the deep explanation behind the four quick layers.
+
+- **What a scene shows:** the process built in miniature and worked step by step, in the same order and with the same
+  step icons as the card's step strip (layer 3), so the card and the scene teach one sequence. Each why-mark the process
+  can give shows once in the scene, where it would happen (the crucible knocked with `HEAT` on a cold fire).
+- **How it opens:** Ponder's own key, W. Held over the item on any screen (Ponder's stock "Hold W"), held while looking
+  at the block in the world, or held while its process card stands (the card's foot reads `H again · W watch`). The
+  Ledger's Craft chapter lists every scene.
+- **Look:** Ponder's screen as it is for now; a Dusk skin is a later pass.
+- **Code:** one client `PonderPlugin` in Exile Core (`compat/ponder/ExilePonderPlugin`), registered only when Ponder is
+  loaded; it already compiles against Ponder (the `createPonder` task in `mods/exile-core/build.gradle`). Scenes are
+  structure NBT in `assets/exile_core/ponder/` plus a scene method each. Tags group them by family (Act 0 hand-work,
+  metal, food, science, storage). Other Exile mods register theirs through the same plugin.
+- **First scenes:** the processes whose cards are thinnest (#1885): blast furnace, forge and quench, charcoal pit, pit
+  kiln, crucible and moulds, built kiln, cooking pot, keg; then knapping, alchemy cauldron, stockpile.
+
+## Ian's picks (2026-12-06, by card)
+
+1. **All four layers.**
+2. **Tells at rest show only to the looker.** Process cards and world boards stay shared with everyone near.
+3. **A why-mark shows its two-word name the first time** a character meets it, then the mark alone; the Ledger keeps
+   the legend.
