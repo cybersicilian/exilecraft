@@ -247,5 +247,6 @@
   "layers.exile_command.feature.smithy": "smithy",
   "layers.exile_command.feature.train_station": "train station",
   "layers.exile_command.feature.powered_workshop": "powered workshop",
-  "exile_command.hint.process.alarm_bell": "Use it, shoot it with an arrow, or power it with redstone to call the town to arms. Guards gather at the bell, everyone else takes shelter, and invaders within 48 blocks glow."
+  "exile_command.hint.process.alarm_bell": "Use it, shoot it with an arrow, or power it with redstone to call the town to arms. Guards gather at the bell, everyone else takes shelter, and invaders within 48 blocks glow.",
+  "screen.exile_command.help_draw": "Hold D and drag over the ground to draw a formation for the selection: a line, an arc, a ring, a wedge, or two lines for a column. Let go of D to send them there (shift queues it)."
 }

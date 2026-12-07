@@ -32,7 +32,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
@@ -89,15 +88,35 @@ public final class CommandNetwork {
     /**
      * Client to server: an order for these units (entity ids), at a block or on an entity. {@code queue} adds a
      * move after the units' current waypoints; {@code stance} is the new stance for a STANCE command; {@code facing}
-     * is the way the view's camera looks (a shield wall lines up square to it).
+     * is the way the view's camera looks (a shield wall lines up square to it). {@code slots} is a drawn formation's
+     * ground spots (#2366), one per unit, for a move-like order; empty, the move spreads into its square as before.
      */
     public record Command(List<Integer> units, OrderKind kind, BlockPos target, int targetEntity, boolean queue,
-                          Stance stance, Direction facing) implements CustomPacketPayload {
+                          Stance stance, Direction facing, List<BlockPos> slots) implements CustomPacketPayload {
         public static final Type<Command> TYPE = new Type<>(ExileCommand.id("command"));
-        public static final StreamCodec<ByteBuf, Command> CODEC = NeoForgeStreamCodecs.composite(
-                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(256)), Command::units, OrderKind.STREAM_CODEC, Command::kind,
-                BlockPos.STREAM_CODEC, Command::target, ByteBufCodecs.VAR_INT, Command::targetEntity,
-                ByteBufCodecs.BOOL, Command::queue, STANCE, Command::stance, Direction.STREAM_CODEC, Command::facing, Command::new);
+        private static final StreamCodec<ByteBuf, List<Integer>> UNITS = ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(256));
+        private static final StreamCodec<ByteBuf, List<BlockPos>> SLOTS = BlockPos.STREAM_CODEC.apply(ByteBufCodecs.list(256));
+        public static final StreamCodec<ByteBuf, Command> CODEC = StreamCodec.of((buf, c) -> {
+            UNITS.encode(buf, c.units());
+            OrderKind.STREAM_CODEC.encode(buf, c.kind());
+            BlockPos.STREAM_CODEC.encode(buf, c.target());
+            ByteBufCodecs.VAR_INT.encode(buf, c.targetEntity());
+            ByteBufCodecs.BOOL.encode(buf, c.queue());
+            STANCE.encode(buf, c.stance());
+            Direction.STREAM_CODEC.encode(buf, c.facing());
+            SLOTS.encode(buf, c.slots());
+        }, buf -> new Command(UNITS.decode(buf), OrderKind.STREAM_CODEC.decode(buf), BlockPos.STREAM_CODEC.decode(buf),
+                ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.BOOL.decode(buf), STANCE.decode(buf), Direction.STREAM_CODEC.decode(buf),
+                SLOTS.decode(buf)));
+
+        public Command {
+            slots = List.copyOf(slots);
+        }
+
+        /** An order with no drawn slots: a move spreads into its square. */
+        public Command(List<Integer> units, OrderKind kind, BlockPos target, int targetEntity, boolean queue, Stance stance, Direction facing) {
+            this(units, kind, target, targetEntity, queue, stance, facing, List.of());
+        }
 
         @Override
         public Type<Command> type() {
@@ -399,7 +418,7 @@ public final class CommandNetwork {
         Sessions.Session s = Sessions.get(player);
         if (s == null || msg.units().isEmpty()) return;
         int n = Orders.issue(player.serverLevel(), PostRules.lookout(player.serverLevel(), player, s.post(), s.range()), player,
-                msg.units(), msg.kind(), msg.target(), msg.targetEntity(), msg.queue(), msg.stance(), msg.facing());
+                msg.units(), msg.kind(), msg.target(), msg.targetEntity(), msg.queue(), msg.stance(), msg.facing(), msg.slots());
         if (n == 0 && msg.kind().onGround()) Cue.no(player, msg.target(), Why.PLACE); // knocked out at the spot, under the camera
         else if (n == 0) Cue.no(player, Why.PLACE);
     }

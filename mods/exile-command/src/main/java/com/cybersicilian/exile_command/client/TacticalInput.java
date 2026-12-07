@@ -37,7 +37,8 @@ import org.lwjgl.glfw.GLFW;
  * attacks (shift queues the move), A or P arms attack-move or patrol for the next left click, F or B a volley or a
  * shield wall (#1048, square to the way the camera looks), V steps the
  * selection's stance, H holds, R releases, period finds the next idle unit, Ctrl-A selects all in sight, Ctrl and
- * a digit makes or refills that squad, the digit selects it (twice turns to it), Tab shows the roster.
+ * a digit makes or refills that squad, the digit selects it (twice turns to it), Tab shows the roster. Held D with a
+ * left drag draws a formation ({@link FormationDraw}, #2366).
  */
 final class TacticalInput {
     static final int MOVE_MARK = 0xFF7FD4FF, ATTACK_MARK = 0xFFFF5555, PATROL_MARK = 0xFFFFD27F, WORK_MARK = 0xFF9FFF7F,
@@ -54,21 +55,27 @@ final class TacticalInput {
     @Nullable private Entity lastClicked;
     private int idleCursor;
     private final DoubleTap recalls = new DoubleTap();
+    /** A formation drawn freehand while D is held (#2366). */
+    final FormationDraw draw;
 
     TacticalInput(TacticalScreen screen) {
         this.screen = screen;
+        this.draw = new FormationDraw(screen, this);
     }
 
     // --- mouse ---
 
     void clicked(double x, double y, int button) {
+        if (button == 0 && armed == null && draw.begin(x, y)) return;   // D held: this drag is a stroke
         if (button == 0 && armed == null) dragStart = new double[] {x, y};
         if (button == 1) rightTravel = 0;
     }
 
-    /** Right drag turns and tilts; middle drag grabs the ground and pulls it along. */
-    void dragged(int button, double dx, double dy) {
-        if (button == 1) {
+    /** Right drag turns and tilts; middle drag grabs the ground and pulls it along; a left drag with D held draws. */
+    void dragged(int button, double x, double y, double dx, double dy) {
+        if (button == 0 && draw.stroking()) {
+            draw.add(x, y);
+        } else if (button == 1) {
             rightTravel += Math.abs(dx) + Math.abs(dy);
             TacticalView.turn((float) (dx * TURN_PER_PIXEL), (float) (dy * TURN_PER_PIXEL));
         } else if (button == 2) {
@@ -77,7 +84,10 @@ final class TacticalInput {
     }
 
     void released(double x, double y, int button) {
-        if (button == 0 && armed != null) {
+        if (button == 0 && draw.stroking()) {
+            draw.add(x, y);
+            draw.end();
+        } else if (button == 0 && armed != null) {
             place(armed, x, y);
             if (!Screen.hasShiftDown()) armed = null;
         } else if (button == 0 && dragStart != null) {

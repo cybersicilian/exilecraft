@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.order;
 
+import com.cybersicilian.exile.rules.command.DrawnFormation;
 import com.cybersicilian.exile.rules.command.ShieldWall;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.compat.CommonsRoles;
@@ -32,8 +33,10 @@ import net.neoforged.fml.ModList;
  * post, then saves the orders (stamped with who gave them) or sets the roles.
  */
 public final class Orders {
-    /** Formation spacing in blocks: an iron golem is 1.4 wide. */
-    private static final int SPACING = 2;
+    /** Formation spacing in blocks: an iron golem is 1.4 wide. A drawn formation (#2366) keeps its slots this far apart. */
+    public static final int SPACING = 2;
+    /** A drawn slot further than this from the order's point is refused, as a stroke never runs so far. */
+    static final int DRAWN_REACH = 64;
 
     private Orders() {
     }
@@ -64,6 +67,17 @@ public final class Orders {
      */
     public static int issue(ServerLevel level, Lookout look, Player player, List<Integer> ids, OrderKind kind,
                             BlockPos target, int targetEntity, boolean queue, @Nullable Stance stance, Direction facing) {
+        return issue(level, look, player, ids, kind, target, targetEntity, queue, stance, facing, List.of());
+    }
+
+    /**
+     * As above, with a drawn formation's ground spots for a move-like order (#2366): each unit takes one by least
+     * total travel ({@link DrawnFormation#assign}). With fewer spots the commander can reach than units, the move
+     * spreads into its square as before.
+     */
+    public static int issue(ServerLevel level, Lookout look, Player player, List<Integer> ids, OrderKind kind,
+                            BlockPos target, int targetEntity, boolean queue, @Nullable Stance stance, Direction facing,
+                            List<BlockPos> drawn) {
         List<PathfinderMob> units = units(level, look, player, ids);
         if (units.isEmpty()) return 0;
         switch (kind) {
@@ -90,7 +104,10 @@ public final class Orders {
             case MOVE, ATTACK_MOVE, PATROL -> {
                 Vec3 to = Vec3.atCenterOf(target);
                 if (!look.reaches(level, to)) return 0;
-                spread(level, units, kind, target, queue, player);
+                List<BlockPos> spots = drawn.stream().filter(p -> p.closerThan(target, DRAWN_REACH)
+                        && look.reaches(level, Vec3.atCenterOf(p))).toList();
+                if (spots.size() >= units.size()) place(level, units, kind, spots.subList(0, units.size()), queue, player);
+                else spread(level, units, kind, target, queue, player);
             }
             case VOLLEY -> {
                 if (!look.reaches(level, Vec3.atCenterOf(target))) return 0;
@@ -157,21 +174,38 @@ public final class Orders {
     /** Spreads a move-like order over the units in a formation round the point, each queued or fresh. */
     private static void spread(ServerLevel level, List<PathfinderMob> units, OrderKind kind, BlockPos target, boolean queue, Player player) {
         List<int[]> slots = Formation.slots(units.size(), SPACING);
-        List<double[]> at = units.stream().map(u -> {
-            BlockPos from = queuesOn(u, queue) ? u.getData(CommandRegistries.ORDER).lastGoal() : u.blockPosition();
+        int[] slot = Formation.assign(units.stream().map(u -> {
+            BlockPos from = from(u, queue);
             return new double[] {from.getX(), from.getZ()};
-        }).toList();
-        int[] slot = Formation.assign(at, slots);
+        }).toList(), slots);
         for (int i = 0; i < units.size(); i++) {
-            PathfinderMob u = units.get(i);
             int[] o = slots.get(slot[i]);
-            BlockPos to = standAt(level, target.offset(o[0], 0, o[1]));
-            Order next;
-            if (queuesOn(u, queue)) next = u.getData(CommandRegistries.ORDER).then(to);
-            else if (kind == OrderKind.PATROL) next = Order.patrol(u.blockPosition(), to).withStance(stanceOf(u));
-            else next = Order.of(kind, to).withStance(stanceOf(u));
-            put(u, next, player);
+            go(units.get(i), kind, standAt(level, target.offset(o[0], 0, o[1])), queue, player);
         }
+    }
+
+    /** A drawn formation (#2366): each unit to one of the spots, matched by least total travel. */
+    private static void place(ServerLevel level, List<PathfinderMob> units, OrderKind kind, List<BlockPos> spots, boolean queue, Player player) {
+        List<DrawnFormation.Slot> slots = spots.stream().map(p -> new DrawnFormation.Slot(p.getX(), p.getZ(), 0, -1)).toList();
+        int[] slot = DrawnFormation.assign(units.stream().map(u -> {
+            BlockPos from = from(u, queue);
+            return new DrawnFormation.P(from.getX(), from.getZ());
+        }).toList(), slots);
+        for (int i = 0; i < units.size(); i++) go(units.get(i), kind, standAt(level, spots.get(slot[i])), queue, player);
+    }
+
+    /** Where a unit sets out from: its last waypoint when the order queues on, else where it stands. */
+    private static BlockPos from(PathfinderMob u, boolean queue) {
+        return queuesOn(u, queue) ? u.getData(CommandRegistries.ORDER).lastGoal() : u.blockPosition();
+    }
+
+    /** One unit's move-like order to {@code to}, queued on or fresh. */
+    private static void go(PathfinderMob u, OrderKind kind, BlockPos to, boolean queue, Player player) {
+        Order next;
+        if (queuesOn(u, queue)) next = u.getData(CommandRegistries.ORDER).then(to);
+        else if (kind == OrderKind.PATROL) next = Order.patrol(u.blockPosition(), to).withStance(stanceOf(u));
+        else next = Order.of(kind, to).withStance(stanceOf(u));
+        put(u, next, player);
     }
 
     /**

@@ -178,6 +178,7 @@ public final class TacticalScreen extends Screen {
                 g.renderOutline((int) r.minX(), (int) r.minY(), (int) (r.maxX() - r.minX()), (int) (r.maxY() - r.minY()), SELECTED);
             }
         }
+        input.draw.frame(g);   // a drawn formation's ghost and snap (#2366)
         Draw.compass(g, font, width, TacticalView.yaw);
         g.drawString(font, Component.translatable("screen.exile_command.selected", selected.size(), inSight.size()), 6, 22, 0xFFFFFFFF);
         if (input.armed != null) {
@@ -200,6 +201,7 @@ public final class TacticalScreen extends Screen {
         if (mouseX >= mark - 6 && mouseY >= foot - 6) {
             List<FormattedCharSequence> help = new ArrayList<>(font.split(Component.translatable("screen.exile_command.help"), 220));
             help.addAll(font.split(Component.translatable("screen.exile_command.help2"), 220));
+            help.addAll(font.split(Component.translatable("screen.exile_command.help_draw"), 220));
             g.renderTooltip(font, help, mouseX, mouseY);
         }
     }
@@ -283,7 +285,7 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
-        input.dragged(button, dx, dy);
+        input.dragged(button, x, y, dx, dy);
         return true;
     }
 
