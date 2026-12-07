@@ -3678,7 +3678,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "exile_tinkers:splinter_prism",
@@ -3854,7 +3854,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "exile_tinkers:whip",
@@ -4189,7 +4189,7 @@
       "id": "minecraft:bolt_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:bow",
@@ -4220,7 +4220,7 @@
       "id": "minecraft:coast_armor_trim_smithing_template",
       "act": 1,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:crossbow",
@@ -4281,7 +4281,7 @@
       "id": "minecraft:dune_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:elytra",
@@ -4292,7 +4292,7 @@
       "id": "minecraft:eye_armor_trim_smithing_template",
       "act": 4,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:fishing_rod",
@@ -4308,7 +4308,7 @@
       "id": "minecraft:flow_armor_trim_smithing_template",
       "act": 5,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:golden_axe",
@@ -4364,7 +4364,7 @@
       "id": "minecraft:host_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:iron_axe",
@@ -4500,25 +4500,25 @@
       "id": "minecraft:raiser_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:rib_armor_trim_smithing_template",
       "act": 4,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:sentry_armor_trim_smithing_template",
       "act": 1,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:shaper_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:shears",
@@ -4534,13 +4534,13 @@
       "id": "minecraft:silence_armor_trim_smithing_template",
       "act": 6,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:snout_armor_trim_smithing_template",
       "act": 5,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:spectral_arrow",
@@ -4551,7 +4551,7 @@
       "id": "minecraft:spire_armor_trim_smithing_template",
       "act": 8,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:stone_axe",
@@ -4582,7 +4582,7 @@
       "id": "minecraft:tide_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:tipped_arrow",
@@ -4603,25 +4603,25 @@
       "id": "minecraft:vex_armor_trim_smithing_template",
       "act": 2,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:ward_armor_trim_smithing_template",
       "act": 6,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:wayfinder_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:wild_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "minecraft:wolf_armor",
@@ -4871,7 +4871,7 @@
       "change": "recipe",
       "skill": "archery",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:arrow_cast",
@@ -5021,7 +5021,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:beetroot_soup_bucket",
@@ -5054,7 +5054,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:part_builder"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:blank_sand_cast",
@@ -5062,7 +5062,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:part_builder"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:blaze_head",
@@ -5429,7 +5429,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:broad_axe_head",
@@ -5672,7 +5672,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:cobalt_block",
@@ -5797,7 +5797,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 10,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:crystalshot",
@@ -5820,7 +5820,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:debris_nugget",
@@ -5962,7 +5962,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 30,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:earth_vanilla_slime_grass",
@@ -6116,7 +6116,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 55,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:ender_vanilla_slime_grass",
@@ -6251,7 +6251,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:exposed_copper_platform",
@@ -6297,7 +6297,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:fletching",
@@ -6594,7 +6594,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:hard_spaghetti",
@@ -6796,7 +6796,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 30,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:ichor_vanilla_slime_grass",
@@ -6849,7 +6849,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:jewel_frame",
@@ -6873,7 +6873,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:knightmetal_block",
@@ -7063,7 +7063,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:magenta_clear_stained_glass",
@@ -7181,7 +7181,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:meat_soup",
@@ -7224,7 +7224,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 22,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:mighty_smelting",
@@ -7237,7 +7237,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 30,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:modifier_crystal",
@@ -7245,7 +7245,7 @@
       "change": "keep",
       "skill": "arcana",
       "level": 10,
-      "station": "tconstruct:modifier_worktable"
+      "station": "exile_tinkers:gunsmith_vise"
     },
     {
       "id": "tconstruct:modifier_worktable",
@@ -8008,7 +8008,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:pickaxe",
@@ -8016,7 +8016,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:pig_iron_block",
@@ -8064,7 +8064,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:plate_cast",
@@ -8080,7 +8080,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:plate_helmet",
@@ -8088,7 +8088,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:plate_leggings",
@@ -8096,7 +8096,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:plate_red_sand_cast",
@@ -8120,7 +8120,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:polished_scorched_stone",
@@ -8274,7 +8274,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "tconstruct:repair_kit_cast",
@@ -8633,7 +8633,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:seared_basin",
@@ -9003,7 +9003,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:silky_cloth",
@@ -9142,7 +9142,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 10,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:sky_vanilla_slime_grass",
@@ -9260,7 +9260,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:slime_boots",
@@ -9567,7 +9567,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 15,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:sword",
@@ -9575,7 +9575,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:terracube_spawn_egg",
@@ -9588,7 +9588,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:tinker_station",
@@ -10480,7 +10480,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 15,
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:waxed_copper_platform",

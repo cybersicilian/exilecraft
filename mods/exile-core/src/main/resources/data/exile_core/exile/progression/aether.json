@@ -3050,7 +3050,7 @@
       "id": "aether:zanite_gemstone",
       "act": 5,
       "change": "keep",
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "aether:zanite_gloves",
