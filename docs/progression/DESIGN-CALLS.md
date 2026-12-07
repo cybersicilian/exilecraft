@@ -7856,3 +7856,19 @@ Agent defaults made wiring the remaining importance 1-2 perks. Each changes play
 - **The scrubber is the readout and the acid maker.** Looked at, it shows the air (full when clean) and each compound's icon and share, most first, plus any acid it holds. Every 10 air of sulphur dioxide it takes becomes one ChemLib sulphuric acid, up to a stack. A hopper or an empty hand takes the acid, and breaking the scrubber spills it.
 - **Food's metals follow the chunk's own metals (#2469):** each metal's load is its full amount × pressure × its share of the air ÷ 5% (at most 1). A chunk polluted only by mercury stamps no arsenic, and wood smoke stamps nothing however thick. `metal_share_at_full` is a knob on `grown_where.json`'s modifier.
 - **Not yet:** soot alone slowing crops (growth still reads the total air) and sulphur dioxide feeding acid rain. Each is its own consequence, left for follow-ups.
+
+## HarvestCraft 2's new crops (2026-12-07, agent defaults, #2637)
+
+HC2's 1.21.1 jars add 19 crops and an acorn tree that the 1.18.2 table lacked (#2522). HC2's gardens are off, so a crop left unsettled could not be got at all (rule 9). Each is settled in `harvestcraft_table.py` and placed in the wild-garden kind its own 1.21.1 garden loot names.
+
+- **Kept, nine crops the pack lacks:** alfalfa and sunchoke (windy, Act 0), chia, wolfberry and yucca (arid, Act 1), cloudberry (frost, Act 1), and aloe, calabash and sorghum (tropical, Act 3, rich gardens from the Frontier, like the other tropical crops). Each is its own plant and nothing else in the pack is that food.
+- **Merged, one plant or one job each (rule 1):**
+  - bok choy into Garnished's;
+  - cattail into Blooming Nature's reed;
+  - nettles into Farm & Charm's wild nettle, and hot nettle tea into its nettle tea;
+  - lotus into Hexalia's lotus flower, which gains food uses beside its alchemy;
+  - barrel cactus and nopales into Garnished's prickly pear, the one desert cactus fruit. Nopales are the pads of cactusfruit's plant, so they plant from Blooming Nature's prickly pear cactus; the barrel cactus plants from Blooming Nature's barrel cactus.
+- **Merged by role (every material has its own role):** canola into the sunflower and its seeds (the sunflower is the pack's one plant oil), guarana into Create Cafe's coffee (the one caffeine crop), and papyrus into sugar cane (the paper reed).
+- **Truffle into Exile Wilderness's truffle, and kept out of every garden:** its verb is being found by pigs and boars (#1776), so it is never foraged or planted.
+- **Acorn tree merged into Critters and Companions' acorn,** which falls from oak leaves. Its tags are `c:crops/acorn` and `c:nuts/acorn`. Roasted acorns stay as a dish with a roast food row, like roasted pine nuts.
+- **Not done:** Create Cafe's aloe and yucca teas stay hidden, because their fruit tag is still empty. Bridging HC2's aloe and yucca into those tags, and showing the teas again, is a change to Create Cafe's rows that needs its own call.

@@ -245,7 +245,7 @@ def write_tags(pack):
         if stem in CROP_FRUIT_TAG:
             merge_tag(os.path.join(tags, f"fruits/{CROP_FRUIT_TAG[stem]}.json"), [kept])
     for stem, kept in TREE_MERGE.items():
-        group = "nuts" if kept.startswith("garnished:") or stem == "pinenut" else "fruits"
+        group = "nuts" if kept.startswith("garnished:") or stem in ("pinenut", "acorn") else "fruits"
         for t in (f"crops/{stem}", f"{group}/{stem}"):
             merge_tag(os.path.join(tags, t + ".json"), [kept])
     # Create Cafe's teas whose fruit tag was empty come back with HC2's fruit (fit_fruits_delight's CAFE, extended)
@@ -316,7 +316,9 @@ def write_foods(pack, dishes):
             out[CROPS][hc2(CROPS, path)] = dict(KIND["juice" if path.startswith("hot") else "roast"])
     for stem in TREE_KEEP:
         out[TREES][hc2(TREES, f"{stem}item")] = dict(KIND["fruit"])
-    out[TREES][hc2(TREES, "roastedpinenutitem")] = dict(KIND["roast"])
+    for path in IDS[TREES]["items"]:   # roasted pine nuts and acorns; the roasted nuts the pack has are cut
+        if path.startswith("roasted") and hc2(TREES, path) not in gone:
+            out[TREES][hc2(TREES, path)] = dict(KIND["roast"])
     for mod in (CORE, EXT):
         for path in IDS[mod]["items"]:
             i = hc2(mod, path)

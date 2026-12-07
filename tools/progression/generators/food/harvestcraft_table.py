@@ -49,6 +49,17 @@ CROP_MERGE = {  # CROP_FRUIT_TAG below names the fruit tags its recipes read as 
     "jute": ("supplementaries:flax", "supplementaries:flax_seeds"),
     "kenaf": ("supplementaries:flax", "supplementaries:flax_seeds"),
     "sisal": ("supplementaries:flax", "supplementaries:flax_seeds"),
+    # crops new in the 1.21.1 jars (#2637, agent defaults: DESIGN-CALLS "HarvestCraft 2's new crops"), one per plant or job
+    "barrelcactus": ("garnished:prickly_pear", "bloomingnature:barrel_cactus"),   # one desert cactus fruit
+    "bokchoy": ("garnished:bok_choy", "garnished:bok_choy_seeds"),
+    "canola": ("minecraft:sunflower", "spawn:sunflower_seeds"),       # one oilseed: the sunflower is the plant oil
+    "cattail": ("bloomingnature:cattail", "bloomingnature:cattail"),
+    "guarana": ("createcafe:coffee_beans", "createcafe:coffee_seeds"),   # one caffeine crop
+    "lotus": ("hexalia:lotus_flower", "hexalia:lotus_flower"),
+    "nettles": ("farm_and_charm:wild_nettle", "farm_and_charm:wild_nettle"),
+    "nopales": ("garnished:prickly_pear", "bloomingnature:prickly_pear_cactus"),  # the pads of cactusfruit's plant
+    "papyrus": ("minecraft:sugar_cane", "minecraft:sugar_cane"),      # one paper reed
+    "truffle": ("exile_wilderness:truffle", None),                    # hunted by nose (#1776), never planted
 }
 # Merged crops whose HC2 recipes read a fruit tag too (the 1.21.1 jars, #2522): stem -> c:fruits/<tag>, given the kept crop
 CROP_FRUIT_TAG = {"blueberry": "blueberries", "cantaloupe": "cantaloupe", "cranberry": "cranberry", "grape": "grapes",
@@ -67,11 +78,16 @@ CROP_KEEP = {
     "taro": (3, "root"), "tomatillo": (1, "fruit"), "turnip": (0, "root"), "waterchestnut": (3, "root"),
     "whitemushroom": (0, "root"), "wintersquash": (0, "root"), "zucchini": (0, "root"),
     "blackberry": (0, "fruit"), "raspberry": (0, "fruit"),
+    # new in the 1.21.1 jars (#2637): each in the garden its 1.21.1 garden loot puts it in
+    "alfalfa": (0, "root"), "sunchoke": (0, "root"), "chia": (1, "grain"), "wolfberry": (1, "fruit"),
+    "yucca": (1, "root"), "cloudberry": (1, "fruit"), "aloe": (3, "root"), "calabash": (3, "fruit"),
+    "sorghum": (3, "grain"),
 }
 # Twilight Forest's bushes give HC2's berry (rule 1, as its blueberry gives Fruits Delight's, #1403).
 TWILIGHT_BERRIES = {"blackberry": "twilightforest:blackberry", "raspberry": "twilightforest:raspberry"}
 # Cooked crops HC2 adds: kept, except where the pack already cooks the same thing.
 CROP_DISH_MERGE = {"bakedsweetpotatoitem": "expandeddelight:baked_sweet_potato", "hotcoffeeitem": "herbalbrews:coffee",
+                   "hotnettleteaitem": "farm_and_charm:nettle_tea",
                    "roastedmushroomitem": None}   # None: keep
 
 # ---- the wild garden -------------------------------------------------------------------------------------------
@@ -87,13 +103,14 @@ GARDENS = {
     "tropical": (["#minecraft:is_jungle", "#minecraft:is_beach"], ("summer",), "tropicalgarden"),
 }
 GARDEN_CROPS = {
-    "arid": "agave cactusfruit cassava chickpea lentil",
-    "frost": "broccoli cabbage cauliflower celery huckleberry juniperberry kohlrabi oats peas quinoa raspberry rutabaga rye spinach",
-    "shaded": "bean blackberry garlic leek radish rhubarb scallion spiceleaf sweetpotato tealeaf tomato turnip whitemushroom zucchini",
-    "soggy": "asparagus blueberry brusselsprout candleberry cranberry greengrape jicama kale millet mulberry okra rice tomatillo waterchestnut",
-    "tropical": "arrowroot cantaloupe coffeebean eggplant ginger grape kiwi pineapple sesameseeds soybean taro",
-    "windy": "amaranth artichoke barley bellpepper chilipepper corn cucumber elderberry lettuce mustardseeds onion parsnip peanut strawberry wintersquash",
+    "arid": "agave barrelcactus cactusfruit cassava chia chickpea lentil nopales papyrus wolfberry yucca",
+    "frost": "broccoli cabbage cauliflower celery cloudberry huckleberry juniperberry kohlrabi oats peas quinoa raspberry rutabaga rye spinach",
+    "shaded": "bean blackberry garlic leek nettles radish rhubarb scallion spiceleaf sweetpotato tealeaf tomato turnip whitemushroom zucchini",
+    "soggy": "asparagus blueberry brusselsprout candleberry cattail cranberry greengrape jicama kale lotus millet mulberry okra rice tomatillo waterchestnut",
+    "tropical": "aloe arrowroot bokchoy calabash cantaloupe coffeebean eggplant ginger grape guarana kiwi pineapple sesameseeds sorghum soybean taro",
+    "windy": "alfalfa amaranth artichoke barley bellpepper canola chilipepper corn cucumber elderberry lettuce mustardseeds onion parsnip peanut strawberry sunchoke wintersquash",
 }
+# Truffle stays out of every garden: it is found by pigs and boars (#1776), not foraged.
 GARDEN_RING_RICH = "frontier"   # rich gardens (later crops) from the Frontier out (exile_wilderness:ring)
 
 # ---- trees -----------------------------------------------------------------------------------------------------
@@ -110,6 +127,7 @@ TREE_MERGE = {
     "chestnut": "garnished:ungarnished_chestnut", "hazelnut": "garnished:ungarnished_hazelnut",
     "pecan": "garnished:ungarnished_pecan", "pistachio": "garnished:ungarnished_pistachio",
     "walnut": "garnished:ungarnished_walnut",
+    "acorn": "crittersandcompanions:acorn",   # new in 1.21.1 (#2637): the oak's acorn, weevil feed and flour
 }
 ROASTED_NUT = {f"roasted{n}item": f"garnished:{n}" for n in
                ("almond", "cashew", "chestnut", "hazelnut", "pecan", "pistachio", "walnut")}
