@@ -1,7 +1,7 @@
 # Master prompt: continue all of Exilecraft's open work
 
 Paste everything below the line, whole, into a fresh agent: Claude (Code, desktop or claude.ai) or ChatGPT (Codex or chat).
-It works cold. Snapshot of **2026-12-06**: about 1,150 open issues after the clean-up (#2490), `main` at `83a8e2ab`. Whoever changes the picture below
+It works cold. Snapshot of **2026-12-06**: 935 open issues after the clean-up (#2490), `main` at `83a8e2ab`. Whoever changes the picture below
 updates this file (and regenerates [open-issues-by-area.md](open-issues-by-area.md)).
 
 ---

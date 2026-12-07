@@ -6,7 +6,7 @@ open issues against the decision logs, the closed issues, `git log` and the code
 
 **Done already:** 73 issues closed with high confidence. Each was checked against `main`, and each got a comment that
 names its successor or commit. Reopen any that is wrong. The 36 among them that still need a look in play are on one
-checklist, #2489. **Waiting on Ian:** the 198 medium-confidence candidates in § 4.
+checklist, #2489. Ian then approved closing the 198 medium-confidence candidates in § 4 (closed the same day, 64 checks added to #2489): 271 closed in all.
 
 ## 1. Merges: two mechanics doing one job
 
@@ -42,8 +42,7 @@ issue links.
   the others are crime #1947, alchemy and kitchen #1955, dusk #1769, characters #1978, inventory #1931, townsfolk #1850,
   bosses #1966, and perf #1332.
 - **One perk tracker:** #2421 with its area children. Add a "verified in play" state to `check_perks.py` and fold the
-  26 superskill verify issues (#2012-#2037) and #1820 into it. First re-point the 42 `tools/skills/passives.json` rows
-  that cite #916 and #1001.
+  26 superskill verify issues (#2012-#2037) and #1820 into it (closed 6 Dec).
 - **Perk pool outruns verbs:** 1,194 perks, 290 live. #2223 and #2232 would add about 1,250 more. `perk_budget.py`
   still asserts the 240 cap that the no-cap draft removed. Proposal: no new perk without its effect, and recount the
   target. **Ian's call.**
@@ -72,11 +71,11 @@ issue links.
    Add a gear column to `material-roles.md` and fold #1827 into #934.
 7. The Fold (#722, the last open one) is cut in favour of delves and Cyberspace.
 
-## 4. Medium-confidence close candidates (Ian's review)
+## 4. Medium-confidence close candidates (closed 2026-12-06, Ian's approval)
 
 Each has evidence in the audit, but an auditor did not check it fully. *Done (check)* means the code is on `main` and
-only a look or GameTest is left; those would go onto an area checklist. #916 and #1001 wait until the passives rows
-are re-pointed.
+only a look or GameTest is left; their checks are on #2489. The passives rows said to cite #916 and #1001 do not
+exist, so they closed with the rest.
 
 | Issue | Kind | Into | Evidence |
 |---|---|---|---|

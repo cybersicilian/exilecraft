@@ -1,26 +1,26 @@
 # Every open issue, by area (snapshot 2026-12-06)
 
-1150 open issues in cybersicilian/exilecraft, sorted into areas by title keywords (rough: an issue sits in the first area it matches). Newest first in each area. Check the live issue before starting: `gh issue view N`.
+935 open issues in cybersicilian/exilecraft, sorted into areas by title keywords (rough: an issue sits in the first area it matches). Newest first in each area. Check the live issue before starting: `gh issue view N`.
 
 | Area | Open |
 |---|---|
-| Verify & test (builds, GameTests, boots, CI, perf) | 173 |
-| Perks & skills | 36 |
-| Progression ladder, acts & balance | 220 |
-| Bosses & combat | 79 |
-| Mobs, critters & bestiary | 25 |
-| Simulation, SpacetimeDB, lore & story | 118 |
-| Towns, NPCs, districts & command | 60 |
-| Machines, multiblocks, logistics & power | 80 |
-| Magic, alchemy & chemistry | 45 |
-| World, worldgen, biomes & dimensions | 116 |
-| Food, farming, body & survival | 21 |
-| Items, gems, gear & crafting | 44 |
-| UI, Ledger, art & models | 29 |
-| Pack, mods, ports & tooling | 12 |
-| Other | 92 |
+| Verify & test (builds, GameTests, boots, CI, perf) | 113 |
+| Perks & skills | 29 |
+| Progression ladder, acts & balance | 188 |
+| Bosses & combat | 68 |
+| Mobs, critters & bestiary | 22 |
+| Simulation, SpacetimeDB, lore & story | 97 |
+| Towns, NPCs, districts & command | 43 |
+| Machines, multiblocks, logistics & power | 63 |
+| Magic, alchemy & chemistry | 36 |
+| World, worldgen, biomes & dimensions | 100 |
+| Food, farming, body & survival | 18 |
+| Items, gems, gear & crafting | 37 |
+| UI, Ledger, art & models | 28 |
+| Pack, mods, ports & tooling | 10 |
+| Other | 83 |
 
-## Verify & test (builds, GameTests, boots, CI, perf) (173)
+## Verify & test (builds, GameTests, boots, CI, perf) (113)
 
 - #2479 World creation: the land survey took 171 s, then the sim refused its 159 KB spec
 - #2458 GameTests on main, 2026-12-06: 10 Core and 3 Tinkers required tests fail
@@ -30,7 +30,6 @@
 - #2330 Coaches: a carter and cart at each stop, shut roads, player-charted roads, client check
 - #2275 Emporium: see it in a client (door, room, intro, prices)
 - #2261 Tick and frame leftovers from the 4 Dec perf review (own code + small third-party)
-- #2259 jfr_hot.py: skip pass-through wrapper frames when charging owners (Species, Sable misattributed)
 - #2256 CI runs no JUnit, cargo test or generator checks
 - #2246 Carts like Eco: check controls, weighed holds and load piles in a client
 - #2224 Look kit: see carved parts, the 20 new hairstyles and physiques in a client
@@ -51,47 +50,12 @@
 - #2069 Vohr Ym Terat: Dissonant encore, Hollow counter, GameTests and a client check
 - #2051 Splinterling as a PartedMob: wire SplinterlingParts, then see cracks and wounds in a client
 - #2040 Boss omens: see them in a client (wake, summon, idle, reset, redstone, item icons)
-- #2037 Superskills: verify Left for Dead perk in play
-- #2036 Superskills: verify Nobody Saw a Thing perk in play
-- #2035 Superskills: verify Soft Latch perk in play
-- #2034 Superskills: verify Ceasefire perk in play
-- #2033 Superskills: verify Make Peace perk in play
-- #2032 Superskills: verify Catch! perk in play
-- #2031 Superskills: verify Word of Warning perk in play
-- #2030 Superskills: verify Weak Point perk in play
-- #2029 Superskills: verify Known Quantity perk in play
-- #2028 Superskills: verify Handle with Care perk in play
-- #2027 Superskills: verify Eye for It perk in play
-- #2026 Superskills: verify Controlled Blast perk in play
-- #2025 Superskills: verify Straight in the Bin perk in play
-- #2024 Superskills: verify Built to Last perk in play
-- #2023 Superskills: verify Taken Down Whole perk in play
-- #2022 Superskills: verify Builder's Reach perk in play
-- #2021 Superskills: verify Full Workshop perk in play
-- #2020 Superskills: verify In the Swing perk in play
-- #2019 Superskills: verify Absorbed perk in play
-- #2018 Superskills: verify Fellow Travellers perk in play
-- #2017 Superskills: verify Safe Passage perk in play
-- #2016 Superskills: verify Rise Up perk in play
-- #2015 Superskills: verify Mend Beast perk in play
-- #2014 Superskills: verify Steal Blessing perk in play
-- #2013 Superskills: verify Unbind perk in play
-- #2012 Superskills: verify Backlash perk in play
 - #2011 Superskills: verify Recovered superskill build and GameTests
 - #2010 Superskills: verify Hard Hat Create damage in the pack
 - #2009 Superskills: verify Pre-superskills save migration
 - #2008 Superskills: verify Skills page client acceptance
 - #2002 Ziggurat GameTest: a failed step crashes the GameTest server (NPE on who[1])
 - #1995 Legends GameTests: 19 of 53 fail in the dev run (factions not loaded, shared leader bar, terrain)
-- #1990 Boss models: confirm the joints no longer flicker in a client (geo_zfight)
-- #1989 Check the bosses' attack effects (Regent, Tolling Ring, Gale Orrery) and the slam ground mark in a client
-- #1986 Boss damage cracks: see them spider across the Regent and the Orrery in a client
-- #1984 Characters: verify sleeper swap refusals
-- #1983 Characters: verify double retirement confirmation and file deletion
-- #1982 Characters: verify new sleeper spawn and state isolation
-- #1981 Characters: verify existing save becomes a Human sleeper
-- #1980 Characters: verify waking restores state and client integrations
-- #1979 Characters: verify species verbs and prices in play
 - #1978 Characters: verify new account creation and first Wake Hall scene
 - #1966 Boss looks: see the Slag Regent and the Gale Orrery in a client
 - #1963 See the Stellar Cannon and the Vigil in a client
@@ -100,11 +64,6 @@
 - #1947 Crime above the town: run the dungeon and hunter GameTests, and see warrants, the dungeon, hunters and stars in a client
 - #1945 Command Post: run the alarm and prep list GameTests and look in a client
 - #1938 Defence: run RoleGameTest and tune the raider role goals
-- #1937 MineTorio screens: verify dark tab column and purse clearance
-- #1936 Purse: verify accessory clearance and slot clicks in client
-- #1935 Inventory tabs: verify parchment styling in client
-- #1934 Buff tray: verify GUI scales and side fallback in client
-- #1933 Buff tray: verify tooltips and held-item click safety in client
 - #1931 Buff tray: verify inventory modes and effects in client
 - #1930 Command Post: the plan table (built): walls planned from the post, raised from the stores; see it in a client
 - #1929 Defence: the muster reads the walls (built): run its GameTests and see a herald name roles
@@ -115,21 +74,11 @@
 - #1880 Townsfolk, bench and HUD render costs left from the 2 Dec FPS review
 - #1879 regen.sh --check fails on main: check_foods --species finds 128 flora species feeding fewer than two systems
 - #1875 Butterfly net on every critter: run CritterNetGameTest and see it in a client
-- #1857 Client check: traveller packs and clothing
-- #1856 Client check: shade appearance and old-save fallback
-- #1855 Client check: specialist looks and NPC poses
-- #1854 Client check: NPC biome clothing accents
-- #1853 Client check: specialist headgear alignment
-- #1852 Client check: NPC look distance transition and town performance
-- #1851 Client check: children NPC look kit
 - #1850 Client check: town NPC hair and clothing overlays
-- #1839 Exile Tinkers GameTests: horn and whip tests use a FakePlayer the code passes over; withering armor and shards flake
-- #1820 Fight perk verbs: Warrior, Sentinel, Archery, Gunnery, Throwing, Siegecraft, Channeling, Summoning, Warding, Performance (#98)
 - #1817 Bestiary: look at foods learned by offering them, and test it
 - #1816 Level-up banners and skill XP rows: look at them in a client
 - #1812 Join-chat warnings: verify Alex's Caves biomes generate; CSC notice, voice chat macOS
 - #1807 Short tooltips: see folded cards in a client; long lines left
-- #1803 exile-wilderness GameTest server cannot start: five ring-biome features need absent mods
 - #1802 Species bodies: see them in a client, and fit cloaks, held items and Coilkin's legs
 - #1800 Resistances: see them in a client, then balance
 - #1799 See the character's look and chosen name on every surface in a client; the third-party names still left
@@ -167,7 +116,6 @@
 - #1333 Remaining tick costs from the 30 Nov FPS profile: Snow Under Trees, Enhanced Celestials spawns, Sable, client tickers
 - #1332 Measure the 30 Nov FPS pass and cap Ultra on Retina screens
 - #1323 Look at the Wake Hall's Specimen Glass and Reckoning Board in a client
-- #1319 Seamless Loading Screen crashes the client on leaving a world (null screenshot path)
 - #1308 Twilight Forest with Dynamic Trees: check structures and the dark forest canopy in playtest (#812) `question`
 - #1297 Pack fails to load on main: cut-id pruning leaves ids unregistered that 9 mods' own code reaches `bug`
 - #1261 See the biome icons in the Ledger's Found lines in a client
@@ -175,28 +123,20 @@
 - #1251 Progression on advancements: in-game check at a boot
 - #1249 Laser grid: look at the mirror, receiver and beam in-world at the next client boot
 - #1248 Laser grid: a real AE2 spatial transfer GameTest, and a sturdier spatial IO mixin target
-- #1243 Exile Tinkers DepthVerbsGameTest is flaky: sonic ward, wrecking, echolocation fail in some runs
 - #1225 Manifold and Satiscraftory: first dev-client check of rendering, screens and worldgen
-- #1223 Flaky GameTest: aBedTakesASleeperInADaytimeThunderstorm (failed in the -PwithChemLib run) `bug`
 - #1149 Exile Tinkers GameTest anUnhushedKillIsHeard fails all three attempts
 - #1138 Check the accessory slot list and worn-shield blocking in a client
 - #1122 Elements by flame: the flame test, element firsts, Chart fill-in and Resonium glimpsed at Act 1
 - #1100 Graphics profiles: measure fps per profile and check the Video Settings page in a client (after #1047)
 - #1016 Exile Genomics: in-world check at the next boot
 - #983 Rockhounding: assay kit - acid fizz test and streak plate identify minerals
-- #868 Try Immersive Machinery: the Copperfin submarine only (Act 6)
-- #835 Boot log: upstream data errors (Species breaks minecraft:aquatic; Spawn's anthill loot; Chromatic Return's malformed recipes)
-- #758 Decocraft: boot check and the Decobench's duplicate jobs
 - #714 Factory buildings: GameTests for forming, ports and the controller's storage
 - #712 Factory buildings: in-game checks at the #632 boot
 - #672 Playtest checklist: pack 0.2.0 in a client
 - #300 Forging: client playtest and feel pass (zones on the anvil, glow, strike swing, tongs)
-- #179 Client boot test for the full pack, and BOOT_CLIENT=1 in boot-test.sh
-- #108 Pack boot-test leftovers: Broken Bad duplicate, Advanced Electricity download, data errors
-- #90 Logical completion: family manifest, pack test and gap fill
 - #79 Jev judge: free-text fields, contest re-asks, one budget, live endpoint check
 
-## Perks & skills (36)
+## Perks & skills (29)
 
 - #2421 Perks: every perk in play, with its Needs and How on the tooltip (running tally)
 - #2384 Perk icons: near-repeat objects across skills, and a few muddy 16 px fits
@@ -207,13 +147,10 @@
 - #2143 Observation: perk verbs and a second XP source past level 33
 - #2141 Precision: branch perk verbs and icons
 - #2120 Navigation and Self Awareness: give the ten branch perks their verbs
-- #2106 Ledger: show each skill's importance rank (1-5) as pips
 - #2104 Social and Overachiever: perk and unlock verbs
 - #1961 The Vigil's acolytes and revenants: passive dead who go up with the Cannon's shot
-- #1951 Commanding skill: the Command Post's progression (Ian, 2026-12-03)
 - #1904 Townsfolk: Gossip skill perks in play
 - #1837 Wave 9 skills: verbs for the 70 perks of Resilience, the affinities, Jumping, Sneaking, Sprinting and Recovery
-- #1824 Perks and stats at level 999: 948 stat picks is too many
 - #1821 Odd-jobs perk verbs: the niche skills and Lich, Vampire, Werewolf trees (#98)
 - #1819 Make perk verbs: Smithing, Engineering, Arcana, Alchemy, Cooking, Construction, Tailoring, Gemcutting, Enchanting, Gunsmithing, Chemistry (#98)
 - #1818 Settle perk verbs: the rest after the first batch (#98)
@@ -224,18 +161,14 @@
 - #1411 Advancements: nine new skill trade tabs
 - #1015 Exile Genomics: wire the Farming skill's breeding perks and unlocks
 - #1008 Niche skills: 9 wait on systems not built yet or in Exile Commons
-- #1001 Niche skills: unlocks, perks and bonus stats are data only
-- #916 30-skill layout: build the new skills' moves, fixed unlocks and perks (data only so far)
 - #915 30-skill XP sources, second wave: the mod hooks #548 left out
 - #848 Butchery: the Butchery perk as the gate, and carcasses for the pack's other game animals
 - #609 Superb Warfare perks as gun modifiers at the gunsmith's vise
-- #547 Skills: perk trees and levels for the 30-skill layout (10 per area)
 - #520 The atlas: vanilla maps as the survey map (ink, names, auto-continue, minimap, drawing by skill)
 - #265 Exile Core: single-kind inventory slots from Exploration and Construction perks
-- #51 The Ledger: one in-hand book (Housing, Library, Bestiary, skills)
 - #45 Lore books: logged in the Ledger, treatises raise skills, placed through the world
 
-## Progression ladder, acts & balance (220)
+## Progression ladder, acts & balance (188)
 
 - #2487 Mob roster to 400+: families and ports, Acts 9-10, 0 and 6-8 first
 - #2482 Gear ladder reaches the Terraria-shaped target at every act
@@ -249,7 +182,6 @@
 - #2406 Machine upgrades: workshops and station ladders read upgrades
 - #2404 Machine upgrades: per-act grades for Acts 1-6 and pack machine cores
 - #2392 Belt bodies: kelp, brass-laced, steel mesh, sealed (Acts 0, 2, 4, 7), the second axis beside belt power
-- #2387 Liquid Resonance (liquid XP) harvestable and producible before Act 7
 - #2386 Belt Mk2: the beam pulley, laser-fed (Act 7)
 - #2383 Belt Mk1: the drive pulley, electric with speed control (Act 3)
 - #2381 Formed multiblocks: greenhouse, Act 3 (holds a climate; one ladder up to the Hydroponic Bay)
@@ -257,12 +189,10 @@
 - #2379 Act 10's broken world: the sky breaks, gravity goes wrong, music detunes
 - #2378 Rift stabilizer: the Act 10 multiblock that makes a rift a Reach's door
 - #2377 The rift: open, spill, seal, scar; the eldritch end from Act 8 to Act 10
-- #2376 Multiblock plans: every multiblock viewable and placeable through MineTorio's blueprints, by hand from Act 1
 - #2370 Satiscraftory resource scanner: ore present at Act 1, richness at Act 6 (prospecting signature)
 - #2368 Recursion at Act 8: Factory Gauge and Redstone Requester move from Act 4; AE2 assembler and pattern provider from ledger Act 7
 - #2365 Processing ladders: from Act 4 a formed factory rung adds a new step (Ian: both, by act)
 - #2360 Formed multiblocks: Cloning vat, Act 10: grow a creature from a genome
-- #2359 Late food: a food problem for Acts 6-9 (grow under lamps, grow clean, grow without soil)
 - #2358 Formed multiblocks: Stoneworks yard, Act 4: dress rubble into building stone in bulk
 - #2356 Formed multiblocks: Biogas digester, Act 4: methane from rot
 - #2355 Formed multiblocks: Grain silo, Act 2: one crop in bulk, kept from rot
@@ -279,7 +209,6 @@
 - #2342 Formed multiblocks: Fusion reactor and daylight breeder, Act 9
 - #2341 Formed multiblocks: Evaporation tower, Act 5: distil brine up a heated tower
 - #2340 Formed multiblocks: Act 6 ore tier: purification plant (x3, oxygen) and injection plant (x4, hydrochloric acid)
-- #2338 Parts pouch: bundle code, 512 small items, crafting draws from pouches in storage
 - #2337 Metal stock ladder: hand plates, wire and screws, crank drawing bench
 - #2336 Ore dressing ladder: spalling, rocker box, crank stamp mill
 - #2335 Stone ladder: the banker and the crank stone saw
@@ -309,10 +238,8 @@
 - #2284 Act 10 signature challenge: build the Starlit Lens (synthesis)
 - #2279 Town NPCs: everyday requests from townsfolk (errands from wants, shortages, seasons, letters)
 - #2254 Boss data drift: HP convention, stale Act 9 names, boss_fights tag and shares
-- #2253 Town economy reserve scales with level^2 against a 999 level cap
 - #2250 Monster level curve is applied nowhere (Scaling.monsterMultiplier)
 - #2249 Progression canvas in Modlab: open the board, carry out a sketch
-- #2220 Knacks: grow the list past seven so early levels stay varied
 - #2194 Terraria audit wave 2: tracker for the item-level catalogue (enemies, building, consumables, gear)
 - #2192 Kit swap at an armour stand: diegetic equipment loadouts (Act 0)
 - #2190 Alchemy: about thirteen new brews so every Act 0-2 reagent has a role, plus coated rounds and potted herbs
@@ -339,11 +266,8 @@
 - #1942 Kaplan, Lieutenant of Einhar: build the Core's final fight (Exile Frontier)
 - #1925 Command Post: Buildings as plans, and rooms that report tier features
 - #1898 Townsfolk age: elders, deaths of age, heirs
-- #1896 Act 1 crushing: crushing wheels need electron tubes the ledger puts in Acts 2-4
 - #1895 Advancements: plain how-to descriptions and checklist lines for Acts 4-10 and the trade tabs
-- #1862 Bench shelves: storage under the grid benches, shown on their shelves
 - #1836 Exile Tinkers: Apothic table's Eterna and Quanta on Tinkers tools (modifier tier, bonus slot or curse)
-- #1835 Mob levels on the 1 to 999 scale (Ian, via a side chat)
 - #1831 Holy and blood schools: wand, staff, construct, sentry and pages
 - #1825 Recommended levels: the dimensions off the map, the map viewer, a client look
 - #1822 Cooking: Signature Dish and Master Chef as real features (#98, #84)
@@ -354,7 +278,6 @@
 - #1759 HUD body figure: drawn as your species, like the Ledger's Body page
 - #1756 Spacetime 4: the story rules in Rust, then the Java realm and story packages go
 - #1751 Rooms: quality and aesthetics, the Realtor's verdict through Jev, and a better Home page
-- #1731 The exported .mrpack leaves out our data packs (ores, progression, tags, world) `bug`
 - #1704 Character creation, BG3-style: page tabs, a live figure, a character sheet and a Look page
 - #1698 Exile AI 10: events and letters you answer (deaths, friends, rivals, leverage, gatherings, reactions to deeds)
 - #1665 Exile AI 7: the Dwarf Fortress yardstick (tools/df-yardstick)
@@ -373,43 +296,28 @@
 - #1483 A damage type for each boss signature attack
 - #1476 Mielon's The Sift: sculk realm at Act 5, the Ancient City's first door
 - #1420 Realms 2: irregular regions and the holdings tree in the world (banners, boundary stones, atlas borders, Ledger page)
-- #1417 Settings in the back of the Ledger: in-game check and the pages left out
 - #1409 Advancements: trade tabs as full ladders (~130 nodes)
 - #1408 Advancements: Acts 8-10 to 15+ required nodes, exists-keyed where designed
 - #1405 Finer advancements: Acts 4-10 and the trade tabs (umbrella)
 - #1403 Tighten the content: phased plan (docs/progression/TIGHTENING.md)
 - #1402 Act 5 smokehouse: spiced sausages and smoked meats that take spice mix
-- #1389 Rule 12: smooth the curve (Act 2 and 6 valleys, Act 5 boss crowd, Act 0-1 wall)
-- #1385 Rule 1/2: late-tech stat tiers and third machines left by the oritech:* and celestech:* catch-alls
 - #1382 Ledger: flip the four storage and grid hook rows once playtested (#165 follow-up)
-- #1380 Acts 7, 9 and 10 need new content: pacing moves can't fill them
 - #1372 Acts 1-3 deepened tabs: in-game check, mineshaft and ruin nodes, Discord Heart node
 - #1362 CelesTech's sky sprites allocate ~4% of the game's garbage every frame (#1358)
 - #1351 Power towers for long spans, and MineTorio circuits on the poles (Act 6)
 - #1346 Switched Laser Mirror: a wiring signal flips the beam between two faces (Act 7)
 - #1345 Beam processing: items in a beam's path are cut, engraved or blasted (Act 7)
 - #1344 Beam on the Electric Heater gives Superheated (Act 7)
-- #1343 Electric Heater: Heated from a wire under a basin or in a fan's path (Act 3)
 - #1322 Finish the Create compat review: Infinite Railways trial, vanilla villages out for Commons settlements
-- #1240 The Drowned Muster: a Deep One invasion from the water (Act 4)
 - #1177 Exile Legends: rare-creature bounties on the reeve's board (Act 1+)
 - #1175 Exile Tinkers: Lineage, the Starforge's capstone verb (Act 10)
 - #1173 Guns and turrets: charge cells as a third ammo kind (Acts 3 and 7)
-- #1171 Invasions: the Long Toll, a summoned night of climbing waves (Acts 6-7)
-- #1170 World: the Deep, breath, pressure and light by depth (Act 5)
 - #1166 Invasions: each invasion's leader becomes a barred miniboss (Acts 4, 5, 7, 8)
-- #1165 Fishing: a boss catch, so the water bosses can be fished up (Acts 4-5)
 - #1164 Exile Frontier: the Surveyor, a Moon chase miniboss that must not report (Act 9)
-- #1118 Geothermal vents: site-bound fuel-free power (Act 7)
 - #1093 Pacing: review the 88 act_audit flags in world, loot and boss families
-- #1092 Pacing: Act 6 is still the thinnest act per level
 - #1086 In-world check: soft recipe gates botch instead of refusing (pacing keys, grafting)
-- #1082 Alchemy: the still for tincture (Act 2) and recipe cards repeated in a Create basin (Act 3)
-- #1081 The four Reach dimensions: biomes, hazards and signature verbs (Act 10)
 - #1080 Act 9 metals: tungsten carbide by sintering, aluminium airframe sheet, both from the Moon's ores
 - #1077 Nullium bin: a garbage sink that unmakes waste and tailings (Act 10)
-- #1076 The Reaches' rules: one hazard and one building rule per Reach (Act 10)
-- #1075 Sealed rooms on the Moon: an airlocked room counts as a home, greenhouse or barn (Act 9)
 - #1074 Residents for Act 6 and the Reaches: the Delver, Horologist, Glassblower, Lineman and Lens-grinder
 - #1012 Exile Genomics: the Ledger's Breeding page for crops (odds before you plant)
 - #961 Twilight: bestiary entries, act-band levels, theodolite, gear, tree cores
@@ -418,15 +326,12 @@
 - #925 Cutting-board salvage joins teardown
 - #912 AstikorCarts: hand cart as nearby storage, soil fertility in the seed drill, calories for a loaded cart
 - #907 Progression: new hint triggers for the tree's approximated nodes
-- #890 Frontier bosses: BossParts + PoseTrack spike on the Tolling Ring
 - #872 Try Simple Greenhouses (Acts 5-7) under Core's crop climate
 - #871 Try Oh My Meteors with its AE2 addon (Act 9)
-- #805 Nature: Ledger Breeding page replaces the microscope and Apid Library
 - #747 Food table: placeholder stats and wrong tiers from the generator templates
 - #735 Spellcraft: tomes hold cards as pages (Ars sentences in Iron's spellbook slots)
 - #734 Aether rework 3: the four Meridian Keepers as our own fights, split across Acts 6 and 7
 - #705 Surfaces, Acts 8-9: CelesTech's machine monitors are the top style
-- #700 Big grids at higher tiers: exile_core:shaped up to 6x6, tier stations, key recipes retooled
 - #682 Exile Legends family life: follow-ups (player-to-player marriage, children who follow, ledger rows)
 - #673 Pace: check the slower clocks in play (crops, trees, seasons, calories, spoilage)
 - #667 Crabber's and Dusty follow-ups: beverages, coconut, tags, burlap, snowy stones, town props
@@ -435,10 +340,8 @@
 - #558 Magic meets industry: eight seams for Acts 4-10
 - #420 Accessories: more combinations, across mods and Frontier's own
 - #381 Industrial vehicles, Eco-style: skid steer, excavator, dump truck, garbage truck
-- #329 Immersive Engineering: a seam of content between Create and Oritech (Acts 4 to 6)
 - #321 Deep mine: canary cage, Davy lamp, firedamp and timber props
 - #301 Forging: the smeltery casts rough blanks, not finished parts (Cast a blank, Act 1)
-- #262 Progression: the party (players share one advancement tree)
 - #260 Progression tree: tabs and nodes waiting on content (Acts 2-3 bosses, Act 10, Afterlight)
 - #242 Bestiary book follow-ups: art, held book, lectern, drops list, level tag
 - #241 Wield levels: Tinkers material source, modifiers and affixes off, offhand
@@ -453,12 +356,10 @@
 - #56 Exile Frontier: the Sunken Foundry's own guardians (mob roster)
 - #55 Exile Frontier: the slime sovereigns, the Ooze Regent and the Gleam Consort
 - #53 Exile Frontier: the Waxen Hollow and the Thrummother (jungle hive and bee boss)
-- #52 Materials: one table, alloy recipes, heat ladder and processing chain
 - #29 Exile Commons: links between towns, migration in the world, tiers' buildings, village worldgen
-- #20 Exile Core: crafting overhaul (stations, Terraria-style menu, craft from nearby storage)
 - #13 Exile Frontier: rest of the first wave (Dissonance + Matriarch, Mossback Engine, residents 4-10)
 
-## Bosses & combat (79)
+## Bosses & combat (68)
 
 - #2488 Weapon forms: list forms by act and archetype, fill the gaps
 - #2485 Artefacts: one-per-server unique weapons, craftable, findable or purchasable
@@ -491,7 +392,6 @@
 - #2062 Mossback Engine: show the living woodlouse under the casing (the First Heresy)
 - #2061 Bespoke boss particles: every boss throws its own
 - #2059 Splinter Matriarch: fangs and spinnerets as parts that stop venom and webs
-- #2058 Splinter Matriarch: see walls, pounce, venom, webs and brood in a game
 - #2056 Boss finishers: bespoke clips and effects for the built four
 - #2054 Foundry Keeper: a counter to the Whirligigs (cold puts a rotor out?)
 - #2053 Geo viewer: heat control for the Foundry Keeper's glow
@@ -499,18 +399,13 @@
 - #2050 Splinter Matriarch: drops, reveal scene, peg model, bestiary art
 - #2049 Splinter Matriarch: arena rules, reset, Resonance modes
 - #2048 Splinter Matriarch: pluck, brood, restring and shardglass ridges
-- #2047 Splinter Matriarch: the shatter and phase two
 - #2046 Splinter Matriarch slice 1: see the web, pegs, Dropped and attacks in a game
 - #2043 Gale Orrery: turning gimbal, livelier loose storm, free-swinging vane with a lance
 - #2007 Tolling Ring: every clapper hangs free in its bell
 - #2005 Slag Regent: plates breathe and their seams pulse with magma
-- #2001 Softer fights: inspect pain and morphine shaders
 - #2000 Softer fights: Ian review effect strengths
-- #1999 Softer fights: inspect Bravery 50, 70 and 99 effects
 - #1998 Softer fights: audit client and server mixin injectors
-- #1997 Softer fights: inspect Bravery 1 in a fight
 - #1992 Boss effects: choreograph every boss fight's clip effects as its model lands
-- #1954 Slag Regent: crack and stump bones for its part wear (boss parts)
 - #1944 Kaplan's Keep: garrison, Causeway spits, the donjon's lore and its name
 - #1943 Kaplan's Keep and the Hearth: see them in a new world's Core
 - #1893 Sunken Foundry: the Keeper's Hall goes cold when the Keeper falls
@@ -526,23 +421,17 @@
 - #1257 The pack's scenes: act and arrival vistas, boss reveals and falls, seven story scenes, credits
 - #1239 Faction standing: towns earn reputation with invasion forces by trade and gifts
 - #1168 Bosses: the Occultor and the Keeper of the Meridian teach the same verb
-- #1020 Bosses above vanilla's 1024 max-health cap
 - #1019 Dissonant-only boss modifiers: Afterring, Brittle Cast, Smother, Updraft (#888 build)
 - #1018 Boss fights: FightBlocks restored on death, reset or unload (#891 slice 3)
-- #1017 Boss fights: Telegraph and GroundMarks (#891 slice 2)
 - #724 Specialists: replace two arrival stand-ins (Arcanist on the Splinter Matriarch, Zoologist on a museum room)
-- #722 The Hinge: the Fold's boss in a wrap-around arena
-- #564 Reach bosses: the Escapement, the Crucible Wyrm, the Arc Tyrant and the Prism Choir, with citadel mid-bosses
-- #561 Built bosses to their plans: the Tolling Ring, Foundry Keeper, Slag Regent and Gale Orrery
 - #557 Invasion rosters 2-13, war banners and the two residents (Wallwright, Hollowed defector)
 - #555 Invasion framework: shared raider roles, when/target, standard-bearer, sacked into relief
 - #543 Combat classes: trophy part per boss, class accessories, wireless resupply, sentry acts
 - #341 Stamina: tune costs in play and hook Better Combat, parkour and Overreach
 - #233 Exile Lantern: point Reach and Dark Realm folders at the real dimension ids; Hollow Star by act
 
-## Mobs, critters & bestiary (25)
+## Mobs, critters & bestiary (22)
 
-- #2484 Party scaling: Apotheosis elite chance +5 points per extra player near a spawn
 - #2189 Fishing waters: cave water at Fishing 10, a sky catch, real fish as reagents
 - #2184 Spawn data: mushroom kin to the Foxfire Hollows, a weather key, roosts that wake
 - #2148 Specimen case: pin netted insects, collections pay Curating
@@ -560,15 +449,13 @@
 - #1412 Ledger readability: second pass over Meals, Chart, Bestiary and Brews
 - #1404 Science subtitles: alum formula and wrapped critter items
 - #1398 Unledgered mods fit: follow-ups (Fish of Thieves fishing tags, pineapple, fish bone, coconut stump, Cyberspace recipes)
-- #1236 Pelts: one pelt item and rug for furred and scaled mobs; own rugs for the big five
 - #1182 Fishing: a named quest fish each day, and regional crates
 - #1153 Legend Seeker (Angler 90): legendary fish waters as map decorations (#520)
 - #1150 Fly Casting (Angler 15): aim the cast and target a fish (Tide fork)
-- #604 Mobs of Mythology: Systema names, act placement, bronze and the Kobold Spear
 - #316 Animal husbandry: livestock on the shared genome, Naturalist for wild species
 - #58 Flora, fauna and the culinary system: species, food table, kitchens
 
-## Simulation, SpacetimeDB, lore & story (118)
+## Simulation, SpacetimeDB, lore & story (97)
 
 - #2450 Districts D8: residential districts raise houses as the town needs bedrooms
 - #2437 Spacetime 4f: the story in the SpacetimeDB module: reducer, tables, view
@@ -578,7 +465,6 @@
 - #2433 Spacetime 4b: ties and renown in Rust (Bonds, Rivalries, Passings, Renown, Echoes), golden
 - #2428 Spacetime 5b: an unloaded factory line's goods reach a town's market in the database
 - #2391 Delves: each delve's story as a Skald quest cast from its plan
-- #2372 Mod housekeeping from the 5 Dec capability audit: pocket worlds, trial reworks, stale roster notes
 - #2364 Sim core: a game back from being off catches its calendar up to the database's clock
 - #2329 Delves: grave goods and hoards from the history, never a random table
 - #2327 Sim core: module checks for the economy-backed season and the contract (check.py)
@@ -597,21 +483,16 @@
 - #2311 CK3 layer: titles by grant and fealty for player houses
 - #2310 CK3 layer: realm orders from play (map table, letters)
 - #2309 CK3 layer: companies reach the realm turn (players' houses and seats in play)
-- #2308 Legends: split RaidManager under 600 lines
 - #2282 Town NPCs fleshed out: tongues by locale, voices, requests, barter and haggling, shops (high priority)
 - #2280 Town NPCs: barter, haggling by tongue and temperament, trade customs by people
 - #2277 Town NPCs: tongues by locale, dialects of common, foreign-born townsfolk, interpreters `enhancement,conlang`
-- #2269 Plan lanes: NPCs, realm economy and diplomacy, tower defence, the Command Post (tracker)
 - #2266 Grand Aester: the white city of the Adherents (fifth core faction, the Vigil inside)
 - #2242 Seasons: the deep history's harvests and famines
 - #2240 Seasons: the realms' campaign season (soft)
 - #2236 Seasons: the Calendar names the next season where you stand
 - #2234 /exile sim setup on a server with no SpacetimeDB login: sign in from inside the game
 - #2213 conlang scripts: scripts for the Cant and the Vigil
-- #2211 Townsfolk stand at the step the economy sim has them on
-- #2210 Economy sim: room seats, hired hands and people away
 - #2208 Economy sim: feed the sim's needs and wants met back into townsfolk mood
-- #2207 Economy sim: spoil rates for perishable goods
 - #2206 Economy sim: caravan travel time from terrain, not just road length
 - #2205 conlang scripts: pointed-abjad option (# script.points), so an abjad reads back exactly
 - #2204 conlang: relative clauses (relative.place, relative.mark)
@@ -620,9 +501,7 @@
 - #2198 Conlang Studio: suggest structure tags and switches with a small learned model
 - #2197 Conlang: coining short words in small sound palettes runs out
 - #2195 Conlang: English word forms (possessive, irregular plural, comparison) coined as new roots `bug,conlang`
-- #2180 Conlang culture in game: NPC registers by standing, Linguistics reveals idioms `enhancement,conlang`
 - #2158 Reverse conlang translator: constructions outside the fragment `conlang`
-- #2154 conlang: grammar switches for more sentence structures `conlang`
 - #2138 Grove of Einhar: per-world lore from the Founding Record
 - #2121 Dialogue tags in Skald quests and the Exile AI writer
 - #2119 The living Vigil: a secret cult in towns, found by letter and rumour, with its order line
@@ -645,11 +524,9 @@
 - #1847 Party shares questline credit (and town asks, callings)
 - #1774 Spacetime: a copied world save shares its ledger with the original
 - #1732 Exile AI 18: variety in play: the memory kept per character, offers that differ, text openings (#1729's play side)
-- #1726 History: the realms' own history on the timeline
 - #1725 Linguistics: more in other tongues (landmark books, the talk box, letters)
 - #1721 Exile AI 16: townsfolk with a past: two ledger facts each (RimWorld's backstories)
 - #1716 Exile AI: player ties and epithets in play (Legends wiring for #1696)
-- #1702 Exile AI: usurp, sway and slander plots (R1b's other verbs)
 - #1699 Exile AI 11: road encounters from the season's ledger (Skyrim's world encounters)
 - #1685 Capitals: seat each capital at its realm's seat in the lore ledger
 - #1684 Capitals: in-game look pass for the three faction capitals
@@ -666,51 +543,34 @@
 - #1562 Realm history tuning: short-lived reeve houses, long heirloom names, a floor on surviving realms, fitting heirloom materials
 - #1528 Hook rows that name no issue: confirm built (keep with its verb) or file the work
 - #1510 Gems: Apotheosis's 23 gems become minerals (names, sprites, makeup; Opal's XP bonus)
-- #1459 Realms trade: wire regional staples into towns (land, gather, canMake)
-- #1452 Region stat panels: a gazetteer entry per region in the atlas (CK3/Vic3-style)
 - #1442 Spacetime: the lore and world simulation on SpacetimeDB, divided with the sandbox (epic)
-- #1441 Realms: the player house rules a realm, barony to crown (council, map table, court days)
 - #1428 Realms 10: the Archive, a legends browser by figure, site, realm, artifact and war
-- #1426 Realms 8: player cities in the realm (free or sworn), their laws and offices
 - #1425 Realms 7: generated artifacts with AI-drawn parts assembled at runtime
-- #1424 Realms 6: wars between houses (off-screen, sieges on-screen) and titles
-- #1423 Realms 5: the live world turn and emergent politics, with rumours
-- #1422 Realms 4: trade commodities and trade between towns; laws and mandates
-- #1421 Realms 3: centuries of history at worldgen; four peoples hold land
 - #1418 Realms: kingdoms, duchies and baronies on world regions, a living world turn, trade, crime and artifacts
 - #1387 Rule 7: pack materials and element names left after the 2026-12-01 audit
-- #1295 Wreckers: the lit-lighthouse herald and a harbour boom (#1172 follow-up)
-- #1281 Faction envoys: a friendly town gets a member as a resident with a shop (#1239)
 - #1256 Music director: layers, sections, beds and silences; tools/music/cut.py
-- #469 Hubs grow: the town builder repairs derelict houses, then builds on open plots
 - #177 Legends Founding Record, vermin, wet ground, heat, wanderers: follow-ups
 - #176 Legends townsfolk, graves and reeve: follow-ups and Commons gaps
 - #175 Legends: Chronicle, memorials and storied items follow-ups
 - #157 Vanilla structures rebuilt as landmarks: vanilla generation off, our look, names, lore, ring placement
 - #43 World gen: artificer ruins that tell the story (pylons, survey posts, towers, workshops, wells)
 
-## Towns, NPCs, districts & command (60)
+## Towns, NPCs, districts & command (43)
 
-- #2483 Rescued residents lodge at the Wake Hall until you place them; their trade then turns up elsewhere
 - #2451 Districts D9: the workshop quarter
 - #2441 Districts: zone a town from the Command Post (tracking)
 - #2366 Command Post: draw formations freehand and snap them to shapes
 - #2363 Larder follow-ups: in-world check, block art, cure readout, town stores seam
-- #2307 Command Post: the battle report (who felled the foes, who was lost, how long)
 - #2278 Town NPCs: a voice per townsperson (temperament, register, idioms, code-switching) `enhancement,conlang`
 - #2239 Seasons: lean months and famine in towns (hunger, leaving, famine shock, deaths)
-- #2238 Seasons: town stores and the preserver trade
 - #2229 Townsfolk lines for the new dialogue tags (rogue, oddball, backgrounds)
 - #2128 Economy: give townsfolk their species' baskets
 - #2125 Economy: price slips you carry between towns
 - #2124 Economy: townsfolk say what their town is short of
 - #2123 Economy: the market board, today's prices at the town square
-- #2102 Risen townsfolk and shades keep the townsperson's species
 - #1946 Command Post alarm and prep list: nightly bands, the listening drum, and the three unread answers
 - #1941 Toll posts: check in a world (posts on crossings, paying, going round, shut roads)
 - #1926 Command Post: Trade orders from the post
-- #1924 Command Post: Turret cards: priority, ammo crates fed by haulers
-- #1923 Command Post: Guard posts and patrol routes saved with the town
 - #1921 Command Post: Plan pieces with states: doors, stairs, fences, and tagged block entities
 - #1905 Townsfolk: raid and refusal memories, and crimes as word
 - #1903 Townsfolk: talk you can see: townsfolk talking to each other
@@ -726,33 +586,22 @@
 - #1815 Zombie townsfolk: see the look, the hunt, a rising, a fall and a cure
 - #1801 A worker's mood doesn't move their shop's prices, though they say it does
 - #1686 Capitals: the Settler and Starwatch capitals as living Commons towns
-- #1527 Grown gems: a lab road for every gem with a job (flame fusion, flux, press, ultramarine)
 - #1526 Townsfolk: a collier for fuel and a bookbinder for books
 - #1489 Signal smoke as a Via Romana waypoint
 - #1465 Road tamper: an Eco-style stamper that turns one tile into road Via Romana can chart
 - #1464 In game: town roads pave, chart and carry travelers on Via Romana
 - #1390 Many roads: problems short of built roads, and problems missing from problems.json
-- #1299 The Deep: a tank of air and a sounding chart (two designed roads)
-- #1291 Moon portal road: Iron's portal frame bound to a lodestone (#1132 build)
-- #1233 Workshops: the Cook's Table as a townsfolk station, like the workshop tables
-- #1188 Workshop: the textile room
-- #1187 Workshop: the carpenter's shop
-- #1184 Workshop: the apothecary (Alchemy's room around the cauldron)
 - #1181 Town life: terrarium room, festivals, town pets, underground trader, blade in the stone, music cylinders
 - #1178 Commons: museum prestige opens the Zoologist's wares (its first reader)
-- #1155 Two road candidates #1137 left open: the Wixie and Ars Additions' locate ritual
-- #1049 Exile Command: squads saved with the town, with upkeep (from Villager Recruits)
-- #1048 Exile Command: volley and shield-wall orders (from Villager Recruits)
 - #753 Command Post: building view tab
 - #619 Commons: coins for Dungeons and Taverns and Trek structure traders, and wine for sale
 - #549 Spellcraft: the town Scribe sells words by the town's act
 - #524 Command Post territory: town edge on paper maps, sphere vs column, grown territories
 - #523 Command Post fog: shattered on rough terrain, units under canopy unseen
 - #131 Settlements rework: steadings, hamlets and hubs built in code, placed by ring, named, joined by paths, marked on the map
-- #27 Exile Commons: wire Exile Core's room scanner, stockpiles and judge service
 - #26 Exile Commons: trading over shop counters, refusals in the Ledger
 
-## Machines, multiblocks, logistics & power (80)
+## Machines, multiblocks, logistics & power (63)
 
 - #2430 Multiblock plan: its own sprite (it borrows MineTorio's blueprint)
 - #2408 Machine upgrades: Create boilers, TFMG, Tinkers smeltery and Satiscraftory read upgrades
@@ -761,7 +610,6 @@
 - #2402 Vanilla work blocks out of the pack; every multiblock upgraded on Oritech's model
 - #2400 One belt: Manifold hands graded belts to the engine and takes them back
 - #2375 Cyberspace becomes an extension of AE2; Iron's pocket dimension cut (Ian, 2026-12-05)
-- #2373 Turret feeding through Create depots and belts (#2369 logistics)
 - #2369 One belt: Create's belt underpins all item logistics (Satiscraftory, MineTorio)
 - #2367 Trial Create: Deep Seas for sealed hulls (#1075) and underwater travel (#868)
 - #2333 Craft tools: file, wire cutters, chisel, screwdriver and soft mallet as Tinkers tools
@@ -777,7 +625,6 @@
 - #1493 Create: Molten Metals: in-world checks (melt, pour, quench, drain for 30 metals)
 - #1487 Sculk sensors hear pack machines
 - #1474 One dodge: Monster Expansion's roll replaces Adrenaline's dash and trains Dodging
-- #1453 Port Celestisynth 1.3.4 to NeoForge 1.21.1 (mods/celestisynth)
 - #1399 CelesTech machines take Oritech addons; HV pylons carry IE's HV wire (Ian's calls, 2026-12-01)
 - #1353 In-game check: one radar (Create Things and Misc's finds nests; worn and MineTorio radars merged)
 - #1335 MineTorio bot network and base defence: in-game checks once the hold lifts
@@ -788,14 +635,9 @@
 - #1273 Factory engine: run the tests written during the testing hold
 - #1271 Satiscraftory: miners and the resource scanner read real ore; rich deposits; check in a dev client
 - #1252 Energy wires and facades: client look (Exile Core rebuild, after #1230)
-- #1247 Laser grid: the Stellar Cannon draws its shot from a beam charge
 - #1224 Satiscraftory: port the resource scanner's pulse shader to 1.21.1
 - #1195 MineTorio's death 'body' block vs Gravestone
-- #1146 Engine 7/9: MineTorio narrowed: horror biters, bot network, base defence
 - #1145 Engine 6/9: research on the engine (labs, per-act kits, MineTorio's technology format)
-- #1144 Engine 5/9: adapters for Create, Oritech, IE and Crafts & Additions machines
-- #1139 Epic: one factory simulation engine (Manifold) with Satiscraftory, MineTorio and Resource Nodes
-- #1117 Breakers on the FE network (Satisfactory fuses)
 - #1116 Drive shards and echo cores: one machine upgrade slot (Satisfactory boosters)
 - #1109 Forms: wire the Lich tree's unlocks and nodes
 - #1108 Forms: wire the Vampire tree's unlocks and nodes
@@ -805,25 +647,18 @@
 - #953 AE2: P2P attunement off, fluix researcher removed, crafting terminal follows CraftGrid
 - #952 Starfall craters replace AE2 meteorites
 - #950 Only the Resonium cell holds blocks in AE2
-- #945 Oritech pollution into Core
 - #940 CelesTech plumbing and gases go to Create and ChemLib
 - #917 Create: coal burner look via the resource pack
 - #859 Exposure station rows after #700
 - #795 Oritech ore chain: SO2 to sulfuric acid at the scrubber
 - #794 Oritech ore chain: the roast step
-- #723 Big grids, part 2: multiblock caps, ring 4-6 gates, station art (#700 follow-up)
 - #668 Terramity: trimmed port to NeoForge 1.21.1 as mods/terramity
 - #655 Paraglider recipe at the loom station (Tailoring 5)
 - #621 Weave pass: shared tag, station and material-role requests
-- #620 Structure templates: no placed cut stations, emerald blocks or vanilla gear (D&T, Trek, Explorify, Moog's)
 - #612 Port Euphonium to native NeoForge 1.21.1 and replace AmbientSounds
 - #567 Dynamic lights on NeoForge: native port so Immersive Lanterns comes back (Ars bundles the LambDynamicLights API)
-- #463 The Discharge Tower: the Stormwire's gate (layered capacitors, one pulse; charges the Stellar Cannon)
-- #462 The Mega Foundry: the Kiln's gate (Starfire heat by burning CelesTech star matter)
-- #461 The Great Flywheel: the Gearward's gate (a Create kinetic mega multiblock run on CelesTech)
 - #450 Clean room: a room type that precision parts (AE2 processors, implants) need
 - #449 Ports with a role: shell casing blocks for item, fluid and power IO (Oritech, Tinkers, IE)
-- #447 Industrial weave: GregTech-style shells as the spine of industry and automation
 - #304 Forging: melt purity shows up as flaws on the anvil (needs #52's runtime)
 - #303 Forging: Create press line for blanks at a fixed quality, patterns forged by hand first
 - #277 Ghost icons: Oritech fork machines and the rest of the pack's filtered slots
@@ -831,11 +666,8 @@
 - #267 user/Ian: take the Oritech fork changes and re-enable the 4 + 4 netherite foundry recipe
 - #240 Implants: CelesTech and Oritech adapters, mirror block, frame Curios slots
 - #207 Keep-state rule: check third-party blocks that hold state or upgrades
-- #80 Body: First Aid pack config, sickness cures, callers to wire
-- #35 Units: one energy, power and fluid system (J, W, mB)
-- #22 Exile Core: Factorio-style production and research on Create; Terraria-style wiring replaces redstone
 
-## Magic, alchemy & chemistry (45)
+## Magic, alchemy & chemistry (36)
 
 - #2393 Magic: take what fits from Psi and ChromatiCraft
 - #1969 Door cards: the standing figure wears the character's clothes
@@ -846,7 +678,6 @@
 - #1659 Build the ten drafted biomes (Fen, Heathmoor, Fogwood, Scarps, Saltcrust, Karst, Erg, Smokewater, Tusk Steppe, Stonewood)
 - #1609 Welkin: cross the cloud deck without the loading screen (with #1572)
 - #1607 Welkin: airships and contraptions across the cloud deck
-- #1606 Welkin: client look at the cloud deck, crossing and survey tuning (one game slot)
 - #1585 Rare dye plants as alchemy ingredients
 - #1518 Spellcraft: edit a wand's deck on the Arcana bench worktop
 - #1515 Gem staves: a staff jewel plan whose spell gem picks a school's bolt
@@ -857,14 +688,8 @@
 - #1471 Monster Expansion elements from Tinkers modifiers and the pack
 - #1393 Ars Nouveau renders the sky a second time every frame: skip it unless Sky Weave is in view
 - #1350 Alchemy fields and the core ten: in-game checks (#1219 follow-up)
-- #1310 Alchemy: keystone herb blocks that bloom on their condition (coax's target)
-- #1220 Alchemy: remember every brewed recipe and bookmark favourites, so a discovery is never redone
-- #1219 Alchemy: reagents move the brew vertically; potions as overlapping spheres in a 3D cauldron
-- #1189 Block art for the Chemist's lab (bench, leaching tub, roasting hearth, retort, cupel hearth)
-- #1127 Alchemy: real hand-made reagents replace the vanilla stand-ins; element salts on the map
 - #1123 Shard bath: dope Starglass and Shardglass with an element to tune a focus's school
 - #1114 Metal singularities and the Starseed (capstone that opens the Recurrence)
-- #1029 Alchemy: consumers for the 14 remaining wave-2 draughts and 2 instants
 - #1028 Spellcraft: write named cards and unravel found ones
 - #987 Photography: silver halide film, developer and fixer from chemistry
 - #981 Body: mercury and arsenic build up in food near polluted chunks, with a visible tell; charcoal cures
@@ -875,22 +700,19 @@
 - #974 Chemistry: server-side makeup with compounds, amounts and properties (the one table every system reads)
 - #895 Mod wave 1129f: in-world checks (Streams, Aeroworks, CC:C Bridge, Agradditions, Farmer's Spell)
 - #768 Botania: swap to an upstream 1.21.1 release when one ships
-- #686 Brews in the world: in-game look check of the brew shelf and set-down bottles
 - #623 Tinkers: materials and modifiers carrying cut gear ideas (Alex's Caves, D&T, Species, Iron's Arms)
 - #478 Gun turret: bullets launcher over Iron's Arms (after claude/gunsmithing merges)
-- #340 Iron's Spells HUD: cast bar, recast, spell bar and wheel into the kit (no words or numbers)
 - #158 Other mods' structures: one look check, ring placement, retire YUNG's jars as rebuilds land
 - #86 Alchemy: effect consumers, placeholders, node tuning, missing pieces
 - #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
 
-## World, worldgen, biomes & dimensions (116)
+## World, worldgen, biomes & dimensions (100)
 
 - #2418 Structure stamps: tune from the template census; hand-rework crowded templates
 - #2344 Delve interiors in their own dimension, through Exile Portals windows, laid quasi-procedurally
 - #2328 Delves: a place that falls in play becomes its delve in place
 - #2268 Sweep the ~59 stale worktrees and ~66 ej/ and claude/ branches: land, file or remove
 - #2265 Olsyippius: the sea-to-sky citadel
-- #2258 Docs out of step with the tree (master list sweep, 2026-12-04)
 - #2241 Seasons: reeve asks, rumours and talk follow the season
 - #2218 Worldgen: still water stands as a wall over lower water; cactus and snow on a swamp shore `bug`
 - #2187 Core place rules: sinks count as water; flames drown under water and in the Deep
@@ -928,26 +750,19 @@
 - #1670 Sub-biomes: Burnt Wood, Windthrow, Bluebell Wood, Sphagnum Hollow, Wildflower Sward, Berry Heath
 - #1669 Cave biomes by depth: Rime, Selenite, Guano and Brine Caves, and Terralith's caves placed by surface climate
 - #1661 New biomes for the Wake and Settling: Orchard Vale, Hedgerow Country, Hay Meads, Gall-Oak Pasture, Pinewood Barrens, Wild Rice Mere, Loess Bluffs, Gorse Common
-- #1657 Less sea, and sea and coast biomes share slots
 - #1652 Recipes ledgered before their reagent's act (frontlights, Goety echo, end fluid cannon, others) `bug`
 - #1651 Two saltpeters: merge exile_core:saltpeter into chemlib potassium nitrate
 - #1648 Biome expansion: the most places, still vast (epic)
 - #1628 Sphere generation: thin the 93 structure sets globe_spread doesn't reach (Moogs and others)
-- #1612 Generate the overworld on the sphere (Ian's call): port the globe's sphere generation
 - #1610 Epic: the Welkin, mountains through a cloud layer below the Aether
 - #1604 Client look: islands, sea kinds and land discovery in a world (one game slot)
 - #1601 Exile Lantern: light Exile Portals windows by the far world's rules
-- #1598 The overworld is a sphere of radius 3,189: the wrap crosses the south pole
 - #1593 Cut the Undergarden Catalysts and portal frame from the ledger now the Descent leads in
 - #1592 Seam rock art: mantle seam and core seam (stand-in textures)
 - #1584 Rare dye plants and cochineal: in-world check in a pack world
-- #1575 The Core dimension (1:16, radius 625) and the crossing through the centre
-- #1574 Layer seams: dig through a floor into the layer below (Undergarden, Nether, Core)
-- #1573 The Descent lands in the Undergarden; Undergarden portals never light
 - #1570 The layered globe: Undergarden mantle, Nether outer core, the Core, and Exile Portals
 - #1569 World updates: carry blocks from cut mods over to their replacements in old land
 - #1559 Scintillant Sands: biome icon and art pass
-- #1549 Structure spread: weight attempts by biome share; review the densest sets
 - #1545 Purpose audit and world model: blind spots left after the tightening pass
 - #1543 Sealed Gate: the guardian, and an in-game look at the gate
 - #1523 Money as gems: four gem beads replace the four coins (Stormlight-style)
@@ -959,7 +774,6 @@
 - #1458 Fruit woods: a whole wood family for each fruit tree's rootstock
 - #1455 Celestisynth world features and the Traverser into the rings
 - #1451 Loot with no purpose goes; log straps replace rails laid on logs
-- #1447 Pickpocketing: lifted items sell for more (pickpocketing.lifted_items_sell)
 - #1397 Ian's call: Weather2 storm density, Clumps and Cull Leaves (one mod per job), EntityCulling vehicle whitelist
 - #1396 Try more optimization mods: AsyncParticles, BadOptimizations, AllTheLeaks (and C2ME in a throwaway instance)
 - #1375 Nature: Garnished's sepia fungus as a Dynamic Trees fungus species (#812 follow-up)
@@ -973,13 +787,9 @@
 - #1174 Exile Core: carried instruments feed the HUD; an instrument case fuses them
 - #1172 Events: the Wreckers (from the sea), the Backlash (defend the Harmonizer), the Sour Moon and sour rain
 - #1097 In-world vessels: held-ingredient renderer and a stir verb
-- #1096 Weather2 2.8.7 needs a newer CoroUtil: CoroUtilColor.getColors NoSuchMethodError `bug`
-- #1095 Fresh world: ~1 min JEI block before the world shows, then in-world reload and server stalls `bug`
 - #1055 Ship and rail mods (30 Nov): in-world checks for Transcontinental, ParCool×Sable, Player Tilt
 - #1039 Spring heads at named river sources (#790 slice b)
-- #1038 Microbiome sites are recorded and named when found (#790 slice a)
 - #978 Weather: acid rain sours soil and slows crops (never touches builds)
-- #968 Fresh-world server stalls ~10 minutes between 'Done' and the server-started handlers
 - #942 Cosmonautics vacuum needs the hermetic seal; space helmet cut
 - #939 CelesTech implants on Core stats
 - #874 Borrow Animus: held sigil toggles in Exile Core
@@ -991,18 +801,15 @@
 - #731 Aether rework 1: the Valkyrie Queen's Tilt, and Core's ParryWindow
 - #717 Exile Lantern: in-game look at the new worlds and the generated block groups (at #632)
 - #703 Kitchen by hand: culinary tasks in the world (tracking)
-- #602 Structure overhaul: every structure redecorated with the decor left after dedup
 - #581 Let's Do worldgen: BloomingNature, Alpine Whispers and Meadow biomes against the rings
-- #485 Named geography: regions, rivers, lakes and peaks named from the seed; places named from their site
 - #475 Irrigation for dry biomes and water capture (cistern, dew cairn, wells with aquifer recharge)
-- #129 Landmarks: named, generated ruins placed by ring (roster, first: Starfall Observatory)
 - #101 RightClickHarvest: tie harvesting to Farming XP, soil fertility and Dynamic Trees
 - #71 Redwoods: giant trees, grove biome, hollow elders (Exile Wilderness)
 - #54 Bees and genetics: one genome for bees, crops, trees and livestock
 - #38 Surfaces: in-world interfaces instead of menus
 - #21 Exile Core: calories and cuisine, climate, soil nutrients, wild populations
 
-## Food, farming, body & survival (21)
+## Food, farming, body & survival (18)
 
 - #2469 Grow clean: toxin metal shares from the chunk's own compounds (after #977)
 - #2461 Food follow-ups (split from #2457): husbandry gates and the keg's pickle routes
@@ -1011,25 +818,20 @@
 - #1767 Herbarium and Lapidary: first look in the full pack
 - #1586 Emissive overlays for the five glowing dye plants
 - #1567 Row dyes on worn heads, Tinkers' slimesuit and the elytra
-- #1566 Shedskin warmth dye reads the server's climate
 - #1565 Dyed armour: client look and Sodium cost
 - #1538 Dyes: dye slots for the paraglider, Accessories, mounts and pets
 - #1537 Dyes: the Dyer buys rare dye plants and sells effect dyes
 - #1479 Sniffer digs up the pack's lost crops
 - #1381 Rustic Delight: eight pepper colours x six forms are one food (merge candidate)
-- #1231 Mystical Agriculture: stop registering cut crops through a plugin
 - #1014 Exile Genomics: a flavor gene that feeds dish quality
 - #1013 Exile Genomics: crop mutations (new crops from crosses)
 - #1011 Mystical Agriculture: in-game check of the pack's 35 resource crops
 - #1010 Mystical Agriculture: crops for pack materials that have no item yet
 - #985 Dyeing: mordants (alum, iron, tannin) fix and shift dyes
-- #845 Mod wave 1129e: in-game checks for Butchery, Thirst Was Taken, Compost and the client mods
 - #810 Nature: One genome and the gene lab
 
-## Items, gems, gear & crafting (44)
+## Items, gems, gear & crafting (37)
 
-- #2334 Craft tools wear in grid recipes (recipe type that returns the tool damaged)
-- #2235 tools/skins/folk.py drops the Realtor's and the bounty hunter's looks when it regenerates
 - #2231 Recipe clashes: reshape the 89 same-input grid recipe pairs between mods
 - #2228 Play check: new class boons, species verbs, legless bodies and struck armour slots
 - #2063 Opal from the petrified heart: a rough opal item for the Stonewood Barrens (#1711)
@@ -1055,12 +857,8 @@
 - #1366 Scriptura Vitae describes ~45 cut items
 - #1365 One tool per verb: notice boards and shape hammers need code
 - #1364 Rule 1 merge wave: duplicate items the content pass found
-- #1320 Accessory loot category claims armour and heads; Apotheosis logs 'no affixes available' every 2 s
-- #1264 Every Compat's Handcrafted module makes 287K block states
 - #1198 Sunken Foundry: make it read as a dungeon (palette, room kinds, halls, traps, Lootr, rosters by act)
 - #1196 Desert pyramid: a trap-filled tomb with loot (retheme YUNG's Better Desert Temples)
-- #1151 Lure Making (Angler 30): lures that need no bait (Tide fork + item)
-- #1147 Engine 8/9: Flywheel visuals for lanes, items on lanes, nodes and miners
 - #1060 Exile: SCP specimen: the gem crab
 - #1007 Prefabs and legendaries: a general contract for non-Tinkers gear (rule 6)
 - #982 Materials: corrosion as a trait from makeup (iron tools rust in wet, tin and bronze resist)
@@ -1070,10 +868,9 @@
 - #697 Shared-tag audit follow-ups: unindexed mods, edibility, new materials
 - #684 Jewelry: rings, pendants and circlets from Tinkers parts on the assembly bench
 - #683 Gemcutting: the lapidary wheel, rough stones and cut patterns
-- #628 Exile Tinkers: armor-style trims on Tinkers tools (instead of Tool Trims)
 - #88 Logical completion: every new material gets its full block family (wood via Every Compat, stone via our generator)
 
-## UI, Ledger, art & models (29)
+## UI, Ledger, art & models (28)
 
 - #2459 Parts pouch: its own sprite (empty and filled)
 - #2454 Room panel: the room you stand in, its owner and what it does
@@ -1098,14 +895,13 @@
 - #1522 Redesign the Wake Hall's ancient devices (Ian: they look ugly)
 - #1472 Monster Expansion hunts as bounties; Monstereology into the Ledger
 - #1330 In-game check: the atlas screen and the cut typewriter slot
-- #1265 Advanced Electricity camera: sample block textures lazily instead of not at all
 - #1245 Soundtrack: generate the 95 tracks in docs/music.md
 - #1110 Ledger: a Forms spread, and a look for the werewolf's beast shape
 - #728 Gun forms: per-form part sprites (the pattern is the sprite)
 - #707 CelesTech fork: remove the Holotablet's Wiki and Blueprints apps (rule 4)
 - #615 Looks pass follow-ups: modded woods, oak templates, in-game Chipped check
 
-## Pack, mods, ports & tooling (12)
+## Pack, mods, ports & tooling (10)
 
 - #2219 Keys: keybinds.py misses every mod added since its defaults list (four bindings sat on M)
 - #2186 Fit Effortless Building: block swap, rulers, mirror and array scaled by Construction
@@ -1116,11 +912,9 @@
 - #1694 Beasts in game: the pack's roster as data, live beasts at their lairs, raids near players
 - #1557 Ziggurat: pack monster rosters for its seven themes
 - #1548 Tightening pass: small loose ends the lanes reported (checklist)
-- #1047 Client runs out of memory at 8 GB: set and document the pack's heap
 - #951 Backpack feeding and smelting rules
-- #629 Modular Golems as Summoning's constructs: XP, whip marks, act gates, pack metals
 
-## Other (92)
+## Other (83)
 
 - #2490 Streamline: one system per job (6 Dec issue audit)
 - #2489 Play check: issues closed by the 6 Dec clean-up (code on main, not yet seen in play)
@@ -1128,7 +922,6 @@
 - #2346 Delves: a delve with no beast is held by its own dead
 - #2264 Capitals: a terraced layout (concentric rings climbing a plateau)
 - #2257 Incendium's clocks/main runs ~10 entity selectors over every entity every tick (3.3% server)
-- #2196 Economy: the game reads back the days Maincloud ran while it was off
 - #2191 Table effects: from six to about twelve, a dish's verb by cuisine
 - #2160 Crane Foreman: the wrecking ball sweeps through its own legs
 - #2156 Urun runes in the game: Grove signs, tallies and what Linguistics reveals
@@ -1144,7 +937,6 @@
 - #1912 Defence: Killing grounds and lures
 - #1911 Defence: Biters and robots join the defence
 - #1909 Defence: Aftermath: standard-bearer, war banner, sack, repeats
-- #1907 Defence: Defence pieces the survey reads: coping, listening drum, alarm bell
 - #1890 Foundry suite: make, pick and cut the eight Suno takes (S03, F02, S05-S09, B06)
 - #1886 Ziggurat: a hand-played climb (glyph presses, the plate, leaving, a death) and room lighting
 - #1881 Client throws ~370 exceptions a second: find and stop the throwers
@@ -1184,16 +976,11 @@
 - #1307 Golden amber: #aether:golden_amber_harvesters holds only the cut Aether axes `bug`
 - #1302 Twilight Delight's ice creams: leave hidden or re-route onto the ice bucket (Ian's call, from #1298)
 - #1255 Scene player: data-driven cutscenes grown from the kill cam
-- #1152 Night Lines (Angler 70): set lines overnight, check at dawn
-- #1126 Salt line: a sprinkled ward undead and spirits won't cross; rain dissolves it
-- #1115 Pollution: land absorbs air; raids grow with cumulative pollution
-- #1101 Exile Lantern: Iris doesn't see SHADOWS or GENERATED_DEPTH, so Candle can't turn shadows off
 - #1059 Exile: SCP specimen: the glowbulb
 - #1058 Exile: SCP specimen: the stalker
 - #1056 Exile: SCP specimen: the pest
 - #986 Pyrotechnics: black powder mixed by ratio (saltpeter, sulphur, charcoal)
 - #984 Glass: soda-lime batch, metal-oxide colours and lead glass
-- #956 Vehicle XP: Engineering and Exploration
 - #954 Vented gases enter the region's air; flare stack burns them
 - #948 Register Resonium, Starglass and Shardglass
 - #924 RightClickHarvest draws soil nutrients
@@ -1212,5 +999,3 @@
 - #464 The Prism Array: the Prism's gate (mirrors focus a radar star; aims the Stellar Cannon)
 - #448 Pyrrhium coils: heat without fuel, built into a shell (Blazing and Starfire)
 - #302 Forging: folding (mokume-gane, Damascus) and blade profiles
-- #276 Design doc: redraw the four diagrams lost in the account move
-- #17 Later: dynamic content hooks for AI-generated content
