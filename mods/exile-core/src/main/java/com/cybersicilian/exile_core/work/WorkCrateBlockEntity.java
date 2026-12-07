@@ -173,9 +173,20 @@ public final class WorkCrateBlockEntity extends BlockEntity implements WorldlyCo
 
     @Override public Component getDisplayName() { return getBlockState().getBlock().getName(); }
 
+    /**
+     * A chest screen of one row, take-only away from a station (#2568). Clicks, drags and number-key swaps into it go
+     * through {@code Slot.mayPlace}, which {@code SlotItemsOnlyMixin} answers from {@link #canPlaceItem}; a shift-click
+     * merges into a matching stack without asking {@code mayPlace}, so it is refused here.
+     */
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) {
-        return new ChestMenu(MenuType.GENERIC_9x1, id, inv, this, 1);
+        return new ChestMenu(MenuType.GENERIC_9x1, id, inv, this, 1) {
+            @Override
+            public ItemStack quickMoveStack(Player who, int index) {
+                if (index >= SLOTS && !touchesStation()) return ItemStack.EMPTY;
+                return super.quickMoveStack(who, index);
+            }
+        };
     }
 
     // --- saving ------------------------------------------------------------------------------------------------

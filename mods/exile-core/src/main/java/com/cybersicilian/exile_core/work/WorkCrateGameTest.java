@@ -7,7 +7,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -83,6 +86,24 @@ public final class WorkCrateGameTest {
         WorkCrateBlockEntity crate = crate(helper, at, WorkMark.IN);
         ItemStack rest = ItemHandlerHelper.insertItem(side(helper, at, Direction.UP), new ItemStack(Items.SAND, 4), false);
         helper.assertTrue(crate.isEmpty() && rest.getCount() == 4, "A Work Crate standing against no station took sand");
+        helper.succeed();
+    }
+
+    /** #2568: away from a station its screen lets you take things out but not put them in, by click or shift-click. */
+    @GameTest(template = "room7")
+    public static void aCrateAwayFromAStationIsTakeOnlyByHand(GameTestHelper helper) {
+        WorkCrateBlockEntity crate = crate(helper, new BlockPos(3, 2, 3), WorkMark.IN);
+        crate.setItem(0, new ItemStack(Items.SAND, 1));
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.getInventory().setItem(0, new ItemStack(Items.SAND, 4));
+        AbstractContainerMenu menu = crate.createMenu(0, player.getInventory(), player);
+        helper.assertFalse(menu.getSlot(1).mayPlace(new ItemStack(Items.SAND)), "an empty crate slot took sand away from a station");
+        // the hotbar's first slot is the menu's last row: 9 crate slots + 27 main inventory slots
+        menu.quickMoveStack(player, WorkCrateBlockEntity.SLOTS + 27);
+        helper.assertTrue(crate.getItem(0).getCount() == 1, "a shift-click topped up the crate's sand away from a station");
+        menu.quickMoveStack(player, 0);
+        helper.assertTrue(crate.isEmpty(), "a shift-click should take the crate's sand out");
+        menu.removed(player);
         helper.succeed();
     }
 
