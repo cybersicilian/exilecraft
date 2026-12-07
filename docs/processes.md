@@ -7,7 +7,7 @@ and where it is still unclear. The steps are written one verb each so that the s
 ([diegetic-tells.md](diegetic-tells.md) layer 3, #2542) can take them as their `steps` lines.
 
 **Words on every card.** *Use* is the use key (right-click); *hit* is attack (left-click); *sneak-use* is use while
-sneaking. A hammer blow is a *use* with a hammer, never a hit: hitting the block breaks it. *With both hands empty*:
+sneaking. A hammer blow is a hit or a use with a hammer; neither breaks the work (`forge/HammerHits`, #2551). *With both hands empty*:
 vanilla skips a block's sneak-use when either hand holds anything, so a sneak-use with "an empty hand" needs the off
 hand empty too.
 
@@ -48,9 +48,9 @@ hand empty too.
 | **Benches** (`bench`) | As the stump, plus a shelf on the lower side. | As the stump. | Only the band just under the top crafts; the rest of each side is the shelf (#2549). |
 | **Kiln hatch** (`kiln_hatch`) | 1. Build a closed box of kiln walls with the hatch in one face. 2. Use pieces, then fuel and kindling, then an igniter. 3. Take pieces out with an empty hand (sneak for all). | Smoke at gaps in the chamber; flames at the front while lit. | Fixed 2026-12-06: the missing-kindling ghost showed a stick, which isn't kindling. |
 | **Chemist's bench and appliances** (`workshop_table`, `appliance`, `flame_test`) | 1. Use the bench and pick a recipe (sneak-pick up to 16). 2. The batch moves to an appliance it needs. 3. Use the appliance to speed it (paddle or bellows double). 4. Take the products, or let an out crate take them. | Brew sound at the appliance it went to; stroke sounds and dial; done burst. | A busy roasting hearth takes a flame test as a stroke. |
-| **Tool assembly** (`tinker_station`, `assembly`) | 1. Sneak-use a part on a station's top. 2. Use the other parts on it. 3. With an empty hand, use it to pick the tool. 4. Use a hammer while the head hangs straight to seat it. 5. Use the hammer on the side it leans toward to drive it straight. | The head sways and leans; each drive rings higher; done cue. | Hitting breaks the block and drops the parts (#2551). |
-| **Forging** (`workpiece`) | 1. Use an ingot on an anvil's top. 2. Lift it (sneak-use, both hands empty) and hold use toward a fire to heat it. 3. Use a hammer on the chalked outline. | It glows above 550 °C; a ring per good blow, smoke on a crack. | Too cold is a knock, but the blow still lands and can crack it. |
-| **Gunsmith's vise** (`vise`) | 1. Use a tool, armour or gun on it. 2. Use a gem, sigil or gun part on it. 3. Use a hammer to seat it. | Chain clamp sound; ring and done cue on seating. | Prying below Gemcutting 20 turns the gem to dust with no warning before it. |
+| **Tool assembly** (`tinker_station`, `assembly`) | 1. Sneak-use a part on a station's top. 2. Use the other parts on it. 3. With an empty hand, use it to pick the tool. 4. Hit with a hammer while the head hangs straight to seat it. 5. Hit the side it leans toward to drive it straight. | The head sways and leans; each drive rings higher; done cue. | Fixed 2026-12-07: a hit with a hammer is a blow and no longer breaks the work. |
+| **Forging** (`workpiece`) | 1. Use an ingot on an anvil's top. 2. Lift it (sneak-use, both hands empty) and hold use toward a fire to heat it. 3. Hit the chalked outline with a hammer. | It glows above 550 °C; a ring per good blow, smoke on a crack. | Too cold is a knock, but the blow still lands and can crack it. |
+| **Gunsmith's vise** (`vise`) | 1. Use a tool, armour or gun on it. 2. Use a gem, sigil or gun part on it. 3. Hit it with a hammer to seat it. | Chain clamp sound; ring and done cue on seating. | Prying below Gemcutting 20 turns the gem to dust with no warning before it. |
 | **Drawn vehicles** (`drawn_vehicle`) | 1. Use it to take hold. 2. Sneak-use to open the hold (or raise the plough's share). 3. Pushing a wheelbarrow, sneak-use it to tip it. | The load shows on the model and slows you. | Clear. |
 
 ## Town, trade and defence

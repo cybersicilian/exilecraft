@@ -177,7 +177,7 @@ diegetic process (a thing worked in the world with no screen to explain it: the 
 drill, a pit kiln, a cauldron's paddle, a stockpile's posts, a world board) teaches itself once, on a card standing by
 the thing. It is the one place how-to words appear outside the Ledger.
 Every card's steps, as the code runs them, and where each is still unclear: [processes.md](processes.md). On a
-card, *use* is right-click, *hit* is left-click, and a hammer blow is a use.
+card, *use* is right-click and *hit* is left-click; a hammer blow on hammered work is either.
 
 - **Data, not code**: a first-steps hint (`exile/hints/*.json`) with `"tooltip": true`. Its line is written into the
   Diary as always, and that once it also stands in the world (`hints/HintTip`, drawn by `hints/client/HintCards`).

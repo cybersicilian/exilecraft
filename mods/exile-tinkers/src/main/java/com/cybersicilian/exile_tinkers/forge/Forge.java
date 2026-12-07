@@ -88,6 +88,7 @@ public final class Forge {
         COMPONENTS.register(modBus);
         NeoForge.EVENT_BUS.addListener(Forge::addReloadListener);
         NeoForge.EVENT_BUS.register(ForgeEvents.class);
+        NeoForge.EVENT_BUS.register(HammerHits.class);
         NeoForge.EVENT_BUS.register(ForgedTools.class);
     }
 
