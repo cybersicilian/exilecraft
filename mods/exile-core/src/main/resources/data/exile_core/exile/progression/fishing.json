@@ -2627,7 +2627,7 @@
     {
       "id": "tide:copper_line",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:crimson_fangjaw",
@@ -2776,7 +2776,7 @@
     {
       "id": "tide:diamond_line",
       "act": 6,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:dragon_fish",
@@ -2974,7 +2974,7 @@
     {
       "id": "tide:fiery_hook",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:fish_bone",
@@ -3011,7 +3011,7 @@
     {
       "id": "tide:fishing_hook",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:fishing_journal",
@@ -3021,7 +3021,7 @@
     {
       "id": "tide:fishing_line",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:fishy_note",
@@ -3114,7 +3114,7 @@
     {
       "id": "tide:golden_line",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:grassy_bobber",
@@ -3236,7 +3236,7 @@
     {
       "id": "tide:iron_line",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:iron_tetra",
@@ -3322,7 +3322,7 @@
     {
       "id": "tide:lavaproof_hook",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:lichen_bobber",
@@ -3686,7 +3686,7 @@
     {
       "id": "tide:permafrost_hook",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:pike",
@@ -4119,7 +4119,7 @@
     {
       "id": "tide:twilight_hook",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:uranias_pisces",
@@ -4180,7 +4180,7 @@
     {
       "id": "tide:void_hook",
       "act": 8,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "tide:voidseeker",

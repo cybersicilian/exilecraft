@@ -158,7 +158,7 @@
     {
       "id": "exile_core:paint",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "station": "exile:workbench"
     },
     {
@@ -172,13 +172,13 @@
     {
       "id": "exile_core:wearable_dye",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "station": "exile:workbench"
     },
     {
       "id": "exile_wilderness:cochineal",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "ftblibrary:fluid_container",

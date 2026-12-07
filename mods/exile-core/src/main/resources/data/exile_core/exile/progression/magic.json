@@ -97,7 +97,7 @@
     {
       "id": "create_enchantment_industry:experience",
       "act": 3,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 15,
       "station": "create:mechanical_mixer"
@@ -105,7 +105,7 @@
     {
       "id": "create_enchantment_industry:experience_bucket",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "create_enchantment_industry:experience_cake",
@@ -130,7 +130,7 @@
     {
       "id": "create_enchantment_industry:experience_lantern",
       "act": 3,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 15
     },
@@ -1978,7 +1978,7 @@
     {
       "id": "irons_spellbooks:diamond_spell_book",
       "act": 6,
-      "change": "hook",
+      "change": "keep",
       "skill": "tailoring",
       "level": 38,
       "station": "exile:loom"
@@ -2409,7 +2409,7 @@
     {
       "id": "irons_spellbooks:iron_spell_book",
       "act": 2,
-      "change": "hook",
+      "change": "keep",
       "skill": "tailoring",
       "level": 10,
       "station": "exile:loom"
@@ -2586,7 +2586,7 @@
     {
       "id": "irons_spellbooks:netherite_spell_book",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "tailoring",
       "level": 55,
       "station": "exile:loom"

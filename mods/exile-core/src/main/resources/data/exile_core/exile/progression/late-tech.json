@@ -2645,7 +2645,7 @@
     {
       "id": "celestech:stellar_cannon",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65,
       "station": "celestech:structure_assembler"

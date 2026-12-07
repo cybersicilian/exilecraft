@@ -1515,52 +1515,52 @@
     {
       "id": "minetorio:withered_acacia_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_azalea_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_birch_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_cherry_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_dark_oak_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_flowering_azalea_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_jungle_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_mangrove_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_oak_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:withered_spruce_leaves",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minetorio:wooden_chest",

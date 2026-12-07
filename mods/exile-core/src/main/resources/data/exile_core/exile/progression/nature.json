@@ -11084,7 +11084,7 @@
     {
       "id": "exile_wilderness:chalk_brick_slab",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -11092,7 +11092,7 @@
     {
       "id": "exile_wilderness:chalk_brick_stairs",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -11100,7 +11100,7 @@
     {
       "id": "exile_wilderness:chalk_brick_wall",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -11108,7 +11108,7 @@
     {
       "id": "exile_wilderness:chalk_bricks",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -11116,7 +11116,7 @@
     {
       "id": "exile_wilderness:chalk_slab",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -11124,7 +11124,7 @@
     {
       "id": "exile_wilderness:chalk_stairs",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -11132,7 +11132,7 @@
     {
       "id": "exile_wilderness:chalk_wall",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -11980,7 +11980,7 @@
     {
       "id": "exile_wilderness:polished_chalk",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -11988,7 +11988,7 @@
     {
       "id": "exile_wilderness:polished_chalk_slab",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -11996,7 +11996,7 @@
     {
       "id": "exile_wilderness:polished_chalk_stairs",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -12004,7 +12004,7 @@
     {
       "id": "exile_wilderness:polished_chalk_wall",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -12312,7 +12312,7 @@
     {
       "id": "exile_wilderness:wattle_fence",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:workbench"
@@ -12320,7 +12320,7 @@
     {
       "id": "exile_wilderness:wattle_fence_gate",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
       "station": "exile:workbench"
