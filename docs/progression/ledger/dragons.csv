@@ -102,9 +102,9 @@ iceandfire,iceandfire:silver_nugget,Silver nugget,item,2,Pack silver,,,,merge,da
 iceandfire,iceandfire:silver_block,Silver block,block,2,Pack silver,,,,merge,datapack,chemlib:silver_ingot,
 iceandfire,iceandfire:silver_pile,Silver pile,block,2,Hoard decor,,,,merge,datapack,chemlib:silver_ingot,
 iceandfire,iceandfire:copper_nugget,Copper nugget,item,0,Pack copper,,,,merge,datapack,create:copper_nugget,
-iceandfire,iceandfire:sapphire_ore,Sapphire ore,block,2,The pack's sapphire is the gem roster's ocean corundum; not generated,,,,merge,datapack,exile_tinkers:corundum/sapphire,
-iceandfire,iceandfire:sapphire_gem,Sapphire,item,2,The gem roster's sapphire,,,,merge,datapack,exile_tinkers:corundum/sapphire,
-iceandfire,iceandfire:sapphire_block,Sapphire block,block,2,The gem roster's sapphire,,,,merge,datapack,exile_tinkers:corundum/sapphire,
+iceandfire,iceandfire:sapphire_ore,Sapphire ore,block,2,The pack's sapphire is the gem roster's ocean corundum; not generated,,,,merge,datapack,exile_tinkers:sapphire_ore,
+iceandfire,iceandfire:sapphire_gem,Sapphire,item,2,The gem roster's sapphire,,,,merge,datapack,exile_tinkers:sapphire_gem,
+iceandfire,iceandfire:sapphire_block,Sapphire block,block,2,The gem roster's sapphire,,,,merge,datapack,exile_tinkers:sapphire_block,
 iceandfire,iceandfire:amethyst_gem,Amethyst gem,item,2,Vanilla amethyst,,,,merge,datapack,minecraft:amethyst_shard,
 iceandfire,iceandfire:dragonscale_silver,Silver dragonscale,block,2,Pack silver,,,,hide,datapack,,"Silver, copper, sapphire and amethyst scale blocks fold into decor of those materials"
 iceandfire,iceandfire:copper_*,Copper tools,item,0,Vanilla-material gear,,,,cut,datapack,a Tinkers build (no vanilla gear),A Tinkers copper build does it (no vanilla gear)
@@ -115,47 +115,47 @@ iceandfire,iceandfire:sheep_*,Sheep armor,item,0,A joke set,,,,cut,datapack,noth
 iceandfire,iceandfire:*_hippogryph_armor,Hippogryph armor,item,3,Vanilla-material barding,,,,cut,datapack,nothing (out of tone),"A saddle-mount; iron, gold, diamond and netherite are not pack gear"
 iceandfire,iceandfire:dragonarmor_*,Dragon armor,item,8,Vanilla-material barding,,,,cut,datapack,nothing (out of tone),"Dragon barding of iron, gold and the rest: cut; dragonsteel barding survives"
 iceandfire,iceandfire:dragonarmor_dragon_steel_*,Dragonsteel dragon armor,item,8,At the dragonforge,,,,keep,none,,"Kept: made of dragonsteel, a pack material"
-iceandfire,iceandfire:dragonsteel_*_sword,Dragonsteel sword,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_sword,"Prefab (#2496): every piece of the fire, ice and lightning sets; each born with its element and dragon-slayer"
-iceandfire,iceandfire:dragonsteel_*_pickaxe,Dragonsteel tools,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_pickaxe,"Prefab (#2496): axe, shovel, hoe and pickaxe of all three"
-iceandfire,iceandfire:dragonsteel_*_axe,Dragonsteel axe,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_axe,Prefab (#2496): 
-iceandfire,iceandfire:dragonsteel_*_shovel,Dragonsteel shovel,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_shovel,Prefab (#2496): 
-iceandfire,iceandfire:dragonsteel_*_hoe,Dragonsteel hoe,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_hoe,Prefab (#2496): 
-iceandfire,iceandfire:dragonsteel_*_helmet,Dragonsteel armor,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_helmet,"Prefab (#2496): helmet, chestplate, leggings and boots of all three"
-iceandfire,iceandfire:dragonsteel_*_chestplate,Dragonsteel chestplate,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_chestplate,Prefab (#2496): 
-iceandfire,iceandfire:dragonsteel_*_leggings,Dragonsteel leggings,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_leggings,Prefab (#2496): 
-iceandfire,iceandfire:dragonsteel_*_boots,Dragonsteel boots,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_boots,Prefab (#2496): 
-iceandfire,iceandfire:dragon_helmet,Dragon scale armor,item,5,Dragon scale prefab,,,,hide,datapack,exile_tinkers:dragonscale_helmet,"Prefab (#2496): scale armor in the dragon's colour; helmet, chestplate, leggings, boots"
-iceandfire,iceandfire:dragon_chestplate,Dragon scale chestplate,item,5,Dragon scale prefab,,,,hide,datapack,exile_tinkers:dragonscale_chestplate,Prefab (#2496): 
-iceandfire,iceandfire:dragon_leggings,Dragon scale leggings,item,5,Dragon scale prefab,,,,hide,datapack,exile_tinkers:dragonscale_leggings,Prefab (#2496): 
-iceandfire,iceandfire:dragon_boots,Dragon scale boots,item,5,Dragon scale prefab,,,,hide,datapack,exile_tinkers:dragonscale_boots,Prefab (#2496): 
-iceandfire,iceandfire:dragonbone_sword*,Dragonbone swords,item,5,Dragonbone prefab,,,,hide,datapack,exile_tinkers:dragonbone_sword,"Prefab (#2496): plain and the three elemental swords: one prefab, element by blood"
+iceandfire,iceandfire:dragonsteel_*_sword,Dragonsteel sword,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_*_sword,"Prefab (#2496, built): every piece of the fire, ice and lightning sets; each born with its element and dragon-slayer"
+iceandfire,iceandfire:dragonsteel_*_pickaxe,Dragonsteel tools,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_*_pickaxe,"Prefab (#2496, built): axe, shovel, hoe and pickaxe of all three"
+iceandfire,iceandfire:dragonsteel_*_axe,Dragonsteel axe,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_*_axe,"Prefab (#2496, built): "
+iceandfire,iceandfire:dragonsteel_*_shovel,Dragonsteel shovel,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_*_shovel,"Prefab (#2496, built): "
+iceandfire,iceandfire:dragonsteel_*_hoe,Dragonsteel hoe,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_*_hoe,"Prefab (#2496, built): "
+iceandfire,iceandfire:dragonsteel_*_helmet,Dragonsteel armor,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_*_helmet,"Prefab (#2496, built): helmet, chestplate, leggings and boots of all three"
+iceandfire,iceandfire:dragonsteel_*_chestplate,Dragonsteel chestplate,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_*_chestplate,"Prefab (#2496, built): "
+iceandfire,iceandfire:dragonsteel_*_leggings,Dragonsteel leggings,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_*_leggings,"Prefab (#2496, built): "
+iceandfire,iceandfire:dragonsteel_*_boots,Dragonsteel boots,item,8,Dragonsteel prefab,,,,hide,datapack,exile_tinkers:dragonsteel_*_boots,"Prefab (#2496, built): "
+iceandfire,iceandfire:dragon_helmet,Dragon scale armor,item,5,Dragon scale prefab,,,,hide,datapack,exile_tinkers:dragon_helmet,"Prefab (#2496, built): scale armor in the dragon's colour; helmet, chestplate, leggings, boots"
+iceandfire,iceandfire:dragon_chestplate,Dragon scale chestplate,item,5,Dragon scale prefab,,,,hide,datapack,exile_tinkers:dragon_chestplate,"Prefab (#2496, built): "
+iceandfire,iceandfire:dragon_leggings,Dragon scale leggings,item,5,Dragon scale prefab,,,,hide,datapack,exile_tinkers:dragon_leggings,"Prefab (#2496, built): "
+iceandfire,iceandfire:dragon_boots,Dragon scale boots,item,5,Dragon scale prefab,,,,hide,datapack,exile_tinkers:dragon_boots,"Prefab (#2496, built): "
+iceandfire,iceandfire:dragonbone_sword*,Dragonbone swords,item,5,Dragonbone prefab,,,,hide,datapack,exile_tinkers:dragonbone_sword,"Prefab (#2496, built): plain and the three elemental swords: one prefab, element by blood"
 iceandfire,iceandfire:dragonbone_pickaxe,Dragonbone tools,item,5,Tinkers builds do it,,,,cut,datapack,a Tinkers build (no vanilla gear),"Pickaxe, axe, shovel, hoe: a Tinkers build with dragon bone as a material does it"
 iceandfire,iceandfire:dragonbone_axe,Dragonbone axe,item,5,Tinkers builds do it,,,,cut,datapack,a Tinkers build (no vanilla gear),
 iceandfire,iceandfire:dragonbone_shovel,Dragonbone shovel,item,5,Tinkers builds do it,,,,cut,datapack,a Tinkers build (no vanilla gear),
 iceandfire,iceandfire:dragonbone_hoe,Dragonbone hoe,item,5,Tinkers builds do it,,,,cut,datapack,a Tinkers build (no vanilla gear),
 iceandfire,iceandfire:dragonbone_bow,Dragonbone bow,item,5,Tinkers bow with dragon bone,,,,cut,datapack,a Tinkers build (no vanilla gear),A Tinkers bow does it
 iceandfire,iceandfire:dragonbone_arrow,Dragonbone arrow,item,5,Dragon bone and a feather,,,,keep,none,,
-iceandfire,iceandfire:sea_serpent_helmet,Sea serpent armor,item,5,Sea serpent prefab,,,,hide,datapack,exile_tinkers:sea_serpent_helmet,Prefab (#2496): all seven colours; born with water breathing and a swim boost
-iceandfire,iceandfire:sea_serpent_chestplate,Sea serpent chestplate,item,5,Sea serpent prefab,,,,hide,datapack,exile_tinkers:sea_serpent_chestplate,Prefab (#2496): 
-iceandfire,iceandfire:sea_serpent_leggings,Sea serpent leggings,item,5,Sea serpent prefab,,,,hide,datapack,exile_tinkers:sea_serpent_leggings,Prefab (#2496): 
-iceandfire,iceandfire:sea_serpent_boots,Sea serpent boots,item,5,Sea serpent prefab,,,,hide,datapack,exile_tinkers:sea_serpent_boots,Prefab (#2496): 
-iceandfire,iceandfire:deathworm_*_helmet,Death worm armor,item,2,Death worm prefab,,,,hide,datapack,exile_tinkers:deathworm_helmet,Prefab (#2496): three colours; born with desert stride
-iceandfire,iceandfire:deathworm_*_chestplate,Death worm chestplate,item,2,Death worm prefab,,,,hide,datapack,exile_tinkers:deathworm_chestplate,Prefab (#2496): 
-iceandfire,iceandfire:deathworm_*_leggings,Death worm leggings,item,2,Death worm prefab,,,,hide,datapack,exile_tinkers:deathworm_leggings,Prefab (#2496): 
-iceandfire,iceandfire:deathworm_*_boots,Death worm boots,item,2,Death worm prefab,,,,hide,datapack,exile_tinkers:deathworm_boots,Prefab (#2496): 
-iceandfire,iceandfire:deathworm_gauntlet*,Death worm gauntlet,item,2,Death worm prefab,,,,hide,datapack,exile_tinkers:deathworm_gauntlet,"Prefab (#2496): a grappling gauntlet, three colours"
-iceandfire,iceandfire:*_troll_leather_*,Troll leather armor,item,3,Troll leather prefab,,,,hide,datapack,exile_tinkers:troll_leather_chestplate,"Prefab (#2496): forest, mountain and frost sets; a regeneration tolerance for each biome"
-iceandfire,iceandfire:troll_weapon_*,Troll weapons,item,3,Troll weapon prefab,,,,hide,datapack,exile_tinkers:troll_hammer,"Prefab (#2496): column, trunk, axe and hammer"
-iceandfire,iceandfire:stymphalian_bird_dagger,Stymphalian dagger,item,3,Prefab,,,,hide,datapack,exile_tinkers:stymphalian_dagger,Prefab (#2496): 
-iceandfire,iceandfire:hippogryph_sword,Hippogryph sword,item,3,Prefab,,,,hide,datapack,exile_tinkers:hippogryph_sword,Prefab (#2496): 
-iceandfire,iceandfire:amphithere_macuahuitl,Amphithere macuahuitl,item,3,Prefab,,,,hide,datapack,exile_tinkers:macuahuitl,Prefab (#2496): 
-iceandfire,iceandfire:ghost_sword,Ghost sword,item,3,Prefab,,,,hide,datapack,exile_tinkers:ghost_sword,Prefab (#2496): hurts the dead
-iceandfire,iceandfire:tide_trident,Tide trident,item,5,Prefab,,,,hide,datapack,exile_tinkers:tide_trident,Prefab (#2496): 
-iceandfire,iceandfire:dread_sword,Dread sword,item,6,Prefab,,,,hide,datapack,exile_tinkers:dread_sword,Prefab (#2496): 
-iceandfire,iceandfire:dread_knight_sword,Dread knight sword,item,6,Prefab,,,,hide,datapack,exile_tinkers:dread_knight_sword,Prefab (#2496): 
-iceandfire,iceandfire:dread_queen_sword,Dread queen sword,item,6,Prefab,,,,hide,datapack,exile_tinkers:dread_queen_sword,Prefab (#2496): 
-iceandfire,iceandfire:lich_staff,Lich staff,item,6,Prefab,,,,hide,datapack,exile_tinkers:lich_staff,Prefab (#2496): 
-iceandfire,iceandfire:dread_queen_staff,Dread queen staff,item,6,Prefab,,,,hide,datapack,exile_tinkers:dread_queen_staff,Prefab (#2496): 
+iceandfire,iceandfire:sea_serpent_helmet,Sea serpent armor,item,5,Sea serpent prefab,,,,hide,datapack,exile_tinkers:sea_serpent_helmet,"Prefab (#2496, built): all seven colours; born with water breathing and a swim boost"
+iceandfire,iceandfire:sea_serpent_chestplate,Sea serpent chestplate,item,5,Sea serpent prefab,,,,hide,datapack,exile_tinkers:sea_serpent_chestplate,"Prefab (#2496, built): "
+iceandfire,iceandfire:sea_serpent_leggings,Sea serpent leggings,item,5,Sea serpent prefab,,,,hide,datapack,exile_tinkers:sea_serpent_leggings,"Prefab (#2496, built): "
+iceandfire,iceandfire:sea_serpent_boots,Sea serpent boots,item,5,Sea serpent prefab,,,,hide,datapack,exile_tinkers:sea_serpent_boots,"Prefab (#2496, built): "
+iceandfire,iceandfire:deathworm_*_helmet,Death worm armor,item,2,Death worm prefab,,,,hide,datapack,exile_tinkers:deathworm_*_helmet,"Prefab (#2496, built): three colours; born with desert stride"
+iceandfire,iceandfire:deathworm_*_chestplate,Death worm chestplate,item,2,Death worm prefab,,,,hide,datapack,exile_tinkers:deathworm_*_chestplate,"Prefab (#2496, built): "
+iceandfire,iceandfire:deathworm_*_leggings,Death worm leggings,item,2,Death worm prefab,,,,hide,datapack,exile_tinkers:deathworm_*_leggings,"Prefab (#2496, built): "
+iceandfire,iceandfire:deathworm_*_boots,Death worm boots,item,2,Death worm prefab,,,,hide,datapack,exile_tinkers:deathworm_*_boots,"Prefab (#2496, built): "
+iceandfire,iceandfire:deathworm_gauntlet*,Death worm gauntlet,item,2,Death worm prefab,,,,hide,datapack,,"No staff or gauntlet form in Tinkers yet: stays hidden, open in #2496"
+iceandfire,iceandfire:*_troll_leather_*,Troll leather armor,item,3,Troll leather prefab,,,,hide,datapack,exile_tinkers:*_troll_leather_*,"Prefab (#2496, built): forest, mountain and frost sets; a regeneration tolerance for each biome"
+iceandfire,iceandfire:troll_weapon_*,Troll weapons,item,3,Troll weapon prefab,,,,hide,datapack,exile_tinkers:troll_weapon_*,"Prefab (#2496, built): column, trunk, axe and hammer"
+iceandfire,iceandfire:stymphalian_bird_dagger,Stymphalian dagger,item,3,Prefab,,,,hide,datapack,exile_tinkers:stymphalian_bird_dagger,"Prefab (#2496, built): "
+iceandfire,iceandfire:hippogryph_sword,Hippogryph sword,item,3,Prefab,,,,hide,datapack,exile_tinkers:hippogryph_sword,"Prefab (#2496, built): "
+iceandfire,iceandfire:amphithere_macuahuitl,Amphithere macuahuitl,item,3,Prefab,,,,hide,datapack,exile_tinkers:amphithere_macuahuitl,"Prefab (#2496, built): "
+iceandfire,iceandfire:ghost_sword,Ghost sword,item,3,Prefab,,,,hide,datapack,exile_tinkers:ghost_sword,"Prefab (#2496, built): hurts the dead"
+iceandfire,iceandfire:tide_trident,Tide trident,item,5,Prefab,,,,hide,datapack,exile_tinkers:tide_trident,"Prefab (#2496, built): "
+iceandfire,iceandfire:dread_sword,Dread sword,item,6,Prefab,,,,hide,datapack,exile_tinkers:dread_sword,"Prefab (#2496, built): "
+iceandfire,iceandfire:dread_knight_sword,Dread knight sword,item,6,Prefab,,,,hide,datapack,exile_tinkers:dread_knight_sword,"Prefab (#2496, built): "
+iceandfire,iceandfire:dread_queen_sword,Dread queen sword,item,6,Prefab,,,,hide,datapack,exile_tinkers:dread_queen_sword,"Prefab (#2496, built): "
+iceandfire,iceandfire:lich_staff,Lich staff,item,6,Prefab,,,,hide,datapack,,"No staff or gauntlet form in Tinkers yet: stays hidden, open in #2496"
+iceandfire,iceandfire:dread_queen_staff,Dread queen staff,item,6,Prefab,,,,hide,datapack,,"No staff or gauntlet form in Tinkers yet: stays hidden, open in #2496"
 iceandfire,iceandfire:hippocampus_slapper,Hippocampus slapper,item,2,A joke weapon,,,,cut,datapack,nothing (out of tone),
 iceandfire,iceandfire:fishing_spear,Fishing spear,item,2,Vanilla-material spear,,,,cut,datapack,a Tinkers build (no vanilla gear),A Tinkers spear does it
 iceandfire,iceandfire:custom_banner*,Banner patterns,item,0,"Many patterns, one family",,,,keep,none,,All twenty or none (consistency)

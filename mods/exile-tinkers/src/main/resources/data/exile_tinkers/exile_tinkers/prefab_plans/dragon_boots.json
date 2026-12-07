@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:dragon_boots",
+  "act": 5,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:boots_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:dragonscales"
+    },
+    {
+      "item": "iceandfire:dragonscales"
+    },
+    {
+      "item": "iceandfire:dragonscales"
+    }
+  ]
+}

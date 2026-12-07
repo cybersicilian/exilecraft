@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:dragonsteel_ice_hoe",
+  "act": 8,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:dragonsteel_ice_ingot"
+    },
+    {
+      "item": "iceandfire:dragonsteel_ice_ingot"
+    },
+    {
+      "item": "iceandfire:ice_dragon_blood"
+    }
+  ]
+}

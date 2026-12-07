@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:deathworm_red_boots",
+  "act": 2,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:boots_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:deathworm_chitin_red"
+    },
+    {
+      "item": "iceandfire:deathworm_chitin_red"
+    },
+    {
+      "item": "iceandfire:deathworm_chitin_red"
+    }
+  ]
+}

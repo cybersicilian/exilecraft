@@ -1,0 +1,80 @@
+{
+  "output": "exile_tinkers:sea_serpent_helmet",
+  "act": 5,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:helmet_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    [
+      {
+        "item": "iceandfire:sea_serpent_scales_blue"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_bronze"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_deepblue"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_green"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_purple"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_red"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_teal"
+      }
+    ],
+    [
+      {
+        "item": "iceandfire:sea_serpent_scales_blue"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_bronze"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_deepblue"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_green"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_purple"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_red"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_teal"
+      }
+    ],
+    [
+      {
+        "item": "iceandfire:sea_serpent_scales_blue"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_bronze"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_deepblue"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_green"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_purple"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_red"
+      },
+      {
+        "item": "iceandfire:sea_serpent_scales_teal"
+      }
+    ]
+  ]
+}

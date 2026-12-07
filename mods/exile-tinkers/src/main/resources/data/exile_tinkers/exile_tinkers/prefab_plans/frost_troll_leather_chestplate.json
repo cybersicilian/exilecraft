@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:frost_troll_leather_chestplate",
+  "act": 3,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:troll_leather_frost"
+    },
+    {
+      "item": "iceandfire:troll_leather_frost"
+    },
+    {
+      "item": "iceandfire:troll_leather_frost"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:dragonsteel_fire_chestplate",
+  "act": 8,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:dragonsteel_fire_ingot"
+    },
+    {
+      "item": "iceandfire:dragonsteel_fire_ingot"
+    },
+    {
+      "item": "iceandfire:fire_dragon_blood"
+    }
+  ]
+}

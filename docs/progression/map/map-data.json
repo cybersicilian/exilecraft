@@ -7840,7 +7840,7 @@
    "name": "The Sunken Foundry and the Descent",
    "pillar": "explore",
    "act": 0,
-   "role": "The dungeon at the world's centre: spawn, the labyrinth, and the only way into the Nether.",
+   "role": "The dungeon at the world's centre: spawn, the labyrinth, and the Descent, the one way down: it lands in the Undergarden, whose floor leads to the Nether (#1573, #1574).",
    "gap": "",
    "takes": [],
    "feeds": [
@@ -7853,6 +7853,11 @@
      "to": "exile_frontier:bosses",
      "via": "place",
      "what": "boss halls"
+    },
+    {
+     "to": "undergarden:dimension",
+     "via": "gate",
+     "what": "the Descent lands here once the Foundry Keeper falls (Act 4)"
     },
     {
      "to": "minecraft:nether",
@@ -11778,11 +11783,6 @@
      "to": "amendments:placed_items",
      "via": "host",
      "what": "vanilla items placed in the world"
-    },
-    {
-     "to": "undergarden:dimension",
-     "via": "place",
-     "what": "deepslate masonry for the portal frame, mined below the deep mine"
     },
     {
      "to": "minecraft:building",
@@ -21022,11 +21022,6 @@
      "what": "steel in the inscriber and charger"
     },
     {
-     "to": "undergarden:dimension",
-     "via": "material",
-     "what": "#c:ingots/steel in the Catalyst (Act 4)"
-    },
-    {
      "to": "createbigcannons:artillery",
      "via": "material",
      "what": "bronze and steel cast into barrels and breech pieces; steel plates in the cannon builder and welder (the mounts and carriage are cast iron, C10h)"
@@ -25553,20 +25548,13 @@
    "name": "The Undergarden",
    "pillar": "explore",
    "act": 4,
-   "role": "The deep layer below the deep mine (Act 4): a cavern dimension of mushroom bogs, smog spires and underground seas, entered through a deepslate-brick portal lit with a steel Catalyst; its rot is the hazard its utherium answers.",
+   "role": "The deep layer below the deep mine (Act 4): a cavern dimension of mushroom bogs, smog spires and underground seas, entered by the Descent (no portal is lit; #1573); its rot is the hazard its utherium answers.",
    "gap": "",
    "takes": [
     {
-     "from": "alloyed:alloys",
-     "via": "material",
-     "what": "#c:ingots/steel in the Catalyst (Act 4)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "minecraft:terrain",
-     "via": "place",
-     "what": "deepslate masonry for the portal frame, mined below the deep mine",
+     "from": "exile_frontier:foundry",
+     "via": "gate",
+     "what": "the Descent lands here once the Foundry Keeper falls (Act 4)",
      "known": true,
      "optional": false
     }
@@ -30638,7 +30626,7 @@
     "also": null
    },
    "4": {
-    "verb": "Cross into other worlds: the Descent opens the Nether, a Scorchsteel ingot opens the Twilight Forest and a steel Catalyst opens the Undergarden, whose way home is cloggrum's Crumbling Catalyst.",
+    "verb": "Cross into other worlds: the Descent opens the Undergarden, whose floor leads on to the Nether, and a Scorchsteel ingot opens the Twilight Forest.",
     "materials": [
      "cloggrum"
     ],
@@ -32195,27 +32183,27 @@
  "stats": {
   "matrix": {
    "subsystems": 515,
-   "links": 1776,
+   "links": 1775,
    "mods": 261
   },
   "ledger": {
-   "rows": 24098,
+   "rows": 24102,
    "byChange": {
-    "keep": 11173,
+    "keep": 11175,
     "loot": 529,
-    "cut": 5667,
+    "cut": 5671,
     "hide": 2370,
     "hook": 552,
     "merge": 964,
     "retag": 50,
-    "recipe": 1704,
+    "recipe": 1703,
     "config": 86,
-    "gate": 837,
+    "gate": 836,
     "worldgen": 166
    },
    "byActChange": {
     "1": {
-     "keep": 2131,
+     "keep": 2132,
      "hook": 73,
      "merge": 243,
      "hide": 410,
@@ -32243,13 +32231,13 @@
     "4": {
      "loot": 140,
      "merge": 98,
-     "recipe": 200,
-     "keep": 969,
+     "recipe": 199,
+     "keep": 970,
      "worldgen": 17,
      "hook": 25,
      "cut": 3,
      "hide": 94,
-     "gate": 113,
+     "gate": 112,
      "config": 14,
      "retag": 1
     },
@@ -32268,7 +32256,7 @@
     },
     "8": {
      "loot": 26,
-     "keep": 433,
+     "keep": 434,
      "recipe": 55,
      "gate": 150,
      "hide": 149,
@@ -32280,7 +32268,7 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5626
+     "cut": 5630
     },
     "0": {
      "hide": 1103,
@@ -32296,7 +32284,7 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1058,
+     "keep": 1057,
      "merge": 64,
      "hook": 48,
      "recipe": 154,
@@ -32450,7 +32438,7 @@
      "2": 26,
      "4": 248,
      "5": 13,
-     "1": 859,
+     "1": 860,
      "3": 60,
      "6": 1,
      "8": 17
@@ -32508,8 +32496,8 @@
      "6": 1,
      "10": 38,
      "8": 15,
-     "5": 36,
-     "1": 16,
+     "5": 37,
+     "1": 17,
      "4": 5,
      "3": 5,
      "7": 2,
@@ -32539,9 +32527,9 @@
     "gear": {
      "1": 175,
      "0": 312,
-     "4": 87,
-     "8": 43,
-     "3": 51,
+     "4": 88,
+     "8": 44,
+     "3": 50,
      "2": 49,
      "5": 49,
      "6": 20,
@@ -32596,7 +32584,7 @@
     },
     "letsdo": {
      "0": 1514,
-     "1": 400,
+     "1": 399,
      "4": 9,
      "3": 66,
      "2": 131,
@@ -32684,8 +32672,8 @@
      "1": 1
     },
     "undergarden": {
-     "4": 92,
-     "5": 12,
+     "4": 90,
+     "5": 11,
      "0": 1
     },
     "vanilla": {

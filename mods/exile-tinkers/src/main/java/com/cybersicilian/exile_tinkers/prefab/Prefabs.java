@@ -74,7 +74,7 @@ public final class Prefabs {
 
     /**
      * Immersive Armors' sets carried on as prefabs, Meadow's cut fur set (#1363, {@code modifier/FurLining}), and
-     * Hexalia's armour (#1497), drawn with Hexalia's own GeckoLib models. Each gimmick is a trait the pieces are born
+     * Hexalia's armour (#1497), drawn with Hexalia's own GeckoLib models, and Ice and Fire's (#2496). Each gimmick is a trait the pieces are born
      * with.
      */
     public static final List<Set> SETS = List.of(
@@ -84,15 +84,50 @@ public final class Prefabs {
             Set.worn("silkweave", "hexalia", prefixed("silkweave", HOOD)),
             Set.worn("moonweave", "hexalia", prefixed("moonweave", HOOD)),
             Set.worn("bogshade", "hexalia", Map.of(ArmorItem.Type.BOOTS, "bogshade_boots")),
-            Set.worn("ghostveil", "hexalia", Map.of(ArmorItem.Type.CHESTPLATE, "ghostveil")));
+            Set.worn("ghostveil", "hexalia", Map.of(ArmorItem.Type.CHESTPLATE, "ghostveil")),
+            // Ice and Fire's gear (#2496, tools/gen_iceandfire_prefabs.py), wearing its own models; one set per colour
+            iaf("dragonsteel_fire", "dragonsteel_fire_%s"), iaf("dragonsteel_ice", "dragonsteel_ice_%s"),
+            iaf("dragonsteel_lightning", "dragonsteel_lightning_%s"), iaf("dragonscale", "dragon_%s"),
+            iaf("sea_serpent", "sea_serpent_%s"), iaf("deathworm_red", "deathworm_red_%s"),
+            iaf("deathworm_white", "deathworm_white_%s"), iaf("deathworm_yellow", "deathworm_yellow_%s"),
+            iaf("troll_leather_forest", "forest_troll_leather_%s"), iaf("troll_leather_frost", "frost_troll_leather_%s"),
+            iaf("troll_leather_mountain", "mountain_troll_leather_%s"));
 
     /**
      * Prefab tools and weapons; the definition of the same name holds parts, stats, slots and born traits. Hexalia's
      * (#1497) draw with its own item models.
      */
-    public static final List<Tool> TOOLS = List.of(new Tool("athame", false), new Tool("briar_sickle", false),
-            new Tool("kelpweave_blade", false), new Tool("cinderhew", false), new Tool("rootshaper", false),
-            new Tool("thornbow", true));
+    public static final List<Tool> TOOLS = Stream.concat(
+            Stream.of(new Tool("athame", false), new Tool("briar_sickle", false), new Tool("kelpweave_blade", false),
+                    new Tool("cinderhew", false), new Tool("rootshaper", false), new Tool("thornbow", true)),
+            Stream.of("dragonsteel_fire_sword",
+                    "dragonsteel_fire_axe",
+                    "dragonsteel_fire_pickaxe",
+                    "dragonsteel_fire_shovel",
+                    "dragonsteel_fire_hoe",
+                    "dragonsteel_ice_sword",
+                    "dragonsteel_ice_axe",
+                    "dragonsteel_ice_pickaxe",
+                    "dragonsteel_ice_shovel",
+                    "dragonsteel_ice_hoe",
+                    "dragonsteel_lightning_sword",
+                    "dragonsteel_lightning_axe",
+                    "dragonsteel_lightning_pickaxe",
+                    "dragonsteel_lightning_shovel",
+                    "dragonsteel_lightning_hoe",
+                    "dragonbone_sword",
+                    "stymphalian_bird_dagger",
+                    "hippogryph_sword",
+                    "amphithere_macuahuitl",
+                    "ghost_sword",
+                    "tide_trident",
+                    "dread_sword",
+                    "dread_knight_sword",
+                    "dread_queen_sword",
+                    "troll_weapon_axe",
+                    "troll_weapon_hammer",
+                    "troll_weapon_column",
+                    "troll_weapon_trunk").map(n -> new Tool(n, false))).toList();
 
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileTinkers.MODID);
     private static final List<DeferredItem<? extends Item>> ITEMS_MADE = new ArrayList<>();
@@ -147,6 +182,15 @@ public final class Prefabs {
         out.put(ArmorItem.Type.LEGGINGS, legs);
         out.put(ArmorItem.Type.BOOTS, feet);
         return out;
+    }
+
+    /** An Ice and Fire armour set: its four pieces are named {@code pattern} with the slot name in place of %s. */
+    private static Set iaf(String set, String pattern) {
+        Map<ArmorItem.Type, String> pieces = new EnumMap<>(ArmorItem.Type.class);
+        for (ArmorItem.Type type : ModifiableArmorMaterial.ARMOR_TYPES) {
+            pieces.put(type, pattern.formatted(type.getName()));
+        }
+        return Set.worn(set, "iceandfire", pieces);
     }
 
     private static Map<ArmorItem.Type, String> prefixed(String set, Map<ArmorItem.Type, String> pieces) {

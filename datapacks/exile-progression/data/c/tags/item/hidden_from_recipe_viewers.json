@@ -37270,6 +37270,10 @@
       "required": false
     },
     {
+      "id": "meadow:wheelbarrow",
+      "required": false
+    },
+    {
       "id": "meadow:woodcutter",
       "required": false
     },
@@ -59786,6 +59790,10 @@
       "required": false
     },
     {
+      "id": "undergarden:catalyst",
+      "required": false
+    },
+    {
       "id": "undergarden:cloggrum_axe",
       "required": false
     },
@@ -59839,6 +59847,10 @@
     },
     {
       "id": "undergarden:cloggrum_sword",
+      "required": false
+    },
+    {
+      "id": "undergarden:crumbling_catalyst",
       "required": false
     },
     {

@@ -1,6 +1,19 @@
 {
   "values": [
     "exile_tinkers:athame",
-    "exile_tinkers:kelpweave_blade"
+    "exile_tinkers:kelpweave_blade",
+    "exile_tinkers:dragonsteel_fire_sword",
+    "exile_tinkers:dragonsteel_ice_sword",
+    "exile_tinkers:dragonsteel_lightning_sword",
+    "exile_tinkers:dragonbone_sword",
+    "exile_tinkers:stymphalian_bird_dagger",
+    "exile_tinkers:hippogryph_sword",
+    "exile_tinkers:amphithere_macuahuitl",
+    "exile_tinkers:ghost_sword",
+    "exile_tinkers:dread_sword",
+    "exile_tinkers:dread_knight_sword",
+    "exile_tinkers:dread_queen_sword",
+    "exile_tinkers:troll_weapon_column",
+    "exile_tinkers:troll_weapon_trunk"
   ]
 }

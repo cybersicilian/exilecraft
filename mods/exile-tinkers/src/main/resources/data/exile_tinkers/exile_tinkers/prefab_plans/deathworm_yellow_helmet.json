@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:deathworm_yellow_helmet",
+  "act": 2,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:helmet_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:deathworm_chitin_yellow"
+    },
+    {
+      "item": "iceandfire:deathworm_chitin_yellow"
+    },
+    {
+      "item": "iceandfire:deathworm_chitin_yellow"
+    }
+  ]
+}

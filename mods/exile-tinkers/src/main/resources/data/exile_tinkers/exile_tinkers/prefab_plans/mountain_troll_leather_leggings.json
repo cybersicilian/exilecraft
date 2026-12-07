@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:mountain_troll_leather_leggings",
+  "act": 3,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:leggings_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:troll_leather_mountain"
+    },
+    {
+      "item": "iceandfire:troll_leather_mountain"
+    },
+    {
+      "item": "iceandfire:troll_leather_mountain"
+    }
+  ]
+}

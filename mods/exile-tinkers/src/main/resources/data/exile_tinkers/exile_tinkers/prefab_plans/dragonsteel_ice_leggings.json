@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:dragonsteel_ice_leggings",
+  "act": 8,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:leggings_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:dragonsteel_ice_ingot"
+    },
+    {
+      "item": "iceandfire:dragonsteel_ice_ingot"
+    },
+    {
+      "item": "iceandfire:ice_dragon_blood"
+    }
+  ]
+}

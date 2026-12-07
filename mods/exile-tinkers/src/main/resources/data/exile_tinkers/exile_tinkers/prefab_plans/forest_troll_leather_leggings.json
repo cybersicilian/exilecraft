@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:forest_troll_leather_leggings",
+  "act": 3,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:leggings_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "iceandfire:troll_leather_forest"
+    },
+    {
+      "item": "iceandfire:troll_leather_forest"
+    },
+    {
+      "item": "iceandfire:troll_leather_forest"
+    }
+  ]
+}
