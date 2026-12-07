@@ -6512,5 +6512,8 @@
   "exile_core.deep_bore.panel.why.no_lens": "No lens: set a cut gem in the lens to pick an ore",
   "exile_core.deep_bore.panel.why.boring": "Boring",
   "exile_core.goggles.power": "Power: %s",
-  "exile_core.goggles.per_km": "Uses %s per km at %s km/h"
+  "exile_core.goggles.per_km": "Uses %s per km at %s km/h",
+  "exile_core.ledger.click_making": "Click: what makes it",
+  "exile_core.ledger.history.site_mark": "Click: mark its site with a beam",
+  "exile_core.ledger.history.site_unmark": "Click: put its beam out"
 }

@@ -1,13 +1,17 @@
 package com.cybersicilian.exile_core.ledger.client;
 
+import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
 import com.cybersicilian.exile_core.recipes.Thing;
 import java.util.List;
 import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
 /** The Ledger's recipe pages, opened from anywhere over whatever screen is open, and back to it when the Ledger closes. */
 public final class LedgerRecipes {
@@ -21,6 +25,13 @@ public final class LedgerRecipes {
 
     /** Some recipes of a kind. */
     public static void show(PageKind kind, List<Leaf> leaves) { if (!leaves.isEmpty()) ledger().recipes(kind, leaves); }
+
+    /** A click that opens what makes a stack a page draws, so a thing shown is one click from its recipe (#2554); null for an empty stack. */
+    @Nullable
+    public static Runnable making(ItemStack stack) { return stack.isEmpty() ? null : () -> show(ItemThing.of(stack).times(1), Look.MAKING); }
+
+    /** The tip line under such a thing that says what the click does. */
+    public static Component makingTip() { return Component.translatable("exile_core.ledger.click_making").withStyle(ChatFormatting.GRAY); }
 
     public static void catalogue() { ledger().turnTo(LedgerScreen.Spread.CATALOGUE, null); }
 

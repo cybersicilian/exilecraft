@@ -138,7 +138,7 @@ final class ProcessesPage {
 
     private static int icon(LedgerCtx c, ItemStack s, int x, int y) {
         c.g().renderItem(s, x, y);
-        c.hot().add(x, y, 16, 16, null, List.of(s.getHoverName()));
+        c.hot().add(x, y, 16, 16, LedgerRecipes.making(s), List.of(s.getHoverName(), LedgerRecipes.makingTip()));
         return x + ICON;
     }
 

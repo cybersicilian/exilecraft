@@ -94,7 +94,9 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
 Ian, 2026-12-06: "I really would like more functional UIs in general." If a screen shows something the player would act
 on, the act is one click from where it shows: a stalled machine's row opens its panel, a recipe becomes a plan. A
 machine (formed, a station or a room) has a control part that stands as a plate in the world for a glance and opens a
-Dusk panel (docs/multiblock-look-and-panels.md, #2552). The audit of today's screens is #2554.
+Dusk panel (docs/multiblock-look-and-panels.md, #2552). A thing drawn on a Ledger page opens what makes it
+(`LedgerRecipes.making`), and a place it names can carry the Works beam. Check a new screen against the audit table in
+docs/multiblock-look-and-panels.md § The audit (#2554) and add its row.
 
 ## Plain words
 

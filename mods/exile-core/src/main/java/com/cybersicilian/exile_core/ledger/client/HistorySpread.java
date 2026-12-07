@@ -8,16 +8,20 @@ import com.cybersicilian.exile.rules.annals.EventSort;
 import com.cybersicilian.exile.rules.annals.Timeline;
 import com.cybersicilian.exile_core.ledger.HistoryPage;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
+import com.cybersicilian.exile_core.multiblock.works.client.WorksBeam;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * The Ledger's History spread (docs/history-skill.md): one timeline across both pages, what happened here above the line
@@ -133,15 +137,31 @@ final class HistorySpread {
             HistoryPage.Row r = rows.get(i);
             List<FormattedCharSequence> lines = c.font().split(text(r), w() - 2);
             if (y + lines.size() * 9 > foot && y > top) break;
+            int from = y;
             for (FormattedCharSequence line : lines) {
                 if (y + 9 > foot) break;
                 c.g().drawString(c.font(), line, x, y, r.known() ? INK : RESONANT, false);
                 y += 9;
             }
+            if (r.trail()) site(c, r, x, from, y - from);
             y += 4;
         }
         search.scroll(here ? 0 : 1).arrows(c.g(), c.font(), x, foot + 2, Math.max(1, i - first), c.hot());
         if (i < rows.size()) c.text(tr("history.more", rows.size() - i), x + 44, foot + 2, FADED);
+    }
+
+    /**
+     * A trail's row is one click from going there (#2554): the click stands the Works beam (a gilt column for you alone) on
+     * the site, at its ground where the land is loaded and at your height where it isn't; a second click puts it out.
+     */
+    private static void site(LedgerCtx c, HistoryPage.Row r, int x, int y, int h) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null || h <= 0) return;
+        int ground = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, r.x(), r.z());
+        GlobalPos at = GlobalPos.of(mc.level.dimension(), new BlockPos(r.x(), ground > mc.level.getMinBuildHeight() ? ground : mc.player.getBlockY(), r.z()));
+        boolean on = WorksBeam.marked(at);
+        if (on) c.g().fill(x - 3, y, x - 2, y + h - 1, GOLD);
+        c.hot().add(x, y, w(), h, () -> WorksBeam.toggle(at), List.of(tr(on ? "history.site_unmark" : "history.site_mark")));
     }
 
     /** A known event's own line; a glimpsed one's year and sort, and which way it lies for a historian on its trail. */

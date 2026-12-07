@@ -166,6 +166,47 @@ head, seen through walls, for that player alone (`bestiary/client/BestiaryTrack`
 ([#753](https://github.com/cybersicilian/exilecraft/issues/753)); its assign control lands with it, and meanwhile the
 Command Post roster assigns.
 
+#### The audit (2026-12-07, [#2554](https://github.com/cybersicilian/exilecraft/issues/2554))
+
+Every Exile screen and Ledger page, asked one question: does what it shows sit one click from its act? A thing drawn
+on a Ledger page opens what makes it through one seam, `LedgerRecipes.making(stack)` with the tip line
+`LedgerRecipes.makingTip()`; a place goes to the Works beam (`WorksBeam.toggle`).
+
+| Screen or page | Shows | Its control | State |
+|---|---|---|---|
+| Creation | species, background, looks, points | every pick edits in place | holds |
+| Register (world list) | characters | Wake and Retire on each row | holds |
+| Look | the look kit | each part edits in place | holds |
+| Exile inventory | slots, blocked slots | a blocked slot says what opens it; the Ledger button | holds |
+| Pack inventory | the pack's slots | the slots | holds |
+| Hold (vehicle) | load, weight | the rows are the hold | holds |
+| Shop | wares and prices | a tile trades | holds |
+| Pocket (pickpocket) | their pockets | a slot takes | holds |
+| Lock pick | the pins | the pick | holds |
+| Talk | lines | numbered answers | holds |
+| Name tag, House name | the name | the field | holds |
+| Trial | the fight record | copy | holds |
+| Deck crossing | the crossing | nothing to act on | holds |
+| Tactical (Command Post) | the roster | assign on each row | holds |
+| Atlas | landmarks | a list row brings its place to the middle | holds |
+| Letter | the letter | none: a letter can't be answered yet | filed: answering is [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) |
+| Reckoning Board | the next boss | none: no way to find or track it | open (see the report on #2554) |
+| Ledger: Recipes, Plan | recipes, goals | Plan, pin, more and less | holds (#2555) |
+| Ledger: Bestiary | creatures | the eye tracks | holds (#2555) |
+| Ledger: Keys, Packs, Game, Settings | settings | edit in place | holds |
+| Ledger: Works | machines | a row opens the panel or marks the machine | holds (#2553) |
+| Ledger: Brews | brews | bookmark, brew, card | holds |
+| Ledger: Company | members | a member opens | holds |
+| Ledger: Diary | days, places | a place opens the Places page | holds |
+| Ledger: Library | books | reread | holds |
+| Ledger: Self, Growth | attributes, perks | the draft link; Growth holds the picks | holds |
+| Ledger: Body | a sickness's cure | was a drawn item; now a click opens what makes it (not the town healer, who is found) | fixed |
+| Ledger: Home room | furnishings, "one more would" | was a tooltip; now each piece, and each missing one, opens what makes it | fixed |
+| Ledger: Processes | inputs, outputs, stations | was a tooltip; now each opens what makes it | fixed |
+| Ledger: History | which way a trailed site lies | was words; now a click stands the beam on the site | fixed |
+| Ledger: Meals | what a meal gives | none needed: it is a record | holds |
+| Ledger: town page | workers | not built | filed: [#753](https://github.com/cybersicilian/exilecraft/issues/753) |
+
 ## What this changes in earlier rules
 
 - docs/multiblocks.md § Rules held: "no screen" becomes "parts for the hand verbs, the control part for the panel".

@@ -199,7 +199,7 @@ final class HomeRoomPage {
         if (p.count() > 1) g.renderItemDecorations(c.font(), stack, x + 1, y + 1, Integer.toString(p.count()));
         Component kind = tr("piece", kind(p.category()), p.count()).copy().withStyle(ChatFormatting.GOLD);
         if (p.aesthetic()) {
-            c.hot().add(x, y, SLOT, SLOT, null, List.of(kind));
+            c.hot().add(x, y, SLOT, SLOT, LedgerRecipes.making(stack), List.of(kind, LedgerRecipes.makingTip()));
             return;
         }
         String adds = HomePage.figure(p.adds());
@@ -208,8 +208,8 @@ final class HomeRoomPage {
             String next = "+" + HomePage.figure(p.next());
             g.drawString(c.font(), next, x + (SLOT - c.font().width(next)) / 2 + 1, y + SLOT + 11, GOLD, false);
         }
-        c.hot().add(x, y, SLOT, CELL_H - 2, null, List.of(kind, tr("piece_adds", figure(p.adds())),
-                tr(p.next() < 0.05 ? "piece_full" : "piece_next", figure(p.next())).copy().withStyle(ChatFormatting.GRAY)));
+        c.hot().add(x, y, SLOT, CELL_H - 2, LedgerRecipes.making(stack), List.of(kind, tr("piece_adds", figure(p.adds())),
+                tr(p.next() < 0.05 ? "piece_full" : "piece_next", figure(p.next())).copy().withStyle(ChatFormatting.GRAY), LedgerRecipes.makingTip()));
     }
 
     /** A kind the room is without: its place dashed, the thing faint in it. */
@@ -222,8 +222,9 @@ final class HomeRoomPage {
         HomePage.dashed(g, x, y, SLOT, SLOT);
         g.pose().popPose();
         Component none = tr("piece_none", kind(category)).copy().withStyle(ChatFormatting.GOLD);
-        c.hot().add(x, y, SLOT, SLOT, null, RoomScore.AESTHETIC.contains(category) ? List.of(none)
-                : List.of(none, tr("piece_first").copy().withStyle(ChatFormatting.GRAY)));
+        ItemStack want = new ItemStack(item);   // the missing piece is one click from what makes it (#2554)
+        c.hot().add(x, y, SLOT, SLOT, LedgerRecipes.making(want), RoomScore.AESTHETIC.contains(category) ? List.of(none, LedgerRecipes.makingTip())
+                : List.of(none, tr("piece_first").copy().withStyle(ChatFormatting.GRAY), LedgerRecipes.makingTip()));
     }
 
     /** What the furnishings are multiplied by (the room's size and light), how much of its walls is worked, and what litter takes off. */
