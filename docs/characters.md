@@ -322,18 +322,25 @@ point. At most two boons and two flaws. A flaw must act in play (no text-only fl
 Each has one verb and one price (README rule 1: one job; rule 2: verbs, not numbers), and verb less price is worth one
 trait point, the Human's (§ Boons and flaws).
 
+**Names are each people's own word for itself** (Ian, 6 Dec 2026: "I want every race to have a name like the
+Umvuthana"). A species' `name` in `species.json` (and its dialogue tag) is that word, coined in its tongue's sounds
+where it has one (Warren, Cinderspeech, Deepsong, Between-speech, Hollowtongue, Vigil, the Order's Cant) and in its
+culture's manner otherwise; its `text` says plainly what it is. Ids never change, so saves, code and data keep the old
+English ids (`smallfolk`, `tidekin`), and the code's comments still call species by them. The tables below give both.
+A kin race takes its people's word, not the faction's English name (the Skitchiki are kin of the Kobolds).
+
 | Species | Verb | Price | People |
 |---|---|---|---|
-| Human | Many hands: one more trait point | none | settler |
-| Smallfolk | Small: half height, upright through one-block gaps, at a full-sized run | Grazer: meat and fish make them sick | settler |
-| Wrought | Riveted: never takes lung, pressure or wound sickness | Heavy in water (swim speed −60%) | artificer |
-| Mosskin | Sun-fed: daylight under open sky slowly fills calories | Kindling: once alight, burns until in water or crouched 2 seconds | settler |
-| Tidekin | Gills: breathe under water, swim +50% | Dries out: after twenty minutes dry, slow and weak until wet | settler |
-| Starborn | Light-bodied: falls slower, lands softer | Tossed about: blows throw them twice as far | starwatch |
-| Duskfolk | Darksight: sees in the dark with no sky overhead | Sun-sapped: weak in open daylight | settler |
-| Cinderborn | Fireproof: flame, embers and magma never burn (lava does) | Doused: weak and slow while wet | settler |
-| Graven | Stone-fleshed: no poison, wither, wound sickness or knockback | Earthbound: can hardly jump, steps up a block instead | artificer |
-| Shardborn | Drinks magic: half of what magic would do fills Resonance | Lit from within: above half Resonance they glow, and foes notice them from twice as far | starwatch |
+| Anharu (`human`) | Many hands: one more trait point | none | settler |
+| Tukkuwa (`smallfolk`) | Small: half height, upright through one-block gaps, at a full-sized run | Grazer: meat and fish make them sick | settler |
+| Ferrovanti (`wrought`) | Riveted: never takes lung, pressure or wound sickness | Heavy in water (swim speed −60%) | artificer |
+| Bryothani (`mosskin`) | Sun-fed: daylight under open sky slowly fills calories | Kindling: once alight, burns until in water or crouched 2 seconds | settler |
+| Naluwai (`tidekin`) | Gills: breathe under water, swim +50% | Dries out: after twenty minutes dry, slow and weak until wet | settler |
+| Sirvaelan (`starborn`) | Light-bodied: falls slower, lands softer | Tossed about: blows throw them twice as far | starwatch |
+| Vashkuni (`duskfolk`) | Darksight: sees in the dark with no sky overhead | Sun-sapped: weak in open daylight | settler |
+| Tazhrani (`cinderborn`) | Fireproof: flame, embers and magma never burn (lava does) | Doused: weak and slow while wet | settler |
+| Saxumen (`graven`) | Stone-fleshed: no poison, wither, wound sickness or knockback | Earthbound: can hardly jump, steps up a block instead | artificer |
+| Kyrellis (`shardborn`) | Drinks magic: half of what magic would do fills Resonance | Lit from within: above half Resonance they glow, and foes notice them from twice as far | starwatch |
 
 Duskfolk were called Delvers until 1 Dec 2026; "the delver" is the kobolds' envoy.
 
@@ -341,22 +348,22 @@ Duskfolk were called Delvers until 1 Dec 2026; "the delver" is the kobolds' envo
 
 | Species | Verb | Price | People |
 |---|---|---|---|
-| Grimalkin | Nine lives: the first nine blows that would kill you leave you at one heart instead | Cat-boned: no chest or leg armour fits you | settler |
-| Aerieborn | Wings: you glide as on an elytra, with none worn | Hollow-boned: no chest armour fits over wings | starwatch |
-| Marshling | Leap: you jump two blocks high and a long way, and land soft | Ungainly: you walk a fifth slower | settler |
-| Aurochs | Horns: whoever strikes you up close is butted back and hurt | Crowned: no helm fits over horns | settler |
-| Coilkin | Coils: a foe you strike up close is held fast for a moment | Legless: no leggings or boots fit you | starwatch |
-| Drakekin | Breath: sneak and use an empty hand to breathe a cone of flame, once in thirty seconds | Cold-blooded: under open sky where snow falls you are slow and weak | hollowed |
-| Mantlefolk | Eight arms: all six accessory slots are open to you from the start | Soft-bodied: no armour but a helm fits you | settler |
-| Myrmid | Mandibles: bare hands dig as a stone pick and shovel do, as iron from level 15 and diamond from 35 | Set pace: nothing hastens you, slows you or moves you from place to place by magic | artificer |
-| Barrowkin | Unfed: you never hunger or starve | Dry: no brew can be drunk, and no meal gives you hearts or experience | starwatch |
-| Gravewoken | Fed by death: each kill mends your wounds | Unmendable: no medicine, brew or spell heals you | hollowed |
-| Smokeborn | Blood-fire: when your Resonance runs below a quarter, your hearts burn into it, never past half | Guttering: your Resonance never refills by itself | starwatch |
-| Fellborn | Turning blood: a boon wakes in you at character levels 10, 25 and 45 | Tainted: a flaw wakes in you at levels 10 and 45 | hollowed |
-| Fenhulk | Knitting flesh: your wounds close by themselves, slowly, while you are fed | Bottomless: calories burn twice as fast | settler |
-| Torfolk | Towering: a quarter taller than a settler, you reach a block further with tools and blows | Too big: no animal can carry you, and you go through a two-block doorway only crouching | hollowed |
-| Scentfolk | Keen nose: crouch still a moment, and living things within sixteen blocks show through walls | Thunder-shy: thunder overhead leaves you slow and weak unless you have a roof over you | settler |
-| Runehand | Rune-hand: the enchanting table, the anvil, and reforging and augmenting cost you no Resonance | Tomeless: you can cast no spell from a tome | artificer |
+| Mirrauva (`grimalkin`) | Nine lives: the first nine blows that would kill you leave you at one heart instead | Cat-boned: no chest or leg armour fits you | settler |
+| Avellari (`aerieborn`) | Wings: you glide as on an elytra, with none worn | Hollow-boned: no chest armour fits over wings | starwatch |
+| Okwaruba (`marshling`) | Leap: you jump two blocks high and a long way, and land soft | Ungainly: you walk a fifth slower | settler |
+| Adharcan (`aurochs`) | Horns: whoever strikes you up close is butted back and hurt | Crowned: no helm fits over horns | settler |
+| Siurathi (`coilkin`) | Coils: a foe you strike up close is held fast for a moment | Legless: no leggings or boots fit you | starwatch |
+| Wyrgnath (`drakekin`) | Breath: sneak and use an empty hand to breathe a cone of flame, once in thirty seconds | Cold-blooded: under open sky where snow falls you are slow and weak | hollowed |
+| Takorani (`mantlefolk`) | Eight arms: all six accessory slots are open to you from the start | Soft-bodied: no armour but a helm fits you | settler |
+| Myrmekari (`myrmid`) | Mandibles: bare hands dig as a stone pick and shovel do, as iron from level 15 and diamond from 35 | Set pace: nothing hastens you, slows you or moves you from place to place by magic | artificer |
+| Ossuvael (`barrowkin`) | Unfed: you never hunger or starve | Dry: no brew can be drunk, and no meal gives you hearts or experience | starwatch |
+| Morghrakt (`gravewoken`) | Fed by death: each kill mends your wounds | Unmendable: no medicine, brew or spell heals you | hollowed |
+| Kapnossa (`smokeborn`) | Blood-fire: when your Resonance runs below a quarter, your hearts burn into it, never past half | Guttering: your Resonance never refills by itself | starwatch |
+| Vrenkhast (`fellborn`) | Turning blood: a boon wakes in you at character levels 10, 25 and 45 | Tainted: a flaw wakes in you at levels 10 and 45 | hollowed |
+| Ogwamba (`fenhulk`) | Knitting flesh: your wounds close by themselves, slowly, while you are fed | Bottomless: calories burn twice as fast | settler |
+| Hragtorvi (`torfolk`) | Towering: a quarter taller than a settler, you reach a block further with tools and blows | Too big: no animal can carry you, and you go through a two-block doorway only crouching | hollowed |
+| Hundavar (`scentfolk`) | Keen nose: crouch still a moment, and living things within sixteen blocks show through walls | Thunder-shy: thunder overhead leaves you slow and weak unless you have a roof over you | settler |
+| Runakkar (`runehand`) | Rune-hand: the enchanting table, the anvil, and reforging and augmenting cost you no Resonance | Tomeless: you can cast no spell from a tome | artificer |
 
 How some of them work: the nine lives are counted on the character and never come back; breath is a six-block cone (30 s);
 coils hold for a second and a half and never hold a boss; a butt has a second's rest; the smoke's hearts burn down to half and no further; the set pace
@@ -371,14 +378,14 @@ Their verbs are new; their prices reuse levers other species and flaws already h
 
 | Species | Verb | Price | People |
 |---|---|---|---|
-| Shellback | Shell: arrows, bolts and thrown things do you half harm | Plodding: you walk a fifth slower | settler |
-| Sporeling | Spore puff: foes that strike you up close are blinded and slowed for 2 seconds | Dries out: twenty minutes without water or rain leave you slow and weak until you are wet | settler |
-| Floekin | Frost-fat: frost and powder snow never hurt you | Overheats: in hot lands under open sky by day, you are slow and weak | settler |
-| Capran | Sure-hoofed: you walk straight up one-block steps | Bleater: foes notice you from half again as far | settler |
-| Ursan | Hibernate: a night's sleep mends all your wounds | Bottomless: calories burn twice as fast | settler |
-| Gnawling | Vermin-kin: silverfish, endermites, rats and cave spiders leave you be unless struck | Plague-bitten: wounds get infected twice as fast | settler |
-| Possumkin | Play dead: crouch still under half health and foes lose sight of you | Skittish: a hit of 3 hearts or more knocks what you hold out of your hand | settler |
-| Ringtail | Light paws: you move at a crouch as fast as you walk | Night creature: open daylight weakens you | settler |
+| Kelonari (`shellback`) | Shell: arrows, bolts and thrown things do you half harm | Plodding: you walk a fifth slower | settler |
+| Mykoreth (`sporeling`) | Spore puff: foes that strike you up close are blinded and slowed for 2 seconds | Dries out: twenty minutes without water or rain leave you slow and weak until you are wet | settler |
+| Kalvekki (`floekin`) | Frost-fat: frost and powder snow never hurt you | Overheats: in hot lands under open sky by day, you are slow and weak | settler |
+| Aigethri (`capran`) | Sure-hoofed: you walk straight up one-block steps | Bleater: foes notice you from half again as far | settler |
+| Arktunni (`ursan`) | Hibernate: a night's sleep mends all your wounds | Bottomless: calories burn twice as fast | settler |
+| Tikkarusi (`gnawling`) | Vermin-kin: silverfish, endermites, rats and cave spiders leave you be unless struck | Plague-bitten: wounds get infected twice as fast | settler |
+| Wapossi (`possumkin`) | Play dead: crouch still under half health and foes lose sight of you | Skittish: a hit of 3 hearts or more knocks what you hold out of your hand | settler |
+| Aroquani (`ringtail`) | Light paws: you move at a crouch as fast as you walk | Night creature: open daylight weakens you | settler |
 
 How they work: the shell halves anything in `#minecraft:is_projectile`; a spore puff blinds and slows the striker for
 2 seconds (every 3 s), and a mob loses its target; overheating is a biome hotter than 1.0 (deserts, savannas,
@@ -392,15 +399,15 @@ body trait, and its price is how townsfolk first take it.
 
 | Species | Kin of | Verb: kinship and | Price: townsfolk start at |
 |---|---|---|---|
-| Deep One | Deep Ones (open) | digs under water as fast as on land | −20, uneasy |
-| Kobold | Kobolds (open) | foes notice you from half as far | −20, uneasy |
+| Glumoolan (`deep_one`) | Deep Ones (open) | digs under water as fast as on land | −20, uneasy |
+| Skitchiki (`kobold`) | Kobolds (open) | foes notice you from half as far | −20, uneasy |
 | Umvuthana | Umvuthana (open) | crouching still in daylight slowly heals it and everyone within 6 blocks | −30, wary |
-| Piglin | Cinder Host (locked) | sprinting into a foe gores and throws it, every 5 s | −50, wary |
-| Endling | Gleaning (locked) | sneak and use an empty hand: blinks up to 10 blocks, every 30 s | −50, wary |
-| Illager | Hollowed (locked) | its blows finish any common foe left under a fifth of its health | −60, hostile |
+| Grobrunka (`piglin`) | Cinder Host (locked) | sprinting into a foe gores and throws it, every 5 s | −50, wary |
+| Xeiveshi (`endling`) | Gleaning (locked) | sneak and use an empty hand: blinks up to 10 blocks, every 30 s | −50, wary |
+| Vragdokkar (`illager`) | Hollowed (locked) | its blows finish any common foe left under a fifth of its health | −60, hostile |
 
 The Hush and the Biters have no playable race: they are not peoples. Older species have small likings of their own:
-Tidekin +10 with the Deep Ones' envoy, Mosskin +10 with the Umvuthana's, Duskfolk and Graven +10 with the kobolds'.
+Naluwai (`tidekin`) +10 with the Deep Ones' envoy, Bryothani (`mosskin`) +10 with the Umvuthana's, Vashkuni (`duskfolk`) and Saxumen (`graven`) +10 with the kobolds'.
 
 Each species has a palette of its own on the Look page (below); and the parts it alone can wear.
 
@@ -410,8 +417,8 @@ A species' `regard` is how a people takes a stranger of that species before anyt
 (`Relationship.firstImpression`, −100..100). Townsfolk judge by the `townsfolk` key; a faction's envoy judges by its
 faction's id (`Relationship.people`, set by Exile Legends), and a species' kin faction is +25 (friendly) unless it
 says otherwise. A feeling starts at the first impression, every deed moves it from there as before, and the daily
-drift fades it back to the first impression instead of to neutral: a Piglin can win a town over, but strangers there
-still start wary. An Illager starts below wary, so shops refuse them until a gift, courting, relief or an escort lifts
+drift fades it back to the first impression instead of to neutral: a Grobrunka can win a town over, but strangers there
+still start wary. A Vragdokkar starts below wary, so shops refuse them until a gift, courting, relief or an escort lifts
 that person past −50 (Ian, 1 Dec 2026, by card: prejudice doubled from the first draft). A town's standing for a character (`Settlement.standing`) averages these feelings, so a town of
 strangers starts where the species' prejudice puts it.
 
