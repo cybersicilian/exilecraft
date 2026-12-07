@@ -90,6 +90,6 @@ public final class RoomSummaries {
         }
         int light = room.interior().isEmpty() ? 0 : (int) (lightSum / room.interior().size());
         return new RoomSummary(room.volume(), furniture, hints, materials, work, light, room.windows(),
-                room.doors().size(), crops, climate.effects(room, crops));
+                room.doorCount(), crops, climate.effects(room, crops));
     }
 }

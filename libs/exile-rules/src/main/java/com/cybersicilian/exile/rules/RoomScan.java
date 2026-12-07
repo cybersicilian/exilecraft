@@ -25,6 +25,17 @@ public final class RoomScan {
         public int volume() { return interior.size(); }
 
         public int windows() { return windowCells.size(); }
+
+        /**
+         * Doors into the room, each once whatever its height: a door cell counts only when the cell below it is not a
+         * door too, so a two-high door is one door (a stacked column of door cells is one opening).
+         */
+        public int doorCount() {
+            Set<Pos> cells = new HashSet<>(doors);
+            int n = 0;
+            for (Pos d : cells) if (!cells.contains(d.offset(0, -1, 0))) n++;
+            return n;
+        }
     }
 
     public record Placed(Pos pos, FurnitureSpec spec) {}
