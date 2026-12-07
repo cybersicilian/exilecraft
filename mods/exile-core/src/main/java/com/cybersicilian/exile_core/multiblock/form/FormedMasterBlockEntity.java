@@ -20,6 +20,8 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.TickTask;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -116,6 +118,20 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         if (unforming) return;
         FormBehaviours.of(definition).filter(FormedBehaviour::ticks).ifPresent(b -> b.serverTick(this));
         if (level != null && Math.floorMod(level.getGameTime() + worldPosition.asLong(), MachinePlates.REFRESH_TICKS) == 0) MachinePlates.refresh(this);
+    }
+
+    /**
+     * A machine formed before its definition named a control part, or before plates existed, gets its plate as it
+     * loads (#2588), not only when it forms or ticks: a machine with no ticker would otherwise keep none until re-formed.
+     * Read on the next tick, not in the middle of loading its chunk.
+     */
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (!(level instanceof ServerLevel server) || definition.equals(UNFORMED)) return;
+        server.getServer().tell(new TickTask(server.getServer().getTickCount(), () -> {
+            if (!isRemoved() && !unforming && knownLayout().isPresent()) MachinePlates.refresh(this);
+        }));
     }
 
     /** Every replaced cell, a block wider (a formed model may stand proud of its frame). */

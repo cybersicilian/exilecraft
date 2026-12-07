@@ -76,7 +76,14 @@ greenhouse (plate on the stove; Hold banks the stove, Vent opens the roof) and t
 door; Take picks most-cured or cured-only for an empty hand). In Flow a click takes a stack, a right-click puts in the
 main-hand stack, a shift-click locks a slot; in Recipe a click picks, a right-click moves earlier, a shift-click holds
 (`MachinePanels.TAKE`...`RAISE`, each machine answering in `MachinePanelSource.act`). IE's kept machines are not
-FormedMachines, so they need their own host for the plate and panel ([#2588](https://github.com/cybersicilian/exilecraft/issues/2588)); the host interface below is ready for it.
+FormedMachines, so they have their own host ([#2588](https://github.com/cybersicilian/exilecraft/issues/2588),
+`compat/ie/IeFurnacePanel`): the **coke oven, blast furnace and improved blast furnace** carry a plate on the block a
+hammer forms them from (the middle of the front) and open the panel from it. Their gauges are progress, the creosote
+tank (coke oven) or the fuel's burn (blast furnaces), and the output; Flow takes and puts their stacks; Run/Hold and the
+redstone rule stop IE's tick where it is (`MultiblockMasterPanelMixin`); Upgrades read the furnace's own blocks. A block
+entity host's plate lives in the synced `exile_core:machine_plate` attachment (`BlockPlates`) and is drawn by
+`HostPlateRenderer`. A formed machine reads its plate again as it loads, so one formed before its definition named a
+control part gets a plate without re-forming. The excavator and sample drill have no panel yet.
 
 Crew ([#2583](https://github.com/cybersicilian/exilecraft/issues/2583)): a machine's crew works its **work cell**, the
 first kept cell that is a station (the kiln's hatch, the bloomery's hearth; `MachinePanelSource.workCell` may name

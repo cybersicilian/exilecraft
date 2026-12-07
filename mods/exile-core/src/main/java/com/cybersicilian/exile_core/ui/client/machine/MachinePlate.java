@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
@@ -49,13 +50,20 @@ public final class MachinePlate {
     /** Draws the plate; the pose is at the controller cell's corner, world axes (the master renderer's). */
     public static void draw(FormedMasterBlockEntity be, PoseStack pose, MultiBufferSource buffers) {
         Optional<MachinePlates.Plate> found = MachinePlates.of(be.data());
+        if (found.isPresent() && be.getLevel() != null) draw(be.getLevel(), be.getBlockPos(), found.get(), pose, buffers);
+    }
+
+    /**
+     * Draws a plate whose control cell is an offset from {@code origin}; the pose is at {@code origin}'s corner, world
+     * axes. A formed machine's renderer and the block entity hosts' plates (#2588, {@link HostPlateRenderer}) share it.
+     */
+    public static void draw(Level level, BlockPos origin, MachinePlates.Plate plate, PoseStack pose, MultiBufferSource buffers) {
         Minecraft mc = Minecraft.getInstance();
-        if (found.isEmpty() || be.getLevel() == null || mc.options.hideGui) return;
-        MachinePlates.Plate plate = found.get();
-        BlockPos at = be.getBlockPos().offset(plate.control());
+        if (mc.options.hideGui) return;
+        BlockPos at = origin.offset(plate.control());
         Vec3 eye = mc.gameRenderer.getMainCamera().getPosition();
         if (eye.distanceToSqr(Vec3.atCenterOf(at)) > SEEN * SEEN) return;
-        int light = LevelRenderer.getLightColor(be.getLevel(), at.relative(plate.face()));
+        int light = LevelRenderer.getLightColor(level, at.relative(plate.face()));
         float lit = 0.35f + 0.65f * Math.max(LightTexture.block(light), LightTexture.sky(light) * skyShare(mc)) / 15f;
         Look look = look(plate.era());
 

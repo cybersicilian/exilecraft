@@ -56,6 +56,7 @@ public final class MachinePanelScreen extends Screen {
     /** Client init: the panels the server sends open here. */
     public static void install() {
         MachinePanels.onShow = MachinePanelScreen::show;
+        HostPlateRenderer.install();   // plates on other mods' machines (#2588)
     }
 
     static void show(MachinePanel p) {

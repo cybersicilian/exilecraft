@@ -53,6 +53,7 @@
     "ie.FurnaceHandlerUpgradesMixin",
     "ie.SampleDrillUpgradesMixin",
     "ie.CoresampleRichnessMixin",
+    "ie.MultiblockMasterPanelMixin",
     "tfmg.TfmgTimerUpgradesMixin",
     "create.RotationPropagatorMixin",
     "create.KineticStressMixin",
