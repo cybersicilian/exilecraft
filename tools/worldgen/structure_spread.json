@@ -54,8 +54,8 @@
   "minecraft:overworld": {
    "convert": 4,
    "keep": 93,
-   "skip": 102,
-   "thin": 180
+   "skip": 103,
+   "thin": 179
   },
   "minecraft:the_end": {
    "keep": 41,
@@ -76,7 +76,7 @@
    "keep": 4
   },
   "unknown": {
-   "skip": 18
+   "skip": 19
   }
  },
  "written": [
@@ -105,7 +105,6 @@
   "datapacks/exile-world/data/additionalstructures/worldgen/structure_set/totems.json",
   "datapacks/exile-world/data/additionalstructures/worldgen/structure_set/underground_bases.json",
   "datapacks/exile-world/data/additionalstructures/worldgen/structure_set/underground_structures.json",
-  "datapacks/exile-world/data/ae2/worldgen/structure_set/meteorite.json",
   "datapacks/exile-world/data/alexscaves/worldgen/structure_set/abyssal_ruins.json",
   "datapacks/exile-world/data/alexscaves/worldgen/structure_set/acid_pit.json",
   "datapacks/exile-world/data/alexscaves/worldgen/structure_set/cake_cave.json",
@@ -369,7 +368,7 @@
   {"set": "additionalstructures:villager_structures", "source": "jar:AdditionalStructures-1.21-(v.6.3.2-NEO).jar", "placement": "minecraft:random_spread", "spacing": 30, "separation": 10, "frequency": 1.0, "dimension": "mixed", "dimensions": ["minecraft:overworld", "minecraft:the_nether"], "annulus_by_dimension": {"minecraft:overworld": [724, 10019], "minecraft:the_nether": [48, 1252]}, "attempts_by_dimension": {"minecraft:overworld": 547.61, "minecraft:the_nether": 21.34}, "decision": "skip", "reason": "spans minecraft:overworld and minecraft:the_nether"},
   {"set": "additionalstructures:wall_ruins", "source": "jar:AdditionalStructures-1.21-(v.6.3.2-NEO).jar", "placement": "minecraft:random_spread", "spacing": 20, "separation": 5, "frequency": 1.0, "dimension": "mixed", "dimensions": ["minecraft:overworld", "minecraft:the_end", "minecraft:the_nether"], "annulus_by_dimension": {"minecraft:overworld": [724, 10019], "minecraft:the_nether": [48, 1252], "minecraft:the_end": [1024, 4008]}, "attempts_by_dimension": {"minecraft:overworld": 1232.11, "minecraft:the_nether": 48.02, "minecraft:the_end": 460.67}, "decision": "skip", "reason": "spans minecraft:overworld and minecraft:the_nether and minecraft:the_end"},
   {"set": "additionalstructures:wells", "source": "datapacks/exile-progression/data/additionalstructures/worldgen/structure_set/wells.json", "placement": "minecraft:random_spread", "spacing": 20, "separation": 5, "frequency": 0.0, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": 0.0, "decision": "skip", "reason": "switched off (frequency 0)"},
-  {"set": "ae2:meteorite", "source": "jar:appliedenergistics2-19.2.20.jar", "placement": "minecraft:random_spread", "spacing": 32, "separation": 8, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": 481.29, "decision": "thin", "reason": "481.3 attempts on the ball at spacing 32: thinned to stand evenly on it (globe_spread keeps a candidate with probability k)", "file": "datapacks/exile-world/data/ae2/worldgen/structure_set/meteorite.json"},
+  {"set": "ae2:meteorite", "source": "jar:appliedenergistics2-19.2.20.jar", "placement": "minecraft:random_spread", "spacing": 32, "separation": 8, "frequency": 1.0, "dimension": null, "decision": "skip", "reason": "switched off: no biome in its structures' data (or a mod fills them in from code or config)"},
   {"set": "aether:bronze_dungeon", "source": "jar:integrated_aether-1.0.2+1.21.1-neoforge.jar", "placement": "integrated_api:advanced_random_spread", "spacing": 22, "separation": 11, "frequency": 1.0, "dimension": "aether:the_aether", "annulus": [0, 10019], "attempts": 2545.15, "decision": "keep", "reason": "2,545.2 attempts expected in its area"},
   {"set": "aether:large_aercloud", "source": "jar:aether-1.21.1-1.5.10-neoforge.jar", "placement": "minecraft:random_spread", "spacing": 6, "separation": 3, "frequency": 1.0, "dimension": "aether:the_aether", "annulus": [0, 10019], "attempts": 34218.12, "decision": "keep", "reason": "34,218.1 attempts expected in its area"},
   {"set": "aether:silver_and_gold_dungeons", "source": "jar:integrated_aether-1.0.2+1.21.1-neoforge.jar", "placement": "minecraft:random_spread", "spacing": 56, "separation": 36, "frequency": 1.0, "dimension": "aether:the_aether", "annulus": [0, 10019], "attempts": 392.81, "decision": "keep", "reason": "392.8 attempts expected in its area"},
@@ -445,6 +444,7 @@
   {"set": "eternalnether:catacomb", "source": "datapacks/exile-progression/data/eternalnether/worldgen/structure_set/catacomb.json", "placement": "minecraft:random_spread", "spacing": 28, "separation": 10, "frequency": 1.0, "dimension": "minecraft:the_nether", "annulus": [48, 1252], "attempts": 24.5, "written_by": "tools/progression/generators/nether/gen_nether.py", "decision": "keep", "reason": "24.5 attempts expected in its area"},
   {"set": "eternalnether:citadel", "source": "datapacks/exile-progression/data/eternalnether/worldgen/structure_set/citadel.json", "placement": "minecraft:random_spread", "spacing": 32, "separation": 12, "frequency": 1.0, "dimension": "minecraft:the_nether", "annulus": [48, 1252], "attempts": 18.76, "written_by": "tools/progression/generators/nether/gen_nether.py", "decision": "keep", "reason": "18.8 attempts expected in its area"},
   {"set": "eternalnether:piglin_manor", "source": "datapacks/exile-progression/data/eternalnether/worldgen/structure_set/piglin_manor.json", "placement": "minecraft:random_spread", "spacing": 28, "separation": 10, "frequency": 1.0, "dimension": "minecraft:the_nether", "annulus": [48, 1252], "attempts": 24.5, "written_by": "tools/progression/generators/nether/gen_nether.py", "decision": "keep", "reason": "24.5 attempts expected in its area"},
+  {"set": "exile_frontier:starfall_crater", "source": "mods/exile-frontier/src/main/resources/data/exile_frontier/worldgen/structure_set/starfall_crater.json", "placement": "exile_wilderness:globe_spread", "spacing": 32, "separation": 8, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": 481.29, "decision": "skip", "reason": "ours: placed by our own code or the landmark placement"},
   {"set": "exile_wilderness:apiary", "source": "mods/exile-wilderness/src/main/resources/data/exile_wilderness/worldgen/structure_set/apiary.json", "placement": "exile_wilderness:globe_spread", "spacing": 36, "separation": 12, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": 380.28, "decision": "skip", "reason": "ours: placed by our own code or the landmark placement"},
   {"set": "exile_wilderness:capital_hollowed", "source": "mods/exile-wilderness/src/main/resources/data/exile_wilderness/worldgen/structure_set/capital_hollowed.json", "placement": "exile_wilderness:landmark", "spacing": null, "separation": null, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": null, "decision": "skip", "reason": "ours: placed by our own code or the landmark placement"},
   {"set": "exile_wilderness:capital_settler", "source": "mods/exile-wilderness/src/main/resources/data/exile_wilderness/worldgen/structure_set/capital_settler.json", "placement": "exile_wilderness:landmark", "spacing": null, "separation": null, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": null, "decision": "skip", "reason": "ours: placed by our own code or the landmark placement"},
