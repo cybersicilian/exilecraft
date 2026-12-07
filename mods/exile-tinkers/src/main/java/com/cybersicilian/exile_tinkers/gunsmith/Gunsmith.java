@@ -70,6 +70,7 @@ public final class Gunsmith {
             e.addListener(GunForms.INSTANCE);
         });
         ShotMemory.register();
+        GunsmithPerks.init();
         com.cybersicilian.exile_tinkers.modifier.GunHats.register();
         Salvage.register(modBus);
         if (ModList.get().isLoaded("irons_artifice")) {

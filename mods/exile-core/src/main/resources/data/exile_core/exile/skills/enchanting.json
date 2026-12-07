@@ -74,7 +74,7 @@
           "text": "move an enchantment from one item to another, one level lower",
           "level": 40,
           "needs": "two items and an enchanting table",
-          "how": "Move an enchantment from one item to another, one level lower."
+          "how": "Sneak-use the enchanting table with the enchanted item in your off hand and the target in your main hand: its first enchantment moves across, one level lower."
         },
         {
           "id": "arcane_mending",
@@ -112,7 +112,7 @@
           "text": "strip a curse at the table, losing one enchantment",
           "level": 25,
           "needs": "a cursed item and an enchanting table",
-          "how": "Strip a curse at the enchanting table; you lose one enchantment."
+          "how": "Sneak-use the enchanting table with a cursed item: its curses go, and one other enchantment with them."
         },
         {
           "id": "turn_curse",
@@ -158,7 +158,7 @@
           "text": "change an enchanting table's offers once per item",
           "level": 25,
           "needs": "an enchanting table",
-          "how": "Change an enchanting table's offers, once per item."
+          "how": "Sneak-use the enchanting table with an item to change its offers, once per item."
         },
         {
           "id": "mirror_shelf",

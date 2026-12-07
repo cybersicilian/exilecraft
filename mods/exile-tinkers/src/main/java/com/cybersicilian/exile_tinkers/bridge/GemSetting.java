@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers.bridge;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_tinkers.vise.ItemFitter;
 import dev.shadowsoffire.apotheosis.Apoth;
 import dev.shadowsoffire.apotheosis.loot.LootCategory;
@@ -23,7 +24,8 @@ import net.minecraft.world.item.ItemStack;
  * gear, guns, accessories and jewels. Laid on the clamped item and struck with a hammer:
  * <ul>
  *   <li>a cut gem goes into the first open socket;</li>
- *   <li>a Sigil of Socketing adds a socket, up to {@link #SIGIL_SOCKETS};</li>
+ *   <li>a Sigil of Socketing adds a socket, up to {@link #SIGIL_SOCKETS}; a Socketwright (#2421) strikes in one
+ *       more past that cap, once per item;</li>
  *   <li>a Sigil of Withdrawal lifts every gem out whole, at any skill level, into the smith's inventory.</li>
  * </ul>
  * Prying (sneak-use with an empty hand) lifts the last gem: whole from Gemcutting {@link #WHOLE_PRY_LEVEL}, otherwise
@@ -37,6 +39,8 @@ public final class GemSetting implements ItemFitter {
     public static final int WHOLE_PRY_LEVEL = 20;
     /** Sockets a Sigil of Socketing can bring an item to: Apotheosis's own cap (its {@code sigil_add_sockets}). */
     public static final int SIGIL_SOCKETS = 2;
+    /** Gemcutting's Socketwright: one socket past {@link #SIGIL_SOCKETS}. */
+    public static final String SOCKETWRIGHT = "gemcutting.socketwright";
     /** Gemcutting XP for a gem pried, whole or cracked. */
     static final double XP_PER_PRY = 3.0;
 
@@ -51,7 +55,7 @@ public final class GemSetting implements ItemFitter {
     @Override
     public boolean fits(ItemStack held, ItemStack fitting) {
         if (fitting.is(Apoth.Items.SIGIL_OF_SOCKETING)) {
-            return SocketHelper.getSockets(held) < SIGIL_SOCKETS;
+            return SocketHelper.getSockets(held) < SIGIL_SOCKETS + 1;   // the last one only for a Socketwright (seat)
         }
         if (fitting.is(Apoth.Items.SIGIL_OF_WITHDRAWAL)) {
             return SocketHelper.getGems(held).streamValidGems().findAny().isPresent();
@@ -73,6 +77,9 @@ public final class GemSetting implements ItemFitter {
             return false;
         }
         if (fitting.is(Apoth.Items.SIGIL_OF_SOCKETING)) {
+            if (SocketHelper.getSockets(held) >= SIGIL_SOCKETS && !ExileSkills.has(smith, SOCKETWRIGHT)) {
+                return false;
+            }
             SocketHelper.setSockets(held, SocketHelper.getSockets(held) + 1);
         } else if (fitting.is(Apoth.Items.SIGIL_OF_WITHDRAWAL)) {
             SocketHelper.getGems(held).streamValidGems().map(g -> g.gemStack().copy()).toList()

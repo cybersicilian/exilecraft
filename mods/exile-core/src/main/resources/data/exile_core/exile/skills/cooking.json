@@ -88,7 +88,7 @@
           "text": "dishes that splint, settle or warm a hurt limb",
           "level": 65,
           "needs": "a kitchen",
-          "how": "Cook a dish to splint, settle or warm a hurt limb."
+          "how": "Works by itself: a dish you cook at the kitchen splints the eater's worst limb, settles their stomach and warms off frost."
         },
         {
           "id": "master_chef",
@@ -163,8 +163,8 @@
           "name": "Big Pot",
           "text": "one pot serves four",
           "level": 25,
-          "needs": "a pot",
-          "how": "Cook in a big pot to serve four."
+          "needs": "a cooking pot",
+          "how": "Works by itself: a meal you cook in a cooking pot serves four."
         },
         {
           "id": "tavern_keeper",
@@ -179,8 +179,8 @@
           "name": "Banquet",
           "text": "a shared meal counts as variety for everyone who eats",
           "level": 65,
-          "needs": "a shared table",
-          "how": "Share a meal: it counts as variety for everyone who eats."
+          "needs": "company within 6 blocks",
+          "how": "Eat a dish with others near you; it counts as variety for each of them too."
         },
         {
           "id": "feastmaker",

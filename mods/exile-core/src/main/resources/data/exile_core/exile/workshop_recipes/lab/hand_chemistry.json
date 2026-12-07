@@ -242,7 +242,8 @@
     "first_xp": 40,
     "smoke": 3,
     "perks": {
-      "chemistry.draught_hood": "half_smoke"
+      "chemistry.draught_hood": "half_smoke",
+      "chemistry.double_distil": "one_more"
     },
     "xp": 6
   },
@@ -271,7 +272,10 @@
     "seconds": 30,
     "calories": 20,
     "first_xp": 40,
-    "xp": 8
+    "xp": 8,
+    "perks": {
+      "chemistry.double_distil": "one_more"
+    }
   },
   "exile_core:lab/silver": {
     "result": {
@@ -333,7 +337,8 @@
     "first_xp": 40,
     "smoke": 2,
     "perks": {
-      "chemistry.draught_hood": "half_smoke"
+      "chemistry.draught_hood": "half_smoke",
+      "chemistry.double_distil": "one_more"
     },
     "xp": 6
   },
@@ -365,7 +370,8 @@
       }
     ],
     "perks": {
-      "chemistry.draught_hood": "half_smoke"
+      "chemistry.draught_hood": "half_smoke",
+      "chemistry.double_distil": "one_more"
     },
     "xp": 6
   },
@@ -398,7 +404,8 @@
     "first_xp": 40,
     "smoke": 4,
     "perks": {
-      "chemistry.draught_hood": "half_smoke"
+      "chemistry.draught_hood": "half_smoke",
+      "chemistry.double_distil": "one_more"
     },
     "xp": 6
   }

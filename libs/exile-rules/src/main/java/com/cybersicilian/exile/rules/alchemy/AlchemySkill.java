@@ -50,13 +50,20 @@ public final class AlchemySkill {
      * Lore) and the two flat bonuses of Alchemy level (#744): {@code catchBonus} ({@code alchemy.catch_radius}, up to
      * +50% at 99) widens every node's catch, the only thing that does (#98: it replaced a step at level 30), {@code strength} ({@code alchemy.brew_strength})
      * grades each landing as if it fell that share nearer the node's centre and makes the brew last that share longer
-     * ({@link #lasting}). Fixed for a brew so a replay of its steps gives the same result.
+     * ({@link #lasting}). Two Cauldron perks (#2421): {@code curdleWard} (Curdle Ward) lets the brew pass through the
+     * first curdle patch it enters unspoiled, and {@code wideCentre} (Dead Centre) grades any landing inside a node's
+     * dead-centre ring as perfect. Fixed for a brew so a replay of its steps gives the same result.
      */
     public record Brewer(int level, boolean steadyPaddle, boolean compoundLore, double catchBonus,
-                         double strength) {
+                         double strength, boolean curdleWard, boolean wideCentre) {
         public Brewer {
             catchBonus = Math.max(0, catchBonus);
             strength = Math.max(0, Math.min(1, strength));
+        }
+
+        /** Without the Cauldron perks. */
+        public Brewer(int level, boolean steadyPaddle, boolean compoundLore, double catchBonus, double strength) {
+            this(level, steadyPaddle, compoundLore, catchBonus, strength, false, false);
         }
 
         /** No flat bonuses: a brewer from before #744, or a test's. */

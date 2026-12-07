@@ -121,7 +121,7 @@
           "text": "swap a fitting anywhere, without the vise",
           "level": 65,
           "needs": "a gun",
-          "how": "Swap a fitting on a gun anywhere, without the vise."
+          "how": "In your inventory, right-click a fitting onto a gun to seat it, or right-click the gun with an empty hand to take its last fitting out."
         },
         {
           "id": "many_lock",

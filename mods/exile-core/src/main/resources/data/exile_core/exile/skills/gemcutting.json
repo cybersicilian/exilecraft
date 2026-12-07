@@ -103,8 +103,8 @@
           "name": "Socketwright",
           "text": "add one gem socket to an item, once",
           "level": 5,
-          "needs": "an item and a lapidary wheel",
-          "how": "Add one gem socket to an item, once."
+          "needs": "an item, a Sigil of Socketing and the gunsmith's vise",
+          "how": "Strike a Sigil of Socketing into an item at the vise past the usual two sockets: one more, once per item."
         },
         {
           "id": "swap_setting",
@@ -127,8 +127,8 @@
           "name": "Unmake",
           "text": "split a combined accessory back into its parts",
           "level": 65,
-          "needs": "a combined accessory",
-          "how": "Split a combined accessory back into its parts."
+          "needs": "a combined accessory and the gunsmith's vise",
+          "how": "Clamp a combined accessory in the vise and pry it (sneak-use, empty hand): it splits back into its parts."
         },
         {
           "id": "inlay",

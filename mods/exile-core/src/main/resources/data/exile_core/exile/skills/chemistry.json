@@ -86,10 +86,10 @@
         {
           "id": "double_distil",
           "name": "Double Distil",
-          "text": "the retort gives a second product from strong inputs",
+          "text": "the retort gives one more of its product",
           "level": 25,
-          "needs": "a retort and strong inputs",
-          "how": "Distil strong inputs in the retort for a second product."
+          "needs": "a retort",
+          "how": "Works by itself: a batch you distil in the retort gives one more of its product."
         },
         {
           "id": "assay_grade",

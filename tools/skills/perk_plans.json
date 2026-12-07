@@ -60,20 +60,11 @@
  "alchemy.counter_stir": {
   "impl": "Add a reverse-stir input to the cauldron brew screen (net packet) that walks an ingredient path in reverse."
  },
- "alchemy.curdle_ward": {
-  "impl": "In the brew's curdle collision step, skip the first hit per brew when the brewer holds the node."
- },
- "alchemy.dead_centre": {
-  "impl": "In the node scoring (AlchemySkill catch radius), treat any inner-ring landing as the perfect grade."
- },
  "alchemy.essences": {
   "impl": "Add an essence item from distilling an ingredient (alchemy_ingredients entry flagged essence) with no side drift in the marker move."
  },
  "alchemy.fumigation": {
   "impl": "Move AreaEffectCloud entities by room airflow each tick and spread into connected open room blocks."
- },
- "alchemy.grand_alchemist": {
-  "impl": "In the flask drink verb (FlaskVerbs), allow a second active draught effect from a different flask when the node is held."
  },
  "alchemy.infusion": {
   "impl": "New AlchemyFinish entries (alchemy_finishes data) for dish and coating outputs, gated on the node."
@@ -378,9 +369,6 @@
  "chemistry.assay_grade": {
   "impl": "On hand-refined outputs, raise the purity component by one grade when the node is held."
  },
- "chemistry.double_distil": {
-  "impl": "Add a second result to retort recipes with a perks field (one_more) under strength conditions."
- },
  "chemistry.flash_test": {
   "impl": "Flame test on powder items: reveal the grade component in the tooltip result."
  },
@@ -475,12 +463,6 @@
  "construction.stained_glass": {
   "impl": "Register stained glass as a decor style in the room decor scan, gated on the node."
  },
- "cooking.banquet": {
-  "impl": "Food variety tracker: credit the dish's ingredient groups to every eater at the table."
- },
- "cooking.big_pot": {
-  "impl": "Pot station: serve four portions from one cook when the cook has the perk."
- },
  "cooking.butchery": {
   "impl": "Station recipe for carcass items, gated on the perk."
  },
@@ -501,9 +483,6 @@
  },
  "cooking.master_chef": {
   "impl": "Dish table-effect cap: raise from one to two when the cook has the perk."
- },
- "cooking.remedy_cook": {
-  "impl": "Dish effect on eating: apply a limb treatment through the limb-damage system."
  },
  "cooking.seasoning": {
   "impl": "Cooking station: attach a diner-taste stamp to the dish."
@@ -697,9 +676,6 @@
  "enchanting.arcane_mending": {
   "impl": "Player tick every N seconds: repair one durability on held and worn enchanted items."
  },
- "enchanting.break_curse": {
-  "impl": "Table action removing a curse enchantment and one random other enchantment from the item."
- },
  "enchanting.bridgework": {
   "impl": "At the modifier-conversion step offer a choice list instead of the fixed mapping, gated on the node."
  },
@@ -721,17 +697,11 @@
  "enchanting.index": {
   "impl": "Lectern block entity linked to the library network (nearby_storage): search by enchant name and pull the book."
  },
- "enchanting.lift": {
-  "impl": "Enchanting table action: copy an enchantment component to the target at level minus one and remove it from the source."
- },
  "enchanting.mirror_shelf": {
   "impl": "Mirror shelf block: in the table's power scan, count it as the neighbouring shelf's type and power."
  },
  "enchanting.read_curse": {
   "impl": "Client item-entity tooltip: when looking at a dropped item, reveal curse enchantments for holders."
- },
- "enchanting.reroll": {
-  "impl": "Table button that reseeds the player's enchant seed for that item; track per-item use in an item component."
  },
  "enchanting.runesmith": {
   "impl": "A rune recipe at the table combining two enchantment components via a data-driven fusion table."
@@ -1072,17 +1042,11 @@
  "gemcutting.resonant_cut": {
   "impl": "Cut gems to a pitch value and accept them in the crystal's card slot (Resonance coil card check)."
  },
- "gemcutting.socketwright": {
-  "impl": "Cut action adding one socket slot to the item's socket component; flag the item as used."
- },
  "gemcutting.specimen_case": {
   "impl": "Display-case scan: count cut gems for the museum score and the room furniture value."
  },
  "gemcutting.swap_setting": {
   "impl": "Socket move action that transfers the gem component and leaves the source item intact."
- },
- "gemcutting.unmake": {
-  "impl": "Workbench action that reads the accessory's parts component and returns each part as an item."
  },
  "getting_ambushed.back_to_the_wall": {
   "impl": "LivingIncomingDamageEvent: cancel hits from behind when a wall is behind the player."
@@ -1230,9 +1194,6 @@
  },
  "gunsmithing.coated_rounds": {
   "impl": "Reuse the arrow coating recipe for round items."
- },
- "gunsmithing.field_strip": {
-  "impl": "Allow the fitting-swap menu from the inventory instead of requiring the vise block."
  },
  "gunsmithing.hand_cannon": {
   "impl": "Assembly bench recipe from cannon blank; fire handler accepting cannon shell items."
@@ -1497,9 +1458,6 @@
  },
  "industrialist.lockout": {
   "impl": "Item use on a machine: set an owner lock flag that gates its use and tick."
- },
- "industrialist.spoil_heap": {
-  "impl": "BlockDropsEvent for stone/dirt tags: divert to a heap entity/block at the player."
  },
  "industrialist.tailings": {
   "impl": "BlockDropsEvent: add a trace dust drop for the Chemist's bench."

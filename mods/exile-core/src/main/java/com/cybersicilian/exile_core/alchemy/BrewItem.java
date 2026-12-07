@@ -126,6 +126,7 @@ public class BrewItem extends Item {
         level.playSound(null, entity.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6f, 1.0f);
         if (kind == BrewKind.FLASK) {
             stack.set(AlchemyRegistry.BREW.get(), brew.withCharges(brew.charges() - 1));
+            if (entity instanceof ServerPlayer sp) AlchemyPerks.secondFlask(sp, sp.getUsedItemHand());   // Grand Alchemist
             return stack;
         }
         if (entity instanceof Player p && p.getAbilities().instabuild) return stack;

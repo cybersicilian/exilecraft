@@ -99,7 +99,7 @@
           "text": "stone and dirt you dig never fill your pack; they pile in a heap where you stand",
           "level": 25,
           "needs": "a digging tool",
-          "how": "Works by itself: stone and dirt you dig pile in a heap where you stand instead of your pack."
+          "how": "Works by itself: stone, gravel and dirt you dig pile at your feet instead of your pack; crouch over the heap to gather it."
         },
         {
           "id": "straight_in_the_bin",
