@@ -66,8 +66,8 @@ public final class VesselRenderer<T extends BlockEntity> implements BlockEntityR
             if (!s.isEmpty() && top.insertItem(i, s.copyWithCount(1), true).isEmpty()) held.add(s);
         }
         float t = level.getGameTime() + partialTick;
-        float top = (float) be.getBlockState().getShape(level, be.getBlockPos()).max(Direction.Axis.Y);
-        float height = Math.max(HEIGHT, top + CLEAR);
+        float shapeTop = (float) be.getBlockState().getShape(level, be.getBlockPos()).max(Direction.Axis.Y);
+        float height = Math.max(HEIGHT, shapeTop + CLEAR);
         int seed = (int) be.getBlockPos().asLong();
         for (int i = 0; i < held.size(); i++) {
             float a = (float) (2 * Math.PI * i / held.size()) + t / 40f, r = held.size() == 1 ? 0 : RADIUS;

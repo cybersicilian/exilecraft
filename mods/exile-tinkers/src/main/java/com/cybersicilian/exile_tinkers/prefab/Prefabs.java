@@ -167,7 +167,7 @@ public final class Prefabs {
     static {
         for (Tool tool : TOOLS) {
             ToolDefinition definition = ToolDefinition.create(ExileTinkers.id(tool.name()));
-            ITEMS_MADE.add(ITEMS.<ModifiableItem>register(tool.name(), () -> switch (tool.kind()) {
+            ITEMS_MADE.add(ITEMS.<Item>register(tool.name(), () -> switch (tool.kind()) {
                 case BOW -> new ModifiableBowItem(new Item.Properties().stacksTo(1), definition);
                 case STAFF -> new VesselItem(new Item.Properties().stacksTo(1), definition, true);
                 case TOOL -> new ModifiableItem(new Item.Properties().stacksTo(1), definition);
