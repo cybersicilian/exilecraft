@@ -57,11 +57,16 @@ final class TownTalk {
     static void say(ServerPlayer player, TownspersonEntity e, Component line) {
         List<Talk.Option> options = TownTopics.held(player, e).map(h -> h.provider().options(player, e))
                 .orElseGet(() -> everyday(player, e));
+        say(player, e, line, options);
+    }
+
+    /** Shows {@code line} with just these buttons (and Close), as an errand's offer does. */
+    static void say(ServerPlayer player, TownspersonEntity e, Component line, List<Talk.Option> options) {
         e.listenTo(player);
         Talk.open(player, e, line, options);
     }
 
-    /** Shop, their verb, Commissions, Rent and Happiness where they fit, then every topic. */
+    /** Shop, their verb, Commissions, their errand, Rent and Happiness where they fit, then every topic. */
     private static List<Talk.Option> everyday(ServerPlayer player, TownspersonEntity e) {
         List<Talk.Option> options = new ArrayList<>();
         if (TownShop.keeps(player.serverLevel(), e.getUUID())) {
@@ -71,6 +76,7 @@ final class TownTalk {
         if (e.residentId().filter(id -> !Commissions.by(id).isEmpty()).isPresent()) {
             options.add(new Talk.Option(COMMISSIONS, Component.translatable("exile_commons.talk.commissions")));
         }
+        TownErrands.option(player, e).ifPresent(options::add);   // everyday errands (#2279, #2514)
         Lettings.option(player, e).ifPresent(options::add);
         if (e.talkPerson(player.serverLevel()).isPresent()) {
             options.add(new Talk.Option(HAPPINESS, Component.translatable("exile_commons.talk.happiness")));
@@ -108,6 +114,8 @@ final class TownTalk {
                 else say(player, e, reply);
             });
             case Lettings.RENT -> say(player, e, Lettings.rent(player, e));
+            case TownErrands.ERRAND -> TownErrands.press(player, e);
+            case TownErrands.TAKE -> TownErrands.take(player, e);
             case COMMISSIONS -> e.residentId().ifPresent(id -> e.talkTown(level).ifPresent(t ->
                     Commissions.read(player, t, id).ifPresentOrElse(line -> say(player, e, line), () -> e.listenTo(null))));
             default -> TownTopics.choose(player, e, option);

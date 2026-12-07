@@ -13,12 +13,17 @@ import com.cybersicilian.exile_core.ask.Asks;
 import com.cybersicilian.exile_core.ask.Errands;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.purse.Purse;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
@@ -148,6 +153,76 @@ final class TownErrands {
         Errands.get(player.server).done(who, e);
         SettlementData.get(player.server).setDirty();
         return true;
+    }
+
+    // --- talk (#2514) ---
+
+    /** Talk option ids: the errand's button, and taking it on from its offer. */
+    static final String ERRAND = "errand", TAKE = "errand_take";
+
+    /** The errand's talk button: Errand, or Hand in when the player holds the goods; the good and the pay as icons. */
+    static Optional<Talk.Option> option(ServerPlayer player, TownspersonEntity e) {
+        return errand(player, e).map(x -> new Talk.Option(ERRAND, Component.translatable(ready(player, x)
+                ? "exile_commons.talk.errand_hand_in" : "exile_commons.talk.errand"), icons(x)));
+    }
+
+    /** Errand pressed: hand it in when the player holds the goods, else say what is wanted and offer to take it on. */
+    static void press(ServerPlayer player, TownspersonEntity e) {
+        Optional<Errand> found = errand(player, e);
+        if (found.isEmpty()) {
+            TownTalk.say(player, e, Component.translatable("exile_commons.errand.none"));
+            return;
+        }
+        Errand x = found.get();
+        if (ready(player, x)) {
+            boolean in = Asks.handIn(player, e) > 0;
+            TownTalk.say(player, e, Component.translatable(in ? "exile_commons.errand.thanks" : "exile_commons.errand.no_room"));
+            return;
+        }
+        boolean promised = Errands.get(player.server).promised(Characters.id(player), x.ask().id());
+        MutableComponent line = describe(player, x);
+        if (promised) line.append(" ").append(Component.translatable("exile_commons.errand.promised"));
+        TownTalk.say(player, e, line, promised ? List.of()
+                : List.of(new Talk.Option(TAKE, Component.translatable("exile_commons.talk.errand_take"), icons(x))));
+    }
+
+    /** Take pressed: the player promises the errand (a lapse now costs regard). */
+    static void take(ServerPlayer player, TownspersonEntity e) {
+        Asks.take(player, e);
+        TownTalk.say(player, e, Component.translatable("exile_commons.errand.taken"));
+    }
+
+    private static boolean ready(ServerPlayer player, Errand x) {
+        return held(player, x.ask().want()) >= x.ask().remaining();
+    }
+
+    /**
+     * What the errand asks, in its form's own words ({@code <ns>.errand.<form>}): %1$s how many, %2$s of what, %3$s
+     * within how many days, %4$s the nearby town to fetch it from (ERRAND forms; empty for DELIVERY).
+     */
+    static MutableComponent describe(ServerPlayer player, Errand x) {
+        Ask a = x.ask();
+        Component good = TownShop.goods(a.want()).<Component>map(Item::getDescription).orElse(Component.literal(a.want()));
+        long days = Math.max(1, a.due() - WorldCalendar.today(player.server) + 1);
+        Component town = x.from() == null ? Component.empty() : SettlementData.get(player.server).town(x.from())
+                .filter(t -> t.settlement.name != null).<Component>map(t -> Component.literal(t.settlement.name)).orElse(Component.empty());
+        return Component.translatable(formKey(a), a.remaining(), good, days, town);
+    }
+
+    /** A form's line key from its ask, whose id starts with the form's id ({@code ns:form:good:giver:day}). */
+    static String formKey(Ask a) {
+        String[] parts = a.id().split(":", 3);
+        return parts.length < 3 ? "exile_commons.errand." + a.kind().name().toLowerCase(Locale.ROOT)
+                : parts[0] + ".errand." + parts[1];
+    }
+
+    /** The good (as many as one stack shows) and the pay in coins, at most four icons (Talk's limit). */
+    private static List<ItemStack> icons(Errand x) {
+        List<ItemStack> out = new ArrayList<>();
+        TownShop.goods(x.ask().want()).ifPresent(i ->
+                out.add(new ItemStack(i, Math.min(x.ask().remaining(), i.getDefaultMaxStackSize()))));
+        for (ItemStack c : Purse.asCoins(x.pay())) if (out.size() < 4) out.add(c);
+        return out;
     }
 
     /** Charges the regard of every promise {@code who} let lapse, against the townsperson who was promised. */

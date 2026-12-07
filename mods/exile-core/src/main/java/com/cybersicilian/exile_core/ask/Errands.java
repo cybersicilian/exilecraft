@@ -54,6 +54,11 @@ public final class Errands extends SavedData {
         return met.getOrDefault(who, Map.of()).containsKey(askId);
     }
 
+    /** Whether {@code who} has promised the errand {@code askId} and not yet met it or let it lapse. */
+    public boolean promised(UUID who, String askId) {
+        return promised.getOrDefault(who, Map.of()).containsKey(askId);
+    }
+
     /** The player takes an errand on: it now costs regard if it lapses. */
     public void promise(UUID who, Errand e) {
         promised.computeIfAbsent(who, k -> new HashMap<>()).put(e.ask().id(),

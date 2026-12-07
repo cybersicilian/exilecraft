@@ -86,13 +86,13 @@ public final class TownShop {
     private static final List<Closure> CLOSURES = new java.util.concurrent.CopyOnWriteArrayList<>();
     private static final List<SaleListener> SALES = new java.util.concurrent.CopyOnWriteArrayList<>();
 
-    static {
-        // Registered here, not at mod init: a townsperson's window always builds its offers here first (#2508).
-        CounterTrade.answer(new CounterParty());
-        TownErrands.init();
+    private TownShop() {
     }
 
-    private TownShop() {
+    /** Mod init (#2514): townsfolk answer for their shop counter (#2508) and post everyday errands (#2279). */
+    public static void init() {
+        CounterTrade.answer(new CounterParty());
+        TownErrands.init();
     }
 
     public static void closeWhen(Closure closure) { CLOSURES.add(java.util.Objects.requireNonNull(closure)); }

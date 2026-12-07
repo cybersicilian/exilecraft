@@ -1118,6 +1118,8 @@
   "exile_core.shop.counter": "Counter",
   "exile_core.shop.sell": "Sell",
   "exile_core.shop.return": "Return",
+  "exile_core.shop.give": "Give",
+  "exile_core.shop.give_hint": "Give: the counter's goods as a gift, for their regard, not coin",
   "exile_core.shop.counter_help": "Set out goods here; what they fetch shows as credit.",
   "exile_core.shop.move_hint": "Shift-click a stack: onto the counter, or back off it",
   "exile_core.shop.sell_now_hint": "Ctrl-click a stack in your inventory: sell it now",

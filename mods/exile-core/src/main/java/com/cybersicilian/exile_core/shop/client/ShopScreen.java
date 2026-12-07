@@ -408,7 +408,8 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
             CounterView.Button b = counter.buttonAt(mx, my, leftPos + 8, topPos + counterY(), W - 16);
             if (b != CounterView.Button.NONE) {
                 if (!counter.empty()) {
-                    PacketDistributor.sendToServer(new CounterTrade.Settle(b == CounterView.Button.SELL));
+                    if (b == CounterView.Button.GIVE) PacketDistributor.sendToServer(new CounterTrade.Donate());
+                    else PacketDistributor.sendToServer(new CounterTrade.Settle(b == CounterView.Button.SELL));
                     minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1F));
                 }
                 return true;
