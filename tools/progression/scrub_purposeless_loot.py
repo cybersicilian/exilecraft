@@ -37,7 +37,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "tools/pack-audit"))
 import no_vanilla_gear as audit  # noqa: E402
 import build  # noqa: E402
-from repo_paths import CONTENT_INDEX  # noqa: E402
+from repo_paths import CONTENT_INDEX, PACK_RUN  # noqa: E402
 
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 FLAGS = os.path.join(HERE, "purpose_flags.json")
@@ -222,7 +222,7 @@ def rules(index: str = CONTENT_INDEX):
 
 
 def main(argv):
-    run = argv[argv.index("--run") + 1] if "--run" in argv else os.path.join(ROOT, "pack-run")
+    run = argv[argv.index("--run") + 1] if "--run" in argv else PACK_RUN
     index = argv[argv.index("--index") + 1] if "--index" in argv else CONTENT_INDEX
     settle, (_, _, _, unsettled, _) = rules(index)
     written, ours, bad = [], [], set()

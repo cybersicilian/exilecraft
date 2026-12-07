@@ -37,6 +37,7 @@ sys.path.insert(0, os.path.join(HERE, "generators", "bosses"))
 import gen_loot as G  # noqa: E402  (its rules only; main() needs the old content index and is not called)
 sys.path.insert(0, HERE)
 from structure_tables import INJECT_RE, is_structure_table  # noqa: E402  (shared with the family writers, #726)
+from repo_paths import PACK_RUN  # noqa: E402  (a worktree reads the main checkout's pack-run, #1545)
 import coin_worth  # noqa: E402  (coins by worth, never by act)
 
 DP = os.path.join(ROOT, "datapacks", "exile-progression", "data")
@@ -316,7 +317,7 @@ def post_passes(index):
 
 
 def main(argv):
-    run = argv[argv.index("--run") + 1] if "--run" in argv else os.path.join(ROOT, "pack-run")
+    run = argv[argv.index("--run") + 1] if "--run" in argv else PACK_RUN
     check = "--check" in argv
     if "--index" in argv:
         REGISTERED.update(registered(argv[argv.index("--index") + 1]))

@@ -202,7 +202,7 @@ NOT_MOB = re.compile(r"(arrow|bolt|ball|beam|cloud|gas$|burst|thrown|falling|boa
                      r"shell|missile|projectile|spell|cyclone|wave$|potion|effect|orb$|_item$|_part$|_body$|_tail$|"
                      r"corpse|stand$|target$|epicenter|delayed|bubble|cushion|marker|display|vortex|blast|spike|"
                      r"fireball|breath|pool$|rain|thorn|shard|grenade|bomb|mine$|totem|lightning|portal|beam|hook$|"
-                     r"_head$|swarm|spit|web$|net$|smoke|explosion|flame|laser|rocket|drone_|wisp|ghost$|"
+                     r"_head$|swarm|(^|_)spit($|_)|web$|net$|smoke|explosion|flame|laser|rocket|drone_|wisp|ghost$|"
                      # a damage dummy, and two stale lang keys with no registered entity (#1238)
                      r"dps_generator|^potato_entity$|^space_moss_bug$)")
 SUMMON = re.compile(r"(servant|minion|summon|familiar|bound_|loyal_|ally|companion|clone|doppelganger|resident)")

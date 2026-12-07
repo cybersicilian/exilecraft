@@ -52,11 +52,11 @@ USE_TAG = re.compile(
 WEAK_REF = re.compile(r"^(exile_core/exile/progression|exile_core/exile/recipe_rules|[a-z_]+/exile/bestiary|"
                       r"exile_core/exile/taxonomy|[a-z_]+/(neo)?forge/biome_modifier|"
                       r"twilightforest/museumexhibits|[a-z_]+/loot_modifiers|legacy/|teallib/|incendium/predicate)")
-SKIP_DATA = re.compile(r"/(advancements?|tags|loot_tables?|recipes?|worldgen|structures?|patchouli_books|modonomicon|"
+SKIP_DATA = re.compile(r"/(advancements?|technology|tags|loot_tables?|recipes?|worldgen|structures?|patchouli_books|modonomicon|"
                        r"guideme|lang)/")
 KIND = re.compile(
     r"(bucket|spawn_egg|music_disc|_egg$|map$|_boat$|minecart|_boots$|leggings|seeds$|banner|lantern|lamp$|slab$|"
-    r"stairs?$|ladder|hedge|carpet|_post$|chest$|log$|bricks?$|tiles?$|pillar|lattice|door$|candle|_head$|shard$|"
+    r"stairs?$|(?<![a-z])ladder|hedge|carpet|_post$|chest$|log$|bricks?$|tiles?$|pillar|lattice|door$|candle|_head$|shard$|"
     r"tooltip|crop$|upgrade|_card$|card$|_cell|lens|focus|fuze|_modifier$|tire$|_cart$|plow|seed_drill|bobber|_line$|_hook$|wand|"
     r"staff|net$|glyph_|_stand$|frame|painting|bag$|pouch|backpack|bagpipe|didgeridoo|bass|handpan|lute|piano|drum|"
     r"triangle|trumpet|vielle|flute|maraca|whistle|camera|controller|detonator|drone|mine$|bomb|grenade|shell_|"
@@ -67,7 +67,7 @@ KIND = re.compile(
     r"attachment|_tool$|analyzer|towline|track$|applicator|paint_ball|tunnel|monitor|emitter|bus$|terminal|"
     r"connector|plane$|eye_of_|_eye$|summon|plan$|shackles|soul_jar|tesseract|on_a_stick|ball$|torch|feed$|"
     r"fodder|fertilizer|repellent|photograph|film|projector|disk|pages|sealant|unseal|sherd|book|manual|"
-    r"chronicle|bestiary|special$|hatdisplay|badge/|biome/|potion|lotus|ender_lead|web$|sigil_|_lid$|plate$|"
+    r"chronicle|bestiary|special$|hatdisplay|badge/|biome/|potion|lotus|ender_lead|web$|sigil_|_lid$|(?<!tanker_)plate$|"
     r"bowl$|cloche|napkin|letter|note_paper|jar$|crucible|chip_bank|assembler|engine|silencer|packager|robo_bee|"
     r"coin$|link|cogwheel|breaker|fuse_|switch|din_rail|strip|afdd|key$|spool|nozzle|pencil|coil|print_|needle|"
     r"canvas|pells|decobrush|facade|tube_|pattern|ritual_|rune_of|mirror|ring_of|_flask|stencil|reset$|"
@@ -79,7 +79,7 @@ KIND = re.compile(
 FOOD = re.compile(
     r"(soup|stew|pie$|bread|cake|cookie|juice|tea$|wine|beer|_ale$|mead|cooked|roast|fried|salad|sandwich|burger|"
     r"steak|fillet|slice|roll|sushi|jam$|jelly|candy|chocolate|muffin|tart$|pasta|noodle|rice|curry|kebab|skewer|"
-    r"omelet|pancake|waffle|donut|milk|cheese|sorbet|delight|brew$|concoction|meal|treat|sweet|pastry|spread|"
+    r"omelet|pancake|waffle|donut|milk|cheese|sorbet|delight|brew$|concoction|(?<!wood)meal|treat|sweet|pastry|spread|"
     r"regale|surprise|dessert|truffle|mix$|muesli|malice|melody|pretzel|dumpling|dish|wrap|baklava|sundae|biscuit|"
     r"breakfast|pop_rocks|feast|slush|leg$|drink|ice_cream|ramune|polarice|raki|shawarma|sugar|bun$|pudding|"
     r"popcorn|chowder|brittle|broth|confit|platter|goulash|parfait|loaf|porridge|boil$|gumbo|risotto|bisque|"
@@ -95,11 +95,7 @@ INDEXED = set()   # the jar names the --index lists; empty means every jar in th
 
 
 def default_run():
-    """$PACK_RUN, else pack-run at the root; a git worktree has no pack-run of its own, so the main checkout's."""
-    dotgit = os.path.join(REPO, ".git")
-    if not os.environ.get("PACK_RUN") and not os.path.isdir(PACK_RUN) and os.path.isfile(dotgit):
-        main = open(dotgit).read().split("gitdir:", 1)[-1].strip().split("/.git/", 1)[0]  # <main>/.git/worktrees/<name>
-        return os.path.join(main, "pack-run")
+    """$PACK_RUN, else pack-run at the root; a worktree falls back to the main checkout's (repo_paths.PACK_RUN)."""
     return PACK_RUN
 
 
