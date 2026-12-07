@@ -17,6 +17,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.skills.Fishing;
+import com.cybersicilian.exile_core.world.RunningWater;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -54,11 +55,12 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
  * its point ({@code exile/multiblocks/fish_weir.json}); the water cells are kept, so the river runs on through it.
  *
  * <p>Every {@link #CYCLE_TICKS} (shortened by speed upgrades) the weir rolls one catch from Tide's tables at its water
- * ({@link NightLines#roll}: Tide's fish by the biome and the local season, fork change 13), as a Fishing 1 hand would
- * catch it, keeps only river fish ({@link Fishing#waterOf}), and takes each fish from the chunk's trap stock
+ * ({@link NightLines#roll}: Tide's fish by the biome and the local season, fork change 13; with no rod, a trap's roll,
+ * fork change 14, so no bait is needed), as a Fishing 1 hand would catch it, keeps only river fish ({@link Fishing#waterOf}), and takes each fish from the chunk's trap stock
  * ({@link TrapWater}, shared with Fish Traps and Night Lines), so a weir thins its reach of river like any trap. A
- * yield upgrade may bring a second fish. The weir traps only in running water (a flowing cell, or a river biome) and
- * only while its basket has room. Without Tide it catches nothing, as Night Lines do. A weir is a trap: it trains no one.
+ * yield upgrade may bring a second fish. The weir traps only in running water ({@link #running}: a stream or river of
+ * the drainage plan, or a flowing cell) and only while its basket has room. Its stakes keep the water they stood in
+ * while formed ({@code FormedBlock#WATERLOGGED}), so the river doesn't drain around them. Without Tide it catches nothing, as Night Lines do. A weir is a trap: it trains no one.
  *
  * <ul>
  *   <li><b>Basket</b> (the controller): an empty hand lifts out the catch.</li>
@@ -172,13 +174,16 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
         }
     }
 
-    /** A catch as a Fishing 1 hand would make it at {@code water}: Tide's gates hold the fake angler to the easy waters. */
-    private static LootParams params(ServerLevel level, BlockPos water) {
+    /**
+     * A catch as a Fishing 1 hand would make it at {@code water}: Tide's gates hold the fake angler to the easy waters.
+     * No {@code TOOL}: Tide reads that as a trap's roll (fork change 14), with no bait to need or use; a bare rod would
+     * be a line without bait, which catches nothing.
+     */
+    static LootParams params(ServerLevel level, BlockPos water) {
         ServerPlayer angler = FakePlayerFactory.getMinecraft(level);
         angler.setPos(Vec3.atCenterOf(water.above()));
         return new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(water))
-                .withParameter(LootContextParams.TOOL, new ItemStack(Items.FISHING_ROD))
                 .withParameter(LootContextParams.THIS_ENTITY, angler)
                 .create(LootContextParamSets.FISHING);
     }
@@ -200,9 +205,16 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
                 .min(Comparator.comparingDouble((BlockPos p) -> p.distSqr(m.controllerPos())));
     }
 
-    /** Running water: a flowing cell in the weir, or a river biome (rivers stand as still sources in Minecraft). */
+    /**
+     * Running water. Rivers stand as still sources in Minecraft, so the block alone can't say: the drainage plan does
+     * ({@link RunningWater}, #1578): a planned stream or river at the basket runs, a lake or the sea doesn't. Where no
+     * plan can say (no planner, another dimension, the plan still being worked out) a river biome counts instead. A
+     * flowing cell in the weir runs either way: a channel the player cut runs as surely as a planned one.
+     */
     static boolean running(FormedMachine m, Level level) {
-        if (level.getBiome(m.controllerPos()).is(BiomeTags.IS_RIVER)) return true;
+        RunningWater.Answer plan = level instanceof ServerLevel server ? RunningWater.at(server, m.controllerPos()) : RunningWater.Answer.UNKNOWN;
+        if (plan == RunningWater.Answer.RUNNING) return true;
+        if (plan == RunningWater.Answer.UNKNOWN && level.getBiome(m.controllerPos()).is(BiomeTags.IS_RIVER)) return true;
         for (var cell : m.layout().cellsOf(WATER)) {
             BlockPos p = m.worldPos(cell);
             FluidState f = level.getFluidState(p);

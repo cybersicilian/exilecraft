@@ -23,7 +23,7 @@ public final class FormedMasterBlock extends FormedBlock {
 
     public FormedMasterBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(TICKING, false).setValue(CLEAR, false));
+        registerDefaultState(stateDefinition.any().setValue(TICKING, false).setValue(CLEAR, false).setValue(WATERLOGGED, false));
     }
 
     @Override

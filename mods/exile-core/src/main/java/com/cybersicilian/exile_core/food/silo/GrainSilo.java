@@ -41,6 +41,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  *   <li><b>Hatch</b> (the trapdoor in the roof): a grain stack pours in. Another kind, or anything not grain, knocks
  *       with its why-mark; an empty hand glances at the fill.</li>
  *   <li><b>Chute</b> (the controller, front of the base): an empty hand draws one stack.</li>
+ *   <li>Hoppers, chutes and funnels use the hatch and chute too (their item faces, {@link SiloItems}, #2597).</li>
  *   <li><b>Plate</b> (the wall over the chute): the gauge outside, fill and the grain's age; it opens the panel
  *       ({@link SiloPanel}).</li>
  * </ul>
@@ -112,9 +113,15 @@ public final class GrainSilo implements FormedBehaviour, MachinePanelSource {
 
     /** Pours what of {@code stack} fits; saves, sounds and refreshes the plate. Returns how many went in. */
     static int pour(FormedMachine m, ServerLevel level, SiloStore store, ItemStack stack) {
+        return pour(m, level, store, stack, true);
+    }
+
+    /** As {@link #pour(FormedMachine, ServerLevel, SiloStore, ItemStack)}; a hopper's or chute's trickle ({@link SiloItems}) pours quietly. */
+    static int pour(FormedMachine m, ServerLevel level, SiloStore store, ItemStack stack, boolean sound) {
         int moved = store.pour(stack, capacity(m), FoodStacks.today(level));
         if (moved == 0) return 0;
         save(m, level, store);
+        if (!sound) return moved;
         BlockPos hatch = m.layout().cellsOf(HATCH).stream().findFirst().map(m::worldPos).orElse(m.controllerPos());
         level.playSound(null, hatch, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8f, 1.3f);
         return moved;
@@ -122,11 +129,16 @@ public final class GrainSilo implements FormedBehaviour, MachinePanelSource {
 
     /** Draws up to {@code n} (one stack at most) from the chute; counted on the Record. */
     static ItemStack draw(FormedMachine m, ServerLevel level, SiloStore store, int n) {
+        return draw(m, level, store, n, true);
+    }
+
+    /** As {@link #draw(FormedMachine, ServerLevel, SiloStore, int)}; a funnel's or hopper's draw ({@link SiloItems}) is quiet. */
+    static ItemStack draw(FormedMachine m, ServerLevel level, SiloStore store, int n, boolean sound) {
         ItemStack out = store.take(n, FoodStacks.today(level));
         if (out.isEmpty()) return out;
         MachineRecord.add(m, out.getCount());
         save(m, level, store);
-        level.playSound(null, m.controllerPos(), SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.8f, 0.9f);
+        if (sound) level.playSound(null, m.controllerPos(), SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.8f, 0.9f);
         return out;
     }
 

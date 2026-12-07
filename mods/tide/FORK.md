@@ -119,6 +119,10 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
     a place, or null for the seasons mod's own. `SeasonsCompat.getSeason(level, pos)` asks it first, for the hook, the
     unattended line and fish spawning. Exile Core sends the local season (docs/sky.md, #1786).
 
+14. **Traps roll with no rod.** `UnattendedCatch.roll` with no `TOOL` in its `LootParams` is a trap's roll: no bait is
+    needed or used and no bait luck is added, the rest as change 10 (the angler's gates, the spot's tables and season).
+    Exile Core's fish weir (#2354, #2598) uses it; a rod's line without bait still catches nothing.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack

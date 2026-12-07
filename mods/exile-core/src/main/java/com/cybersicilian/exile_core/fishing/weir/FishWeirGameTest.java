@@ -11,6 +11,8 @@ import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.world.RunningWater;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -28,6 +30,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -41,6 +45,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * tables have their own tests) puts the cod in the basket and leaves the stick in the river; held from the panel it
  * traps nothing; the plate shows the basket; an empty hand on the basket lifts the catch out; breaking a stake unforms
  * it and gives the basket back. Without the definition or any hammer the test passes as skipped.
+ *
+ * <p>#2598: the stakes are built waterlogged and keep their water formed; the weir's roll carries no rod, so Tide reads
+ * it as a trap's (fork change 14); a stand-in drainage plan that calls the place a stream makes the weir's water run.
+ * Whether Tide's own tables give a river fish to that roll is a check in play (a weir in a river), not here.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -69,6 +77,19 @@ public final class FishWeirGameTest {
             h.assertTrue(FormService.strike(level, stake, player, hammer.get()) == FormService.Outcome.FORMED, "the weir didn't form");
             if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the basket");
             BlockPos water = FishWeir.water(master, level).orElseThrow(() -> new AssertionError("the water cells stay water"));
+            h.assertTrue(level.getFluidState(stake).is(Fluids.WATER), "a formed stake keeps the water it stood in");
+            h.assertTrue(FishWeir.params(level, water).getOptionalParameter(LootContextParams.TOOL) == null,
+                    "the weir rolls with no rod: Tide's trap roll, no bait");
+            List<BlockPos> asked = new ArrayList<>();
+            RunningWater.Plan was = RunningWater.register((l, at) -> {
+                asked.add(at);
+                return RunningWater.Answer.RUNNING;
+            });
+            try {
+                h.assertTrue(FishWeir.running(master, level) && asked.contains(controller), "the drainage plan's stream runs at the basket");
+            } finally {
+                RunningWater.register(was);
+            }
 
             List<ItemStack> roll = List.of(new ItemStack(Items.COD), new ItemStack(Items.STICK));
             MachineSettings.set(master, MachineSettings.RUN, 1);
@@ -104,8 +125,11 @@ public final class FishWeirGameTest {
         for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY() - 1, b.minZ() - 1),
                 controller.offset(b.maxX() + 1, b.minY() - 1, b.maxZ() + 1))) level.setBlockAndUpdate(q, Blocks.STONE.defaultBlockState());
         level.setBlockAndUpdate(controller, first(pattern.keys().get(pattern.controller())));
-        for (MultiblockPattern.Cell c : pattern.cells(0))
-            level.setBlockAndUpdate(controller.offset(c.dx(), c.dy(), c.dz()), first(pattern.keys().get(c.key())));
+        for (MultiblockPattern.Cell c : pattern.cells(0)) {
+            BlockState s = first(pattern.keys().get(c.key()));
+            if (s.hasProperty(BlockStateProperties.WATERLOGGED)) s = s.setValue(BlockStateProperties.WATERLOGGED, true);   // stakes stand in the river
+            level.setBlockAndUpdate(controller.offset(c.dx(), c.dy(), c.dz()), s);
+        }
     }
 
     private static BlockState first(List<BlockMatcher> keys) {

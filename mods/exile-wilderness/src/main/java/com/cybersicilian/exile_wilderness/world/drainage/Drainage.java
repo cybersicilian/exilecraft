@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_wilderness.world.drainage;
 
+import com.cybersicilian.exile_core.world.RunningWater;
 import com.cybersicilian.exile_core.world.prep.WorldPrep;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.geo.WaterBody;
 import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageGrid;
@@ -16,6 +18,7 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ForkJoinPool;
 import java.util.stream.IntStream;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -91,6 +94,23 @@ public final class Drainage {
         NeoForge.EVENT_BUS.addListener(Currents::onEntityTick);
         NeoForge.EVENT_BUS.addListener(DrainageCommands::register);
         NeoForge.EVENT_BUS.addListener(DrainageBench::register);
+        RunningWater.register(Drainage::running);
+    }
+
+    /** How near a planned course a place must be to stand in it: a weir across a stream sits on its bank cells too. */
+    private static final int RUNNING_MARGIN = 3;
+
+    /**
+     * Core's question (#2598, the fish weir): does the water at pos run? A planned stream or river within
+     * {@link #RUNNING_MARGIN} runs; a lake, the sea or no planned water is still. Outside the overworld, or with no plan
+     * yet, Core reads the water itself.
+     */
+    private static RunningWater.Answer running(ServerLevel level, BlockPos pos) {
+        Watercourses w = level.dimension() == Level.OVERWORLD ? watercourses() : null;
+        if (w == null) return RunningWater.Answer.UNKNOWN;
+        Watercourses.Ref r = w.at(pos.getX(), pos.getZ(), RUNNING_MARGIN);
+        boolean runs = r != null && (r.kind() == WaterBody.Kind.STREAM || r.kind() == WaterBody.Kind.RIVER);
+        return runs ? RunningWater.Answer.RUNNING : RunningWater.Answer.STILL;
     }
 
     private static void onLevelLoad(LevelEvent.Load event) {
