@@ -47,6 +47,12 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     private boolean unforming;
     @Nullable private FormLayout layout;
     @Nullable private AABB box;
+    /** What the body shows: state, why-mark, forming time, fitted upgrades, grade (#2547). */
+    private final FormedBody body = new FormedBody();
+    /** Client: the chunk is going, so a removal is no unforming. */
+    private boolean unloading;
+    /** Client: plays the unforming when a formed master goes from the world (set by {@code form/client/FormPlayback}). */
+    public static volatile java.util.function.Consumer<FormedMasterBlockEntity> onUnformedClient = be -> {};
 
     public FormedMasterBlockEntity(BlockPos pos, BlockState state) { super(FormRegistry.MASTER_BE.get(), pos, state); }
 
@@ -59,8 +65,15 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         this.originals.putAll(originals);
         this.ownData = ownData;
         invalidate();
-        if (level != null && !level.isClientSide()) MachinePlates.refresh(this);   // the control part's plate (#2552)
+        body.formed(this, level == null ? 0 : level.getGameTime());   // the client plays the forming from here (#2547)
+        if (level != null && !level.isClientSide()) {
+            MachinePlates.refresh(this);   // the control part's plate (#2552)
+            body.read(this, true);
+        }
     }
+
+    /** What the body shows (#2547); a behaviour with no panel source sets its state here, then calls {@link #changed}. */
+    public FormedBody body() { return body; }
 
     @Override
     public ResourceLocation definition() { return definition; }
@@ -117,7 +130,12 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     void serverTick() {
         if (unforming) return;
         FormBehaviours.of(definition).filter(FormedBehaviour::ticks).ifPresent(b -> b.serverTick(this));
-        if (level != null && Math.floorMod(level.getGameTime() + worldPosition.asLong(), MachinePlates.REFRESH_TICKS) == 0) MachinePlates.refresh(this);
+        if (level == null) return;
+        long beat = level.getGameTime() + worldPosition.asLong();
+        if (Math.floorMod(beat, MachinePlates.REFRESH_TICKS) == 0) {
+            MachinePlates.refresh(this);
+            if (body.read(this, Math.floorMod(beat, FormedBody.UPGRADE_TICKS) == 0)) changed();   // state on the body (#2547)
+        }
     }
 
     /**
@@ -130,8 +148,24 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         super.onLoad();
         if (!(level instanceof ServerLevel server) || definition.equals(UNFORMED)) return;
         server.getServer().tell(new TickTask(server.getServer().getTickCount(), () -> {
-            if (!isRemoved() && !unforming && knownLayout().isPresent()) MachinePlates.refresh(this);
+            if (isRemoved() || unforming || knownLayout().isEmpty()) return;
+            MachinePlates.refresh(this);
+            boolean relooked = body.relook(this);
+            if (body.read(this, true) || relooked) changed();
         }));
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+        unloading = true;
+    }
+
+    /** A formed master leaving a client's world for any reason but its chunk going has unformed: play it back. */
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (level != null && level.isClientSide() && !unloading && !definition.equals(UNFORMED)) onUnformedClient.accept(this);
     }
 
     /** Every replaced cell, a block wider (a formed model may stand proud of its frame). */
@@ -170,6 +204,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         }
         ownData = FormedParts.optional(tag, "own");
         data = tag.getCompound("data");
+        body.load(tag.getCompound("body"));
         invalidate();
     }
 
@@ -196,5 +231,6 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         });
         tag.put("originals", list);
         tag.put("data", data.copy());
+        tag.put("body", body.save());
     }
 }

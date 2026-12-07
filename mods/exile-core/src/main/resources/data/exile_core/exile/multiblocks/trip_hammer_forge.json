@@ -16,7 +16,9 @@
     "tool": "#exile_core:forming_hammers",
     "model": "exile_core:formed/trip_hammer_forge",
     "parts": { "S": "shaft", "F": "forge", "B": "bellows" },
-    "control": { "part": "shaft", "face": "south" }
+    "control": { "part": "shaft", "face": "south" },
+    "signature": { "part": "hammer", "model": "exile_core:formed/trip_hammer_forge_arm", "pivot": [8, 13.5, 9], "axis": "x", "motion": "lift", "swing": -20, "cycle": "period", "beat": "struck" },
+    "working": { "sound": "exile_core:machine.trip_hammer_forge", "particle": "exile_core:forge_spark", "every": 20 }
   },
   "upgrades": { "slots": 4, "act": 6 }
 }

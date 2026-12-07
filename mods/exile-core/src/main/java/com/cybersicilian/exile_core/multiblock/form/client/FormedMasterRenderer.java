@@ -26,7 +26,8 @@ import net.minecraft.world.phys.AABB;
 /**
  * Draws a formed machine from its master (#2298): its formed model, turned with the machine about the controller, or,
  * for a machine with no model of its own, each replaced cell's original block where it stood, so it looks exactly like
- * its frame. The parts themselves are invisible. What the machine holds is drawn after, by its {@link FormedDressings}.
+ * its frame. The parts themselves are invisible. The body's state, signature part, trim and fitted upgrades are drawn by
+ * {@link FormedBodyRenderer} (#2547); what the machine holds after, by its {@link FormedDressings}.
  */
 public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMasterBlockEntity> {
     private final BlockRenderDispatcher blocks;
@@ -39,34 +40,45 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
         if (level == null) return;
         com.cybersicilian.exile_core.ui.client.machine.MachinePlate.draw(be, pose, buffers);   // the control part's plate (#2552)
         BakedModel model = model(be.model());
-        if (model != null) {
-            pose.pushPose();
-            pose.translate(0.5, 0, 0.5);
-            pose.mulPose(Axis.YP.rotationDegrees(-90f * be.rotation()));   // quarter turns clockwise seen from above
-            pose.translate(-0.5, 0, -0.5);
-            blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
-                    1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
-            pose.popPose();
-            FormedDressings.draw(be, partial, pose, buffers, light, overlay);
-            return;
-        }
+        float formed = FormedBodyRenderer.ease(FormedBodyRenderer.forming(be.body(), level, partial));   // #2547
+        int glow = FormedBodyRenderer.light(be.body(), light);
+        if (model == null || formed < 1f) frame(be, level, pose, buffers, light, model == null ? 1f + 0.12f * (1f - formed) : 1f - formed);
+        pose.pushPose();
+        pose.translate(0.5, model == null ? 0 : FormedBodyRenderer.DROP * (1f - formed) * (1f - formed), 0.5);   // drops and settles
+        pose.mulPose(Axis.YP.rotationDegrees(-90f * be.rotation()));   // quarter turns clockwise seen from above
+        pose.translate(-0.5, 0, -0.5);
+        if (model != null) blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
+                1f, 1f, 1f, glow, OverlayTexture.NO_OVERLAY);
+        FormedBodyRenderer.signature(be, blocks, partial, pose, buffers, glow);
+        pose.popPose();
+        FormedBodyRenderer.dress(be, blocks, partial, pose, buffers, light);
+        FormedDressings.draw(be, partial, pose, buffers, light, overlay);
+    }
+
+    /**
+     * Each replaced cell's original block where it stood, each at {@code scale} about its own middle: 1 for a machine
+     * drawn as its frame, shrinking to nothing as a model takes its place while it forms (#2547).
+     */
+    private void frame(FormedMasterBlockEntity be, Level level, PoseStack pose, MultiBufferSource buffers, int light, float scale) {
+        if (scale <= 0.01f) return;
         BlockPos origin = be.getBlockPos();
         for (Map.Entry<BlockPos, BlockState> cell : be.originals().entrySet()) {
             BlockState state = cell.getValue();
             if (state.getRenderShape() == RenderShape.INVISIBLE) continue;
             BlockPos o = cell.getKey();
             pose.pushPose();
-            pose.translate(o.getX(), o.getY(), o.getZ());
+            pose.translate(o.getX() + 0.5, o.getY() + 0.5, o.getZ() + 0.5);
+            pose.scale(scale, scale, scale);
+            pose.translate(-0.5, -0.5, -0.5);
             int lit = o.equals(BlockPos.ZERO) ? light : LevelRenderer.getLightColor(level, origin.offset(o));
             blocks.renderSingleBlock(state, pose, buffers, lit, OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }
-        FormedDressings.draw(be, partial, pose, buffers, light, overlay);
     }
 
     /** The baked formed model, or null when there is none (or it failed to load) and the frame is drawn instead. */
     @Nullable
-    private static BakedModel model(String id) {
+    static BakedModel model(String id) {
         if (id.isEmpty()) return null;
         ResourceLocation rl = ResourceLocation.tryParse(id);
         if (rl == null) return null;

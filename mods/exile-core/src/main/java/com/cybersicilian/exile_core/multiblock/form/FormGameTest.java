@@ -114,6 +114,39 @@ public final class FormGameTest {
         });
     }
 
+    /**
+     * The body (#2547): a struck frame forms now (the client plays the forming from that time) with its definition's
+     * look (the trip hammer's signature is its arm); it takes each state, a stopped one with its why-mark and a running
+     * one without, as the update a client gets reads them; and breaking a cell unforms it.
+     */
+    @GameTest(template = "empty", batch = "exile_form_body")
+    public static void aFormedBodyTakesEachStateAndUnforms(GameTestHelper h) {
+        forEachMachine(h, f -> {
+            h.assertTrue(strike(h, f) == FormService.Outcome.FORMED, f.id() + ": a complete frame did not form");
+            if (!(h.getLevel().getBlockEntity(h.absolutePos(f.controller())) instanceof FormedMasterBlockEntity master)) {
+                h.fail(f.id() + ": no master after forming");
+                return;
+            }
+            h.assertTrue(master.body().formedAt() == h.getLevel().getGameTime(), f.id() + ": forming time not kept");
+            h.assertTrue(master.body().look().equals(FormTable.INSTANCE.look(f.id())), f.id() + ": look not copied from the definition");
+            if (f.id().getPath().equals("trip_hammer_forge"))
+                h.assertTrue(master.body().look().signature().map(s -> s.model().endsWith("trip_hammer_forge_arm")).orElse(false),
+                        f.id() + ": the arm is not its signature");
+            for (com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind k : com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind.values()) {
+                master.body().set(k, com.cybersicilian.exile_core.cue.Why.EMPTY);
+                FormedBody sent = new FormedBody();
+                sent.load(master.getUpdateTag(h.getLevel().registryAccess()).getCompound("body"));
+                boolean stopped = k != com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind.WORKING
+                        && k != com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind.IDLE;
+                h.assertTrue(sent.state() == k, f.id() + ": state " + k + " read back as " + sent.state());
+                h.assertTrue((sent.why() != null) == stopped, f.id() + ": " + k + " has the wrong why-mark " + sent.why());
+            }
+            h.getLevel().destroyBlock(h.absolutePos(f.struck()), true);
+            h.assertBlockNotPresent(FormRegistry.MASTER.get(), f.controller());
+            f.placed().forEach((p, state) -> { if (!p.equals(f.struck())) h.assertBlockPresent(state.getBlock(), p); });
+        });
+    }
+
     /** The tier the station at {@code at} stands at now, 0 with no ladder. */
     private static int built(GameTestHelper h, BlockPos at, ResourceLocation station) {
         BlockPos abs = h.absolutePos(at);

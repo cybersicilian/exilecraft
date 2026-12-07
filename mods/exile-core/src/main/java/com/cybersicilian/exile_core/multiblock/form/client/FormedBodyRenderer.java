@@ -1,0 +1,217 @@
+package com.cybersicilian.exile_core.multiblock.form.client;
+
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.multiblock.form.FormLook;
+import com.cybersicilian.exile_core.multiblock.form.FormedBody;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import java.util.EnumMap;
+import java.util.Map;
+import javax.annotation.Nullable;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
+/**
+ * Draws what a formed machine's body shows (#2547; {@link FormedBody}), from {@link FormedMasterRenderer}:
+ * <ul>
+ *   <li>Forming: over {@link FormedBody#FORM_TICKS} the frame's blocks draw in and the model drops and settles; at the
+ *       end a clank. Unforming plays it back ({@link FormPlayback}).</li>
+ *   <li>State: working and hot glow (drawn brighter), working moves the signature part and plays the machine's own
+ *       loop ({@link FormLook.Working}), hot smokes, stopped stands still with its why-mark over the machine.</li>
+ *   <li>Upgrades: each one that counts is bolted on with a bracket of the machine's trim, between it and the frame.</li>
+ *   <li>Grade: the trim (a plinth band round the frame's lowest cells) is the material of the era its cores lift it
+ *       to. A model {@code <ns>:formed/trim_<era>} replaces the plain block once it is drawn.</li>
+ * </ul>
+ */
+public final class FormedBodyRenderer {
+    /** How far the model drops into place as it forms, in blocks. */
+    static final float DROP = 0.35f;
+    /** The why-mark's half size and how far over the machine's top it hangs. */
+    private static final float MARK_HALF = 0.22f, MARK_RISE = 0.7f;
+    private static final float BRACKET = 0.22f, BAND = 2 / 16f;
+    /**
+     * The trim's plain block per era (docs/multiblock-look-and-panels.md § The four eras: timber lashings, brass and
+     * copper fittings, steel plate, gilt), a stand-in until each era's {@code formed/trim_<era>} model is drawn.
+     */
+    private static final Map<MachinePanel.Era, BlockState> TRIM = new EnumMap<>(Map.of(
+            MachinePanel.Era.HEARTH, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState(),
+            MachinePanel.Era.MILL, Blocks.CUT_COPPER.defaultBlockState(),
+            MachinePanel.Era.FOUNDRY, Blocks.IRON_BLOCK.defaultBlockState(),
+            MachinePanel.Era.STAR, Blocks.GOLD_BLOCK.defaultBlockState()));
+
+    private FormedBodyRenderer() {}
+
+    /** How far forming has played, 0 to 1 (1 when it formed long ago, or before this was kept). */
+    static float forming(FormedBody body, Level level, float partial) {
+        if (body.formedAt() == Long.MIN_VALUE) return 1f;
+        return Mth.clamp((level.getGameTime() + partial - body.formedAt()) / FormedBody.FORM_TICKS, 0f, 1f);
+    }
+
+    /** The ease of a settle: fast in, slow at the end. */
+    static float ease(float p) { return 1 - (1 - p) * (1 - p); }
+
+    /** The light the body is drawn with: working and hot glow. */
+    static int light(FormedBody body, int light) {
+        boolean glows = body.state() == MachinePanel.Kind.WORKING || body.state() == MachinePanel.Kind.HOT;
+        return glows ? LightTexture.pack(Math.max(LightTexture.block(light), 11), LightTexture.sky(light)) : light;
+    }
+
+    /**
+     * The signature part, in the pose the formed model is drawn in (turned with the machine): moving about its pin while
+     * the machine works, still otherwise.
+     */
+    static void signature(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, float partial, PoseStack pose,
+                          MultiBufferSource buffers, int light) {
+        FormLook.Signature s = be.body().look().signature().orElse(null);
+        Level level = be.getLevel();
+        if (s == null || level == null) return;
+        BakedModel model = FormedMasterRenderer.model(s.model());
+        if (model == null) return;
+        float angle = 0f;
+        if (be.body().state() == MachinePanel.Kind.WORKING) {
+            int cycle = s.cycle().isEmpty() ? 0 : be.data().getInt(s.cycle());
+            long beat = s.beat().isEmpty() ? 0 : be.data().getLong(s.beat());
+            angle = s.angle(level.getGameTime() + partial, cycle, beat);
+        }
+        pose.pushPose();
+        pose.translate(s.px() / 16f, s.py() / 16f, s.pz() / 16f);
+        pose.mulPose(switch (s.axis()) {
+            case X -> Axis.XP.rotationDegrees(angle);
+            case Y -> Axis.YP.rotationDegrees(angle);
+            case Z -> Axis.ZP.rotationDegrees(angle);
+        });
+        pose.translate(-s.px() / 16f, -s.py() / 16f, -s.pz() / 16f);
+        blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
+                1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
+        pose.popPose();
+    }
+
+    /** Trim, fitted upgrades, the why-mark and the working loop; the pose at the controller cell's corner, world axes. */
+    static void dress(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, float partial, PoseStack pose,
+                      MultiBufferSource buffers, int light) {
+        Level level = be.getLevel();
+        if (level == null) return;
+        FormedBody body = be.body();
+        BlockState trim = TRIM.get(MachinePanel.Era.ofAct(body.grade()));
+        BakedModel trimModel = FormedMasterRenderer.model("exile_core:formed/trim_" + MachinePanel.Era.ofAct(body.grade()).id());
+        trim(be, blocks, pose, buffers, light, trim, trimModel);
+        for (BlockPos up : body.fitted()) bracket(be, blocks, pose, buffers, light, trim, up);
+        if (body.why() != null && forming(body, level, partial) >= 1f) mark(be, pose, buffers, body.why());
+        sounds(be, level, partial);
+    }
+
+    /** A plinth band round each of the frame's lowest cells, in the grade's trim. */
+    private static void trim(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, PoseStack pose, MultiBufferSource buffers,
+                             int light, BlockState trim, @Nullable BakedModel model) {
+        int low = be.originals().keySet().stream().mapToInt(BlockPos::getY).min().orElse(0);
+        for (Map.Entry<BlockPos, BlockState> cell : be.originals().entrySet()) {
+            BlockPos o = cell.getKey();
+            if (o.getY() != low || cell.getValue().isAir()) continue;
+            pose.pushPose();
+            pose.translate(o.getX() - 0.01f, o.getY() - 0.01f, o.getZ() - 0.01f);
+            if (model != null) {
+                blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
+                        1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
+            } else {
+                pose.scale(1.02f, BAND, 1.02f);
+                blocks.renderSingleBlock(trim, pose, buffers, light, OverlayTexture.NO_OVERLAY);
+            }
+            pose.popPose();
+        }
+    }
+
+    /** A bracket of trim on the face between a counted upgrade and the frame cell it stands against. */
+    private static void bracket(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, PoseStack pose, MultiBufferSource buffers,
+                                int light, BlockState trim, BlockPos up) {
+        for (Direction d : Direction.values()) {
+            BlockPos frame = up.relative(d);
+            if (!be.originals().containsKey(frame)) continue;
+            float x = up.getX() + 0.5f + d.getStepX() * 0.5f, y = up.getY() + 0.5f + d.getStepY() * 0.5f, z = up.getZ() + 0.5f + d.getStepZ() * 0.5f;
+            pose.pushPose();
+            pose.translate(x - BRACKET / 2, y - BRACKET / 2, z - BRACKET / 2);
+            pose.scale(BRACKET, BRACKET, BRACKET);
+            blocks.renderSingleBlock(trim, pose, buffers, light, OverlayTexture.NO_OVERLAY);
+            pose.popPose();
+            return;
+        }
+    }
+
+    /** The why-mark over the machine's top, facing the camera, full bright. */
+    private static void mark(FormedMasterBlockEntity be, PoseStack pose, MultiBufferSource buffers, Why why) {
+        BlockPos at = be.getBlockPos();
+        var box = be.renderBox();
+        pose.pushPose();
+        pose.translate((box.minX + box.maxX) / 2 - at.getX(), box.maxY - 1 - at.getY() + MARK_RISE, (box.minZ + box.maxZ) / 2 - at.getZ());
+        pose.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());   // as the tells face the camera
+        Matrix4f m = pose.last().pose();
+        VertexConsumer v = buffers.getBuffer(RenderType.entityCutoutNoCull(why.sprite()));
+        corner(v, m, -MARK_HALF, MARK_HALF, 0, 0);
+        corner(v, m, -MARK_HALF, -MARK_HALF, 0, 1);
+        corner(v, m, MARK_HALF, -MARK_HALF, 1, 1);
+        corner(v, m, MARK_HALF, MARK_HALF, 1, 0);
+        pose.popPose();
+    }
+
+    private static void corner(VertexConsumer v, Matrix4f m, float x, float y, float u, float t) {
+        v.addVertex(m, x, y, 0).setColor(0xFFFFFFFF).setUv(u, t).setOverlay(OverlayTexture.NO_OVERLAY)
+                .setLight(LightTexture.FULL_BRIGHT).setNormal(0, 0, 1);
+    }
+
+    /** The forming's clank once it settles; the working loop while it works; smoke while it runs hot. */
+    private static void sounds(FormedMasterBlockEntity be, Level level, float partial) {
+        FormedBody body = be.body();
+        long now = level.getGameTime();
+        BlockPos pos = be.getBlockPos();
+        if (!body.settled() && forming(body, level, partial) >= 1f) {
+            body.settle();
+            if (now - body.formedAt() < FormedBody.FORM_TICKS + 40)
+                level.playLocalSound(pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.5f, 0.7f, false);
+        }
+        Vector3f at = pin(be);
+        if (body.state() == MachinePanel.Kind.HOT && body.loopDue(now, 10))
+            level.addParticle(ParticleTypes.SMOKE, pos.getX() + at.x, pos.getY() + at.y + 0.5, pos.getZ() + at.z, 0, 0.04, 0);
+        FormLook.Working w = body.look().working().orElse(null);
+        if (w == null || body.state() != MachinePanel.Kind.WORKING || !body.loopDue(now, w.every())) return;
+        ResourceLocation sound = ResourceLocation.tryParse(w.sound());
+        // played by its sounds.json name, so a machine's loop needs only its entry and file, no registration
+        SoundEvent event = sound == null || w.sound().isEmpty() ? null : SoundEvent.createVariableRangeEvent(sound);
+        if (event != null) level.playLocalSound(pos.getX() + at.x, pos.getY() + at.y, pos.getZ() + at.z, event, SoundSource.BLOCKS, 0.6f, 1f, false);
+        ResourceLocation particle = ResourceLocation.tryParse(w.particle());
+        if (particle != null && BuiltInRegistries.PARTICLE_TYPE.get(particle) instanceof ParticleOptions p)
+            for (int i = 0; i < 4; i++) level.addParticle(p, pos.getX() + at.x, pos.getY() + at.y, pos.getZ() + at.z,
+                    (level.random.nextFloat() - 0.5f) * 0.1f, 0.05f, (level.random.nextFloat() - 0.5f) * 0.1f);
+    }
+
+    /** Where the signature's pin stands, from the controller cell's corner in world axes (the cell's middle without one). */
+    static Vector3f pin(FormedMasterBlockEntity be) {
+        FormLook.Signature s = be.body().look().signature().orElse(null);
+        if (s == null) return new Vector3f(0.5f, 0.5f, 0.5f);
+        Vector3f v = new Vector3f(s.px() / 16f - 0.5f, s.py() / 16f, s.pz() / 16f - 0.5f);
+        Axis.YP.rotationDegrees(-90f * be.rotation()).transform(v);
+        return v.add(0.5f, 0, 0.5f);
+    }
+}

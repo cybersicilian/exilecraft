@@ -62,6 +62,7 @@ final class FormUnform {
     /** Gives back every replaced cell but {@code broken}, the controller last. */
     private static void unform(ServerLevel level, FormedMasterBlockEntity master, BlockPos broken) {
         master.markUnforming();
+        FormedBody.dust(level, master.controllerPos(), master.originals());   // comes apart; the client plays it back (#2547)
         FormBehaviours.of(master.definition()).ifPresent(b -> b.unforming(master));
         BlockPos controller = master.controllerPos();
         for (BlockPos offset : master.originals().keySet()) {

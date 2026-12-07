@@ -35,6 +35,28 @@ Every formed machine is a modelled thing you'd recognise from across a valley, a
 | **6. Upgrades are bolted on** | An upgrade that counts shows as a fitted part on the model (a second bellows, a gear housing, a gauge); the core grade changes the trim | `MachineUpgrades.read` drives the dressing |
 | **7. Its own sound and particles** | Each machine has its own working loop and its own particles, as bosses do, never vanilla stand-ins | Sound and particle ids per machine |
 
+**As built, the framework ([#2547](https://github.com/cybersicilian/exilecraft/issues/2547)).** One state per machine,
+`FormedBody` on its master (`multiblock/form/`), sent to every client near: the `MachinePanel.Kind` its panel source
+reports (read with the plate), the why-mark a stopped one wears (wanted thing: missing; starved: empty; blocked: full;
+hot: heat), when it formed, the upgrades that count (as offsets) and its core grade. A machine with no panel source
+sets its state through `body().set(...)`. `form/client/FormedBodyRenderer` draws it: forming plays for 30 ticks (each
+cell's own dust from the server, the frame drawing in, the model dropping and settling, a clank); `FormPlayback` runs
+it backwards when a master leaves the world (not when its chunk unloads); working and hot glow; working moves the
+signature part and plays the machine's loop; hot smokes; stopped is still with its why-mark over the machine; each
+counted upgrade gets a bracket of trim where it meets the frame; the plinth band's material follows the grade's era
+(plain blocks until `formed/trim_<era>` models exist). Per machine, two keys of the `form` block (`FormLook`):
+
+```json
+"signature": { "part": "hammer", "model": "exile_core:formed/trip_hammer_forge_arm", "pivot": [8, 13.5, 9],
+               "axis": "x", "motion": "lift", "swing": -20, "cycle": "period", "beat": "struck" },
+"working": { "sound": "exile_core:machine.trip_hammer_forge", "particle": "exile_core:forge_spark", "every": 20 }
+```
+
+`motion` is `lift` (up over a beat, down on it), `spin` or `rock`; `cycle` and `beat` name keys of the machine's own
+data (ticks per beat, time of the last). The sound plays by its `sounds.json` name; the particle must be a registered
+type. Machine-specific looks beyond these (sight-glasses, contents, steam) stay `FormedDressings`. GameTest:
+`FormGameTest.aFormedBodyTakesEachStateAndUnforms`.
+
 ### The four eras
 
 | Era | Acts | Materials | Trim | Example |

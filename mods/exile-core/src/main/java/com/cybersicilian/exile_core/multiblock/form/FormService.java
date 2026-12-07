@@ -175,6 +175,7 @@ public final class FormService {
         master.changed();
         if (player instanceof ServerPlayer sp) com.cybersicilian.exile_core.multiblock.works.Works.claim(sp, controller);   // on its maker's Works page (#2553)
         Cue.burst(level, Vec3.atCenterOf(controller), SoundEvents.ANVIL_USE, 0.8f, 0.8f, ParticleTypes.CLOUD, 16);
+        FormedBody.dust(level, controller, originals);   // the frame's blocks draw in; the client plays the rest (#2547)
         return true;
     }
 
