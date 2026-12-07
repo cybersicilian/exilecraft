@@ -4,6 +4,9 @@
     "tamedGriefing": false,
     "softBlockGriefing": false
   },
+  "worldgen": {
+    "dangerousDistanceLimit": 0.0
+  },
   "misc": {
     "enableDragonSeeker": false
   }

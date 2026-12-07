@@ -39,8 +39,14 @@ stages of mobs-for-scaling P3: one model, young first, elder two acts on, which 
 4. **Dragonsteel is made only at the dragonforge** (Act 8), a room you stand in; its base metal reads pack tags.
 5. **Joke items are cut** (blue album, cannoli, hippocampus slapper); dragon seekers and the guide book are hidden.
 6. **Riding waits for Act 8** (flight; finite early). The hippogryph is the earlier mount road and glides.
+7. **Its places start only in their act's ring** (Exile Wilderness `rings/structures.json`, #2497): the pixie
+   village from the Settling; graveyard, mausoleum and siren island from the Frontier; the three dragon caves, the
+   cyclops cave, gorgon temple and hydra cave from the Hardlands; the three roosts from the Outlands. The mod's own
+   spawn-distance rule (`worldgen.dangerousDistanceLimit`, 1,000 blocks) is set to 0, so the rings alone decide.
 
 ## Not done
 
-Nothing here is wired in the game yet: rows marked `config` are applied under #2497 and booted once. Not compiled or
-booted.
+Applied under #2497, none of it compiled or booted yet: the config (griefing off, Dragon Seeker off, the spawn-distance
+rule off), level bands, the ring holds above, wild dragons aged by level (`exile/mob_stages/iceandfire.json`) and the
+Act 8 riding and flute gate (`exile/act_uses/iceandfire.json`). Left for a boot: how many caves and roosts start per
+ring at the mod's chances (0.5 each, pixie village 0.2), and the density call on the issue.

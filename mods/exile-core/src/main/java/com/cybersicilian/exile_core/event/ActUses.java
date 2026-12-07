@@ -54,6 +54,8 @@ public final class ActUses extends SimpleJsonResourceReloadListener {
         game.addListener((AddReloadListenerEvent e) -> e.addListener(INSTANCE));
         game.addListener(INSTANCE::onMount);
         game.addListener(INSTANCE::onUse);
+        game.addListener(INSTANCE::onUseOnBlock);
+        game.addListener(INSTANCE::onUseOnEntity);
     }
 
     private void onMount(EntityMountEvent event) {
@@ -68,16 +70,40 @@ public final class ActUses extends SimpleJsonResourceReloadListener {
     }
 
     private void onUse(PlayerInteractEvent.RightClickItem event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        Hold h = heldBack(event);
+        if (h == null) return;
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.FAIL);
+    }
+
+    /** An item used on a block ({@code useOn}: Ice and Fire's summoning crystal calls its dragon this way, #2497). */
+    private void onUseOnBlock(PlayerInteractEvent.RightClickBlock event) {
+        Hold h = heldBack(event);
+        if (h == null) return;
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.FAIL);
+    }
+
+    /** An item used on a creature (a crystal storing a dragon, a flute on one). */
+    private void onUseOnEntity(PlayerInteractEvent.EntityInteract event) {
+        Hold h = heldBack(event);
+        if (h == null) return;
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.FAIL);
+    }
+
+    /** The hold that refuses the item this player uses, cued; null when nothing holds it back. */
+    private Hold heldBack(PlayerInteractEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return null;
         ItemStack stack = event.getItemStack();
+        if (stack.isEmpty()) return null;
         for (Hold h : holds) {
             if (h.items().stream().anyMatch(k -> isItem(stack, k)) && refused(player, h)) {
-                event.setCanceled(true);
-                event.setCancellationResult(InteractionResult.FAIL);
                 cue(player, h);
-                return;
+                return h;
             }
         }
+        return null;
     }
 
     private static boolean refused(ServerPlayer player, Hold hold) {
