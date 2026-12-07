@@ -124,11 +124,16 @@ HEAT_SOURCES = [
     {"block": "create:blaze_burner", "state": {"blaze": "seething"}, "heat": "blazing"},
 ]
 
+# The Anvil is Tinkers' anvil, named and tiered by its metal (Ian's card, 2026-12-06): it works any metal no harder
+# than its own, so its tier is its metal's own "anvil" below. The pack's iron and steel anvils are retired into it;
+# their rows stay so placed ones still forge.
 ANVILS = [
     {"blocks": "#exile_tinkers:forging/stone_anvils", "tier": 0, "cap": "plain"},
+    {"blocks": "#exile_tinkers:forging/metal_anvils", "tier": 1, "tier_from_metal": True},
     {"blocks": "exile_tinkers:iron_anvil", "tier": 1},
     {"blocks": "exile_tinkers:steel_anvil", "tier": 2},
 ]
+METAL_ANVILS = ["tconstruct:tinkers_anvil", "tconstruct:scorched_anvil"]
 
 QUENCH = {
     "water": dict(fluid_tag="minecraft:water", blocks=["minecraft:water_cauldron"], crack_chance=0.15),
@@ -239,6 +244,11 @@ def main() -> None:
     for name, row in QUENCH.items():
         write(FORGING / "quench" / f"{name}.json", row)
     write(DATA / "tags" / "block" / "forging" / "stone_anvils.json", {"values": STONE_ANVILS})
+    write(DATA / "tags" / "block" / "forging" / "metal_anvils.json",
+          {"values": [{"id": b, "required": False} for b in METAL_ANVILS]})
+    # Every forging metal makes an Anvil (the Tinkers material the anvil recipe takes, datapack tables/tinkers_anvil_material).
+    write(DATA / "tinkering" / "tags" / "materials" / "anvil_metals.json",
+          {"values": [{"id": row["material"], "required": False} for row in METALS.values()]})
     write(DATA / "tags" / "item" / "forging" / "hammers.json",
           {"values": [v if v.startswith("#") or v.startswith("exile_tinkers") else {"id": v, "required": False}
                       for v in HAMMERS]})
@@ -254,7 +264,8 @@ def main() -> None:
         lang[f"modifier.exile_tinkers.temper_{temper}.flavor"] = flavor
         lang[f"modifier.exile_tinkers.temper_{temper}.description"] = desc
 
-    # The steel anvil: vanilla's template_anvil model with our textures, its blockstate rotations, drop and recipe.
+    # The retired steel anvil (placed ones stay): vanilla's template_anvil model with our textures, its blockstate
+    # rotations and drop. No recipe: the Anvil of steel is Tinkers' anvil.
     write(ASSETS / "models" / "block" / "steel_anvil.json",
           {"parent": "minecraft:block/template_anvil",
            "textures": {"particle": "exile_tinkers:block/steel_anvil", "body": "exile_tinkers:block/steel_anvil",
@@ -272,11 +283,6 @@ def main() -> None:
         "type": "minecraft:block",
         "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "exile_tinkers:steel_anvil"}],
                    "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-    write(DATA / "recipe" / "forging" / "steel_anvil.json", {
-        "type": "minecraft:crafting_shaped", "category": "misc",
-        "pattern": ["BBB", " I ", "III"],
-        "key": {"B": {"tag": "c:storage_blocks/steel"}, "I": {"tag": "c:ingots/steel"}},
-        "result": {"id": "exile_tinkers:steel_anvil", "count": 1}})
     write(DATA.parent / "minecraft" / "tags" / "block" / "mineable" / "pickaxe.json",
           merge_tag(DATA.parent / "minecraft" / "tags" / "block" / "mineable" / "pickaxe.json",
                     "exile_tinkers:steel_anvil"))

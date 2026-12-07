@@ -24,6 +24,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,7 +49,9 @@ import org.jetbrains.annotations.Nullable;
  *   <li>{@code heat_sources.json}: {@code sources}, each a {@code block} (id or {@code #tag}), optional {@code state}
  *       ({@code {"lit": "true"}}) and the {@code heat} rung it gives ({@link HeatLevel}).</li>
  *   <li>{@code anvils.json}: {@code anvils}, each {@code blocks} (id or {@code #tag}), its {@code tier} and the best
- *       {@code cap} grade it allows (a stone anvil tops out low).</li>
+ *       {@code cap} grade it allows (a stone anvil tops out low). A row with {@code "tier_from_metal": true} is a metal
+ *       anvil: it works any metal no harder than its own, so its tier is the {@code anvil} of the metal row whose
+ *       {@code material} it is made of ({@link AnvilMetal}), and {@code tier} only when its metal has no row.</li>
  *   <li>{@code quench/<id>.json}: a bath. {@code fluid_tag} and/or {@code blocks} (a cauldron), {@code crack_chance}
  *       (a straw-hard quench cracks the part down a grade) and {@code quality_bonus} (grades, e.g. forge oil).</li>
  * </ul>
@@ -90,7 +93,10 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
         }
     }
 
-    public record Anvil(BlockMatch match, int tier, ForgeQuality cap) {
+    public record Anvil(BlockMatch match, int tier, ForgeQuality cap, boolean tierFromMetal) {
+        Anvil withTier(int t) {
+            return new Anvil(match, t, cap, tierFromMetal);
+        }
     }
 
     public record Quench(ResourceLocation id, @Nullable TagKey<Fluid> fluid, List<Block> blocks, double crackChance,
@@ -143,7 +149,8 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
                         JsonObject row = e.getAsJsonObject();
                         ForgeQuality cap = row.has("cap") ? ForgeQuality.byId(row.get("cap").getAsString())
                                 .orElse(ForgeQuality.MASTERWORK) : ForgeQuality.MASTERWORK;
-                        blockMatch(row).ifPresent(m -> anvilRows.add(new Anvil(m, row.get("tier").getAsInt(), cap)));
+                        boolean byMetal = row.has("tier_from_metal") && row.get("tier_from_metal").getAsBoolean();
+                        blockMatch(row).ifPresent(m -> anvilRows.add(new Anvil(m, row.get("tier").getAsInt(), cap, byMetal)));
                     }
                 }
             } catch (RuntimeException e) {
@@ -275,6 +282,13 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
 
     public static Optional<Anvil> anvilAt(BlockState state) {
         return anvils.stream().filter(a -> a.match().matches(state)).findFirst();
+    }
+
+    /** The anvil at {@code pos}; a metal anvil at the tier of its own metal (it works no harder metal than itself). */
+    public static Optional<Anvil> anvilAt(BlockGetter level, BlockPos pos) {
+        return anvilAt(level.getBlockState(pos)).map(a -> a.tierFromMetal() ? a.withTier(AnvilMetal.at(level, pos)
+                .flatMap(m -> metals.stream().filter(x -> x.material().equals(m)).findFirst())
+                .map(Metal::anvil).orElse(a.tier())) : a);
     }
 
     public static Optional<Quench> quenchAt(BlockState state, FluidState fluid) {

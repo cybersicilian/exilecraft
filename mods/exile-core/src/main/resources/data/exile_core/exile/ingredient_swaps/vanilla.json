@@ -15,7 +15,7 @@
     "minecraft:cartography_table": "handcrafted:oak_desk",
     "minecraft:grindstone": "tconstruct:tinker_station",
     "minecraft:fletching_table": "exile_core:arrow_rack",
-    "minecraft:anvil": "exile_tinkers:iron_anvil",
+    "minecraft:anvil": "tconstruct:tinkers_anvil",
     "minecraft:smithing_table": "tconstruct:tinker_station",
     "minecraft:loom": "chipped:loom_table",
     "minecraft:crossbow": "tconstruct:crossbow",

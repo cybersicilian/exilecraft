@@ -24362,6 +24362,14 @@
       "required": false
     },
     {
+      "id": "exile_tinkers:iron_anvil",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:steel_anvil",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:tool/spear/blocking",
       "required": false
     },
@@ -55223,6 +55231,10 @@
     },
     {
       "id": "tconstruct:quartz_shuriken",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_anvil",
       "required": false
     },
     {

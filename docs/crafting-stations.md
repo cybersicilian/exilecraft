@@ -127,19 +127,19 @@ Skill: Arcana. Workroom: the **study**. Today the Arcana bench is a 3x3 grid; th
 
 ### Smithy: anvil to trip hammer ([#2132](https://github.com/cybersicilian/exilecraft/issues/2132), with #1186)
 
-The vanilla anvils and smithing table are retired (#2410, Ian's cards 2026-12-06): the iron anvil (Act 1, forging tier 1) and steel anvil (Act 4, tier 2) are the forge's; repair and renaming are Tinkers' own at its tables, which cost no XP (a loot name tag is written on a sign instead: write the name, then sneak-use the tag on it, `world/NameTagWriting`, #2481); trims are Tinkers modifiers at the Tinker Station.
+The vanilla anvils and smithing table are retired (#2410, Ian's cards 2026-12-06): the forge's anvil is the **Anvil**, Tinkers' anvil named for its metal (Ian's card 2026-12-06, [#2558](https://github.com/cybersicilian/exilecraft/issues/2558)): three blocks of one forging metal over seared stone, from Act 1 (iron). It works any metal no harder than its own, so an iron or bronze Anvil is forging tier 1 and a steel or harder one tier 2 (`forge/AnvilMetal`, `anvils.json` `tier_from_metal`); it is also an assembly bench and keeps Tinkers' broad-tool menu. The pack's Iron and Steel Anvils and the Scorched Anvil are cut into it; repair and renaming are Tinkers' own at its tables, which cost no XP (a loot name tag is written on a sign instead: write the name, then sneak-use the tag on it, `world/NameTagWriting`, #2481); trims are Tinkers modifiers at the Tinker Station.
 
 Skill: Smithing. Workroom: the **smithy**, a room of its own (Ian's card, #1186). No grid: the forge's anvil, grindstone, vise and assembly bench are worked
 by hand already (Exile Tinkers). The ladder sets what each tier adds.
 
 | Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Stone anvil at a fire, or the iron anvil | 1 | Smithing 0 | n/a | Plain | a fire | Strike the workpiece (forge/) |
-| 2 | Steel anvil in its smithy | 3 | Smithing 25 | n/a | Fine | bellows at the forge, the workroom | The same strikes, a finer cap |
+| 1 | Stone anvil at a fire, or an iron or bronze Anvil | 1 | Smithing 0 | n/a | Plain | a fire | Strike the workpiece (forge/) |
+| 2 | A steel (or harder) Anvil in its smithy | 3 | Smithing 25 | n/a | Fine | bellows at the forge, the workroom | The same strikes, a finer cap |
 | 3 | With a quench trough | 5 | Smithing 50 | n/a | Superior | a quench trough | Quench as a step; the grade cap rises |
 | 4 | Trip-hammer forge (multiblock) | 7 | Smithing 75 | n/a | Masterwork | a Create trip hammer, a blast-furnace feed | Rotation strikes for you |
 
-The ladder is `exile/station_ladders/smithy.json` (#2396): tier 1 on the pack's iron anvil (`exile_tinkers:iron_anvil`, #2410; the forge's stone anvils are a tag of plain stone), tiers 2-4 on the steel anvil, tier 3 with a quench trough beside it (`exile_core:workshop/smithy/quench`, a water cauldron for now), tier 4 with the trip-hammer forge formed beside it. A ladder tier written `"formed": "<multiblock>"` stands when that machine is formed touching the station (`StationTiers.formedBeside`, part kind `formed:<id>`); unformed, the station falls back a tier. The forge doesn't read the ladder yet (#2132).
+The ladder is `exile/station_ladders/smithy.json` (#2396): tiers 1-3 on the Anvil (`tconstruct:tinkers_anvil`, #2558), which reaches tier 2 and up only when its metal is steel-grade (the forge caps it by its metal when it asks, #2132; the forge's stone anvils are a tag of plain stone), tier 4 formed beside it, tier 3 with a quench trough beside it (`exile_core:workshop/smithy/quench`, a water cauldron for now), tier 4 with the trip-hammer forge formed beside it. A ladder tier written `"formed": "<multiblock>"` stands when that machine is formed touching the station (`StationTiers.formedBeside`, part kind `formed:<id>`); unformed, the station falls back a tier. The forge doesn't read the ladder yet (#2132).
 
 ### Lab: Chemist's bench ([#2133](https://github.com/cybersicilian/exilecraft/issues/2133))
 
@@ -202,7 +202,7 @@ doors) and none of its stations belong to another family. Tags under `exile_core
 | lab | Lab | the Chemist's bench |
 | apothecary | Apothecary | the Alchemy bench, cauldrons |
 | arcana | Study | the Arcana bench |
-| smithy | Smithy | the iron or steel anvil, the gunsmith's vise, the assembly bench |
+| smithy | Smithy | the Anvil (any metal), the gunsmith's vise, the assembly bench |
 | textile | Textile room | the loom, Chipped's loom table |
 
 Only the joinery's ladder reads its workroom so far; the others' tags are in place so a joinery shared with a kitchen

@@ -127,7 +127,7 @@ public final class ForgeEvents {
         }
         if (block.getDirection() == Direction.UP && ForgeTable.anvilAt(state).isPresent()
                 && level.getBlockState(pos.above()).canBeReplaced() && !held.has(Forge.FORGED.get())) {
-            lay(player, hand, metal.get(), ForgeTable.anvilAt(state).get(), pos.above(), now);
+            lay(player, hand, metal.get(), ForgeTable.anvilAt(level, pos).get(), pos.above(), now);
             return true;
         }
         return false;

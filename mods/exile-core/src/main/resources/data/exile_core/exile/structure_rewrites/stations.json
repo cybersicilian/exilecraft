@@ -486,7 +486,7 @@
         "minecraft:damaged_anvil",
         "minecraft:smithing_table"
       ],
-      "to": "exile_tinkers:iron_anvil"
+      "to": "tconstruct:tinkers_anvil"
     },
     {
       "from": "minecraft:grindstone",

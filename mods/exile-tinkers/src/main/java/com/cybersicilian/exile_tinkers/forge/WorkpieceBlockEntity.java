@@ -136,7 +136,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
     /** One hammer blow on sprite pixel (x, y). */
     public Strike blow(ServerPlayer player, int x, int y, long now) {
         Optional<ForgeTable.Metal> found = ForgeTable.metalFor(piece);
-        Optional<ForgeTable.Anvil> anvil = ForgeTable.anvilAt(level.getBlockState(worldPosition.below()));
+        Optional<ForgeTable.Anvil> anvil = ForgeTable.anvilAt(level, worldPosition.below());
         if (found.isEmpty() || anvil.isEmpty()) {
             return Strike.NONE;
         }

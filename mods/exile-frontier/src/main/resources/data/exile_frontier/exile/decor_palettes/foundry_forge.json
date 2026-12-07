@@ -2,7 +2,7 @@
   "_doc": "The labyrinth's working forge: Create and Tinkers' ironwork, boilers, gears, catwalk and scrap, lit warm (#1198, #602).",
   "vars": {"wood": "dark_oak"},
   "roles": {
-    "anvil": ["exile_tinkers:iron_anvil", {"block": "minecraft:damaged_anvil", "fallback": true}],
+    "anvil": ["tconstruct:tinkers_anvil", {"block": "minecraft:damaged_anvil", "fallback": true}],
     "barrel": [{"block": "minecraft:barrel", "weight": 3}, "dustydecorations:potato_barrel", "dustydecorations:salmon_barrel", "dustydecorations:empty_barrel", {"block": "minecraft:barrel", "fallback": true}],
     "bell": [{"block": "supplementaries:cracked_bell", "state": {"attachment": "ceiling"}}, {"block": "goety:hook_bell", "state": {"attachment": "ceiling"}}, {"block": "minecraft:bell", "state": {"attachment": "ceiling"}, "fallback": true}],
     "bench": ["handcrafted:{wood}_bench", "handcrafted:{wood}_dining_bench", "furniture:{wood}_bench", {"block": "minecraft:{wood}_slab", "fallback": true}],

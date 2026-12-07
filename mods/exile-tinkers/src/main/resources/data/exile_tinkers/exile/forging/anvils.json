@@ -6,6 +6,11 @@
       "cap": "plain"
     },
     {
+      "blocks": "#exile_tinkers:forging/metal_anvils",
+      "tier": 1,
+      "tier_from_metal": true
+    },
+    {
       "blocks": "exile_tinkers:iron_anvil",
       "tier": 1
     },

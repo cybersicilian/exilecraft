@@ -80,7 +80,7 @@ public final class RetiredStations {
             new Retired(CARTOGRAPHY, () -> named("handcrafted", "oak_desk")),
             new Retired(GRINDSTONES, RetiredStations::assemblyBenches),
             new Retired(FLETCHING, RetiredStations::assemblyBenches),
-            new Retired(ANVILS, () -> both(named("exile_tinkers", "iron_anvil"), named("tconstruct", "modifier_worktable"))),
+            new Retired(ANVILS, () -> both(named("tconstruct", "tinkers_anvil"), named("tconstruct", "modifier_worktable"))),
             new Retired(SMITHING, () -> named("tconstruct", "tinker_station")));
 
     private RetiredStations() {}

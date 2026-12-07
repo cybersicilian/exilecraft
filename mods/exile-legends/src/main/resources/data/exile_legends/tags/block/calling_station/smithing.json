@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "tconstruct:tinkers_anvil",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:iron_anvil",
       "required": false
     },

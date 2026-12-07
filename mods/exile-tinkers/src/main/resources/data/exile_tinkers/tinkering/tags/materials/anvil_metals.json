@@ -1,0 +1,84 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:copper",
+      "required": false
+    },
+    {
+      "id": "tconstruct:bronze",
+      "required": false
+    },
+    {
+      "id": "tconstruct:iron",
+      "required": false
+    },
+    {
+      "id": "tconstruct:steel",
+      "required": false
+    },
+    {
+      "id": "tconstruct:rose_gold",
+      "required": false
+    },
+    {
+      "id": "tconstruct:electrum",
+      "required": false
+    },
+    {
+      "id": "tconstruct:lead",
+      "required": false
+    },
+    {
+      "id": "tconstruct:silver",
+      "required": false
+    },
+    {
+      "id": "tconstruct:amethyst_bronze",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:bellbronze",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:scorchsteel",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cobalt",
+      "required": false
+    },
+    {
+      "id": "tconstruct:manyullyn",
+      "required": false
+    },
+    {
+      "id": "tconstruct:hepatizon",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:froststeel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:forgotten",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:cinderite",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:adamant",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:starsteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:enderite",
+      "required": false
+    }
+  ]
+}

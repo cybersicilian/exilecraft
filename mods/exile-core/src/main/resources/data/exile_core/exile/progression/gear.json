@@ -2642,9 +2642,7 @@
     {
       "id": "exile_tinkers:iron_anvil",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "station": "exile:forge"
+      "change": "cut"
     },
     {
       "id": "exile_tinkers:kelpweave_blade",
@@ -3053,9 +3051,7 @@
     {
       "id": "exile_tinkers:steel_anvil",
       "act": 4,
-      "change": "keep",
-      "skill": "smithing",
-      "station": "exile:forge"
+      "change": "cut"
     },
     {
       "id": "exile_tinkers:thornbow",
@@ -7593,10 +7589,7 @@
     {
       "id": "tconstruct:scorched_anvil",
       "act": 4,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 22,
-      "station": "tconstruct:foundry_controller"
+      "change": "cut"
     },
     {
       "id": "tconstruct:scorched_basin",
@@ -8821,10 +8814,9 @@
     },
     {
       "id": "tconstruct:tinkers_anvil",
-      "act": 3,
-      "change": "gate",
+      "act": 1,
+      "change": "keep",
       "skill": "smithing",
-      "level": 15,
       "station": "exile:forge"
     },
     {

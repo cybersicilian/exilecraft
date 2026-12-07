@@ -1,6 +1,6 @@
 {
   "_comment": "Our own table for tools/millenaire/convert.py (#2508): how each block of a Millénaire plan becomes one of ours. 'blocks' maps a Millénaire block id (or a vanilla one the pack cuts or holds back) to ours; its properties are kept unless 'props' is false or 'keep' lists the ones to keep ('set' adds or overrides some). 'mock' maps a marker block (by id, then by its type property) to a block, a point, or both: 'property' names the property whose value picks the entry, 'block' may hold {value}. A block not here, and not minecraft:, is reported and left out of the stage. Ian, 2026-12-07: his blocks become the pack's own blocks and Chipped looks, not vanilla stand-ins. Each target is a kept ledger row at Act 0 where the pack has one (a town is met from Act 0); the Act 1 ones are named in '_act1'. Vanilla blocks the pack cuts (furnace, crafting table, anvil, cauldron) or holds to a later act (quartz Act 4, gold Act 2) are mapped to the pack's own too.",
-  "_act1": "mud brick and packed mud (swamp mud, masonry table), red sandstone (badlands), stained glass (Create's mixer), spruce planks, the iron anvil: Act 1 in the ledger, so the Indian, Seljuk and Inuit styles and Norman church glass carry Act 1 blocks. convert.py writes each stage's act into its blueprint.",
+  "_act1": "mud brick and packed mud (swamp mud, masonry table), red sandstone (badlands), stained glass (Create's mixer), spruce planks, the Anvil: Act 1 in the ledger, so the Indian, Seljuk and Inuit styles and Norman church glass carry Act 1 blocks. convert.py writes each stage's act into its blueprint.",
   "blocks": {
     "millenaire:mud_brick": {"to": "minecraft:mud_bricks", "props": false},
     "millenaire:mud_brick_smooth": {"to": "chipped:polished_packed_mud", "props": false},
@@ -83,7 +83,7 @@
     "minecraft:gold_block": {"to": "chipped:chiseled_yellow_terracotta", "props": false},
     "minecraft:crafting_table": {"to": "exile_core:oak_crafting_stump", "props": false, "set": {"facing": "north"}},
     "minecraft:furnace": {"to": "minecraft:campfire", "keep": ["facing"], "set": {"lit": "false"}},
-    "minecraft:anvil": {"to": "exile_tinkers:iron_anvil", "keep": ["facing"]},
+    "minecraft:anvil": {"to": "tconstruct:tinkers_anvil", "keep": ["facing"]},
     "minecraft:cauldron": {"to": "exile_core:clay_cauldron", "props": false}
   },
   "mock": {
