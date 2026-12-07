@@ -80,7 +80,7 @@
           "text": "bolts bounce off walls",
           "level": 40,
           "needs": "a staff, wand or tome",
-          "how": "Cast a bolt at a wall: it bounces off."
+          "how": "Cast a bolt at a wall: it bounces off once."
         },
         {
           "id": "spell_fusion",
@@ -134,7 +134,7 @@
           "text": "block with a staff",
           "level": 25,
           "needs": "a staff",
-          "how": "Hold block with a staff in hand."
+          "how": "Hold a staff drawn (keep use held down): a blow from in front is parried, as a shield blocks it."
         },
         {
           "id": "plated_casting",
@@ -179,8 +179,8 @@
           "name": "Trade Cards",
           "text": "hand a card from your wand into a friend's wand within reach",
           "level": 10,
-          "needs": "a wand",
-          "how": "Use a wand on a friend within reach to hand a card into their wand."
+          "needs": "a wand, and a party member holding one",
+          "how": "Use your wand on a party member: its last card goes into the wand they hold."
         },
         {
           "id": "palm",
@@ -196,15 +196,15 @@
           "text": "see the cards left in a wand's deck and the one coming up",
           "level": 25,
           "needs": "a wand",
-          "how": "Hold a wand to see the cards left in its deck and the one coming up."
+          "how": "Works by itself: hold a wand and the cards left in its deck show over your hands, the next one first."
         },
         {
           "id": "field_shuffle",
           "name": "Field Shuffle",
           "text": "reorder a wand's deck at any campfire or bed, without the Arcana bench",
           "level": 40,
-          "needs": "a wand",
-          "how": "Use a wand at a campfire or bed to reorder its deck."
+          "needs": "a wand or staff, and a campfire or bed",
+          "how": "Within four blocks of a campfire or bed, lay and take a wand's cards as you would at an Arcana bench."
         },
         {
           "id": "reprise",

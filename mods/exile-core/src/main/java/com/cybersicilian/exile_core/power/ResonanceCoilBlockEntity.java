@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.power;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.units.ResonancePower;
 import com.cybersicilian.exile_core.compat.resonance.LiquidResonance;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -21,8 +22,8 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * The Resonance Coil's tank and FE buffer. Each server tick it burns what {@link ResonancePower#burn} allows, then
  * pushes FE to every neighbour that takes it. Its faces only take Resonance and only give FE: one way.
  */
-@KeepsState.Exempt("Its tank and FE buffer are working stock, lost when broken like a cauldron's water; it has no settings, "
-        + "and its builder's Arcana output is taken again when it is placed.")
+@KeepsState.Exempt("Its tank and FE buffer are working stock, lost when broken like a cauldron's water; its builder's Arcana "
+        + "output is taken again when it is placed, and a coupling (Arcana's Resonant Coupling) is made again by hand.")
 public class ResonanceCoilBlockEntity extends BlockEntity {
     private final FluidTank tank = new FluidTank(ResonancePower.TANK_MB, LiquidResonance::is) {
         @Override
@@ -32,6 +33,9 @@ public class ResonanceCoilBlockEntity extends BlockEntity {
     private final IFluidHandler fluidFace = new FillOnly(tank);
     /** FE each mB makes: its builder's {@code arcana.resonance_output} ({@link ResonancePower#fePerMb}, #1266). */
     private int fePerMb = ResonancePower.FE_PER_MB;
+    /** The coil this one is coupled to (Arcana's Resonant Coupling, #2421): each second the two level their tanks and buffers. */
+    @Nullable
+    private BlockPos partner;
 
     public ResonanceCoilBlockEntity(BlockPos pos, BlockState state) {
         super(ResonanceCoil.BE.get(), pos, state);
@@ -59,12 +63,45 @@ public class ResonanceCoilBlockEntity extends BlockEntity {
         }
     }
 
+    /** The coil this one shares with, or null. */
+    @Nullable
+    public BlockPos partner() { return partner; }
+
+    /** Couples this coil to the one at {@code to} (null undoes it). The other coil is coupled back by the caller. */
+    public void couple(@Nullable BlockPos to) {
+        partner = to == null ? null : to.immutable();
+        setChanged();
+    }
+
+    /** Resonant Coupling: the fuller of two coupled coils gives half the difference, of Resonance and of FE, to the other. */
+    private void share(Level level, BlockPos pos) {
+        if (partner == null || !level.isLoaded(partner)) return;
+        if (!(level.getBlockEntity(partner) instanceof ResonanceCoilBlockEntity other) || !pos.equals(other.partner)) {
+            couple(null);   // the other coil is gone or coupled elsewhere
+            return;
+        }
+        int mb = (tank.getFluidAmount() - other.tank.getFluidAmount()) / 2;
+        if (mb > 0) {
+            FluidStack moved = tank.drain(mb, IFluidHandler.FluidAction.SIMULATE);
+            int took = other.tank.fill(moved, IFluidHandler.FluidAction.EXECUTE);
+            if (took > 0) tank.drain(took, IFluidHandler.FluidAction.EXECUTE);
+        }
+        int fe = (energy.getEnergyStored() - other.energy.getEnergyStored()) / 2;
+        if (fe > 0) {
+            energy.set(energy.getEnergyStored() - fe);
+            other.energy.make(fe);
+            setChanged();
+            other.setChanged();
+        }
+    }
+
     static void serverTick(Level level, BlockPos pos, BlockState state, ResonanceCoilBlockEntity be) {
         be.tick(level, pos);
     }
 
     /** One tick: burn, then push. Public for the GameTest. */
     public void tick(Level level, BlockPos pos) {
+        if (partner != null && level.getGameTime() % 20 == 0) share(level, pos);
         int mb = ResonancePower.burn(tank.getFluidAmount(), energy.getEnergyStored(), energy.getMaxEnergyStored(), fePerMb);
         if (mb > 0) {
             tank.drain(mb, IFluidHandler.FluidAction.EXECUTE);
@@ -86,6 +123,7 @@ public class ResonanceCoilBlockEntity extends BlockEntity {
         tag.put("tank", tank.writeToNBT(registries, new CompoundTag()));
         tag.putInt("energy", energy.getEnergyStored());
         tag.putInt("fe_per_mb", fePerMb);
+        if (partner != null) tag.putLong("partner", partner.asLong());
     }
 
     @Override
@@ -93,6 +131,7 @@ public class ResonanceCoilBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         tank.readFromNBT(registries, tag.getCompound("tank"));
         energy.set(tag.getInt("energy"));
+        partner = tag.contains("partner") ? BlockPos.of(tag.getLong("partner")) : null;
         if (tag.contains("fe_per_mb")) fePerMb = Math.max(ResonancePower.FE_PER_MB, tag.getInt("fe_per_mb"));
     }
 

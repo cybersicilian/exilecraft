@@ -44,11 +44,14 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Arcana's perks that work without a station of their own: Hum (a Resonance Coil shows its power store), Tingle (a warning before Resonance sickness), Grounding (a
  * lightning rod draws it off), Resonant Soul (Resonance machines refill mana), Charged Strike (a weapon charged at a
- * Resonance Coil) and Pick Early (a crystal bud broken early gives shards). The rest wait in perk_status/deferred.json.
+ * Resonance Coil) and Pick Early (a crystal bud broken early gives shards); Resonant Coupling ({@link CoilCoupling}: two coils
+ * share) and, with Iron's Spells, Living Tome ({@code compat/irons/LivingTome}: a held spellbook answers a blow). The rest
+ * wait in perk_status/deferred.json.
  */
 public final class ArcanaPerks {
     public static final String TINGLE = "arcana.tingle", GROUNDING = "arcana.grounding", RESONANT_SOUL = "arcana.resonant_soul",
-            CHARGED_STRIKE = "arcana.charged_strike", PICK_EARLY = "arcana.pick_early", HUM = "arcana.hum";
+            CHARGED_STRIKE = "arcana.charged_strike", PICK_EARLY = "arcana.pick_early", HUM = "arcana.hum",
+            RESONANT_COUPLING = "arcana.resonant_coupling", LIVING_TOME = "arcana.living_tome";
     /** The machines that give Resonance sickness: the same list the exposure table uses. */
     static final TagKey<Block> MACHINES = blockTag("exposure/arcana_machines");
     /** What Grounding discharges into: lightning rods by default. */
@@ -76,6 +79,8 @@ public final class ArcanaPerks {
         NeoForge.EVENT_BUS.addListener(ArcanaPerks::onUse);
         NeoForge.EVENT_BUS.addListener(ArcanaPerks::onHit);
         NeoForge.EVENT_BUS.addListener(ArcanaPerks::onDrops);
+        CoilCoupling.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) com.cybersicilian.exile_core.compat.irons.LivingTome.init();
     }
 
     private static TagKey<Block> blockTag(String path) {

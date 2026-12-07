@@ -112,8 +112,8 @@
           "name": "Living Tome",
           "text": "a tome casts its next page by itself when you're struck",
           "level": 90,
-          "needs": "a tome in your hands",
-          "how": "Works by itself: when you are struck while holding a tome, it casts its next page."
+          "needs": "a spellbook in your hand",
+          "how": "Works by itself: when you are struck while holding a spellbook, it casts its next page at your attacker, from your mana. Then it rests for 5 seconds."
         }
       ]
     },
@@ -158,8 +158,8 @@
           "name": "Resonant Coupling",
           "text": "link two Resonance machines to share a charge",
           "level": 40,
-          "needs": "two Resonance machines",
-          "how": "Right-click one Resonance machine then another to link them."
+          "needs": "two Resonance Coils and an empty hand",
+          "how": "Right-click one Resonance Coil, then another within 16 blocks, with an empty hand to link them: each second they share out their Resonance and power. Crouch and right-click one to undo the link."
         },
         {
           "id": "charged_strike",

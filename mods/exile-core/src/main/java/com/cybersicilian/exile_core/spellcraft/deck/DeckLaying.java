@@ -51,7 +51,8 @@ public final class DeckLaying {
         if (action != ClickAction.SECONDARY || !slot.allowModification(player)) return false;
         boolean isCard = other.isEmpty() || DeckRuntime.card(other).isPresent();
         if (!isCard) return false;
-        if (benchOnly && !atBench(player)) {
+        // Channeling's Field Shuffle (#2421): a campfire or a bed serves as the bench. The server decides; it syncs the slot.
+        if (benchOnly && !atBench(player) && !com.cybersicilian.exile_core.skills.ChannelingPerks.fieldShuffle(player)) {
             no(player);   // the deck is fixed in the field
             return true;
         }

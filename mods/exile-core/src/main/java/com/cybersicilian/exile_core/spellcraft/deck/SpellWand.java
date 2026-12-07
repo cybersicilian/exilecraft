@@ -21,11 +21,14 @@ import net.minecraft.world.level.Level;
  * in the inventory like a bundle, with no menu: right-click a card onto the wand to add it at the end, right-click the
  * wand with an empty hand to take the last one back. Laying or taking a card starts the deck from the top.
  */
-public final class SpellWand extends Item {
+public final class SpellWand extends Item implements VesselHolder {
     public SpellWand(Properties p) { super(p); }
 
     /** This wand's casting stats (a Tinkers wand reads its parts instead). */
     public Vessel.Stats stats() { return DeckRuntime.TEST_WAND; }
+
+    @Override
+    public Vessel.Stats stats(ItemStack stack) { return stats(); }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {

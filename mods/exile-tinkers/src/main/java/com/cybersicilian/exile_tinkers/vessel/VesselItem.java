@@ -30,7 +30,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  * ({@link Vessels#stats}); right-click a card onto it in the inventory, near an Arcana bench, to lay it (Exile Core's
  * {@link DeckLaying}). A staff charges while held (#2399) and needs both hands (#2460). A broken vessel does not cast.
  */
-public final class VesselItem extends ModifiableItem {
+public final class VesselItem extends ModifiableItem implements com.cybersicilian.exile_core.spellcraft.deck.VesselHolder {
     private final boolean staff;
 
     public VesselItem(Properties props, ToolDefinition definition, boolean staff) {
@@ -41,6 +41,7 @@ public final class VesselItem extends ModifiableItem {
     public boolean staff() { return staff; }
 
     /** This vessel's casting stats, from its parts. */
+    @Override
     public Vessel.Stats stats(ItemStack stack) { return Vessels.stats(stack, staff); }
 
     /** A staff is held in two hands (#2460): it neither casts nor draws while the other hand holds anything. */

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "irons_spellbooks:icicle",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ice_block_projectile",
+      "required": false
+    }
+  ]
+}
