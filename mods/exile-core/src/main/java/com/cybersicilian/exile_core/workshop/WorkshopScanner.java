@@ -8,9 +8,11 @@ import net.minecraft.core.Direction;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.Pos;
+import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.heat.Heat;
+import com.cybersicilian.exile_core.world.RoomSummaries;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -44,6 +46,10 @@ import net.neoforged.neoforge.items.wrapper.PlayerInvWrapper;
  * {@code @} that only boosts read: {@value #WATER} when it touches water or a filled water cauldron, and
  * {@code @heat/<rung>} for a burning one, at its {@link HeatLevel} ({@code @heat/fire} for a plain lit fire).
  *
+ * <p>Appliances in the table's room join too, wherever they stand in it ({@link #sameRoom}), with whatever touches
+ * them: a kitchen or apothecary need not be one unbroken chain. Only an enclosed room of at most
+ * {@value #ROOM_MAX_VOLUME} cells counts; in the open, or in a hall bigger than that, the touching chain alone does.
+ *
  * <p>An electric appliance (the electrolysis cell, #2294) whose wire covers a tick of its draw also counts as kind
  * {@value #POWER}, so a recipe can ask for current the way it asks for a fire.
  */
@@ -53,6 +59,8 @@ public final class WorkshopScanner {
     public static final String HEAT = "heat";
     public static final String POWER = "power";
     public static final String WATER = Workshop.CONDITION + "water";
+    /** The biggest room (in open cells) whose appliances all join: a kitchen, a lab, a hall of one, not a cathedral. */
+    public static final int ROOM_MAX_VOLUME = 1024;
 
     private static final Map<String, TagKey<Block>> APPLIANCES = new ConcurrentHashMap<>();
 
@@ -65,14 +73,15 @@ public final class WorkshopScanner {
     }
 
     /**
-     * Joins every appliance touching {@code table}, up to {@code maxBlocks}. {@code isTable} picks this workshop's own
+     * Joins every appliance touching {@code table} or standing in its room, up to {@code maxBlocks}. {@code isTable} picks this workshop's own
      * tables: a second one joins as a counter.
      */
     public static Workshop.Layout scan(Level level, BlockPos table, String prefix, Predicate<BlockState> isTable,
                                        int maxBlocks, boolean heat) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         TagKey<Block> appliances = appliances(prefix);
-        return Workshop.scan(new Pos(table.getX(), table.getY(), table.getZ()), p -> {
+        List<Pos> room = sameRoom(level, table, s -> s.is(appliances) || isTable.test(s));
+        return Workshop.scan(new Pos(table.getX(), table.getY(), table.getZ()), room, p -> {
             BlockState s = level.getBlockState(cursor.set(p.x(), p.y(), p.z()));
             if (isTable.test(s)) return Set.of(COUNTER);
             if (!s.is(appliances)) return null;
@@ -89,13 +98,36 @@ public final class WorkshopScanner {
 
     /**
      * The room around {@code at} of a workshop with no table (the apothecary, the carpenter's shop, the textile room):
-     * the domain's appliances touching it, or touching one that does, up to its {@code max_blocks}. {@code at} may be any
+     * the domain's appliances touching it, or touching one that does, or in the same room, up to its {@code max_blocks}. {@code at} may be any
      * block of the room; it is not listed itself.
      */
     public static Workshop.Layout room(Level level, BlockPos at, String domain) {
         WorkshopDomains.Domain d = WorkshopDomains.INSTANCE.get(domain);
         return scan(level, at, d.prefix(), s -> false, d.maxBlocks(), false);
     }
+
+    /**
+     * The blocks of {@code at}'s room that pass {@code joins}: its open cells and the shell around them (floor, walls,
+     * ceiling), so a shelf set in the wall or an oven built into it counts. None when the room is not enclosed within
+     * {@link #ROOM_MAX_VOLUME}.
+     */
+    static List<Pos> sameRoom(Level level, BlockPos at, Predicate<BlockState> joins) {
+        RoomScan.Room room = RoomSummaries.roomAround(level, at, ROOM_MAX_VOLUME);
+        if (room == null || !room.enclosed()) return List.of();
+        Set<Pos> checked = new HashSet<>();
+        List<Pos> out = new ArrayList<>();
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (Pos p : room.interior()) {
+            for (Direction d : SHELL) {
+                Pos n = d == null ? p : p.offset(d.getStepX(), d.getStepY(), d.getStepZ());
+                if (checked.add(n) && joins.test(level.getBlockState(cursor.set(n.x(), n.y(), n.z())))) out.add(n);
+            }
+        }
+        return out;
+    }
+
+    /** A room cell itself (null) and its six faces. */
+    private static final Direction[] SHELL = {null, Direction.UP, Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
 
     static Set<String> kinds(BlockState s, String prefix) {
         String all = prefix + "appliances";

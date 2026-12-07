@@ -24,7 +24,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * The apothecary (#1184, docs/workshops.md): Alchemy's room. Its hub is the Alchemy bench (Ian, 2026-12-03, by card;
- * {@link ApothecaryBench}); the room is what touches the bench, or touches a block that does, by the workshop tags
+ * {@link ApothecaryBench}); the room is what touches the bench, or touches a block that does, or stands in the same room, by the workshop tags
  * {@code exile_core:workshop/apothecary/*}: cauldrons, drying racks ({@value #RACK}) and storage, the reagent shelves.
  * The cauldron is worked by hand as before. The room only helps, and only with the bench in it: a card or remembered
  * brew repeated at a cauldron of the room takes what the pack lacks off the shelves, and herbs dried on a rack in the

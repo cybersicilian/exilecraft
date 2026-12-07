@@ -1,7 +1,8 @@
 # Workshops: a room is the machine
 
 The kitchen's Cook's Table rule (Cooking for Blockheads), made general for every craft (#1120). A workshop is a table
-plus the appliances, counters and storage that touch it, or touch one that does. The table reads the whole room, so
+plus the appliances, counters and storage that touch it, or touch one that does, or stand anywhere in the same room
+(Ian, 2026-12-06: "count blocks connected to other blocks (within reason) or in the same room"). The table reads the whole room, so
 building the room is the progression. The recipe rack stands on the table for choosing (no screen opens); the work happens at the
 appliances (docs/workshops-in-the-world.md).
 
@@ -10,6 +11,11 @@ appliances (docs/workshops-in-the-world.md).
 - **Appliance kinds come from block tags.** A block is in the workshop when it is in `exile_core:workshop/<domain>/appliances`
   (the kitchen keeps its older `exile_core:kitchen/...` prefix). Its kinds are the `exile_core:workshop/<domain>/<kind>`
   tags it is in, so any mod's block joins by tag alone. A joined block in no kind tag is a counter.
+- **Touching or the same room.** A block joins when it touches the table or a joined block (faces, edges, corners),
+  or when it stands in the table's room: its open space, or set in its floor, walls or ceiling. The room counts only
+  when it is enclosed within 1,024 open cells (`WorkshopScanner.ROOM_MAX_VOLUME`); out in the open or in a bigger hall
+  the touching chain alone does. A room-joined block brings in whatever touches it, and the domain's `max_blocks` still
+  caps the whole.
 - **Heat is a kind.** In a domain with `"heat": true`, a lit block (a campfire, a furnace) or one the heat ladder calls
   hot adds the `heat` kind while it burns.
 - **Storage is a kind.** Chests and shelves in `.../storage` lend their items, as does the worker's inventory.
@@ -73,7 +79,7 @@ shelf of the room from its recipe rack. The carpenter's shop (hub: Chipped's car
 
 **The apothecary** (#1184, `alchemy/Apothecary`, `alchemy/ApothecaryBench`) is Alchemy's multiblock station. Its hub
 is the Alchemy bench (Ian, 2026-12-03, by card: "Bench is the hub"; it was the cauldron until then): the room is what
-touches the bench, or touches a block that does, by the same tags and flood fill (`Apothecary.room`). It has no
+touches the bench, or touches a block that does, or stands in its room, by the same tags and fill (`Apothecary.room`). It has no
 workshop recipes, and the cauldron and the bench stay hands-on: brewing is unchanged. Each part adds one thing, and
 every help needs the bench in the room:
 
