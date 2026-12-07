@@ -24,7 +24,7 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 3. **Upgrades: verbs, not numbers.** Speed Upgrade V and Attack Upgrade V are cut for Speed and Quartz (rule 2). The
    Emerald Upgrade is cut with emeralds (rule 8). Mending from XP is cut because XP orbs never spawn; golems mend from
    metal with the Mechanic Repair Arm. Creative items and items made only from mods not in the pack (Cataclysm, L2
-   Hostility, L2 Complements, Allthemodium, Legendary Monsters, Ice and Fire) are hidden.
+   Hostility, L2 Complements, Allthemodium, Legendary Monsters) are hidden. (Ice and Fire joined the pack on 2026-12-06: families/dragons.md.)
 4. **Golem material collisions (rule 11), open.** Iron brings no trait; andesite alloy and brass both resist magic and
    carry Create's mechanical modifiers; cardboard (a decoy) and chocolate are joke materials. Applied: unchanged; #629
    settles them along with the pack's own metals (electrum, bellbronze, Scorchsteel, starsteel), one trait each.

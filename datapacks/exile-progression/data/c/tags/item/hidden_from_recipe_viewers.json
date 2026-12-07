@@ -29114,6 +29114,178 @@
       "required": false
     },
     {
+      "id": "iceandfire:amethyst_gem",
+      "required": false
+    },
+    {
+      "id": "iceandfire:amphithere_macuahuitl",
+      "required": false
+    },
+    {
+      "id": "iceandfire:bestiary",
+      "required": false
+    },
+    {
+      "id": "iceandfire:cannoli",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_nugget",
+      "required": false
+    },
+    {
+      "id": "iceandfire:creative_dragon_meal",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deepslate_silver_ore",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_debug_stick",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragon_seeker",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_bow",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_hoe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_pickaxe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_silver",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_knight_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_queen_staff",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_queen_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:fishing_spear",
+      "required": false
+    },
+    {
+      "id": "iceandfire:ghost_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hippocampus_slapper",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hippogryph_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:lich_staff",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sapphire_block",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sapphire_gem",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sapphire_ore",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sea_serpent_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sea_serpent_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sea_serpent_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sea_serpent_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_block",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_ingot",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_nugget",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_ore",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_pile",
+      "required": false
+    },
+    {
+      "id": "iceandfire:stymphalian_bird_dagger",
+      "required": false
+    },
+    {
+      "id": "iceandfire:tide_trident",
+      "required": false
+    },
+    {
+      "id": "iceandfire:weezer_blue_album",
+      "required": false
+    },
+    {
       "id": "immersive_armors:bone_boots",
       "required": false
     },
