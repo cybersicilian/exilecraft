@@ -62,7 +62,10 @@ Stolen goods, the fence, the locksmith, and finding things in a shop. Part of th
 
 ## Open work
 
-Unlocks still to wire (one issue each): Know a Guy (15, a tavern keeper names the nearest fence, through
-`Fences.fenceIn`), Far from Home (30), No Questions (50, artifacts and boss trophies), Back Room (70, hides you from
-the watch), Shopping List (70), Made (90), Front (99, a shop you own works as a fence for your group). The Trading
+Fencing's perks are in play (#2629; `law/LawPerks`, `law/talk/Underworld`): Know a Guy (whoever keeps the tavern
+in a town with no fence puts the nearest fenced town on your compass card for a day), Far From Home (up to half again
+on the marked-goods bonus at 2,000 blocks from the town the goods came from), No Questions (fences turn artifacts,
+goods epic by nature, away from anyone without it), Back Room (the watch looks away while you stay near the fence, two
+minutes at most) and Made (every fence keeps no cut). Still to wire: Shopping List (70) and Front (99, a shop you own
+works as a fence for your group), which wait on fence stock and Property. The Trading
 Post (Exile Compat) still needs the stolen-goods refusal. Fence and locksmith need `exile_looks` entries.

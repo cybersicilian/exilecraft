@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.law.talk;
 
 import com.cybersicilian.exile.rules.crime.Crime;
+import com.cybersicilian.exile.rules.crime.CrimeKind;
 import com.cybersicilian.exile.rules.crime.LawEnds;
 import com.cybersicilian.exile.rules.crime.Persuasion;
 import com.cybersicilian.exile.rules.crime.Persuasion.Approach;
@@ -15,6 +16,7 @@ import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
@@ -26,7 +28,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.phys.AABB;
 
 /**
@@ -37,7 +41,12 @@ import net.minecraft.world.phys.AABB;
  */
 final class Witness {
     static final String BRIBE = LawTalk.PREFIX + "bribe", THREATEN = LawTalk.PREFIX + "threaten",
-            LIE = LawTalk.PREFIX + "lie", FAVOUR = LawTalk.PREFIX + "favour";
+            LIE = LawTalk.PREFIX + "lie", FAVOUR = LawTalk.PREFIX + "favour", BLAME = LawTalk.PREFIX + "blame";
+    /** Wasn't Me (Lying 5): how near a mob must stand to be blamed, and what blaming it adds to the lie's chance. */
+    static final double BLAME_RANGE = 8, BLAME_BONUS = 0.15, BLAME_MOST = 0.95;
+    /** The crimes a mob could have done: something broken or gone missing. */
+    private static final Set<CrimeKind> BLAMEABLE = EnumSet.of(CrimeKind.THEFT, CrimeKind.LOCKPICK, CrimeKind.BREAK_IN,
+            CrimeKind.VANDALISM);
     /** Skill levels of the unlocks wired here (skills/bribery.json, lying.json). */
     static final int READ_THE_ROOM = 20, POKER_FACE = 20, ALIBI = 45, STRAIGHT_FACE = 99;
     /** How far a friend vouching for you may stand from the witness (Alibi). */
@@ -96,7 +105,11 @@ final class Witness {
         if (!failed.contains(Approach.INTIMIDATE)) {
             out.add(new Talk.Option(THREATEN, Ask.line(TalkLines.THREATEN, pct(chance(a, c, Approach.INTIMIDATE)))));
         }
-        if (!failed.contains(Approach.LIE)) out.add(new Talk.Option(LIE, lieLabel(a, c)));
+        if (!failed.contains(Approach.LIE)) {
+            out.add(new Talk.Option(LIE, lieLabel(a, c)));
+            scapegoat(a, c).ifPresent(m -> out.add(new Talk.Option(BLAME, Ask.line(TalkLines.BLAME, m.getDisplayName(),
+                    pct(blameChance(a, c))), egg(m))));
+        }
         if (a.regard() >= Relationship.Level.TRUSTED.from) out.add(new Talk.Option(FAVOUR, Ask.line(TalkLines.FAVOUR)));
         Amends.returnOption(a).ifPresent(out::add);
         return out;
@@ -106,6 +119,7 @@ final class Witness {
     static Component press(Ask a, Case c, String option) {
         if (option.equals(Amends.RETURN)) return Amends.giveBack(a, settles(a, c));
         if (option.equals(FAVOUR)) return favour(a, c);
+        if (option.equals(BLAME)) return failed(a, c).contains(Approach.LIE) ? holdLine(a, c) : blame(a, c);
         Optional<Approach> how = approach(option);
         if (how.isEmpty() || failed(a, c).contains(how.get())) return holdLine(a, c);
         return switch (how.get()) {
@@ -167,6 +181,43 @@ final class Witness {
         fail(a, c, Approach.LIE);
         heat(a, c, Persuasion.failHeat(Approach.LIE, c.severity(), a.bonus("lying.mark_lie_fails")));
         return Ask.line(TalkLines.LIE_FAILED);
+    }
+
+    /**
+     * Wasn't Me (Lying 5): the lie told about a mob standing near, at the lie's chance and a little more. It is the
+     * case's lie: a failure closes "You saw nothing" too.
+     */
+    private static Component blame(Ask a, Case c) {
+        Optional<Mob> mob = scapegoat(a, c);
+        if (mob.isEmpty()) return holdLine(a, c);
+        double chance = blameChance(a, c);
+        if (straightFace(a, false)) straightFace(a, true);
+        if (roll(a) < chance) {
+            if (silence(a, LawEnds.Silence.TALKED_ROUND) == 0) return Ask.line(TalkLines.WITNESS_LATE);
+            NicheActs.credit(a.player(), ACT_LIE, null, c.severity());
+            return Ask.line(TalkLines.BLAME_DONE, mob.get().getDisplayName());
+        }
+        fail(a, c, Approach.LIE);
+        heat(a, c, Persuasion.failHeat(Approach.LIE, c.severity(), a.bonus("lying.mark_lie_fails")));
+        return Ask.line(TalkLines.LIE_FAILED);
+    }
+
+    static double blameChance(Ask a, Case c) {
+        return Math.min(BLAME_MOST, chance(a, c, Approach.LIE) + BLAME_BONUS);
+    }
+
+    /** The mob nearest the player that could be blamed for the case, with Wasn't Me; none for a crime a mob can't do. */
+    static Optional<Mob> scapegoat(Ask a, Case c) {
+        if (!BLAMEABLE.contains(c.gravest().crime().kind()) || !a.perk("lying.wasn_t_me")) return Optional.empty();
+        AABB near = a.player().getBoundingBox().inflate(BLAME_RANGE);
+        return a.level().getEntitiesOfClass(Mob.class, near, m -> m.isAlive() && !(m instanceof TownspersonEntity))
+                .stream().min(Comparator.comparingDouble(m -> m.distanceToSqr(a.player())));
+    }
+
+    /** The mob's egg for the button, when it has one. */
+    private static List<ItemStack> egg(Mob m) {
+        SpawnEggItem egg = SpawnEggItem.byId(m.getType());
+        return egg == null ? List.of() : List.of(new ItemStack(egg));
     }
 
     /** A friend who trusts you keeps quiet, certainly, at a cost to what they think of you. */

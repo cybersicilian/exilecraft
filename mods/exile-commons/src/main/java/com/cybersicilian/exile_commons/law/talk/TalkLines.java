@@ -17,14 +17,19 @@ public final class TalkLines {
 
     // Buttons.
     public static final String BRIBE = k("bribe"), THREATEN = k("threaten"), LIE = k("lie"), LIE_SURE = k("lie_sure"),
-            FAVOUR = k("favour"), LAW = k("law"), TRADES = k("trades"), RETURN = k("return"), AMENDS = k("amends");
+            FAVOUR = k("favour"), LAW = k("law"), TRADES = k("trades"), RETURN = k("return"), AMENDS = k("amends"),
+            BLAME = k("blame"), KNOW_A_GUY = k("know_a_guy"), BACK_ROOM = k("back_room");
     // Said when a button is stale (the moment it was for has passed).
     public static final String ANYTHING = k("anything");
     // A witness.
     public static final String ACCUSE_UNSURE = k("accuse.unsure"), WITNESS_DONE = k("witness.done"),
             WITNESS_LATE = k("witness.late"), SHORT = k("short"), BRIBE_DONE = k("bribe.done"),
             BRIBE_REFUSED = k("bribe.refused"), THREATEN_DONE = k("threaten.done"), THREATEN_FAILED = k("threaten.failed"),
-            LIE_DONE = k("lie.done"), LIE_FAILED = k("lie.failed"), FAVOUR_DONE = k("favour.done");
+            LIE_DONE = k("lie.done"), LIE_FAILED = k("lie.failed"), FAVOUR_DONE = k("favour.done"),
+            BLAME_DONE = k("blame.done");
+    // Fencing's asks.
+    public static final String GUY_DONE = k("know_a_guy.done"), GUY_NONE = k("know_a_guy.none"),
+            BACK_ROOM_DONE = k("back_room.done");
     // The law here, as a posted page.
     public static final String LAW_TITLE = k("law.title"), LAW_KIND = k("law.kind"), LAW_FREE = k("law.free"),
             LAW_COST = k("law.cost"), LAW_YOU = k("law.you"), LAW_YOU_CLEAN = k("law.you_clean"),

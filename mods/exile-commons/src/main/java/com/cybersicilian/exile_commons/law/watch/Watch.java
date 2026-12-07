@@ -106,6 +106,15 @@ public final class Watch {
         HUNTS.remove(WatchData.key(town, who));
     }
 
+    /**
+     * The town's watch looks away from {@code who} until {@code until} (game time) and drops any hunt for them; an
+     * {@code until} already past ends a look-away early. The heat stays. Fencing's Back Room uses it.
+     */
+    public static void lookAway(ServerLevel level, UUID town, UUID who, long until) {
+        unhunt(town, who);
+        WatchData.get(level.getServer()).standDown(town, who, until);
+    }
+
     /** The jailer called the watch: its guards know where {@code who} is for {@link WatchRules#CALLED_TICKS}. */
     static void call(UUID town, UUID who, long now) {
         CALLED.put(WatchData.key(town, who), now + WatchRules.CALLED_TICKS);

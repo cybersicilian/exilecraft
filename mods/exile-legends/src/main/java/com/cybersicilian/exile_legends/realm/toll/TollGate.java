@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_legends.realm.RealmBorders;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,11 +34,13 @@ import net.minecraft.world.phys.Vec3;
  * trade). The goods a player carries (Commons' market goods, {@link EconomyData#commodityFor}) owe the post's share of
  * what they sell for in the town the toll is kept by, the nearest town of the realm entered; the coin goes from the
  * purse to that town's treasury, as the towns' own trade pays it. A pass lasts long enough to bring a cart through and
- * come back. Short of coin, the post knocks and shows a coin; going round is the other way.
+ * come back. Short of coin, the post knocks and shows a coin; going round is the other way. Tax Evasion's Small Change
+ * halves the toll for someone wearing no armour.
  */
 final class TollGate {
     /** Ticks before a player standing at the boom short of coin is knocked again. */
     static final int REFUSE_TICKS = 60;
+    static final String SMALL_CHANGE = "tax_evasion.small_change";
 
     private TollGate() {}
 
@@ -60,7 +63,7 @@ final class TollGate {
         if (law == TollPostBlock.Law.FREE) return true;
         int way = way(post, state, p);
         Optional<SettlementData.Town> keeper = keeper(post, level, way);
-        long owed = TollPost.due(load(p, keeper), post.share(way));
+        long owed = smallChange(p, TollPost.due(load(p, keeper), post.share(way)));
         if (owed > 0 && !Purse.pay(p, owed)) {
             if (clicked || post.refused.getOrDefault(who, 0L) <= now) {
                 Cue.want(p, pos, new ItemStack(CommonsRegistries.coin(Coins.Kind.GARNET)));
@@ -77,6 +80,15 @@ final class TollGate {
         }
         post.passes.put(who, now + TollPost.PASS_TICKS);
         return true;
+    }
+
+    /** Small Change (Tax Evasion 5): someone wearing no armour pays half the toll, rounded up. */
+    static long smallChange(ServerPlayer p, long owed) {
+        if (owed <= 1 || !ExileSkills.has(p, SMALL_CHANGE)) return owed;
+        for (ItemStack worn : p.getInventory().armor) {
+            if (!worn.isEmpty()) return owed;
+        }
+        return (owed + 1) / 2;
     }
 
     /** Which way a player goes through: 0 ahead, 1 back, by the side of the boom they stand on. */

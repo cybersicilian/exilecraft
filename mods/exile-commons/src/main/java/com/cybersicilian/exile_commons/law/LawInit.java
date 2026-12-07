@@ -13,6 +13,7 @@ public final class LawInit {
         Law.init(modBus);                                                    // the law core: ownership, witnesses, heat
         com.cybersicilian.exile_commons.law.watch.Watch.init(modBus);        // guards, fines, the cell
         com.cybersicilian.exile_commons.law.fence.Fences.init(modBus);       // fences and the stores' side of stolen goods
+        LawPerks.init();                                                     // Lying's and Fencing's perks (#2629)
         com.cybersicilian.exile_commons.law.talk.LawTalk.init(modBus);       // talking to witnesses and townsfolk
     }
 }

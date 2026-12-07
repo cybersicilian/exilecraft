@@ -1524,23 +1524,23 @@
  },
  "fencing.back_room": {
   "needs": "a fence",
-  "how": "Ask a fence to hide you in its back room; guards hunting you walk past."
+  "how": "Ask the town's fence to hide you; the watch stops hunting you while you stay near it, two minutes at most."
  },
  "fencing.far_from_home": {
   "needs": "marked goods",
-  "how": "Works by itself: marked goods sell for more the farther from where they were taken."
+  "how": "Works by itself: marked goods sell for more the farther from the town they were taken in, up to half again at 2000 blocks or in another world."
  },
  "fencing.know_a_guy": {
   "needs": "a tavern keeper",
-  "how": "Talk to a tavern keeper in a town with no fence; they point you to the nearest."
+  "how": "Ask whoever keeps the tavern in a town with no fence; the nearest town with one shows on your compass card for a day."
  },
  "fencing.made": {
   "needs": "",
-  "how": "Works by itself: every fence in a realm gives you its best price and first look at its stock."
+  "how": "Works by itself: every fence pays you the full honest price and keeps no cut."
  },
  "fencing.no_questions": {
   "needs": "a fence",
-  "how": "Sell stolen artifacts and boss trophies to a fence."
+  "how": "Fences buy stolen artifacts from you; they turn them away from anyone else."
  },
  "fermentation.blend": {
   "needs": "two finished batches of one kind",
@@ -2772,19 +2772,19 @@
  },
  "lying.lost_my_way": {
   "needs": "",
-  "how": "Works by itself: a guard who finds you trespassing walks you out instead of in."
+  "how": "Works by itself: a guard who sees you trespass tells you the way out and makes no report."
  },
  "lying.seeds_of_doubt": {
   "needs": "",
-  "how": "Works by itself: each witness's report counts for less."
+  "how": "Works by itself: each witness's report brings half the heat, rounded up."
  },
  "lying.tall_tale": {
   "needs": "",
   "how": "Tell a townsperson a story and they spread it while the guards look in the wrong place."
  },
  "lying.wasn_t_me": {
-  "needs": "",
-  "how": "Blame a nearby mob for a broken window or missing item when asked."
+  "needs": "a witness and a mob nearby",
+  "how": "When a witness holds a theft, break-in, picked lock or breakage against you and a creature stands within 8 blocks, blame it: a lie with a better chance."
  },
  "lying.word_of_honour": {
   "needs": "",
@@ -4243,7 +4243,7 @@
  },
  "tax_evasion.small_change": {
   "needs": "no armour",
-  "how": "Walk up to a toll keeper without armour to pass at half."
+  "how": "Wearing no armour, a toll post charges you half."
  },
  "teaching.field_trip": {
   "needs": "friends",

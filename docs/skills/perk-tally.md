@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**647 of 1194 perks live (54%), 547 waiting.**
+**656 of 1194 perks live (54%), 538 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -34,7 +34,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | caravaneering | 0 | 5 | 5 |
 | odd | coaching | 0 | 5 | 5 |
 | odd | curating | 0 | 5 | 5 |
-| odd | fencing | 0 | 5 | 5 |
 | odd | fermentation | 0 | 5 | 5 |
 | odd | forgery | 0 | 5 | 5 |
 | odd | freeloading | 0 | 5 | 5 |
@@ -43,7 +42,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | highway_robbery | 0 | 5 | 5 |
 | odd | hoarding | 0 | 5 | 5 |
 | odd | logistics | 0 | 5 | 5 |
-| odd | lying | 0 | 5 | 5 |
 | odd | middle_management | 0 | 5 | 5 |
 | odd | musicianship | 0 | 5 | 5 |
 | odd | photography | 0 | 5 | 5 |
@@ -53,7 +51,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | property | 0 | 5 | 5 |
 | odd | smuggling | 0 | 5 | 5 |
 | odd | stargazing | 0 | 5 | 5 |
-| odd | tax_evasion | 0 | 5 | 5 |
 | odd | teaching | 0 | 5 | 5 |
 | odd | undertaking | 0 | 5 | 5 |
 | odd | watchkeeping | 0 | 5 | 5 |
@@ -72,6 +69,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | precision | 1 | 5 | 5 |
 | odd | salvage | 1 | 5 | 5 |
 | odd | skating | 1 | 5 | 5 |
+| odd | tax_evasion | 1 | 5 | 5 |
 | odd | tidying | 1 | 5 | 5 |
 | odd | bird_feeding | 2 | 5 | 5 |
 | odd | bribery | 2 | 5 | 5 |
@@ -96,6 +94,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | helm | 3 | 5 | 5 |
 | odd | improvised_armour | 3 | 5 | 5 |
 | odd | jumping | 3 | 5 | 5 |
+| odd | lying | 3 | 5 | 5 |
 | odd | observation | 3 | 5 | 5 |
 | odd | petting | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
@@ -132,6 +131,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | cursed | 5 | 5 | 5 |
 | odd | dodging | 5 | 5 | 5 |
 | odd | falling | 5 | 5 | 5 |
+| odd | fencing | 5 | 5 | 5 |
 | odd | gliding | 5 | 5 | 5 |
 | odd | history | 5 | 5 | 5 |
 | odd | lich | 15 | 15 | 15 |

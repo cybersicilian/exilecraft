@@ -51,8 +51,8 @@
           "name": "Wasn't Me",
           "text": "blame a nearby mob for a broken window or a missing item",
           "level": 5,
-          "needs": "",
-          "how": "Blame a nearby mob for a broken window or missing item when asked."
+          "needs": "a witness and a mob nearby",
+          "how": "When a witness holds a theft, break-in, picked lock or breakage against you and a creature stands within 8 blocks, blame it: a lie with a better chance."
         },
         {
           "id": "tall_tale",
@@ -68,7 +68,7 @@
           "text": "a guard who finds you trespassing walks you out instead of in",
           "level": 40,
           "needs": "",
-          "how": "Works by itself: a guard who finds you trespassing walks you out instead of in."
+          "how": "Works by itself: a guard who sees you trespass tells you the way out and makes no report."
         },
         {
           "id": "seeds_of_doubt",
@@ -76,7 +76,7 @@
           "text": "each witness's report counts for less",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: each witness's report counts for less."
+          "how": "Works by itself: each witness's report brings half the heat, rounded up."
         },
         {
           "id": "word_of_honour",

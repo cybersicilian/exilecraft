@@ -42,21 +42,28 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *   <li><b>Homeward</b>: your bed shows on the card anywhere in its world.</li>
  *   <li><b>Lead the Way</b>: party members within 32 blocks read the card at your Navigation level.</li>
  * </ul>
+ * Anyone may also carry a <b>lead</b>: a place somebody pointed them to ({@link #lead}), shown on the card for a while
+ * whatever their perks (Fencing's Know a Guy is the first to use it).
  */
 public final class NavigationPerks {
     public static final String STAR_BEARING = "navigation.star_bearing", WAYMARK = "navigation.waymark",
             BACK_BEARING = "navigation.back_bearing", HOMEWARD = "navigation.homeward", LEAD_THE_WAY = "navigation.lead_the_way";
-    static final double LEAD = 32;
+    static final double LEAD_RANGE = 32;
     static final int EVERY = 20;
-    private static final String MARK = "exile_waymark", MARK_IN = "exile_waymark_in";
+    private static final String MARK = "exile_waymark", MARK_IN = "exile_waymark_in", LEAD = "exile_lead",
+            LEAD_IN = "exile_lead_in", LEAD_UNTIL = "exile_lead_until";
 
-    /** Server to client: this world's waymark and bed, if shown, and a Navigation level lent by a party leader (0: none). */
-    public record Marks(Optional<BlockPos> waymark, Optional<BlockPos> bed, int lent) implements CustomPacketPayload {
+    /**
+     * Server to client: this world's waymark, bed and lead, if shown, and a Navigation level lent by a party leader
+     * (0: none).
+     */
+    public record Marks(Optional<BlockPos> waymark, Optional<BlockPos> bed, Optional<BlockPos> lead, int lent)
+            implements CustomPacketPayload {
         public static final Type<Marks> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "nav_marks"));
         public static final StreamCodec<FriendlyByteBuf, Marks> CODEC = StreamCodec.composite(
                 ByteBufCodecs.optional(BlockPos.STREAM_CODEC), Marks::waymark, ByteBufCodecs.optional(BlockPos.STREAM_CODEC), Marks::bed,
-                ByteBufCodecs.VAR_INT, Marks::lent, Marks::new).cast();
-        static final Marks NONE = new Marks(Optional.empty(), Optional.empty(), 0);
+                ByteBufCodecs.optional(BlockPos.STREAM_CODEC), Marks::lead, ByteBufCodecs.VAR_INT, Marks::lent, Marks::new).cast();
+        static final Marks NONE = new Marks(Optional.empty(), Optional.empty(), Optional.empty(), 0);
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -83,8 +90,23 @@ public final class NavigationPerks {
     /** Client side: the local player's bed, when Homeward shows it in this world. */
     public static Optional<BlockPos> bed() { return client.bed(); }
 
+    /** Client side: the place somebody pointed the local player to, while it lasts. */
+    public static Optional<BlockPos> lead() { return client.lead(); }
+
     /** Client side: the Navigation level a party leader lends (0: none). */
     public static int lent() { return client.lent(); }
+
+    /**
+     * Points {@code p} to {@code to} in their present world: it shows on their compass card for {@code ticks}, or until
+     * another lead replaces it. Needs no perk.
+     */
+    public static void lead(ServerPlayer p, BlockPos to, long ticks) {
+        CompoundTag d = p.getPersistentData();
+        d.putLong(LEAD, to.asLong());
+        d.putString(LEAD_IN, p.level().dimension().location().toString());
+        d.putLong(LEAD_UNTIL, p.level().getGameTime() + ticks);
+        send(p);
+    }
 
     static boolean compass(ItemStack s) {
         return s.is(Items.COMPASS) || BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().endsWith("compass");
@@ -130,13 +152,15 @@ public final class NavigationPerks {
                 ? Optional.of(BlockPos.of(d.getLong(MARK))) : Optional.empty();
         Optional<BlockPos> bed = p.getRespawnPosition() != null && p.getRespawnDimension() == p.level().dimension()
                 && ExileSkills.has(p, HOMEWARD) ? Optional.of(p.getRespawnPosition()) : Optional.empty();
-        return new Marks(mark, bed, lent(p));
+        Optional<BlockPos> lead = d.contains(LEAD) && world.equals(d.getString(LEAD_IN))
+                && p.level().getGameTime() < d.getLong(LEAD_UNTIL) ? Optional.of(BlockPos.of(d.getLong(LEAD))) : Optional.empty();
+        return new Marks(mark, bed, lead, lent(p));
     }
 
     /** The best Navigation level among party members within 32 blocks who hold Lead the Way, if above this player's. */
     static int lent(ServerPlayer p) {
         int own = Senses.level(p, Senses.NAVIGATION), best = 0;
-        for (ServerPlayer leader : Fellows.partyNear(p, p.position(), LEAD)) {
+        for (ServerPlayer leader : Fellows.partyNear(p, p.position(), LEAD_RANGE)) {
             if (leader == p || !ExileSkills.has(leader, LEAD_THE_WAY)) continue;
             best = Math.max(best, Senses.level(leader, Senses.NAVIGATION));
         }

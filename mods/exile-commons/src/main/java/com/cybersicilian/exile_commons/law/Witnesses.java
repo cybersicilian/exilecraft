@@ -86,6 +86,7 @@ final class Witnesses {
         for (Townsperson w : witnesses) {
             boolean firstTime = !law.carries(w.id, crime.offender());
             Entity seen = level.getEntity(w.id);
+            if (LawPerks.lostMyWay(crime, w, seen, offender)) continue;   // Lying 40: shown the way out instead
             double noticed = seen instanceof LivingEntity eyes && offender != null
                     ? Math.max(0.5, ExileServices.sight().noticed(eyes, offender)) : 1;
             long due = now + (Duties.GUARD.equals(w.profession) ? 0 : LawRules.CARRY_TICKS);
@@ -113,9 +114,9 @@ final class Witnesses {
         for (Law.Pending p : law.due(now)) {
             if (!law.carried(p)) continue;   // another witness of the same report got there first
             ServerLevel level = levelOf(server, p.town());
-            int heat = Heat.of(p.crime(), Law.charter(level, p.town()));
-            Law.addHeat(level, p.town(), p.offender(), heat, Optional.of(p.crime()));
             ServerPlayer offender = Characters.awake(server, p.offender());
+            int heat = LawPerks.seedsOfDoubt(offender, Heat.of(p.crime(), Law.charter(level, p.town())));
+            Law.addHeat(level, p.town(), p.offender(), heat, Optional.of(p.crime()));
             if (offender != null && heat > 0) ExileHints.fire(offender, Law.HINT, "heat");
         }
     }

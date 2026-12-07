@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.law.fence;
 import com.cybersicilian.exile.rules.crime.FenceRules;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.law.Law;
+import com.cybersicilian.exile_commons.law.LawPerks;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
@@ -89,11 +90,14 @@ public final class FenceSale implements ShopValues.Fence {
         return copper;
     }
 
-    /** What the fence pays this seller for a marked stack; 0 for anything unmarked. */
+    /**
+     * What the fence pays this seller for a marked stack; 0 for anything unmarked, and for an artifact unless the seller
+     * has No Questions. Made takes the whole cut off; Far From Home adds to the marked-goods bonus ({@link LawPerks}).
+     */
     public static long price(ServerPlayer player, ItemStack stack) {
-        if (stack.isEmpty() || !Law.stolen(stack)) return 0;
-        return FenceRules.pays(honest(player, stack), fencing(player),
-                ExileSkills.bonus(player, "fencing.fence_s_cut"), ExileSkills.bonus(player, "fencing.price_marked_goods"),
+        if (stack.isEmpty() || !Law.stolen(stack) || LawPerks.refused(player, stack)) return 0;
+        return FenceRules.pays(honest(player, stack), fencing(player), LawPerks.cutOff(player),
+                ExileSkills.bonus(player, "fencing.price_marked_goods") + LawPerks.farFromHome(player, stack),
                 ExileSkills.bonus(player, "pickpocketing.lifted_items_sell"));
     }
 

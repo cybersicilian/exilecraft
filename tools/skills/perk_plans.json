@@ -814,21 +814,6 @@
  "fasting.vision_quest": {
   "impl": "Fast timer reaching three days: generate a marker to an unvisited structure."
  },
- "fencing.back_room": {
-  "impl": "Fence talk action hiding the player: zero guard visibility for a time while inside the fence's room."
- },
- "fencing.far_from_home": {
-  "impl": "In the fence price step, scale price by distance between the sale and the mark's origin position."
- },
- "fencing.know_a_guy": {
-  "impl": "Add a tavern keeper talk action returning the nearest fence location when the town has none."
- },
- "fencing.made": {
-  "impl": "Fence price and stock steps: use the best-tier price and show the new stock first for holders in that realm."
- },
- "fencing.no_questions": {
-  "impl": "Allow fence trade for artifact and trophy items in the fence's buy list when the node is held."
- },
  "fermentation.blend": {
   "impl": "Keg recipe: merge effects of two same-kind batches."
  },
@@ -1504,17 +1489,8 @@
  "logistics.sealed": {
   "impl": "Package item: store addressee UUID and block open for others."
  },
- "lying.lost_my_way": {
-  "impl": "Trespass response: guard escorts rather than arrests."
- },
- "lying.seeds_of_doubt": {
-  "impl": "Case weighting: scale testimony values by a factor."
- },
  "lying.tall_tale": {
   "impl": "Witness talk: plant a rumour and send guards to a wrong location."
- },
- "lying.wasn_t_me": {
-  "impl": "Witness talk: accept a mob as culprit when present in range."
  },
  "lying.word_of_honour": {
   "impl": "Court weighing: add your testimony as the weight of one witness."
@@ -2352,9 +2328,6 @@
  },
  "tax_evasion.cooked_books": {
   "impl": "Steward audit: ignore the player's shortfall."
- },
- "tax_evasion.small_change": {
-  "impl": "Toll check: halve the toll when the player wears no armour."
  },
  "teaching.field_trip": {
   "impl": "Location check with party: grant the skill hint to each."

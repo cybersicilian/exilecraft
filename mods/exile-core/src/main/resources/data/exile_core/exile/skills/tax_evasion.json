@@ -47,7 +47,7 @@
           "text": "a toll keeper lets you through at half if you look poor: no armour",
           "level": 5,
           "needs": "no armour",
-          "how": "Walk up to a toll keeper without armour to pass at half."
+          "how": "Wearing no armour, a toll post charges you half."
         },
         {
           "id": "cash_only",

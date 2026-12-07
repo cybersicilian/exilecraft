@@ -52,7 +52,7 @@
           "text": "in a town with no fence, the tavern keeper points you to the nearest",
           "level": 5,
           "needs": "a tavern keeper",
-          "how": "Talk to a tavern keeper in a town with no fence; they point you to the nearest."
+          "how": "Ask whoever keeps the tavern in a town with no fence; the nearest town with one shows on your compass card for a day."
         },
         {
           "id": "far_from_home",
@@ -60,15 +60,15 @@
           "text": "marked goods sell for more the farther from where they were taken",
           "level": 25,
           "needs": "marked goods",
-          "how": "Works by itself: marked goods sell for more the farther from where they were taken."
+          "how": "Works by itself: marked goods sell for more the farther from the town they were taken in, up to half again at 2000 blocks or in another world."
         },
         {
           "id": "no_questions",
           "name": "No Questions",
-          "text": "fences buy stolen artifacts and boss trophies",
+          "text": "fences buy stolen artifacts, which they turn away from anyone else",
           "level": 40,
           "needs": "a fence",
-          "how": "Sell stolen artifacts and boss trophies to a fence."
+          "how": "Fences buy stolen artifacts from you; they turn them away from anyone else."
         },
         {
           "id": "back_room",
@@ -76,15 +76,15 @@
           "text": "a fence hides you in its back room; guards hunting you walk past",
           "level": 65,
           "needs": "a fence",
-          "how": "Ask a fence to hide you in its back room; guards hunting you walk past."
+          "how": "Ask the town's fence to hide you; the watch stops hunting you while you stay near it, two minutes at most."
         },
         {
           "id": "made",
           "name": "Made",
-          "text": "every fence in a realm gives you its best price and first look at its stock",
+          "text": "every fence pays you the full honest price and keeps no cut",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: every fence in a realm gives you its best price and first look at its stock."
+          "how": "Works by itself: every fence pays you the full honest price and keeps no cut."
         }
       ]
     }

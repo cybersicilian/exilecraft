@@ -177,13 +177,14 @@ public final class CompassBar {
                 pip(g, column(x0, rel), y0 + HEIGHT / 2 - 1, "ally", fade(rel));
             }
         }
-        // Navigation's own marks: the waymark, where you last died, your bed.
+        // Navigation's own marks: the waymark, where you last died, your bed; and a place somebody pointed you to.
         NavigationPerks.waymark().ifPresent(m -> own(g, player, x0, y0, facing, m.getX() + 0.5, m.getZ() + 0.5, "waymark"));
         if (FightSync.clientHas(NavigationPerks.BACK_BEARING)) {
             player.getLastDeathLocation().filter(d -> d.dimension() == player.level().dimension())
                     .ifPresent(d -> own(g, player, x0, y0, facing, d.pos().getX() + 0.5, d.pos().getZ() + 0.5, "grave"));
         }
         NavigationPerks.bed().ifPresent(b -> own(g, player, x0, y0, facing, b.getX() + 0.5, b.getZ() + 0.5, "bed"));
+        NavigationPerks.lead().ifPresent(l -> own(g, player, x0, y0, facing, l.getX() + 0.5, l.getZ() + 0.5, "lead"));
         lubber(g, x0, line);
     }
 
@@ -323,6 +324,12 @@ public final class CompassBar {
                 g.fill(x - 3, y, x - 1, y + 2, a | 0xF0E8D8);
                 g.fill(x - 1, y, x + 4, y + 2, a | 0xC8463A);
                 g.fill(x - 3, y + 2, x + 4, y + 3, a | 0x8A6A44);
+            }
+            case "lead" -> { // a pointing hand's arrow, pale gold: somebody told you to go there
+                int c = a | 0xE8C870;
+                g.fill(x - 2, y - 3, x + 3, y - 2, c);
+                g.fill(x - 1, y - 2, x + 2, y - 1, c);
+                g.fill(x, y - 1, x + 1, y + 3, c);
             }
             case "foundry" -> {
                 int c = a | (GOLD & 0xFFFFFF);
