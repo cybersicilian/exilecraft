@@ -13,8 +13,11 @@ import com.google.gson.JsonParser;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
 
 /**
  * The look-at panel's line table, {@code assets/exile_core/look_at.json} (docs/look-at-panel.md), read once from Exile
@@ -57,6 +60,19 @@ public final class LookAtTable {
             ExileCore.LOGGER.error("Look-at table {} unreadable, every panel line shows: {}", PATH, ex.toString());
             return LookAtRules.of(List.of("*"), List.of(), List.of(), null);
         }
+    }
+
+    /** Observation's bonus: the fraction off every level a line needs (skills/observation.json). */
+    public static final String EASE = "observation.skill_needed_read";
+
+    /**
+     * The table lines {@code p} reads, as bits by line index: every one in Creative and Spectator. Jade-free, so the
+     * sneak-look slip (cue/Tells, docs/diegetic-tells.md layer 4) reads by the same rules as the panel.
+     */
+    public static BitSet known(ServerPlayer p) {
+        LookAtRules r = rules();
+        if (p.isCreative() || p.isSpectator()) return r.everything();
+        return r.known(id -> Skill.byId(id).map(s -> ExileSkills.level(p, s)).orElse(0), ExileSkills.bonus(p, EASE));
     }
 
     /** Logs every skill the table names that no skill file registered (a misspelt need never reads). */

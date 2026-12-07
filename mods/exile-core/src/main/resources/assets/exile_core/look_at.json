@@ -85,6 +85,9 @@
     { "line": "goetydelight:*", "icon": "item:minecraft:bowl", "read": ["cooking 5", "observation 45"] },
     { "line": "superbwarfare:*", "icon": "item:minecraft:iron_ingot", "read": ["gunsmithing 10", "gunnery 10", "observation 45"] },
     { "line": "exposure:*", "icon": "item:minecraft:spyglass", "read": ["photography 5", "observation 20"] },
+    { "line": "exile_core:slip_heat", "icon": "item:minecraft:blaze_powder", "read": ["smithing 10", "pottery 10", "firemaking 15", "observation 45"] },
+    { "line": "exile_core:slip_time", "icon": "item:minecraft:clock", "read": ["pottery 5", "smithing 5", "cooking 5", "observation 20"] },
+    { "line": "exile_core:slip_fuel", "icon": "item:minecraft:charcoal", "read": ["firemaking 5", "pottery 5", "smithing 5", "observation 20"] },
     { "line": "*", "icon": null, "read": ["observation 5"] }
   ]
 }

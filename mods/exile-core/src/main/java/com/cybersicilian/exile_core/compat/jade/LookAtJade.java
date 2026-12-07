@@ -1,11 +1,8 @@
 package com.cybersicilian.exile_core.compat.jade;
 
-import com.cybersicilian.exile.rules.LookAtRules;
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.event.NicheMakes;
-import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.BitSet;
 import java.util.Map;
 import java.util.UUID;
@@ -42,7 +39,7 @@ public final class LookAtJade implements IWailaPlugin {
     /** The first look at a kind: one row in {@code act_xp/niche.json} pays Observation. */
     static final ResourceLocation LOOK = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "look");
     /** Observation's bonus: the fraction off every level a line needs (skills/observation.json). */
-    static final String EASE = "observation.skill_needed_read";
+    static final String EASE = LookAtTable.EASE;
     /** The per-character list of kinds already looked at ({@link NicheMakes#firstTime}). */
     static final String LOOKS = "looks";
     /** Each looker's last kind, so a held look does not search the list every request. */
@@ -65,11 +62,7 @@ public final class LookAtJade implements IWailaPlugin {
     }
 
     /** The table lines the looker reads, as bits by line index. */
-    static BitSet known(ServerPlayer p) {
-        LookAtRules rules = LookAtTable.rules();
-        if (p.isCreative() || p.isSpectator()) return rules.everything();
-        return rules.known(id -> Skill.byId(id).map(s -> ExileSkills.level(p, s)).orElse(0), ExileSkills.bonus(p, EASE));
-    }
+    static BitSet known(ServerPlayer p) { return LookAtTable.known(p); }
 
     /** Pays Observation the first time this character looks at {@code kind} ("block:minecraft:stone", "mob:..."). */
     static void looked(ServerPlayer p, String kind) {

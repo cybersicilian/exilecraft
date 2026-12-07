@@ -4,7 +4,10 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workables;
+import com.cybersicilian.exile.rules.LookAtRules;
+import com.cybersicilian.exile_core.compat.jade.LookAtTable;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,6 +16,9 @@ import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
@@ -40,7 +46,7 @@ public final class Tells {
 
     /** Server to client: what the block at {@code pos} tells, or a fold ({@code on} false). */
     public record Show(BlockPos pos, boolean on, boolean dialed, int tint, float share, List<ItemStack> holds,
-                       byte verb, byte why, List<ItemStack> ghosts, String step) implements CustomPacketPayload {
+                       byte verb, byte why, List<ItemStack> ghosts, String step, List<Slip> slip) implements CustomPacketPayload {
         public static final Type<Show> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "tell"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = StreamCodec.of(
                 (buf, m) -> {
@@ -54,11 +60,17 @@ public final class Tells {
                     buf.writeByte(m.why);
                     items(buf, m.ghosts);
                     buf.writeUtf(m.step, 64);
+                    buf.writeVarInt(m.slip.size());
+                    for (Slip s : m.slip) Slip.CODEC.encode(buf, s);
                 },
                 buf -> new Show(buf.readBlockPos(), buf.readBoolean(), buf.readBoolean(), buf.readInt(), buf.readFloat(),
-                        items(buf), buf.readByte(), buf.readByte(), items(buf), buf.readUtf(64)));
+                        items(buf), buf.readByte(), buf.readByte(), items(buf), buf.readUtf(64), slips(buf)));
 
-        static Show fold(BlockPos pos) { return new Show(pos, false, false, 0, 0, List.of(), (byte) -1, (byte) -1, List.of(), ""); }
+        static Show fold(BlockPos pos) { return new Show(pos, false, false, 0, 0, List.of(), (byte) -1, (byte) -1, List.of(), "", List.of()); }
+
+        Show withSlip(List<Slip> lines) {
+            return new Show(pos, on, dialed, tint, share, holds, verb, why, ghosts, step, List.copyOf(lines));
+        }
 
         /** The next step's mark, or null. */
         public Verb mark() { return Verb.of(verb); }
@@ -104,12 +116,59 @@ public final class Tells {
         }
     }
 
-    /** What the block under the player's crosshair tells, or null when it tells nothing. */
+    /**
+     * A line of the sneak-look slip (layer 4): its icon and figure, or, when the looker's skills can't read it, the
+     * icon with no figure and the skill that would ({@code value} empty, {@code skill} set).
+     */
+    public record Slip(ItemStack icon, Component value, String skill) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Slip> CODEC = StreamCodec.composite(
+                ItemStack.OPTIONAL_STREAM_CODEC, Slip::icon, ComponentSerialization.TRUSTED_STREAM_CODEC, Slip::value,
+                ByteBufCodecs.stringUtf8(64), Slip::skill, Slip::new);
+
+        public boolean read() { return skill.isEmpty(); }
+    }
+
+    /** At most this many slip lines go out. */
+    static final int SLIP_LINES = 8;
+
+    /** What the block under the player's crosshair tells, or null when it tells nothing; sneaking adds the slip. */
     @Nullable
     static Show read(ServerPlayer p) {
         HitResult hit = p.pick(p.blockInteractionRange(), 1.0f, false);
         if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) return null;
-        return read(p.serverLevel(), bh.getBlockPos());
+        Show show = read(p.serverLevel(), bh.getBlockPos());
+        if (show == null || !p.isShiftKeyDown() || !(p.level().getBlockEntity(bh.getBlockPos()) instanceof Tell tell)) return show;
+        return show.withSlip(slip(p, tell.figures()));
+    }
+
+    /**
+     * The slip's lines as this player reads them, by the look-at panel's rules (docs/look-at-panel.md): the figure of a
+     * line they read; for one they don't, only its icon and the first skill that reads it. Figures never leave the
+     * server for a line the player can't read.
+     */
+    static List<Slip> slip(ServerPlayer p, List<Tell.Figure> figures) {
+        if (figures.isEmpty()) return List.of();
+        LookAtRules rules = LookAtTable.rules();
+        BitSet known = LookAtTable.known(p);
+        List<Slip> out = new ArrayList<>();
+        for (Tell.Figure f : figures) {
+            if (out.size() >= SLIP_LINES) break;
+            int i = rules.match(f.line());
+            if (i < 0 || known.get(i)) {
+                out.add(new Slip(f.icon().copyWithCount(1), f.value(), ""));
+            } else {
+                String skill = rules.line(i).firstSkill();
+                out.add(new Slip(f.icon().copyWithCount(1), Component.empty(), skill == null ? "observation" : skill));
+            }
+        }
+        return out;
+    }
+
+    private static List<Slip> slips(RegistryFriendlyByteBuf buf) {
+        int n = Math.min(buf.readVarInt(), SLIP_LINES);
+        List<Slip> out = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) out.add(Slip.CODEC.decode(buf));
+        return out;
     }
 
     @Nullable
@@ -130,7 +189,7 @@ public final class Tells {
         return new Show(pos, true, dial != null, dial == null ? 0 : dial.gauge().tint, dial == null ? 0 : (float) dial.share(),
                 dial == null ? List.of() : dial.holds(), (byte) (verb == null ? -1 : verb.ordinal()),
                 (byte) (why == null ? -1 : why.ordinal()), ghosts.stream().filter(s -> !s.isEmpty()).limit(8).map(s -> s.copyWithCount(1)).toList(),
-                key(step));
+                key(step), List.of());
     }
 
     /**

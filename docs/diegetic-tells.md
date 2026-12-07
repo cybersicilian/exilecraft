@@ -89,6 +89,17 @@ block within 60 s stands that block's cards again, as H does (`HowTo.stuck`). Th
 says its next step itself (`Tell.next()`: water, ingredient, paddle, bottle). Lit maps so far: blast furnace, kiln, pit
 kiln, cauldron. Still open on #2542: a look in game, and `lit` maps for the other processes.
 
+## Layer 4, landed (2026-12-07, not compiled)
+
+Sneaking while a tell stands adds the slip: a strip of Ledger paper under the dial, one icon and figure per line
+(`cue/client/SlipPaper`). A block entity lists its lines with `Tell.figures()`; each names a look-at table line
+(`exile_core:slip_heat`, `slip_time`, `slip_fuel`; `slip_count` and any other `exile_core:` id are always read), so the
+same rules and Observation's bonus decide who reads it (`LookAtTable.known`, shared with the Jade panel, docs/look-at-panel.md).
+The server sends a figure only for a line the player reads; an unread line goes as its icon alone and the client shows a
+faded ? and the reading skill's icon. Lines so far: blast furnace (heat in °C, fuel, ore, ingots waiting) and kiln
+(pieces against room, then fuel against need or time left once lit). Still open on #2543: a look in game, and
+`figures()` on the other `Tell` blocks.
+
 ## Shape in code (reusable, not per block)
 
 - `cue/Why.java`: the enum above; `Cue.no(player, pos, Why, stacks...)`. Bare `Cue.no` stays for one release, then a

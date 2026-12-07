@@ -109,6 +109,7 @@ public final class TellRenderer {
             CueRenderer.dial(pose, buffers, mc, s.tint(), s.holds(), age, l.needle(now));
             pose.popPose();
         }
+        if (!s.slip().isEmpty()) SlipPaper.draw(pose, buffers, mc, s.slip());   // sneaking: the figures on paper (layer 4)
         if (mark == null) return;
         pose.pushPose();
         pose.translate(both ? SPREAD : 0, Mth.sin(age / 260f) * 0.02f, 0);

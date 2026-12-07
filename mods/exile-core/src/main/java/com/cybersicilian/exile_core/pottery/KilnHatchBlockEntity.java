@@ -518,6 +518,17 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 
+    /** The sneak-look slip (docs/diegetic-tells.md, layer 4): pieces against room, fuel against need, time left once lit. */
+    @Override
+    public List<Tell.Figure> figures() {
+        List<Tell.Figure> out = new ArrayList<>();
+        out.add(new Tell.Figure(Tell.Figure.COUNT, pieces.isEmpty() ? new ItemStack(Items.CLAY_BALL) : pieces.get(0).copyWithCount(1),
+                net.minecraft.network.chat.Component.literal(count() + "/" + capacity())));
+        if (lit()) out.add(Tell.Figure.of(Tell.Figure.TIME, Items.CLOCK, Tell.Figure.time(burnLeft)));
+        else out.add(Tell.Figure.of(Tell.Figure.FUEL, Items.CHARCOAL, energy + "/" + need()));
+        return out;
+    }
+
     /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
     @Override
     public @Nullable Tell.Dial dial() {

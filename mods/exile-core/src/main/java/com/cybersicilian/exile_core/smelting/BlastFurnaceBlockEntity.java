@@ -206,6 +206,19 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         return Tell.Dial.of(Cue.Gauge.HEAT, (celsius - BlastRules.AMBIENT) / (BlastRules.PEAK - BlastRules.AMBIENT), charge);
     }
 
+    /** The sneak-look slip (docs/diegetic-tells.md, layer 4): heat in degrees, fuel, charge and metal waiting. */
+    @Override
+    public List<Tell.Figure> figures() {
+        int ore = 0, ingots = 0;
+        for (ItemStack s : charge) ore += s.getCount();
+        for (ItemStack s : metal) ingots += s.getCount();
+        return List.of(
+                Tell.Figure.of(Tell.Figure.HEAT, net.minecraft.world.item.Items.BLAZE_POWDER, String.format("%,d \u00b0C", Math.round(celsius))),
+                Tell.Figure.of(Tell.Figure.FUEL, net.minecraft.world.item.Items.CHARCOAL, String.valueOf(fuel)),
+                Tell.Figure.of(Tell.Figure.COUNT, net.minecraft.world.item.Items.RAW_IRON, String.valueOf(ore)),
+                Tell.Figure.of(Tell.Figure.COUNT, net.minecraft.world.item.Items.IRON_INGOT, String.valueOf(ingots)));
+    }
+
     private void status(Worker who) {
         double heat = (celsius - BlastRules.AMBIENT) / (BlastRules.PEAK - BlastRules.AMBIENT);
         ItemStack[] shown = charge.toArray(ItemStack[]::new);

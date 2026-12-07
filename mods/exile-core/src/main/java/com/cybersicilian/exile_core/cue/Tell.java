@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.cue;
 import com.cybersicilian.exile_core.work.Step;
 import java.util.List;
 import javax.annotation.Nullable;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -23,6 +24,30 @@ public interface Tell {
     /** What to do next, for a block that is not a station; null for none. */
     @Nullable
     default Step next() { return null; }
+
+    /**
+     * The sneak-look slip's lines (layer 4): one icon and figure each. {@code line} is the look-at table's line id
+     * ({@code assets/exile_core/look_at.json}) that says which skills read it: {@code exile_core:slip_heat},
+     * {@code exile_core:slip_time}, {@code exile_core:slip_fuel}; any other {@code exile_core:} id is always read.
+     * Only read when a player sneaks while looking.
+     */
+    default List<Figure> figures() { return List.of(); }
+
+    /** One line of the slip: its look-at line id, its icon, and its figure ("1,240 °C", "3/8", "2:10"). */
+    record Figure(String line, ItemStack icon, Component value) {
+        public static final String HEAT = "exile_core:slip_heat", TIME = "exile_core:slip_time",
+                FUEL = "exile_core:slip_fuel", COUNT = "exile_core:slip_count";
+
+        public static Figure of(String line, net.minecraft.world.level.ItemLike icon, String value) {
+            return new Figure(line, new ItemStack(icon), Component.literal(value));
+        }
+
+        /** Ticks as minutes and seconds, "2:05". */
+        public static String time(int ticks) {
+            int s = Math.max(0, ticks) / 20;
+            return s / 60 + ":" + String.format("%02d", s % 60);
+        }
+    }
 
     /** The dial: what it measures, filled to {@code share} (0..1), with what it holds in its face. */
     record Dial(Cue.Gauge gauge, double share, List<ItemStack> holds) {

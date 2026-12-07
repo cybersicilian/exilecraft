@@ -52,6 +52,9 @@ muted notes, the Dusk slot behind the icon, no text shadow. The theme is `exile_
 - **The client** (`compat/jade/LookAtMask.java`) runs last on every tooltip: it replaces each unread line with icon, ?
   and skill icon, and removes Creative-only lines.
 
+The sneak-look slip over a working block (docs/diegetic-tells.md, layer 4) reads by the same table: its lines are
+`exile_core:slip_heat`, `exile_core:slip_time` and `exile_core:slip_fuel`, and `LookAtTable.known` is shared.
+
 ## Adding a line
 
 A new mod's lines fall under `*` (Observation 5) until the table names them. Give a mod's namespace a row when one skill
