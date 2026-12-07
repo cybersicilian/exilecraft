@@ -1,0 +1,276 @@
+[← Every open issue, by area (snapshot 2026-12-06) (index)](../open-issues-by-area.md)
+
+## Machines, multiblocks, logistics & power (80)
+
+- #2430 Multiblock plan: its own sprite (it borrows MineTorio's blueprint)
+- #2408 Machine upgrades: Create boilers, TFMG, Tinkers smeltery and Satiscraftory read upgrades
+- #2407 Machine upgrades: Immersive Engineering's kept machines read upgrades
+- #2405 Machine upgrades: the built kiln and the bloomery read upgrades
+- #2402 Vanilla work blocks out of the pack; every multiblock upgraded on Oritech's model
+- #2400 One belt: Manifold hands graded belts to the engine and takes them back
+- #2375 Cyberspace becomes an extension of AE2; Iron's pocket dimension cut (Ian, 2026-12-05)
+- #2373 Turret feeding through Create depots and belts (#2369 logistics)
+- #2369 One belt: Create's belt underpins all item logistics (Satiscraftory, MineTorio)
+- #2367 Trial Create: Deep Seas for sealed hulls (#1075) and underwater travel (#868)
+- #2333 Craft tools: file, wire cutters, chisel, screwdriver and soft mallet as Tinkers tools
+- #2306 Formed multiblocks: the bloomery forms (sized by shaft)
+- #2305 Formed multiblocks: the built kiln forms (sized 1 to 5)
+- #2251 Station and part acts disagree: workbench, engineering bench, wires, alternator and others
+- #2216 Manifold: hand unloaded lines to the economy's database and take them back on load
+- #2149 Urun WSP transformer: wire the rest of the grammar into the hand-written weights
+- #1894 Sunken Foundry: a Create water wheel turning under a cistern fall
+- #1873 Stations finish with the stump's look: gather, popup, floating preview (client look)
+- #1529 MineTorio's Queen and Overmind: a rung, a core and a use for their trophies
+- #1516 Laser grid: ruby rod as the gain medium, sapphire glass as the beam window
+- #1493 Create: Molten Metals: in-world checks (melt, pour, quench, drain for 30 metals)
+- #1487 Sculk sensors hear pack machines
+- #1474 One dodge: Monster Expansion's roll replaces Adrenaline's dash and trains Dodging
+- #1453 Port Celestisynth 1.3.4 to NeoForge 1.21.1 (mods/celestisynth)
+- #1399 CelesTech machines take Oritech addons; HV pylons carry IE's HV wire (Ian's calls, 2026-12-01)
+- #1353 In-game check: one radar (Create Things and Misc's finds nests; worn and MineTorio radars merged)
+- #1335 MineTorio bot network and base defence: in-game checks once the hold lifts
+- #1303 Overclocked machines should show their mark between toggles
+- #1301 Wire socket plates should show their side's mode at rest
+- #1280 Percussive Maintenance: wire Good Thump's siblings (Sweet Spot, Kick Start, Fixed It, Wrench Monkey) on Create's breaks
+- #1274 Engineering: wire Field Repair and Overclock to Create's over-speed and gear-conflict breaks
+- #1273 Factory engine: run the tests written during the testing hold
+- #1271 Satiscraftory: miners and the resource scanner read real ore; rich deposits; check in a dev client
+- #1252 Energy wires and facades: client look (Exile Core rebuild, after #1230)
+- #1247 Laser grid: the Stellar Cannon draws its shot from a beam charge
+- #1224 Satiscraftory: port the resource scanner's pulse shader to 1.21.1
+- #1195 MineTorio's death 'body' block vs Gravestone
+- #1146 Engine 7/9: MineTorio narrowed: horror biters, bot network, base defence
+- #1145 Engine 6/9: research on the engine (labs, per-act kits, MineTorio's technology format)
+- #1144 Engine 5/9: adapters for Create, Oritech, IE and Crafts & Additions machines
+- #1139 Epic: one factory simulation engine (Manifold) with Satiscraftory, MineTorio and Resource Nodes
+- #1117 Breakers on the FE network (Satisfactory fuses)
+- #1116 Drive shards and echo cores: one machine upgrade slot (Satisfactory boosters)
+- #1109 Forms: wire the Lich tree's unlocks and nodes
+- #1108 Forms: wire the Vampire tree's unlocks and nodes
+- #1107 Forms: wire the Werewolf tree's unlocks and nodes
+- #1057 Exile: SCP specimen: the power leech
+- #1050 Mod wave 1130: in-world checks for Create Propulsion and Clay Soldiers
+- #953 AE2: P2P attunement off, fluix researcher removed, crafting terminal follows CraftGrid
+- #952 Starfall craters replace AE2 meteorites
+- #950 Only the Resonium cell holds blocks in AE2
+- #945 Oritech pollution into Core
+- #940 CelesTech plumbing and gases go to Create and ChemLib
+- #917 Create: coal burner look via the resource pack
+- #859 Exposure station rows after #700
+- #795 Oritech ore chain: SO2 to sulfuric acid at the scrubber
+- #794 Oritech ore chain: the roast step
+- #723 Big grids, part 2: multiblock caps, ring 4-6 gates, station art (#700 follow-up)
+- #668 Terramity: trimmed port to NeoForge 1.21.1 as mods/terramity
+- #655 Paraglider recipe at the loom station (Tailoring 5)
+- #621 Weave pass: shared tag, station and material-role requests
+- #620 Structure templates: no placed cut stations, emerald blocks or vanilla gear (D&T, Trek, Explorify, Moog's)
+- #612 Port Euphonium to native NeoForge 1.21.1 and replace AmbientSounds
+- #567 Dynamic lights on NeoForge: native port so Immersive Lanterns comes back (Ars bundles the LambDynamicLights API)
+- #463 The Discharge Tower: the Stormwire's gate (layered capacitors, one pulse; charges the Stellar Cannon)
+- #462 The Mega Foundry: the Kiln's gate (Starfire heat by burning CelesTech star matter)
+- #461 The Great Flywheel: the Gearward's gate (a Create kinetic mega multiblock run on CelesTech)
+- #450 Clean room: a room type that precision parts (AE2 processors, implants) need
+- #449 Ports with a role: shell casing blocks for item, fluid and power IO (Oritech, Tinkers, IE)
+- #447 Industrial weave: GregTech-style shells as the spine of industry and automation
+- #304 Forging: melt purity shows up as flaws on the anvil (needs #52's runtime)
+- #303 Forging: Create press line for blanks at a fixed quality, patterns forged by hand first
+- #277 Ghost icons: Oritech fork machines and the rest of the pack's filtered slots
+- #268 Oritech fork: retexture machines to the brass, copper, iron and glass look
+- #267 user/Ian: take the Oritech fork changes and re-enable the 4 + 4 netherite foundry recipe
+- #240 Implants: CelesTech and Oritech adapters, mirror block, frame Curios slots
+- #207 Keep-state rule: check third-party blocks that hold state or upgrades
+- #80 Body: First Aid pack config, sickness cures, callers to wire
+- #35 Units: one energy, power and fluid system (J, W, mB)
+- #22 Exile Core: Factorio-style production and research on Create; Terraria-style wiring replaces redstone
+
+## Magic, alchemy & chemistry (45)
+
+- #2393 Magic: take what fits from Psi and ChromatiCraft
+- #1969 Door cards: the standing figure wears the character's clothes
+- #1882 Cosmonautics draws a second set of stars and nebula over CelesTech's overworld sky: keep or hide (Ian)
+- #1863 Shelves under the other tables: cook's table, chemist's bench, alchemy bench, angling table
+- #1841 Reloading a world logs 'Tried to load invalid item: No key id' (empty ItemStack parsed)
+- #1667 Sea and coast biomes: Kelp Forest, Shoals, Ice Shelf, Trench, Vent Field, Sargasso, Salt Marsh, Tidal Flats, Black Sand Coast
+- #1659 Build the ten drafted biomes (Fen, Heathmoor, Fogwood, Scarps, Saltcrust, Karst, Erg, Smokewater, Tusk Steppe, Stonewood)
+- #1609 Welkin: cross the cloud deck without the loading screen (with #1572)
+- #1607 Welkin: airships and contraptions across the cloud deck
+- #1606 Welkin: client look at the cloud deck, crossing and survey tuning (one game slot)
+- #1585 Rare dye plants as alchemy ingredients
+- #1518 Spellcraft: edit a wand's deck on the Arcana bench worktop
+- #1515 Gem staves: a staff jewel plan whose spell gem picks a school's bolt
+- #1496 Hexalia herbcraft and its Alchemy brews: in-world checks (wave 1201-c)
+- #1486 Gravity, scale and leaping brews; the 1.21 effects as brew outcomes
+- #1475 Golem Magicka: Summoning's constructs cast Iron's spells (#629)
+- #1473 Monster Expansion organs as Alchemy reagents
+- #1471 Monster Expansion elements from Tinkers modifiers and the pack
+- #1393 Ars Nouveau renders the sky a second time every frame: skip it unless Sky Weave is in view
+- #1350 Alchemy fields and the core ten: in-game checks (#1219 follow-up)
+- #1310 Alchemy: keystone herb blocks that bloom on their condition (coax's target)
+- #1220 Alchemy: remember every brewed recipe and bookmark favourites, so a discovery is never redone
+- #1219 Alchemy: reagents move the brew vertically; potions as overlapping spheres in a 3D cauldron
+- #1189 Block art for the Chemist's lab (bench, leaching tub, roasting hearth, retort, cupel hearth)
+- #1127 Alchemy: real hand-made reagents replace the vanilla stand-ins; element salts on the map
+- #1123 Shard bath: dope Starglass and Shardglass with an element to tune a focus's school
+- #1114 Metal singularities and the Starseed (capstone that opens the Recurrence)
+- #1029 Alchemy: consumers for the 14 remaining wave-2 draughts and 2 instants
+- #1028 Spellcraft: write named cards and unravel found ones
+- #987 Photography: silver halide film, developer and fixer from chemistry
+- #981 Body: mercury and arsenic build up in food near polluted chunks, with a visible tell; charcoal cures
+- #979 Soil chemistry: nitrogen, phosphorus, potassium and pH from makeup; fertilizers and lime
+- #977 Pollution by compound: smoke carries sulphur dioxide, carbon dioxide, soot, mercury and arsenic
+- #976 Alchemy: derive ingredient map paths from makeup
+- #975 Chemistry: weave check - every Chart compound has a source and two consumer systems
+- #974 Chemistry: server-side makeup with compounds, amounts and properties (the one table every system reads)
+- #895 Mod wave 1129f: in-world checks (Streams, Aeroworks, CC:C Bridge, Agradditions, Farmer's Spell)
+- #768 Botania: swap to an upstream 1.21.1 release when one ships
+- #686 Brews in the world: in-game look check of the brew shelf and set-down bottles
+- #623 Tinkers: materials and modifiers carrying cut gear ideas (Alex's Caves, D&T, Species, Iron's Arms)
+- #478 Gun turret: bullets launcher over Iron's Arms (after claude/gunsmithing merges)
+- #340 Iron's Spells HUD: cast bar, recast, spell bar and wheel into the kit (no words or numbers)
+- #158 Other mods' structures: one look check, ring placement, retire YUNG's jars as rebuilds land
+- #86 Alchemy: effect consumers, placeholders, node tuning, missing pieces
+- #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
+
+## World, worldgen, biomes & dimensions (116)
+
+- #2418 Structure stamps: tune from the template census; hand-rework crowded templates
+- #2344 Delve interiors in their own dimension, through Exile Portals windows, laid quasi-procedurally
+- #2328 Delves: a place that falls in play becomes its delve in place
+- #2268 Sweep the ~59 stale worktrees and ~66 ej/ and claude/ branches: land, file or remove
+- #2265 Olsyippius: the sea-to-sky citadel
+- #2258 Docs out of step with the tree (master list sweep, 2026-12-04)
+- #2241 Seasons: reeve asks, rumours and talk follow the season
+- #2218 Worldgen: still water stands as a wall over lower water; cactus and snow on a swamp shore `bug`
+- #2187 Core place rules: sinks count as water; flames drown under water and in the Deep
+- #2146 Notice and census boards as WorldBoards (third and fourth board)
+- #2131 Economy: see the needs-and-prices loop in a world
+- #2107 Tree seeds: 77 still show their donor mod's sapling as the icon
+- #2044 Storm Lens fizzles in the Welkin, where the storm-watches stand
+- #1952 The hive: Outlands burrows lead into the biter world, a globe layer at 1:2; the dimension gate is cut
+- #1888 Welkin: the two copies of the crossing band (272-320) should look the same now the cloud is see-through
+- #1884 Process cards: first client look (in-world how-to cards, shared view)
+- #1878 Structure traps built from pack parts, so vanilla redstone parts can leave
+- #1874 World boards: search on the plate, recipe slip, seen by other players
+- #1869 One piece view for structure rewrites and motifs
+- #1865 More structure motifs: planter boxes, trapdoor shelves, edge railings, armless chairs
+- #1796 Body: First Aid's painkillers, morphine and injectors become Core draughts
+- #1785 Moss on the shaded side: a compass before you own one
+- #1783 Rock landforms: travertine terraces, basalt causeway, flowstone caves
+- #1782 Barrier Reef biome, with tide pools, anemones, sea fans and urchins
+- #1781 Seasonal bloom: wildflowers show bud, bloom and seed head by local season
+- #1779 Salamanders and tree frogs; frogs call before rain
+- #1776 Woodland mushrooms that flush after rain, told apart by spore print
+- #1771 Dim the container slots that don't match the Catalogue's search (EMI had this)
+- #1737 Card rack and tally board in the world: first client look
+- #1735 Worldgen: trees built into structure templates are static (#812 follow-up)
+- #1733 Icons before words: modifiers and attributes as icons and figures
+- #1712 More lightning over the Stormglass Erg (#1659)
+- #1703 World creation: a real progress bar with live feedback, and minutes off the wait
+- #1692 Discovery XP: recount stream and river densities at stream_area 8
+- #1691 Local sky refinements: star drift through the year, Lantern's tilt option, other mods' suns
+- #1689 Local sky: move our night-dependent systems off the world clock
+- #1683 World map forecast: honour the Foundry clearing (no starts within 32 chunks of the Foundry)
+- #1679 Welkin: the cloud sea darkens under a thunderhead (client)
+- #1673 Sphere generation: sea share by ring (the Wake goes from 47% to 89% sea in the #1614 spike)
+- #1671 Microbiomes, second wave: 18 more landforms (pingo to quicksand)
+- #1670 Sub-biomes: Burnt Wood, Windthrow, Bluebell Wood, Sphagnum Hollow, Wildflower Sward, Berry Heath
+- #1669 Cave biomes by depth: Rime, Selenite, Guano and Brine Caves, and Terralith's caves placed by surface climate
+- #1661 New biomes for the Wake and Settling: Orchard Vale, Hedgerow Country, Hay Meads, Gall-Oak Pasture, Pinewood Barrens, Wild Rice Mere, Loess Bluffs, Gorse Common
+- #1657 Less sea, and sea and coast biomes share slots
+- #1652 Recipes ledgered before their reagent's act (frontlights, Goety echo, end fluid cannon, others) `bug`
+- #1651 Two saltpeters: merge exile_core:saltpeter into chemlib potassium nitrate
+- #1648 Biome expansion: the most places, still vast (epic)
+- #1628 Sphere generation: thin the 93 structure sets globe_spread doesn't reach (Moogs and others)
+- #1612 Generate the overworld on the sphere (Ian's call): port the globe's sphere generation
+- #1610 Epic: the Welkin, mountains through a cloud layer below the Aether
+- #1604 Client look: islands, sea kinds and land discovery in a world (one game slot)
+- #1601 Exile Lantern: light Exile Portals windows by the far world's rules
+- #1598 The overworld is a sphere of radius 3,189: the wrap crosses the south pole
+- #1593 Cut the Undergarden Catalysts and portal frame from the ledger now the Descent leads in
+- #1592 Seam rock art: mantle seam and core seam (stand-in textures)
+- #1584 Rare dye plants and cochineal: in-world check in a pack world
+- #1575 The Core dimension (1:16, radius 625) and the crossing through the centre
+- #1574 Layer seams: dig through a floor into the layer below (Undergarden, Nether, Core)
+- #1573 The Descent lands in the Undergarden; Undergarden portals never light
+- #1570 The layered globe: Undergarden mantle, Nether outer core, the Core, and Exile Portals
+- #1569 World updates: carry blocks from cut mods over to their replacements in old land
+- #1559 Scintillant Sands: biome icon and art pass
+- #1549 Structure spread: weight attempts by biome share; review the densest sets
+- #1545 Purpose audit and world model: blind spots left after the tightening pass
+- #1543 Sealed Gate: the guardian, and an in-game look at the gate
+- #1523 Money as gems: four gem beads replace the four coins (Stormlight-style)
+- #1505 Athame prefab: in-world check and regen (Hexalia, #1497)
+- #1495 Drop the Meat and its pack-wide butchery: in-world checks (wave 1201-c)
+- #1490 Copper patina as the weathering family's ageing verb
+- #1478 Archaeology by region: suspicious blocks and sherd sets in pack structures
+- #1466 Underground Bunkers: in-world checks (ring hold, look, loot, manifest range)
+- #1458 Fruit woods: a whole wood family for each fruit tree's rootstock
+- #1455 Celestisynth world features and the Traverser into the rings
+- #1451 Loot with no purpose goes; log straps replace rails laid on logs
+- #1447 Pickpocketing: lifted items sell for more (pickpocketing.lifted_items_sell)
+- #1397 Ian's call: Weather2 storm density, Clumps and Cull Leaves (one mod per job), EntityCulling vehicle whitelist
+- #1396 Try more optimization mods: AsyncParticles, BadOptimizations, AllTheLeaks (and C2ME in a throwaway instance)
+- #1375 Nature: Garnished's sepia fungus as a Dynamic Trees fungus species (#812 follow-up)
+- #1317 World generation runs one task at a time: fast flight and teleports outrun it
+- #1313 Frond art for the four Dynamic Trees palms
+- #1312 Birt dwellings on Dynamic Trees birches (Species mod)
+- #1311 Dynamic Trees maples: wild sap taps (Autumnity's sappy maple logs are gone from wild trees)
+- #1284 Kobold bands: a nightly raid force from swamps and caves that sets snares (#1239)
+- #1197 Structure traps: a trap mode for the turret core (player-targeting, a tell, a hidden ammo store)
+- #1176 Exile Core: worn flask, hearts fitted at the pod, a fed fairy light
+- #1174 Exile Core: carried instruments feed the HUD; an instrument case fuses them
+- #1172 Events: the Wreckers (from the sea), the Backlash (defend the Harmonizer), the Sour Moon and sour rain
+- #1097 In-world vessels: held-ingredient renderer and a stir verb
+- #1096 Weather2 2.8.7 needs a newer CoroUtil: CoroUtilColor.getColors NoSuchMethodError `bug`
+- #1095 Fresh world: ~1 min JEI block before the world shows, then in-world reload and server stalls `bug`
+- #1055 Ship and rail mods (30 Nov): in-world checks for Transcontinental, ParCool×Sable, Player Tilt
+- #1039 Spring heads at named river sources (#790 slice b)
+- #1038 Microbiome sites are recorded and named when found (#790 slice a)
+- #978 Weather: acid rain sours soil and slows crops (never touches builds)
+- #968 Fresh-world server stalls ~10 minutes between 'Done' and the server-started handlers
+- #942 Cosmonautics vacuum needs the hermetic seal; space helmet cut
+- #939 CelesTech implants on Core stats
+- #874 Borrow Animus: held sigil toggles in Exile Core
+- #846 Thirst: liches have no thirst, and a hide waterskin
+- #808 Nature: Rooty soil reads Core's soil
+- #793 Surface ore samples: the sample feature over veins
+- #792 Surface ore samples: loose sample blocks
+- #759 Engineering weave: core tech mods hand off both ways (check the return flows in game)
+- #731 Aether rework 1: the Valkyrie Queen's Tilt, and Core's ParryWindow
+- #717 Exile Lantern: in-game look at the new worlds and the generated block groups (at #632)
+- #703 Kitchen by hand: culinary tasks in the world (tracking)
+- #602 Structure overhaul: every structure redecorated with the decor left after dedup
+- #581 Let's Do worldgen: BloomingNature, Alpine Whispers and Meadow biomes against the rings
+- #485 Named geography: regions, rivers, lakes and peaks named from the seed; places named from their site
+- #475 Irrigation for dry biomes and water capture (cistern, dew cairn, wells with aquifer recharge)
+- #129 Landmarks: named, generated ruins placed by ring (roster, first: Starfall Observatory)
+- #101 RightClickHarvest: tie harvesting to Farming XP, soil fertility and Dynamic Trees
+- #71 Redwoods: giant trees, grove biome, hollow elders (Exile Wilderness)
+- #54 Bees and genetics: one genome for bees, crops, trees and livestock
+- #38 Surfaces: in-world interfaces instead of menus
+- #21 Exile Core: calories and cuisine, climate, soil nutrients, wild populations
+
+## Food, farming, body & survival (21)
+
+- #2469 Grow clean: toxin metal shares from the chunk's own compounds (after #977)
+- #2461 Food follow-ups (split from #2457): husbandry gates and the keg's pickle routes
+- #2060 Splinterlings: plant their legs by IK and lie flat on walls
+- #1792 Kitchen and food follow-ups left from #84
+- #1767 Herbarium and Lapidary: first look in the full pack
+- #1586 Emissive overlays for the five glowing dye plants
+- #1567 Row dyes on worn heads, Tinkers' slimesuit and the elytra
+- #1566 Shedskin warmth dye reads the server's climate
+- #1565 Dyed armour: client look and Sodium cost
+- #1538 Dyes: dye slots for the paraglider, Accessories, mounts and pets
+- #1537 Dyes: the Dyer buys rare dye plants and sells effect dyes
+- #1479 Sniffer digs up the pack's lost crops
+- #1381 Rustic Delight: eight pepper colours x six forms are one food (merge candidate)
+- #1231 Mystical Agriculture: stop registering cut crops through a plugin
+- #1014 Exile Genomics: a flavor gene that feeds dish quality
+- #1013 Exile Genomics: crop mutations (new crops from crosses)
+- #1011 Mystical Agriculture: in-game check of the pack's 35 resource crops
+- #1010 Mystical Agriculture: crops for pack materials that have no item yet
+- #985 Dyeing: mordants (alum, iron, tannin) fix and shift dyes
+- #845 Mod wave 1129e: in-game checks for Butchery, Thirst Was Taken, Compost and the client mods
+- #810 Nature: One genome and the gene lab
+

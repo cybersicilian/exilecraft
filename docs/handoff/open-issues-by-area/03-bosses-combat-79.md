@@ -1,0 +1,296 @@
+[← Every open issue, by area (snapshot 2026-12-06) (index)](../open-issues-by-area.md)
+
+## Bosses & combat (79)
+
+- #2488 Weapon forms: list forms by act and archetype, fill the gaps
+- #2485 Artefacts: one-per-server unique weapons, craftable, findable or purchasable
+- #2426 Selenarch assets: four item icons, seven sounds, the Air Lure's air canister
+- #2425 Selenarch slice 2: the Shelf, Terminator, Perigee and the slice-1 TODOs
+- #2281 Town NPCs: shops by place, imports and curios, moving stock, keepers with character
+- #2267 The Mines of Thanok: Runehand forge-city under Kaplan's overseers
+- #2202 Kaplan's remaining clips: axe, hand and clamp on three controllers, phase-2 one-handed strokes, Flared smoke
+- #2200 Kaplan: his own sounds and theme, on the reveal's 80 bpm clock
+- #2183 Sand-swimmer: a desert mob you make surface, the young of the sand boss
+- #2168 Tolling Ring: bell lunge wind-up and its unbuilt plan moves
+- #2167 Gale Orrery: marks on uneven ground, its death's weather, its plan tables
+- #2166 Heat sheets: the other heat bosses, and the cache on reload
+- #2164 Boss entities over 600 lines: split the Orrery, the Keeper and the Ring
+- #2163 Boss fights: bespoke sounds for the reworked moves and deaths
+- #2162 Boss hit-stop: part hitboxes and the attack director run on through a stop
+- #2161 Boss clips: Vohr's death and sweeps and the Orrery's death still clip slightly after the self-collision pass
+- #2117 The Hollowed's order line: five beats, the Wither's star freed or kept bound
+- #2098 Boss cracks blow out under shaders: the Keeper is all cracks by phase 2 `bug`
+- #2097 Slag Regent: rebake its clips through the self-collision pass
+- #2089 Boss trailer, next shoot: framing, occlusion, settings, a review encode
+- #2088 Tolling Ring: its iron frame vanishes against the night sky
+- #2085 Splinter Matriarch: perches on far posts on open ground; strands and pegs never filmed `bug`
+- #2082 Boss models write NaN pixels under shaders: find the source (Keeper's head, Orrery's globes, Matriarch) `bug`
+- #2078 Boss fights: add Kaplan, the Wither and the Ender Dragon to #exile_core:boss_fights once a wipe can't strand them
+- #2077 Boss trials: first recorded fight in survival (check immortality, the fight file, restore)
+- #2076 Boss trials: Curios slots in loadouts, backups and the fight log
+- #2067 Kaplan's look: a 38-block giant on the GeckoLib boss pipeline
+- #2065 Own boss projectiles: every boss that throws something throws its own
+- #2062 Mossback Engine: show the living woodlouse under the casing (the First Heresy)
+- #2061 Bespoke boss particles: every boss throws its own
+- #2059 Splinter Matriarch: fangs and spinnerets as parts that stop venom and webs
+- #2058 Splinter Matriarch: see walls, pounce, venom, webs and brood in a game
+- #2056 Boss finishers: bespoke clips and effects for the built four
+- #2054 Foundry Keeper: a counter to the Whirligigs (cold puts a rotor out?)
+- #2053 Geo viewer: heat control for the Foundry Keeper's glow
+- #2052 Mossback Engine: model the Dissonant rolling plate
+- #2050 Splinter Matriarch: drops, reveal scene, peg model, bestiary art
+- #2049 Splinter Matriarch: arena rules, reset, Resonance modes
+- #2048 Splinter Matriarch: pluck, brood, restring and shardglass ridges
+- #2047 Splinter Matriarch: the shatter and phase two
+- #2046 Splinter Matriarch slice 1: see the web, pegs, Dropped and attacks in a game
+- #2043 Gale Orrery: turning gimbal, livelier loose storm, free-swinging vane with a lance
+- #2007 Tolling Ring: every clapper hangs free in its bell
+- #2005 Slag Regent: plates breathe and their seams pulse with magma
+- #2001 Softer fights: inspect pain and morphine shaders
+- #2000 Softer fights: Ian review effect strengths
+- #1999 Softer fights: inspect Bravery 50, 70 and 99 effects
+- #1998 Softer fights: audit client and server mixin injectors
+- #1997 Softer fights: inspect Bravery 1 in a fight
+- #1992 Boss effects: choreograph every boss fight's clip effects as its model lands
+- #1954 Slag Regent: crack and stump bones for its part wear (boss parts)
+- #1944 Kaplan's Keep: garrison, Causeway spits, the donjon's lore and its name
+- #1943 Kaplan's Keep and the Hearth: see them in a new world's Core
+- #1893 Sunken Foundry: the Keeper's Hall goes cold when the Keeper falls
+- #1892 Sunken Foundry lore: settle the contradictions (Descent's destination, how it sank, how long sealed, the Keeper's colour) `documentation`
+- #1838 3D models: working blocks, then creatures and bosses, then held items and worn gear
+- #1813 Weapon animations: in-game look, and the ranged and cast ones
+- #1594 Slag Regent's Forge: anchor it on the Nether's polar axis now the Descent lands in the Undergarden
+- #1509 Gems: 56 new gem kinds as Apotheosis data (30 combat, 13 quartz spell gems on Iron's attributes)
+- #1484 Trophy paintings and music discs for bosses
+- #1482 Boss arena kit: vaults for each player and ominous item spawners
+- #1456 Celestisynth animations as Better Combat finishers on Tinkers weapons
+- #1282 Faction recruits: allied factions' fighters join Command Post squads, paid in their wants (#1239)
+- #1257 The pack's scenes: act and arrival vistas, boss reveals and falls, seven story scenes, credits
+- #1239 Faction standing: towns earn reputation with invasion forces by trade and gifts
+- #1168 Bosses: the Occultor and the Keeper of the Meridian teach the same verb
+- #1020 Bosses above vanilla's 1024 max-health cap
+- #1019 Dissonant-only boss modifiers: Afterring, Brittle Cast, Smother, Updraft (#888 build)
+- #1018 Boss fights: FightBlocks restored on death, reset or unload (#891 slice 3)
+- #1017 Boss fights: Telegraph and GroundMarks (#891 slice 2)
+- #724 Specialists: replace two arrival stand-ins (Arcanist on the Splinter Matriarch, Zoologist on a museum room)
+- #722 The Hinge: the Fold's boss in a wrap-around arena
+- #564 Reach bosses: the Escapement, the Crucible Wyrm, the Arc Tyrant and the Prism Choir, with citadel mid-bosses
+- #561 Built bosses to their plans: the Tolling Ring, Foundry Keeper, Slag Regent and Gale Orrery
+- #557 Invasion rosters 2-13, war banners and the two residents (Wallwright, Hollowed defector)
+- #555 Invasion framework: shared raider roles, when/target, standard-bearer, sacked into relief
+- #543 Combat classes: trophy part per boss, class accessories, wireless resupply, sentry acts
+- #341 Stamina: tune costs in play and hook Better Combat, parkour and Overreach
+- #233 Exile Lantern: point Reach and Dark Realm folders at the real dimension ids; Hollow Star by act
+
+## Mobs, critters & bestiary (25)
+
+- #2484 Party scaling: Apotheosis elite chance +5 points per extra player near a spawn
+- #2189 Fishing waters: cave water at Fishing 10, a sky catch, real fish as reagents
+- #2184 Spawn data: mushroom kin to the Foxfire Hollows, a weather key, roosts that wake
+- #2148 Specimen case: pin netted insects, collections pay Curating
+- #1833 Family inventory: meat and fish, and brews
+- #1778 Singing insects: cricket, cicada, grasshopper, mantis; the cricket is a thermometer
+- #1777 Songbirds and waders: thrush, wren, finch, woodpecker, kingfisher, heron, crane, quail
+- #1727 Alex's Mobs: the pupfish chunk search samples noise columns on the server thread
+- #1715 Tamed mammoths carry chests, the biggest pack animal (Tusk Steppe, #1659)
+- #1650 Oils: one cooking-oil tag; merge the two fish oils and give one a job
+- #1532 Dyes: plants and animal drops, dye slots, wearable dyes, rare dye plants (umbrella)
+- #1531 In-game check: cut vanilla stays out (mob armour, drops, pockets, brewing stands, block drops)
+- #1514 Gem critters: a cave critter that grows its home's gem
+- #1498 Systema species files for Critters and Companions, Hybrid Birds and Hexalia
+- #1480 Critters in buckets for terrariums; wolf variants by region with Systema names
+- #1412 Ledger readability: second pass over Meals, Chart, Bestiary and Brews
+- #1404 Science subtitles: alum formula and wrapped critter items
+- #1398 Unledgered mods fit: follow-ups (Fish of Thieves fishing tags, pineapple, fish bone, coconut stump, Cyberspace recipes)
+- #1236 Pelts: one pelt item and rug for furred and scaled mobs; own rugs for the big five
+- #1182 Fishing: a named quest fish each day, and regional crates
+- #1153 Legend Seeker (Angler 90): legendary fish waters as map decorations (#520)
+- #1150 Fly Casting (Angler 15): aim the cast and target a fish (Tide fork)
+- #604 Mobs of Mythology: Systema names, act placement, bronze and the Kobold Spear
+- #316 Animal husbandry: livestock on the shared genome, Naturalist for wild species
+- #58 Flora, fauna and the culinary system: species, food table, kitchens
+
+## Simulation, SpacetimeDB, lore & story (118)
+
+- #2450 Districts D8: residential districts raise houses as the town needs bedrooms
+- #2437 Spacetime 4f: the story in the SpacetimeDB module: reducer, tables, view
+- #2436 Spacetime 4e: Skald IR interpreter in the rules crate, parity fixtures
+- #2435 Spacetime 4d: delves and the facts' wording in Rust (story.delve, story.facts), golden
+- #2434 Spacetime 4c: events and letters in Rust (Storyteller, Happenings, Circle, EventBudget, Diary), golden
+- #2433 Spacetime 4b: ties and renown in Rust (Bonds, Rivalries, Passings, Renown, Echoes), golden
+- #2428 Spacetime 5b: an unloaded factory line's goods reach a town's market in the database
+- #2391 Delves: each delve's story as a Skald quest cast from its plan
+- #2372 Mod housekeeping from the 5 Dec capability audit: pocket worlds, trial reworks, stale roster notes
+- #2364 Sim core: a game back from being off catches its calendar up to the database's clock
+- #2329 Delves: grave goods and hoards from the history, never a random table
+- #2327 Sim core: module checks for the economy-backed season and the contract (check.py)
+- #2326 Sim core migration: town links and trade planning in the database
+- #2325 Sim core migration: folk lives, family, reeve, relief and the dead on the economy's day
+- #2322 Sim core migration: the season clock in the database (realm seasons turn on the economy's clock)
+- #2321 Sim core migration: the realm's losses reach the economy's towns (sieges, floods, plague, sacks)
+- #2320 Sim core: one identity per world for realm, economy and factory lines
+- #2319 Sim core: the game speaks the contract when it links (speak / sim_contract)
+- #2317 CK3 layer: a player house's law and heir; deleted characters retire
+- #2316 CK3 layer: plot strikes played, not rolled
+- #2315 CK3 layer: more schemes (sway, befriend, abduct, expose)
+- #2314 CK3 layer: opinion between people
+- #2313 CK3 layer: NPC houses court players (matches with seated people)
+- #2312 CK3 layer: NPC houses forge claims too
+- #2311 CK3 layer: titles by grant and fealty for player houses
+- #2310 CK3 layer: realm orders from play (map table, letters)
+- #2309 CK3 layer: companies reach the realm turn (players' houses and seats in play)
+- #2308 Legends: split RaidManager under 600 lines
+- #2282 Town NPCs fleshed out: tongues by locale, voices, requests, barter and haggling, shops (high priority)
+- #2280 Town NPCs: barter, haggling by tongue and temperament, trade customs by people
+- #2277 Town NPCs: tongues by locale, dialects of common, foreign-born townsfolk, interpreters `enhancement,conlang`
+- #2269 Plan lanes: NPCs, realm economy and diplomacy, tower defence, the Command Post (tracker)
+- #2266 Grand Aester: the white city of the Adherents (fifth core faction, the Vigil inside)
+- #2242 Seasons: the deep history's harvests and famines
+- #2240 Seasons: the realms' campaign season (soft)
+- #2236 Seasons: the Calendar names the next season where you stand
+- #2234 /exile sim setup on a server with no SpacetimeDB login: sign in from inside the game
+- #2213 conlang scripts: scripts for the Cant and the Vigil
+- #2211 Townsfolk stand at the step the economy sim has them on
+- #2210 Economy sim: room seats, hired hands and people away
+- #2208 Economy sim: feed the sim's needs and wants met back into townsfolk mood
+- #2207 Economy sim: spoil rates for perishable goods
+- #2206 Economy sim: caravan travel time from terrain, not just road length
+- #2205 conlang scripts: pointed-abjad option (# script.points), so an abjad reads back exactly
+- #2204 conlang: relative clauses (relative.place, relative.mark)
+- #2203 conlang: question words, in situ or fronted (wh.at)
+- #2201 Conlang structure search: escape local optima when many endings are wrong at once
+- #2198 Conlang Studio: suggest structure tags and switches with a small learned model
+- #2197 Conlang: coining short words in small sound palettes runs out
+- #2195 Conlang: English word forms (possessive, irregular plural, comparison) coined as new roots `bug,conlang`
+- #2180 Conlang culture in game: NPC registers by standing, Linguistics reveals idioms `enhancement,conlang`
+- #2158 Reverse conlang translator: constructions outside the fragment `conlang`
+- #2154 conlang: grammar switches for more sentence structures `conlang`
+- #2138 Grove of Einhar: per-world lore from the Founding Record
+- #2121 Dialogue tags in Skald quests and the Exile AI writer
+- #2119 The living Vigil: a secret cult in towns, found by letter and rumour, with its order line
+- #2115 The Starwatch's order line: five beats, Starfall night's log published or buried
+- #2113 The Crown's order line: five beats (the count, the seal, the levy, the crisis, the ask)
+- #2112 Core factions as data: Crown, Starwatch, Vigil files; standing per character; ranks; quartermasters; a Hollowed oath
+- #2111 Order lines carry authored beats: one per act band around the Director's crisis
+- #2109 Alchemy scheme: icons crowd on a well-explored map (zoom or follow the bottle?)
+- #1971 Skald: Ian reviews the laws drafted in LAWS.curve (L2 proven; L1, L3-L6, L10 text) (#1722)
+- #1970 Skald P1: vocabulary exile.realm with Java enum parity, and the Tree codec for IR (#1722)
+- #1927 Realm: the court docket and council (parked; code in the comments)
+- #1920 Realm economy: off-screen trade between the realms' towns
+- #1919 Realm trade: players' house deals with NPC houses
+- #1918 Realm diplomacy: gifts and envoys
+- #1917 Realm diplomacy: tributaries
+- #1916 Realm diplomacy: trade pacts and embargoes as acts
+- #1915 Realm economy: coin into power
+- #1910 Defence: Realm sieges played on screen
+- #1848 House banner on cloaks, house name on nameplates, party on the atlas screen
+- #1847 Party shares questline credit (and town asks, callings)
+- #1774 Spacetime: a copied world save shares its ledger with the original
+- #1732 Exile AI 18: variety in play: the memory kept per character, offers that differ, text openings (#1729's play side)
+- #1726 History: the realms' own history on the timeline
+- #1725 Linguistics: more in other tongues (landmark books, the talk box, letters)
+- #1721 Exile AI 16: townsfolk with a past: two ledger facts each (RimWorld's backstories)
+- #1716 Exile AI: player ties and epithets in play (Legends wiring for #1696)
+- #1702 Exile AI: usurp, sway and slander plots (R1b's other verbs)
+- #1699 Exile AI 11: road encounters from the season's ledger (Skyrim's world encounters)
+- #1685 Capitals: seat each capital at its realm's seat in the lore ledger
+- #1684 Capitals: in-game look pass for the three faction capitals
+- #1677 Places from lore, in game: build ledger sites as structures (after #1421)
+- #1674 Lore from places: seed-time sources for ore, caves, craters and other structures
+- #1664 Exile AI 6: the saga, one central conflict per world across the acts
+- #1662 Exile AI 5: deeds into the world turn, and the director's seasonal narrative events
+- #1660 Exile AI 4: undertakings in play: hooks, objectives, the Ledger's Journal, atlas pins, party
+- #1656 Exile AI 2: the service: Writer contract, fact check, Claude Opus 5.5 adapter, ExileServices.ai()
+- #1649 Exile AI: generated questlines, fleshed-out world and narrative events, wrapping Jev (epic)
+- #1634 Lore text from the ledger: landmarks, the Record, books and stones say only what happened
+- #1605 Seas: one name across neighbouring open-water regions (considered, not done)
+- #1577 Realm portals and the ziggurat's Egress on Exile Portals
+- #1562 Realm history tuning: short-lived reeve houses, long heirloom names, a floor on surviving realms, fitting heirloom materials
+- #1528 Hook rows that name no issue: confirm built (keep with its verb) or file the work
+- #1510 Gems: Apotheosis's 23 gems become minerals (names, sprites, makeup; Opal's XP bonus)
+- #1459 Realms trade: wire regional staples into towns (land, gather, canMake)
+- #1452 Region stat panels: a gazetteer entry per region in the atlas (CK3/Vic3-style)
+- #1442 Spacetime: the lore and world simulation on SpacetimeDB, divided with the sandbox (epic)
+- #1441 Realms: the player house rules a realm, barony to crown (council, map table, court days)
+- #1428 Realms 10: the Archive, a legends browser by figure, site, realm, artifact and war
+- #1426 Realms 8: player cities in the realm (free or sworn), their laws and offices
+- #1425 Realms 7: generated artifacts with AI-drawn parts assembled at runtime
+- #1424 Realms 6: wars between houses (off-screen, sieges on-screen) and titles
+- #1423 Realms 5: the live world turn and emergent politics, with rumours
+- #1422 Realms 4: trade commodities and trade between towns; laws and mandates
+- #1421 Realms 3: centuries of history at worldgen; four peoples hold land
+- #1418 Realms: kingdoms, duchies and baronies on world regions, a living world turn, trade, crime and artifacts
+- #1387 Rule 7: pack materials and element names left after the 2026-12-01 audit
+- #1295 Wreckers: the lit-lighthouse herald and a harbour boom (#1172 follow-up)
+- #1281 Faction envoys: a friendly town gets a member as a resident with a shop (#1239)
+- #1256 Music director: layers, sections, beds and silences; tools/music/cut.py
+- #469 Hubs grow: the town builder repairs derelict houses, then builds on open plots
+- #177 Legends Founding Record, vermin, wet ground, heat, wanderers: follow-ups
+- #176 Legends townsfolk, graves and reeve: follow-ups and Commons gaps
+- #175 Legends: Chronicle, memorials and storied items follow-ups
+- #157 Vanilla structures rebuilt as landmarks: vanilla generation off, our look, names, lore, ring placement
+- #43 World gen: artificer ruins that tell the story (pylons, survey posts, towers, workshops, wells)
+
+## Towns, NPCs, districts & command (60)
+
+- #2483 Rescued residents lodge at the Wake Hall until you place them; their trade then turns up elsewhere
+- #2451 Districts D9: the workshop quarter
+- #2441 Districts: zone a town from the Command Post (tracking)
+- #2366 Command Post: draw formations freehand and snap them to shapes
+- #2363 Larder follow-ups: in-world check, block art, cure readout, town stores seam
+- #2307 Command Post: the battle report (who felled the foes, who was lost, how long)
+- #2278 Town NPCs: a voice per townsperson (temperament, register, idioms, code-switching) `enhancement,conlang`
+- #2239 Seasons: lean months and famine in towns (hunger, leaving, famine shock, deaths)
+- #2238 Seasons: town stores and the preserver trade
+- #2229 Townsfolk lines for the new dialogue tags (rogue, oddball, backgrounds)
+- #2128 Economy: give townsfolk their species' baskets
+- #2125 Economy: price slips you carry between towns
+- #2124 Economy: townsfolk say what their town is short of
+- #2123 Economy: the market board, today's prices at the town square
+- #2102 Risen townsfolk and shades keep the townsperson's species
+- #1946 Command Post alarm and prep list: nightly bands, the listening drum, and the three unread answers
+- #1941 Toll posts: check in a world (posts on crossings, paying, going round, shut roads)
+- #1926 Command Post: Trade orders from the post
+- #1924 Command Post: Turret cards: priority, ammo crates fed by haulers
+- #1923 Command Post: Guard posts and patrol routes saved with the town
+- #1921 Command Post: Plan pieces with states: doors, stairs, fences, and tagged block entities
+- #1905 Townsfolk: raid and refusal memories, and crimes as word
+- #1903 Townsfolk: talk you can see: townsfolk talking to each other
+- #1902 Townsfolk weddings and funerals as gatherings
+- #1901 Townsfolk: word travels by road: merchants and travellers carry a town's news
+- #1900 Townsfolk: memories said to the right character
+- #1899 Townsfolk wants: one hope each, said in talk
+- #1860 Taking or breaking a town's yard cart is theft
+- #1859 Townsfolk draw hand carts and supply carts from the town yard
+- #1858 Wheelbarrow and town yards: client look
+- #1846 Wake Road: cart road, ruins and depleted Resonance geode from the Wake Hall (see in a world)
+- #1823 Exile Commons: a town Scribe resets one constellation for coin (#98)
+- #1815 Zombie townsfolk: see the look, the hunt, a rising, a fall and a cure
+- #1801 A worker's mood doesn't move their shop's prices, though they say it does
+- #1686 Capitals: the Settler and Starwatch capitals as living Commons towns
+- #1527 Grown gems: a lab road for every gem with a job (flame fusion, flux, press, ultramarine)
+- #1526 Townsfolk: a collier for fuel and a bookbinder for books
+- #1489 Signal smoke as a Via Romana waypoint
+- #1465 Road tamper: an Eco-style stamper that turns one tile into road Via Romana can chart
+- #1464 In game: town roads pave, chart and carry travelers on Via Romana
+- #1390 Many roads: problems short of built roads, and problems missing from problems.json
+- #1299 The Deep: a tank of air and a sounding chart (two designed roads)
+- #1291 Moon portal road: Iron's portal frame bound to a lodestone (#1132 build)
+- #1233 Workshops: the Cook's Table as a townsfolk station, like the workshop tables
+- #1188 Workshop: the textile room
+- #1187 Workshop: the carpenter's shop
+- #1184 Workshop: the apothecary (Alchemy's room around the cauldron)
+- #1181 Town life: terrarium room, festivals, town pets, underground trader, blade in the stone, music cylinders
+- #1178 Commons: museum prestige opens the Zoologist's wares (its first reader)
+- #1155 Two road candidates #1137 left open: the Wixie and Ars Additions' locate ritual
+- #1049 Exile Command: squads saved with the town, with upkeep (from Villager Recruits)
+- #1048 Exile Command: volley and shield-wall orders (from Villager Recruits)
+- #753 Command Post: building view tab
+- #619 Commons: coins for Dungeons and Taverns and Trek structure traders, and wine for sale
+- #549 Spellcraft: the town Scribe sells words by the town's act
+- #524 Command Post territory: town edge on paper maps, sphere vs column, grown territories
+- #523 Command Post fog: shattered on rough terrain, units under canopy unseen
+- #131 Settlements rework: steadings, hamlets and hubs built in code, placed by ring, named, joined by paths, marked on the map
+- #27 Exile Commons: wire Exile Core's room scanner, stockpiles and judge service
+- #26 Exile Commons: trading over shop counters, refusals in the Ledger
+
