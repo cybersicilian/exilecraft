@@ -298,9 +298,9 @@ Breathe on the Moon and in orbit.
 
 ## Act 9: war-engines
 
-Break the Second Starfall's war engines: the Siege Loom, the Cannon Walker and the Drill Abbot.
+Break the Second Starfall's war engines: the Sapper Leviathan, the Crane Foreman and the Iron Harrier.
 
-**Test:** each engine's lever, as a condition: the card's holes filled; inside the guns' minimum range; the bore baited into stone
+**Test:** each engine's lever, as a condition: the Leviathan at full stretch; the Foreman's booms crossed; the Harrier above its stall line
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |

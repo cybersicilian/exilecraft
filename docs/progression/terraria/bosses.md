@@ -124,7 +124,7 @@ Status: **covered** (our pack teaches that lesson; cite), **partial** (the shape
 | Calamity | Cryogen | An ice shell with shields | skip | Ice crowded (above) | Skip | none |
 | Calamity | Brimstone Elemental, Calamitas Clone | Fire of the underworld; a rival | covered | `07-slag-regent.md`; Echo of Tyros (`families/bosses.md`) | none | Exile Frontier |
 | Calamity | Leviathan and Anahita | An ocean duo | skip | Five ocean fights already (Elder Guardian, Cornelia, Hullbreaker, Maze Mother, Naga; `depths.md` lines 80, 128) | Skip: ocean crowded | none |
-| Calamity | Astrum Aureus | A mech walker born of a meteor biome | covered (walker) / partial (meteor-born) | `14-cannon-walker.md`; the Starwake has no boss (`acts-5-9-in-full.md`) | Act 8 is full; the Eclipse's capstone (thin spot 5) gives the Starwake its one fight | Exile Legends |
+| Calamity | Astrum Aureus | A mech walker born of a meteor biome | covered (walker) / partial (meteor-born) | `14-crane-foreman.md`; the Starwake has no boss (`acts-5-9-in-full.md`) | Act 8 is full; the Eclipse's capstone (thin spot 5) gives the Starwake its one fight | Exile Legends |
 | Calamity | Plaguebringer Goliath | A plague bee | covered | `04-thrummother.md` | none | Exile Frontier |
 | Calamity | Ravager | A golem with breakable limbs, called at night | covered | BossParts with per-part health (README primitives) | none | Exile Frontier |
 | Calamity | Profaned Guardians; Ceaseless Void, Storm Weaver, Signus | Minibosses whose drops make the final's summon | covered | Reach mid-bosses drop the summon parts: Governor's Arbor (`16` line 388), Capacitor's Plate (`18` line 406), Occultor's Iris (`19` line 384); the Echoes before the Archon (`21`, `22`) | See finding F2 (a verb collision) | Exile Frontier |

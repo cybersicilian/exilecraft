@@ -48,7 +48,7 @@ Each is one small thing per act, on a system that already exists, so a hole is f
 | Beating the gate boss changes the world: two new biomes carve stripes across the map | The Ender Dragon's Seal Shard starts the Second Starfall: the Dissonance speeds up (already designed), and a counter-biome, the **Starwake**, spreads from each new crater and fights it. Same block-tick spread code as the Dissonance | Act 8 |
 | Smashing altars seeds new ores into the old world | Each Second Starfall meteor seeds a small vein of Act 8 ore around its crater, through the ore table. The finite world gets renewal by event, not a generator | Act 8 |
 | Biome mobs drop the summon materials (souls) | Starwake and hardened Dissonance mobs drop **Resonant motes**, the shared ingredient of the three war-engine summons | Act 8 to 9 |
-| Three mechanical bosses, any order | Already ours: the Siege Loom, the Cannon Walker and the Drill Abbot (rung 9). This plot gives each a hangar and an arena rule | Act 9 |
+| Three mechanical bosses, any order | Already ours: the Sapper Leviathan, the Crane Foreman and the Iron Harrier (rung 9). This plot gives each a hangar and an arena rule | Act 9 |
 | Biome keys open locked dungeon chests | The Sunken Foundry already has dead-end vaults behind **Cast Locks**. Each late biome's mobs rarely drop a key cast in its material, and one deep vault opens per key. No new structure | Acts 5 to 9 |
 | A temple locked until a boss drops its key | The war engines' hangars stay sealed until a meteor's Resonant motes are cast into a hangar key | Act 9 |
 | Night and day events with their own drops (moons, eclipse) | **Storm nights** (Act 5, the Orrery's weather), **Smog nights** (Act 7, from pollution), the **Eclipse** (Act 8, a daytime event after the Seal breaks). Each is an invasion roster on a sky condition | 5, 7, 8 |
@@ -128,12 +128,12 @@ Spine: the Seal Shard starts the Second Starfall. End and asteroid ores, platinu
 
 ## Act 9: The second wave
 
-Spine: the Siege Loom, the Cannon Walker and the Drill Abbot, any order, each at its buried hangar; CelesTech's space
+Spine: the Sapper Leviathan, the Crane Foreman and the Iron Harrier, any order, each at its buried hangar; CelesTech's space
 tier, orbit and the Moon; the Stellar Cannon's frame.
 
 | Pillar | Source | What | Plugs into | Size |
 | --- | --- | --- | --- | --- |
-| Fight | Ours | The Siege Loom, the Cannon Walker and the Drill Abbot: fights planned in `docs/bosses/13` to `15`. Each summon takes Resonant motes and its own core part | Frontier, CBC | L |
+| Fight | Ours | The Sapper Leviathan, the Crane Foreman and the Iron Harrier: fights planned in `docs/bosses/13` to `15`. Each summon takes Resonant motes and its own core part | Frontier, CBC | L |
 | Explore | Ours | Three **hangars**, one per engine, buried in the Outlands (Stonewood Barrens, Stormglass Erg's edge, deep under the Tusk Steppe), sealed until a hangar key is cast | Frontier structures, Cast Locks | M |
 | Fight | Ours | **Hangar musters**: woken engine crews raid the nearest town once per hangar opened | Invasions | S |
 | Settle | Ours | **Sealed rooms**: the room scanner learns "sealed" (an airlock door counts as a door), so homes and greenhouses score on the Moon | Core room scanner, Rocketnautics vacuum | M |

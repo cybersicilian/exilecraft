@@ -80,7 +80,7 @@ changes the world is the Dragon.
 | Hardmode: the world changes, new ores appear | The world gets harder and richer | Calamity's astral meteor | The Seal breaks; the Second Starfall, the Starwake against the Dissonance, ore around meteors | 8 to 9 |
 | The ocean boss fished up with bait | Fish the boss up | Calamity's sea serpents and sea duke | **A boss catch** for the water bosses we have (new, #1165) | 4 to 5 |
 | The gel queen of the Hallow | Optional | | The Gleam Consort (side) | 9 |
-| The three mechanical bosses, any order | Three engines, any order, souls as summon parts | Calamity's engineer behind them | The Siege Loom, the Cannon Walker, the Drill Abbot, from Resonant motes | 9 |
+| The three mechanical bosses, any order | Three engines, any order, souls as summon parts | Calamity's engineer behind them | The Sapper Leviathan, the Crane Foreman, the Iron Harrier, from Resonant motes | 9 |
 | The jungle flower, then the temple and its key | A boss opens a sealed temple | | The war-engine hangars, sealed until a hangar key is cast | 9 |
 | The alien probe and its invasion | Catch the scout before it calls the rest | Thorium's star scout | **The Surveyor** on the Moon (new, #1164) | 9 |
 | Four celestial pillars, shields dropped by kills | Four elemental towers, then fragments | Thorium's three elemental gods | The four Reaches, each citadel shielded until its mid-boss falls; four keys | 10 |

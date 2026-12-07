@@ -261,9 +261,9 @@ needs nothing new.
 | B10 | The Wither | 7 | 3 | 3:00 | A tithe counted down |
 | B11 | The Ender Dragon | 8 | 3 | 3:30 | A heave, a sea shanty in the sky |
 | B12 | The Gleam Consort | 9 side | 3 | 2:30 | Muffled, swallowed |
-| B13 | The Siege Loom | 9 | 3 | 3:00 | A punched-card rhythm |
-| B14 | The Cannon Walker | 9 | 3 | 3:00 | Volleys and the gap between them |
-| B15 | The Drill Abbot | 9 | 3 | 3:00 | Plainchant over a drill |
+| B13 | The Sapper Leviathan | 9 | 3 | 3:00 | Chains and stretching bronze |
+| B14 | The Crane Foreman | 9 | 3 | 3:00 | Tool-arms in turn |
+| B15 | The Iron Harrier | 9 | 3 | 3:00 | Wings and a stoop |
 | B16 | The Escapement | Reach | 3 | 3:30 | Ticking; time stops |
 | B17 | The Crucible Wyrm | Reach | 3 | 3:30 | A long ride, rising and diving |
 | B18 | The Arc Tyrant | Reach | 3 | 3:30 | Charge building to a stroke |
@@ -681,16 +681,16 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Style: `instrumental, eerie boss battle, 126 bpm, B minor, music sounds swallowed and muffled then bursts clear, glass harmonica, slow heavy bass, a violet gel cube under a veil, rescue a friend`
 - Exclude: `vocals, EDM`
 
-**B13 The Siege Loom**
-- Style: `instrumental, mechanical boss battle, 142 bpm, F# minor, a punched-card rhythm in clicks and gaps, weaving string ostinato, brass marching, space synth bass, a war engine reading its pattern`
+**B13 The Sapper Leviathan**
+- Style: `instrumental, mechanical boss battle, 142 bpm, F# minor, a dragging chain rhythm, grinding bronze rings, low brass swells that stretch and snap, space synth bass, a giant armoured worm lunging`
 - Exclude: `vocals, EDM`
 
-**B14 The Cannon Walker**
-- Style: `instrumental, war boss battle, 130 bpm, D minor, volleys of brass and snare fire, then tense gaps, marching snare, heavy timpani, space synth pads, a tall heron-legged gun deck firing`
+**B14 The Crane Foreman**
+- Style: `instrumental, war boss battle, 130 bpm, D minor, clanking tool-arm percussion, hydraulic hisses, brass stabs in turn, heavy timpani, space synth pads, a crane with five tool-arms working`
 - Exclude: `vocals, EDM`
 
-**B15 The Drill Abbot**
-- Style: `instrumental, dark boss battle, 128 bpm, A phrygian, monks' plainchant hum, a grinding drill drone, pipe organ, war drums, a hooded machine monk tunnelling under you`
+**B15 The Iron Harrier**
+- Style: `instrumental, dark boss battle, 128 bpm, A phrygian, wing-beat pulses, a rising wind drone, brass dives, taut strings, war drums, an iron ornithopter circling then stooping`
 - Exclude: `vocals with words, EDM`
 
 **B16 The Escapement**

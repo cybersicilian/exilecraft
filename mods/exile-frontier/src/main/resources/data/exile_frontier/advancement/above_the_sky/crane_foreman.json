@@ -1,24 +1,20 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
-    },
-    {
       "type": "neoforge:item_exists",
-      "item": "exile_frontier:abbot_core"
+      "item": "exile_frontier:foreman_core"
     }
   ],
   "parent": "exile_frontier:above_the_sky/root",
   "display": {
     "icon": {
-      "id": "create:mechanical_drill"
+      "id": "minecraft:iron_block"
     },
     "title": {
-      "translate": "exile_frontier.adv.above_the_sky.drill_abbot"
+      "translate": "exile_frontier.adv.above_the_sky.crane_foreman"
     },
     "description": {
-      "translate": "exile_frontier.adv.above_the_sky.drill_abbot.desc"
+      "translate": "exile_frontier.adv.above_the_sky.crane_foreman.desc"
     },
     "frame": "challenge",
     "show_toast": true,
@@ -29,7 +25,7 @@
     "c0": {
       "trigger": "exile_core:slain",
       "conditions": {
-        "match": "exile_frontier:drill_abbot",
+        "match": "exile_frontier:crane_foreman",
         "count": 1
       }
     },

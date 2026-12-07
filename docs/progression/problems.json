@@ -151,8 +151,8 @@
     {
       "id": "war-engines",
       "act": 9,
-      "problem": "Break the Second Starfall's war engines: the Siege Loom, the Cannon Walker and the Drill Abbot.",
-      "test": "each engine's lever, as a condition: the card's holes filled; inside the guns' minimum range; the bore baited into stone",
+      "problem": "Break the Second Starfall's war engines: the Sapper Leviathan, the Crane Foreman and the Iron Harrier.",
+      "test": "each engine's lever, as a condition: the Leviathan at full stretch; the Foreman's booms crossed; the Harrier above its stall line",
       "roads": [
         {"lens": "fight", "how": "Work the lever by hand under fire.", "verb": "work the lever under fire", "by": ["exile_frontier:bosses"], "status": "designed", "issue": "#563"},
         {"lens": "summon", "how": "CelesTech's combat drones.", "verb": "send drones", "by": ["celestech:drones"], "status": "designed", "issue": "#563"},

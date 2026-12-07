@@ -79,8 +79,8 @@ Each row says what system it plugs into. None adds a screen, a meter or a Ledger
 | Slag maw | 5 | Trophy axe or cleaver head | Hits coat a foe in slag. The third hit hardens it in place for a moment | Slag Regent (#181) |
 | Hushed | 6 | Trait (echo shard) | Kills and footsteps make no vibration: sculk, the Warden and listeners don't hear them | Gives Act 6 a gear verb (finding 1); on armour too, so the trait is one verb |
 | Displace | 8 | Trait (Enderite) | On a melee lunge you end up behind the target; on an arrow, the target is pulled toward you | Closes Enderite's open verb (material-roles C9) |
-| Abbot's bore | 9 | Trophy spear or war pick head | Hold a thrust to bore through a raised shield | Drill Abbot |
-| Loomed pavise | 9 | Trophy shield part | Plant the shield as a woven wall that stops projectiles for everyone behind it | Siege Loom |
+| Harrier's talon | 9 | Trophy scythe blade | Verb to set (the old Abbot's bore went with the old trio, #563) | Iron Harrier |
+| Sapper's jaw | 9 | Trophy pickaxe head | Verb to set (the old Loomed pavise went with the old trio, #563) | Sapper Leviathan |
 | Escapement plate | 10 | Trophy chest plating | Once a fight, after a heavy hit, your clock runs back three seconds: health and place | The Escapement (the Gearward) |
 
 ### Ranged, Trapper and Throwing
@@ -97,7 +97,7 @@ Each row says what system it plugs into. None adds a screen, a meter or a Ledger
 | Gale limb | 5 | Trophy bow limb | A shot loosed in mid-air throws you the other way on a gust | Gale Orrery (#181); its Gimbal still gives the wings |
 | Lure arrow | 6 | Arrow fitting (sculk sensor) | Where it lands it sounds like footsteps; sculk and blind mobs go there | Trapper; the Deep Dark's sound rules |
 | Wireless resupply | 7 | Core rule | With an AE2 wireless terminal worn, empty ammo slots refill from your network | `AmmoRefill`; AE2 opens at Act 7 |
-| Walker's breech | 9 | Trophy gun barrel | The round skips off the ground once, then bursts | Cannon Walker; gun plans |
+| Wrecking ball | 9 | Trophy sledge-hammer head | Verb to set (the old Walker's breech went with the old trio, #563) | Crane Foreman; gun plans |
 | Tyrant's coil | 10 | Trophy gun lock | A gun charged under lightning or at a Stormwire spire fires a beam that jumps along metal | Arc Tyrant (the Stormwire) |
 
 #### Aim
@@ -158,7 +158,7 @@ lash. It's the ladder's one hybrid step, and it needs no new item.
 | 6 | The Warden | Bard | Sculk tine |
 | 7 | The Wither | Healer | Starheart focus |
 | 8 | The Ender Dragon | Summoning | Perch crystal |
-| 9 | Siege Loom, Cannon Walker, Drill Abbot | Sentinel, Ranged, Melee | Loomed pavise, Walker's breech, Abbot's bore |
+| 9 | Sapper Leviathan, Crane Foreman, Iron Harrier | Sentinel, Ranged, Melee (to re-set) | Sapper's jaw, Wrecking ball, Harrier's talon |
 | 10 | Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir | Sentinel, Summoning, Ranged, Healer | Escapement plate, Wyrm core, Tyrant's coil, Choir prism |
 | 11 | The Echoes | Magic | Echo focus |
 

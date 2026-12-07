@@ -2,19 +2,19 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:item_exists",
-      "item": "exile_frontier:loom_core"
+      "item": "exile_frontier:leviathan_core"
     }
   ],
   "parent": "exile_frontier:above_the_sky/root",
   "display": {
     "icon": {
-      "id": "minecraft:loom"
+      "id": "minecraft:chain"
     },
     "title": {
-      "translate": "exile_frontier.adv.above_the_sky.siege_loom"
+      "translate": "exile_frontier.adv.above_the_sky.sapper_leviathan"
     },
     "description": {
-      "translate": "exile_frontier.adv.above_the_sky.siege_loom.desc"
+      "translate": "exile_frontier.adv.above_the_sky.sapper_leviathan.desc"
     },
     "frame": "challenge",
     "show_toast": true,
@@ -25,7 +25,7 @@
     "c0": {
       "trigger": "exile_core:slain",
       "conditions": {
-        "match": "exile_frontier:siege_loom",
+        "match": "exile_frontier:sapper_leviathan",
         "count": 1
       }
     },

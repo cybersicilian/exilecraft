@@ -340,7 +340,7 @@
         }
       ]
     },
-    "siege_loom": {
+    "sapper_leviathan": {
       "pillar": "fight",
       "after": [
         "dragons_breath",
@@ -359,19 +359,19 @@
       ],
       "frame": "challenge",
       "exists": [
-        "exile_frontier:loom_core"
+        "exile_frontier:leviathan_core"
       ],
-      "icon": "minecraft:loom",
-      "title": "The Siege Loom",
-      "description": "Under the Stonewood Barrens a loom the size of a bridge-crane waits in its hangar. A card punched for it, set in the reader, and it starts to weave.",
+      "icon": "minecraft:chain",
+      "title": "The Sapper Leviathan",
+      "description": "Chained in its stall under the Stonewood Barrens, a worm in bronze rings sleeps hungry. Roll a gorging cask down the feed chute, and it rises. Draw its strike to full stretch.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:siege_loom"
+          "match": "exile_frontier:sapper_leviathan"
         }
       ]
     },
-    "cannon_walker": {
+    "crane_foreman": {
       "pillar": "fight",
       "after": [
         "dragons_breath",
@@ -390,19 +390,19 @@
       ],
       "frame": "challenge",
       "exists": [
-        "exile_frontier:walker_core"
+        "exile_frontier:foreman_core"
       ],
-      "icon": "minecraft:fire_charge",
-      "title": "The Cannon Walker",
-      "description": "At the Erg's edge a gun deck on heron legs stands in its hangar. A ranging charge fired on its proving range, and it walks out to answer.",
+      "icon": "minecraft:iron_block",
+      "title": "The Crane Foreman",
+      "description": "At the Erg's edge a crane with five tool-arms keeps its yard. Hang a work order on the tally board, and it crawls out to take the job.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:cannon_walker"
+          "match": "exile_frontier:crane_foreman"
         }
       ]
     },
-    "drill_abbot": {
+    "iron_harrier": {
       "pillar": "fight",
       "after": [
         "dragons_breath",
@@ -421,15 +421,15 @@
       ],
       "frame": "challenge",
       "exists": [
-        "exile_frontier:abbot_core"
+        "exile_frontier:harrier_core"
       ],
-      "icon": "create:mechanical_drill",
-      "title": "The Drill Abbot",
-      "description": "Forty blocks under the Tusk Steppe a hooded drill keeps its cloister. A tally chain laid in the lectern, and it bores up through the deck.",
+      "icon": "minecraft:feather",
+      "title": "The Iron Harrier",
+      "description": "Under the Tusk Steppe an iron ornithopter roosts at the top of a launch shaft. Swing a lure from the falconer's post, and it stoops.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:drill_abbot"
+          "match": "exile_frontier:iron_harrier"
         }
       ]
     }

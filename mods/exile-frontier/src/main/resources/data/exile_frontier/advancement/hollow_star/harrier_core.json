@@ -2,19 +2,19 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:item_exists",
-      "item": "exile_frontier:abbot_core"
+      "item": "exile_frontier:harrier_core"
     }
   ],
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "exile_frontier:abbot_core"
+      "id": "exile_frontier:harrier_core"
     },
     "title": {
-      "translate": "exile_frontier.adv.hollow_star.abbot_core"
+      "translate": "exile_frontier.adv.hollow_star.harrier_core"
     },
     "description": {
-      "translate": "exile_frontier.adv.hollow_star.abbot_core.desc"
+      "translate": "exile_frontier.adv.hollow_star.harrier_core.desc"
     },
     "frame": "goal",
     "show_toast": true,
@@ -25,7 +25,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "exile_frontier:abbot_core",
+        "match": "exile_frontier:harrier_core",
         "count": 1
       }
     }
