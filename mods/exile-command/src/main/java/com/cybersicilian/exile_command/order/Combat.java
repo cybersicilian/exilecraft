@@ -205,6 +205,18 @@ final class Combat {
     }
 
     /**
+     * Stands at {@code at} square to {@code faces}: body, head and look turned toward it (a wall bearer, a drawn
+     * formation's unit on arrival, #2619).
+     */
+    void face(BlockPos at, BlockPos faces) {
+        float yaw = (float) (Mth.atan2(-(faces.getX() - at.getX()), faces.getZ() - at.getZ()) * Mth.RAD_TO_DEG);
+        mob.setYRot(yaw);
+        mob.yBodyRot = yaw;
+        mob.setYHeadRot(yaw);
+        mob.getLookControl().setLookAt(faces.getX() + 0.5, mob.getEyeY(), faces.getZ() + 0.5);
+    }
+
+    /**
      * Shield wall slot {@code slot}: walk there shield down, then stand square to {@code faces} with the shield
      * raised, chasing nothing. False once the off hand holds no shield.
      */
@@ -220,11 +232,7 @@ final class Combat {
             return true;
         }
         mob.getNavigation().stop();
-        float yaw = (float) (Mth.atan2(-(faces.getX() - slot.getX()), faces.getZ() - slot.getZ()) * Mth.RAD_TO_DEG);
-        mob.setYRot(yaw);
-        mob.yBodyRot = yaw;
-        mob.setYHeadRot(yaw);
-        mob.getLookControl().setLookAt(faces.getX() + 0.5, mob.getEyeY(), faces.getZ() + 0.5);
+        face(slot, faces);
         if (!mob.isUsingItem()) {
             mob.startUsingItem(InteractionHand.OFF_HAND);
             braced = true;

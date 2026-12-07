@@ -90,9 +90,10 @@ public final class CommandNetwork {
      * move after the units' current waypoints; {@code stance} is the new stance for a STANCE command; {@code facing}
      * is the way the view's camera looks (a shield wall lines up square to it). {@code slots} is a drawn formation's
      * ground spots (#2366), one per unit, for a move-like order; empty, the move spreads into its square as before.
+     * {@code faces} is, per slot, a point the unit turns toward on arrival (#2619: a ring faces outward), or empty.
      */
     public record Command(List<Integer> units, OrderKind kind, BlockPos target, int targetEntity, boolean queue,
-                          Stance stance, Direction facing, List<BlockPos> slots) implements CustomPacketPayload {
+                          Stance stance, Direction facing, List<BlockPos> slots, List<BlockPos> faces) implements CustomPacketPayload {
         public static final Type<Command> TYPE = new Type<>(ExileCommand.id("command"));
         private static final StreamCodec<ByteBuf, List<Integer>> UNITS = ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(256));
         private static final StreamCodec<ByteBuf, List<BlockPos>> SLOTS = BlockPos.STREAM_CODEC.apply(ByteBufCodecs.list(256));
@@ -105,17 +106,19 @@ public final class CommandNetwork {
             STANCE.encode(buf, c.stance());
             Direction.STREAM_CODEC.encode(buf, c.facing());
             SLOTS.encode(buf, c.slots());
+            SLOTS.encode(buf, c.faces());
         }, buf -> new Command(UNITS.decode(buf), OrderKind.STREAM_CODEC.decode(buf), BlockPos.STREAM_CODEC.decode(buf),
                 ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.BOOL.decode(buf), STANCE.decode(buf), Direction.STREAM_CODEC.decode(buf),
-                SLOTS.decode(buf)));
+                SLOTS.decode(buf), SLOTS.decode(buf)));
 
         public Command {
             slots = List.copyOf(slots);
+            faces = faces.size() == slots.size() ? List.copyOf(faces) : List.of();
         }
 
         /** An order with no drawn slots: a move spreads into its square. */
         public Command(List<Integer> units, OrderKind kind, BlockPos target, int targetEntity, boolean queue, Stance stance, Direction facing) {
-            this(units, kind, target, targetEntity, queue, stance, facing, List.of());
+            this(units, kind, target, targetEntity, queue, stance, facing, List.of(), List.of());
         }
 
         @Override
@@ -418,7 +421,7 @@ public final class CommandNetwork {
         Sessions.Session s = Sessions.get(player);
         if (s == null || msg.units().isEmpty()) return;
         int n = Orders.issue(player.serverLevel(), PostRules.lookout(player.serverLevel(), player, s.post(), s.range()), player,
-                msg.units(), msg.kind(), msg.target(), msg.targetEntity(), msg.queue(), msg.stance(), msg.facing(), msg.slots());
+                msg.units(), msg.kind(), msg.target(), msg.targetEntity(), msg.queue(), msg.stance(), msg.facing(), msg.slots(), msg.faces());
         if (n == 0 && msg.kind().onGround()) Cue.no(player, msg.target(), Why.PLACE); // knocked out at the spot, under the camera
         else if (n == 0) Cue.no(player, Why.PLACE);
     }

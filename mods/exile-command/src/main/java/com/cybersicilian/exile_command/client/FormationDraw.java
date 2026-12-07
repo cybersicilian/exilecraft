@@ -100,10 +100,11 @@ final class FormationDraw {
             screen.toast(Component.translatable("message.exile_command.outside_town"));
             return;
         }
-        List<BlockPos> at = spots.stream().map(s -> BlockPos.containing(s.x(), y, s.z())).toList();
+        List<BlockPos> at = Orders.spots(spots, y);
+        List<BlockPos> faces = Orders.faces(spots, y); // each unit turns this way on arrival (#2619)
         if (Minecraft.getInstance().getConnection() == null) return;
         PacketDistributor.sendToServer(new CommandNetwork.Command(List.copyOf(screen.selected), OrderKind.MOVE, centre, -1,
-                Screen.hasShiftDown(), Stance.DEFENSIVE, Direction.fromYRot(TacticalView.yaw()), at));
+                Screen.hasShiftDown(), Stance.DEFENSIVE, Direction.fromYRot(TacticalView.yaw()), at, faces));
         snapped = shape.paths().stream().map(p -> p.stream().map(q -> new Vec3(q.x(), y + 0.05, q.z())).toList()).toList();
         slots = spots.stream().map(s -> new Vec3(s.x(), y + 0.05, s.z())).toList();
         snappedAt = Util.getMillis();

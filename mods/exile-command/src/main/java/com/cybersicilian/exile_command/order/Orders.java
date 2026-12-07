@@ -37,8 +37,20 @@ public final class Orders {
     public static final int SPACING = 2;
     /** A drawn slot further than this from the order's point is refused, as a stroke never runs so far. */
     static final int DRAWN_REACH = 64;
+    /** How far out a drawn slot's facing point lies: far enough that rounding to a block keeps it within ~7 degrees. */
+    private static final double FACE_OUT = 8;
 
     private Orders() {
+    }
+
+    /** A drawn formation's slots as ground spots at height {@code y}: the {@code drawn} list of a move (#2366). */
+    public static List<BlockPos> spots(List<DrawnFormation.Slot> slots, double y) {
+        return slots.stream().map(s -> BlockPos.containing(s.x(), y, s.z())).toList();
+    }
+
+    /** Each slot's facing as a point {@link #FACE_OUT} blocks along it: the {@code faces} list of a move (#2619). */
+    public static List<BlockPos> faces(List<DrawnFormation.Slot> slots, double y) {
+        return slots.stream().map(s -> BlockPos.containing(s.x() + s.faceX() * FACE_OUT, y, s.z() + s.faceZ() * FACE_OUT)).toList();
     }
 
     public static int issue(ServerLevel level, BlockPos post, int range, Player player, List<Integer> ids,
@@ -67,17 +79,18 @@ public final class Orders {
      */
     public static int issue(ServerLevel level, Lookout look, Player player, List<Integer> ids, OrderKind kind,
                             BlockPos target, int targetEntity, boolean queue, @Nullable Stance stance, Direction facing) {
-        return issue(level, look, player, ids, kind, target, targetEntity, queue, stance, facing, List.of());
+        return issue(level, look, player, ids, kind, target, targetEntity, queue, stance, facing, List.of(), List.of());
     }
 
     /**
      * As above, with a drawn formation's ground spots for a move-like order (#2366): each unit takes one by least
      * total travel ({@link DrawnFormation#assign}). With fewer spots the commander can reach than units, the move
-     * spreads into its square as before.
+     * spreads into its square as before. {@code faces}, when it pairs with {@code drawn}, is the point each spot's
+     * unit turns toward once it arrives (#2619); otherwise units hold facing the way they came.
      */
     public static int issue(ServerLevel level, Lookout look, Player player, List<Integer> ids, OrderKind kind,
                             BlockPos target, int targetEntity, boolean queue, @Nullable Stance stance, Direction facing,
-                            List<BlockPos> drawn) {
+                            List<BlockPos> drawn, List<BlockPos> faces) {
         List<PathfinderMob> units = units(level, look, player, ids);
         if (units.isEmpty()) return 0;
         switch (kind) {
@@ -104,9 +117,17 @@ public final class Orders {
             case MOVE, ATTACK_MOVE, PATROL -> {
                 Vec3 to = Vec3.atCenterOf(target);
                 if (!look.reaches(level, to)) return 0;
-                List<BlockPos> spots = drawn.stream().filter(p -> p.closerThan(target, DRAWN_REACH)
-                        && look.reaches(level, Vec3.atCenterOf(p))).toList();
-                if (spots.size() >= units.size()) place(level, units, kind, spots.subList(0, units.size()), queue, player);
+                List<BlockPos> spots = new ArrayList<>();
+                List<BlockPos> toward = new ArrayList<>();
+                for (int k = 0; k < drawn.size(); k++) {
+                    BlockPos p = drawn.get(k);
+                    if (!p.closerThan(target, DRAWN_REACH) || !look.reaches(level, Vec3.atCenterOf(p))) continue;
+                    spots.add(p);
+                    toward.add(faces.size() == drawn.size() ? faces.get(k) : null);
+                }
+                if (spots.size() >= units.size()) {
+                    place(level, units, kind, spots.subList(0, units.size()), toward.subList(0, units.size()), queue, player);
+                }
                 else spread(level, units, kind, target, queue, player);
             }
             case VOLLEY -> {
@@ -180,18 +201,24 @@ public final class Orders {
         }).toList(), slots);
         for (int i = 0; i < units.size(); i++) {
             int[] o = slots.get(slot[i]);
-            go(units.get(i), kind, standAt(level, target.offset(o[0], 0, o[1])), queue, player);
+            go(units.get(i), kind, standAt(level, target.offset(o[0], 0, o[1])), null, queue, player);
         }
     }
 
-    /** A drawn formation (#2366): each unit to one of the spots, matched by least total travel. */
-    private static void place(ServerLevel level, List<PathfinderMob> units, OrderKind kind, List<BlockPos> spots, boolean queue, Player player) {
+    /**
+     * A drawn formation (#2366): each unit to one of the spots, matched by least total travel, turning on arrival
+     * toward its spot's entry in {@code toward} (null: no facing).
+     */
+    private static void place(ServerLevel level, List<PathfinderMob> units, OrderKind kind, List<BlockPos> spots,
+                              List<BlockPos> toward, boolean queue, Player player) {
         List<DrawnFormation.Slot> slots = spots.stream().map(p -> new DrawnFormation.Slot(p.getX(), p.getZ(), 0, -1)).toList();
         int[] slot = DrawnFormation.assign(units.stream().map(u -> {
             BlockPos from = from(u, queue);
             return new DrawnFormation.P(from.getX(), from.getZ());
         }).toList(), slots);
-        for (int i = 0; i < units.size(); i++) go(units.get(i), kind, standAt(level, spots.get(slot[i])), queue, player);
+        for (int i = 0; i < units.size(); i++) {
+            go(units.get(i), kind, standAt(level, spots.get(slot[i])), toward.get(slot[i]), queue, player);
+        }
     }
 
     /** Where a unit sets out from: its last waypoint when the order queues on, else where it stands. */
@@ -199,13 +226,16 @@ public final class Orders {
         return queuesOn(u, queue) ? u.getData(CommandRegistries.ORDER).lastGoal() : u.blockPosition();
     }
 
-    /** One unit's move-like order to {@code to}, queued on or fresh. */
-    private static void go(PathfinderMob u, OrderKind kind, BlockPos to, boolean queue, Player player) {
+    /**
+     * One unit's move-like order to {@code to}, queued on or fresh, facing {@code faces} once it holds there (null: as
+     * it came). A queued move replaces the facing, since the facing is for the last waypoint.
+     */
+    private static void go(PathfinderMob u, OrderKind kind, BlockPos to, @Nullable BlockPos faces, boolean queue, Player player) {
         Order next;
         if (queuesOn(u, queue)) next = u.getData(CommandRegistries.ORDER).then(to);
         else if (kind == OrderKind.PATROL) next = Order.patrol(u.blockPosition(), to).withStance(stanceOf(u));
         else next = Order.of(kind, to).withStance(stanceOf(u));
-        put(u, next, player);
+        put(u, kind == OrderKind.PATROL ? next : next.facing(faces), player);
     }
 
     /**
