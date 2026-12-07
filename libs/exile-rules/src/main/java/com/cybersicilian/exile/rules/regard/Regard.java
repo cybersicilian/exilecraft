@@ -74,6 +74,33 @@ public final class Regard {
         return 1.0 - clamp(value) / 500.0;
     }
 
+    /**
+     * Trade moves regard by what it was worth (#2508, after Millénaire's reputation-per-coin): one point per
+     * {@link #COPPER_PER_POINT} of goods bought or sold, goods given for nothing {@link #DONATION} times that, at most
+     * {@link #DEAL_CAP} points from one deal so the bounded scale is earned over many visits, not one cart.
+     */
+    public static final long COPPER_PER_POINT = 100;
+    public static final int DONATION = 4, DEAL_CAP = 8;
+
+    /** Below this a holder won't trade with the one they regard at all (Millénaire's boycott): {@link Level#WARY}. */
+    public static final int TRADE_FLOOR = Level.WARY.from;
+
+    public static boolean trades(int value) {
+        return value >= TRADE_FLOOR;
+    }
+
+    /**
+     * The regard a deal of {@code copper} earns: its points, a fraction kept as a chance of one more ({@code roll} in
+     * [0, 1)), times {@link #DONATION} when {@code donated}, capped at {@link #DEAL_CAP}; 0 for nothing traded.
+     */
+    public static int traded(long copper, boolean donated, double roll) {
+        if (copper <= 0) return 0;
+        double points = (double) copper / COPPER_PER_POINT * (donated ? DONATION : 1);
+        int whole = (int) Math.min(DEAL_CAP, Math.floor(points));
+        if (whole < DEAL_CAP && roll < points - Math.floor(points)) whole++;
+        return whole;
+    }
+
     public static int clamp(int v) {
         return Math.max(MIN, Math.min(MAX, v));
     }

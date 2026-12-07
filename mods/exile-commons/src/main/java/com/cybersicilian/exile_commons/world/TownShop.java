@@ -21,6 +21,8 @@ import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile.rules.body.Hygiene;
+import com.cybersicilian.exile.rules.regard.Regard;
+import com.cybersicilian.exile_core.shop.CounterTrade;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.body.Grime;
 import java.util.IdentityHashMap;
@@ -84,6 +86,12 @@ public final class TownShop {
     private static final List<Closure> CLOSURES = new java.util.concurrent.CopyOnWriteArrayList<>();
     private static final List<SaleListener> SALES = new java.util.concurrent.CopyOnWriteArrayList<>();
 
+    static {
+        // Registered here, not at mod init: a townsperson's window always builds its offers here first (#2508).
+        CounterTrade.answer(new CounterParty());
+        TownErrands.init();
+    }
+
     private TownShop() {
     }
 
@@ -111,7 +119,10 @@ public final class TownShop {
         Settlement s = town.get().settlement;
         Townsperson p = s.person(person).orElse(null);
         if (p == null || closed(level, town.get(), p)) return stall;
-        double markup = markup(customer) * Mood.priceFactor(p.needs.mood());   // their mood moves their prices (#1801)
+        UUID who = customer == null ? null : Characters.id(customer);
+        if (who != null && !Regard.trades(p.relationship(who))) return stall;   // a hostile regard shuts the shop (#2508)
+        // Their mood, and their regard for this customer (Settlement.priceFactor), move their prices (#1801, #2508).
+        double markup = markup(customer) * (who == null ? Mood.priceFactor(p.needs.mood()) : s.priceFactor(p, who));
         TownStock.refresh(level, town.get());   // the market's stock is what the town's storage holds
         if (p.isSpecialist()) specialistShop(level, town.get(), p, stall, markup);
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
@@ -151,6 +162,10 @@ public final class TownShop {
             if (e.checkRefusal(level, player)) return Optional.empty();
             if (e.getTradingPlayer() != null && e.getTradingPlayer() != player) {
                 return Optional.of(Component.translatable("exile_commons.talk.busy"));
+            }
+            if (!Regard.trades(e.talkTown(level).flatMap(t -> t.settlement.person(e.getUUID()))
+                    .map(p -> p.relationship(Characters.id(player))).orElse(0))) {
+                return Optional.of(Component.translatable("exile_commons.talk.wont_trade"));
             }
             e.setTradingPlayer(player);
             if (e.getOffers().isEmpty()) {
@@ -285,8 +300,10 @@ public final class TownShop {
             else goods(lot.commodity()).ifPresent(item -> TownStock.put(level, town.get(), new ItemStack(item, lot.units()), false));
             ShopLots.apply(s.market, lot);
         }
+        long worth = ware != null ? ware.copper() : lot.copper();
         s.person(person).ifPresent(p -> {
-            if (customer != null) p.feel(Characters.id(customer), Relationship.Event.TRADE);
+            // A counter deal is credited once for its whole worth by CounterParty, not per offer within it.
+            if (customer != null && !CounterTrade.counting()) credit(p, Characters.id(customer), worth, false);
             SALES.forEach(l -> l.sold(level, town.get(), p, customer));
         });
         if (customer instanceof net.minecraft.server.level.ServerPlayer sp) {
@@ -297,6 +314,58 @@ public final class TownShop {
         });
         check(level, town.get(), stall);
         SettlementData.get(level.getServer()).setDirty();
+    }
+
+    /**
+     * Trade moves regard by its worth (#2508, {@link Regard#traded}): the person's regard for the customer moves, grown
+     * by their warmth like any good deed, and word of it goes round as a trade ({@link Relationship#witness}).
+     */
+    public static void credit(Townsperson p, UUID who, long copper, boolean donated) {
+        int delta = Math.max(Relationship.Event.TRADE.delta,
+                Regard.traded(copper, donated, java.util.concurrent.ThreadLocalRandom.current().nextDouble()));
+        p.relationships.put(who, Regard.move(p.relationship(who), delta, Relationship.warmth.applyAsDouble(who),
+                java.util.concurrent.ThreadLocalRandom.current().nextDouble()));
+        Relationship.witness.felt(p, who, Relationship.Event.TRADE);
+    }
+
+    /** The townsperson whose trade window {@code player} has open, with their town. */
+    static Optional<Map.Entry<SettlementData.Town, Townsperson>> trading(ServerPlayer player) {
+        for (TownspersonEntity e : player.serverLevel().getEntitiesOfClass(TownspersonEntity.class,
+                player.getBoundingBox().inflate(12), e -> e.getTradingPlayer() == player)) {
+            Optional<SettlementData.Town> town = townOf(player.serverLevel(), e.getUUID());
+            Optional<Townsperson> p = town.flatMap(t -> t.settlement.person(e.getUUID()));
+            if (p.isPresent()) return Optional.of(Map.entry(town.get(), p.get()));
+        }
+        return Optional.empty();
+    }
+
+    /** A townsperson's side of the shop counter: deals and gifts move their regard; gifts go into the town's storage. */
+    private static final class CounterParty implements CounterTrade.Party {
+        @Override
+        public boolean keeps(ServerPlayer p, net.minecraft.world.inventory.MerchantMenu m) {
+            return trading(p).isPresent();
+        }
+
+        @Override
+        public void sold(ServerPlayer p, net.minecraft.world.inventory.MerchantMenu m, long copper) {
+            trading(p).ifPresent(e -> {
+                credit(e.getValue(), Characters.id(p), copper, false);
+                SettlementData.get(p.server).setDirty();
+            });
+        }
+
+        @Override
+        public void given(ServerPlayer p, net.minecraft.world.inventory.MerchantMenu m, ItemStack stack, long worth) {
+            trading(p).ifPresent(e -> {
+                int before = stack.getCount();
+                ItemStack left = TownStock.put(p.serverLevel(), e.getKey(), stack.copy(), false);
+                stack.setCount(left.getCount());
+                if (left.getCount() < before) {
+                    credit(e.getValue(), Characters.id(p), worth * (before - left.getCount()) / before, true);
+                    SettlementData.get(p.server).setDirty();
+                }
+            });
+        }
     }
 
     /** Whether a town this size trades in a commodity, and there is an item to trade. */
