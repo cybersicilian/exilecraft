@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_core.workshop;
 
-import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
+import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeWatch;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.SkillRules;
 import com.cybersicilian.exile.rules.Workshop;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile_core.api.MachineUpgradeHost;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.crafting.RackHost;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -52,11 +54,12 @@ import net.neoforged.neoforge.items.IItemHandler;
  * appliances are all other mods' stays on the table and pops out on top, as before. Right-click opens the recipe rack
  * (#1157); sneak-right-click with an empty hand makes the last recipe again. The world speeds a batch through the
  * workshop's boosts (#1159), never slows it. A townsperson works it as a station (#1160): the lid sample of an
- * <i>out</i> crate touching the table names what to make.
+ * <i>out</i> crate touching the table names what to make. Upgrades standing against the table (it alone: the room
+ * grows) shorten a batch and cut its smoke ({@link MachineUpgradeHost}, #2406).
  */
 @KeepsState.Exempt("A worksite: the recipe it last showed and a batch it holds belong to its room and appliances; its "
         + "panel's Run/Hold lives in the block entity's panel attachment.")
-public final class WorkshopTableBlockEntity extends BlockEntity implements RackHost, Workable.Station, MachineHost.Hosted {
+public final class WorkshopTableBlockEntity extends BlockEntity implements RackHost, Workable.Station, MachineHost.Hosted, MachineUpgradeHost {
     /** A worker's ring cap when no worker is known yet (a townsperson's next step); {@link #start} checks the real one. */
     static final int ANY_RING = 6;
     /** How often the bench's plate is read again (#2589): it scans the room, so slower than a machine's. */
@@ -64,6 +67,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
 
     @Nullable private ResourceLocation shown;
     @Nullable private Batch held;
+    private final UpgradeWatch upgrades = new UpgradeWatch();
 
     public WorkshopTableBlockEntity(BlockPos pos, BlockState state) { super(Workshops.TABLE_BE.get(), pos, state); }
 
@@ -111,6 +115,17 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     /** The room's panel (#2589, {@link WorkshopPanel}): opened from the plate on a free side of the bench. */
     @Override
     public Optional<MachineHost> machineHost() { return Optional.of(new WorkshopPanel(this)); }
+
+    /** The table alone (#2406): the room is a flood fill that grows, so upgrades stand against the table. */
+    @Override
+    public java.util.Collection<BlockPos> upgradeFootprint() { return List.of(worldPosition); }
+
+    /** A workshop's table is an Act 1 machine. */
+    @Override
+    public int upgradeAct() { return 1; }
+
+    /** The upgrades as read when the last batch started (GameTests, the panel). */
+    UpgradeStats upgrades() { return upgrades.stats(); }
 
     /** The last recipe picked here, or null. */
     @Nullable ResourceLocation shown() { return shown; }
@@ -165,8 +180,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         double seconds = Workshop.workSeconds(r.seconds(), w, d.speedPerKind(), d.minTimeFactor())
                 * Workshop.timeFactor(w, r.needs(), d.boosts());
         if (player.isPresent() && r.perk(WorkshopRecipes.Perk.HALF_TIME, id -> ExileSkills.has(player.get(), id))) seconds /= 2;
-        // Upgrades standing against the table (#2406; the room grows, so the table alone is the footprint).
-        var ups = MachineUpgrades.read(sl, List.of(worldPosition), MachineUpgrades.DEFAULT_SLOTS, 1).stats();
+        UpgradeStats ups = upgrades.read(sl, this);   // standing against the table (#2406)
         seconds *= ups.workTime();
         double smoke = r.smoke() * ups.fuel() * Workshop.smokeFactor(w, r.needs(), d.boosts())
                 * (player.isPresent() && r.perk(WorkshopRecipes.Perk.HALF_SMOKE, id -> ExileSkills.has(player.get(), id)) ? 0.5 : 1);

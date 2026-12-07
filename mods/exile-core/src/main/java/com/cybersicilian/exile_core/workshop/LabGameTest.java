@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.workshop;
 import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeBlocks;
+import com.cybersicilian.exile_core.pottery.KilnGameTest;
 import com.cybersicilian.exile.rules.units.Electrolysis;
 import java.util.List;
 import java.util.Optional;
@@ -26,7 +28,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * {@code runGameTestServer}) only rows whose items exist load; run with {@code -PwithChemLib} to work every appliance.
  * The fire test needs no ChemLib: a hearth recipe is refused until the campfire touching the lab is lit. The
  * electrolysis cell (#2294) is fed FE each tick as a wire would; unwired it is refused, and it never takes FE from the
- * null side.
+ * null side. A speed upgrade touching the bench runs a batch faster (#2406).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -88,6 +90,59 @@ public final class LabGameTest {
         helper.succeed();
     }
 
+    /**
+     * Machine upgrades (#2406): the same tub batch started again with a speed upgrade touching the bench (the bench is
+     * the footprint: the room grows) takes fewer ticks: the brass speed upgrade, Act 1 like the table (#2404). It lights
+     * while it counts.
+     */
+    @GameTest(template = "empty")
+    public static void aSpeedUpgradeRunsTheBatchFaster(GameTestHelper helper) {
+        Optional<WorkshopRecipes.Recipe> pick = runnable("tub");
+        if (pick.isEmpty()) {
+            ExileCore.LOGGER.info("LabGameTest: no runnable tub recipe without its mods; run with -PwithChemLib");
+            helper.succeed();
+            return;
+        }
+        WorkshopRecipes.Recipe r = pick.get();
+        BlockState tub = Workshops.LEACHING_TUB.get().defaultBlockState();
+        helper.setBlock(TABLE, Workshops.CHEMISTS_BENCH.get().defaultBlockState());
+        helper.setBlock(APPLIANCE, tub);
+        helper.setBlock(FIRE, Blocks.CAMPFIRE.defaultBlockState());
+        ServerPlayer chemist = MockPlayers.join(helper, "lab_upgrade");
+        try {
+            WorkshopTableBlockEntity lab = table(helper);
+            lab.choose(r.id());
+            int bare = startedTicks(helper, lab, chemist, r);
+            helper.setBlock(APPLIANCE, Blocks.AIR);   // a fresh, idle tub for the second batch
+            helper.setBlock(APPLIANCE, tub);
+            helper.setBlock(TABLE.above(), KilnGameTest.upgrade("brass_speed_upgrade"));
+            int faster = startedTicks(helper, lab, chemist, r);
+            helper.assertTrue(lab.upgrades().count() == 1 && faster < bare,
+                    "a brass speed upgrade on the bench left the batch at " + faster + " ticks of " + bare + " (" + lab.upgrades().count() + " read)");
+            helper.assertTrue(helper.getBlockState(TABLE.above()).getValue(UpgradeBlocks.ADDON_USED), "the brass speed upgrade counts but didn't light");
+            helper.succeed();
+        } finally {
+            MockPlayers.leave(chemist);
+        }
+    }
+
+    /** Starts a batch of {@code r} for {@code chemist} with fresh ingredients; the ticks the tub's batch takes. */
+    private static int startedTicks(GameTestHelper helper, WorkshopTableBlockEntity lab, ServerPlayer chemist, WorkshopRecipes.Recipe r) {
+        for (WorkshopRecipes.Ingredient i : r.ingredients()) chemist.getInventory().add(i.icon().get());
+        lab.make(chemist);
+        if (!(helper.getBlockEntity(APPLIANCE) instanceof ApplianceBlockEntity a) || a.batch() == null)
+            throw new IllegalStateException("the tub took no batch");
+        return a.batch().ticksLeft();
+    }
+
+    /** The first recipe of {@code kind} whose items all exist in this run. */
+    private static Optional<WorkshopRecipes.Recipe> runnable(String kind) {
+        return WorkshopRecipes.WORKSHOPS.all("lab").stream()
+                .filter(r -> r.needs().contains(kind))
+                .filter(r -> r.ingredients().stream().noneMatch(i -> i.icon().get().isEmpty()))
+                .findFirst();
+    }
+
     /** Builds the lab, hands a mock chemist the first runnable recipe's ingredients, and waits for its result. */
     private static void batch(GameTestHelper helper, BlockState appliance, String kind) {
         batch(helper, appliance, kind, () -> {});
@@ -95,10 +150,7 @@ public final class LabGameTest {
 
     /** {@code built} runs once the lab stands, before the batch is planned (the cell's first FE). */
     private static void batch(GameTestHelper helper, BlockState appliance, String kind, Runnable built) {
-        Optional<WorkshopRecipes.Recipe> pick = WorkshopRecipes.WORKSHOPS.all("lab").stream()
-                .filter(r -> r.needs().contains(kind))
-                .filter(r -> r.ingredients().stream().noneMatch(i -> i.icon().get().isEmpty()))
-                .findFirst();
+        Optional<WorkshopRecipes.Recipe> pick = runnable(kind);
         if (pick.isEmpty()) {   // its products' mod is not loaded in this run: nothing of this appliance to test
             ExileCore.LOGGER.info("LabGameTest: no runnable {} recipe without its mods; run with -PwithChemLib", kind);
             helper.succeed();

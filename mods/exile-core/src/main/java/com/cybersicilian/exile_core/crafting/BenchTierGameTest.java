@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.crafting.tier.StationTiers;
 import com.cybersicilian.exile_core.gametest.Arena;
+import com.cybersicilian.exile_core.pottery.KilnGameTest;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.core.BlockPos;
@@ -27,7 +28,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * The joinery's ladder (docs/crafting-stations.md, exile/station_ladders/joinery.json) from tier 1 to its multiblock:
  * general crafting keeps its grid, and the tier sets the ring the bench works to. Its workroom and carpenter's table raise the
  * workbench, a ring-4 cell waits for that tier and for the skill, and the grand assembly table stands a tier lower
- * until its press and arm touch it.
+ * until its press and arm touch it. A speed upgrade touching the station cuts the strokes a set takes (#2406).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -129,6 +130,28 @@ public final class BenchTierGameTest {
             }
             h.succeed();
         });
+    }
+
+    /**
+     * Machine upgrades (#2406): a speed upgrade touching a tier 1 workbench (the station block is the footprint: its room
+     * grows) cuts the strokes a set takes: the brass speed upgrade, Act 1 like the workbench's first tier (#2404).
+     */
+    @GameTest(template = "stockpile_ground")
+    public static void aSpeedUpgradeCutsTheStrokes(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos, CraftingRegistry.STATIONS.get(StationKind.WORKBENCH).get());
+        if (!(h.getBlockEntity(pos) instanceof CraftingStumpBlockEntity bench)) throw new GameTestAssertException("no workbench entity");
+        int units = 1024;   // enough for several strokes at any units-per-stroke
+        StationTiers.forget(h.getLevel(), bench.getBlockPos());
+        int bare = TierWork.standing(bench).orElseThrow(() -> new GameTestAssertException("a workbench has no ladder")).strokes(units);
+        h.setBlock(pos.east(), KilnGameTest.upgrade("brass_speed_upgrade"));
+        StationTiers.forget(h.getLevel(), bench.getBlockPos());
+        StationTiers.Standing up = TierWork.standing(bench).orElseThrow(() -> new GameTestAssertException("a workbench has no ladder"));
+        if (up.upgrades().count() != 1 || bare < 2 || up.strokes(units) >= bare) {
+            throw new GameTestAssertException("a brass speed upgrade touching the workbench left " + units + " units at "
+                    + up.strokes(units) + " strokes of " + bare + " (" + up.upgrades().count() + " upgrades read)");
+        }
+        h.succeed();
     }
 
     // ---- Helpers -------------------------------------------------------------------------------------------

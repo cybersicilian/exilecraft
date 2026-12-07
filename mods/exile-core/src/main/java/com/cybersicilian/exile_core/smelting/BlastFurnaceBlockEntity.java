@@ -4,10 +4,11 @@ import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.FACING;
 import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.HEAT;
 
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.pottery.BlastRules;
+import com.cybersicilian.exile_core.api.MachineUpgradeHost;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
+import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeWatch;
 import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile_core.cue.Cue;
 import javax.annotation.Nullable;
@@ -61,7 +62,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * sometimes taps an extra metal.
  */
 @KeepsState.Exempt("A worksite: breaking the hearth drops its charge, fuel is spent, metal is dropped.")
-public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Station, Tell {
+public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Station, Tell, MachineUpgradeHost {
     /** Most fuel energy it banks (about sixteen coke). */
     private static final int MAX_FUEL = 16 * 3200;
     private static final double XP_PER_INGOT = 2.0;
@@ -71,7 +72,9 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     private int fuel, blast, work, height;
     private double celsius = BlastRules.AMBIENT;
     /** The upgrades on the shaft and hearth, read at each scan. */
-    private UpgradeSearch.Result ups = UpgradeSearch.Result.NONE;
+    private final UpgradeWatch ups = new UpgradeWatch();
+    /** The shaft when last scanned, its upgrades' footprint; null while it isn't formed. */
+    @Nullable private Chamber.Box shaft;
     /** Fuel burned under blast, carried as a fraction so an efficiency upgrade can burn part of a unit a tick. */
     private double burnDebt;
     /**
@@ -139,15 +142,18 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     Chamber.Scan scan() {
         Chamber.Scan s = BlastFurnaceBlock.scan(level, worldPosition);
         height = s.formed() ? s.box().sizeY() : 0;
-        if (level instanceof net.minecraft.server.level.ServerLevel sl) {
-            Chamber.Box b = s.formed() ? s.box() : null;
-            UpgradeSearch.Result now = b == null ? UpgradeSearch.Result.NONE : MachineUpgrades.read(sl,
-                    MachineUpgrades.shell(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ()), MachineUpgrades.DEFAULT_SLOTS, 1);
-            MachineUpgrades.mark(sl, ups, now);
-            ups = now;
-        }
+        shaft = s.formed() ? s.box() : null;
+        if (level instanceof net.minecraft.server.level.ServerLevel sl) ups.read(sl, this);
         return s;
     }
+
+    /** The shaft's shell, its walls and inside (#2405); none while it isn't formed. */
+    @Override
+    public java.util.Collection<BlockPos> upgradeFootprint() { return shaft == null ? List.of() : MachineUpgradeHost.shell(shaft); }
+
+    /** A bloomery is an Act 1 machine. */
+    @Override
+    public int upgradeAct() { return 1; }
 
     /** What the upgrades on the shaft and hearth do to this furnace (none until it is scanned). */
     public UpgradeStats upgrades() { return ups.stats(); }

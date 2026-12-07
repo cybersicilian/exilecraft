@@ -49,11 +49,14 @@ for upgrades only. The pack's own core blocks per act, for the frames of Exile m
 | Built kiln, bloomery | `pottery/KilnHatchBlockEntity` (`KilnRules.ticks`, `need`, `capacity`), `smelting/BlastFurnaceBlockEntity` (`SMELT_TICKS`, `BURN_PER_TICK`, `BlastRules.capacity`); footprint = chamber walls, shaft and walls | [#2405](https://github.com/cybersicilian/exilecraft/issues/2405) |
 | Workshops, station ladders | `WorkshopTableBlockEntity` work seconds, `crafting/tier/StationTiers` `Standing` (stroke ticks, units per stroke); footprint = the station only (a room grows, so its slots would too) | [#2406](https://github.com/cybersicilian/exilecraft/issues/2406) |
 | Immersive Engineering's kept machines | Coke oven, blast furnaces: `FurnaceHandler` (recipe time, fuel burn: `mixin/compat/ie/FurnaceHandlerUpgradesMixin`); sample drill: `SampleDrillUpgradesMixin`; both through `UpgradeWatch`; excavator: `ExcavatorLogic`; sample drill: `SampleDrillBlockEntity`. Footprint from the multiblock's template and orientation | [#2407](https://github.com/cybersicilian/exilecraft/issues/2407) |
-| Create, TFMG, Tinkers, Satiscraftory, CelesTech | Done: TFMG `mixin/compat/tfmg/TfmgTimerUpgradesMixin`, Tinkers `upgrade/SmelteryUpgrades` (+ `HeaterUpgradesMixin`, `FuelUpgradesMixin`), Manifold `MachinePace.site` (exile-compat `ManifoldPace`). Left: the Create boiler. Create boiler `BoilerData`; TFMG `getProcessingDuration` (blast furnace, coke oven, distillation); Tinkers `MeltingModule`/`FuelModule` (precedent: `AlloyCrucible.inShell`); Manifold `MachinePace`; CelesTech `EfectosMejora` (#1399). Create's single-block machines already have `MachineBoosts` | [#2408](https://github.com/cybersicilian/exilecraft/issues/2408) |
+| Create, TFMG, Tinkers, Satiscraftory, CelesTech | Done: TFMG `mixin/compat/tfmg/TfmgTimerUpgradesMixin`, Tinkers `upgrade/SmelteryUpgrades` (+ `HeaterUpgradesMixin`, `FuelUpgradesMixin`), Manifold `MachinePace.site` (exile-compat `ManifoldPace`). Create boiler: `mixin/compat/create/BoilerUpgradesMixin` (speed adds heat, efficiency lowers the water draw; DESIGN-CALLS). All read through `api/MachineUpgradeHost`; checks in `UpgradeAdaptersGameTest`, `SmelteryUpgradesGameTest`, `ManifoldPaceGameTest`. Create boiler `BoilerData`; TFMG `getProcessingDuration` (blast furnace, coke oven, distillation); Tinkers `MeltingModule`/`FuelModule` (precedent: `AlloyCrucible.inShell`); Manifold `MachinePace`; CelesTech `EfectosMejora` (#1399). Create's single-block machines already have `MachineBoosts` | [#2408](https://github.com/cybersicilian/exilecraft/issues/2408) |
 
 Each adapter is thin: give the footprint, call `MachineUpgrades.read` when the machine forms or changes, cache the
-result, multiply at the machine's own time, fuel, capacity and output points. A shared `MachineUpgradeHost` interface
-in Exile Core's `api` comes with the first adapter, modelled on `boost/MachineBoosts.Adapter`.
+result, multiply at the machine's own time, fuel, capacity and output points. Core's own machines do it through
+`api/MachineUpgradeHost` (#2406): the host names its footprint (`shell` of a chamber's box, or its own block) and its
+act, and keeps the reading in an `UpgradeWatch`, whose `read(level, host)` reads now and lights what counts. The kiln,
+the bloomery and the workshop table implement it; a station ladder reads through `MachineUpgradeHost.block`. Other
+mods' machines keep `UpgradeWatch.refresh` with a footprint supplier.
 
 ## 2. The 14 vanilla work blocks
 

@@ -5,10 +5,11 @@ import static com.cybersicilian.exile_core.pottery.KilnHatchBlock.LIT;
 
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile.rules.pottery.Chamber;
-import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
+import com.cybersicilian.exile_core.api.MachineUpgradeHost;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
+import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeWatch;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
@@ -51,7 +52,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * efficiency cuts the fuel it needs, capacity holds more pieces, yield sometimes fires an extra piece.
  */
 @KeepsState.Exempt("A worksite: breaking the hatch drops the pieces and, unlit, the fuel.")
-public class KilnHatchBlockEntity extends BlockEntity implements Workable.Station, Tell {
+public class KilnHatchBlockEntity extends BlockEntity implements Workable.Station, Tell, MachineUpgradeHost {
     private final List<ItemStack> pieces = new ArrayList<>();
     private final List<ItemStack> fuel = new ArrayList<>();
     private int energy, kindling, burnLeft, burnTotal;
@@ -64,7 +65,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     /** The chamber when last scanned (synced so the renderer can lay pieces on its floor). */
     @Nullable private Chamber.Box box;
     /** The upgrades on the walls, read at each scan. */
-    private UpgradeSearch.Result ups = UpgradeSearch.Result.NONE;
+    private final UpgradeWatch ups = new UpgradeWatch();
     private final IItemHandler handler = new Handler();
 
     public KilnHatchBlockEntity(BlockPos pos, BlockState state) {
@@ -126,14 +127,17 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         Chamber.Box was = box;
         box = s != null && s.formed() ? s.box() : null;
         if (!java.util.Objects.equals(was, box)) changed();
-        if (level instanceof net.minecraft.server.level.ServerLevel sl) {
-            UpgradeSearch.Result now = box == null ? UpgradeSearch.Result.NONE : MachineUpgrades.read(sl,
-                    MachineUpgrades.shell(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()), MachineUpgrades.DEFAULT_SLOTS, 1);
-            MachineUpgrades.mark(sl, ups, now);
-            ups = now;
-        }
+        if (level instanceof net.minecraft.server.level.ServerLevel sl) ups.read(sl, this);
         return s;
     }
+
+    /** The chamber's shell, its walls and inside (#2405); none while it isn't formed. */
+    @Override
+    public java.util.Collection<BlockPos> upgradeFootprint() { return box == null ? List.of() : MachineUpgradeHost.shell(box); }
+
+    /** A built kiln is an Act 1 machine. */
+    @Override
+    public int upgradeAct() { return 1; }
 
     /** What the upgrades on the walls do to this kiln (none until the chamber is scanned). */
     public UpgradeStats upgrades() { return ups.stats(); }

@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_core.crafting.tier;
 
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
-import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
+import com.cybersicilian.exile_core.api.MachineUpgradeHost;
 import net.minecraft.server.level.ServerLevel;
 import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile.rules.station.StationLadder;
@@ -85,7 +85,7 @@ public final class StationTiers {
         java.util.Set<String> kinds = kinds(level, pos, ladder);
         int built = ladder.built(blockRank, kinds, workroom);
         UpgradeStats ups = level instanceof ServerLevel sl
-                ? MachineUpgrades.read(sl, java.util.List.of(pos.immutable()), MachineUpgrades.DEFAULT_SLOTS, ladder.tier(built).act()).stats()
+                ? MachineUpgradeHost.block(pos, ladder.tier(built).act()).readUpgrades(sl).stats()
                 : UpgradeStats.NONE;
         return Optional.of(new Standing(ladder, blockRank, built, workroom, ups));
     }

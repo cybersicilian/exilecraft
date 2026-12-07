@@ -69,6 +69,7 @@
     "create.BlazeBurnerFirstWorkMixin",
     "create.WaterWheelFirstWorkMixin",
     "create.SteamEngineFirstWorkMixin",
+    "create.BoilerUpgradesMixin",
     "create.SchematicannonFirstWorkMixin",
     "create.TrainBuilderMixin",
     "create.ContraptionPaintMixin",
