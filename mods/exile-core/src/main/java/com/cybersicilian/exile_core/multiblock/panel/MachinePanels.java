@@ -1,0 +1,248 @@
+package com.cybersicilian.exile_core.multiblock.panel;
+
+import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeEffect;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
+import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
+import com.cybersicilian.exile_core.net.ToClient;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.OptionalInt;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+/**
+ * Machine panels (#2552, docs/multiblock-look-and-panels.md § The machine panel): an empty-handed use on a formed
+ * machine's control part ({@link com.cybersicilian.exile_core.multiblock.form.ControlPart}) opens one Dusk panel kit,
+ * filled from the definition and the machine's {@link MachinePanelSource}, and keeps it current while the player stays
+ * in reach. Clicks come back as {@link Act}s: settings, the why-mark's ghost and the upgrade ghosts are the kit's own;
+ * anything else goes to the source.
+ */
+public final class MachinePanels {
+    /** How far from the controller a player may stand and keep the panel. */
+    public static final double REACH = 8;
+    static final int REFRESH_TICKS = 10;
+    static final int MAX_GHOSTS = 8;
+    public static final String CLOSE = "close", SETTING = "setting", WHY = "why", GHOST = "ghost";
+
+    /** Server to client: the panel, opening it or refreshing the one open. */
+    public record Show(MachinePanel panel) implements CustomPacketPayload {
+        public static final Type<Show> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "machine_panel"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = MachinePanelCodec.PANEL.map(Show::new, Show::panel);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Client to server: a click in the panel of the machine at {@code at}. */
+    public record Act(BlockPos at, String action, String arg, int value) implements CustomPacketPayload {
+        public static final Type<Act> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "machine_panel_act"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Act> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, Act::at, ByteBufCodecs.stringUtf8(64), Act::action, ByteBufCodecs.stringUtf8(256), Act::arg,
+                ByteBufCodecs.VAR_INT, Act::value, Act::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Set by the client init so this class never loads client code on a server. */
+    public static volatile Consumer<MachinePanel> onShow = p -> {};
+
+    /** Who has which machine's panel open. */
+    private static final Map<UUID, GlobalPos> WATCHING = new ConcurrentHashMap<>();
+
+    private MachinePanels() {}
+
+    public static void init(IEventBus modBus) {
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> {
+            var r = e.registrar("1");
+            r.playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg.panel())));
+            r.playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                if (ctx.player() instanceof ServerPlayer player) act(player, msg);
+            }));
+        });
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
+            if (!WATCHING.isEmpty() && e.getServer().getTickCount() % REFRESH_TICKS == 0) refresh(e.getServer());
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> WATCHING.remove(e.getEntity().getUUID()));
+    }
+
+    /** The panel source of a formed machine: its behaviour, when that implements one. */
+    public static Optional<MachinePanelSource> source(FormedMachine machine) {
+        return FormBehaviours.of(machine.definition()).filter(MachinePanelSource.class::isInstance).map(MachinePanelSource.class::cast);
+    }
+
+    /**
+     * A use on a formed cell, before the behaviour sees it: an empty main hand on the control part's plate opens the
+     * panel (on the server) and takes the use. Both sides read the plate from the machine's synced data.
+     */
+    public static boolean opens(FormedMasterBlockEntity master, BlockPos pos, Player player, InteractionHand hand, ItemStack stack) {
+        if (hand != InteractionHand.MAIN_HAND || !stack.isEmpty()) return false;
+        Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
+        if (plate.isEmpty() || !pos.subtract(master.controllerPos()).equals(plate.get().control())) return false;
+        if (player instanceof ServerPlayer sp) open(sp, master);
+        return true;
+    }
+
+    /** Opens the panel for {@code player} and keeps it current. */
+    public static void open(ServerPlayer player, FormedMasterBlockEntity master) {
+        WATCHING.put(player.getUUID(), GlobalPos.of(player.level().dimension(), master.controllerPos()));
+        MachinePlates.refresh(master);
+        ToClient.send(player, new Show(build(master, true)));
+    }
+
+    private static void refresh(MinecraftServer server) {
+        for (Iterator<Map.Entry<UUID, GlobalPos>> it = WATCHING.entrySet().iterator(); it.hasNext(); ) {
+            Map.Entry<UUID, GlobalPos> e = it.next();
+            ServerPlayer player = server.getPlayerList().getPlayer(e.getKey());
+            Optional<FormedMasterBlockEntity> master = player == null ? Optional.empty() : watched(player, e.getValue());
+            if (master.isEmpty()) {
+                it.remove();
+                continue;
+            }
+            ToClient.send(player, new Show(build(master.get(), false)));
+        }
+    }
+
+    /** The machine at {@code at}, if it still stands formed in the player's level and within reach. */
+    private static Optional<FormedMasterBlockEntity> watched(ServerPlayer player, GlobalPos at) {
+        ServerLevel level = player.serverLevel();
+        if (!level.dimension().equals(at.dimension()) || !level.isLoaded(at.pos())) return Optional.empty();
+        if (player.distanceToSqr(Vec3.atCenterOf(at.pos())) > REACH * REACH) return Optional.empty();
+        return level.getBlockEntity(at.pos()) instanceof FormedMasterBlockEntity m && !m.definition().equals(FormedMasterBlockEntity.UNFORMED)
+                ? Optional.of(m) : Optional.empty();
+    }
+
+    private static void act(ServerPlayer player, Act msg) {
+        GlobalPos at = WATCHING.get(player.getUUID());
+        if (at == null || !at.pos().equals(msg.at())) return;
+        if (msg.action().equals(CLOSE)) {
+            WATCHING.remove(player.getUUID());
+            return;
+        }
+        Optional<FormedMasterBlockEntity> found = watched(player, at);
+        if (found.isEmpty()) return;
+        FormedMasterBlockEntity master = found.get();
+        Optional<MachinePanelSource> source = source(master);
+        switch (msg.action()) {
+            case SETTING -> source.flatMap(s -> s.settings().stream().filter(d -> d.id().equals(msg.arg())).findFirst())
+                    .ifPresent(def -> MachineSettings.set(master, def, msg.value()));
+            case WHY -> source.map(s -> s.state(master)).filter(s -> s.at() != null)
+                    .ifPresent(s -> Cue.want(player, s.at(), s.wanted().isEmpty() ? new ItemStack[0] : new ItemStack[] {s.wanted()}));
+            case GHOST -> {
+                List<UpgradeSearch.Pos> open = upgrades(master).open();
+                for (UpgradeSearch.Pos p : open.subList(0, Math.min(MAX_GHOSTS, open.size())))
+                    Cue.want(player, new BlockPos(p.x(), p.y(), p.z()), new ItemStack[0]);
+            }
+            default -> source.ifPresent(s -> s.act(master, player, msg.action(), msg.arg(), msg.value()));
+        }
+        MachinePlates.refresh(master);
+        ToClient.send(player, new Show(build(master, false)));
+    }
+
+    /** The whole panel as it stands now. */
+    static MachinePanel build(FormedMasterBlockEntity m, boolean opens) {
+        Optional<MachinePanelSource> source = source(m);
+        MachinePanel.State state = source.map(s -> s.state(m)).orElseGet(() ->
+                MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable("exile_core.machine.why.unknown")));
+        return new MachinePanel(m.controllerPos(), name(m), MachinePlates.era(m), state,
+                source.map(s -> s.gauges(m)).orElse(List.of()),
+                source.map(s -> s.flow(m)).orElse(MachinePanel.Flow.NONE),
+                source.map(s -> s.recipe(m)).orElse(MachinePanel.Recipe.NONE),
+                MachineSettings.shown(m, source.map(MachinePanelSource::settings).orElse(List.of())),
+                upgradeBand(m), source.map(s -> s.crew(m)).orElse(List.of()), MachineRecord.series(m), opens);
+    }
+
+    /** A machine's name: {@code <ns>.multiblock.<path>}. */
+    public static Component name(FormedMachine machine) {
+        return Component.translatable(machine.definition().getNamespace() + ".multiblock." + machine.definition().getPath());
+    }
+
+    /** Every cell the machine covers, replaced or kept, in world positions: where its upgrades stand against it. */
+    public static List<BlockPos> footprint(FormedMachine machine) {
+        FormLayout layout = machine.layout();
+        List<BlockPos> out = new ArrayList<>(layout.cells().size() + layout.kept().size());
+        for (FormLayout.PartCell c : layout.cells()) out.add(machine.worldPos(c));
+        for (FormLayout.PartCell c : layout.kept()) out.add(machine.worldPos(c));
+        return out;
+    }
+
+    /** The upgrades on a formed machine, by its definition's {@code "upgrades"} block (slots and act). */
+    public static UpgradeSearch.Result upgrades(FormedMachine machine) {
+        if (!(machine.level() instanceof ServerLevel level)) return UpgradeSearch.Result.NONE;
+        MultiblockDefinition.UpgradeSpec spec = spec(machine);
+        return MachineUpgrades.read(level, footprint(machine), spec.slots(), spec.act());
+    }
+
+    private static MultiblockDefinition.UpgradeSpec spec(FormedMachine machine) {
+        return MultiblockTable.INSTANCE.get(machine.definition()).map(MultiblockDefinition::upgrades)
+                .orElse(MultiblockDefinition.UpgradeSpec.DEFAULT);
+    }
+
+    private static MachinePanel.Upgrades upgradeBand(FormedMachine machine) {
+        MultiblockDefinition.UpgradeSpec spec = spec(machine);
+        if (spec.slots() == 0) return MachinePanel.Upgrades.NONE;
+        UpgradeSearch.Result r = upgrades(machine);
+        List<MachinePanel.Fitted> fitted = new ArrayList<>(r.found().size());
+        for (UpgradeSearch.Found f : r.found()) {
+            BlockPos p = new BlockPos(f.pos().x(), f.pos().y(), f.pos().z());
+            String kind = f.upgrade().kind();
+            fitted.add(new MachinePanel.Fitted(new ItemStack(machine.level().getBlockState(p).getBlock()), figure(f.upgrade().effect()),
+                    Component.translatableWithFallback("exile_core.machine.upgrade." + kind, kind)));
+        }
+        List<Integer> cores = new ArrayList<>();
+        for (BlockPos p : footprint(machine)) {
+            OptionalInt q = UpgradeTable.INSTANCE.coreQuality(machine.level().getBlockState(p));
+            if (q.isPresent()) cores.add(q.getAsInt());
+        }
+        int grade = UpgradeSearch.coreQuality(cores, UpgradeSearch.quality(spec.act()));
+        return new MachinePanel.Upgrades(fitted, r.open().size(), spec.slots(), grade);
+    }
+
+    /** An upgrade's leading figure, signed, as a percentage ("+50%"), or chambers as "+1"; "" for an extender. */
+    static String figure(UpgradeEffect e) {
+        if (e.speed() != 0) return percent(e.speed());
+        if (e.efficiency() != 0) return percent(e.efficiency());
+        if (e.capacity() != 0) return percent(e.capacity());
+        if (e.chambers() != 0) return "+" + e.chambers();
+        if (e.yield() != 0) return percent(e.yield());
+        return "";
+    }
+
+    private static String percent(double share) {
+        long p = Math.round(share * 100);
+        return (p > 0 ? "+" : "") + p + "%";
+    }
+}

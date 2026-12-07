@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.multiblock.form.FormSpec;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -56,6 +57,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         this.originals.putAll(originals);
         this.ownData = ownData;
         invalidate();
+        if (level != null && !level.isClientSide()) MachinePlates.refresh(this);   // the control part's plate (#2552)
     }
 
     @Override
@@ -111,7 +113,9 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     void markUnforming() { unforming = true; }
 
     void serverTick() {
-        if (!unforming) FormBehaviours.of(definition).filter(FormedBehaviour::ticks).ifPresent(b -> b.serverTick(this));
+        if (unforming) return;
+        FormBehaviours.of(definition).filter(FormedBehaviour::ticks).ifPresent(b -> b.serverTick(this));
+        if (level != null && Math.floorMod(level.getGameTime() + worldPosition.asLong(), MachinePlates.REFRESH_TICKS) == 0) MachinePlates.refresh(this);
     }
 
     /** Every replaced cell, a block wider (a formed model may stand proud of its frame). */

@@ -209,6 +209,8 @@ public final class FormService {
     /** A use on a formed cell: the behaviour gets the part under the crosshair; no behaviour, the use passes. */
     public static ItemInteractionResult use(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
         Optional<FormedMasterBlockEntity> found = FormedParts.master(level, pos);
+        if (found.isPresent() && com.cybersicilian.exile_core.multiblock.panel.MachinePanels.opens(found.get(), pos, player, hand, stack))
+            return ItemInteractionResult.SUCCESS;   // the control part's plate opens the machine panel (#2552)
         Optional<FormedBehaviour> behaviour = found.flatMap(m -> FormBehaviours.of(m.definition()));
         if (found.isEmpty() || behaviour.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;

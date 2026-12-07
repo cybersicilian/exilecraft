@@ -1028,5 +1028,22 @@
   "exile_tinkers.look.iceandfire.mountain_troll_leather_helmet": "Troll Leather (Mountain) Helmet",
   "exile_tinkers.look.iceandfire.mountain_troll_leather_chestplate": "Troll Leather (Mountain) Chestplate",
   "exile_tinkers.look.iceandfire.mountain_troll_leather_leggings": "Troll Leather (Mountain) Leggings",
-  "exile_tinkers.look.iceandfire.mountain_troll_leather_boots": "Troll Leather (Mountain) Boots"
+  "exile_tinkers.look.iceandfire.mountain_troll_leather_boots": "Troll Leather (Mountain) Boots",
+  "exile_tinkers.trip_hammer.gauge.heat": "Hearth heat",
+  "exile_tinkers.trip_hammer.gauge.speed": "Drive speed",
+  "exile_tinkers.trip_hammer.pace": "Pace",
+  "exile_tinkers.trip_hammer.pace.0": "Every turn",
+  "exile_tinkers.trip_hammer.pace.1": "Every 2nd turn",
+  "exile_tinkers.trip_hammer.why.held": "Set to Hold.",
+  "exile_tinkers.trip_hammer.why.signal": "Waiting on its redstone setting.",
+  "exile_tinkers.trip_hammer.why.still": "No rotation at the shaft.",
+  "exile_tinkers.trip_hammer.why.no_piece": "No piece on the anvil in front of the hearth.",
+  "exile_tinkers.trip_hammer.why.no_part": "No part chosen: turn the anvil's part wheel.",
+  "exile_tinkers.trip_hammer.why.done": "The piece is finished: take it off the anvil.",
+  "exile_tinkers.trip_hammer.why.cold": "The piece is too cold: heat it at the hearth.",
+  "exile_tinkers.trip_hammer.why.no_smith": "Needs a smith within 5 blocks of the anvil.",
+  "exile_tinkers.trip_hammer.why.working": "%s blows a minute",
+  "exile_tinkers.trip_hammer.flow.empty": "Anvil: empty",
+  "exile_tinkers.trip_hammer.flow.piece": "%s °C",
+  "exile_tinkers.trip_hammer.flow.part": "Becomes this part"
 }

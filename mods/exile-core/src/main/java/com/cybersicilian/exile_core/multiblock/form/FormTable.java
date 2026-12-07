@@ -26,10 +26,14 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
     public static final FormTable INSTANCE = new FormTable();
 
     private volatile Map<ResourceLocation, FormSpec> specs = Map.of();
+    private volatile Map<ResourceLocation, ControlPart> controls = Map.of();
 
     private FormTable() { super(new Gson(), "exile/multiblocks"); }
 
     public Optional<FormSpec> get(ResourceLocation id) { return Optional.ofNullable(specs.get(id)); }
+
+    /** The control part a definition names ({@link ControlPart}, #2552), if any. */
+    public Optional<ControlPart> control(ResourceLocation id) { return Optional.ofNullable(controls.get(id)); }
 
     /** Every definition that forms, in file order. */
     public Map<ResourceLocation, FormSpec> all() { return specs; }
@@ -37,15 +41,19 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         Map<ResourceLocation, FormSpec> out = new LinkedHashMap<>();
+        Map<ResourceLocation, ControlPart> controlParts = new LinkedHashMap<>();
         files.forEach((id, json) -> {
             if (!json.isJsonObject() || !json.getAsJsonObject().has("form")) return;
             try {
-                out.put(id, parse(GsonHelper.getAsJsonObject(json.getAsJsonObject(), "form")));
+                JsonObject form = GsonHelper.getAsJsonObject(json.getAsJsonObject(), "form");
+                out.put(id, parse(form));
+                ControlPart.parse(form).ifPresent(c -> controlParts.put(id, c));
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad form block in multiblock file {}: {}", id, ex.getMessage());
             }
         });
         specs = Collections.unmodifiableMap(out);
+        controls = Collections.unmodifiableMap(controlParts);
         ExileCore.LOGGER.info("Exile Core: {} multiblocks form", out.size());
     }
 

@@ -19,6 +19,7 @@ public final class FormClient {
     private static final String FOLDER = "models/formed";
 
     public static void init(IEventBus modBus) {
+        com.cybersicilian.exile_core.ui.client.machine.MachinePanelScreen.install();   // machine panels (#2552)
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerBlockEntityRenderer(FormRegistry.MASTER_BE.get(), FormedMasterRenderer::new));
         modBus.addListener((ModelEvent.RegisterAdditional e) -> Minecraft.getInstance().getResourceManager()

@@ -51,6 +51,7 @@ public final class FormRegistry {
         BLOCK_ENTITIES.register(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FormTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener(FormEvents::onRightClickBlock);
+        com.cybersicilian.exile_core.multiblock.panel.MachinePanels.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.multiblock.form.client.FormClient.init(modBus);
     }
 }

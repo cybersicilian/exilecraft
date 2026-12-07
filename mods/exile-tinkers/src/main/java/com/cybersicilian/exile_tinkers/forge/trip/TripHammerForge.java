@@ -7,6 +7,11 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.forge.Forge;
 import com.cybersicilian.exile_tinkers.forge.ForgeEvents;
@@ -15,6 +20,7 @@ import com.cybersicilian.exile_tinkers.forge.Heat;
 import com.cybersicilian.exile_tinkers.forge.Smith;
 import com.cybersicilian.exile_tinkers.forge.Work;
 import com.cybersicilian.exile_tinkers.forge.WorkpieceBlockEntity;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -47,12 +53,19 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * <p>Client: {@link FormedMachine#data()} holds {@code arm} (degrees the head is raised at the top of a lift, 0 at
  * rest), {@code period} (ticks per blow, 0 when still) and {@code struck} (game time of the last blow); the arm model
  * ({@code exile_core:formed/trip_hammer_forge_arm}) is drawn at {@code arm * min(1, (time - struck) / period)}.
+ *
+ * <p>Panel (#2552): the shaft carries the machine's plate (heat and drive speed, seen by everyone near) and an empty
+ * hand on it opens the panel ({@link TripHammerPanel}). Its settings drive the hammer: Hold, or the redstone rule, stops
+ * it; pace strikes every cam turn or every second one. Speed upgrades against the frame shorten the cam's period (read
+ * every {@link #UPGRADE_TICKS} into {@code work_time}). The Record counts blows struck.
  */
 @EventBusSubscriber(modid = ExileTinkers.MODID, bus = EventBusSubscriber.Bus.MOD)
-public final class TripHammerForge implements FormedBehaviour {
+public final class TripHammerForge implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("exile_core", "trip_hammer_forge");
     public static final String FORGE = "forge", BELLOWS = "bellows", SHAFT = "shaft";
-    public static final String ARM = "arm", PERIOD = "period", STRUCK = "struck";
+    public static final String ARM = "arm", PERIOD = "period", STRUCK = "struck", WORK_TIME = "work_time";
+    /** How often the upgrades against the frame are read again. */
+    static final int UPGRADE_TICKS = 100;
     /** How far the head rises at the top of a lift, in degrees about the helve's pin. */
     static final float RAISE = 20f;
     /** How near a smith must stand to guide the piece. */
@@ -102,7 +115,9 @@ public final class TripHammerForge implements FormedBehaviour {
     public void serverTick(FormedMachine machine) {
         CompoundTag data = machine.data();
         long now = machine.level().getGameTime();
-        int period = period(speed(machine));
+        if (Math.floorMod(now, UPGRADE_TICKS) == 0) data.putDouble(WORK_TIME, MachinePanels.upgrades(machine).stats().workTime());
+        int period = MachineSettings.running(machine)
+                ? period(speed(machine), MachineSettings.get(machine, TripHammerPanel.PACE) + 1, workTime(data)) : 0;
         if (period != data.getInt(PERIOD)) {   // started, stopped or changed pace: the lift starts over
             data.putInt(PERIOD, period);
             data.putFloat(ARM, period > 0 ? RAISE : 0f);
@@ -120,13 +135,23 @@ public final class TripHammerForge implements FormedBehaviour {
 
     /** Ticks per blow at this speed; 0 when still. Never faster than a hand can follow the piece. */
     static int period(float rpm) {
-        return rpm <= 0f ? 0 : Math.max(WorkpieceBlockEntity.STRIKE_TICKS, Math.round(TICKS_PER_MINUTE / rpm));
+        return period(rpm, 1, 1.0);
+    }
+
+    /** Ticks per blow striking every {@code turns} cam turns, the period scaled by the upgrades' {@code workTime}. */
+    static int period(float rpm, int turns, double workTime) {
+        if (rpm <= 0f) return 0;
+        return Math.max(WorkpieceBlockEntity.STRIKE_TICKS, (int) Math.round(TICKS_PER_MINUTE / rpm * turns * workTime));
+    }
+
+    private static double workTime(CompoundTag data) {
+        return data.contains(WORK_TIME) ? Math.max(0.1, data.getDouble(WORK_TIME)) : 1.0;
     }
 
     /** One blow on the piece lying on the anvil in front of the hearth, if a smith is there to guide it. */
     private static void strike(FormedMachine machine, long now) {
         Level level = machine.level();
-        BlockPos at = machine.controllerPos().offset(turned(0, 1, machine.rotation()));
+        BlockPos at = anvil(machine);
         if (!(level.getBlockEntity(at) instanceof WorkpieceBlockEntity piece)) {
             return;
         }
@@ -139,12 +164,13 @@ public final class TripHammerForge implements FormedBehaviour {
         int[] pixel = DrawGrid.bestBlow(work.draw());
         Player near = level.getNearestPlayer(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, SMITH_REACH,
                 EntitySelector.NO_SPECTATORS);
-        if (pixel != null && near instanceof ServerPlayer smith) {
-            piece.blow(smith, pixel[0], pixel[1], now);
+        if (pixel != null && near instanceof ServerPlayer smith
+                && piece.blow(smith, pixel[0], pixel[1], now) != WorkpieceBlockEntity.Strike.NONE) {
+            MachineRecord.add(machine, 1);
         }
     }
 
-    private static boolean workable(ItemStack metal, ForgeTable.Metal kind, long now) {
+    static boolean workable(ItemStack metal, ForgeTable.Metal kind, long now) {
         return kind.coldWork() || Heat.of(metal, now) >= kind.workTemp();
     }
 
@@ -174,11 +200,43 @@ public final class TripHammerForge implements FormedBehaviour {
         return speed(machine) > 0f ? HeatLevel.HOT : HeatLevel.FIRE;
     }
 
+    /** Where the anvil stands: in front of the hearth, outside the frame. */
+    static BlockPos anvil(FormedMachine machine) {
+        return machine.controllerPos().offset(turned(0, 1, machine.rotation()));
+    }
+
+    /** The block feeding the shaft from behind. */
+    static BlockPos drive(FormedMachine machine) {
+        return machine.controllerPos().offset(turned(0, -1, machine.rotation()));
+    }
+
+    /** The hearth's cell. */
+    static BlockPos hearthPos(FormedMachine machine) {
+        return machine.layout().cellsOf(FORGE).stream().findFirst().map(machine::worldPos).orElse(machine.controllerPos());
+    }
+
     /** The drive's speed: at the shaft cell, or at the block feeding it from behind (the frame's shaft may be a part). */
     static float speed(FormedMachine machine) {
         BlockPos shaft = machine.controllerPos();
-        return KineticSpeed.fastest(machine.level(), shaft, shaft.offset(turned(0, -1, machine.rotation())));
+        return KineticSpeed.fastest(machine.level(), shaft, drive(machine));
     }
+
+    // ---- Panel and plate (#2552; TripHammerPanel) ----------------------------------------------------------
+
+    @Override
+    public List<MachinePanel.Gauge> gauges(FormedMachine machine) { return TripHammerPanel.gauges(machine); }
+
+    @Override
+    public MachinePanel.State state(FormedMachine machine) { return TripHammerPanel.state(machine); }
+
+    @Override
+    public MachinePanel.Flow flow(FormedMachine machine) { return TripHammerPanel.flow(machine); }
+
+    @Override
+    public MachinePanel.Recipe recipe(FormedMachine machine) { return TripHammerPanel.recipe(machine); }
+
+    @Override
+    public List<MachineSettings.Def> settings() { return TripHammerPanel.SETTINGS; }
 
     /** A pattern offset (front to the south) turned {@code rotation} quarter turns clockwise, as the pattern turns. */
     static BlockPos turned(int dx, int dz, int rotation) {

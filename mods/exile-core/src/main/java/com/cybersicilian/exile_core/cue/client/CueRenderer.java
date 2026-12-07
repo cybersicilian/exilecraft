@@ -139,8 +139,8 @@ public final class CueRenderer {
         dial(pose, buffers, mc, s.tint(), s.items(), age, shown);
     }
 
-    /** The dial for any reading: a click glance or a tell at rest (TellRenderer). */
-    static void dial(PoseStack pose, MultiBufferSource buffers, Minecraft mc, int tint, List<ItemStack> items, long age, float shown) {
+    /** The dial for any reading: a click glance, a tell at rest (TellRenderer), a machine's plate (MachinePlate). */
+    public static void dial(PoseStack pose, MultiBufferSource buffers, Minecraft mc, int tint, List<ItemStack> items, long age, float shown) {
         // the needle settles on its value over a third of a second, like a gauge (Live.needle)
         VertexConsumer v = buffers.getBuffer(RenderType.debugQuads());
         Matrix4f m = pose.last().pose();
@@ -168,7 +168,7 @@ public final class CueRenderer {
     }
 
     /** A flat annulus from {@code inner} to {@code outer}, between turns {@code from} and {@code to} (0 at the top, clockwise). */
-    static void ring(VertexConsumer v, Matrix4f m, float inner, float outer, int argb, float from, float to, int steps) {
+    public static void ring(VertexConsumer v, Matrix4f m, float inner, float outer, int argb, float from, float to, int steps) {
         float a = (argb >>> 24) / 255f, r = (argb >> 16 & 0xFF) / 255f, g = (argb >> 8 & 0xFF) / 255f, b = (argb & 0xFF) / 255f;
         for (int i = 0; i < steps; i++) {
             float t0 = Mth.lerp(i / (float) steps, from, to) * Mth.TWO_PI;

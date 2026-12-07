@@ -43,7 +43,10 @@ defines.** Rooms stay rooms, hand-work stays one block, and IE keeps forming its
 4. **Point at the part.** A use on the formed machine goes to the part under the crosshair. Its pattern key names the
    part, through the Part kit (`part/`, #1842). The step files' `part` field (`exile/station_steps`, docs/
    crafting-stations.md) is the same name, so a player, a townsperson and the Spacetime simulation drive the same
-   parts. No sneak modes.
+   parts. No sneak modes. The form block's `"control"` key (`"control": "shaft"`, or `{ "part": "shaft", "face":
+   "south" }`) names the control part: its first cell carries the machine's plate (gauges in the world, everyone near
+   sees them), and an empty hand on that cell opens the machine panel (`multiblock/panel/`, `ui/client/machine/`,
+   #2552). The machine's behaviour fills the panel by implementing `MachinePanelSource`.
 5. **Break to unform.** Breaking any part gives back every frame block except the one broken, which drops. This is
    IE's rule, so nothing is lost.
 6. **Soft gates hold.** A tier-4 station whose shape is unformed or broken works as tier 3 (crafting-stations.md
