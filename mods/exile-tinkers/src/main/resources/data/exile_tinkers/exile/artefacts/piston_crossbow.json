@@ -1,0 +1,8 @@
+{
+  "item": "exile_tinkers:piston_crossbow",
+  "act": 3,
+  "archetype": "ranged",
+  "source": "buy",
+  "seller": "exile_legends:emporium",
+  "price": 1700
+}

@@ -1,0 +1,8 @@
+{
+  "item": "exile_tinkers:eye_shard_knives",
+  "act": 2,
+  "archetype": "ranged",
+  "source": "buy",
+  "seller": "exile_legends:emporium",
+  "price": 1100
+}

@@ -1,0 +1,8 @@
+{
+  "item": "exile_tinkers:gong_staff",
+  "act": 1,
+  "archetype": "magic",
+  "source": "buy",
+  "seller": "exile_legends:emporium",
+  "price": 750
+}

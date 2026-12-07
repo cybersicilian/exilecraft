@@ -298,13 +298,13 @@
         "copper"
       ],
       "artefacts": {
-        "melee": 0,
-        "ranged": 0,
-        "magic": 0,
-        "summoning": 0
+        "melee": 3,
+        "ranged": 3,
+        "magic": 3,
+        "summoning": 3
       },
       "prefab_weapons": 1,
-      "artefacts_short": 12
+      "artefacts_short": 0
     },
     {
       "act": 1,
@@ -320,13 +320,13 @@
         "slimesteel"
       ],
       "artefacts": {
-        "melee": 0,
-        "ranged": 0,
-        "magic": 0,
-        "summoning": 0
+        "melee": 3,
+        "ranged": 3,
+        "magic": 3,
+        "summoning": 3
       },
       "prefab_weapons": 4,
-      "artefacts_short": 12
+      "artefacts_short": 0
     },
     {
       "act": 2,
@@ -344,13 +344,13 @@
         "silver"
       ],
       "artefacts": {
-        "melee": 0,
-        "ranged": 0,
-        "magic": 0,
-        "summoning": 0
+        "melee": 3,
+        "ranged": 3,
+        "magic": 3,
+        "summoning": 3
       },
       "prefab_weapons": 0,
-      "artefacts_short": 12
+      "artefacts_short": 0
     },
     {
       "act": 3,
@@ -363,13 +363,13 @@
         "bronze"
       ],
       "artefacts": {
-        "melee": 0,
-        "ranged": 0,
-        "magic": 0,
-        "summoning": 0
+        "melee": 3,
+        "ranged": 3,
+        "magic": 3,
+        "summoning": 3
       },
       "prefab_weapons": 0,
-      "artefacts_short": 12
+      "artefacts_short": 0
     },
     {
       "act": 4,
@@ -387,13 +387,13 @@
         "steeleaf"
       ],
       "artefacts": {
-        "melee": 0,
-        "ranged": 0,
-        "magic": 0,
-        "summoning": 0
+        "melee": 3,
+        "ranged": 3,
+        "magic": 3,
+        "summoning": 3
       },
       "prefab_weapons": 0,
-      "artefacts_short": 12
+      "artefacts_short": 0
     },
     {
       "act": 5,
@@ -417,13 +417,13 @@
         "queens_slime"
       ],
       "artefacts": {
-        "melee": 0,
-        "ranged": 0,
-        "magic": 0,
-        "summoning": 0
+        "melee": 3,
+        "ranged": 3,
+        "magic": 3,
+        "summoning": 3
       },
       "prefab_weapons": 0,
-      "artefacts_short": 12
+      "artefacts_short": 0
     },
     {
       "act": 6,
@@ -432,13 +432,13 @@
       ],
       "armour_materials": [],
       "artefacts": {
-        "melee": 0,
-        "ranged": 0,
-        "magic": 0,
-        "summoning": 0
+        "melee": 3,
+        "ranged": 3,
+        "magic": 3,
+        "summoning": 3
       },
       "prefab_weapons": 0,
-      "artefacts_short": 12
+      "artefacts_short": 0
     },
     {
       "act": 7,
@@ -448,13 +448,13 @@
       ],
       "armour_materials": [],
       "artefacts": {
-        "melee": 0,
-        "ranged": 0,
-        "magic": 0,
-        "summoning": 0
+        "melee": 3,
+        "ranged": 3,
+        "magic": 3,
+        "summoning": 3
       },
       "prefab_weapons": 0,
-      "artefacts_short": 12
+      "artefacts_short": 0
     },
     {
       "act": 8,
@@ -466,13 +466,13 @@
         "osmium"
       ],
       "artefacts": {
-        "melee": 0,
-        "ranged": 0,
-        "magic": 0,
-        "summoning": 0
+        "melee": 3,
+        "ranged": 3,
+        "magic": 3,
+        "summoning": 3
       },
       "prefab_weapons": 0,
-      "artefacts_short": 12
+      "artefacts_short": 0
     },
     {
       "act": 9,
@@ -485,33 +485,33 @@
         "moonhorn"
       ],
       "artefacts": {
-        "melee": 0,
-        "ranged": 0,
-        "magic": 0,
-        "summoning": 0
+        "melee": 3,
+        "ranged": 3,
+        "magic": 3,
+        "summoning": 3
       },
       "prefab_weapons": 0,
-      "artefacts_short": 12
+      "artefacts_short": 0
     },
     {
       "act": 10,
       "weapon_materials": [],
       "armour_materials": [],
       "artefacts": {
-        "melee": 0,
-        "ranged": 0,
-        "magic": 0,
-        "summoning": 0
+        "melee": 3,
+        "ranged": 3,
+        "magic": 3,
+        "summoning": 3
       },
       "prefab_weapons": 0,
-      "artefacts_short": 12
+      "artefacts_short": 0
     }
   ],
   "totals": {
     "hostile": 349,
     "hostile_short_of_total": 51,
     "presence_short": 171,
-    "artefacts_short": 132,
+    "artefacts_short": 0,
     "acts_without_weapon_material": [
       10
     ],

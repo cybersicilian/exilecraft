@@ -1,0 +1,7 @@
+{
+  "item": "exile_tinkers:lightning_rod_crossbow",
+  "act": 10,
+  "archetype": "ranged",
+  "source": "craft",
+  "plan": "exile_tinkers:lightning_rod_crossbow"
+}
