@@ -75,8 +75,12 @@ blast furnace (heat), kiln hatch (fill, then progress once lit), pit kiln (fuel,
 appliances, charcoal pit (progress) and crucible (fill). The client (`cue/client/TellRenderer`) draws the dial on the
 left and the steel verb mark (`cue/verb/*.png`, `tools/cue/verb_drafts/`) on the right, pops in and out, lingers 0.9 s
 past the last reading, and steps aside while a click glance or refusal stands at the same block. Steel says "do this",
-brass says "it won't". Still open on #2541: a look in game, and the FUEL mark, which reads more like an eject sign than a
-flame at 16 px.
+brass says "it won't". Three more since: the cook's table (progress, with the dish), the clay mould (heat while it
+cools, then TAKE the casting; ADD a crucible while empty) and the forging anvil's workpiece (heat toward working heat,
+then WORK with a hammer; no mark while too cold), each with a slip line. The other `Cue.glance` callers glance from a
+block class, a multiblock controller, an item or an event, so their state isn't on the looked-at block entity; they
+want a block-level or controller tell (#2624). Still open on #2541: a look in game, and the FUEL mark, which reads more like an eject sign
+than a flame at 16 px.
 
 ## Layer 3, landed (2026-12-07, not compiled)
 

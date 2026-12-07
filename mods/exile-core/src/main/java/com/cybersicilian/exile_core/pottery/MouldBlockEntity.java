@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.work.Step;
+import java.util.List;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -17,6 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -28,7 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * or an ingot) is fixed when the metal goes in, so a reload can't change it. Freeing the casting breaks the mould.
  */
 @KeepsState.Exempt("A one-use mould; breaking it returns the empty mould or the cooled cast.")
-public class MouldBlockEntity extends BlockEntity {
+public class MouldBlockEntity extends BlockEntity implements Tell {
     /** Twin Cast (Smithing 40, #2421): one pour of twice the metal casts two parts at once. */
     public static final String TWIN_CAST = "smithing.twin_cast";
 
@@ -53,6 +57,27 @@ public class MouldBlockEntity extends BlockEntity {
 
     /** 1 just poured, 0 cold. */
     public float heat() { return coolTotal <= 0 ? 0f : (float) coolLeft / coolTotal; }
+
+    /** Read at rest while a player looks (cue/Tell, #2541): the cooling dial with the casting in its face. */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        return hot() ? Tell.Dial.of(Cue.Gauge.HEAT, heat(), cast) : null;
+    }
+
+    /** Empty: pour metal in from a crucible. Hot: wait for it to cool. Cold: break it open and take the casting. */
+    @Override
+    public @Nullable Step next() {
+        if (hot()) return new Step.Wait(coolLeft);
+        if (!empty()) return new Step.Take(cast.copy());
+        if (PotteryTables.anyCasting(getBlockState().getBlock().asItem()) == null) return null;
+        return Step.Load.of("metal", s -> s.has(PotteryRegistry.MOLTEN.get()),
+                new ItemStack(PotteryRegistry.CRUCIBLE.get()));
+    }
+
+    @Override
+    public List<Tell.Figure> figures() {
+        return hot() ? List.of(Tell.Figure.of(Tell.Figure.TIME, Items.CLOCK, Tell.Figure.time(coolLeft))) : List.of();
+    }
 
     /** Pours from a crucible stack held in hand; returns true when metal went in. */
     public boolean pour(ServerPlayer player, ItemStack crucible) {

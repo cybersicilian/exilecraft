@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.work.Step;
@@ -63,7 +64,7 @@ import com.cybersicilian.exile_core.workshop.WorkshopRack;
  * dish waits on the table, stamped with the grade of the worker's Cooking level, until the worker takes it.
  */
 public final class CooksTableBlockEntity extends BlockEntity implements KeepsState, RackHost, Workable.Station, Moves, Shows,
-        MachineHost.Hosted {
+        MachineHost.Hosted, Tell {
     public static final int KNIFE = 0;
     @Nullable private ResourceLocation shown;
     @Nullable private ResourceLocation cooking;
@@ -196,6 +197,20 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         WorkshopRecipes.Recipe r = shown == null ? null : KitchenRecipes.INSTANCE.get(shown);
         if (r == null) openRack(player);
         else start(Worker.of(player), r);
+    }
+
+    /** Read at rest while a player looks (cue/Tell, #2541): the cooking dial with the dish in its face. */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        WorkshopRecipes.Recipe r = cooking == null ? null : KitchenRecipes.INSTANCE.get(cooking);
+        return r == null ? null : Tell.Dial.of(Cue.Gauge.PROGRESS, 1.0 - ticksLeft / (double) Math.max(1, ticksTotal),
+                r.result());
+    }
+
+    @Override
+    public List<Tell.Figure> figures() {
+        return cooking == null ? List.of()
+                : List.of(Tell.Figure.of(Tell.Figure.TIME, net.minecraft.world.item.Items.CLOCK, Tell.Figure.time(ticksLeft)));
     }
 
     /** Busy cooking (the dial shows), or a townsperson's dish is waiting (the player takes it). */

@@ -6,7 +6,9 @@ import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.forging.Temper;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
@@ -26,6 +28,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -40,7 +43,7 @@ import org.jetbrains.annotations.Nullable;
  * renderer.
  */
 @KeepsState.Exempt("A worksite: metal laid on an anvil; breaking it drops the metal with its work.")
-public class WorkpieceBlockEntity extends BlockEntity {
+public class WorkpieceBlockEntity extends BlockEntity implements Tell {
     /** Ticks between blows: holding use repeats every 4, so a held hammer rings every other repeat. */
     public static final int STRIKE_TICKS = 8;
 
@@ -274,6 +277,49 @@ public class WorkpieceBlockEntity extends BlockEntity {
         if (!player.getInventory().add(stack)) {
             player.drop(stack, false);
         }
+    }
+
+    /**
+     * Read at rest while a player looks (cue/Tell, #2541): the heat dial, full once the metal is hot enough to work,
+     * with the part being drawn (or the metal) in its face; the click glance adds the drawn-work dial beside it.
+     */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        if (level == null || piece.isEmpty()) {
+            return null;
+        }
+        Optional<ForgeTable.Metal> metal = ForgeTable.metalFor(piece);
+        if (metal.isEmpty()) {
+            return null;
+        }
+        ItemStack face = shown().isEmpty() ? piece : shown();
+        return Tell.Dial.of(Cue.Gauge.HEAT, Heat.workShare(Heat.of(piece, level.getGameTime()), metal.get().workTemp()), face);
+    }
+
+    /** Hot enough to work (or a metal that takes cold work): strike it with a hammer. Too cold: nothing to do here. */
+    @Override
+    public @Nullable Step next() {
+        Optional<ForgeTable.Metal> metal = ForgeTable.metalFor(piece);
+        if (level == null || metal.isEmpty()) {
+            return null;
+        }
+        boolean hot = Heat.of(piece, level.getGameTime()) >= metal.get().workTemp();
+        return hot || metal.get().coldWork() ? new Step.Stroke(s -> s.is(Forge.HAMMERS), hammer()) : null;
+    }
+
+    /** A hammer for the WORK mark's ghost: the first in the hammers tag (an empty ghost would read as bare hands). */
+    private static List<ItemStack> hammer() {
+        return BuiltInRegistries.ITEM.getTag(Forge.HAMMERS).flatMap(set -> set.stream().findFirst())
+                .map(h -> List.of(new ItemStack(h))).orElse(List.of());
+    }
+
+    @Override
+    public List<Tell.Figure> figures() {
+        if (level == null || piece.isEmpty()) {
+            return List.of();
+        }
+        long celsius = Math.round(Heat.of(piece, level.getGameTime()));
+        return List.of(Tell.Figure.of(Tell.Figure.HEAT, Items.BLAZE_POWDER, String.format("%,d \u00b0C", celsius)));
     }
 
     /** Show heat relative to working temperature and drawn work as separate, adjacent dials. */
