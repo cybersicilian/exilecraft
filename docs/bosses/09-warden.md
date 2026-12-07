@@ -226,8 +226,8 @@ Built from the fight's own parts: noise, the sniff animation, the fight-block tr
 
 **Group size** (tuned for four):
 
-- **Four** (as written): health 2200 at level 52 times Exile Core's curve.
-- **One:** health x1. No one to pass the noise to, so decoys carry it: the bell recharges in 120 ticks, projectile
+- **Four:** health 2200 solo base at level 52 times Exile Core's curve, x3.25 for four.
+- **One:** health x1 (the base). No one to pass the noise to, so decoys carry it: the bell recharges in 120 ticks, projectile
   decoys are 40, and the Listen's frustrated window is 100 ticks. Buds cap at 1 and 2.
 - **Eight:** health x6.25. Buds cap at 3 and 6. In phase 2 a second Triple Lance locks 30 ticks after the first on the
   second-loudest player, and only players over 30 noise leave Sound Marks, so the floor stays readable.

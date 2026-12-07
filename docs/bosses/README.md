@@ -56,6 +56,25 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 10 Afterlight | The Archon | new (#182) | Choose where you'll be put back on his Count | Thin artificer wearing the twelfth pod's shell | [22](22-archon.md) |
 | 10 Recurrence | The Recurrence | built (rush) | Every boss in ladder order | None (boss rush) | none |
 
+### Boss health: one convention (2026-12-06, #2254)
+
+**Every boss plan states its health as the solo base**: one player in the fight, before Exile Core's monster-level
+multiplier. Code scales it for the group by `Scaling.partyHealthFactor`, 1 + 0.75(n - 1), counting players within 48
+blocks (`AttackDirector`, `PartyScaling.scale`): x1 solo, x1.75 for two, x3.25 for four, x6.25 for eight, never lowered
+mid-fight. A plan may add the four-player figure in brackets as a read-out, always as the solo base x3.25, and says so
+(for example Ring "1000 solo, 3250 four"). A plan that quotes only a four-player number is wrong until it is divided
+by 3.25. Ian has not ruled, so this is the default that matches the code and most plans; the call is recorded in
+[DESIGN-CALLS](../progression/DESIGN-CALLS.md) (Boss health convention).
+
+Data that follows the roster (what exists as of 2026-12-06; the rest waits on its entity or core item being built, since
+a tag or share naming an unregistered entity or item would fail to load):
+
+| Data | Lists now | Waits on |
+| --- | --- | --- |
+| `exile/boss_ladder/frontier.json` (Reckoning Board) | every ladder boss through Act 10, with the Act 9 trio as Sapper Leviathan, Crane Foreman, Iron Harrier (#2080) | nothing; unregistered rungs stay off the board |
+| `#exile_core:boss_fights` | Ring, Keeper, Regent, Orrery, Matriarch, Vohr | Kaplan, Wither and Dragon (#2078); the Selenarch, once its fight entity opts in; the trio and the rest as built |
+| `exile/boss_shares/` | Ring, Keeper, Regent, Orrery, Selenarch (Frontier); Slider, Sun Spirit, Valkyrie Queen (Aether pack) | Matriarch (her Splinter Core item is unbuilt), Mossback, Vohr, Kaplan and the trio (cores renamed `leviathan_core`, `foreman_core`, `harrier_core`, unbuilt) |
+
 ## Cross-boss review
 
 ### Collisions and breaks (all fifteen fixes are applied in the plans; this is the record)

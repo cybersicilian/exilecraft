@@ -59,9 +59,9 @@ booted.
   Mining 1, the Peddler at 16 copper, 2 a day.
 - **Status:** Acts 0-7 tabs live; Act 8 has 14 required; Act 9 keys 3 nodes on unbuilt content; Act 10 is mostly
   unbuilt (#1076, #1074, #52, #736, #558).
-- **Discrepancy:** the Act 9 bosses were renamed on 2026-12-03 (Leviathan, Foreman, Harrier), but README L77, the
-  acts-8-10 tab ids (`siege_loom`, `cannon_walker`, `drill_abbot`) and the Concord Engine (#2074) still say Loom,
-  Walker and Abbot.
+- **Discrepancy:** the Act 9 bosses were renamed on 2026-12-03 (Leviathan, Foreman, Harrier); README L77 and the
+  tab and advancement ids follow the new names since #2080. The Concord Engine (#2074) still couples the old trio
+  until it is re-planned.
 
 ## 2. Advancements (record only)
 

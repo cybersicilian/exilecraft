@@ -218,7 +218,7 @@ seconds and watching all eight plates burst open is the payoff the fight is buil
   the swallow, so the fan and the starfall never come together. The fan's 25 ticks are enough to step out of the
   drawn lanes. Each clinging gleamlet dies in 3 hits. The 160-tick timer leaves about 100 ticks of cutting after
   the clingers die.
-- **One player:** health is scaled down (×1/3.25 of the four-player value). The captive cuts themselves out, since
+- **One player:** health is the solo base (1/3.25 of the four-player value). The captive cuts themselves out, since
   their hits count 1.5× and the cradle is 3% of the solo pool. Plunge pairs become a plunge followed by a fan. The
   gleamlet cap is 3 and starfall comes down on 1 ring.
 - **Eight players:** health ×1.92 of the four-player value. Still one captive at a time, but swallows come every

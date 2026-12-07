@@ -352,8 +352,8 @@ All under `exile_frontier:entity.thrummother.*` unless noted.
   - `HabitTracker`: a per-player record of the habits Hollow counters read.
   The Ring, Regent, Keeper and Orrery could move onto these later.
 - **Numbers (first draft, set in playtest):**
-  - Health 520 for four players at Standard, which sits between the built Ring (320) and Keeper (900). That is 160
-    solo and 1,000 for eight through `BossScaling`.
+  - Health: solo base 160, so 520 for four players at Standard (x3.25) and 1,000 for eight through `BossScaling`; the
+    four-player figure sits between the Ring's old 320 and the Keeper (900).
   - For six or more players, a dance splits the swarm into two strikes, one run after the other.
   - Armor 4.
   - The rest stays as in the tables.

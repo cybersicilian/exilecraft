@@ -15,10 +15,12 @@ Part of the [master list](../README.md); the format is in its README. EF is
    multiplier"; in game the numbers are raw. Every "on-band" claim is therefore unverified.
 2. **Boss HP in code is the solo figure.** `EF/boss/AttackDirector` calls `PartyScaling.scale(boss,
    Scaling.partyHealthFactor(players))` = 1 + 0.75(n-1): x3.25 at four, counted within 48 blocks, never lowered. Some
-   plans state four-player figures (Thrummother `04:355`; the Matriarch plan's "four players: 650" against 360 solo in
-   code, 1,170 at four). One convention is needed.
-3. **Boss data lags the roster.** `data/exile_frontier/exile/boss_ladder/frontier.json` still lists `siege_loom`,
-   `cannon_walker`, `drill_abbot` at Act 9 (replaced 2026-12-03 by Sapper Leviathan, Crane Foreman, Iron Harrier).
+   plans stated four-player figures (Thrummother, Mossback, the Matriarch's "650 for four" against 360 solo in code).
+   **Settled 2026-12-06 (#2254):** every plan states the solo base, with x3.25 for four as a read-out
+   (`docs/bosses/README.md` § Boss health: one convention); those plans now lead with their solo figure.
+3. **Boss data lags the roster.** The Act 9 ids were renamed to Sapper Leviathan, Crane Foreman and Iron Harrier in the
+   boss ladder, tabs and advancements (#2080); the table in `docs/bosses/README.md` lists what each tag and share file
+   holds and what it waits on.
    `#exile_core:boss_fights` lists the Ring, Keeper, Regent, Orrery, Matriarch and Vohr; Kaplan, the Wither and the
    Dragon wait (#2078). `boss_shares/` exists only for the Keeper, Orrery, Regent and Ring.
 4. **No DPS or time-to-kill ladder exists.** The fight-length bands below are the only time targets; `/exile trial`

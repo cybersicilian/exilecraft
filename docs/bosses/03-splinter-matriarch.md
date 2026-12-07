@@ -415,7 +415,7 @@ ticks and returns its item; killing N fragments in the shatter removes N × 0.5%
 lands three attacks in 20 ticks over a 6000-tick soak with four fake players; no telegraph in the data file is under
 20 ticks; phase three only in Dissonant; Hollow straddle after the first drop; reset after 200 ticks alone.
 
-**Scaling.** Four players: 650 health raw (before Exile Core's level multiplier, ×1.62 at level 12). One player:
+**Scaling.** Solo base 200 health raw (before Exile Core's level multiplier, ×1.62 at level 12), so 650 for four players (code holds 360 solo, 1,170 for four; tuned in playtest). One player:
 200, brood cap three, converge and volley on the one player, two attacks never land within 30 ticks. Eight: 1250
 (×6.25), eight strands, two converge marks at least 8 blocks apart, two volley targets, brood cap eight. Pegs stay at
 6% of her max health, so they scale with her.
