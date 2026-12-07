@@ -7639,3 +7639,17 @@ Plan in [balance.md](balance.md). Four cards:
    they are craftable, are subject to the quality system"). Crafted Artefacts take the parts' grades and fit; found
    or bought ones roll a legendary grade. Agent defaults: a server registry with a stack id, duplicates removed, graves
    as usual, a lost Artefact returns to its source after 7 in-game days; today's five prefab weapons stay prefabs.
+
+## Streamlining merges (2026-12-06, #2490; Ian: "Do all the merges")
+
+Agent defaults made while merging systems; each can be overturned.
+
+1. **One regard rule (M3).** Every standing moves by `Regard` (libs/exile-rules `regard`): a deed's delta, good deeds
+   grown by warmth, a point a day back toward rest, the same levels and price factor. A townsperson's regard for a
+   character stays on the townsperson; a town's standing with a faction stays Legends' `FactionStandings` (its tiers,
+   gift allowance and locks are its own). Everything a character holds toward a faction, house or figure is a row of
+   Core's `RegardLedger`: #2112 and #2314 build there. Crime heat is not regard.
+2. **One ask model (M4, #1847).** Every quest giver's asks are `Ask` records through Core's `Asks`, which alone sets the
+   "!" and "?" marks. Party credit, decided once: bounties, hunts and undertakings credit the whole party (Ian's card of
+   2026-12-02: party shares "Questlines and bounties"); goods handed in (relief, deliveries, errands, commissions,
+   callings) credit whoever handed them.

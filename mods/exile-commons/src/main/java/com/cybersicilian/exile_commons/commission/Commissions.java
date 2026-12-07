@@ -3,7 +3,7 @@ package com.cybersicilian.exile_commons.commission;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.cue.Marks;
+import com.cybersicilian.exile.rules.ask.Ask;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
@@ -68,13 +68,20 @@ public final class Commissions extends SimpleJsonResourceReloadListener {
         return by(resident).stream().filter(e -> !done.isDone(town.settlement.id, e.getKey())).toList();
     }
 
-    /** "!" while a brief is open, "?" when the player carries a photo that meets one. */
-    public static Marks.Mark mark(ServerPlayer player, SettlementData.Town town, ResourceLocation resident) {
-        List<Map.Entry<ResourceLocation, Commission>> open = open(player.serverLevel(), town, resident);
-        if (open.isEmpty()) return Marks.Mark.NONE;
-        boolean ready = player.getInventory().contains(s -> photos.apply(s)
-                .filter(photo -> open.stream().anyMatch(e -> e.getValue().missing(photo).isEmpty())).isPresent());
-        return ready ? Marks.Mark.READY : Marks.Mark.OFFER;
+    /**
+     * A specialist's open briefs as asks (#2490 M4): one {@link Ask.Kind#COMMISSION} each, so the mark over their head
+     * is Exile Core's {@code Asks}' ("!" while one is open, "?" with a photo that meets it, {@link #meets}).
+     */
+    public static List<Ask> asks(ServerLevel level, SettlementData.Town town, ResourceLocation resident, java.util.UUID giver) {
+        return open(level, town, resident).stream().map(e -> new Ask(Ask.Kind.COMMISSION, e.getKey().toString(), giver,
+                town.settlement.id, e.getKey().toString(), 1, 0, Long.MAX_VALUE)).toList();
+    }
+
+    /** Whether {@code player} carries a survey photo that meets the brief {@code ask} stands for. */
+    public static boolean meets(ServerPlayer player, Ask ask) {
+        Commission c = all.get(ResourceLocation.parse(ask.want()));
+        return c != null && player.getInventory().contains(s -> photos.apply(s)
+                .filter(photo -> c.missing(photo).isEmpty()).isPresent());
     }
 
     /** The open briefs as a page; the line to say instead when all are done. */

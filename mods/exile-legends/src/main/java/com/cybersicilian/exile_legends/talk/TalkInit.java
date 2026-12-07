@@ -24,16 +24,20 @@ public final class TalkInit {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(TalkBook.INSTANCE));
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, TalkInit::onInteract);
         com.cybersicilian.exile_commons.world.TownTopics.register(TalkActions.IN_BOX);
-        com.cybersicilian.exile_core.cue.Marks.register(TalkInit::reeve);
+        com.cybersicilian.exile_core.ask.Asks.register(TalkInit::reeve);
     }
 
-    /** The reeve wears "!" while the town's board has an ask open (#1811); goods still go to the board. */
-    private static com.cybersicilian.exile_core.cue.Marks.Mark reeve(ServerPlayer player, net.minecraft.world.entity.Entity who) {
+    /**
+     * The reeve's board asks are the reeve's asks (#1811, #2490 M4): Exile Core's {@code Asks} marks the reeve "!" while
+     * one stands; goods still go to the board.
+     */
+    private static java.util.Collection<com.cybersicilian.exile.rules.ask.Ask> reeve(ServerPlayer player, net.minecraft.world.entity.Entity who) {
         net.minecraft.server.MinecraftServer server = player.server;
         com.cybersicilian.exile_legends.reeve.ReeveData data = com.cybersicilian.exile_legends.reeve.ReeveData.get(server);
-        boolean asks = com.cybersicilian.exile_legends.folk.Towns.find(server, who.getUUID()).map(f -> f.town().settlement.id)
-                .filter(town -> who.getUUID().equals(data.reeve(town)) && !data.open(town).isEmpty()).isPresent();
-        return asks ? com.cybersicilian.exile_core.cue.Marks.Mark.OFFER : com.cybersicilian.exile_core.cue.Marks.Mark.NONE;
+        return com.cybersicilian.exile_legends.folk.Towns.find(server, who.getUUID()).map(f -> f.town().settlement.id)
+                .filter(town -> who.getUUID().equals(data.reeve(town)))
+                .map(town -> data.open(town).stream().map(a -> a.asAsk(who.getUUID())).toList())
+                .orElse(java.util.List.of());
     }
 
     private static void onInteract(PlayerInteractEvent.EntityInteract e) {
