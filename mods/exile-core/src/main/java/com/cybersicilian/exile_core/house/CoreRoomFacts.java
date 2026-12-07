@@ -40,6 +40,7 @@ final class CoreRoomFacts {
         RoomFacts.register(CoreRoomFacts::grow);
         RoomFacts.register(CoreRoomFacts::clean);
         RoomFacts.register(CoreRoomFacts::workshops);
+        RoomFacts.register(PanelRoomFacts::add);   // what the room's machines are doing (#2454)
         RoomFacts.register(CoreRoomFacts::beds);
     }
 

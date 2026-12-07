@@ -6464,5 +6464,6 @@
   "exile_core.abattoir.panel.why.no_bin": "No bin: the barrel at the back is gone",
   "exile_core.abattoir.panel.why.bin_full": "Bin full: take the cuts",
   "exile_core.abattoir.panel.why.no_stock": "No stock: lead adult livestock in through the gate",
-  "exile_core.abattoir.panel.why.butchering": "Butchering"
+  "exile_core.abattoir.panel.why.butchering": "Butchering",
+  "exile_core/en_us.json": {"exile_core.room_card.machine": "%s: %s"}
 }

@@ -143,6 +143,10 @@ behind a screen and under F3.
   from the system that already judges it; the card has no rules of its own. Commons' (`room/CommonsRoomFacts`, #2454):
   the trades a town room seats (two to a room), how many of the kind its town counts (or that it does not count it
   yet), and what the type itself does (the market hall's Trading Post, a guardhouse's guards, a command post, a cell).
+- **Machines**: `house/PanelRoomFacts` gives each machine in the room that has a panel (a station's slate, the Cook's
+  Table, a workshop table, the carpenter's table, the smithy's anvil, a formed or IE machine) one line: its name and
+  its State band's why, green while it works, red when starved or blocked. At most four, found with
+  `MachinePanels.host` on the blocks the room's air touches. The card reads and the plate on the machine controls.
 - **Client**: `house/client/RoomPanel`.
 
 ## For other mods
