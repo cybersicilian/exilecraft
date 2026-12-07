@@ -1,0 +1,25 @@
+{
+  "_comment": "Soil N-P-K (#2501, #21; Exile Core soil/SoilFertility): each field soil's own nitrogen, phosphorus and potassium (0-1) and how much it recovers a day fallow; what crops draw each growth stage; what amendments put back. A crop grows each stage with the odds of its limiting nutrient against its demand, so a worked field wears out after a few harvests and comes back rested or amended. Figures are agent defaults (rule 10), recorded in DESIGN-CALLS.md. Unknown blocks and items (a mod not loaded) are skipped.",
+  "default_demand": [0.03, 0.02, 0.02],
+  "tree_demand": [0.02, 0.01, 0.03],
+  "soils": [
+    { "blocks": "minecraft:farmland", "base": [0.6, 0.6, 0.6], "recovery": 0.05 },
+    { "blocks": "immersive_weathering:loamy_farmland", "base": [0.8, 0.7, 0.7], "recovery": 0.06 },
+    { "blocks": "immersive_weathering:silty_farmland", "base": [0.7, 0.6, 0.5], "recovery": 0.05 },
+    { "blocks": "immersive_weathering:sandy_farmland", "base": [0.35, 0.4, 0.5], "recovery": 0.04 },
+    { "blocks": "immersive_weathering:earthen_clay_farmland", "base": [0.5, 0.8, 0.8], "recovery": 0.03 },
+    { "blocks": "#dynamictrees:rooty_soil", "base": [0.7, 0.6, 0.6], "recovery": 0.05 }
+  ],
+  "crops": [
+    { "blocks": "minecraft:wheat", "demand": [0.04, 0.02, 0.02] },
+    { "blocks": "minecraft:potatoes", "demand": [0.02, 0.02, 0.05] },
+    { "blocks": "minecraft:carrots", "demand": [0.02, 0.02, 0.04] },
+    { "blocks": "minecraft:beetroots", "demand": [0.03, 0.02, 0.04] },
+    { "blocks": ["minecraft:pumpkin_stem", "minecraft:melon_stem"], "demand": [0.02, 0.03, 0.03] }
+  ],
+  "amendments": [
+    { "items": "exile_core:night_soil", "add": [0.3, 0.15, 0.05], "radius": 0, "replaces_bonemeal": false },
+    { "items": "minecraft:bone_meal", "add": [0.0, 0.25, 0.0], "radius": 0, "replaces_bonemeal": false },
+    { "items": "createbiomass:mechanical_fertilizer", "add": [0.35, 0.35, 0.15], "radius": 1, "replaces_bonemeal": true }
+  ]
+}

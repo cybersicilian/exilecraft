@@ -7792,3 +7792,16 @@ Agent defaults made wiring the remaining importance 1-2 perks. Each changes play
 - **One extender, at Act 1.** An extender has no figure to grow, so three grades of it would be copies. How far extenders reach is set by the cores.
 - **A machine's grade is its act, raised by its cores** (`UpgradeSearch.grade`). An upgrade above the grade stands unlit and counts for nothing. An Act 1 kiln takes brass upgrades, not bronze ones or Oritech's addons, until a core in its frame raises its grade. Pack cores are brass (Act 1, quality 2), bronze (Act 3, quality 3) and cobalt (Act 5, quality 4). Oritech's cores keep their own qualities and take their ledger acts (7, 8, 9) as their grade. This gives cores a verb of their own: they raise the grade and extend the reach.
 - **The bloomery and kiln walls take no core**, because their walls must be brick or blast walls. These chamber machines stay at Act 1 grade unless a later change adds cores to their wall tags.
+
+## Soil N-P-K (2026-12-07, agent defaults, #2501)
+
+- **A soil slows a crop only when it is nearly spent.** Each growth stage rolls the limiting nutrient against the crop's demand (`SoilNutrients.growthFactor`), so a field grows at full pace until a nutrient falls below one stage's draw. Vanilla farmland (0.6 each) carries wheat (0.04 N a stage, 7 stages) for about two harvests before nitrogen runs out. Left fallow, a soil recovers toward its base by 0.05 a day, so about two weeks of rest restores a spent field. Figures are in `data/exile_core/exile/soil/default.json`.
+- **Immersive Weathering's farmlands each have a role.** Loam is richest and recovers fastest. Silt is middling. Sand is poor in nitrogen but drains, though drainage is not modelled yet. Earthen clay is rich in phosphorus and potassium but slow to recover. Rooty soil under Dynamic Trees uses the same model, with a tree's draw per unit of fertility it spends.
+- **Amendments:** night soil adds nitrogen and phosphorus and still does its half bone meal. Bone meal adds phosphorus and still grows the crop. Create: Biomass's mechanical fertilizer feeds the soil in a 3×3 and grows nothing, so it is the field-scale feed, not a second bone meal.
+- **The bee rows are re-tracked, not built.** The Microscope, Apid Library, bee genetics and gene lab rows point at #810 and #54, the one-genome work. The Royal Comb apiary gate points at #53, since its boss is not built.
+
+## The boiler's upgrades (2026-12-07, agent default, #2408)
+
+- **A boiler's speed is heat, its efficiency is water.** Create's boiler works at a heat level, capped by its size and its water. A speed upgrade against the tank raises the heat its heaters give, by its share (`1 / workTime - 1`) and by at least one level while any heater burns. Fewer burners reach a level; the size and water caps still hold.
+- **Efficiency lowers the water a level draws.** Each water sample counts as `1 / fuel` of itself, so a speed upgrade's own fuel cost raises the draw the same way. This covers both options the issue left open (one more heat level, or a lower water draw) with the kinds that already mean them.
+- **The footprint is the tank's box grown by one, at Act 2** (the steam engine's act). It is read every few seconds (`UpgradeWatch`), and a changed reading makes the boiler work out its heat again. `mixin/compat/create/BoilerUpgradesMixin`.

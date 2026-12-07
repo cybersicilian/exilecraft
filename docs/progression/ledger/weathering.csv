@@ -116,7 +116,7 @@ immersive_weathering,immersive_weathering:frost*,Frost and frosty plants and gla
 immersive_weathering,immersive_weathering:icicle,Icicle,block,0,Grows under eaves in the cold,,,,keep,none,,icicle_fire_resistance=false: no fire resistance from eating one
 immersive_weathering,immersive_weathering:thin_ice,Thin Ice,block,0,Still water in the cold,,,,keep,none,,
 immersive_weathering,immersive_weathering:ice_sickle,Ice Sickle,item,-,Cut (rule 6),,,,cut,datapack,tconstruct:kama,
-immersive_weathering,mechanic:soils,"Loam, silt, sandy dirt, earthen clay, permafrost",mechanic,0,Generate in the world; loam is mixed by hand,,,,hook,core-hook,Exile Core soil model (#21),Each soil should carry its own N-P-K and drainage; IW farmlands extend FarmBlock so irrigation sees them (unverified). Tracked: #2501.
+immersive_weathering,mechanic:soils,"Loam, silt, sandy dirt, earthen clay, permafrost",mechanic,0,Generate in the world; loam is mixed by hand,,,,keep,core-hook,Exile Core soil model (#21),"verb: soils: loamy, silty, sandy and earthen clay farmland each carry their own N-P-K base and fallow recovery (SoilTable, data/exile_core/exile/soil/default.json); drainage is not modelled (#2501)"
 immersive_weathering,immersive_weathering:loam,,block,0,World blocks and their weathered forms,,,,keep,none,,
 immersive_weathering,immersive_weathering:silt,,block,0,World blocks and their weathered forms,,,,keep,none,,
 immersive_weathering,immersive_weathering:sandy_dirt,,block,0,World blocks and their weathered forms,,,,keep,none,,

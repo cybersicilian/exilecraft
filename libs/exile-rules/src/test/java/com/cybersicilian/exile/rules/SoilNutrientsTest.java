@@ -25,4 +25,15 @@ class SoilNutrientsTest {
         assertThrows(IllegalArgumentException.class, () -> new SoilNutrients(0, -0.1, 0));
         assertThrows(IllegalArgumentException.class, () -> new SoilNutrients(0, 0, 1.1));
     }
+
+    @Test void fallowSoilRecoversTowardItsBase() {
+        SoilNutrients base = new SoilNutrients(0.6, 0.5, 0.4);
+        SoilNutrients worn = new SoilNutrients(0.1, 0.9, 0.4);
+        SoilNutrients rested = worn.recoveredToward(base, 0.2);
+        assertEquals(0.3, rested.nitrogen(), 1e-9);
+        assertEquals(0.7, rested.phosphorus(), 1e-9);
+        assertEquals(0.4, rested.potassium(), 1e-9);
+        assertEquals(base, worn.recoveredToward(base, 5));
+        assertSame(worn, worn.recoveredToward(base, 0));
+    }
 }

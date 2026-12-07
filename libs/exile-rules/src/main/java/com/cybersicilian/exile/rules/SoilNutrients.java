@@ -36,4 +36,18 @@ public record SoilNutrients(double nitrogen, double phosphorus, double potassium
         return new SoilNutrients(Math.min(1, nitrogen + amendment.nitrogen),
                 Math.min(1, phosphorus + amendment.phosphorus), Math.min(1, potassium + amendment.potassium));
     }
+
+    /**
+     * Fallow soil recovering toward its own {@code base} (#2501): each nutrient below the base rises by {@code step}, one
+     * above it (an amendment's surplus) sinks by the same, never passing the base.
+     */
+    public SoilNutrients recoveredToward(SoilNutrients base, double step) {
+        if (!(step > 0)) return this;
+        return new SoilNutrients(toward(nitrogen, base.nitrogen, step), toward(phosphorus, base.phosphorus, step),
+                toward(potassium, base.potassium, step));
+    }
+
+    private static double toward(double value, double target, double step) {
+        return value < target ? Math.min(target, value + step) : Math.max(target, value - step);
+    }
 }

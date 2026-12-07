@@ -86,7 +86,8 @@
     "sereneseasons.RandomUpdateHandlerMixin",
     "sereneseasons.SeasonSensorBlockMixin",
     "sereneseasons.SeasonalCropGrowthHandlerMixin",
-    "dynamictrees.SereneSeasonsSeasonProviderMixin"
+    "dynamictrees.SereneSeasonsSeasonProviderMixin",
+    "dynamictrees.RootySoilNutrientsMixin"
   ],
   "client": [
     "astikor.client.SupplyCartPileMixin",

@@ -1,0 +1,111 @@
+package com.cybersicilian.exile_core.soil;
+
+import com.cybersicilian.exile.rules.SoilNutrients;
+import com.cybersicilian.exile_core.ExileCore;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FarmBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Headless checks for soil N-P-K (#2501), run through the real crop-growth hooks ({@code CommonHooks.canCropGrow} and
+ * {@code fireCropGrowPost}, as vanilla's crops call them): a spent field refuses its crop, a growth stage draws the
+ * crop's demand, and an amendment puts nutrients back. Wet farmland, so dry-field irrigation (#475) stays out of it.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class SoilGameTest {
+    private static final BlockPos SOIL = new BlockPos(0, 1, 0), CROP = new BlockPos(0, 2, 0);
+    private static final int TRIES = 300;
+    private static final double EPS = 0.0015;   // stored in thousandths (SoilData)
+
+    private SoilGameTest() {}
+
+    /** Stone floor, wet farmland, young wheat on it; returns the wheat. */
+    private static BlockState plot(GameTestHelper h) {
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        h.setBlock(SOIL, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
+        BlockState wheat = Blocks.WHEAT.defaultBlockState();
+        h.setBlock(CROP, wheat);
+        return wheat;
+    }
+
+    private static int grows(GameTestHelper h, BlockState crop) {
+        int grew = 0;
+        for (int i = 0; i < TRIES; i++) if (CommonHooks.canCropGrow(h.getLevel(), h.absolutePos(CROP), crop, true)) grew++;
+        return grew;
+    }
+
+    private static SoilTable.Soil soil(GameTestHelper h) {
+        return SoilTable.INSTANCE.soil(h.getBlockState(SOIL)).orElseThrow(() -> new IllegalStateException("Farmland is not in the soil table"));
+    }
+
+    /** Fresh farmland grows its wheat; the same farmland spent to nothing never does. */
+    @GameTest(template = "empty")
+    public static void spentSoilRefusesItsCrop(GameTestHelper h) {
+        BlockState wheat = plot(h);
+        ServerLevel level = h.getLevel();
+        BlockPos soilAt = h.absolutePos(SOIL);
+        SoilTable.Soil soil = soil(h);
+        SoilFertility.set(level, soilAt, soil, soil.base());
+        int fresh = grows(h, wheat);
+        SoilFertility.set(level, soilAt, soil, SoilNutrients.EMPTY);
+        int spent = grows(h, wheat);
+        SoilData.get(level).forget(soilAt);
+        if (fresh == 0) h.fail("Wheat on fresh farmland never grew in " + TRIES + " tries");
+        else if (spent > 0) h.fail("Wheat on spent farmland grew " + spent + " of " + TRIES + " times");
+        else h.succeed();
+    }
+
+    /** A growth stage draws the crop's demand from the soil under it. */
+    @GameTest(template = "empty")
+    public static void growthDrawsTheCropsDemand(GameTestHelper h) {
+        BlockState wheat = plot(h);
+        ServerLevel level = h.getLevel();
+        BlockPos soilAt = h.absolutePos(SOIL);
+        SoilTable.Soil soil = soil(h);
+        SoilFertility.set(level, soilAt, soil, soil.base());
+        CommonHooks.fireCropGrowPost(level, h.absolutePos(CROP), wheat);
+        SoilNutrients expected = soil.base().depletedBy(SoilTable.INSTANCE.demand(wheat));
+        Optional<SoilNutrients> after = SoilFertility.nutrients(level, soilAt);
+        SoilData.get(level).forget(soilAt);
+        if (after.isEmpty()) h.fail("Farmland read as no soil");
+        else if (!near(after.get(), expected)) h.fail("After one stage the soil held " + after.get() + ", not " + expected);
+        else h.succeed();
+    }
+
+    /** An amendment spread on spent soil puts its nutrients back, on that soil only at radius 0. */
+    @GameTest(template = "empty")
+    public static void amendmentRestoresSpentSoil(GameTestHelper h) {
+        plot(h);
+        BlockPos next = new BlockPos(1, 1, 0);
+        h.setBlock(next, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
+        ServerLevel level = h.getLevel();
+        BlockPos soilAt = h.absolutePos(SOIL), nextAt = h.absolutePos(next);
+        SoilTable.Soil soil = soil(h);
+        SoilFertility.set(level, soilAt, soil, SoilNutrients.EMPTY);
+        SoilFertility.set(level, nextAt, soil, SoilNutrients.EMPTY);
+        SoilNutrients add = new SoilNutrients(0.3, 0.15, 0.05);
+        int amended = SoilFertility.amend(level, h.absolutePos(CROP), 0, add);
+        SoilNutrients here = SoilFertility.nutrients(level, soilAt).orElse(SoilNutrients.FULL);
+        SoilNutrients beside = SoilFertility.nutrients(level, nextAt).orElse(SoilNutrients.FULL);
+        SoilData.get(level).forget(soilAt);
+        SoilData.get(level).forget(nextAt);
+        if (amended != 1) h.fail("A radius-0 amendment reached " + amended + " soils, not 1");
+        else if (!near(here, add)) h.fail("Amended soil held " + here + ", not " + add);
+        else if (!near(beside, SoilNutrients.EMPTY)) h.fail("The soil beside was amended too: " + beside);
+        else h.succeed();
+    }
+
+    private static boolean near(SoilNutrients a, SoilNutrients b) {
+        return Math.abs(a.nitrogen() - b.nitrogen()) < EPS && Math.abs(a.phosphorus() - b.phosphorus()) < EPS
+                && Math.abs(a.potassium() - b.potassium()) < EPS;
+    }
+}
