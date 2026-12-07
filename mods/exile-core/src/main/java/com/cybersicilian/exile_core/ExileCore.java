@@ -259,6 +259,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.SentinelGuard.init();   // Sentinel: Interpose, Thin Line, Drag to Safety, Dead Weight (#2421)
         com.cybersicilian.exile_core.skills.ChannelPerks.init();   // Channeling: Echo (#2421)
         com.cybersicilian.exile_core.skills.HugLickPerks.init();   // Hugging and Licking (#2421)
+        com.cybersicilian.exile_core.skills.SeedSpitting.init();   // Seed Spitting: the spit and its perks (#2421)
+        com.cybersicilian.exile_core.skills.HelmPerks.init();   // Helm: Steady Deck, Man Overboard, Dark Running (#2421)
         com.cybersicilian.exile_core.skills.CompanionPerks.init();   // Riding Bond, Petting Pack Leader and Emotional Support (#2421)
         com.cybersicilian.exile_core.skills.WaterPerks.init();   // Undertow, Pop the Cork, Tremor (#2421)
         com.cybersicilian.exile_core.skills.FarmPerks.init();   // Farming: Shake the Tree, Tree Sense (#2421)

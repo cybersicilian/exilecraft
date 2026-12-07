@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**627 of 1194 perks live (52%), 567 waiting.**
+**635 of 1194 perks live (53%), 559 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -40,7 +40,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | freeloading | 0 | 5 | 5 |
 | odd | gift_giving | 0 | 5 | 5 |
 | odd | gossip | 0 | 5 | 5 |
-| odd | helm | 0 | 5 | 5 |
 | odd | highway_robbery | 0 | 5 | 5 |
 | odd | hoarding | 0 | 5 | 5 |
 | odd | logistics | 0 | 5 | 5 |
@@ -55,7 +54,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | programming | 0 | 5 | 5 |
 | odd | property | 0 | 5 | 5 |
 | odd | reading | 0 | 5 | 5 |
-| odd | seed_spitting | 0 | 5 | 5 |
 | odd | smuggling | 0 | 5 | 5 |
 | odd | stargazing | 0 | 5 | 5 |
 | odd | tax_evasion | 0 | 5 | 5 |
@@ -98,6 +96,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | clumsiness | 3 | 5 | 5 |
 | odd | deep_breaths | 3 | 5 | 5 |
 | odd | grounding | 3 | 5 | 5 |
+| odd | helm | 3 | 5 | 5 |
 | odd | improvised_armour | 3 | 5 | 5 |
 | odd | jumping | 3 | 5 | 5 |
 | odd | petting | 3 | 5 | 5 |
@@ -145,6 +144,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | recovery | 5 | 5 | 5 |
 | odd | rotproof | 5 | 5 | 5 |
 | odd | running_away | 5 | 5 | 5 |
+| odd | seed_spitting | 5 | 5 | 5 |
 | odd | shivering | 5 | 5 | 5 |
 | odd | sneaking | 5 | 5 | 5 |
 | odd | standing_still | 5 | 5 | 5 |

@@ -47,7 +47,7 @@
           "text": "no sway or nausea aboard, in any weather",
           "level": 5,
           "needs": "a boat or ship",
-          "how": "Works by itself: no sway or nausea aboard, in any weather."
+          "how": "Works by itself: nausea and seasickness wear off while you're aboard."
         },
         {
           "id": "ice_run",
@@ -62,8 +62,8 @@
           "name": "Man Overboard",
           "text": "throw a lead to an ally in the water and haul them aboard",
           "level": 40,
-          "needs": "a lead",
-          "how": "Throw a lead to an ally in the water and haul them aboard."
+          "needs": "a lead and a boat",
+          "how": "Aboard, use a lead on a player in the water: they're hauled into a free seat, or pulled to your side."
         },
         {
           "id": "hard_about",
@@ -78,8 +78,8 @@
           "name": "Dark Running",
           "text": "at night with no lights lit, your ship can't be seen beyond 32 blocks",
           "level": 90,
-          "needs": "a ship",
-          "how": "Works by itself: at night with no lights lit, your ship can't be seen beyond 32 blocks."
+          "needs": "a boat or ship",
+          "how": "Works by itself: at night, with no light in anyone's hand aboard, nothing more than 32 blocks off can see you."
         }
       ]
     }

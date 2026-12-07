@@ -14,8 +14,7 @@
       "stat": "seed_spitting.spit_range",
       "at99": 0.5,
       "text": "spit range",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,7 +46,7 @@
           "text": "a seed ricochets off one block",
           "level": 5,
           "needs": "",
-          "how": "Spit a seed at a block to ricochet it off once."
+          "how": "Works by itself: a seed you spit bounces off the first block it hits, once."
         },
         {
           "id": "peashooter",
@@ -55,7 +54,7 @@
           "text": "a reed or bamboo in hand doubles your spit's range",
           "level": 25,
           "needs": "a reed or bamboo",
-          "how": "Hold a reed or bamboo and spit to double your spit's range."
+          "how": "Hold a reed or bamboo, sneak and use it: the seed goes twice as far."
         },
         {
           "id": "seed_bomb",
@@ -63,7 +62,7 @@
           "text": "spit a mouthful on bare dirt and it all sprouts as grass and flowers",
           "level": 40,
           "needs": "",
-          "how": "Spit a mouthful on bare dirt and it all sprouts as grass and flowers."
+          "how": "Spit a seed onto bare dirt: the dirt round it turns to grass, and a flower or two comes up."
         },
         {
           "id": "sticky_pit",
@@ -71,7 +70,7 @@
           "text": "a pit that hits a foe slows it",
           "level": 65,
           "needs": "",
-          "how": "Spit a pit at a foe to slow it."
+          "how": "Works by itself: a seed that hits a foe slows it for 3 seconds."
         },
         {
           "id": "seedstorm",
@@ -79,7 +78,7 @@
           "text": "once a day, spit a storm of seeds that pelts every foe in front of you",
           "level": 90,
           "needs": "",
-          "how": "Once a day, spit a storm of seeds that pelts every foe in front of you."
+          "how": "Spit with a foe in front of you: once a day the spit is a storm of 12 seeds."
         }
       ]
     }

@@ -1144,20 +1144,11 @@
  "hats.thinking_cap": {
   "impl": "Crafting event: refund one ingredient once per day for new hats."
  },
- "helm.dark_running": {
-  "impl": "Mob visibility check: reduce range to 32 for a dark ship at night."
- },
  "helm.hard_about": {
   "impl": "Ship control: allow zero-forward turning."
  },
  "helm.ice_run": {
   "impl": "Boat tick: use water turning values when on ice."
- },
- "helm.man_overboard": {
-  "impl": "Use lead on a swimming player: pull them to the boat."
- },
- "helm.steady_deck": {
-  "impl": "Client camera sway and nausea effect off while riding vessels."
  },
  "highway_robbery.legend_of_the_road": {
   "impl": "Caravan robbery event: skip the fight when the legend is held and double the escort spawn."
@@ -1986,21 +1977,6 @@
  },
  "salvage.sort_the_scrap": {
   "impl": "Salvage output sorter by metal tag."
- },
- "seed_spitting.peashooter": {
-  "impl": "Spit launch: double speed when the held item is in the reed tag."
- },
- "seed_spitting.seed_bomb": {
-  "impl": "Spit projectile hits dirt: place grass and flowers in an area."
- },
- "seed_spitting.seedstorm": {
-  "impl": "Daily action: spawn a cone of seed projectiles."
- },
- "seed_spitting.sticky_pit": {
-  "impl": "Spit projectile entity hit: apply slowness."
- },
- "seed_spitting.trick_shot": {
-  "impl": "Spit projectile block-hit: reflect once."
  },
  "self_awareness.body_clock": {
   "impl": "HUD crown diamond: tint by day time."

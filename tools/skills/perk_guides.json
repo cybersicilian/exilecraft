@@ -220,8 +220,8 @@
   "how": "Put ink in a Resonance machine to charge it, then write spell pages with it."
  },
  "arcana.living_tome": {
-  "needs": "a tome in your hands",
-  "how": "Works by itself: when you are struck while holding a tome, it casts its next page."
+  "needs": "a spellbook in your hand",
+  "how": "Works by itself: when you are struck while holding a spellbook, it casts its next page at your attacker, from your mana. Then it rests for 5 seconds."
  },
  "arcana.palimpsest": {
   "needs": "a spell page you wrote, at the inscription table",
@@ -232,8 +232,8 @@
   "how": "Break a crystal bud before it becomes a cluster: a small bud gives 1 shard, a medium 2, a large 3."
  },
  "arcana.resonant_coupling": {
-  "needs": "two Resonance machines",
-  "how": "Right-click one Resonance machine then another to link them."
+  "needs": "two Resonance Coils and an empty hand",
+  "how": "Right-click one Resonance Coil, then another within 16 blocks, with an empty hand to link them: each second they share out their Resonance and power. Crouch and right-click one to undo the link."
  },
  "arcana.resonant_soul": {
   "needs": "",
@@ -585,7 +585,7 @@
  },
  "channeling.bank_shot": {
   "needs": "a staff, wand or tome",
-  "how": "Cast a bolt at a wall: it bounces off."
+  "how": "Cast a bolt at a wall: it bounces off once."
  },
  "channeling.beam": {
   "needs": "a staff",
@@ -604,8 +604,8 @@
   "how": "Cast a bolt: it jumps to a second target near the first."
  },
  "channeling.field_shuffle": {
-  "needs": "a wand",
-  "how": "Use a wand at a campfire or bed to reorder its deck."
+  "needs": "a wand or staff, and a campfire or bed",
+  "how": "Within four blocks of a campfire or bed, lay and take a wand's cards as you would at an Arcana bench."
  },
  "channeling.grand_deck": {
   "needs": "a staff",
@@ -617,7 +617,7 @@
  },
  "channeling.next_card": {
   "needs": "a wand",
-  "how": "Hold a wand to see the cards left in its deck and the one coming up."
+  "how": "Works by itself: hold a wand and the cards left in its deck show over your hands, the next one first."
  },
  "channeling.overtone": {
   "needs": "a staff, wand or tome",
@@ -657,15 +657,15 @@
  },
  "channeling.staff_parry": {
   "needs": "a staff",
-  "how": "Hold block with a staff in hand."
+  "how": "Hold a staff drawn (keep use held down): a blow from in front is parried, as a shield blocks it."
  },
  "channeling.storm_within": {
   "needs": "a staff, wand or tome",
   "how": "Cast while rolling."
  },
  "channeling.trade_cards": {
-  "needs": "a wand",
-  "how": "Use a wand on a friend within reach to hand a card into their wand."
+  "needs": "a wand, and a party member holding one",
+  "how": "Use your wand on a party member: its last card goes into the wand they hold."
  },
  "chemistry.assay_grade": {
   "needs": "metals you refine by hand",
@@ -676,8 +676,8 @@
   "how": "Cupel silver in the cupel hearth at the Chemist's bench; each batch gives one more nugget."
  },
  "chemistry.double_distil": {
-  "needs": "a retort and strong inputs",
-  "how": "Distil strong inputs in the retort for a second product."
+  "needs": "a retort",
+  "how": "Works by itself: a batch you distil in the retort gives one more of its product."
  },
  "chemistry.draught_hood": {
   "needs": "a roasting hearth or a retort",
@@ -845,7 +845,7 @@
  },
  "construction.heirloom": {
   "needs": "furniture in a room",
-  "how": "Works by itself: one piece of furniture in each room counts double for its value."
+  "how": "Works by itself: the best piece of furniture in each room of your home counts double for its value."
  },
  "construction.joinery": {
   "needs": "",
@@ -857,7 +857,7 @@
  },
  "construction.leaded_lights": {
   "needs": "glazed windows",
-  "how": "Works by itself: glazed windows count as windows when a room's light is read."
+  "how": "Works by itself: each glazed window in your home counts twice when a room's light is read."
  },
  "construction.master_builder": {
   "needs": "a carpentry bench",
@@ -880,20 +880,20 @@
   "how": "Works by itself: a stone wall with a rubble core counts as solid."
  },
  "construction.skylights": {
-  "needs": "a skylight",
-  "how": "Works by itself: a room lit by daylight through a skylight needs no lamps."
+  "needs": "glass in the roof, open to the sky",
+  "how": "Works by itself: a room of your home with glass in its roof under open sky counts as fully lit, lamps or none."
  },
  "construction.stained_glass": {
   "needs": "glass and dye",
   "how": "Place stained glass to give a room a decor style of its own."
  },
  "cooking.banquet": {
-  "needs": "a shared table",
-  "how": "Share a meal: it counts as variety for everyone who eats."
+  "needs": "company within 6 blocks",
+  "how": "Eat a dish with others near you; it counts as variety for each of them too."
  },
  "cooking.big_pot": {
-  "needs": "a pot",
-  "how": "Cook in a big pot to serve four."
+  "needs": "a cooking pot",
+  "how": "Works by itself: a meal you cook in a cooking pot serves four."
  },
  "cooking.butchery": {
   "needs": "a knife and a carcass",
@@ -929,7 +929,7 @@
  },
  "cooking.remedy_cook": {
   "needs": "a kitchen",
-  "how": "Cook a dish to splint, settle or warm a hurt limb."
+  "how": "Works by itself: a dish you cook at the kitchen splints the eater's worst limb, settles their stomach and warms off frost."
  },
  "cooking.seasoning": {
   "needs": "a dish and seasonings",
@@ -1205,7 +1205,7 @@
  },
  "enchanting.break_curse": {
   "needs": "a cursed item and an enchanting table",
-  "how": "Strip a curse at the enchanting table; you lose one enchantment."
+  "how": "Sneak-use the enchanting table with a cursed item: its curses go, and one other enchantment with them."
  },
  "enchanting.bridgework": {
   "needs": "an enchanted item and a worktable",
@@ -1237,7 +1237,7 @@
  },
  "enchanting.lift": {
   "needs": "two items and an enchanting table",
-  "how": "Move an enchantment from one item to another, one level lower."
+  "how": "Sneak-use the enchanting table with the enchanted item in your off hand and the target in your main hand: its first enchantment moves across, one level lower."
  },
  "enchanting.mirror_shelf": {
   "needs": "a bookshelf",
@@ -1249,7 +1249,7 @@
  },
  "enchanting.reroll": {
   "needs": "an enchanting table",
-  "how": "Change an enchanting table's offers, once per item."
+  "how": "Sneak-use the enchanting table with an item to change its offers, once per item."
  },
  "enchanting.runesmith": {
   "needs": "two enchantments and an enchanting table",
@@ -1292,8 +1292,8 @@
   "how": "Fit a freewheel to a machine; it coasts on after power stops."
  },
  "engineering.fuse_box": {
-  "needs": "a fuse",
-  "how": "Set a fuse on a line; it blows before a fault reaches the machines."
+  "needs": "a breaker you set down",
+  "how": "Set a breaker on a line. When it trips, take away what overloads it (or feed the line more); 2 seconds after the load wants less than the line gives, it closes by itself, even while you are away."
  },
  "engineering.hand_crank": {
   "needs": "a small machine and a free hand",
@@ -1309,7 +1309,7 @@
  },
  "engineering.lightning_tamer": {
   "needs": "a lightning rod wired to a battery",
-  "how": "Wire a lightning rod to your batteries; storms charge them."
+  "how": "Set a battery, or a wire taking energy in, beside a lightning rod; a strike on it while you are near charges them."
  },
  "engineering.logic": {
   "needs": "a wiring block",
@@ -1320,8 +1320,8 @@
   "how": "Right-click a spinning machine with the wrench in your off hand to mark it; click again to clear."
  },
  "engineering.plumb_line": {
-  "needs": "a multiblock piece in hand",
-  "how": "Hold a multiblock piece to see a ghost of the whole build."
+  "needs": "a multiblock frame piece",
+  "how": "Place a block of a machine's frame; ghosts show the blocks the frame still lacks."
  },
  "engineering.shear_pin": {
   "needs": "a shear pin fitted to the machine",
@@ -1336,8 +1336,8 @@
   "how": "Link two distant grids through one transformer."
  },
  "engineering.test_lamp": {
-  "needs": "a test lamp",
-  "how": "Touch a test lamp to a line to read its glow."
+  "needs": "a redstone lamp in hand",
+  "how": "Touch a redstone lamp to a wire to read its glow: how full the batteries feeding that line are, and whether it is live."
  },
  "engineering.tolerances": {
   "needs": "a mechanical crafter",
@@ -1377,7 +1377,7 @@
  },
  "exploration.field_sketch": {
   "needs": "a sketching kit",
-  "how": "Sketch a creature from a distance without it noticing."
+  "how": "Works by itself: your sketching kit reaches twice as far, so you sketch a creature before it notices you."
  },
  "exploration.map_sense": {
   "needs": "a map to run",
@@ -1424,8 +1424,8 @@
   "how": "Works by itself: a limb hurt in a fall heals while you keep walking."
  },
  "farming.backcross": {
-  "needs": "a hybrid crop and a parent line",
-  "how": "Breed a hybrid back to a parent to return to that line in one generation."
+  "needs": "a hybrid crop beside its true-bred parent line",
+  "how": "Harvest a hybrid grown beside its true-bred parent line and its seed comes back as that line."
  },
  "farming.companion_planting": {
   "needs": "crop seeds",
@@ -1441,7 +1441,7 @@
  },
  "farming.hand_pollination": {
   "needs": "",
-  "how": "Right-click one flower then another to pollinate them together."
+  "how": "Crouch and touch a flowering crop bare-handed, then another of its kind: the first becomes the second's only pollen father."
  },
  "farming.hot_compost": {
   "needs": "a compost heap",
@@ -1477,7 +1477,7 @@
  },
  "farming.tree_sense": {
   "needs": "",
-  "how": "Look at a fruit tree to see when it next flowers and fruits."
+  "how": "Touch a fruit tree's trunk bare-handed to see how near its fruit is to ripe."
  },
  "farming.twin_graft": {
   "needs": "a scion",
@@ -1664,11 +1664,11 @@
  },
  "foraging.off_the_land": {
   "needs": "",
-  "how": "Works by itself: foraged food counts as cooked for meal variety."
+  "how": "Works by itself: raw fruit, berries and vegetables count as cooked dishes for meal variety."
  },
  "foraging.poultice": {
   "needs": "herbs",
-  "how": "Chew herbs into a field poultice that treats a limb."
+  "how": "Crouch and use a herb to chew it into a poultice that dresses your worst wound."
  },
  "foraging.rare_find": {
   "needs": "",
@@ -1683,8 +1683,8 @@
   "how": "Plant a terrarium and put several critters in it as decor."
  },
  "foraging.tinder": {
-  "needs": "",
-  "how": "Find tinder anywhere and start a fire in the rain."
+  "needs": "a bow drill",
+  "how": "Works by itself: your bow drill catches in the rain as in the dry."
  },
  "foraging.wild_cutting": {
   "needs": "shears",
@@ -1803,8 +1803,8 @@
   "how": "Cut a gem to a crystal's pitch; it can then serve as that crystal's fused card."
  },
  "gemcutting.socketwright": {
-  "needs": "an item and a lapidary wheel",
-  "how": "Add one gem socket to an item, once."
+  "needs": "an item, a Sigil of Socketing and the gunsmith's vise",
+  "how": "Strike a Sigil of Socketing into an item at the vise past the usual two sockets: one more, once per item."
  },
  "gemcutting.specimen_case": {
   "needs": "a display case and a cut stone",
@@ -1815,8 +1815,8 @@
   "how": "Clamp an item with every socket full, lay a cut gem on it and strike with a hammer: the new gem takes the last gem's place and the old gem comes out whole, in one blow."
  },
  "gemcutting.unmake": {
-  "needs": "a combined accessory",
-  "how": "Split a combined accessory back into its parts."
+  "needs": "a combined accessory and the gunsmith's vise",
+  "how": "Clamp a combined accessory in the vise and pry it (sneak-use, empty hand): it splits back into its parts."
  },
  "getting_ambushed.back_to_the_wall": {
   "needs": "",
@@ -1971,8 +1971,8 @@
   "how": "Use the revolver; it empties its cylinder in one wide burst."
  },
  "gunnery.hip_brace": {
-  "needs": "a heavy gun",
-  "how": "Works by itself: you can fire heavy guns while walking."
+  "needs": "a heavy gun: gatling, launcher, ballistazooka or blazegun",
+  "how": "Works by itself: fire a heavy gun on the move and it aims as if you stood still. Without it, each shot on the move strays about 8 degrees."
  },
  "gunnery.last_round": {
   "needs": "a sidearm",
@@ -2011,8 +2011,8 @@
   "how": "Works by itself: your rounds pass through wood, glass and leaves."
  },
  "gunnery.two_guns": {
-  "needs": "a pistol in each hand",
-  "how": "Hold a pistol in each hand; they fire in turn."
+  "needs": "a gun in each hand",
+  "how": "Hold a gun in each hand and fire; both fire. Without the perk, the off-hand gun refuses while the main hand holds a gun."
  },
  "gunnery.windage": {
   "needs": "a gun with a sight",
@@ -2032,7 +2032,7 @@
  },
  "gunsmithing.field_strip": {
   "needs": "a gun",
-  "how": "Swap a fitting on a gun anywhere, without the vise."
+  "how": "In your inventory, right-click a fitting onto a gun to seat it, or right-click the gun with an empty hand to take its last fitting out."
  },
  "gunsmithing.hand_cannon": {
   "needs": "a cannon blank",
@@ -2099,8 +2099,8 @@
   "how": "Craft the first item of the day in a new hat and it spares one ingredient."
  },
  "helm.dark_running": {
-  "needs": "a ship",
-  "how": "Works by itself: at night with no lights lit, your ship can't be seen beyond 32 blocks."
+  "needs": "a boat or ship",
+  "how": "Works by itself: at night, with no light in anyone's hand aboard, nothing more than 32 blocks off can see you."
  },
  "helm.hard_about": {
   "needs": "a ship",
@@ -2111,12 +2111,12 @@
   "how": "Steer a boat on ice and it turns as sharp as on water."
  },
  "helm.man_overboard": {
-  "needs": "a lead",
-  "how": "Throw a lead to an ally in the water and haul them aboard."
+  "needs": "a lead and a boat",
+  "how": "Aboard, use a lead on a player in the water: they're hauled into a free seat, or pulled to your side."
  },
  "helm.steady_deck": {
   "needs": "a boat or ship",
-  "how": "Works by itself: no sway or nausea aboard, in any weather."
+  "how": "Works by itself: nausea and seasickness wear off while you're aboard."
  },
  "highway_robbery.legend_of_the_road": {
   "needs": "a mask",
@@ -2260,7 +2260,7 @@
  },
  "hunting.field_dressing": {
   "needs": "a knife",
-  "how": "Dress a kill on the spot for a better hide."
+  "how": "Kill game with a knife in hand to dress it on the spot: its pelt always comes away."
  },
  "hunting.hide": {
   "needs": "leaves for a blind",
@@ -2331,12 +2331,12 @@
   "how": "Works by itself: animals you breed carry a card showing three generations."
  },
  "husbandry.pollination_routes": {
-  "needs": "bees you keep",
-  "how": "Works by itself: bees you keep pollinate crops in range."
+  "needs": "hives near you",
+  "how": "Works by itself: bees from hives near you pollinate the crops around their hive."
  },
  "husbandry.rotational_grazing": {
-  "needs": "a fenced field with animals",
-  "how": "Works by itself: animals graze a field and fertilise it as they go."
+  "needs": "livestock",
+  "how": "Works by itself: livestock near you manure the field as they graze, feeding crops beside them and greening bare dirt."
  },
  "husbandry.smoker": {
   "needs": "",
@@ -2436,7 +2436,7 @@
  },
  "industrialist.spoil_heap": {
   "needs": "a digging tool",
-  "how": "Works by itself: stone and dirt you dig pile in a heap where you stand instead of your pack."
+  "how": "Works by itself: stone, gravel and dirt you dig pile at your feet instead of your pack; crouch over the heap to gather it."
  },
  "industrialist.straight_in_the_bin": {
   "needs": "a container under your feet",
@@ -2664,7 +2664,7 @@
  },
  "logging.domino": {
   "needs": "an axe",
-  "how": "Works by itself: a tree you fell knocks down the next tree it hits."
+  "how": "Works by itself: a tree you fell knocks down the next tree in its path, the way you face."
  },
  "logging.fine_grain": {
   "needs": "a saw",
@@ -2688,7 +2688,7 @@
  },
  "logging.lumberlord": {
   "needs": "an axe",
-  "how": "Chop a giant tree and it falls in one cut."
+  "how": "Chop a giant tree's thick trunk with an axe and it falls in one cut."
  },
  "logging.notch": {
   "needs": "an axe",
@@ -2708,15 +2708,15 @@
  },
  "logging.sawdust": {
   "needs": "a saw",
-  "how": "Buck a log with a saw to get sawdust that packs into tinder and fuel bricks."
+  "how": "Saw a log on a sawhorse and it gives sawdust as well, for fuel."
  },
  "logging.seed_pocket": {
   "needs": "",
-  "how": "Break leaves or gather cones and nuts to get seeds from other climates."
+  "how": "Break leaves and now and then a seed of a tree from another climate falls out."
  },
  "logging.stump_puller": {
   "needs": "a shovel or axe",
-  "how": "Dig out a stump to pull it whole with its roots."
+  "how": "Break the top of a stump with a shovel or axe to pull it out whole with its rooty soil; the roots give wood."
  },
  "logging.thinning": {
   "needs": "an axe",
@@ -2863,8 +2863,8 @@
   "how": "Works by itself: ore tooltips show grade."
  },
  "mining.blast_charges": {
-  "needs": "a charge",
-  "how": "Break a 3x3x3 at once, costing calories and tool wear."
+  "needs": "a charge and a pickaxe",
+  "how": "Mine rock with a pickaxe and a charge in your off hand: the 3x3x3 round it breaks at once, for calories and tool wear."
  },
  "mining.cave_sense": {
   "needs": "",
@@ -2884,7 +2884,7 @@
  },
  "mining.float": {
   "needs": "",
-  "how": "Pick up a loose stone on the surface to learn which ores lie under that ground."
+  "how": "Pick up a loose rock and the ores under that ground show over it."
  },
  "mining.gas_nose": {
   "needs": "",
@@ -2932,7 +2932,7 @@
  },
  "mining.vein_chaser": {
   "needs": "a pickaxe",
-  "how": "Mine an ore and the multi-block mining follows the vein through stone."
+  "how": "Crouch and mine an ore with a pickaxe: the rest of the vein comes out too, even with a block of rock between pieces."
  },
  "mining.vein_map": {
   "needs": "a map",
@@ -3555,23 +3555,23 @@
  },
  "seed_spitting.peashooter": {
   "needs": "a reed or bamboo",
-  "how": "Hold a reed or bamboo and spit to double your spit's range."
+  "how": "Hold a reed or bamboo, sneak and use it: the seed goes twice as far."
  },
  "seed_spitting.seed_bomb": {
   "needs": "",
-  "how": "Spit a mouthful on bare dirt and it all sprouts as grass and flowers."
+  "how": "Spit a seed onto bare dirt: the dirt round it turns to grass, and a flower or two comes up."
  },
  "seed_spitting.seedstorm": {
   "needs": "",
-  "how": "Once a day, spit a storm of seeds that pelts every foe in front of you."
+  "how": "Spit with a foe in front of you: once a day the spit is a storm of 12 seeds."
  },
  "seed_spitting.sticky_pit": {
   "needs": "",
-  "how": "Spit a pit at a foe to slow it."
+  "how": "Works by itself: a seed that hits a foe slows it for 3 seconds."
  },
  "seed_spitting.trick_shot": {
   "needs": "",
-  "how": "Spit a seed at a block to ricochet it off once."
+  "how": "Works by itself: a seed you spit bounces off the first block it hits, once."
  },
  "self_awareness.body_clock": {
   "needs": "",
@@ -3698,12 +3698,12 @@
   "how": "Lie in snow for ten seconds; whatever is hunting you loses you."
  },
  "siegecraft.ammo_chain": {
-  "needs": "turrets",
-  "how": "Works by itself: turrets that touch share their ammo stores."
+  "needs": "turrets you set down",
+  "how": "Works by itself: turrets you set down that touch share their ammo stores."
  },
  "siegecraft.breaching_charge": {
   "needs": "a charge",
-  "how": "Place a charge on a door or wall to open it without hurting what's inside."
+  "how": "A charge of yours that goes off against a door or wall opens it without hurting what's inside."
  },
  "siegecraft.broadside": {
   "needs": "cannons you crew",
@@ -3723,11 +3723,11 @@
  },
  "siegecraft.defuse": {
   "needs": "",
-  "how": "Use on a raider's charge or bomb to disarm it."
+  "how": "Use an empty hand on someone else's lit TNT or a hissing creeper to disarm it."
  },
  "siegecraft.field_of_fire": {
   "needs": "a turret",
-  "how": "Hold a turret to see its reach before you place it."
+  "how": "Hold a turret and look where it would go to see its reach."
  },
  "siegecraft.fuse_lore": {
   "needs": "a charge",
@@ -3747,7 +3747,7 @@
  },
  "siegecraft.priority": {
   "needs": "a turret",
-  "how": "Use a turret to choose what it shoots first."
+  "how": "Sneak and use an empty hand on a turret to choose what it shoots first."
  },
  "siegecraft.ranging_shot": {
   "needs": "a cannon",
@@ -3799,11 +3799,11 @@
  },
  "smithing.differential_hardening": {
   "needs": "a forge, an anvil and water",
-  "how": "Quench only the edge of a blade; the part gains a second trait."
+  "how": "Quench only the edge: a straw-hard quench never cracks the part."
  },
  "smithing.draw_out": {
   "needs": "a hammer and an anvil",
-  "how": "Hammer a bar out long to use less metal on a blade or part."
+  "how": "Works by itself: a part of two ingots or more takes one ingot fewer on the anvil."
  },
  "smithing.edge_sense": {
   "needs": "",
@@ -3818,8 +3818,8 @@
   "how": "Weld two metals into one part at the anvil."
  },
  "smithing.hand_crucible": {
-  "needs": "a campfire and a nugget of metal",
-  "how": "Melt a nugget over a campfire to cast small parts."
+  "needs": "a fired crucible over a fire and metal to melt",
+  "how": "Works by itself: metal you put in a crucible over a fire melts twice as fast."
  },
  "smithing.layering": {
   "needs": "mail under plate",
@@ -4090,8 +4090,8 @@
   "how": "Keep one construct out between fights and teach it one trick."
  },
  "summoning.formation": {
-  "needs": "",
-  "how": "Mark a point; your constructs guard it."
+  "needs": "a whip",
+  "how": "Sneak and use a whip on a block; your constructs go and guard that spot."
  },
  "summoning.orchestra": {
   "needs": "your constructs",
@@ -4115,7 +4115,7 @@
  },
  "summoning.spotter": {
   "needs": "your constructs",
-  "how": "Works by itself: constructs pin the foes they see on your map."
+  "how": "Works by itself: foes your constructs can see glow through walls."
  },
  "summoning.standing_guard": {
   "needs": "your sentries",
@@ -4609,8 +4609,8 @@
   "how": "Your own splint goes on in half the time."
  },
  "warding.threshold": {
-  "needs": "a ward spell",
-  "how": "Ward a doorway so hostiles can't pass while you hold it."
+  "needs": "a door",
+  "how": "Sneak and use an empty hand on a door to ward it; while you stay near, hostiles can't pass."
  },
  "warding.tourniquet": {
   "needs": "bandage",
@@ -4621,8 +4621,8 @@
   "how": "Works by itself: you see allies' limb health through walls."
  },
  "warding.warded_rest": {
-  "needs": "a bed in a warded room",
-  "how": "Ward a room; allies who sleep there wake with one injury healed."
+  "needs": "a bed near a door you warded",
+  "how": "Ward a room's door; allies who sleep the night there wake with their worst injury healed."
  },
  "warrior.bleed": {
   "needs": "a sword or other blade",

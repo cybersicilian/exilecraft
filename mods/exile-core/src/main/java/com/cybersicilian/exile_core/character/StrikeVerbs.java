@@ -146,6 +146,7 @@ final class StrikeVerbs {
     private void gesture(ServerPlayer p) {
         com.cybersicilian.exile_core.skills.StormPerks.clap(p, InteractionHand.MAIN_HAND);   // Thunderclap: checks its own storm and perk
         com.cybersicilian.exile_core.skills.QuirkPerks.spit(p);   // Spit It Out: checks its own poison and perk
+        com.cybersicilian.exile_core.skills.SeedSpitting.spit(p);   // a seed spat: checks its own seeds and level
         com.cybersicilian.exile_core.skills.LichSouls.storm(p);   // Soul Storm: checks its own form, souls and perk
         com.cybersicilian.exile_core.skills.VampirePerks.gesture(p);   // Crimson Lash, Blood Ward: check their own form and perks
         com.cybersicilian.exile_core.skills.WardBonds.tourniquet(p);   // Tourniquet: checks its own bleeding and perk
