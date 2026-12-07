@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.vanity.VanityContainer.VanitySlot;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.dye.DyeSlot;
 import com.cybersicilian.exile_core.vanity.dye.Dyes;
+import com.cybersicilian.exile_core.vanity.dye.WarmthSync;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
@@ -87,6 +88,7 @@ public final class Vanity {
         CloakItem.init(modBus);
         SERIALIZERS.register(modBus);
         Dyes.init(modBus);
+        WarmthSync.init(modBus);
         Clothes.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
