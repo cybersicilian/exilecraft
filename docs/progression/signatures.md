@@ -36,3 +36,16 @@ problem no earlier act posed. The boss waits on it like every required node.
 | recursion | Teach, don't make: the system makes the parts of the parts. |
 | life support | A world that kills: the machine keeps you alive where you go. |
 | synthesis | Everything at once: every earlier discipline in one build. |
+
+## The ore-cue ladder (prospecting's road to Act 6)
+
+One ladder of cues, all read from one source, the ore blocks that worldgen placed (#2490 M11). Exile Wilderness's
+`DepositFeature` places the rich deposits; vanilla's and the ore table's veins place the rest. No cue keeps its own
+map of where ore is. Each rung answers a harder question, so none repeats another:
+
+| Act | Cue | Answers | Reads | Issue |
+| --- | --- | --- | --- | --- |
+| 0 | Surface ore samples | Is there ore of this kind under my feet? (shallow veins) | `#c:ores/<kind>` a few columns per chunk, about 24 blocks down | [#792](https://github.com/cybersicilian/exilecraft/issues/792), [#793](https://github.com/cybersicilian/exilecraft/issues/793) |
+| 1-5 | Deposit boulders | Is there a rich deposit here, seen from afar? | `DepositFeature`'s tell, placed over the deposit it marks | [#1271](https://github.com/cybersicilian/exilecraft/issues/1271) |
+| 1 | Resource scanner, presence | Which kinds lie under this chunk? | the miner's `GroundScan` | [#2370](https://github.com/cybersicilian/exilecraft/issues/2370) |
+| 6 | Resource scanner, richness; IE core sample | How much, and is it worth a mine? | `GroundScan` counts (`OreRichness`); the sample drill | [#2370](https://github.com/cybersicilian/exilecraft/issues/2370) |
