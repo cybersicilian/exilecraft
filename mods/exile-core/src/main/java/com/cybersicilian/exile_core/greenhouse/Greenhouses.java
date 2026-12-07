@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Greenhouse;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormTable;
+import com.cybersicilian.exile_core.world.GrowRooms;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -18,9 +19,12 @@ import net.neoforged.neoforge.event.TagsUpdatedEvent;
  * templates {@code exile_core:greenhouse_<w>x<d>} (group {@value #GROUP}, made by {@code tools/multiblocks/greenhouse.py}).
  * Its verb is to hold a climate, so crops inside grow out of season and are safe from frost.
  *
- * <p>{@link #climate} is the one place crop growth asks about a greenhouse. It is asked by {@code FieldWater.frostHolds}
- * (frost) and by Serene Seasons' fertility ({@code ModFertilityMixin}, out of season); the food session's grow room
- * (#2359) asks it too when it lands.</p>
+ * <p>One greenhouse ladder (#2490 M8), each rung a part or test of the same house, never a second kind: Act 3 the
+ * formed greenhouse (glass and a stove: holds a climate); Act 6 grow lights (the grow room's LIT test, {@code GrowRooms});
+ * Act 7 sealed and filtered (clean air in polluted country, {@code GrowRooms.cleanAir}); Act 9 sealed in vacuum (#1075,
+ * the one seal check, {@code CleanRoom.sealed}) with hydroponic trays as its Act 9 upgrade part (#2348). Crops ask two
+ * things here: {@link #climate} (frost, from {@code FieldWater.frostHolds}) and {@link #shelters} (out of season, from
+ * Serene Seasons' glass test).</p>
  */
 public final class Greenhouses {
     public static final String GROUP = "greenhouse";
@@ -55,5 +59,14 @@ public final class Greenhouses {
     /** Whether a greenhouse lets the crop at {@code pos} grow whatever the season: it holds Warm there. */
     public static boolean outOfSeason(Level level, BlockPos pos) {
         return climate(level, pos).map(Greenhouse::outOfSeason).orElse(false);
+    }
+
+    /**
+     * Whether any rung of the ladder lets the crop at {@code pos} grow out of season: a formed greenhouse holding Warm
+     * there, else a grow room that passes LIT ({@code GrowRooms.greenhouse}, which says yes on the client, where the
+     * server decides).
+     */
+    public static boolean shelters(Level level, BlockPos pos) {
+        return outOfSeason(level, pos) || GrowRooms.greenhouse(level, pos);
     }
 }

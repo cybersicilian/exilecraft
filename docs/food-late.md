@@ -9,7 +9,7 @@ The idea in one line: **where the sky or the air fails, a crop grows only in a r
 adds one test to the room. No new crops, and almost no new blocks.
 
 Sources read: [food-systems.md](food-systems.md) § Late acts, [seasons.md](seasons.md) § What players have,
-[multiblocks.md](multiblocks.md) (the Hydroponic Bay), README § "Rules every family follows", the survive, settle and
+[multiblocks.md](multiblocks.md) (the greenhouse ladder and its hydroponic trays), README § "Rules every family follows", the survive, settle and
 power ladders (Acts 5-9), `RoomClimate`, `CleanRoom`, `RoomSummary`, Core's `RoomClimates`, `CleanRooms`, `FieldWater`
 and `PollutionEvents`, and issues #872, #981, #1075 and #2348.
 
@@ -20,7 +20,7 @@ and `PollutionEvents`, and issues #872, #981, #1075 and #2348.
 | 6 | The Otherside | No sun: crops don't grow | **grow under lamps** | A grow room: a closed room lit by grow lights | The room scanner (`RoomClimates`), `FieldWater`'s crop hook |
 | 7 | Polluted country | Smog: crops grow slowly and carry mercury and arsenic (#981) | **grow clean** | A clean greenhouse: sealed and filtered | The clean room's SEALED and FILTERED tests (`CleanRoom`), `PollutionEvents` |
 | 8 | The End | No sun, no soil | (Act 6's verb, new place) | The End joins the sunless list; soil is carried | Data only (see Q3) |
-| 9 | The Moon | Vacuum: nothing grows outside | **grow sealed**, then **grow without soil** | A sealed room is a greenhouse (#1075); the Hydroponic Bay needs no soil (#2348) | `CleanRoom`'s SEALED test; the form step; `Irrigation` |
+| 9 | The Moon | Vacuum: nothing grows outside | **grow sealed**, then **grow without soil** | A sealed room is a greenhouse (#1075); the greenhouse's hydroponic trays need no soil (#2348) | `CleanRoom`'s SEALED test; the form step; `Irrigation` |
 
 Each test is one the builder already knows from somewhere else: walls and a roof (Act 0), lamps, an airlock and
 filters (the clean room, Act 7's precision parts). The late food problem teaches nothing a player must unlearn.
@@ -163,8 +163,8 @@ and every block of dirt is a rocket's load (vehicles are limited by slots and we
 1. **Grow sealed** (#1075, settle 9): a room passing SEALED is a greenhouse in vacuum. It reads its own climate
    instead of the vacuum, as #1075 says. It needs light (sun through glass by the Moon's long day, or Act 6's lamps
    through its long night) and soil (carried up, or made by the Reclaimer, #2349).
-2. **Grow without soil** (#2348, the Hydroponic Bay): a formed bay of trays, lights and a nutrient loop. No farmland,
-   no dirt to haul.
+2. **Grow without soil** (#2348): hydroponic trays, the formed greenhouse's Act 9 upgrade part (trays, lights and a
+   nutrient loop), not a separate multiblock (#2490 M8: one greenhouse ladder). No farmland, no dirt to haul.
 
 **The rule.**
 
@@ -217,7 +217,7 @@ and every block of dirt is a rocket's load (vehicles are limited by slots and we
    off-season growing waits for lamps, and winter's answer stays stores (the larder, cellars) and frost-hardy crops.
 2. **Grow lights:** bright lamps that burn nothing (glowstone, shroomlight, froglights, sea lanterns, lit redstone
    and electric lamps), one per 16 floor columns. Torches and fires don't count.
-3. **Act 8:** no new rule. The End joins the sunless list; the Hydroponic Bay stays at Act 9.
+3. **Act 8:** no new rule. The End joins the sunless list; the greenhouse's hydroponic trays stay at Act 9.
 
 ## To file after the cards
 

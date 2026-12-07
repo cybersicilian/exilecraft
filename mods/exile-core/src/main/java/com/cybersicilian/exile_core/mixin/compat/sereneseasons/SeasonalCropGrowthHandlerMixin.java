@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.mixin.compat.sereneseasons;
 
-import com.cybersicilian.exile_core.world.GrowRooms;
+import com.cybersicilian.exile_core.greenhouse.Greenhouses;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
@@ -10,15 +10,15 @@ import org.spongepowered.asm.mixin.injection.At;
 import sereneseasons.season.SeasonalCropGrowthHandler;
 
 /**
- * The grow room is the greenhouse (#2382, docs/food-late.md § Ian's answers): Serene Seasons asks its greenhouse test
- * only for a crop out of its season, and a room that passes LIT (closed, with lit grow lights) answers yes as its
- * glass roof does, so the crop grows as in season. One greenhouse rule, joined, not a second one.
+ * Serene Seasons asks its greenhouse test (glass above) only for a crop out of its season. {@link Greenhouses#shelters}
+ * answers for every rung of the one greenhouse ladder (#2490 M8): a stoked formed greenhouse that holds Warm, or a
+ * grow room that passes LIT (closed, with lit grow lights), so the crop grows as in season.
  */
 @Mixin(value = SeasonalCropGrowthHandler.class, remap = false)
 public abstract class SeasonalCropGrowthHandlerMixin {
     @ModifyReturnValue(method = "isGlassAboveBlock", at = @At("RETURN"))
     private static boolean exile$growRoom(boolean glass, @Local(argsOnly = true) Level level,
                                           @Local(argsOnly = true) BlockPos pos) {
-        return glass || GrowRooms.greenhouse(level, pos);
+        return glass || Greenhouses.shelters(level, pos);
     }
 }

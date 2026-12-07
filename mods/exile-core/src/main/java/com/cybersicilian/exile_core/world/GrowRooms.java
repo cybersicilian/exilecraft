@@ -127,8 +127,9 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
     }
 
     /**
-     * Is the crop at {@code crop} in a greenhouse that keeps it in season: a room that passes LIT? Asked by Serene
-     * Seasons only for a crop out of its season. Always on the client (the server decides).
+     * Is the crop at {@code crop} in a grow room that keeps it in season: a room that passes LIT? The lamp rung of the
+     * one greenhouse ladder: crops ask {@code Greenhouses.shelters}, which asks this after the formed greenhouse.
+     * Always on the client (the server decides).
      */
     public static boolean greenhouse(Level level, BlockPos crop) {
         if (!(level instanceof ServerLevel server)) return true;
