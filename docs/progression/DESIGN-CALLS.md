@@ -21,6 +21,10 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 2. **The Golem Workbench is an allowed menu (rule 4),** like Tinkers' stations: it fits a metal into a part. Create's
    sequenced assembly makes the same parts on a belt, the in-world route and the faster machine (rule 1 allows that).
    Option: cut the workbench so parts come only off Create belts. Applied: both kept until a playtest says otherwise.
+   **Which bench (#2513, 2026-12-07):** the simple bench (Act 1: a metal golem template with the cut vanilla work
+   blocks swapped for crafting stumps, Tinker station and mason table) already crafts parts, assembles golems, sets upgrades and swaps parts, so it is the
+   golems' station. The full bench only adds taking a golem apart, and stays at Act 6 as its recipe has it (Golem
+   Slicing Axe, echo shards). Option not taken: drop the axe and shards from its recipe to open disassembly at Act 1.
 3. **Upgrades: verbs, not numbers.** Speed Upgrade V and Attack Upgrade V are cut for Speed and Quartz (rule 2). The
    Emerald Upgrade is cut with emeralds (rule 8). Mending from XP is cut because XP orbs never spawn; golems mend from
    metal with the Mechanic Repair Arm. Creative items and items made only from mods not in the pack (Cataclysm, L2
