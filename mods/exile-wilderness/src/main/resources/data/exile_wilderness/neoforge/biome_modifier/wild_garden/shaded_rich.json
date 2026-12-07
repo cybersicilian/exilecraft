@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_wild_garden/shaded",
+  "features": "exile_wilderness:wild_garden/shaded_rich",
+  "step": "vegetal_decoration"
+}

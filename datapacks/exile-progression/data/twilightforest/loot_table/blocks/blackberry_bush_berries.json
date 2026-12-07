@@ -1,0 +1,17 @@
+{
+  "_comment": "One blackberry (#2494), as the blueberry (#1403): the Twilight bush gives HC2's.",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "pamhc2crops:blackberryitem",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "twilightforest:blocks/blackberry_bush_berries",
+  "type": "minecraft:empty"
+}

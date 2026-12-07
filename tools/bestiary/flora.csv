@@ -127,8 +127,8 @@ createcafe:coffee_beans createcafe:coffee_fruit createcafe:coffee_seeds,Coffee,c
 create_stats:strawberry farm_and_charm:strawberry farm_and_charm:strawberry_seeds farm_and_charm:wild_strawberries,Strawberry,crop,Fragaria ananassa,"Grown from seed (Create Stats)"
 create_stats:blueberry twilightforest:blueberry fruitsdelight:blueberry fruitsdelight:blueberry_bush,Blueberry,shrub,Vaccinium corymbosum,"Bushes in cool forests"
 minecraft:sweet_berries,Sweet berry bush,shrub,Vaccinium vitis-idaea,"Taiga"
-twilightforest:raspberry,Raspberry,shrub,Rubus idaeus,"Twilight Forest"
-twilightforest:blackberry,Blackberry,shrub,Rubus fruticosus,"Twilight Forest"
+twilightforest:raspberry pamhc2crops:raspberryitem pamhc2crops:raspberryseeditem pamhc2crops:pamraspberrycrop,Raspberry,shrub,Rubus idaeus,"Twilight Forest"
+twilightforest:blackberry pamhc2crops:blackberryitem pamhc2crops:blackberryseeditem pamhc2crops:pamblackberrycrop,Blackberry,shrub,Rubus fruticosus,"Twilight Forest"
 twilightforest:maloberry,Maloberry,shrub,Rubus malus,"Twilight Forest"
 twilightforest:duskberry,Duskberry,shrub,Vaccinium crepusculi,"Twilight Forest"
 twilightforest:skyberry,Skyberry,shrub,Vaccinium caeleste,"Twilight highlands"
@@ -451,3 +451,64 @@ twilightforest:beanstalk_leaves,Giant beanstalk,tree,Phaseolus giganteus,"Grown 
 twilightforest:thorn_leaves twilightforest:brown_thorns twilightforest:green_thorns,Thorns,shrub,Spinoxylon vepres,"Thornlands (Twilight Forest)"
 wok_and_bowl:rattan_branch,Rattan,shrub,Calamus rotang,"Jungles (Wok and Bowl)"
 dtterralith:mahogany_seed dtterralith:mahogany_leaves,Mahogany,tree,Swietenia macrophylla,"Jungles (Terralith)"
+pamhc2crops:amaranthitem pamhc2crops:amaranthseeditem pamhc2crops:pamamaranthcrop,Amaranth,crop,Amaranthus cruentus,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:arrowrootitem pamhc2crops:arrowrootseeditem pamhc2crops:pamarrowrootcrop,Arrowroot,crop,Maranta arundinacea,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:artichokeitem pamhc2crops:artichokeseeditem pamhc2crops:pamartichokecrop,Artichoke,crop,Cynara scolymus,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:broccoliitem pamhc2crops:broccoliseeditem pamhc2crops:pambroccolicrop,Broccoli,crop,Brassica oleracea italica,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:brusselsproutitem pamhc2crops:brusselsproutseeditem pamhc2crops:pambrusselsproutcrop,Brussels sprout,crop,Brassica oleracea gemmifera,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:candleberryitem pamhc2crops:candleberryseeditem pamhc2crops:pamcandleberrycrop,Candleberry,crop,Morella cerifera,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:caulifloweritem pamhc2crops:cauliflowerseeditem pamhc2crops:pamcauliflowercrop,Cauliflower,crop,Brassica oleracea botrytis,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:celeryitem pamhc2crops:celeryseeditem pamhc2crops:pamcelerycrop,Celery,crop,Apium graveolens,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:chickpeaitem pamhc2crops:chickpeaseeditem pamhc2crops:pamchickpeacrop,Chickpea,crop,Cicer arietinum,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:elderberryitem pamhc2crops:elderberryseeditem pamhc2crops:pamelderberrycrop,Elderberry,crop,Sambucus nigra,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:huckleberryitem pamhc2crops:huckleberryseeditem pamhc2crops:pamhuckleberrycrop,Huckleberry,crop,Vaccinium membranaceum,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:jicamaitem pamhc2crops:jicamaseeditem pamhc2crops:pamjicamacrop,Jicama,crop,Pachyrhizus erosus,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:juniperberryitem pamhc2crops:juniperberryseeditem pamhc2crops:pamjuniperberrycrop,Juniper,crop,Juniperus communis,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:kaleitem pamhc2crops:kaleseeditem pamhc2crops:pamkalecrop,Kale,crop,Brassica oleracea sabellica,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:kohlrabiitem pamhc2crops:kohlrabiseeditem pamhc2crops:pamkohlrabicrop,Kohlrabi,crop,Brassica oleracea gongylodes,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:leekitem pamhc2crops:leekseeditem pamhc2crops:pamleekcrop,Leek,crop,Allium ampeloprasum,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:lentilitem pamhc2crops:lentilseeditem pamhc2crops:pamlentilcrop,Lentil,crop,Lens culinaris,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:milletitem pamhc2crops:milletseeditem pamhc2crops:pammilletcrop,Millet,crop,Panicum miliaceum,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:mulberryitem pamhc2crops:mulberryseeditem pamhc2crops:pammulberrycrop,Mulberry,crop,Morus alba,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:mustardseedsitem pamhc2crops:mustardseedsseeditem pamhc2crops:pammustardseedscrop,Mustard,crop,Brassica nigra,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:okraitem pamhc2crops:okraseeditem pamhc2crops:pamokracrop,Okra,crop,Abelmoschus esculentus,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:parsnipitem pamhc2crops:parsnipseeditem pamhc2crops:pamparsnipcrop,Parsnip,crop,Pastinaca sativa,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:peasitem pamhc2crops:peasseeditem pamhc2crops:pampeascrop,Pea,crop,Pisum sativum,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:quinoaitem pamhc2crops:quinoaseeditem pamhc2crops:pamquinoacrop,Quinoa,crop,Chenopodium quinoa,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:radishitem pamhc2crops:radishseeditem pamhc2crops:pamradishcrop,Radish,crop,Raphanus sativus,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:rhubarbitem pamhc2crops:rhubarbseeditem pamhc2crops:pamrhubarbcrop,Rhubarb,crop,Rheum rhabarbarum,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:rutabagaitem pamhc2crops:rutabagaseeditem pamhc2crops:pamrutabagacrop,Rutabaga,crop,Brassica napus napobrassica,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:ryeitem pamhc2crops:ryeseeditem pamhc2crops:pamryecrop,Rye,crop,Secale cereale,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:scallionitem pamhc2crops:scallionseeditem pamhc2crops:pamscallioncrop,Scallion,crop,Allium fistulosum,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:sesameseedsitem pamhc2crops:sesameseedsseeditem pamhc2crops:pamsesameseedscrop,Sesame,crop,Sesamum indicum,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:soybeanitem pamhc2crops:soybeanseeditem pamhc2crops:pamsoybeancrop,Soybean,crop,Glycine max,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:spiceleafitem pamhc2crops:spiceleafseeditem pamhc2crops:pamspiceleafcrop,Curry leaf,crop,Murraya koenigii,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:spinachitem pamhc2crops:spinachseeditem pamhc2crops:pamspinachcrop,Spinach,crop,Spinacia oleracea,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:taroitem pamhc2crops:taroseeditem pamhc2crops:pamtarocrop,Taro,crop,Colocasia esculenta,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:tomatilloitem pamhc2crops:tomatilloseeditem pamhc2crops:pamtomatillocrop,Tomatillo,crop,Physalis philadelphica,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:turnipitem pamhc2crops:turnipseeditem pamhc2crops:pamturnipcrop,Turnip,crop,Brassica rapa rapa,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:waterchestnutitem pamhc2crops:waterchestnutseeditem pamhc2crops:pamwaterchestnutcrop,Water chestnut,crop,Eleocharis dulcis,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:whitemushroomitem pamhc2crops:whitemushroomseeditem pamhc2crops:pamwhitemushroomcrop,White mushroom,fungus,Agaricus bisporus,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:wintersquashitem pamhc2crops:wintersquashseeditem pamhc2crops:pamwintersquashcrop,Winter squash,crop,Cucurbita moschata,Wild gardens; farmed (HarvestCraft 2)
+pamhc2crops:zucchiniitem pamhc2crops:zucchiniseeditem pamhc2crops:pamzucchinicrop,Zucchini,crop,Cucurbita pepo,Wild gardens; farmed (HarvestCraft 2)
+pamhc2trees:apricotitem pamhc2trees:apricot_sapling pamhc2trees:pamapricot exile_core:apricot_seed,Apricot tree,tree,Prunus armeniaca,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:breadfruititem pamhc2trees:breadfruit_sapling pamhc2trees:pambreadfruit exile_core:breadfruit_seed,Breadfruit tree,tree,Artocarpus altilis,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:candlenutitem pamhc2trees:candlenut_sapling pamhc2trees:pamcandlenut exile_core:candlenut_seed,Candlenut tree,tree,Aleurites moluccanus,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:dragonfruititem pamhc2trees:dragonfruit_sapling pamhc2trees:pamdragonfruit exile_core:dragonfruit_seed,Dragon fruit,tree,Selenicereus undatus,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:gooseberryitem pamhc2trees:gooseberry_sapling pamhc2trees:pamgooseberry exile_core:gooseberry_seed,Gooseberry,tree,Ribes uva-crispa,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:grapefruititem pamhc2trees:grapefruit_sapling pamhc2trees:pamgrapefruit exile_core:grapefruit_seed,Grapefruit tree,tree,Citrus paradisi,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:guavaitem pamhc2trees:guava_sapling pamhc2trees:pamguava exile_core:guava_seed,Guava tree,tree,Psidium guajava,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:jackfruititem pamhc2trees:jackfruit_sapling pamhc2trees:pamjackfruit exile_core:jackfruit_seed,Jackfruit tree,tree,Artocarpus heterophyllus,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:limeitem pamhc2trees:lime_sapling pamhc2trees:pamlime exile_core:lime_seed,Lime tree,tree,Citrus aurantiifolia,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:nutmegitem pamhc2trees:nutmeg_sapling pamhc2trees:pamnutmeg exile_core:nutmeg_seed,Nutmeg tree,tree,Myristica fragrans,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:oliveitem pamhc2trees:olive_sapling pamhc2trees:pamolive exile_core:olive_seed,Olive tree,tree,Olea europaea,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:papayaitem pamhc2trees:papaya_sapling pamhc2trees:pampapaya exile_core:papaya_seed,Papaya tree,tree,Carica papaya,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:passionfruititem pamhc2trees:passionfruit_sapling pamhc2trees:pampassionfruit exile_core:passionfruit_seed,Passion fruit,tree,Passiflora edulis,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:pawpawitem pamhc2trees:pawpaw_sapling pamhc2trees:pampawpaw exile_core:pawpaw_seed,Pawpaw tree,tree,Asimina triloba,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:peppercornitem pamhc2trees:peppercorn_sapling pamhc2trees:pampeppercorn exile_core:peppercorn_seed,Pepper vine,tree,Piper nigrum,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:plumitem pamhc2trees:plum_sapling pamhc2trees:pamplum exile_core:plum_seed,Plum tree,tree,Prunus domestica,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:rambutanitem pamhc2trees:rambutan_sapling pamhc2trees:pamrambutan exile_core:rambutan_seed,Rambutan tree,tree,Nephelium lappaceum,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:soursopitem pamhc2trees:soursop_sapling pamhc2trees:pamsoursop exile_core:soursop_seed,Soursop tree,tree,Annona muricata,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:starfruititem pamhc2trees:starfruit_sapling pamhc2trees:pamstarfruit exile_core:starfruit_seed,Star fruit tree,tree,Averrhoa carambola,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:tamarinditem pamhc2trees:tamarind_sapling pamhc2trees:pamtamarind exile_core:tamarind_seed,Tamarind tree,tree,Tamarindus indica,Grown from fruit or sapling (HarvestCraft 2)
+pamhc2trees:vanillabeanitem pamhc2trees:vanillabean_sapling pamhc2trees:pamvanillabean exile_core:vanillabean_seed,Vanilla orchid,tree,Vanilla planifolia,Grown from fruit or sapling (HarvestCraft 2)

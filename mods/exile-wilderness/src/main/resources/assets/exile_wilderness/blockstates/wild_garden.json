@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=false": {
+      "model": "exile_wilderness:block/wild_garden"
+    },
+    "ripe=true": {
+      "model": "exile_wilderness:block/wild_garden_ripe"
+    }
+  }
+}

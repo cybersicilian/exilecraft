@@ -46986,6 +46986,1174 @@
       "required": false
     },
     {
+      "id": "pamhc2crops:agaveitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:agaveseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:aridgarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:asparagusitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:asparagusseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:bakedsweetpotatoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:barleyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:barleyseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:beanitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:beanseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:bellpepperitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:bellpepperseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:blueberryitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:blueberryseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cabbageitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cabbageseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cactusfruititem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cactusfruitseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cantaloupeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cantaloupeseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cassavaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cassavaseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:chilipepperitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:chilipepperseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:coffeebeanitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:coffeebeanseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cornitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cornseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cottonitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cottonseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cranberryitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cranberryseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cucumberitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cucumberseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:eggplantitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:eggplantseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:flaxitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:flaxseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:frostgarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:garlicitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:garlicseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:gingeritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:gingerseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:grapeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:grapeseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:greengrapeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:greengrapeseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:hotcoffeeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:juteitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:juteseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:kenafitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:kenafseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:kiwiitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:kiwiseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:lettuceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:lettuceseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:oatsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:oatsseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:onionitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:onionseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamagavecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamasparaguscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambarleycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambeancrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pambellpeppercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamblueberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcabbagecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcactusfruitcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcantaloupecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcassavacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamchilipeppercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcoffeebeancrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcorncrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcottoncrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcranberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcucumbercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pameggplantcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamflaxcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgarliccrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgingercrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgrapecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamgreengrapecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamjutecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkenafcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamkiwicrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamlettucecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamoatscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamonioncrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampeanutcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampineapplecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamricecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsisalcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamstrawberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsweetpotatocrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamtealeafcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamtomatocrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:peanutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:peanutseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pineappleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pineappleseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:riceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:riceseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:shadedgarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:sisalitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:sisalseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:soggygarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:strawberryitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:strawberryseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:sweetpotatoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:sweetpotatoseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:tealeafitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:tealeafseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:tomatoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:tomatoseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:tropicalgarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:windygarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:applejellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:applejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:applepieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:baconandeggsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:basicchickensandwichitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:basichamburgeritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:batteritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:beefjerkyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:butteritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:caramelappleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:caramelitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:cheesecakeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:cheeseitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chickenjerkyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chocolatebaritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chocolatecakeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chocolatemuffinitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:cocoapowderitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:cookingoilitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:donutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:doughitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:fishandchipsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:flouritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:friedchickenitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:friedeggitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:fruitsaladitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:grilledcheeseitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:groundbeefitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:hotchocolateitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:hotdogitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:icecreamitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:jellybeansitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:marshmellowsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:mashedpotatoesitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:melonjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:melonjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:muttonjerkyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:noodlesoupitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:pastaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:porkjerkyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:potatosoupitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:potroastitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:pumpkinbreaditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:pumpkinsoupitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:rabbitjerkyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:saltitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:scrambledeggitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:softpretzelitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:stewitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:sweetberryjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:sweetberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:toastitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:vinegaritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:blackberryjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:blueberryjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cantaloupejellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cantaloupejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cranberryjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cranberryjellysandwichitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cranberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:durianjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:durianpieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:figjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:fishtacoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:kiwijellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:kiwijuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lemonjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lemonjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lycheejellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:mangojellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:orangejellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:orangejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:peachjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:peanutbutteritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pearjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pearjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:persimmonjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pineapplejellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pineapplepieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pizzasliceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:popcornitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:raspberryjellyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:refriedbeansitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:sausageitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:spagettiandmeatballsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:tortillachipsitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:tortillaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:almond_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:almonditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:apple_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:appleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:avocado_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:avocadoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:banana_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:bananaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cashew_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cashewitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cherry_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cherryitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:chestnut_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:chestnutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cinnamon_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:cinnamonitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:coconut_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:coconutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:date_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:dateitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:durian_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:durianitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:fig_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:figitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:hazelnut_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:hazelnutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:lemon_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:lemonitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:lychee_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:lycheeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:mango_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:mangoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:maple_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:mapleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:orange_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:orangeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamalmond",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamapple",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamavocado",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pambanana",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcashew",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcherry",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamchestnut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcinnamon",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcoconut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamdate",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamdurian",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamfig",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamhazelnut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamlemon",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamlychee",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pammango",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pammaple",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamorange",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampaperbark",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampeach",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampear",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampecan",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampersimmon",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampinenut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampistachio",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampomegranate",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamspiderweb",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamwalnut",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:paperbark_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:peach_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:peachitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pear_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pearitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pecan_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pecanitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:persimmon_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:persimmonitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pinenut_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pinenutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pistachio_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pistachioitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pomegranate_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pomegranateitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedalmonditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedcashewitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedchestnutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedhazelnutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedpecanitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedpistachioitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:roastedwalnutitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:spiderweb_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:walnut_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:walnutitem",
+      "required": false
+    },
+    {
       "id": "pantographsandwires:coal_coke",
       "required": false
     },
@@ -57658,6 +58826,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:blackberry",
+      "required": false
+    },
+    {
       "id": "twilightforest:block_and_chain",
       "required": false
     },
@@ -59179,6 +60351,10 @@
     },
     {
       "id": "twilightforest:quest_ram_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "twilightforest:raspberry",
       "required": false
     },
     {

@@ -1,4 +1,10 @@
 {
+  "Abelmoschus": [
+    "Plantae",
+    "Magnoliopsida",
+    "Malvales",
+    "Malvaceae"
+  ],
   "Abies": [
     "Plantae",
     "Pinopsida",
@@ -137,6 +143,12 @@
     "Artiodactyla",
     "Cervidae"
   ],
+  "Aleurites": [
+    "Plantae",
+    "Magnoliopsida",
+    "Malpighiales",
+    "Euphorbiaceae"
+  ],
   "Allevator": [
     "Animae",
     "Umbrae",
@@ -160,6 +172,12 @@
     "Agaricomycetes",
     "Agaricales",
     "Amanitaceae"
+  ],
+  "Amaranthus": [
+    "Plantae",
+    "Magnoliopsida",
+    "Caryophyllales",
+    "Amaranthaceae"
   ],
   "Amaryllis": [
     "Plantae",
@@ -245,6 +263,12 @@
     "Animopisciformes",
     "Animopiscidae"
   ],
+  "Annona": [
+    "Plantae",
+    "Magnoliopsida",
+    "Magnoliales",
+    "Annonaceae"
+  ],
   "Anobium": [
     "Animalia",
     "Insecta",
@@ -280,6 +304,12 @@
     "Insecta",
     "Hymenoptera",
     "Apidae"
+  ],
+  "Apium": [
+    "Plantae",
+    "Magnoliopsida",
+    "Apiales",
+    "Apiaceae"
   ],
   "Aptenodytes": [
     "Animalia",
@@ -377,11 +407,23 @@
     "Asterales",
     "Asteraceae"
   ],
+  "Artocarpus": [
+    "Plantae",
+    "Magnoliopsida",
+    "Rosales",
+    "Moraceae"
+  ],
   "Aruncus": [
     "Plantae",
     "Magnoliopsida",
     "Rosales",
     "Rosaceae"
+  ],
+  "Asimina": [
+    "Plantae",
+    "Magnoliopsida",
+    "Magnoliales",
+    "Annonaceae"
   ],
   "Aspalathus": [
     "Plantae",
@@ -466,6 +508,12 @@
     "Liliopsida",
     "Poales",
     "Poaceae"
+  ],
+  "Averrhoa": [
+    "Plantae",
+    "Magnoliopsida",
+    "Oxalidales",
+    "Oxalidaceae"
   ],
   "Azaleptera": [
     "Animalia",
@@ -803,6 +851,12 @@
     "Passeriformes",
     "Cardinalidae"
   ],
+  "Carica": [
+    "Plantae",
+    "Magnoliopsida",
+    "Brassicales",
+    "Caricaceae"
+  ],
   "Carinifrangus": [
     "Animalia",
     "Abyssozoa",
@@ -905,6 +959,12 @@
     "Testudines",
     "Cheloniidae"
   ],
+  "Chenopodium": [
+    "Plantae",
+    "Magnoliopsida",
+    "Caryophyllales",
+    "Amaranthaceae"
+  ],
   "Chimaerofelis": [
     "Animalia",
     "Chimaerida",
@@ -940,6 +1000,12 @@
     "Mammalia",
     "Carnivora",
     "Canidae"
+  ],
+  "Cicer": [
+    "Plantae",
+    "Magnoliopsida",
+    "Fabales",
+    "Fabaceae"
   ],
   "Cinerianthus": [
     "Plantae",
@@ -1024,6 +1090,12 @@
     "Liliopsida",
     "Liliales",
     "Colchicaceae"
+  ],
+  "Colocasia": [
+    "Plantae",
+    "Liliopsida",
+    "Alismatales",
+    "Araceae"
   ],
   "Convallaria": [
     "Plantae",
@@ -1253,6 +1325,12 @@
     "Carnivora",
     "Canidae"
   ],
+  "Cynara": [
+    "Plantae",
+    "Magnoliopsida",
+    "Asterales",
+    "Asteraceae"
+  ],
   "Cyprinodon": [
     "Animalia",
     "Actinopterygii",
@@ -1468,6 +1546,12 @@
     "Magnoliopsida",
     "Fagales",
     "Echoxylaceae"
+  ],
+  "Eleocharis": [
+    "Plantae",
+    "Liliopsida",
+    "Poales",
+    "Cyperaceae"
   ],
   "Elytrichthys": [
     "Vacua",
@@ -1840,6 +1924,12 @@
     "Liliopsida",
     "Asparagales",
     "Iridaceae"
+  ],
+  "Glycine": [
+    "Plantae",
+    "Magnoliopsida",
+    "Fabales",
+    "Fabaceae"
   ],
   "Glycyrrhiza": [
     "Plantae",
@@ -2231,6 +2321,12 @@
     "Poales",
     "Juncaceae"
   ],
+  "Juniperus": [
+    "Plantae",
+    "Pinopsida",
+    "Pinales",
+    "Cupressaceae"
+  ],
   "Junonia": [
     "Animalia",
     "Insecta",
@@ -2332,6 +2428,12 @@
     "Magnoliopsida",
     "Lamiales",
     "Lamiaceae"
+  ],
+  "Lens": [
+    "Plantae",
+    "Magnoliopsida",
+    "Fabales",
+    "Fabaceae"
   ],
   "Leopardus": [
     "Animalia",
@@ -2663,6 +2765,12 @@
     "Mantodea",
     "Mantidae"
   ],
+  "Maranta": [
+    "Plantae",
+    "Liliopsida",
+    "Zingiberales",
+    "Marantaceae"
+  ],
   "Matteuccia": [
     "Plantae",
     "Polypodiopsida",
@@ -2789,6 +2897,18 @@
     "Magiformes",
     "Mortimagidae"
   ],
+  "Morus": [
+    "Plantae",
+    "Magnoliopsida",
+    "Rosales",
+    "Moraceae"
+  ],
+  "Murraya": [
+    "Plantae",
+    "Magnoliopsida",
+    "Sapindales",
+    "Rutaceae"
+  ],
   "Musa": [
     "Plantae",
     "Liliopsida",
@@ -2849,6 +2969,12 @@
     "Chiroptera",
     "Vespertilionidae"
   ],
+  "Myristica": [
+    "Plantae",
+    "Magnoliopsida",
+    "Magnoliales",
+    "Myristicaceae"
+  ],
   "Myrmecanthropus": [
     "Animalia",
     "Insecta",
@@ -2908,6 +3034,12 @@
     "Magnoliopsida",
     "Proteales",
     "Nelumbonaceae"
+  ],
+  "Nephelium": [
+    "Plantae",
+    "Magnoliopsida",
+    "Sapindales",
+    "Sapindaceae"
   ],
   "Nidivermis": [
     "Animalia",
@@ -3010,6 +3142,12 @@
     "Malacostraca",
     "Stomatopoda",
     "Odontodactylidae"
+  ],
+  "Olea": [
+    "Plantae",
+    "Magnoliopsida",
+    "Lamiales",
+    "Oleaceae"
   ],
   "Olfactorius": [
     "Animalia",
@@ -3125,6 +3263,12 @@
     "Caryophyllales",
     "Cactaceae"
   ],
+  "Pachyrhizus": [
+    "Plantae",
+    "Magnoliopsida",
+    "Fabales",
+    "Fabaceae"
+  ],
   "Pacificator": [
     "Animalia",
     "Insecta",
@@ -3148,6 +3292,12 @@
     "Agaricomycetes",
     "Agaricales",
     "Mycenaceae"
+  ],
+  "Panicum": [
+    "Plantae",
+    "Liliopsida",
+    "Poales",
+    "Poaceae"
   ],
   "Panthera": [
     "Animalia",
@@ -3202,6 +3352,12 @@
     "Magnoliopsida",
     "Malpighiales",
     "Passifloraceae"
+  ],
+  "Pastinaca": [
+    "Plantae",
+    "Magnoliopsida",
+    "Apiales",
+    "Apiaceae"
   ],
   "Pavo": [
     "Animalia",
@@ -3377,6 +3533,12 @@
     "Poales",
     "Poaceae"
   ],
+  "Physalis": [
+    "Plantae",
+    "Magnoliopsida",
+    "Solanales",
+    "Solanaceae"
+  ],
   "Physeter": [
     "Animalia",
     "Mammalia",
@@ -3401,11 +3563,23 @@
     "Pinales",
     "Pinaceae"
   ],
+  "Piper": [
+    "Plantae",
+    "Magnoliopsida",
+    "Piperales",
+    "Piperaceae"
+  ],
   "Pistacia": [
     "Plantae",
     "Magnoliopsida",
     "Sapindales",
     "Anacardiaceae"
+  ],
+  "Pisum": [
+    "Plantae",
+    "Magnoliopsida",
+    "Fabales",
+    "Fabaceae"
   ],
   "Pityopsis": [
     "Plantae",
@@ -3593,6 +3767,12 @@
     "Pinales",
     "Pinaceae"
   ],
+  "Psidium": [
+    "Plantae",
+    "Magnoliopsida",
+    "Myrtales",
+    "Myrtaceae"
+  ],
   "Psilocybe": [
     "Fungi",
     "Agaricomycetes",
@@ -3725,6 +3905,12 @@
     "Ranunculales",
     "Ranunculaceae"
   ],
+  "Raphanus": [
+    "Plantae",
+    "Magnoliopsida",
+    "Brassicales",
+    "Brassicaceae"
+  ],
   "Raphus": [
     "Animalia",
     "Aves",
@@ -3749,6 +3935,12 @@
     "Saurischia",
     "Therizinosauridae"
   ],
+  "Rheum": [
+    "Plantae",
+    "Magnoliopsida",
+    "Caryophyllales",
+    "Polygonaceae"
+  ],
   "Rhizophora": [
     "Plantae",
     "Magnoliopsida",
@@ -3760,6 +3952,12 @@
     "Magnoliopsida",
     "Ericales",
     "Ericaceae"
+  ],
+  "Ribes": [
+    "Plantae",
+    "Magnoliopsida",
+    "Saxifragales",
+    "Grossulariaceae"
   ],
   "Rosa": [
     "Plantae",
@@ -3826,6 +4024,12 @@
     "Actinopterygii",
     "Salmoniformes",
     "Salmonidae"
+  ],
+  "Sambucus": [
+    "Plantae",
+    "Magnoliopsida",
+    "Dipsacales",
+    "Adoxaceae"
   ],
   "Sander": [
     "Animalia",
@@ -3917,6 +4121,12 @@
     "Scorpaeniformes",
     "Sebastidae"
   ],
+  "Secale": [
+    "Plantae",
+    "Liliopsida",
+    "Poales",
+    "Poaceae"
+  ],
   "Selenicereus": [
     "Plantae",
     "Magnoliopsida",
@@ -3952,6 +4162,12 @@
     "Anthozoa",
     "Scleractinia",
     "Pocilloporidae"
+  ],
+  "Sesamum": [
+    "Plantae",
+    "Magnoliopsida",
+    "Lamiales",
+    "Pedaliaceae"
   ],
   "Setaria": [
     "Plantae",
@@ -4060,6 +4276,12 @@
     "Chondrichthyes",
     "Carcharhiniformes",
     "Sphyrnidae"
+  ],
+  "Spinacia": [
+    "Plantae",
+    "Magnoliopsida",
+    "Caryophyllales",
+    "Amaranthaceae"
   ],
   "Spinoxylon": [
     "Plantae",
@@ -4210,6 +4432,12 @@
     "Mammalia",
     "Eulipotyphla",
     "Talpidae"
+  ],
+  "Tamarindus": [
+    "Plantae",
+    "Magnoliopsida",
+    "Fabales",
+    "Fabaceae"
   ],
   "Taraxacum": [
     "Plantae",

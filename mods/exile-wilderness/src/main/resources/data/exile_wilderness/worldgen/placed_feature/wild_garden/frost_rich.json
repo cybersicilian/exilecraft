@@ -1,0 +1,23 @@
+{
+  "feature": "exile_wilderness:wild_garden/frost_rich",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 48
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "exile_wilderness:ring",
+      "from": "frontier"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "herbalbrews:tea_blossom",
+      "required": false
+    }
+  ]
+}

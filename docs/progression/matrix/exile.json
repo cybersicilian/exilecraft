@@ -440,6 +440,13 @@
           "role": "The pack's own ores, placed by exile-ores: cassiterite in stone, the one tin source (Act 1), echo ore in sculk-veined deepslate (Act 6) and enderite ore in the outer End's end stone (Act 8).",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "stone, deepslate and the outer End's end stone"}
+          ]},
+        "gardens": {"name": "Wild gardens", "pillar": "survive", "act": 0,
+          "role": "Forage a wild garden: one bush whose kind (windy, shaded, soggy, frost, arid, tropical) follows the biome, ripe in its local seasons; use it for that garden's seeds and crops, and from the Frontier out a second pool of rarer ones. Replaces HarvestCraft 2's six gardens (#2494).",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "biome tags pick the garden's kind"},
+            {"from": "exile_core:skills", "via": "hook", "what": "foraging one trains Farming"},
+            {"from": "pamhc2crops:crops", "via": "material", "what": "the garden crops and their seeds"}
           ]}
       }
     },

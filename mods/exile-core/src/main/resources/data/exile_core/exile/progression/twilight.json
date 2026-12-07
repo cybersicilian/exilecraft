@@ -425,7 +425,7 @@
     {
       "id": "twilightforest:blackberry",
       "act": 4,
-      "change": "keep",
+      "change": "merge",
       "skill": "farming",
       "level": 22
     },
@@ -4459,7 +4459,7 @@
     {
       "id": "twilightforest:raspberry",
       "act": 4,
-      "change": "keep",
+      "change": "merge",
       "skill": "farming",
       "level": 22
     },
