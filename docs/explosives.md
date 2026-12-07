@@ -86,6 +86,8 @@ trigger, and Defuse, Breaching Charge and Undermine (they need raiders' charges 
   `Explosives.java` (registration); `ExplosivesGameTest.java` (#1957).
 - `tools/explosives/gen.py` writes the recipes, item models, lang (`assets/exile_explosives/lang/en_us.json`),
   `charges.json`, the rubber tag and the bomb fish's Tide catch; `--check` says if any is stale.
-- Sprites: `textures/item/explosive/`, drawn by rule in `tools/explosives/sprites.py` (the icons and the casing
-  marks; preview `docs/art/explosives-sprites.png`). ChatGPT's image tool refused the charges' sheet, so a fitted
-  draft replaces the icons later ([#1960](https://github.com/cybersicilian/exilecraft/issues/1960)).
+- Sprites: `textures/item/explosive/`. The charges are ChatGPT drafts fitted to 16 px (the `charges` and
+  `charges_02` sheets of `tools/textures/item_drafts/`, through `tools/textures/item_drafts.py`;
+  [#1960](https://github.com/cybersicilian/exilecraft/issues/1960)); the prompt that passed the image tool's filter
+  describes them as quarry and festival supplies, by look. The casing marks are drawn by rule in
+  `tools/explosives/sprites.py`. Preview `docs/art/explosives-sprites.png`.

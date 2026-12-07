@@ -1127,5 +1127,40 @@
     {"exile_core:item/rotten_seed": ["peat", "ash", "wood"]},
     {"exile_core:item/windswept_seed": ["linen", "parchment", "peat_fibre", "strange_matter"]},
     {"exile_core:item/crystal_crabapple_seed": ["sky_slime"]}
+  ]},
+  "kit_01": {"grid": [4, 2], "cells": [
+    {},
+    {},
+    {},
+    {"exile_frontier:item/air_lure": ["iron", "copper", "brass"]},
+    {"exile_frontier:item/lodestar": ["gold", "topaz"]},
+    {"exile_frontier:item/moonhorn": ["moonhorn"]},
+    {"exile_frontier:item/ringed_horn": ["moonhorn"]}
+  ]},
+  "kit_02": {"grid": [2, 2], "cells": [
+    {"exile_core:item/parts_pouch": ["leather", "parchment"]},
+    {"exile_core:item/parts_pouch_filled": ["leather", "parchment", "iron", "beryl"]},
+    {}
+  ]},
+  "kit_03": {"grid": [2, 2], "cells": [
+    {"exile_compat:item/multiblock_plan": ["parchment"]}
+  ]},
+  "charges": {"grid": [4, 4], "cells": [
+    {"exile_core:item/explosive/clay_grenade": ["fired_clay", "stone", "rope", "gold"]},
+    {"exile_core:item/explosive/powder_bomb": ["steel", "brass", "rope", "gold"]},
+    {"exile_core:item/explosive/dynamite": ["blood", "parchment"]},
+    {"exile_core:item/explosive/bore_charge": ["iron"]},
+    {"exile_core:item/explosive/fill_bomb": ["leather", "foliage", "rope", "gold"]},
+    {"exile_core:item/explosive/wet_bomb": ["sapphire", "salt", "rope", "gold"]},
+    {"exile_core:item/explosive/honey_bomb": ["topaz", "rope", "gold"]},
+    {},
+    {"exile_core:item/explosive/dry_bomb": ["salt", "rope", "gold"]},
+    {"exile_core:item/explosive/beenade": ["gold", "wood", "rope"]},
+    {"exile_core:item/explosive/smoke_bomb": ["stone", "salt"]},
+    {"exile_core:item/explosive/confetti_popper": ["garnet", "linen", "sapphire", "beryl", "gold"]},
+    {"exile_core:item/explosive/bomb_fish": ["sapphire", "linen", "rope", "gold"]}
+  ]},
+  "charges_02": {"grid": [2, 2], "cells": [
+    {"exile_core:item/explosive/magma_bomb": ["stone", "ember", "rope"]}
   ]}
 }

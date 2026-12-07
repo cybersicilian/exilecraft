@@ -1,0 +1,19 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./charges.png in the current directory and stop. Do not write code to draw it.
+
+One image is attached: the style guide. Follow its drawing style.
+The image: a sprite sheet of Minecraft-style pixel-art ITEM ICONS for a cosy crafting game's quarry and festival supplies, as if each were a 16x16 pixel item drawn by Mojang and enlarged with hard square pixels: every sprite pixel is a big square block of one flat colour, about 1/16 of the icon's width. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no drop shadows. 4 columns by 4 rows, every icon centred in its own equal cell, none touching a neighbour; the last three cells stay empty magenta.
+Each icon: one whole object by itself, a bold readable silhouette filling about 85% of its cell, a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise. Very few details, each at least two sprite pixels wide. Every round one has a short twisted tan cord sticking up from its top right ending in a tiny yellow tuft. No magenta or pink in any icon.
+Icons, left to right, top to bottom:
+1 a round ball of orange-brown fired clay with three pale grey flecks.
+2 a round dark slate-grey iron ball bound by a brass cross of two straps.
+3 a bundle-free single stick of red paper wrapped round, lying on the diagonal, with cream paper bands at both ends.
+4 a short fat grey iron tube lying on the diagonal, its lower end dark and open.
+5 a round ball of dark brown earth with two tiny green sprouts on top.
+6 a round blue ball with a white wavy band around its middle like water.
+7 a round amber honey-coloured ball with honey dripping from its bottom.
+8 a round black ball cracked with glowing orange lines like cooling lava.
+9 a round chalk-white ball with pale grey bands.
+10 a round ball striped in honey-yellow and dark brown bands like a bee.
+11 a small grey paper cup-shaped canister with a puff of white cloud above it (no cord on this one).
+12 a red-and-white striped paper party cone lying on the diagonal with little coloured paper dots flying from its wide end.
+13 a plump blue fish with a white belly, side view facing right, a short cord on its back ending in a tiny yellow tuft.
