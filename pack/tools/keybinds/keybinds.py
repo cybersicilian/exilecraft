@@ -74,6 +74,12 @@ REMAP = {
     "key.irons_artifice.open_modifier_menu": (U, "the vise replaces Iron's modifier menu; the server refuses its packet"),
     "key.ntgl.attachments": (U, "the vise replaces NTGL's attachment screen"),
     "key.ntgl.leave": (U, "G is accessories; NTGL's power armor is cut (guns.csv: NTGL is CGS's runtime only)"),
+    # H is the how-to key (Exile Core's process cards come back on it); what else sat on plain H moves off.
+    "accessories.key.open_accessories_screen": (U, "H is the how-to card; G is Curios' screen, and Accessories' own has its button in the inventory"),
+    "key.goety.witch.brewBag": ("key.keyboard.h:SHIFT", "H is the how-to card; only a witch uses it"),
+    "key.hide_icons": (U, "H is the how-to card; voice chat's own settings hide the icons"),
+    "key.neovitae.edit_hud": (U, "H is the how-to card; the HUD layout editor is rare, bind it to rearrange the HUD"),
+    "key.superbwarfare.edit_mode": (U, "H is the how-to card; Superb Warfare's hand guns are cut (docs/warfare.md)"),
     # M is the atlas (Ian, 2026-12-04); what sat beside it keeps its letter on a modifier.
     "key.mute_microphone": ("key.keyboard.m:CONTROL", "M is the atlas; on Ctrl a map press never mutes you"),
     "key.goety.lich.nightVision": ("key.keyboard.m:SHIFT", "M is the atlas; only a lich uses it"),

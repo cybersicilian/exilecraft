@@ -1,3 +1,4 @@
+key_accessories.key.open_accessories_screen:key.keyboard.unknown:NONE
 key_create.keyinfo.alt_modifier:key.keyboard.left.alt:NONE
 key_create.keyinfo.ctrl_modifier:key.keyboard.left.control:NONE
 key_create.keyinfo.shift_modifier:key.keyboard.left.shift:NONE
@@ -59,7 +60,9 @@ key_key.forward:key.keyboard.w:NONE
 key_key.ftbultimine:key.keyboard.grave.accent:NONE
 key_key.fullscreen:key.keyboard.f11:NONE
 key_key.goety.lich.nightVision:key.keyboard.m:SHIFT
+key_key.goety.witch.brewBag:key.keyboard.h:SHIFT
 key_key.guideme.guide:key.keyboard.g:NONE
+key_key.hide_icons:key.keyboard.unknown:NONE
 key_key.hotbar.1:key.keyboard.1:NONE
 key_key.hotbar.2:key.keyboard.2:NONE
 key_key.hotbar.3:key.keyboard.3:NONE
@@ -86,6 +89,7 @@ key_key.jump:key.keyboard.space:NONE
 key_key.left:key.keyboard.a:NONE
 key_key.loadToolbarActivator:key.keyboard.unknown:NONE
 key_key.mute_microphone:key.keyboard.m:CONTROL
+key_key.neovitae.edit_hud:key.keyboard.unknown:NONE
 key_key.ntgl.alt:key.keyboard.left.alt:NONE
 key_key.ntgl.ammo_select:key.keyboard.n:NONE
 key_key.ntgl.attachments:key.keyboard.unknown:NONE
@@ -139,6 +143,7 @@ key_key.sophisticatedcore.sort:key.mouse.middle:NONE
 key_key.sophisticatedcore.transfer_to_inventory:key.keyboard.right.bracket:NONE
 key_key.sophisticatedcore.transfer_to_storage:key.keyboard.left.bracket:NONE
 key_key.sprint:key.keyboard.left.control:NONE
+key_key.superbwarfare.edit_mode:key.keyboard.unknown:NONE
 key_key.swapOffhand:key.keyboard.f:NONE
 key_key.tconstruct.helmet_interact:key.keyboard.z:NONE
 key_key.tconstruct.leggings_interact:key.keyboard.i:NONE
