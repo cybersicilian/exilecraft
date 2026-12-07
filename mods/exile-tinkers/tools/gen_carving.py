@@ -105,11 +105,12 @@ STOCK = {
         "minecraft:twisting_vines", "minecraft:weeping_vines", opt("tconstruct:sky_slime_vine"),
         opt("tconstruct:ender_slime_vine"), "#c:feathers", "minecraft:paper", "#minecraft:wool", "#minecraft:leaves",
         "#c:slimeballs", "minecraft:magma_cream"]),
-    # knapped: crystals and glass (slime crystals, prismarine shards, shardglass and starglass for focus crystals)
+    # knapped: crystals, gems and glass (slime crystals, prismarine shards, the Aether's zanite (#2584), shardglass and
+    # starglass for focus crystals)
     "crystal": ("stone", "minecraft:amethyst_block", "knapping_stock", [
         opt("tconstruct:earth_slime_crystal"), opt("tconstruct:sky_slime_crystal"),
         opt("tconstruct:ender_slime_crystal"), opt("tconstruct:ichor_slime_crystal"), "#c:gems/prismarine",
-        opt("#c:gems/shardglass"), opt("#c:gems/starglass")]),
+        opt("aether:zanite_gemstone"), opt("#c:gems/shardglass"), opt("#c:gems/starglass")]),
     # knapped, as blocks: end stone, packed ice, glowstone
     "hard_blocks": ("stone", "minecraft:end_stone", "knapping_stock", [
         "#c:end_stones", "minecraft:packed_ice", "minecraft:glowstone"]),

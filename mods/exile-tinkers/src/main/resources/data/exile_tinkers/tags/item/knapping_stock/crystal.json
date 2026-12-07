@@ -18,6 +18,10 @@
     },
     "#c:gems/prismarine",
     {
+      "id": "aether:zanite_gemstone",
+      "required": false
+    },
+    {
       "id": "#c:gems/shardglass",
       "required": false
     },

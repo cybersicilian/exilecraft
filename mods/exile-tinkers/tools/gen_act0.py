@@ -1,5 +1,5 @@
 """Act 0 data for Exile Tinkers (knapping patterns and stones, loose rocks, fallen sticks, grid recipes for
-handles and bindings, the part builder moved to Act 1, vanilla wooden and stone tools removed).
+handles and bindings, vanilla wooden and stone tools removed).
 
 Run from the repo root after editing: python3 mods/exile-tinkers/tools/gen_act0.py mods/exile-tinkers/src/main/resources
 """
@@ -191,12 +191,7 @@ w(f"data/{NS}/recipe/act0/materials/wood_redwood_logs.json", {
 w("data/tconstruct/tags/item/wood_variants/logs.json", {"replace": False, "values": [
   {"id": "#exile_wilderness:redwood_logs", "required": False}]})
 
-# The part builder moves to Act 1: its recipe now takes an iron ingot.
-w("data/tconstruct/recipe/tables/part_builder.json", {
-  "type": "mantle:crafting_shaped_retextured", "category": "misc",
-  "key": {"p": {"item": "tconstruct:pattern"}, "i": {"tag": "c:ingots/iron"}, "w": {"tag": "tconstruct:planklike"}},
-  "match_all": True, "pattern": ["pip", "www"], "result": {"count": 1, "id": "tconstruct:part_builder"},
-  "texture": {"tag": "tconstruct:planklike"}})
+# No part builder override: the Part Builder is retired (#2574) and ledger_cuts removes its recipe (#2584).
 
 # Vanilla wooden and stone tools are gone (the gear rule; the rest of vanilla gear is #145).
 for mat in ["wooden", "stone"]:
@@ -277,7 +272,7 @@ for mat, (item, count, order, trait, color, pal) in BINDINGS.items():
       "generator": {"supported_stats": ["tconstruct:binding"], "transformer": {
         "type": "tconstruct:recolor_sprite", "color_mapping": {"type": "tconstruct:grey_to_color", "palette": dict(
           zip(["000", "063", "102", "140", "178", "216", "255"], ["FF000000"] + pal))}}}})
-    # The material's own item, so the part builder (Act 1) and Tinker Station repairs know it.
+    # The material's own item, so knapping stock and repairs at the gunsmith's vise know it.
     w(f"data/{NS}/recipe/tools/materials/{mat}.json", {"type": "tconstruct:material",
       "ingredient": {"item": f"{NS}:{item}"}, "material": f"{NS}:{mat}", "needed": count, "value": 1})
     w(f"data/{NS}/recipe/act0/tool_binding_{mat}.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",

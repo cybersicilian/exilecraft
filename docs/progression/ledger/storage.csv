@@ -289,7 +289,7 @@ sophisticatedbackpacks,sophisticatedbackpacks:smelting_upgrade,Smelting Upgrade,
 sophisticatedbackpacks,sophisticatedbackpacks:smoking_upgrade,Smoking Upgrade,,1,A furnace or smoker,exile:loom,tailoring,5,hook,core-hook,,"Burns fuel by the one fuel table in MJ and the heat ladder (#35, #52)"
 sophisticatedbackpacks,sophisticatedbackpacks:*blasting_upgrade,,,-,Cut,,,,cut,datapack,exile_core:blast_furnace,A second portable furnace; the hearth is the one smelter (#440)
 sophisticatedbackpacks,sophisticatedbackpacks:*alchemy_upgrade,,,-,Cut,,,,cut,datapack,Exile Core flasks,Potion automation; flasks are Core's
-sophisticatedbackpacks,sophisticatedbackpacks:anvil_upgrade,Anvil Upgrade,,-,Cut,,,,cut,datapack,exile:forge,One anvil; combining is the Tinkers worktable
+sophisticatedbackpacks,sophisticatedbackpacks:anvil_upgrade,Anvil Upgrade,,-,Cut,,,,cut,datapack,exile:forge,One anvil; combining is Tinkers modifiers at the gunsmith's vise
 sophisticatedbackpacks,sophisticatedbackpacks:smithing_upgrade,Smithing Upgrade,,-,Cut,,,,cut,datapack,exile:forge,Smithing happens at the forge
 sophisticatedbackpacks,sophisticatedbackpacks:stonecutter_upgrade,Stonecutter Upgrade,,-,Cut,,,,cut,datapack,exile:masonry_table,Stations stay physical
 sophisticatedbackpacks,sophisticatedbackpacks:chipped/*,,,-,Cut,,,,cut,datapack,Chipped workbenches,Stations stay physical (skeuomorphic first)
@@ -314,7 +314,7 @@ polymorph,mechanic:polymorph_recipe_picker,,mechanic,0,Always on,,,,keep,none,,S
 ae2,ae2:ender_dust,Ender Dust,,7,Merged into its replacement,,,,merge,datapack,garnished:crushed_ender_pearl,Wave 3 consolidation: one item per job. Both are #c:dusts/ender_pearl; Garnished mills it on a Create millstone. AE2 recipes use the tag
 ae2,ae2:dense_energy_cell,Dense Energy Cell,,7,Merged into its replacement,,,,merge,datapack,ae2:energy_cell,Wave 3 consolidation: one item per job. A bigger battery is numbers only; the network buffer grows by placing more energy cells
 ae2,ae2:smooth_sky_stone_chest,Sky Stone Block Chest,,1,Merged into its replacement,,,,merge,datapack,ae2:sky_stone_chest,Wave 3 consolidation: one item per job. One sky stone chest
-ae2,ae2:name_press,Inscriber Name Press,,-,Cut,,,,cut,datapack,tconstruct:tinker_station,Wave 3 consolidation: one item per job. Renaming is the Tinker Station's job (#2410)
+ae2,ae2:name_press,Inscriber Name Press,,-,Cut,,,,cut,datapack,exile_tinkers:gunsmith_vise,Wave 3 consolidation: one item per job. Renaming is the gunsmith's vise's job (#2410, #2559)
 megacells,megacells:cell_dock,ME Cell Dock,,7,Merged into its replacement,,,,merge,datapack,ae2:drive,Wave 3 consolidation: one item per job. Holding cells on the network is the drive's job
 megacells,megacells:portable_cell_workbench,Portable Cell Workbench,,8,Merged into its replacement,,,,merge,datapack,ae2:cell_workbench,Wave 3 consolidation: one item per job. The cell workbench is the one place to configure a cell
 megacells,megacells:mega_item_cell_housing,MEGA Item Cell Housing,,8,Merged into its replacement,,,,merge,datapack,ae2:item_cell_housing,Wave 3 consolidation: one item per job. Its only use left was the portable workbench
