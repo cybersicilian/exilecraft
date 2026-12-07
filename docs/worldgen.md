@@ -113,8 +113,10 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   the smooth density, then its value on the noise cells' corners, with the top block where the line between two
   corners crosses zero, as chunk fill interpolates a cell; #1619: bisecting the point density read about a block low):
   the smooth density alone, which vanilla's aquifers read, strayed 16 blocks on average and 70 at worst from this
-  pack's ground (Tectonic, the Boundary Seas' coast), leaving streams in the air or buried. Rain is the climate's
-  humidity.
+  pack's ground (Tectonic, the Boundary Seas' coast), leaving streams in the air or buried. A cell's ground is the
+  lowest of a 3 x 3 square of columns over it (the centre read the long way, the rest searched from it), so in jagged
+  peaks the plan stands water where the land's hollows are, not on a column that happened to land on a crag (#1620).
+  Rain is the climate's humidity (at the centre).
   A priority-flood from the sea past the land's circle gives every cell the water top it would stand at with every
   basin filled, and the neighbour toward the sea over the lowest pass. Every cell drains to the sea that way.
 - **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (8) cells of
@@ -250,8 +252,9 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   15,557 wet cells, 1,038 of them under ground.
 - **Not yet.** Streams have no river biome of their own for fish and spawns (#485); our microbiome pools (kettle
   ponds, spring heads, warm springs, crater lakes) are placed by chance and stand apart from the plan (#1580); the
-  first read is slow (#1619); planned lakes in jagged peaks carve dry, so a planned body is only announced where there
-  is water at hand (#1620).
+  first read is slow (#1619); a planned lake that would carve fewer than two ground-lattice nodes (8 x 8 columns each)
+  under its top gets no name (`Watercourses.CARVED_NODES`, #1620), and a planned body is only announced where there
+  is water at hand.
 
 ## Ores: one table, keyed to the acts
 

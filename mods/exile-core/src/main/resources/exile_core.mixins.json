@@ -120,6 +120,8 @@
     "world.PrepareLevelsMixin",
     "world.WorldgenErrorMixin",
     "world.StructureRewriteMixin",
+    "world.StructureVetoMixin",
+    "world.StructureVetoCheckMixin",
     "world.StructurePieceRewriteMixin",
     "world.TemplateMarkerRewriteMixin",
     "world.EntitySectionsAccess",

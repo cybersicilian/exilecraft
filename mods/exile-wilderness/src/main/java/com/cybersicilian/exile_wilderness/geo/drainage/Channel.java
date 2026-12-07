@@ -196,6 +196,11 @@ public final class Channel {
         return plan;
     }
 
+    /** The ground at the lattice node at or west-north of (x, z), {@link TerrainLattice#STEP} blocks apart. */
+    public int groundNode(int x, int z) {
+        return land.node(Math.floorDiv(x, TerrainLattice.STEP), Math.floorDiv(z, TerrainLattice.STEP));
+    }
+
     /** The cell holding a column, or -1 off the grid. */
     public int cellAt(int x, int z) {
         int i = grid.cellOf(x);

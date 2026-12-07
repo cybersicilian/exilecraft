@@ -17,8 +17,8 @@ import org.jetbrains.annotations.Nullable;
  * The clearing around the Sunken Foundry. The Foundry is built in code at the overworld's center, not placed as a
  * structure set, so a vanilla exclusion zone can't name it. Instead no structure may start within {@link #RADIUS}
  * chunks of (0, 0) in the overworld, unless it is tagged {@link #ALLOWED}, nor within {@link #LANDING_RADIUS} of the
- * Descent's landing in the layer below ({@link Below}). The check runs from {@code ChunkGeneratorMixin}, before a
- * structure start is attempted.
+ * Descent's landing in the layer below ({@link Below}). The rule is registered with Exile Core's
+ * {@code StructureVetoes}, so chunk generation, /locate and the world map's forecast all ask it (#1683).
  */
 public final class FoundryClearing {
     /** Chunks out from the center, on either axis: 32 chunks is 512 blocks. */

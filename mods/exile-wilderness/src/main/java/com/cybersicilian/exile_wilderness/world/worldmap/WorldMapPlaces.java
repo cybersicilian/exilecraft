@@ -1,11 +1,11 @@
 package com.cybersicilian.exile_wilderness.world.worldmap;
 
+import com.cybersicilian.exile_core.world.structure.StructureVetoes;
 import com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkPlacement;
 import com.cybersicilian.exile_wilderness.world.places.DryLand;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
-import com.cybersicilian.exile_wilderness.world.rings.RingStructures;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -43,7 +43,7 @@ import net.neoforged.fml.ModList;
 /**
  * Where the overworld's structures stand, predicted for the whole map without generating it: every structure set's
  * placement is replayed (random spread region by region, concentric rings, Exile's landmark circles), each placement
- * chunk is tested as chunk generation tests it (frequency, exclusion zones, Exile's ring holds), and the set's
+ * chunk is tested as chunk generation tests it (frequency, exclusion zones, Exile Core's structure vetoes: ring holds, the Foundry clearing), and the set's
  * structure is chosen by vanilla's weighted draw, each candidate kept only if its own start test passes: the one
  * generation runs (Structure.findValidGenerationPoint), with the structure's terrain checks (Moogs' no-liquid rule,
  * Exile's dry-ground search, a delegating structure's spawn condition, a mod's own config), the biome at its start,
@@ -202,12 +202,13 @@ public final class WorldMapPlaces {
     }
 
     /**
-     * Where this structure would start in this chunk, {x, z}, or null: Exile's ring hold, the cheap biome test, then
+     * Where this structure would start in this chunk, {x, z}, or null: every structure veto (ring holds, the Foundry
+     * clearing), the cheap biome test, then
      * the structure's own start test as generation runs it (DryLand included).
      */
     private int[] start(Holder<Structure> h, ChunkPos c, int x, int y, int z, BiomeSource source, Climate.Sampler climate) {
         Structure s = h.value();
-        if (RingStructures.refuses(src.generator(), h, c) || !fits(s, x, y, z, source, climate)) {
+        if (StructureVetoes.refuses(src.generator(), h, c) || !fits(s, x, y, z, source, climate)) {
             return null;
         }
         String id = h.unwrapKey().map(k -> k.location().toString()).orElse("unknown");

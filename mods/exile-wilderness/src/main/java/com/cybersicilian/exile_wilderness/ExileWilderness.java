@@ -69,6 +69,9 @@ public final class ExileWilderness {
         WildBiomeSources.SOURCES.register(modBus);
         // Structure loot rolls by the ring its chest stands in (tools/progression/structure_loot.py).
         com.cybersicilian.exile_wilderness.world.rings.InRing.register(modBus);
+        // Ring holds refuse starts through Exile Core's one structure veto (generation, /locate, the world map: #1683).
+        com.cybersicilian.exile_core.world.structure.StructureVetoes.register(
+                com.cybersicilian.exile_wilderness.world.rings.RingStructures::refuses);
         Landmarks.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.Capitals.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.CapitalBuildings.init(); // its buildings, for the location tag

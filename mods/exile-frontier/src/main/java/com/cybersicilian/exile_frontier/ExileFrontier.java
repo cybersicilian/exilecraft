@@ -73,6 +73,8 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(CryoWake.class);
         com.cybersicilian.exile_core.character.Characters.handOverAt(CryoWake.AT_POD);   // sleepers hand over at the pods
         NeoForge.EVENT_BUS.register(FoundryClearing.class);
+        // The clearing refuses starts through Exile Core's one structure veto, which the world map asks too (#1683).
+        com.cybersicilian.exile_core.world.structure.StructureVetoes.register(FoundryClearing::refuses);
         NeoForge.EVENT_BUS.register(Resonance.class);
         NeoForge.EVENT_BUS.register(Recurrence.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.wake.BossLadder.class);

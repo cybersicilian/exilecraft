@@ -45,8 +45,15 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class Drainage {
     static final ResourceLocation CONFIG = ExileWilderness.id("drainage/overworld.json");
     /** Bump when the plan reads the land differently, so cached readings are dropped. */
-    private static final int VERSION = 4; // 2: the surface from the final density; 3: flat_cache at y = 0, as chunk fill;
-    // 4: interpolated between the noise cells' corners, as chunk fill (#1619)
+    private static final int VERSION = 5; // 2: the surface from the final density; 3: flat_cache at y = 0, as chunk fill;
+    // 4: interpolated between the noise cells' corners, as chunk fill (#1619); 5: a cell's ground is its lowest sample (#1620)
+    /**
+     * Columns per side of the square each cell's ground is sampled on; the cell takes the lowest (#1620). In jagged
+     * peaks one column's ground strays tens of blocks from its cell's hollows, and the plan then finds basins the land
+     * doesn't have; the lowest of a few is where water would actually stand. The centre is read the long way and the
+     * rest searched from it ({@link LandSurface#surfaceNear}), so smooth land pays a handful of readings each (#1619).
+     */
+    private static final int SAMPLE = 3;
 
     private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ExileWilderness.MODID);
     public static final DeferredHolder<Feature<?>, DrainageFeature> FEATURE = FEATURES.register("drainage", DrainageFeature::new);
@@ -204,7 +211,10 @@ public final class Drainage {
                 check.start(); // a log line only: the plan doesn't wait on it
             }
             Channel channel = new Channel(plan, seed, land::surfaceNear);
-            return Optional.of(new Planned(channel, Watercourses.of(channel, config.riverArea()), config, ms, cached));
+            Watercourses courses = Watercourses.of(channel, config.riverArea());
+            ExileWilderness.LOGGER.info("Drainage: {} of the plan's {} lakes carve deep enough to be named.",
+                    courses.lakeCount(), s.lakes());
+            return Optional.of(new Planned(channel, courses, config, ms, cached));
         } catch (RuntimeException ex) {
             READ.end();
             ExileWilderness.LOGGER.error("Drainage: the plan failed; the overworld keeps the terrain's own water.", ex);
@@ -231,12 +241,38 @@ public final class Drainage {
                 LandSurface mine = local.get();
                 int x = (int) grid.centre(grid.col(k));
                 int z = (int) grid.centre(grid.row(k));
-                grid.surface()[k] = mine.surface(x, z);
+                grid.surface()[k] = lowest(mine, x, z, grid.cell());
                 rain[k] = mine.rain(x, z);
             })).join();
         } finally {
             pool.shutdown();
         }
+    }
+
+    /**
+     * The lowest ground of a {@link #SAMPLE} x {@link #SAMPLE} square of columns spread evenly over the cell centred at
+     * (x, z), read in a snake so each search starts from the column beside it.
+     */
+    private static int lowest(LandSurface land, int x, int z, int cell) {
+        int centre = land.surface(x, z);
+        if (SAMPLE <= 1) {
+            return centre;
+        }
+        int low = centre;
+        int guess = centre;
+        for (int b = 0; b < SAMPLE; b++) {
+            for (int s = 0; s < SAMPLE; s++) {
+                int a = (b & 1) == 0 ? s : SAMPLE - 1 - s;
+                int dx = (int) Math.floor((a + 0.5) * cell / SAMPLE - cell / 2.0);
+                int dz = (int) Math.floor((b + 0.5) * cell / SAMPLE - cell / 2.0);
+                if (dx == 0 && dz == 0) {
+                    continue; // the centre, read already
+                }
+                guess = land.surfaceNear(x + dx, z + dz, guess);
+                low = Math.min(low, guess);
+            }
+        }
+        return low;
     }
 
     /** How far the smooth reading strays from the full terrain, on a few columns, for the log. */
@@ -252,7 +288,9 @@ public final class Drainage {
                 if (grid.sink(k)) {
                     continue;
                 }
-                int signed = grid.surface()[k] - land.baseHeight((int) grid.centre(i), (int) grid.centre(j));
+                int x = (int) grid.centre(i);
+                int z = (int) grid.centre(j);
+                int signed = land.surface(x, z) - land.baseHeight(x, z); // the centre: the grid holds the cell's lowest
                 int d = Math.abs(signed);
                 bias += signed;
                 sum += d;
