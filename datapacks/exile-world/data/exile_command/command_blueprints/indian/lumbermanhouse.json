@@ -1,0 +1,145 @@
+{
+ "style": "indian",
+ "id": "lumbermanhouse",
+ "category": "houses",
+ "district": "workshop",
+ "max_count": 0,
+ "trades": [
+  "woodcutter"
+ ],
+ "residents": 2,
+ "town_hall": false,
+ "tags": [],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 2,
+   "tags": [],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/lumbermanhouse/a_0",
+     "size": [
+      10,
+      6,
+      11
+     ],
+     "priority": 1000,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        1
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        2
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        5
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        6
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        8
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        2,
+        1,
+        5
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        1,
+        2,
+        10
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/lumbermanhouse/a_1",
+     "size": [
+      10,
+      7,
+      11
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 2,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/lumbermanhouse/a_2",
+     "size": [
+      10,
+      7,
+      11
+     ],
+     "priority": 95,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    }
+   ]
+  }
+ ]
+}

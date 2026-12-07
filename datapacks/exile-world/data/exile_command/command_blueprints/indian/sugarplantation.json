@@ -1,0 +1,139 @@
+{
+ "style": "indian",
+ "id": "sugarplantation",
+ "category": "houses",
+ "district": "residential",
+ "max_count": 0,
+ "trades": [],
+ "residents": 0,
+ "town_hall": false,
+ "tags": [
+  "sugarplantation",
+  "nopaths"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 2,
+   "tags": [
+    "sugarplantation",
+    "nopaths"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/sugarplantation/a_0",
+     "size": [
+      7,
+      3,
+      5
+     ],
+     "priority": 1000,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "soil",
+       "pos": [
+        1,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        3
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        3
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        3
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        5,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        2,
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/sugarplantation/a_1",
+     "size": [
+      7,
+      3,
+      5
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1025 @@
+{
+ "style": "byzantines",
+ "id": "carrotfield",
+ "category": "fields",
+ "district": "field",
+ "max_count": 0,
+ "trades": [],
+ "residents": 0,
+ "town_hall": false,
+ "tags": [
+  "carrot"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 2,
+   "tags": [
+    "carrot"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/carrotfield/a_0",
+     "size": [
+      20,
+      3,
+      13
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        5,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        5,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        5,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        5,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        5,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        5,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        5,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        5,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        6,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        6,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        6,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        6,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        7,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        7,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        7,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        7,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        7,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        7,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        7,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        8,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        8,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        8,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        8,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        8,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        8,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        8,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        8,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        9,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        9,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        9,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        9,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        9,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        9,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        9,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        9,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        10,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        10,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        10,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        10,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        10,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        10,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        10,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        10,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        11,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        11,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        11,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        11,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        11,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        11,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        11,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        11,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        12,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        12,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        12,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        12,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        12,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        12,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        12,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        13,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        13,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        13,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        13,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        14,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        14,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        14,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        14,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        14,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        14,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        14,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        14,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        15,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        15,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        15,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        15,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        15,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        15,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        15,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        15,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        16,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        16,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        16,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        16,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        16,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        16,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        16,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        16,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        17,
+        0,
+        1
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        17,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        17,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        17,
+        0,
+        5
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        17,
+        0,
+        7
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        17,
+        0,
+        8
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        17,
+        0,
+        10
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        17,
+        0,
+        11
+       ]
+      },
+      {
+       "kind": "door",
+       "pos": [
+        0,
+        1,
+        6
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        2,
+        1,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 0,
+     "structure": "exile_command:blueprints/byzantines/carrotfield/a_1",
+     "size": [
+      20,
+      3,
+      13
+     ],
+     "priority": 200,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    }
+   ]
+  }
+ ]
+}

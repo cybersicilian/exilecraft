@@ -1,0 +1,399 @@
+{
+ "style": "byzantines",
+ "id": "farm",
+ "category": "houses",
+ "district": "workshop",
+ "max_count": 2,
+ "trades": [
+  "farmer"
+ ],
+ "residents": 2,
+ "town_hall": false,
+ "tags": [
+  "farm"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 0,
+   "tags": [
+    "farm"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/farm/a_0",
+     "size": [
+      20,
+      7,
+      20
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        1,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        1,
+        11
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        6,
+        1,
+        7
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        4
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        5
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        8
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        10
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        11
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "door",
+       "pos": [
+        16,
+        1,
+        7
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        12,
+        2,
+        11
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        2,
+        14
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        2,
+        14
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        2,
+        17
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 0,
+     "structure": "exile_command:blueprints/byzantines/farm/a_1",
+     "size": [
+      20,
+      7,
+      20
+     ],
+     "priority": 400,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/farm/a_2",
+     "size": [
+      20,
+      7,
+      20
+     ],
+     "priority": 400,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        11,
+        2,
+        14
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        2,
+        14
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        16,
+        2,
+        17
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        2,
+        13
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        2,
+        14
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        2,
+        16
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/farm/a_3",
+     "size": [
+      20,
+      9,
+      20
+     ],
+     "priority": 200,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 4,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/farm/a_4",
+     "size": [
+      20,
+      9,
+      20
+     ],
+     "priority": 150,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        13
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        15
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        17
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        13
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        17
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        17
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        1,
+        14
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        1,
+        17
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "act": 1,
+     "structure": "exile_command:blueprints/byzantines/farm/a_5",
+     "size": [
+      20,
+      9,
+      20
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "decor",
+       "pos": [
+        4,
+        3,
+        7
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

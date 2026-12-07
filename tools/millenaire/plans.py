@@ -29,6 +29,13 @@ class Report:
     unmapped: Counter = field(default_factory=Counter)
     missing_stages: list[str] = field(default_factory=list)
     skipped: Counter = field(default_factory=Counter)
+    #: Blocks placed whose ledger row cuts, hides or merges them, and blocks no ledger row covers (counts).
+    gone: Counter = field(default_factory=Counter)
+    unledgered: Counter = field(default_factory=Counter)
+    #: Stages by the act their blocks need, per style: {style: {act: stages}}.
+    stage_acts: dict = field(default_factory=dict)
+    #: Blocks at Act 2 or later and how many stages hold them, so a late block in a town plan is easy to find.
+    late: Counter = field(default_factory=Counter)
     blueprints: int = 0
     stages: int = 0
     layouts: int = 0
@@ -51,6 +58,7 @@ class BlockMap:
             block = entry.get("block")
             point = entry.get("point")
             kept = {k: props[k] for k in entry.get("keep", []) if k in props}
+            kept.update(entry.get("set", {}))
             if point:
                 point = point.replace("{value}", value)
                 point = self.points.get(point, point)
@@ -138,14 +146,31 @@ def whole_beds(placed: list) -> list:
     return out
 
 
+def stage_act(placed: list, acts, report: Report) -> int:
+    """The act a stage's blocks need: the latest ledger act among them (an id no row covers counts as Act 0 and is
+    reported, as is one the ledger cuts, hides or merges)."""
+    latest = 0
+    for name in {n for _, n, _ in placed if n != "minecraft:air"}:
+        act = acts.act(name)
+        if act is None:
+            report.unledgered[name] += 1
+        if acts.gone(name):
+            report.gone[name] += 1
+        if act is not None and act >= 2:
+            report.late[name] += 1
+        latest = max(latest, act or 0)
+    return latest
+
+
 def _list(d: dict, key: str) -> list:
     v = d.get(key) or []
     return list(v) if isinstance(v, list) else [v]
 
 
 def convert_building(path: Path, style: str, ns: str, out: Path, blocks: BlockMap, trades: dict,
-                     report: Report) -> dict | None:
-    """One building JSON and its level templates; returns our blueprint, or None when skipped."""
+                     report: Report, acts=None) -> dict | None:
+    """One building JSON and its level templates; returns our blueprint, or None when skipped. With `acts` (an
+    acts.Acts), each stage also carries the act its blocks need."""
     src = json.loads(path.read_text(encoding="utf-8"))
     category = src.get("category", "")
     if category in trades["skip_categories"]:
@@ -168,8 +193,13 @@ def convert_building(path: Path, style: str, ns: str, out: Path, blocks: BlockMa
             size, placed, points, beds = convert_stage(nbt, blocks, report)
             rel = f"blueprints/{style}/{building}/{name}_{n}"
             nbt_write.write_template(out / "data" / ns / "structure" / f"{rel}.nbt", size, placed)
-            stages.append({
-                "stage": n, "structure": f"{ns}:{rel}", "size": list(size),
+            stage = {"stage": n}
+            if acts is not None:
+                stage["act"] = stage_act(placed, acts, report)
+                by = report.stage_acts.setdefault(style, {})
+                by[stage["act"]] = by.get(stage["act"], 0) + 1
+            stages.append(stage | {
+                "structure": f"{ns}:{rel}", "size": list(size),
                 "priority": int(lv.get("priority", 1)), "move_in": int(lv.get("priority_move_in", 0)),
                 "ground": int(lv.get("ground_level", v.get("ground_level", 0))), "beds": beds,
                 "tags": _list(lv, "tags"), "clear_tags": _list(lv, "clear_tags"),

@@ -12,6 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "structures"))
+import acts  # noqa: E402
 import convert  # noqa: E402
 import names  # noqa: E402
 import nbt_write  # noqa: E402
@@ -52,13 +53,28 @@ def make_culture(root: Path) -> Path:
     return c
 
 
+def make_ledger(root: Path) -> Path:
+    """A two-file ledger: exact rows win over globs, the last matching glob wins, a hide row marks an id gone."""
+    led = root / "ledger"
+    led.mkdir()
+    head = "mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes\n"
+    (led / "a.csv").write_text(head + "minecraft,minecraft:mud_brick*,,block,1,,,,,keep,,,\n"
+                               "minecraft,minecraft:chest,,block,0,,,,,keep,,,\n")
+    (led / "b.csv").write_text(head + "quark,quark:*,,block,3,,,,,keep,,,\n"
+                               "quark,quark:thatch*,,block,0,,,,,keep,,,\n"
+                               "quark,quark:old_thing,,block,0,,,,,hide,,,\n")
+    return led
+
+
 class Convert(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         make_culture(self.root)
         self.out = self.root / "out"
-        self.assertEqual(0, convert.main([str(self.root), "--out", str(self.out), "--peoples", "testfolk=settler"]))
+        self.work = self.root / "work"
+        self.assertEqual(0, convert.main([str(self.root), "--out", str(self.out), "--work", str(self.work),
+                                          "--ledger", str(make_ledger(self.root)), "--peoples", "testfolk=settler"]))
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -85,13 +101,20 @@ class Convert(unittest.TestCase):
         self.assertEqual(1, stage["beds"])
         kinds = {p["kind"] for p in stage["points"]}
         self.assertEqual({"work", "store"}, kinds)
-        report = json.loads((self.out / "report.json").read_text())
+        report = json.loads((self.work / "report.json").read_text())
         self.assertEqual({"millenaire:unknown_thing": 1}, report["unmapped_blocks"])
 
     def test_upgrade_stage_keeps_its_air(self):
         root = templates.read_nbt((self.out / "data/exile_command/structure/blueprints/testfolk/hut/a_1.nbt").read_bytes())
         names_ = sorted(n for *_, n, _ in templates.blocks_of(root))
-        self.assertEqual(["minecraft:air", "minecraft:spruce_stairs"], names_)
+        self.assertEqual(["minecraft:air", "quark:thatch_stairs"], names_)
+
+    def test_stage_carries_the_act_its_blocks_need(self):
+        bp = json.loads((self.out / "data/exile_command/command_blueprints/testfolk/hut.json").read_text())
+        self.assertEqual([1, 0], [s["act"] for s in bp["variants"][0]["stages"]])  # mud bricks are Act 1 here
+        report = json.loads((self.work / "report.json").read_text())
+        self.assertEqual({"testfolk": {"0": 1, "1": 1}}, report["stage_acts"])
+        self.assertIn("meadow:straw_bed", report["unledgered_blocks"])  # no row in the test ledger
 
     def test_layout_slots_in_order_with_tiers(self):
         layout = json.loads((self.out / "data/exile_command/command_town_layouts/testfolk/smallvillage.json").read_text())
@@ -99,14 +122,16 @@ class Convert(unittest.TestCase):
         self.assertEqual(["settler"], layout["peoples"])
 
     def test_names_culture_is_markov_only(self):
-        culture = json.loads((self.out / "data/exile_core/exile/naming/cultures/testfolk.json").read_text())
+        culture = json.loads((self.work / "data/exile_core/exile/naming/cultures/testfolk.json").read_text())
         kinds = {p["kind"] for k, p in culture["parts"].items() if k != "given"}
         self.assertEqual({"markov"}, kinds)
         self.assertTrue(all(p["novel"] for k, p in culture["parts"].items() if k != "given"))
         self.assertIn("Montfort", culture["corpora"]["family"])
         self.assertIn("Angles", culture["corpora"]["family"])  # accents folded
         self.assertNotIn("de", culture["corpora"]["family"])
-        self.assertTrue((self.out / "names/testfolk/male.txt").exists())
+        self.assertTrue((self.work / "names/testfolk/male.txt").exists())
+        self.assertFalse((self.out / "names").exists())  # drawn from his lists: never in the data pack
+        self.assertFalse((self.out / "data/exile_core").exists())
 
 
 class Names(unittest.TestCase):
@@ -122,11 +147,40 @@ class Names(unittest.TestCase):
         self.assertEqual(["Weilbourg"], names.words("de Weilbourg"))
 
 
+class Ledger(unittest.TestCase):
+    def test_exact_beats_glob_and_last_glob_wins(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a = acts.Acts(make_ledger(Path(tmp)))
+        self.assertEqual(1, a.act("minecraft:mud_brick_wall"))
+        self.assertEqual(0, a.act("quark:thatch_slab"))
+        self.assertEqual(3, a.act("quark:paper_wall"))
+        self.assertTrue(a.gone("quark:old_thing"))
+        self.assertIsNone(a.act("minecraft:stone"))
+
+
+class Peoples(unittest.TestCase):
+    def test_flags_override_the_table_per_style(self):
+        got = convert.peoples_of(["norman=starwatch"], {"_comment": "x", "norman": ["settler"], "mayan": ["starwatch"]})
+        self.assertEqual({"norman": ["starwatch"], "mayan": ["starwatch"]}, got)
+
+    def test_every_style_has_a_live_culture(self):
+        table = json.loads((HERE / "trades.json").read_text())["peoples"]
+        cultures = HERE.parent.parent / "mods/exile-core/src/main/resources/data/exile_core/exile/naming/cultures"
+        for style, cs in table.items():
+            if not style.startswith("_"):
+                for c in cs:
+                    self.assertTrue((cultures / f"{c}.json").exists(), f"{style}={c}")
+
+
 class Map(unittest.TestCase):
-    def test_block_map_targets_are_vanilla_ids(self):
+    def test_block_map_targets_are_ours(self):
         data = json.loads((HERE / "block_map.json").read_text())
         for src, rule in data["blocks"].items():
-            self.assertTrue(rule["to"].startswith("minecraft:"), src)
+            self.assertFalse(rule["to"].startswith("millenaire:"), src)
+            self.assertIn(":", rule["to"], src)
+        bm = plans.BlockMap(data)
+        self.assertEqual(("minecraft:campfire", {"facing": "east", "lit": "false"}, "furnace"),
+                         bm.convert("millenaire:mock_facing_marker", {"type": "furnace", "facing": "east"}))
         bm = plans.BlockMap(data)
         self.assertEqual(("minecraft:stone_bricks", {}, None), bm.convert("millenaire:mock_free", {"material": "stone_brick"}))
         self.assertEqual((None, {}, None), bm.convert("millenaire:mock_marker", {"type": "preserve_ground"}))

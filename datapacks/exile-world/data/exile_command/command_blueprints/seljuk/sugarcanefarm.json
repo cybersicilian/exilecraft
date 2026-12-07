@@ -1,0 +1,176 @@
+{
+ "style": "seljuk",
+ "id": "sugarcanefarm",
+ "category": "houses",
+ "district": "residential",
+ "max_count": 2,
+ "trades": [],
+ "residents": 0,
+ "town_hall": false,
+ "tags": [
+  "sugarplantation",
+  "nopaths"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 0,
+   "tags": [
+    "sugarplantation",
+    "nopaths"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 0,
+     "structure": "exile_command:blueprints/seljuk/sugarcanefarm/a_0",
+     "size": [
+      10,
+      3,
+      7
+     ],
+     "priority": 1000,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        2,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        3,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        4,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        5,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        5,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        6,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        6,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        7,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        7,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        8,
+        0,
+        2
+       ]
+      },
+      {
+       "kind": "soil",
+       "pos": [
+        8,
+        0,
+        4
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        1,
+        1,
+        4
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        5
+       ],
+       "facing": "north"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

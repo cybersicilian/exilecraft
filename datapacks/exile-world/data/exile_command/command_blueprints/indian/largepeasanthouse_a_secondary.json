@@ -1,0 +1,166 @@
+{
+ "style": "indian",
+ "id": "largepeasanthouse_a_secondary",
+ "category": "houses",
+ "district": "workshop",
+ "max_count": 0,
+ "trades": [
+  "farmer"
+ ],
+ "residents": 2,
+ "town_hall": false,
+ "tags": [],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 2,
+   "tags": [],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/largepeasanthouse_a_secondary/a_0",
+     "size": [
+      15,
+      6,
+      15
+     ],
+     "priority": 400,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        7,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        10,
+        1,
+        3
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        11,
+        2,
+        7
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/largepeasanthouse_a_secondary/a_1",
+     "size": [
+      15,
+      6,
+      15
+     ],
+     "priority": 40,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/largepeasanthouse_a_secondary/a_2",
+     "size": [
+      15,
+      6,
+      15
+     ],
+     "priority": 35,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 3,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/largepeasanthouse_a_secondary/a_3",
+     "size": [
+      15,
+      7,
+      15
+     ],
+     "priority": 30,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    }
+   ]
+  }
+ ],
+ "sub_of": "largepeasanthouse"
+}

@@ -646,3 +646,11 @@ Pinned by `packwiz modrinth add` on branch `claude/mod-wave-1129c`; ledger, gati
 - Minerally (asked for 2026-11-29, "add support for naturally all the ores"): Fabric 1.20/1.21 only and ARR, so no port. Its idea, ore piles mined several times, crystals, mineral rocks and geodes, is to be built in the pack for every ore in `datapacks/exile-ores`'s act table.
 - More Mob Variants: Renewed (V1.0.0, set aside 2026-11-29, #631): its common code registers payload handlers that load a client class (`RenderLayerParent`, `MoreMobVariants.registerPayloads`), so the dedicated server cannot start. V1.0.0 is the only NeoForge build on Modrinth. It comes back when upstream fixes the dist leak (https://github.com/nyuppo/MobVariantsForge/issues) or an Exile Compat patch moves those handlers to the client.
 - Create Aeronautics, Sable and Create Cosmonautics were set aside on 2026-11-29 for tick lag and brought back the same day (Ian: "we like them"): Sable steps once per tick and `exile_compat`'s `SABLE_IDLE_PHYSICS` patch skips the physics step in a dimension with no sub-level (#203).
+
+## Credits: adapted work
+
+Work from outside the roster that the pack adapts into its own code and data, with its author's permission.
+
+| Work | Author | What the pack uses | Terms |
+|---|---|---|---|
+| Millénaire | Kinniken | Its building plans, village types and village-growth rules, converted into Exile Command town blueprints and layouts (`datapacks/exile-world/data/exile_command/`, by `tools/millenaire/convert.py`) and ported into town growth (`role/growth/`, `libs/exile-rules` `growth/VillageGrowth`) (#2495, #2508) | Adapted with Kinniken's permission; his own files (plans, lists, textures, docs) are not redistributed |

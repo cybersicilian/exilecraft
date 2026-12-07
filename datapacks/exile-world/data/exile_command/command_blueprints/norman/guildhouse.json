@@ -1,0 +1,1281 @@
+{
+ "style": "norman",
+ "id": "guildhouse",
+ "category": "townhalls",
+ "district": "commercial",
+ "max_count": 0,
+ "trades": [],
+ "residents": 1,
+ "town_hall": true,
+ "tags": [
+  "leisure"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 2,
+   "tags": [
+    "leisure"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/guildhouse/a_0",
+     "size": [
+      28,
+      10,
+      24
+     ],
+     "priority": 600,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 1,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        4
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        20
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        1,
+        15
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        1,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        1,
+        15
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        1,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "shelter",
+       "pos": [
+        4,
+        1,
+        10
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        5
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        5
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "door",
+       "pos": [
+        18,
+        1,
+        3
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        19,
+        1,
+        3
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        4,
+        2,
+        3
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        2,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "stall",
+       "pos": [
+        19,
+        2,
+        20
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        19,
+        2,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        20,
+        2,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        17,
+        3,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        18,
+        3,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        19,
+        3,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        20,
+        3,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        16,
+        4,
+        8
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        17,
+        4,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        18,
+        4,
+        8
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        18,
+        4,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        19,
+        4,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        20,
+        4,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        21,
+        4,
+        8
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/guildhouse/a_1",
+     "size": [
+      28,
+      12,
+      24
+     ],
+     "priority": 600,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 2,
+     "act": 0,
+     "structure": "exile_command:blueprints/norman/guildhouse/a_2",
+     "size": [
+      28,
+      12,
+      24
+     ],
+     "priority": 580,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        4,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        4,
+        17
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        4,
+        19
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        4,
+        20
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        4,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        4,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        4,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        4,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        7,
+        4,
+        19
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        7,
+        4,
+        20
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/guildhouse/a_3",
+     "size": [
+      28,
+      13,
+      24
+     ],
+     "priority": 560,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        7,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        7,
+        17
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        7,
+        19
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        7,
+        20
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        7,
+        15
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        7,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        7,
+        15
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        7,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        7,
+        16
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        7,
+        17
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        7,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        7,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        7,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        7,
+        21
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/guildhouse/a_4",
+     "size": [
+      28,
+      13,
+      24
+     ],
+     "priority": 540,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 1,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "banner",
+       "pos": [
+        13,
+        4,
+        7
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        13,
+        4,
+        23
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        15,
+        4,
+        7
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        15,
+        4,
+        23
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        22,
+        4,
+        7
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        22,
+        4,
+        23
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        24,
+        4,
+        7
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        24,
+        4,
+        23
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        17,
+        5,
+        7
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        17,
+        5,
+        23
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        20,
+        5,
+        7
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        20,
+        5,
+        23
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/guildhouse/a_5",
+     "size": [
+      28,
+      17,
+      24
+     ],
+     "priority": 520,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        11,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        11,
+        17
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        11,
+        19
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        11,
+        20
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        11,
+        15
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        11,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        11,
+        15
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        11,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        11,
+        16
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        11,
+        17
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        11,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        11,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        11,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        11,
+        21
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 6,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/guildhouse/a_6",
+     "size": [
+      28,
+      17,
+      24
+     ],
+     "priority": 500,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        1,
+        5
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        10,
+        1,
+        5
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        15,
+        4,
+        1
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        15,
+        4,
+        5
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 7,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/guildhouse/a_7",
+     "size": [
+      28,
+      25,
+      24
+     ],
+     "priority": 480,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 1,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "banner",
+       "pos": [
+        2,
+        7,
+        13
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        2,
+        7,
+        23
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        6,
+        7,
+        13
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        6,
+        7,
+        23
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        2,
+        11,
+        13
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        2,
+        11,
+        23
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        6,
+        11,
+        13
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        6,
+        11,
+        23
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        9,
+        11,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        9,
+        11,
+        20
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        15,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        15,
+        17
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        15,
+        19
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        15,
+        20
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        15,
+        15
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        15,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        15,
+        15
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        15,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        15,
+        16
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        15,
+        17
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        15,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        15,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        15,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        15,
+        21
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 8,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/guildhouse/a_8",
+     "size": [
+      28,
+      25,
+      24
+     ],
+     "priority": 460,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "furnace",
+       "pos": [
+        12,
+        1,
+        5
+       ],
+       "facing": "north"
+      }
+     ]
+    },
+    {
+     "stage": 9,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/guildhouse/a_9",
+     "size": [
+      28,
+      25,
+      24
+     ],
+     "priority": 440,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "banner",
+       "pos": [
+        15,
+        4,
+        11
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        15,
+        4,
+        19
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        22,
+        4,
+        11
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        22,
+        4,
+        19
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        16,
+        5,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        21,
+        5,
+        21
+       ],
+       "facing": "north"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

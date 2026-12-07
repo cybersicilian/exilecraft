@@ -1,0 +1,1406 @@
+{
+ "style": "norman",
+ "id": "abbey",
+ "category": "townhalls",
+ "district": "commercial",
+ "max_count": 0,
+ "trades": [
+  "cleric"
+ ],
+ "residents": 1,
+ "town_hall": true,
+ "tags": [
+  "leisure",
+  "nopaths"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 0,
+   "tags": [],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/abbey/a_0",
+     "size": [
+      32,
+      9,
+      32
+     ],
+     "priority": 600,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 1,
+     "tags": [
+      "leisure"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "door",
+       "pos": [
+        0,
+        1,
+        11
+       ]
+      },
+      {
+       "kind": "shelter",
+       "pos": [
+        7,
+        1,
+        11
+       ]
+      },
+      {
+       "kind": "work",
+       "pos": [
+        11,
+        1,
+        22
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        1,
+        21
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        1,
+        22
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        1,
+        24
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        1,
+        25
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        1,
+        22
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        1,
+        26
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        1,
+        22
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "stall",
+       "pos": [
+        16,
+        1,
+        26
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        1,
+        22
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        1,
+        22
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        20,
+        1,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        20,
+        1,
+        19
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        24,
+        1,
+        25
+       ]
+      },
+      {
+       "kind": "door",
+       "pos": [
+        27,
+        1,
+        26
+       ]
+      },
+      {
+       "kind": "defend",
+       "pos": [
+        30,
+        1,
+        26
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        14,
+        2,
+        25
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        14,
+        2,
+        26
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        14,
+        2,
+        27
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        14,
+        2,
+        28
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        14,
+        3,
+        25
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        14,
+        3,
+        26
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        14,
+        3,
+        27
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        14,
+        3,
+        28
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        20,
+        3,
+        25
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        12,
+        4,
+        21
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        12,
+        4,
+        25
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        20,
+        4,
+        24
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        20,
+        4,
+        27
+       ],
+       "facing": "east"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/abbey/a_1",
+     "size": [
+      32,
+      9,
+      32
+     ],
+     "priority": 580,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [
+      "leisure"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "door",
+       "pos": [
+        16,
+        1,
+        0
+       ]
+      },
+      {
+       "kind": "door",
+       "pos": [
+        30,
+        1,
+        25
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/abbey/a_2",
+     "size": [
+      32,
+      19,
+      32
+     ],
+     "priority": 560,
+     "move_in": 0,
+     "ground": -6,
+     "beds": 0,
+     "tags": [
+      "leisure"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        1,
+        22
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        1,
+        23
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        1,
+        25
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        1,
+        26
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        1,
+        28
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        1,
+        29
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        16,
+        1,
+        22
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        1,
+        22
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        1,
+        23
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        1,
+        25
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        1,
+        26
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        3,
+        22
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        3,
+        23
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        3,
+        25
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        3,
+        26
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        3,
+        28
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        3,
+        29
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        16,
+        3,
+        22
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        3,
+        22
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        3,
+        23
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        3,
+        25
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        3,
+        26
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/abbey/a_3",
+     "size": [
+      32,
+      19,
+      32
+     ],
+     "priority": 540,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [
+      "leisure"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "banner",
+       "pos": [
+        13,
+        4,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        19,
+        4,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        0,
+        5,
+        8
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        0,
+        5,
+        14
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        5,
+        5,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        9,
+        5,
+        18
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/abbey/a_4",
+     "size": [
+      32,
+      24,
+      32
+     ],
+     "priority": 520,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [
+      "leisure",
+      "nopaths"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "banner",
+       "pos": [
+        14,
+        5,
+        0
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        18,
+        5,
+        0
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        6,
+        22
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        6,
+        23
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/abbey/a_5",
+     "size": [
+      32,
+      29,
+      32
+     ],
+     "priority": 500,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [
+      "leisure",
+      "nopaths"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        1,
+        21
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        1,
+        22
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        1,
+        24
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        1,
+        25
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        28
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        28
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        28
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        1,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        1,
+        28
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "work",
+       "pos": [
+        11,
+        1,
+        21
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        3,
+        21
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        3,
+        22
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        3,
+        24
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        2,
+        3,
+        25
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        3,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        3,
+        28
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        3,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        3,
+        28
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        3,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        3,
+        28
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        3,
+        18
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        9,
+        3,
+        28
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        3,
+        21
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        3,
+        22
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        3,
+        24
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        3,
+        25
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 6,
+     "act": 0,
+     "structure": "exile_command:blueprints/norman/abbey/a_6",
+     "size": [
+      32,
+      34,
+      32
+     ],
+     "priority": 480,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [
+      "leisure",
+      "nopaths"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 7,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/abbey/a_7",
+     "size": [
+      32,
+      39,
+      32
+     ],
+     "priority": 460,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [
+      "leisure",
+      "nopaths"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        11,
+        15
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        11,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        11,
+        18
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        11,
+        19
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        11,
+        18
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        11,
+        19
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        13,
+        15
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        13,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        13,
+        18
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        13,
+        19
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        13,
+        18
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        13,
+        19
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        15,
+        15
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        15,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        15,
+        18
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        15,
+        19
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        15,
+        18
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        15,
+        19
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        18,
+        13
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        16,
+        18,
+        13
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        18,
+        9
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        18,
+        10
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        18,
+        12
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        18,
+        13
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 8,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/abbey/a_8",
+     "size": [
+      32,
+      44,
+      32
+     ],
+     "priority": 440,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 3,
+     "tags": [
+      "leisure",
+      "nopaths"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "banner",
+       "pos": [
+        15,
+        5,
+        2
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "banner",
+       "pos": [
+        17,
+        5,
+        2
+       ],
+       "facing": "south"
+      }
+     ]
+    },
+    {
+     "stage": 9,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/abbey/a_9",
+     "size": [
+      32,
+      49,
+      32
+     ],
+     "priority": 420,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [
+      "leisure",
+      "nopaths"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 10,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/abbey/a_10",
+     "size": [
+      32,
+      54,
+      32
+     ],
+     "priority": 400,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [
+      "leisure",
+      "nopaths"
+     ],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        24,
+        9
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        24,
+        9
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        24,
+        12
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        16,
+        24,
+        12
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        24,
+        9
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        24,
+        9
+       ],
+       "facing": "south"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

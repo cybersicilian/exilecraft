@@ -1,0 +1,77 @@
+{
+ "style": "seljuk",
+ "id": "barracks_a_bed5",
+ "category": "houses",
+ "district": "residential",
+ "max_count": 0,
+ "trades": [],
+ "residents": 1,
+ "town_hall": false,
+ "tags": [],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 3,
+   "tags": [],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 0,
+     "structure": "exile_command:blueprints/seljuk/barracks_a_bed5/a_0",
+     "size": [
+      20,
+      7,
+      20
+     ],
+     "priority": 1000,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 1,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        11,
+        5,
+        9
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        12,
+        5,
+        9
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        13,
+        5,
+        8
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        12,
+        6,
+        3
+       ],
+       "facing": "north"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sub_of": "barracks"
+}

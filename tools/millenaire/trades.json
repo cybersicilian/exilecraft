@@ -1,5 +1,5 @@
 {
-  "_comment": "Our own table for tools/millenaire/convert.py (#2508). 'trades': the first rule whose 'has' is a substring of a Millénaire resident type gives its Exile Commons trade (data/exile_commons/exile/economy/defaults.json); a type no rule matches is a plain resident (a bed, no trade). 'districts': where a building goes (Districts' kinds, docs/plans/districts.md): by category first, then a building with a trade goes to 'with_trade', the rest to 'default'. 'tiers': Millénaire layout roles to our growth tiers (VillageGrowth.Tier); 'skip_categories' are not converted at all.",
+  "_comment": "Our own table for tools/millenaire/convert.py (#2508). 'trades': the first rule whose 'has' is a substring of a Millénaire resident type gives its Exile Commons trade (data/exile_commons/exile/economy/defaults.json); a type no rule matches is a plain resident (a bed, no trade). 'districts': where a building goes (Districts' kinds, docs/plans/districts.md): by category first, then a building with a trade goes to 'with_trade', the rest to 'default'. 'tiers': Millénaire layout roles to our growth tiers (VillageGrowth.Tier); 'skip_categories' are not converted at all; 'peoples': the Peoples cultures whose towns raise each style.",
   "trades": [
     {"has": "wife", "trade": null},
     {"has": "daughter", "trade": null},
@@ -62,5 +62,15 @@
     "default": "residential"
   },
   "tiers": {"centre": "centre", "townhall": "centre", "start": "start", "core": "core", "secondary": "secondary", "extra": "extra"},
-  "skip_categories": ["walls", "marvel", "player", "lone", "special"]
+  "skip_categories": ["walls", "marvel", "player", "lone", "special"],
+  "peoples": {
+    "_comment": "Default Peoples culture (exile_core naming cultures) whose towns raise each Millénaire style; --peoples overrides a style. Settlers are the survivors who live in towns (docs/worldgen.md 'Cultures'), so they take the six farming styles; the Starwatch, the astronomers, take the Mayan style (its observatory). Artificers are a dead order and the Hollowed are raiders: neither keeps towns. DESIGN-CALLS 'Millénaire styles to Peoples cultures' (#2508).",
+    "norman": ["settler"],
+    "byzantines": ["settler"],
+    "indian": ["settler"],
+    "japanese": ["settler"],
+    "seljuk": ["settler"],
+    "inuits": ["settler"],
+    "mayan": ["starwatch"]
+  }
 }

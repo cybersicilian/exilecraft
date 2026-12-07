@@ -1,0 +1,111 @@
+{
+ "style": "indian",
+ "weight": 10,
+ "peoples": [
+  "settler"
+ ],
+ "biome_tags": [
+  "#c:is_jungle",
+  "#c:is_savanna"
+ ],
+ "never": [
+  "sugarplantation",
+  "villagetemple",
+  "forge",
+  "armyforge",
+  "spicegarden",
+  "cottonfield",
+  "weaverhouse"
+ ],
+ "max_constructions": 1,
+ "slots": [
+  {
+   "blueprint": "exile_command:indian/palace",
+   "tier": "centre"
+  },
+  {
+   "blueprint": "exile_command:indian/largepeasanthouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:indian/peasanthouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:indian/grove",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:indian/lumbermanhouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:indian/quarry",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:indian/inn",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:indian/brickkiln",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:indian/paddy",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:indian/largepeasanthouse",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:indian/largepeasanthouse",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:indian/quarry",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:indian/hindushrine",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:indian/craftsmanhouse",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:indian/brickkiln",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:indian/painterhouse",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:indian/scultorhouse",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:indian/quarry",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:indian/archives",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:indian/soldierhouse",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:indian/villagetree",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:indian/pandithouse",
+   "tier": "secondary"
+  }
+ ]
+}

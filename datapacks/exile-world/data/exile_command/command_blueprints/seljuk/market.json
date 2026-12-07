@@ -1,0 +1,609 @@
+{
+ "style": "seljuk",
+ "id": "market",
+ "category": "houses",
+ "district": "residential",
+ "max_count": 0,
+ "trades": [],
+ "residents": 0,
+ "town_hall": false,
+ "tags": [
+  "market",
+  "patrol",
+  "leisure"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 3,
+   "tags": [
+    "market",
+    "patrol",
+    "leisure"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/seljuk/market/a_0",
+     "size": [
+      23,
+      6,
+      24
+     ],
+     "priority": 300,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 1,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        17
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        7,
+        1,
+        7
+       ]
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        8,
+        1,
+        15
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        17
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "door",
+       "pos": [
+        11,
+        1,
+        0
+       ]
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        11,
+        1,
+        12
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        1,
+        21
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "leisure",
+       "pos": [
+        16,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        16,
+        1,
+        19
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        17,
+        1,
+        18
+       ]
+      },
+      {
+       "kind": "stall",
+       "pos": [
+        7,
+        2,
+        17
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        10,
+        2,
+        2
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        12,
+        2,
+        2
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/seljuk/market/a_1",
+     "size": [
+      23,
+      6,
+      24
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 1,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        1,
+        8
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        1,
+        9
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        1,
+        7
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        7
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        7
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "door",
+       "pos": [
+        11,
+        1,
+        23
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        15,
+        1,
+        17
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        16,
+        1,
+        17
+       ]
+      },
+      {
+       "kind": "stall",
+       "pos": [
+        7,
+        2,
+        7
+       ]
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        10,
+        2,
+        1
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        12,
+        2,
+        1
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/seljuk/market/a_2",
+     "size": [
+      23,
+      10,
+      24
+     ],
+     "priority": 55,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "door",
+       "pos": [
+        0,
+        1,
+        12
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        1,
+        16
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        4,
+        1,
+        17
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        1,
+        7
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        16,
+        1,
+        7
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "door",
+       "pos": [
+        22,
+        1,
+        12
+       ]
+      },
+      {
+       "kind": "stall",
+       "pos": [
+        15,
+        2,
+        7
+       ]
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        16,
+        5,
+        17
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        17,
+        5,
+        17
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "act": 1,
+     "structure": "exile_command:blueprints/seljuk/market/a_3",
+     "size": [
+      23,
+      10,
+      24
+     ],
+     "priority": 50,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        1,
+        15
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        3,
+        1,
+        16
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        5,
+        1,
+        5
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        4
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        1,
+        20
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        1,
+        18
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        1,
+        21
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        1,
+        6
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        20,
+        1,
+        9
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        6,
+        2,
+        20
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        2,
+        21
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        15,
+        2,
+        18
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        18,
+        2,
+        6
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        18,
+        2,
+        16
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        20,
+        2,
+        9
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        9,
+        4,
+        1
+       ]
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        9,
+        4,
+        23
+       ]
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        13,
+        4,
+        1
+       ]
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        13,
+        4,
+        23
+       ]
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        22,
+        4,
+        10
+       ]
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        22,
+        4,
+        14
+       ]
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        2,
+        5,
+        12
+       ]
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        11,
+        5,
+        3
+       ]
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        11,
+        5,
+        21
+       ]
+      },
+      {
+       "kind": "decor",
+       "pos": [
+        20,
+        5,
+        12
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

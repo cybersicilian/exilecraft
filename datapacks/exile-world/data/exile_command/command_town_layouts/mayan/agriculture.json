@@ -1,0 +1,109 @@
+{
+ "style": "mayan",
+ "weight": 10,
+ "peoples": [
+  "starwatch"
+ ],
+ "biome_tags": [
+  "#c:is_swamp",
+  "#c:is_jungle"
+ ],
+ "never": [
+  "mayanarmyforge",
+  "mayanballcourt",
+  "mayanlargepeasanthouse",
+  "mayancalendar",
+  "mayanwatchtower"
+ ],
+ "max_constructions": 1,
+ "slots": [
+  {
+   "blueprint": "exile_command:mayan/mayanacropolis",
+   "tier": "centre"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayanhouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayanlumber",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayanmining",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayangrove",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayancornfarm",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayaninn",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayansheepchickenfarm",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayanhouse",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayanlargepeasanthouse2",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayanmining",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayancacaofarm",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayanbigwell",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayangrove",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayancistern",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayancornfarm",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayansculptorhouse",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayanmarket",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayancrafter",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayanobsidiancrafter",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayanshamangrounds",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:mayan/mayanwell",
+   "tier": "secondary"
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "style": "indian",
+ "id": "armyforge",
+ "category": "houses",
+ "district": "workshop",
+ "max_count": 0,
+ "trades": [
+  "weaponsmith"
+ ],
+ "residents": 2,
+ "town_hall": false,
+ "tags": [
+  "armoury"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 3,
+   "tags": [
+    "armoury"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/armyforge/a_0",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 800,
+     "move_in": 15,
+     "ground": -1,
+     "beds": 2,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        1
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        1,
+        1,
+        2
+       ],
+       "facing": "east"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        3,
+        1,
+        2
+       ]
+      },
+      {
+       "kind": "work",
+       "pos": [
+        7,
+        1,
+        6
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        5
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/armyforge/a_1",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "locked_store",
+       "pos": [
+        8,
+        1,
+        2
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/indian/armyforge/a_2",
+     "size": [
+      10,
+      6,
+      10
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": []
+    },
+    {
+     "stage": 3,
+     "act": 0,
+     "structure": "exile_command:blueprints/indian/armyforge/a_3",
+     "size": [
+      10,
+      7,
+      10
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -1,
+     "beds": 1,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "furnace",
+       "pos": [
+        5,
+        1,
+        5
+       ],
+       "facing": "east"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

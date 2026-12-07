@@ -1,0 +1,741 @@
+{
+ "style": "norman",
+ "id": "quarry",
+ "category": "houses",
+ "district": "workshop",
+ "max_count": 0,
+ "trades": [
+  "miner"
+ ],
+ "residents": 2,
+ "town_hall": false,
+ "tags": [
+  "nopaths"
+ ],
+ "variants": [
+  {
+   "variant": "a",
+   "orientation": 3,
+   "tags": [
+    "nopaths"
+   ],
+   "stages": [
+    {
+     "stage": 0,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/quarry/a_0",
+     "size": [
+      16,
+      16,
+      12
+     ],
+     "priority": 1000,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        1,
+        7,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        7,
+        7,
+        8
+       ]
+      },
+      {
+       "kind": "door",
+       "pos": [
+        6,
+        8,
+        0
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        11,
+        8,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "bed",
+       "pos": [
+        12,
+        8,
+        2
+       ]
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        8,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        13,
+        8,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        8,
+        1
+       ],
+       "facing": "south"
+      },
+      {
+       "kind": "locked_store",
+       "pos": [
+        14,
+        8,
+        4
+       ],
+       "facing": "north"
+      },
+      {
+       "kind": "sign",
+       "pos": [
+        7,
+        10,
+        2
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "act": 0,
+     "structure": "exile_command:blueprints/norman/quarry/a_1",
+     "size": [
+      16,
+      16,
+      12
+     ],
+     "priority": 1,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        1,
+        6,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        3,
+        6,
+        7
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        7,
+        6,
+        8
+       ]
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        7,
+        8,
+        2
+       ],
+       "facing": "west"
+      },
+      {
+       "kind": "furnace",
+       "pos": [
+        7,
+        8,
+        3
+       ],
+       "facing": "west"
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "act": 1,
+     "structure": "exile_command:blueprints/norman/quarry/a_2",
+     "size": [
+      16,
+      16,
+      12
+     ],
+     "priority": 95,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        2,
+        5,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        2,
+        5,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        4,
+        5,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        8,
+        5,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        9,
+        5,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "act": 0,
+     "structure": "exile_command:blueprints/norman/quarry/a_3",
+     "size": [
+      16,
+      16,
+      12
+     ],
+     "priority": 90,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 4,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        1,
+        4,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        1,
+        4,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        2,
+        4,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        5,
+        4,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        6,
+        4,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        7,
+        4,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        13,
+        4,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        14,
+        4,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        14,
+        4,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "act": 0,
+     "structure": "exile_command:blueprints/norman/quarry/a_4",
+     "size": [
+      16,
+      16,
+      12
+     ],
+     "priority": 85,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        1,
+        3,
+        7
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        3,
+        3,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        4,
+        3,
+        7
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        4,
+        3,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        5,
+        3,
+        6
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        5,
+        3,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        6,
+        3,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        9,
+        3,
+        7
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        11,
+        3,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        12,
+        3,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        13,
+        3,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        14,
+        3,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "act": 0,
+     "structure": "exile_command:blueprints/norman/quarry/a_5",
+     "size": [
+      16,
+      16,
+      12
+     ],
+     "priority": 80,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        2,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        2,
+        2,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        3,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        3,
+        2,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        11,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        12,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        13,
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        14,
+        2,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 6,
+     "act": 0,
+     "structure": "exile_command:blueprints/norman/quarry/a_6",
+     "size": [
+      16,
+      16,
+      12
+     ],
+     "priority": 75,
+     "move_in": 0,
+     "ground": -8,
+     "beds": 0,
+     "tags": [],
+     "clear_tags": [],
+     "required_tags": [],
+     "forbidden_village_tags": [],
+     "required_village_tags": [],
+     "points": [
+      {
+       "kind": "source",
+       "pos": [
+        1,
+        1,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        1,
+        1,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        2,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        2,
+        1,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        2,
+        1,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        3,
+        1,
+        7
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        3,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        4,
+        1,
+        7
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        9,
+        1,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        10,
+        1,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        11,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        12,
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        4,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        4,
+        2,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        5,
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        5,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        6,
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        6,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        7,
+        2,
+        9
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        9,
+        2,
+        10
+       ]
+      },
+      {
+       "kind": "source",
+       "pos": [
+        10,
+        2,
+        10
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

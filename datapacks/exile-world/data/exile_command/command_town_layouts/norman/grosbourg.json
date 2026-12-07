@@ -1,0 +1,60 @@
+{
+ "style": "norman",
+ "weight": 3,
+ "peoples": [
+  "settler"
+ ],
+ "biome_tags": [
+  "#c:is_plains"
+ ],
+ "never": [
+  "farm",
+  "sheepchickenfarm",
+  "pigfarm",
+  "cattlefarm",
+  "lumbermanhut",
+  "bakery",
+  "quarry",
+  "grove",
+  "armoury"
+ ],
+ "max_constructions": 1,
+ "slots": [
+  {
+   "blueprint": "exile_command:norman/largefort",
+   "tier": "centre"
+  },
+  {
+   "blueprint": "exile_command:norman/guardhouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:norman/guardhouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:norman/carpenterhouse",
+   "tier": "start"
+  },
+  {
+   "blueprint": "exile_command:norman/forge",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/fountain",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/largefountain",
+   "tier": "core"
+  },
+  {
+   "blueprint": "exile_command:norman/presbytery",
+   "tier": "secondary"
+  },
+  {
+   "blueprint": "exile_command:norman/alchemyworkshop",
+   "tier": "secondary"
+  }
+ ]
+}
