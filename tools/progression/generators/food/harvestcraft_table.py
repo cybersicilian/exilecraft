@@ -10,7 +10,7 @@ MODS = (CROPS, TREES, CORE, EXT)
 # ---- crops -----------------------------------------------------------------------------------------------------
 # Rule 1: one crop per plant. HC2 stem -> (kept crop item, its planting item). The kept crop goes into HC2's own tags
 # (c:crops/<stem>, c:seeds/<stem>), so HC2's recipes take it unchanged; the HC2 item, seed and crop block are hidden.
-CROP_MERGE = {
+CROP_MERGE = {  # CROP_FRUIT_TAG below names the fruit tags its recipes read as well
     "agave": ("culturaldelights:agave", "culturaldelights:agave"),
     "asparagus": ("expandeddelight:asparagus", "expandeddelight:asparagus_seeds"),
     "barley": ("farm_and_charm:barley", "farm_and_charm:barley_seeds"),
@@ -50,6 +50,9 @@ CROP_MERGE = {
     "kenaf": ("supplementaries:flax", "supplementaries:flax_seeds"),
     "sisal": ("supplementaries:flax", "supplementaries:flax_seeds"),
 }
+# Merged crops whose HC2 recipes read a fruit tag too (the 1.21.1 jars, #2522): stem -> c:fruits/<tag>, given the kept crop
+CROP_FRUIT_TAG = {"blueberry": "blueberries", "cantaloupe": "cantaloupe", "cranberry": "cranberry", "grape": "grapes",
+                  "greengrape": "greengrape", "kiwi": "kiwi", "pineapple": "pineapple", "strawberry": "strawberries"}
 # HC2's own crops that the pack lacks: stem -> (act, kind for the food table). Act 0 or 1 by where its garden grows
 # (the wild garden's kinds below), 3 for the exotics only rich gardens (Frontier and out) hold.
 CROP_KEEP = {
@@ -160,7 +163,7 @@ DISH = {
     "batteritem": ["rusticdelight:batter"], "toastitem": ["bakery:toast"], "grilledcheeseitem": ["expandeddelight:grilled_cheese"],
     "pumpkinbreaditem": ["autumnity:pumpkin_bread"], "noodlesoupitem": ["farmersdelight:noodle_soup"],
     "applepieitem": ["farmersdelight:apple_pie", "bakery:apple_pie"], "chocolatecakeitem": ["bakery:chocolate_cake"],
-    "chocolatemuffinitem": ["culturaldelights:chocolate_muffin"], "donutitem": ["bakery:donut"],
+    "chocolatemuffinitem": ["culturaldelights:chocolate_muffin"],
     "icecreamitem": ["culturaldelights:ice_cream"], "chocolatebaritem": ["create:bar_of_chocolate"],
     "cocoapowderitem": ["create_confectionery:cocoa_powder"],
     "hotchocolateitem": ["create_confectionery:hot_chocolate_bottle", "alexscaves:hot_chocolate_bottle"],

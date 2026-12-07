@@ -89,15 +89,6 @@
     "tier": "complex",
     "group": "cooked"
   },
-  "pamhc2foodcore:caramelcupcakeitem": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
-  },
   "pamhc2foodcore:caramelicecreamitem": {
     "calories": 150,
     "carbs": 9,
@@ -135,15 +126,6 @@
     "group": "bread"
   },
   "pamhc2foodcore:carrotcakeitem": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
-  },
-  "pamhc2foodcore:carrotcupcakeitem": {
     "calories": 150,
     "carbs": 9,
     "protein": 0,
@@ -215,15 +197,6 @@
     "tier": "cooked",
     "group": "preserved"
   },
-  "pamhc2foodcore:chocolatecupcakeitem": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
-  },
   "pamhc2foodcore:chocolatedonutitem": {
     "calories": 150,
     "carbs": 9,
@@ -234,15 +207,6 @@
     "group": "preserved"
   },
   "pamhc2foodcore:chocolateicecreamitem": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
-  },
-  "pamhc2foodcore:chocolatepuddingitem": {
     "calories": 150,
     "carbs": 9,
     "protein": 0,
@@ -341,15 +305,6 @@
     "tier": "complex",
     "group": "cooked"
   },
-  "pamhc2foodcore:fruitcrumbleitem": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
-  },
   "pamhc2foodcore:fruitpunchitem": {
     "calories": 120,
     "carbs": 7,
@@ -418,24 +373,6 @@
     "group": "raw_meat",
     "poison": 0.1
   },
-  "pamhc2foodcore:gummybearsitem": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
-  },
-  "pamhc2foodcore:jellydonutitem": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
-  },
   "pamhc2foodcore:macncheeseitem": {
     "calories": 1000,
     "carbs": 10,
@@ -444,15 +381,6 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked"
-  },
-  "pamhc2foodcore:marshmellowchicksitem": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
   },
   "pamhc2foodcore:mayonaiseitem": {
     "calories": 1000,
@@ -518,15 +446,6 @@
     "group": "bread"
   },
   "pamhc2foodcore:pumpkincheesecakeitem": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
-  },
-  "pamhc2foodcore:pumpkincupcakeitem": {
     "calories": 150,
     "carbs": 9,
     "protein": 0,

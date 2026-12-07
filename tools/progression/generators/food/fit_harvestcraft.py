@@ -242,6 +242,8 @@ def write_tags(pack):
         merge_tag(os.path.join(tags, f"crops/{stem}.json"), [kept])
         if seed:
             merge_tag(os.path.join(tags, f"seeds/{stem}.json"), [seed])
+        if stem in CROP_FRUIT_TAG:
+            merge_tag(os.path.join(tags, f"fruits/{CROP_FRUIT_TAG[stem]}.json"), [kept])
     for stem, kept in TREE_MERGE.items():
         group = "nuts" if kept.startswith("garnished:") or stem == "pinenut" else "fruits"
         for t in (f"crops/{stem}", f"{group}/{stem}"):

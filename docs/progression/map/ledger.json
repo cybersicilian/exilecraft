@@ -12207,7 +12207,6 @@
 ["food","pamhc2foodcore:chocolatemuffinitem","Chocolate Muffin","item",null,"Cut: culturaldelights:chocolate_muffin is the one","cut","","","","culturaldelights:chocolate_muffin"],
 ["food","pamhc2foodcore:cocoapowderitem","Cocoa Powder","item",null,"Cut: create_confectionery:cocoa_powder is the one","cut","","","","create_confectionery:cocoa_powder"],
 ["food","pamhc2foodcore:cookingoilitem","Cooking Oil","item",null,"Cut: culturaldelights:cooking_oil is the one","cut","","","","culturaldelights:cooking_oil"],
-["food","pamhc2foodcore:donutitem","Donut","item",null,"Cut: bakery:donut is the one","cut","","","","bakery:donut"],
 ["food","pamhc2foodcore:doughitem","Dough","item",null,"Cut: create:dough is the one","cut","","","","create:dough"],
 ["food","pamhc2foodcore:fishandchipsitem","Fish and Chips","item",null,"Cut: culturaldelights:fish_and_chips is the one","cut","","","","culturaldelights:fish_and_chips"],
 ["food","pamhc2foodcore:flouritem","Flour","item",null,"Cut: create:wheat_flour is the one","cut","","","","create:wheat_flour"],

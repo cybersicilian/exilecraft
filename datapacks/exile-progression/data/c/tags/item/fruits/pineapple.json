@@ -4,6 +4,10 @@
     {
       "id": "fruitsdelight:pineapple_slice",
       "required": false
+    },
+    {
+      "id": "fruitsdelight:pineapple",
+      "required": false
     }
   ]
 }

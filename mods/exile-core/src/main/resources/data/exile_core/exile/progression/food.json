@@ -27563,11 +27563,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "pamhc2foodcore:donutitem",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "pamhc2foodcore:doughitem",
       "act": -1,
       "change": "cut"

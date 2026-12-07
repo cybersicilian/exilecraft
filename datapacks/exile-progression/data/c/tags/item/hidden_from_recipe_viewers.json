@@ -47610,10 +47610,6 @@
       "required": false
     },
     {
-      "id": "pamhc2foodcore:donutitem",
-      "required": false
-    },
-    {
       "id": "pamhc2foodcore:doughitem",
       "required": false
     },
