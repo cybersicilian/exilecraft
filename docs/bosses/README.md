@@ -36,6 +36,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 4 | The Foundry Keeper | built | Quench it: lure it white-hot under a sluice | Tall grey cast-iron caster carrying a fireclay crucible, 4.1 blocks | [06](06-foundry-keeper.md) |
 | 5 | The Slag Regent | built | Choke its draught: crank the four flue dampers shut | Walking blast furnace, 4.4 blocks | [07](07-slag-regent.md) |
 | 5 | The Gale Orrery | built | Find the lee: put something solid between you and the gust | Brass armillary sphere, 6.5 blocks, detachable ring | [08](08-gale-orrery.md) |
+| 5 *side* | Anu | new (2026-12-07, from Fossils and Archaeology by Ian's word; #2493) | Tip his scales: pile your blows on his heart's side until the pan grounds and spills his heart | A gaunt seven-block piglin god in tar-black linen and a gold tusked mask, a balance beam across his shoulders, heart and feather in its pans | [27](27-anu.md) |
 | 6 | The Warden | new (vanilla rework) | Pass the noise: choose who is loud and who is silent | Vanilla Warden rig at 1.25, bone plates, Echo Heart | [09](09-warden.md) |
 | 7 | The Wither | new (vanilla rework) | Settle the tithe: clear each player's timed brand by touch, or bank it at a Tithe Post | Three skulls on an obsidian yoke, star in a cage | [10](10-wither.md) |
 | 8 | The Ender Dragon | new (vanilla rework) | Haul it out of the sky: harpoon and winch it down together | Vanilla dragon plus an enamel Seal harness | [11](11-ender-dragon.md) |

@@ -2,6 +2,9 @@
 
 **Ian, 2026-12-07:** "bring it in. coherency, cohesion, and update things (bestiary, systema names, etc.)"
 
+**Revised the same day, on Ian's answer:** Anu becomes a pack boss under the boss rules (§ 6,
+[27-anu.md](../bosses/27-anu.md)). The Legacy recommendation stands.
+
 Fossils and Archaeology is the mod where fossils are mined and brushed, analysed into DNA, cultured into eggs and
 embryos, and hatched or born into living prehistoric animals. This plan picks the source, names every creature in the
 Systema, places it in the bestiary, hangs it on the pack's existing systems, and settles the overlaps. The yardstick is
@@ -92,8 +95,8 @@ not locked.
 | `tyrannosaurus` | *Tyrannosaurus rex* | Reptilia, Saurischia, Tyrannosauridae (exists) | fossil beds | 5 | rockhound, husbandry | keep: the revived apex, tamed only once knocked out |
 | `velociraptor` | *Velociraptor mongoliensis* | Reptilia, Saurischia, Dromaeosauridae | fossil beds | 4 | rockhound, husbandry | keep: leaping pack hunter |
 | `failuresaurus` | *Errosaurus informis* (invented) | Reptilia, Saurischia, Errosauridae | (a failed culture) | 3 | husbandry | keep: what a bad culture makes |
-| `anu` | *Porcinus divus* (Porcinus exists: piglins) | | the Nether | | | **hide**: see Ian's calls |
-| `tamed_zombified_piglin` | *Necrosus porcinus* (a form of the zombified piglin) | | the Nether | | | **hide** with Anu |
+| `anu` | *Porcinus divus* (Porcinus exists: piglins) | | the Nether (the Weighing Hall) | 5 | boss | **keep, as a pack boss**: Legacy's fight replaced whole, § 6 and [27-anu.md](../bosses/27-anu.md) |
+| `tamed_zombified_piglin` | *Necrosus porcinus* (a form of the zombified piglin) | | the Nether | 5 | boss | **keep** as Anu's adds only (the embalmed piglins); no spawns, not tamable |
 | `pregnant_*` (38) | each its parent's taxon (`pregnant_cow` is *Bos taurus*) | | | 3 | husbandry | keep: the surrogacy step; pages fold under the parent |
 
 Every animal above that is kept gets its verb on its bestiary page and its ledger row in
@@ -140,19 +143,38 @@ The recommended source, Legacy, needs none of the four.
 
 ## 5. Order of work
 
-1. **Slice 1, data only:** add the Legacy jar through packwiz; ledger rows; datapack cuts (dodo, moa, mammoth entity,
-   gear, scarab gem, Anu's summoning) and loot merges; Systema rows (`species.csv`, `genera.csv`, `flora.csv`, then
+1. **Slice 1, data only** ([#2531](https://github.com/cybersicilian/exilecraft/issues/2531)): add the Legacy jar through packwiz; ledger rows; datapack cuts (dodo, moa, mammoth entity,
+   gear, scarab gem, Legacy's own Anu summoning and fight) and loot merges; Systema rows (`species.csv`, `genera.csv`, `flora.csv`, then
    `gen_systema.py --check`); bestiary pages; rockhound specimen rows; Species dig-site loot; fossil ore placed in the
    Banded Scarps and badlands; frozen remains in the Tusk Steppe permafrost. Done when `gen_systema.py --coverage`
    and `plant_names.py` report no unnamed `fossilslegacy` creature or plant.
-2. **Slice 2, the fork (`mods/fossils-legacy/`):** frozen mammoth remains revive a `naturalist:mammoth`; revived
+2. **Slice 2, the fork (`mods/fossils-legacy/`)** ([#2532](https://github.com/cybersicilian/exilecraft/issues/2532)): frozen mammoth remains revive a `naturalist:mammoth`; revived
    animals eat at the pack's troughs (#2357); herd animals join the livestock genome (#316).
-3. **Later:** GeckoLib remodels in the pack's look (the 3D-models work, #1838) and, if Ian
+3. **Anu, the boss** ([#2533](https://github.com/cybersicilian/exilecraft/issues/2533)): the Weighing Hall, the Canopic Heart
+   chain, his rig and fight in `mods/exile-frontier/.../boss/`, Feathergold, epithet and bestiary rows (§ 6).
+4. **Later:** GeckoLib remodels in the pack's look (the 3D-models work, #1838) and, if Ian
    wants more animals, single Revival animals lifted from its MIT code with art of our own.
+
+## 6. Anu, the pack boss
+
+Full plan: [docs/bosses/27-anu.md](../bosses/27-anu.md), in the house format. In short:
+
+| | |
+| --- | --- |
+| Act | 5, a side boss beside the Slag Regent and the Gale Orrery; levels 36 to 45, fought at 42 |
+| Arena | **The Weighing Hall**, a sunken pyramid in a Soul Sand Valley among vanilla Nether fossils: 44 by 44, six fossil-rib pillars for cover, the forty-two Assessors along the walls |
+| Summon | **The Canopic Heart**: a mummified heart fragment from the hall's outer tomb, analysed and cultured at the culture vat (this plan's chain), then set in the left pan of the altar's scales |
+| Silhouette | A gaunt piglin god seven blocks tall in tar-black linen under a beaten-gold tusked mask with a sun disc, floating, a balance beam across his shoulders with his glowing heart in one pan and a feather in the other |
+| Material | **Feathergold**, role *Weighing*: five hits on the same side of a foe stagger it and strike half again as hard; a hit on the other side clears the stack |
+| Body verb | **Tip his scales**: the beam leans toward the side of him that took more damage; ground the heart pan and the heart spills, his one real wound (×2.5). Revived animals' bites count, so the fossil chain pays off in the fight |
+| Breakable parts | Mask (cracks off in phase 2), both tusks (each ends Gore on its side), the left arm (a stump in phase 3, ending the Ankh Sweep there), the pans' chains; the beam is a clang part |
+| Epithet | **Exhumed Pharaoh** (a named person takes a title) |
+
+His rows go in [epithets.md](../bosses/epithets.md) and the side rungs of [the ladder](../bosses/README.md). He stays
+off the Reckoning Board, as side bosses do.
 
 ## Ian's calls
 
 1. **Ask Revival's authors** for permission to ship a trimmed 1.21.1 port of their art. A yes would let Revival
    replace Legacy later, with its 66 animated animals. Default: no ask; Legacy stays.
-2. **Anu:** make him a pack boss, through the full boss pipeline (his own material, silhouette and verb, GeckoLib,
-   parts), or keep him hidden. Default: hidden.
+2. **Anu's epithet:** *Exhumed Pharaoh* is the default. Epithets are often Ian's pick.

@@ -3,41 +3,50 @@
 **Ian, 2026-12-07:** "drop in port, but within the respect of our coherence, cohesion, and redundancy guidelines. Trim
 content to fit things in, modify content, etc."
 
+**Revised the same day, on Ian's answers to the first plan:**
+- **"Keep more."** The first plan kept about 5% of NTM (the fuel cycle) and cut whatever touched an existing system.
+  Now NTM's distinct content stays, reshaped, wherever it fills a gap or offers a different road (rule 13). Only two
+  things are merged or cut: true duplicates (same verb, same act) and invented materials that collide with the pack's
+  materials.
+- **The RBMK** stays, as a station multiblock that takes the pack's per-act upgrades, beside Oritech's reactor.
+- **Nukes leave a crater and fallout,** and the fallout feeds land contamination.
+- **The strategic missile is in.**
+
 HBM's Nuclear Tech Mod (NTM) exists only for Forge 1.7.10. Upstream: github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT,
 branch `master`, read shallow on 2026-12-06 (3,509 Java files; 34 MB of textures, 38 MB of models, 20 MB of sounds).
 A 1.7.10 mod cannot be dropped into NeoForge 1.21.1: blocks, tile entities, rendering, networking, items with
 metadata and fluids all changed. "Port" here means translating the kept parts onto NeoForge 1.21.1, reading the
 upstream classes as the reference. The translated code is still a derivative of NTM, so its licence travels with it
-(below).
+(§ 3).
 
-The yardstick is [README § Rules every family follows](../progression/README.md#rules-every-family-follows), rule 13
-and the many-roads principle. Everything NTM does sits at **Act 8** in this pack: uranium is an Act 8 ore (Oritech's
-deepslate uranium, Mining 55), the fission reactor is Act 8 (`oritech:reactor`, #938), and the Ender Dragon opens
-it. The port does not pull nuclear work earlier.
+The yardstick is [README § Rules every family follows](../progression/README.md#rules-every-family-follows), above all
+rule 13 (many roads). Every kept piece names **one verb, its act and its power grid** on the ladder: rotation
+(Acts 0-2), electricity (Act 3 on), the laser grid (Act 7), fission (Act 8), stars (Act 9), Pyrrhium (Act 10)
+([ladder.md](../progression/ladder.md) Power). Nuclear work starts at **Act 8**, as before: uranium is an Act 8 ore
+(Oritech's deepslate uranium, Mining 55), Oritech's reactor is Act 8 (#938), and the Ender Dragon opens it. A few
+pieces sit at Act 9, where they need the Act 9 stellar chain.
 
 ## What the pack already has (checked, not assumed)
 
 | Job | Owner today | Where |
 | --- | --- | --- |
 | Uranium ore and raw uranium | Oritech (`oritech:deepslate_uranium_ore`); Alex's Caves uranium merged into it by Almost Unified | `ledger/late-tech.csv`, `ledger/depths.csv` |
-| Fission power (FE) | Oritech's reactor, Act 8, Engineering 55 | ladder Power 8, ● built #938 |
+| Fission power (FE) | Oritech's reactor, Act 8, Engineering 55: a sealed block you feed | ladder Power 8, #938 |
+| Gas separation by mass | **CelesTech's gas centrifuge**, Act 8: air into N2/O2/Ar; nebula gas into H, He and **deuterium** | `ledger/` celestech rows |
+| Lithium, tritium | CelesTech spodumene (Act 8), "for batteries and tritium" | celestech rows |
 | Plutonium | Oritech plutonium dust and pellet; ChemLib's element item | `ledger/late-tech.csv` |
-| Radiation dose, lead shielding | Exile Core `body/RadiationDose`, `ExposureTable`, `AreaExposure`, tag `exile_core:radiation_shielding` | #875 (closed) |
+| Radiation dose, lead shielding | Exile Core `body/RadiationDose`, `ExposureTable`, `AreaExposure`, tag `exile_core:radiation_shielding` | #875 |
 | Geiger counter; radiation sickness cure | Exile Core `GeigerCounterItem` (#1033); an alchemy brew (#1037) | closed |
-| Radioactive places | Alex's Caves Toxic Caves (Act 8), its radiation and Irradiated effect | `ledger/depths.csv` |
-| A nuclear bomb | Alex's Caves `nuclear_bomb`, Act 8, configured to break no blocks | `ledger/depths.csv` |
-| Missiles, warheads, C4, mines | Superb Warfare (missiles Acts 5 and 9, C4 and claymore Act 3) | `ledger/warfare.csv` |
-| Thrown charges | Exile Core `explosive/` (13 charges, Acts 1-4) | [explosives.md](../explosives.md) |
+| Radioactive places | Alex's Caves Toxic Caves (Act 8) | `ledger/depths.csv` |
+| A nuclear bomb | Alex's Caves `nuclear_bomb`, Act 8, set to break no blocks | `ledger/depths.csv` |
+| Missiles and warheads | Superb Warfare: vehicle-fired munitions (TOW at Act 5; large anti-ground and anti-air at Act 9) and warhead parts (HE, cluster, WP, AP at Act 4) | `ledger/warfare.csv` |
+| A radar | Create Things and Misc's radar, "the pack's one radar" (Ian, 2026-11-30) | DESIGN-CALLS |
+| Thrown charges | Exile Core `explosive/` (13 charges, Acts 1-4); claims see every blast through `level.explode` | [explosives.md](../explosives.md) |
 | Guns | Iron's Arms, Create: Gunsmithing, Superb Warfare's heavy pieces | [guns-and-brewing.md](../guns-and-brewing.md) |
-| Processing machines | Create (rotation, Acts 0-6), Oritech (FE, Act 7), IE, TFMG, MineTorio belts and bots | ladder Make and Power rows |
-| Power ladder | rotation (Acts 0-2), electricity (Act 3 on), laser grid (Act 7), fission (Act 8), stars (Act 9), Pyrrhium (Act 10) | [ladder.md](../progression/ladder.md) Power |
-| Pollution | Exile Core `pollution/`, emitter table `tools/pollution/emitters.csv` | |
-| Elements and acids | ChemLib (one item per element), the Chemist's bench and Chemistry skill | [chemistry-early.md](../progression/chemistry-early.md) |
-| Fluorite | a gem, Act 1, Chalk Downs veins | [gems.md](../progression/gems.md) |
-
-So radiation, a reactor, a bomb, missiles, guns and every generic machine already have owners. What the pack lacks is
-the **fuel cycle**: nothing enriches uranium, nothing reprocesses spent fuel, no reactor is something you run by hand,
-and radiation never stays in the land. That is what NTM is uniquely good at, and that is what the port keeps.
+| Processing machines | Create, Oritech (FE, Act 7), IE, TFMG, MineTorio | ladder Make and Power rows |
+| Multiblock upgrades | Exile Core `multiblock/upgrade/` on Oritech's model, per-act grades | [multiblock-upgrades.md](multiblock-upgrades.md), #2402 |
+| Pollution | Exile Core `pollution/` (`PollutionData`, `AirMap`), emitters in `tools/pollution/emitters.csv` | |
+| Elements and acids | ChemLib, the Chemist's bench, the Chemistry skill | [chemistry-early.md](../progression/chemistry-early.md) |
 
 ## 1. Inventory by family
 
@@ -45,147 +54,218 @@ Counted from the upstream source (`com.hbm.*`).
 
 | Family | Upstream content | Size |
 | --- | --- | --- |
-| **Ores and materials** | `inventory/material/Mats.java`: about 100 materials, from real ones (uranium and its isotopes U-233/235/238, plutonium 238-241, thorium, polonium, radium, technetium, lead, titanium, tungsten, beryllium, zirconium, niobium, tantalum, lithium, cobalt, rare earths, asbestos, fluorite, borax) to invented ones (schrabidium, australium, desh, saturnite, ghiorsium, star metal, digamma). About 80 ore blocks: overworld, nether, gneiss, depth deposits, bedrock ores, meteorite, Sellafield glass ores | large |
-| **Enrichment chain** | yellowcake; uranium hexafluoride (UF6, from fluorite via HF); gas centrifuge cascades (`MachineGasCent`); SILEX laser isotope separation fed by the free-electron laser (`SILEX`, `FEL`); PUREX reprocessing of spent fuel (`MachinePUREX`); dozens of fuel rods and pellets, one set per reactor | medium |
-| **Reactors** | Chicago Pile (`pile/`), research reactor, breeding reactor, ZIRNOX, RBMK (`rbmk/`, about 30 parts: fuel, control, moderator, reflector, boiler, outgasser, console, crane, autoloader, dials), PWR, Watz, ICF, fusion torus (`fusion/`), dark fusion core (`Core*`), particle accelerator (`albion/`), cyclotron, RTGs | large |
-| **Radiation and hazards** | `hazard/` (radiation, digamma, asbestos, coal dust, hot, hydroactive, explosive, blinding); chunk radiation (`handler/radiation/`, five handlers including a 3D one); fallout; hazmat armour; Geiger counter, dosimeter, medicines, decontaminator; its own pollution (`handler/pollution/`) | medium |
-| **Machines** | about 250 tile entities: assembly machine and factory, chemical plant and factory, press, shredder, centrifuge, electrolyser, crystallizer, arc furnace, crucible and foundry, rotary and blast furnaces, the whole oil chain (well, pumpjack, fracking, refinery, vacuum distillation, cracker, reformer, coker, hydrotreater, liquefactor, solidifier, flare), steam, gas and industrial turbines, diesel and combustion engines, Stirling, solar boiler, batteries, cables, fluid ducts, crates and tanks, radar, satellites, teleporter, mining laser, excavator, conveyors, chimneys, cooling towers, blast and vault doors, force field | very large |
-| **Weapons** | the SEDNA gun system (about 30 caliber and weapon factories, from .22 to rockets, flamers, energy guns), about 90 armour classes (power armour included), about 100 tools with area abilities, grenades, 15 turrets | very large |
-| **Bombs and missiles** | eleven nukes (Gadget, Little Boy, Fat Man, Ivy Mike, Tsar, Prototype, FLEIJA, Solinium, N2, Balefire, custom); charges (C4, semtex, dynamite, miner charge, det cord); landmines; missiles tiers 0-4, anti-ballistic, stealth, custom missile assembly, launch pads, Soyuz rocket, satellites | large |
-| **Structures and world** | dungeons (ancient tomb, antenna, arctic vault, three desert atomic sites, ruins, silo, two spaceships, library); glyphid hives; No Man's Land and crater biomes; meteorites; geysers; volcano; bedrock ores | medium |
-| **Mobs** | about 25: glyphids, nuclear and other creepers, Mask Man, UFO, FBI agents and drone, cyber crab, tesla crab, taint, ducks, pigeons, Balls-O-Tron | medium |
+| **Ores and materials** | `inventory/material/Mats.java`: about 100 materials. Real ones: uranium and its isotopes, plutonium 238-241, thorium, polonium, radium, technetium, lead, titanium, tungsten, beryllium, zirconium, niobium, tantalum, lithium, cobalt, rare earths, asbestos, fluorite, borax. Invented ones: schrabidium, australium, desh, saturnite, ghiorsium, star metal, digamma. About 80 ore blocks | large |
+| **Fuel cycle** | yellowcake, UF6, gas centrifuge cascades (`MachineGasCent`), SILEX fed by the free-electron laser, PUREX, fuel rods and pellets per reactor, waste drums, RTG pellets | medium |
+| **Reactors** | Chicago Pile (`pile/`), research reactor, breeding reactor, ZIRNOX, RBMK (`rbmk/`, about 30 parts), PWR, Watz, ICF, fusion torus, dark fusion core, particle accelerator (`albion/`), cyclotron, RTGs | large |
+| **Radiation and hazards** | `hazard/` (radiation, digamma, asbestos, coal dust, hot, hydroactive, explosive, blinding); chunk radiation (`handler/radiation/`); fallout (`EntityFalloutRain`, the fallout layer); hazmat armour; Geiger, dosimeter, medicines, decontaminator | medium |
+| **Machines** | about 250 tile entities: assembly, chemical plant, press, shredder, crystallizer, foundry, the oil chain, turbines and engines, batteries, tanks, radar, satellites, teleporter, mining laser, excavator, chimneys, cooling towers, blast and vault doors, siren, force field | very large |
+| **Weapons** | the SEDNA gun system, about 90 armour classes (power armour too), about 100 tools with area abilities, grenades, 15 turrets | very large |
+| **Bombs and missiles** | eleven nukes (Gadget, Little Boy, Fat Man, Ivy Mike, Tsar, Prototype, FLEIJA, Solinium, N2, Balefire, custom); charges and landmines; missiles tiers 0-4, anti-ballistic, stealth, custom missile assembly, launch pads, Soyuz, satellites; the crashed bomb | large |
+| **Structures and world** | dungeons (ancient tomb, antenna, arctic vault, desert atomic sites, ruins, silo, spaceships, library), glyphid hives, crater biomes, meteorites, geysers, volcano, bedrock ores | medium |
+| **Mobs** | about 25: glyphids, nuclear creeper, Mask Man, UFO, FBI agents, cyber crab, taint, ducks and others | medium |
 
-## 2. Settled: keep, merge, gate, hide or cut
+## 2. Settled: keep, merge or cut
 
-Every row that is cut names who already does the job (rule 9: never leave a hole). Every kept family names its one
-verb and its act.
+Every cut names who already does the job (rule 9). Every kept piece names its verb, act and grid.
 
-### Ores and materials: **merge**, then **cut** the rest
+### The keep list
 
-- **Merge** into existing items by `#c:` tags (rule 7): uranium (Oritech's ore, ChemLib's element items), plutonium
-  (Oritech's pellet and ChemLib's element), lead, fluorite (the pack gem), graphite, boron, beryllium, zirconium if a
-  kept part needs them. NTM's copies of these are never registered.
-- **Keep** only the forms the fuel cycle needs, as items of the port: yellowcake, uranium hexafluoride (fluid, mB),
-  enriched uranium, depleted uranium, spent fuel, plutonium-239 as a form of ChemLib plutonium, fission waste. Each is
-  a stage of one verb, not a new material (rule 11 is unchanged: uranium's role stays "fission fuel"; depleted
-  uranium gets no gear role of its own unless the gear family asks).
-- **Cut** every invented material (schrabidium, australium, desh, saturnite, ghiorsium, star metal, digamma and their
-  alloys): they would be stat-only tiers with no role (rules 2 and 11). **Cut** every NTM ore block and its
-  worldgen: the pack's ores and the globe's ore table own generation.
+**26 pieces in 8 families.** About a third of NTM's families survive, and every one of NTM's signature
+systems (the RBMK, the fuel cycle, the nukes and their fallout, the missiles) is there.
 
-### Enrichment chain: **keep**. Verb: *enrich*. Act 8
+| # | Piece (upstream) | Family | Verb | Act | Grid | Reshaped how |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Yellowcake leaching | Fuel cycle | enrich: leach | 8 | none (Chemist's bench) | Sulfuric acid on crushed uranium, Chemistry skill. Crushing is Create's or Oritech's |
+| 2 | UF6 fluorination | Fuel cycle | enrich: fluorinate | 8 | none (Chemist's bench) | HF from fluorite and sulfuric acid, so fluorite gains a reagent use |
+| 3 | Gas centrifuge cascade (`MachineGasCent`) | Fuel cycle | enrich: spin | 8 | electricity | **Merged into CelesTech's gas centrifuge** (same verb, same act: separate gas by mass). It gains a UF6 recipe, and each pass raises the grade one step: natural, reactor grade, weapons grade. The cascade is centrifuges piped in a row |
+| 4 | SILEX (with the FEL) | Fuel cycle | enrich by laser | 8 | laser grid | A second road to the cascade: compact and fast, but it needs the beam. NTM's free-electron laser is cut: the laser grid's emitter feeds it |
+| 5 | PUREX (`MachinePUREX`) | Fuel cycle | reprocess | 8 | electricity | Spent fuel in nitric acid gives back uranium, plutonium-239 and waste |
+| 6 | Waste drums (`WasteDrum`, `StorageDrum`) | Fuel cycle | store waste | 8 | none | They radiate, need cooling water, and spill into land contamination when broken or neglected |
+| 7 | Chicago Pile (`pile/`) | Reactors | breed | 8 | none (makes no power) | Graphite and natural uranium stacked block by block: neutron flux turns some uranium into plutonium without enrichment or reprocessing. NTM's breeding reactor merges into it |
+| 8 | **RBMK** (`rbmk/`) | Reactors | steer a reactor | 8 | makes rotation (Create steam), then electricity via the alternator; its pumps and crane draw electricity | A station multiblock that takes upgrades (§ 2.1). Beside Oritech's sealed reactor: one you run, one you feed |
+| 9 | RBMK outgasser columns | Reactors | irradiate | 8 | (the RBMK's) | Lithium to tritium (a second road beside CelesTech's), bismuth to polonium-210 |
+| 10 | Cooling tower (`TowerLarge`, `TowerSmall`) | Reactors | condense steam | 8 | none | The RBMK's water loop: spent steam back to water, so the reactor doesn't drain a river. A built structure you can see from afar |
+| 11 | RTG (`MachineRTG`) | Reactors | power a far post on decay heat | 8 | makes electricity | Pu-238 pellets give a small, steady current for in-game years, radiating. Not Pyrrhium's: Pyrrhium is fuel-free Starfire heat at Act 10; an RTG's pellet decays and runs down |
+| 12 | ICF (`ICF*`) | Reactors | ignite a pellet | 9 | laser grid in, electricity out | Laser shots crush deuterium-tritium pellets. A second Act 9 road to power beside the stars (CelesTech), and the laser grid's biggest sink |
+| 13 | Chunk radiation (`handler/radiation/`) | Hazards | decontaminate | 8 | none | **Land contamination**, an Exile Core chunk field beside pollution (§ 2.2). Dose stays Exile Core's |
+| 14 | Hydroactive hazard | Hazards | keep alkali metals dry | per element (sodium early) | none | ChemLib's sodium, potassium and lithium burn or burst when wet: an exposure rule in Exile Core's chemistry, not ported code |
+| 15 | Fallout layer and crater biomes | Hazards | (the mark of a strike) | 8 | none | Laid by the crater engine (§ 2.2). Rain washes the layer; the crater biome stays |
+| 16 | Hazmat suit | Gear | work in contamination | 8 | none | A **prefab**: real Tinkers armour, lead-lined, graded and modifiable (prefab rule, #1007). Power armour is cut |
+| 17 | Vault door, blast door | Gear | shelter from fallout | 8 | electricity (to open) | Closes a sealed room against fallout: inside, contamination dose is zero. Uses the pack's sealed-room check |
+| 18 | Gun-type bomb (Little Boy) | Nukes | level ground | 8 | none | Weapons-grade uranium. **Alex's Caves' bomb merges into it** (same verb, same act) |
+| 19 | Implosion bomb (Fat Man, with Gadget) | Nukes | level ground | 8 | none | The plutonium road (PUREX or the pile). A polonium-beryllium initiator and shaped charges from Exile Core's explosives. Two fuels, two roads to one bomb (rule 13) |
+| 20 | Thermonuclear device (Ivy Mike, Tsar) | Nukes | excavate | 9 | none | A fission primary, deuterium (CelesTech) and tritium (outgasser). A huge crater with little fallout: you dig a harbour, a canal or an open pit with it (Project Plowshare). One device; the two upstream bombs merge |
+| 21 | Strategic missile and launch pad (`LaunchPad`, `MissileAssembly`) | Missiles | strike beyond sight | 8 | electricity (pad) | One airframe. Its range is set by the fuel loaded, and it flies a great circle on the globe. Its payload is a warhead (§ 2.3) |
+| 22 | Target designator, launch table | Missiles | aim at a far place | 8 | none | A map coordinate from the Ledger's map or a designator beam |
+| 23 | Nuclear and EMP warheads | Missiles | level ground; black out | 8 | none | Nuclear: a gun-type or implosion core in a missile. EMP: FE machines and wires in its radius stop for two minutes |
+| 24 | Anti-ballistic missile battery (`EntityMissileAntiBallistic`) | Missile defence | intercept | 8 | electricity | Guards an area against incoming missiles. Its sensor part is the pack's one radar (Create Things and Misc's) |
+| 25 | CIWS (`TurretHoward`) | Missile defence | intercept | 8 | electricity | The close-in last layer: shoots down missiles and shells that reach it. Turret rows for anything else stay MineTorio's |
+| 26 | Missile silo; atomic test range; the crashed bomb | Places | defuse; salvage | 8 | none | Two structures built through [structures-from-models.md](../structures-from-models.md), rewritten into the Artificers' dead order. The silo holds a rusted launch pad. The test range is a crater with old contamination, so you see fallout before you make any. Its crashed bomb is defused for parts (Siegecraft, the Sapper's Bomb Squad) |
 
-Raw uranium goes from ore to reactor fuel through real chemistry, and the fissile share is raised step by step.
+**Materials that come with them** (real, by `#c:` tags; NTM's own copies are never registered): uranium and its
+grades, plutonium-239 and -238, thorium (a fuel road in the RBMK: Th-232 bred to U-233), beryllium (RBMK reflectors,
+the initiator), zirconium (fuel cladding), polonium-210, tritium, lead, graphite, fluorite, lithium. Uranium's role
+stays "fission fuel". Thorium, beryllium and zirconium each need a role row in
+[material-roles.md](../progression/material-roles.md) before their slice lands: thorium for breeding fuel, beryllium
+for neutron reflectors, zirconium for cladding, which is what stands between fuel and water.
 
-1. **Leach** crushed uranium with sulfuric acid at the Chemist's bench into yellowcake (Chemistry skill). The crusher
-   is Create's or Oritech's; NTM's shredder is cut.
-2. **Fluorinate**: hydrogen fluoride from fluorite and sulfuric acid (real chemistry, so fluorite gains a reagent use;
-   update [material-roles.md](../progression/material-roles.md)), then yellowcake to UF6.
-3. **Spin** UF6 through a cascade of gas centrifuges (ported from `MachineGasCent`). Each centrifuge raises the
-   fraction a little; a cascade is many of them in a row, each fed by the last. Out come enriched and depleted
-   uranium. They run on the pack's electricity (FE on Exile wiring), the plain port.
-4. **A second road, later:** SILEX, laser isotope separation, as a laser-only machine on the Act 7 laser grid
-   (#1104). It is compact and fast but needs the beam; the cascade is big and slow but needs only wire. Two lenses,
-   two verbs (rule 13).
+### Merged or cut, and why
 
-**Cohesion:** Oritech's reactor fuel rods take enriched uranium instead of raw uranium, so the chain has a sink from
-the first slice, and Alex's Caves' uranium rod stays a light and nuclear-furnace fuel, as its ledger row says.
+| Upstream | Call | Why (who does it) |
+| --- | --- | --- |
+| Invented materials (schrabidium, australium, desh, saturnite, ghiorsium, star metal, digamma) and everything built from them: Watz, the dark fusion core, Prototype, FLEIJA, Solinium, Balefire, schrabidium and black-hole missiles, taint | **cut** | They collide with the Act 10 materials (Pyrrhium's fuel-free heat, Nullium's unmaking, the Stellar Cannon's lens), or are stat tiers with no role (rules 2 and 11) |
+| Every NTM ore block and its worldgen | **cut** | The globe's ore table generates ore. Thorium is placed by `exile-ores` if Ian keeps the thorium road |
+| Research reactor, ZIRNOX, PWR | **cut** | Same verb and act as the RBMK (ZIRNOX) or Oritech's reactor (the PWR, a sealed automated block) |
+| Fusion torus | **cut** | Same verb and act as the ICF, which wins because it rides the laser grid |
+| Particle accelerator, cyclotron | **cut** | Oritech's accelerator, Act 8 |
+| Dose code, dosimeter, medicines, decontaminator | **merge** into Exile Core | `RadiationDose`, the Geiger counter, the cure brew. NTM's numbers become exposure rows |
+| Asbestos, coal dust | **cut** | Exile Core's lung hazards (spore air, ash air) |
+| NTM's own pollution handler, chimneys | **cut** | Exile Core pollution; kept machines that burn get emitter rows |
+| Generic machines: assembly, chemical plant, press, shredder, crystallizer, centrifuge, electrolyser, foundry, furnaces, the oil chain, turbines and engines, batteries, tanks, crates, conveyors | **cut** | Create, Oritech, IE, TFMG, MineTorio, the storage family |
+| Radar (large, tracking, screen) | **merge** | The pack's one radar is the ABM battery's sensor |
+| Satellites, Soyuz, Lambda rocket, sat dock | **cut** | CelesTech's space, Act 9 |
+| Teleporter, force field, mining laser, excavator | **cut** | Exile Portals; no wanted verb; Satiscraftory miners and Create drills |
+| SEDNA guns, grenades, tools with area abilities, power armour | **cut** | The gun contract (Iron's Arms, Create: Gunsmithing, Superb Warfare); Exile Core's thrown charges; Tinkers and FTB Ultimine. Power armour is Fallout's look, and armour is the gear family's |
+| Turrets other than the CIWS | **cut** | MineTorio's base defence; Superb Warfare |
+| Charges, det cord, landmines | **cut** | Exile Core's charges; Superb Warfare's C4 and claymore |
+| N2 mine, custom nuke | **cut** | A non-nuclear huge blast is a number on dynamite; the custom nuke is a stat dial |
+| Missile tiers 0-4 (generic, strong, cluster, incendiary, buster, burst, inferno, rain, drill, MIRV, volcano, doomsday, decoy, stealth, micro) | **merge** into one airframe | Tiers are stat steps (rule 2). The conventional payloads are Superb Warfare's warheads (§ 2.3) |
+| Glyphids, nuclear creeper, Mask Man, UFO, FBI, cyber crab, ducks and the rest | **cut** | MineTorio's biters own the hive bug; Alex's Caves' nucleeper is the nuclear creeper; the rest are in-jokes |
+| Ancient tomb, antenna, arctic vault, ruins, spaceships, library; meteorites, geysers, volcano, bedrock ores | **cut** | The pack's own places and biomes; the Starfall owns meteorites |
 
-### Reactors: **keep the RBMK**; **cut** the rest
+### 2.1 The RBMK: a station multiblock that takes upgrades
 
-- **Keep: the RBMK.** Verb: *steer a reactor*. Act 8. A column reactor built block by block, which you run: fuel
-  rods, manual and automatic control rods, graphite moderators, reflectors and boiler columns, read on its dials and
-  console. Its heat boils water in a Create boiler built over its boiler columns (they register as a Create boiler
-  heater, a step hotter than a superheated blaze), so it drives Create steam engines and, through the alternator,
-  the electricity grid: the pack's own engines, not NTM's turbines. Overheat it and it melts down. NTM's
-  RBMK is its signature machine and nothing in the pack does this.
-- **Oritech's reactor stays** beside it: a sealed block that turns fuel into FE with no steering. Two roads to the
-  same problem (power at Act 8) with two verbs: operate a live reactor, or build and feed a sealed one. This is the
-  default; whether the RBMK should replace Oritech's reactor instead is Ian's call (below).
-- **Merge** breeding into the RBMK: a breeder rod is one of its rod kinds, so the breeding reactor goes.
-- **Cut** the Chicago Pile, research reactor, ZIRNOX and PWR (each a second reactor with the same verb as the RBMK,
-  rule 1); Watz, ICF, the fusion torus and the dark fusion core (stat tiers above fission; Act 9 power is stars and
-  Act 10 is Pyrrhium, rule 2); the particle accelerator (Oritech's is Act 8) and the cyclotron; RTGs (fuel-free heat
-  is Pyrrhium's verb at Act 10).
+Ian: "I like the RBMK, but it needs to fit in and support upgrades etc."
 
-### Radiation and hazards: **merge** into Exile Core
+**What it is.** A column reactor built in a pit: a grid of RBMK columns (fuel, manual and automatic control, moderator,
+reflector, absorber, boiler, outgasser, storage), each a 1x1 column several blocks deep, under a lid. Around it stands
+the **biological shield**, a ring of shield blocks (leaded concrete). The **console** sets it going. Fuel rods take
+reactor-grade uranium, thorium or plutonium MOX.
 
-- **Dose stays Exile Core's.** NTM's `HazardSystem` and its radiation numbers are not ported as code. Each kept item's
-  and block's radiation becomes a row in Exile Core's exposure data (`data/exile_core/exile/exposure/`), and kept
-  block entities that radiate are tagged so `RadiationDose` finds them. Lead lining, lead walls and leaded concrete
-  already stop it (#875). The Geiger counter (#1033) and the cure brew (#1037) stay the pack's.
-- **Merge: land contamination.** NTM's chunk radiation (`handler/radiation/`) is the one hazard idea the pack lacks:
-  radiation that stays in the ground after a meltdown, a waste spill or a bomb, decays over time, and doses whoever
-  stands there. It becomes an Exile Core chunk field beside pollution, read by `AreaExposure` (the way it already
-  reads `min_pollution`). Verb: *decontaminate*: scrape and bury topsoil, wash it, or wait it out. Act 8. Sources: an
-  RBMK meltdown, spilled waste, Alex's Caves' bomb.
-- **Cut:** hazmat armour (gear rule 6: Tinkers with lead lining), digamma, asbestos and coal dust (Exile Core has lung
-  hazards: spore air, ash air), NTM's dosimeter and medicines (the Geiger counter and the brew do it), NTM's own
-  pollution handler (Exile Core's pollution owns smoke; kept machines get emitter rows in
-  `tools/pollution/emitters.csv` if they burn anything).
+**Formed like every pack multiblock.** The console forms the reactor the way a formed machine does (#2298): it scans
+the shield ring, finds a rectangular grid of columns inside it (3x3 to 15x15), and becomes the master. The footprint
+for upgrades is the shield ring plus the lid. Columns built or broken inside a formed reactor re-form it, and a gap in
+the shield unforms it (it keeps running, unshielded, and doses whoever is near).
 
-### Machines: **cut**, except the fuel cycle's own
+**Upgrades on the pack's model.** The RBMK reads `MachineUpgrades` exactly as other multiblocks do
+([multiblock-upgrades.md](multiblock-upgrades.md) § 1): upgrade blocks stand against the shield, and core blocks set
+into the lid set its quality. Its definition carries `"upgrades": { "slots": 6, "act": 8 }`: a big machine gets two
+more slots than the default 4, and its act is 8, so Oritech's addons (the Act 8 grade in
+`exile_core/exile/machine_upgrades/oritech.json`) are its first grade and the Act 9 grade comes with #2404. What each
+effect means here:
 
-- **Keep** only machines that carry a kept verb: the gas centrifuge, the RBMK's parts, PUREX (below) and, later,
-  SILEX.
-- **Keep: PUREX.** Verb: *reprocess*. Act 8. Spent fuel dissolves in nitric acid (the retort's aqua fortis) and
-  splits into uranium to reuse, plutonium-239 and fission waste. The waste is stored in drums that radiate and can
-  spill into land contamination. This closes the fuel cycle and gives plutonium a made source next to Oritech's.
-- **Cut** everything else. Each has its owner: presses, crushers, mixers and centrifuges (Create, Oritech); foundry,
-  crucible and casting (Tinkers smeltery, Create, Oritech foundry); arc and blast furnaces (IE, the pack's
-  bloomery); the oil chain (TFMG, Oritech refinery); engines and turbines (Create, IE, TFMG, Create Diesel
-  Generators); batteries, cables and ducts (the alternator, modular accumulator, Exile wiring, pipes); storage
-  (the pack's storage family); radar, satellites and rockets (CelesTech, Act 9); conveyors and cranes (MineTorio);
-  the mining laser and excavator (Satiscraftory miners, Create drills); teleporter, force field, blast and vault doors
-  (no verb the pack wants that its own mods lack).
+| Upgrade effect | On the RBMK | Why this mapping |
+| --- | --- | --- |
+| Speed | Control rods drive faster, and the crane and autoloader move faster | A faster SCRAM and quicker refuelling, never a hotter core: speed never makes a meltdown easier |
+| Efficiency | More heat per unit of fuel burned: rods last longer | Fuel economy |
+| Capacity | Every column's heat capacity and every boiler's steam store rise | Thermal headroom before a column fails: the forgiving upgrade |
+| Chambers | The console can address a larger grid (up 2 columns a side per chamber, to 19x19 at most) | A bigger reactor without a second console |
+| Yield | Outgasser and breeder columns make more per neutron (tritium, polonium, plutonium, U-233) | The irradiation road gets better |
+| Extender | Two more slots each (Oritech's rule) | |
 
-### Weapons: **cut**
+**Licence boundary.** The port may not depend on Exile Core (§ 3, point 4). So the port declares a small interface,
+`ReactorUpgrades` (one call: the multipliers for a formed reactor, with a default of none). Exile Core's compat
+implements it with `MachineUpgrades.read(level, footprint, 6, 8)` and registers it when both mods are loaded. This is
+the same seam as the IE and TFMG adapters (#2407, #2408), with the arrow pointing from Exile Core to the port.
 
-All guns, tools and armour are cut (rule 6, and the gun contract in [guns-and-brewing.md](../guns-and-brewing.md):
-Iron's Arms, Create: Gunsmithing and Superb Warfare own every gun job). NTM's turrets are cut (MineTorio, Superb
-Warfare). Its grenades are cut (Exile Core's thrown charges). Nothing is asked of the gear family: no NTM tool or
-armour has a verb a Tinkers build lacks except radiation shielding, which lead lining already gives.
+**Fitting in.**
+- *Diegetic.* NTM's RBMK already has physical dials, gauges, levers, keypads and Numitron displays (`RBMKDials`,
+  `TileEntityRBMKGauge`, `TileEntityRBMKLever`, `TileEntityRBMKKeyPad`). They are kept as the console's world panel: you
+  pull rods at a lever, read heat on a gauge and type a setting on a keypad, with no GUI box (memory "diegetic construct
+  menus"). A process card stands by the console the first time.
+- *Power.* Boiler columns are a Create boiler heater a step hotter than a superheated blaze. A Create boiler built over
+  them runs steam engines, and the alternator turns rotation into electricity. Its pumps and crane draw electricity.
+  The cooling tower closes the water loop.
+- *Skill.* It trains Engineering. Forming it needs Engineering 55 (Act 8).
+- *Meltdown.* A column over its heat limit fails: the lid blows, radiating debris blocks scatter, and the core writes
+  land contamination around the pit (§ 2.2). No world-sized blast: a meltdown is a local disaster, not a nuke.
+- *Beside Oritech.* Oritech's reactor is a sealed block you feed for FE. The RBMK is a plant you build, run by hand or
+  by its automatic rods, that heats Create's steam and breeds isotopes. Two roads to Act 8 power, with two verbs.
 
-### Bombs and missiles: **merge** the nuke, **cut** the rest
+### 2.2 Nukes: crater, fallout, claims and limits
 
-- **Merge:** the pack keeps one nuclear bomb, Alex's Caves', at Act 8 (rule 1). NTM's eleven nukes are cut. Its blast
-  and fallout code is kept on the shelf as the way to give that one bomb a crater and fallout, should Ian want bombs
-  that break the world (it is configured today to break no blocks).
-- **Cut** NTM's charges, det cord and landmines (Exile Core's charges, Superb Warfare's C4 and claymore), and all
-  missiles, launch pads, the Soyuz and satellites (Superb Warfare's missiles at Acts 5 and 9, the Stellar Cannon,
-  CelesTech's space at Act 9).
+**Crater.** NTM's batched ray explosion (`ExplosionNukeRayBatched`) is ported as one crater engine for every nuke and
+the nuclear warhead. Rays go out from the centre, each spending strength on block resistance, and the blocks are
+removed chunk by chunk. Crater radius by device: gun-type 40, implosion 48 (more efficient, smaller core), thermonuclear
+112 (the excavation device). Broken blocks drop nothing. A ring of scorch (charred logs, glassed sand, fallout layer)
+lies to 1.5 times the radius, and the crater and its ring take the crater biomes (inner crater, scorched ring), written
+once per chunk at the end.
 
-### Structures and world: **cut**
+**Fallout.** It feeds the land-contamination field and lays no falling-block rain. Each chunk gets a level that falls
+off with distance, plus a plume downwind along the local wind (`pollution/AirMap`), about three times the radius long.
+The fission bombs are dirty. The thermonuclear device is clean: its plume is a fifth as strong, which is why it digs.
+The fallout layer block is cosmetic and inside the scorch ring only, and rain washes it off over a few days.
 
-Dungeons, biomes, meteorites, geysers and volcanoes are cut: the pack's places come from its own structure pipeline
-([structures-from-models.md](../structures-from-models.md)) and its own biomes. Alex's Caves' Toxic Caves already is
-the radioactive place at Act 8. Glyphids are cut (MineTorio's horror biters own the hive-bug role).
+**Land contamination** (Exile Core, slice 2):
+- A float per chunk in a SavedData beside `PollutionData`, with the time of its last write.
+- *Decay.* Fallout's short-lived isotopes halve every 8 in-game days. A meltdown or waste spill halves every 40.
+  Decay is reckoned lazily, from the time stamp when a chunk is read, so unloaded land decays while nobody plays and
+  nothing ticks (memory "time runs unattended").
+- *Dose.* `AreaExposure` reads it as it reads `min_pollution`, and the Geiger counter clicks.
+- *Decontaminate* (the verb): scrape the topsoil (the top layer of a chunk's soil, dug and buried below Y 0 or sealed
+  in drums, takes most of the level), wash it (water from a sprinkler or rain over time), or wait.
+- *Sources:* nukes, the nuclear warhead, RBMK meltdowns, spilled waste drums, the test range.
+- Crops grown on contaminated soil carry dose (an exposure row on food), and livestock grazing there sicken.
 
-### Mobs: **cut**
+**Claims and multiplayer.** The pack is played multiplayer, so a nuke must not be a way to wipe a neighbour's work.
+- *Protected ground:* home claims (a bed-claimed house, [houses.md](../houses.md)), outpost deeds, town ground (NPC
+  towns, Millenaire's and the realms'), boss arenas and ziggurats (`FightBlocks`, `ZigguratProtection`), and the
+  structure-guarded blocks.
+- *Default, "shield":* the crater never removes a block on protected ground the device's owner may not build on. The
+  rays stop at its edge, so a town stands like an island in the crater. Fallout from another player's device settles
+  there at a tenth of its level. On land the owner may build on (their own home, their company's outposts, the
+  wilderness), the crater and fallout fall in full.
+- *Server choice:* a server config `nukes.claims` = `shield` (default), `war` (shield lifts between companies or houses
+  at war in the realm simulation, R5) or `off`.
+- *Towns:* even shielded, a strike on town ground is the worst crime grade: a bounty (`crime/Bounty`), that people's
+  and realm's standing crashes, and the realm simulation records an attack, a cause for war.
+- *Warning, so no one dies unseen:* arming takes two steps (load the core, then turn the arming key), and a lit device
+  counts down 30 seconds. Everyone within three radii hears a siren and sees the device's glow through walls. A missile
+  in flight is announced by the radar and siren of any ABM battery whose area it crosses.
+- *No-go:* no crater within 256 blocks of the world spawn or a Wake Hall. Players' pods and the Wake Hall are never
+  broken.
+- Every detonation is written to the war damage record (who, where, what), which the explosives work already keeps.
 
-The nuclear creeper duplicates Alex's Caves' nucleeper; the rest are NTM's in-jokes. No mob is ported, so no Systema
-or bestiary rows are owed.
+**Performance limits.**
+- *One at a time:* one crater in progress per dimension. A second detonation queues and its flash still plays.
+- *Tick budget:* crater work runs in slices on the server thread, at most 5 ms a tick (config). Rays are gathered
+  first, then sorted by chunk (as upstream does) and applied a chunk section at a time with direct section writes.
+  There is one light update per section, one packet per chunk, and no per-block updates, drops or neighbour cascades.
+  A 48-radius crater is about 70 chunks.
+- *Resumable:* the crater's work list is saved with the level, so a restart picks it up. Its chunk tickets are freed
+  when it ends.
+- *Memory (the 8 GB cap):* rays are streamed and the work list is bounded per chunk, so no whole-crater block map is
+  held.
+- *Clients:* one mushroom-cloud entity (NTM's `EntityNukeTorex` idea) with a particle budget and a level of detail.
+  Beyond render distance a client sees only the flash and the sky's tint.
+- *Contamination:* reading it costs one float per player per second, and writing it once per chunk per strike.
+- *Done when:* a GameTest benchmark detonates an implosion bomb in a loaded test world, and the server holds 18 TPS or
+  better throughout, the crater finishes inside 60 s, and the heap does not grow past the run's baseline by more than
+  256 MB.
 
-### Summary
+### 2.3 The strategic missile against Superb Warfare's
 
-| Family | Call | Verb | Act |
-| --- | --- | --- | --- |
-| Ores and materials | merge (real), cut (invented) | (forms of uranium only) | 8 |
-| Enrichment chain | keep | enrich (leach, fluorinate, spin) | 8 |
-| RBMK | keep | steer a reactor | 8 |
-| Other reactors | cut, breeding merged into RBMK | | |
-| Radiation dose | merge into Exile Core | | |
-| Land contamination | merge into Exile Core | decontaminate | 8 |
-| PUREX | keep | reprocess | 8 |
-| SILEX | gate (later slice, laser grid) | enrich by laser | 8 |
-| Other machines | cut | | |
-| Weapons, armour, tools, turrets | cut | | |
-| Nukes | merge into Alex's Caves' bomb | | |
-| Missiles, charges, mines | cut | | |
-| Structures, biomes, mobs | cut | | |
+| | Superb Warfare's missiles | The strategic missile (NTM) |
+| --- | --- | --- |
+| Fired from | a vehicle or a launcher you crew (TOW at Act 5; the large anti-ground and anti-air at Act 9) | a fixed **launch pad**, assembled at the missile assembly |
+| Aimed at | what you can see: guided by line of sight or a lock | a **place**: a coordinate from the Ledger's map or a designator, far beyond sight |
+| Range | a few hundred blocks | set by fuel loaded, up to 4,000 blocks along a great circle of the globe (flight chunk-loads only the cell it is in) |
+| Countered by | flares, smoke, armour | the ABM battery and the CIWS |
+| Verb | hit a target you see | **strike beyond sight** |
 
-Roughly 5% of NTM survives: the gas centrifuge, the RBMK, PUREX, SILEX later, the land-contamination idea, and the
-fuel cycle's items. That is the whole of what it does that nothing else in the pack does.
+**Distinct, so both stay:** a crew-served guided munition and a fixed ballistic strike on a coordinate are two
+roads with different conditions (rule 13).
+
+**Merged:**
+- *Conventional warheads.* The strategic missile's conventional payloads are Superb Warfare's warhead parts: HE
+  (`he_head`), cluster (`cm_head`), incendiary (`wp_head`) and bunker buster (`ap_head`). NTM's generic, cluster,
+  incendiary and buster missiles are not ported.
+- *Motor.* Superb Warfare's `missile_engine` is the strategic missile's sustainer stage. Its booster and airframe are
+  the port's.
+
+**Added:** the nuclear warhead (a gun-type or implosion core) and the EMP warhead, which only the strategic missile
+carries. Neither is on Superb Warfare's vehicles, so its munitions stay conventional. Anti-air stays Superb Warfare's
+(aircraft); the ABM battery is against missiles only.
 
 ## 3. The licence, file by file
 
@@ -222,11 +302,10 @@ borne out: there are none.
 4. **The boundary with our own code.** The LGPL lets other code *use* the library under any terms (LGPL-3.0 § 4,
    Combined Works) as long as the library stays a replaceable, separate jar. So the port is its own mod and its own
    jar, and the dependency runs one way: **Exile Core may depend on the port, never the port on Exile Core.** The
-   port may use other open mods' APIs (Create's boiler heaters, MIT), but talks to the pack's own code only through
-   data (tags, exposure rows, recipes, the fuel table, emitter rows) and through a
-   small interface declared inside the port (say `ContaminationSink`) that Exile Core implements at runtime. That
-   keeps Exile Core and the rest of the pack under their own terms, and keeps every line that must be LGPL inside
-   one folder.
+   port may use other open mods' APIs (Create's boiler heaters, MIT; CelesTech's and Superb Warfare's items by tag and
+   id), but talks to the pack's own code only through data (tags, exposure rows, recipes, the fuel table, emitter rows)
+   and through small interfaces declared inside the port that Exile Core implements at runtime: `ContaminationSink`
+   (meltdowns, spills, fallout), `ReactorUpgrades` (§ 2.1) and `StrikeGuard` (whether a block may be cratered, § 2.2).
 
 **Does it force a separate repository?** No. The LGPL asks for the source to be available and for the library to be
 a separable work, not for its own repository. The pack already carries other licences side by side under `mods/`
@@ -235,42 +314,34 @@ goes private, `mods/hbm-ntm/` must move to a public repository of its own first.
 
 ## 4. Target module and port order
 
-**Target:** a new mod, **`mods/hbm-ntm/`** (mod id `hbm`, display name kept off every player surface: the pack never
-shows mod names). A fork like `mods/oritech/` and `mods/monster-expansion/`: `FORK.md` records the upstream commit, the
-licence and the pack changes. It is its own Gradle build, so its licence boundary is also a build boundary. It does
-**not** go in Exile Core (point 4 above). Its hard dependencies are NeoForge and Create (for the boiler heater);
-GeckoLib only if a kept machine needs animation.
+**Target:** a new mod, **`mods/hbm-ntm/`** (mod id `hbm`; the pack never shows mod names). A fork like
+`mods/oritech/`: `FORK.md` records the upstream commit, the licence and the pack changes. It is its own Gradle build, so
+its licence boundary is also a build boundary. Hard dependencies: NeoForge, Create (boiler heater) and GeckoLib (the
+mushroom cloud and the missile). Changes to CelesTech's centrifuge go in CelesTech's fork, and Exile Core's side
+(contamination, upgrades, claims, hazards) goes in Exile Core.
 
-Each slice lands with its ledger rows (a new `docs/progression/ledger/nuclear.csv`), its `problems.json` rows where it
-adds a hazard, and its material-roles update.
+Each slice lands with its ledger rows (a new `docs/progression/ledger/nuclear.csv`), its `problems.json` rows where
+it adds a hazard, its material-roles rows, and its art redrawn to [sprite-style.md](../sprite-style.md). Under the
+monolith rule the code lands unbuilt unless Ian asks for a build.
 
-**Slice 1, the minimal chain (enrich and burn):**
+The riskiest unknowns come first: the contamination field everything writes to, and the RBMK's multiblock seam.
 
-- Module skeleton, `LICENSE`, `LICENSE.LESSER`, `FORK.md`.
-- Items and fluids: yellowcake, hydrogen fluoride, UF6, enriched and depleted uranium.
-- Recipes as data: leaching and fluorination at the Chemist's bench (Chemistry skill); fluorite to HF.
-- The gas centrifuge, ported from `MachineGasCent`, on FE, chainable into a cascade.
-- Oritech's reactor fuel takes enriched uranium (a datapack recipe change).
-- Exposure rows: UF6, enriched uranium and the centrifuge's contents dose by Exile Core's rules.
-- Done when: raw uranium to enriched uranium to an Oritech fuel rod works in a dev world, and a GameTest checks a
-  three-centrifuge cascade raises the fraction.
-
-**Slice 2, the RBMK:** fuel, control (manual and automatic), moderator, reflector and boiler columns, the console and
-dials; the boiler columns as a Create boiler heater, so a Create boiler over them runs steam engines; meltdown as a blast
-that scatters radiating debris blocks (dosed by Exile Core's block-entity rule until slice 3). Done when an RBMK runs
-stably, drives a steam engine, and melts down when its rods are pulled.
-
-**Slice 3, land contamination (in Exile Core):** a chunk field beside pollution, its decay, its read in
-`AreaExposure`, and the decontaminate verbs; the port's meltdown and spills write to it through `ContaminationSink`.
-
-**Slice 4, close the cycle:** PUREX, spent fuel, plutonium-239 (merged with Oritech's and ChemLib's), waste drums that
-radiate and spill. Then SILEX as the laser-grid road to enrichment.
-
-**Slice 5 (only on Ian's word):** a crater and fallout for Alex's Caves' nuclear bomb, from NTM's blast code.
+| Slice | What | Issue |
+| --- | --- | --- |
+| 1 | **Skeleton and enrichment.** Module, licences, `FORK.md`; yellowcake, HF, UF6, uranium grades; leaching and fluorination at the Chemist's bench; UF6 in CelesTech's gas centrifuge, a grade per pass; Oritech's fuel takes reactor-grade uranium. Done when raw uranium becomes an Oritech fuel rod in a dev world, and a GameTest checks three passes reach weapons grade | [#2523](https://github.com/cybersicilian/exilecraft/issues/2523) |
+| 2 | **Land contamination and hazards (Exile Core).** The chunk field, lazy decay, `AreaExposure` read, the Geiger reading, scrape/wash/wait, `ContaminationSink`; contaminated crops; the hydroactive rule for alkali metals. Done when a GameTest writes contamination, a player there takes dose, and scraping lowers it | [#2524](https://github.com/cybersicilian/exilecraft/issues/2524) |
+| 3 | **The RBMK.** Columns, shield, lid, console world panel, forming, Create boiler heater, meltdown into contamination, cooling tower, outgasser; `ReactorUpgrades` and Exile Core's adapter. Done when a formed RBMK drives a steam engine, an Oritech speed addon on its shield speeds its rods, and pulling every rod melts it down | [#2525](https://github.com/cybersicilian/exilecraft/issues/2525) |
+| 4 | **Close the cycle.** PUREX, spent fuel, plutonium-239 merged with Oritech's and ChemLib's, waste drums that spill; the Chicago Pile; the RTG; thorium, beryllium and zirconium roles. Done when spent RBMK fuel returns uranium and plutonium, and a pile breeds plutonium from natural uranium | [#2526](https://github.com/cybersicilian/exilecraft/issues/2526) |
+| 5 | **Nukes.** The crater engine with its tick budget and resume, fallout into the field, crater biomes, the `StrikeGuard` claims rules and `nukes.claims`, the gun-type bomb (Alex's Caves' bomb merged into it) and the implosion bomb, arming and siren; the hazmat prefab; vault and blast doors. Done when the benchmark in § 2.2 passes and a shielded home stands in a crater | [#2527](https://github.com/cybersicilian/exilecraft/issues/2527) |
+| 6 | **Strategic missiles and defence.** Missile assembly, launch pad, designator and launch table, great-circle flight, Superb Warfare warheads and motor, nuclear and EMP warheads; the ABM battery with the pack radar, and the CIWS. Done when a missile launched in a dev world lands 2,000 blocks away on a coordinate, and an ABM battery shoots one down | [#2528](https://github.com/cybersicilian/exilecraft/issues/2528) |
+| 7 | **Places.** The missile silo and the atomic test range through the structures-from-models pipeline, the crashed bomb to defuse, Artificers lore. Done when both generate on the globe and the test range reads as contaminated | [#2529](https://github.com/cybersicilian/exilecraft/issues/2529) |
+| 8 | **The laser roads and Act 9.** SILEX on the laser grid (Act 8); the ICF; the thermonuclear excavation device. Done when an ICF fed by the laser grid makes electricity, and the device cuts a 112-radius crater within the budget | [#2530](https://github.com/cybersicilian/exilecraft/issues/2530) |
 
 ## Ian's calls
 
-1. **The RBMK beside Oritech's reactor, or instead of it?** Default taken: beside (two roads to Act 8 power).
-2. **Should a nuclear bomb break the world** (crater and lasting fallout), or stay as configured now, breaking no
-   blocks? Default: stays as is; slice 5 waits.
-3. **A strategic missile** (a launch pad that strikes a far coordinate): none in the plan. Default: cut.
+1. **Nukes on other players' land:** default "shield" (claims stand, fallout a tenth), with `war` as a server option.
+   Should war between houses lift the shield by default?
+2. **Alex's Caves' nuclear bomb** is merged into the gun-type bomb (default). Keep it as a separate cheap device
+   instead?
+3. **The thorium road** in the RBMK needs a thorium ore on the globe's ore table (default: yes, Act 8, the same depths
+   as uranium).
