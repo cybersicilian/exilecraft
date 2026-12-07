@@ -1,0 +1,9 @@
+{
+  "handler": "station",
+  "place": "smithing",
+  "trades": [
+    "smith"
+  ],
+  "priority": 80,
+  "priority_random": 10
+}

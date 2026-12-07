@@ -1,0 +1,9 @@
+{
+  "handler": "station",
+  "place": "cooking",
+  "trades": [
+    "cook"
+  ],
+  "priority": 80,
+  "priority_random": 10
+}

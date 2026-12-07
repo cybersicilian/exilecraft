@@ -2,6 +2,9 @@ package com.cybersicilian.exile_command.role.work;
 
 import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile.rules.district.Districts;
+import com.cybersicilian.exile.rules.work.StationPace;
+import com.cybersicilian.exile.rules.work.goal.GoalPick;
+import com.cybersicilian.exile.rules.work.goal.WorkGoal;
 import com.cybersicilian.exile_command.compat.CommonsDistricts;
 import com.cybersicilian.exile_command.compat.CommonsRoles;
 import com.cybersicilian.exile_command.compat.CoreStores;
@@ -30,6 +33,10 @@ import net.neoforged.fml.ModList;
  * table's "no axe"). Each kind is a {@link Craft}: woodlots (D2, #2444, {@link Felling}), fields (D3, #2445,
  * {@link Farming}), open pits (D1, #2443, {@link Mining}), pastures (D7, #2449, {@link Herding}) and roads (D4, #2446,
  * {@link Paving}). What is worked lies loose or goes in the district's out crate, and haulers carry it to the yard.
+ *
+ * <p>{@link Hand} gives it the {@link WorkGoal} it chose (#2508): the goal's handler names the kind, its tool category
+ * picks the best tool in the toolbox, its {@code max_per_place} skips a district already full, its action ticks set
+ * the stroke pace and its stuck delay the walk's recovery (a fresh path, then a hop; then the job is dropped).
  */
 public final class DistrictHand extends Work {
     /** What a kind of district is worked with, and its planner. */
@@ -66,6 +73,10 @@ public final class DistrictHand extends Work {
     private Task task = Task.WORKING, idle = Task.IDLE;
     @Nullable private DistrictJob job;
     @Nullable private Craft craft;
+    /** The goal chosen for this find (#2508), and the tool it takes, as the best rank the toolbox held. */
+    @Nullable private WorkGoal goal;
+    private Predicate<ItemStack> tool = s -> false;
+    private Predicate<ItemStack> pick = s -> false;
     /** The district the job is on, and its town's hall: where the job's work is tallied (D10). */
     @Nullable private Districts.District district;
     @Nullable private BlockPos hall;
@@ -78,6 +89,16 @@ public final class DistrictHand extends Work {
 
     public DistrictHand(PathfinderMob mob) {
         super(mob);
+    }
+
+    /** The goal the next {@link #find} works; null keeps the trade's own district with its kind's tool. */
+    void use(@Nullable WorkGoal goal) {
+        this.goal = goal;
+    }
+
+    @Override
+    protected boolean hops() {
+        return true;
     }
 
     /**
@@ -123,7 +144,8 @@ public final class DistrictHand extends Work {
                 case WORK -> { }
             }
         }
-        Optional<DistrictKind> kind = hired.<DistrictKind>map(d -> d.kind).or(() -> CommonsRoles.profession(mob).map(TRADES::get));
+        Optional<DistrictKind> kind = hired.<DistrictKind>map(d -> d.kind)
+                .or(() -> goal != null ? goal.districtKind() : CommonsRoles.profession(mob).map(TRADES::get));
         Craft c = kind.map(CRAFTS::get).orElse(null);
         if (c == null) return false;
         for (int n = later.size(); n > 0; n--) {
@@ -136,11 +158,19 @@ public final class DistrictHand extends Work {
         List<Districts.District> mine = hired.isPresent() ? List.of(hired.get())
                 : CommonsDistricts.all(level, mob.blockPosition(), kind.get()).stream().sorted(Comparator.comparingDouble(this::distance)).toList();
         idle = Task.IDLE;
+        Predicate<ItemStack> wants = goal != null ? WorkGoals.tool(goal, kind.get()) : c.tool();
+        String town = Hand.townKey(level, mob);
         for (Districts.District d : mine) {
+            if (goal != null && hired.isEmpty() && !GoalPick.room(goal, GoalClaims.at(mob.getUUID(), goal.id(), place(town, d), level.getGameTime()))) continue;
             Optional<DistrictJob> next = c.planner().next(level, d, tradeLevel, mob.blockPosition(), stores);
             if (next.isEmpty()) continue;
-            boolean armed = c.tool().test(mob.getMainHandItem());
-            Optional<BlockPos> box = armed ? Optional.empty() : DistrictStock.find(level, d, c.tool());
+            boolean armed = wants.test(mob.getMainHandItem());
+            Optional<BlockPos> box = Optional.empty();
+            for (Predicate<ItemStack> rank : goal != null ? WorkGoals.toolsBestFirst(goal, kind.get()) : List.of(wants)) {
+                if (armed || box.isPresent()) break;
+                box = DistrictStock.find(level, d, rank);
+                pick = rank;
+            }
             if (!armed && box.isEmpty()) {
                 idle = Task.WAITING_FOR_MATERIALS;
                 continue;
@@ -151,11 +181,21 @@ public final class DistrictHand extends Work {
             job.begin(level, mob);
             worked = false;
             craft = c;
+            tool = wants;
             toolbox = box.orElse(toolbox);
+            if (goal != null) {
+                GoalClaims.hold(mob.getUUID(), goal.id(), town, place(town, d), level.getGameTime());
+                stuckAfter(goal.stuckTicks());
+            }
             return true;
         }
         quietUntil = level.getGameTime() + RESCAN;
         return false;
+    }
+
+    /** A district's key for the goals' caps: its town and its id there. */
+    static String place(String town, Districts.District d) {
+        return town + "#" + d.id;
     }
 
     private double distance(Districts.District d) {
@@ -171,16 +211,23 @@ public final class DistrictHand extends Work {
     public boolean tick() {
         ServerLevel level = (ServerLevel) mob.level();
         if (job == null || craft == null || !CommonsRoles.workPhase(level, mob)) return false;
-        if (!craft.tool().test(mob.getMainHandItem())) {
+        if (!tool.test(mob.getMainHandItem())) {
             if (toolbox == null) return false;
             task = Task.FETCHING;
-            if (!walk(toolbox, 2.5)) return true;
-            ItemStack tool = DistrictStock.take(level, toolbox, craft.tool());
-            if (tool.isEmpty()) return false;
-            hold(tool);
+            if (!walk(toolbox, 2.5)) return !lost();
+            ItemStack got = DistrictStock.take(level, toolbox, pick);
+            if (got.isEmpty()) got = DistrictStock.take(level, toolbox, tool);
+            if (got.isEmpty()) return false;
+            hold(got);
         }
         task = Task.WORKING;
-        if (!walk(job.at(), 3.0)) return true;
+        if (!walk(job.at(), goal != null ? goal.range() : 3.0)) {
+            if (!lost()) return true;
+            finish(level);         // out of reach after a fresh path and a hop: drop it and look again later
+            job = null;
+            quietUntil = level.getGameTime() + RESCAN;
+            return false;
+        }
         Vec3 c = Vec3.atCenterOf(job.at());
         mob.getLookControl().setLookAt(c.x, c.y, c.z);
         if (--wait > 0) return true;
@@ -191,7 +238,12 @@ public final class DistrictHand extends Work {
             mob.swing(InteractionHand.MAIN_HAND);
             mob.getMainHandItem().hurtAndBreak(1, mob, EquipmentSlot.MAINHAND);
             CommonsRoles.tradeSkill(mob).ifPresent(skill -> CommonsRoles.train(level, mob, skill, StationHand.XP_PER_STROKE));
-            wait = Math.max(FASTEST, STROKE - tradeLevel(level) + 1);
+            wait = goal != null && goal.actionTicks() > 0 ? StationPace.strokeTicks(goal.actionTicks(), tradeLevel(level))
+                    : Math.max(FASTEST, STROKE - tradeLevel(level) + 1);
+            if (goal != null && district != null) {
+                String town = Hand.townKey(level, mob);
+                GoalClaims.hold(mob.getUUID(), goal.id(), town, place(town, district), level.getGameTime());
+            }
         }
         if (s == DistrictJob.Stroke.MORE) return true;
         if (!worked) quietUntil = level.getGameTime() + RESCAN;
@@ -217,12 +269,13 @@ public final class DistrictHand extends Work {
     @Override
     public void stop() {
         ItemStack held = mob.getMainHandItem();
-        if (craft != null && craft.tool().test(held) && toolbox != null) {     // the tool goes back where it was kept
+        if (craft != null && tool.test(held) && toolbox != null) {     // the tool goes back where it was kept
             ItemStack rest = CoreStores.feed(mob.level(), toolbox, held.copy());
             if (!rest.isEmpty()) mob.spawnAtLocation(rest);
             mob.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         }
         super.stop();
+        GoalClaims.release(mob.getUUID());
         if (job != null) finish((ServerLevel) mob.level());
         job = null;
         task = Task.WORKING;
