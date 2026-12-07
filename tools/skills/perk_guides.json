@@ -3355,12 +3355,12 @@
   "how": "Fire a firework into a crowd of mobs to scatter them."
  },
  "reading.bookmark": {
-  "needs": "a book",
-  "how": "Mark a page and the book opens there."
+  "needs": "a written book",
+  "how": "Close a book you hold on a page: it opens there next time."
  },
  "reading.fine_hand": {
   "needs": "a book and quill",
-  "how": "Write and sign a book so it reads whole to everyone."
+  "how": "Write and sign a book: it reads whole to everyone, and so do its copies."
  },
  "reading.photographic_memory": {
   "needs": "a book",
@@ -3368,11 +3368,11 @@
  },
  "reading.read_aloud": {
   "needs": "a book or sign",
-  "how": "Read a sign or book and players within 8 blocks read it as well as you do."
+  "how": "Read a sign or a lectern's book, or open a book you hold: players within 8 blocks read it as well as you do."
  },
  "reading.squint": {
   "needs": "",
-  "how": "Crouch to read a sign as if you stood half as far."
+  "how": "Sneak while you look at a sign: it reads as if you stood half as far."
  },
  "recovery.back_for_more": {
   "needs": "",

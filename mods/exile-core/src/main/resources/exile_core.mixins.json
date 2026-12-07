@@ -155,6 +155,7 @@
     "CoversWorldMixin",
     "reading.SignLegibleMixin",
     "reading.BookLegibleMixin",
+    "reading.BookPageAccessor",
     "AdvancementToastAccessor",
     "DebugInstrumentsMixin",
     "character.SleeperSkinMixin",

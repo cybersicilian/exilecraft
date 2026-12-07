@@ -45,8 +45,8 @@
           "name": "Bookmark",
           "text": "mark a page and the book opens there",
           "level": 5,
-          "needs": "a book",
-          "how": "Mark a page and the book opens there."
+          "needs": "a written book",
+          "how": "Close a book you hold on a page: it opens there next time."
         },
         {
           "id": "read_aloud",
@@ -54,7 +54,7 @@
           "text": "players within 8 blocks read the sign or book you're reading as well as you do",
           "level": 25,
           "needs": "a book or sign",
-          "how": "Read a sign or book and players within 8 blocks read it as well as you do."
+          "how": "Read a sign or a lectern's book, or open a book you hold: players within 8 blocks read it as well as you do."
         },
         {
           "id": "photographic_memory",
@@ -70,7 +70,7 @@
           "text": "while sneaking, a sign reads as if you stood half as far",
           "level": 65,
           "needs": "",
-          "how": "Crouch to read a sign as if you stood half as far."
+          "how": "Sneak while you look at a sign: it reads as if you stood half as far."
         },
         {
           "id": "fine_hand",
@@ -78,7 +78,7 @@
           "text": "a book you write and sign reads whole to everyone",
           "level": 90,
           "needs": "a book and quill",
-          "how": "Write and sign a book so it reads whole to everyone."
+          "how": "Write and sign a book: it reads whole to everyone, and so do its copies."
         }
       ]
     }

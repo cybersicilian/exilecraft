@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.reading.client;
 import com.cybersicilian.exile.rules.sense.Legibility;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.reading.Reading;
+import com.cybersicilian.exile_core.reading.ReadingPerks;
+import com.cybersicilian.exile_core.skills.FightSync;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -56,7 +58,10 @@ public final class LegibleText {
         if (readsAll(mc.player) || mc.level == null) return whole.get();
         Vec3 eye = mc.gameRenderer.getMainCamera().getPosition();
         int light = Math.max(LightTexture.block(packedLight), LightTexture.sky(packedLight) - mc.level.getSkyDarken());
-        double clarity = Legibility.sign(Reading.level(), eye.distanceTo(Vec3.atCenterOf(pos)), light, text.hasGlowingText());
+        double distance = eye.distanceTo(Vec3.atCenterOf(pos));
+        if (mc.player.isShiftKeyDown() && FightSync.clientHas(ReadingPerks.SQUINT)) distance /= 2;   // Squint
+        int reading = Math.max(Reading.level(), ReadingPerks.lentLevel(pos));   // Read Aloud: a reader nearby lends theirs
+        double clarity = Legibility.sign(reading, distance, light, text.hasGlowingText());
         int step = (int) Math.floor(clarity * STEPS);
         if (step >= STEPS) return whole.get();
         Written w = SIGNS.get(text);
@@ -72,12 +77,12 @@ public final class LegibleText {
     public static BookViewScreen.BookAccess book(BookViewScreen.BookAccess access, ItemStack stack) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
-        if (readsAll(p) || mc.level == null) return access;
+        if (readsAll(p) || mc.level == null || ReadingPerks.fineHand(stack)) return access;   // Fine Hand: reads whole
         WrittenBookContent written = stack.get(DataComponents.WRITTEN_BOOK_CONTENT);
         int generation = written != null ? written.generation() : Legibility.DRAFT;
         boolean own = written != null && (written.author().equals(Characters.name(p)) || written.author().equals(p.getGameProfile().getName()));
         int light = mc.level.getMaxLocalRawBrightness(BlockPos.containing(p.getEyePosition()));
-        double clarity = Legibility.book(Reading.level(), light, generation, own);
+        double clarity = Legibility.book(Math.max(Reading.level(), ReadingPerks.lentLevel(null)), light, generation, own);
         if (clarity >= 1) return access;
         List<Component> pages = new ArrayList<>(access.pages().size());
         for (Component page : access.pages()) pages.add(read(page, clarity));

@@ -1846,20 +1846,8 @@
  "pyrotechnics.scatter": {
   "impl": "Firework explosion event: apply a flee goal to mobs within radius for a few seconds."
  },
- "reading.bookmark": {
-  "impl": "Book screen: store a page number on the stack and open it."
- },
- "reading.fine_hand": {
-  "impl": "Signed-book flag: bypass language and clarity penalties for readers."
- },
  "reading.photographic_memory": {
   "impl": "Ledger page store keyed by the book's id once read."
- },
- "reading.read_aloud": {
-  "impl": "Reading comprehension sync for nearby players on read."
- },
- "reading.squint": {
-  "impl": "Sign read distance check halves while crouching."
  },
  "recovery.back_for_more": {
   "impl": "Health regain event: fill stamina once per fight."
