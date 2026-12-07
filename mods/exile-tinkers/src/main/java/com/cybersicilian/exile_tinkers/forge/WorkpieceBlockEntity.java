@@ -148,13 +148,13 @@ public class WorkpieceBlockEntity extends BlockEntity {
             return Strike.NONE;
         }
         Work work = piece.get(Forge.WORK.get());
-        Optional<ForgeTable.Part> part = work == null ? firstFitting(metal) : ForgeTable.part(work.part());
+        Optional<ForgeTable.Part> part = work == null ? firstFitting(player, metal) : ForgeTable.part(work.part());
         if (part.isEmpty()) {
             if (work == null && !ForgeTable.partsFor(metal).isEmpty()) Cue.want(player, worldPosition, piece.copyWithCount(1));
             else Cue.no(player, worldPosition);
             return Strike.NONE;
         }
-        if (piece.getCount() < part.get().ingots()) {
+        if (piece.getCount() < Smith.ingots(player, part.get())) {
             Cue.want(player, worldPosition, piece.copyWithCount(1));
             return Strike.NONE;
         }
@@ -208,8 +208,8 @@ public class WorkpieceBlockEntity extends BlockEntity {
         }
     }
 
-    private Optional<ForgeTable.Part> firstFitting(ForgeTable.Metal metal) {
-        return ForgeTable.partsFor(metal).stream().filter(p -> p.ingots() <= piece.getCount()).findFirst();
+    private Optional<ForgeTable.Part> firstFitting(ServerPlayer player, ForgeTable.Metal metal) {
+        return ForgeTable.partsFor(metal).stream().filter(p -> Smith.ingots(player, p) <= piece.getCount()).findFirst();
     }
 
     private void finish(ServerPlayer player, ForgeTable.Metal metal, ForgeTable.Part part, Work work,
@@ -232,7 +232,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         if (heat != null) {
             made.set(Forge.HEAT.get(), heat);
         }
-        ItemStack rest = piece.copyWithCount(piece.getCount() - part.ingots());
+        ItemStack rest = piece.copyWithCount(piece.getCount() - Smith.ingots(player, part));
         rest.remove(Forge.WORK.get());
         piece = ItemStack.EMPTY;
         give(player, made);

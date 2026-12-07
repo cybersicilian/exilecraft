@@ -2407,12 +2407,6 @@
  "smithing.damascus": {
   "impl": "Forge fold step: roll a trait onto the result item."
  },
- "smithing.differential_hardening": {
-  "impl": "Quench step in forge process: edge-only quench rolls an extra trait."
- },
- "smithing.draw_out": {
-  "impl": "Smithing forge recipe: reduce the ingot cost of long parts when a draw-out step is done."
- },
  "smithing.edge_sense": {
   "impl": "Shaping minigame screen: draw the sweet spot marker when the perk is held."
  },
@@ -2421,10 +2415,6 @@
  },
  "smithing.forge_welding": {
   "impl": "Forge/anvil recipe type for two-metal parts, gated on the perk."
- },
- "smithing.hand_crucible": {
-  "impl": "Campfire interaction with a hand crucible item: a small casting recipe set.",
-  "note": "2026-12-06: the fired crucible on a lit campfire already melts nuggets for everyone (pottery/CrucibleBlock), so this perk grants nothing as written; retarget it (e.g. pours from the crucible lose no metal, or melt twice as fast) before wiring."
  },
  "smithing.layering": {
   "impl": "Armour stat calc: add a bonus when mail is worn under a plate piece in the same slot group."

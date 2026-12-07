@@ -228,7 +228,7 @@ public final class ForgeEvents {
         }
         ForgeQuality quality = forged.quality();
         boolean cracked = false;
-        if (temper == Temper.STRAW && player.getRandom().nextDouble() < bath.crackChance()
+        if (temper == Temper.STRAW && Smith.canCrack(player) && player.getRandom().nextDouble() < bath.crackChance()
                 && quality != ForgeQuality.ROUGH) {
             quality = ForgeQuality.values()[quality.ordinal() - 1];
             level.playSound(null, at, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.7F, 0.8F);

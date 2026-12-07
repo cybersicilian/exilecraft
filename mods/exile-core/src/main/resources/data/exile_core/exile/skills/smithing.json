@@ -71,7 +71,7 @@
           "text": "hammer a bar out long and a blade or part takes less metal",
           "level": 10,
           "needs": "a hammer and an anvil",
-          "how": "Hammer a bar out long to use less metal on a blade or part."
+          "how": "Works by itself: a part of two ingots or more takes one ingot fewer on the anvil."
         },
         {
           "id": "forge_welding",
@@ -103,7 +103,7 @@
           "text": "harden only the edge, and the part gains a second trait",
           "level": 65,
           "needs": "a forge, an anvil and water",
-          "how": "Quench only the edge of a blade; the part gains a second trait."
+          "how": "Quench only the edge: a straw-hard quench never cracks the part."
         },
         {
           "id": "maker_s_mark",
@@ -186,8 +186,8 @@
           "name": "Hand Crucible",
           "text": "melt a nugget's worth of metal over a campfire for small castings: rings, pins, buttons",
           "level": 5,
-          "needs": "a campfire and a nugget of metal",
-          "how": "Melt a nugget over a campfire to cast small parts."
+          "needs": "a fired crucible over a fire and metal to melt",
+          "how": "Works by itself: metal you put in a crucible over a fire melts twice as fast."
         },
         {
           "id": "remelt",

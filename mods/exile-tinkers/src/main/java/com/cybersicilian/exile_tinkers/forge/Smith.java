@@ -18,6 +18,10 @@ public final class Smith {
     public static final double MASTERWORK_CHANCE = 0.25;
     /** Smithing XP per ingot worked into a finished part, raised by its grade. */
     static final double XP_PER_INGOT = 8.0;
+    /** Draw Out (Smithing 10): a part of two ingots or more is hammered long from one ingot fewer (#2421). */
+    public static final String DRAW_OUT = "smithing.draw_out";
+    /** Differential Hardening (Smithing 65): only the edge is quenched, so a straw-hard quench never cracks it. */
+    public static final String DIFFERENTIAL_HARDENING = "smithing.differential_hardening";
 
     private Smith() {
     }
@@ -32,6 +36,17 @@ public final class Smith {
 
     public static boolean canTemper(ServerPlayer player) {
         return ExileSkills.level(player, Skill.SMITHING) >= TEMPERING_LEVEL;
+    }
+
+    /** The ingots this smith lays out for a part: one fewer for a long part under Draw Out. */
+    static int ingots(ServerPlayer player, ForgeTable.Part part) {
+        int n = part.ingots();
+        return n >= 2 && ExileSkills.has(player, DRAW_OUT) ? n - 1 : n;
+    }
+
+    /** True when this smith's straw-hard quench can crack the part (not under Differential Hardening). */
+    static boolean canCrack(ServerPlayer player) {
+        return !ExileSkills.has(player, DIFFERENTIAL_HARDENING);
     }
 
     public static boolean masterworkRoll(ServerPlayer player) {

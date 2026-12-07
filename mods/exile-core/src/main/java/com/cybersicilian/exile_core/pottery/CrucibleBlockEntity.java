@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
@@ -33,11 +34,15 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
 
     /** Four ingots' worth. */
     public static final int CAPACITY = 360;
+    /** Hand Crucible (Smithing 5): a charge put in by its holder melts twice as fast (#2421). */
+    public static final String HAND_CRUCIBLE = "smithing.hand_crucible";
 
     @Nullable private ResourceLocation fluid;
     private int amount;
     private ItemStack charge = ItemStack.EMPTY;
     private int progress;
+    /** The charge was put in by a smith with Hand Crucible: it melts twice as fast. */
+    private boolean quick;
 
     public CrucibleBlockEntity(BlockPos pos, BlockState state) {
         super(PotteryRegistry.CRUCIBLE_BE.get(), pos, state);
@@ -71,6 +76,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         }
         if (charge.isEmpty()) charge = stack.copyWithCount(n);
         else charge.grow(n);
+        quick = ExileSkills.has(player, HAND_CRUCIBLE);
         if (!player.getAbilities().instabuild) stack.shrink(n);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.5f, 1.5f);
         changed();
@@ -101,14 +107,17 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         if (c.charge.isEmpty() || level.getGameTime() % 5 != 0 || !CrucibleBlock.heated(level, pos)) return;
         PotteryTables.Melting m = PotteryTables.melting(c.charge);
         if (m == null) return;
-        c.progress += 5;
+        c.progress += c.quick ? 10 : 5;
         if (c.progress < m.ticks()) return;
         if ((c.fluid != null && !c.fluid.equals(m.fluid())) || c.amount + m.amount() > CAPACITY) return;
         c.progress = 0;
         c.fluid = m.fluid();
         c.amount += m.amount();
         c.charge.shrink(1);
-        if (c.charge.isEmpty()) c.charge = ItemStack.EMPTY;
+        if (c.charge.isEmpty()) {
+            c.charge = ItemStack.EMPTY;
+            c.quick = false;
+        }
         level.playSound(null, pos, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.5f, 1.2f);
         c.changed();
     }
@@ -149,6 +158,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         }
         if (!charge.isEmpty()) tag.put("charge", charge.save(registries));
         tag.putInt("progress", progress);
+        tag.putBoolean("quick", quick);
     }
 
     @Override
@@ -158,6 +168,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         amount = tag.getInt("amount");
         charge = tag.contains("charge") ? ItemStack.parseOptional(registries, tag.getCompound("charge")) : ItemStack.EMPTY;
         progress = tag.getInt("progress");
+        quick = tag.getBoolean("quick");
     }
 
     @Override
