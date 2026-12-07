@@ -14,14 +14,14 @@
       "at99": 0.5,
       "text": "song duration",
       "kind": "custom",
-      "pending": "#916"
+      "pending": "#2421"
     },
     {
       "stat": "performance.inspiration",
       "at99": 0.3,
       "text": "Inspiration gain",
       "kind": "custom",
-      "pending": "#916"
+      "pending": "#2421"
     }
   ],
   "unlocks": [

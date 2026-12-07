@@ -15,7 +15,7 @@
       "at99": 0.3,
       "text": "crewed-weapon reload",
       "kind": "custom",
-      "pending": "#916"
+      "pending": "#2421"
     },
     {
       "stat": "siegecraft.charge_strength",

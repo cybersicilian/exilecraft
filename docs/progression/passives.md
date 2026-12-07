@@ -124,7 +124,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Fishing | 3 | +30 | fishing power | own | its system |
 | Fishing | 3 | 30% | faster bites | own | its system |
 | Foraging | 2 | 50% | chance of one more of what you forage | yield | one more drop |
-| Foraging | 2 | 30% | net catch chance | own | its system (waiting, #916) |
+| Foraging | 2 | 30% | net catch chance | own | its system (waiting, #2421) |
 | Hunting | 2 | 50% | chance of one more hide or cut from a beast you kill | yield | one more drop |
 | Hunting | 2 | 40% | less distance wild beasts notice you from | unseen | noticed later |
 | Husbandry | 2 | 50% | chance of one more drop from livestock | yield | one more drop |
@@ -151,13 +151,13 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Construction | 1 | +2 | blocks more reach | own | attribute |
 | Cooking | 2 | +2 | quality grades on dishes | own | its system |
 | Cooking | 2 | 30% | less waste | own | its system |
-| Enchanting | 2 | 30% | less Resonance per enchantment | own | its system (waiting, #916) |
-| Enchanting | 2 | 30% | shelf power | own | its system (waiting, #916) |
+| Enchanting | 2 | 30% | less Resonance per enchantment | own | its system (waiting, #2421) |
+| Enchanting | 2 | 30% | shelf power | own | its system (waiting, #2421) |
 | Engineering | 1 | 20% | speed of factory machines you build or open | own | its system |
 | Engineering | 1 | 30% | chance a craft at an engineering station returns one part | own | its system |
-| Gemcutting | 3 | +2 | quality grades on cut gems | own | its system (waiting, #916) |
-| Gemcutting | 3 | 30% | less gem dust lost | own | its system (waiting, #916) |
-| Gunsmithing | 2 | +2 | quality grades on gun parts | own | its system (waiting, #916) |
+| Gemcutting | 3 | +2 | quality grades on cut gems | own | its system (waiting, #2421) |
+| Gemcutting | 3 | 30% | less gem dust lost | own | its system (waiting, #2421) |
+| Gunsmithing | 2 | +2 | quality grades on gun parts | own | its system (waiting, #2421) |
 | Smithing | 1 | +2 | quality grades on forged parts | own | its system |
 | Smithing | 1 | 30% | forge heat retention | own | its system |
 | Tailoring | 2 | 50% | chance a pattern woven at the loom leaves its dye | own | its system |
@@ -173,11 +173,11 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Channeling | 1 | 30% | cast speed | own | its system |
 | Gunnery | 2 | 50% | gun damage | damage | its system |
 | Gunnery | 2 | 30% | muzzle speed: your rounds drop less and reach farther | launch | shot speed |
-| Performance | 3 | 50% | song duration | own | its system (waiting, #916) |
-| Performance | 3 | 30% | Inspiration gain | own | its system (waiting, #916) |
+| Performance | 3 | 50% | song duration | own | its system (waiting, #2421) |
+| Performance | 3 | 30% | Inspiration gain | own | its system (waiting, #2421) |
 | Sentinel | 1 | 30% | less harm through your armour | own | its system |
 | Sentinel | 1 | 30% | block strength | own | its system |
-| Siegecraft | 2 | 30% | crewed-weapon reload | own | its system (waiting, #916) |
+| Siegecraft | 2 | 30% | crewed-weapon reload | own | its system (waiting, #2421) |
 | Siegecraft | 2 | 30% | charge strength | own | its system |
 | Summoning | 2 | 50% | construct damage | damage | its system |
 | Summoning | 2 | 30% | constructs hold together longer | own | its system |
@@ -197,21 +197,21 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Allergies | 5 | 100% | shove your sneezes give anything in front of you | own | its system |
 | Antivenom | 4 | 45% | less poison harm | ward | its system |
 | Arson | 4 | 75% | less fire damage to you | damage | its system |
-| Arson | 4 | 30% | firebomb radius | own | its system (waiting, #1001) |
+| Arson | 4 | 30% | firebomb radius | own | its system (waiting, #2421) |
 | Bartering | 4 | 50% | less distance piglins notice you from | unseen | noticed later |
 | Bartering | 4 | 60% | chance gold gear takes no wear | wear | no wear |
 | Bird feeding | 5 | 50% | chance a bird you feed drops a feather | own | its system |
 | Bomb squad | 4 | 45% | less harm from explosions | ward | less harm |
 | Bomb squad | 4 | 30% | gunpowder from creepers and charges you snuff | own | its system |
 | Bounty hunting | 3 | 50% | less damage from named foes | damage | its system |
-| Bounty hunting | 3 | 30% | bounty coin | own | its system (waiting, #1001) |
+| Bounty hunting | 3 | 30% | bounty coin | own | its system (waiting, #2421) |
 | Bravery | 4 | 70% | less shake and pale edge in a fight | own | its system |
 | Bravery | 4 | 45% | damage to foes with twice your health or more | edge | more damage |
 | Bribery | 4 | 30% | less coin a bribe needs | own | its system |
 | Bribery | 4 | 30% | chance a bribe is taken | own | its system |
 | Burglary | 4 | 50% | less detection range inside owned rooms | unseen | its system |
 | Bushcraft | 4 | 60% | stamina back faster off the roads | stamina | stamina |
-| Caravaneering | 4 | 20% | caravan speed while you travel with it | own | its system (waiting, #1001) |
+| Caravaneering | 4 | 20% | caravan speed while you travel with it | own | its system (waiting, #2421) |
 | Carousing | 5 | 60% | drinking speed for strong drink | use | use speed |
 | Carousing | 5 | 60% | less time drunk and hung over | effect | effect time |
 | Clumsiness | 5 | 60% | less harm from your own blasts, fires and traps | ward | less harm |
@@ -221,10 +221,10 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Commanding | 3 | 30% | harm dealt by units under your orders | own | its system |
 | Commanding | 3 | 20% | less harm taken by units under your orders | own | its system |
 | Corrosion | 4 | 45% | less acid harm | ward | its system |
-| Curating | 4 | 30% | home score from displays | own | its system (waiting, #1001) |
+| Curating | 4 | 30% | home score from displays | own | its system (waiting, #2421) |
 | Cursed | 4 | 50% | less time under harmful effects while you wear or wield cursed gear | effect | effect time |
 | Cursed | 4 | 45% | damage while you wear or wield cursed gear | edge | more damage |
-| Cybernetics | 3 | 20% | implant strength at the floor | own | its system (waiting, #1001) |
+| Cybernetics | 3 | 20% | implant strength at the floor | own | its system (waiting, #2421) |
 | Deep breaths | 4 | 45% | less foul air harm | ward | its system |
 | Digging | 4 | 75% | digging speed with a shovel | work | dig speed |
 | Digging | 4 | 75% | chance of one more find from gravel and clay | yield | one more drop |
@@ -242,30 +242,30 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Fasting | 5 | 80% | less stamina spent while you're hungry | stamina | stamina |
 | Fencing | 4 | 30% | less fence's cut | own | its system |
 | Fencing | 4 | 20% | price for marked goods | own | its system |
-| Fermentation | 3 | 30% | keg speed | own | its system (waiting, #1001) |
+| Fermentation | 3 | 30% | keg speed | own | its system (waiting, #2421) |
 | Firemaking | 4 | 60% | chance a fire starter takes no wear | wear | no wear |
-| Forgery | 4 | 30% | chance a forgery passes a check | own | its system (waiting, #1001) |
+| Forgery | 4 | 30% | chance a forgery passes a check | own | its system (waiting, #2421) |
 | Freeloading | 5 | 50% | lower inn and tavern prices | own | its system |
 | Gardening | 4 | 75% | chance of one more flower you pick | yield | one more drop |
 | Getting ambushed | 5 | 60% | less harm from attackers behind you | ward | less harm |
 | Getting lost | 5 | 30% | movement speed off the roads in the dark | move | attribute |
-| Gift giving | 4 | 50% | liking from gifts | own | its system (waiting, #1001) |
+| Gift giving | 4 | 50% | liking from gifts | own | its system (waiting, #2421) |
 | Gliding | 4 | 30% | slower drop while gliding | own | attribute |
 | Gliding | 4 | 60% | chance gliding wings take no wear | wear | no wear |
-| Gossip | 5 | 50% | rumour range | own | its system (waiting, #1001) |
+| Gossip | 5 | 50% | rumour range | own | its system (waiting, #2421) |
 | Grave robbing | 4 | 30% | grave goods | own | its system |
 | Grave robbing | 4 | 50% | less chance a robbed grave wakes its dead | own | its system |
 | Grounding | 4 | 45% | less lightning harm | ward | its system |
 | Hats | 5 | 75% | chance a hat takes no wear | wear | no wear |
-| Helm | 3 | 20% | boat and ship speed | own | its system (waiting, #1001) |
-| Highway robbery | 4 | 30% | cargo handed over | own | its system (waiting, #1001) |
+| Helm | 3 | 20% | boat and ship speed | own | its system (waiting, #2421) |
+| Highway robbery | 4 | 30% | cargo handed over | own | its system (waiting, #2421) |
 | History | 3 | 100% | distance you learn a place's past from | own | its system |
 | Hitchhiking | 5 | 60% | less harm while you ride as a passenger | ward | less harm |
 | Hitchhiking | 5 | 80% | stamina back faster while you ride as a passenger | stamina | stamina |
-| Hoarding | 5 | 20% | coin when you sell from a hoard | own | its system (waiting, #1001) |
-| Hosting | 4 | 30% | calories for guests eating your food | own | its system (waiting, #1001) |
+| Hoarding | 5 | 20% | coin when you sell from a hoard | own | its system (waiting, #2421) |
+| Hosting | 4 | 30% | calories for guests eating your food | own | its system (waiting, #2421) |
 | Hugging | 5 | 50% | of their missing health back to the one you hug | own | its system |
-| Hydrology | 3 | 50% | well yield | own | its system (waiting, #1001) |
+| Hydrology | 3 | 50% | well yield | own | its system (waiting, #2421) |
 | Improvised armour | 5 | 60% | less harm while you wear junk as armour | ward | less harm |
 | Improvised weapons | 5 | 60% | damage with things that aren't weapons | edge | more damage |
 | Insomnia | 5 | 30% | movement speed at night | move | attribute |
@@ -280,14 +280,14 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Linguistics | 3 | 100% | more learned from each line | own | its system |
 | Lockpicking | 3 | 60% | more lifts before the tension wrench slips | own | its system |
 | Lockpicking | 3 | 80% | pins overset less often | own | its system |
-| Logistics | 3 | 20% | speed for trains on schedules you wrote | own | its system (waiting, #1001) |
+| Logistics | 3 | 20% | speed for trains on schedules you wrote | own | its system (waiting, #2421) |
 | Looting | 4 | 30% | pocket rolls | own | its system |
 | Looting | 4 | 50% | less search time | own | its system |
 | Lying | 4 | 30% | chance a lie is believed | own | its system |
 | Lying | 4 | 30% | less mark when a lie fails | own | its system |
-| Masonry | 3 | 30% | stonecutter output | own | its system (waiting, #1001) |
-| Middle management | 4 | 20% | lower wages | own | its system (waiting, #1001) |
-| Musicianship | 4 | 30% | coin from busking | own | its system (waiting, #1001) |
+| Masonry | 3 | 30% | stonecutter output | own | its system (waiting, #2421) |
+| Middle management | 4 | 20% | lower wages | own | its system (waiting, #2421) |
+| Musicianship | 4 | 30% | coin from busking | own | its system (waiting, #2421) |
 | Napping | 5 | 50% | of your missing health back after a night's sleep | own | its system |
 | Overachiever | 3 | 10% | more XP in Legendary skills | own | its system |
 | Percussive maintenance | 5 | 30% | chance a thump works | own | its system |
@@ -295,14 +295,14 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Pest control | 5 | 100% | damage to vermin | damage | more damage |
 | Pest control | 5 | 60% | less harm from vermin | ward | less harm |
 | Petting | 5 | 60% | less harm to your tamed animals | ward | less harm |
-| Photography | 4 | 30% | shots per film roll | own | its system (waiting, #1001) |
+| Photography | 4 | 30% | shots per film roll | own | its system (waiting, #2421) |
 | Pickpocketing | 4 | 50% | less grudge when caught | own | its system |
 | Pickpocketing | 4 | 20% | lifted items sell for more | own | its system |
 | Plundering | 4 | 30% | plunder in a store | own | its system |
-| Pottery | 3 | 30% | kiln speed | own | its system (waiting, #1001) |
-| Preserving | 3 | 30% | less spoilage on food you preserved | own | its system (waiting, #1001) |
-| Programming | 3 | 30% | fuel per item for your turtles | own | its system (waiting, #1001) |
-| Property | 3 | 30% | rent | own | its system (waiting, #1001) |
+| Pottery | 3 | 30% | kiln speed | own | its system (waiting, #2421) |
+| Preserving | 3 | 30% | less spoilage on food you preserved | own | its system (waiting, #2421) |
+| Programming | 3 | 30% | fuel per item for your turtles | own | its system (waiting, #2421) |
+| Property | 3 | 30% | rent | own | its system (waiting, #2421) |
 | Pyrotechnics | 5 | 100% | firework damage | damage | more damage |
 | Pyrotechnics | 5 | 50% | chance a rocket craft hands back one ingredient | save | ingredient back |
 | Reading | 4 | +18 | blocks farther a sign reads from | own | its system |
@@ -313,12 +313,12 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Rummaging | 4 | 75% | chance a chest you open first holds one more of a find | yield | its system |
 | Running away | 5 | 30% | sprint speed while you're hurt and hunted | move | attribute |
 | Running away | 5 | 80% | less stamina spent while you're hurt and hunted | stamina | stamina |
-| Rustling | 5 | 30% | speed leading animals | own | its system (waiting, #1001) |
-| Salvage | 3 | 30% | parts from salvage | own | its system (waiting, #1001) |
-| Seed spitting | 5 | 50% | spit range | own | its system (waiting, #1001) |
+| Rustling | 5 | 30% | speed leading animals | own | its system (waiting, #2421) |
+| Salvage | 3 | 30% | parts from salvage | own | its system (waiting, #2421) |
+| Seed spitting | 5 | 50% | spit range | own | its system (waiting, #2421) |
 | Shivering | 5 | 60% | less chill gained | ward | its system |
 | Skating | 5 | 30% | speed on ice | move | attribute |
-| Smuggling | 4 | 30% | less chance a guard searches you | own | its system (waiting, #1001) |
+| Smuggling | 4 | 30% | less chance a guard searches you | own | its system (waiting, #2421) |
 | Sneaking | 3 | 40% | less sight range of hostiles while sneaking | unseen | its system |
 | Snowball fights | 5 | 50% | snowball speed and range | launch | shot speed |
 | Social | 3 | 10% | more skill XP for party members near you | own | its system |
@@ -328,19 +328,19 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Sprinting | 4 | 60% | less stamina spent sprinting | stamina | its system |
 | Standing still | 5 | 50% | mana regained while you stand still | own | attribute |
 | Standing still | 5 | 60% | less distance hostiles notice you from while you stand still | unseen | noticed later |
-| Stargazing | 5 | 50% | falling star chance | own | its system (waiting, #1001) |
+| Stargazing | 5 | 50% | falling star chance | own | its system (waiting, #2421) |
 | Storm chasing | 5 | 30% | movement speed in rain and storms | move | attribute |
 | Swimming | 4 | 30% | swim speed | own | attribute |
 | Swimming | 4 | +2 | breath: each point is a level of Respiration | own | attribute |
-| Tax evasion | 5 | 30% | less tolls and tithes you pay | own | its system (waiting, #1001) |
-| Teaching | 4 | 30% | teaching range | own | its system (waiting, #1001) |
-| Tidying | 5 | 50% | Quick Stack range | own | its system (waiting, #1001) |
+| Tax evasion | 5 | 30% | less tolls and tithes you pay | own | its system (waiting, #2421) |
+| Teaching | 4 | 30% | teaching range | own | its system (waiting, #2421) |
+| Tidying | 5 | 50% | Quick Stack range | own | its system (waiting, #2421) |
 | Trapfinding | 4 | 45% | less harm from traps | ward | less harm |
 | Under pressure | 4 | 45% | less pressure harm | ward | its system |
-| Undertaking | 5 | 50% | speed opening graves | own | its system (waiting, #1001) |
+| Undertaking | 5 | 50% | speed opening graves | own | its system (waiting, #2421) |
 | Vampire | 3 | 100% | health from each feed | own | its system |
 | Vandalism | 5 | 100% | chance of one more drop from pots, crates and windows you smash | yield | one more drop |
-| Waste management | 4 | 50% | coin from garbage requests | own | its system (waiting, #1001) |
+| Waste management | 4 | 50% | coin from garbage requests | own | its system (waiting, #2421) |
 | Watchkeeping | 4 | 45% | damage to hostiles at night | edge | more damage |
 | Werewolf | 3 | 50% | damage in beast shape | damage | its system |
 

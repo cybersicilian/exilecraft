@@ -130,7 +130,7 @@
     "at99": 0.3,
     "text": "firebomb radius",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "artisan": [
@@ -193,7 +193,7 @@
     "at99": 0.3,
     "text": "bounty coin",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "bravery": [
@@ -254,7 +254,7 @@
     "at99": 0.2,
     "text": "caravan speed while you travel with it",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "carousing": [
@@ -420,7 +420,7 @@
     "at99": 0.3,
     "text": "home score from displays",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "cursed": [
@@ -451,7 +451,7 @@
     "at99": 0.2,
     "text": "implant strength at the floor",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "deep_breaths": [
@@ -565,14 +565,14 @@
     "at99": 0.3,
     "text": "less Resonance per enchantment",
     "kind": "custom",
-    "pending": "#916"
+    "pending": "#2421"
    },
    {
     "stat": "enchanting.shelf_power",
     "at99": 0.3,
     "text": "shelf power",
     "kind": "custom",
-    "pending": "#916"
+    "pending": "#2421"
    }
   ],
   "engineering": [
@@ -669,7 +669,7 @@
     "at99": 0.3,
     "text": "keg speed",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "firemaking": [
@@ -708,7 +708,7 @@
     "at99": 0.3,
     "text": "net catch chance",
     "kind": "custom",
-    "pending": "#916"
+    "pending": "#2421"
    }
   ],
   "forgery": [
@@ -717,7 +717,7 @@
     "at99": 0.3,
     "text": "chance a forgery passes a check",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "freeloading": [
@@ -743,14 +743,14 @@
     "at99": 2,
     "text": "quality grades on cut gems",
     "kind": "custom",
-    "pending": "#916"
+    "pending": "#2421"
    },
    {
     "stat": "gemcutting.dust",
     "at99": 0.3,
     "text": "less gem dust lost",
     "kind": "custom",
-    "pending": "#916"
+    "pending": "#2421"
    }
   ],
   "getting_ambushed": [
@@ -783,7 +783,7 @@
     "at99": 0.5,
     "text": "liking from gifts",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "gliding": [
@@ -812,7 +812,7 @@
     "at99": 0.5,
     "text": "rumour range",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "grave_robbing": [
@@ -860,7 +860,7 @@
     "at99": 2,
     "text": "quality grades on gun parts",
     "kind": "custom",
-    "pending": "#916"
+    "pending": "#2421"
    }
   ],
   "hats": [
@@ -878,7 +878,7 @@
     "at99": 0.2,
     "text": "boat and ship speed",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "highway_robbery": [
@@ -887,7 +887,7 @@
     "at99": 0.3,
     "text": "cargo handed over",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "history": [
@@ -925,7 +925,7 @@
     "at99": 0.2,
     "text": "coin when you sell from a hoard",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "hosting": [
@@ -934,7 +934,7 @@
     "at99": 0.3,
     "text": "calories for guests eating your food",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "hugging": [
@@ -982,7 +982,7 @@
     "at99": 0.5,
     "text": "well yield",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "improvised_armour": [
@@ -1136,7 +1136,7 @@
     "at99": 0.2,
     "text": "speed for trains on schedules you wrote",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "looting": [
@@ -1181,7 +1181,7 @@
     "at99": 0.3,
     "text": "stonecutter output",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "middle_management": [
@@ -1190,7 +1190,7 @@
     "at99": 0.2,
     "text": "lower wages",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "mining": [
@@ -1224,7 +1224,7 @@
     "at99": 0.3,
     "text": "coin from busking",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "napping": [
@@ -1271,14 +1271,14 @@
     "at99": 0.5,
     "text": "song duration",
     "kind": "custom",
-    "pending": "#916"
+    "pending": "#2421"
    },
    {
     "stat": "performance.inspiration",
     "at99": 0.3,
     "text": "Inspiration gain",
     "kind": "custom",
-    "pending": "#916"
+    "pending": "#2421"
    }
   ],
   "pest_control": [
@@ -1312,7 +1312,7 @@
     "at99": 0.3,
     "text": "shots per film roll",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "pickpocketing": [
@@ -1343,7 +1343,7 @@
     "at99": 0.3,
     "text": "kiln speed",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "preserving": [
@@ -1352,7 +1352,7 @@
     "at99": 0.3,
     "text": "less spoilage on food you preserved",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "programming": [
@@ -1361,7 +1361,7 @@
     "at99": 0.3,
     "text": "fuel per item for your turtles",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "property": [
@@ -1370,7 +1370,7 @@
     "at99": 0.3,
     "text": "rent",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "pyrotechnics": [
@@ -1473,7 +1473,7 @@
     "at99": 0.3,
     "text": "speed leading animals",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "salvage": [
@@ -1482,7 +1482,7 @@
     "at99": 0.3,
     "text": "parts from salvage",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "scholar": [
@@ -1499,7 +1499,7 @@
     "at99": 0.5,
     "text": "spit range",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "sentinel": [
@@ -1531,7 +1531,7 @@
     "at99": 0.3,
     "text": "crewed-weapon reload",
     "kind": "custom",
-    "pending": "#916"
+    "pending": "#2421"
    },
    {
     "stat": "siegecraft.charge_strength",
@@ -1572,7 +1572,7 @@
     "at99": 0.3,
     "text": "less chance a guard searches you",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "sneaking": [
@@ -1676,7 +1676,7 @@
     "at99": 0.5,
     "text": "falling star chance",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "storm_chasing": [
@@ -1751,7 +1751,7 @@
     "at99": 0.3,
     "text": "less tolls and tithes you pay",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "teaching": [
@@ -1760,7 +1760,7 @@
     "at99": 0.3,
     "text": "teaching range",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "throwing": [
@@ -1785,7 +1785,7 @@
     "at99": 0.5,
     "text": "Quick Stack range",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "trade": [
@@ -1828,7 +1828,7 @@
     "at99": 0.5,
     "text": "speed opening graves",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "vampire": [
@@ -1885,7 +1885,7 @@
     "at99": 0.5,
     "text": "coin from garbage requests",
     "kind": "custom",
-    "pending": "#1001"
+    "pending": "#2421"
    }
   ],
   "watchkeeping": [
