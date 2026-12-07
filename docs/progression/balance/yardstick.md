@@ -81,7 +81,7 @@ Vanilla for comparison: a zombie has 20 health and hits for 3 (Normal); an iron 
 
 The plain sword above with the act's usual modifiers and affixes; a longbow of the best limb and the best gun
 open; the reference bolt; the usual constructs; healing per fighting minute; hearts. Usual picks are in
-`budgets.json` "owed"; jars read: apotheosis Apotheosis-1.21.1-8.9.0.jar, modulargolems modulargolems-3.2.1.jar.
+`budgets.json` "owed"; jars read: apotheosis Apotheosis-1.21.1-8.9.0.jar, modulargolems modulargolems-3.2.1.jar, tinkers neotinkers-1809650-9674115.jar.
 
 | Act | Melee DPS (picks, affix rarity) | x plain | Bow DPS (limb) | Gun DPS | Bolt DPS (level) | Constructs DPS | Healing /min (food+brew+ward) | Health (with Vigor) |
 |---|---|---|---|---|---|---|---|---|

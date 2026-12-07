@@ -11,18 +11,83 @@ usual picks (budgets.json "owed") where a choice is the player's:
 - healing per minute: food, the Mending flask (Exile Core's alchemy roster) and the Warding heal;
 - hearts: species and implant data, hearty accessory affixes and the Vigor flask;
 - later gear: prefab plans opening each act and the named metals that are not Tinkers materials yet.
-Apotheosis and Modular Golems values come from jar_values.json beside budgets.json, so the check gives the same answer
-on every machine (#2623). `python3 tools/progression/yardstick_owed.py --record` rewrites that file from the jars in
-pack-run/server/mods (budgets.json "apotheosis_jar", "modulargolems_jar"): only the rarity weights, the affixes the
-picks name and the golem materials' stats. A value missing there is left out (None) rather than guessed.
+Apotheosis, Modular Golems and Neo Tinkers values come from jar_values.json beside budgets.json, so the check gives the
+same answer on every machine and needs no jars (#2623). `python3 tools/progression/yardstick_owed.py --record` rewrites
+that file from the jars in pack-run/server/mods (budgets.json "apotheosis_jar", "modulargolems_jar") and the Neo
+Tinkers jar in the Gradle cache (mods/exile-tinkers/gradle.properties "neotinkers_file"): only the rarity weights, the
+affixes the picks name, the golem materials' stats, Tinkers' material stats, the sword's base stats and the modifiers
+the picks name. A section whose jar is missing keeps what was recorded before. An Apotheosis or golem value missing
+there is left out (None) rather than guessed; the Tinkers record must match the pinned jar and hold every modifier the
+picks name, or the yardstick reads the jar (and stops if it is absent).
 """
-import glob, json, math, os, sys, zipfile
+import glob, json, math, os, re, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile")
 TINKERS = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/data")
 RARITIES = ("common", "uncommon", "rare", "epic", "mythic")
 JAR_VALUES = os.path.join(ROOT, "docs/progression/balance/jar_values.json")
+STATS_FILE = re.compile(r"data/(\w+)/tinkering/materials/stats/(\w+)\.json$")
+SWORD = "data/tconstruct/tinkering/tool_definitions/sword.json"
+
+
+def modifier_file(m):
+    return f"data/tconstruct/tinkering/modifiers/{m}.json"
+
+
+def tinkers_file_id():
+    props = open(os.path.join(ROOT, "mods/exile-tinkers/gradle.properties"), encoding="utf-8").read()
+    return re.search(r"^neotinkers_file=(\d+)", props, re.M).group(1)
+
+
+def tinkers_jar():
+    """The pinned Neo Tinkers jar in the Gradle cache, or None."""
+    pattern = f"~/.gradle/caches/modules-2/files-2.1/curse.maven/neotinkers-*/{tinkers_file_id()}/*/*.jar"
+    jars = [h for h in glob.glob(os.path.expanduser(pattern)) if not h.endswith("-sources.jar")]
+    return jars[0] if jars else None
+
+
+def tinkers_modifiers(o):
+    """The Tinkers modifiers the picks name (budgets.json "owed"), and power, which the bow always reads."""
+    names = {"power"}
+    for key in ("melee_modifiers", "ranged_modifiers"):
+        for act, mods in o[key].items():
+            if not act.startswith("_"):
+                names.update(mods)
+    return sorted(names)
+
+
+def tinkers_files(jar, o):
+    """What the yardstick reads from the Neo Tinkers jar, as recorded files (name -> JSON): every material's stats,
+    the sword's base stats and the modifiers the picks name (only each one's first module)."""
+    files = {}
+    with zipfile.ZipFile(jar) as z:
+        names = set(z.namelist())
+        for n in sorted(names):
+            if STATS_FILE.match(n):
+                files[n] = {"stats": json.loads(z.read(n))["stats"]}
+        sword = json.loads(z.read(SWORD))
+        files[SWORD] = {"modules": [m for m in sword["modules"] if m["type"] == "tconstruct:base_stats"]}
+        for m in tinkers_modifiers(o):
+            if modifier_file(m) in names:
+                files[modifier_file(m)] = {"modules": json.loads(z.read(modifier_file(m)))["modules"][:1]}
+    return files
+
+
+def tinkers_source(o):
+    """The Tinkers files and where they came from: the record when it matches the pinned jar and names every pick,
+    else the jar itself; stops when neither will do."""
+    rec = (json.load(open(JAR_VALUES, encoding="utf-8")) if os.path.exists(JAR_VALUES) else {}).get("tinkers", {})
+    files = rec.get("files", {})
+    wanted = [modifier_file(m) for m in tinkers_modifiers(o)]
+    if rec.get("file") == tinkers_file_id() and all(w in files or w in rec.get("absent", []) for w in wanted):
+        return files, rec.get("jar")
+    jar = tinkers_jar()
+    if not jar:
+        sys.exit(f"jar_values.json's Tinkers record does not match neotinkers_file {tinkers_file_id()} or the picks, "
+                 "and the jar is not in the Gradle cache: compile exile-tinkers once, then run "
+                 "tools/progression/yardstick_owed.py --record")
+    return tinkers_files(jar, o), os.path.basename(jar)
 
 
 def jar(pattern):
@@ -225,37 +290,56 @@ def columns(rows, stats, opened, sword, cfg, levels, bonus, tinkers_jar):
 
 
 def record():
-    """Reads what the owed columns need from the Apotheosis and Modular Golems jars into jar_values.json."""
+    """Reads what the yardstick needs from the Apotheosis, Modular Golems and Neo Tinkers jars into jar_values.json.
+    A section whose jar is missing keeps what was recorded before."""
     o = json.load(open(os.path.join(ROOT, "docs/progression/balance/budgets.json"), encoding="utf-8"))["owed"]
+    out = json.load(open(JAR_VALUES, encoding="utf-8")) if os.path.exists(JAR_VALUES) else {}
+    out["_note"] = ("Written by tools/progression/yardstick_owed.py --record from the jars named here (#2623): the "
+                    "values the yardstick reads from jars, so its check needs none. Do not edit; re-record when a jar "
+                    "or a pick changes.")
+    said = []
     apoth, golem_jar = jar(o["apotheosis_jar"]), jar(o["modulargolems_jar"])
-    if not apoth or not golem_jar:
-        sys.exit(f"jars missing: {o['apotheosis_jar']} {apoth}, {o['modulargolems_jar']} {golem_jar}")
-    files = {}
-    for r in RARITIES:
-        name = f"data/apotheosis/rarities/{r}.json"
-        d = zjson(apoth, name)
-        if d:
-            files[name] = {"weights": d["weights"], "rules": [{"affix_type": x.get("affix_type")} for x in d["rules"]]}
-    for a in o["melee_affixes"] + o["ranged_affixes"] + [o["accessory_affix"]]:
-        ns, path = a.split(":")
-        name = f"data/{ns}/affixes/{path}.json"
-        d = zjson(apoth, name)
-        if d:
-            files[name] = {"values": d["values"]}
-    wanted = {c["material"] for c in o["constructs"].values() if isinstance(c, dict)}
-    golems = {}
-    with zipfile.ZipFile(golem_jar) as z:
-        for n in sorted(z.namelist()):
-            if "/modulargolems_config/materials/" in n and n.endswith(".json"):
-                golems.update({k: v for k, v in json.loads(z.read(n)).get("stats", {}).items() if k in wanted})
-    out = {"_note": "Written by tools/progression/yardstick_owed.py --record from the jars named here (#2623): the "
-                    "values the yardstick's owed columns read, so its check needs no jars. Do not edit; re-record "
-                    "when a jar or a pick changes.",
-           "apotheosis": {"jar": os.path.basename(apoth), "files": files},
-           "modulargolems": {"jar": os.path.basename(golem_jar), "stats": dict(sorted(golems.items()))}}
+    if apoth:
+        files = {}
+        for r in RARITIES:
+            name = f"data/apotheosis/rarities/{r}.json"
+            d = zjson(apoth, name)
+            if d:
+                files[name] = {"weights": d["weights"], "rules": [{"affix_type": x.get("affix_type")} for x in d["rules"]]}
+        for a in o["melee_affixes"] + o["ranged_affixes"] + [o["accessory_affix"]]:
+            ns, path = a.split(":")
+            name = f"data/{ns}/affixes/{path}.json"
+            d = zjson(apoth, name)
+            if d:
+                files[name] = {"values": d["values"]}
+        out["apotheosis"] = {"jar": os.path.basename(apoth), "files": files}
+        said.append(f"{len(files)} Apotheosis files")
+    else:
+        print(f"kept the Apotheosis record: no jar at {o['apotheosis_jar']}")
+    if golem_jar:
+        wanted = {c["material"] for c in o["constructs"].values() if isinstance(c, dict)}
+        golems = {}
+        with zipfile.ZipFile(golem_jar) as z:
+            for n in sorted(z.namelist()):
+                if "/modulargolems_config/materials/" in n and n.endswith(".json"):
+                    golems.update({k: v for k, v in json.loads(z.read(n)).get("stats", {}).items() if k in wanted})
+        out["modulargolems"] = {"jar": os.path.basename(golem_jar), "stats": dict(sorted(golems.items()))}
+        said.append(f"{len(golems)} golem materials")
+    else:
+        print(f"kept the Modular Golems record: no jar at {o['modulargolems_jar']}")
+    tj = tinkers_jar()
+    if tj:
+        files = tinkers_files(tj, o)
+        absent = [modifier_file(m) for m in tinkers_modifiers(o) if modifier_file(m) not in files]
+        out["tinkers"] = {"jar": os.path.basename(tj), "file": tinkers_file_id(), "absent": absent, "files": files}
+        said.append(f"{len(files)} Tinkers files")
+    else:
+        print(f"kept the Tinkers record: neotinkers_file {tinkers_file_id()} is not in the Gradle cache")
+    order = ["_note", "apotheosis", "modulargolems", "tinkers"]
+    out = {k: out[k] for k in order if k in out}
     with open(JAR_VALUES, "w", encoding="utf-8") as f:
         f.write(json.dumps(out, indent=2) + "\n")
-    print(f"recorded {len(files)} Apotheosis files and {len(golems)} golem materials into {os.path.relpath(JAR_VALUES, ROOT)}")
+    print(f"recorded {', '.join(said) or 'nothing'} into {os.path.relpath(JAR_VALUES, ROOT)}")
 
 
 if __name__ == "__main__" and "--record" in sys.argv:

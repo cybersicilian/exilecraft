@@ -74,8 +74,10 @@ Computed by a tool from the data the pack already holds, never typed by hand:
 Built 2026-12-06 (#2255): `python3 tools/progression/yardstick.py` writes
 [balance/yardstick.json](balance/yardstick.json) and the table [balance/yardstick.md](balance/yardstick.md), from
 [balance/budgets.json](balance/budgets.json) (role windows, the rise, aliases, the boss list); `--check` says whether
-they are current. It needs the Neo Tinkers jar in the Gradle cache (any exile-tinkers compile fetches it), so it is
-not in CI. It counts the best sword and plate set the role table opens by each act, at the act's skill level, and
+they are current. It needs no jars: what it reads from Neo Tinkers, Apotheosis and Modular Golems is recorded in
+[balance/jar_values.json](balance/jar_values.json) (#2623, #2642), and
+`python3 tools/progression/yardstick_owed.py --record` re-records it when a jar is bumped or a pick changes (a Tinkers
+record that no longer matches `neotinkers_file` or the picks makes it read the jar instead). It counts the best sword and plate set the role table opens by each act, at the act's skill level, and
 turns each role's budget into a mob's max health and raw damage. What it found:
 
 - **The player's damage grows only about x2.4 from Act 0 to Act 10** (plain sword DPS 9 to 22), and almost all of it

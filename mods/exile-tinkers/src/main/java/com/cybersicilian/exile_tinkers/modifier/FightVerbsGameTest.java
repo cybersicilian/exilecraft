@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.mojang.authlib.GameProfile;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,6 +15,7 @@ import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -157,20 +159,25 @@ public final class FightVerbsGameTest {
         return true;
     }
 
-    /** Forces the 3x3 chunks round the sensor for the test, and lets go of the ones it forced when the test ends. */
+    /** A ticket of this test's own, so letting go of it never unloads another test's chunks (#2565). */
+    private static final TicketType<ChunkPos> SENSOR_ROUND = TicketType.create("exile_tinkers_sensor_round",
+            Comparator.comparingLong(ChunkPos::toLong));
+    /** Ticket distance: level 30 on the sensor's chunk and 31 on the ring round it, so all 3x3 tick entities. */
+    private static final int ROUND = 3;
+
+    /**
+     * Keeps the 3x3 chunks round the sensor ticking for the test with a region ticket of its own, and drops that ticket
+     * when the test ends. It used to force them with {@code setChunkForced} and unforce them at the end, but a forced
+     * chunk is a flag, not a count: this test is alone in its batch, so its end starts the next batch, whose templates
+     * (laid on in the same grid, right past this one) are forced first and only then does the end's cleanup run. The
+     * unforce took those chunks from under defaultBatch's tests, which then waited for their chunks for ever, neither
+     * starting nor timing out (#2565).
+     */
     private static void forceRound(GameTestHelper helper, BlockPos sensor) {
         ServerLevel level = helper.getLevel();
         ChunkPos c = new ChunkPos(helper.absolutePos(sensor));
-        java.util.List<ChunkPos> forced = new java.util.ArrayList<>();
-        for (int x = c.x - 1; x <= c.x + 1; x++) {
-            for (int z = c.z - 1; z <= c.z + 1; z++) {
-                if (!level.getForcedChunks().contains(ChunkPos.asLong(x, z))) {
-                    level.setChunkForced(x, z, true);
-                    forced.add(new ChunkPos(x, z));
-                }
-            }
-        }
-        TestEnd.then(helper, () -> forced.forEach(p -> level.setChunkForced(p.x, p.z, false)));
+        level.getChunkSource().addRegionTicket(SENSOR_ROUND, c, ROUND, c, true);
+        TestEnd.then(helper, () -> level.getChunkSource().removeRegionTicket(SENSOR_ROUND, c, ROUND, c, true));
     }
 
     /**
