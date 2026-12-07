@@ -17,6 +17,7 @@ import com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost;
 import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.pollution.AirMixes;
 import com.cybersicilian.exile_core.pollution.PollutionData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.work.Step;
@@ -184,7 +185,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         seconds *= ups.workTime();
         double smoke = r.smoke() * ups.fuel() * Workshop.smokeFactor(w, r.needs(), d.boosts())
                 * (player.isPresent() && r.perk(WorkshopRecipes.Perk.HALF_SMOKE, id -> ExileSkills.has(player.get(), id)) ? 0.5 : 1);
-        if (smoke > 0) PollutionData.get(sl).add(ChunkPos.asLong(worldPosition), smoke);
+        if (smoke > 0) PollutionData.get(sl).add(ChunkPos.asLong(worldPosition), smoke, AirMixes.INSTANCE.worked(taken));   // what it works, #977
         Batch b = new Batch(r.id(), d.id(), worldPosition, Characters.idOf(who.body()), (int) Math.ceil(seconds * 20));
         if (target != null) target.begin(b, taken.isEmpty() ? r.result() : taken.get(0));
         else held = b;

@@ -108,8 +108,8 @@ Fields near a factory get slower and poison the cook. Moving the farm away works
 - A crop in a room that passes **SEALED and FILTERED** is in a **clean greenhouse**. There, pollution does nothing to
   it: no skipped growth ticks and no toxin stamp.
 - Outside one, a crop harvested in a chunk whose air is past the **taint line** (pressure 0.25, *draft*) is stamped
-  with the chunk's toxin load. The load is the air's pressure until pollution by compound lands (#977); then it is
-  the mercury and arsenic share only. #981 owns what the load does to the body, the tell and the cure.
+  with the chunk's toxin load: each metal by the pressure and its own share of the chunk's air (#977, #2469), so
+  coal and ore smoke taint food and wood smoke does not. #981 owns what the load does to the body, the tell and the cure.
 - A clean greenhouse still needs light: sun through a glass roof in the overworld, or Act 6's lamps in a sunless place.
 - The encased fan in the wall is the filter, as in the clean room. Its job is the same air; the player builds it once
   and knows it twice.
@@ -119,7 +119,9 @@ Fields near a factory get slower and poison the cook. Moving the farm away works
 - `Toxins` (rules, `ToxinsTest`): the load is whole units of mercury and arsenic. Past the taint line a harvest
   carries `ceil(full × pressure)` of each: 6 mercury and 4 arsenic at full pressure (*drafts*), so just past the line
   it is 2 and 2. At or under the line, or in a clean greenhouse, none. `Toxins.growth` gives a clean greenhouse full
-  growth. Until #977 the split between the metals is the spec's; then the chunk's own shares replace it.
+  growth. Since #977 and #2469 each metal also scales by its share of the chunk's air over `metal_share_at_full`
+  (5%, *draft*): a chunk polluted only by a mercury source stamps mercury and no arsenic. Air from before #977 has no
+  compound record and keeps the spec's split.
 - `GrowRoom.CLEAN_AIR` = SEALED + FILTERED, judged by the clean room's own tests and numbers.
 - `GrowRooms.cleanAir(level, pos)`: the cached verdict (per 4x4x4 cell, as LIT). A closed room that fails shows the
   players near the ghost of what it lacks (an iron door for SEALED, an encased fan for FILTERED, from

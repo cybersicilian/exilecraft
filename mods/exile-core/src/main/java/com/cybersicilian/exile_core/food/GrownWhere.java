@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.Toxins;
+import com.cybersicilian.exile.rules.world.AirMix.Compound;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.pollution.PollutionConfig;
 import com.cybersicilian.exile_core.pollution.PollutionService;
@@ -11,6 +12,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -56,6 +58,7 @@ public final class GrownWhere extends LootModifier {
             .and(Codec.DOUBLE.optionalFieldOf("taint_line", Toxins.Spec.DEFAULT.taintLine()).forGetter(m -> m.spec.taintLine()))
             .and(Codec.INT.optionalFieldOf("mercury", Toxins.Spec.DEFAULT.mercuryAtFull()).forGetter(m -> m.spec.mercuryAtFull()))
             .and(Codec.INT.optionalFieldOf("arsenic", Toxins.Spec.DEFAULT.arsenicAtFull()).forGetter(m -> m.spec.arsenicAtFull()))
+            .and(Codec.DOUBLE.optionalFieldOf("metal_share_at_full", Toxins.Spec.DEFAULT.metalShareAtFull()).forGetter(m -> m.spec.metalShareAtFull()))
             .apply(i, GrownWhere::new));
 
     static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
@@ -67,9 +70,19 @@ public final class GrownWhere extends LootModifier {
 
     private final Toxins.Spec spec;
 
-    GrownWhere(LootItemCondition[] conditions, double taintLine, int mercury, int arsenic) {
+    GrownWhere(LootItemCondition[] conditions, double taintLine, int mercury, int arsenic, double metalShareAtFull) {
         super(conditions);
-        this.spec = new Toxins.Spec(taintLine, mercury, arsenic);
+        this.spec = new Toxins.Spec(taintLine, mercury, arsenic, metalShareAtFull);
+    }
+
+    /**
+     * The load from the air at {@code pos} (#2469): each metal by its share of the chunk's air (#977), or, where the
+     * chunk has no compound record (air from before compounds), the pressure split by {@code spec}.
+     */
+    static Toxins.Load load(ServerLevel level, BlockPos pos, double pressure, boolean grownClean, Toxins.Spec spec) {
+        Map<Compound, Double> shares = PollutionService.INSTANCE.shares(level, pos);
+        if (shares.isEmpty()) return Toxins.harvest(pressure, grownClean, spec);
+        return Toxins.harvest(pressure, grownClean, spec, shares.getOrDefault(Compound.MERCURY, 0.0), shares.getOrDefault(Compound.ARSENIC, 0.0));
     }
 
     /** The load on a stack, or none. */
@@ -126,7 +139,7 @@ public final class GrownWhere extends LootModifier {
         BlockPos pos = BlockPos.containing(origin);
         double pressure = PollutionTable.INSTANCE.effects().pressure(PollutionService.INSTANCE.airAt(level, pos));
         if (!Toxins.tainted(pressure, spec)) return loot;   // clean country never scans a room
-        Toxins.Load load = Toxins.harvest(pressure, GrowRooms.cleanAir(level, pos), spec);
+        Toxins.Load load = load(level, pos, pressure, GrowRooms.cleanAir(level, pos), spec);
         if (load.clean()) return loot;
         for (ItemStack stack : loot) {
             if (FoodStacks.food(stack) != null) stack.set(ExileFood.TOXINS.get(), Toxins.Load.worse(load(stack), load));
@@ -136,13 +149,13 @@ public final class GrownWhere extends LootModifier {
 
     /**
      * A catch from polluted country carries the load as a harvest does (#2456): the food in the haul is stamped from the
-     * air pressure at the bobber, at {@link Toxins.Spec#DEFAULT}. Rods, Crabbers' traps and nets all post this event.
+     * air pressure at the bobber, at {@link Toxins.Spec#DEFAULT}, each metal by its share of the air there (#2469). Rods, Crabbers' traps and nets all post this event.
      */
     static void onFished(net.neoforged.neoforge.event.entity.player.ItemFishedEvent e) {
         if (!(e.getHookEntity().level() instanceof ServerLevel level) || !PollutionConfig.enabled()) return;
         BlockPos at = e.getHookEntity().blockPosition();
         double pressure = PollutionTable.INSTANCE.effects().pressure(PollutionService.INSTANCE.airAt(level, at));
-        Toxins.Load load = Toxins.harvest(pressure, false, Toxins.Spec.DEFAULT);
+        Toxins.Load load = load(level, at, pressure, false, Toxins.Spec.DEFAULT);
         if (load.clean()) return;
         for (ItemStack stack : e.getDrops()) {
             if (FoodStacks.food(stack) != null) stack.set(ExileFood.TOXINS.get(), Toxins.Load.worse(load(stack), load));

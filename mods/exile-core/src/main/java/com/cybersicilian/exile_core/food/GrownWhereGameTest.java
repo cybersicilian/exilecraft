@@ -2,11 +2,14 @@ package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.Toxins;
+import com.cybersicilian.exile.rules.world.AirMix.Compound;
+import com.cybersicilian.exile.rules.world.AirMix.Mix;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.pollution.PollutionData;
 import com.cybersicilian.exile_core.pollution.PollutionService;
 import com.cybersicilian.exile_core.pollution.PollutionTable;
 import com.cybersicilian.exile_core.world.GrowRooms;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,6 +44,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class GrownWhereGameTest {
     private GrownWhereGameTest() {}
 
+    /** Coal smoke with both metals at a tenth each, past the share that carries a full load (#977). */
+    private static final Mix COAL = Mix.of(Map.of(Compound.SOOT, 8.0, Compound.MERCURY, 1.0, Compound.ARSENIC, 1.0));
+
     @GameTest(template = "empty")
     public static void smogTaintsTheOpenFieldsHarvest(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
@@ -52,13 +58,27 @@ public final class GrownWhereGameTest {
 
         PollutionData data = PollutionData.get(level);
         Map<Long, Double> saved = new HashMap<>(data.air());
-        PollutionService.INSTANCE.addAir(level, crop, PollutionTable.INSTANCE.effects().heavy() * 2 + 1);
+        Map<Compound, Map<Long, Double>> savedMix = copy(data.mix());
+        double heavy = PollutionTable.INSTANCE.effects().heavy() * 2 + 1;
+        PollutionService.INSTANCE.addAir(level, crop, heavy, COAL);
         Toxins.Load smog = load(Block.getDrops(ripe, level, crop, null));
+        long here = ChunkPos.asLong(crop.getX() >> 4, crop.getZ() >> 4);
         Map<Long, Double> clear = new HashMap<>(saved);
-        clear.remove(ChunkPos.asLong(crop.getX() >> 4, crop.getZ() >> 4));
+        clear.remove(here);
         data.set(clear);
+        data.setMix(savedMix);
         Toxins.Load clean = load(Block.getDrops(ripe, level, crop, null));
+        // #2469: a chunk polluted only by a mercury source stamps mercury and no arsenic.
+        data.setMix(Map.of());
+        PollutionService.INSTANCE.addAir(level, crop, heavy, Mix.of(Map.of(Compound.MERCURY, 1.0)));
+        Toxins.Load mercury = load(Block.getDrops(ripe, level, crop, null));
+        // Wood smoke carries no metal: heavy, but nothing stamped.
+        data.set(clear);
+        data.setMix(Map.of());
+        PollutionService.INSTANCE.addAir(level, crop, heavy, Mix.DEFAULT);
+        Toxins.Load wood = load(Block.getDrops(ripe, level, crop, null));
         data.set(saved);
+        data.setMix(savedMix);
         helper.setBlock(rel, Blocks.AIR.defaultBlockState());
         helper.setBlock(rel.below(), Blocks.AIR.defaultBlockState());
 
@@ -68,6 +88,14 @@ public final class GrownWhereGameTest {
         }
         if (!clean.clean()) {
             helper.fail("Potatoes harvested in clean air carried " + clean);
+            return;
+        }
+        if (mercury.mercury() == 0 || mercury.arsenic() != 0) {
+            helper.fail("A chunk polluted only by mercury stamped " + mercury + ", not mercury alone");
+            return;
+        }
+        if (!wood.clean()) {
+            helper.fail("Wood smoke, which carries no metal, stamped " + wood);
             return;
         }
         helper.succeed();
@@ -101,15 +129,17 @@ public final class GrownWhereGameTest {
 
         PollutionData data = PollutionData.get(level);
         Map<Long, Double> saved = new HashMap<>(data.air());
+        Map<Compound, Map<Long, Double>> savedMix = copy(data.mix());
         double heavy = PollutionTable.INSTANCE.effects().heavy() * 2 + 1;
-        PollutionService.INSTANCE.addAir(level, in, heavy);
+        PollutionService.INSTANCE.addAir(level, in, heavy, COAL);
         if (ChunkPos.asLong(in.getX() >> 4, in.getZ() >> 4) != ChunkPos.asLong(out.getX() >> 4, out.getZ() >> 4)) {
-            PollutionService.INSTANCE.addAir(level, out, heavy);
+            PollutionService.INSTANCE.addAir(level, out, heavy, COAL);
         }
         boolean clean = GrowRooms.cleanAir(level, in);
         Toxins.Load inside = load(Block.getDrops(ripe, level, in, null));
         Toxins.Load outside = load(Block.getDrops(ripe, level, out, null));
         data.set(saved);
+        data.setMix(savedMix);
 
         if (!clean) {
             helper.fail("The glass room with an iron door and an encased fan isn't a clean greenhouse: " + GrowRooms.judge(level, in, GrowRoom.CLEAN_AIR));
@@ -124,6 +154,13 @@ public final class GrownWhereGameTest {
             return;
         }
         helper.succeed();
+    }
+
+    /** A deep copy of the compound maps, so a test can put the level's air back as it was. */
+    private static Map<Compound, Map<Long, Double>> copy(Map<Compound, Map<Long, Double>> mix) {
+        Map<Compound, Map<Long, Double>> out = new EnumMap<>(Compound.class);
+        mix.forEach((c, m) -> out.put(c, new HashMap<>(m)));
+        return out;
     }
 
     /** The worst load on any potato dropped; none when no potato drops or none carries one. */

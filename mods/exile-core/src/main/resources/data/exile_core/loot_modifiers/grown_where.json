@@ -1,8 +1,9 @@
 {
-  "_note": "Grow clean (Act 7, #2385, docs/food-late.md): food dropped by a crop in #exile_core:crops/taintable carries a toxin load when its chunk's air pressure (0-1) is past taint_line, unless the crop stood in a sealed, filtered room. The load is mercury and arsenic units at full pressure, times the pressure, rounded up. All three numbers are drafts.",
+  "_note": "Grow clean (Act 7, #2385, docs/food-late.md): food dropped by a crop in #exile_core:crops/taintable carries a toxin load when its chunk's air pressure (0-1) is past taint_line, unless the crop stood in a sealed, filtered room. The load is mercury and arsenic units at full pressure, times the pressure, rounded up. Each metal is further scaled by its share of the chunk's air over metal_share_at_full (at most 1; #977, #2469), so a chunk polluted only by mercury stamps no arsenic and wood smoke stamps nothing. All four numbers are drafts.",
   "type": "exile_core:grown_where",
   "conditions": [],
   "taint_line": 0.25,
   "mercury": 6,
-  "arsenic": 4
+  "arsenic": 4,
+  "metal_share_at_full": 0.05
 }

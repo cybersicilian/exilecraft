@@ -91,4 +91,19 @@ class ToxinsTest {
         org.junit.jupiter.api.Assertions.assertEquals(new Toxins.Load(2, 2), Toxins.Load.dish(in, 3), "rounded up");
         org.junit.jupiter.api.Assertions.assertTrue(Toxins.Load.dish(java.util.List.of(Toxins.Load.NONE), 2).clean());
     }
+
+    @org.junit.jupiter.api.Test
+    void theLoadFollowsTheChunksOwnMetals() {
+        Toxins.Spec spec = Toxins.Spec.DEFAULT;
+        org.junit.jupiter.api.Assertions.assertEquals(new Toxins.Load(6, 0), Toxins.harvest(1.0, false, spec, 0.2, 0),
+                "a chunk polluted only by a mercury source stamps mercury and no arsenic (#2469)");
+        org.junit.jupiter.api.Assertions.assertEquals(Toxins.Load.NONE, Toxins.harvest(1.0, false, spec, 0, 0),
+                "wood smoke carries no metal");
+        org.junit.jupiter.api.Assertions.assertEquals(new Toxins.Load(2, 1), Toxins.harvest(0.5, false, spec, 0.025, 0.01),
+                "half pressure, half the full share of mercury: 6 x 0.5 x 0.5 = 1.5, rounded up; arsenic 4 x 0.5 x 0.2 = 0.4");
+        org.junit.jupiter.api.Assertions.assertEquals(Toxins.Load.NONE, Toxins.harvest(1.0, true, spec, 0.5, 0.5), "grown clean");
+        org.junit.jupiter.api.Assertions.assertEquals(Toxins.Load.NONE, Toxins.harvest(0.2, false, spec, 0.5, 0.5), "under the taint line");
+        org.junit.jupiter.api.Assertions.assertEquals(Toxins.Spec.METAL_SHARE_AT_FULL, new Toxins.Spec(0.25, 6, 4, -1).metalShareAtFull(),
+                "a share of 0 or less takes the draft");
+    }
 }
