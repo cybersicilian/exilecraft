@@ -25,6 +25,8 @@ or adds a row in the same shape.
 | 5 | The Gale Orrery | **Howling Heavens** | Star-Clock of the Order, Wound by Storms | An armillary of the sky, full of wind |
 | 5 *side* | Anu | **Exhumed Pharaoh** | none | A piglin god-king dug up and cultured back to life; a title, so the bar's name is the bare name (2026-12-07) |
 | 6 | The Warden | **Listening Dark** | none (vanilla) | Blind; hunts the loudest sound |
+| 6 *side* | The Dread Lich | **Withered Conjurer** | none | A sexton gone to bone who raises the dead by their names (2026-12-06) |
+| 6 *side* | The Dread Queen | **Pallid Majesty** | none | A seneschal who took the crown, pale, with a court that rides when told (2026-12-06) |
 | 7 | The Wither | **Ashen Collector** | none (vanilla) | Brands a debt on you and collects it |
 | 8 | The Ender Dragon | **Unbridled Sovereign** | none (vanilla) | Slipped the Seal harness you haul it back into |
 | 9 *side* | The Gleam Consort | **Jilted Bride** | none | Veiled; went looking for the Regent and keeps you instead |

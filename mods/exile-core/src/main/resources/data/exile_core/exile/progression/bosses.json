@@ -27,11 +27,6 @@
       "change": "hook"
     },
     {
-      "id": "exile_frontier:abbot_core",
-      "act": 9,
-      "change": "hook"
-    },
-    {
       "id": "exile_frontier:air_lure",
       "act": 9,
       "change": "recipe"
@@ -198,6 +193,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:foreman_core",
+      "act": 9,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:forge_brick_slab",
       "act": 5,
       "change": "keep"
@@ -328,6 +328,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:harrier_core",
+      "act": 9,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:housing_ledger",
       "act": -1,
       "change": "cut"
@@ -368,14 +373,14 @@
       "change": "recipe"
     },
     {
+      "id": "exile_frontier:leviathan_core",
+      "act": 9,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:lodestar",
       "act": 9,
       "change": "keep"
-    },
-    {
-      "id": "exile_frontier:loom_core",
-      "act": 9,
-      "change": "hook"
     },
     {
       "id": "exile_frontier:moonhorn",
@@ -518,11 +523,6 @@
       "id": "exile_frontier:tuned_core",
       "act": 1,
       "change": "keep"
-    },
-    {
-      "id": "exile_frontier:walker_core",
-      "act": 9,
-      "change": "hook"
     },
     {
       "id": "exile_frontier:ziggurat_seal",

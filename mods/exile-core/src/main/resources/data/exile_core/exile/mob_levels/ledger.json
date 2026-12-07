@@ -534,6 +534,20 @@
       ]
     },
     {
+      "entity": "iceandfire:dread_lich",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "iceandfire:dread_queen",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
       "entity": "aquamirae:golden_moth",
       "levels": [
         200,
@@ -1077,20 +1091,6 @@
       "levels": [
         200,
         280
-      ]
-    },
-    {
-      "entity": "iceandfire:dread_lich",
-      "levels": [
-        450,
-        550
-      ]
-    },
-    {
-      "entity": "iceandfire:dread_queen",
-      "levels": [
-        450,
-        550
       ]
     },
     {

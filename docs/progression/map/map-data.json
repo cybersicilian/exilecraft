@@ -229,6 +229,15 @@
    "model": "Brass armillary sphere, 6.5 blocks, detachable ring"
   },
   {
+   "rung": "5 side",
+   "act": 5,
+   "side": true,
+   "boss": "Anu",
+   "status": "new (2026-12-07, from Fossils and Archaeology by Ian's word; #2493)",
+   "verb": "Tip his scales: pile your blows on his heart's side until the pan grounds and spills his heart",
+   "model": "A gaunt seven-block piglin god in tar-black linen and a gold tusked mask, a balance beam across his shoulders, heart and feather in its pans"
+  },
+  {
    "rung": "6",
    "act": 6,
    "side": false,
@@ -236,6 +245,24 @@
    "status": "new (vanilla rework)",
    "verb": "Pass the noise: choose who is loud and who is silent",
    "model": "Vanilla Warden rig at 1.25, bone plates, Echo Heart"
+  },
+  {
+   "rung": "6 side",
+   "act": 6,
+   "side": true,
+   "boss": "The Dread Lich",
+   "status": "new (2026-12-06, from Ice and Fire by Ian's word; #2536)",
+   "verb": "Close the lid on him: he re-forms from one of nine graves, and a closed lid leaves him spent",
+   "model": "A hunched five-block skeleton in rotted linen, black-iron ribs, a cold-blue flame for a face, a lantern staff"
+  },
+  {
+   "rung": "6 side",
+   "act": 6,
+   "side": true,
+   "boss": "The Dread Queen",
+   "status": "new (2026-12-06, from Ice and Fire by Ian's word; #2537)",
+   "verb": "Unhorse her standards: four riders carry her colours, and she is Commanding while any flies",
+   "model": "A tall pale queen in black with an iron crown on a dread-stone throne, four knights on black horses carrying banners"
   },
   {
    "rung": "7",
@@ -1548,6 +1575,22 @@
    "role": "Light plating for the deep: breathe underwater and swim fast (Tinkers' respiration and depth strider together). Bronze faces water by being struck by it; this one lives in it",
    "where": "gear",
    "status": "ok (#2496)"
+  },
+  {
+   "material": "Gravewax (Dread Lich)",
+   "act": 6,
+   "acts": "6",
+   "role": "Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`)",
+   "where": "gear",
+   "status": "designed (#2536)"
+  },
+  {
+   "material": "Dreadvelvet (Dread Queen)",
+   "act": 6,
+   "acts": "6",
+   "role": "Heraldry: a foe you strike is marked for 6 seconds and the next blow an ally lands on it strikes a third harder, once. Nothing else rewards a team's focus. The Dread Queen's drop (`docs/bosses/29-dread-queen.md`)",
+   "where": "gear",
+   "status": "designed (#2537)"
   },
   {
    "material": "Moonhorn",
@@ -4507,6 +4550,11 @@
      "what": "each fruit tree is a Dynamic Trees species of its rootstock's family (#812)"
     },
     {
+     "to": "pamhc2trees:fruit",
+     "via": "hook",
+     "what": "each kept tree a species of its stock's family"
+    },
+    {
      "to": "dynamictreesplus:plants",
      "via": "hook",
      "what": "the species, growth and felling framework"
@@ -5589,6 +5637,26 @@
      "what": "calories and spoilage"
     },
     {
+     "to": "pamhc2crops:crops",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "pamhc2trees:fruit",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "pamhc2foodcore:dishes",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "pamhc2foodextended:dishes",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
      "to": "farm_and_charm:kitchen",
      "via": "hook",
      "what": "calories and spoilage"
@@ -6210,6 +6278,11 @@
      "what": "Smithing"
     },
     {
+     "to": "exile_wilderness:gardens",
+     "via": "hook",
+     "what": "foraging one trains Farming"
+    },
+    {
      "to": "exile_genomics:crop_genetics",
      "via": "gate",
      "what": "Farming 30 for carried alleles and vigor, 60 for true-bred"
@@ -6378,6 +6451,21 @@
      "to": "farmers_spell:gluttony",
      "via": "gate",
      "what": "Cooking 15, Channeling"
+    },
+    {
+     "to": "pamhc2crops:crops",
+     "via": "hook",
+     "what": "harvesting trains Farming"
+    },
+    {
+     "to": "pamhc2foodcore:dishes",
+     "via": "gate",
+     "what": "Cooking 5"
+    },
+    {
+     "to": "pamhc2foodextended:dishes",
+     "via": "gate",
+     "what": "Cooking 10"
     },
     {
      "to": "tconstruct:tools",
@@ -7213,6 +7301,16 @@
      "what": "a kitchen station (exile:kitchen); the grill is iron at the workbench"
     },
     {
+     "to": "pamhc2foodcore:dishes",
+     "via": "gate",
+     "what": "the prep table owns grid dishes"
+    },
+    {
+     "to": "pamhc2foodextended:dishes",
+     "via": "gate",
+     "what": "the prep table"
+    },
+    {
      "to": "tconstruct:tools",
      "via": "gate",
      "what": "part builder, tinker station and pattern at the workbench"
@@ -7646,6 +7744,16 @@
      "to": "dropthemeat:meat",
      "via": "gate",
      "what": "Systema class and order pick the cut"
+    },
+    {
+     "to": "pamhc2crops:crops",
+     "via": "hook",
+     "what": "a Systema name for every plant"
+    },
+    {
+     "to": "pamhc2trees:fruit",
+     "via": "hook",
+     "what": "a Systema name for every tree"
     }
    ]
   },
@@ -8187,6 +8295,47 @@
      "to": "exile_frontier:bosses",
      "via": "gate",
      "what": "gear good enough to win"
+    }
+   ]
+  },
+  {
+   "id": "exile_wilderness:gardens",
+   "family": "exile",
+   "mod": "exile_wilderness",
+   "modName": "Exile Wilderness",
+   "name": "Wild gardens",
+   "pillar": "survive",
+   "act": 0,
+   "role": "Forage a wild garden: one bush whose kind (windy, shaded, soggy, frost, arid, tropical) follows the biome, ripe in its local seasons; use it for that garden's seeds and crops, and from the Frontier out a second pool of rarer ones. Replaces HarvestCraft 2's six gardens (#2494).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "terralith:biomes",
+     "via": "place",
+     "what": "biome tags pick the garden's kind",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "hook",
+     "what": "foraging one trains Farming",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "pamhc2crops:crops",
+     "via": "material",
+     "what": "the garden crops and their seeds",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "pamhc2crops:crops",
+     "via": "place",
+     "what": "their seeds are foraged from wild gardens"
     }
    ]
   },
@@ -12431,6 +12580,114 @@
    ]
   },
   {
+   "id": "pamhc2crops:crops",
+   "family": "food",
+   "mod": "pamhc2crops",
+   "modName": "Pam's HarvestCraft 2 - Crops",
+   "name": "The crops the pack lacked",
+   "pillar": "settle",
+   "act": 0,
+   "role": "Forty-two crops no other mod grows (amaranth to zucchini), planted from seed and foraged from wild gardens; its other thirty-six crops merge into the pack's own through c:crops and c:seeds tags (#2494).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_wilderness:gardens",
+     "via": "place",
+     "what": "their seeds are foraged from wild gardens",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "sereneseasons:seasons",
+     "via": "hook",
+     "what": "each crop grows in its seasons",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:taxonomy",
+     "via": "hook",
+     "what": "a Systema name for every plant",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "hook",
+     "what": "harvesting trains Farming",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "exile_wilderness:gardens",
+     "via": "material",
+     "what": "the garden crops and their seeds"
+    },
+    {
+     "to": "pamhc2foodcore:dishes",
+     "via": "material",
+     "what": "its crops, by c: tags"
+    }
+   ]
+  },
+  {
+   "id": "pamhc2trees:fruit",
+   "family": "food",
+   "mod": "pamhc2trees",
+   "modName": "Pam's HarvestCraft 2 - Trees",
+   "name": "Fruit trees settled per fruit",
+   "pillar": "settle",
+   "act": 0,
+   "role": "Twenty-one fruits and spices the orchard lacked (apricot to vanilla), on trees becoming Dynamic Trees species on another wood's stock (#2522); twenty-six more merge into Fruits Delight's fruit, Garnished's nuts and the pack's own.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "dynamictrees:trees",
+     "via": "hook",
+     "what": "each kept tree a species of its stock's family",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "sereneseasons:seasons",
+     "via": "hook",
+     "what": "each tree fruits in one season",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:taxonomy",
+     "via": "hook",
+     "what": "a Systema name for every tree",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "pamhc2foodcore:dishes",
+     "via": "material",
+     "what": "its fruit, by c: tags"
+    }
+   ]
+  },
+  {
    "id": "paraglider:glider",
    "family": "vehicles",
    "mod": "paraglider",
@@ -13013,6 +13270,16 @@
      "to": "fruitsdelight:orchard",
      "via": "hook",
      "what": "each tree sets fruit in one season"
+    },
+    {
+     "to": "pamhc2crops:crops",
+     "via": "hook",
+     "what": "each crop grows in its seasons"
+    },
+    {
+     "to": "pamhc2trees:fruit",
+     "via": "hook",
+     "what": "each tree fruits in one season"
     },
     {
      "to": "dynamictrees:trees",
@@ -13850,6 +14117,11 @@
      "to": "exile_wilderness:redwoods",
      "via": "place",
      "what": "the biome map"
+    },
+    {
+     "to": "exile_wilderness:gardens",
+     "via": "place",
+     "what": "biome tags pick the garden's kind"
     },
     {
      "to": "alexsmobs:creatures",
@@ -18360,6 +18632,61 @@
    "feeds": []
   },
   {
+   "id": "pamhc2foodcore:dishes",
+   "family": "food",
+   "mod": "pamhc2foodcore",
+   "modName": "Pam's HarvestCraft 2 - Food Core",
+   "name": "Staple dishes the Delights lack",
+   "pillar": "survive",
+   "act": 1,
+   "role": "Its dishes where no Delight makes the same one, at the prep table, with nine utensils kept as grid tools; ninety-six duplicates cut into the kept dish.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "pamhc2crops:crops",
+     "via": "material",
+     "what": "its crops, by c: tags",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "pamhc2trees:fruit",
+     "via": "material",
+     "what": "its fruit, by c: tags",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the prep table owns grid dishes",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Cooking 5",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "pamhc2foodextended:dishes",
+     "via": "part",
+     "what": "its staples and utensils"
+    }
+   ]
+  },
+  {
    "id": "pantographsandwires:graphite",
    "family": "vehicles",
    "mod": "pantographsandwires",
@@ -20480,6 +20807,48 @@
      "from": "exile_core:stations",
      "via": "gate",
      "what": "the engineering bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "pamhc2foodextended:dishes",
+   "family": "food",
+   "mod": "pamhc2foodextended",
+   "modName": "Pam's HarvestCraft 2 - Food Extended",
+   "name": "The long dish list",
+   "pillar": "survive",
+   "act": 2,
+   "role": "Hundreds more dishes, juices, jellies and pies from the kept crops and fruit, at the prep table from Cooking 10.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "pamhc2foodcore:dishes",
+     "via": "part",
+     "what": "its staples and utensils",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the prep table",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Cooking 10",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
      "known": true,
      "optional": false
     }
@@ -32206,19 +32575,19 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 515,
-   "links": 1775,
-   "mods": 261
+   "subsystems": 520,
+   "links": 1796,
+   "mods": 265
   },
   "ledger": {
-   "rows": 24102,
+   "rows": 24602,
    "byChange": {
-    "keep": 11174,
+    "keep": 11377,
     "loot": 529,
-    "cut": 5671,
+    "cut": 5774,
     "hide": 2370,
     "hook": 552,
-    "merge": 964,
+    "merge": 1158,
     "retag": 50,
     "recipe": 1703,
     "config": 86,
@@ -32227,7 +32596,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2132,
+     "keep": 2199,
      "hook": 73,
      "merge": 243,
      "hide": 410,
@@ -32242,7 +32611,7 @@
     "2": {
      "loot": 67,
      "merge": 98,
-     "keep": 1191,
+     "keep": 1192,
      "hook": 38,
      "recipe": 118,
      "hide": 44,
@@ -32254,7 +32623,7 @@
     },
     "4": {
      "loot": 140,
-     "merge": 98,
+     "merge": 100,
      "recipe": 199,
      "keep": 970,
      "worldgen": 17,
@@ -32292,13 +32661,13 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5630
+     "cut": 5733
     },
     "0": {
      "hide": 1103,
      "hook": 71,
-     "keep": 3788,
-     "merge": 228,
+     "keep": 3851,
+     "merge": 420,
      "loot": 52,
      "config": 24,
      "recipe": 489,
@@ -32308,7 +32677,7 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1057,
+     "keep": 1129,
      "merge": 64,
      "hook": 48,
      "recipe": 154,
@@ -32407,7 +32776,7 @@
      "0": 118,
      "3": 102,
      "1": 104,
-     "6": 10,
+     "6": 12,
      "4": 51,
      "2": 69,
      "8": 34,
@@ -32483,7 +32852,7 @@
      "3": 26,
      "2": 30,
      "4": 4,
-     "6": 10
+     "6": 8
     },
     "explosives": {
      "1": 7,
@@ -32529,12 +32898,12 @@
      "9": 1
     },
     "food": {
-     "1": 379,
-     "3": 518,
-     "0": 478,
+     "1": 446,
+     "3": 590,
+     "0": 732,
      "4": 111,
      "8": 65,
-     "2": 592,
+     "2": 593,
      "6": 37,
      "7": 1,
      "5": 88,
@@ -32644,7 +33013,7 @@
      "6": 4
     },
     "nature": {
-     "0": 470,
+     "0": 471,
      "4": 55,
      "1": 110,
      "8": 215,
@@ -32688,7 +33057,7 @@
      "2": 1
     },
     "twilight": {
-     "4": 284,
+     "4": 286,
      "0": 41,
      "5": 82,
      "6": 58,

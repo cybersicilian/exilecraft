@@ -90,8 +90,6 @@ iceandfire,structure:iceandfire:mausoleum,Mausoleum,structure,3,Graveyards,,,,ke
 iceandfire,iceandfire:graveyard_soil,Graveyard soil,block,3,A graveyard,,,,keep,none,,
 iceandfire,iceandfire:ghost_chest,Ghost chest,block,3,A mausoleum,,,,keep,none,,
 iceandfire,mob:iceandfire:dread_*,Dread undead,mob,6,The Dread Land: dread structures and their undead from the Echo Age; level band 450-550,,,,keep,config,,"Dread ghoul, thrall, scuttler, beast, horse, knight. The Dread Lich and Queen join the bosses family at Act 6 as optional fronts"
-iceandfire,mob:iceandfire:dread_lich,Dread Lich,boss,6,Dread Land; level band 450-550,,,,keep,config,,Optional; gets its own material verb at #2497 when wired
-iceandfire,mob:iceandfire:dread_queen,Dread Queen,boss,6,Dread Land; level band 450-550,,,,keep,config,,Optional; gets its own material verb at #2497 when wired
 iceandfire,iceandfire:dread_*,Dread blocks and keys,block,6,The Dread Land,,,,keep,none,,
 iceandfire,iceandfire:dreadwood_*,Dreadwood,block,6,Dreadwood trees of the Dread Land,,,,keep,none,,"Every dreadwood piece or none (consistency): planks, log, leaves, sapling"
 iceandfire,iceandfire:silver_ore,Silver ore,block,2,The pack's silver ore; this one is not generated,,,,merge,datapack,chemlib:silver_ingot,"Silver is the pack's, one canonical silver (Almost Unified). Worldgen off"

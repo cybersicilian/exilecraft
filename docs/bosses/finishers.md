@@ -93,6 +93,8 @@ with their fight, from this table.
 | Boss | Finisher | What happens | What frees them |
 | --- | --- | --- | --- |
 | 24 Vohr Ym Terat | **Curtain Call** | She lifts the player on her golden spike and reaps along her shadow, over them. | Her verb: move the light and throw her shadow off them; the reap takes nobody and she staggers. |
+| 28 The Dread Lich | **Entomb** | He points the staff and the nearest open lid drags a spent player under and shuts. Death: "was entombed by" | His verb: shut a *different* lid; the held player is thrown out of the grave. |
+| 29 The Dread Queen | **Knighted** | She holds a spent player in the air on her sword as the court bows, then lets them fall on the dais. Death: "was knighted by" | Her verb: unseat any rider and the held player is dropped. |
 | The Slider | **Ground Down** | It slides over the pinned player and back. | Its verb: mine the seam that trails it. |
 | The Valkyrie Queen | **Judgement** | She lifts the player on her spear. | Her verb: block her flash (any player with a shield before her) and she is thrown off balance. |
 | The Sun Spirit | **Scorched** | It draws the player into its heart. | Its verb: drive the ice crystal into it. |
