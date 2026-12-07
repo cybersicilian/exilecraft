@@ -113,7 +113,7 @@ are recorded under § Ian's answers.
 | [#2332](https://github.com/cybersicilian/exilecraft/issues/2332) | Wood: the lumber mill, the electric factory rung (waits on the multiblock call) |
 | [#2333](https://github.com/cybersicilian/exilecraft/issues/2333) | Craft tools: the file, wire cutters, chisel, screwdriver and soft mallet as Tinkers tools |
 | [#2334](https://github.com/cybersicilian/exilecraft/issues/2334) | Craft tools wear in grid recipes (a recipe type that returns the tool damaged) |
-| [#2335](https://github.com/cybersicilian/exilecraft/issues/2335) | Stone ladder: the banker and the crank stone saw |
+| [#2335](https://github.com/cybersicilian/exilecraft/issues/2335) | Stone ladder: the chisel on the mason table, and the crank stone saw |
 | [#2336](https://github.com/cybersicilian/exilecraft/issues/2336) | Ore dressing ladder: spalling, the rocker box, the crank stamp mill |
 | [#2337](https://github.com/cybersicilian/exilecraft/issues/2337) | Metal stock ladder: hand plates, wire and screws, the crank drawing bench |
 | [#2338](https://github.com/cybersicilian/exilecraft/issues/2338) | Parts pouch (bundle code, 512 small items, crafts from storage); replaced the parts bin |

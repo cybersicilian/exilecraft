@@ -75,7 +75,7 @@ Only the idea of the tool suite is taken: **a crafting tool is a verb**, used on
 | Wrench | Exists | Turn, set and take down machines | Create's wrench (`compat/MachineWrench`) | 1 | Every machine |
 | **File** | New ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | True up: cut a thread on a rod (screws and bolts), deburr a casting, put an edge on a blade | Tinkers tool | 1 | The Tinkers vise; the metal ladder's hand rung |
 | **Wire cutters** | New ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Cut and strip wire: drawn wire to lengths, insulation off a wire bundle | Tinkers tool | 3 | Wiring (docs/wiring.md), the metal ladder |
-| **Chisel** | New, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Dress stone: rough block to ashlar, brick or carved face | Tinkers tool | 0 | The stone ladder's banker |
+| **Chisel** | New, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Dress stone: rough block to ashlar, brick or carved face | Tinkers tool | 0 | The stone ladder's mason table |
 | **Screwdriver** | New, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Drive screws: fasten a casing shut, open a machine's panel | Tinkers tool | 3 | Machines; the metal ladder's screws |
 | **Soft mallet** | New, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Knock: start or stop a machine by hand, seat a bearing or a soft part without denting it | Tinkers tool | 1 | Machines; the metal ladder's fitting |
 | Crowbar, plunger, scoop | Cut | GregTech's cover removal, fluid unclogging, bee catching | none | - | The wrench, pipes, and the bug net already cover these |
@@ -126,7 +126,7 @@ The parts of each built rung:
 | Rung | Act | Power | Setup | Verb | State |
 | --- | --- | --- | --- | --- | --- |
 | Knapping | 0 | Hand | Flint and stone knapped into blades and heads | Knap | Built (act0) |
-| Banker | 0 | Hand, chisel | A stone block on a banker (a mason's bench block); chisel strokes dress it into the chosen face: ashlar, brick, or carved | Dress | [#2335](https://github.com/cybersicilian/exilecraft/issues/2335) (the chisel is kept) |
+| Mason table | 0 | Hand, chisel | A stone block laid on the mason table (Chipped's, `#exile_core:mason_tables`); chisel strokes dress it into the chosen face: ashlar, brick, or carved. No banker block: the table the pack already has takes the chisel (#2490 M17) | Dress | [#2335](https://github.com/cybersicilian/exilecraft/issues/2335) (the chisel is kept) |
 | Crank stone saw | 1 | Crank | A frame saw fed sand and water; a stack of blocks cut into slabs and tiles; gravel and sand as by-products | Crank | [#2335](https://github.com/cybersicilian/exilecraft/issues/2335) |
 | Mechanical saw, crushing wheels | 1 | Rotation | Create's saw runs the stonecutting recipes; the wheels make gravel, sand and dust | Feed | Create |
 | Quarry and stone mill | 4 | Electricity | A building that cuts blocks out of a face and dresses them to a plan | Plan the cut | [#2335](https://github.com/cybersicilian/exilecraft/issues/2335), with the multiblock call |

@@ -116,7 +116,7 @@ It does not take the keys; the Stellar Cannon at the pole does.
 **One way to charge each cannon (#2490 M14).** The Stellar Cannon is charged only by its four chargers: star matter
 wakes them and the Reach keys load them (#1962). The older designs are cut: the laser beam charge (#1247) and the
 Discharge Tower's pulse (#463). The Portable cannon runs on CelesTech's own power. It stays in
-`#oritech:laser_powered` only so that a laser arm aimed at it holds its beam rather than mining it; no beam sink
+`#oritech:laser_powered` only so that a laser arm aimed at it retargets rather than mining it; no beam sink
 charges it.
 
 ## In the acts
