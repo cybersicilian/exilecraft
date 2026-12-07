@@ -36,6 +36,7 @@ final class CoreRoomFacts {
     static void init() {
         RoomFacts.register(CoreRoomFacts::home);
         RoomFacts.register(CoreRoomFacts::climate);
+        RoomFacts.register(CoreRoomFacts::air);
         RoomFacts.register(CoreRoomFacts::grow);
         RoomFacts.register(CoreRoomFacts::clean);
         RoomFacts.register(CoreRoomFacts::workshops);
@@ -85,6 +86,17 @@ final class CoreRoomFacts {
             out.add(Fact.of("minecraft:barrel", tr("keeps_figure." + id).getString(), tr("keeps." + id), Tone.GOOD));
         }
         if (s.crops() > 0 && !r.cropsGrow()) out.add(Fact.of("minecraft:wheat", "", tr("too_cold_for_crops"), Tone.LACK));
+    }
+
+    /** In vacuum (#1075): whether the room holds air, the clean room's SEALED test. */
+    private static void air(RoomFacts.Here h, List<Fact> out) {
+        if (!GrowRooms.vacuum(h.level())) return;
+        boolean sealed = CleanRoom.sealed(h.summary(), CleanRooms.INSTANCE.spec());
+        out.add(sealed
+                ? Fact.of("minecraft:iron_door", "", Component.translatableWithFallback("exile_core.room_card.air_sealed",
+                        "Sealed: it holds air, so it can be lived in and grown in"), Tone.GOOD)
+                : Fact.of("minecraft:iron_door", "", Component.translatableWithFallback("exile_core.room_card.air_open",
+                        "Not sealed: no air here; close it in with two doors at most"), Tone.LACK));
     }
 
     /** Grow lights: whether there are enough for crops to grow without the sun. Only where it has lamps or sunless crops. */
