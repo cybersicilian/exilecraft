@@ -9,6 +9,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -16,13 +17,18 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
+import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -45,6 +51,8 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
     static final Tools TOOLS = new Tools();
 
     private volatile List<WorkGoal> goals = BUILT_IN;
+    /** Each goal's {@code icon} item, for the look-at card (#2517); a goal without one shows what the worker holds. */
+    private volatile Map<String, ResourceLocation> icons = Map.of();
 
     private WorkGoals() {
         super(new Gson(), "work_goals");
@@ -61,20 +69,31 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
         return INSTANCE.goals;
     }
 
+    /** The item a goal's file names as its {@code icon}; empty when it names none or nothing by that id is loaded. */
+    public static Optional<ItemStack> icon(WorkGoal goal) {
+        return Optional.ofNullable(INSTANCE.icons.get(goal.id())).flatMap(BuiltInRegistries.ITEM::getOptional)
+                .map(item -> new ItemStack(item));
+    }
+
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         List<WorkGoal> next = new ArrayList<>();
+        Map<String, ResourceLocation> nextIcons = new HashMap<>();
         files.forEach((rl, json) -> {
             try {
-                WorkGoal g = parse(rl.getPath(), json.getAsJsonObject());
+                JsonObject o = json.getAsJsonObject();
+                WorkGoal g = parse(rl.getPath(), o);
                 List<String> problems = g.problems();
-                if (problems.isEmpty()) next.add(g);
-                else LOG.error("Work goal {} skipped: {}", rl, problems);
+                if (problems.isEmpty()) {
+                    next.add(g);
+                    if (o.has("icon")) nextIcons.put(g.id(), ResourceLocation.parse(o.get("icon").getAsString()));
+                } else LOG.error("Work goal {} skipped: {}", rl, problems);
             } catch (RuntimeException ex) {
                 LOG.error("Work goal {} skipped: {}", rl, ex.getMessage());
             }
         });
         goals = next.isEmpty() ? BUILT_IN : List.copyOf(next);
+        icons = Map.copyOf(nextIcons);
     }
 
     static WorkGoal parse(String id, JsonObject o) {
@@ -138,6 +157,33 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
         return out;
     }
 
+    /**
+     * Orders a goal's tools worst to best (#2517): by tier on the category's probe blocks, then entry rank, then speed
+     * ({@link ToolCategory.Score}). Without a category every tool ties, so the first found is taken.
+     */
+    static Comparator<ItemStack> better(@Nullable WorkGoal goal) {
+        Optional<ToolCategory> c = goal == null ? Optional.empty() : goal.tool().flatMap(TOOLS::category);
+        if (c.isEmpty()) return (a, b) -> 0;
+        ToolCategory cat = c.get();
+        return Comparator.<ItemStack, ToolCategory.Score>comparing(s -> score(cat, s));
+    }
+
+    static ToolCategory.Score score(ToolCategory cat, ItemStack s) {
+        int tier = cat.tier(p -> probe(p).map(s::isCorrectToolForDrops).orElse(false));
+        int rank = cat.rank(m -> matches(s, m)).orElse(-1);
+        float speed = cat.speedProbe().flatMap(WorkGoals::probe).map(s::getDestroySpeed).orElse(0f);
+        return new ToolCategory.Score(tier, rank, speed);
+    }
+
+    /** A probe block, by id or {@code #tag} (its first block); empty when it names nothing loaded. */
+    static Optional<BlockState> probe(String id) {
+        if (id.startsWith("#")) {
+            return BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK, ResourceLocation.parse(id.substring(1))))
+                    .flatMap(set -> set.stream().findFirst()).map(h -> h.value().defaultBlockState());
+        }
+        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(id)).map(Block::defaultBlockState);
+    }
+
     /** The tool categories, {@code work_tools}. */
     static final class Tools extends SimpleJsonResourceReloadListener {
         private volatile Map<String, ToolCategory> byId = Map.of();
@@ -156,12 +202,15 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
             files.forEach((rl, json) -> {
                 try {
                     List<ToolCategory.Entry> entries = new ArrayList<>();
-                    json.getAsJsonObject().getAsJsonArray("entries").forEach(el -> {
+                    JsonObject o = json.getAsJsonObject();
+                    o.getAsJsonArray("entries").forEach(el -> {
                         JsonObject e = el.getAsJsonObject();
                         String match = e.has("tag") ? "#" + e.get("tag").getAsString() : e.get("item").getAsString();
                         entries.add(new ToolCategory.Entry(match, e.has("rank") ? e.get("rank").getAsInt() : 0));
                     });
-                    next.put(rl.getPath(), new ToolCategory(rl.getPath(), entries));
+                    List<String> tiers = new ArrayList<>();
+                    if (o.has("tiers")) o.getAsJsonArray("tiers").forEach(t -> tiers.add(t.getAsString()));
+                    next.put(rl.getPath(), new ToolCategory(rl.getPath(), entries, tiers));
                 } catch (RuntimeException ex) {
                     LOG.error("Work tools {} skipped: {}", rl, ex.getMessage());
                 }

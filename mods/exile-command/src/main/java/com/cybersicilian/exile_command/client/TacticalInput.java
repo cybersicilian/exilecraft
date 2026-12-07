@@ -222,7 +222,7 @@ final class TacticalInput {
     private void nextIdle() {
         List<PathfinderMob> idle = new ArrayList<>();
         for (PathfinderMob e : screen.inSight) {
-            if (UnitBook.state(e.getId()).map(s -> s.task() == Task.IDLE && s.order().isEmpty()).orElse(false)) idle.add(e);
+            if (UnitBook.state(e.getId()).map(s -> s.task().free() && s.order().isEmpty()).orElse(false)) idle.add(e);
         }
         if (idle.isEmpty()) {
             screen.toast(Component.translatable("screen.exile_command.no_idle"));

@@ -6,5 +6,6 @@
   "priority": 90,
   "priority_random": 10,
   "tool": "shovel",
-  "max_per_place": 2
+  "max_per_place": 2,
+  "icon": "minecraft:gravel"
 }

@@ -53,4 +53,18 @@ class StuckTest {
         assertEquals(20, axe.rank(m -> m.endsWith("bronze") || m.endsWith("flint")).getAsInt());
         assertTrue(axe.rank(m -> false).isEmpty());
     }
+
+    @Test
+    void toolsRankByTierThenRankThenSpeed() {
+        ToolCategory pick = new ToolCategory("pickaxe", List.of(new ToolCategory.Entry("#minecraft:pickaxes", 5)),
+                List.of("minecraft:stone", "minecraft:iron_ore", "minecraft:diamond_ore", "minecraft:obsidian"));
+        assertEquals(0, pick.tier(p -> false));
+        assertEquals(3, pick.tier(p -> !p.equals("minecraft:obsidian")), "takes diamond ore, not obsidian: iron tier");
+        assertEquals(4, pick.tier(p -> true));
+        assertEquals("minecraft:stone", pick.speedProbe().orElseThrow());
+        assertTrue(new ToolCategory.Score(3, 0, 1f).compareTo(new ToolCategory.Score(2, 10, 20f)) > 0, "tier first");
+        assertTrue(new ToolCategory.Score(2, 10, 1f).compareTo(new ToolCategory.Score(2, 5, 20f)) > 0, "then rank");
+        assertTrue(new ToolCategory.Score(2, 5, 8f).compareTo(new ToolCategory.Score(2, 5, 4f)) > 0, "then speed");
+        assertEquals(0, new ToolCategory("axe", List.of()).tier(p -> true), "no probes, no tiers");
+    }
 }

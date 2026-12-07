@@ -46,6 +46,8 @@ public final class ExileCommand {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_command.post.Posts::onTick);
         com.cybersicilian.exile_command.role.RolesInit.init(modBus, NeoForge.EVENT_BUS);
         com.cybersicilian.exile_command.squad.SquadsInit.init(modBus, NeoForge.EVENT_BUS);
+        // A worker's current work goal on its look-at card (#2517), through Core's LookLines.
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_core")) com.cybersicilian.exile_command.compat.CoreLook.register();
     }
 
     public static ResourceLocation id(String path) {

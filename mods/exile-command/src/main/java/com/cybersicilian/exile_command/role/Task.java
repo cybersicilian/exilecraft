@@ -25,9 +25,19 @@ public enum Task {
     /** A townsperson walking back toward home under an alert. */
     HOMEWARD,
     /** A guard standing or walking the guard post a commander set (#1923). */
-    ON_POST;
+    ON_POST,
+    /**
+     * A townsperson at leisure on a visit goal (#2508, #2517): walking to the town, home or a district and lingering
+     * there. Free for work, so it counts with the idle ({@link #free}).
+     */
+    VISITING;
 
     public static final StreamCodec<ByteBuf, Task> STREAM_CODEC = ByteBufCodecs.idMapper(i -> values()[i], Task::ordinal);
+
+    /** Whether the unit has no work in hand: idle, or at leisure on a visit, which work interrupts. */
+    public boolean free() {
+        return this == IDLE || this == VISITING;
+    }
 
     public String langKey() {
         return "task.exile_command." + name().toLowerCase(Locale.ROOT);

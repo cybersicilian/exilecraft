@@ -2,6 +2,7 @@ package com.cybersicilian.exile_command.role.work;
 
 import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile_command.compat.CoreWork;
+import java.util.Comparator;
 import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
@@ -32,12 +33,22 @@ final class DistrictStock {
 
     /** Takes one {@code wanted} item out of the container at {@code at}; empty if it has none now. */
     static ItemStack take(ServerLevel level, BlockPos at, Predicate<ItemStack> wanted) {
+        return take(level, at, wanted, (a, b) -> 0);
+    }
+
+    /**
+     * Takes the best {@code wanted} item by {@code order} (worst to best; the first of equals) out of the container at
+     * {@code at}, as a worker picks the best tool in the toolbox (#2517); empty if it has none now.
+     */
+    static ItemStack take(ServerLevel level, BlockPos at, Predicate<ItemStack> wanted, Comparator<ItemStack> order) {
         IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, at, null);
         if (h == null) return ItemStack.EMPTY;
+        int best = -1;
         for (int i = 0; i < h.getSlots(); i++) {
-            if (wanted.test(h.getStackInSlot(i))) return h.extractItem(i, 1, false);
+            ItemStack s = h.getStackInSlot(i);
+            if (wanted.test(s) && (best < 0 || order.compare(s, h.getStackInSlot(best)) > 0)) best = i;
         }
-        return ItemStack.EMPTY;
+        return best < 0 ? ItemStack.EMPTY : h.extractItem(best, 1, false);
     }
 
     /** Puts what was worked into the out crate, else leaves it lying at {@code spot} for the haulers. */

@@ -87,6 +87,6 @@ final class Visit extends Work {
 
     @Override
     public Task task() {
-        return Task.IDLE;
+        return Task.VISITING;
     }
 }

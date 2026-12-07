@@ -175,7 +175,7 @@ final class RosterPanel {
         int idle = 0, sheltering = 0, working = 0;
         for (PathfinderMob e : screen.inSight) {
             Task t = task(e);
-            if (t == Task.IDLE) idle++;
+            if (t.free()) idle++;                                       // at leisure counts as idle
             else if (t == Task.SHELTERING) sheltering++;
             else if (t != Task.ORDERED && t != Task.FIGHTING) working++; // under orders or in a fight is not work
         }

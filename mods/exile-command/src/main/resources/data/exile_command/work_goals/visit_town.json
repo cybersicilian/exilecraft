@@ -5,5 +5,6 @@
   "priority": 10,
   "priority_random": 30,
   "reoccur_ticks": 1200,
-  "linger_ticks": 200
+  "linger_ticks": 200,
+  "icon": "minecraft:bell"
 }

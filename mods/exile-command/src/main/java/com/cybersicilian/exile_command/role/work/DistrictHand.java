@@ -215,8 +215,8 @@ public final class DistrictHand extends Work {
             if (toolbox == null) return false;
             task = Task.FETCHING;
             if (!walk(toolbox, 2.5)) return !lost();
-            ItemStack got = DistrictStock.take(level, toolbox, pick);
-            if (got.isEmpty()) got = DistrictStock.take(level, toolbox, tool);
+            ItemStack got = DistrictStock.take(level, toolbox, pick, WorkGoals.better(goal));    // best tier first (#2517)
+            if (got.isEmpty()) got = DistrictStock.take(level, toolbox, tool, WorkGoals.better(goal));
             if (got.isEmpty()) return false;
             hold(got);
         }

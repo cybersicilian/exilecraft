@@ -8,5 +8,8 @@
       "tag": "c:tools/shear",
       "rank": 5
     }
+  ],
+  "tiers": [
+    "#minecraft:wool"
   ]
 }

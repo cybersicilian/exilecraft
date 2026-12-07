@@ -10,5 +10,6 @@
   "max_per_place": 2,
   "town_limits": {
     "#c:cobblestones": 4096
-  }
+  },
+  "icon": "minecraft:cobblestone"
 }

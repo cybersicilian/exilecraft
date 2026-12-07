@@ -8,5 +8,8 @@
       "tag": "c:tools/axe",
       "rank": 5
     }
+  ],
+  "tiers": [
+    "#minecraft:logs"
   ]
 }

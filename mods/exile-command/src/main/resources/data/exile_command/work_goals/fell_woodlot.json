@@ -10,5 +10,6 @@
   "max_per_place": 2,
   "town_limits": {
     "#minecraft:logs": 4096
-  }
+  },
+  "icon": "minecraft:oak_log"
 }

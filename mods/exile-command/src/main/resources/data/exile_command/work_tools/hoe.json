@@ -8,5 +8,8 @@
       "tag": "c:tools/hoe",
       "rank": 5
     }
+  ],
+  "tiers": [
+    "minecraft:hay_block"
   ]
 }

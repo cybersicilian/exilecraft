@@ -249,6 +249,48 @@ of work is a new step in this list, never a new role with its own loop. The trad
 their work are in docs/plans/districts.md § 9. New worker features (carts #1859, the workshop quarter #2451) are
 judged against this list.
 
+### Work goals (#2508, #2517)
+
+Steps 4 and 5, and leisure after them, follow Millénaire's goal engine, as data. Each file in
+`mods/exile-command/src/main/resources/data/exile_command/work_goals/<id>.json` is one goal (`WorkGoal` in
+`libs/exile-rules` `work/goal`, loaded by `role/work/WorkGoals`). Only `handler` is required:
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `handler` | (required) | A district kind's verb (`fell`, `sow`, `dig`, `raise`, `pave`), `station`, or `visit` |
+| `place` | `""` | For `station`, the skill the station trains (`cooking`, `smithing`) or `trade` for the worker's own; for `visit`, `town`, `home` or `district:<kind>` |
+| `trades` | anyone | Professions that may choose it |
+| `priority`, `priority_random` | 50, 10 | Order within a step: priority plus a random part up to `priority_random` |
+| `day`, `night`, `from`, `to` | day only | When in the day it may run (ticks 0-23999 for `from` and `to`); a goal ends when its hours do |
+| `reoccur_ticks` | 0 | Delay after a start before it may start again |
+| `town_limits` | none | Item id or `#tag` to the town stock above which it is not worth doing |
+| `max_per_place`, `max_in_town` | no cap | Most workers on one district or station, and on the goal in one town |
+| `tool` | the district kind's tag | A tool category in `work_tools` (below) |
+| `action_ticks` | the hand's pace | Base ticks between strokes at level 1 |
+| `stuck_ticks`, `range` | 200, 3.0 | Ticks without getting nearer before the walker recovers (a fresh path, then a hop, then drop it); reach |
+| `leisure`, `linger_ticks` | false, 100 | A leisure goal gives way as soon as work turns up; a visit lingers this long |
+| `icon` | what the worker holds | The item shown with the goal's name on the worker's look-at card |
+
+`Hand` orders the goals the worker's trade may take by step (own district, own station, leisure), then priority with
+its random part, and starts the first that can start. A goal whose walk keeps failing (three times in two minutes)
+rests for a minute. With no goal file loaded, a built-in set keeps the old fixed order. The shipped goals:
+`fell_woodlot`, `tend_field`, `dig_pit`, `tend_pasture`, `pave_road`, `cook`, `tend_furnace`, `craft`, and the
+leisure goals `visit_town`, `observe_fields` and `observe_woodlot`.
+
+**Tools by tier.** `work_tools/<id>.json` is a tool category: `entries` (each a `tag` or `item` with a `rank`) and
+`tiers`, probe blocks weakest gate first (a block id or a `#tag`, whose first block stands for it). The pack's tools
+are Tinkers tools, one item for every material, so a worker scores each tool the toolbox holds and takes the best: its
+tier first (one past the last probe it is the right tool for: the pickaxe probes stone, iron ore, diamond ore and
+obsidian), then its entry rank, then its speed on the first probe (`ToolCategory.Score`). Axes, hoes, shovels and
+shears have no block that gates their tier, so their one probe ranks them by speed, which is the head material's.
+The Act 8 tier (`#exile_tinkers:needs_tier_8_tool`) is a harvest-check event on players only, so a probe can't read it
+yet; enderite picks rank with the other top-tier picks by speed.
+
+**What the worker shows.** Looking at a worker busy with a goal shows the goal on its look-at card, under the name:
+the goal's `icon` and its name (`work_goal.exile_command.<id>` in Command's lang file), through Core's `LookLines`
+(`compat/jade/DoingJade`). Only the looker sees it; nothing goes to chat or the action bar. On the post's roster a
+worker on a leisure visit shows the task `VISITING` and counts with the idle, since work takes it off the visit.
+
 ## Watching teaches
 
 Ian, 2026-12-03: "When you have an NPC using an artisanal process, I actually want to see them act out the steps if

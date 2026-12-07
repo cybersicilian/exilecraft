@@ -8,5 +8,8 @@
       "tag": "c:tools/shovel",
       "rank": 5
     }
+  ],
+  "tiers": [
+    "minecraft:dirt"
   ]
 }

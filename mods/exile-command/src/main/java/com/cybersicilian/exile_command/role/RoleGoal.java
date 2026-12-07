@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_command.role;
 
 import com.cybersicilian.exile.rules.command.Alarm;
+import com.cybersicilian.exile.rules.work.goal.WorkGoal;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.post.Alarms;
 import com.cybersicilian.exile_command.role.work.Guard;
+import com.cybersicilian.exile_command.role.work.Hand;
 import com.cybersicilian.exile_command.role.work.Hauler;
 import com.cybersicilian.exile_command.role.work.Medic;
 import com.cybersicilian.exile_command.role.work.Mender;
@@ -11,6 +13,7 @@ import com.cybersicilian.exile_command.role.work.NearHome;
 import com.cybersicilian.exile_command.role.work.Shelter;
 import com.cybersicilian.exile_command.role.work.Work;
 import java.util.EnumSet;
+import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.PathfinderMob;
@@ -61,6 +64,17 @@ public final class RoleGoal extends Goal {
         m.goalSelector.addGoal(0, new RoleGoal(m));
     }
 
+    /**
+     * The work goal a mob's worker loop is busy with right now (#2517), for its look-at card; empty when it works no
+     * goal (hired work, shelter, orders) or has no worker loop.
+     */
+    public static Optional<WorkGoal> goalOf(PathfinderMob m) {
+        for (WrappedGoal g : m.goalSelector.getAvailableGoals()) {
+            if (g.getGoal() instanceof RoleGoal r && r.busy && r.active instanceof Hand h) return h.goal();
+        }
+        return Optional.empty();
+    }
+
     private static Work workFor(RoleKind role, PathfinderMob mob) {
         return switch (role) {
             case MENDER -> new Mender(mob);
@@ -68,7 +82,7 @@ public final class RoleGoal extends Goal {
             case GUARD -> new Guard(mob);
             case MEDIC -> new Medic(mob);
             // One worker loop (#2490 M6): hired or not, district or station, the Hand picks the work in one order.
-            case WORKER, DISTRICT -> new com.cybersicilian.exile_command.role.work.Hand(mob);
+            case WORKER, DISTRICT -> new Hand(mob);
             case CIVILIAN -> null;
         };
     }
