@@ -39,6 +39,7 @@ final class CreateCompat {
     static void init(IEventBus modBus, IEventBus game) {
         Diagnose.init(modBus);
         GogglesItem.addIsWearingPredicate(Diagnose::reads);
+        GogglesItem.addIsWearingPredicate(GoggleSight::sees);   // other gear that sees as goggles (#2503)
         MachineWrench.init(game);
         // Drive shards and echo cores (#1116): any kinetic block that draws stress is a machine; it is rushed by extra
         // ticks (Create has no speed multiplier), its stress is scaled in KineticStressMixin.

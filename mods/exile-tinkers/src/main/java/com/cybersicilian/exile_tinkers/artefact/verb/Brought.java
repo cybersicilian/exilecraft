@@ -19,10 +19,10 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 /**
  * Creatures an Artefact brings in for a while (#2586: the Shrieker Horn's spectre, the Bone Horn's skeletons). One only
  * takes as its target a foe of whoever brought it, goes when its time is up, and leaves no drops and no experience, so
- * an Artefact never farms. Each carries its time and its owner in its saved data (#2593): loaded again from disk, after a
+ * an Artefact never farms. Spectralibur's spectres are brought too (#2503). Each carries its time and its owner in its saved data (#2593): loaded again from disk, after a
  * restart or with its chunk, it fights on if its time isn't up and its owner is in the level, and otherwise never comes back.
  */
-final class Brought {
+public final class Brought {
     /** Where a brought mob's saved data keeps who brought it and the game time it goes. */
     static final String TAG = "exile_tinkers:brought";
     private static final Map<Mob, Hatch> BROUGHT = new WeakHashMap<>();
@@ -40,7 +40,7 @@ final class Brought {
     }
 
     /** {@code m} fights for {@code owner} for {@code ticks}, then goes. */
-    static void add(Mob m, LivingEntity owner, int ticks) {
+    public static void add(Mob m, LivingEntity owner, int ticks) {
         long until = m.level().getGameTime() + ticks;
         BROUGHT.put(m, new Hatch(owner, until));
         CompoundTag t = new CompoundTag();

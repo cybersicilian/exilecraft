@@ -116,6 +116,8 @@ public final class TinkersModifiers {
         event.registerExpected(GunHats.BANDOLIER);
         event.registerExpected(GunHats.OPENING_SHOT);
         event.registerExpected(Conduction.LIGHTNING_ROD);
+        event.registerExpected(GoggleLens.GOGGLES);   // #2503
+        event.registerExpected(Spectralibur.SPECTRALIBUR);   // #2503
         RARITIES.forEach(event::registerExpected);
     }
 

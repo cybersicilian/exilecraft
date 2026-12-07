@@ -70,6 +70,8 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);
         ResonanceCosts.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.bridge.WorldTiers.register(NeoForge.EVENT_BUS);
+        com.cybersicilian.exile_tinkers.bridge.TinkersBuilds.register(NeoForge.EVENT_BUS);   // elites' and invaders' gear as Tinkers builds (#2503)
+        com.cybersicilian.exile_tinkers.modifier.Spectralibur.register();   // #2503
         com.cybersicilian.exile_tinkers.compat.TierEight.register(NeoForge.EVENT_BUS);
         LOGGER.info("Exile Tinkers loading");
     }
@@ -80,6 +82,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.LeadLining.register();
         com.cybersicilian.exile_tinkers.modifier.BreathingTank.register();   // worn air against thin air (#1608)
         com.cybersicilian.exile_tinkers.modifier.Conduction.register();
+        com.cybersicilian.exile_tinkers.modifier.GoggleLens.register();   // goggles set in a helmet (#2503)
     }
 
     public static ResourceLocation id(String path) {

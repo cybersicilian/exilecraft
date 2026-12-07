@@ -29,7 +29,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
-import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -87,15 +86,11 @@ final class Act2Verbs {
     static final ModifierId SILKSTRING = ArtefactVerbs.marker("silkstring");
 
     private static final Map<LivingEntity, Tie> TETHERS = new WeakHashMap<>();
-    private static final Map<Mob, Hatch> HATCHED = new WeakHashMap<>();
     private static final Map<LivingEntity, Long> BROOD_NEXT = new WeakHashMap<>();
     private static final Map<Entity, Boolean> SPLIT = new WeakHashMap<>();
     private static boolean splitting;
 
     private record Tie(Vec3 anchor, long until) {}
-
-    /** A creature an Artefact brought in: whose it is and when it goes. */
-    private record Hatch(LivingEntity owner, long until) {}
 
     private Act2Verbs() {}
 
@@ -107,7 +102,6 @@ final class Act2Verbs {
         NeoForge.EVENT_BUS.addListener(Act2Verbs::onImpact);
         NeoForge.EVENT_BUS.addListener(Act2Verbs::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(Act2Verbs::onLevelTick);
-        NeoForge.EVENT_BUS.addListener(Act2Verbs::onTarget);
         NeoForge.EVENT_BUS.addListener(Act2Verbs::onUse);
         NeoForge.EVENT_BUS.addListener(Act2Verbs::onDeath);
     }
@@ -182,14 +176,22 @@ final class Act2Verbs {
         void hit(IToolStackView tool, ToolAttackContext context, LivingEntity attacker, LivingEntity target, float dealt) {
             long now = target.level().getGameTime();
             if (!target.isAlive() || !webbed(target) || BROOD_NEXT.getOrDefault(attacker, 0L) > now) return;
-            CaveSpider spider = EntityType.CAVE_SPIDER.create(target.level());
-            if (spider == null) return;
-            spider.moveTo(target.getX(), target.getY(), target.getZ(), target.getYRot(), 0);
-            HATCHED.put(spider, new Hatch(attacker, now + BROOD_TICKS));
-            target.level().addFreshEntity(spider);
-            spider.setTarget(target);
-            BROOD_NEXT.put(attacker, now + BROOD_REST);
+            if (hatch(attacker, target, BROOD_TICKS) != null) BROOD_NEXT.put(attacker, now + BROOD_REST);
         }
+    }
+
+    /**
+     * Hatches a cave spider at {@code target} that fights for {@code owner} for {@code ticks}; the spider, or null. It is
+     * one of the {@link Brought}, so its time and owner are saved with it (#2593) and it never outlives them after a reload.
+     */
+    static CaveSpider hatch(LivingEntity owner, LivingEntity target, int ticks) {
+        CaveSpider spider = EntityType.CAVE_SPIDER.create(target.level());
+        if (spider == null) return null;
+        spider.moveTo(target.getX(), target.getY(), target.getZ(), target.getYRot(), 0);
+        Brought.add(spider, owner, ticks);
+        target.level().addFreshEntity(spider);
+        spider.setTarget(target);
+        return spider;
     }
 
     /** Strand-Spinner ties, Combshot Sling sticks, Seer's Wand shows, Splinter Prism splits. */
@@ -278,7 +280,7 @@ final class Act2Verbs {
         return heal;
     }
 
-    /** Strand-Spinner's lines pull back; hatchlings and swarms go when their time is up. */
+    /** Strand-Spinner's lines pull back. Hatchlings and swarm bees are {@link Brought}, which sends them off in time. */
     private static void onLevelTick(LevelTickEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
@@ -301,23 +303,6 @@ final class Act2Verbs {
                 level.sendParticles(ParticleTypes.ITEM_COBWEB, mid.x, mid.y + 0.5, mid.z, 2, back.x / 4, 0.1, back.z / 4, 0);
             }
         }
-        if (now % 20 != 0 || HATCHED.isEmpty()) return;
-        Iterator<Map.Entry<Mob, Hatch>> it = HATCHED.entrySet().iterator();
-        while (it.hasNext()) {
-            Map.Entry<Mob, Hatch> h = it.next();
-            if (h.getKey().level() != level) continue;
-            if (!h.getKey().isAlive() || h.getValue().until() <= now) {
-                it.remove();
-                if (h.getKey().isAlive()) h.getKey().discard();
-            }
-        }
-    }
-
-    /** A hatchling or a swarm bee never turns on whoever brought it in, nor on what they own. */
-    private static void onTarget(LivingChangeTargetEvent e) {
-        LivingEntity next = e.getNewAboutToBeSetTarget();
-        Hatch h = e.getEntity() instanceof Mob m ? HATCHED.get(m) : null;
-        if (h != null && next != null && (next == h.owner() || ArtefactVerbs.ownerOf(next) == h.owner())) e.setCanceled(true);
     }
 
     /** Drone Horn: before its call, bees go for the foe you face. */
@@ -332,12 +317,11 @@ final class Act2Verbs {
     /** Sends {@link #SWARM} bees from {@code p} at {@code foe}; how many came. */
     static int swarm(LivingEntity p, LivingEntity foe) {
         int n = 0;
-        long until = p.level().getGameTime() + SWARM_TICKS;
         for (int i = 0; i < SWARM; i++) {
             Bee bee = EntityType.BEE.create(p.level());
             if (bee == null) continue;
             bee.moveTo(p.getX() + p.getRandom().nextGaussian() * 0.5, p.getY(1.0), p.getZ() + p.getRandom().nextGaussian() * 0.5, 0, 0);
-            HATCHED.put(bee, new Hatch(p, until));
+            Brought.add(bee, p, SWARM_TICKS);
             p.level().addFreshEntity(bee);
             bee.setPersistentAngerTarget(foe.getUUID());
             bee.setRemainingPersistentAngerTime(SWARM_TICKS);

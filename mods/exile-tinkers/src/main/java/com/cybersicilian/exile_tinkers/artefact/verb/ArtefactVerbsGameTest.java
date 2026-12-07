@@ -14,8 +14,10 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.monster.CaveSpider;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.Zombie;
@@ -354,17 +356,31 @@ public final class ArtefactVerbsGameTest {
         Brought.add(spent, owner, 0);
         Brought.add(orphan, gone, 200);
         gone.discard();
-        h.assertTrue(Brought.resume(reloaded(live, level), level), "in its time, with its owner near, it fights on");
-        h.assertFalse(Brought.resume(reloaded(spent, level), level), "its time is up");
-        h.assertFalse(Brought.resume(reloaded(orphan, level), level), "its owner is gone");
+        h.assertTrue(Brought.resume(reloaded(EntityType.ZOMBIE, live, level), level), "in its time, with its owner near, it fights on");
+        h.assertFalse(Brought.resume(reloaded(EntityType.ZOMBIE, spent, level), level), "its time is up");
+        h.assertFalse(Brought.resume(reloaded(EntityType.ZOMBIE, orphan, level), level), "its owner is gone");
         h.succeed();
     }
 
-    /** A copy of {@code z} as it would load again from disk. */
-    private static Zombie reloaded(Zombie z, ServerLevel level) {
-        Zombie back = EntityType.ZOMBIE.create(level);
-        if (back == null) throw new IllegalStateException("no zombie");
-        back.load(z.saveWithoutId(new CompoundTag()));
+    @GameTest(template = "empty")
+    public static void aBroodHatchlingPastItsTimeDoesNotComeBack(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        Pig owner = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        Zombie foe = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 1, 3));
+        CaveSpider live = Act2Verbs.hatch(owner, foe, Act2Verbs.BROOD_TICKS);
+        CaveSpider spent = Act2Verbs.hatch(owner, foe, 0);
+        h.assertTrue(live != null && spent != null, "the lash hatches spiders");
+        h.assertTrue(Brought.owner(live) == owner && Brought.marked(live), "a hatchling is brought, and its time is saved with it");
+        h.assertTrue(Brought.resume(reloaded(EntityType.CAVE_SPIDER, live, level), level), "in its time it fights on after a reload");
+        h.assertFalse(Brought.resume(reloaded(EntityType.CAVE_SPIDER, spent, level), level), "past its time it never comes back");
+        h.succeed();
+    }
+
+    /** A copy of {@code m} as it would load again from disk. */
+    private static <T extends Mob> T reloaded(EntityType<T> type, T m, ServerLevel level) {
+        T back = type.create(level);
+        if (back == null) throw new IllegalStateException("no " + type);
+        back.load(m.saveWithoutId(new CompoundTag()));
         return back;
     }
 }
