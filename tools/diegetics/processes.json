@@ -827,21 +827,21 @@
       {"at": [0, 0, 0], "block": "exile_frontier:descent_gate"}
     ],
     "note": "use the gate to see its refusal",
-    "gap": "a real descent needs a Foundry's Descent chamber after the Foundry Keeper falls (#2564)"
+    "gap": "a real descent needs a Foundry's Descent chamber after the Foundry Keeper falls (#2573)"
   },
   "exile_frontier:ascent_gate": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_frontier:ascent_gate"}
     ],
     "note": "use the gate to see its refusal",
-    "gap": "it takes you up only on a layer below the Foundry with a landing recorded (#2564)"
+    "gap": "it takes you up only on a layer below the Foundry with a landing recorded (#2573)"
   },
   "exile_frontier:egress_stone": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_frontier:egress_stone[lit=true]"}
     ],
     "note": "use the lit stone to see its refusal",
-    "gap": "it takes a party out only from inside a ziggurat run (#2564)"
+    "gap": "it takes a party out only from inside a ziggurat run (#2573)"
   },
   "exile_frontier:cast_lock": {
     "blocks": [
@@ -855,7 +855,7 @@
       {"at": [-1, 0, 1], "to": [1, 1, 1], "block": "exile_frontier:keeper_seal"}
     ],
     "note": "use the seal: an iron knock until the Foundry Keeper has fallen, then it opens",
-    "gap": "opening it needs the Foundry Keeper fallen (#2564)"
+    "gap": "opening it needs the Foundry Keeper fallen (#2573)"
   },
   "exile_frontier:cryopod": {
     "blocks": [
