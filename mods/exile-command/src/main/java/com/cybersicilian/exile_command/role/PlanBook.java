@@ -73,6 +73,26 @@ public final class PlanBook extends GapBook {
         return n;
     }
 
+    /**
+     * Whether a town's builder may plan a block as a piece of a building (#2508): anything set from an item, or the
+     * other half of something that is (a door's top, a bed's head), but no fluid and no air. Wider than
+     * {@link #plannable}: a blueprint's fittings (torches, doors, beds, chests) go up this way, after its frame.
+     */
+    public static boolean buildable(BlockState s) {
+        return !s.isAir() && s.getFluidState().isEmpty() && !s.is(DamageLedger.NOT_MENDED)
+                && (s.getBlock().asItem() != Items.AIR || new Gap(BlockPos.ZERO, s, 0).cost() == Items.AIR);
+    }
+
+    /**
+     * Plans one piece of a building ({@link #buildable}) at {@code pos} if the spot is open and not already waiting.
+     * True when it was planned. Nobody drew it, so raising it trains no commander.
+     */
+    public boolean planPiece(ServerLevel level, BlockPos pos, BlockState state) {
+        if (!buildable(state) || size() >= CAP) return false;
+        if (!level.isLoaded(pos) || !level.getBlockState(pos).canBeReplaced() || DamageLedger.get(level).at(pos).isPresent()) return false;
+        return put(new Gap(pos.immutable(), state, level.getGameTime()));
+    }
+
     /** Strikes off the plans at {@code spots}; returns how many there were. */
     public int unplan(Collection<BlockPos> spots) {
         int n = 0;

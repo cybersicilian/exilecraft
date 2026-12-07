@@ -1,0 +1,248 @@
+package com.cybersicilian.exile_command.role.growth;
+
+import com.cybersicilian.exile.rules.growth.VillageGrowth;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.LongArrayTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.saveddata.SavedData;
+
+/**
+ * What each town in a dimension has built from blueprints and is building now (#2508): its layout, its sites (a
+ * blueprint, variant, stage, where it stands and which way it turns), the works under way (a site's next stage, how far
+ * its steps have gone, and the spots planned in the {@code PlanBook} not yet raised), and the growth rules' memory.
+ * Saved with the dimension. Economy is not here: what a town wants and pays lives in Commons and its database.
+ */
+public final class TownBuilds extends SavedData {
+    private static final String NAME = "exile_command_town_builds";
+
+    /** A building a town raised from a blueprint. */
+    public static final class Site {
+        public final String id;
+        public final ResourceLocation blueprint;
+        public final String variant;
+        public final BlockPos origin;
+        public final Rotation rotation;
+        public int stage;
+        public boolean complete;
+        public final Set<String> tags = new HashSet<>();
+
+        Site(String id, ResourceLocation blueprint, String variant, BlockPos origin, Rotation rotation, int stage, boolean complete) {
+            this.id = id;
+            this.blueprint = blueprint;
+            this.variant = variant;
+            this.origin = origin;
+            this.rotation = rotation;
+            this.stage = stage;
+            this.complete = complete;
+        }
+
+        public VillageGrowth.Building growth() {
+            return new VillageGrowth.Building(id, blueprint.toString(), variant, stage, complete, Set.copyOf(tags));
+        }
+    }
+
+    /** A stage going up at a site: the step it has reached, and the spots handed to menders and not yet raised. */
+    public static final class Work {
+        public final String site;
+        public final int stage;
+        public int cursor;
+        public final Set<Long> outstanding = new HashSet<>();
+        /** Steps that could not be planned (the spot taken by something the builder may not move). */
+        public int skipped;
+
+        Work(String site, int stage) {
+            this.site = site;
+            this.stage = stage;
+        }
+    }
+
+    /** One town's builds. */
+    public static final class Town {
+        @Nullable public ResourceLocation layout;
+        public final VillageGrowth.State growth = new VillageGrowth.State();
+        public final Map<String, Site> sites = new LinkedHashMap<>();
+        public final Map<String, Work> works = new LinkedHashMap<>();
+        int nextId;
+
+        public List<VillageGrowth.Building> buildings() {
+            List<VillageGrowth.Building> out = new ArrayList<>();
+            for (Site s : sites.values()) out.add(s.growth());
+            return out;
+        }
+
+        Site add(ResourceLocation blueprint, String variant, BlockPos origin, Rotation rotation) {
+            Site s = new Site("s" + nextId++, blueprint, variant, origin, rotation, 0, false);
+            sites.put(s.id, s);
+            return s;
+        }
+    }
+
+    private final Map<UUID, Town> towns = new HashMap<>();
+
+    public static TownBuilds get(ServerLevel level) {
+        return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(TownBuilds::new, TownBuilds::load, null), NAME);
+    }
+
+    public Town town(UUID id) {
+        return towns.computeIfAbsent(id, k -> new Town());
+    }
+
+    public Optional<Town> existing(UUID id) {
+        return Optional.ofNullable(towns.get(id));
+    }
+
+    /** Starts a new building: a site at stage 0 and its first work. */
+    public Site start(Town t, ResourceLocation blueprint, String variant, BlockPos origin, Rotation rotation) {
+        Site s = t.add(blueprint, variant, origin, rotation);
+        t.works.put(s.id, new Work(s.id, 0));
+        setDirty();
+        return s;
+    }
+
+    /** Starts the next stage of a finished site. */
+    public void upgrade(Town t, Site s) {
+        s.complete = false;
+        t.works.put(s.id, new Work(s.id, s.stage + 1));
+        setDirty();
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        ListTag list = new ListTag();
+        towns.forEach((id, t) -> {
+            CompoundTag c = new CompoundTag();
+            c.putUUID("id", id);
+            if (t.layout != null) c.putString("layout", t.layout.toString());
+            c.putInt("next", t.nextId);
+            c.put("growth", saveGrowth(t.growth));
+            ListTag sites = new ListTag();
+            for (Site s : t.sites.values()) {
+                CompoundTag st = new CompoundTag();
+                st.putString("id", s.id);
+                st.putString("blueprint", s.blueprint.toString());
+                st.putString("variant", s.variant);
+                st.putLong("origin", s.origin.asLong());
+                st.putString("rotation", s.rotation.name());
+                st.putInt("stage", s.stage);
+                st.putBoolean("complete", s.complete);
+                st.put("tags", strings(s.tags));
+                sites.add(st);
+            }
+            c.put("sites", sites);
+            ListTag works = new ListTag();
+            for (Work w : t.works.values()) {
+                CompoundTag wt = new CompoundTag();
+                wt.putString("site", w.site);
+                wt.putInt("stage", w.stage);
+                wt.putInt("cursor", w.cursor);
+                wt.putInt("skipped", w.skipped);
+                wt.put("outstanding", new LongArrayTag(w.outstanding.stream().mapToLong(Long::longValue).toArray()));
+                works.add(wt);
+            }
+            c.put("works", works);
+            list.add(c);
+        });
+        tag.put("towns", list);
+        return tag;
+    }
+
+    private static TownBuilds load(CompoundTag tag, HolderLookup.Provider registries) {
+        TownBuilds b = new TownBuilds();
+        for (Tag tt : tag.getList("towns", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) tt;
+            Town t = b.town(c.getUUID("id"));
+            if (c.contains("layout")) t.layout = ResourceLocation.tryParse(c.getString("layout"));
+            t.nextId = c.getInt("next");
+            loadGrowth(t.growth, c.getCompound("growth"));
+            for (Tag st : c.getList("sites", Tag.TAG_COMPOUND)) {
+                CompoundTag s = (CompoundTag) st;
+                ResourceLocation bp = ResourceLocation.tryParse(s.getString("blueprint"));
+                if (bp == null) continue;
+                Rotation r;
+                try {
+                    r = Rotation.valueOf(s.getString("rotation"));
+                } catch (IllegalArgumentException e) {
+                    r = Rotation.NONE;
+                }
+                Site site = new Site(s.getString("id"), bp, s.getString("variant"), BlockPos.of(s.getLong("origin")), r,
+                        s.getInt("stage"), s.getBoolean("complete"));
+                for (Tag x : s.getList("tags", Tag.TAG_STRING)) site.tags.add(x.getAsString());
+                t.sites.put(site.id, site);
+            }
+            for (Tag wt : c.getList("works", Tag.TAG_COMPOUND)) {
+                CompoundTag w = (CompoundTag) wt;
+                Work work = new Work(w.getString("site"), w.getInt("stage"));
+                work.cursor = w.getInt("cursor");
+                work.skipped = w.getInt("skipped");
+                for (long p : w.getLongArray("outstanding")) work.outstanding.add(p);
+                if (t.sites.containsKey(work.site)) t.works.put(work.site, work);
+            }
+        }
+        return b;
+    }
+
+    private static CompoundTag saveGrowth(VillageGrowth.State g) {
+        CompoundTag c = new CompoundTag();
+        if (g.pending != null) {
+            CompoundTag p = new CompoundTag();
+            p.putString("blueprint", g.pending.blueprint());
+            p.putString("variant", g.pending.variant());
+            p.putInt("stage", g.pending.stage());
+            if (g.pending.building() != null) p.putString("building", g.pending.building());
+            c.put("pending", p);
+        }
+        CompoundTag strikes = new CompoundTag();
+        g.strikes.forEach(strikes::putInt);
+        c.put("strikes", strikes);
+        CompoundTag cool = new CompoundTag();
+        g.cooldowns.forEach(cool::putLong);
+        c.put("cooldowns", cool);
+        c.putLong("idle", g.idleTicks);
+        c.putLong("idle_last", g.idleLast);
+        c.putLong("none_until", g.noProjectsUntil);
+        return c;
+    }
+
+    private static void loadGrowth(VillageGrowth.State g, CompoundTag c) {
+        if (c.contains("pending")) {
+            CompoundTag p = c.getCompound("pending");
+            g.pending = new VillageGrowth.Pending(p.getString("blueprint"), p.getString("variant"), p.getInt("stage"),
+                    p.contains("building") ? p.getString("building") : null);
+        }
+        CompoundTag strikes = c.getCompound("strikes");
+        for (String k : strikes.getAllKeys()) g.strikes.put(k, strikes.getInt(k));
+        CompoundTag cool = c.getCompound("cooldowns");
+        for (String k : cool.getAllKeys()) g.cooldowns.put(k, cool.getLong(k));
+        g.idleTicks = c.getLong("idle");
+        g.idleLast = c.contains("idle_last") ? c.getLong("idle_last") : -1;
+        g.noProjectsUntil = c.getLong("none_until");
+    }
+
+    private static ListTag strings(Set<String> s) {
+        ListTag l = new ListTag();
+        for (String x : s) l.add(StringTag.valueOf(x));
+        return l;
+    }
+
+    /** Every town with builds here. */
+    public Map<UUID, Town> towns() {
+        return towns;
+    }
+}

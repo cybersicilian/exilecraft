@@ -1,0 +1,171 @@
+package com.cybersicilian.exile_command.role.growth;
+
+import com.cybersicilian.exile.rules.growth.VillageGrowth;
+import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.compat.CommonsTowns;
+import com.cybersicilian.exile_command.compat.CoreStores;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Optional;
+import java.util.SplittableRandom;
+import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
+/**
+ * Towns grow by their layouts (#2508; Kinniken's village growth, adapted): each loaded town's works go forward every
+ * second, and every ten seconds {@link VillageGrowth} picks what it builds next, from its layout's open slots and the
+ * next stages of what it has, weighed by what it needs, and paid for from its stores. Affording a stage counts the
+ * stores within {@link #STORES} of the hall; the falling-back choice counts them after what the works under way still
+ * owe (Millénaire's reservations). Nothing is shown by name: a building is known by what it is for.
+ */
+@EventBusSubscriber(modid = ExileCommand.MODID)
+public final class TownGrowth {
+    /** How often works go forward, and how often a town chooses (ticks). */
+    static final int WORK_EVERY = 20, GROW_EVERY = 200;
+    /** How far round the hall growth counts the town's stores. */
+    public static final int STORES = 64;
+
+    private TownGrowth() {
+    }
+
+    @SubscribeEvent
+    public static void onLevelTick(LevelTickEvent.Post e) {
+        if (!(e.getLevel() instanceof ServerLevel level) || level.getGameTime() % WORK_EVERY != 0) return;
+        if (!ModList.get().isLoaded("exile_commons")) return;
+        long now = level.getGameTime();
+        TownBuilds book = TownBuilds.get(level);
+        for (CommonsTowns.View town : CommonsTowns.in(level)) {
+            if (!level.isLoaded(town.hall())) continue;
+            TownBuilds.Town t = book.town(town.id());
+            if (work(level, t)) book.setDirty();
+            if (now % GROW_EVERY == 0 && grow(level, book, t, town, now)) book.setDirty();
+        }
+    }
+
+    /** One pass over a town's works; true when anything changed. */
+    static boolean work(ServerLevel level, TownBuilds.Town t) {
+        boolean changed = false;
+        for (Iterator<TownBuilds.Work> it = t.works.values().iterator(); it.hasNext(); ) {
+            TownBuilds.Work w = it.next();
+            TownBuilds.Site site = t.sites.get(w.site);
+            Optional<BuildWork.Job> job = site == null ? Optional.empty() : BuildWork.job(level, site, w);
+            if (job.isEmpty()) {
+                it.remove(); // its blueprint left the data: the site keeps what stands
+                if (site != null) site.complete = true;
+                changed = true;
+                continue;
+            }
+            if (!level.isLoaded(site.origin)) continue;
+            int before = w.cursor, out = w.outstanding.size();
+            if (w.stage == 0 && w.cursor == 0 && w.outstanding.isEmpty()) BuildWork.prepare(level, site, job.get());
+            if (BuildWork.advance(level, site, w, job.get())) {
+                BuildWork.finish(site, w, job.get());
+                it.remove();
+                t.growth.finished();
+                changed = true;
+            } else if (w.cursor != before || w.outstanding.size() != out) {
+                changed = true;
+            }
+        }
+        return changed;
+    }
+
+    /** One growth choice for a town; true when it started something or its memory changed. */
+    static boolean grow(ServerLevel level, TownBuilds book, TownBuilds.Town t, CommonsTowns.View town, long now) {
+        Blueprints bps = Blueprints.INSTANCE;
+        if (t.layout == null || bps.layout(t.layout).isEmpty()) {
+            Optional<Blueprints.Layout> l = bps.layoutFor(town.culture(), town.id().getMostSignificantBits() ^ town.id().getLeastSignificantBits());
+            if (l.isEmpty()) return false;
+            t.layout = l.get().id();
+        }
+        Blueprints.Layout layout = bps.layout(t.layout).orElseThrow();
+        Map<ResourceLocation, Long> stock = CoreStores.contents(level, town.hall(), STORES);
+        Map<Item, Integer> claims = claims(level, t);
+        VillageGrowth.Purse purse = (stage, afterClaims) -> lacking(level, stage, stock, afterClaims ? claims : Map.of()).isEmpty();
+        SplittableRandom rng = new SplittableRandom(now ^ town.id().getLeastSignificantBits());
+        Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.growth(), bps, t.buildings(), t.works.size(),
+                town.needs(), purse, now, rng);
+        if (c.isEmpty()) return true; // idle time and the pending project are remembered
+        launch(level, book, t, town, c.get(), now);
+        return true;
+    }
+
+    static void launch(ServerLevel level, TownBuilds book, TownBuilds.Town t, CommonsTowns.View town, VillageGrowth.Candidate c, long now) {
+        if (c.upgrade()) {
+            TownBuilds.Site s = t.sites.get(c.building());
+            if (s != null && s.complete) book.upgrade(t, s);
+            return;
+        }
+        String id = c.stage().blueprint();
+        Optional<Blueprint> bp = Blueprints.INSTANCE.get(id);
+        Optional<Blueprint.Variant> v = bp.flatMap(b -> b.variant(c.stage().variant()));
+        if (v.isEmpty()) return;
+        Optional<Sites.Placement> at = Sites.find(level, town, bp.get(), v.get(), t.sites.values());
+        if (at.isEmpty()) {
+            t.growth.struck(id, now);
+            return;
+        }
+        t.growth.placed(id);
+        book.start(t, bp.get().id(), v.get().name(), at.get().origin(), at.get().rotation());
+    }
+
+    /** What the works under way still owe the stores, by item (their reservations). */
+    static Map<Item, Integer> claims(ServerLevel level, TownBuilds.Town t) {
+        Map<Item, Integer> out = new HashMap<>();
+        for (TownBuilds.Work w : t.works.values()) {
+            TownBuilds.Site site = t.sites.get(w.site);
+            if (site == null) continue;
+            BuildWork.job(level, site, w).ifPresent(j -> BuildWork.owing(level, w, j).forEach((i, n) -> out.merge(i, n, Integer::sum)));
+        }
+        return out;
+    }
+
+    /** What the stores lack to pay for a stage, after {@code claims}, by item; empty when they can pay. */
+    static Map<Item, Integer> lacking(ServerLevel level, VillageGrowth.Stage stage, Map<ResourceLocation, Long> stock, Map<Item, Integer> claims) {
+        Map<Item, Integer> out = new HashMap<>();
+        Optional<Blueprint.Stage> st = Blueprints.INSTANCE.get(stage.blueprint())
+                .flatMap(b -> b.variant(stage.variant())).flatMap(v -> v.stage(stage.stage()));
+        if (st.isEmpty()) return out;
+        Optional<StageSteps.Steps> steps = StageSteps.of(level, st.get().structure());
+        if (steps.isEmpty()) {
+            out.put(net.minecraft.world.item.Items.BARRIER, 1); // a stage with no structure is never affordable
+            return out;
+        }
+        steps.get().cost().forEach((item, n) -> {
+            long have = stock.getOrDefault(BuiltInRegistries.ITEM.getKey(item), 0L) - claims.getOrDefault(item, 0);
+            if (have < n) out.put(item, (int) (n - Math.max(0, have)));
+        });
+        return out;
+    }
+
+    /**
+     * What a town's growth waits on, by item: the pending project's lack plus what its works under way still owe and
+     * its stores don't hold. A hook for the errand lane (Asks, #2279) to ask for building goods; nothing here posts it.
+     */
+    public static Map<Item, Integer> wanted(ServerLevel level, UUID town, net.minecraft.core.BlockPos hall) {
+        Optional<TownBuilds.Town> t = TownBuilds.get(level).existing(town);
+        if (t.isEmpty()) return Map.of();
+        Map<ResourceLocation, Long> stock = CoreStores.contents(level, hall, STORES);
+        Map<Item, Integer> claims = claims(level, t.get());
+        Map<Item, Integer> out = new HashMap<>();
+        claims.forEach((item, n) -> {
+            long have = stock.getOrDefault(BuiltInRegistries.ITEM.getKey(item), 0L);
+            if (have < n) out.merge(item, (int) (n - have), Integer::sum);
+        });
+        VillageGrowth.Pending p = t.get().growth.pending;
+        if (p != null) {
+            VillageGrowth.Stage s = new VillageGrowth.Stage(p.blueprint(), p.variant(), p.stage(), 0, 0, java.util.Set.of(),
+                    java.util.Set.of(), java.util.Set.of(), java.util.Set.of(), java.util.Set.of());
+            lacking(level, s, stock, claims).forEach((item, n) -> out.merge(item, n, Integer::sum));
+        }
+        return out;
+    }
+}

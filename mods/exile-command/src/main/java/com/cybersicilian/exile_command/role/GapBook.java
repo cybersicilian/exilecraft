@@ -45,10 +45,12 @@ public abstract class GapBook extends SavedData {
 
     /** One spot: where, the state that goes there, and the game time it was written down. */
     public record Gap(BlockPos pos, BlockState state, long time) {
-        /** The item a mender needs to fill it; AIR when the other half of something it already paid for. */
+        /** The item a mender needs to fill it; AIR when the other half of something it already paid for (a door's top, a bed's head). */
         public Item cost() {
             if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
                     && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER) return Items.AIR;
+            if (state.hasProperty(BlockStateProperties.BED_PART)
+                    && state.getValue(BlockStateProperties.BED_PART) == net.minecraft.world.level.block.state.properties.BedPart.HEAD) return Items.AIR;
             if (state.is(MENDED_WITH_DIRT)) return Items.DIRT;
             return state.getBlock().asItem();
         }
