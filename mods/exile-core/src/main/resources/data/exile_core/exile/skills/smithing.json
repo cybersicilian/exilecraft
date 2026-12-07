@@ -87,7 +87,7 @@
           "text": "the shaping game shows its sweet spot",
           "level": 25,
           "needs": "",
-          "how": "Works by itself: the shaping game shows its sweet spot."
+          "how": "Works by itself: while you draw metal out on the anvil, a spark marks the pixel your best next blow lands on."
         },
         {
           "id": "damascus",
@@ -173,7 +173,7 @@
           "text": "armour you make gets one more modifier slot",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: armour you make gets one more modifier slot."
+          "how": "Works by itself: armour you put together on the bench gets one more upgrade slot."
         }
       ]
     },
@@ -218,8 +218,8 @@
           "name": "Twin Cast",
           "text": "cast two parts at once",
           "level": 40,
-          "needs": "a mould and a forge",
-          "how": "Pour one cast to make two parts at once."
+          "needs": "a mould and a crucible",
+          "how": "Pour a crucible holding twice a mould's metal: it casts two parts at once."
         },
         {
           "id": "slag_glass",

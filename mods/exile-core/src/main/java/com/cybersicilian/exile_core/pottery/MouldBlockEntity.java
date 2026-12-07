@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.pottery;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -28,6 +29,9 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 @KeepsState.Exempt("A one-use mould; breaking it returns the empty mould or the cooled cast.")
 public class MouldBlockEntity extends BlockEntity {
+    /** Twin Cast (Smithing 40, #2421): one pour of twice the metal casts two parts at once. */
+    public static final String TWIN_CAST = "smithing.twin_cast";
+
     @Nullable private ResourceLocation fluid;
     private ItemStack cast = ItemStack.EMPTY;
     private int coolLeft;
@@ -73,17 +77,29 @@ public class MouldBlockEntity extends BlockEntity {
             Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return true;
         }
-        int left = m.amount() - c.amount();
+        int pours = twin(player, result, m.amount(), c.amount()) ? 2 : 1;
+        result.setCount(result.getCount() * pours);
+        int spent = c.amount() * pours;
+        int left = m.amount() - spent;
         if (left > 0) crucible.set(PotteryRegistry.MOLTEN.get(), new Molten(m.fluid(), left));
         else crucible.remove(PotteryRegistry.MOLTEN.get());
         fluid = m.fluid();
         cast = result;
         coolTotal = Math.max(1, c.coolTicks());
         coolLeft = coolTotal;
-        CrucibleBlockEntity.pourXp(player, c.amount());
+        CrucibleBlockEntity.pourXp(player, spent);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 0.8f, 1.2f);
         changed();
         return true;
+    }
+
+    /**
+     * Twin Cast: the pourer holds the perk, the crucible carries at least twice the mould's metal, and two of the
+     * casting fit one stack. The mould is then filled twice over and gives two castings from one pour and one cooling.
+     */
+    static boolean twin(ServerPlayer player, ItemStack result, int carried, int needed) {
+        return carried >= 2 * needed && result.getCount() * 2 <= result.getMaxStackSize()
+                && ExileSkills.has(player, TWIN_CAST);
     }
 
     /** An empty hand on a cold casting breaks the mould open and hands over the casting. */

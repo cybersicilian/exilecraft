@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.TableEffects;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_tinkers.forge.ForgedTools;
+import com.cybersicilian.exile_tinkers.forge.Smith;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -144,7 +145,7 @@ public class AssemblyBlockEntity extends BlockEntity {
     /** The joint is locked: build the tool, grade it, and pop it up off the bench. */
     private void finish(ServerPlayer player, Plan chosen) {
         ForgeQuality fit = Fitting.grade(joint.tilt());
-        ItemStack tool = chosen.finish(fit);
+        ItemStack tool = Smith.bulwark(player, chosen.finish(fit));
         ServerLevel server = (ServerLevel) level;
         if (tool.isEmpty()) {
             Cue.no(player, worldPosition, Why.MISSING);

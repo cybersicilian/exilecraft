@@ -2104,14 +2104,8 @@
  "smithing.bell_founding": {
   "impl": "Large casting multiblock/pit recipe, gated on the perk."
  },
- "smithing.bulwark": {
-  "impl": "Armour craft result: add one to the item's modifier slot count when the maker holds the perk."
- },
  "smithing.damascus": {
   "impl": "Forge fold step: roll a trait onto the result item."
- },
- "smithing.edge_sense": {
-  "impl": "Shaping minigame screen: draw the sweet spot marker when the perk is held."
  },
  "smithing.field_rivets": {
   "impl": "Item-use on worn armour: consume a rivet and restore durability."
@@ -2142,9 +2136,6 @@
  },
  "smithing.tempered_shell": {
   "impl": "Armour durability/break event: reduce armour-break damage for tempered pieces."
- },
- "smithing.twin_cast": {
-  "impl": "Casting output: double the result count for eligible parts."
  },
  "smuggling.dead_drop": {
   "impl": "Marked drop container: at dawn buy the contents and pay the player."

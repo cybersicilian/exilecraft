@@ -176,16 +176,39 @@ public class WorkpieceBlockEntity extends BlockEntity {
         }
         piece.set(Forge.WORK.get(), work);
         sync(now);
+        sweetSpot(player);
         return Strike.STRUCK;
+    }
+
+    /** Sprite pixel (x, y) on the anvil face, in the world, {@code lift} above the block's floor. */
+    private Vec3 onFace(int x, int y, double lift) {
+        int[] c = PixelFace.toBlock(WorkpieceBlock.smithFacing(getBlockState()), x, y);
+        return new Vec3(worldPosition.getX() + (c[0] + 0.5) / PixelMask.SIZE, worldPosition.getY() + lift,
+                worldPosition.getZ() + (c[1] + 0.5) / PixelMask.SIZE);
+    }
+
+    /**
+     * Edge Sense ({@link Smith#EDGE_SENSE}, #2421): a spark, sent to this smith alone, on the pixel the best next blow
+     * takes ({@link DrawGrid#bestBlow}), the one that draws the metal farthest along. Nothing without the perk.
+     */
+    private void sweetSpot(ServerPlayer player) {
+        Work work = piece.get(Forge.WORK.get());
+        int[] at = work == null || !Smith.edgeSense(player) ? null : DrawGrid.bestBlow(work.draw());
+        if (at == null) {
+            return;
+        }
+        Vec3 p = onFace(at[0], at[1], 0.16);
+        ((ServerLevel) level).sendParticles(player, ParticleTypes.ELECTRIC_SPARK, true, p.x, p.y, p.z, 2,
+                0.0, 0.01, 0.0, 0.0);
     }
 
     /** What the smith hears and sees of a blow, at the pixel it landed on. */
     private void ring(DrawGrid.Mark mark, int x, int y, double temp) {
         ServerLevel server = (ServerLevel) level;
-        int[] c = PixelFace.toBlock(WorkpieceBlock.smithFacing(getBlockState()), x, y);
-        double px = worldPosition.getX() + (c[0] + 0.5) / PixelMask.SIZE;
-        double py = worldPosition.getY() + 0.14;
-        double pz = worldPosition.getZ() + (c[1] + 0.5) / PixelMask.SIZE;
+        Vec3 at = onFace(x, y, 0.14);
+        double px = at.x;
+        double py = at.y;
+        double pz = at.z;
         float pitch = 0.9F + server.random.nextFloat() * 0.3F;
         switch (mark) {
             case DREW -> {
@@ -262,6 +285,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         if (work != null) {
             Cue.glance(player, center.add(0.3, 0, 0), Cue.Gauge.PROGRESS,
                     work.draw().metal().count() / (double) Math.max(1, work.draw().piece().count()), shown());
+            sweetSpot(player);
         }
     }
 

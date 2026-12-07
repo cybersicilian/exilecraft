@@ -4,6 +4,10 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import slimeknights.tconstruct.common.TinkerTags;
+import slimeknights.tconstruct.library.tools.SlotType;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 /**
  * What the smith's Smithing skill does at the forge (Exile Core's {@code skills/smithing.json}): the
@@ -22,8 +26,26 @@ public final class Smith {
     public static final String DRAW_OUT = "smithing.draw_out";
     /** Differential Hardening (Smithing 65): only the edge is quenched, so a straw-hard quench never cracks it. */
     public static final String DIFFERENTIAL_HARDENING = "smithing.differential_hardening";
+    /** Edge Sense (Smithing 25): a spark only this smith sees marks the pixel the best next blow lands on. */
+    public static final String EDGE_SENSE = "smithing.edge_sense";
+    /** Bulwark (Smithing 90): armour this smith puts together on the bench takes one more upgrade slot. */
+    public static final String BULWARK = "smithing.bulwark";
 
     private Smith() {
+    }
+
+    static boolean edgeSense(ServerPlayer player) {
+        return ExileSkills.has(player, EDGE_SENSE);
+    }
+
+    /** {@code made} with Bulwark's extra upgrade slot when it is Tinkers armour and its maker holds the perk. */
+    public static ItemStack bulwark(ServerPlayer player, ItemStack made) {
+        if (made.isEmpty() || !made.is(TinkerTags.Items.ARMOR) || !ExileSkills.has(player, BULWARK)) {
+            return made;
+        }
+        ToolStack tool = ToolStack.copyFrom(made);
+        tool.getPersistentData().addSlots(SlotType.UPGRADE, 1);
+        return tool.copyStack(made);
     }
 
     public static double qualityGrades(ServerPlayer player) {

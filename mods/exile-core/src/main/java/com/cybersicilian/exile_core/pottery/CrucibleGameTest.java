@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -69,5 +70,26 @@ public final class CrucibleGameTest {
                 helper.succeed();
             });
         });
+    }
+
+    /** Twin Cast (#2421): a crucible holding twice the mould's metal casts two pick heads in one pour. */
+    @GameTest(template = "empty")
+    public static void twinCastPoursTwoParts(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("tconstruct")) {
+            helper.succeed(); // the pick head mould casts a Tinkers part; run with -PwithTinkers
+            return;
+        }
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, PotteryRegistry.PICK_HEAD_MOULD.get());
+        MouldBlockEntity mould = (MouldBlockEntity) helper.getBlockEntity(at);
+        ServerPlayer player = FakePlayerFactory.get(helper.getLevel(),
+                new GameProfile(UUID.fromString("b0d1e000-0000-4000-8000-000000002421"), "twin_cast_test"));
+        ExileXp.of(player).progress().restorePerk(MouldBlockEntity.TWIN_CAST);
+        ItemStack held = new ItemStack(PotteryRegistry.CRUCIBLE_ITEM.get());
+        held.set(PotteryRegistry.MOLTEN.get(), new Molten(ResourceLocation.parse("tconstruct:molten_copper"), 360));
+        mould.pour(player, held);
+        helper.assertTrue(mould.cast().getCount() == 2, "Twin Cast should give two pick heads; got " + mould.cast());
+        helper.assertTrue(!held.has(PotteryRegistry.MOLTEN.get()), "both castings' metal should be spent");
+        helper.succeed();
     }
 }
