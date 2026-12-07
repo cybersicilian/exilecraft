@@ -34,6 +34,11 @@ public final class CoreStores {
         return present() ? ExileServices.stockpiles().contentsNear(level, near, radius) : Map.of();
     }
 
+    /** What the store at exactly {@code pos} holds (a building's chest, #2519), by item id; empty without Core. */
+    public static Map<ResourceLocation, Long> contentsAt(Level level, BlockPos pos) {
+        return present() ? ExileServices.stockpiles().contents(level, pos, pos) : Map.of();
+    }
+
     /** Takes up to {@code amount} matching items from the stores within {@code radius}; empty if none. */
     public static ItemStack take(Level level, BlockPos near, int radius, Predicate<ItemStack> filter, int amount) {
         return present() ? ExileServices.stockpiles().takeNear(level, near, radius, filter, amount, false) : ItemStack.EMPTY;

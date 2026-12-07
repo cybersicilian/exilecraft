@@ -189,5 +189,32 @@ class Map(unittest.TestCase):
         self.assertEqual((None, {}, None), bm.convert("millenaire:mock_marker", {"type": "preserve_ground"}))
 
 
+class Orientation(unittest.TestCase):
+    """His orientation codes read as 0 north, 1 east, 2 south, 3 west (role/growth/Sites.facing; #2519): in the
+    converted plans, the door point (his path start) lies most often on the side each code names."""
+
+    def test_doors_face_the_side_the_code_names(self):
+        root = HERE.parent.parent / "datapacks/exile-world/data/exile_command/command_blueprints"
+        files = sorted(root.glob("**/*.json"))
+        if not files:
+            self.skipTest("no converted plans in the data pack")
+        sides = {0: "north", 1: "east", 2: "south", 3: "west"}
+        tally = {o: {s: 0 for s in sides.values()} for o in sides}
+        for f in files:
+            for v in json.loads(f.read_text())["variants"]:
+                o = int(v.get("orientation", 0))
+                sx, _, sz = v["stages"][0]["size"]
+                for st in v["stages"]:
+                    for p in st.get("points", []):
+                        if p["kind"] != "door":
+                            continue
+                        x, _, z = p["pos"]
+                        gaps = {"north": z, "south": sz - 1 - z, "west": x, "east": sx - 1 - x}
+                        tally[o][min(gaps, key=gaps.get)] += 1
+        for o, side in sides.items():
+            if sum(tally[o].values()):
+                self.assertEqual(side, max(tally[o], key=tally[o].get), f"orientation {o}: {tally[o]}")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.RingActs;
 import com.cybersicilian.exile.rules.ask.Errand;
 import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile.rules.growth.VillageGrowth;
+import com.cybersicilian.exile_command.role.growth.SitePoints;
 import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Settlement;
@@ -61,6 +62,31 @@ public final class CommonsTowns {
     /** The first act of the ring {@code at} stands in, or {@link #ANY_ACT} where there is no ring. */
     public static int act(ServerLevel level, BlockPos at) {
         return RingActs.firstAct(ExileServices.ring(level, at)).orElse(ANY_ACT);
+    }
+
+    /**
+     * Wires the stall points of the buildings towns raise (#2519) into Commons: at the market hour, in a town with no
+     * Market Hall, a shopkeeper stands at the first stall whose building houses their trade.
+     */
+    public static void installStalls() {
+        com.cybersicilian.exile_commons.world.MarketHalls.stalls = (town, person) -> {
+            net.minecraft.server.MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+            net.minecraft.resources.ResourceLocation dim = net.minecraft.resources.ResourceLocation.tryParse(town.dimension);
+            if (server == null || dim == null) return java.util.Optional.empty();
+            ServerLevel level = server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, dim));
+            if (level == null) return java.util.Optional.empty();
+            List<String> trades = new ArrayList<>();
+            if (person.profession != null) trades.add(person.profession);
+            if (person.specialist != null) trades.add(person.specialist);
+            return SitePoints.stall(level, town.settlement.id, trades);
+        };
+    }
+
+    /** The work points of the buildings raised by the town whose ground {@code at} is on (#2519); empty in no town. */
+    public static List<BlockPos> workSpots(ServerLevel level, BlockPos at) {
+        return SettlementData.get(level.getServer()).townAt(level, at)
+                .map(t -> SitePoints.of(level, t.settlement.id, SitePoints.WORK).stream().map(SitePoints.At::pos).toList())
+                .orElse(List.of());
     }
 
     static VillageGrowth.Needs needs(Settlement s) {

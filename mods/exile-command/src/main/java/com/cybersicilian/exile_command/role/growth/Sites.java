@@ -18,14 +18,16 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * blueprint buildings and of the hall, and inside a district of the blueprint's kind when the town has painted one
  * (houses in the residential quarter, workshops in the workshop quarter, docs/plans/districts.md D8, D9); with none
  * painted, anywhere not claimed by another kind or a road. The search spirals out from that district's middle, else
- * the hall, and turns the building to face back toward it. Millénaire's terrain planner is not ported: a site that
- * would need levelling is passed over, which growth counts as a failed placement.
+ * the hall, and turns the building to face back toward it. Uneven ground is taken (#2519): the site's level is the
+ * footprint's median height, and the town's builders cut and fill to it before the first stage goes up
+ * ({@code BuildWork.groundwork}, Kinniken's terrain levelling done by hand). Ground rising and falling more than
+ * {@link #MAX_LEVEL} is passed over, which growth counts as a failed placement.
  */
 public final class Sites {
     /** Free ground kept round each building, and round the hall. */
     static final int MARGIN = 2, HALL_CLEAR = 6;
-    /** The most a footprint's ground may rise and fall. */
-    static final int MAX_STEP = 2;
+    /** The most a footprint's ground may rise and fall: the builders level up to this much. */
+    static final int MAX_LEVEL = 5;
     /** Search spacing and how many spots one search tries. */
     static final int STRIDE = 3, TRIES = 600;
 
@@ -94,7 +96,8 @@ public final class Sites {
 
     /**
      * Turns to try, best first: the one that sets the plan's front ({@code orientation}, Millénaire's 0 north, 1 east,
-     * 2 south, 3 west, read as such) facing the hall, then the others.
+     * 2 south, 3 west) facing the hall, then the others. The reading is checked against the converted plans (#2519):
+     * their door points (his path starts) lie on the side the code names, {@code tools/millenaire/test_convert.py}.
      */
     static List<Rotation> facing(int[] at, BlockPos hall, int orientation) {
         int dx = hall.getX() - at[0], dz = hall.getZ() - at[1];
@@ -124,12 +127,14 @@ public final class Sites {
     }
 
     /**
-     * The y of the first open block over the footprint's ground (its most common height), or empty when the ground
-     * rises and falls more than {@link #MAX_STEP}, is under water, or is not loaded.
+     * The level a footprint is built at: the y of the first open block over its ground, the median over its columns
+     * (the least earth to move), or empty when the ground rises and falls more than {@link #MAX_LEVEL}, is under water,
+     * or is not loaded.
      */
     static Optional<Integer> level(ServerLevel level, Rect r) {
         int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
-        java.util.Map<Integer, Integer> counts = new java.util.HashMap<>();
+        int[] heights = new int[(r.x1() - r.x0()) * (r.z1() - r.z0())];
+        int n = 0;
         for (int x = r.x0(); x < r.x1(); x++) {
             for (int z = r.z0(); z < r.z1(); z++) {
                 if (!level.isLoaded(new BlockPos(x, 0, z))) return Optional.empty();
@@ -139,10 +144,12 @@ public final class Sites {
                 }
                 lo = Math.min(lo, y);
                 hi = Math.max(hi, y);
-                if (hi - lo > MAX_STEP) return Optional.empty();
-                counts.merge(y, 1, Integer::sum);
+                if (hi - lo > MAX_LEVEL) return Optional.empty();
+                heights[n++] = y;
             }
         }
-        return counts.entrySet().stream().max(java.util.Map.Entry.comparingByValue()).map(java.util.Map.Entry::getKey);
+        if (n == 0) return Optional.empty();
+        Arrays.sort(heights, 0, n);
+        return Optional.of(heights[n / 2]);
     }
 }

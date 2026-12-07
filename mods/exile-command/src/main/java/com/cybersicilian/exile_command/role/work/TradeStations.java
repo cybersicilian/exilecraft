@@ -20,7 +20,8 @@ import net.minecraft.world.level.Level;
  * station in their town trains (a smith at a forge, a cook at a pot) works it in the work phase as a station hand would,
  * unhired and unpaid (it is their own trade), and while one did real work there today the trade makes no abstract
  * daily figure ({@link RealWork}). A town with no such station keeps the figure (never leave a hole). Stations are found
- * by a scan around the town's centre, cached per town and skill; each is held by one tradesperson at a time.
+ * by a scan around the town's centre, and by the work spots of the buildings it raised (#2519), cached per town and
+ * skill; each is held by one tradesperson at a time.
  */
 public final class TradeStations {
     /** How far from the town's centre stations are looked for, across and up or down. */
@@ -75,6 +76,16 @@ public final class TradeStations {
                     BlockPos p = m.immutable();
                     if (!CoreWork.stationSkill(level, p).filter(skill::equals).isPresent()) continue;
                     if (CommonsRoles.townCenter(level, p).filter(center::equals).isPresent()) out.add(p);
+                }
+            }
+        }
+        // Stations by the work spots of buildings the town raised from blueprints (#2519), however far out they stand.
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
+            for (BlockPos w : com.cybersicilian.exile_command.compat.CommonsTowns.workSpots(level, center)) {
+                for (BlockPos p : BlockPos.betweenClosed(w.offset(-1, -1, -1), w.offset(1, 1, 1))) {
+                    if (!level.hasChunkAt(p) || !CoreWork.isStation(level, p)) continue;
+                    BlockPos q = p.immutable();
+                    if (!out.contains(q) && CoreWork.stationSkill(level, q).filter(skill::equals).isPresent()) out.add(q);
                 }
             }
         }

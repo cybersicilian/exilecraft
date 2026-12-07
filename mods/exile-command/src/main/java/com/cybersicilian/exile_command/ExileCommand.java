@@ -46,6 +46,8 @@ public final class ExileCommand {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_command.post.Posts::onTick);
         com.cybersicilian.exile_command.role.RolesInit.init(modBus, NeoForge.EVENT_BUS);
         com.cybersicilian.exile_command.squad.SquadsInit.init(modBus, NeoForge.EVENT_BUS);
+        // Stall points of the buildings towns raise from blueprints, for shopkeepers in towns with no Market Hall (#2519).
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.CommonsTowns.installStalls();
         // A worker's current work goal on its look-at card (#2517), through Core's LookLines.
         if (net.neoforged.fml.ModList.get().isLoaded("exile_core")) com.cybersicilian.exile_command.compat.CoreLook.register();
     }

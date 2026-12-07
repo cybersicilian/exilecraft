@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.room.RoomsAt;
 import com.cybersicilian.exile_commons.town.DayPlan;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.Optional;
+import java.util.function.BiFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
@@ -12,13 +13,20 @@ import net.minecraft.server.level.ServerLevel;
  * The town's Market Hall (#677): an enclosed room typed {@link RoomType#MARKET_HALL} (its fixture is a Trading Post).
  * Exile Compat records it when a post is placed or opened in one ({@link #record}); the daily step forgets it once
  * the room stops being a hall ({@link #check}). At the market hour a townsperson who keeps shop stands in it
- * ({@link #anchor}), so the hall is where the town trades.
+ * ({@link #anchor}), so the hall is where the town trades. A town with no hall trades at its buildings' stalls
+ * ({@link #stalls}).
  */
 public final class MarketHalls {
     /** How far from the hall's fixture a shopkeeper strays at market time: close enough to stay inside its walls. */
     public static final int ROAM = 2;
     /** Blocks around the hall that must be loaded to judge it (the room scan's reach). */
     public static final int SCAN_REACH = 16;
+
+    /**
+     * Where a shopkeeper keeps a stall of their own trade in a town with no Market Hall, if anywhere: Exile Command sets
+     * it to the stall points of the buildings its towns raise from blueprints (#2519). Empty by default.
+     */
+    public static volatile BiFunction<SettlementData.Town, Townsperson, Optional<BlockPos>> stalls = (town, person) -> Optional.empty();
 
     private MarketHalls() {}
 
@@ -42,10 +50,13 @@ public final class MarketHalls {
         }
     }
 
-    /** Where a townsperson stands now: the hall at the market hour for one who keeps shop, else empty. */
+    /**
+     * Where a townsperson stands now: at the market hour, for one who keeps shop, the hall, else a stall of their trade
+     * ({@link #stalls}); otherwise empty.
+     */
     static Optional<BlockPos> anchor(DayPlan.Phase phase, SettlementData.Town town, Townsperson person) {
-        if (phase != DayPlan.Phase.MARKET || town.marketHall == null || !keepsShop(person)) return Optional.empty();
-        return Optional.of(town.marketHall);
+        if (phase != DayPlan.Phase.MARKET || !keepsShop(person)) return Optional.empty();
+        return town.marketHall != null ? Optional.of(town.marketHall) : stalls.apply(town, person);
     }
 
     /** A specialist, or a worker whose trade the town knows (the ones a stall or a post lists). */

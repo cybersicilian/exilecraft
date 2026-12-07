@@ -13,6 +13,8 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -22,7 +24,7 @@ import net.minecraft.world.level.saveddata.SavedData;
  * hold. The town's menders raise it from the stores, after the repairs ({@link DamageLedger}); nothing is set free, and
  * a plan whose block the stores lack waits for it. Saved with the dimension and shared by every commander, so a plan
  * outlasts the view that made it. A spot someone fills by hand, or builds over, is struck off by the mender who comes
- * to it.
+ * to it. A plan for air is one for taking down ({@link #planClear}): a town's builder clearing a site (#2519).
  */
 public final class PlanBook extends GapBook {
     private static final String NAME = "exile_command_plans";
@@ -91,6 +93,30 @@ public final class PlanBook extends GapBook {
         if (!buildable(state) || size() >= CAP) return false;
         if (!level.isLoaded(pos) || !level.getBlockState(pos).canBeReplaced() || DamageLedger.get(level).at(pos).isPresent()) return false;
         return put(new Gap(pos.immutable(), state, level.getGameTime()));
+    }
+
+    /**
+     * Whether a builder may take down what stands at {@code pos} (#2519): something there, not a fluid, nothing with an
+     * inventory (a chest is emptied by hand), and breakable.
+     */
+    public static boolean clearable(ServerLevel level, BlockPos pos, BlockState s) {
+        return !s.isAir() && !(s.getBlock() instanceof LiquidBlock) && !s.hasBlockEntity() && s.getDestroySpeed(level, pos) >= 0;
+    }
+
+    /**
+     * Plans taking down what stands at {@code pos} (#2519): a plan for air, which a mender walks to and takes into the
+     * stores, drops and all. True when it was planned; false when the book is full, the spot is already waiting, or
+     * what stands there is not {@link #clearable}.
+     */
+    public boolean planClear(ServerLevel level, BlockPos pos) {
+        if (size() >= CAP || !level.isLoaded(pos) || !clearable(level, pos, level.getBlockState(pos))) return false;
+        if (DamageLedger.get(level).at(pos).isPresent()) return false;
+        return put(new Gap(pos.immutable(), Blocks.AIR.defaultBlockState(), level.getGameTime()));
+    }
+
+    /** Whether the plan at {@code pos} is one for taking down. */
+    public boolean clearing(BlockPos pos) {
+        return at(pos).filter(g -> g.state().isAir()).isPresent();
     }
 
     /** Strikes off the plans at {@code spots}; returns how many there were. */

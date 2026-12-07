@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.SplittableRandom;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -66,7 +67,11 @@ public final class TownGrowth {
             }
             if (!level.isLoaded(site.origin)) continue;
             int before = w.cursor, out = w.outstanding.size();
-            if (w.stage == 0 && w.cursor == 0 && w.outstanding.isEmpty()) BuildWork.prepare(level, site, job.get());
+            if (!w.grounded) {
+                w.grounded = BuildWork.groundwork(level, site, w, job.get());
+                if (w.grounded || w.outstanding.size() != out) changed = true;
+                if (!w.grounded) continue;
+            }
             if (BuildWork.advance(level, site, w, job.get())) {
                 BuildWork.finish(site, w, job.get());
                 it.remove();
@@ -89,7 +94,7 @@ public final class TownGrowth {
             t.layout = l.get().id();
         }
         Blueprints.Layout layout = bps.layout(t.layout).orElseThrow();
-        Map<ResourceLocation, Long> stock = CoreStores.contents(level, town.hall(), STORES);
+        Map<ResourceLocation, Long> stock = stores(level, t, town.hall());
         Map<Item, Integer> claims = claims(level, t);
         VillageGrowth.Purse purse = (stage, afterClaims) -> lacking(level, stage, stock, afterClaims ? claims : Map.of()).isEmpty();
         SplittableRandom rng = new SplittableRandom(now ^ town.id().getLeastSignificantBits());
@@ -117,6 +122,23 @@ public final class TownGrowth {
         }
         t.growth.placed(id);
         book.start(t, bp.get().id(), v.get().name(), at.get().origin(), at.get().rotation());
+    }
+
+    /**
+     * What the town's stores hold, by item: those within {@link #STORES} of the hall, and the containers at its raised
+     * buildings' store points beyond that (#2519), each counted once.
+     */
+    static Map<ResourceLocation, Long> stores(ServerLevel level, TownBuilds.Town t, BlockPos hall) {
+        Map<ResourceLocation, Long> out = new HashMap<>(CoreStores.contents(level, hall, STORES));
+        java.util.Set<Long> seen = new java.util.HashSet<>();
+        for (SitePoints.At p : SitePoints.of(t, SitePoints.STORES)) {
+            BlockPos q = p.pos();
+            boolean nearHall = Math.abs(q.getX() - hall.getX()) <= STORES && Math.abs(q.getY() - hall.getY()) <= STORES
+                    && Math.abs(q.getZ() - hall.getZ()) <= STORES;
+            if (nearHall || !seen.add(q.asLong()) || !level.isLoaded(q)) continue;
+            CoreStores.contentsAt(level, q).forEach((item, n) -> out.merge(item, n, Long::sum));
+        }
+        return out;
     }
 
     /** What the works under way still owe the stores, by item (their reservations). */
@@ -152,10 +174,10 @@ public final class TownGrowth {
      * What a town's growth waits on, by item: the pending project's lack plus what its works under way still owe and
      * its stores don't hold. A hook for the errand lane (Asks, #2279) to ask for building goods; nothing here posts it.
      */
-    public static Map<Item, Integer> wanted(ServerLevel level, UUID town, net.minecraft.core.BlockPos hall) {
+    public static Map<Item, Integer> wanted(ServerLevel level, UUID town, BlockPos hall) {
         Optional<TownBuilds.Town> t = TownBuilds.get(level).existing(town);
         if (t.isEmpty()) return Map.of();
-        Map<ResourceLocation, Long> stock = CoreStores.contents(level, hall, STORES);
+        Map<ResourceLocation, Long> stock = stores(level, t.get(), hall);
         Map<Item, Integer> claims = claims(level, t.get());
         Map<Item, Integer> out = new HashMap<>();
         claims.forEach((item, n) -> {

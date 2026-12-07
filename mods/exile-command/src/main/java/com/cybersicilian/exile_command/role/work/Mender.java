@@ -24,7 +24,8 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 /**
  * Puts back what mobs, explosions and fire took out of the town ({@link DamageLedger}), then raises what commanders
  * planned from the post ({@link PlanBook}): walks to the store near the gap that holds the block, takes it there,
- * carries it to the gap in hand and sets it. A gap someone else has since filled is struck off. Nothing is set
+ * carries it to the gap in hand and sets it. A plan for air (a town's builder clearing its site, #2519) it walks to and
+ * takes down into the stores. A gap someone else has since filled is struck off. Nothing is set
  * without its block from the stores.
  */
 public final class Mender extends Work {
@@ -66,8 +67,10 @@ public final class Mender extends Work {
         List<GapBook.Gap> near = from.within(mob.blockPosition(), RANGE);
         for (GapBook.Gap d : near.subList(0, Math.min(LOOK, near.size()))) {
             BlockState now = level.getBlockState(d.pos());
-            if (now.equals(d.state()) || !now.canBeReplaced()) {
-                from.clear(d.pos()); // already there, or something else stands there now
+            boolean done = d.state().isAir() ? !PlanBook.clearable(level, d.pos(), now) // a take-down: gone, or not ours to take
+                    : now.equals(d.state()) || !now.canBeReplaced(); // already there, or something else stands there now
+            if (done) {
+                from.clear(d.pos());
                 continue;
             }
             if (upperWaitingOnLower(from, d)) continue;
@@ -102,7 +105,7 @@ public final class Mender extends Work {
     }
 
     private static boolean upperWaitingOnLower(GapBook from, GapBook.Gap d) {
-        return d.cost() == Items.AIR && from.at(d.pos().below()).isPresent();
+        return !d.state().isAir() && d.cost() == Items.AIR && from.at(d.pos().below()).isPresent();
     }
 
     @Override
@@ -124,6 +127,11 @@ public final class Mender extends Work {
             return true;
         }
         if (!walk(job.pos(), 3.0)) return true;
+        if (job.state().isAir()) {
+            takeDown(level, job);
+            job = null;
+            return false;
+        }
         place(level, job);
         BlockState s = job.state();
         if (s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER) {
@@ -142,6 +150,23 @@ public final class Mender extends Work {
             level.playSound(null, d.pos(), sound.getPlaceSound(), SoundSource.BLOCKS, sound.getVolume(), sound.getPitch());
             mob.swing(InteractionHand.MAIN_HAND);
             if (book instanceof PlanBook plans) plans.drawer(d.pos()).ifPresent(by -> Commanding.planRaised(level, by));
+        }
+        book.clear(d.pos());
+    }
+
+    /**
+     * Takes down what a plan for air names (a town's builder clearing its site, #2519): its drops, as mining would give
+     * them, go into the stores near it, and what doesn't fit falls there.
+     */
+    private void takeDown(ServerLevel level, GapBook.Gap d) {
+        BlockState now = level.getBlockState(d.pos());
+        if (PlanBook.clearable(level, d.pos(), now)) {
+            for (ItemStack drop : net.minecraft.world.level.block.Block.getDrops(now, level, d.pos(), null, mob, ItemStack.EMPTY)) {
+                ItemStack rest = CoreStores.put(level, d.pos(), STORES, drop);
+                if (!rest.isEmpty()) net.minecraft.world.level.block.Block.popResource(level, d.pos(), rest);
+            }
+            level.destroyBlock(d.pos(), false, mob);
+            mob.swing(InteractionHand.MAIN_HAND);
         }
         book.clear(d.pos());
     }

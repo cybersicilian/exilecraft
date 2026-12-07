@@ -93,6 +93,11 @@ public final class Blueprints implements VillageGrowth.Catalogue {
         return Optional.ofNullable(blueprints.get(id));
     }
 
+    /** Every loaded blueprint. */
+    public Collection<Blueprint> all() {
+        return blueprints.values();
+    }
+
     public Optional<Blueprint> get(String id) {
         ResourceLocation rl = ResourceLocation.tryParse(id);
         return rl == null ? Optional.empty() : get(rl);

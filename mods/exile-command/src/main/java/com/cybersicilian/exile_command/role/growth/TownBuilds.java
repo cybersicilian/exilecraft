@@ -66,6 +66,8 @@ public final class TownBuilds extends SavedData {
         public final Set<Long> outstanding = new HashSet<>();
         /** Steps that could not be planned (the spot taken by something the builder may not move). */
         public int skipped;
+        /** Whether its site's ground is ready: cleared, and for a new site levelled ({@code BuildWork.groundwork}, #2519). */
+        public boolean grounded;
 
         Work(String site, int stage) {
             this.site = site;
@@ -153,6 +155,7 @@ public final class TownBuilds extends SavedData {
                 wt.putInt("stage", w.stage);
                 wt.putInt("cursor", w.cursor);
                 wt.putInt("skipped", w.skipped);
+                wt.putBoolean("grounded", w.grounded);
                 wt.put("outstanding", new LongArrayTag(w.outstanding.stream().mapToLong(Long::longValue).toArray()));
                 works.add(wt);
             }
@@ -191,6 +194,8 @@ public final class TownBuilds extends SavedData {
                 Work work = new Work(w.getString("site"), w.getInt("stage"));
                 work.cursor = w.getInt("cursor");
                 work.skipped = w.getInt("skipped");
+                // A work saved before ground work (#2519) that had begun its steps stands on its ground already.
+                work.grounded = w.contains("grounded") ? w.getBoolean("grounded") : work.cursor > 0;
                 for (long p : w.getLongArray("outstanding")) work.outstanding.add(p);
                 if (t.sites.containsKey(work.site)) t.works.put(work.site, work);
             }
