@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-21 problems, 93 roads: 40 built, 19 wired, 34 designed, 0 hole. 0 errors, 0 notes against the principle.
+21 problems, 93 roads: 41 built, 19 wired, 33 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -18,7 +18,7 @@ not the answers: anything that meets a problem's test solves it.
 | 5 | aether-fall | alchemy, build, gear, husbandry (4/2) | 4 of 4 |  |
 | 5 | the-deep | alchemy, build, gear, knowledge, tech (5/2) | 0 of 7 |  |
 | 6 | deep-dark | fight, gear, stealth, tech (4/2) | 4 of 5 |  |
-| 6 | muffling | build, gear (2/2) | 0 of 2 |  |
+| 6 | otherside-floor | build, knowledge (2/2) | 1 of 2 |  |
 | 7 | renewables | husbandry, people, tech (3/3) | 3 of 3 |  |
 | 7 | smog | alchemy, husbandry, knowledge, tech (4/3) | 0 of 4 |  |
 | 7 | wither | fight, magic, summon, tech (4/3) | 3 of 4 |  |
@@ -150,16 +150,16 @@ Get through the Deep Dark and past the Warden.
 | tech | watch and lure it with machines | The radar's pulse lights the Warden through the walls; a brass speaker draws it off. | `create_things_and_misc:sculk_gadgets` | ● built |
 | fight | kill it | Kill it. | `minecraft:bosses` | ● built |
 
-## Act 6: muffling
+## Act 6: otherside-floor
 
-Keep your hearing through a long stay in the sculk: sounds fade and footsteps go quiet.
+Cross the Otherside's floor: sculk jaws bite from the ground, geysers erupt and tendrils grab (Ian, 2026-12-06: this replaces sculk muffling and its ear-cups, #1079).
 
-**Test:** time spent near sculk (the exposure table's muffling dose)
+**Test:** stepping on ground that bites, as Deeper and Darker ships it (no dose, no exposure table)
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| gear | wear tuned ear-cups | Amethyst-tuned ear-cups restore hearing while worn. | `exile_core:body` | ○ designed #1079 |
-| build | clear a quiet camp | Clear or wall off the sculk around a camp, so the dose falls while you rest. | `minecraft:building` | ○ designed #1079 |
+| knowledge | read the floor | Read which ground is safe before crossing it: jaws, geysers and tendrils show their tells. | `deeperdarker:otherside` | ● built #1079 |
+| build | pave a path | Lay a path of placed blocks across the bad ground, and leave it for the party. | `minecraft:building` | ○ designed #1079 |
 
 ## Act 7: renewables
 

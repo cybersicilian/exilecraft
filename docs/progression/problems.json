@@ -222,13 +222,13 @@
       "notes": "Pressure sickness, the Deep's turned upward (#1608): a soft gate that slows and drains stamina, never kills, and airs out below 600. Wrought bodies never take it."
     },
     {
-      "id": "muffling",
+      "id": "otherside-floor",
       "act": 6,
-      "problem": "Keep your hearing through a long stay in the sculk: sounds fade and footsteps go quiet.",
-      "test": "time spent near sculk (the exposure table's muffling dose)",
+      "problem": "Cross the Otherside's floor: sculk jaws bite from the ground, geysers erupt and tendrils grab (Ian, 2026-12-06: this replaces sculk muffling and its ear-cups, #1079).",
+      "test": "stepping on ground that bites, as Deeper and Darker ships it (no dose, no exposure table)",
       "roads": [
-        {"lens": "gear", "how": "Amethyst-tuned ear-cups restore hearing while worn.", "verb": "wear tuned ear-cups", "by": ["exile_core:body"], "status": "designed", "issue": "#1079"},
-        {"lens": "build", "how": "Clear or wall off the sculk around a camp, so the dose falls while you rest.", "verb": "clear a quiet camp", "by": ["minecraft:building"], "status": "designed", "issue": "#1079"}
+        {"lens": "knowledge", "how": "Read which ground is safe before crossing it: jaws, geysers and tendrils show their tells.", "verb": "read the floor", "by": ["deeperdarker:otherside"], "status": "built", "issue": "#1079"},
+        {"lens": "build", "how": "Lay a path of placed blocks across the bad ground, and leave it for the party.", "verb": "pave a path", "by": ["minecraft:building"], "status": "designed", "issue": "#1079"}
       ]
     },
     {
