@@ -101,6 +101,13 @@
       "hint": "exile_core.hint.process.cooks_table",
       "kit": "cooks_kitchen",
       "steps": 4,
+      "lit": {
+        "blocked": 2,
+        "load:ingredients": 3,
+        "stroke": 3,
+        "wait": 3,
+        "take": 4
+      },
       "tests": [
         "CooksTableWorkGameTest"
       ]

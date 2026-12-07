@@ -81,6 +81,9 @@
         "assembly"
       ],
       "steps": 4,
+      "lit": {
+        "stroke": 3
+      },
       "tests": [
         "ForgeGameTest",
         "ForgeHeatGameTest"

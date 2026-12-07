@@ -68,6 +68,12 @@
         "recipe_rack"
       ],
       "steps": 4,
+      "lit": {
+        "blocked": 2,
+        "load:ingredient": 2,
+        "stroke": 3,
+        "take": 3
+      },
       "tests": [
         "StumpCutGameTest",
         "StumpWorkGameTest",
@@ -219,6 +225,11 @@
         "assembly"
       ],
       "steps": 5,
+      "lit": {
+        "load:metal": 4,
+        "wait": 5,
+        "take": 5
+      },
       "tests": [
         "CrucibleGameTest",
         "CopperCastingGameTest"
@@ -244,6 +255,9 @@
         "larder"
       ],
       "steps": 3,
+      "lit": {
+        "load:water": 1
+      },
       "tests": [
         "SaltPanGameTest"
       ]

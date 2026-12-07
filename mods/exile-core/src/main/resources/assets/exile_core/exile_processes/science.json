@@ -23,6 +23,12 @@
         "defence"
       ],
       "steps": 4,
+      "lit": {
+        "blocked": 2,
+        "load:ingredients": 2,
+        "stroke": 3,
+        "take": 4
+      },
       "tests": [
         "LabGameTest",
         "ChemistryReagentsGameTest"

@@ -58,7 +58,8 @@ A process counts as met when its card's text key is in the Diary (the card has s
 
 ## Still to come
 
-- **Live step lit**: landed for the blast furnace, kiln, pit kiln and cauldron (`lit`, #2542). Every other process with
-  a station or a `Tell` needs only its `lit` map.
+- **Live step lit**: landed for the blast furnace, kiln, pit kiln, cauldron, cook's table, crucible (through its
+  moulds), crafting stump, salt pan, forge (the workpiece) and lab (`lit`, #2542). The others have no block that says
+  a next step yet (no station, or a `Tell` with a dial only); a process gets its `lit` map once one does.
 - **Why-marks** on refusals (layer 1, #2540) and the **next-step mark at rest** (layer 2, #2541) have landed.
 - **Ponder scenes** (layer 5, #2544) should follow the registry's step order.

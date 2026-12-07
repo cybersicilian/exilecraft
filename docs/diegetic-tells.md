@@ -102,7 +102,9 @@ current one gold) and says only that step in words; the lit step holds when the 
 (`HintCards.Card.relight`). **Stuck rule:** `cue/Stuck` counts refusals per player, and the third equal `Why` at one
 block within 60 s stands that block's cards again, as H does (`HowTo.stuck`). The cauldron, which is no station, now
 says its next step itself (`Tell.next()`: water, ingredient, paddle, bottle). Lit maps so far: blast furnace, kiln, pit
-kiln, cauldron. Still open on #2542: a look in game, and `lit` maps for the other processes.
+kiln, cauldron, cook's table, crucible (its moulds), crafting stump, salt pan, forge workpiece and lab; the other
+processes have no block that says a next step yet. Still open on #2542: a look in game, and the cauldron's
+pump-the-bellows step on a draught, which the cauldron doesn't report (it shows the paddle step).
 
 ## Layer 4, landed (2026-12-07, not compiled)
 
