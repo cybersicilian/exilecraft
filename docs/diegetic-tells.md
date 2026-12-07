@@ -1,6 +1,6 @@
 # Diegetic tells: clearer without leaving the world
 
-**Status: decided by Ian (2026-12-06), to build:** layer 1 [#2540](https://github.com/cybersicilian/exilecraft/issues/2540), 2 [#2541](https://github.com/cybersicilian/exilecraft/issues/2541), 3 [#2542](https://github.com/cybersicilian/exilecraft/issues/2542), 4 [#2543](https://github.com/cybersicilian/exilecraft/issues/2543). Mockup: [media/gui/diegetic-tells-mock.html](media/gui/diegetic-tells-mock.html)
+**Status: decided by Ian (2026-12-06), to build:** layer 1 [#2540](https://github.com/cybersicilian/exilecraft/issues/2540), 2 [#2541](https://github.com/cybersicilian/exilecraft/issues/2541), 3 [#2542](https://github.com/cybersicilian/exilecraft/issues/2542), 4 [#2543](https://github.com/cybersicilian/exilecraft/issues/2543), Ponder scenes (layer 5) [#2544](https://github.com/cybersicilian/exilecraft/issues/2544). Mockup: [media/gui/diegetic-tells-mock.html](media/gui/diegetic-tells-mock.html)
 (render: [diegetic-tells-mock.jpg](media/gui/diegetic-tells-mock.jpg)).
 
 Ian, 2026-12-06: "For all the diegetic processes we need a clearer way to communicate information while still
@@ -78,9 +78,9 @@ a process gets an animated Ponder scene, the deep explanation behind the four qu
 - **What a scene shows:** the process built in miniature and worked step by step, in the same order and with the same
   step icons as the card's step strip (layer 3), so the card and the scene teach one sequence. Each why-mark the process
   can give shows once in the scene, where it would happen (the crucible knocked with `HEAT` on a cold fire).
-- **How it opens:** Ponder's own key, W. Held over the item on any screen (Ponder's stock "Hold W"), held while looking
-  at the block in the world, or held while its process card stands (the card's foot reads `H again · W watch`). The
-  Ledger's Craft chapter lists every scene.
+- **How it opens:** on a screen, Ponder's stock "hold W" over the item. In the world W walks, so the How-to key does
+  it: tap H stands the cards again (as now), **hold H** while looking at the block, or while its card stands, opens its
+  scene (the card's foot reads `H again · hold H watch`). The Ledger's Craft chapter lists every scene.
 - **Look:** Ponder's screen as it is for now; a Dusk skin is a later pass.
 - **Code:** one client `PonderPlugin` in Exile Core (`compat/ponder/ExilePonderPlugin`), registered only when Ponder is
   loaded; it already compiles against Ponder (the `createPonder` task in `mods/exile-core/build.gradle`). Scenes are
