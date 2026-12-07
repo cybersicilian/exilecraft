@@ -2,9 +2,11 @@ package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.recipes.Patterns;
 import java.lang.reflect.Method;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -60,6 +62,19 @@ public final class MachineRuns {
     public static void rolled(RecipeHolder<?> holder) {
         BlockEntity be = TICKING.get();
         if (be != null) ranHolder(be, holder);
+    }
+
+    /**
+     * Whether the machine ticking on this thread may run {@code holder} (#2570): a crafting recipe only once the
+     * machine's owner knows its pattern ({@link Patterns#machineMay}). Nothing ticking (a call from outside a machine's
+     * tick) or a client: yes.
+     */
+    public static boolean mayRun(RecipeHolder<?> holder) {
+        BlockEntity be = TICKING.get();
+        if (be == null || !(be.getLevel() instanceof ServerLevel level)) return true;
+        BlockEntity owned = owned(level, be);
+        UUID owner = owned == null ? null : owned.getData(CompatAttachments.MACHINE_OWNER);
+        return Patterns.machineMay(level, be.getBlockPos(), owner, holder);
     }
 
     /** The machine {@code be} finished the recipe {@code holder} names: its owner's first run of it pays. */

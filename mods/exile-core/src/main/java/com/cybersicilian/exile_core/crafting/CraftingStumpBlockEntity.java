@@ -489,6 +489,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             if (dish) { /* Cooking.dishCooked trained it */ }
             else if (n == 0) ExileXp.awardFirst(player, trains, xp, key);
             else ExileXp.award(player, trains, xp);
+            com.cybersicilian.exile_core.recipes.Patterns.handCrafted(player, h.id(), trains);   // toward its pattern (#2570)
             made++;
         }
         if (made == 0) {

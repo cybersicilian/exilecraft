@@ -868,6 +868,8 @@
   "exile_core.hint.form.vampire.cured": "You are no longer a vampire.",
   "exile_core.hint.form.lich.gained": "You are a lich. You no longer eat or drink; only your home sets your XP.",
   "exile_core.hint.recipe_skill": "Some recipes need a skill level. Below it they fail, or break the result. Each skill's page in the Ledger lists them.",
+  "exile_core.hint.pattern_learned": "You know this recipe's pattern now. A mechanical crafter you placed can make it.",
+  "exile_core.hint.pattern_unknown": "Your crafter can't make this yet. Make it by hand a few times first (fewer with skill).",
   "exile_core.hint.first_log": "A log. Use a knife on the top of a log, set down or still standing, and it becomes a crafting stump. A knife is a blade knapped from flint or another hard stone, held bare. Keep the bark strip it peels: hides and bindings need bark.",
   "exile_core.hint.first_stump": "A crafting stump. Use items on the top's cells to lay a recipe out; an empty hand takes a cell back. Then use the side to craft; sneak for a batch. With no recipe laid out, the side stands up its recipe cards. Sneak-use a bare outer cell to buy it. Two planks make sticks; crossed planks and sticks make a pattern.",
   "exile_core.hint.first_work_crate": "A Work Crate. Set it against a station; it takes nothing until it touches one. Use the arrow board on its side to turn it: down for in, up for out. Use an item on the lid's board to set a sample: haulers keep an in crate stocked with it, and an out crate by a crafting station makes it. Hoppers and Create fill in crates and empty out crates.",
