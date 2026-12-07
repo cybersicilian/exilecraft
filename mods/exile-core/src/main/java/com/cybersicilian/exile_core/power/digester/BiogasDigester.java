@@ -1,0 +1,217 @@
+package com.cybersicilian.exile_core.power.digester;
+
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.food.ExileFood;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import java.util.List;
+import java.util.Optional;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+/**
+ * The formed biogas digester (#2356, docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 4, the Mill
+ * era. Its verb: rot manure, scraps and sludge into methane, a gas held as a fluid, for burners and engines. A sealed
+ * iron tank, 3x3 and 4 high ({@code exile/multiblocks/biogas_digester.json}), whose three working parts are kept real
+ * blocks, so hoppers, funnels and pipes reach them with no code of the digester's:
+ *
+ * <ul>
+ *   <li><b>Feed hatch</b> (a barrel on the roof): put night soil, rot or anything that composts in it.</li>
+ *   <li><b>Gas dome</b> (a Create fluid tank on the roof): the methane collects in it; pipes draw it off.</li>
+ *   <li><b>Sludge outlet</b> (a barrel at the foot): the digested sludge leaves as bone meal.</li>
+ *   <li><b>Tank</b> (the iron shell): an empty hand reads the load. <b>Valve</b> (front, eye height, the controller):
+ *       the plate, load, gas and the next digestion; it opens the panel ({@link DigesterPanel}).</li>
+ * </ul>
+ * Every {@link #CYCLE_TICKS} (shortened by speed upgrades) the tank draws feed from the hatch up to its load
+ * ({@link #LOAD} units times the capacity upgrades), then digests a unit (more with jobs upgrades) into gas in the dome
+ * and sludge, as {@link DigesterFeed} says. A full dome or a full outlet stops it. Without ChemLib's methane it makes
+ * nothing. Unformed, the hatch, dome and outlet stand as they were with what they hold; the load in the tank is lost.
+ */
+public final class BiogasDigester implements FormedBehaviour, MachinePanelSource {
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "biogas_digester");
+    static final String HATCH = "hatch", DOME = "dome", OUTLET = "outlet", TANK = "tank", VALVE = "valve";
+    /** Base ticks between digestions: twenty seconds, before upgrades. */
+    static final int CYCLE_TICKS = 400;
+    static final int CHECK_TICKS = 20;
+    /** Units of feed the tank holds, before capacity upgrades. */
+    static final int LOAD = 64;
+    static final String NEXT = "next", PERIOD = "period", LOAD_TAG = "load", SLUDGE = "sludge";
+    static final BiogasDigester INSTANCE = new BiogasDigester();
+
+    private BiogasDigester() {}
+
+    /** Registers itself on the mod bus, so {@code ExileCore} needs no line for it. */
+    @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
+    public static final class ModEvents {
+        private ModEvents() {}
+
+        @SubscribeEvent
+        public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+    }
+
+    /** What stopped (or didn't stop) a digestion: the panel's State reads the same. */
+    enum Step { DIGESTED, HELD, NO_GAS, NO_FEED, DOME_FULL, OUTLET_FULL }
+
+    @Override
+    public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
+        if (!TANK.equals(part) || !stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(m.level() instanceof ServerLevel)) return ItemInteractionResult.SUCCESS;
+        if (player instanceof ServerPlayer sp)
+            Cue.glance(sp, hit.getBlockPos(), Cue.Gauge.FILL, load(m) / Math.max(1f, loadCap(m)), new ItemStack(ExileFood.ROT.get()));
+        return ItemInteractionResult.CONSUME;
+    }
+
+    @Override
+    public boolean ticks() { return true; }
+
+    @Override
+    public void serverTick(FormedMachine m) {
+        if (!(m.level() instanceof ServerLevel level)) return;
+        long now = level.getGameTime();
+        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
+        UpgradeStats ups = MachinePanels.upgrades(m).stats();
+        int period = ups.ticks(CYCLE_TICKS);
+        m.data().putLong(NEXT, now + period);
+        m.data().putInt(PERIOD, period);
+        if (MachineSettings.running(m)) cycle(m, level, ups.jobs());
+        m.changed();
+    }
+
+    /** One digestion: draw feed from the hatch, then digest up to {@code jobs} units into the dome and the outlet. */
+    static Step cycle(FormedMachine m, ServerLevel level, int jobs) {
+        intake(m, level);
+        DigesterFeed.Spec spec = DigesterFeed.Spec.of(ID);
+        float load = load(m);
+        int units = Math.min((int) Math.floor(load), Math.max(1, jobs));
+        if (units < 1) return Step.NO_FEED;
+        Optional<FluidStack> gas = spec.gas(units * spec.gasPerUnit());
+        if (gas.isEmpty()) return Step.NO_GAS;
+        IFluidHandler dome = dome(m, level);
+        if (dome == null || dome.fill(gas.get(), IFluidHandler.FluidAction.SIMULATE) < gas.get().getAmount()) return Step.DOME_FULL;
+        float sludge = m.data().getFloat(SLUDGE);
+        if (sludge >= 2 * spec.unitsPerSludge() && !emptySludge(m, level, spec)) return Step.OUTLET_FULL;
+        dome.fill(gas.get(), IFluidHandler.FluidAction.EXECUTE);
+        m.data().putFloat(LOAD_TAG, load - units);
+        m.data().putFloat(SLUDGE, m.data().getFloat(SLUDGE) + units);
+        emptySludge(m, level, spec);
+        MachineRecord.add(m, units);
+        m.changed();
+        level.playSound(null, m.controllerPos(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.5f, 0.7f);
+        return Step.DIGESTED;
+    }
+
+    /** Draws feed from the hatch until the load is full; anything that won't rot stays in the hatch. */
+    static void intake(FormedMachine m, ServerLevel level) {
+        IItemHandler hatch = items(m, level, HATCH);
+        if (hatch == null) return;
+        float cap = loadCap(m), load = load(m);
+        for (int slot = 0; slot < hatch.getSlots() && load < cap; slot++) {
+            ItemStack in = hatch.getStackInSlot(slot);
+            float v = DigesterFeed.value(in);
+            if (v <= 0) continue;
+            int n = Math.min(in.getCount(), (int) Math.ceil((cap - load) / v));
+            ItemStack took = hatch.extractItem(slot, n, false);
+            load += took.getCount() * v;
+        }
+        m.data().putFloat(LOAD_TAG, Math.min(cap, load));
+    }
+
+    /** Feeds {@code stack} straight into the tank (the panel's put); how many went in. */
+    static int feed(FormedMachine m, ItemStack stack) {
+        float v = DigesterFeed.value(stack), cap = loadCap(m), load = load(m);
+        if (v <= 0 || load >= cap) return 0;
+        int n = Math.min(stack.getCount(), (int) Math.ceil((cap - load) / v));
+        stack.shrink(n);
+        m.data().putFloat(LOAD_TAG, Math.min(cap, load + n * v));
+        m.changed();
+        return n;
+    }
+
+    /** Moves whole sludge items into the outlet while they fit; false when the outlet took none it had to. */
+    private static boolean emptySludge(FormedMachine m, ServerLevel level, DigesterFeed.Spec spec) {
+        IItemHandler outlet = items(m, level, OUTLET);
+        float sludge = m.data().getFloat(SLUDGE);
+        boolean moved = false;
+        while (sludge >= spec.unitsPerSludge() && outlet != null) {
+            if (!ItemHandlerHelper.insertItemStacked(outlet, new ItemStack(spec.sludge()), false).isEmpty()) break;
+            sludge -= spec.unitsPerSludge();
+            moved = true;
+        }
+        m.data().putFloat(SLUDGE, sludge);
+        return moved || sludge < spec.unitsPerSludge();
+    }
+
+    static float load(FormedMachine m) { return m.data().getFloat(LOAD_TAG); }
+
+    /** What the tank holds: {@link #LOAD} units times the capacity upgrades. */
+    static int loadCap(FormedMachine m) { return MachinePanels.upgrades(m).stats().scaled(LOAD); }
+
+    static Optional<BlockPos> cell(FormedMachine m, String part) {
+        return m.layout().cellsOf(part).stream().findFirst().map(m::worldPos);
+    }
+
+    @Nullable
+    static IFluidHandler dome(FormedMachine m, Level level) {
+        return cell(m, DOME).map(p -> level.getCapability(Capabilities.FluidHandler.BLOCK, p, null)).orElse(null);
+    }
+
+    @Nullable
+    static IItemHandler items(FormedMachine m, Level level, String part) {
+        return cell(m, part).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+    }
+
+    @Override
+    public void formed(FormedMachine m) {
+        m.data().putLong(NEXT, m.level().getGameTime() + CYCLE_TICKS);
+        m.data().putInt(PERIOD, CYCLE_TICKS);
+    }
+
+    // ---- Panel and plate (DigesterPanel) ------------------------------------------------------------------------
+
+    @Override
+    public List<MachinePanel.Gauge> gauges(FormedMachine m) { return DigesterPanel.gauges(m); }
+
+    @Override
+    public MachinePanel.State state(FormedMachine m) { return DigesterPanel.state(m); }
+
+    @Override
+    public MachinePanel.Flow flow(FormedMachine m) { return DigesterPanel.flow(m); }
+
+    @Override
+    public List<MachineSettings.Def> settings() { return DigesterPanel.SETTINGS; }
+
+    @Override
+    public Optional<BlockPos> workCell(FormedMachine m) { return Optional.empty(); }   // it rots on its own
+
+    @Override
+    public boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
+        return DigesterPanel.act(m, player, action);
+    }
+}

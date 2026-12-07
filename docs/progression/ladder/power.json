@@ -68,7 +68,22 @@
         "exile_core:fire"
       ],
       "status": "built",
-      "notes": "Also at Act 4: transformers and steel pylons carry power 128 blocks to a second base (light_bulb high voltage, IE MV wire)."
+      "notes": "Also at Act 4: transformers and steel pylons carry power 128 blocks to a second base (light_bulb high voltage, IE MV wire).",
+      "also": [
+        {
+          "verb": "Make gas from rot: a sealed iron biogas digester turns night soil, rot and scraps into methane in its dome for burners and engines, and its sludge into bone meal.",
+          "materials": [
+            "iron"
+          ],
+          "gate": "A 3x3x4 iron tank with a barrel hatch, a Create fluid tank dome and a barrel outlet, struck with any hammer",
+          "by": [
+            "create:fluids",
+            "chemlib:elements"
+          ],
+          "status": "wired",
+          "issue": "#2356"
+        }
+      ]
     },
     "5": {
       "verb": "Burn where fire won't: in the Aether every flame is snuffed, so ambrosium is the one light and fuel there (ambrosium torches, the Incubator).",
