@@ -33,7 +33,7 @@ public final class ArtefactGameTest {
         return FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "artefact_" + name));
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "artefact")
     public static void anArtefactIsClaimedOnce(GameTestHelper h) {
         MinecraftServer server = h.getLevel().getServer();
         ResourceLocation id = fresh("once");
@@ -45,7 +45,7 @@ public final class ArtefactGameTest {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "artefact")
     public static void aLostArtefactReturnsAfterSevenDays(GameTestHelper h) {
         MinecraftServer server = h.getLevel().getServer();
         ResourceLocation id = fresh("lost");
@@ -60,7 +60,7 @@ public final class ArtefactGameTest {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "artefact")
     public static void theSweepClaimsPendingAndRemovesCopies(GameTestHelper h) {
         MinecraftServer server = h.getLevel().getServer();
         ServerPlayer p = player(h, "sweep");
