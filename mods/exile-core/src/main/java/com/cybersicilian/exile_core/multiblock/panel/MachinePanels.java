@@ -12,7 +12,6 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
-import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.work.Workables;
 import java.util.ArrayList;
@@ -20,7 +19,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -305,12 +303,8 @@ public final class MachinePanels {
             fitted.add(new MachinePanel.Fitted(new ItemStack(machine.level().getBlockState(p).getBlock()), figure(f.upgrade().effect()),
                     Component.translatableWithFallback("exile_core.machine.upgrade." + kind, kind)));
         }
-        List<Integer> cores = new ArrayList<>();
-        for (BlockPos p : machine.footprint()) {
-            OptionalInt q = UpgradeTable.INSTANCE.coreQuality(machine.level().getBlockState(p));
-            if (q.isPresent()) cores.add(q.getAsInt());
-        }
-        int grade = UpgradeSearch.coreQuality(cores, UpgradeSearch.quality(spec.act()));
+        // the grade the search used (#2602): the machine's act lifted by its cores' acts, not their reach
+        int grade = machine.level() instanceof ServerLevel level ? MachineUpgrades.grade(level, machine.footprint(), spec.act()) : spec.act();
         return new MachinePanel.Upgrades(fitted, r.open().size(), spec.slots(), grade);
     }
 
