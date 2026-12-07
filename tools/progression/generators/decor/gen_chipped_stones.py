@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Chipped groups for the stones Chipped has no group for (#2506, decor.csv mechanic:chipped_our_stones).
+
+    python3 tools/progression/generators/decor/gen_chipped_stones.py           # write
+    python3 tools/progression/generators/decor/gen_chipped_stones.py --check   # fail if stale or a member is unknown
+
+The vanilla work blocks are cut, so the stonecutter no longer turns a palette stone into its cut, brick and pillar
+looks; a Chipped table does (any bench, like the looks groups). Each stone below gets one item tag
+`chipped:exile/stone/<stone>` holding its full-block looks (raw, cut, polished, bricks, small bricks, layered, pillar,
+Bits 'n' Bobs tiles), and one bench recipe (data/chipped/recipe/exile/stones.json) lists every group. Slabs, stairs
+and walls stay crafted from their block. Our own stones (Foundry, forge, petrified wood, chalk) keep their groups in
+their mods (exile_frontier, exile_wilderness: data/<mod>/tags/item/chipped/); the vanilla stones keep Chipped's own.
+
+Members come from the naming rules below. With the content index (pack-run/content-index, or EXILE_INDEX) a member
+the pack does not have is dropped, and one in c:hidden_from_recipe_viewers is never written; without the index the
+rules are written as they are, each entry `required: false` so a missing block never breaks the tag.
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+DP = ROOT / "datapacks/exile-progression/data"
+TAGS = DP / "chipped/tags/item/exile/stone"
+RECIPE = DP / "chipped/recipe/exile/stones.json"
+HIDDEN = DP / "c/tags/item/hidden_from_recipe_viewers.json"
+INDEX = Path(os.environ.get("EXILE_INDEX", ROOT / "pack-run/content-index"))
+COND = [{"type": "neoforge:mod_loaded", "modid": "chipped"}]
+
+# Create's palette (create:<s>, cut, polished cut, cut bricks, small bricks, layered, pillar) and Bits 'n' Bobs' tiles.
+PALETTE = ["{ns}:{s}", "{ns}:cut_{s}", "{ns}:polished_cut_{s}", "{ns}:cut_{s}_bricks", "{ns}:small_{s}_bricks",
+           "{ns}:layered_{s}", "{ns}:{s}_pillar"]
+STONES = {
+    "asurine": ("create", True), "crimsite": ("create", True), "limestone": ("create", True),
+    "ochrum": ("create", True), "scorchia": ("create", True), "scoria": ("create", True),
+    "veridium": ("create", True),
+    "gabbro": ("dndecor", False), "dolomite": ("dndecor", False),   # Design n' Decor's palette stones
+    "breccia": ("dndesires", False),                                # Create: Dreams & Desires'
+}
+
+
+def known_items() -> set[str] | None:
+    files = glob.glob(str(INDEX / "*.json"))
+    if not files:
+        return None
+    out: set[str] = set()
+    for f in files:
+        try:
+            items = json.load(open(f, encoding="utf-8")).get("items") or []
+        except (OSError, ValueError):
+            continue
+        out.update(i if isinstance(i, str) else i.get("id", "") for i in items)
+    return out
+
+
+def hidden() -> set[str]:
+    values = json.load(open(HIDDEN, encoding="utf-8"))["values"]
+    return {v if isinstance(v, str) else v["id"] for v in values}
+
+
+def groups() -> dict[str, list[str]]:
+    have, gone = known_items(), hidden()
+    out = {}
+    for stone, (ns, tiles) in STONES.items():
+        ids = [p.format(ns=ns, s=stone) for p in PALETTE] + ([f"bits_n_bobs:{stone}_tiles"] if tiles else [])
+        out[stone] = [i for i in ids if i not in gone and (have is None or i in have)]
+    return out
+
+
+def files() -> dict[Path, dict]:
+    out: dict[Path, dict] = {}
+    for stone, ids in groups().items():
+        if len(ids) < 2:
+            continue   # one look is no group
+        out[TAGS / f"{stone}.json"] = {"values": [{"id": i, "required": False} for i in ids]}
+    out[RECIPE] = {"neoforge:conditions": COND, "type": "chipped:workbench",
+                   "ingredients": [{"tag": f"chipped:exile/stone/{p.stem}"} for p in sorted(out) if p != RECIPE]}
+    return out
+
+
+def main() -> int:
+    check = "--check" in sys.argv
+    stale = []
+    for path, doc in files().items():
+        text = json.dumps(doc, indent=2) + "\n"
+        if check:
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
+                stale.append(str(path.relative_to(ROOT)))
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+    n = sum(len(v) for v in groups().values())
+    print(f"{len(STONES)} stones, {n} looks; {len(stale)} stale")
+    for s in stale:
+        print("  stale:", s)
+    return 1 if stale else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

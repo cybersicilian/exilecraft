@@ -6,7 +6,7 @@
 
 tools/pollution/emitters.csv holds every block that smokes or scrubs: id, per_minute (negative scrubs), when
 (`prop=a|b` pairs joined by `;`, the block state the row needs), working (`true`: counts only while a work probe says
-the block entity runs: OritechCompat, CreateCompat, IeSmoke) and why. Each namespace gets one file; a file for another
+the block entity runs: OritechCompat, CreateCompat, IeSmoke, EndoflameSmoke) and why. Each namespace gets one file; a file for another
 mod `requires` it, so it is skipped when that mod is absent. pollution.json keeps only the model's params and the
 absorbers.
 

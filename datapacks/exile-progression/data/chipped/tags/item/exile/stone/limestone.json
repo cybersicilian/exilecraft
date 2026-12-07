@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "create:limestone",
+      "required": false
+    },
+    {
+      "id": "create:cut_limestone",
+      "required": false
+    },
+    {
+      "id": "create:polished_cut_limestone",
+      "required": false
+    },
+    {
+      "id": "create:cut_limestone_bricks",
+      "required": false
+    },
+    {
+      "id": "create:small_limestone_bricks",
+      "required": false
+    },
+    {
+      "id": "create:layered_limestone",
+      "required": false
+    },
+    {
+      "id": "create:limestone_pillar",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:limestone_tiles",
+      "required": false
+    }
+  ]
+}

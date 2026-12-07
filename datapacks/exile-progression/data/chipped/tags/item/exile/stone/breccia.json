@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "dndesires:breccia",
+      "required": false
+    },
+    {
+      "id": "dndesires:cut_breccia",
+      "required": false
+    },
+    {
+      "id": "dndesires:polished_cut_breccia",
+      "required": false
+    },
+    {
+      "id": "dndesires:cut_breccia_bricks",
+      "required": false
+    },
+    {
+      "id": "dndesires:small_breccia_bricks",
+      "required": false
+    },
+    {
+      "id": "dndesires:layered_breccia",
+      "required": false
+    },
+    {
+      "id": "dndesires:breccia_pillar",
+      "required": false
+    }
+  ]
+}

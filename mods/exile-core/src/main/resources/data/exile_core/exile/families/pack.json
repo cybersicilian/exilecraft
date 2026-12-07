@@ -7343,7 +7343,10 @@
               "item": "create:cut_asurine_wall"
             },
             "chisel_variants": {
-              "open": "#88"
+              "item": "create:polished_cut_asurine",
+              "tags": [
+                "chipped:exile/stone/asurine"
+              ]
             },
             "create_cut": {
               "item": "create:cut_asurine"
@@ -7392,7 +7395,10 @@
               "item": "create:cut_crimsite_wall"
             },
             "chisel_variants": {
-              "open": "#88"
+              "item": "create:polished_cut_crimsite",
+              "tags": [
+                "chipped:exile/stone/crimsite"
+              ]
             },
             "create_cut": {
               "item": "create:cut_crimsite"
@@ -7441,7 +7447,10 @@
               "item": "create:cut_limestone_wall"
             },
             "chisel_variants": {
-              "open": "#88"
+              "item": "create:polished_cut_limestone",
+              "tags": [
+                "chipped:exile/stone/limestone"
+              ]
             },
             "create_cut": {
               "item": "create:cut_limestone"
@@ -7490,7 +7499,10 @@
               "item": "create:cut_ochrum_wall"
             },
             "chisel_variants": {
-              "open": "#88"
+              "item": "create:polished_cut_ochrum",
+              "tags": [
+                "chipped:exile/stone/ochrum"
+              ]
             },
             "create_cut": {
               "item": "create:cut_ochrum"
@@ -7539,7 +7551,10 @@
               "item": "create:cut_scorchia_wall"
             },
             "chisel_variants": {
-              "open": "#88"
+              "item": "create:polished_cut_scorchia",
+              "tags": [
+                "chipped:exile/stone/scorchia"
+              ]
             },
             "create_cut": {
               "item": "create:cut_scorchia"
@@ -7588,7 +7603,10 @@
               "item": "create:cut_scoria_wall"
             },
             "chisel_variants": {
-              "open": "#88"
+              "item": "create:polished_cut_scoria",
+              "tags": [
+                "chipped:exile/stone/scoria"
+              ]
             },
             "create_cut": {
               "item": "create:cut_scoria"
@@ -7637,7 +7655,10 @@
               "item": "create:cut_veridium_wall"
             },
             "chisel_variants": {
-              "open": "#88"
+              "item": "create:polished_cut_veridium",
+              "tags": [
+                "chipped:exile/stone/veridium"
+              ]
             },
             "create_cut": {
               "item": "create:cut_veridium"

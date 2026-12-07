@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "create:veridium",
+      "required": false
+    },
+    {
+      "id": "create:cut_veridium",
+      "required": false
+    },
+    {
+      "id": "create:polished_cut_veridium",
+      "required": false
+    },
+    {
+      "id": "create:cut_veridium_bricks",
+      "required": false
+    },
+    {
+      "id": "create:small_veridium_bricks",
+      "required": false
+    },
+    {
+      "id": "create:layered_veridium",
+      "required": false
+    },
+    {
+      "id": "create:veridium_pillar",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:veridium_tiles",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "dndecor:dolomite",
+      "required": false
+    },
+    {
+      "id": "dndecor:cut_dolomite",
+      "required": false
+    },
+    {
+      "id": "dndecor:polished_cut_dolomite",
+      "required": false
+    },
+    {
+      "id": "dndecor:cut_dolomite_bricks",
+      "required": false
+    },
+    {
+      "id": "dndecor:small_dolomite_bricks",
+      "required": false
+    },
+    {
+      "id": "dndecor:layered_dolomite",
+      "required": false
+    },
+    {
+      "id": "dndecor:dolomite_pillar",
+      "required": false
+    }
+  ]
+}
