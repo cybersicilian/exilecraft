@@ -7935,3 +7935,13 @@ The guard and law code already have what these three need, so each became a lean
   - Mule: chested pack animals you ride or lead aren't searched.
   - Hidden Compartment: the pack's last slot is never searched.
   - Rum Run: at night aboard a boat, a town's guards neither stop nor shadow you.
+
+## Bosses to Act 4, slice 1 (2026-12-07, agent defaults, #2297, #2578-#2581)
+
+- **Mossback Engine health 1400** (solo base), between the Matriarch (1150) and the Keeper (1650); the plan's 222 predates the yardstick. Attack damage 9, the burrow's blow (40%). **Ooze Regent 900**, damage 5 (the Settle, 25%). **Thrummother 1050**, damage 7 (a charge, 30%); the plan's 160 predates the yardstick.
+- **A root is struggled free with three crouch presses, not jumps**: the server never sees a jump press from a rooted player. An ally's hit on the vine still frees you, and it lets go on its own after 3 seconds. Other road: a jump key packet.
+- **Until each arena is built, the spawn egg wakes the boss anywhere and the arena's centre is where it woke.** The Mossback's piers are any column of `exile_frontier:mossback_footings`. The Thrummother's danced spoke is drawn on the floor in particles as she turns, standing in for the Royal Chamber's dial (#2580).
+- **The Ooze's nucleus refuses a blow from anyone not inside**, so a lucky line through the gel from outside never reaches it (`OozeRegentEntity.hurtPart`).
+- **The Thrummother's glow flashes by swelling her glow bones** until the renderer drives the glow layer's alpha (#2581).
+- **The Ooze Regent drops no coins yet**: the plan's "30-40 copper" doesn't match the coin value the Mossback's table uses; to settle in #2579.
+

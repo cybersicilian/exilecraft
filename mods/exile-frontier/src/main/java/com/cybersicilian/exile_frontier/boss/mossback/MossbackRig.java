@@ -123,6 +123,13 @@ final class MossbackRig {
             Map.entry("burn_off", Holder.direct(SoundEvents.BLAZE_SHOOT)),
             Map.entry("exhaust", Holder.direct(SoundEvents.FIRE_EXTINGUISH)),
             Map.entry("brake", Holder.direct(SoundEvents.ANVIL_PLACE)),
+            Map.entry("cog_toss", Holder.direct(SoundEvents.CHAIN_PLACE)),
+            Map.entry("cog_bounce", Holder.direct(SoundEvents.COPPER_PLACE)),
+            Map.entry("cog_hit", Holder.direct(SoundEvents.COPPER_HIT)),
+            Map.entry("cog_stop", Holder.direct(SoundEvents.COPPER_FALL)),
+            Map.entry("gyre_spin", Holder.direct(SoundEvents.GRINDSTONE_USE)),
+            Map.entry("crank", Holder.direct(SoundEvents.CHAIN_HIT)),
+            Map.entry("socket", Holder.direct(SoundEvents.COPPER_PLACE)),
             Map.entry("death", Holder.direct(SoundEvents.IRON_GOLEM_DEATH)));
 
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {

@@ -1,9 +1,14 @@
 # The Mossback Engine
 
 **Rung / act / level band:** rung 3, Act 3, levels 20-28. **Fight:** 2.5 to 3 minutes, 2 phases
-(a third in Dissonant). **Status:** slice 1 built, not yet compiled or seen in a game (2026-12-07, `boss/mossback/`, #2297): the
-burrow verb, cogvines and the root rule, slams, stamp, plough, exhaust, the Burn-off, reset, loot and four GameTests;
-the spawn egg wakes it anywhere. The shrine, plinth summon, cog toss and Gyre are #2578.
+(a third in Dissonant). **Status:** slices 1 and 2 built, not yet compiled or seen in a game (2026-12-07,
+`boss/mossback/`). Slice 1 (#2297): the burrow verb, cogvines and the root rule, slams, stamp, plough, exhaust, the
+Burn-off, reset, loot and four GameTests. Slice 2 (#2578): the shrine (`tools/structures/mossback_shrine.py`, the
+`mossback_shrine` jigsaw structure), the heart plinth and its mound (`MossbackPlinthBlockEntity`, `MossbackMound`), the
+cog toss with its own projectile (`MossbackCogToss`, `MossbackCog`), Dissonant's Gyre (`MossbackGyre`) and four more
+GameTests (`MossbackShrineGameTest`). A spawn egg still wakes one anywhere. Still open in #2578: the vents, the burrow
+crushing placed blocks, the Burn-off's burrow to the plinth, Hollow's arch walls and the arena block guard; the
+rolling plates are #2052; the cog's model, the plinth's and tile's art and the sounds are the art follow-up.
 **Signature verb:** lead its burrow: aim the Engine's tunnelling charge so it ploughs the cogvines out by the root and
 breaks itself on the footings of the shrine's piers.
 
@@ -41,6 +46,11 @@ than opening it, #1326; it was a brass hand, an Act 1 part) (use each on the pli
 `Cue.want` ghost). Then turn the frame with a Create hand crank for 3 seconds. The shaft spins, a line of gears in the
 floor lights up from the plinth to the mound, and over 100 ticks the mound blows its whistles, heaves itself out of the
 ground and unrolls (the wake, with no attacks).
+*Built (#2578):* the crank is Create's hand crank worked on the plinth (held use, 60 ticks); the frame reads the
+parts by item tags (`exile_frontier:mossback/cogwheels`, `/shafts`, `/cranks`, and `#c:ingots/bronze`), so Exile
+Frontier needs no Create code. The gear line shows as sparks along the floor. The plinth heaps the mound 12 blocks
+along its `facing` whenever no Engine is awake and nobody is within 30 blocks; a reset sends the Engine back to sleep
+there (it is removed and the mound heaped again), so a retry is a fresh wake.
 Everyone within 30 blocks of the plinth when the wake ends sets the group size the boss health scales to.
 
 **Shape (all in blocks, the plinth is 0,0).**

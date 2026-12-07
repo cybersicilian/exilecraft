@@ -1457,5 +1457,7 @@
   "subtitles.exile_frontier.boss.tolling_ring.the_hour": "Tolling Ring's Last Hour",
   "subtitles.exile_frontier.boss.tolling_ring.star_fall": "Star whistles overhead",
   "subtitles.exile_frontier.boss.tolling_ring.line_contract": "Toll line grinds in",
-  "subtitles.exile_frontier.boss.tolling_ring.peal": "Peal rings past the line"
+  "subtitles.exile_frontier.boss.tolling_ring.peal": "Peal rings past the line",
+  "block.exile_frontier.mossback_plinth": "Heart Plinth",
+  "entity.exile_frontier.mossback_cog": "Tossed Cog"
 }

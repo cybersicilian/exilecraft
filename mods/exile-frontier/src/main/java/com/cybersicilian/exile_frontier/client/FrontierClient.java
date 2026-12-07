@@ -58,6 +58,8 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.MOSSBACK_ENGINE.get(), c -> new BossGeoRenderer<>(c, new MossbackEngineGeoModel(), 2.0F));
         event.registerEntityRenderer(FrontierRegistries.SELENARCH.get(), c -> new BossGeoRenderer<>(c, new SelenarchGeoModel(), 3.0F));
         event.registerEntityRenderer(FrontierRegistries.SELENARCH_SLAB.get(), c -> new BossShotRenderer<>(c, "selenarch_slab"));
+        event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.MOSSBACK_COG.get(),
+                c -> new BossShotRenderer<>(c, "mossback_cog"));
         event.registerEntityRenderer(FrontierRegistries.MATRIARCH_SHARD.get(), c -> new BossShotRenderer<>(c, "matriarch_shard"));
         event.registerEntityRenderer(FrontierRegistries.MATRIARCH_GLOB.get(), c -> new BossShotRenderer<>(c, "matriarch_glob"));
         event.registerEntityRenderer(FrontierRegistries.EGG_SAC.get(), c -> new BossGeoRenderer<>(c,

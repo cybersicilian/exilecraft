@@ -28,12 +28,15 @@ import org.jetbrains.annotations.Nullable;
  *   <li>Phase 2, Burned clean: the <b>Hot Burrow</b> twice, the <b>Double Slam</b> (its second impact sows a ring), the
  *   <b>Exhaust Breath</b> on a player who lingers behind it.</li>
  * </ul>
- * Not yet (later slices, each with its issue): the Cog Toss (its cog flies as its own projectile, #2065), the vent
- * cycle and Hollow's arch walls (the shrine, #2297), Dissonant's Gyre and rolling plates (#2052).
+ * Both phases: the <b>Cog Toss</b> ({@link MossbackCogToss}), one cog, two from phase 2. Dissonant's phase 3, "Thrown
+ * gear": hot burrows every {@link #THROWN_EVERY} and the <b>Gyre</b> ({@link MossbackGyre}).
+ * Not yet (later slices, each with its issue): the vent cycle and Hollow's arch walls (#2578), Dissonant's rolling
+ * plates (#2052).
  */
 final class MossbackAttacks {
     static final int BURROW_EVERY = 200, HOT_EVERY = 180, STAMP_EVERY = 240, STAMP_AFTER_BURROW = 120, SLAM_COOLDOWN = 60,
-            DOUBLE_COOLDOWN = 80, EXHAUST_COOLDOWN = 100, EXHAUST_LINGER = 20, PLOUGH_DELAY = 30, DOCK = 100;
+            DOUBLE_COOLDOWN = 80, EXHAUST_COOLDOWN = 100, EXHAUST_LINGER = 20, PLOUGH_DELAY = 30, DOCK = 100,
+            THROWN_EVERY = 140;
     static final int SLAM_TELL = MossbackRig.SLAM_IMPACT, STAMP_TELL = MossbackRig.STAMP_IMPACT, EXHAUST_TELL = MossbackRig.EXHAUST_BLOW,
             EXHAUST_LASTS = 20;
     /** Weights of its attack damage: the burrow is the unit (40%). */
@@ -49,9 +52,26 @@ final class MossbackAttacks {
     private int burrowIn = 60, stampIn = 100, slamIn, doubleIn, exhaustIn, ploughIn = -1, dockIn = -1, exhaustLeft;
     private float exhaustYaw;
     private final Map<UUID, Integer> behind = new HashMap<>();
+    private final MossbackCogToss cogs;
+    private final MossbackGyre gyre;
 
     MossbackAttacks(MossbackEngineEntity engine) {
         this.engine = engine;
+        this.cogs = new MossbackCogToss(engine);
+        this.gyre = new MossbackGyre(engine);
+    }
+
+    MossbackCogToss cogs() {
+        return cogs;
+    }
+
+    MossbackGyre gyre() {
+        return gyre;
+    }
+
+    /** The hot burrow's cadence: quicker once the heart overspins (Dissonant's phase 3). */
+    private int hotEvery() {
+        return engine.phase() >= 3 ? THROWN_EVERY : HOT_EVERY;
     }
 
     /** True while it sits docked on the plinth (the Burn-off). */
@@ -76,7 +96,7 @@ final class MossbackAttacks {
             Player p = nearestSprouts();
             if (p != null && admit(p, MossbackBurrow.DIG + MossbackBurrow.LOCK)) {
                 engine.burrow().start(level, p, engine.phase() >= 2);
-                burrowIn = engine.phase() >= 2 ? HOT_EVERY : BURROW_EVERY;
+                burrowIn = engine.phase() >= 2 ? hotEvery() : BURROW_EVERY;
                 return;
             }
         }
@@ -86,11 +106,12 @@ final class MossbackAttacks {
             Player p = burrowTarget(players);
             if (p != null && admit(p, MossbackBurrow.DIG + MossbackBurrow.LOCK)) {
                 engine.burrow().start(level, p, engine.phase() >= 2);
-                burrowIn = engine.phase() >= 2 ? HOT_EVERY : BURROW_EVERY;
+                burrowIn = engine.phase() >= 2 ? hotEvery() : BURROW_EVERY;
                 stampIn = Math.min(stampIn, STAMP_AFTER_BURROW);
                 return;
             }
         }
+        if (engine.phase() >= 3 && gyre.due(level)) return;
         if (engine.phase() >= 2 && exhaustIn <= 0 && exhaust(level, players)) return;
         Player front = inFront(players);
         if (front != null) {
@@ -103,7 +124,11 @@ final class MossbackAttacks {
                 return;
             }
         }
-        if (stampIn <= 0 && admit(null, STAMP_TELL)) stamp(level);
+        if (stampIn <= 0 && admit(null, STAMP_TELL)) {
+            stamp(level);
+            return;
+        }
+        cogs.tick(level, players);
     }
 
     private boolean admit(@Nullable Player p, int tell) {
@@ -246,6 +271,7 @@ final class MossbackAttacks {
     /** Phase 2 begins: it drops whatever it does and makes for the plinth. */
     void burnOff(ServerLevel level) {
         engine.burrow().stop();
+        gyre.stop();
         exhaustLeft = 0;
         ploughIn = -1;
         engine.director().clear();

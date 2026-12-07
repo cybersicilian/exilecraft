@@ -41,13 +41,14 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * burrow</b> ({@link MossbackBurrow}), so it ploughs the cogvines ({@link MossbackVines}) out by the root and breaks
  * itself on a pier's footing, flipped with its heart to the sky.
  *
- * <p>Phases: Moss-backed (to {@link #BURN_OFF}), the Burn-off, Burned clean; Dissonant marks a third at
- * {@link #THROWN_GEAR} (its Gyre and rolling plates are a later slice, #2052). Attacks in {@link MossbackAttacks};
- * rig, parts and clips in {@link MossbackRig}.
+ * <p>Phases: Moss-backed (to {@link #BURN_OFF}), the Burn-off, Burned clean; Dissonant adds "Thrown gear" at
+ * {@link #THROWN_GEAR}, with its Gyre ({@link MossbackGyre}; the rolling plates are #2052). Attacks in
+ * {@link MossbackAttacks}; rig, parts and clips in {@link MossbackRig}.
  *
- * <p>Slice 1 (#2297): until the shrine is built, the spawn egg wakes it anywhere and the arena's centre is where it
- * woke; piers are any column of shrine stone ({@link MossbackBurrow#FOOTINGS}) a test or a builder stands up. The
- * shrine, the plinth summon, the cog toss and the Gyre are slice 2 (#2578).
+ * <p>Its home is the Mossback shrine (#2578): the heart plinth ({@link MossbackPlinthBlockEntity}) wakes it out of its
+ * mound and is the arena's centre, and a reset puts it back to sleep in the mound ({@link #fromShrine}). A spawn egg
+ * still wakes one anywhere, the arena's centre where it woke and its piers any column of shrine stone
+ * ({@link MossbackBurrow#FOOTINGS}); that one resets where it stands.
  */
 public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/mossback_engine";
@@ -71,6 +72,8 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     private final MossbackBurrow burrow = new MossbackBurrow(this);
     private final MossbackAttacks attacks = new MossbackAttacks(this);
     private int empty;
+    /** The heart plinth that woke it, or null for one a spawn egg made. */
+    private @Nullable BlockPos plinth;
 
     public MossbackEngineEntity(EntityType<? extends MossbackEngineEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
@@ -145,7 +148,13 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     }
 
     boolean busy() {
-        return windingUp() || burrow.running() || attacks.docking();
+        return windingUp() || burrow.running() || attacks.docking() || attacks.gyre().running();
+    }
+
+    /** Woken by the heart plinth at {@code at}: the plinth is the arena's centre, and a reset puts it back to sleep. */
+    void fromShrine(BlockPos at) {
+        plinth = at.immutable();
+        arena.setCentre(plinth);
     }
 
     boolean hollow() {
@@ -199,12 +208,17 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         setStance(Stance.WALK);
     }
 
+    /** GameTests: Dissonant's phase 3 without the fight before it. */
+    void thrownGearForTest() {
+        setPhase(3);
+    }
+
     // ---- its fight ----
 
     /** Under the floor nothing reaches it; only its whistles show. */
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return burrow.buried() || super.isInvulnerableTo(source);
+        return burrow.buried() || attacks.gyre().buried() || super.isInvulnerableTo(source);
     }
 
     @Override
@@ -230,6 +244,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         if (revealing()) return;
         vines.tick(level);
         burrow.tick(level);
+        attacks.gyre().tick(level);
         if (resetIfEmpty(level)) return;
         if (!busy()) phases(level);
         attacks.tick(level);
@@ -242,6 +257,8 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
 
     private Stance stanceNow() {
         if (attacks.docking()) return Stance.DOCKING;
+        Stance g = attacks.gyre().stance();
+        if (g != null) return g;
         Stance s = burrow.stance();
         return s != null ? s : Stance.WALK;
     }
@@ -278,13 +295,20 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     }
 
     private boolean resetIfEmpty(ServerLevel level) {
-        empty = players(PRESENT).isEmpty() ? empty + 1 : 0;
+        // A blow under way finishes first: the count runs only while it stands idle with nobody near.
+        if (!players(PRESENT).isEmpty()) empty = 0;
+        else if (!busy()) empty++;
         if (empty < RESET) return false;
         empty = 0;
         burrow.stop();
+        attacks.gyre().stop();
         burrow.restore(level);
         vines.clear(level);
         director().clear();
+        if (plinth != null) {
+            discard(); // back to sleep: the plinth heaps its mound again and the crank wakes it anew
+            return true;
+        }
         setHealth(getMaxHealth());
         Vec3 c = centre();
         setPos(c.x, c.y, c.z);
@@ -318,6 +342,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     public void die(DamageSource source) {
         super.die(source);
         burrow.stop();
+        attacks.gyre().stop();
         if (level() instanceof ServerLevel server) {
             vines.clear(server);
             burrow.restore(server);
@@ -359,6 +384,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         arena.save(tag);
         vines.save(tag);
         attacks.save(tag);
+        if (plinth != null) tag.putLong("Plinth", plinth.asLong());
     }
 
     @Override
@@ -367,6 +393,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         arena.load(tag);
         vines.load(tag);
         attacks.load(tag);
+        plinth = tag.contains("Plinth") ? BlockPos.of(tag.getLong("Plinth")) : null;
         setNoGravity(false); // a burrow is not saved: it surfaces on load
     }
 

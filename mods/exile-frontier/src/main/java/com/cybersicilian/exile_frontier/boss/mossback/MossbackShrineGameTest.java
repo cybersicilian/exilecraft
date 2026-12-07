@@ -1,0 +1,154 @@
+package com.cybersicilian.exile_frontier.boss.mossback;
+
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
+import com.cybersicilian.exile_frontier.gametest.TestEnd;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestSequence;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * The Mossback shrine's slice (#2578), headless: the plinth heaps its mound with nobody near, and once fitted a crank
+ * worked on it for {@link MossbackPlinthBlockEntity#CRANK} ticks wakes the Engine out of that mound, the plinth its
+ * arena's centre; a tossed cog is its own projectile that bounces {@link MossbackCog#BOUNCES} times and stops at a wall;
+ * the Gyre buries it for its laps and brings it up where it started; and every new blow's tell is 20 ticks or more.
+ */
+@GameTestHolder(ExileFrontier.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class MossbackShrineGameTest {
+    private MossbackShrineGameTest() {
+    }
+
+    /** The rung's least tell (05-mossback-engine.md § Attacks). */
+    private static final int LEAST_TELL = 20;
+
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "mossback_tells")
+    public static void tellsAreFair(GameTestHelper helper) {
+        helper.assertTrue(MossbackCogToss.TELL >= LEAST_TELL, "the cog toss reads in " + MossbackCogToss.TELL + " ticks");
+        helper.assertTrue(MossbackGyre.SPIN >= LEAST_TELL, "the gyre's spin is " + MossbackGyre.SPIN + " ticks");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 300, batch = "mossback_plinth")
+    public static void crankWakesItFromTheMound(GameTestHelper helper) {
+        Floor floor = Floor.lay(helper);
+        BlockPos plinthAt = floor.centre();
+        ServerLevel level = floor.level();
+        level.setBlock(plinthAt, MossbackRegistry.MOSSBACK_PLINTH.get().defaultBlockState()
+                .setValue(MossbackPlinthBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
+        MossbackPlinthBlockEntity plinth = (MossbackPlinthBlockEntity) level.getBlockEntity(plinthAt);
+        helper.assertTrue(plinth != null, "the plinth has no frame");
+        BlockPos home = plinth.home();
+        GameTestSequence run = helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(MossbackMound.stands(level, home), "the mound was never heaped"))
+                .thenExecute(() -> {
+                    helper.assertTrue(plinth.awake(level) == null, "an Engine woke unbidden");
+                    plinth.fitAll();
+                });
+        for (int i = 0; i <= MossbackPlinthBlockEntity.CRANK / 4; i++) {
+            run = run.thenExecute(() -> plinth.turn(level, level.getGameTime())).thenIdle(4);
+        }
+        run.thenExecute(() -> {
+            MossbackEngineEntity engine = plinth.awake(level);
+            helper.assertTrue(engine != null, "the crank woke nothing");
+            helper.assertFalse(MossbackMound.stands(level, home), "it woke and left its mound standing");
+            helper.assertTrue(engine.blockPosition().closerThan(home, 2.0), "it woke away from its mound");
+            helper.assertTrue(engine.nearCentre(Vec3.atBottomCenterOf(plinthAt), 0.5), "its arena is not the plinth's");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "mossback_cog")
+    public static void cogBouncesToTheWall(GameTestHelper helper) {
+        Floor floor = Floor.lay(helper);
+        ServerLevel level = floor.level();
+        MossbackEngineEntity engine = floor.engine();
+        BlockPos wall = floor.centre().offset(0, 0, 18);
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int y = 0; y < 3; y++) level.setBlock(wall.offset(dx, y, 0), Blocks.TUFF_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        Vec3 from = Vec3.atBottomCenterOf(floor.centre()).add(0.0, 0.6, 3.5);
+        MossbackCog cog = MossbackCog.flick(level, engine, from, new Vec3(0.0, 0.0, 1.0));
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(cog.bounces() >= MossbackCog.BOUNCES,
+                        "it bounced " + cog.bounces() + " times"))
+                .thenWaitUntil(() -> helper.assertTrue(cog.isRemoved(), "it never stopped"))
+                .thenExecute(() -> helper.assertTrue(cog.getZ() < wall.getZ(), "it went through the wall"))
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "mossback_gyre")
+    public static void gyreLapsUnderTheFloor(GameTestHelper helper) {
+        Floor floor = Floor.lay(helper);
+        ServerLevel level = floor.level();
+        MossbackEngineEntity engine = floor.engine();
+        engine.moveTo(engine.getX() + 10.0, engine.getY(), engine.getZ(), 0.0F, 0.0F);
+        helper.startSequence()
+                .thenExecute(() -> {
+                    engine.wakeForTest();
+                    engine.thrownGearForTest();
+                    engine.attacks().gyre().start(level);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(engine.attacks().gyre().buried(), "it never dug in"))
+                .thenExecute(() -> helper.assertTrue(engine.isInvulnerableTo(engine.damageSources().generic()),
+                        "under the floor, it can be hurt"))
+                .thenWaitUntil(() -> helper.assertFalse(engine.attacks().gyre().running(), "it never came up"))
+                .thenExecute(() -> {
+                    Vec3 c = Vec3.atBottomCenterOf(floor.centre());
+                    double r = Math.hypot(engine.getX() - c.x, engine.getZ() - c.z);
+                    helper.assertTrue(Math.abs(r - MossbackGyre.RADIUS) < 1.0, "it came up " + r + " from the centre");
+                    helper.assertTrue(engine.getX() > c.x + MossbackGyre.RADIUS - 1.0, "it came up away from where it started");
+                })
+                .thenSucceed();
+    }
+
+    /** A stone floor 21 blocks round the test's centre, its chunks held, an Engine (asleep) on it. */
+    private record Floor(GameTestHelper helper, ServerLevel level, BlockPos centre, AABB around) {
+        static final int RADIUS = 21;
+
+        static Floor lay(GameTestHelper helper) {
+            ServerLevel level = helper.getLevel();
+            BlockPos centre = helper.absolutePos(new BlockPos(1, 2, 1));
+            ChunkHold hold = ChunkHold.around(level, new ChunkPos(centre), 2);
+            for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-RADIUS, -1, -RADIUS), centre.offset(RADIUS, -1, RADIUS))) {
+                level.setBlock(pos, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            Vec3 at = Vec3.atBottomCenterOf(centre);
+            AABB around = new AABB(at, at).inflate(48.0);
+            TestEnd.then(helper, () -> {
+                level.getEntitiesOfClass(MossbackEngineEntity.class, around).forEach(Entity::discard);
+                level.getEntitiesOfClass(MossbackCog.class, around).forEach(Entity::discard);
+                for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-RADIUS, -1, -RADIUS), centre.offset(RADIUS, 4, RADIUS))) {
+                    level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+                }
+                hold.release();
+            });
+            return new Floor(helper, level, centre.immutable(), around);
+        }
+
+        /** An Engine on the floor's centre, its arena centred there, asleep until the test wakes it. */
+        MossbackEngineEntity engine() {
+            MossbackEngineEntity engine = FrontierRegistries.MOSSBACK_ENGINE.get().create(level);
+            helper.assertTrue(engine != null, "no Mossback Engine made");
+            Vec3 at = Vec3.atBottomCenterOf(centre);
+            engine.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
+            engine.setCentre(centre);
+            level.addFreshEntity(engine);
+            List<MossbackEngineEntity> all = level.getEntitiesOfClass(MossbackEngineEntity.class, around);
+            helper.assertTrue(all.size() == 1, "expected one Mossback Engine, found " + all.size());
+            return engine;
+        }
+    }
+}

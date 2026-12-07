@@ -46,6 +46,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.StarStreak.register(modBus);
         com.cybersicilian.exile_frontier.foundry.BreakerLoot.register(modBus);
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
+        com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.register(modBus);
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {

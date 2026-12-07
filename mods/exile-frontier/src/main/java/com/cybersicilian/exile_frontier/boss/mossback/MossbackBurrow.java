@@ -49,6 +49,8 @@ final class MossbackBurrow {
     static final TagKey<Block> FOOTINGS = TagKey.create(Registries.BLOCK, ExileFrontier.id("mossback_footings"));
     /** A pier stands this many blocks over the floor, and spreads this far round the block struck. */
     private static final int PIER_HIGH = 6, PIER_SPAN = 2;
+    /** The heart plinth's half width round the arena's centre (3×3): no lane stops at it. */
+    private static final double PLINTH = 2.0;
 
     private enum Step { NONE, DIG, LOCK, TUNNEL, FLIPPED }
 
@@ -182,7 +184,8 @@ final class MossbackBurrow {
                 reach = d - 1.0;
                 break;
             }
-            BlockPos block = blocking(level, p, dir);
+            // The heart plinth stands a block proud of the floor, but it tunnels under it.
+            BlockPos block = engine.nearCentre(p, PLINTH) ? null : blocking(level, p, dir);
             if (block != null) {
                 footing = level.getBlockState(block).is(FOOTINGS) ? block : null;
                 reach = Math.max(0.0, d - 1.5);
