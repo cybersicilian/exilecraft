@@ -96,7 +96,7 @@ public final class DodgePerks {
         if (!NicheActs.real(p)) return;
         if (ExileSkills.has(p, BULLET_TIME) && NicheActs.rationed(p, "bullet_time", FIGHT)) bulletTime(p);
         if (e.source().getDirectEntity() instanceof Projectile shot && ExileSkills.has(p, FRIENDLY_FIRE)) friendlyFire(p, shot);
-        if (e.source().getDirectEntity() instanceof Mob bull && bull != p && !bull.getType().is(Tags.EntityTypes.BOSSES)
+        if (e.source().getDirectEntity() instanceof Mob bull && !bull.getType().is(Tags.EntityTypes.BOSSES)
                 && bull.getDeltaMovement().horizontalDistance() > CHARGING && ExileSkills.has(p, MATADOR)) matador(p, bull);
         if (!(e.source().getDirectEntity() instanceof LivingEntity foe) || foe == p || foe.getType().is(Tags.EntityTypes.BOSSES) || !NicheActs.real(p)) return;
         if (ExileSkills.has(p, TAUNT)) taunt(p, foe);
