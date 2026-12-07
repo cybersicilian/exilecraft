@@ -54,6 +54,7 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.VOHR_YM_TERAT.get(), c -> new BossGeoRenderer<>(c, new VohrYmTeratGeoModel(), 1.1F));
         event.registerEntityRenderer(FrontierRegistries.THRUMMOTHER.get(), c -> new BossGeoRenderer<>(c, new ThrummotherGeoModel(), 1.6F));
         event.registerEntityRenderer(FrontierRegistries.GUARD_DRONE.get(), c -> new BossGeoRenderer<>(c, new GuardDroneGeoModel(), 0.4F));
+        event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.thrummother.ThrumRegistry.CURTAIN.get(), NoopRenderer::new); // drawn as its bees
         event.registerEntityRenderer(FrontierRegistries.OOZE_REGENT.get(), c -> new BossGeoRenderer<>(c, new OozeRegentGeoModel(), 1.8F));
         event.registerEntityRenderer(FrontierRegistries.MOSSBACK_ENGINE.get(), c -> new BossGeoRenderer<>(c, new MossbackEngineGeoModel(), 2.0F));
         event.registerEntityRenderer(FrontierRegistries.SELENARCH.get(), c -> new BossGeoRenderer<>(c, new SelenarchGeoModel(), 3.0F));

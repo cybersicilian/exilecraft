@@ -88,7 +88,8 @@ final class ThrumRig {
             Map.entry("charge_turn", SoundEvents.HONEY_BLOCK_SLIDE), Map.entry("thrum_charge", SoundEvents.BEACON_AMBIENT),
             Map.entry("thrum", SoundEvents.BEACON_DEACTIVATE), Map.entry("pipe", SoundEvents.NOTE_BLOCK_FLUTE.value()),
             Map.entry("fan", SoundEvents.ELYTRA_FLYING), Map.entry("swarming", SoundEvents.BEEHIVE_DRIP),
-            Map.entry("wake", SoundEvents.BEEHIVE_WORK), Map.entry("death", SoundEvents.BEE_DEATH));
+            Map.entry("wake", SoundEvents.BEEHIVE_WORK), Map.entry("death", SoundEvents.BEE_DEATH),
+            Map.entry("curtain", SoundEvents.BEE_LOOP_AGGRESSIVE), Map.entry("honey", SoundEvents.HONEY_BLOCK_SLIDE));
 
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {
         SoundEvent sound = SOUND.get(name);
@@ -102,6 +103,8 @@ final class ThrumRig {
     static final DustParticleOptions SHIMMER = new DustParticleOptions(new Vector3f(0.95F, 0.75F, 0.25F), 1.4F);
     static final DustParticleOptions WAX_DUST = new DustParticleOptions(new Vector3f(0.92F, 0.85F, 0.63F), 1.5F);
     static final DustParticleOptions SPOKE = new DustParticleOptions(new Vector3f(0.81F, 0.9F, 1.0F), 1.1F);
+    /** Honey on the floor (#2581), a glisten over each flooded cell. */
+    static final DustParticleOptions HONEY = new DustParticleOptions(new Vector3f(0.95F, 0.62F, 0.12F), 1.6F);
     static final DustParticleOptions SWARM_DOT = new DustParticleOptions(new Vector3f(0.23F, 0.16F, 0.1F), 0.8F);
     private static final Map<String, ParticleOptions> FX = new ConcurrentHashMap<>();
 

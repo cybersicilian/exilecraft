@@ -4,8 +4,13 @@
 band 12-20, fought at level 18. **Fight:** 2 to 3 minutes, 2 phases (Dissonant adds a third). **Status:** slice 1
 built, not yet compiled or seen in a game (2026-12-07, `boss/thrummother/`): the dance, charge and double charge,
 Thrum, Pipe with guard drones, Fan, the Swarming's coat, reset, loot and a GameTest; the spawn egg wakes her anywhere
-and the danced spoke is drawn on the floor. The Royal Chamber is #2580; the curtain, flood, Dissonant and Hollow are
-#2581. Model, skin and clips drafted with ChatGPT and `thrummother_clips.py`.
+and the danced spoke is drawn on the floor. Slice 2 (#2581, 2026-12-07, also uncompiled): the curtain
+(`ThrumCurtains`, shown by `ThrumCurtainEntity`) turning, reversing on a pipe, its gaps and a strike's peel, dances kept
+2 spokes clear of it, the Fan aimed behind it; the Swarming's honey round band 4 and the curtain standing on spoke 0
+(`ThrumFlood`, a state of the dial with honey's slow and no jump until the chamber's wax exists); Dissonant's Cluster
+(second curtain, band 3's outer half); Hollow's lean (`ThrumHabits`); the 20-tick big-hit grace; the glow by alpha; and
+GameTests 4, 8 and 9. Still to come: the heat ball and Piping, her own sounds, particles and curtain renderer (issues
+from #2581); smoke, the comb lights' dimming and the sealed door wait for the Royal Chamber (#2580). Model, skin and clips drafted with ChatGPT and `thrummother_clips.py`.
 **Signature verb:** read her dance. The spoke she waggles along and the number of buzzes she makes say where the swarm
 will land, a second or more before the landing shows.
 

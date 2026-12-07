@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
@@ -30,7 +31,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * <p>Each test is a batch of its own (#2006): a test that passes discards every entity within a block of its small
  * "empty" structure, and the Ring hovers and orbits far past its own. Each waits for what it needs (night, a toll, a
  * sortie, phase two) rather than counting ticks, since a test's chunks can start ticking entities a few ticks late.
- * Its players, the Ring, its bells and the forced chunks are cleared when it ends, passed or failed
+ * Its players, the Ring, its bells and its chunk hold ({@link ChunkHold}) are cleared when it ends, passed or failed
  * ({@link TestEnd}), so a failure can't leave players behind for the next test's party scaling.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
@@ -201,11 +202,11 @@ public final class TollingRingGameTest {
             jumping.setOnGround(false);
             AABB around = new AABB(at, at).inflate(64.0);
             ChunkPos centre = new ChunkPos(BlockPos.containing(at));
-            forceArena(level, centre, true);
+            ChunkHold hold = ChunkHold.around(level, centre, 2); // its own ticket, never another test's forcing (#2643)
             TestEnd.then(helper, () -> {
                 level.getEntitiesOfClass(TollingBellEntity.class, around).forEach(Entity::discard);
                 level.getEntitiesOfClass(TollingRingEntity.class, around).forEach(Entity::discard);
-                forceArena(level, centre, false);
+                hold.release();
             });
             return new Arena(helper, level, grounded, jumping, around);
         }
@@ -257,14 +258,6 @@ public final class TollingRingGameTest {
             List<TollingBellEntity> out = level.getEntitiesOfClass(TollingBellEntity.class, around, b -> b.hook() == bell);
             helper.assertTrue(out.size() == 1, "expected bell " + bell + " out once, found " + out.size());
             return out.get(0);
-        }
-
-        private static void forceArena(ServerLevel level, ChunkPos centre, boolean forced) {
-            for (int dx = -2; dx <= 2; dx++) {
-                for (int dz = -2; dz <= 2; dz++) {
-                    level.setChunkForced(centre.x + dx, centre.z + dz, forced);
-                }
-            }
         }
     }
 }

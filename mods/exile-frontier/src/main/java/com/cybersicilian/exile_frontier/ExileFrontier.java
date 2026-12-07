@@ -44,6 +44,7 @@ public final class ExileFrontier {
     public ExileFrontier(IEventBus modBus, ModContainer container) {
         FrontierRegistries.register(modBus);
         com.cybersicilian.exile_frontier.boss.StarStreak.register(modBus);
+        com.cybersicilian.exile_frontier.boss.thrummother.ThrumRegistry.register(modBus); // her curtain of bees
         com.cybersicilian.exile_frontier.foundry.BreakerLoot.register(modBus);
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
         com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.register(modBus);

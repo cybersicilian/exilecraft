@@ -3,7 +3,9 @@ package com.cybersicilian.exile_frontier.boss.thrummother;
 import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.thrummother.ThrumRig.Act;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
@@ -21,10 +23,14 @@ import net.minecraft.world.phys.Vec3;
  *
  * <p>It lingers {@link #LINGER} ticks ({@link #STAY} a second inside) and flies back along the same line; touching it
  * in flight stings ({@link #FLIGHT}). She stays on the dance floor from the turn until it is back: the group's window.
+ *
+ * <p>Under phase two's curtain (#2581) a dance never lands within {@link #CURTAIN_CLEAR} spokes of where a curtain will
+ * be at landing (it turns to the nearest spoke that is clear), and its strike peels a gap in the curtain at its band.
+ * In a Hollow world it leans one spoke the way you have dodged twice ({@link ThrumHabits}).
  */
 final class ThrumDance {
     static final int SPOKES = 12, BANDS = 4, SHIMMER = 20, LINGER = 40, FLIGHT_TICKS = 10;
-    static final double BAND = 4.0, RADIUS = 3.5, SWARM_HALF = 1.2;
+    static final double BAND = 4.0, RADIUS = 3.5, SWARM_HALF = 1.2, CURTAIN_CLEAR = 2.0;
     /** Weights of her attack damage (a charge, 30%): the landing 25%, lingering 5% a second, the flight 10%. */
     static final float LAND = 25.0F / 30.0F, STAY = 5.0F / 30.0F, FLIGHT = 10.0F / 30.0F;
 
@@ -32,6 +38,8 @@ final class ThrumDance {
     private int t = -1, spoke, buzzes;
     private boolean fast;
     private final Set<UUID> stung = new HashSet<>();
+    /** Who stood in the circle as it began to shimmer, and their bearing then: their way out feeds Hollow's habits. */
+    private final Map<UUID, Double> caughtAt = new HashMap<>();
     /** Where and when (game time) the last swarm landed, and when its dance turned: the GameTest reads them. */
     private Vec3 landedAt = Vec3.ZERO;
     private long landedTick = -1, turnedTick = -1;
@@ -45,6 +53,12 @@ final class ThrumDance {
     /** The unit vector along {@code spoke}, clockwise from north (-z) seen from above. */
     static Vec3 along(int spoke) {
         double a = Math.toRadians(Math.floorMod(spoke, SPOKES) * 30.0);
+        return new Vec3(Math.sin(a), 0.0, -Math.cos(a));
+    }
+
+    /** The unit vector {@code degrees} clockwise from north: a turning curtain's arm. */
+    static Vec3 alongDegrees(double degrees) {
+        double a = Math.toRadians(degrees);
         return new Vec3(Math.sin(a), 0.0, -Math.cos(a));
     }
 
@@ -101,10 +115,26 @@ final class ThrumDance {
         return buzzes;
     }
 
-    /** A dance at {@code target}: the spoke under them and the band they stand in. */
-    void at(ServerLevel level, Player target) {
+    /**
+     * A dance at {@code target}: the spoke under them (leaned by their habit in a Hollow world) and the band they stand
+     * in, turned to the nearest spoke clear of the curtains at landing. False when no spoke is clear: no dance.
+     */
+    boolean at(ServerLevel level, Player target) {
         Vec3 c = queen.centre();
-        start(level, spokeOf(c, target.position()), bandOf(c, target.position()));
+        int band = bandOf(c, target.position());
+        int lean = queen.hollow() ? queen.habits().lean(target.getUUID()) : 0;
+        int aim = spokeOf(c, target.position()) + lean;
+        boolean two = queen.phase() >= 2;
+        int ticks = (two ? 8 : 10) + band * (two ? 6 : 8) + (two ? 10 : 12) + SHIMMER;
+        for (int off = 0; off <= SPOKES / 2; off++) {
+            for (int s : new int[] {aim + off, aim - off}) {
+                if (!queen.curtains().near(Math.floorMod(s, SPOKES), ticks, CURTAIN_CLEAR)) {
+                    start(level, s, band);
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     void start(ServerLevel level, int spoke, int buzzes) {
@@ -155,8 +185,16 @@ final class ThrumDance {
             sting(level, at);
         }
         if (t >= shimmer && t < lands()) new GroundMark(land, RADIUS, ThrumRig.SHIMMER).draw(level, (t - shimmer) / (double) SHIMMER);
+        if (t == shimmer) {
+            caughtAt.clear();
+            for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
+                if (inside(p.position(), land)) caughtAt.put(p.getUUID(), ThrumCurtains.bearing(c, p.position()));
+            }
+        }
         if (t == lands()) {
             stung.clear();
+            habits(c, land);
+            if (queen.curtains().up()) queen.curtains().peel(buzzes); // an exit through the curtain at its band
             landedAt = land;
             landedTick = level.getGameTime();
             for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
@@ -180,6 +218,17 @@ final class ThrumDance {
             sting(level, at);
         }
         if (++t > length()) t = -1;
+    }
+
+    /** Who got out of the circle, and which way round the band they went. */
+    private void habits(Vec3 c, Vec3 land) {
+        for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
+            Double then = caughtAt.get(p.getUUID());
+            if (then == null || inside(p.position(), land)) continue;
+            double moved = Mth.wrapDegrees(ThrumCurtains.bearing(c, p.position()) - then);
+            if (Math.abs(moved) > 1.0) queen.habits().exit(p.getUUID(), moved > 0 ? 1 : -1);
+        }
+        caughtAt.clear();
     }
 
     private static Vec3 flight(Vec3 from, Vec3 to, double u) {

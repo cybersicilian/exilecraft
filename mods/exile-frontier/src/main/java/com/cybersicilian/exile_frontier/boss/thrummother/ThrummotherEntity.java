@@ -9,7 +9,10 @@ import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.thrummother.ThrumRig.Act;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -44,18 +47,24 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * guards ({@link GuardDroneEntity}); her sequencer runs one tell at a time ({@link ThrumAttacks}).
  *
  * <p>At half health comes the Swarming ({@link #SWARMING}): her coat of bees covers her and takes no damage, the royal
- * cells on her back crack, the swarm boils into the dome, and she comes out of it faster.
+ * cells on her back crack, the swarm boils into the dome, honey pours round band 4 ({@link ThrumFlood}) and the
+ * curtain stands on spoke 0 ({@link ThrumCurtains}); she comes out of it faster, and the curtain turns from then on. A
+ * Dissonant world's third phase, the Cluster ({@link #CLUSTER}), stands a second curtain opposite and floods band 3's
+ * outer half; a Hollow world's queen dances where you dodged twice ({@link ThrumHabits}). No player takes two hits of
+ * 20% or more within {@link #BIG_GRACE} ticks of each other.
  *
  * <p>Slice 1: the spawn egg wakes her anywhere and the arena's centre is where she woke; the spoke she dances along is
- * drawn on the floor as she turns, standing in for the Royal Chamber's dial. The chamber, its smoke pots and honey,
- * the Uncapping Knife and the phase-two curtain are later slices (#2580, #2581).
+ * drawn on the floor as she turns, standing in for the Royal Chamber's dial. The chamber, its smoke pots, the comb
+ * lights' dimming and the Uncapping Knife are #2580; her honey is a state of the dial until then, so an egg's queen
+ * floods no one's floor.
  */
 public class ThrummotherEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/thrummother";
     static final float SWARM_AT = 0.5F;
     /** The chamber's wall (she never passes it), how far players count, the leash and the Hollow seal. */
     static final double WALL = 16.0, PRESENT = 24.0, LEASH = 16.0, SEAL = 18.0, FLOOR = 4.0;
-    static final int SWARMING = 100, RESET = 200;
+    static final int SWARMING = 100, RESET = 200, CLUSTER = 40, BIG_GRACE = 20;
+    static final float CLUSTER_AT = 0.25F, BIG_HIT = 0.2F;
 
     private static final EntityDataAccessor<Boolean> FLYING =
             SynchedEntityData.defineId(ThrummotherEntity.class, EntityDataSerializers.BOOLEAN);
@@ -67,6 +76,13 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
     private final ThrumDance dance = new ThrumDance(this);
     private final ThrumCharge charge = new ThrumCharge(this);
     private final ThrumAttacks attacks = new ThrumAttacks(this);
+    private final ThrumCurtains curtains = new ThrumCurtains(this);
+    private final ThrumFlood flood = new ThrumFlood(this);
+    private final ThrumHabits habits = new ThrumHabits();
+    /** When each player last took a hit of 20% or more from her (game time). */
+    private final Map<UUID, Long> bigHits = new HashMap<>();
+    private @Nullable Resonance.Mode testMode;
+    private int cluster = -1, clusterSpoke;
     private @Nullable Leap hop;
     private int hopTick, swarming = -1, empty, glowFor;
     private boolean woke, testing;
@@ -115,6 +131,31 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
 
     ThrumCharge charge() {
         return charge;
+    }
+
+    ThrumCurtains curtains() {
+        return curtains;
+    }
+
+    ThrumFlood flood() {
+        return flood;
+    }
+
+    ThrumHabits habits() {
+        return habits;
+    }
+
+    /** The world's Resonance, or the one a GameTest set on her. */
+    private Resonance.Mode mode() {
+        return testMode != null ? testMode : Resonance.mode(level().getServer());
+    }
+
+    boolean dissonant() {
+        return mode().compareTo(Resonance.Mode.DISSONANT) >= 0;
+    }
+
+    boolean hollow() {
+        return mode() == Resonance.Mode.HOLLOW;
     }
 
     /** Wings blurred: a charge, a flight home. */
@@ -201,9 +242,17 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         return Mth.clamp(base + (n - 4) / 2, 2, 6);
     }
 
-    /** A blow on {@code victim}: its share of a charge, and a throw along {@code away}. True when it landed. */
+    /**
+     * A blow on {@code victim}: its share of a charge, and a throw along {@code away}. True when it landed. A blow of
+     * 20% or more within {@link #BIG_GRACE} ticks of the last one on them is held back (§ Attacks: grace).
+     */
     boolean strike(LivingEntity victim, float weight, Vec3 away, double strength) {
-        if (!victim.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * weight)) return false;
+        float amount = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * weight;
+        boolean big = amount >= victim.getMaxHealth() * BIG_HIT;
+        long now = level().getGameTime();
+        if (big && bigHits.getOrDefault(victim.getUUID(), Long.MIN_VALUE) + BIG_GRACE > now) return false;
+        if (!victim.hurt(damageSources().mobAttack(this), amount)) return false;
+        if (big) bigHits.put(victim.getUUID(), now);
         Vec3 flat = new Vec3(away.x, 0.0, away.z);
         if (strength > 0.0 && flat.lengthSqr() > 1.0E-4) {
             victim.knockback(strength, -flat.x, -flat.z);
@@ -216,6 +265,11 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
     void wakeForTest() {
         woke = true;
         testing = true;
+    }
+
+    /** GameTests: fights as if the world were in {@code mode}, leaving the world's own alone. */
+    void resonanceForTest(Resonance.Mode mode) {
+        testMode = mode;
     }
 
     // ---- her fight ----
@@ -250,14 +304,25 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         if (resetIfEmpty(level)) return;
         if (glowFor > 0 && --glowFor == 0) entityData.set(GLOW, 0.35F);
         tickHop();
+        curtains.tick(level);
+        flood.tick(level);
         if (swarming >= 0) {
             tickSwarming(level);
             return;
         }
+        if (cluster >= 0) {
+            tickCluster(level);
+            return;
+        }
+        if (phase() >= 2 && !curtains.up()) restoreCurtains(level); // loaded mid-fight: the curtains stand again
         dance.tick(level);
         charge.tick(level);
         if (!attacks.busy() && phase() < 2 && getHealth() / getMaxHealth() <= SWARM_AT) {
             setPhase(2);
+            return;
+        }
+        if (!attacks.busy() && phase() == 2 && dissonant() && getHealth() / getMaxHealth() <= CLUSTER_AT) {
+            setPhase(3);
             return;
         }
         attacks.tick(level);
@@ -278,10 +343,17 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
 
     @Override
     protected void phaseBeat(int from, int to) {
-        if (!(level() instanceof ServerLevel level) || to != 2) return;
+        if (!(level() instanceof ServerLevel level) || to < 2) return;
         dance.stop();
         charge.stop();
         director().clear();
+        if (to == 3) { // the Cluster: she pipes, and bees rain on the spoke opposite the curtain
+            cluster = 0;
+            clusterSpoke = curtains.up() ? (int) Math.round(curtains.all().get(0).angle / 30.0) + 6 : 6;
+            act(Act.PIPE);
+            ThrumRig.sound(level, position(), "pipe", 4.0F, 1.4F);
+            return;
+        }
         swarming = 0;
         act(Act.SWARMING);
         ThrumRig.sound(level, position(), "pipe", 4.0F, 1.8F); // the loudest sound in the fight
@@ -299,6 +371,14 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
             Vec3 north = c.add(ThrumDance.along(0).scale(10.0));
             level.sendParticles(ThrumRig.fx(ThrumRig.P_SWARM), north.x, north.y + 4.0, north.z, 30, 1.5, 4.0, 1.5, 0.05);
         }
+        if (swarming >= 30 && swarming <= 90 && swarming % 10 == 0) { // honey round band 4, both ways from spoke 0
+            int k = (swarming - 30) / 10;
+            flood.flood(ThrumDance.BANDS, k);
+            flood.flood(ThrumDance.BANDS, -k);
+            Vec3 front = c.add(ThrumDance.along(k).scale(14.0));
+            ThrumRig.sound(level, front, "honey", 1.5F, 0.7F);
+        }
+        if (swarming == 80) curtains.raise(level, 0, SWARMING - 80); // bees rain on spoke 0, and the curtain stands
         if (swarming % 10 == 0) BossImpact.shake(level, position(), 30.0, 0.25F, 10);
         if (++swarming >= SWARMING) {
             swarming = -1;
@@ -306,6 +386,45 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
             var speed = getAttribute(Attributes.MOVEMENT_SPEED);
             if (speed != null) speed.setBaseValue(0.3);
         }
+    }
+
+    /** The Cluster's 40 ticks: bees rain on the spoke opposite, then a second curtain stands there and band 3 floods. */
+    private void tickCluster(ServerLevel level) {
+        Vec3 at = centre().add(ThrumDance.along(clusterSpoke).scale(10.0));
+        level.sendParticles(ThrumRig.fx(ThrumRig.P_SWARM), at.x, at.y + 4.0, at.z, 30, 1.5, 4.0, 1.5, 0.05);
+        if (++cluster < CLUSTER) return;
+        cluster = -1;
+        if (curtains.up()) {
+            ThrumCurtains.Curtain first = curtains.all().get(0);
+            ThrumCurtains.Curtain second = curtains.raise(level, first.angle / 30.0 + 6.0, 0); // both turn together
+            second.dir = first.dir;
+            second.gapBand = first.nextGap();
+        } else {
+            curtains.raise(level, clusterSpoke, 0);
+        }
+        for (int s = 0; s < ThrumDance.SPOKES; s++) flood.flood(3, s);
+        attacks.restart();
+    }
+
+    /** A queen loaded past her Swarming has no curtains (they aren't saved): they stand again where the dial begins. */
+    private void restoreCurtains(ServerLevel level) {
+        curtains.raise(level, 0, 0);
+        if (phase() >= 3) curtains.raise(level, 6, 0);
+    }
+
+    /** Her curtains come down and her honey drains: her reset, her death, her leaving the world. */
+    private void clearArena(ServerLevel level) {
+        curtains.clear();
+        flood.dry(level);
+        habits.clear();
+        bigHits.clear();
+        cluster = -1;
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (level() instanceof ServerLevel level) clearArena(level);
+        super.remove(reason);
     }
 
     private boolean resetIfEmpty(ServerLevel level) {
@@ -317,6 +436,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         if (hop != null) Leap.release(this);
         hop = null;
         swarming = -1;
+        clearArena(level);
         director().clear();
         attacks.restart();
         level.getEntitiesOfClass(GuardDroneEntity.class, getBoundingBox().inflate(PRESENT * 2), d -> d.serves(this))
@@ -356,6 +476,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         super.die(source);
         charge.stop();
         if (level() instanceof ServerLevel server) {
+            clearArena(server);
             server.getEntitiesOfClass(GuardDroneEntity.class, getBoundingBox().inflate(PRESENT * 2), d -> d.serves(this))
                     .forEach(d -> d.kill());
             ThrumRig.sound(server, position(), "death", 3.0F, 0.5F);
@@ -386,6 +507,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         super.addAdditionalSaveData(tag);
         arena.save(tag);
         attacks.save(tag);
+        flood.save(tag);
         tag.putBoolean("Woke", woke);
     }
 
@@ -394,6 +516,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         super.readAdditionalSaveData(tag);
         arena.load(tag);
         attacks.load(tag);
+        flood.load(tag);
         woke = tag.getBoolean("Woke");
         Leap.release(this); // a charge or a flight is not saved: she stands where she was
     }

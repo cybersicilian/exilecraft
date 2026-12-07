@@ -26,7 +26,8 @@ import net.minecraft.world.phys.Vec3;
  *   <li><b>Phase two</b> loops dance, double charge, dance, Fan, then the Thrum if triggered; a Pipe every
  *   {@link #PIPE_EVERY_TWO}.</li>
  * </ul>
- * Not yet (#2581): the curtain under phase two, and the dance's peel through it; smoke pots (#2580).
+ * Under phase two the curtain ({@link ThrumCurtains}) runs at all times: a pipe stalls and reverses it, and the Fan
+ * only blows toward the spokes it has just left (#2581). Not yet: smoke pots (#2580).
  */
 final class ThrumAttacks {
     static final int GAP = 20, PIPE_EVERY = 400, PIPE_EVERY_TWO = 480, PIPE_TICKS = 20;
@@ -151,6 +152,7 @@ final class ThrumAttacks {
     private void pipe(ServerLevel level) {
         sincePipe = 0;
         pipeT = 0;
+        queen.curtains().reverse(); // stalls 20 ticks, then turns the other way: re-plan at the toot
         queen.act(Act.PIPE);
         ThrumRig.sound(level, queen.position(), "pipe", 3.0F, 1.6F);
     }
@@ -181,11 +183,16 @@ final class ThrumAttacks {
 
     // ---- the Fan (phase two) ----
 
-    /** She plants and spreads her wings flat; dust blows out in a 90-degree cone at {@code target}'s side. */
+    /**
+     * She plants and spreads her wings flat; dust blows out in a 90-degree cone at {@code target}'s side, or, under the
+     * curtain, at the spokes it has just left, so nothing can blow you into it.
+     */
     private void fan(ServerLevel level, Player target) {
         fanT = 0;
-        fanYaw = Math.toDegrees(Math.atan2(target.getZ() - queen.getZ(), target.getX() - queen.getX())) - 90.0;
-        queen.face(target.position());
+        Vec3 at = queen.curtains().up() ? queen.centre().add(ThrumDance.along(queen.curtains().behind()).scale(8.0))
+                : target.position();
+        fanYaw = Math.toDegrees(Math.atan2(at.z - queen.getZ(), at.x - queen.getX())) - 90.0;
+        queen.face(at);
         queen.act(Act.FAN);
         ThrumRig.sound(level, queen.position(), "fan", 2.0F, 0.6F);
     }
@@ -197,7 +204,10 @@ final class ThrumAttacks {
             cone.draw(level, fanT / (double) FAN_TELL);
         } else {
             for (Player p : queen.players(FAN_REACH)) {
-                if (!cone.contains(p.position()) || shielded(level, p) || p.getBlockStateOn().is(Blocks.HONEY_BLOCK)) continue;
+                if (!cone.contains(p.position()) || shielded(level, p) || p.getBlockStateOn().is(Blocks.HONEY_BLOCK)
+                        || queen.flood().holds(p.position())) {
+                    continue; // honey holds you: the wind stops moving anyone standing in it
+                }
                 Vec3 out = p.position().subtract(queen.position());
                 out = new Vec3(out.x, 0.0, out.z);
                 if (out.lengthSqr() < 1.0E-4) continue;
