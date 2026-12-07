@@ -1,0 +1,190 @@
+[← Every open issue, by area (snapshot 2026-12-06) (index)](../open-issues-by-area.md)
+
+## Items, gems, gear & crafting (44)
+
+- #2334 Craft tools wear in grid recipes (recipe type that returns the tool damaged)
+- #2235 tools/skins/folk.py drops the Realtor's and the bounty hunter's looks when it regenerates
+- #2231 Recipe clashes: reshape the 89 same-input grid recipe pairs between mods
+- #2228 Play check: new class boons, species verbs, legless bodies and struck armour slots
+- #2063 Opal from the petrified heart: a rough opal item for the Stonewood Barrens (#1711)
+- #1827 Exile Tinkers: tool materials for tin, zinc, brass and cast iron; casting for cast iron
+- #1794 Sprites to the style guide: shared draft fitter, then redraw item icons set by set
+- #1758 EMI leaves the pack: the Ledger is the recipe viewer
+- #1709 Shelf fungus on the Fogwood's fallen trunks (#1659)
+- #1640 Tightening, fourth round: what was found and not applied (chest generator out of step, cobbled blackstone, cask XP, in-game checks)
+- #1624 Ingredient swaps skip single-ingredient recipes; the wing membrane copy cannot be crafted; audit blind spots
+- #1558 Ziggurat: legendary prefab loot in the upper bands
+- #1546 Empty End landmarks: Moog's manuscript shrine and astral hideaway have chests and lecterns with nothing in them
+- #1517 Gemstones: every gem a mineral (umbrella)
+- #1513 Gem pockets: a lit crystal vug in each gem's home, with a crystal nest block
+- #1512 Gems: finds by rockhounding, Heartstone, baking, drops and the Gemcutter
+- #1511 Gems: custom gem bonus types in Exile Tinkers for the 13 hook verbs
+- #1508 Gems: rough and cut sprites generated from each mineral's colour and cut
+- #1507 Osmium: give it its one verb (material-roles)
+- #1470 Monster Expansion gear as Tinkers prefabs; retire the Foundry
+- #1468 Seven pack woods have no crafting stump or crate: charred, coconut, crystal_wood, grongle, maple, smogstem, wigglewood
+- #1391 Rule 8/5: emeralds in treasure pools and recipes, chicken boxes, stale coin die
+- #1386 Rule 11: material-role collisions and metals used as act gates
+- #1371 Materials loose ends left from #1367 (tungsten dust, CelesTech gases, mod_metals hook, radon bottle)
+- #1366 Scriptura Vitae describes ~45 cut items
+- #1365 One tool per verb: notice boards and shape hammers need code
+- #1364 Rule 1 merge wave: duplicate items the content pass found
+- #1320 Accessory loot category claims armour and heads; Apotheosis logs 'no affixes available' every 2 s
+- #1264 Every Compat's Handcrafted module makes 287K block states
+- #1198 Sunken Foundry: make it read as a dungeon (palette, room kinds, halls, traps, Lootr, rosters by act)
+- #1196 Desert pyramid: a trap-filled tomb with loot (retheme YUNG's Better Desert Temples)
+- #1151 Lure Making (Angler 30): lures that need no bait (Tide fork + item)
+- #1147 Engine 8/9: Flywheel visuals for lanes, items on lanes, nodes and miners
+- #1060 Exile: SCP specimen: the gem crab
+- #1007 Prefabs and legendaries: a general contract for non-Tinkers gear (rule 6)
+- #982 Materials: corrosion as a trait from makeup (iron tools rust in wet, tin and bronze resist)
+- #958 Vehicle parts in every wood and metal; jetpack gives no armour
+- #935 Remaining Tinkers tools and modifiers
+- #934 Remaining mod metals as Tinkers materials
+- #697 Shared-tag audit follow-ups: unindexed mods, edibility, new materials
+- #684 Jewelry: rings, pendants and circlets from Tinkers parts on the assembly bench
+- #683 Gemcutting: the lapidary wheel, rough stones and cut patterns
+- #628 Exile Tinkers: armor-style trims on Tinkers tools (instead of Tool Trims)
+- #88 Logical completion: every new material gets its full block family (wood via Every Compat, stone via our generator)
+
+## UI, Ledger, art & models (29)
+
+- #2459 Parts pouch: its own sprite (empty and filled)
+- #2454 Room panel: the room you stand in, its owner and what it does
+- #2276 Emporium: disco ball block texture
+- #2274 Emporium: Rhev Boul's own model and skin
+- #2260 146 hook rows in the ledger cite no issue
+- #2227 Creation-sheet icons for the new classes, boons, backgrounds and species
+- #2193 One-pattern sleepers: a per-character one-life option on the creation sheet
+- #2152 Vanity outfits: keep and swap whole looks
+- #2151 Creation sheet: pick a cloak's cut
+- #2142 Precision: route the other screens' figures through Figures
+- #2110 Buckets measure their fluid (mB), so a part pour leaves the rest
+- #2070 Vohr Ym Terat: her own sounds and theme B23
+- #1960 Explosives: redraw the charges' icons from a ChatGPT or PixelLab draft
+- #1885 Process cards: the processes still without one, and the crime hints
+- #1844 Characters at the door: three slots on every save and server in the lists
+- #1744 Species looks that change in play: Fellborn's horns grow, Starborn and Gravewoken glow
+- #1743 Change a sleeper's look after creation
+- #1629 Latitude, longitude, altitude: client look at F3, BetterF3, Ledger and obituary (one game slot)
+- #1595 Paint: client look (pot, roller, sprayer, coats, contraptions; Flywheel on OpenGL 4.3+)
+- #1572 Exile Portals: windows, far-side sync, render and crossing
+- #1522 Redesign the Wake Hall's ancient devices (Ian: they look ugly)
+- #1472 Monster Expansion hunts as bounties; Monstereology into the Ledger
+- #1330 In-game check: the atlas screen and the cut typewriter slot
+- #1265 Advanced Electricity camera: sample block textures lazily instead of not at all
+- #1245 Soundtrack: generate the 95 tracks in docs/music.md
+- #1110 Ledger: a Forms spread, and a look for the werewolf's beast shape
+- #728 Gun forms: per-form part sprites (the pattern is the sprite)
+- #707 CelesTech fork: remove the Holotablet's Wiki and Blueprints apps (rule 4)
+- #615 Looks pass follow-ups: modded woods, oak templates, in-game Chipped check
+
+## Pack, mods, ports & tooling (12)
+
+- #2219 Keys: keybinds.py misses every mod added since its defaults list (four bindings sat on M)
+- #2186 Fit Effortless Building: block swap, rulers, mirror and array scaled by Construction
+- #1940 Toll posts: count goods in packs, carts and contraptions
+- #1842 Diegetic sweep: the pack's other blocks used by their parts, their state shown and animated
+- #1826 Metal family: decor set and missing forms for the pack's metals
+- #1809 Tailoring: a sewing act (nothing in the pack sews yet)
+- #1694 Beasts in game: the pack's roster as data, live beasts at their lairs, raids near players
+- #1557 Ziggurat: pack monster rosters for its seven themes
+- #1548 Tightening pass: small loose ends the lanes reported (checklist)
+- #1047 Client runs out of memory at 8 GB: set and document the pack's heap
+- #951 Backpack feeding and smelting rules
+- #629 Modular Golems as Summoning's constructs: XP, whip marks, act gates, pack metals
+
+## Other (92)
+
+- #2490 Streamline: one system per job (6 Dec issue audit)
+- #2489 Play check: issues closed by the 6 Dec clean-up (code on main, not yet seen in play)
+- #2486 Artefact catalogue: 3+ per archetype an act (~130)
+- #2346 Delves: a delve with no beast is held by its own dead
+- #2264 Capitals: a terraced layout (concentric rings climbing a plateau)
+- #2257 Incendium's clocks/main runs ~10 entity selectors over every entity every tick (3.3% server)
+- #2196 Economy: the game reads back the days Maincloud ran while it was off
+- #2191 Table effects: from six to about twelve, a dish's verb by cuisine
+- #2160 Crane Foreman: the wrecking ball sweeps through its own legs
+- #2156 Urun runes in the game: Grove signs, tallies and what Linguistics reveals
+- #2140 Reading: give the Bookworm branch its verbs (Bookmark, Read Aloud, Photographic Memory, Squint, Fine Hand)
+- #2114 Dialogue tags from species, class and background (BG3-style)
+- #2099 Exile Lantern in storms: rain splashes as blue confetti, lightning as a white tube `bug`
+- #2095 Vohr Ym Terat: her left arm and claws break off (limb loss)
+- #2072 Vohr Ym Terat: clips pass limbs through her coat and shadow head `bug`
+- #1964 Maserrinth's acolytes' writings, and where Maserrinth is now
+- #1962 The Stellar Cannon's chargers: wake with star matter, take the four keys, fire
+- #1939 Smuggling: going round a toll post laden, when seen, costs heat and standing (crime)
+- #1913 Defence: War engines and crews
+- #1912 Defence: Killing grounds and lures
+- #1911 Defence: Biters and robots join the defence
+- #1909 Defence: Aftermath: standard-bearer, war banner, sack, repeats
+- #1907 Defence: Defence pieces the survey reads: coping, listening drum, alarm bell
+- #1890 Foundry suite: make, pick and cut the eight Suno takes (S03, F02, S05-S09, B06)
+- #1886 Ziggurat: a hand-played climb (glyph presses, the plate, leaving, a death) and room lighting
+- #1881 Client throws ~370 exceptions a second: find and stop the throwers
+- #1877 Check the redrawn bee nests in game
+- #1861 Meadow's wheelbarrow block beside the real wheelbarrow: cut it
+- #1843 Wake Hall foundation follows the land instead of standing on a rubble pillar
+- #1832 Decor family gaps: coloured leaded glass, bamboo Macaw furniture, mangrove drying rack
+- #1830 Fruit forms for banana, date and mango
+- #1829 Dairy: butter, cream and cheese for cow, goat, sheep and buffalo milk
+- #1828 Grain family: porridge for wheat; flour, dough, bread, porridge and straw for barley and rice
+- #1814 Atlas: a Landmarks section; hovering a landmark highlights it on the map
+- #1806 Peat follow-ups: jet in the peat face, cold-smoking over peat
+- #1804 See homes and rented inn rooms in a game (9e5646bf)
+- #1788 Arborix lays no egg: give it a shell, or say what hatches it
+- #1784 Dawn mist in the valleys, and rainbows after rain (client)
+- #1775 Country rock: each region stands on its own stone
+- #1770 A web view of the simulation, outside the game
+- #1768 Lens: a queued tour runs whichever tour was queued last `bug`
+- #1713 Fogwood's fog distance (#1659)
+- #1711 Petrified wood family and trunks for the Stonewood Barrens (#1659)
+- #1710 Salt crust for the Saltcrust Flats (#1659)
+- #1668 Altitude bands: Krummholz, Alpine Tundra, Summit Scree
+- #1641 Calendar feasts: Bellmorn's bells, Starfall Night's shards, Hearthwatch's muster
+- #1638 Sphere generation: what's still laid on the map (aquifers, carvers, shells)
+- #1637 Sphere generation: noise fill cost against the 10% criterion (#1614)
+- #1631 Ingredient roles: slime ball's glue and gel jobs get alternatives (hide glue, congealed blood, dough, rice)
+- #1600 Climate by latitude on the sphere? (Ian's call) `question`
+- #1596 Paint: Glow Coat as true emission under Exile Lantern
+- #1576 The Rising: the south-pole shaft, with mouths in every layer
+- #1544 Branches left off main in the 1 Dec merge sweep: land or delete each
+- #1491 Check: do sculk catalysts still spread with vanilla XP removed?
+- #1481 Frogs make froglights by climate; brushing armadillos gives scutes
+- #1413 MixinAudit: false 'injected nothing' warnings for MixinExtras injectors applied late (#1400 follow-up)
+- #1395 Server thread: ChunkMap.processUnloads works through deep future chains (48% of the tour's server samples)
+- #1358 Played saves crowd the 8 GB heap (6.5 GB live): cut memory, 8 GB is a hard cap
+- #1327 Biters played for horror: in-game checks once the game-slot hold is lifted
+- #1307 Golden amber: #aether:golden_amber_harvesters holds only the cut Aether axes `bug`
+- #1302 Twilight Delight's ice creams: leave hidden or re-route onto the ice bucket (Ian's call, from #1298)
+- #1255 Scene player: data-driven cutscenes grown from the kill cam
+- #1152 Night Lines (Angler 70): set lines overnight, check at dawn
+- #1126 Salt line: a sprinkled ward undead and spirits won't cross; rain dissolves it
+- #1115 Pollution: land absorbs air; raids grow with cumulative pollution
+- #1101 Exile Lantern: Iris doesn't see SHADOWS or GENERATED_DEPTH, so Candle can't turn shadows off
+- #1059 Exile: SCP specimen: the glowbulb
+- #1058 Exile: SCP specimen: the stalker
+- #1056 Exile: SCP specimen: the pest
+- #986 Pyrotechnics: black powder mixed by ratio (saltpeter, sulphur, charcoal)
+- #984 Glass: soda-lime batch, metal-oxide colours and lead glass
+- #956 Vehicle XP: Engineering and Exploration
+- #954 Vented gases enter the region's air; flare stack burns them
+- #948 Register Resonium, Starglass and Shardglass
+- #924 RightClickHarvest draws soil nutrients
+- #910 Hygiene: field-dressing, carcasses and sewers make you grimy
+- #896 Async on trial: measure parallel entity ticking, keep or drop
+- #806 Nature: Royal Comb gates the apiary
+- #780 Design doc: sync the Claude Doc with the repo copies
+- #733 Aether rework 4: the Sun Spirit's Last Cold
+- #732 Aether rework 2: the Slider's Compactor
+- #680 Goety's Delight: in-game checks after the fit
+- #583 Let's Do decor: Furniture, Hearth & Timber, Lili's Pottery and the decor blocks into the furniture catalogue
+- #576 Immersive Melodies as the Bard's instruments
+- #563 Second wave war engines: the Sapper Leviathan, the Crane Foreman and the Iron Harrier
+- #556 Base defence pieces: alarm bell, coping, listening drum, strongbox, pitch arrows, storm lens, damper, spotter's glass, weak points layer
+- #493 Guns: smeltery-cast barrel blank
+- #464 The Prism Array: the Prism's gate (mirrors focus a radar star; aims the Stellar Cannon)
+- #448 Pyrrhium coils: heat without fuel, built into a shell (Blazing and Starfire)
+- #302 Forging: folding (mokume-gane, Damascus) and blade profiles
+- #276 Design doc: redraw the four diagrams lost in the account move
+- #17 Later: dynamic content hooks for AI-generated content
