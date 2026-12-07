@@ -1,9 +1,13 @@
 package com.cybersicilian.exile_core.skills.superskill;
 
+import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.house.HouseData;
+import com.cybersicilian.exile_core.storage.StockpileData;
+import com.cybersicilian.exile_core.storage.StockpileService;
+import com.cybersicilian.exile_core.storage.StorageRules;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -126,14 +130,27 @@ public final class WorkPerks {
         if (e.getSource().is(MACHINERY) && SuperPerks.has(e.getEntity(), "industrialist.hard_hat")) e.setCanceled(true);
     }
 
-    /** Straight in the Bin: what you break goes into the container you stand on; what doesn't fit drops. */
+    /**
+     * Straight in the Bin: what you break goes into the store you stand on; what doesn't fit drops. Chests are
+     * items-only (StorageRules), so the container under your feet takes the items and the stockpile you stand in takes
+     * the blocks, piled as a stockpile piles them (#2538, option a: blocks bank where blocks are kept).
+     */
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onBroken(BlockDropsEvent e) {
-        if (e.getDrops().isEmpty() || !SuperPerks.has(e.getBreaker(), "industrialist.straight_in_the_bin")) return;
-        var bin = e.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, e.getBreaker().getOnPos(), Direction.UP);
-        if (bin == null) return;
+        if (e.getDrops().isEmpty() || e.getBreaker() == null || !SuperPerks.has(e.getBreaker(), "industrialist.straight_in_the_bin")) return;
+        ServerLevel level = e.getLevel();
+        var bin = level.getCapability(Capabilities.ItemHandler.BLOCK, e.getBreaker().getOnPos(), Direction.UP);
+        StockpileData piles = StockpileData.get(level);
+        Stockpiles.Area pile = piles.containing(e.getBreaker().blockPosition());
+        if (bin == null && pile == null) return;
         for (ItemEntity d : List.copyOf(e.getDrops())) {
-            ItemStack left = ItemHandlerHelper.insertItemStacked(bin, d.getItem(), false);
+            ItemStack left = d.getItem();
+            if (bin != null) left = ItemHandlerHelper.insertItemStacked(bin, left, false);
+            if (pile != null && StorageRules.isPlaceable(left)) {
+                int top = pile.y() + Math.max(piles.cap(pile), pile.height()) - 1;
+                left = StockpileService.INSTANCE.put(level, new BlockPos(pile.minX(), pile.y(), pile.minZ()),
+                        new BlockPos(pile.maxX(), top, pile.maxZ()), left, false);
+            }
             if (left.isEmpty()) e.getDrops().remove(d);
             else d.setItem(left);
         }

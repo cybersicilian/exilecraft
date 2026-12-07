@@ -104,7 +104,7 @@
         {
           "id": "straight_in_the_bin",
           "name": "Straight in the Bin",
-          "text": "stand on a container and what you break goes into it",
+          "text": "what you break goes into the store you stand on: items into a chest, blocks into a stockpile",
           "level": 40,
           "needs": "a container under your feet",
           "how": "Stand on a chest or other container and break blocks; their drops go into it."

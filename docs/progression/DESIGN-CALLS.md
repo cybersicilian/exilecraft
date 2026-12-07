@@ -7844,3 +7844,7 @@ Agent defaults made wiring the remaining importance 1-2 perks. Each changes play
 - **The reclaimer draws laser power, not FE:** Act 9 runs on the laser grid (power ladder). Each pressing spends a quarter of a laser over a base cycle from the charge a laser aimed at the valve keeps, four pressings held. Settling sewage needs no power, so waste keeps clearing while the press waits.
 - **Water to the Hydroponic Bay needs no new code:** the hydroponic loop already reads any water tank in a sealed greenhouse's beds, so the reclaimer's tank is piped to one.
 - **Toilets do not pipe sewage as a fluid:** night soil stays an item, and a hopper or chute under the toilet carries it to the reclaimer's inlet.
+
+## Straight in the Bin and dug blocks (2026-12-07, agent default, #2538)
+
+1. **Blocks bank where blocks are kept (agent default).** Options: (a) the chest under you takes the items and the stockpile you stand in takes the placeable blocks; (b) exempt this perk from the items-only chest rule; (c) shrink the perk to items only. Took (a): chests stay items-only, blocks go where the storage rule keeps them, and the perk's main case (dug dirt, stone, gravel) survives. Overturn to (b) or (c) by changing `WorkPerks.onBroken`.

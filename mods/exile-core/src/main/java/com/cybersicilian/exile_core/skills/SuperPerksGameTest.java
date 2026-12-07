@@ -6,13 +6,17 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.storage.StockpileData;
+import com.cybersicilian.exile_core.storage.StockpileService;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.Container;
@@ -207,6 +211,32 @@ public final class SuperPerksGameTest {
             return in + " flint in the bin, " + drops.size() + " drops left, standing on " + p.getOnPos().subtract(helper.absolutePos(BlockPos.ZERO))
                     + (handler == null ? ", no item handler there" : ", item handler of " + handler.getSlots() + " slots")
                     + (ExileSkills.has(p, "industrialist.straight_in_the_bin") ? "" : ", perk not held");
+        });
+    }
+
+    /**
+     * Straight in the Bin's blocks (#2538): dug dirt, which a chest refuses (items-only), piles in the stockpile the
+     * player stands in, and none is left on the ground.
+     */
+    @GameTest(template = "empty")
+    public static void straightInTheBinPilesBlocks(GameTestHelper helper) {
+        with(helper, "su_bin_pile", "industrialist.straight_in_the_bin", (p, data) -> {
+            ServerLevel level = helper.getLevel();
+            BlockPos lo = helper.absolutePos(new BlockPos(2, 2, 2)), hi = helper.absolutePos(new BlockPos(4, 2, 4));
+            BlockPos controller = helper.absolutePos(new BlockPos(0, 2, 0));
+            StockpileData piles = StockpileData.get(level);
+            piles.addFixed(controller, lo.getX(), lo.getZ(), hi.getX(), hi.getZ(), lo.getY(), 2, 8);
+            try {
+                stand(helper, p, 3, 3);
+                BlockPos broken = helper.absolutePos(new BlockPos(6, 2, 6));
+                List<ItemEntity> drops = new ArrayList<>(List.of(new ItemEntity(level, broken.getX(), broken.getY(), broken.getZ(), new ItemStack(Items.DIRT, 4))));
+                NeoForge.EVENT_BUS.post(new BlockDropsEvent(level, broken, Blocks.DIRT.defaultBlockState(), null, drops, p, ItemStack.EMPTY));
+                long piled = StockpileService.INSTANCE.contents(level, lo, hi.above()).getOrDefault(BuiltInRegistries.ITEM.getKey(Items.DIRT), 0L);
+                if (piled == 4 && drops.isEmpty()) return null;
+                return piled + " dirt piled, " + drops.size() + " drops left, in a stockpile: " + (piles.containing(p.blockPosition()) != null);
+            } finally {
+                piles.removeByStake(controller);
+            }
         });
     }
 
