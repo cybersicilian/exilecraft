@@ -6594,5 +6594,9 @@
   "exile_core.greenhouse.panel.gauge.fertiliser": "Fertiliser for the trays",
   "exile_core.greenhouse.panel.why.trays_seal": "Trays unfed: the house must be shut tight in an airless place.",
   "exile_core.greenhouse.panel.why.trays_water": "Trays unfed: no water in a tank in the beds.",
-  "exile_core.greenhouse.panel.why.trays_fertiliser": "Trays unfed: no fertiliser in a container in the beds."
+  "exile_core.greenhouse.panel.why.trays_fertiliser": "Trays unfed: no fertiliser in a container in the beds.",
+  "exile_core.configuration.placement": "Room card placement",
+  "exile_core.configuration.placement.tooltip": "Where the card of the room you stand in shows: top left, or centred under the compass and the place banner.",
+  "exile_core.configuration.folded": "Folded room card",
+  "exile_core.configuration.folded.tooltip": "After the card has shown in full: stay folded to the room's name and icons, or vanish until you enter another room."
 }

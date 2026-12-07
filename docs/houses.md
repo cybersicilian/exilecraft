@@ -147,7 +147,17 @@ behind a screen and under F3.
   Table, a workshop table, the carpenter's table, the smithy's anvil, a formed or IE machine) one line: its name and
   its State band's why, green while it works, red when starved or blocked. At most four, found with
   `MachinePanels.host` on the blocks the room's air touches. The card reads and the plate on the machine controls.
-- **Client**: `house/client/RoomPanel`.
+- **Client**: `house/client/RoomPanel`. Each player's `config/exile_core-room_panel.toml` (`RoomPanelConfig`, #2454)
+  sets `placement` (`TOP_LEFT`, or `UNDER_BANNER`: centred under the compass bar, the GPS line, boss bars and any
+  place banner) and `folded` (`STAY` as name and icons, or `VANISH` until the room changes); both default to the card
+  as it landed until Ian's call. **Glyphs**: `RoomGlyphs` draws
+  `assets/exile_core/textures/gui/room_glyph/<namespace>/<path>.png` (16 px, docs/sprite-style.md) in place of the
+  stand-in item a fact names, and the item while no glyph exists, so the sprite pass only adds PNGs. The stand-ins
+  today: `minecraft/` oak_stairs (quality), painting (grade), barrier (lacks), packed_ice, snowball, light_blue_dye,
+  orange_dye, blaze_powder (climate, cold to hot), barrel (food keeping, storehouse), wheat (grow lamps, too cold for
+  crops), iron_door (sealed air), iron_trapdoor (clean-room filters), red_bed and white_bed (beds), iron_pickaxe (trades seated), bell (town count), emerald,
+  iron_sword, spyglass, iron_bars, item_frame, honey_bottle, gold_nugget, golden_apple, lectern, skeleton_skull (town
+  room uses). Machine lines keep their machine's own item.
 
 ## For other mods
 
