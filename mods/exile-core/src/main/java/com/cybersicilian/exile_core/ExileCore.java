@@ -272,7 +272,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.HandyPerks.init();   // Pie Face, Tame the Blaze, Blow It Back, Mend in Passing (#2421)
         com.cybersicilian.exile_core.skills.ArcheryDraw.init();   // Archery: Deadeye, Barrage (#2421)
         com.cybersicilian.exile_core.skills.CompanyPerks.init();   // Toast, Pied Piper, Pass It On (#2421)
-        com.cybersicilian.exile_core.skills.GlidePerks.init();   // Gliding: Barrel Roll, Strafe (#2421)
+        com.cybersicilian.exile_core.skills.GlidePerks.init();   // Gliding: Barrel Roll, Strafe, Dive Bomb, Slipstream (#2421)
         com.cybersicilian.exile_core.skills.TrickPerks.init();   // Gentle Touch, Boomerang Brim, Finale, Tip Over (#2421)
         com.cybersicilian.exile_core.skills.SkinPerks.init();   // Wash Off, Hard Head, Glow, Hear It Tick (#2421)
         com.cybersicilian.exile_core.skills.SocialFieldPerks.init();   // Tag Team, Never Alone, Arcane Mending, Hold Your Nose, Litter Pick, Trench Legs (#2421)
@@ -283,6 +283,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.AlongsidePerks.init();   // Watch Your Back, Safety Catch, Nap in Transit, Flying V (#2421)
         com.cybersicilian.exile_core.skills.NoticePerks.init();   // Ember Eyes, Signal Boost, Wash Out, Good Catch (#2421)
         com.cybersicilian.exile_core.skills.HungerPerks.init();   // Grumbling, Wet Rag (#2421)
+        com.cybersicilian.exile_core.skills.DigPerks.init();   // Backfill, Sinkhole (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

@@ -1061,7 +1061,7 @@
  },
  "digging.backfill": {
   "needs": "a shovel",
-  "how": "Hit the hole you dug and one swing refills it."
+  "how": "Hit the floor of a hole you dug with a shovel and it fills back in."
  },
  "digging.clay_nose": {
   "needs": "",
@@ -1073,7 +1073,7 @@
  },
  "digging.sinkhole": {
   "needs": "a shovel",
-  "how": "Stamp three times and the ground under a foe gives way."
+  "how": "Crouch three times fast while looking at a foe within 12 blocks: the dirt or sand under it gives way."
  },
  "digging.steady_brush": {
   "needs": "a brush",
@@ -1884,7 +1884,7 @@
  },
  "gliding.dive_bomb": {
   "needs": "wings",
-  "how": "Dive steeply and what you let go of lands where you aim."
+  "how": "In a steep dive, drop an item and it lands on the block you look at."
  },
  "gliding.flying_v": {
   "needs": "wings",
@@ -1892,7 +1892,7 @@
  },
  "gliding.slipstream": {
   "needs": "wings",
-  "how": "Glide behind an ally and spend nothing."
+  "how": "Glide just behind a party member and your wings take no wear."
  },
  "gliding.strafe": {
   "needs": "wings and a bow or thrown weapon",

@@ -70,7 +70,7 @@
           "text": "one swing refills a hole you dug",
           "level": 40,
           "needs": "a shovel",
-          "how": "Hit the hole you dug and one swing refills it."
+          "how": "Hit the floor of a hole you dug with a shovel and it fills back in."
         },
         {
           "id": "mole",
@@ -86,7 +86,7 @@
           "text": "stamp three times and the ground under a foe gives way, dropping it two blocks down",
           "level": 90,
           "needs": "a shovel",
-          "how": "Stamp three times and the ground under a foe gives way."
+          "how": "Crouch three times fast while looking at a foe within 12 blocks: the dirt or sand under it gives way."
         }
       ]
     }

@@ -74,7 +74,7 @@
           "text": "in a steep dive, what you let go of lands where you aim",
           "level": 40,
           "needs": "wings",
-          "how": "Dive steeply and what you let go of lands where you aim."
+          "how": "In a steep dive, drop an item and it lands on the block you look at."
         },
         {
           "id": "slipstream",
@@ -82,7 +82,7 @@
           "text": "glide behind an ally and spend nothing",
           "level": 65,
           "needs": "wings",
-          "how": "Glide behind an ally and spend nothing."
+          "how": "Glide just behind a party member and your wings take no wear."
         },
         {
           "id": "flying_v",
