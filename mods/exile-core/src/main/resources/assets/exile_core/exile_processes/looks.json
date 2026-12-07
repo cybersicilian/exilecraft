@@ -6,9 +6,11 @@
       "act": 1,
       "skill": "tailoring",
       "blocks": [
-        "minecraft:loom"
+        "chipped:loom_table",
+        "amendments:dye_cauldron"
       ],
       "hint": "exile_core.hint.process.workshop_table",
+      "kit": "textile",
       "steps": 3,
       "tests": [
         "TextileRoomGameTest",
@@ -19,6 +21,7 @@
       "act": 2,
       "skill": "dyeing",
       "blocks": [],
+      "kit": "paint",
       "steps": 3,
       "tests": [
         "PaintGameTest"

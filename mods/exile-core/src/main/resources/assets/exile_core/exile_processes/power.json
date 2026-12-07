@@ -44,6 +44,7 @@
         "exile_core:lined_landfill"
       ],
       "hint": "exile_core.process.pollution.goal",
+      "kit": "pollution",
       "steps": 2,
       "tests": [
         "PollutionGameTest",
@@ -71,6 +72,7 @@
         "exile_core:listening_drum"
       ],
       "hint": "exile_core.hint.process.listening_drum",
+      "kit": "defence",
       "steps": 3,
       "tests": [
         "TurretGameTest",

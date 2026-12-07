@@ -41,6 +41,7 @@
         "exile_wilderness:coppice_stool"
       ],
       "hint": "exile_core.process.coppice.goal",
+      "kit": "coppice",
       "steps": 3,
       "tests": [
         "SapTappingGameTest"

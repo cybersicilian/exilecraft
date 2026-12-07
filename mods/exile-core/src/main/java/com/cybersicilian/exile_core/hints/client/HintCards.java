@@ -83,7 +83,9 @@ public final class HintCards {
             Component name = tip.where().title();
             title = name.getString().isBlank() ? null : name.getVisualOrderText();
             Component line = Component.translatable(tip.text());
-            Optional<Process> process = Processes.forCard(tip.text());
+            ClientLevel level = Minecraft.getInstance().level;
+            Optional<Process> process = Processes.forCard(tip.text(),
+                    at.kind() == HintTip.Kind.BLOCK && level != null ? level.getBlockState(at.pos()) : null);
             this.process = process.orElse(null);
             rows = process.map(p -> stepped(font, p, 0)).orElseGet(() -> font.split(line, WRAP));
             boolean bound = !HowToKey.KEY.isUnbound();

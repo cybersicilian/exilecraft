@@ -11,6 +11,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -43,10 +44,19 @@ public final class Processes extends SimpleJsonResourceReloadListener {
     /** Every process, by act, then family, then name key. */
     public static List<Process> all() { return all; }
 
-    /** The process whose how-to card has the text key {@code text}. */
-    public static Optional<Process> forCard(String text) {
-        for (Process p : all) if (text.equals(p.hint())) return Optional.of(p);
-        return Optional.empty();
+    /**
+     * The process whose how-to card has the text key {@code text}. Several processes may share one card (the workshop
+     * table's card serves the lab and the textile room), so a card standing by a block takes the one worked at
+     * {@code at}; with none, or no block, the first.
+     */
+    public static Optional<Process> forCard(String text, @Nullable BlockState at) {
+        Process first = null;
+        for (Process p : all) {
+            if (!text.equals(p.hint())) continue;
+            if (at == null || p.worksAt(at)) return Optional.of(p);
+            if (first == null) first = p;
+        }
+        return Optional.ofNullable(first);
     }
 
     /** The first process worked at {@code state}. */

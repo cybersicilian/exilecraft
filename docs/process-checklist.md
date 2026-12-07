@@ -39,6 +39,17 @@ Goal: A kitchen room: every dish its appliances can make, cooked from your chest
 - [ ] 4. Use the cutting board to cook the last dish again; use the appliance to take the dish.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
+## coppice
+
+### Coppicing and tapping
+
+Goal: Cuts poles from a stool that regrows; taps rubber trees for latex.
+
+- [ ] 1. Cut a young tree back to a stool.
+- [ ] 2. Wait for poles to regrow, then cut them.
+- [ ] 3. Tap a rubber log to draw latex.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
 ## critters
 
 ### Critter net
@@ -48,6 +59,17 @@ Goal: Catches critters for study and the bestiary.
 - [ ] 1. Hold a net and swing at a critter.
 - [ ] 2. Keep the netted critter, or release it.
 - [ ] 3. Brush gilt onto a gilded one to study it.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
+## defence
+
+### Base defence
+
+Goal: Turrets, bells, coping and drums that hold your walls.
+
+- [ ] 1. Set turrets with ammo stores beside them.
+- [ ] 2. Top walls with barbed coping, lip outward.
+- [ ] 3. Set a listening drum near the wall to hear sappers; wire it to the alarm bell.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## explosives
@@ -321,6 +343,27 @@ Goal: Takes a share of the goods you carry on a road.
 - [ ] 3. With no goods you pass free; you can also go round.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
+## paint
+
+### Paint
+
+Goal: Paints blocks with a pot, roller or sprayer.
+
+- [ ] 1. Fill a paint pot with dye.
+- [ ] 2. Use the roller on a block to paint it.
+- [ ] 3. Use soap to wash paint off.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
+## pollution
+
+### Scrubbers and landfill
+
+Goal: Cleans pollution and buries waste.
+
+- [ ] 1. Set a scrubber where machines foul the air.
+- [ ] 2. Fill a landfill with waste; a lined one leaks nothing.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
 ## pottery
 
 ### Bow drill fire
@@ -462,28 +505,7 @@ Goal: Lays any recipe out for you from storage within 4 blocks.
 - [ ] 4. Hit the board or walk away to fold it.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
-## wiring
-
-### Energy wiring
-
-Goal: Carries power in four colours; a breaker trips on overload.
-
-- [ ] 1. Place wire; each colour is its own line.
-- [ ] 2. Use a wrench on a side to set it in, out or off.
-- [ ] 3. Cover wire with facades to hide it.
-- [ ] 4. When a breaker trips, throw it back by hand.
-- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
-
-## (no kit: get the blocks by hand)
-
-### Coppicing and tapping
-
-Goal: Cuts poles from a stool that regrows; taps rubber trees for latex.
-
-- [ ] 1. Cut a young tree back to a stool.
-- [ ] 2. Wait for poles to regrow, then cut them.
-- [ ] 3. Tap a rubber log to draw latex.
-- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+## textile
 
 ### Textile room
 
@@ -494,28 +516,14 @@ Goal: Weaves cloth and dyes goods.
 - [ ] 3. Dye goods at the dye vat.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
-### Paint
+## wiring
 
-Goal: Paints blocks with a pot, roller or sprayer.
+### Energy wiring
 
-- [ ] 1. Fill a paint pot with dye.
-- [ ] 2. Use the roller on a block to paint it.
-- [ ] 3. Use soap to wash paint off.
-- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+Goal: Carries power in four colours; a breaker trips on overload.
 
-### Scrubbers and landfill
-
-Goal: Cleans pollution and buries waste.
-
-- [ ] 1. Set a scrubber where machines foul the air.
-- [ ] 2. Fill a landfill with waste; a lined one leaks nothing.
-- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
-
-### Base defence
-
-Goal: Turrets, bells, coping and drums that hold your walls.
-
-- [ ] 1. Set turrets with ammo stores beside them.
-- [ ] 2. Top walls with barbed coping, lip outward.
-- [ ] 3. Set a listening drum near the wall to hear sappers; wire it to the alarm bell.
+- [ ] 1. Place wire; each colour is its own line.
+- [ ] 2. Use a wrench on a side to set it in, out or off.
+- [ ] 3. Cover wire with facades to hide it.
+- [ ] 4. When a breaker trips, throw it back by hand.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
