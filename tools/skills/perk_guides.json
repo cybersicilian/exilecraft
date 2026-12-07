@@ -1057,7 +1057,7 @@
  },
  "deep_breaths.wet_rag": {
   "needs": "a cloth",
-  "how": "Hold a cloth to your mouth to keep dust out."
+  "how": "Hold a bandage, wool or a rag in either hand: no lung sickness from dust or smoke while you do."
  },
  "digging.backfill": {
   "needs": "a shovel",
@@ -1489,7 +1489,7 @@
  },
  "fasting.grumbling": {
   "needs": "",
-  "how": "Works by itself: your stomach growls and nearby townsfolk feed you."
+  "how": "Below a quarter of your calories, a townsperson within 8 blocks gives you bread, once a day."
  },
  "fasting.hollow": {
   "needs": "",

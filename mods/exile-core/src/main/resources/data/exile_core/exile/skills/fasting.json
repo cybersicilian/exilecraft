@@ -49,7 +49,7 @@
           "text": "your stomach growls, and nearby townsfolk feed you",
           "level": 5,
           "needs": "",
-          "how": "Works by itself: your stomach growls and nearby townsfolk feed you."
+          "how": "Below a quarter of your calories, a townsperson within 8 blocks gives you bread, once a day."
         },
         {
           "id": "break_fast",

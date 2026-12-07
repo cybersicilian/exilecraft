@@ -282,6 +282,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.WarriorMoves.init();   // Sunder, Drop Strike, Earthsplitter, Swordsaint, Mounted, Stink Bomb (#2421)
         com.cybersicilian.exile_core.skills.AlongsidePerks.init();   // Watch Your Back, Safety Catch, Nap in Transit, Flying V (#2421)
         com.cybersicilian.exile_core.skills.NoticePerks.init();   // Ember Eyes, Signal Boost, Wash Out, Good Catch (#2421)
+        com.cybersicilian.exile_core.skills.HungerPerks.init();   // Grumbling, Wet Rag (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

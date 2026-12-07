@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**514 of 1194 perks live (43%), 680 waiting.**
+**516 of 1194 perks live (43%), 678 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -83,7 +83,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bribery | 2 | 5 | 5 |
 | odd | burglary | 2 | 5 | 5 |
 | odd | carousing | 2 | 5 | 5 |
-| odd | deep_breaths | 2 | 5 | 5 |
 | odd | digging | 2 | 5 | 5 |
 | odd | hats | 2 | 5 | 5 |
 | odd | intimidation | 2 | 5 | 5 |
@@ -98,7 +97,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | trapfinding | 2 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
 | odd | clumsiness | 3 | 5 | 5 |
-| odd | fasting | 3 | 5 | 5 |
+| odd | deep_breaths | 3 | 5 | 5 |
 | odd | firemaking | 3 | 5 | 5 |
 | odd | gliding | 3 | 5 | 5 |
 | odd | grounding | 3 | 5 | 5 |
@@ -117,6 +116,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bomb_squad | 4 | 5 | 5 |
 | odd | corrosion | 4 | 5 | 5 |
 | odd | emberskin | 4 | 5 | 5 |
+| odd | fasting | 4 | 5 | 5 |
 | odd | getting_ambushed | 4 | 5 | 5 |
 | odd | grave_robbing | 4 | 5 | 5 |
 | odd | hugging | 4 | 5 | 5 |
