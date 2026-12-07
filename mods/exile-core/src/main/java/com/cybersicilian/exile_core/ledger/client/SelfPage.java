@@ -19,6 +19,7 @@ import com.cybersicilian.exile_core.ledger.LedgerView;
 import com.cybersicilian.exile_core.ledger.Trait;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.purse.client.PurseClient;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
@@ -28,7 +29,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Quaternionf;
@@ -107,31 +107,25 @@ final class SelfPage {
         if (traits.isEmpty()) return;
         LedgerInk.header(c.g(), c.font(), tr("self.traits"), x, y);
         y += 20;
-        int rows = Math.max(1, (c.bottom() - y) / TRAIT);
-        boolean two = traits.size() > rows;
-        int width = two ? (w() - 6) / 2 : w();
-        for (int i = 0; i < Math.min(traits.size(), rows * 2); i++) {
-            trait(c, traits.get(i), x + i / rows * (width + 6), y + i % rows * TRAIT, width);
+        int columns = Math.max(1, w() / 30);
+        int rows = Math.max(0, (c.bottom() - y) / TRAIT);
+        for (int i = 0; i < Math.min(traits.size(), columns * rows); i++) {
+            trait(c, traits.get(i), x + i % columns * 30, y + i / columns * TRAIT);
         }
     }
 
-    private static void trait(LedgerCtx c, Trait t, int x, int y, int width) {
+    /** The icon and gain/price mark; hover explains it and a gold plus offers to buy off a flaw. */
+    private static void trait(LedgerCtx c, Trait t, int x, int y) {
         LedgerInk.trait(c.g(), t.icon(), x, y);
-        c.g().blitSprite(LedgerScreen.sprite(t.gain() ? "mark/gain" : "mark/price"), x + 20, y + 5, 7, 6);
-        int room = width - 30;
-        if (t.buyable()) {
-            Component buy = tr("buy_flaw");
-            int bw = c.font().width(buy);
-            LedgerInk.text(c.g(), c.font(), buy, x + width - bw, y + 4, GOLD);
-            c.hot().add(x + width - bw, y + 3, bw, 10, () -> c.send().accept(Ledger.Action.FLAW, ""), List.of(tr("buy_flaw_tip")));
-            room -= bw + 4;
-        }
-        MutableComponent name = Component.literal(t.name());
-        MutableComponent shown = Component.literal(c.font().plainSubstrByWidth(t.name(), room));
-        if (t.off()) shown.withStyle(ChatFormatting.STRIKETHROUGH);
-        LedgerInk.text(c.g(), c.font(), shown, x + 30, y + 4, t.off() ? FADED : t.gain() ? GREEN : RED_INK);
-        if (!t.text().isEmpty()) c.hot().add(x, y, width, TRAIT - 1, null, List.of(
-                name.withStyle(t.gain() ? ChatFormatting.GREEN : ChatFormatting.RED), Component.literal(t.text())));
+        if (t.off()) c.g().fill(x, y + 7, x + 16, y + 9, 0xFF8A7560);
+        c.g().blitSprite(LedgerScreen.sprite(t.gain() ? "mark/gain" : "mark/price"), x + 18, y + 5, 7, 6);
+        if (t.buyable()) LedgerInk.text(c.g(), c.font(), Component.literal("+"), x + 21, y - 1, GOLD);
+        List<Component> tip = new ArrayList<>();
+        tip.add(Component.literal(t.name()).withStyle(t.gain() ? ChatFormatting.GREEN : ChatFormatting.RED));
+        if (!t.text().isEmpty()) tip.add(Component.literal(t.text()));
+        if (t.buyable()) tip.add(tr("buy_flaw_tip"));
+        c.hot().add(x, y, 28, TRAIT - 1,
+                t.buyable() ? () -> c.send().accept(Ledger.Action.FLAW, "") : null, tip);
     }
 
     /** No background yet: the list to choose from, each one's head start, kit and flaw on hover. */
