@@ -34,6 +34,9 @@ group needs. The kits marked *builds* also place blocks around you, so stand on 
 turned to the way you face, gives what you need and says in one line what to do first. The kits are written from
 [processes.json](processes.json) by `gen_processes.py`; edit the JSON, never the generated functions. A card that is a
 moment rather than a process (seen stealing, jailed) is listed under `_situations` with the reason it has no kit.
+State a datapack can't set (townsfolk, a sapper at work, a perk, a filled need, a death record, a loot table) comes
+from `/exile demo_state <name>` (operators; Exile Core's `demo/DemoStates`, each mod registering its own), called from
+the kit's `commands`. What even that can't set (the Foundry gates need a whole run) stays a yellow `gap` line.
 `check.py` fails a new card with neither, and a kit left stale:
 
 ```bash

@@ -1,6 +1,10 @@
 {
   "_note": "One test kit per diegetic process (a hint with \"tooltip\": true): /function diegetics:process/<key>. Format and rules in gen_processes.py; run it after an edit, then check.py.",
   "_situations": {
+    "exile_core:process_critter_net": "craft-triggered: the card shows the first time you craft a critter net; nothing to set up, so no kit",
+    "exile_core:process_explosives": "craft-triggered: the card shows the first time you craft a charge (dynamite, a bomb, a grenade); nothing to set up, so no kit",
+    "exile_core:process_genomics": "craft-triggered: the card shows the first time you craft a breeder's loupe; nothing to set up, so no kit",
+    "exile_core:process_paint": "craft-triggered: the card shows the first time you craft paint; nothing to set up, so no kit",
     "exile_commons:law_seen": "a moment, not a process: a witness saw a theft (try it with thief_lift in a town)",
     "exile_commons:watch_wanted": "a moment: the watch stops a wanted player; needs town heat",
     "exile_commons:watch_cell": "a moment: serving a sentence in a town's cell",
@@ -260,10 +264,10 @@
   "exile_core:listening_drum": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_core:listening_drum"},
-      {"at": [-3, 0, 6], "to": [3, 2, 7], "block": "minecraft:dirt"}
+      {"at": [-6, 0, 6], "to": [6, 3, 7], "block": "minecraft:dirt"}
     ],
-    "note": "watch the drum: when a sapper digs toward you, the drum shivers and points at the dig",
-    "gap": "no sapper digs behind the bank: wait for a raid, or a husk given RaiderRoles SAPPER (#2564)"
+    "commands": ["exile demo_state sapper"],
+    "note": "watch the drum: a sapper digs toward you through the bank, and the drum shivers and points at the dig"
   },
   "exile_core:process_factory": {
     "blocks": [
@@ -310,15 +314,15 @@
       {"at": [0, 0, 0], "block": "exile_core:rod_holder[facing=away]"}
     ],
     "items": ["tconstruct:fishing_rod", "tide:bait 4"],
-    "note": "with bait in your bag, set the rod in the holder (it faces the pool), skip past dawn, take the catch bare-handed",
-    "gap": "the night's roll needs the fishing.night_lines perk, which no command grants yet (#2564)"
+    "commands": ["exile demo_state night_lines"],
+    "note": "with bait in your bag, set the rod in the holder (it faces the pool), skip past dawn, take the catch bare-handed"
   },
   "exile_core:toilet": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_core:toilet[facing=toward]"}
     ],
-    "note": "use the toilet bare-handed to go; sneak-use it bare-handed to scoop out the night soil",
-    "gap": "you can go only once your need has built up; no command fills it yet (#2564)"
+    "commands": ["exile demo_state need_to_go"],
+    "note": "use the toilet bare-handed to go; sneak-use it bare-handed to scoop out the night soil"
   },
   "exile_core:arrow_turret": {
     "blocks": [
@@ -346,14 +350,14 @@
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_core:fire_control[facing=away]"},
       {"at": [1, 0, 0], "block": "exile_core:munitions_rack"},
-      {"at": [0, 0, 1], "block": "createbigcannons:cannon_mount[facing=away]"},
+      {"at": [0, 0, 1], "block": "createbigcannons:cannon_mount[facing=toward]"},
       {"at": [0, 1, 1], "block": "createbigcannons:cast_iron_autocannon_breech[facing=away]"},
       {"at": [0, 1, 2], "block": "createbigcannons:cast_iron_autocannon_recoil_spring[facing=away]"},
-      {"at": [0, 1, 3], "block": "createbigcannons:cast_iron_autocannon_barrel[facing=away]"}
+      {"at": [0, 1, 3], "block": "createbigcannons:cast_iron_autocannon_barrel[facing=away]"},
+      {"at": [0, 0, 2], "block": "minecraft:redstone_block"}
     ],
-    "items": ["createbigcannons:ap_autocannon_round 32", "minecraft:redstone_torch"],
-    "note": "assemble the mount (a redstone pulse on it), shelve the rounds in the rack, use fire control to read them, the spider 10 blocks off comes for you",
-    "gap": "the cannon is placed unassembled; pulse the mount by hand (#2564)",
+    "items": ["createbigcannons:ap_autocannon_round 32"],
+    "note": "the redstone block behind the mount holds the cannon assembled; shelve the rounds in the rack, use fire control to read them, the spider 10 blocks off comes for you",
     "entities": [
       {"at": [0, 0, 10], "type": "minecraft:spider"}
     ]
@@ -373,19 +377,17 @@
       {"at": [5, 0, 4], "block": "exile_core:work_crate"}
     ],
     "items": ["exile_command:command_post", "exile_commons:garnet_bead 16"],
-    "commands": ["commons found Demo Town"],
-    "note": "climb the ladder, place the post on the pillar (13 up), use it bare-handed, pick townsfolk, then use the workbench to set them to work; beads in the crate pay wages",
-    "gap": "a fresh town has no townsfolk: bring or wait for some (#2564)"
+    "commands": ["commons found Demo Town", "exile demo_state townsfolk"],
+    "note": "climb the ladder, place the post on the pillar (13 up), use it bare-handed, pick townsfolk, then use the workbench to set them to work; beads in the crate pay wages"
   },
   "exile_core:market_stall": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_commons:market_stall[facing=toward]"},
       {"at": [-2, 0, 1], "block": "minecraft:chest"}
     ],
-    "items": ["minecraft:beef 32"],
-    "commands": ["commons found Demo Town", "exile coins add 1000 garnet"],
-    "note": "bare-handed, use a tray to hear its price, then use it again to buy from your purse",
-    "gap": "a stall sells only with a trader standing within 3 blocks and goods in the chest; this town has none (#2564)"
+    "items": ["minecraft:beef 32", "exile_commons:garnet_bead 16"],
+    "commands": ["commons found Demo Town", "exile demo_state stall_keeper"],
+    "note": "bare-handed, use a tray to hear its price; pile beads on the counter's top and use the tray again to buy; hold beef to the stall to sell it"
   },
   "exile_core:town_ledger": {
     "blocks": [
@@ -396,8 +398,8 @@
     "note": "use the book to read the ledger, beads on the desk to pay in, the drawer bare-handed to draw your account"
   },
   "exile_frontier:looted_corpse": {
-    "note": "use a looted corpse to search it; each player finds their own share",
-    "gap": "a corpse placed by command carries no loot table; find one in the Wake (#2564)"
+    "commands": ["exile demo_state wake_corpse"],
+    "note": "use the corpse before you to search it; each player finds their own share"
   },
   "exile_legends:toll_post": {
     "blocks": [
@@ -405,9 +407,8 @@
       {"at": [-2, 0, 2], "block": "exile_legends:toll_post[facing=right]"}
     ],
     "items": ["minecraft:wheat 20"],
-    "commands": ["exile coins add 1000 garnet"],
-    "note": "stand by the post and use it to pay; with its boom laid, walking into it takes the toll and lifts it",
-    "gap": "a post placed by command lays no boom and has no share set (TollPostEntity.settle and fix) (#2564)"
+    "commands": ["exile coins add 1000 garnet", "exile demo_state toll_post"],
+    "note": "stand by the post and use it to pay; with its boom laid, walking into it takes the toll and lifts it"
   },
   "exile_core:first_log": {
     "blocks": [
@@ -614,18 +615,15 @@
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_legends:census_board"}
     ],
-    "commands": ["commons found Demo Town"],
-    "note": "use the board bare-handed to list the town's people",
-    "gap": "a fresh town has nobody to list (#2564)"
+    "commands": ["commons found Demo Town", "exile demo_state townsfolk"],
+    "note": "use the board bare-handed to list the town's people"
   },
   "exile_legends:burial": {
     "blocks": [
       {"at": [0, 0, 1], "block": "exile_legends:headstone[facing=toward]"}
     ],
-    "items": ["exile_legends:coffin[custom_data={Departed:[I;1,2,3,4],Name:\"Test Sleeper\"}]"],
-    "commands": ["commons found Demo Town"],
-    "note": "set the filled coffin within 2 blocks of the headstone, then use the headstone to carve the name",
-    "gap": "a real burial needs a townsperson's death record; the coffin here is made up (#2564)"
+    "commands": ["commons found Demo Town", "exile demo_state burial"],
+    "note": "a townsperson has died: take their coffin from your feet, set it within 2 blocks of the headstone, then use the headstone to carve the name"
   },
   "exile_legends:display_case": {
     "blocks": [
@@ -758,8 +756,8 @@
       {"at": [0, 0, 0], "block": "exile_legends:memorial_stone[facing=toward,carved=false]"}
     ],
     "items": ["exile_legends:carving_chisel"],
-    "note": "use the chisel on the stone to pick an event, sneak-use to carve it, then read it bare-handed",
-    "gap": "a fresh world may have no events to carve yet (#2564)"
+    "commands": ["commons found Demo Town", "exile demo_state memorial_event"],
+    "note": "use the chisel on the stone to pick an event (the town's founding is one), sneak-use to carve it, then read it bare-handed"
   },
   "exile_wilderness:rubber_log": {
     "blocks": [

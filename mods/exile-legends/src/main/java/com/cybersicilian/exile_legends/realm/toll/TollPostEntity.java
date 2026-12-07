@@ -98,7 +98,7 @@ public class TollPostEntity extends BlockEntity {
     }
 
     /** Set down by hand: each side's land is read along the road, the boom laid, the law read. */
-    void settle(ServerLevel level) {
+    public void settle(ServerLevel level) {
         Direction facing = getBlockState().getValue(TollPostBlock.FACING);
         BlockPos mid = BlockPos.containing(middle(worldPosition, facing));
         Direction ahead = ahead(facing);

@@ -8,5 +8,5 @@ execute if entity @s[y_rotation=-135..-45] rotated -90 0 run function diegetics:
 give @s exile_command:command_post
 give @s exile_commons:garnet_bead 16
 commons found Demo Town
+exile demo_state townsfolk
 tellraw @s [{"text": "first_command_post_work: ", "color": "aqua"}, {"text": "climb the ladder, place the post on the pillar (13 up), use it bare-handed, pick townsfolk, then use the workbench to set them to work; beads in the crate pay wages", "color": "gray"}]
-tellraw @s [{"text": "not set up: ", "color": "yellow"}, {"text": "a fresh town has no townsfolk: bring or wait for some (#2564)", "color": "gray"}]

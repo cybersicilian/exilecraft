@@ -7,5 +7,5 @@ execute if entity @s[y_rotation=135..-135] rotated 180 0 run function diegetics:
 execute if entity @s[y_rotation=-135..-45] rotated -90 0 run function diegetics:process/setup/process_rod_holder {toward:"west",away:"east",left:"north",right:"south",rot:-90}
 give @s tconstruct:fishing_rod
 give @s tide:bait 4
+exile demo_state night_lines
 tellraw @s [{"text": "process_rod_holder: ", "color": "aqua"}, {"text": "with bait in your bag, set the rod in the holder (it faces the pool), skip past dawn, take the catch bare-handed", "color": "gray"}]
-tellraw @s [{"text": "not set up: ", "color": "yellow"}, {"text": "the night's roll needs the fishing.night_lines perk, which no command grants yet (#2564)", "color": "gray"}]
