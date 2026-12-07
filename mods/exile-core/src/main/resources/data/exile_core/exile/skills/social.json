@@ -61,7 +61,7 @@
           "text": "an item you throw toward a party member within 16 blocks lands in their hands",
           "level": 40,
           "needs": "",
-          "how": "Throw an item toward a party member within 16 blocks and it lands in their hands."
+          "how": "Look at a party member within 16 blocks and drop an item: it goes into their pack."
         },
         {
           "id": "tag_team",

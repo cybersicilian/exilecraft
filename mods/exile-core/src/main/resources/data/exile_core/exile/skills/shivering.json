@@ -54,7 +54,7 @@
           "text": "a townsfolk who sees you cold gives you a hot drink",
           "level": 25,
           "needs": "a townsfolk",
-          "how": "Works by itself: a townsfolk who sees you cold gives you a hot drink."
+          "how": "Stand where it snows near a townsperson and they give you a herb tea, once a day."
         },
         {
           "id": "frosted_breath",
