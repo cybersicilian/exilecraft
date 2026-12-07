@@ -248,6 +248,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.LoggingPerks.init();  // Logging hand perks: bark, timber, limbing (#2421)
         com.cybersicilian.exile_core.skills.ArcanaPerks.init();   // Arcana: hum, tingle, grounding, resonant soul, charged strike, pick early (#2421)
         com.cybersicilian.exile_core.skills.ThrowPerks.init();   // Throwing: Hobble, Ricochet, Tether, Thunderspear, Volley Throw (#2421)
+        com.cybersicilian.exile_core.skills.ThrowReturn.init();   // Throwing Edge, Quick Catch, Twin Throw (#2421)
         com.cybersicilian.exile_core.skills.SentinelGuard.init();   // Sentinel: Interpose, Thin Line, Drag to Safety, Dead Weight (#2421)
         com.cybersicilian.exile_core.skills.ChannelPerks.init();   // Channeling: Echo (#2421)
         com.cybersicilian.exile_core.skills.HugLickPerks.init();   // Hugging and Licking (#2421)

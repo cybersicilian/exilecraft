@@ -4283,7 +4283,7 @@
  },
  "throwing.quick_catch": {
   "needs": "a returning blade",
-  "how": "Catch a returning blade to reset your attack."
+  "how": "A blade that comes back to your hand can be thrown again at once."
  },
  "throwing.ricochet": {
   "needs": "a throwing spear",
@@ -4307,7 +4307,7 @@
  },
  "throwing.throwing_edge": {
   "needs": "a throwing knife or chakram",
-  "how": "Throw a knife or chakram and it comes back to your hand."
+  "how": "Throw a knife, chakram or throwing axe within 32 blocks of where it lands, and it comes back to your hand."
  },
  "throwing.thunderspear": {
   "needs": "a throwing spear",
@@ -4315,7 +4315,7 @@
  },
  "throwing.twin_throw": {
   "needs": "two throwing knives",
-  "how": "Throw a knife from each hand at once."
+  "how": "Hold the same blade in your off hand and throw: both fly."
  },
  "throwing.vanish": {
   "needs": "a thrown weapon",

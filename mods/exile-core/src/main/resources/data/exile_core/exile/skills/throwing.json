@@ -48,7 +48,7 @@
           "text": "knives and chakrams come back to your hand",
           "level": 5,
           "needs": "a throwing knife or chakram",
-          "how": "Throw a knife or chakram and it comes back to your hand."
+          "how": "Throw a knife, chakram or throwing axe within 32 blocks of where it lands, and it comes back to your hand."
         },
         {
           "id": "stealth",
@@ -148,7 +148,7 @@
           "text": "catching a returning blade resets your attack",
           "level": 25,
           "needs": "a returning blade",
-          "how": "Catch a returning blade to reset your attack."
+          "how": "A blade that comes back to your hand can be thrown again at once."
         },
         {
           "id": "dirty_fighting",
@@ -164,7 +164,7 @@
           "text": "a knife from each hand at once",
           "level": 65,
           "needs": "two throwing knives",
-          "how": "Throw a knife from each hand at once."
+          "how": "Hold the same blade in your off hand and throw: both fly."
         },
         {
           "id": "storm_of_blades",
