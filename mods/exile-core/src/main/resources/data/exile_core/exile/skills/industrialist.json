@@ -75,15 +75,15 @@
           "text": "you hear a machine within 32 blocks grind to a stop, and which way it is",
           "level": 5,
           "needs": "",
-          "how": "Works by itself: you hear a machine within 32 blocks stop, and which way it is."
+          "how": "Works by itself: when a machine within 32 blocks stalls under too much load, you hear it grind to a stop from where it stands."
         },
         {
           "id": "lockout",
           "name": "Lockout",
-          "text": "tag a machine and it stops for everyone but you until you take the tag off",
+          "text": "tag a machine and nobody but you can work it or take it down until you take the tag off",
           "level": 10,
-          "needs": "a tag",
-          "how": "Tag a machine; it stops for everyone but you until you remove the tag."
+          "needs": "a name tag",
+          "how": "Crouch and use a name tag on a machine to hang it there; nobody else can work it or break it. Crouch with an empty hand to take the tag back."
         },
         {
           "id": "hard_hat",

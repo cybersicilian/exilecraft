@@ -1,0 +1,67 @@
+{
+ "_comment": "Tailoring's Bedroll (#2421): laying out a Let's Do Camping sleeping bag, to sleep in the field and wake where you lay (the bag sets no spawn), needs the perk.",
+ "camping:sleeping_bag_white": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_orange": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_magenta": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_light_blue": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_yellow": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_lime": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_pink": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_gray": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_light_gray": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_cyan": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_purple": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_blue": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_brown": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_green": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_red": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ },
+ "camping:sleeping_bag_black": {
+  "perk": "tailoring.bedroll",
+  "on": "block"
+ }
+}

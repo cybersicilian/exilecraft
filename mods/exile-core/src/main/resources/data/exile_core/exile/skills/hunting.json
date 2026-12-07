@@ -100,18 +100,18 @@
         {
           "id": "wind_sense",
           "name": "Wind Sense",
-          "text": "see the wind; game downwind can't smell you",
+          "text": "see the wind; game you are downwind of can't smell you",
           "level": 5,
           "needs": "",
-          "how": "Works by itself: you see the wind, and game downwind can't smell you."
+          "how": "Works by itself: outdoors you see the wind drift past, and game you approach from downwind can't smell you."
         },
         {
           "id": "hide",
           "name": "Hide",
           "text": "a placed blind hides you from game",
           "level": 25,
-          "needs": "a blind",
-          "how": "Place a blind and stand in it to be hidden from game."
+          "needs": "leaves for a blind",
+          "how": "Crouch with leaves on three sides of your head, a blind you place or a thicket, and game can't see you."
         },
         {
           "id": "still_hunt",

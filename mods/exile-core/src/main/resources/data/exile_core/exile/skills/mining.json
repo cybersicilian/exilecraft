@@ -113,8 +113,8 @@
           "name": "Dowsing",
           "text": "shows fluid pockets in surveyed land",
           "level": 40,
-          "needs": "",
-          "how": "Works by itself: surveyed land shows its fluid pockets."
+          "needs": "a loose rock",
+          "how": "Pick up a loose rock: a bucket over it shows each water or lava pocket under that ground, and the nearest drips from where it lies."
         },
         {
           "id": "vein_map",
@@ -214,7 +214,7 @@
           "text": "a log you set under a cut ceiling stops the loose stone above it from falling",
           "level": 10,
           "needs": "a log",
-          "how": "Set a log under a cut ceiling to stop the loose stone above it from falling."
+          "how": "Set a log upright under a ceiling; loose stone and gravel up to three blocks above it, two to each side, stays up when you cut beneath it."
         },
         {
           "id": "tunneler",

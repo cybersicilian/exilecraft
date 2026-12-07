@@ -103,8 +103,8 @@
           "name": "Read Curse",
           "text": "see a curse before you pick an item up",
           "level": 5,
-          "needs": "an item",
-          "how": "Look at an item on the ground to see its curse before picking it up."
+          "needs": "",
+          "how": "Works by itself: a cursed item on the ground near you gives off dark motes only you see."
         },
         {
           "id": "break_curse",
@@ -127,8 +127,8 @@
           "name": "Hex Ward",
           "text": "a warded item can't be cursed",
           "level": 65,
-          "needs": "an item",
-          "how": "Ward an item at the enchanting table; it cannot be cursed."
+          "needs": "an uncursed item, lapis and an enchanting table",
+          "how": "Crouch and use the enchanting table with the item in your main hand and lapis in your off hand; it can never be cursed after."
         },
         {
           "id": "curse_forge",

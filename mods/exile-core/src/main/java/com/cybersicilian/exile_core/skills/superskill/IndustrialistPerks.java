@@ -14,7 +14,8 @@ import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 /**
- * Industrialist's Spoil Heap (#2421): stone, cobble, gravel and dirt you dig drop in a heap at your feet and stay out of
+ * Industrialist's perks (#2421); Lockout is {@link Lockout} and Grinding Gears {@link GrindingGears}, both started or
+ * reached from here. Spoil Heap: stone, cobble, gravel and dirt you dig drop in a heap at your feet and stay out of
  * your pack; crouch over the heap to gather it after all. Anyone else picks it up as usual. Runs after Straight in the
  * Bin ({@link WorkPerks}), so a bin underfoot still takes the spoil first.
  */
@@ -28,6 +29,7 @@ public final class IndustrialistPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, IndustrialistPerks::onDug);
         NeoForge.EVENT_BUS.addListener(IndustrialistPerks::onPickup);
+        Lockout.init();   // Grinding Gears needs no listener: KineticStressMixin calls GrindingGears
     }
 
     static boolean spoil(ItemStack s) {

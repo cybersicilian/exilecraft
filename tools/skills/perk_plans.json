@@ -51,9 +51,6 @@
  "agility.windrunner": {
   "impl": "Stamina.spend hook: free the air-dash action while sprinting."
  },
- "alchemy.bottle_traps": {
-  "impl": "Right-click a tripwire hook with a splash brew to store it; on the tripwire event throw the stored brew."
- },
  "alchemy.cask_ageing": {
   "impl": "Cask block: timed ageing of a Brew component that appends a chosen minor BrewEffect."
  },
@@ -62,9 +59,6 @@
  },
  "alchemy.essences": {
   "impl": "Add an essence item from distilling an ingredient (alchemy_ingredients entry flagged essence) with no side drift in the marker move."
- },
- "alchemy.fumigation": {
-  "impl": "Move AreaEffectCloud entities by room airflow each tick and spread into connected open room blocks."
  },
  "alchemy.infusion": {
   "impl": "New AlchemyFinish entries (alchemy_finishes data) for dish and coating outputs, gated on the node."
@@ -682,17 +676,11 @@
  "enchanting.grand_library": {
   "impl": "Room scan (workshops) for all shelf kinds; add a table offer slot chosen from the player's catalogue attachment."
  },
- "enchanting.hex_ward": {
-  "impl": "Add a warded item component; the curse-apply step checks it and refuses."
- },
  "enchanting.index": {
   "impl": "Lectern block entity linked to the library network (nearby_storage): search by enchant name and pull the book."
  },
  "enchanting.mirror_shelf": {
   "impl": "Mirror shelf block: in the table's power scan, count it as the neighbouring shelf's type and power."
- },
- "enchanting.read_curse": {
-  "impl": "Client item-entity tooltip: when looking at a dropped item, reveal curse enchantments for holders."
  },
  "enchanting.runesmith": {
   "impl": "A rune recipe at the table combining two enchantment components via a data-driven fusion table."
@@ -751,12 +739,6 @@
  "exploration.blaze_trail": {
   "impl": "Item use on a block: add a trail marker to the group's map data."
  },
- "exploration.calls_and_lures": {
-  "impl": "Call item: pathfind studied mobs of that species toward the player."
- },
- "exploration.cartographer_royal": {
-  "impl": "Map use at high Y: fill map data for the surrounding region."
- },
  "exploration.contour": {
   "impl": "Map render: add contour shading to maps for holders."
  },
@@ -766,17 +748,8 @@
  "exploration.map_sense": {
   "impl": "Map device tooltip: reveal modifiers for holders."
  },
- "exploration.monster_lore": {
-  "impl": "Mob attack start event: send a telegraph cue to players who studied that creature."
- },
  "exploration.naturalist": {
   "impl": "Map render: draw habitat regions for studied species."
- },
- "exploration.star_reader": {
-  "impl": "Night-sky client overlay marking structure directions within range."
- },
- "exploration.triangulate": {
-  "impl": "Spyglass use tick on a structure/landmark: add a map marker at the sighted position."
  },
  "exploration.worldwalker": {
   "impl": "Map device portal count: add one for a party with a holder."
@@ -1144,17 +1117,11 @@
  "gunsmithing.paper_cartridges": {
   "impl": "Cartridge item recipe; reload handler skips the separate powder step."
  },
- "gunsmithing.percussion_lock": {
-  "impl": "Lock part swap recipe; misfire check ignores rain for percussion locks."
- },
  "gunsmithing.resonant_rounds": {
   "impl": "Resonance machine recipe adding a spell card component; impact handler casts it."
  },
  "gunsmithing.safety_catch": {
   "impl": "Projectile hit filter: ignore allies when the gun's maker has the perk."
- },
- "gunsmithing.suppressor": {
-  "impl": "Muzzle part that cancels the gun's fire sound and particle."
  },
  "gunsmithing.swivel_mount": {
   "impl": "Mount block/entity attachment point accepting long guns and firing from it."
@@ -1273,9 +1240,6 @@
  "hunting.bounty": {
   "impl": "Town quest generator: bounty posts on dangerous mobs near a town."
  },
- "hunting.hide": {
-  "impl": "Blind block: set animal visibility of the player inside to zero."
- },
  "hunting.hunting_lodge": {
   "impl": "Room type check: a lodge needs a set of mounted trophies."
  },
@@ -1293,9 +1257,6 @@
  },
  "hunting.trophy_score": {
   "impl": "Trophy item data and Ledger page: score from species and size."
- },
- "hunting.wind_sense": {
-  "impl": "Client wind particles; mob sight check ignoring the player downwind."
  },
  "husbandry.crossbreed": {
   "impl": "In the breed-offspring event, allow cross-breed combinations from a data table and set the new breed."
@@ -1377,12 +1338,6 @@
  },
  "improvised_weapons.tavern_legend": {
   "impl": "Hit event inside a tavern region: heal the player and trigger cheer."
- },
- "industrialist.grinding_gears": {
-  "impl": "Machine stall event: play a directional sound to holders in 32 blocks."
- },
- "industrialist.lockout": {
-  "impl": "Item use on a machine: set an owner lock flag that gates its use and tick."
  },
  "industrialist.tailings": {
   "impl": "BlockDropsEvent: add a trace dust drop for the Chemist's bench."
@@ -1615,9 +1570,6 @@
  "mining.clean_break": {
   "impl": "BlockDropsEvent on stone: swap the drop for the cut variant."
  },
- "mining.dowsing": {
-  "impl": "Survey map layer: add fluid pockets for players with the perk."
- },
  "mining.gas_nose": {
   "impl": "Gas field check near the player: send a warning cue."
  },
@@ -1632,9 +1584,6 @@
  },
  "mining.pebble_drop": {
   "impl": "Thrown stone hits ground: play a clatter with delay by the fall distance."
- },
- "mining.shoring": {
-  "impl": "Cave-in system: treat a log under a ceiling as a support."
  },
  "mining.stone_stairs": {
   "impl": "BlockEvent.BreakEvent on a sneaking player's downward dig: break the stair step too."
@@ -2215,9 +2164,6 @@
  "smithing.maker_s_mark": {
   "impl": "Item craft event: stamp the maker's ID into the item's data; add a recall tracker."
  },
- "smithing.padding": {
-  "impl": "Armour modifier: padding adds cold resistance data to the item."
- },
  "smithing.remelt": {
   "impl": "Casting flaw result: allow the remelt recipe with zero loss."
  },
@@ -2419,9 +2365,6 @@
  "summoning.tripline": {
   "impl": "Link sentry to a tripwire position; set its targeting to fire only on the tripwire event."
  },
- "summoning.whistle": {
-  "impl": "A whistle item with modes (send/hold/recall) setting a command attribute on owned construct entities."
- },
  "swimming.breaststroke": {
   "impl": "LivingChangeTargetEvent: cancel targeting by fish and drowned while the holder is swimming."
  },
@@ -2436,9 +2379,6 @@
  },
  "swimming.water_fight": {
   "impl": "Remove the underwater attack speed penalty for holders (attribute or attack-strength reset)."
- },
- "tailoring.bedroll": {
-  "impl": "Bedroll item: sleep without setting spawn, wake at the same spot."
  },
  "tailoring.dye_vats": {
   "impl": "Dye vat interaction on placed blocks and cloth: recolour in place."

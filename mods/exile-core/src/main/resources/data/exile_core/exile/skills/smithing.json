@@ -130,10 +130,10 @@
         {
           "id": "padding",
           "name": "Padding",
-          "text": "line armour with wool or felt and it keeps the cold out",
+          "text": "line armour with wool and it keeps the cold out",
           "level": 10,
-          "needs": "wool or felt and armour",
-          "how": "Line a piece of armour with wool or felt at the anvil."
+          "needs": "wool and a piece of armour",
+          "how": "Right-click wool onto a piece of armour in your pack to line it; a lined piece resists the cold."
         },
         {
           "id": "field_rivets",

@@ -55,8 +55,8 @@
           "name": "Whistle",
           "text": "send, hold or recall your constructs",
           "level": 5,
-          "needs": "a whistle",
-          "how": "Use the whistle to send, hold or recall your constructs."
+          "needs": "a goat horn",
+          "how": "Blow a goat horn: look at a spot to send your constructs there, crouch to hold them where they stand, or look up to recall them."
         },
         {
           "id": "formation",

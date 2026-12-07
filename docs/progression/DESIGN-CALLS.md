@@ -7712,3 +7712,13 @@ Nine perks the perk sweep could not wire without a ruling. Each was put to Ian a
 7. **Gunnery's Two Guns: no dual wielding without it (Ian).** "NTGL shouldn't allow dual wielding without the perk." The off-hand gun won't fire without `gunnery.two_guns` (`NtglPerks.onOffHand`).
 8. **Gunnery's Hip Brace: add the restriction (Ian).** Heavy guns (`#exile_core:weapons/heavy_guns`: gatling, launchers, ballistazooka, blazegun) stray badly fired on the move (`AimSpread.ON_THE_MOVE`); Hip Brace lifts it.
 9. **Warding's Soothe: add hallucinations (Ian).** Resonance sickness now brings hallucinations for everyone who has it: footsteps, calls and figures that only the sick player hears and sees, more often the sicker they are (`body/ResonanceVisions`). Soothe, cast or applied as a treatment, calms them (`SoothePerks`, `IronsSoothe`).
+
+## Perk sweep defaults (2026-12-07, agent defaults, #2421)
+
+Agent defaults made wiring the remaining importance 1-2 perks. Each changes play for more than the perk's holder and can be overturned.
+
+1. **Wet flintlocks misfire (Percussion Lock).** A `cgs:flintlock` fired in rain or water misfires half the time, the same click and smoke as a worn gun; Gunsmithing's Percussion Lock exempts its holder (`compat/guns/NtglGunsmithing`). Options: (a) the misfire for everyone, perk exempts (applied); (b) no misfire, and the perk gets another verb. A perk that only removed nothing would be a hole.
+2. **Sleeping bags need Bedroll.** Laying out a Camping sleeping bag needs Tailoring's Bedroll (level 5) through `perk_uses/camping.json`; the ledger had it at Tailoring 1. It sets no spawn.
+3. **Lockout covers any block entity but plain stores.** A name tag hung by a holder on a machine bars everyone else from using or breaking it (`superskill/Lockout`). Chests, barrels and hoppers (`RandomizableContainerBlockEntity`) are left out; signs, beds and furnaces can be tagged.
+4. **Calls and Lures and Whistle share the goat horn.** One blow may lure the nearest studied creature (Exploration) and command your constructs (Summoning) at once if you hold both perks; a horn blown for a song does the same.
+5. **Triangulate and Cartographer Royal use vanilla filled maps.** The Wilderness atlas (#1818) has no pin or charting layer yet; if the atlas becomes the only map, the two move there.

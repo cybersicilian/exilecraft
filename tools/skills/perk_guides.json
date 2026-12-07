@@ -80,8 +80,8 @@
   "how": "Works by itself: air dashes cost no stamina while you sprint."
  },
  "alchemy.bottle_traps": {
-  "needs": "a splash brew and a tripwire",
-  "how": "Rig a splash brew onto a tripwire; it bursts when the wire is crossed."
+  "needs": "a splash brew and a strung tripwire hook",
+  "how": "Use a tripwire hook with a splash brew in hand to hang it; it bursts where the wire is crossed."
  },
  "alchemy.cask_ageing": {
   "needs": "a cask and a draught",
@@ -1228,8 +1228,8 @@
   "how": "Enchant in a room with every kind of shelf and pick one enchantment from your Catalogue."
  },
  "enchanting.hex_ward": {
-  "needs": "an item",
-  "how": "Ward an item at the enchanting table; it cannot be cursed."
+  "needs": "an uncursed item, lapis and an enchanting table",
+  "how": "Crouch and use the enchanting table with the item in your main hand and lapis in your off hand; it can never be cursed after."
  },
  "enchanting.index": {
   "needs": "a lectern and an enchanting library",
@@ -1244,8 +1244,8 @@
   "how": "Place a shelf that copies the shelf beside it."
  },
  "enchanting.read_curse": {
-  "needs": "an item",
-  "how": "Look at an item on the ground to see its curse before picking it up."
+  "needs": "",
+  "how": "Works by itself: a cursed item on the ground near you gives off dark motes only you see."
  },
  "enchanting.reroll": {
   "needs": "an enchanting table",
@@ -1352,12 +1352,12 @@
   "how": "Mark a tree or stone to lay a trail that everyone sees on their map."
  },
  "exploration.calls_and_lures": {
-  "needs": "a call",
-  "how": "Use a call to bring a studied creature to you."
+  "needs": "a goat horn",
+  "how": "Blow a goat horn and the nearest creature you have studied comes to you."
  },
  "exploration.cartographer_royal": {
   "needs": "a map",
-  "how": "Use a map from a high point to chart a whole region."
+  "how": "Use a map on a summit, higher than the land around you, to chart the whole region it covers."
  },
  "exploration.contour": {
   "needs": "a map",
@@ -1393,11 +1393,11 @@
  },
  "exploration.star_reader": {
   "needs": "",
-  "how": "Look at the night sky to see nearby structures."
+  "how": "Outdoors at night, look up: a star shines toward each structure nearby."
  },
  "exploration.triangulate": {
   "needs": "a map and a spyglass",
-  "how": "Sight a far landmark through the spyglass to pin it on your map."
+  "how": "Hold a map in your other hand and sight a far landmark through the spyglass for a second; lower it to pin the spot on the map."
  },
  "exploration.worldwalker": {
   "needs": "the map device",
@@ -2056,7 +2056,7 @@
  },
  "gunsmithing.percussion_lock": {
   "needs": "a flintlock gun",
-  "how": "Convert a flintlock to caps at the vise so it does not misfire in rain."
+  "how": "Works by itself: a wet flintlock often misfires, but never in your hands."
  },
  "gunsmithing.resonant_rounds": {
   "needs": "rounds and a Resonance machine",
@@ -2067,8 +2067,8 @@
   "how": "Works by itself: a gun you build cannot hit an ally."
  },
  "gunsmithing.suppressor": {
-  "needs": "a gun",
-  "how": "Fit a baffled muzzle so shots make no sound or flash."
+  "needs": "wool and a gun (not a launcher)",
+  "how": "Right-click wool onto a gun in your pack to baffle its muzzle for good."
  },
  "gunsmithing.swivel_mount": {
   "needs": "a long gun",
@@ -2263,8 +2263,8 @@
   "how": "Dress a kill on the spot for a better hide."
  },
  "hunting.hide": {
-  "needs": "a blind",
-  "how": "Place a blind and stand in it to be hidden from game."
+  "needs": "leaves for a blind",
+  "how": "Crouch with leaves on three sides of your head, a blind you place or a thicket, and game can't see you."
  },
  "hunting.hunting_lodge": {
   "needs": "mounted trophies",
@@ -2296,7 +2296,7 @@
  },
  "hunting.wind_sense": {
   "needs": "",
-  "how": "Works by itself: you see the wind, and game downwind can't smell you."
+  "how": "Works by itself: outdoors you see the wind drift past, and game you approach from downwind can't smell you."
  },
  "husbandry.crossbreed": {
   "needs": "two animals of different breeds",
@@ -2424,15 +2424,15 @@
  },
  "industrialist.grinding_gears": {
   "needs": "",
-  "how": "Works by itself: you hear a machine within 32 blocks stop, and which way it is."
+  "how": "Works by itself: when a machine within 32 blocks stalls under too much load, you hear it grind to a stop from where it stands."
  },
  "industrialist.hard_hat": {
   "needs": "",
   "how": "Works by itself: falling blocks and moving machinery never hurt you."
  },
  "industrialist.lockout": {
-  "needs": "a tag",
-  "how": "Tag a machine; it stops for everyone but you until you remove the tag."
+  "needs": "a name tag",
+  "how": "Crouch and use a name tag on a machine to hang it there; nobody else can work it or break it. Crouch with an empty hand to take the tag back."
  },
  "industrialist.spoil_heap": {
   "needs": "a digging tool",
@@ -2875,8 +2875,8 @@
   "how": "Works by itself: stone you mine drops as cut stone bricks instead of rubble."
  },
  "mining.dowsing": {
-  "needs": "",
-  "how": "Works by itself: surveyed land shows its fluid pockets."
+  "needs": "a loose rock",
+  "how": "Pick up a loose rock: a bucket over it shows each water or lava pocket under that ground, and the nearest drips from where it lies."
  },
  "mining.dust_mask": {
   "needs": "",
@@ -2908,7 +2908,7 @@
  },
  "mining.shoring": {
   "needs": "a log",
-  "how": "Set a log under a cut ceiling to stop the loose stone above it from falling."
+  "how": "Set a log upright under a ceiling; loose stone and gravel up to three blocks above it, two to each side, stays up when you cut beneath it."
  },
  "mining.stone_stairs": {
   "needs": "a pickaxe",
@@ -3834,8 +3834,8 @@
   "how": "Sign a piece you made; marked gear can be traced back to you."
  },
  "smithing.padding": {
-  "needs": "wool or felt and armour",
-  "how": "Line a piece of armour with wool or felt at the anvil."
+  "needs": "wool and a piece of armour",
+  "how": "Right-click wool onto a piece of armour in your pack to line it; a lined piece resists the cold."
  },
  "smithing.remelt": {
   "needs": "a flawed casting and a forge",
@@ -4130,8 +4130,8 @@
   "how": "Wire a sentry to a tripwire; it fires only when the wire is crossed."
  },
  "summoning.whistle": {
-  "needs": "a whistle",
-  "how": "Use the whistle to send, hold or recall your constructs."
+  "needs": "a goat horn",
+  "how": "Blow a goat horn: look at a spot to send your constructs there, crouch to hold them where they stand, or look up to recall them."
  },
  "survivor.camp_cure": {
   "needs": "a lit campfire",
@@ -4166,8 +4166,8 @@
   "how": "Works by itself: swing any weapon at full speed in water."
  },
  "tailoring.bedroll": {
-  "needs": "a bedroll",
-  "how": "Use the bedroll to sleep in the field and wake where you lay."
+  "needs": "a sleeping bag",
+  "how": "Lay out a sleeping bag to sleep in the field; it sets no spawn, so you wake where you lay."
  },
  "tailoring.dye_vats": {
   "needs": "a dye vat and dye",

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.mixin.compat.create;
 import com.cybersicilian.exile_core.boost.MachineBoosts;
 import com.cybersicilian.exile_core.compat.CreateBreaks;
 import com.cybersicilian.exile_core.compat.FlickerSettle;
+import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -24,12 +25,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  *   <li>Kick Start (#1280): while its network is kicked, a member hears the network's capacity as at least its stress,
  *       so it isn't overstressed. The capacity is what it saves and sends, so the client agrees.</li>
  *   <li>Jiggle the Handle (#1280): {@link FlickerSettle} clears the flicker tally.</li>
+ *   <li>Grinding Gears (#2421): a block falling overstressed tells {@code skills.superskill.GrindingGears}.</li>
  * </ul>
  */
 @Mixin(value = KineticBlockEntity.class, remap = false)
 abstract class KineticStressMixin implements FlickerSettle {
     @Shadow protected float lastStressApplied;
     @Shadow private int flickerTally;
+    @Shadow protected boolean overStressed;
 
     @Inject(method = "calculateStressApplied", at = @At("RETURN"), cancellable = true)
     private void exile$overclock(CallbackInfoReturnable<Float> cir) {
@@ -47,6 +50,15 @@ abstract class KineticStressMixin implements FlickerSettle {
         if (maxStress >= currentStress || !CreateBreaks.kicked(self.getLevel(), self.network)) return;
         ci.cancel();
         self.updateFromNetwork(currentStress, currentStress, networkSize);
+    }
+
+    /** Grinding Gears (#2421): the block is about to fall overstressed (Create's own test), and Kick Start isn't holding it. */
+    @Inject(method = "updateFromNetwork", at = @At("HEAD"))
+    private void exile$grindingGears(float maxStress, float currentStress, int networkSize, CallbackInfo ci) {
+        if (overStressed || maxStress >= currentStress || !IRotate.StressImpact.isEnabled()) return;
+        KineticBlockEntity self = (KineticBlockEntity) (Object) this;
+        if (CreateBreaks.kicked(self.getLevel(), self.network)) return;
+        com.cybersicilian.exile_core.skills.superskill.GrindingGears.stalled(self.getLevel(), self.getBlockPos(), self.network);
     }
 
     @Override

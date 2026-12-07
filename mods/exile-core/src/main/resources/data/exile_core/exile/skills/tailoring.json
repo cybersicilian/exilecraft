@@ -155,8 +155,8 @@
           "name": "Bedroll",
           "text": "sleep in the field and wake where you lay",
           "level": 5,
-          "needs": "a bedroll",
-          "how": "Use the bedroll to sleep in the field and wake where you lay."
+          "needs": "a sleeping bag",
+          "how": "Lay out a sleeping bag to sleep in the field; it sets no spawn, so you wake where you lay."
         },
         {
           "id": "tents",

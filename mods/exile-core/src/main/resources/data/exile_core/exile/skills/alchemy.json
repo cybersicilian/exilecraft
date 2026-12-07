@@ -171,8 +171,8 @@
           "name": "Bottle Traps",
           "text": "rig splash brews on tripwires",
           "level": 25,
-          "needs": "a splash brew and a tripwire",
-          "how": "Rig a splash brew onto a tripwire; it bursts when the wire is crossed."
+          "needs": "a splash brew and a strung tripwire hook",
+          "how": "Use a tripwire hook with a splash brew in hand to hang it; it bursts where the wire is crossed."
         },
         {
           "id": "fumigation",

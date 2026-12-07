@@ -5,31 +5,31 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**598 of 1194 perks live (50%), 596 waiting.**
+**627 of 1194 perks live (52%), 567 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
-| fight | summoning | 6 | 15 | 15 |
+| fight | summoning | 7 | 15 | 15 |
 | fight | performance | 8 | 15 | 15 |
 | fight | siegecraft | 9 | 15 | 15 |
 | fight | channeling | 15 | 21 | 21 |
-| fight | gunnery | 11 | 15 | 15 |
 | fight | sentinel | 18 | 21 | 21 |
+| fight | gunnery | 13 | 15 | 15 |
 | fight | throwing | 13 | 15 | 15 |
-| fight | warding | 13 | 15 | 15 |
 | fight | archery | 14 | 15 | 15 |
+| fight | warding | 14 | 15 | 15 |
 | fight | warrior | 21 | 21 | 21 |
-| make | gunsmithing | 2 | 15 | 15 |
-| make | smithing | 3 | 21 | 21 |
-| make | gemcutting | 3 | 15 | 15 |
+| make | smithing | 4 | 21 | 21 |
 | make | cooking | 4 | 15 | 15 |
-| make | enchanting | 4 | 15 | 15 |
-| make | tailoring | 4 | 15 | 15 |
+| make | gemcutting | 4 | 15 | 15 |
+| make | gunsmithing | 4 | 15 | 15 |
 | make | construction | 6 | 21 | 21 |
-| make | engineering | 6 | 21 | 21 |
+| make | engineering | 7 | 21 | 21 |
+| make | tailoring | 5 | 15 | 15 |
 | make | arcana | 8 | 21 | 21 |
+| make | enchanting | 6 | 15 | 15 |
 | make | chemistry | 4 | 9 | 9 |
-| make | alchemy | 7 | 15 | 15 |
+| make | alchemy | 10 | 15 | 15 |
 | odd | bushcraft | 0 | 5 | 5 |
 | odd | caravaneering | 0 | 5 | 5 |
 | odd | coaching | 0 | 5 | 5 |
@@ -150,18 +150,18 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | standing_still | 5 | 5 | 5 |
 | odd | storm_chasing | 5 | 5 | 5 |
 | odd | werewolf | 15 | 15 | 15 |
-| settle | exploration | 2 | 15 | 15 |
 | settle | trade | 3 | 15 | 15 |
-| settle | farming | 4 | 15 | 15 |
 | settle | husbandry | 4 | 15 | 15 |
 | settle | agility | 5 | 15 | 15 |
+| settle | farming | 5 | 15 | 15 |
 | settle | foraging | 5 | 15 | 15 |
-| settle | hunting | 6 | 15 | 15 |
 | settle | logging | 9 | 21 | 21 |
-| settle | mining | 12 | 21 | 21 |
+| settle | exploration | 8 | 15 | 15 |
+| settle | hunting | 8 | 15 | 15 |
+| settle | mining | 15 | 21 | 21 |
 | settle | fishing | 14 | 14 | 14 |
 | super | artisan | 4 | 7 | 7 |
-| super | industrialist | 4 | 7 | 7 |
+| super | industrialist | 6 | 7 | 7 |
 | super | magic | 6 | 7 | 7 |
 | super | architect | 3 | 3 | 3 |
 | super | collector | 3 | 3 | 3 |

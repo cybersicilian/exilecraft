@@ -68,7 +68,7 @@
           "text": "sight a far landmark and pin it on the map without walking there",
           "level": 5,
           "needs": "a map and a spyglass",
-          "how": "Sight a far landmark through the spyglass to pin it on your map."
+          "how": "Hold a map in your other hand and sight a far landmark through the spyglass for a second; lower it to pin the spot on the map."
         },
         {
           "id": "contour",
@@ -92,7 +92,7 @@
           "text": "the night sky shows nearby structures",
           "level": 65,
           "needs": "",
-          "how": "Look at the night sky to see nearby structures."
+          "how": "Outdoors at night, look up: a star shines toward each structure nearby."
         },
         {
           "id": "cartographer_royal",
@@ -100,7 +100,7 @@
           "text": "map a whole region from a high point",
           "level": 90,
           "needs": "a map",
-          "how": "Use a map from a high point to chart a whole region."
+          "how": "Use a map on a summit, higher than the land around you, to chart the whole region it covers."
         }
       ]
     },
@@ -143,10 +143,10 @@
         {
           "id": "calls_and_lures",
           "name": "Calls and Lures",
-          "text": "craft a call that brings a studied creature to you",
+          "text": "blow a call that brings a studied creature to you",
           "level": 90,
-          "needs": "a call",
-          "how": "Use a call to bring a studied creature to you."
+          "needs": "a goat horn",
+          "how": "Blow a goat horn and the nearest creature you have studied comes to you."
         }
       ]
     },

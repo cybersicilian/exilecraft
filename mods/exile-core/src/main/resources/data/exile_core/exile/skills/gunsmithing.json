@@ -72,10 +72,10 @@
         {
           "id": "suppressor",
           "name": "Suppressor",
-          "text": "a baffled muzzle, so shots make no sound or flash",
+          "text": "pack a gun's muzzle with felt baffles, so its shots are hushed, show no flash and draw no mobs",
           "level": 65,
-          "needs": "a gun",
-          "how": "Fit a baffled muzzle so shots make no sound or flash."
+          "needs": "wool and a gun (not a launcher)",
+          "how": "Right-click wool onto a gun in your pack to baffle its muzzle for good."
         },
         {
           "id": "hand_cannon",
@@ -94,10 +94,10 @@
         {
           "id": "percussion_lock",
           "name": "Percussion Lock",
-          "text": "convert a flintlock to caps, which don't misfire in rain",
+          "text": "your flintlocks fire on caps, which don't misfire in rain or water",
           "level": 5,
           "needs": "a flintlock gun",
-          "how": "Convert a flintlock to caps at the vise so it does not misfire in rain."
+          "how": "Works by itself: a wet flintlock often misfires, but never in your hands."
         },
         {
           "id": "clockwork_feed",
