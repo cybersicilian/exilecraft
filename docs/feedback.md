@@ -89,6 +89,13 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
 - **Dialogue** (`ui/client/dusk/TalkBox`): low over the hotbar, the speaker's portrait and name, the line, the answers
   numbered by the keys that give them. Use it for anyone who talks.
 
+## A readout comes with its control
+
+Ian, 2026-12-06: "I really would like more functional UIs in general." If a screen shows something the player would act
+on, the act is one click from where it shows: a stalled machine's row opens its panel, a recipe becomes a plan. A
+machine (formed, a station or a room) has a control part that stands as a plate in the world for a glance and opens a
+Dusk panel (docs/multiblock-look-and-panels.md, #2552). The audit of today's screens is #2554.
+
 ## Plain words
 
 Ian, 2026-12-02: "Slop everywhere in character creation and in the journal." It holds for every line a player reads on
@@ -168,6 +175,8 @@ them", then "I'd like them to appear in space, actually" and "such spatial popup
 diegetic process (a thing worked in the world with no screen to explain it: the stump and its cards, knapping, a bow
 drill, a pit kiln, a cauldron's paddle, a stockpile's posts, a world board) teaches itself once, on a card standing by
 the thing. It is the one place how-to words appear outside the Ledger.
+Every card's steps, as the code runs them, and where each is still unclear: [processes.md](processes.md). On a
+card, *use* is right-click, *hit* is left-click, and a hammer blow is a use.
 
 - **Data, not code**: a first-steps hint (`exile/hints/*.json`) with `"tooltip": true`. Its line is written into the
   Diary as always, and that once it also stands in the world (`hints/HintTip`, drawn by `hints/client/HintCards`).

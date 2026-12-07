@@ -56,7 +56,7 @@
   "block.exile_legends.notice_board": "Notice Board",
   "block.exile_legends.toll_post": "Toll Post",
   "block.exile_legends.toll_bar": "Toll Bar",
-  "exile_legends.hint.process.toll_post": "Walk up to the bar carrying goods and the toll is taken from your purse: the share on the board, of what your goods sell for in the realm ahead. The bar lifts. Use the post to pay from beside it. With no goods you pass free. You can also go round. A chained bar means the road is shut.",
+  "exile_legends.hint.process.toll_post": "Walk up to the bar carrying goods and the toll is taken from your purse: the share on the board, of what your goods sell for in the realm ahead. The bar lifts, and you pass to and fro for half a minute. Use the post to pay from beside it. With no goods you pass free. You can also go round. A chained bar means the road is shut.",
   "block.exile_legends.coffin": "Coffin",
   "block.exile_legends.coffin.of": "Coffin of %s",
   "block.exile_legends.headstone": "Headstone",

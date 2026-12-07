@@ -10,6 +10,7 @@ import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.Step;
@@ -290,7 +291,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
 
     private void status(Worker who) {
         int need = need(), min = FuelTable.kilnMinKindling();
-        if (kindling < min) who.cue(p -> Cue.want(p, worldPosition, Items.STICK));
+        if (kindling < min) who.cue(p -> Cue.want(p, worldPosition, Cue.of(PotteryRegistry.KINDLING)));
         else {
             double share = energy / (double) Math.max(1, need);
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.FUEL, share));
@@ -307,9 +308,9 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             ItemStack[] shown = pieces.toArray(ItemStack[]::new);
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, 0, shown));
         } else if (key.equals("exile_core.pottery.kiln.needs_kindling")) {
-            who.cue(p -> Cue.want(p, worldPosition, Items.STICK));
+            who.cue(p -> Cue.want(p, worldPosition, Cue.of(PotteryRegistry.KINDLING)));
         } else {
-            who.cue(p -> Cue.no(p, worldPosition));
+            who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));
         }
         return false;
     }
