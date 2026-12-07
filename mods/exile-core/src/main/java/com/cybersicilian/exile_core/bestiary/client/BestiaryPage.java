@@ -249,6 +249,7 @@ public final class BestiaryPage {
         g.pose().scale(1.25f, 1.25f, 1f);
         g.drawString(font, name(p), 0, 0, INK, false);
         g.pose().popPose();
+        track(g, p, x + Math.round(font.width(name(p)) * 1.25f) + 5, top + 2, hot);
         TaxonTooltips.systema().taxon(p.entity()).filter(t -> p.shows(Field.TAXON)).ifPresent(t ->
                 LedgerInk.text(g, font, Component.literal(t.toString()).withStyle(ChatFormatting.ITALIC), x, top + 13, FADED));
         MutableComponent kind = tr("bestiary.kind." + p.kind());
@@ -265,6 +266,13 @@ public final class BestiaryPage {
         }
         if (p.health() > 0) figure(g, font, p.health(), fx, top + 12, "hud/heart/full", hot, "bestiary.health");
         g.fill(x, top + 23, x1, top + 24, PAPER_EDGE);
+    }
+
+    /** The eye by the name: track the creature in the world ({@link BestiaryTrack}), or let it go (#2555). */
+    private static void track(GuiGraphics g, Page p, int x, int y, Hot hot) {
+        boolean on = BestiaryTrack.tracked(p.entity());
+        BestiaryTrack.icon(g, x, y, on ? GOLD : FADED);
+        hot.add(x - 2, y - 2, 11, 9, () -> BestiaryTrack.toggle(p.entity()), List.of(tr(on ? "bestiary.untrack" : "bestiary.track")));
     }
 
     /**

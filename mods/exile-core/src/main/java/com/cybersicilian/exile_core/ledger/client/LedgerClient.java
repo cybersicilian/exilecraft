@@ -56,6 +56,7 @@ public final class LedgerClient {
         NearbyPanel.init();
         BodyPlates.init(modBus);
         RecipeKeys.init(modBus);
+        PinnedList.init(modBus);
         RecipeBook.add(CorePages::write);
         NeoForge.EVENT_BUS.addListener(LedgerClient::optionsInBook);
     }

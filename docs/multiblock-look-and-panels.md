@@ -82,6 +82,15 @@ on, the act is one click from where it's shown. Today's gaps, to audit screen by
 that can't become a plan or a pinned shopping list; a bestiary page that can't track the creature; a town page that
 can't assign a worker.
 
+Ledger actions, as built ([#2555](https://github.com/cybersicilian/exilecraft/issues/2555)): a recipe slip's margin
+puts it on the Plan (as before) and, one below, pins what the Plan lacks to the screen as a shopping list (a paper slip
+at the right edge: the goals, then each thing still to gather with how many; a tick when nothing is lacking;
+`ledger/client/PinnedList`, worked out by the same `PlanSheet` the Plan page reads). The Plan page's title carries the
+same pin. A Bestiary page's eye, by the creature's name, tracks it: every one within 64 blocks wears a gilt eye over its
+head, seen through walls, for that player alone (`bestiary/client/BestiaryTrack`). The town page does not exist yet
+([#753](https://github.com/cybersicilian/exilecraft/issues/753)); its assign control lands with it, and meanwhile the
+Command Post roster assigns.
+
 ## What this changes in earlier rules
 
 - docs/multiblocks.md § Rules held: "no screen" becomes "parts for the hand verbs, the control part for the panel".
