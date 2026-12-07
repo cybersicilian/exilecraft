@@ -1001,9 +1001,9 @@ chemlib,recipe:chemlib:mixing/lithium_from_brine,Lithium from brine,recipe,5,cre
 chemlib,recipe:chemlib:mixing/lye_from_ash,Lye from wood ash,recipe,1,create:mixer,create:mechanical_mixer,alchemy,5,recipe,datapack,,leach ash with water: the one lye recipe
 chemlib,recipe:chemlib:crushing/ilmenite,Crushed ilmenite,recipe,8,create:crushing_wheel,create:crushing_wheel,smithing,55,recipe,datapack,,
 chemlib,recipe:chemlib:crushing/spodumene,Crushed spodumene,recipe,8,create:crushing_wheel,create:crushing_wheel,smithing,55,recipe,datapack,,
-chemlib,mechanic:resonium_standin,Resonium salts stand-in,hook,3,exile_core:resonium_salts,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:amethyst_shard; remove minecraft:amethyst_shard from the tags when Core registers it; #1528
-chemlib,mechanic:starglass_standin,Starglass stand-in,hook,1,exile_core:starglass,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:glass; remove minecraft:glass from the tags when Core registers it; #1528
-chemlib,mechanic:shardglass_standin,Shardglass stand-in,hook,2,exile_core:shardglass,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:tinted_glass; remove minecraft:tinted_glass from the tags when Core registers it; #1528
+chemlib,mechanic:resonium_standin,Resonium salts stand-in,hook,3,exile_core:resonium_salts,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:amethyst_shard; remove minecraft:amethyst_shard from the tags when Core registers it; Tracked: #2647.
+chemlib,mechanic:starglass_standin,Starglass stand-in,hook,1,exile_core:starglass,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:glass; remove minecraft:glass from the tags when Core registers it; Tracked: #2647.
+chemlib,mechanic:shardglass_standin,Shardglass stand-in,hook,2,exile_core:shardglass,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:tinted_glass; remove minecraft:tinted_glass from the tags when Core registers it; Tracked: #2647.
 tfmg,recipe:tfmg:dye_blowing/*,"Fan dyeing of TFMG concrete, rebar concrete and caution blocks",recipe,1,encased fan through dye fluid,create:encased_fan,construction,5,recipe,datapack,,frameworks' one colour framework: 9 sets x 16 colours; any colour of a set to any other
 tfmg,recipe:tfmg:splashing/undye/*,Fan splashing clears TFMG concrete colour,recipe,1,encased fan through water,create:encased_fan,,,recipe,datapack,,8 sets with an undyed base
 tfmg,tfmg:concrete_hose,concrete pump,block,-,concrete pump,,,,cut,datapack,pour liquid concrete with a bucket or create:spout,rule 1

@@ -109,17 +109,17 @@ tide,tide:*_spawn_egg,Fish spawn eggs,item,0,Creative only,,,,hide,datapack,,
 tide,mob:tide:*,Tide fish,mob,0,Spawn by biome (Tide's spawn configs),,,,keep,none,,Same waters as the catches; killing one is not a catch and pays no Fishing XP
 tide,tide:*_fishing_rod,Tide fishing rods,item,-,"Not offered: recipes cut (recipe_rules/tide.json), chest loot off (data/tide/loot_modifiers)",,,,cut,datapack,tconstruct:fishing_rod,"The Tinkers rod casts Tide's hook and takes its tackle by hand (Tide fork changes 5 and 7, #349); overrideVanillaRod=false"
 tide,tide:angling_table,Angling Table,block,-,Not offered: recipe cut (recipe_rules/tide.json),,,,cut,datapack,Tackle by hand on the Tinkers rod (Tide fork change 7),A menu for what a right-click does (#349)
-tide,tide:fishing_hook,Fishing Hook,item,1,Iron nugget,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349); paced: material-acts-2
-tide,tide:permafrost_hook,Permafrost Hook,item,1,Ice (cold water),,,,hook,fork,,"Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349), only for an angler with Cold Water (#1063)"
-tide,tide:lavaproof_hook,Lavaproof Hook,item,4,Nether materials,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
-tide,tide:fiery_hook,Fiery Hook,item,4,Blaze heat,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
-tide,tide:twilight_hook,Twilight Hook,item,4,Twilight Forest materials,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
-tide,tide:void_hook,Hook of the Depths,item,8,End materials,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
-tide,tide:fishing_line,Fishing Line,item,0,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349)
-tide,tide:copper_line,Copper Line,item,0,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349)
-tide,tide:iron_line,Iron Line,item,1,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349)
-tide,tide:golden_line,Golden Line,item,2,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349); paced: material-acts-2
-tide,tide:diamond_line,Diamond Line,item,6,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349); paced: material-acts-2
+tide,tide:fishing_hook,Fishing Hook,item,1,Iron nugget,,,,keep,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349); paced: material-acts-2; Built (#349: tackle clips onto the Tinkers rod); flipped from hook (#2644)
+tide,tide:permafrost_hook,Permafrost Hook,item,1,Ice (cold water),,,,keep,fork,,"Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349), only for an angler with Cold Water (#1063); Built (#349: tackle clips onto the Tinkers rod); flipped from hook (#2644)"
+tide,tide:lavaproof_hook,Lavaproof Hook,item,4,Nether materials,,,,keep,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349); Built (#349: tackle clips onto the Tinkers rod); flipped from hook (#2644)
+tide,tide:fiery_hook,Fiery Hook,item,4,Blaze heat,,,,keep,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349); Built (#349: tackle clips onto the Tinkers rod); flipped from hook (#2644)
+tide,tide:twilight_hook,Twilight Hook,item,4,Twilight Forest materials,,,,keep,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349); Built (#349: tackle clips onto the Tinkers rod); flipped from hook (#2644)
+tide,tide:void_hook,Hook of the Depths,item,8,End materials,,,,keep,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349); Built (#349: tackle clips onto the Tinkers rod); flipped from hook (#2644)
+tide,tide:fishing_line,Fishing Line,item,0,Tide's recipe,,,,keep,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349); Built (#349: tackle clips onto the Tinkers rod); flipped from hook (#2644)
+tide,tide:copper_line,Copper Line,item,0,Tide's recipe,,,,keep,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349); Built (#349: tackle clips onto the Tinkers rod); flipped from hook (#2644)
+tide,tide:iron_line,Iron Line,item,1,Tide's recipe,,,,keep,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349); Built (#349: tackle clips onto the Tinkers rod); flipped from hook (#2644)
+tide,tide:golden_line,Golden Line,item,2,Tide's recipe,,,,keep,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349); paced: material-acts-2; Built (#349: tackle clips onto the Tinkers rod); flipped from hook (#2644)
+tide,tide:diamond_line,Diamond Line,item,6,Tide's recipe,,,,keep,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349); paced: material-acts-2; Built (#349: tackle clips onto the Tinkers rod); flipped from hook (#2644)
 tide,tide:*_bobber,Bobbers,item,0,Tide's recipes (dyes and trims),,,,keep,none,,Cosmetic; move onto the Tinkers rod with #349
 tide,tide:chorus_bobber,Chorus Bobber,item,8,Tide's recipes (dyes and trims),,,,keep,none,,Split from tide:*_bobber: its materials open at Act 8 (#2512)
 tide,tide:diamond_bobber,Diamond Bobber,item,6,Tide's recipes (dyes and trims),,,,keep,none,,Split from tide:*_bobber: its materials open at Act 6 (#2512)
