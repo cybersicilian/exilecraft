@@ -1,0 +1,25 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/flintspark_knife"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/gullfeather_darts"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/driftglass_staff"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_tinkers:artefacts/conch_horn"
+        }
+      ]
+    }
+  ]
+}

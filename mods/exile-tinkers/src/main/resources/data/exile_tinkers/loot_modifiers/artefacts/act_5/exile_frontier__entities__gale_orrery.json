@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "exile_tinkers:artefacts/act_5",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "exile_frontier:entities/gale_orrery"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:keepers_moulded_knives",
+  "act": 4,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:bow_grip"
+  ],
+  "fittings": [
+    {
+      "item": "exile_frontier:scorchsteel_ingot"
+    },
+    {
+      "item": "alloyed:steel_ingot"
+    },
+    {
+      "item": "minecraft:quartz"
+    }
+  ]
+}

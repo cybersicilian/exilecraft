@@ -1,5 +1,5 @@
 {
-  "_note": "The Artefact catalogue (#2486), the one source. Each act gives each archetype three Artefacts: the first is crafted (a prefab plan on the assembly bench, graded by the fit), the second found (where), the third bought (Rhev's Emporium, at the act's price). Each entry is [id, name, Tinkers form, its one verb in plain player words]. tools/progression/artefacts.py --emit writes the loader's specs (data/exile_tinkers/exile/artefacts), the lang names and artefacts.md; --check validates. The items themselves (exile_tinkers:<id>, a Tinkers tool of the form with the verb as its born trait) are #2486's follow-ups; until one is registered, its spec is skipped at load.",
+  "_note": "The Artefact catalogue (#2486), the one source. Each act gives each archetype three Artefacts: the first is crafted (a prefab plan on the assembly bench, graded by the fit), the second found (where), the third bought (Rhev's Emporium, at the act's price). Each entry is [id, name, Tinkers form, its one verb in plain player words]. tools/progression/artefacts.py --emit writes the loader's specs (data/exile_tinkers/exile/artefacts), the lang names and artefacts.md; --check validates. Each act's `tables` are the loot tables its finds hook onto (`chance` per roll where given); `fittings` and the sources it writes are #2510's (artefact_sources.py). The items themselves (exile_tinkers:<id>, a Tinkers tool of the form with the verb as its born trait) are #2486's follow-ups; until one is registered, its spec is skipped at load.",
   "seller": "exile_legends:emporium",
   "namespace": "exile_tinkers",
   "price": {"_note": "copper; agent default: 500 at Act 0, x1.5 an act, rounded to 50", "base": 500, "growth": 1.5},
@@ -9,9 +9,56 @@
     "magic": ["staff", "wand"],
     "summoning": ["whip", "brass_horn", "lute"]
   },
+  "fittings": {
+    "_note": "#2510: each crafted Artefact's prefab-plan fittings, laid beside the form's Tinkers parts on the assembly bench: the act's pack materials and the boss material its verb draws on (agent default; Act 10's boss materials wait on #2286). --check: every id known to the ledger or our mods, not cut, merged or hidden, and of the Artefact's act or earlier.",
+    "beachcomber_maul": ["minecraft:copper_ingot", "minecraft:bone", "minecraft:kelp"],
+    "conch_sling": ["minecraft:leather", "minecraft:flint", "minecraft:dried_kelp"],
+    "hedge_witch_rod": ["minecraft:copper_ingot", "minecraft:spider_eye", "minecraft:fermented_spider_eye"],
+    "herders_lash": ["minecraft:leather", "minecraft:wheat", "minecraft:lead"],
+    "toll_hammer": ["exile_frontier:bellbronze_ingot", "exile_frontier:bellbronze_ingot", "exile_frontier:bell_shard"],
+    "carillon_crossbow": ["exile_frontier:bellbronze_ingot", "exile_frontier:bell_shard", "minecraft:iron_ingot"],
+    "tuning_fork_wand": ["exile_frontier:bellbronze_ingot", "minecraft:slime_ball", "tconstruct:sky_slime_ball"],
+    "bell_rope_lash": ["exile_frontier:bellbronze_ingot", "exile_frontier:bell_shard", "minecraft:lead"],
+    "strandcutter": ["chemlib:silver_ingot", "minecraft:cobweb", "minecraft:cobweb"],
+    "strand_spinner": ["chemlib:lead_ingot", "minecraft:string", "minecraft:cobweb"],
+    "seers_wand": ["chemlib:silver_ingot", "minecraft:amethyst_shard", "minecraft:glow_ink_sac"],
+    "brood_lash": ["chemlib:silver_ingot", "minecraft:cobweb", "minecraft:fermented_spider_eye"],
+    "pier_breaker": ["alloyed:bronze_ingot", "alloyed:bronze_ingot", "alexscaves:heavyweight"],
+    "gearwheel": ["alloyed:bronze_ingot", "create:cogwheel", "create:large_cogwheel"],
+    "cogwind_wand": ["alloyed:bronze_ingot", "create:precision_mechanism", "create:cogwheel"],
+    "drive_belt_lash": ["alloyed:bronze_ingot", "create:belt_connector", "create:brass_ingot"],
+    "quenchblade": ["alloyed:steel_ingot", "exile_frontier:scorchsteel_ingot", "exile_frontier:scorchsteel_ingot"],
+    "keepers_moulded_knives": ["exile_frontier:scorchsteel_ingot", "alloyed:steel_ingot", "minecraft:quartz"],
+    "disarming_staff": ["alloyed:steel_ingot", "exile_frontier:scorchsteel_ingot", "minecraft:magma_cream"],
+    "imp_tamers_lash": ["exile_frontier:scorchsteel_ingot", "minecraft:blaze_powder", "minecraft:blaze_rod"],
+    "frostmaw_tusk": ["tconstruct:cobalt_ingot", "exile_frontier:cinderite_ingot", "minecraft:blue_ice"],
+    "leeward_bow": ["tconstruct:cobalt_ingot", "minecraft:breeze_rod", "minecraft:wind_charge"],
+    "sculptors_wand": ["tconstruct:cobalt_ingot", "exile_frontier:cinderite_ingot", "minecraft:pointed_dripstone"],
+    "guardians_lash": ["exile_frontier:cinderite_ingot", "tconstruct:cobalt_ingot", "tconstruct:hepatizon_ingot"],
+    "echo_blade": ["deeperdarker:warden_carapace", "minecraft:echo_shard", "minecraft:echo_shard"],
+    "vibration_bow": ["deeperdarker:warden_carapace", "minecraft:sculk_sensor", "minecraft:echo_shard"],
+    "sonic_staff": ["deeperdarker:warden_carapace", "deeperdarker:warden_carapace", "minecraft:echo_shard"],
+    "root_lash": ["deeperdarker:warden_carapace", "minecraft:sculk_vein", "minecraft:echo_shard"],
+    "tithe_blade": ["exile_tinkers:starsteel_ingot", "minecraft:wither_rose", "minecraft:wither_rose"],
+    "three_skull_crossbow": ["exile_tinkers:starsteel_ingot", "minecraft:wither_skeleton_skull", "minecraft:wither_skeleton_skull", "minecraft:wither_skeleton_skull"],
+    "brand_staff": ["exile_tinkers:starsteel_ingot", "minecraft:nether_star", "minecraft:wither_rose"],
+    "skull_lash": ["exile_tinkers:starsteel_ingot", "minecraft:wither_skeleton_skull", "minecraft:bone_block"],
+    "dragon_harpoon": ["exile_wilderness:enderite_ingot", "tconstruct:dragon_scale", "minecraft:lead"],
+    "gateway_crossbow": ["exile_wilderness:enderite_ingot", "minecraft:ender_eye", "minecraft:ender_eye"],
+    "gate_wand": ["exile_wilderness:enderite_ingot", "minecraft:chorus_fruit", "minecraft:ender_pearl"],
+    "mite_lash": ["exile_wilderness:enderite_ingot", "tconstruct:ender_slime_ball", "minecraft:popped_chorus_fruit"],
+    "selenarch_horn": ["exile_frontier:moonhorn", "exile_frontier:moonhorn", "chemlib:tungsten_ingot"],
+    "harriers_repeater": ["createbigcannons:nethersteel_ingot", "chemlib:titanium_ingot", "minecraft:phantom_membrane"],
+    "regolith_staff": ["exile_frontier:moonhorn", "exile_frontier:ringed_horn", "chemlib:titanium_ingot"],
+    "ring_plate_lash": ["createbigcannons:nethersteel_ingot", "chemlib:tungsten_ingot", "exile_frontier:ringed_horn"],
+    "rewinding_blade": ["chemlib:tungsten_ingot", "celestech:iridium_plate", "minecraft:clock"],
+    "lightning_rod_crossbow": ["chemlib:tungsten_ingot", "celestech:iridium_plate", "minecraft:lightning_rod"],
+    "hollow_seal_staff": ["celestech:iridium_plate", "minecraft:totem_of_undying", "minecraft:crying_obsidian"],
+    "wyrm_bead_lash": ["chemlib:tungsten_ingot", "celestech:iridium_plate", "minecraft:glass"]
+  },
   "acts": [
     {
-      "act": 0, "find": "a Landfall wreck's sea chest",
+      "act": 0, "find": "a Landfall wreck's sea chest", "tables": ["minecraft:chests/shipwreck_treasure"], "chance": 0.25,
       "melee": [
         ["beachcomber_maul", "Beachcomber's Maul", "mace", "A hit on a foe standing in water knocks it flat for a moment."],
         ["flintspark_knife", "Flintspark Knife", "dagger", "Each hit throws a spark that lights dry grass and leaves under the foe."],
@@ -34,7 +81,7 @@
       ]
     },
     {
-      "act": 1, "find": "the Tolling Ring or the Ooze Regent",
+      "act": 1, "find": "the Tolling Ring or the Ooze Regent", "tables": ["exile_frontier:entities/tolling_ring", "exile_frontier:entities/ooze_regent"],
       "melee": [
         ["toll_hammer", "Toll Hammer", "warhammer", "Every third hit rings: foes within 4 blocks are dazed for a second."],
         ["gelcutter", "Gelcutter", "cleaver", "Slimes it kills don't split."],
@@ -57,7 +104,7 @@
       ]
     },
     {
-      "act": 2, "find": "the Splinter Matriarch or the Thrummother",
+      "act": 2, "find": "the Splinter Matriarch or the Thrummother", "tables": ["exile_frontier:entities/splinter_matriarch", "exile_frontier:entities/thrummother"],
       "melee": [
         ["strandcutter", "Strandcutter", "sword", "A hit on a webbed or snared foe cuts it free and strikes twice."],
         ["silver_reaping_scythe", "Silver Reaping Scythe", "scythe", "A sweep that kills an undead heals you by the blow."],
@@ -80,7 +127,7 @@
       ]
     },
     {
-      "act": 3, "find": "the Mossback Engine",
+      "act": 3, "find": "the Mossback Engine", "tables": ["exile_frontier:entities/mossback_engine"],
       "melee": [
         ["pier_breaker", "Pier-Breaker", "sledge_hammer", "A charged blow on stone opens the ground under the foe and drops it in."],
         ["verdigris_blade", "Verdigris Blade", "sword", "Moss grows on the foe it hits; a mossed foe can't heal."],
@@ -103,7 +150,7 @@
       ]
     },
     {
-      "act": 4, "find": "the Foundry Keeper",
+      "act": 4, "find": "the Foundry Keeper", "tables": ["exile_frontier:entities/foundry_keeper"],
       "melee": [
         ["quenchblade", "Quenchblade", "sword", "Dipped in water, its next hit on a hot foe cracks its armour."],
         ["crucible_mace", "Crucible Mace", "mace", "Hits splash slag that hardens round the foe's feet."],
@@ -126,7 +173,7 @@
       ]
     },
     {
-      "act": 5, "find": "the Slag Regent, the Gale Orrery, Frostmaw, the Wroughtnaut, Umvuthi or the Sculptor",
+      "act": 5, "find": "the Slag Regent, the Gale Orrery, Frostmaw, the Wroughtnaut, Umvuthi or the Sculptor", "tables": ["exile_frontier:entities/slag_regent", "exile_frontier:entities/gale_orrery", "mowziesmobs:entities/frostmaw", "mowziesmobs:entities/ferrous_wroughtnaut", "mowziesmobs:entities/umvuthi", "mowziesmobs:entities/sculptor"],
       "melee": [
         ["frostmaw_tusk", "Frostmaw's Tusk", "broad_axe", "A charged blow freezes a line of ground ahead; foes on it slip and fall."],
         ["wroughtnaut_maul", "Wroughtnaut's Maul", "warhammer", "A hit from behind knocks an armoured foe's armour off."],
@@ -149,7 +196,7 @@
       ]
     },
     {
-      "act": 6, "find": "the Warden",
+      "act": 6, "find": "the Warden", "tables": ["minecraft:entities/warden"],
       "melee": [
         ["echo_blade", "Echo Blade", "sword", "Each hit lands again a second later, unless the foe has moved."],
         ["shriekers_scythe", "Shrieker's Scythe", "scythe", "A sweep that kills shrieks: foes near the kill freeze in fear for 2 seconds."],
@@ -172,7 +219,7 @@
       ]
     },
     {
-      "act": 7, "find": "the Wither",
+      "act": 7, "find": "the Wither", "tables": ["minecraft:entities/wither"],
       "melee": [
         ["tithe_blade", "Tithe Blade", "sword", "A hit on a withering foe passes the wither to the foe nearest it."],
         ["soulhew", "Soulhew", "hand_axe", "A kill frees a soul that flies to you and blocks the next hit."],
@@ -195,7 +242,7 @@
       ]
     },
     {
-      "act": 8, "find": "the Ender Dragon",
+      "act": 8, "find": "the Ender Dragon", "tables": ["minecraft:entities/ender_dragon"],
       "melee": [
         ["dragon_harpoon", "Dragon Harpoon", "spear", "Thrown into a flier, it holds fast; use again to reel the flier down."],
         ["rift_axe", "Rift Axe", "broad_axe", "A charged blow tears a rift that pulls foes near it in."],
@@ -218,7 +265,7 @@
       ]
     },
     {
-      "act": 9, "find": "the Selenarch, the Sapper Leviathan, the Crane Foreman, the Iron Harrier, Vohr Ym Terat or the Gleam Consort",
+      "act": 9, "find": "the Selenarch, the Sapper Leviathan, the Crane Foreman, the Iron Harrier, Vohr Ym Terat or the Gleam Consort", "tables": ["exile_frontier:entities/selenarch", "exile_frontier:entities/sapper_leviathan", "exile_frontier:entities/crane_foreman", "exile_frontier:entities/iron_harrier", "exile_frontier:entities/vohr_ym_terat", "exile_frontier:entities/gleam_consort"],
       "melee": [
         ["selenarch_horn", "Selenarch's Horn", "warhammer", "A blow on a foe near a ledge throws it over."],
         ["overreach_cleaver", "Overreach Cleaver", "cleaver", "Hits at the very end of its reach cut through armour."],
@@ -241,7 +288,7 @@
       ]
     },
     {
-      "act": 10, "find": "the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir, the Hollow Star or Kaplan",
+      "act": 10, "find": "the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir, the Hollow Star or Kaplan", "tables": ["exile_frontier:entities/escapement", "exile_frontier:entities/crucible_wyrm", "exile_frontier:entities/arc_tyrant", "exile_frontier:entities/prism_choir", "exile_frontier:entities/hollow_star", "exile_frontier:entities/kaplan"],
       "melee": [
         ["rewinding_blade", "Rewinding Blade", "sword", "A struck foe is sent back along the last 2 seconds of its path."],
         ["felling_axe", "Felling Axe", "broad_axe", "A charged blow fells a tree or pillar onto the foe."],

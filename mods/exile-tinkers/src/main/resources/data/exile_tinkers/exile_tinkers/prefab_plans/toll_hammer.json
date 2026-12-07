@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:toll_hammer",
+  "act": 1,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:hammer_head",
+    "tconstruct:tool_handle",
+    "tconstruct:large_plate"
+  ],
+  "fittings": [
+    {
+      "item": "exile_frontier:bellbronze_ingot"
+    },
+    {
+      "item": "exile_frontier:bellbronze_ingot"
+    },
+    {
+      "item": "exile_frontier:bell_shard"
+    }
+  ]
+}

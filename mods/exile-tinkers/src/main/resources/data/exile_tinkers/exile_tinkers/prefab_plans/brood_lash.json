@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:brood_lash",
+  "act": 2,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bowstring",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "chemlib:silver_ingot"
+    },
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    }
+  ]
+}
