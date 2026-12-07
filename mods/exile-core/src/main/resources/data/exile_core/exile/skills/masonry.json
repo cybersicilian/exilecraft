@@ -48,7 +48,7 @@
           "text": "strike a stone block along its grain and it splits into two slabs",
           "level": 5,
           "needs": "a chisel",
-          "how": "Strike a stone block along its grain to split it into two slabs."
+          "how": "Break a stone block with a chisel in your off hand and it splits into two of its slabs."
         },
         {
           "id": "seam_read",

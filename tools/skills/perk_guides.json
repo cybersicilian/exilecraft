@@ -1564,7 +1564,7 @@
  },
  "firemaking.bank_the_fire": {
   "needs": "a campfire",
-  "how": "Bank a campfire to keep its embers overnight; touch to relight."
+  "how": "Put a campfire out with a shovel to bank it; for a day after, an empty hand lights it again."
  },
  "firemaking.ember_eyes": {
   "needs": "",
@@ -2836,7 +2836,7 @@
  },
  "masonry.slab_split": {
   "needs": "a chisel",
-  "how": "Strike a stone block along its grain to split it into two slabs."
+  "how": "Break a stone block with a chisel in your off hand and it splits into two of its slabs."
  },
  "middle_management.casual_friday": {
   "needs": "",

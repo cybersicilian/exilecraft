@@ -47,7 +47,7 @@
           "text": "a banked campfire keeps its embers overnight and relights at a touch",
           "level": 5,
           "needs": "a campfire",
-          "how": "Bank a campfire to keep its embers overnight; touch to relight."
+          "how": "Put a campfire out with a shovel to bank it; for a day after, an empty hand lights it again."
         },
         {
           "id": "fire_walk",

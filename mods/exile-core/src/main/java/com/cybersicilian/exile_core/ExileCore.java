@@ -284,6 +284,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.NoticePerks.init();   // Ember Eyes, Signal Boost, Wash Out, Good Catch (#2421)
         com.cybersicilian.exile_core.skills.HungerPerks.init();   // Grumbling, Pity, Wet Rag (#2421)
         com.cybersicilian.exile_core.skills.DigPerks.init();   // Backfill, Sinkhole (#2421)
+        com.cybersicilian.exile_core.skills.HearthPerks.init();   // Bank the Fire, Slab Split (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);
