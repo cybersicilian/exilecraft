@@ -78,6 +78,14 @@ main-hand stack, a shift-click locks a slot; in Recipe a click picks, a right-cl
 (`MachinePanels.TAKE`...`RAISE`, each machine answering in `MachinePanelSource.act`). IE's kept machines are not
 FormedMachines, so they need their own host for the plate and panel; that is still open.
 
+Crew ([#2583](https://github.com/cybersicilian/exilecraft/issues/2583)): a machine's crew works its **work cell**, the
+first kept cell that is a station (the kiln's hatch, the bloomery's hearth; `MachinePanelSource.workCell` may name
+another, or none). A hand put there works the station's verbs from its Work Crates, as at any station
+(docs/station-work.md). The band shows a chip per hand working it (a click sends them back to their own work), then a
+"+" chip per free townsperson within 16 blocks whom you could order (a click hires them there for your character). Both
+go through Exile Command's WORK and RELEASE path, the roster's own, by Core's `api/CrewAccess`. A machine with no work
+cell says it runs without hands.
+
 ### Works: one table for the base
 
 A **Works** page in the Ledger (Ian's "tables over cards") lists every machine you own: name, place, state, rate,

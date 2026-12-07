@@ -50,6 +50,8 @@ public final class ExileCommand {
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.CommonsTowns.installStalls();
         // A worker's current work goal on its look-at card (#2517), through Core's LookLines.
         if (net.neoforged.fml.ModList.get().isLoaded("exile_core")) com.cybersicilian.exile_command.compat.CoreLook.register();
+        // A machine panel's Crew band assigns and releases townsfolk through the post's WORK path (#2583).
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_core")) com.cybersicilian.exile_command.compat.CoreCrews.register();
     }
 
     public static ResourceLocation id(String path) {

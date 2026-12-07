@@ -67,18 +67,12 @@ public final class Orders {
         List<PathfinderMob> units = units(level, look, player, ids);
         if (units.isEmpty()) return 0;
         switch (kind) {
-            case RELEASE -> units.forEach(u -> {
-                u.removeData(CommandRegistries.ORDER);
-                Roles.unassign(u);
-            });
+            case RELEASE -> units.forEach(Orders::release);
             case WORK -> {
                 List<PathfinderMob> hands = units.stream().filter(Orders::canWork).toList();
                 if (hands.isEmpty() || !look.reachesBlock(level, target)) return 0;
+                if (CoreWork.loaded() && CoreWork.isStation(level, target)) return workStation(level, player, hands, target);
                 UUID employer = CoreWork.loaded() ? CoreWork.employer(player) : player.getUUID();
-                if (CoreWork.loaded() && CoreWork.isStation(level, target)) {
-                    hands.forEach(u -> Roles.assign(u, target, employer));
-                    return hands.size();
-                }
                 // District ground (#2465): hired as its hands on the daily wage, paid from the district's in crate.
                 Optional<BlockPos> pay = com.cybersicilian.exile_command.role.work.DistrictHand.hiring(level, target);
                 if (pay.isEmpty()) return 0;
@@ -114,8 +108,26 @@ public final class Orders {
         return units.size();
     }
 
+    /**
+     * Puts the townsfolk among {@code units} to work at a station, hired for the player's character: the WORK order's
+     * way and a machine panel's Crew band's (#2583), so both hire alike. Returns how many took it.
+     */
+    public static int workStation(ServerLevel level, Player player, List<PathfinderMob> units, BlockPos station) {
+        List<PathfinderMob> hands = units.stream().filter(Orders::canWork).toList();
+        if (hands.isEmpty() || !CoreWork.loaded() || !CoreWork.isStation(level, station)) return 0;
+        UUID employer = CoreWork.employer(player);
+        hands.forEach(u -> Roles.assign(u, station, employer));
+        return hands.size();
+    }
+
+    /** A RELEASE: the order ends and a worker leaves its station for its own work (the roster's and the Crew band's). */
+    public static void release(PathfinderMob u) {
+        u.removeData(CommandRegistries.ORDER);
+        Roles.unassign(u);
+    }
+
     /** Townspeople work stations; golems and servants keep their own duties. */
-    private static boolean canWork(PathfinderMob u) {
+    public static boolean canWork(PathfinderMob u) {
         return ModList.get().isLoaded("exile_commons") && CommonsRoles.isTownsperson(u);
     }
 

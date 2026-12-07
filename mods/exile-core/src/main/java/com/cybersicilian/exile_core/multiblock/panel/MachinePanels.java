@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeEffect;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.CrewAccess;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
@@ -13,6 +14,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
 import com.cybersicilian.exile_core.net.ToClient;
+import com.cybersicilian.exile_core.work.Workables;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -65,6 +67,11 @@ public final class MachinePanels {
      */
     public static final String TAKE = "take", PUT = "put", LOCK = "lock", PICK = "pick", RECIPE_LOCK = "recipe_lock", RAISE = "raise";
     public static final String IN = "in", OUT = "out";
+    /**
+     * The Crew band's acts, the kit's own (#2583): {@code arg} is the hand's UUID. {@link #CREW_ON} puts a free hand to
+     * work at the machine's {@link #workCell}, {@link #CREW_OFF} takes one off it, through {@link CrewAccess}.
+     */
+    public static final String CREW_ON = "crew_on", CREW_OFF = "crew_off";
 
     /** Server to client: the panel, opening it or refreshing the one open. */
     public record Show(MachinePanel panel) implements CustomPacketPayload {
@@ -129,7 +136,7 @@ public final class MachinePanels {
     public static void open(ServerPlayer player, FormedMasterBlockEntity master) {
         WATCHING.put(player.getUUID(), GlobalPos.of(player.level().dimension(), master.controllerPos()));
         MachinePlates.refresh(master);
-        ToClient.send(player, new Show(build(master, true)));
+        ToClient.send(player, new Show(build(master, player, true)));
     }
 
     private static void refresh(MinecraftServer server) {
@@ -141,7 +148,7 @@ public final class MachinePanels {
                 it.remove();
                 continue;
             }
-            ToClient.send(player, new Show(build(master.get(), false)));
+            ToClient.send(player, new Show(build(master.get(), player, false)));
         }
     }
 
@@ -175,15 +182,20 @@ public final class MachinePanels {
                 for (UpgradeSearch.Pos p : open.subList(0, Math.min(MAX_GHOSTS, open.size())))
                     Cue.want(player, new BlockPos(p.x(), p.y(), p.z()), new ItemStack[0]);
             }
+            case CREW_ON, CREW_OFF -> workCell(master).ifPresent(cell -> hand(msg.arg()).ifPresent(who -> {
+                if (msg.action().equals(CREW_ON)) CrewAccess.get().assign(player, cell, who);
+                else CrewAccess.get().release(player, cell, who);
+            }));
             default -> source.ifPresent(s -> s.act(master, player, msg.action(), msg.arg(), msg.value()));
         }
         MachinePlates.refresh(master);
-        ToClient.send(player, new Show(build(master, false)));
+        ToClient.send(player, new Show(build(master, player, false)));
     }
 
-    /** The whole panel as it stands now. */
-    static MachinePanel build(FormedMasterBlockEntity m, boolean opens) {
+    /** The whole panel as it stands now, for {@code viewer} (the Crew band lists the free hands they could put on). */
+    static MachinePanel build(FormedMasterBlockEntity m, ServerPlayer viewer, boolean opens) {
         Optional<MachinePanelSource> source = source(m);
+        Optional<BlockPos> cell = workCell(m);
         MachinePanel.State state = source.map(s -> s.state(m)).orElseGet(() ->
                 MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable("exile_core.machine.why.unknown")));
         return new MachinePanel(m.controllerPos(), name(m), MachinePlates.era(m), state,
@@ -191,7 +203,31 @@ public final class MachinePanels {
                 source.map(s -> s.flow(m)).orElse(MachinePanel.Flow.NONE),
                 source.map(s -> s.recipe(m)).orElse(MachinePanel.Recipe.NONE),
                 MachineSettings.shown(m, source.map(MachinePanelSource::settings).orElse(List.of())),
-                upgradeBand(m), source.map(s -> s.crew(m)).orElse(List.of()), MachineRecord.series(m), opens);
+                upgradeBand(m), cell.map(c -> CrewAccess.get().hands(viewer, c)).orElse(List.of()),
+                cell.isPresent() && CrewAccess.any(), MachineRecord.series(m), opens);
+    }
+
+    /** The cell a machine's crew works (#2583): its source's {@link MachinePanelSource#workCell}, else its kept station. */
+    public static Optional<BlockPos> workCell(FormedMachine machine) {
+        Optional<MachinePanelSource> source = source(machine);
+        return source.isPresent() ? source.get().workCell(machine) : keptStation(machine);
+    }
+
+    /** The first kept cell with a {@link com.cybersicilian.exile_core.work.Workable} station on it (a kiln's hatch). */
+    public static Optional<BlockPos> keptStation(FormedMachine machine) {
+        for (FormLayout.PartCell c : machine.layout().kept()) {
+            BlockPos p = machine.worldPos(c);
+            if (Workables.is(machine.level(), p)) return Optional.of(p);
+        }
+        return Optional.empty();
+    }
+
+    private static Optional<UUID> hand(String arg) {
+        try {
+            return Optional.of(UUID.fromString(arg));
+        } catch (IllegalArgumentException ex) {
+            return Optional.empty();
+        }
     }
 
     /** Hands a stack taken from a machine to the player: into the inventory, or at their feet when it is full. */

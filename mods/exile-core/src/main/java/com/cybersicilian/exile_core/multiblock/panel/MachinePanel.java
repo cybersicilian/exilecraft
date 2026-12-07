@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.api.CrewAccess;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.List;
 import java.util.Locale;
@@ -27,13 +28,14 @@ import net.minecraft.world.item.Items;
  * @param recipe  the Recipe band
  * @param settings the Settings band, each toggled in one click
  * @param upgrades the Upgrades band
- * @param crew    the Crew band
+ * @param crew    the Crew band: who works it ({@link CrewAccess.Hand#on}), then free hands nearby (#2583)
+ * @param worked  whether the machine has a cell hands work ({@link MachinePanels#workCell}) and a mod gives hands
  * @param record  the Record band: output per minute over the last {@link MachineRecord#MINUTES}, oldest first
  * @param opens   true when this opens the panel; false for a refresh of one already open
  */
 public record MachinePanel(BlockPos at, Component name, Era era, State state, List<Gauge> gauges, Flow flow,
-                           Recipe recipe, List<Setting> settings, Upgrades upgrades, List<Crew> crew,
-                           List<Integer> record, boolean opens) {
+                           Recipe recipe, List<Setting> settings, Upgrades upgrades,
+                           List<CrewAccess.Hand> crew, boolean worked, List<Integer> record, boolean opens) {
 
     /** The four looks of docs/multiblock-look-and-panels.md § The four eras, by the act a machine belongs to. */
     public enum Era {
@@ -115,7 +117,4 @@ public record MachinePanel(BlockPos at, Component name, Era era, State state, Li
     public record Upgrades(List<Fitted> fitted, int open, int slots, int grade) {
         public static final Upgrades NONE = new Upgrades(List.of(), 0, 0, 0);
     }
-
-    /** Someone working the machine and their skill in its trade. */
-    public record Crew(Component name, int skill) {}
 }

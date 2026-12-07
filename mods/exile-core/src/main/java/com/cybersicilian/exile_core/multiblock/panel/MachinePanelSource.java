@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.multiblock.panel;
 
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -30,11 +32,15 @@ public interface MachinePanelSource {
     /** The settings it has, in the order shown; it reads them with {@link MachineSettings#get} where they matter. */
     default List<MachineSettings.Def> settings() { return List.of(); }
 
-    /** Who works it. */
-    default List<MachinePanel.Crew> crew(FormedMachine machine) { return List.of(); }
+    /**
+     * The cell a crew works (#2583): a {@link com.cybersicilian.exile_core.work.Workable} station whose verbs a hand
+     * works from its Work Crates, as at any station. By default the first kept cell with a station on it (a kiln's
+     * hatch, a bloomery's hearth); empty for a machine no hands work, whose Crew band then stays empty.
+     */
+    default Optional<BlockPos> workCell(FormedMachine machine) { return MachinePanels.keptStation(machine); }
 
     /**
-     * An act from the panel the kit doesn't handle itself (taking a stack, locking a recipe, assigning crew):
+     * An act from the panel the kit doesn't handle itself (taking a stack, locking a recipe; crew acts are the kit's):
      * {@code action} names it, {@code arg} and {@code value} carry what the client sent. True when it changed
      * something; the panel is sent again either way.
      */

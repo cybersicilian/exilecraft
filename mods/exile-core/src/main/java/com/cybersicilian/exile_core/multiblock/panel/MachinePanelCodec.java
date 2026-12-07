@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.api.CrewAccess;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.ArrayList;
 import java.util.List;
@@ -63,9 +64,12 @@ final class MachinePanelCodec {
         b.writeVarInt(p.upgrades().slots());
         b.writeVarInt(p.upgrades().grade());
         list(b, p.crew(), (o, c) -> {
+            o.writeUUID(c.id());
             text(o, c.name());
             o.writeVarInt(c.skill());
+            o.writeBoolean(c.on());
         });
+        b.writeBoolean(p.worked());
         list(b, p.record(), (o, n) -> o.writeVarInt(n));
         b.writeBoolean(p.opens());
     }
@@ -88,10 +92,11 @@ final class MachinePanelCodec {
                 readList(o, MachinePanelCodec::readText), o.readVarInt()));
         List<MachinePanel.Fitted> fitted = readList(b, o -> new MachinePanel.Fitted(readStack(o), o.readUtf(), readText(o)));
         MachinePanel.Upgrades upgrades = new MachinePanel.Upgrades(fitted, b.readVarInt(), b.readVarInt(), b.readVarInt());
-        List<MachinePanel.Crew> crew = readList(b, o -> new MachinePanel.Crew(readText(o), o.readVarInt()));
+        List<CrewAccess.Hand> crew = readList(b, o -> new CrewAccess.Hand(o.readUUID(), readText(o), o.readVarInt(), o.readBoolean()));
+        boolean worked = b.readBoolean();
         List<Integer> record = readList(b, o -> o.readVarInt());
         return new MachinePanel(at, name, era, state, gauges, new MachinePanel.Flow(in, progress, out), recipe, settings,
-                upgrades, crew, record, b.readBoolean());
+                upgrades, crew, worked, record, b.readBoolean());
     }
 
     private static void buffer(RegistryFriendlyByteBuf o, MachinePanel.Buffer f) {

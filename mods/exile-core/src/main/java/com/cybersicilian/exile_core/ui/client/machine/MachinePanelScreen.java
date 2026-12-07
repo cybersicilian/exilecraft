@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile_core.api.CrewAccess;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
@@ -99,7 +100,7 @@ public final class MachinePanelScreen extends Screen {
                 case 2 -> recipe(g, x, y);
                 case 3 -> settings(g, x, y, mx, my);
                 case 4 -> upgrades(g, x, y, mx, my);
-                case 5 -> crew(g, x, y);
+                case 5 -> crew(g, x, y, mx, my, x0 + W - 8);
                 default -> record(g, x, y);
             }
         }
@@ -218,15 +219,29 @@ public final class MachinePanelScreen extends Screen {
                 u.fitted().size(), u.slots()), null));
     }
 
-    private void crew(GuiGraphics g, int x, int y) {
+    /**
+     * The Crew band (#2583): a chip for each hand working the machine, then a "+" chip for each free hand nearby. One
+     * click releases a hand, or puts a free one to work, through the post's own assign path ({@link CrewAccess}).
+     */
+    private void crew(GuiGraphics g, int x, int y, int mx, int my, int right) {
         if (panel.crew().isEmpty()) {
             none(g, x, y);
-            hits.add(new Hit(x, y, 18, 18, Component.translatable("exile_core.machine.crew.none"), null));
+            hits.add(new Hit(x, y, 18, 18, Component.translatable(panel.worked() ? "exile_core.machine.crew.none"
+                    : "exile_core.machine.crew.unworked"), null));
             return;
         }
-        for (MachinePanel.Crew c : panel.crew()) {
-            Component line = c.name().copy().append(" · " + c.skill());
-            x += MachineKit.chip(g, font, x, y, ItemStack.EMPTY, line, false) + 4;
+        for (CrewAccess.Hand h : panel.crew()) {
+            Component line = Component.literal(h.on() ? "" : "+ ").append(h.name()).append(" · " + h.skill());
+            int w = MachineKit.chipWidth(font, ItemStack.EMPTY, line);
+            if (x + w > right) break;
+            boolean lit = mx >= x && mx < x + w && my >= y && my < y + MachineKit.CHIP_H;
+            MachineKit.chip(g, font, x, y, ItemStack.EMPTY, line, lit || h.on());
+            String id = h.id().toString();
+            hits.add(new Hit(x, y, w, MachineKit.CHIP_H,
+                    Component.translatable(h.on() ? "exile_core.machine.crew.on" : "exile_core.machine.crew.free", h.name(), h.skill()),
+                    () -> send(h.on() ? MachinePanels.CREW_OFF : MachinePanels.CREW_ON, id, 0), null, null,
+                    Component.translatable(h.on() ? "exile_core.machine.crew.release" : "exile_core.machine.crew.assign")));
+            x += w + 4;
         }
     }
 
