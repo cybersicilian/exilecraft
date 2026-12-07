@@ -40,7 +40,8 @@
       ],
       "steps": 3,
       "tests": [
-        "WhittleGameTest"
+        "WhittleGameTest",
+        "WorktableWorkGameTest"
       ]
     },
     "stump": {

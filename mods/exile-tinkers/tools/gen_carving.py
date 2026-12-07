@@ -23,6 +23,16 @@ PARTS = {
     "tconstruct:tool_handle": ("tool_handle", 20, ["wood", "bone"]),
     "tconstruct:tool_binding": ("tool_binding", 21, ["bone"]),
     "exile_tinkers:gun_stock": ("tough_handle", 22, ["wood", "bone"]),
+    # The Part Builder's craftable-material parts, cut by hand instead of in its menu (#2560). They come after the
+    # gun stock's forms (23-26) on the wheel; a part a material can't be made of never shows (TinkersParts.canMake).
+    "tconstruct:tough_handle": ("tough_handle", 27, ["wood", "bone"]),
+    "tconstruct:tough_binding": ("tough_binding", 28, ["bone"]),
+    "tconstruct:bow_limb": ("bow_limb", 29, ["wood", "bone"]),
+    "tconstruct:bow_grip": ("bow_grip", 30, ["wood", "bone"]),
+    "tconstruct:arrow_shaft": ("arrow_shaft", 31, ["wood", "bone"]),
+    "tconstruct:repair_kit": ("repair_kit", 32, ["wood", "bone"]),
+    "tconstruct:shield_core": ("shield_core", 33, ["wood", "bone"]),
+    "exile_tinkers:wand_shaft": ("exile_tinkers:wand_shaft", 34, ["wood", "bone"]),
 }
 
 

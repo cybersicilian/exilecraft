@@ -95,10 +95,13 @@ public class ViseBlockEntity extends BlockEntity {
             return true;
         }
         Optional<ItemFitter> fitter = Vise.fitter(clamped, laid);
-        if (laid.isEmpty() || fitter.isEmpty() || !fitter.get().seat(clamped, laid, player)) {
+        Optional<ItemStack> after = laid.isEmpty() || fitter.isEmpty() ? Optional.empty()
+                : fitter.get().seatInto(clamped, laid, player);
+        if (after.isEmpty()) {
             Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return false;
         }
+        clamped = after.get();   // the same item worked in place, or what the work turned it into (#2560)
         ExileXp.awardFirst(player, fitter.get().skill(), XP_PER_SEAT,
                 "seat:" + BuiltInRegistries.ITEM.getKey(laid.getItem()));
         laid = ItemStack.EMPTY;

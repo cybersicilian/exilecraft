@@ -43,6 +43,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.molten.MoltenMetals.register(modBus);
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.AccessoryUnmaking.INSTANCE);   // after gems, so they are pried first (#2421 gemcutting.unmake)
+        com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.WorktableWork.INSTANCE);   // the modifier worktable's work, by hand (#2560)
         modBus.addListener(TinkersModifiers::register);
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);

@@ -144,11 +144,11 @@ Goal: Takes a worn tool apart into its parts.
 
 ### Gunsmith's vise
 
-Goal: Fits gems, sigils and fittings to guns and gear.
+Goal: Fits gems, sigils and fittings to guns and gear, and strips or extracts Tinkers modifiers.
 
-- [ ] 1. Use a tool, armour or gun on it to clamp it.
-- [ ] 2. Use a gem, sigil or gun part on it.
-- [ ] 3. Use a hammer to seat it.
+- [ ] 1. Use a tool, armour, gun or enchanted book on it to clamp it.
+- [ ] 2. Use a gem, sigil or gun part on it; a wet sponge strips the newest modifier, a slime crystal extracts it or reads a book into crystals.
+- [ ] 3. Use a hammer to seat it; the rest of the cost (lapis, gold, a wet sponge) comes from your pack.
 - [ ] 4. Sneak with an empty hand to pry the last one out; below Gemcutting 20 the gem turns to dust.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
@@ -181,6 +181,36 @@ Goal: Ferments drinks over days.
 - [ ] 2. Use the ingredients on it one by one.
 - [ ] 3. Close it and wait; warmth speeds it.
 - [ ] 4. Use a mug or bottle to pour.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
+### Fermentation barrel
+
+Goal: Ferments juice into wine over days.
+
+- [ ] 1. Use grape or apple juice on it to pour it in.
+- [ ] 2. Use the other ingredients on its side one by one.
+- [ ] 3. Use empty wine bottles on it, then wait.
+- [ ] 4. Use it with an empty hand to take the wine.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
+### Tea kettle
+
+Goal: Steeps tea and coffee over heat.
+
+- [ ] 1. Set the kettle over a fire or stove.
+- [ ] 2. Use a water bucket or bottle on it.
+- [ ] 3. Use the leaves on it one by one, then wait.
+- [ ] 4. Use it with an empty hand to take the tea.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
+### Stove
+
+Goal: Bakes bread, pies and cakes on its own fire.
+
+- [ ] 1. Use fuel on it, then light it with flint and steel.
+- [ ] 2. Use the ingredients on it one by one.
+- [ ] 3. Wait while it bakes.
+- [ ] 4. Use it with an empty hand to take the dish.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Pickling crock
@@ -245,11 +275,11 @@ Goal: Strikes stone into blades and tool heads. Your first knife comes from here
 
 ### Whittling
 
-Goal: Whittles sticks and bone into handles and gun stocks.
+Goal: Whittles sticks and bone into handles, bindings, bow limbs and grips, arrow shafts, repair kits, shield cores, gun stocks and wand shafts.
 
 - [ ] 1. Sneak-use a stick or bone on a block's top to lay it.
 - [ ] 2. Hold use with a knife and sweep along the outline; a third nick breaks it.
-- [ ] 3. The handle drops when the outline is cut.
+- [ ] 3. Sneak-use an uncut piece to pick the next part; the part drops when the outline is cut.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Assembly

@@ -25,7 +25,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * (docs/progression/vanilla-rework.md s1-2), village smokers (the smoking station smokes, #2409), stonecutters and
  * looms (Chipped's tables do their work, #2411, #2413), cartography tables (a desk is the survey desk, #2414), grindstones and fletching tables (salvage and arrows on an
  * assembly bench, #2415), anvils and smithing tables (the pack's iron anvil forges; repair, renaming and trims are
- * Tinkers', #2410), crafting tables and the Tinkers crafting station
+ * Tinkers', #2410), the Tinkers modifier worktable (its work is done by hand at the gunsmith's vise, #2560), crafting
+ * tables and the Tinkers crafting station
  * (the crafting stump is the grid), enchanting tables (the arcana bench enchants, #2416) and the brewing stands of
  * churches, igloos and End ships
  * (brewing is Exile Core alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
@@ -61,9 +62,19 @@ public final class RetiredStations {
     public static final TagKey<Block> FLETCHING = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_fletching_tables"));
 
-    /** Anvils that never open again: the iron anvil forges, the Tinkers tables repair, rename and combine (#2410). */
+    /**
+     * Anvils that never open again: the iron anvil forges, the Tinkers anvil repairs, renames and combines, and the
+     * gunsmith's vise strips and extracts modifiers (#2410, #2560).
+     */
     public static final TagKey<Block> ANVILS = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_anvils"));
+
+    /**
+     * Tinkers modifier worktables that never open again: the gunsmith's vise runs their recipes by hand (strip, extract,
+     * books to crystals; #2560).
+     */
+    public static final TagKey<Block> MODIFIER_WORKTABLES = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_modifier_worktables"));
 
     /** Smithing tables that never open again: trims and upgrades are Tinkers modifiers at the Tinker Station (#2410). */
     public static final TagKey<Block> SMITHING = TagKey.create(Registries.BLOCK,
@@ -93,7 +104,8 @@ public final class RetiredStations {
             new Retired(CARTOGRAPHY, () -> named("handcrafted", "oak_desk")),
             new Retired(GRINDSTONES, RetiredStations::assemblyBenches),
             new Retired(FLETCHING, RetiredStations::assemblyBenches),
-            new Retired(ANVILS, () -> both(named("tconstruct", "tinkers_anvil"), named("tconstruct", "modifier_worktable"))),
+            new Retired(ANVILS, () -> both(named("tconstruct", "tinkers_anvil"), named("exile_tinkers", "gunsmith_vise"))),
+            new Retired(MODIFIER_WORKTABLES, () -> named("exile_tinkers", "gunsmith_vise")),
             new Retired(SMITHING, () -> named("tconstruct", "tinker_station")),
             new Retired(CRAFTING, () -> named("exile_core", "oak_crafting_stump")),
             new Retired(ENCHANTING, () -> named("exile_core", "arcana_bench")));

@@ -132,7 +132,8 @@
       "steps": 4,
       "tests": [
         "ViseGameTest",
-        "GemSettingGameTest"
+        "GemSettingGameTest",
+        "WorktableWorkGameTest"
       ]
     }
   }
