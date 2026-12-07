@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.mixin.compat.dynamictrees;
 
 import com.cybersicilian.exile.rules.SoilNutrients;
+import com.cybersicilian.exile_core.soil.SoilAcidRain;
 import com.cybersicilian.exile_core.soil.SoilFertility;
 import com.cybersicilian.exile_core.soil.SoilTable;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
@@ -48,6 +49,7 @@ public abstract class RootySoilNutrientsMixin {
     @Inject(method = "randomTick(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V",
             at = @At("HEAD"), cancellable = true, require = 0)
     private void exile$slope(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
+        SoilAcidRain.rained(level, pos, true); // sulphurous rain through the canopy leaches it too (#2641)
         double odds = SoilFertility.odds(level, pos, SoilTable.INSTANCE.treeDemand());
         if (odds < 1 && random.nextDouble() >= odds) ci.cancel();
     }

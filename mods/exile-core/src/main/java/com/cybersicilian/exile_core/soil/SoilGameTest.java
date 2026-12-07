@@ -4,10 +4,12 @@ import com.cybersicilian.exile.rules.SoilNutrients;
 import com.cybersicilian.exile.rules.world.AirMix.Mix;
 import com.cybersicilian.exile.rules.world.AirMix.Compound;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.pollution.PollutionConfig;
 import com.cybersicilian.exile_core.pollution.PollutionData;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -207,6 +209,104 @@ public final class SoilGameTest {
         else if (!near(after, soil.base().depletedBy(leach))) h.fail("Sulphurous rain left " + after + ", not the base less " + leach);
         else if (after.potassium() >= soil.base().potassium()) h.fail("Sulphurous rain took no potassium");
         else h.succeed();
+    }
+
+    /**
+     * Acid rain on rooty soil (#2641): Dynamic Trees' rooty soil has no crop stage, so each of its own growth units in
+     * the rain under heavy sulphur dioxide takes the leach, even under a canopy; in dry weather it takes nothing.
+     * Skipped when Dynamic Trees is not loaded or pollution is off.
+     */
+    @GameTest(template = "empty")
+    public static void sulphurousRainLeachesRootySoil(GameTestHelper h) {
+        Optional<BlockState> rooty = BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK, ROOTY))
+                .flatMap(set -> set.stream().findFirst()).map(b -> b.value().defaultBlockState());
+        if (rooty.isEmpty() || !PollutionConfig.enabled()) {
+            h.succeed();   // nothing to check
+            return;
+        }
+        h.setBlock(SOIL, rooty.get());
+        h.setBlock(CROP, Blocks.OAK_LOG);   // the trunk: rain reaches the roots through the canopy
+        ServerLevel level = h.getLevel();
+        BlockPos at = h.absolutePos(SOIL);
+        SoilTable.Soil soil = SoilTable.INSTANCE.soil(h.getBlockState(SOIL)).orElse(null);
+        if (soil == null) {
+            h.fail("Rooty soil is not in the soil table");
+            return;
+        }
+        SoilNutrients[] read = underSulphur(level, at, () -> {
+            SoilFertility.set(level, at, soil, soil.base());
+            rain(level, false);
+            SoilAcidRain.rained(level, at, true);
+            SoilNutrients dry = SoilFertility.nutrients(level, at).orElse(soil.base());
+            rain(level, true);
+            SoilAcidRain.rained(level, at, true);
+            rain(level, false);
+            return new SoilNutrients[] {dry, SoilFertility.nutrients(level, at).orElse(soil.base())};
+        });
+        SoilData.get(level).forget(at);
+        SoilNutrients leach = SoilTable.INSTANCE.acidRain().leach();
+        if (!near(read[0], soil.base())) h.fail("Dry weather leached rooty soil: " + read[0]);
+        else if (!near(read[1], soil.base().depletedBy(leach))) h.fail("Rain under the canopy left " + read[1] + ", not the base less " + leach);
+        else h.succeed();
+    }
+
+    /**
+     * Acid rain on fallow farmland (#2641): bare farmland's own random ticks in the rain under heavy sulphur dioxide
+     * leach it, one leach a tick, so it reads lower after a rainy spell; in dry weather the same ticks take nothing.
+     * Runs the block's real random tick, so the hook on farmland is what is checked. Skipped when pollution is off.
+     */
+    @GameTest(template = "empty", skyAccess = true)   // no barrier roof: rain reaches the field
+    public static void sulphurousRainLeachesFallowFarmland(GameTestHelper h) {
+        if (!PollutionConfig.enabled()) {
+            h.succeed();
+            return;
+        }
+        plot(h);
+        h.setBlock(CROP, Blocks.AIR);   // fallow: nothing standing on it
+        ServerLevel level = h.getLevel();
+        BlockPos soilAt = h.absolutePos(SOIL);
+        SoilTable.Soil soil = soil(h);
+        int spell = 3;
+        SoilNutrients[] read = underSulphur(level, soilAt, () -> {
+            SoilFertility.set(level, soilAt, soil, soil.base());
+            rain(level, false);
+            level.getBlockState(soilAt).randomTick(level, soilAt, level.getRandom());
+            SoilNutrients dry = SoilFertility.nutrients(level, soilAt).orElse(soil.base());
+            rain(level, true);
+            for (int i = 0; i < spell; i++) level.getBlockState(soilAt).randomTick(level, soilAt, level.getRandom());
+            rain(level, false);
+            return new SoilNutrients[] {dry, SoilFertility.nutrients(level, soilAt).orElse(soil.base())};
+        });
+        SoilData.get(level).forget(soilAt);
+        SoilNutrients leach = SoilTable.INSTANCE.acidRain().leach(), expect = soil.base();
+        for (int i = 0; i < spell; i++) expect = expect.depletedBy(leach);
+        if (!near(read[0], soil.base())) h.fail("Dry weather leached fallow farmland: " + read[0]);
+        else if (!near(read[1], expect)) h.fail("A rainy spell left fallow farmland at " + read[1] + ", not " + expect);
+        else h.succeed();
+    }
+
+    /** Runs {@code body} with only heavy sulphur dioxide in the air over {@code at}'s chunk, then puts the air back. */
+    private static <T> T underSulphur(ServerLevel level, BlockPos at, Supplier<T> body) {
+        PollutionData air = PollutionData.get(level);
+        Map<Long, Double> saved = new HashMap<>(air.air());
+        Map<Compound, Map<Long, Double>> savedMix = new HashMap<>();
+        air.mix().forEach((c, m) -> savedMix.put(c, new HashMap<>(m)));
+        try {
+            air.set(Map.of());
+            air.setMix(Map.of());
+            air.add(ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4), SoilTable.INSTANCE.acidRain().curve().heavy(),
+                    Mix.of(Map.of(Compound.SULPHUR_DIOXIDE, 1.0)));
+            return body.get();
+        } finally {
+            air.set(saved);
+            air.setMix(savedMix);
+        }
+    }
+
+    /** Rain on or off at once: setWeatherParameters only fades rain in, and isRainingAt reads the rain level. */
+    private static void rain(ServerLevel level, boolean on) {
+        level.setWeatherParameters(on ? 0 : 6000, on ? 200 : 0, on, false);
+        level.setRainLevel(on ? 1 : 0);
     }
 
     private static boolean near(SoilNutrients a, SoilNutrients b) {
