@@ -15,7 +15,7 @@ source of truth; `tools/progression/build.py` turns it into the data the game re
 - `terraria/`: the Terraria audit (2026-11-30, #1183): every boss, biome, event, item family, NPC and mechanic of Terraria and its biggest mods, sorted by the verb it gives against what the pack already has, how the arc lines up with our acts, the narrative fit, and the build list with its issues.
 - `gems.json`: the gem roster (Ian, 2026-12-01: every socket gem is a mineral; the system is [docs/gemstones.md](../gemstones.md)): each gem's home, act, rough, cut and its one verb. `tools/progression/check_gems.py` checks it (one verb per gem, every Apotheosis gem mapped) and writes `gems.md`; CI runs it with `--check`.
 - `combat-classes.md`: the four combat archetypes (Melee, Ranged, Magic, Summoning) and what each gets at every act; `magic-by-act.md` is magic's side of it.
-- `superskills.md`: the twelve superskills over all 130 skills, their groups and perks; every new skill joins one.
+- `superskills.md`: the twelve superskills over all 149 skills, their groups and perks; every new skill joins one.
 - `skills-30.md`: the 30-skill core layout that replaces the 21 skills below; the table under "Skills (21)" is stale until #547. The 30 are not a cap: more skills, uneven areas and odd-shaped constellations are fine (DESIGN-CALLS.md § skills: asymmetry is fine).
 
 The design source is the design document (https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm), copied in

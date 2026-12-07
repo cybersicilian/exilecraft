@@ -80,13 +80,20 @@ Part of the [master list](../README.md). RULES, CORE and COREDATA as in [progres
   at five nodes, 31 full seven, 8 superskill, 3 at (5, 25, 40), 1 at four; 231 branches, 1,194 nodes. New perks in
   `tools/skills/ladder_perks.json` (#2223, #2233).
 - **Pool rule** (#2232, `tools/skills/check_pool.py`): perks + feats + knacks must exceed 2 x 999 = 1,998. Today
-  1,194 + 41 + 7 = 1,242, short by 756; with the ladder filled (231 x 7 + 48 = 1,665) about 340 more are needed.
+  1,194 + 41 + 7 = 1,242, short by 756. **Plan (#2252, 2026-12-06):** (1) fill every branch to the seven-rung ladder
+  (231 x 7 = 1,617 perks, 423 still to write, #2223/#2233), which with 48 feats and knacks makes 1,665 and leaves 334
+  short; (2) close that with new niche odd jobs at ten perks each (about 33 jobs, `perk_budget.py` "owed" lists the
+  rest by superskill), since the draft rewards a wide roster; (3) raise `perk_budget.py`'s `NOW` as each lands. The
+  other rule, Ian's 2 Dec "up to 240 stat increases", is the narrower one: the sum needs 1,756 perks and feats,
+  so the pool target is the binding one. `check_pool --strict` stays red until (2) is written.
 - **Checks:** JUnit `DraftTest` (13), `ProgressTest.focusPicksGrowTheOneBar`. **Gaps:** no GameTest for the Growth page
-  or a draft round trip; `check_pool --strict` would fail; `tools/skills/perk_budget.py` L19-21 still asserts 240
-  stats, EACH 10, FEATS 33.
+  or a draft round trip; `check_pool --strict` would fail; `perk_budget.py --check` now holds today's
+  figures (745 stat increases left over, 1,194 perks, 57 feats) and `--strict` asserts the 240 aim.
 - **Discrepancies:** `Perks.BRANCH_LEVELS = {15,30,50,70,90}` (L23, used only by `Constellation.standard()`) is the old
-  ladder; `superskills.md` says 15/50/90 at L17 and 15/40/90 at L77; flaw buy-off is one offer in code but "three perk
-  points" in `Background.java` L12-13 and design doc 04 L338.
+  ladder and still needs a code change to `tools/skills/ladder.py`'s 5/10/15/25/40/65/90 (#2252, open). Fixed in docs:
+  `superskills.md` now says seven perks (15/40/90 plus 5, 10, 25, 65); the flaw buy-off is one whole offer
+  (`Draft.FLAW_BUYOFF_DRAFTS = 1`, DESIGN-CALLS: it stands for the old three perk points), and design doc 04 says so.
+  `Background.java` L12-13 still says "three perk points" (a comment; needs a code edit).
 
 ## 5. Superskills
 

@@ -335,7 +335,7 @@ You pick one background when you arrive at Landfall. Each gives:
 - one good trait;
 - one flaw.
 
-Both traits are recorded on your character, like Skyrim's standing stones. You can buy off the flaw later for 3 perk points.
+Both traits are recorded on your character, like Skyrim's standing stones. You can buy off the flaw later for one whole level-up offer (both its picks, the three perk points of the first draft; `Draft.FLAW_BUYOFF_DRAFTS`).
 
 | Background | Head start | Good trait | Flaw |
 | --- | --- | --- | --- |

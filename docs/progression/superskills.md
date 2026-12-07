@@ -3,7 +3,7 @@
 Ian, 2 Dec 2026: "There should be 'superskills' that nest smaller skills together logically that also gain XP and have
 perks. Things like Combat, Magic, Naturalist, Collector, Architect, Criminal, etc.", and "skills should logically be
 grouped together as well underneath these superskills". So there are three layers: **superskill, group, skill**. Twelve
-superskills hold all 130 skills, each skill under exactly one. Calls made with defaults are in
+superskills hold all 149 skills, each skill under exactly one. Calls made with defaults are in
 [DESIGN-CALLS.md § Superskills](DESIGN-CALLS.md#superskills-2026-12-02).
 
 ## The rules
@@ -14,7 +14,7 @@ superskills hold all 130 skills, each skill under exactly one. Calls made with d
 | It is the average of its skills | Its XP is the average of theirs, each counted to 99's and no further, so it reaches 99 exactly when they all have (Ian, 2 Dec 2026). A Legendary skill counts as 99 | `SkillTree.xpOf`, `ExileXp.award` |
 | It teaches | Up to +25% XP in every skill under it, at 99 | `<id>.learning`, read in `ExileXp.award` |
 | It gives a head start | A skill you find under a superskill of level 20, 45, 70 or 99 starts at level 5, 10, 15 or 20 (the levels skipped never give character XP) | `SkillTree.headStart` |
-| Three perks each | One branch, at 15, 50 and 90. Each is a verb that reaches across the skills under it | `skills/superskill/` |
+| Seven perks each | One branch of three at 15, 40 and 90 (the capstone stays at 90), and four more at 5, 10, 25 and 65 once written (Ian, 2026-12-04, `tools/skills/ladder.py`). Each is a verb that reaches across the skills under it | `skills/superskill/` |
 | Old saves | Every superskill is set to its skills' average on load, so one that had run ahead drops; perks taken stay | `SkillTree.seed` |
 | Discovery first | A superskill shows once any skill under it is found; groups and skills you haven't found don't show | `LedgerView`, `SkillPages` |
 
