@@ -125,6 +125,90 @@
     "exile_tinkers:deathworm_gauntlet_white",
     "exile_tinkers:deathworm_gauntlet_yellow",
     "exile_tinkers:lich_staff",
-    "exile_tinkers:dread_queen_staff"
+    "exile_tinkers:dread_queen_staff",
+    {
+      "id": "#exile_tinkers:artefacts/brass_horn",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/broad_axe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/chakram",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/cleaver",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/crossbow",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/dagger",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/hand_axe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/longbow",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/lute",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/mace",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/quarterstaff",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/scythe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sledge_hammer",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sling",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/spear",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/staff",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sword",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/throwing_knife",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/wand",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/warhammer",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/whip",
+      "required": false
+    }
   ]
 }

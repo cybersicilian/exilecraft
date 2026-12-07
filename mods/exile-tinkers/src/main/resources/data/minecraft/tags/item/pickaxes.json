@@ -9,6 +9,10 @@
     "exile_tinkers:dragonsteel_lightning_shovel",
     "exile_tinkers:troll_weapon_hammer",
     "exile_tinkers:dragonbone_pickaxe",
-    "exile_tinkers:dragonbone_shovel"
+    "exile_tinkers:dragonbone_shovel",
+    {
+      "id": "#exile_tinkers:artefacts/sledge_hammer",
+      "required": false
+    }
   ]
 }

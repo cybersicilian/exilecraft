@@ -1,6 +1,10 @@
 {
   "values": [
     "exile_tinkers:spear",
-    "exile_tinkers:tide_trident"
+    "exile_tinkers:tide_trident",
+    {
+      "id": "#exile_tinkers:artefacts/spear",
+      "required": false
+    }
   ]
 }

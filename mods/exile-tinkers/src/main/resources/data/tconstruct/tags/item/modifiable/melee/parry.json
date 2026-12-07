@@ -2,6 +2,14 @@
   "values": [
     "exile_tinkers:athame",
     "exile_tinkers:quarterstaff",
-    "exile_tinkers:stymphalian_bird_dagger"
+    "exile_tinkers:stymphalian_bird_dagger",
+    {
+      "id": "#exile_tinkers:artefacts/dagger",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/quarterstaff",
+      "required": false
+    }
   ]
 }

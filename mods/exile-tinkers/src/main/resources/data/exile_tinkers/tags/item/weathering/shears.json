@@ -3,6 +3,10 @@
   "replace": false,
   "values": [
     "tconstruct:kama",
-    "tconstruct:scythe"
+    "tconstruct:scythe",
+    {
+      "id": "#exile_tinkers:artefacts/scythe",
+      "required": false
+    }
   ]
 }

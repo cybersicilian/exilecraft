@@ -4,7 +4,7 @@
   "skill": "smithing",
   "parts": [
     "tconstruct:broad_axe_head",
-    "tconstruct:tough_handle",
+    "tconstruct:tool_handle",
     "tconstruct:pick_head",
     "tconstruct:tough_binding"
   ],

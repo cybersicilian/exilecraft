@@ -19,25 +19,21 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools", "advancements"))
 from ledger_rows import merge  # noqa: E402
+from artefact_items import form_definition  # noqa: E402
 
 RES = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources")
 PLANS = os.path.join(RES, "data/exile_tinkers/exile_tinkers/prefab_plans")
 LOOT = os.path.join(RES, "data/exile_tinkers/loot_table/artefacts")
 MODIFIERS = os.path.join(RES, "data/exile_tinkers/loot_modifiers/artefacts")
 GLM = os.path.join(RES, "data/neoforge/loot_modifiers/global_loot_modifiers.json")
-OUR_DEFS = os.path.join(RES, "data/exile_tinkers/tinkering/tool_definitions")
 GEAR = os.path.join(ROOT, "docs/progression/ledger/gear.csv")
 T = "tconstruct:"
-# Tinkers' own forms' parts, in their tool definitions' order (Neo Tinkers 3.12.1 jar, read 2026-12-07); the
-# Exile Tinkers forms are read from OUR_DEFS.
+# The parts of Tinkers' forms we don't override, in their tool definitions' order (Neo Tinkers 3.12.1 jar, read
+# 2026-12-07): only the fallback when the jar isn't cached; parts() reads the definition the pack loads.
 TINKERS_PARTS = {
     "sword": ["small_blade", "tool_handle", "tool_handle"],
     "dagger": ["small_blade", "tool_handle"],
     "hand_axe": ["small_axe_head", "tool_handle", "tool_binding"],
-    "broad_axe": ["broad_axe_head", "tough_handle", "pick_head", "tough_binding"],
-    "cleaver": ["broad_blade", "tough_handle", "tough_handle", "large_plate"],
-    "scythe": ["broad_blade", "tough_handle", "tough_binding", "tough_handle"],
-    "sledge_hammer": ["hammer_head", "tough_handle", "large_plate", "large_plate"],
     "longbow": ["bow_limb", "bow_limb", "bow_grip", "bowstring"],
     "crossbow": ["bow_limb", "bow_grip", "bowstring"],
 }
@@ -48,11 +44,12 @@ GONE = {"cut", "merge", "hide"}
 
 
 def parts(form):
-    """The form's parts as item ids, in its tool definition's order."""
-    if form in TINKERS_PARTS:
+    """The form's parts as item ids, in the order of its tool definition as the pack loads it (#2509: Exile Tinkers'
+    overrides of Tinkers' forms merge the tough handle into the tool handle, #209)."""
+    definition = form_definition(form)
+    if definition is None:   # a Tinkers form with Neo Tinkers' jar not cached here
         return [T + p for p in TINKERS_PARTS[form]]
-    with open(os.path.join(OUR_DEFS, form + ".json")) as f:
-        modules = json.load(f)["modules"]
+    modules = definition["modules"]
     stats = next(m for m in modules if m["type"] == "tconstruct:part_stats")["parts"]
     return [p if isinstance(p, str) else p["item"] for p in stats]
 

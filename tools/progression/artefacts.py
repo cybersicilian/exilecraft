@@ -8,7 +8,8 @@ Each act gives each archetype three Artefacts, in source order: crafted (a prefa
 (the source's seller, at the act's price). Specs go where Exile Core's ArtefactSpecs reads them
 (data/<ns>/exile/artefacts/<id>.json in Exile Tinkers); their item is <ns>:<id>, and a spec whose item isn't
 registered yet is skipped at load, so the catalogue is safe to land before the items. The sources (#2510: prefab
-plans, find loot tables and their modifiers, gear.csv ledger rows) are artefact_sources.py's, written and checked here.
+plans, find loot tables and their modifiers, gear.csv ledger rows) are artefact_sources.py's, and the items (#2509: tool
+definitions, models, swings, tags and the Java table that registers them) artefact_items.py's, written and checked here.
 """
 import argparse
 import collections
@@ -17,6 +18,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import artefact_items as items  # noqa: E402
 import artefact_sources as sources  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -73,7 +75,10 @@ def lang_path(src):
 
 
 def lang_keys(src, es):
-    return {f"artefact.{src['namespace']}.{e['id']}": e["name"] for e in es}
+    ns = src["namespace"]
+    out = {f"artefact.{ns}.{e['id']}": e["name"] for e in es}
+    out.update({f"item.{ns}.{e['id']}": e["name"] for e in es})   # the item's own name (#2509)
+    return out
 
 
 def doc(src, es):
@@ -87,9 +92,11 @@ def doc(src, es):
              "each with one verb no free build has.", "",
              "**Status:** specs, prefab plans and find loot tables are written (Exile Tinkers: "
              "`data/exile_tinkers/exile/artefacts`, `exile_tinkers/prefab_plans`, `loot_table/artefacts`, hooked onto "
-             "each act's places by `loot_modifiers/artefacts`; #2510), and each has its `gear.csv` row. No Artefact "
-             "item is registered yet, so the loader skips every spec, plan and find table and none appear in play. "
-             "The items and their born traits (#2509) and sprites (#2511) come next.", "",
+             "each act's places by `loot_modifiers/artefacts`; #2510), and each has its `gear.csv` row. Each item is "
+             "registered as a Tinkers tool of its form (#2509: `artefact/ArtefactItems`, with the form's tool "
+             "definition, tags, swing and model copied by `artefact_items.py`). Their born-trait verbs (#2509) and "
+             "sprites (#2511) come next: until then an Artefact handles as its form and draws with the form's "
+             "part textures.", "",
              "A found Artefact drops from its act's places: each boss kill (or, at Act 0, one shipwreck treasure "
              "chest in four) rolls one of the act's four finds, and one that already exists yields nothing "
              "(agent default).", "",
@@ -126,7 +133,7 @@ def validate(src, es):
             errs.append(f"{e['id']}: id must be lower_snake")
         if len(e["verb"]) > 110:
             errs.append(f"{e['id']}: verb over 110 characters")
-    return errs + sources.validate(src, es)
+    return errs + sources.validate(src, es) + items.files(es)[1]
 
 
 def emitted(src, es):
@@ -134,6 +141,8 @@ def emitted(src, es):
     files = {os.path.join(spec_dir(src), e["id"] + ".json"): json.dumps(spec(src, e), indent=2) + "\n" for e in es}
     files[DOC] = doc(src, es)
     files.update(sources.files(src, es))
+    made, _ = items.files(es)
+    files.update(made)
     return files
 
 
@@ -165,7 +174,7 @@ def main():
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w") as f:
                 f.write(text)
-        for old in sources.owned_stray(files):
+        for old in sources.owned_stray(files) + items.owned_stray(files):
             os.remove(old)
         raw, text, (replaced, added, _) = sources.ledger_text(src, es, price)
         if text != raw:
@@ -183,7 +192,8 @@ def main():
         for path, text in files.items():
             if not os.path.exists(path) or open(path).read() != text:
                 errs.append(f"{os.path.relpath(path, ROOT)} is stale: run --emit")
-        errs += [f"{os.path.relpath(p, ROOT)} is no longer written: run --emit" for p in sources.owned_stray(files)]
+        errs += [f"{os.path.relpath(p, ROOT)} is no longer written: run --emit"
+                 for p in sources.owned_stray(files) + items.owned_stray(files)]
         raw, text, _ = sources.ledger_text(src, es, price)
         if text != raw:
             errs.append("docs/progression/ledger/gear.csv Artefact rows missing or stale: run --emit")

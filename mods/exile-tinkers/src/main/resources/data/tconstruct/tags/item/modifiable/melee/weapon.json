@@ -18,6 +18,14 @@
     "exile_tinkers:dragonbone_hoe",
     "exile_tinkers:deathworm_gauntlet_red",
     "exile_tinkers:deathworm_gauntlet_white",
-    "exile_tinkers:deathworm_gauntlet_yellow"
+    "exile_tinkers:deathworm_gauntlet_yellow",
+    {
+      "id": "#exile_tinkers:artefacts/crossbow",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/longbow",
+      "required": false
+    }
   ]
 }

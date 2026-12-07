@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#exile_tinkers:artefacts/broad_axe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/hand_axe",
+      "required": false
+    }
+  ]
+}

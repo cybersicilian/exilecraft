@@ -4,7 +4,7 @@
   "skill": "smithing",
   "parts": [
     "tconstruct:hammer_head",
-    "tconstruct:tough_handle",
+    "tconstruct:tool_handle",
     "tconstruct:large_plate",
     "tconstruct:large_plate"
   ],

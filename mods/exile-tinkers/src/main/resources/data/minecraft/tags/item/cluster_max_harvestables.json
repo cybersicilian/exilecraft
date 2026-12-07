@@ -4,6 +4,10 @@
     "exile_tinkers:dragonsteel_ice_pickaxe",
     "exile_tinkers:dragonsteel_lightning_pickaxe",
     "exile_tinkers:troll_weapon_hammer",
-    "exile_tinkers:dragonbone_pickaxe"
+    "exile_tinkers:dragonbone_pickaxe",
+    {
+      "id": "#exile_tinkers:artefacts/sledge_hammer",
+      "required": false
+    }
   ]
 }

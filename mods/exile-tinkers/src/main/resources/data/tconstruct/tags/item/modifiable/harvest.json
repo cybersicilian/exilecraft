@@ -17,6 +17,18 @@
     "exile_tinkers:troll_weapon_trunk",
     "exile_tinkers:dragonbone_sword_fire",
     "exile_tinkers:dragonbone_sword_ice",
-    "exile_tinkers:dragonbone_sword_lightning"
+    "exile_tinkers:dragonbone_sword_lightning",
+    {
+      "id": "#exile_tinkers:artefacts/cleaver",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/dagger",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sword",
+      "required": false
+    }
   ]
 }

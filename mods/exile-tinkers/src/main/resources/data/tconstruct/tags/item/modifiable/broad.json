@@ -3,6 +3,22 @@
     "exile_tinkers:troll_weapon_axe",
     "exile_tinkers:troll_weapon_hammer",
     "exile_tinkers:troll_weapon_column",
-    "exile_tinkers:troll_weapon_trunk"
+    "exile_tinkers:troll_weapon_trunk",
+    {
+      "id": "#exile_tinkers:artefacts/broad_axe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/cleaver",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/scythe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/sledge_hammer",
+      "required": false
+    }
   ]
 }

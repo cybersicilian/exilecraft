@@ -5,6 +5,14 @@
     "exile_tinkers:dragonsteel_ice_axe",
     "exile_tinkers:dragonsteel_lightning_axe",
     "exile_tinkers:troll_weapon_axe",
-    "exile_tinkers:dragonbone_axe"
+    "exile_tinkers:dragonbone_axe",
+    {
+      "id": "#exile_tinkers:artefacts/broad_axe",
+      "required": false
+    },
+    {
+      "id": "#exile_tinkers:artefacts/hand_axe",
+      "required": false
+    }
   ]
 }
