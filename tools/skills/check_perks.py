@@ -12,10 +12,15 @@ Every node also carries "needs" (what the player must hold, wear or stand at; ""
 is set off, or when it works by itself), shown on its tooltip. exile/perk_status/live.json lists the nodes that act, so
 the game can mark the rest "not in play yet"; docs/skills/perk-tally.md is the running tally, a line a skill.
 
+A live node is also "verified in play" once someone has seen it work in a game (#2421, #2490): exile/perk_status/
+verified.json maps its id to where that was seen (a date and the checklist issue, "2026-12-07 #2489"). Only acting
+nodes may be verified; a verified node that stops acting, or an id that names no node, is reported.
+
     python3 tools/skills/check_perks.py            # counts by area; exits 1 on an unexplained, stale or unguided node,
                                                    # or a live.json / tally out of date
     python3 tools/skills/check_perks.py --write    # rewrites live.json and the tally
     python3 tools/skills/check_perks.py --list     # also lists every deferred node with its reason
+    python3 tools/skills/check_perks.py --unverified   # also lists every live node nobody has seen in play yet
     python3 tools/skills/check_perks.py --area settle --list
     python3 tools/skills/check_perks.py --where out.json   # each acting node's hook files, for whoever writes its guide
 """
@@ -31,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
 DEFERRED = DATA / "perk_status/deferred.json"
 LIVE = DATA / "perk_status/live.json"
+VERIFIED = DATA / "perk_status/verified.json"
 TALLY = ROOT / "docs/skills/perk-tally.md"
 ID = re.compile(r'"([a-z0-9_]+\.[a-z0-9_]+)"')
 # Javadoc and line comments: an id named only in a comment ("e.g. \"mining.tap_test\"") is no hook.
@@ -73,10 +79,12 @@ def main() -> int:
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--where", type=Path)
+    ap.add_argument("--unverified", action="store_true")
     args = ap.parse_args()
 
     deferred = {k: v for k, v in json.loads(DEFERRED.read_text(encoding="utf-8")).items() if not k.startswith("_")}
-    used_keys = set()
+    verified = json.loads(VERIFIED.read_text(encoding="utf-8")).get("verified", {}) if VERIFIED.exists() else {}
+    used_keys, nodes = set(), set()
     refs = referenced()
     acts, waits, wrong = Counter(), Counter(), []
     listing, live, rows, unguided, where = [], [], [], 0, {}
@@ -88,6 +96,7 @@ def main() -> int:
             for node in branch["nodes"]:
                 nid = f"{skill}.{node['id']}"
                 n += 1
+                nodes.add(nid)
                 if all(isinstance(node.get(k), str) for k in GUIDE) and node["how"].strip():
                     guided += 1
                 else:
@@ -111,6 +120,12 @@ def main() -> int:
         rows.append((area, skill, n_live, n, guided))
     for k in sorted(set(deferred) - used_keys):
         wrong.append(f"deferred.json: {k} names no node, branch or skill")
+    for k in sorted(verified):
+        if k not in nodes:
+            wrong.append(f"verified.json: {k} names no node")
+        elif k not in where:
+            wrong.append(f"{k}: verified in play, but no longer acts")
+    unseen = [k for k in live if k not in verified]
 
     live_json = json.dumps({"_doc": "Perk nodes that act in play; written by tools/skills/check_perks.py --write.",
                             "live": sorted(live)}, indent=1) + "\n"
@@ -133,9 +148,12 @@ def main() -> int:
     for area in sorted(set(acts) | set(waits)):
         if not args.area or args.area == area:
             print(f"{area:8} {acts[area]:4} act, {waits[area]:4} deferred")
-    print(f"total    {sum(acts.values()):4} act, {sum(waits.values()):4} deferred; {total - unguided}/{total} guided")
+    print(f"total    {sum(acts.values()):4} act, {sum(waits.values()):4} deferred; {total - unguided}/{total} guided; "
+          f"{len(live) - len(unseen)} verified in play")
     if args.list:
         print("\n".join(listing))
+    if args.unverified:
+        print("\n".join(f"  {k}" for k in unseen if not args.area or k.split(".")[0] in {r[1] for r in rows if r[0] == args.area}))
     if wrong:
         print("\n".join(wrong), file=sys.stderr)
         return 1
