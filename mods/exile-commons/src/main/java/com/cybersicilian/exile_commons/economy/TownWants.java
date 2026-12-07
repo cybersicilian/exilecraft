@@ -218,14 +218,27 @@ public final class TownWants {
             }
         }, good -> goods.get(good).filter(c -> !c.food() && c.minTier().ordinal() <= s.tier.ordinal()).isPresent());
         buyers.forEach((id, b) -> who.get(id).purse = b.purse());
-        Map<UUID, Double> moods = new HashMap<>();
-        r.content().forEach((id, c) -> moods.put(id, Provisioning.mood(c)));
-        st.moods = Map.copyOf(moods);
-        st.content = Map.copyOf(r.content());
+        remember(st, r.content());
         st.last = r.day();
         st.spent = r.spent();
         st.alms = r.alms();
         return r.day();
+    }
+
+    /**
+     * The day of a town the economy's database runs (Commons {@code EconomyLink}, docs/economy.md § What runs where):
+     * what each person's market hour met there moves their mood here, as {@link #use} does for a town run here. The one
+     * economy is the database's; this only reads it back (#2208).
+     */
+    public static void fromSim(Settlement s, Map<UUID, Provisioning.Content> content) {
+        if (!content.isEmpty()) remember(state(s), content);
+    }
+
+    private static void remember(State st, Map<UUID, Provisioning.Content> content) {
+        Map<UUID, Double> moods = new HashMap<>();
+        content.forEach((id, c) -> moods.put(id, Provisioning.mood(c)));
+        st.moods = Map.copyOf(moods);
+        st.content = Map.copyOf(content);
     }
 
     /** How well a person's needs and wants were met on the town's last day; null before the first day. */

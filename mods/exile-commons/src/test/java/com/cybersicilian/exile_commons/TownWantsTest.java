@@ -184,4 +184,17 @@ class TownWantsTest {
         TownWants.addTraits((town, p) -> p == dwarf ? Set.of("species:test_dwarf") : Set.of());
         assertEquals(0.5, TownWants.perDay(s, DRINK), 1e-9);
     }
+
+    /** A town the database runs takes each person's day from it, so their mood moves with the one economy (#2208). */
+    @Test
+    void theDatabasesDayMovesMood() {
+        Settlement s = village(2);
+        Townsperson p = s.people.get(0);
+        assertNull(TownWants.content(s, p));
+        var met = new com.cybersicilian.exile.rules.economy.Provisioning.Content(0.5, 0, false);
+        TownWants.fromSim(s, Map.of(p.id, met));
+        assertEquals(met, TownWants.content(s, p));
+        TownWants.fromSim(s, Map.of());
+        assertEquals(met, TownWants.content(s, p), "an empty read leaves the last day standing");
+    }
 }

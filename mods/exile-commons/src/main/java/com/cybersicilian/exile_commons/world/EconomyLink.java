@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile.rules.sim.SpacetimeLink;
+import com.cybersicilian.exile.rules.economy.Provisioning;
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_core.sim.SimSetup;
 import com.google.gson.Gson;
@@ -63,6 +65,8 @@ public final class EconomyLink {
     private static volatile SpacetimeLink link;
     private static volatile int lastSent;
     private static volatile boolean warned;
+    /** Whether this link has caught the world up with the database's clock ({@link #onLink}); reset when it drops. */
+    private static volatile boolean caughtUp;
     /** The last round found the link off (not live, or no target): rounds only re-read the setting, building nothing (#2261). */
     private static volatile boolean idle;
 
@@ -114,6 +118,7 @@ public final class EconomyLink {
         settings = null;
         lastSent = 0;
         idle = false;
+        caughtUp = false;
         RUN.clear();
         BASE.clear();
         Caravans.clear();
@@ -147,6 +152,7 @@ public final class EconomyLink {
                 int hash = shape.toString().hashCode();
                 String json = snapshot.toString();
                 SpacetimeLink l = link(at, s, file);
+                if (!caughtUp) onLink(server, l, key(l.token(), name));
                 if (!deltas.equals("{}")) l.call("econ_sync", List.of(name, deltas));
                 String refused = hash != lastSent ? l.call("econ_push", List.of(name, json)).refusal()
                         : l.call("econ_beat", List.of(name, time)).refusal();
@@ -167,31 +173,80 @@ public final class EconomyLink {
         });
     }
 
-    /** Sets each town to the database's figures (server thread). */
+    /**
+     * The one catch-up when a link comes up (#2364, #2196): the database ran the world's towns and clock while the
+     * server was off, so the overworld's day moves forward to the database's time, never back, as one skip: the day
+     * ledger takes it as a single step, not a day at a time (the database already lived those days). Markets,
+     * treasuries and purses then come down with the round's own read ({@link #take}), before any day runs here. Off the
+     * server thread; the world is changed on it.
+     */
+    private static void onLink(MinecraftServer server, SpacetimeLink l, String key) throws IOException {
+        Map<String, Object> w = world(l, key);
+        long db = w == null ? 0 : EconomySync.num(w.get("time")).longValue();
+        server.execute(() -> {
+            var overworld = server.overworld();
+            long now = overworld.getDayTime(), t = catchUp(now, db);
+            if (t > now) {
+                overworld.setDayTime(t);
+                SettlementData.get(server).setLastDay(t / 24_000L);
+                ExileCommons.LOG.info("Economy link: the world caught up {} ticks with the economy's database", t - now);
+            }
+        });
+        caughtUp = true;
+    }
+
+    /** The time to set on link: the database's if it is ahead, else the game's own (forward only). */
+    static long catchUp(long game, long db) {
+        return Math.max(game, db);
+    }
+
+    /** Sets each town to the database's figures, and its people's day as the database lived it (server thread). */
     private static void take(SettlementData data, Map<UUID, EconomySync.Figures> sim, Map<UUID, EconomySync.Figures> captured) {
         sim.forEach((id, figures) -> data.town(id).ifPresent(t -> {
             EconomySync.Figures was = captured.get(id);
             if (was != null) EconomySync.apply(t.settlement, figures, was);
+            met(t.settlement, figures.met());
             BASE.put(id, figures);
             RUN.add(id);
         }));
         data.setDirty();
     }
 
-    /** Every town runs here again. */
+    /** Each person's day in the database moves their mood here, and the town's fed share is the database's (#2208). */
+    private static void met(Settlement s, Map<UUID, EconomySync.Met> met) {
+        if (met.isEmpty()) return;
+        Map<UUID, Provisioning.Content> content = new HashMap<>();
+        double fed = 0;
+        for (var e : met.entrySet()) {
+            EconomySync.Met m = e.getValue();
+            content.put(e.getKey(), new Provisioning.Content(m.needs(), Math.max(0, m.wants()), m.wants() >= 0));
+            fed += m.fed();
+        }
+        TownWants.fromSim(s, content);
+        s.simFed = fed / met.size();
+    }
+
+    /** Every town runs here again; the next link catches up afresh. */
     private static void standDown() {
         RUN.clear();
         BASE.clear();
+        caughtUp = false;
     }
 
     /** The towns' figures, and the caravans on the move with their times on the game's clock ({@code time} sent). */
     private static Map<UUID, EconomySync.Figures> read(SpacetimeLink l, String key, long time) throws IOException {
-        List<Map<String, Object>> worlds = l.rows("econ_world WHERE key = '" + key.replace("'", "''") + "'");
-        if (worlds.isEmpty()) return Map.of();
-        Object w = worlds.get(0).get("id");
+        Map<String, Object> world = world(l, key);
+        if (world == null) return Map.of();
+        Object w = world.get("id");
         String mine = " WHERE world = " + (w instanceof Number n ? n.longValue() : w);
-        Caravans.read(l.rows("econ_caravan" + mine), EconomySync.num(worlds.get(0).get("time")).longValue() - time);
+        Caravans.read(l.rows("econ_caravan" + mine), EconomySync.num(world.get("time")).longValue() - time);
         return EconomySync.read(l.rows("econ_town" + mine), l.rows("econ_market" + mine), l.rows("econ_person" + mine));
+    }
+
+    /** The world's {@code econ_world} row, or null before its first push. */
+    private static Map<String, Object> world(SpacetimeLink l, String key) throws IOException {
+        List<Map<String, Object>> worlds = l.rows("econ_world WHERE key = '" + key.replace("'", "''") + "'");
+        return worlds.isEmpty() ? null : worlds.get(0);
     }
 
     /** The world's key in the database: the identity's hex (from the token's claims) and the world's name. */

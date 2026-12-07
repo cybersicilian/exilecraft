@@ -142,8 +142,16 @@ public final class Settlement {
     /** The preserved food, eaten last (the rules' `econ::life::STORES`). */
     public static final String STORES = "stores";
 
-    /** Whether the economy's database runs a town's making, eating, buying and wages (Commons `EconomyLink`). */
+    /**
+     * Whether the economy's database runs a town's making, eating, buying and wages (Commons `EconomyLink`). While it
+     * does, the database is the town's one economy and this class only acts it out: {@link #spoil}, {@link #produce}
+     * and the day's use of goods here are the offline fallback for a server with no link, and take no new rules. A new
+     * economy rule goes into the database's {@code econ::} rules first (libs/exile-sim, docs/spacetime.md).
+     */
     public static java.util.function.Predicate<Settlement> SIMULATED = s -> false;
+
+    /** How fed the database's last day left the town's people, on average; NaN when it has not said (not saved). */
+    public double simFed = Double.NaN;
 
     /**
      * Whether the town works a trade in the world (#2453, docs/plans/districts.md § 9): its district is worked by real
@@ -181,7 +189,9 @@ public final class Settlement {
         } else {
             useGoods(goods, professions);
         }
-        updateNeeds(goods, food[0], (int) food[1], food[2]);
+        // Run there, the town's fed share is the database's; the local meal above only gives its variety and meals.
+        double fed = simulated && !Double.isNaN(simFed) ? simFed : food[0];
+        updateNeeds(goods, fed, (int) food[1], food[2]);
         chooseJobs(goods, professions);
         keepWatch();
         drift();
@@ -191,7 +201,7 @@ public final class Settlement {
         Tier before = tier;
         tier = Tier.of(population(), features);
         newcomer.flatMap(this::person).ifPresent(p -> TownEvents.arrived(this, p));
-        DayReport report = new DayReport(produced, food[0], (int) food[1], newcomer, migrant, tier, tier != before);
+        DayReport report = new DayReport(produced, fed, (int) food[1], newcomer, migrant, tier, tier != before);
         TownEvents.dayStepped(this, report);
         return report;
     }

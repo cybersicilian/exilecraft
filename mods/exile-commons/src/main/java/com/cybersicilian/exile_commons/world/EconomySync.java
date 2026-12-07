@@ -19,12 +19,25 @@ final class EconomySync {
     private EconomySync() {
     }
 
-    /** A town's stores, treasury and purses. */
-    record Figures(Map<String, Double> stock, long treasury, Map<UUID, Long> purses) {
+    /**
+     * A town's stores, treasury and purses, and how well the database's day met each person ({@code met}, read back
+     * only: the database alone works it out, so it never goes up as a delta).
+     */
+    record Figures(Map<String, Double> stock, long treasury, Map<UUID, Long> purses, Map<UUID, Met> met) {
         static Figures of(Settlement s) {
             Map<UUID, Long> purses = new HashMap<>();
             for (Townsperson p : s.people) purses.put(p.id, p.purse);
-            return new Figures(Map.copyOf(s.market.stockView()), s.market.treasury(), purses);
+            return new Figures(Map.copyOf(s.market.stockView()), s.market.treasury(), purses, Map.of());
+        }
+    }
+
+    /**
+     * One person's day in the database ({@code econ_person}): the share of their needs and wants their market hour met,
+     * and how fed they went. A share below zero is not known yet (before their first market hour): left out.
+     */
+    record Met(double needs, double wants, double fed) {
+        boolean known() {
+            return needs >= 0 && fed >= 0;
         }
     }
 
@@ -59,6 +72,7 @@ final class EconomySync {
         Map<UUID, Long> treasury = new HashMap<>();
         Map<UUID, Map<String, Double>> stock = new HashMap<>();
         Map<UUID, Map<UUID, Long>> purses = new HashMap<>();
+        Map<UUID, Map<UUID, Met>> met = new HashMap<>();
         for (Map<String, Object> t : towns) treasury.put(id(t.get("town")), num(t.get("treasury")).longValue());
         for (Map<String, Object> m : markets) {
             stock.computeIfAbsent(id(m.get("town")), k -> new TreeMap<>())
@@ -67,10 +81,13 @@ final class EconomySync {
         for (Map<String, Object> p : people) {
             purses.computeIfAbsent(id(p.get("town")), k -> new HashMap<>())
                     .put(id(p.get("person")), num(p.get("purse")).longValue());
+            Met m = new Met(share(p.get("needs_met")), share(p.get("wants_met")), share(p.get("fed")));
+            if (m.known()) met.computeIfAbsent(id(p.get("town")), k -> new HashMap<>()).put(id(p.get("person")), m);
         }
         Map<UUID, Figures> out = new HashMap<>();
         treasury.forEach((town, coin) -> out.put(town,
-                new Figures(stock.getOrDefault(town, Map.of()), coin, purses.getOrDefault(town, Map.of()))));
+                new Figures(stock.getOrDefault(town, Map.of()), coin, purses.getOrDefault(town, Map.of()),
+                        met.getOrDefault(town, Map.of()))));
         return out;
     }
 
@@ -91,6 +108,11 @@ final class EconomySync {
             long mine = p.purse - captured.purses().getOrDefault(p.id, p.purse);
             p.purse = Math.max(0, purse + mine);
         }
+    }
+
+    /** A share from a row, or -1 (not known) when the column is missing. */
+    private static double share(Object o) {
+        return o == null ? -1 : num(o).doubleValue();
     }
 
     static UUID id(Object o) {

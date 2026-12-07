@@ -68,9 +68,14 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
 - **The world's clock runs on its own** (Ian, 2026-12-05). The database keeps each world's time at the game's pace,
   20 ticks a real second, whether or not the server is up; the game's heartbeats only move it on (a night slept
   through). The economy already runs this way; the realm's seasons still wait for the game to post them until the
-  season clock moves into the database ([#2322](https://github.com/cybersicilian/exilecraft/issues/2322)), and a game
-  coming back still has to catch its own calendar up to the database's
-  ([#2364](https://github.com/cybersicilian/exilecraft/issues/2364)).
+  season clock moves into the database ([#2322](https://github.com/cybersicilian/exilecraft/issues/2322)). A game
+  coming back catches up once when its link comes up (Commons `EconomyLink.onLink`, #2364): the overworld's day moves
+  forward to the database's time, never back, as one skip of the day ledger, and the round's read brings markets,
+  treasuries and purses down before any day runs here.
+- **One town economy** (2026-12-06, #2490 M1). While linked, the database is a town's only economy: Commons reads each
+  person's `needs_met`, `wants_met` and `fed` back (`EconomySync.Met`, `TownWants.fromSim`, `Settlement.simFed`) and
+  acts the day out. Commons' own spoilage, making and use of goods are the offline fallback and take no new rules;
+  a new economy rule goes into `econ::` first.
 - **Unreachable is a mode.** While the game can't reach the database, its off-screen world stands still, deeds wait in the outbox, lines near players and the
   measured clock run as they do now, and text falls back to templates. A new world needs the link once, for its history.
 - **World creation** sends the lands and seed, and the history runs in short slices behind the progress bar (#1703).
