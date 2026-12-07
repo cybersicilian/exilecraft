@@ -288,8 +288,9 @@ but not yet booted or GameTested.
 
 ## Rules held
 
-- **Skeuomorphic first, point at the part:** a formed machine is used at the part you look at, with no sneak modes
-  and no screen.
+- **Skeuomorphic first, point at the part:** a formed machine's hand verbs are used at the part you look at, with no
+  sneak modes. Its **control part** (a plate on the model, gauges in the world) opens its panel (Ian, 2026-12-06,
+  docs/multiblock-look-and-panels.md, #2552). Every formed machine has its own art in its era's look (#2546).
 - **One mod per job:** IE keeps its kept machines, Create its contraptions, rooms their rooms. The form step is one
   framework that serves every consumer.
 - **Lean:** five tiers that already exist get a shape, and no new stations are added.

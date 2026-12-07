@@ -1,0 +1,104 @@
+# Multiblocks with a look of their own, and screens that work
+
+**Status: decided by Ian's cards, 2026-12-06, to build:** look kit (all seven rules) [#2546](https://github.com/cybersicilian/exilecraft/issues/2546), [#2547](https://github.com/cybersicilian/exilecraft/issues/2547), [#2548](https://github.com/cybersicilian/exilecraft/issues/2548), [#2550](https://github.com/cybersicilian/exilecraft/issues/2550); machine panels, plate in the world plus a Dusk panel [#2552](https://github.com/cybersicilian/exilecraft/issues/2552); Works [#2553](https://github.com/cybersicilian/exilecraft/issues/2553); screen audit [#2554](https://github.com/cybersicilian/exilecraft/issues/2554); Ledger actions [#2555](https://github.com/cybersicilian/exilecraft/issues/2555); station and room panels [#2556](https://github.com/cybersicilian/exilecraft/issues/2556). Mockup:
+[media/gui/multiblock-look-mock.html](media/gui/multiblock-look-mock.html) (render:
+[multiblock-look-mock.jpg](media/gui/multiblock-look-mock.jpg)).
+
+Ian, 2026-12-06: "Multiblocks need to carry a stronger aesthetic as well, and I really would like more functional UIs
+in general."
+
+## Where it falls short today
+
+Measured in `mods/` on 2026-12-06:
+
+- **Forming changes nothing you can see.** One formed machine has a model of its own, the trip-hammer forge, and it is
+  built from vanilla textures (`bricks`, `iron_block`, `brown_wool`, `magma`, `dark_oak_planks`). The kiln (1³ to 5³),
+  the bloomery (3 to 8), the greenhouse and the curing chamber draw their frame blocks back where they stood
+  (`FormedMasterRenderer`'s fallback). Twenty-four formed machines are planned (docs/multiblocks.md), and as it stands each
+  would look like the pile of blocks it was built from.
+- **No machine has a screen.** docs/multiblocks.md § Rules held says a formed machine is used "with no sneak modes and
+  no screen". Exile's mods have 19 screens, none of them a machine's. You can't see a machine's buffers, rate, upgrades,
+  recipe or why it stopped except through the cue kit's brief tells (docs/diegetic-tells.md).
+- **Nothing shows the whole base.** With dozens of machines, the only way to find the stalled one is to walk to each.
+
+## Part 1: the machine look kit
+
+Every formed machine is a modelled thing you'd recognise from across a valley, and forming it is an event.
+
+| Rule | What it means | Checked by |
+| --- | --- | --- |
+| **1. Its own art** | A formed model draws from its own texture sheet, designed by vanilla's rules (docs/sprite-style.md, `tools/textures/README.md`), never from `minecraft:block/*` and never a recolour | `tools/multiblocks/look_check.py --check` fails on a vanilla texture in `models/formed/` |
+| **2. One look per era** | Four eras share a palette, trim and joinery, so a machine's age reads at a glance (table below) | The sheet names its era; the check reads the palette |
+| **3. A silhouette and a moving part** | Each machine has a signature part you can name from 30 blocks: the hammer arm, the heddles, the ladle gantry, the orrery, the bore head. It moves while the machine works | Listed per machine in `exile/multiblocks/*.json` `form.signature` |
+| **4. State on the body** | Idle, working, starved, blocked and hot each look different: fire and glow by heat, smoke or steam by load, fluid in sight-glasses, what it holds standing in it. Stopped is still, with its why-mark | `FormedDressings` per machine |
+| **5. Forming is an event** | A strike plays about 1.5 s: the frame's blocks draw in, dust and a clank, the model settles. Breaking plays it back | `FormService` |
+| **6. Upgrades are bolted on** | An upgrade that counts shows as a fitted part on the model (a second bellows, a gear housing, a gauge); the core grade changes the trim | `MachineUpgrades.read` drives the dressing |
+| **7. Its own sound and particles** | Each machine has its own working loop and its own particles, as bosses do, never vanilla stand-ins | Sound and particle ids per machine |
+
+### The four eras
+
+| Era | Acts | Materials | Trim | Example |
+| --- | --- | --- | --- | --- |
+| **Hearth** | 0-2 | Timber, wattle and daub, fired brick, rope, rawhide | Lashings, pegged joints, soot | Kiln, bloomery, fish weir, grain silo |
+| **Mill** | 3-5 | Oak frames, iron straps, brass fittings, riveted copper | Rivets, banded hoops, painted lettering | Power loom, great cauldron, greenhouse, evaporation tower |
+| **Foundry** | 6-7 | Steel plate, cast iron, glass gauges, pipe runs | Bolted flanges, hazard paint, pressure dials | Trip-hammer forge, gas-wash plant, Deep Bore, observatory |
+| **Star** | 8-10 | Ceramic, gilt conduit, crystal, light | Inlay, glowing seams, no visible fasteners | Fusion reactor, teleporter pads, cloning vat |
+
+**Pipeline:** a ChatGPT concept per machine (the docs/structures-from-models.md flow), modelled in Blender, exported as one baked
+JSON body plus GeckoLib only for the moving parts (docs/bosses/README.md pipeline), texture sheet fitted to 16 px per
+block. The trip-hammer forge is redrawn first as the proof.
+
+## Part 2: screens that work
+
+A machine keeps its hand verbs: you still pump the bellows and tap the taphole at their parts. What changes is that
+every formed machine also has a **control part** on its model, a plate with gauges and switches, and using it opens
+the machine's panel: a real screen that shows everything and lets you change it.
+
+### The machine panel (one kit, every machine)
+
+One screen layout, filled from the machine's definition, so the twenty-four formed machines, the kiln and IE's kept
+machines all read the same way. Icons and figures, words on hover (docs/feedback.md § Icons before words).
+
+| Band | Shows | You can |
+| --- | --- | --- |
+| **State** | Big state icon (working, starved, blocked, hot, idle) and its why-mark | Click the why-mark to see what it needs (ghost on the machine) |
+| **Flow** | Inputs, the process with its live progress, outputs; each buffer with its fill | Take and put stacks; lock a slot to an item |
+| **Recipe** | What it makes now, and the queue | Pick or lock a recipe; reorder the queue |
+| **Settings** | Mode, priority, circuit and redstone behaviour, which face outputs | Toggle each in one click |
+| **Upgrades** | The slots it reads, each upgrade's figures, core grade, the budget left | Point at an empty slot to ghost where an upgrade would go |
+| **Crew** | Townsfolk working it, their skill | Assign or release |
+| **Record** | Output over the last 20 minutes as a sparkline | — |
+
+### Works: one table for the base
+
+A **Works** page in the Ledger (Ian's "tables over cards") lists every machine you own: name, place, state, rate,
+what it lacks. Sort and filter by column (a reversible filter, applied at once), and one click on a row marks the
+machine in the world with a beam or opens its panel if it's in reach. It reads from the same data the panel does.
+
+### Functional, in general
+
+The rule for every screen from here: **a readout comes with its control**. If a screen tells you something you'd act
+on, the act is one click from where it's shown. Today's gaps, to audit screen by screen once Ian picks: a Ledger recipe
+that can't become a plan or a pinned shopping list; a bestiary page that can't track the creature; a town page that
+can't assign a worker.
+
+## What this changes in earlier rules
+
+- docs/multiblocks.md § Rules held: "no screen" becomes "parts for the hand verbs, the control part for the panel".
+- docs/feedback.md: a machine panel is a Dusk screen (or its skeuomorphic skin, below), not paper.
+- Ian, 2026-11-30, already asked for "skeuomorphic interactive menus" for machine settings. The open choice is
+  how much of the panel is drawn as the machine's own brass plate and how much as a flat Dusk screen.
+
+## Ian's picks (cards, 2026-12-06)
+
+1. **Look kit:** all of it: own art in four eras, a silhouette and a moving part, state on the body, forming as an event
+   with upgrades bolted on.
+2. **Panel skin:** the machine's plate stands on it in the world for a glance (seen by everyone near), and using it
+   opens the full panel as a flat Dusk screen.
+3. **Works:** yes.
+4. **Functional, in general:** all four: machine panels, an audit of every screen, Ledger actions, and panels for
+   unformed stations and workshop rooms too.
+
+Order: the framework (#2546, #2547) and the panel kit (#2552) first, proved on the trip-hammer forge (#2548); then the
+other formed models (#2550), station and room panels (#2556), Works (#2553), and the audit and Ledger actions (#2554,
+#2555).
