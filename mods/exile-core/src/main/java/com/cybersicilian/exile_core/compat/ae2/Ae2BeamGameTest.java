@@ -47,6 +47,12 @@ public final class Ae2BeamGameTest {
         if (!skipped(helper)) Ae2AssemblerChecks.assemblerNeedsItsOwnersPattern(helper);
     }
 
+    /** Not a beam case: ExtendedAE's Assembler Matrix runs only patterns its owner has learned (#2595). */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void assemblerMatrixNeedsItsOwnersPattern(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2AssemblerChecks.assemblerMatrixNeedsItsOwnersPattern(helper);
+    }
+
     @GameTest(template = "empty")
     public static void spatialPortTakesTheBeam(GameTestHelper helper) {
         if (!skipped(helper)) Ae2BeamChecks.spatialPortTakesTheBeam(helper);

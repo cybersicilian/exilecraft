@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /**
  * Applies a compat mixin only when its mod is installed: the package under {@code mixin.compat} names the mod
  * ({@code pack} is Sophisticated Backpacks, {@code firstaid} First Aid New, {@code ae2} Applied
- * Energistics 2, {@code computercraft} CC: Tweaked, {@code goety} Goety, {@code jumpoverfences} Jump Over Fences,
+ * Energistics 2, {@code extendedae} ExtendedAE, {@code computercraft} CC: Tweaked, {@code goety} Goety, {@code jumpoverfences} Jump Over Fences,
  * {@code vitae} Neo Vitae, {@code botania} Botania, {@code celestech} CelesTech,
  * {@code weathering} Immersive Weathering, {@code paraglider} Paragliders, {@code ars} Ars Nouveau,
  * {@code cif} Create: Integrated Farming, {@code create} Create, {@code irons} Iron's Spells 'n Spellbooks, {@code oritech} Oritech,
@@ -25,6 +25,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String PACK = "com.cybersicilian.exile_core.mixin.compat.pack.";
     private static final String FIRST_AID = "com.cybersicilian.exile_core.mixin.compat.firstaid.";
     private static final String AE2 = "com.cybersicilian.exile_core.mixin.compat.ae2.";
+    private static final String EXTENDEDAE = "com.cybersicilian.exile_core.mixin.compat.extendedae.";
     private static final String COMPUTERCRAFT = "com.cybersicilian.exile_core.mixin.compat.computercraft.";
     private static final String GOETY = "com.cybersicilian.exile_core.mixin.compat.goety.";
     private static final String JUMP_OVER_FENCES = "com.cybersicilian.exile_core.mixin.compat.jumpoverfences.";
@@ -60,6 +61,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(PACK)) return loaded("sophisticatedbackpacks");
         if (mixinClassName.startsWith(FIRST_AID)) return loaded("firstaid");
         if (mixinClassName.startsWith(AE2)) return loaded("ae2");
+        if (mixinClassName.startsWith(EXTENDEDAE)) return loaded("extendedae") && loaded("ae2");
         if (mixinClassName.startsWith(COMPUTERCRAFT)) return loaded("computercraft");
         if (mixinClassName.startsWith(GOETY)) return loaded("goety");
         if (mixinClassName.startsWith(JUMP_OVER_FENCES)) return loaded("jumpoverfences");

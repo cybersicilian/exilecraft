@@ -7,8 +7,8 @@ import appeng.api.stacks.KeyCounter;
 import appeng.blockentity.crafting.IMolecularAssemblerSupportedPattern;
 import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
 import com.cybersicilian.exile_core.compat.MachineRuns;
+import com.cybersicilian.exile_core.compat.ae2.Ae2Patterns;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -46,8 +46,6 @@ abstract class AssemblerPatternMixin {
     }
 
     private boolean exile$may(IPatternDetails details) {
-        if (!(details instanceof CraftingPatternAccess crafting)) return true;
-        RecipeHolder<?> holder = crafting.exile$recipeHolder();
-        return holder == null || MachineRuns.mayRun((BlockEntity) (Object) this, holder);
+        return Ae2Patterns.mayRun((BlockEntity) (Object) this, details);
     }
 }

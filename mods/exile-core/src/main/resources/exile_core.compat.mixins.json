@@ -28,6 +28,7 @@
     "ae2.StarfallCoreMixin",
     "ae2.AssemblerPatternMixin",
     "ae2.CraftingPatternAccess",
+    "extendedae.MatrixPatternMixin",
     "celestech.ImplantTableCleanRoomMixin",
     "celestech.PipeWrenchMixin",
     "celestech.CieloLocalSkyMixin",
