@@ -159,6 +159,14 @@
         "crucible"
       ],
       "steps": 5,
+      "lit": {
+        "load:piece": 2,
+        "load:fuel": 3,
+        "stroke": 4,
+        "blocked": 4,
+        "wait": 4,
+        "take": 5
+      },
       "tests": [
         "KilnGameTest"
       ]

@@ -44,7 +44,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * is rebuilt from them by the rules' replay, so saving them is saving the brew), who steers (their level and perks
  * are fixed for the brew), and bottling. The client gets only a view of the map, already fogged for the steersman.
  */
-public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsState {
+public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsState, com.cybersicilian.exile_core.cue.Tell {
     private String mapId;
     private List<AlchemyStep> savedSteps = new ArrayList<>();
     private AlchemySkill.Brewer brewer = AlchemySkill.Brewer.of(1);
@@ -334,6 +334,24 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         } catch (IllegalArgumentException e) {
             return Component.translatable("exile_core.alchemy.card_unreadable");
         }
+    }
+
+    /** Nothing to read on a dial: the brew map is its own gauge. */
+    @Override
+    public com.cybersicilian.exile_core.cue.Tell.Dial dial() { return null; }
+
+    /**
+     * What to do next, read while a player looks (docs/diegetic-tells.md, layers 2 and 3): fill it with water, add an
+     * ingredient, stir with the paddle, bottle it. A cauldron is no station, so it says so itself.
+     */
+    @Override
+    public com.cybersicilian.exile_core.work.Step next() {
+        if (!hasLiquid()) return com.cybersicilian.exile_core.work.Step.Load.of("water",
+                s -> s.is(net.minecraft.world.item.Items.WATER_BUCKET), new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+        if (bottling()) return new com.cybersicilian.exile_core.work.Step.Take(new ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE));
+        if (fresh()) return com.cybersicilian.exile_core.work.Step.Load.of("ingredient", s -> !s.isEmpty());
+        return new com.cybersicilian.exile_core.work.Step.Stroke(s -> s.is(AlchemyRegistry.PADDLE.get()),
+                List.of(new ItemStack(AlchemyRegistry.PADDLE.get())));
     }
 
     /** Whether nothing has gone in yet: a recipe can be followed here. */

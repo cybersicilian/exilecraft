@@ -78,6 +78,17 @@ past the last reading, and steps aside while a click glance or refusal stands at
 brass says "it won't". Still open on #2541: a look in game, and the FUEL mark, which reads more like an eject sign than a
 flame at 16 px.
 
+## Layer 3, landed (2026-12-07, not compiled)
+
+Each tell carries its step's key (`Tells.key`: `load:<what>`, `stroke`, `take`, `wait`, `blocked`). A process in the
+registry maps those keys to its numbered steps (`"lit"`, docs/process-registry.md), so the card lights a step from data
+alone. A card by a block whose tell is standing folds its numbered list to a strip (`1 · 2 · 3 · 4`, done steps dim, the
+current one gold) and says only that step in words; the lit step holds when the player glances off the block
+(`HintCards.Card.relight`). **Stuck rule:** `cue/Stuck` counts refusals per player, and the third equal `Why` at one
+block within 60 s stands that block's cards again, as H does (`HowTo.stuck`). The cauldron, which is no station, now
+says its next step itself (`Tell.next()`: water, ingredient, paddle, bottle). Lit maps so far: blast furnace, kiln, pit
+kiln, cauldron. Still open on #2542: a look in game, and `lit` maps for the other processes.
+
 ## Shape in code (reusable, not per block)
 
 - `cue/Why.java`: the enum above; `Cue.no(player, pos, Why, stacks...)`. Bare `Cue.no` stays for one release, then a

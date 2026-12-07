@@ -102,6 +102,7 @@ public final class ExileHints {
         container.registerConfig(ModConfig.Type.COMMON, SPEC, "exile_core-hints.toml");
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(HintTable.INSTANCE));
         NeoForge.EVENT_BUS.register(new HintEvents());
+        com.cybersicilian.exile_core.cue.Stuck.onStuck = HowTo::stuck;   // stuck at a block: its card again (docs/diegetic-tells.md)
     }
 
     public static boolean enabled() {

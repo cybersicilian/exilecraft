@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -56,11 +57,25 @@ public record HowTo() implements CustomPacketPayload {
     private static boolean standBlockCards(ServerPlayer player) {
         if (!(player.pick(player.blockInteractionRange(), 1f, false) instanceof BlockHitResult hit)
                 || hit.getType() != HitResult.Type.BLOCK) return false;
-        BlockState state = player.level().getBlockState(hit.getBlockPos());
+        return standCards(player, hit.getBlockPos());
+    }
+
+    /**
+     * The stuck rule (docs/diegetic-tells.md, layer 3): refused the same way at a block three times in a minute, its
+     * cards stand again, as H would, so the step strip shows the step the player is on.
+     */
+    static void stuck(ServerPlayer player, BlockPos pos) {
+        if (!ExileHints.enabled() || player.isSpectator()) return;
+        if (standCards(player, pos)) LAST.put(player.getUUID(), player.serverLevel().getGameTime());
+    }
+
+    /** Stands the cards of the block at {@code pos}; false when it has none. */
+    private static boolean standCards(ServerPlayer player, BlockPos pos) {
+        BlockState state = player.level().getBlockState(pos);
         if (state.isAir()) return false;
         List<Hint> cards = HintTable.INSTANCE.book().cards(BLOCK_TRIGGERS, ExileHints.blockMatcher(state));
         if (cards.isEmpty()) return false;
-        HintTip.Where where = HintTip.Where.of(state, hit.getBlockPos());
+        HintTip.Where where = HintTip.Where.of(state, pos);
         for (Hint h : cards) {
             ExileHints.markSeen(player, h);
             ExileHints.showCard(player, new HintTip(h.text(), where));

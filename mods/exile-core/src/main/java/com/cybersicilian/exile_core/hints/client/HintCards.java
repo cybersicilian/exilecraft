@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.hints.client;
 
 import com.cybersicilian.exile.rules.hints.Hint;
+import com.cybersicilian.exile_core.cue.client.TellRenderer;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.hints.HintTip;
 import com.cybersicilian.exile_core.process.Process;
@@ -63,10 +64,13 @@ public final class HintCards {
         final HintTip.Anchor at;
         final String text;
         final FormattedCharSequence title;
-        final List<FormattedCharSequence> rows;
+        List<FormattedCharSequence> rows;
         /** The foot: the How-to key, and what it does; null when the key is unbound. */
         final FormattedCharSequence key, again;
-        final int width;
+        int width;
+        /** The process the card teaches, if it is one; and the step lit on its strip, 0 for none yet. */
+        final Process process;
+        int lit;
         final long readMs, born;
         long shownMs, doneAt = -1;
         Vec3 pos;
@@ -80,22 +84,53 @@ public final class HintCards {
             title = name.getString().isBlank() ? null : name.getVisualOrderText();
             Component line = Component.translatable(tip.text());
             Optional<Process> process = Processes.forCard(tip.text());
-            rows = process.map(p -> stepped(font, p)).orElseGet(() -> font.split(line, WRAP));
+            this.process = process.orElse(null);
+            rows = process.map(p -> stepped(font, p, 0)).orElseGet(() -> font.split(line, WRAP));
             boolean bound = !HowToKey.KEY.isUnbound();
             key = bound ? HowToKey.KEY.getTranslatedKeyMessage().getVisualOrderText() : null;
             again = bound ? Component.translatable("hint.exile_core.card.again").getVisualOrderText() : null;
-            int widest = Math.max(title == null ? 0 : font.width(title), rows.stream().mapToInt(font::width).max().orElse(0));
-            width = key == null ? widest : Math.max(widest, footWidth(font));
+            width = measure(font);
             readMs = Hint.readingMillis(Hint.words(process.map(HintCards::allWords).orElse(line.getString())));
             born = now;
         }
 
+        int measure(Font font) {
+            int widest = Math.max(title == null ? 0 : font.width(title), rows.stream().mapToInt(font::width).max().orElse(0));
+            return key == null ? widest : Math.max(widest, footWidth(font));
+        }
+
+        /**
+         * The step strip (docs/diegetic-tells.md, layer 3): a card by a block lights the step that block says is next
+         * (TellRenderer.step, mapped by the registry's {@code "lit"}). The lit step holds until the block tells another,
+         * so glancing off the block never flips the card back to the full list.
+         */
+        void relight(Font font) {
+            if (process == null || at.kind() != HintTip.Kind.BLOCK) return;
+            String told = TellRenderer.step(at.pos());
+            int n = told == null ? lit : process.litStep(told);
+            if (n == lit) return;
+            lit = n;
+            rows = stepped(font, process, n);
+            width = measure(font);
+        }
+
         /**
          * A process's card (docs/processes.md): its goal, then its steps numbered, so a player halfway through can see
-         * what comes next. The prose card it replaces stays in the Diary.
+         * what comes next. The prose card it replaces stays in the Diary. With a step lit, the steps fold to a strip of
+         * their numbers, done ones dim and the current one gold, and only that step is in words.
          */
-        static List<FormattedCharSequence> stepped(Font font, Process p) {
+        static List<FormattedCharSequence> stepped(Font font, Process p, int lit) {
             List<FormattedCharSequence> out = new ArrayList<>(font.split(p.goal().copy().withStyle(ChatFormatting.ITALIC), WRAP));
+            if (lit > 0) {
+                out.add(strip(p.steps(), lit));
+                List<FormattedCharSequence> lines = font.split(p.step(lit), WRAP - font.width("   "));
+                FormattedCharSequence indent = Component.literal("   ").getVisualOrderText();
+                for (int i = 0; i < lines.size(); i++) {
+                    FormattedCharSequence lead = i == 0 ? Component.literal(lit + ". ").withStyle(ChatFormatting.GOLD).getVisualOrderText() : indent;
+                    out.add(FormattedCharSequence.composite(lead, lines.get(i)));
+                }
+                return out;
+            }
             FormattedCharSequence indent = Component.literal("   ").getVisualOrderText();
             for (int n = 1; n <= p.steps(); n++) {
                 List<FormattedCharSequence> lines = font.split(p.step(n), WRAP - font.width("   "));
@@ -105,6 +140,18 @@ public final class HintCards {
                 }
             }
             return out;
+        }
+
+        /** The strip: each step's number, done ones dim, the current one gold and underlined, the rest plain. */
+        static FormattedCharSequence strip(int steps, int lit) {
+            net.minecraft.network.chat.MutableComponent row = Component.empty();
+            for (int n = 1; n <= steps; n++) {
+                if (n > 1) row.append(Component.literal(" \u00b7 ").withStyle(ChatFormatting.DARK_GRAY));
+                Component num = Component.literal(String.valueOf(n));
+                row.append(num.copy().withStyle(n < lit ? new ChatFormatting[] {ChatFormatting.DARK_GRAY}
+                        : n == lit ? new ChatFormatting[] {ChatFormatting.GOLD, ChatFormatting.UNDERLINE} : new ChatFormatting[] {ChatFormatting.GRAY}));
+            }
+            return row.getVisualOrderText();
         }
 
         int footWidth(Font font) { return font.width(key) + KEY_PAD * 2 + 4 + font.width(again); }
@@ -168,6 +215,7 @@ public final class HintCards {
                 continue;
             }
             place(c, mc, pt);
+            c.relight(mc.font);
             Vec3 to = c.pos.subtract(eye);
             boolean seen = to.length() <= IN_VIEW_FAR && to.normalize().dot(look) >= IN_VIEW_COS;
             // your own lesson, walked away from unread: it stands before you again next frame

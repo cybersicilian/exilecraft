@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.mojang.blaze3d.vertex.PoseStack;
 import javax.annotation.Nullable;
 import net.minecraft.client.Camera;
+import net.minecraft.core.BlockPos;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -44,6 +45,15 @@ public final class TellRenderer {
     public static void init() {
         Tells.onShow = TellRenderer::show;
         NeoForge.EVENT_BUS.addListener(TellRenderer::render);
+    }
+
+    /**
+     * The next-step key the block at {@code pos} last told (Tells.key), while its tell stands; null otherwise. A process's
+     * card lights its step by it (HintCards, docs/diegetic-tells.md layer 3).
+     */
+    public static @Nullable String step(BlockPos pos) {
+        Live l = live;
+        return l == null || l.folding || !l.show.pos().equals(pos) || l.show.step().isEmpty() ? null : l.show.step();
     }
 
     static void show(Tells.Show s) {

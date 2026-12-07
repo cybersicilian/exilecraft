@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -39,7 +40,7 @@ public final class Tells {
 
     /** Server to client: what the block at {@code pos} tells, or a fold ({@code on} false). */
     public record Show(BlockPos pos, boolean on, boolean dialed, int tint, float share, List<ItemStack> holds,
-                       byte verb, byte why, List<ItemStack> ghosts) implements CustomPacketPayload {
+                       byte verb, byte why, List<ItemStack> ghosts, String step) implements CustomPacketPayload {
         public static final Type<Show> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "tell"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = StreamCodec.of(
                 (buf, m) -> {
@@ -52,11 +53,12 @@ public final class Tells {
                     buf.writeByte(m.verb);
                     buf.writeByte(m.why);
                     items(buf, m.ghosts);
+                    buf.writeUtf(m.step, 64);
                 },
                 buf -> new Show(buf.readBlockPos(), buf.readBoolean(), buf.readBoolean(), buf.readInt(), buf.readFloat(),
-                        items(buf), buf.readByte(), buf.readByte(), items(buf)));
+                        items(buf), buf.readByte(), buf.readByte(), items(buf), buf.readUtf(64)));
 
-        static Show fold(BlockPos pos) { return new Show(pos, false, false, 0, 0, List.of(), (byte) -1, (byte) -1, List.of()); }
+        static Show fold(BlockPos pos) { return new Show(pos, false, false, 0, 0, List.of(), (byte) -1, (byte) -1, List.of(), ""); }
 
         /** The next step's mark, or null. */
         public Verb mark() { return Verb.of(verb); }
@@ -82,6 +84,10 @@ public final class Tells {
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
             if (e.getServer().getTickCount() % EVERY != 0) return;
             for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) look(p);
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+            LOOKING.remove(e.getEntity().getUUID());
+            Stuck.forget(e.getEntity().getUUID());
         });
     }
 
@@ -123,7 +129,24 @@ public final class Tells {
         Why why = step instanceof Step.Blocked ? Why.MISSING : null;
         return new Show(pos, true, dial != null, dial == null ? 0 : dial.gauge().tint, dial == null ? 0 : (float) dial.share(),
                 dial == null ? List.of() : dial.holds(), (byte) (verb == null ? -1 : verb.ordinal()),
-                (byte) (why == null ? -1 : why.ordinal()), ghosts.stream().filter(s -> !s.isEmpty()).limit(8).map(s -> s.copyWithCount(1)).toList());
+                (byte) (why == null ? -1 : why.ordinal()), ghosts.stream().filter(s -> !s.isEmpty()).limit(8).map(s -> s.copyWithCount(1)).toList(),
+                key(step));
+    }
+
+    /**
+     * The step's key, which a process's card lights its step by ({@code "lit"} in the process registry,
+     * docs/process-registry.md): {@code load:<what>} ({@code load:fuel}, {@code load:piece}), {@code stroke},
+     * {@code take}, {@code wait}, {@code blocked}; empty for none.
+     */
+    public static String key(@Nullable Step step) {
+        return switch (step) {
+            case Step.Load l -> "load:" + l.what();
+            case Step.Stroke s -> "stroke";
+            case Step.Take t -> "take";
+            case Step.Wait w -> "wait";
+            case Step.Blocked b -> "blocked";
+            case null -> "";
+        };
     }
 
     private static void items(RegistryFriendlyByteBuf buf, List<ItemStack> items) {

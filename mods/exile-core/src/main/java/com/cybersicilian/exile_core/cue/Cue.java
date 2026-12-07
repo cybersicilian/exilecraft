@@ -176,6 +176,7 @@ public final class Cue {
 
     static void refuse(ServerPlayer player, Vec3 at, Why why, List<ItemStack> ghosts) {
         boolean named = Why.firstMeeting(player, why);
+        Stuck.refused(player, at, why);   // the third equal refusal here stands the how-to card again (layer 3)
         send(player, new Show(ghosts.isEmpty() ? NO : WANT, at, 0, 0, ghosts, (byte) why.ordinal(), named));
     }
 

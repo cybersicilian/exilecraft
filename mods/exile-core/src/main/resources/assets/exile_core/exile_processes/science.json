@@ -57,6 +57,12 @@
         "apothecary"
       ],
       "steps": 5,
+      "lit": {
+        "load:water": 1,
+        "load:ingredient": 2,
+        "stroke": 3,
+        "take": 5
+      },
       "tests": [
         "AlchemyVerbsGameTest",
         "AlchemyDepthGameTest",

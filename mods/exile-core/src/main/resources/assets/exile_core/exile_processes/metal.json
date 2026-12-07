@@ -21,6 +21,14 @@
         "blast_furnace"
       ],
       "steps": 4,
+      "lit": {
+        "blocked": 1,
+        "load:piece": 2,
+        "load:fuel": 2,
+        "stroke": 3,
+        "wait": 3,
+        "take": 4
+      },
       "tests": [
         "KilnGameTest",
         "KilnWorkGameTest"
@@ -44,6 +52,14 @@
         "forge"
       ],
       "steps": 4,
+      "lit": {
+        "blocked": 1,
+        "load:fuel": 2,
+        "load:ore": 2,
+        "stroke": 3,
+        "wait": 3,
+        "take": 4
+      },
       "tests": [
         "SmeltingGameTest"
       ]

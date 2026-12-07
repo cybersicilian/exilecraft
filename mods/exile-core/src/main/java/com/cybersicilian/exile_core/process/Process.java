@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.process;
 
 import com.cybersicilian.exile.rules.hints.HintBook;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -14,14 +15,23 @@ import net.minecraft.world.level.block.state.BlockState;
  * worked, what it is for, and its steps. The words are translation keys ({@code exile_core.process.<id>}, {@code .goal},
  * {@code .step.<n>}), so every surface (the how-to card, the Ledger's Processes page, the block's tooltip) says the same
  * thing. {@code hint} is the text key of its how-to card; {@code in} and {@code out} are item ids or {@code #tags}.
+ * {@code lit} maps the key of the step a block says is next ({@code Tells.key}: {@code load:fuel}, {@code stroke},
+ * {@code take}, {@code wait}, {@code blocked}) to the number of the step its card lights (docs/diegetic-tells.md, layer 3).
  */
 public record Process(String id, String family, int act, String skill, List<String> blocks, String hint, String kit,
-                      List<String> in, List<String> out, List<String> feeds, int steps) {
+                      List<String> in, List<String> out, List<String> feeds, int steps, Map<String, Integer> lit) {
     public Process {
         blocks = List.copyOf(blocks);
         in = List.copyOf(in);
         out = List.copyOf(out);
         feeds = List.copyOf(feeds);
+        lit = Map.copyOf(lit);
+    }
+
+    /** The step to light for the block's next-step key, counted from 1; 0 when it lights none. */
+    public int litStep(String key) {
+        int n = lit.getOrDefault(key, 0);
+        return n >= 1 && n <= steps ? n : 0;
     }
 
     public String key() { return "exile_core.process." + id; }

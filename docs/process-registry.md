@@ -30,6 +30,9 @@ metal, food, science, storage, land, power, town, looks). Any mod may add its ow
 - `in`, `out`: item ids or `#tags`, drawn as icons. `feeds`: other process ids.
 - Words are lang keys, so every surface says the same thing: `exile_core.process.<id>` (name), `.goal` (one plain
   sentence: what it is for), `.step.<n>` (one imperative line each).
+- `lit` (optional): which step the card lights for the step a block says is next, by its key: `load:<what>` (`load:fuel`,
+  `load:piece`), `stroke`, `take`, `wait`, `blocked`. `"lit": {"load:fuel": 2, "stroke": 3, "take": 4}`. Layer 3 of
+  docs/diegetic-tells.md.
 - `kit`: the creative test kit in `tools/diegetics/pack`. `tests`: GameTest classes that cover it.
 - Processes that had no card got one in `data/exile_core/exile/hints/process_steps.json`: the card's text is the goal.
 
@@ -55,7 +58,7 @@ A process counts as met when its card's text key is in the Diary (the card has s
 
 ## Still to come
 
-- **Live step lit** on the card and the **next-step mark at rest** need each block to say where it is (`Tell`, layer 2
-  of docs/diegetic-tells.md, #2541, #2542). The steps are listed now; the current one is not yet lit.
-- **Why-marks** on refusals (layer 1, #2540) are being built in another session.
+- **Live step lit**: landed for the blast furnace, kiln, pit kiln and cauldron (`lit`, #2542). Every other process with
+  a station or a `Tell` needs only its `lit` map.
+- **Why-marks** on refusals (layer 1, #2540) and the **next-step mark at rest** (layer 2, #2541) have landed.
 - **Ponder scenes** (layer 5, #2544) should follow the registry's step order.
