@@ -10,7 +10,6 @@ import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.Step;
@@ -310,7 +309,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         } else if (key.equals("exile_core.pottery.kiln.needs_kindling")) {
             who.cue(p -> Cue.want(p, worldPosition, Cue.of(PotteryRegistry.KINDLING)));
         } else {
-            who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));
+            who.cue(p -> Cue.no(p, worldPosition));
         }
         return false;
     }
