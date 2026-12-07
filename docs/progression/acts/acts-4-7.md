@@ -30,7 +30,7 @@ opens; the tab for act N ends on that boss.
 | The Wither's Nether Star | Act 8, The Ender Dragon | the beacon, the ME controller, the infusion altar (essence seeds) |
 
 A step that needs only the act's skill band, station and materials stays in its own act's tab: steel, the Undergarden
-(a steel Catalyst), the packager, core samples, Oritech's machines.
+(the Descent), the packager, core samples, Oritech's machines.
 
 ## Pillars by act
 

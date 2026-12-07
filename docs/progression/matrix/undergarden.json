@@ -5,10 +5,9 @@
       "name": "The Undergarden",
       "subsystems": {
         "dimension": {"name": "The Undergarden", "pillar": "explore", "act": 4,
-          "role": "The deep layer below the deep mine (Act 4): a cavern dimension of mushroom bogs, smog spires and underground seas, entered through a deepslate-brick portal lit with a steel Catalyst; its rot is the hazard its utherium answers.",
+          "role": "The deep layer below the deep mine (Act 4): a cavern dimension of mushroom bogs, smog spires and underground seas, entered by the Descent (no portal is lit; #1573); its rot is the hazard its utherium answers.",
           "takes": [
-            {"from": "alloyed:alloys", "via": "material", "what": "#c:ingots/steel in the Catalyst (Act 4)"},
-            {"from": "minecraft:terrain", "via": "place", "what": "deepslate masonry for the portal frame, mined below the deep mine"}
+            {"from": "exile_frontier:foundry", "via": "gate", "what": "the Descent lands here once the Foundry Keeper falls (Act 4)"}
           ]},
         "catacombs": {"name": "The catacombs and the Forgotten", "pillar": "fight", "act": 5,
           "role": "The Undergarden's Act 5 dungeon: the Forgotten, mimic pots and the Forgotten Guardian (mini-boss), who drops the forgotten ingot, the layer's core.",

@@ -270,7 +270,7 @@
           ]},
         "foundry": {"name": "The Sunken Foundry and the Descent", "pillar": "explore", "act": 0,
           "root": "Built at world creation; the Wake Hall is spawn.",
-          "role": "The dungeon at the world's centre: spawn, the labyrinth, and the only way into the Nether."},
+          "role": "The dungeon at the world's centre: spawn, the labyrinth, and the Descent, the one way down: it lands in the Undergarden, whose floor leads to the Nether (#1573, #1574)."},
         "biomes": {"name": "Frontier biomes", "pillar": "explore", "act": 0,
           "role": "Story biomes placed into the overworld's biome map: the Verdigris Wilds' boulders are patina copper, the pack's source of verdigris.",
           "takes": [

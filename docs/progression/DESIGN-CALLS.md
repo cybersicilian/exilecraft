@@ -902,6 +902,7 @@ have been loaded in a game yet.
    depthrock bricks and tiles, so the way down is built where the deep mine ends. Options: (a) as applied; (b) also
    require the frame to be below a depth line (an Exile Core hook on the Catalyst); (c) the mod's default, stone
    bricks anywhere. Recommend and applied: (a). (b) is worth doing once #321 sets the deep mine's depth line.
+   **Superseded by #1573 (#1593):** the Descent lands in the Undergarden; the Catalysts and the frame are cut, so no portal is built.
 4. **The infuser becomes mana infusions.** Its purifying and corrupting recipes duplicate Botania's pool, the one
    single-item infuser. Options: (a) cut it and run its four recipes in a mana pool, with a rogdorium block (purifying)
    or a utherium block (corrupting) as the catalyst; (b) keep it as an Undergarden-only machine with a menu. Applied:

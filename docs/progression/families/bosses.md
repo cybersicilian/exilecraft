@@ -42,7 +42,7 @@ needs act N-1's material, and its core is what act N's tech (or the next boss's 
 | 5 | Tongbi, the Sculptor | Monastery, Hardlands peaks | a Bluff Rod, then the climb | cobalt, amethyst; core is a hook |
 | 5 | Ghost of Captain Cornelia (Aquamirae) | the Ice Maze | the Shell Horn (maze captains on frozen pirate ships), blown near maze water | Frozen Key (opens the frozen chest), cobalt, treasure pouches, gold coins; her Tidepiercer is cut (Frontier's CutDrops) |
 
-| 5 | Forgotten Guardian (The Undergarden, mini) | the Undergarden's catacombs, below the deep mine | the Undergarden portal (a steel Catalyst on deepslate masonry, Act 4) | the forgotten ingot, the Undergarden's core: Tinkers material (#616); gold coins, the Relict disc; undergarden family |
+| 5 | Forgotten Guardian (The Undergarden, mini) | the Undergarden's catacombs, below the deep mine | the Descent (Act 4) | the forgotten ingot, the Undergarden's core: Tinkers material (#616); gold coins, the Relict disc; undergarden family |
 | 6 (45-55) | Ignis | Burning Arena, Nether | Eye of Flame; Burning Ashes on the Altar of Fire | Ignitium: the Wither altar's summon (request), Tinkers material |
 | 6 | Scylla | Acropolis, warm ocean | Eye of Storm (cobalt) | Essence of the Storm: Stormcall modifier or lightning focus |
 | 6 | The Hovering Inferno (Incendium, mini) | Forbidden Castle, Nether | none | Act 5 materials (its named vanilla weapons are gone) |

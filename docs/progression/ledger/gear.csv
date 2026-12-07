@@ -564,7 +564,7 @@ apotheosis,apotheosis:augmenting_table,Augmenting Table,block,5,Upgrades and rer
 apotheosis,apotheosis:gem_case,Gem Case,block,2,Gem storage,exile:workbench,construction,10,keep,,,
 apotheosis,apotheosis:ender_gem_case,Ender Gem Case,block,8,Shared gem storage,exile:workbench,construction,55,keep,,,
 apotheosis,apotheosis:sigil_of_socketing,Sigil of Socketing,item,2,Sigil; Act 2,,,,keep,,,
-apotheosis,apotheosis:sigil_of_withdrawal,Sigil of Withdrawal,item,3,Sigil; Act 3,,,,keep,,,
+apotheosis,apotheosis:sigil_of_withdrawal,Sigil of Withdrawal,item,4,Sigil; Act 4 (a blaze rod),,,,keep,,,
 apotheosis,apotheosis:sigil_of_unnaming,Sigil of Unnaming,item,1,Sigil; Act 1,,,,keep,,,
 apotheosis,apotheosis:sigil_of_rebirth,Sigil of Rebirth,item,5,Sigil; Act 5,,,,keep,,,
 apotheosis,apotheosis:sigil_of_enhancement,Sigil of Enhancement,item,5,Sigil; Act 5,,,,keep,,,
