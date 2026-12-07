@@ -34,7 +34,7 @@ record ReclaimerSpec(Fluid water, int waterPerSewage, int load, Item sludge, Pro
 
         static Product of(JsonObject j, String key, String item, int solids, int sludge) {
             JsonObject o = GsonHelper.getAsJsonObject(j, key, new JsonObject());
-            return new Product(item(GsonHelper.getAsString(o, "item", item)), Math.max(1, GsonHelper.getAsInt(o, "solids", solids)),
+            return new Product(ReclaimerSpec.item(GsonHelper.getAsString(o, "item", item)), Math.max(1, GsonHelper.getAsInt(o, "solids", solids)),
                     Math.max(0, GsonHelper.getAsInt(o, "sludge", sludge)));
         }
     }
