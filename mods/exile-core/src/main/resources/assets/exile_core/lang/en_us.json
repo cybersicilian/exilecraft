@@ -5447,6 +5447,7 @@
   "config.jade.plugin_exile_core.owner": "Owner of owned blocks",
   "config.jade.plugin_exile_core.lock": "Locks",
   "config.jade.plugin_exile_core.lift": "Pickpocketing chance",
+  "config.jade.plugin_exile_core.appraise": "Worth of framed items",
   "config.jade.plugin_exile_core.doing": "What a worker is doing",
   "tooltip.exile_core.lifted_from": "Bears %s's mark",
   "exile_core.pickpocket.innocent": "Oh! Pardon me, friend.",

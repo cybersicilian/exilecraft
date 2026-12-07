@@ -72,7 +72,7 @@ public final class Senses {
     /** The local player's Precision level, as the server last said. Client side. */
     public static int precision() { return client.precision; }
 
-    private static int level(ServerPlayer p, String id) {
+    static int level(ServerPlayer p, String id) {
         return Skill.byId(id).map(s -> ExileSkills.level(p, s)).orElse(0);
     }
 

@@ -44,8 +44,8 @@
           "name": "Star Bearing",
           "text": "at night under open sky, the card shows its cardinals without a compass",
           "level": 5,
-          "needs": "a compass",
-          "how": "Works by itself: at night under open sky, the card shows its cardinals without a compass."
+          "needs": "",
+          "how": "Works by itself: at night under open sky, the compass card shows north, east, south and west without a compass."
         },
         {
           "id": "waymark",
@@ -53,31 +53,31 @@
           "text": "sneak and use a compass on a block to pin your own pip on the card, one at a time",
           "level": 25,
           "needs": "a compass",
-          "how": "Crouch and use a compass on a block to pin your own pip on the card."
+          "how": "Sneak and use a compass on a block to pin your own mark there on the card; do it again there to lift it."
         },
         {
           "id": "back_bearing",
           "name": "Back-Bearing",
           "text": "where you last went down shows on the card",
           "level": 40,
-          "needs": "a compass",
-          "how": "Works by itself: where you last went down shows on the card."
+          "needs": "",
+          "how": "Works by itself: where you last died shows on the compass card."
         },
         {
           "id": "homeward",
           "name": "Homeward",
           "text": "your bed shows on the card wherever you are in its world",
           "level": 65,
-          "needs": "a compass",
-          "how": "Works by itself: your bed shows on the card wherever you are in its world."
+          "needs": "",
+          "how": "Works by itself: your bed shows on the compass card anywhere in its world."
         },
         {
           "id": "lead_the_way",
           "name": "Lead the Way",
           "text": "party members near you read the card as well as you do",
           "level": 90,
-          "needs": "a compass",
-          "how": "Works by itself: party members near you read the card as well as you do."
+          "needs": "",
+          "how": "Works by itself: party members within 32 blocks read the compass card as well as you do."
         }
       ]
     }

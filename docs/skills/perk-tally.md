@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**639 of 1194 perks live (53%), 555 waiting.**
+**647 of 1194 perks live (54%), 547 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -46,8 +46,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | lying | 0 | 5 | 5 |
 | odd | middle_management | 0 | 5 | 5 |
 | odd | musicianship | 0 | 5 | 5 |
-| odd | navigation | 0 | 5 | 5 |
-| odd | observation | 0 | 5 | 5 |
 | odd | photography | 0 | 5 | 5 |
 | odd | pottery | 0 | 5 | 5 |
 | odd | preserving | 0 | 5 | 5 |
@@ -98,6 +96,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | helm | 3 | 5 | 5 |
 | odd | improvised_armour | 3 | 5 | 5 |
 | odd | jumping | 3 | 5 | 5 |
+| odd | observation | 3 | 5 | 5 |
 | odd | petting | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
 | odd | pyrotechnics | 3 | 5 | 5 |
@@ -139,6 +138,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | linguistics | 5 | 5 | 5 |
 | odd | lockpicking | 5 | 5 | 5 |
 | odd | looting | 5 | 5 | 5 |
+| odd | navigation | 5 | 5 | 5 |
 | odd | percussive_maintenance | 5 | 5 | 5 |
 | odd | pickpocketing | 5 | 5 | 5 |
 | odd | recovery | 5 | 5 | 5 |

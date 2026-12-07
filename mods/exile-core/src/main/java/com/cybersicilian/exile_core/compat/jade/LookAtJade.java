@@ -68,6 +68,7 @@ public final class LookAtJade implements IWailaPlugin {
     static void looked(ServerPlayer p, String kind) {
         if (kind.equals(LAST.put(p.getUUID(), kind))) return;
         if (NicheMakes.firstTime(p, LOOKS, kind)) NicheActs.credit(p, LOOK, null, 0);
+        com.cybersicilian.exile_core.skills.ObservationPerks.looked(p, kind);   // Field Notes
     }
 
     @Nullable

@@ -146,6 +146,14 @@ public final class Bestiary {
             int count = studies(p).count(e.getKey());
             BestiaryEntry entry = e.getValue();
             Set<Field> shown = shown(p, e.getKey(), entry, count, fill, one);
+            String seenIn = studies(p).seenIn(e.getKey());   // Observation's Field Notes: where it was first seen
+            boolean noted = seenIn != null && !shown.contains(Field.HABITAT);
+            if (noted) {
+                Set<Field> more = java.util.EnumSet.noneOf(Field.class);
+                more.addAll(shown);
+                more.add(Field.HABITAT);
+                shown = more;
+            }
             if (shown.isEmpty()) {   // unstudied and no trophy of it near
                 if (count <= 0 && range.canSpawn(entry.entity(), entry.habitat())) unstudied++;
                 continue;
@@ -157,7 +165,7 @@ public final class Bestiary {
                     BestiaryView.mask(shown), shown.contains(Field.LEVEL) ? entry.level() : 0,
                     com.cybersicilian.exile.rules.LevelGap.readForSkill(entry.level(), yours).ordinal(),
                     body ? base(e.getKey(), Attributes.MAX_HEALTH) : 0, body ? base(e.getKey(), Attributes.ATTACK_DAMAGE) : 0,
-                    body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? entry.habitat() : List.of(),
+                    body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? (noted ? List.of(seenIn) : entry.habitat()) : List.of(),
                     shown.contains(Field.DROPS) ? BestiaryDrops.of(p.server, entry.drops()) : List.of(),
                     wk ? entry.weaknesses() : List.of(), rs ? entry.resistances() : List.of(),
                     shown.contains(Field.TRAITS) ? BestiaryNature.traits(entry.entity()) : List.of(),

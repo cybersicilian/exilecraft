@@ -2995,36 +2995,36 @@
   "how": "Works by itself: an animal you ride or lead takes no fall damage."
  },
  "navigation.back_bearing": {
-  "needs": "a compass",
-  "how": "Works by itself: where you last went down shows on the card."
+  "needs": "",
+  "how": "Works by itself: where you last died shows on the compass card."
  },
  "navigation.homeward": {
-  "needs": "a compass",
-  "how": "Works by itself: your bed shows on the card wherever you are in its world."
+  "needs": "",
+  "how": "Works by itself: your bed shows on the compass card anywhere in its world."
  },
  "navigation.lead_the_way": {
-  "needs": "a compass",
-  "how": "Works by itself: party members near you read the card as well as you do."
+  "needs": "",
+  "how": "Works by itself: party members within 32 blocks read the compass card as well as you do."
  },
  "navigation.star_bearing": {
-  "needs": "a compass",
-  "how": "Works by itself: at night under open sky, the card shows its cardinals without a compass."
+  "needs": "",
+  "how": "Works by itself: at night under open sky, the compass card shows north, east, south and west without a compass."
  },
  "navigation.waymark": {
   "needs": "a compass",
-  "how": "Crouch and use a compass on a block to pin your own pip on the card."
+  "how": "Sneak and use a compass on a block to pin your own mark there on the card; do it again there to lift it."
  },
  "observation.appraiser": {
   "needs": "",
-  "how": "Works by itself: the panel shows what an item on display or in a frame would fetch in coin."
+  "how": "Look at an item in a frame: the panel shows what it would fetch in coin."
  },
  "observation.field_notes": {
   "needs": "",
-  "how": "Works by itself: your first look at a creature writes where you saw it into its Bestiary page."
+  "how": "Works by itself: the first look at a creature notes where you saw it, on its Bestiary page."
  },
  "observation.long_look": {
   "needs": "",
-  "how": "Works by itself: the look-at panel reaches twice as far."
+  "how": "Works by itself: when nothing is near enough, the look-at panel reaches twice as far."
  },
  "observation.tells": {
   "needs": "",

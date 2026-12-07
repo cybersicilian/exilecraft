@@ -1615,30 +1615,6 @@
  "napping.well_rested": {
   "impl": "Wake event at a home bed: apply a work speed effect."
  },
- "navigation.back_bearing": {
-  "impl": "Remember death or fall position and show it on the card."
- },
- "navigation.homeward": {
-  "impl": "Card UI: always show bed position for the current dimension."
- },
- "navigation.lead_the_way": {
-  "impl": "Card UI: share the leader's perk-derived readouts with nearby party members."
- },
- "navigation.star_bearing": {
-  "impl": "Compass card UI: show cardinals when it is night and the sky is open."
- },
- "navigation.waymark": {
-  "impl": "Sneak use of compass on a block: store one waymark pip."
- },
- "observation.appraiser": {
-  "impl": "Look-at panel for item frames and displays: add a price line."
- },
- "observation.field_notes": {
-  "impl": "Look-at panel first sight: write the location to the Bestiary page."
- },
- "observation.long_look": {
-  "impl": "Look-at panel range: double the reach for holders."
- },
  "observation.tells": {
   "impl": "Mob attack start event: send a flag that the panel shows in red."
  },

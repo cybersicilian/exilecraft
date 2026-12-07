@@ -268,6 +268,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.HusbandryPerks.init();  // Husbandry: Rotational Grazing, Pollination Routes (#2421)
         com.cybersicilian.exile_core.skills.FightSync.init(modBus);   // client-side fight perks: Arc Shot, Quick Draw, Field of Fire (#2421)
         com.cybersicilian.exile_core.reading.ReadingPerks.init(modBus);   // Reading: Bookmark, Read Aloud, Squint, Fine Hand (#2421)
+        com.cybersicilian.exile_core.skills.NavigationPerks.init(modBus);   // Navigation: the compass card's marks (#2421)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.skills.client.FightClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.reading.client.Bookmarks.init();   // Reading's Bookmark (#2421)
         if (net.neoforged.fml.ModList.get().isLoaded("ntgl")) com.cybersicilian.exile_core.compat.guns.NtglPerks.init();   // Gunnery: Snap Shot, Fan the Hammer, Last Round, Backblast (#2421)

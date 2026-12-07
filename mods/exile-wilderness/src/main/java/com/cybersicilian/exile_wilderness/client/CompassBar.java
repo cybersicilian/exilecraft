@@ -6,6 +6,8 @@ import com.cybersicilian.exile.rules.world.Geo;
 import com.cybersicilian.exile_core.api.WantedStars;
 import com.cybersicilian.exile_core.geo.GeoFrames;
 import com.cybersicilian.exile_core.geo.GeoText;
+import com.cybersicilian.exile_core.skills.FightSync;
+import com.cybersicilian.exile_core.skills.NavigationPerks;
 import com.cybersicilian.exile_core.skills.Senses;
 import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
@@ -39,7 +41,9 @@ import java.util.stream.Stream;
  * How much the card tells you grows with Navigation ({@link Fidelity}, docs/progression/skills-niche-12.md; Ian,
  * 2026-12-03): untrained it shows the four cardinals and drifts a little; at 20 the half-points and the places you have
  * found; at 45 it holds steady with a tick every 15 degrees; at 70 a near place's pip is brighter than a far one; at 99
- * it holds north in every world.
+ * it holds north in every world. Navigation's perks (Exile Core's {@code NavigationPerks}) add to it: Star Bearing shows the
+ * cardinals alone without a compass at night under open sky; Waymark, Back Bearing and Homeward pin your own pip, where
+ * you last died and your bed; Lead the Way lends a party leader's level.
  *
  * Words on the HUD are against the pack's rule (docs/feedback.md); the location tag is Ian's exception (2026-11-29).
  */
@@ -78,8 +82,10 @@ public final class CompassBar {
         int y0 = 3 + bossBars(mc) * 19;
         int cx = x0 + WIDTH / 2;
         boolean compass = Survey.carries(player, Instrument.COMPASS);
-        if (compass) {
-            bar(g, mc, player, delta, x0, y0);
+        boolean stars = !compass && starBearing(mc, player);
+        if (compass || stars) {
+            bar(g, mc, player, delta, x0, y0, stars);
+            compass = true; // the card takes its row either way
         }
         int y = compass ? y0 + HEIGHT + 4 : y0;
         if (coordinates(g, mc.font, player, cx, y)) {
@@ -103,12 +109,20 @@ public final class CompassBar {
         return true;
     }
 
-    /** The unrolled card. */
-    private static void bar(GuiGraphics g, Minecraft mc, LocalPlayer player, DeltaTracker delta, int x0, int y0) {
+    /** Star Bearing: night, open sky, and the perk. */
+    private static boolean starBearing(Minecraft mc, LocalPlayer player) {
+        return mc.level.dimensionType().natural() && mc.level.isNight() && mc.level.canSeeSky(player.blockPosition().above())
+                && FightSync.clientHas(NavigationPerks.STAR_BEARING);
+    }
+
+    /** The unrolled card; by the stars alone ({@code stars}) only its cardinals, held steady. */
+    private static void bar(GuiGraphics g, Minecraft mc, LocalPlayer player, DeltaTracker delta, int x0, int y0, boolean stars) {
         float facing = Mth.wrapDegrees(player.getViewYRot(delta.getGameTimeDeltaPartialTick(true)) + 180); // 0 = north
-        int nav = Senses.navigation();
+        int nav = Math.max(Senses.navigation(), NavigationPerks.lent()); // Lead the Way: a leader's eye
         long t = mc.level.getGameTime();
-        if (!mc.level.dimensionType().natural() && !Fidelity.holdsNorth(nav)) {
+        if (stars) {
+            // the sky holds still
+        } else if (!mc.level.dimensionType().natural() && !Fidelity.holdsNorth(nav)) {
             facing += (float) (Math.sin(t * 0.05) * 140 + Math.sin(t * 0.13) * 60); // no north here
         } else {
             facing += Fidelity.drift(nav) * (float) (Math.sin(t * 0.021) * 0.7 + Math.sin(t * 0.057) * 0.3); // an unpractised eye
@@ -121,7 +135,7 @@ public final class CompassBar {
         Font font = mc.font;
         for (int deg = 0; deg < 360; deg += 15) {
             float rel = Mth.wrapDegrees(deg - facing);
-            if (Math.abs(rel) > SPAN || deg % Fidelity.tickEvery(nav) != 0) {
+            if (Math.abs(rel) > SPAN || deg % (stars ? 90 : Fidelity.tickEvery(nav)) != 0) {
                 continue;
             }
             int x = column(x0, rel);
@@ -134,6 +148,10 @@ public final class CompassBar {
                 int h = deg % 45 == 0 ? 4 : 2;
                 g.fill(x, line - h, x + 1, line, alpha << 24 | GILT);
             }
+        }
+        if (stars) {
+            lubber(g, x0, line);
+            return;
         }
         PlaceSync here = PlaceSync.current();
         for (PlaceSync.Mark m : Fidelity.placesShown(nav) ? here.marks() : List.<PlaceSync.Mark>of()) {
@@ -159,7 +177,30 @@ public final class CompassBar {
                 pip(g, column(x0, rel), y0 + HEIGHT / 2 - 1, "ally", fade(rel));
             }
         }
-        // The lubber mark: where you face, a gold diamond on the line.
+        // Navigation's own marks: the waymark, where you last died, your bed.
+        NavigationPerks.waymark().ifPresent(m -> own(g, player, x0, y0, facing, m.getX() + 0.5, m.getZ() + 0.5, "waymark"));
+        if (FightSync.clientHas(NavigationPerks.BACK_BEARING)) {
+            player.getLastDeathLocation().filter(d -> d.dimension() == player.level().dimension())
+                    .ifPresent(d -> own(g, player, x0, y0, facing, d.pos().getX() + 0.5, d.pos().getZ() + 0.5, "grave"));
+        }
+        NavigationPerks.bed().ifPresent(b -> own(g, player, x0, y0, facing, b.getX() + 0.5, b.getZ() + 0.5, "bed"));
+        lubber(g, x0, line);
+    }
+
+    /** One of your own marks on the card, unless you stand on it. */
+    private static void own(GuiGraphics g, LocalPlayer player, int x0, int y0, float facing, double x, double z, String kind) {
+        double dx = x - player.getX(), dz = z - player.getZ();
+        if (dx * dx + dz * dz < 16) {
+            return;
+        }
+        float rel = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(dx, -dz)) - facing);
+        if (Math.abs(rel) <= SPAN) {
+            pip(g, column(x0, rel), y0 + HEIGHT / 2 - 1, kind, fade(rel));
+        }
+    }
+
+    /** The lubber mark: where you face, a gold diamond on the line. */
+    private static void lubber(GuiGraphics g, int x0, int line) {
         int cx = x0 + WIDTH / 2;
         diamond(g, cx, line, 2, 0xFF << 24 | SHADE);
         diamond(g, cx, line, 1, GOLD);
@@ -267,6 +308,21 @@ public final class CompassBar {
                 g.fill(x - 1, y - 1, x + 2, y + 2, c);
                 g.fill(x - 1, y + 2, x, y + 4, c);
                 g.fill(x + 1, y + 2, x + 2, y + 4, c);
+            }
+            case "waymark" -> { // a pin: a red head on a pale shank
+                int head = a | 0xE05A48, shank = a | 0xF0E8D8;
+                g.fill(x - 1, y - 3, x + 2, y, head);
+                g.fill(x, y, x + 1, y + 4, shank);
+            }
+            case "grave" -> { // a little cross, bone white
+                int c = a | 0xD8D0C0;
+                g.fill(x, y - 3, x + 1, y + 4, c);
+                g.fill(x - 2, y - 1, x + 3, y, c);
+            }
+            case "bed" -> { // a bed side on: red blanket on a pale pillow
+                g.fill(x - 3, y, x - 1, y + 2, a | 0xF0E8D8);
+                g.fill(x - 1, y, x + 4, y + 2, a | 0xC8463A);
+                g.fill(x - 3, y + 2, x + 4, y + 3, a | 0x8A6A44);
             }
             case "foundry" -> {
                 int c = a | (GOLD & 0xFFFFFF);

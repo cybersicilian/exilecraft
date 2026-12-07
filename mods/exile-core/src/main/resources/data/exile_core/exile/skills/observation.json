@@ -45,7 +45,7 @@
           "text": "a first look at a creature writes where you saw it into its Bestiary page",
           "level": 5,
           "needs": "",
-          "how": "Works by itself: your first look at a creature writes where you saw it into its Bestiary page."
+          "how": "Works by itself: the first look at a creature notes where you saw it, on its Bestiary page."
         },
         {
           "id": "tells",
@@ -69,7 +69,7 @@
           "text": "the panel shows what an item on display or in a frame would fetch in coin",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: the panel shows what an item on display or in a frame would fetch in coin."
+          "how": "Look at an item in a frame: the panel shows what it would fetch in coin."
         },
         {
           "id": "long_look",
@@ -77,7 +77,7 @@
           "text": "the look-at panel reaches twice as far",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: the look-at panel reaches twice as far."
+          "how": "Works by itself: when nothing is near enough, the look-at panel reaches twice as far."
         }
       ]
     }
