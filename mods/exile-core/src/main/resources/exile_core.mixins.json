@@ -190,6 +190,8 @@
     "vanity.HeadLayerVanityMixin",
     "vanity.CapeLayerCloakMixin",
     "vanity.CreativeVanityMixin",
+    "creative.CreativeIndexMixin",
+    "creative.CreativeScreenAccess",
     "vanity.ArmorLayerDyeMixin",
     "vanity.InventoryScreenDyeMixin",
     "vanity.CompositeRenderTypeAccessor",

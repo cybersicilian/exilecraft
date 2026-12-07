@@ -119,6 +119,7 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Human (Ian): [#2077](https://github.com/cybersicilian/exilecraft/issues/2077) small: play one boss through the trial screen (`/exile trial`, docs/bosses/trials.md), hand the fight file to the assistant; done when a fight file lands and its gaps have issues.
 - Human (Ian): [#1971](https://github.com/cybersicilian/exilecraft/issues/1971) small: keep, reword or reject the Skald laws drafted in `tools/skald/curve/LAWS.curve` (L2 is proven); done when he answers on the issue.
 - Human (Ian): [#1959](https://github.com/cybersicilian/exilecraft/issues/1959) small: throw each charge in each casing (creative tab Combat); agents fix what he reports.
+- Human (Ian) or agents with the game slot: [#2590](https://github.com/cybersicilian/exilecraft/issues/2590) small: the creative window rework landed unbuilt (type-checked with javac only): a name-and-id search index replaces vanilla's tooltip suffix arrays (no freeze or GC burst on open/typing), and a filterable list of every creative tab stands left of the window. Done when `:exile-rules:test` and `:exile-core:build` pass and the issue's client checks hold.
 
 Other lanes: the [7 December triage backlog](docs/handoff/triage-backlog-2026-12-07.md) (perks tally #2421, CK3 layer #2309, Act ladder #2291, balance #1835, perf #1332, tongues #2282, Jev checks #2427), the [6 December snapshot](docs/handoff/triage-2026-12-06.md) and the [older backlog](docs/handoff/triage-backlog.md). Check live issues before starting.
 

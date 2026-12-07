@@ -97,7 +97,7 @@ The sixth row is the measured state with every fix in (load average about 38 fro
 collection. In the idle the heap cycled between 5.7 and 7.7 GB on young collections of 10 to 45 ms. The one idle full
 collection came when the tour switched to creative and opened the inventory: vanilla then builds its creative search
 trees, about 0.6 GB of suffix arrays at once, and that burst outran G1's concurrent marking (an evacuation failure, then
-the full collection). A survival player never builds them. Two things are still not smooth, and neither is the heap:
+the full collection). A survival player never builds them. Since #2590 (2026-12-07) Exile Core replaces those trees with a name-and-id index per tab (`CreativeIndex`), a few megabytes, so creative no longer makes this burst (not yet measured in a client). Two things are still not smooth, and neither is the heap:
 the flight stalls whenever world generation falls behind, because 1.21.1 generates through one serial queue (#1317);
 and the integrated server fell about 2 s behind every 80 s at idle, spread over ordinary tick work (butterflies, Enhanced
 Celestials, natural spawning), which is CPU on a shared machine, not memory. The run ended at 19:44 when Seamless Loading

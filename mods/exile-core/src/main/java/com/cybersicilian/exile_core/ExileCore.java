@@ -70,6 +70,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.body.Grime.init(modBus);
         com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.ledger.client.LedgerClient.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.ui.client.creative.CreativeTabList.init();   // every creative tab in one list
         BodyInit.init(modBus, container);
         com.cybersicilian.exile_core.body.continence.ExileContinence.init(modBus);
         com.cybersicilian.exile_core.body.Needs.init();
