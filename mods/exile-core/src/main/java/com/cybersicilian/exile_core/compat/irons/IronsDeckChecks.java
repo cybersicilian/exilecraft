@@ -189,7 +189,10 @@ public final class IronsDeckChecks {
     public static void aChargedStaffCastsLevelsHigherForFree(GameTestHelper h) {
         ServerPlayer p = caster(h, "spellcraft-charge");
         AbstractSpell bolt = SpellRegistry.FIREBOLT_SPELL.get();
-        int empowered = Vessel.chargeLevels(DeckRuntime.TEST_WAND, 40, Vessel.chargeCap(70));
+        // Only a staff charges (Vessel.chargeLevels: "Wands don't charge"), and TEST_WAND is a wand: charge a staff of its parts.
+        Vessel.Stats staff = new Vessel.Stats(DeckRuntime.TEST_WAND.crystal(), DeckRuntime.TEST_WAND.shaft(),
+                DeckRuntime.TEST_WAND.binding(), true, false);
+        int empowered = Vessel.chargeLevels(staff, 40, Vessel.chargeCap(70));
         expect(2, empowered, "two seconds held at Channeling 70");
         fill(p);
         float before = Spellcraft.body().mana(p);

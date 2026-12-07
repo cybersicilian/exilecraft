@@ -106,6 +106,7 @@ public final class Livestock {
         e.setCancellationResult(milked);
         if (!milked.consumesAction() || !(player instanceof ServerPlayer sp)) return;
         CriteriaTriggers.PLAYER_INTERACTED_WITH_ENTITY.trigger(sp, before, animal);
+        if (!stew) com.cybersicilian.exile_core.event.SkillActs.milked(sp, animal);   // the cancel hides it from SkillActs.onMilk
         if (!(sp instanceof FakePlayer)) sp.playNotifySound(stew ? SoundEvents.MOOSHROOM_MILK : milkSound(animal), SoundSource.PLAYERS, 1.0f, 1.0f);
     }
 

@@ -107,10 +107,14 @@ public final class GearRackGameTest {
         use(h, p, shelf, new ItemStack(Items.IRON_SWORD));
         if (count(h, shelf) != 2) throw new GameTestAssertException("the shelf took a sword");
         // an empty hand takes one; a second take of the same place straight after takes the rest (#1871, a drawer's double click)
+        // The first take lands in the empty hand slot, which the next use empties, so count and clear between takes.
         use(h, p, shelf, ItemStack.EMPTY);
+        int taken = p.getInventory().countItem(AlchemyRegistry.DRAUGHT.get());
+        p.getInventory().clearContent();
         use(h, p, shelf, ItemStack.EMPTY);
-        if (!box.getItem(calmPlace).isEmpty() || p.getInventory().countItem(AlchemyRegistry.DRAUGHT.get()) != 16) {
-            throw new GameTestAssertException("two quick empty-hand takes should take all sixteen: " + contents(h, shelf));
+        taken += p.getInventory().countItem(AlchemyRegistry.DRAUGHT.get());
+        if (!box.getItem(calmPlace).isEmpty() || taken != 16) {
+            throw new GameTestAssertException("two quick empty-hand takes should take all sixteen, took " + taken + ": " + contents(h, shelf));
         }
         p.getInventory().clearContent();
 

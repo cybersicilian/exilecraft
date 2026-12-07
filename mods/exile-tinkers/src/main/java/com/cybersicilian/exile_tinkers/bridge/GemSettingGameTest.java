@@ -68,7 +68,11 @@ public final class GemSettingGameTest {
         ItemStack socketing = new ItemStack(Apoth.Items.SIGIL_OF_SOCKETING);
         helper.assertTrue(vise.lay(smith, socketing.copy()) && vise.strike(smith), "a Sigil of Socketing is struck in");
         helper.assertTrue(SocketHelper.getSockets(vise.clamped()) == GemSetting.SIGIL_SOCKETS, "the sigil adds a socket");
-        helper.assertTrue(Vise.fitter(vise.clamped(), socketing).isEmpty(), "no sigil socket past Apotheosis's cap");
+        // Past Apotheosis's cap a sigil still lays (Gemcutting's Socketwright strikes in one more, #2421), but without
+        // the perk the blow is refused and the sigil comes back whole.
+        helper.assertTrue(vise.lay(smith, socketing.copy()) && !vise.strike(smith)
+                && SocketHelper.getSockets(vise.clamped()) == GemSetting.SIGIL_SOCKETS, "no sigil socket past Apotheosis's cap");
+        helper.assertTrue(vise.takeLast(smith).is(Apoth.Items.SIGIL_OF_SOCKETING), "the refused sigil comes back");
 
         set(helper, vise, smith, gem);
         set(helper, vise, smith, gemFor(helper, vise.clamped())); // a different gem: Apotheosis takes each once

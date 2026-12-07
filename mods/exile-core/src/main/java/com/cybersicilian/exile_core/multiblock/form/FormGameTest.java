@@ -122,11 +122,19 @@ public final class FormGameTest {
                 .map(com.cybersicilian.exile_core.crafting.tier.StationTiers.Standing::built).orElse(0);
     }
 
-    /** An empty cell touching the frame, outside it. */
+    /**
+     * An empty cell touching the frame, outside its bounds: an air cell inside them (the kiln's chamber, pattern key
+     * "I": "air") is part of the pattern, and a station placed there breaks the frame.
+     */
     private static BlockPos beside(GameTestHelper h, Frame f) {
+        MultiblockPattern.Bounds b = f.bounds();
         for (BlockPos p : f.placed().keySet()) {
             for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
                 BlockPos n = p.relative(d);
+                BlockPos r = n.subtract(f.controller());
+                boolean inside = r.getX() >= b.minX() && r.getX() <= b.maxX() && r.getY() >= b.minY() && r.getY() <= b.maxY()
+                        && r.getZ() >= b.minZ() && r.getZ() <= b.maxZ();
+                if (inside) continue;
                 if (n.getY() >= 1 && n.getX() >= 0 && n.getZ() >= 0 && !f.placed().containsKey(n) && h.getBlockState(n).isAir()) return n;
             }
         }

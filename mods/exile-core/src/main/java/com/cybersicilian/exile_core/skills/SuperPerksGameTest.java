@@ -196,13 +196,15 @@ public final class SuperPerksGameTest {
             Vec3 top = Vec3.atBottomCenterOf(helper.absolutePos(bin)).add(0, 0.95, 0);
             p.moveTo(top.x, top.y, top.z);
             p.move(MoverType.SELF, new Vec3(0, -0.2, 0));   // steps onto the lid, as in play: it stands on the chest
+            // Flint from gravel, not dirt: a chest is items-only and refuses placeable blocks from item handlers
+            // (StorageRules, ChestItemsOnlyMixin, 51ef3102), so dug dirt never goes in one.
             BlockPos broken = helper.absolutePos(new BlockPos(5, 2, 5));
-            List<ItemEntity> drops = new ArrayList<>(List.of(new ItemEntity(helper.getLevel(), broken.getX(), broken.getY(), broken.getZ(), new ItemStack(Items.DIRT, 3))));
-            NeoForge.EVENT_BUS.post(new BlockDropsEvent(helper.getLevel(), broken, Blocks.DIRT.defaultBlockState(), null, drops, p, ItemStack.EMPTY));
-            int in = ((Container) helper.getBlockEntity(bin)).countItem(Items.DIRT);
+            List<ItemEntity> drops = new ArrayList<>(List.of(new ItemEntity(helper.getLevel(), broken.getX(), broken.getY(), broken.getZ(), new ItemStack(Items.FLINT, 3))));
+            NeoForge.EVENT_BUS.post(new BlockDropsEvent(helper.getLevel(), broken, Blocks.GRAVEL.defaultBlockState(), null, drops, p, ItemStack.EMPTY));
+            int in = ((Container) helper.getBlockEntity(bin)).countItem(Items.FLINT);
             if (in == 3 && drops.isEmpty()) return null;
             var handler = helper.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, p.getOnPos(), net.minecraft.core.Direction.UP);
-            return in + " dirt in the bin, " + drops.size() + " drops left, standing on " + p.getOnPos().subtract(helper.absolutePos(BlockPos.ZERO))
+            return in + " flint in the bin, " + drops.size() + " drops left, standing on " + p.getOnPos().subtract(helper.absolutePos(BlockPos.ZERO))
                     + (handler == null ? ", no item handler there" : ", item handler of " + handler.getSlots() + " slots")
                     + (ExileSkills.has(p, "industrialist.straight_in_the_bin") ? "" : ", perk not held");
         });

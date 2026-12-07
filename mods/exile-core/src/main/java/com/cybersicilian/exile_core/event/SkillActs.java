@@ -121,7 +121,19 @@ public final class SkillActs {
     public void onMilk(PlayerInteractEvent.EntityInteract e) {
         if (e.isCanceled() || e.getLevel().isClientSide() || !real(e.getEntity()) || !e.getItemStack().is(Items.BUCKET)) return;
         if (!(e.getTarget() instanceof Cow || e.getTarget() instanceof Goat) || ((Animal) e.getTarget()).isBaby()) return;
-        if (NicheActs.rationed(e.getEntity(), "milk", MILK_GAP)) ActXpTable.award((ServerPlayer) e.getEntity(), MILK, type(e.getTarget()), 0);
+        // Livestock milks these itself, only when fed, and pays through milked(): at the same priority it may run after us.
+        if (e.getItemStack().is(com.cybersicilian.exile_core.food.husbandry.Livestock.PAILS)
+                && e.getTarget().getType().is(com.cybersicilian.exile_core.food.husbandry.Livestock.MILKED)) return;
+        milked(e.getEntity(), (Animal) e.getTarget());
+    }
+
+    /**
+     * Pays a milking. Husbandry's own milking ({@code food.husbandry.Livestock}, #2357) cancels the interact and milks
+     * the animal itself, so {@link #onMilk} never sees it: Livestock calls this once the pail is filled.
+     */
+    public static void milked(Player player, Animal animal) {
+        if (!real(player) || animal.isBaby()) return;
+        if (NicheActs.rationed(player, "milk", MILK_GAP)) ActXpTable.award((ServerPlayer) player, MILK, type(animal), 0);
     }
 
     /** A hunt trophy (head or banner) set up as a block: the first of each species pays. */
