@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.food.husbandry.Livestock;
+import com.cybersicilian.exile_core.food.husbandry.Tending;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -64,8 +65,10 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * Every {@link #CYCLE_TICKS} (shortened by speed upgrades) it makes a round of the stalls. Husbandry's trough-first rule
  * (#2357) holds: only an adult that ate today gives anything. A fed milker gives one pail a day ({@link #MILKED_DAY});
  * a sheep (or any shearable but a mooshroom) is clipped when its wool has regrown, which it does only on fed days; eggs
- * laid in the stalls, which fed hens alone lay, are gathered. Up to {@link #HEAD} animals a round, times the jobs
- * upgrades. A full rack stops it. Unformed, the troughs, rack and gate stand as they were with what they hold.
+ * laid in the stalls, which fed hens alone lay, are gathered. A fed mooshroom also gives one bowl of stew a day from
+ * a bowl in the rack ({@link #STEWED_DAY}, #2605), as a hand's bowl would. Up to {@link #HEAD} animals a round, times
+ * the jobs upgrades. A full rack stops it. A player tending it (near the post, {@link Tending}) earns Husbandry for
+ * what each round takes; on its own it trains nobody. Unformed, the troughs, rack and gate stand as they were with what they hold.
  */
 public final class MilkingParlour implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "milking_parlour");
@@ -77,6 +80,8 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
     static final int HEAD = 4;
     /** On an animal's persistent data: the overworld day the parlour last milked it, plus one (0 is never). */
     static final String MILKED_DAY = "exile_core.parlour_milked";
+    /** On a mooshroom's persistent data: the overworld day the parlour last took its stew, plus one (0 is never). */
+    static final String STEWED_DAY = "exile_core.parlour_stewed";
     static final String NEXT = "next", PERIOD = "period", FED = "fed", HERD = "herd";
     static final MilkingParlour INSTANCE = new MilkingParlour();
 
@@ -92,8 +97,8 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
     }
 
     /** What one round took; the panel's state reads {@link Step} the same way. */
-    record Round(int milk, int wool, int eggs, int young, Step step) {
-        int taken() { return milk + wool + eggs; }
+    record Round(int milk, int stew, int wool, int eggs, int young, Step step) {
+        int taken() { return milk + stew + wool + eggs; }
     }
 
     enum Step { TOOK, EMPTY_STALLS, NONE_FED, NOTHING_DUE, NO_RACK, RACK_FULL }
@@ -142,12 +147,12 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
     static Round round(FormedMachine m, ServerLevel level, int jobs) {
         int young = sortYoung(m, level);
         IItemHandler rack = rack(m, level);
-        if (rack == null) return new Round(0, 0, 0, young, Step.NO_RACK);
+        if (rack == null) return new Round(0, 0, 0, 0, young, Step.NO_RACK);
         int eggs = gatherEggs(m, level, rack);
         List<Animal> herd = herd(m, level);
-        if (herd.isEmpty()) return done(m, level, new Round(0, 0, eggs, young, eggs > 0 ? Step.TOOK : Step.EMPTY_STALLS));
+        if (herd.isEmpty()) return done(m, level, new Round(0, 0, 0, eggs, young, eggs > 0 ? Step.TOOK : Step.EMPTY_STALLS));
         long today = FoodStacks.today(level);
-        int milk = 0, wool = 0, seen = 0, fed = 0;
+        int milk = 0, stew = 0, wool = 0, seen = 0, fed = 0;
         boolean full = false;
         for (Animal a : herd) {
             if (seen >= HEAD * Math.max(1, jobs)) break;
@@ -156,8 +161,16 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
             boolean due = false;
             if (a.getType().is(Livestock.MILKED) && a.getPersistentData().getLong(MILKED_DAY) != today + 1) {
                 due = true;
-                switch (milk(a, level, rack)) {
+                switch (draw(a, level, rack, it -> it.is(Livestock.PAILS))) {
                     case TOOK -> { milk++; a.getPersistentData().putLong(MILKED_DAY, today + 1); }
+                    case FULL -> full = true;
+                    case NONE -> {}
+                }
+            }
+            if (!full && a instanceof MushroomCow && a.getPersistentData().getLong(STEWED_DAY) != today + 1) {
+                due = true;
+                switch (draw(a, level, rack, it -> it.is(Items.BOWL))) {
+                    case TOOK -> { stew++; a.getPersistentData().putLong(STEWED_DAY, today + 1); }
                     case FULL -> full = true;
                     case NONE -> {}
                 }
@@ -173,14 +186,15 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
             if (due) seen++;
             if (full) break;
         }
-        Step step = milk + wool + eggs > 0 ? Step.TOOK : full ? Step.RACK_FULL : fed == 0 ? Step.NONE_FED : Step.NOTHING_DUE;
-        return done(m, level, new Round(milk, wool, eggs, young, step));
+        Step step = milk + stew + wool + eggs > 0 ? Step.TOOK : full ? Step.RACK_FULL : fed == 0 ? Step.NONE_FED : Step.NOTHING_DUE;
+        return done(m, level, new Round(milk, stew, wool, eggs, young, step));
     }
 
     private static Round done(FormedMachine m, ServerLevel level, Round r) {
         if (r.taken() > 0) {
             MachineRecord.add(m, r.taken());
-            level.playSound(null, m.controllerPos(), r.milk() > 0 ? SoundEvents.COW_MILK : SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.6f, 1.0f);
+            Tending.pay(m, level, Tending.PARLOUR, r.taken());
+            level.playSound(null, m.controllerPos(), r.milk() + r.stew() > 0 ? SoundEvents.COW_MILK : SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.6f, 1.0f);
         }
         m.changed();
         return r;
@@ -188,9 +202,13 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
 
     private enum Took { TOOK, FULL, NONE }
 
-    /** Milks one fed animal with a pail from the rack, as a hand would ({@code mobInteract}), so Meadow's milkers work too. */
-    private static Took milk(Animal a, ServerLevel level, IItemHandler rack) {
-        int slot = find(rack, it -> it.is(Livestock.PAILS));
+    /**
+     * Draws from one fed animal with a {@code vessel} from the rack (a pail for milk, a bowl for a mooshroom's stew), as
+     * a hand would ({@code mobInteract}), so Meadow's milkers work too. It took something if anything came back that
+     * isn't the vessel.
+     */
+    private static Took draw(Animal a, ServerLevel level, IItemHandler rack, Predicate<ItemStack> vessel) {
+        int slot = find(rack, vessel);
         if (slot < 0) return Took.NONE;
         if (!hasRoom(rack)) return Took.FULL;
         ItemStack pail = rack.extractItem(slot, 1, false);
@@ -205,7 +223,7 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
             hand.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             hand.getInventory().clearContent();
         }
-        boolean milked = got.stream().anyMatch(s -> !s.isEmpty() && !s.is(Livestock.PAILS));
+        boolean milked = got.stream().anyMatch(s -> !s.isEmpty() && !vessel.test(s));
         for (ItemStack s : got) put(rack, s, a);
         return milked ? Took.TOOK : Took.NONE;
     }

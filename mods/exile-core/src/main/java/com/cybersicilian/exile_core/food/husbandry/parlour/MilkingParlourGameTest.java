@@ -42,7 +42,8 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * forming hammer; a round milks a cow that ate today into a pail from the rack, clips a fed sheep with the rack's shears,
  * leaves an unfed cow alone and puts a calf out past the creep gate; the post's plate shows the herd fed; breaking a rail
  * unforms it and leaves the rack standing with what it holds. Rounds are run directly, as the clock is the master's.
- * Without the definition, a forming hammer or the feeding trough's mod, the test passes as skipped.
+ * A fed mooshroom gives one bowl of stew a day from the rack's bowls (#2605). Without the definition, a forming hammer or
+ * the feeding trough's mod, the test passes as skipped.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -97,6 +98,15 @@ public final class MilkingParlourGameTest {
 
             MilkingParlour.Round again = MilkingParlour.round(master, level, 1);
             h.assertTrue(again.milk() == 0, "a cow gives the parlour one pail a day");
+
+            // #2605: a fed mooshroom gives a bowl of stew a day from a bowl in the rack
+            h.assertTrue(ItemHandlerHelper.insertItemStacked(rack, new ItemStack(Items.BOWL, 2), false).isEmpty(), "bowls go in the rack");
+            Animal mooshroom = spawn(level, EntityType.MOOSHROOM, stall, false);
+            Livestock.ate(mooshroom);
+            MilkingParlour.Round stewed = MilkingParlour.round(master, level, 1);
+            h.assertTrue(stewed.stew() == 1 && count(rack, Items.MUSHROOM_STEW) == 1 && count(rack, Items.BOWL) == 1, "the fed mooshroom gives one bowl of stew");
+            h.assertTrue(MilkingParlour.round(master, level, 1).stew() == 0, "a mooshroom gives the parlour one bowl a day");
+            mooshroom.discard();
 
             master.data().putInt(MilkingParlour.HERD, 3);
             master.data().putInt(MilkingParlour.FED, 2);

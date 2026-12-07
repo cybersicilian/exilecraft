@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.food.husbandry.Tending;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
@@ -62,8 +63,11 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * of {@link #LIVESTOCK} standing on the floor, never a named, tamed, leashed or ridden one, so wild mobs, townsfolk,
  * bosses and pets never qualify and it has no mob-farm role. The kill is no player's ({@code genericKill}), so it drops
  * no XP; the carcass gives its own loot table, as the bestiary lists it, and the cutting tables add
- * {@code properties.abattoir.cuts} (bone and fat by default), a yield upgrade a chance of one more of each. Everything
- * goes to the bin; a bin with no empty slot stops it before the kill. Unformed, the gate and bin stand as they were.
+ * {@code properties.abattoir.cuts} (bone and fat by default) and the species' own {@code properties.abattoir.species}
+ * cuts on top (a pig's and a goat's hide, a pig's extra fat: #2605), a yield upgrade a chance of one more of each.
+ * Everything goes to the bin; a bin with no empty slot stops it before the kill. A player tending it (near the post,
+ * {@link Tending}) earns Husbandry for each carcass; on its own it trains nobody. Unformed, the gate and bin stand as
+ * they were.
  */
 public final class Abattoir implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "abattoir");
@@ -140,9 +144,10 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
         for (Animal a : stock) {
             if (carcasses >= Math.max(1, jobs)) break;
             if (!hasRoom(bin)) return done(m, level, new Kill(carcasses, items, carcasses > 0 ? Step.BUTCHERED : Step.BIN_FULL));
+            EntityType<?> species = a.getType();
             List<ItemStack> carcass = slaughter(a, level);
             if (carcass == null) continue;
-            for (Cut c : cuts(m)) {
+            for (Cut c : cuts(m, species)) {
                 int n = c.count() + (level.random.nextDouble() < yield ? 1 : 0);
                 if (n > 0) carcass.add(new ItemStack(c.item(), n));
             }
@@ -159,6 +164,7 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
     private static Kill done(FormedMachine m, ServerLevel level, Kill k) {
         if (k.carcasses() > 0) {
             MachineRecord.add(m, k.carcasses());
+            Tending.pay(m, level, Tending.ABATTOIR, k.carcasses());
             level.playSound(null, m.controllerPos(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.BLOCKS, 0.6f, 0.8f);
             m.data().putInt(PENNED, stock(m, level).size());
         }
@@ -205,19 +211,29 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
         return new AABB(o.getX() + x0, o.getY() + y0, o.getZ() + z0, o.getX() + x1 + 1, o.getY() + y1 + 2, o.getZ() + z1 + 1);
     }
 
-    /** The cuts the tables add to each carcass, from {@code properties.abattoir.cuts}; items of missing mods are skipped. */
-    static List<Cut> cuts(FormedMachine m) {
+    /**
+     * The cuts the tables add to a carcass of {@code species}: every carcass's {@code properties.abattoir.cuts}, then the
+     * species' own list under {@code properties.abattoir.species} (keyed by entity id). Items of missing mods are skipped.
+     */
+    static List<Cut> cuts(FormedMachine m, EntityType<?> species) {
         JsonObject props = MultiblockTable.INSTANCE.get(m.definition()).map(d -> d.properties()).orElseGet(JsonObject::new);
         JsonObject abattoir = GsonHelper.getAsJsonObject(props, "abattoir", new JsonObject());
         List<Cut> out = new ArrayList<>();
-        for (JsonElement e : GsonHelper.getAsJsonArray(abattoir, "cuts", new JsonArray())) {
+        read(GsonHelper.getAsJsonArray(abattoir, "cuts", new JsonArray()), out);
+        JsonObject bySpecies = GsonHelper.getAsJsonObject(abattoir, "species", new JsonObject());
+        String key = BuiltInRegistries.ENTITY_TYPE.getKey(species).toString();
+        if (bySpecies.has(key) && bySpecies.get(key).isJsonArray()) read(bySpecies.getAsJsonArray(key), out);
+        return out;
+    }
+
+    private static void read(JsonArray cuts, List<Cut> out) {
+        for (JsonElement e : cuts) {
             if (!e.isJsonObject()) continue;
             JsonObject o = e.getAsJsonObject();
             ResourceLocation id = ResourceLocation.tryParse(GsonHelper.getAsString(o, "item", ""));
             if (id == null) continue;
             BuiltInRegistries.ITEM.getOptional(id).ifPresent(item -> out.add(new Cut(item, Math.max(0, GsonHelper.getAsInt(o, "count", 1)))));
         }
-        return out;
     }
 
     /** Whether the bin has an empty slot for a carcass. */

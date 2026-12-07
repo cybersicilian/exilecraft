@@ -39,7 +39,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 /**
  * The abattoir's done criteria (#2352): the killing floor built from its own file forms when the pen is struck with a
  * forming hammer; a kill takes the penned adult cow and leaves a named cow and a calf alone; the carcass's own loot
- * (beef) and the tables' cuts (two bones) land in the bin, and no XP drops; the post's plate shows the bin; breaking the
+ * (beef) and the tables' cuts (two bones) land in the bin, and no XP drops; a pig's and a goat's cuts add a hide (#2605); the post's plate shows the bin; breaking the
  * pen unforms it and leaves the bin standing with what it holds. Kills are run directly, as the clock is the master's.
  * Without the definition, a forming hammer or a frame block, the test passes as skipped.
  */
@@ -87,6 +87,13 @@ public final class AbattoirGameTest {
             h.assertTrue(count(bin, Items.BEEF) > 0, "the carcass's own beef is in the bin");
             h.assertTrue(count(bin, Items.BONE) == 2, "the tables dress out two bones");
             h.assertTrue(level.getEntitiesOfClass(ExperienceOrb.class, box.inflate(4)).isEmpty(), "no XP");
+            // #2605: a species' own cuts ride on every carcass's: a pig's and a goat's hide, a pig's second fat
+            List<Abattoir.Cut> cowCuts = Abattoir.cuts(master, EntityType.COW), pigCuts = Abattoir.cuts(master, EntityType.PIG);
+            Optional<Item> hide = BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "raw_hide"));
+            h.assertTrue(hide.isPresent() && pigCuts.stream().anyMatch(c -> c.item() == hide.get())
+                    && Abattoir.cuts(master, EntityType.GOAT).stream().anyMatch(c -> c.item() == hide.get()), "pigs and goats are dressed of a hide");
+            h.assertTrue(cowCuts.stream().noneMatch(c -> c.item() == hide.get()), "a cow's hide is its own loot's, not the tables'");
+            h.assertTrue(pigCuts.size() > cowCuts.size(), "a pig's cuts add to every carcass's");
 
             MachinePlates.refresh(master);
             Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
