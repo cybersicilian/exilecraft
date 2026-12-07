@@ -77,7 +77,10 @@
       "in": [
         "minecraft:potion"
       ],
-      "steps": 4
+      "steps": 4,
+      "tests": [
+        "PicklingGameTest"
+      ]
     },
     "larder": {
       "act": 1,

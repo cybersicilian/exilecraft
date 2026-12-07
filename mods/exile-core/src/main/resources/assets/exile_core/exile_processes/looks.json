@@ -21,6 +21,7 @@
       "act": 2,
       "skill": "dyeing",
       "blocks": [],
+      "hint": "exile_core.process.paint.goal",
       "kit": "paint",
       "steps": 3,
       "tests": [

@@ -6,6 +6,7 @@
       "act": 0,
       "skill": "farming",
       "blocks": [],
+      "hint": "exile_core.process.genomics.goal",
       "kit": "genomics",
       "in": [
         "exile_genomics:breeders_loupe"
@@ -23,6 +24,7 @@
       "act": 0,
       "skill": "exploration",
       "blocks": [],
+      "hint": "exile_core.process.critter_net.goal",
       "kit": "critters",
       "in": [
         "exile_core:netted_critter"

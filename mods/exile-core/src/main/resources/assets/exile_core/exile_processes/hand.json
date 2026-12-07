@@ -190,7 +190,10 @@
         "crucible",
         "kiln"
       ],
-      "steps": 4
+      "steps": 4,
+      "tests": [
+        "CharcoalPitGameTest"
+      ]
     },
     "crucible": {
       "act": 0,
@@ -235,7 +238,10 @@
         "salt_line",
         "larder"
       ],
-      "steps": 3
+      "steps": 3,
+      "tests": [
+        "SaltPanGameTest"
+      ]
     },
     "salt_line": {
       "act": 0,

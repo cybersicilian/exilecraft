@@ -89,5 +89,29 @@
     "match": "exile_legends:memorial_stone|exile_legends:memorial_plaque",
     "text": "exile_core.process.memorial.goal",
     "tooltip": true
+  },
+  "process_genomics": {
+    "trigger": "craft",
+    "match": "exile_genomics:breeders_loupe",
+    "text": "exile_core.process.genomics.goal",
+    "tooltip": true
+  },
+  "process_critter_net": {
+    "trigger": "craft",
+    "match": "#exile_core:critter_nets",
+    "text": "exile_core.process.critter_net.goal",
+    "tooltip": true
+  },
+  "process_paint": {
+    "trigger": "craft",
+    "match": "exile_core:paint",
+    "text": "exile_core.process.paint.goal",
+    "tooltip": true
+  },
+  "process_explosives": {
+    "trigger": "craft",
+    "match": "exile_core:dynamite|exile_core:*_bomb|exile_core:bomb_fish|exile_core:beenade|exile_core:clay_grenade|exile_core:bore_charge|exile_core:confetti_popper",
+    "text": "exile_core.process.explosives.goal",
+    "tooltip": true
   }
 }

@@ -29,7 +29,10 @@
       "in": [
         "exile_commons:garnet_bead"
       ],
-      "steps": 3
+      "steps": 3,
+      "tests": [
+        "TownLedgerGameTest"
+      ]
     },
     "trade_post": {
       "act": 3,
@@ -73,7 +76,10 @@
       "in": [
         "exile_legends:carving_chisel"
       ],
-      "steps": 3
+      "steps": 3,
+      "tests": [
+        "MemorialGameTest"
+      ]
     }
   }
 }

@@ -33,7 +33,10 @@
       "feeds": [
         "trade_post"
       ],
-      "steps": 3
+      "steps": 3,
+      "tests": [
+        "FactoryGameTest"
+      ]
     },
     "pollution": {
       "act": 3,
@@ -55,6 +58,7 @@
       "act": 1,
       "skill": "throwing",
       "blocks": [],
+      "hint": "exile_core.process.explosives.goal",
       "kit": "explosives",
       "steps": 3,
       "tests": [
