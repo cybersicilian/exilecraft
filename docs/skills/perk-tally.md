@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**510 of 1194 perks live (42%), 684 waiting.**
+**514 of 1194 perks live (43%), 680 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -34,8 +34,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | caravaneering | 0 | 5 | 5 |
 | odd | coaching | 0 | 5 | 5 |
 | odd | curating | 0 | 5 | 5 |
-| odd | cybernetics | 0 | 5 | 5 |
-| odd | dyeing | 0 | 5 | 5 |
 | odd | fencing | 0 | 5 | 5 |
 | odd | fermentation | 0 | 5 | 5 |
 | odd | forgery | 0 | 5 | 5 |
@@ -65,8 +63,10 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | undertaking | 0 | 5 | 5 |
 | odd | watchkeeping | 0 | 5 | 5 |
 | odd | bounty_hunting | 1 | 5 | 5 |
+| odd | cybernetics | 1 | 5 | 5 |
 | odd | disguise | 1 | 5 | 5 |
 | odd | doing_time | 1 | 5 | 5 |
+| odd | dyeing | 1 | 5 | 5 |
 | odd | eating | 1 | 5 | 5 |
 | odd | gardening | 1 | 5 | 5 |
 | odd | getting_lost | 1 | 5 | 5 |
@@ -85,7 +85,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | carousing | 2 | 5 | 5 |
 | odd | deep_breaths | 2 | 5 | 5 |
 | odd | digging | 2 | 5 | 5 |
-| odd | firemaking | 2 | 5 | 5 |
 | odd | hats | 2 | 5 | 5 |
 | odd | intimidation | 2 | 5 | 5 |
 | odd | napping | 2 | 5 | 5 |
@@ -99,8 +98,8 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | trapfinding | 2 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
 | odd | clumsiness | 3 | 5 | 5 |
-| odd | corrosion | 3 | 5 | 5 |
 | odd | fasting | 3 | 5 | 5 |
+| odd | firemaking | 3 | 5 | 5 |
 | odd | gliding | 3 | 5 | 5 |
 | odd | grounding | 3 | 5 | 5 |
 | odd | improvised_armour | 3 | 5 | 5 |
@@ -116,6 +115,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | vampire | 11 | 15 | 15 |
 | odd | antivenom | 4 | 5 | 5 |
 | odd | bomb_squad | 4 | 5 | 5 |
+| odd | corrosion | 4 | 5 | 5 |
 | odd | emberskin | 4 | 5 | 5 |
 | odd | getting_ambushed | 4 | 5 | 5 |
 | odd | grave_robbing | 4 | 5 | 5 |

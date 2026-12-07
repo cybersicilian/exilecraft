@@ -1157,7 +1157,7 @@
  },
  "dyeing.wash_out": {
   "needs": "a cauldron",
-  "how": "Wash a dyed item in a cauldron to return it to its base colour."
+  "how": "Use a dyed block or bed on a water cauldron: the stack washes back to its base colour for one level of water."
  },
  "eating.eating_contest": {
   "needs": "a townsfolk",
@@ -1568,7 +1568,7 @@
  },
  "firemaking.ember_eyes": {
   "needs": "",
-  "how": "Works by itself: fires, furnaces and lava glow through walls within 16 blocks."
+  "how": "Works by itself: fires, lit furnaces and campfires, and lava glint within 16 blocks, through walls."
  },
  "firemaking.fire_walk": {
   "needs": "",

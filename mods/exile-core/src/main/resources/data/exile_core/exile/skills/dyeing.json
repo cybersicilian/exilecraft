@@ -47,7 +47,7 @@
           "text": "wash anything dyed back to its base colour in a cauldron",
           "level": 5,
           "needs": "a cauldron",
-          "how": "Wash a dyed item in a cauldron to return it to its base colour."
+          "how": "Use a dyed block or bed on a water cauldron: the stack washes back to its base colour for one level of water."
         },
         {
           "id": "dip",

@@ -83,7 +83,7 @@
           "text": "fires, furnaces and lava glow through walls within 16 blocks",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: fires, furnaces and lava glow through walls within 16 blocks."
+          "how": "Works by itself: fires, lit furnaces and campfires, and lava glint within 16 blocks, through walls."
         },
         {
           "id": "tame_the_blaze",
