@@ -80,6 +80,55 @@ REMAP = {
     "key.hide_icons": (U, "H is the how-to card; voice chat's own settings hide the icons"),
     "key.neovitae.edit_hud": (U, "H is the how-to card; the HUD layout editor is rare, bind it to rearrange the HUD"),
     "key.superbwarfare.edit_mode": (U, "H is the how-to card; Superb Warfare's hand guns are cut (docs/warfare.md)"),
+    # Refreshed from the 2026-12-04 client (#2539): ~300 bindings the checker had never seen.
+    "key.jei.showRecipe": (U, "the Ledger is the recipe viewer (#1758); R over an item opens its recipes"),
+    "key.jei.showUses": (U, "the Ledger is the recipe viewer (#1758); U over an item opens its uses"),
+    "key.jei.bookmark": (U, "the Ledger is the recipe viewer (#1758); A over an item marks it"),
+    "key.ars_nouveau.head_curio_hotkey": (U, "G is Curios; the head curio's menu opens from it"),
+    "key.goety.activate_curio": ("key.keyboard.a:SHIFT", "G is Curios; Shift+A activates a Goety curio"),
+    "key.goety.ceaseFire": ("key.keyboard.f:SHIFT", "B is the backpack; Shift+F holds or releases your servants' fire"),
+    "key.goety.witch.extractPotions": ("key.keyboard.e:SHIFT", "witch keys sit on Shift (brew bag Shift+H); G is Curios"),
+    "key.goety.witch.brewCircle": ("key.keyboard.j:SHIFT", "witch keys sit on Shift; J is the Ledger"),
+    "key.goety.witch.robe": ("key.keyboard.v:SHIFT", "witch keys sit on Shift; V casts"),
+    "key.goety.lich.lichForm": ("key.keyboard.l:SHIFT", "lich keys sit on Shift (night vision Shift+M)"),
+    "key.goety.lich.magnet": ("key.keyboard.r:SHIFT", "lich keys sit on Shift; R is the spell wheel"),
+    "key.goety.lich.laugh": (U, "a cosmetic laugh; K was Quark's rotation lock"),
+    "key.legendary_monsters.helmet_ability": ("key.keyboard.c:ALT", "worn gear lives on Alt; C crawls"),
+    "key.legendary_monsters.roar_ability": ("key.keyboard.c:ALT", "worn gear lives on Alt; shares Alt+C with the other helmets, one helmet at a time"),
+    "key.legendary_monsters.mossy_chestplate_ability": ("key.keyboard.e:ALT", "worn gear lives on Alt; R is the spell wheel"),
+    "key.legendary_monsters.fiery_boots_ability": ("key.keyboard.f:ALT", "worn gear lives on Alt; X dodges"),
+    "key.deeperdarker.boost": ("key.keyboard.w:ALT", "worn gear lives on Alt; B is the backpack"),
+    "key.rocketnautics.toggle_jetpack": ("key.keyboard.j:ALT", "worn gear lives on Alt, beside the Create jetpack's Alt+J (one chest at a time)"),
+    "key.rocketnautics.toggle_dampeners": ("key.keyboard.h:ALT", "beside the Create jetpack's hover on Alt+H (one chest at a time)"),
+    "key.rocketnautics.toggle_alignment": ("key.keyboard.y:ALT", "worn gear lives on Alt; Y is MineTorio research"),
+    "key.aether.invisibility_toggle.desc": ("key.keyboard.i:SHIFT", "V casts; Shift+I for invisibility"),
+    "key.aero_cam_sync.toggle": (U, "a viewing preference; set it in its config"),
+    "key.aero_player_tilt.toggle": (U, "a viewing preference; set it in its config"),
+    "key.camping.open": ("key.keyboard.d:CONTROL", "B is the backpack; Ctrl+D opens the camping pack"),
+    "key.minetorio.pack": ("key.keyboard.b:SHIFT", "B is the backpack; Shift+B is MineTorio's pack"),
+    "key.satiscraftory.open_build_menu": ("key.keyboard.b:CONTROL", "B is the backpack; Ctrl+B builds"),
+    "key.toms_storage.open_terminal": ("key.keyboard.s:CONTROL", "B is the backpack; Ctrl+S opens the storage terminal"),
+    "key.cyberspace.cyberspace_leave_keybind": ("key.keyboard.q:CONTROL", "C crawls; Ctrl+Q quits cyberspace"),
+    "key.monsterexpansion.arborix_call_key": ("key.keyboard.x:SHIFT", "C crawls; beside the Arborix's jump on X"),
+    "key.monsterexpansion.roll": (U, "Exile Core's adrenaline dodge (X) is the pack's one dodge"),
+    "key.species.disguise_action": ("key.keyboard.d:ALT", "G is Curios; Alt+D for disguise"),
+    "key.voice_chat": ("key.keyboard.n:CONTROL", "V casts; the voice menu sits by Ctrl+M mute"),
+    "key.voice_chat_group": (U, "G is Curios; groups open from the voice menu (Ctrl+N)"),
+    "key.disable_voice_chat": (U, "N is MineTorio logistics; the voice menu (Ctrl+N) and Ctrl+M mute cover it"),
+    "key.dungeonconfig.open": (U, "a settings screen; K is Quark's rotation lock"),
+    "key.minetorio.belt_path": ("key.keyboard.k:SHIFT", "K is Quark's rotation lock; Shift+K traces a belt"),
+    "key.minetorio.ping": ("key.keyboard.t:ALT", "Alt+G is the implants' overdrive; a ping sits by T, chat"),
+    "key.minetorio.network": ("key.keyboard.n:SHIFT", "Alt+N is the implants' mode"),
+    "key.minetorio.pollution_stats": ("key.keyboard.o:SHIFT", "Alt+O is the tablet's view; beside pollution on O"),
+    "key.superbwarfare.config": (U, "a settings screen; Alt+O is the tablet's view"),
+    "key.superbwarfare.melee": (U, "Superb Warfare's hand guns are cut (docs/warfare.md)"),
+    "key.parcool.open_setting_skilltree": ("key.keyboard.p:SHIFT", "Alt+P is MineTorio's production stats; beside ParCool's Ctrl+P"),
+    "key.effortlessbuilding.undo.desc": ("key.keyboard.z:SHIFT", "Z picks up from belts and Ctrl+Z is MineTorio's undo"),
+    "key.effortlessbuilding.redo.desc": ("key.keyboard.y:SHIFT", "Y is MineTorio research"),
+    "key.weaponmaster_ydm.opengui": (U, "a settings screen; V casts"),
+    "key.minetorio.armor_grid": ("key.keyboard.a:ALT", "V casts; Alt+A for armour, as worn gear lives on Alt"),
+    "key.superbwarfare.vehicle_seek": ("key.keyboard.g", "X is a vehicle's interact; aboard, G locks on (Curios waits till you step out)"),
+    "simulated.keyinfo.rotate_mode": ("key.keyboard.tab:SHIFT", "Tab is the player list"),
     # M is the atlas (Ian, 2026-12-04); what sat beside it keeps its letter on a modifier.
     "key.mute_microphone": ("key.keyboard.m:CONTROL", "M is the atlas; on Ctrl a map press never mutes you"),
     "key.goety.lich.nightVision": ("key.keyboard.m:SHIFT", "M is the atlas; only a lich uses it"),
@@ -92,6 +141,15 @@ REMAP.update({f"key.ntgl.debug_{k}": (U, "NTGL's model-tuning debug keys") for k
 SHARED = {
     "key.keyboard.left.alt", "key.keyboard.left.shift", "key.keyboard.left.control", "key.keyboard.space",
     "key.mouse.left", "key.mouse.right", "key.mouse.middle",
+}
+# Pairs that share a key by design and fire together (NeoForge sends a key to every live binding on it).
+PAIRS = {
+    frozenset(("key.forward", "key.superbwarfare.move_forward")): "Superb Warfare drives with the walking keys",
+    frozenset(("key.back", "key.superbwarfare.move_backward")): "Superb Warfare drives with the walking keys",
+    frozenset(("key.left", "key.superbwarfare.move_left")): "Superb Warfare drives with the walking keys",
+    frozenset(("key.right", "key.superbwarfare.move_right")): "Superb Warfare drives with the walking keys",
+    frozenset(("key.back", "key.immersiveengineering.magnetEquip")): "IE's magnet glove is a double tap of walking back",
+    frozenset(("key.scholar.remove_page_left", "key.trashslot.delete_all")): "different screens: a Scholar book and an inventory's trash slot",
 }
 # Vanilla keys no rule may take away (NeoForge gives these the IN_GAME context).
 RESERVED = {
@@ -247,12 +305,14 @@ def check(binds, contexts, rules):
             for b, cb, wb, pb in members[i + 1:]:
                 if not overlap(ca, cb):
                     continue
+                if frozenset((a, b)) in PAIRS:
+                    continue
                 if pa != pb:
                     low, high = (a, b) if pa < pb else (b, a)
                     if low in RESERVED and key not in SHARED:
                         errors.append(f"RESERVED {key} {mod}: {high} would take it from {low}")
                     continue
-                if key in SHARED or disjoint(wa, wb):
+                if key in SHARED or frozenset((a, b)) in PAIRS or disjoint(wa, wb):
                     continue
                 errors.append(f"CLASH {key} {mod}: {a} and {b} (priority {pa}, {ca}/{cb})")
     return final, errors

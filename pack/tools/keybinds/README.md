@@ -44,6 +44,10 @@ Left Alt, Left Shift and Left Ctrl as hold keys (Create's toolbelt, Iron's spell
 tool-specific Alt keys have rules), Space (jump, glider boost, jetpack flight), and the mouse buttons (ParCool hang
 and slide near ledges, middle click in storage screens).
 
+Pairs (`PAIRS` in `keybinds.py`) share one key and fire together by design: Superb Warfare's driving keys mirror
+W A S D, Immersive Engineering's magnet glove is a double tap of S, and Scholar's page delete and the trash slot's
+delete-all live in different screens.
+
 ## Limits
 
 A mod that reads the keyboard directly, instead of through its KeyMapping, is not covered; none is known yet. Item
