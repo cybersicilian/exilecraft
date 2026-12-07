@@ -19,7 +19,9 @@ import org.jetbrains.annotations.Nullable;
  * fuse. While one flies, a ring on the floor under it shows what its burst will hit; for the last {@code hold} ticks it
  * stops and the ring fills, so a player who keeps moving and then walks out of a full ring is never hit. The Foundry
  * Keeper's Whirligigs are these (docs/bosses/06 § Attacks); they are drawn in the boss's own server particles
- * ({@link Look}), with no entity or model, so they cost nothing to the client and nothing can hit them. The boss calls {@link #fling}, then
+ * ({@link Look}), with no entity or model, so they cost nothing to the client and no blow can hit them; but cold
+ * quenches one (#2054): a snowball, a splash of water, a frost bolt, or water or ice within {@link #QUENCH_REACH} of it
+ * ({@link ColdContact#near}) puts it out with a hiss before it bursts. The boss calls {@link #fling}, then
  * {@link #tick} every server tick, and hurts whoever {@link #covers} each burst point it gets back.
  */
 public final class Whirligigs {
@@ -30,13 +32,15 @@ public final class Whirligigs {
     private static final float SPIN = 0.7F;
     /** How far above and below the floor a body counts as under a burst. */
     private static final double BURST_HEIGHT = 3.5;
+    /** How close cold must come to a rotor to put it out (#2054). */
+    static final double QUENCH_REACH = 1.0;
 
     /**
      * The boss's own particles a rotor is drawn in: its blades' fire, its hub, the sparks it sheds and bursts into, the
-     * ring on the floor under it, and its burst's flash.
+     * ring on the floor under it, its burst's flash, and the steam it goes out in when cold quenches it.
      */
     public record Look(ParticleOptions blade, ParticleOptions hub, ParticleOptions sparks, ParticleOptions ring,
-            ParticleOptions flash) {
+            ParticleOptions flash, ParticleOptions steam) {
     }
 
     private static final class Rotor {
@@ -95,6 +99,11 @@ public final class Whirligigs {
         return rotors.size();
     }
 
+    /** Where rotor {@code i} is now (GameTests). */
+    Vec3 at(int i) {
+        return rotors.get(i).at;
+    }
+
     public void clear() {
         rotors.clear();
     }
@@ -116,6 +125,10 @@ public final class Whirligigs {
             r.age++;
             fly(level, r, floorY);
             Vec3 ground = new Vec3(r.at.x, floorY, r.at.z);
+            if (ColdContact.near(level, r.at, QUENCH_REACH)) {
+                quench(level, r.at); // cold on hot iron: it goes out with a hiss and never bursts
+                return true;
+            }
             if (r.age >= fuse) {
                 burst(level, r.at);
                 bursts.add(ground);
@@ -178,6 +191,12 @@ public final class Whirligigs {
             level.playSound(null, r.at.x, r.at.y, r.at.z, SoundEvents.FIREWORK_ROCKET_TWINKLE_FAR, SoundSource.HOSTILE,
                     1.0F, 1.6F - 0.6F * left);
         }
+    }
+
+    private void quench(ServerLevel level, Vec3 at) {
+        level.sendParticles(look.steam(), at.x, at.y, at.z, 12, 0.25, 0.2, 0.25, 0.03);
+        level.sendParticles(look.sparks(), at.x, at.y, at.z, 4, 0.1, 0.1, 0.1, 0.05);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, 1.2F, 1.4F);
     }
 
     private void burst(ServerLevel level, Vec3 at) {

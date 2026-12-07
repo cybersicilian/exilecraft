@@ -94,6 +94,29 @@ public final class KeeperShapesGameTest {
         helper.succeed();
     }
 
+    /** Cold quenches a rotor (#2054): a snowball in its way puts it out, and it never bursts. */
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "boss_keeper_shapes")
+    public static void keeperWhirligigColdQuenches(GameTestHelper helper) {
+        Whirligigs rotors = KeeperRanged.whirligigs();
+        Vec3 from = helper.absoluteVec(new Vec3(1.5, 4.0, 1.5));
+        rotors.fling(from, List.of(), 1, helper.getLevel().getRandom());
+        double floor = helper.absoluteVec(new Vec3(1.5, 2.0, 1.5)).y;
+        int bursts = 0;
+        for (int t = 1; t <= KeeperRanged.WHIRL_FUSE; t++) {
+            if (t == 20) {
+                Vec3 at = rotors.at(0);
+                net.minecraft.world.entity.projectile.Snowball ball =
+                        new net.minecraft.world.entity.projectile.Snowball(helper.getLevel(), at.x, at.y, at.z);
+                ball.setNoGravity(true);
+                helper.getLevel().addFreshEntity(ball);
+            }
+            bursts += rotors.tick(helper.getLevel(), floor).size();
+            if (t == 20) helper.assertTrue(rotors.size() == 0, "a snowball beside the rotor didn't put it out");
+        }
+        helper.assertTrue(bursts == 0, "a quenched rotor still burst");
+        helper.succeed();
+    }
+
     /** Its strings (KeeperCombos) read every distance out to the vault's reach, and the slop covers the clap's hole. */
     @GameTest(template = "empty", timeoutTicks = 20, batch = "boss_keeper_shapes")
     public static void keeperStringsReadEveryRange(GameTestHelper helper) {

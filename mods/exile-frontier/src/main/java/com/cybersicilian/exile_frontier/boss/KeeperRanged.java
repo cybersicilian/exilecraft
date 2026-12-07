@@ -76,7 +76,8 @@ final class KeeperRanged {
     static Whirligigs whirligigs() {
         BossParticles.Set fx = FoundryKeeperEntity.FX;
         return new Whirligigs(WHIRL_HOVER, WHIRL_SPEED, WHIRL_FUSE, WHIRL_HOLD, WHIRL_RADIUS,
-                new Whirligigs.Look(fx.get("flare"), fx.get("spark"), fx.get("star"), fx.get("mark"), fx.get("burst")));
+                new Whirligigs.Look(fx.get("flare"), fx.get("spark"), fx.get("star"), fx.get("mark"), fx.get("burst"),
+                        fx.get("steam")));
     }
 
     /** Whether the limb that makes {@code move} is still on it (a move begun before it broke lands only if so). */

@@ -7813,3 +7813,8 @@ Agent defaults made wiring the remaining importance 1-2 perks. Each changes play
 - **Biomass solids:** pellets are 2.5 MJ and powder 0.5 MJ, as the ledger has them. The mod's `biomassEfficiency` setting is read by nothing, so it stays at 1.0.
 - **The flare stack smokes 3 air a minute while it burns**, a step above the blaze burner's 2, because it wastes the gas outright.
 - **Vehicles:** Exploration is earned from finds, never from distance travelled, so a long flight pays only for what it discovers. Two pieces remain open: the borehead's Mining (#2608), and power in W and fuel per km on tooltips (#2607).
+
+## The Keeper's Whirligigs: cold quenches (2026-12-07, Ian, #2054)
+
+- **Decided (Ian, in chat: "Yes, cold quenches"):** cold quenches a rotor. A snowball, a thrown bottle of water, a frost bolt (the `exile_frontier:quenching` entity type tag), or a cold fluid or block (the quenching fluid and block tags) within 1 block of a rotor puts it out with a hiss before it bursts. Cold on hot iron is the fight's lever, so the counter is the same verb.
+- **Agent defaults:** rain does not quench a rotor, or a rainy fight would lose the attack. A projectile is spent on the rotor it quenches. The check is the general `ColdContact.near` (a point in the air), so other hot things without a body can use it.
