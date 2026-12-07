@@ -70,6 +70,29 @@ final class LineExport {
         return new Builder(v, nodes, time).build();
     }
 
+    /**
+     * The stores of an exported {@code line} at its own {@code places}, for the belts that touch it ({@link LineBelts},
+     * #2400): a store the line has is found by its id, one it lacks (a good the container holds none of yet) is added.
+     * A place that is not the line's gives none.
+     */
+    static LineBelts.Stores stores(View v, FactoryLine line, List<GlobalPos> places) {
+        Builder b = new Builder(v, line);
+        Set<GlobalPos> own = new LinkedHashSet<>(places);
+        return new LineBelts.Stores() {
+            @Override public @Nullable Integer from(GlobalPos place, ResourceLocation good) {
+                return own.contains(place) ? b.output(place, good) : null;
+            }
+
+            @Override public @Nullable Integer to(GlobalPos place, ResourceLocation good) {
+                return own.contains(place) ? b.input(place, good) : null;
+            }
+
+            @Override public @Nullable Integer energy(GlobalPos place) {
+                return own.contains(place) ? b.energy(place) : null;
+            }
+        };
+    }
+
     /** Each line's nodes (downstream first) by the line's id, lines on one power network together. */
     static Map<String, List<Object>> groups(View v, List<Object> order, Map<Object, Integer> lineOf) {
         Map<Object, Integer> merged = new LinkedHashMap<>();
@@ -198,6 +221,42 @@ final class LineExport {
             this.v = v;
             this.nodes = nodes;
             this.line = new FactoryLine(LineExport.lineId(nodes), time);
+        }
+
+        /** Over a line already exported, to find (or add) its stores at its places ({@link #stores}). */
+        Builder(View v, FactoryLine line) {
+            this.v = v;
+            this.nodes = List.of();
+            this.line = line;
+            for (int i = 0; i < line.stores.size(); i++) index.put(line.stores.get(i).id, i);
+        }
+
+        /** The store a node gives {@code good} out of: a container's, a machine's output, a producer's buffer. */
+        @Nullable Integer output(GlobalPos p, ResourceLocation good) {
+            String at = where(p);
+            Container c = v.containers().get(p);
+            if (c != null) return store("container:" + at + ":" + good, good(good), c.countOf(good), c.countOf(good) + c.roomFor(good), true);
+            Machine m = v.machines().get(p);
+            if (m != null) {
+                List<RecipeIngredient> outs = m.getRecipe().outputs();
+                for (int i = 0; i < outs.size(); i++) {
+                    if (outs.get(i).itemId().equals(good)) {
+                        return store("machine out " + i + ":" + at, good(good), m.getOutputAmount(i), m.getOutputCapacity(i), true);
+                    }
+                }
+                return null;
+            }
+            Producer pr = v.producers().get(p);
+            if (pr != null && good.equals(pr.getItemId())) {
+                return store("producer:" + at, good(good), pr.getBufferedCount(), pr.getBufferCapacity(), true);
+            }
+            return null;
+        }
+
+        /** The grid store already in the line for the power network at {@code p}, or null. */
+        @Nullable Integer energy(GlobalPos p) {
+            PowerNetwork net = v.grid().networkOf(p);
+            return index.get("grid:" + (net != null ? net.getId().toString() : where(p)));
         }
 
         FactoryLine build() {

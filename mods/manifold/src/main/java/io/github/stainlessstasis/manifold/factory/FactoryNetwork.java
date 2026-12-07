@@ -699,6 +699,11 @@ public class FactoryNetwork extends SavedData {
         return handOff;
     }
 
+    /** The stores of a suspended line's data at its places, for the belts touching it ({@link LineBelts}, #2400). */
+    LineBelts.Stores beltStores(FactoryLine line, List<GlobalPos> places) {
+        return LineExport.stores(view(), line, places);
+    }
+
     /** Every place each line occupies (its components' blocks and its belts), by line id. */
     Map<String, List<GlobalPos>> linePlaces() {
         Map<String, List<GlobalPos>> out = new LinkedHashMap<>();

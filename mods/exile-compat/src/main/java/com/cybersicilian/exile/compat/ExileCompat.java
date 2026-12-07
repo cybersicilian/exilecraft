@@ -27,6 +27,7 @@ public final class ExileCompat {
                     com.cybersicilian.exile.compat.manifold.ManifoldKeeper.start(e.getServer()));
             NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
                     com.cybersicilian.exile.compat.manifold.ManifoldKeeper.stop());
+            if (net.neoforged.fml.ModList.get().isLoaded("create")) com.cybersicilian.exile.compat.manifold.ManifoldBelts.install(); // #2400
         }
         if (CompatPatch.MANIFOLD_PACE.active()) com.cybersicilian.exile.compat.manifold.ManifoldPace.install();
         if (CompatPatch.ONE_DODGE.active()) {

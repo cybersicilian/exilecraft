@@ -4,9 +4,11 @@ import com.cybersicilian.exile.rules.sim.SpacetimeLink;
 import com.cybersicilian.exile_core.sim.SimSetup;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.google.gson.reflect.TypeToken;
 import io.github.stainlessstasis.manifold.factory.LineHandOff;
 import io.github.stainlessstasis.manifold.factory.LineHandOff.Handed;
 import io.github.stainlessstasis.manifold.factory.LineHandOff.Taken;
+import io.github.stainlessstasis.manifold.rules.FactoryBelt;
 import io.github.stainlessstasis.manifold.rules.FactoryLine;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTestServer;
@@ -120,7 +122,23 @@ public final class ManifoldKeeper implements LineHandOff.Keeper {
             line.stores.add(new FactoryLine.Store(String.valueOf(s.get("store")), String.valueOf(s.get("good")),
                     num(s.get("amount")).doubleValue(), num(s.get("capacity")).doubleValue(), Boolean.TRUE.equals(s.get("whole"))));
         }
+        List<Map<String, Object>> belts = l.rows("factory_belt WHERE line = " + num(lines.get(0).get("id")).longValue());
+        belts.sort((a, b) -> Long.compare(num(a.get("index")).longValue(), num(b.get("index")).longValue()));
+        for (Map<String, Object> b : belts) line.belts.add(belt(b)); // their cargo as the engine left it (#2400)
         return new Taken(line, false);
+    }
+
+    private static final java.lang.reflect.Type LANES = new TypeToken<List<FactoryBelt.Lane>>() {}.getType();
+
+    /** A {@code factory_belt} row: its body, drive and lanes are JSON text. */
+    private static FactoryBelt belt(Map<String, Object> row) {
+        FactoryBelt.Drive drive = GSON.fromJson(String.valueOf(row.get("drive")), FactoryBelt.Drive.class);
+        FactoryBelt belt = new FactoryBelt(String.valueOf(row.get("belt")), num(row.get("length")).intValue(),
+                GSON.fromJson(String.valueOf(row.get("body")), String.class), drive);
+        List<FactoryBelt.Lane> lanes = GSON.fromJson(String.valueOf(row.get("lanes")), LANES);
+        if (lanes != null) belt.lanes.addAll(lanes);
+        belt.dark = num(row.get("dark")).longValue();
+        return belt;
     }
 
     /** Thrown when there is no identity yet: the economy has not pushed this world. */

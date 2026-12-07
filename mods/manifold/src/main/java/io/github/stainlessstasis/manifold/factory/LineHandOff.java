@@ -77,17 +77,18 @@ public final class LineHandOff {
             if (seq != null) {
                 if (near || unsure.contains(id)) take(k, n, id, seq);
             } else if (!near && !n.isSuspended(id) && now >= waitUntil.getOrDefault(id, Long.MIN_VALUE)) {
-                hand(k, n, id, Math.max(now, 1), e.getValue().getFirst(), now);
+                hand(k, n, id, Math.max(now, 1), e.getValue(), now, loaded);
             }
         }
     }
 
-    private void hand(Keeper k, FactoryNetwork n, String id, long seq, GlobalPos at, long now) {
+    private void hand(Keeper k, FactoryNetwork n, String id, long seq, List<GlobalPos> places, long now, Predicate<GlobalPos> loaded) {
         FactoryLine data = n.suspend(id, now);
         if (data == null) return;
+        LineBelts.measure(n, id, places, data, loaded); // the belts touching it go with it (#2400)
         held.put(id, seq);
         pending.add(id);
-        k.hand(id, seq, at, data, handed -> {
+        k.hand(id, seq, places.getFirst(), data, handed -> {
             pending.remove(id);
             switch (handed) {
                 case HELD -> waitUntil.remove(id);
@@ -110,6 +111,7 @@ public final class LineHandOff {
             held.remove(id);
             unsure.remove(id);
             n.resume(id, taken.line());
+            if (taken.line() != null) LineBelts.restore(id, taken.line()); // their cargo as the keeper left it (#2400)
             n.setDirty();
         });
     }

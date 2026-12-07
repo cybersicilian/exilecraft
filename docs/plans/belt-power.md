@@ -117,6 +117,14 @@ For the belt-spike session (#2369), which models the belt in `factory::Line`:
 - **When the beam is lost while unloaded,** the span's cargo is lost as in the collapse. The rule is the same loaded or not (cut-invariance).
 - **Power comes from the grid it names.** The engine never converts between grids except through the existing converters (motor 85%, receiver 75%).
 
+The game side of the hand-over (#2400) works like this:
+- Manifold's `LineBelts` hook lets a gauge add belts to a line as it is handed over, and restore them when the line comes back. The gauge is Exile Compat's `ManifoldBelts`.
+- Each Create belt is frozen as its chunk unloads, with its length, body, shaft RPM, direction and stacks.
+- It goes with a line when it carries one good and both its ends touch that line: its head touches a store that gives the good, its tail one that takes it.
+- At take-back, the stacks the engine left are put back where they stand.
+- A belt that does not qualify stays where it is, as it stood.
+- The pulleys and the Lumen add their own drive kinds when their blocks land: the drive pulley `wire`, the beam pulley `beam`, the Lumen `lens`. The data shape is already in `FactoryBelt.Drive`.
+
 ## Ledger
 
 Satiscraftory's `belt_mk1`-`belt_mk3` (Acts 7-9) are cut and replaced by the drive pulley (Act 3), the beam pulley (Act 7) and the Lumen Lens (Act 9). The belt-spike session writes that ledger plan in #2369. The rows move when the blocks land.
@@ -130,3 +138,4 @@ Satiscraftory's `belt_mk1`-`belt_mk3` (Acts 7-9) are cut and replaced by the dri
 | Mk2 beam pulley | #2386 |
 | Mk3 the Lumen | #2419 |
 | The engine's drives and the Lumen span | #2369 (the belt spike) |
+| Belts handed over with their line and taken back | #2400 |

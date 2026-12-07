@@ -64,6 +64,8 @@ public final class FactoryLine {
     public long time;
     public List<Stage> stages = new ArrayList<>();
     public List<Store> stores = new ArrayList<>();
+    /** The belts touching the line, measured at hand-over ({@link FactoryBelt}, #2400); {@link #step} leaves them be. */
+    public List<FactoryBelt> belts = new ArrayList<>();
 
     public FactoryLine(String id, long time) {
         this.id = id;
