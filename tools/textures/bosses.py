@@ -47,6 +47,7 @@ BOSSES["ooze_regent"] = ["ooze_regent", "gel_cork"]
 BOSSES["vohr_ym_terat"] = ["vohr_ym_terat"]
 BOSSES["concord_engine"] = ["concord_engine"]  # the three Act 9 hangar engines coupled (plan 25)
 BOSSES["selenarch"] = ["selenarch"]  # Act 9's own boss on the Moon (plan 26)
+BOSSES["thrummother"] = ["thrummother", "thrummother_drone"]  # Act 2's side boss, the hive queen (plan 04)
 # model: its other skins, the same UVs painted with materials swapped (``<model>_<variant>.png`` and its glowmask), for a
 # boss whose look follows where it rose: the Ooze Regent and its corks in earth slime on an earth slime island.
 VARIANTS: dict[str, dict[str, dict[str, str]]] = {"ooze_regent": {"earth": {"sky_slime": "earth_slime"}},

@@ -1162,5 +1162,19 @@
   ]},
   "charges_02": {"grid": [2, 2], "cells": [
     {"exile_core:item/explosive/magma_bomb": ["stone", "ember", "rope"]}
+  ]},
+  "act1_4_bosses": {"grid": [4, 3], "cells": [
+    {"exile_frontier:item/gearwork_heart": ["brass", "resonance", "foliage"]},
+    {"exile_frontier:item/verdigris_scrapings": ["verdigris", "copper"]},
+    {"exile_frontier:item/mossback_plating": ["brass", "foliage", "andesite"]},
+    {"exile_frontier:item/sounding_weight": ["copper", "rope"]},
+    {"exile_frontier:item/regents_nucleus": ["sky_slime", "ultramarine", "resonance"]},
+    {"exile_frontier:item/crystal_crown": ["sky_slime", "glass"]},
+    {"exile_frontier:item/uncapping_knife": ["brass", "wood", "gold"]},
+    {"exile_frontier:item/royal_comb": ["beeswax", "honey", "resonance"]},
+    {"exile_frontier:item/amberwax": ["honey", "beeswax"]},
+    {"exile_frontier:item/propolis": ["bee_chitin", "honey"]},
+    {"exile_frontier:item/royal_stinger": ["bee_chitin", "honey"]},
+    {"exile_frontier:item/cogvine": ["foliage", "copper"]}
   ]}
 }
