@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.mossback;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.List;
@@ -103,7 +104,7 @@ public final class MossbackGameTest {
             Vec3 at = Vec3.atBottomCenterOf(floor);
             AABB around = new AABB(at, at).inflate(32.0);
             ChunkPos centre = new ChunkPos(floor);
-            force(level, centre, true);
+            ChunkHold hold = ChunkHold.around(level, centre, 2);
             BlockPos pier = floor.offset(0, 0, AHEAD);
             for (int dx = -1; dx <= 1; dx++) {
                 for (int y = 0; y < 3; y++) level.setBlock(pier.offset(dx, y, 0), column, Block.UPDATE_ALL);
@@ -118,7 +119,7 @@ public final class MossbackGameTest {
                 for (int dx = -1; dx <= 1; dx++) {
                     for (int y = -1; y < 3; y++) level.setBlock(pier.offset(dx, y, 0), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
                 }
-                force(level, centre, false);
+                hold.release();
             });
             return new Shrine(helper, level, around, floor, pier);
         }
@@ -157,10 +158,5 @@ public final class MossbackGameTest {
             return n;
         }
 
-        private static void force(ServerLevel level, ChunkPos centre, boolean forced) {
-            for (int dx = -2; dx <= 2; dx++) {
-                for (int dz = -2; dz <= 2; dz++) level.setChunkForced(centre.x + dx, centre.z + dz, forced);
-            }
-        }
     }
 }

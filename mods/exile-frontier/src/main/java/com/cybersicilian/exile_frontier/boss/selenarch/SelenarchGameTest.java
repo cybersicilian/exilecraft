@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss.selenarch;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.Heft;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.List;
@@ -23,7 +24,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * {@link SelenarchFall#RETURN_TELL} ticks ahead.
  *
  * <p>Each test is a batch of its own and waits for what it needs (the ram on its feet, the fall landed). The ram and the
- * forced chunks are cleared when it ends ({@link TestEnd}). No player is near, so it starts no blow of its own.
+ * held chunks ({@link ChunkHold}) are let go when it ends ({@link TestEnd}). No player is near, so it starts no blow of its own.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -109,7 +110,7 @@ public final class SelenarchGameTest {
             Vec3 at = Vec3.atBottomCenterOf(floor);
             AABB around = new AABB(at, at).inflate(48.0);
             ChunkPos centre = new ChunkPos(floor);
-            force(level, centre, true);
+            ChunkHold hold = ChunkHold.around(level, centre, 2);
             SelenarchEntity ram = FrontierRegistries.SELENARCH.get().create(level);
             helper.assertTrue(ram != null, "no Selenarch made");
             ram.moveTo(at.x, at.y + above, at.z, 0.0F, 0.0F);
@@ -117,7 +118,7 @@ public final class SelenarchGameTest {
             level.addFreshEntity(ram);
             TestEnd.then(helper, () -> {
                 level.getEntitiesOfClass(SelenarchEntity.class, around).forEach(Entity::discard);
-                force(level, centre, false);
+                hold.release();
             });
             return new Shelf(helper, level, around);
         }
@@ -148,10 +149,5 @@ public final class SelenarchGameTest {
             ram.setDeltaMovement(Vec3.ZERO);
         }
 
-        private static void force(ServerLevel level, ChunkPos centre, boolean forced) {
-            for (int dx = -2; dx <= 2; dx++) {
-                for (int dz = -2; dz <= 2; dz++) level.setChunkForced(centre.x + dx, centre.z + dz, forced);
-            }
-        }
     }
 }

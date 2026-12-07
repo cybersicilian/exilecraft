@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFinisher.State;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
@@ -10,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestSequence;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -22,7 +22,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * (stepping out, healing over the line, a hard hit, the gripping part broken, its verb). Each test is a batch of its
  * own and waits for the Regent's first tick, which builds its hitboxes; each passing test takes its Regent and
  * player away again. Its floor's chunks are held while it runs: the GameTest server has no real players, so only
- * forced chunks are sure to tick entities (#2090).
+ * held chunks are sure to tick entities (#2090; held by {@link ChunkHold}, #2643).
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -38,19 +38,13 @@ public final class BossFinisherGameTest {
         }
         ChunkPos from = new ChunkPos(helper.absolutePos(new BlockPos(-6, 1, -6)));
         ChunkPos to = new ChunkPos(helper.absolutePos(new BlockPos(8, 1, 12)));
-        force(helper.getLevel(), from, to, true);
+        ChunkHold floor = ChunkHold.box(helper.getLevel(), from, to);
         SlagRegentEntity regent = helper.spawn(FrontierRegistries.SLAG_REGENT.get(), new BlockPos(1, 2, 1));
         TestEnd.then(helper, () -> {
             regent.discard();
-            force(helper.getLevel(), from, to, false);
+            floor.release();
         });
         return regent;
-    }
-
-    private static void force(ServerLevel level, ChunkPos a, ChunkPos b, boolean forced) {
-        for (int x = Math.min(a.x, b.x); x <= Math.max(a.x, b.x); x++) {
-            for (int z = Math.min(a.z, b.z); z <= Math.max(a.z, b.z); z++) level.setChunkForced(x, z, forced);
-        }
     }
 
     /** A player at the middle of the Regent's grip ring, at a fifth of their health. */

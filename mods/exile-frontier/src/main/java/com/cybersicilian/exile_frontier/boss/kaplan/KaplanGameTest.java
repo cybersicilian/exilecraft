@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.kaplan;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.kaplan.KaplanEntity.Mode;
 import com.cybersicilian.exile_frontier.boss.kaplan.SpanBays.Bay;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
@@ -35,7 +36,7 @@ import java.util.List;
  * two bays re-lays the oldest gap.
  *
  * <p>Each test is a batch of its own (a Span is 31 by 67 blocks) and waits for what it needs rather than counting
- * ticks where it can. He, his keys, the player, the laid timber and the forced chunks are cleared when it ends.
+ * ticks where it can. He, his keys, the player, the laid timber and the held chunks ({@link ChunkHold}) are cleared when it ends.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -203,7 +204,7 @@ public final class KaplanGameTest {
             BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
             // The Span runs 5 to 71 blocks north of its origin: this puts the test's spot under its middle bays.
             KaplanArena arena = new KaplanArena(at.offset(0, 0, 40));
-            force(level, arena, true);
+            ChunkHold hold = hold(level, arena);
             lay(level, arena, DECK, BEARER);
             KaplanEntity him = FrontierRegistries.KAPLAN.get().create(level);
             helper.assertTrue(him != null, "no Kaplan made");
@@ -221,7 +222,7 @@ public final class KaplanGameTest {
                 TestPlayers.remove(player);
                 BlockState air = Blocks.AIR.defaultBlockState();
                 lay(level, arena, air, air);
-                force(level, arena, false);
+                hold.release();
             });
             return new Span(helper, level, arena, him, player);
         }
@@ -283,13 +284,12 @@ public final class KaplanGameTest {
             }
         }
 
-        private static void force(ServerLevel level, KaplanArena arena, boolean forced) {
+        /** Holds the Span's chunks, with 8 blocks to spare on each side, for the test. */
+        private static ChunkHold hold(ServerLevel level, KaplanArena arena) {
             BlockPos o = arena.origin();
             ChunkPos from = new ChunkPos(o.offset(-KaplanArena.SPAN_HALF - 8, 0, KaplanArena.bayNorth(KaplanArena.KINGS_BAY) - 4));
             ChunkPos to = new ChunkPos(o.offset(KaplanArena.SPAN_HALF + 8, 0, 2));
-            for (int cx = from.x; cx <= to.x; cx++) {
-                for (int cz = from.z; cz <= to.z; cz++) level.setChunkForced(cx, cz, forced);
-            }
+            return ChunkHold.box(level, from, to);
         }
     }
 }

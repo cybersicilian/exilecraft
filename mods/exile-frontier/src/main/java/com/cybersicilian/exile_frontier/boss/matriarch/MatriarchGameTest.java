@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.matriarch;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFinisher;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Mode;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
@@ -32,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
  * dropping a second time.
  *
  * <p>Each test is a batch of its own, and waits for what it needs (the web strung, her hold on it) rather than
- * counting ticks. She, her pegs and shards, the player and the forced chunks are cleared when it ends ({@link TestEnd}).
+ * counting ticks. She, her pegs and shards, the player and the held chunks ({@link ChunkHold}) are let go when it ends ({@link TestEnd}).
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -206,7 +207,7 @@ public final class MatriarchGameTest {
             TestPlayer player = TestPlayers.spawn(helper, at.add(14, 0, 14), name + "_player");
             AABB around = new AABB(at, at).inflate(48.0);
             ChunkPos centre = new ChunkPos(BlockPos.containing(at));
-            force(level, centre, true);
+            ChunkHold hold = ChunkHold.around(level, centre, 2);
             SplinterMatriarchEntity her = FrontierRegistries.SPLINTER_MATRIARCH.get().create(level);
             helper.assertTrue(her != null, "no Splinter Matriarch made");
             her.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
@@ -217,7 +218,7 @@ public final class MatriarchGameTest {
                 level.getEntitiesOfClass(MatriarchShard.class, around).forEach(Entity::discard);
                 level.getEntitiesOfClass(SplinterEntity.class, around).forEach(Entity::discard);
                 TestPlayers.remove(player);
-                force(level, centre, false);
+                hold.release();
             });
             return new Hollow(helper, level, player, around);
         }
@@ -265,10 +266,5 @@ public final class MatriarchGameTest {
             return before - her.getHealth();
         }
 
-        private static void force(ServerLevel level, ChunkPos centre, boolean forced) {
-            for (int dx = -2; dx <= 2; dx++) {
-                for (int dz = -2; dz <= 2; dz++) level.setChunkForced(centre.x + dx, centre.z + dz, forced);
-            }
-        }
     }
 }
