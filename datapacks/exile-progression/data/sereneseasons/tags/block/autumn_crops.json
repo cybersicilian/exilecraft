@@ -340,6 +340,10 @@
     {
       "id": "pamhc2crops:pamzucchinicrop",
       "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcloudberrycrop",
+      "required": false
     }
   ]
 }

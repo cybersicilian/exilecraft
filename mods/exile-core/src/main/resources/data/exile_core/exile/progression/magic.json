@@ -26,7 +26,7 @@
     {
       "id": "create_enchantment_industry:blaze_enchanter",
       "act": 4,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 22,
       "station": "exile:workbench"
@@ -34,7 +34,7 @@
     {
       "id": "create_enchantment_industry:blaze_forger",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 30,
       "station": "exile:engineering_bench"
@@ -1403,7 +1403,7 @@
     {
       "id": "irons_spellbooks:arcane_essence",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "irons_spellbooks:arcane_ingot",
@@ -1543,7 +1543,7 @@
     {
       "id": "irons_spellbooks:blood_cauldron",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "irons_spellbooks:blood_rune",
@@ -1613,8 +1613,8 @@
     },
     {
       "id": "irons_spellbooks:casters_tea",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:chained_book",
@@ -2088,8 +2088,8 @@
     },
     {
       "id": "irons_spellbooks:evasion_elixir",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:evocation_rune",
@@ -2141,8 +2141,8 @@
     },
     {
       "id": "irons_spellbooks:fire_ale",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:fire_cloth",
@@ -2260,23 +2260,23 @@
     },
     {
       "id": "irons_spellbooks:greater_evasion_elixir",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:greater_healing_potion",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:greater_invisibility_elixir",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:greater_oakskin_elixir",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:grimy_tiles",
@@ -2398,8 +2398,8 @@
     },
     {
       "id": "irons_spellbooks:invisibility_elixir",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:invisibility_ring",
@@ -2598,8 +2598,8 @@
     },
     {
       "id": "irons_spellbooks:oakskin_elixir",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:obsidian_katana",

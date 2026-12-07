@@ -170,7 +170,7 @@
    "act": 1,
    "side": true,
    "boss": "The Ooze Regent",
-   "status": "drafted (#55)",
+   "status": "slice 1 built, uncompiled (#2579)",
    "verb": "Go inside: dive into the gel to strike its nucleus, out before it clenches",
    "model": "A sky-blue drop of gel round a living nucleus, crystal-crowned, 4 blocks"
   },
@@ -188,7 +188,7 @@
    "act": 2,
    "side": true,
    "boss": "The Thrummother",
-   "status": "drafted (#53)",
+   "status": "slice 1 built, uncompiled (#2580, #2581)",
    "verb": "Read her dance: spoke and buzz count say where the swarm lands",
    "model": "Comb-crusted queen bee, 5.4 blocks long"
   },
@@ -197,7 +197,7 @@
    "act": 3,
    "side": false,
    "boss": "The Mossback Engine",
-   "status": "drafted (#13); model built",
+   "status": "slice 1 built, uncompiled (#2297, #2578)",
    "verb": "Lead its burrow: plough out the cogvines and break it on the piers' footings",
    "model": "Create-cased brass pill bug, 6.1 blocks, that curls into a drill wheel and tunnels"
   },
@@ -487,8 +487,8 @@
   {
    "act": 7,
    "label": "7 The Wither",
-   "Melee (and Sentinel)": "◇ Starsteel spends Resonance",
-   "Ranged (and Trapper, Rogue)": "✚ Wireless resupply",
+   "Melee (and Sentinel)": "◇ Starsteel spends Resonance; ✚ Flail",
+   "Ranged (and Trapper, Rogue)": "✚ Repeater; ✚ Wireless resupply",
    "Magic (and Healer)": "◇ legendary ink, Starcharm; trophy ✚ Starheart focus (Healer)",
    "Summoning (and Bard)": "◇ Stone warden (it taunts: Summoning's guard); ◇ Storm coil sentry (act set here)"
   },
@@ -30897,7 +30897,19 @@
     "gate": "Foundry Keeper; obsidian",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Dress stone in bulk: a stoneworks yard, a crusher bed, saw and mason tables driven by rotation, cuts rubble into bricks, polished stone or tiles by the stack for towns and roads.",
+      "materials": [],
+      "gate": "A bed, a mechanical saw and two mason tables on an andesite-casing frame, a shaft behind the saw, struck with any hammer",
+      "by": [
+       "minecraft:building",
+       "create:kinetics"
+      ],
+      "status": "wired",
+      "issue": "#2358"
+     }
+    ]
    },
    "5": {
     "verb": "Build in the sky: skyroot and holystone are the Aether's palette, swet balls spread grass over bare dirt, and ambrosium torches are the only light that burns there.",
@@ -31659,6 +31671,30 @@
       ],
       "status": "built",
       "notes": "The finds stay the early road (rule 5); the lab is the endless one. Its GameTests are #1527."
+     },
+     {
+      "verb": "Tune the spoil by lens: the Deep Bore, a tower fed by an Enderic Laser's beam, brings up rubble mixed with the ore its lens gem marks (hematite iron, malachite copper, pyrite gold), or water through an opal; less and more mixed than Oritech's deep drill.",
+      "materials": [],
+      "gate": "A 3x3 tower 4 high: girder legs, brass casing, a Create drill, a glass lens and a laser port, struck with any hammer; a beam on the port",
+      "by": [
+       "oritech:power",
+       "oritech:deep_drill"
+      ],
+      "status": "wired",
+      "issue": "#2347"
+     },
+     {
+      "verb": "Cure plantation latex into plastic: a formed latex works sets tapped latex with water in its coagulation tank, dries the batches on its racks and presses them into plastic sheets, a second road to plastic beside the oil refinery.",
+      "materials": [
+       "rubber"
+      ],
+      "gate": "A casing line with a cauldron tank, fence racks, a Create press over a depot, a water tank and two barrels, struck with any hammer; latex from rubber taps",
+      "by": [
+       "exile_core:stations",
+       "oritech:power"
+      ],
+      "status": "wired",
+      "issue": "#2351"
      }
     ]
    },
@@ -31875,7 +31911,21 @@
     "gate": "Foundry Keeper (Act 4): blazes in the Nether",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Make gas from rot: a sealed iron biogas digester turns night soil, rot and scraps into methane in its dome for burners and engines, and its sludge into bone meal.",
+      "materials": [
+       "iron"
+      ],
+      "gate": "A 3x3x4 iron tank with a barrel hatch, a Create fluid tank dome and a barrel outlet, struck with any hammer",
+      "by": [
+       "create:fluids",
+       "chemlib:elements"
+      ],
+      "status": "wired",
+      "issue": "#2356"
+     }
+    ]
    },
    "5": {
     "verb": "Burn where fire won't: in the Aether every flame is snuffed, so ambrosium is the one light and fuel there (ambrosium torches, the Incubator).",
@@ -32003,7 +32053,19 @@
     "gate": "Mossback Engine; bronze",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Take a herd's produce without slaughter: a milking parlour, a stall row with feeding troughs, a pail rack and a creep gate, milks, clips and gathers eggs from the animals that ate today and puts the young out.",
+      "materials": [],
+      "gate": "A stall row with three feeding troughs, a barrel rack and a fence gate, struck with any hammer",
+      "by": [
+       "minecraft:farming",
+       "animal_feeding_trough:trough"
+      ],
+      "status": "wired",
+      "issue": "#2350"
+     }
+    ]
    },
    "4": {
     "verb": "Trade with a people below: the Stoneborn barter with travellers who keep the peace, in regalium, the Undergarden's only market.",
@@ -32013,7 +32075,19 @@
     "gate": "Foundry Keeper; the Undergarden",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Slaughter penned livestock in bulk: an abattoir, a killing floor with a hook rail and cutting tables, kills adult livestock on its floor and dresses out meat, hide, bone and fat, with no XP.",
+      "materials": [],
+      "gate": "A 3x3 killing floor penned in iron bars, with cutting boards, a barrel bin, a chain hook rail and an iron post, struck with any hammer",
+      "by": [
+       "minecraft:farming",
+       "exile_core:food"
+      ],
+      "status": "wired",
+      "issue": "#2352"
+     }
+    ]
    },
    "5": {
     "verb": "Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads.",
@@ -32031,7 +32105,19 @@
     "gate": "The Warden",
     "status": "built",
     "issue": "#1074",
-    "also": null
+    "also": [
+     {
+      "verb": "Reap and resow a plot: a field gantry on girder rails over a fenced plot, driven by rotation, reaps each ripe row and resows it from its own seed as it rolls along.",
+      "materials": [],
+      "gate": "A plot 5 wide and 5, 9 or 13 long, girder rails, a shaft, a brass-casing head and a barrel, struck with any hammer",
+      "by": [
+       "minecraft:farming",
+       "create:kinetics"
+      ],
+      "status": "wired",
+      "issue": "#2353"
+     }
+    ]
    },
    "7": {
     "verb": "Grow ore on farmland: essence seeds raise materials as crops, the first renewable source a farm can be.",
@@ -32055,7 +32141,19 @@
     "gate": "Second wave; the Moon",
     "status": "wired",
     "issue": "#1075",
-    "also": null
+    "also": [
+     {
+      "verb": "Reclaim waste on the Moon: a reclaimer, a glass settling tank, a composter drum and a press, settles sewage into water and presses scraps and the biogas digester's sludge into fertiliser or soil for the Hydroponic Bay.",
+      "materials": [],
+      "gate": "A settling tank, composter drum, press and barrels on an iron frame, struck with any hammer",
+      "by": [
+       "exile_core:food",
+       "create:fluids"
+      ],
+      "status": "wired",
+      "issue": "#2349"
+     }
+    ]
    },
    "10": {
     "verb": "Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear.",
@@ -32095,7 +32193,19 @@
     "gate": "Splinter Matriarch; the precision mechanism",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Store a harvest in bulk: a timber grain silo, formed with a hammer, holds one grain by the thousand, sealed from rot, read on a gauge outside.",
+      "materials": [],
+      "gate": "A 5x5 tower 5 to 9 high with a roof hatch and a base chute, struck with any hammer",
+      "by": [
+       "exile_core:food",
+       "exile_core:stockpiles"
+      ],
+      "status": "wired",
+      "issue": "#2355"
+     }
+    ]
    },
    "3": {
     "verb": "Compact as you store: a Resonium drawer wall packs ingots into blocks, and its controller makes the whole wall one stockpile that crafting reaches.",
@@ -32203,7 +32313,19 @@
     "gate": "Cooking 10; the Splinter Matriarch",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Trap a river: a fish weir of stakes across running water funnels the river's fish into a basket while you are away.",
+      "materials": [],
+      "gate": "A V of stakes and a basket set across flowing water, struck with any hammer",
+      "by": [
+       "tide:fishing",
+       "exile_core:food"
+      ],
+      "status": "wired",
+      "issue": "#2354"
+     }
+    ]
    },
    "3": {
     "verb": "Cook by machine: Create mixers make soups as fluids, spouts bowl them, and sequenced assembly builds dishes, so one kitchen feeds a town.",
@@ -32211,7 +32333,19 @@
     "gate": "Mossback Engine; Cooking 15 and Create's Act 3 machines",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Hold a climate: a formed greenhouse of glass on a stove keeps its beds warm through frost and out of season, its cistern waters the soil, and the same house takes grow lights (Act 6) and an iron door with a fan (Act 7).",
+      "materials": [],
+      "gate": "A glass house on a base ring with a smoker or stove, a door, a trapdoor vent and a cauldron cistern, struck with any hammer",
+      "by": [
+       "exile_core:food",
+       "exile_core:climate"
+      ],
+      "status": "wired",
+      "issue": "#2381"
+     }
+    ]
    },
    "4": {
     "verb": "Eat the Nether: the far cuisine cooks sepia fungus, crimson tusk and soul roots, the only dishes from Nether flora.",
@@ -32265,7 +32399,19 @@
     "gate": "Engineering 65; the implant table in a clean room",
     "status": "wired",
     "issue": "#942",
-    "also": null
+    "also": [
+     {
+      "verb": "Grow food with no soil on the Moon: hydroponic trays fitted into a formed greenhouse sealed in vacuum hold crops with no farmland, dosed with water and the reclaimer's fertiliser by its nutrient loop.",
+      "materials": [],
+      "gate": "A formed greenhouse sealed in vacuum; trays of plastic and a fluid pipe",
+      "by": [
+       "rocketnautics:space",
+       "exile_core:food"
+      ],
+      "status": "wired",
+      "issue": "#2348"
+     }
+    ]
    },
    "10": {
     "verb": "Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes.",
@@ -32275,7 +32421,19 @@
     "gate": "Each Reach's tech gate",
     "status": "designed",
     "issue": "#1076",
-    "also": null
+    "also": [
+     {
+      "verb": "Grow a creature from a genome: a formed cloning vat fed by a laser reads a netted critter or a gene swab wiped on livestock, and grows it again from biomass, a baby in the vat.",
+      "materials": [],
+      "gate": "A quartz-framed glass vat with a gene reader, a feed barrel and a door, struck with any hammer; an Enderic Laser on its roof port; bio-pellets",
+      "by": [
+       "exile_core:food",
+       "oritech:power"
+      ],
+      "status": "wired",
+      "issue": "#2360"
+     }
+    ]
    }
   }
  },
@@ -32580,14 +32738,14 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25043,
+   "rows": 25143,
    "byChange": {
-    "keep": 11638,
+    "keep": 11741,
     "loot": 529,
-    "cut": 5795,
+    "cut": 5805,
     "hide": 2378,
-    "hook": 657,
-    "merge": 1158,
+    "hook": 610,
+    "merge": 1192,
     "retag": 50,
     "recipe": 1731,
     "config": 86,
@@ -32596,8 +32754,8 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2375,
-     "hook": 78,
+     "keep": 2405,
+     "hook": 67,
      "merge": 243,
      "hide": 410,
      "recipe": 420,
@@ -32611,8 +32769,8 @@
     "2": {
      "loot": 67,
      "merge": 98,
-     "keep": 1212,
-     "hook": 52,
+     "keep": 1217,
+     "hook": 41,
      "recipe": 117,
      "hide": 44,
      "worldgen": 19,
@@ -32625,9 +32783,9 @@
      "loot": 140,
      "merge": 100,
      "recipe": 211,
-     "keep": 1001,
+     "keep": 1007,
      "worldgen": 17,
-     "hook": 41,
+     "hook": 39,
      "cut": 5,
      "hide": 94,
      "gate": 115,
@@ -32636,14 +32794,14 @@
     },
     "5": {
      "loot": 81,
-     "keep": 713,
+     "keep": 725,
      "hide": 172,
      "retag": 3,
      "recipe": 88,
      "config": 13,
      "merge": 47,
      "gate": 84,
-     "hook": 46,
+     "hook": 40,
      "worldgen": 21
     },
     "8": {
@@ -32660,13 +32818,13 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5753
+     "cut": 5763
     },
     "0": {
      "hide": 1104,
-     "hook": 70,
-     "keep": 3811,
-     "merge": 420,
+     "hook": 64,
+     "keep": 3824,
+     "merge": 453,
      "loot": 52,
      "config": 24,
      "recipe": 486,
@@ -32676,37 +32834,37 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1138,
+     "keep": 1162,
      "merge": 64,
-     "hook": 57,
      "recipe": 152,
      "gate": 111,
      "hide": 213,
      "loot": 43,
      "worldgen": 20,
+     "hook": 50,
      "config": 10,
      "cut": 2,
      "retag": 10
     },
     "6": {
-     "keep": 319,
+     "keep": 321,
      "retag": 1,
      "loot": 31,
      "recipe": 45,
      "gate": 26,
      "worldgen": 7,
-     "hook": 24,
+     "hook": 22,
      "hide": 12,
-     "merge": 1,
+     "merge": 2,
      "config": 1
     },
     "7": {
-     "keep": 402,
+     "keep": 409,
      "loot": 35,
      "hide": 137,
      "recipe": 96,
      "worldgen": 4,
-     "hook": 47,
+     "hook": 45,
      "gate": 48,
      "config": 1,
      "cut": 2,
@@ -32715,7 +32873,7 @@
     },
     "9": {
      "hook": 81,
-     "keep": 174,
+     "keep": 176,
      "recipe": 45,
      "retag": 1,
      "hide": 42,
@@ -32726,7 +32884,7 @@
      "hook": 75,
      "gate": 38,
      "hide": 1,
-     "keep": 25,
+     "keep": 27,
      "merge": 1,
      "recipe": 18
     }
@@ -32805,13 +32963,13 @@
      "4": 7
     },
     "create-core": {
-     "0": 161,
+     "0": 162,
      "1": 330,
-     "4": 114,
-     "2": 107,
+     "4": 115,
+     "2": 108,
      "5": 32,
      "3": 8,
-     "7": 13,
+     "7": 14,
      "8": 24,
      "6": 6
     },
@@ -32891,16 +33049,16 @@
      "5": 38,
      "1": 18,
      "4": 5,
-     "2": 141,
+     "2": 142,
      "3": 6,
      "7": 2,
      "9": 1
     },
     "food": {
-     "1": 447,
-     "3": 594,
+     "1": 459,
+     "3": 603,
      "4": 114,
-     "0": 731,
+     "0": 770,
      "8": 72,
      "2": 597,
      "6": 38,
@@ -32910,24 +33068,25 @@
     },
     "frameworks": {
      "0": 21,
-     "3": 7,
-     "1": 10,
+     "3": 13,
+     "1": 17,
      "7": 6,
      "9": 1,
-     "8": 3
+     "8": 3,
+     "5": 6
     },
     "gear": {
      "1": 192,
      "0": 322,
-     "4": 105,
+     "4": 108,
      "8": 57,
-     "6": 33,
+     "6": 34,
      "5": 63,
-     "2": 67,
-     "3": 61,
-     "7": 22,
-     "9": 34,
-     "10": 13
+     "2": 68,
+     "3": 63,
+     "7": 26,
+     "9": 36,
+     "10": 15
     },
     "goety": {
      "5": 254,
@@ -32989,7 +33148,7 @@
     },
     "magic": {
      "1": 96,
-     "2": 43,
+     "2": 34,
      "8": 10,
      "5": 49,
      "0": 25,

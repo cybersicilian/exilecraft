@@ -4191,7 +4191,7 @@
       "change": "recipe",
       "skill": "cooking",
       "level": 10,
-      "station": "brewinandchewin:keg"
+      "station": "exile_core:pickling_crock"
     },
     {
       "id": "culturaldelights:pickle_crate",
@@ -4205,7 +4205,7 @@
       "change": "recipe",
       "skill": "cooking",
       "level": 10,
-      "station": "brewinandchewin:keg"
+      "station": "exile_core:pickling_crock"
     },
     {
       "id": "culturaldelights:poached_eggplants",
@@ -26000,6 +26000,34 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:alfalfaitem",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "pamhc2crops:alfalfaseeditem",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "pamhc2crops:aloeitem",
+      "act": 3,
+      "change": "keep",
+      "skill": "farming",
+      "level": 15
+    },
+    {
+      "id": "pamhc2crops:aloeseeditem",
+      "act": 3,
+      "change": "keep",
+      "skill": "farming",
+      "level": 15
+    },
+    {
       "id": "pamhc2crops:amaranthitem",
       "act": 3,
       "change": "keep",
@@ -26072,6 +26100,16 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:barrelcactusitem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:barrelcactusseeditem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "pamhc2crops:beanitem",
       "act": 0,
       "change": "merge"
@@ -26112,6 +26150,16 @@
     },
     {
       "id": "pamhc2crops:blueberryseeditem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:bokchoyitem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:bokchoyseeditem",
       "act": 0,
       "change": "merge"
     },
@@ -26164,6 +26212,20 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:calabashitem",
+      "act": 3,
+      "change": "keep",
+      "skill": "farming",
+      "level": 15
+    },
+    {
+      "id": "pamhc2crops:calabashseeditem",
+      "act": 3,
+      "change": "keep",
+      "skill": "farming",
+      "level": 15
+    },
+    {
       "id": "pamhc2crops:candleberryitem",
       "act": 1,
       "change": "keep",
@@ -26176,6 +26238,16 @@
       "change": "keep",
       "skill": "farming",
       "level": 5
+    },
+    {
+      "id": "pamhc2crops:canolaitem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:canolaseeditem",
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "pamhc2crops:cantaloupeitem",
@@ -26194,6 +26266,16 @@
     },
     {
       "id": "pamhc2crops:cassavaseeditem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:cattailitem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:cattailseeditem",
       "act": 0,
       "change": "merge"
     },
@@ -26226,6 +26308,20 @@
       "level": 5
     },
     {
+      "id": "pamhc2crops:chiaitem",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "pamhc2crops:chiaseeditem",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
       "id": "pamhc2crops:chickpeaitem",
       "act": 1,
       "change": "keep",
@@ -26248,6 +26344,20 @@
       "id": "pamhc2crops:chilipepperseeditem",
       "act": 0,
       "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:cloudberryitem",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "pamhc2crops:cloudberryseeditem",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
     },
     {
       "id": "pamhc2crops:coffeebeanitem",
@@ -26379,7 +26489,22 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:guaranaitem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:guaranaseeditem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "pamhc2crops:hotcoffeeitem",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "pamhc2crops:hotnettleteaitem",
       "act": -1,
       "change": "cut"
     },
@@ -26522,6 +26647,16 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:lotusitem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:lotusseeditem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "pamhc2crops:milletitem",
       "act": 1,
       "change": "keep",
@@ -26564,6 +26699,26 @@
       "level": 1
     },
     {
+      "id": "pamhc2crops:nettlesitem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:nettlesseeditem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:nopalesitem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:nopalesseeditem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "pamhc2crops:oatsitem",
       "act": 0,
       "change": "merge"
@@ -26603,6 +26758,20 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:pamalfalfacrop",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "pamhc2crops:pamaloecrop",
+      "act": 3,
+      "change": "keep",
+      "skill": "farming",
+      "level": 15
+    },
+    {
       "id": "pamhc2crops:pamamaranthcrop",
       "act": 3,
       "change": "keep",
@@ -26634,6 +26803,11 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:pambarrelcactuscrop",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "pamhc2crops:pambeancrop",
       "act": 0,
       "change": "merge"
@@ -26652,6 +26826,11 @@
     },
     {
       "id": "pamhc2crops:pamblueberrycrop",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:pambokchoycrop",
       "act": 0,
       "change": "merge"
     },
@@ -26680,11 +26859,23 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:pamcalabashcrop",
+      "act": 3,
+      "change": "keep",
+      "skill": "farming",
+      "level": 15
+    },
+    {
       "id": "pamhc2crops:pamcandleberrycrop",
       "act": 1,
       "change": "keep",
       "skill": "farming",
       "level": 5
+    },
+    {
+      "id": "pamhc2crops:pamcanolacrop",
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "pamhc2crops:pamcantaloupecrop",
@@ -26693,6 +26884,11 @@
     },
     {
       "id": "pamhc2crops:pamcassavacrop",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:pamcattailcrop",
       "act": 0,
       "change": "merge"
     },
@@ -26711,6 +26907,13 @@
       "level": 5
     },
     {
+      "id": "pamhc2crops:pamchiacrop",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
       "id": "pamhc2crops:pamchickpeacrop",
       "act": 1,
       "change": "keep",
@@ -26721,6 +26924,13 @@
       "id": "pamhc2crops:pamchilipeppercrop",
       "act": 0,
       "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:pamcloudberrycrop",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
     },
     {
       "id": "pamhc2crops:pamcoffeebeancrop",
@@ -26781,6 +26991,11 @@
     },
     {
       "id": "pamhc2crops:pamgreengrapecrop",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:pamguaranacrop",
       "act": 0,
       "change": "merge"
     },
@@ -26854,6 +27069,11 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:pamlotuscrop",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "pamhc2crops:pammilletcrop",
       "act": 1,
       "change": "keep",
@@ -26875,6 +27095,16 @@
       "level": 1
     },
     {
+      "id": "pamhc2crops:pamnettlescrop",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:pamnopalescrop",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "pamhc2crops:pamoatscrop",
       "act": 0,
       "change": "merge"
@@ -26888,6 +27118,11 @@
     },
     {
       "id": "pamhc2crops:pamonioncrop",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:pampapyruscrop",
       "act": 0,
       "change": "merge"
     },
@@ -26982,6 +27217,13 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:pamsorghumcrop",
+      "act": 3,
+      "change": "keep",
+      "skill": "farming",
+      "level": 15
+    },
+    {
       "id": "pamhc2crops:pamsoybeancrop",
       "act": 3,
       "change": "keep",
@@ -27006,6 +27248,13 @@
       "id": "pamhc2crops:pamstrawberrycrop",
       "act": 0,
       "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:pamsunchokecrop",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
     },
     {
       "id": "pamhc2crops:pamsweetpotatocrop",
@@ -27033,6 +27282,11 @@
     },
     {
       "id": "pamhc2crops:pamtomatocrop",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:pamtrufflecrop",
       "act": 0,
       "change": "merge"
     },
@@ -27065,11 +27319,35 @@
       "level": 1
     },
     {
+      "id": "pamhc2crops:pamwolfberrycrop",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "pamhc2crops:pamyuccacrop",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
       "id": "pamhc2crops:pamzucchinicrop",
       "act": 0,
       "change": "keep",
       "skill": "farming",
       "level": 1
+    },
+    {
+      "id": "pamhc2crops:papyrusitem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:papyrusseeditem",
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "pamhc2crops:parsnipitem",
@@ -27262,6 +27540,20 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:sorghumitem",
+      "act": 3,
+      "change": "keep",
+      "skill": "farming",
+      "level": 15
+    },
+    {
+      "id": "pamhc2crops:sorghumseeditem",
+      "act": 3,
+      "change": "keep",
+      "skill": "farming",
+      "level": 15
+    },
+    {
       "id": "pamhc2crops:soybeanitem",
       "act": 3,
       "change": "keep",
@@ -27312,6 +27604,20 @@
       "id": "pamhc2crops:strawberryseeditem",
       "act": 0,
       "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:sunchokeitem",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "pamhc2crops:sunchokeseeditem",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
     },
     {
       "id": "pamhc2crops:sweetpotatoitem",
@@ -27377,6 +27683,16 @@
       "change": "merge"
     },
     {
+      "id": "pamhc2crops:truffleitem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2crops:truffleseeditem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "pamhc2crops:turnipitem",
       "act": 0,
       "change": "keep",
@@ -27436,6 +27752,34 @@
       "change": "keep",
       "skill": "farming",
       "level": 1
+    },
+    {
+      "id": "pamhc2crops:wolfberryitem",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "pamhc2crops:wolfberryseeditem",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "pamhc2crops:yuccaitem",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "pamhc2crops:yuccaseeditem",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
     },
     {
       "id": "pamhc2crops:zucchiniitem",
@@ -27944,6 +28288,11 @@
       "change": "cut"
     },
     {
+      "id": "pamhc2foodextended:sweetberryjellysandwichitem",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "pamhc2foodextended:tortillachipsitem",
       "act": -1,
       "change": "cut"
@@ -27952,6 +28301,16 @@
       "id": "pamhc2foodextended:tortillaitem",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "pamhc2trees:acorn_sapling",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2trees:acornitem",
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "pamhc2trees:almond_sapling",
@@ -28284,6 +28643,11 @@
     },
     {
       "id": "pamhc2trees:orangeitem",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "pamhc2trees:pamacorn",
       "act": 0,
       "change": "merge"
     },

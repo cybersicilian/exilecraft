@@ -1,4 +1,22 @@
 {
+  "pamhc2crops:alfalfaitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:aloeitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
   "pamhc2crops:amaranthitem": {
     "calories": 100,
     "carbs": 6,
@@ -71,6 +89,15 @@
     "tier": "campfire",
     "group": "cooked"
   },
+  "pamhc2crops:bakedsunchokeitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
   "pamhc2crops:bakedtaroitem": {
     "calories": 160,
     "carbs": 7,
@@ -125,6 +152,15 @@
     "tier": "raw",
     "group": "root"
   },
+  "pamhc2crops:calabashitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
   "pamhc2crops:candleberryitem": {
     "calories": 80,
     "carbs": 4,
@@ -152,6 +188,15 @@
     "tier": "raw",
     "group": "root"
   },
+  "pamhc2crops:chiaitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
   "pamhc2crops:chickpeaitem": {
     "calories": 100,
     "carbs": 6,
@@ -160,6 +205,15 @@
     "vitamins": 2,
     "tier": "raw",
     "group": "preserved"
+  },
+  "pamhc2crops:cloudberryitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
   },
   "pamhc2crops:elderberryitem": {
     "calories": 80,
@@ -449,6 +503,15 @@
     "tier": "raw",
     "group": "preserved"
   },
+  "pamhc2crops:sorghumitem": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "preserved"
+  },
   "pamhc2crops:soybeanitem": {
     "calories": 100,
     "carbs": 6,
@@ -468,6 +531,15 @@
     "group": "root"
   },
   "pamhc2crops:spinachitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:sunchokeitem": {
     "calories": 60,
     "carbs": 3,
     "protein": 1,
@@ -522,6 +594,24 @@
     "group": "root"
   },
   "pamhc2crops:wintersquashitem": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "pamhc2crops:wolfberryitem": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "pamhc2crops:yuccaitem": {
     "calories": 60,
     "carbs": 3,
     "protein": 1,

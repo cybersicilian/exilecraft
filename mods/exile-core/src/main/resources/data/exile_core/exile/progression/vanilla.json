@@ -3393,7 +3393,7 @@
     {
       "id": "minecraft:enchanted_book",
       "act": 6,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minecraft:enchanted_golden_apple",

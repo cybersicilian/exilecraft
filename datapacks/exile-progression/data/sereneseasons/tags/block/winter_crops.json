@@ -52,6 +52,10 @@
     {
       "id": "pamhc2crops:pamspinachcrop",
       "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcloudberrycrop",
+      "required": false
     }
   ]
 }

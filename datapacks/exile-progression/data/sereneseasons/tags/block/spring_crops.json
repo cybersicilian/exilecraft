@@ -240,6 +240,14 @@
     {
       "id": "pamhc2crops:pamzucchinicrop",
       "required": false
+    },
+    {
+      "id": "pamhc2crops:pamalfalfacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsunchokecrop",
+      "required": false
     }
   ]
 }

@@ -348,6 +348,60 @@
     },
     "pamhc2trees:vanillabeanitem": {
       "chance": 0.65
+    },
+    "pamhc2crops:alfalfaitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:alfalfaseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:sunchokeitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:sunchokeseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:chiaitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:chiaseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:wolfberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:wolfberryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:yuccaitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:yuccaseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:cloudberryitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:cloudberryseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:aloeitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:aloeseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:calabashitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:calabashseeditem": {
+      "chance": 0.3
+    },
+    "pamhc2crops:sorghumitem": {
+      "chance": 0.65
+    },
+    "pamhc2crops:sorghumseeditem": {
+      "chance": 0.3
     }
   }
 }

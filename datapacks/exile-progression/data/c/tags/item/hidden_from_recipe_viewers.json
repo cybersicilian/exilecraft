@@ -29138,6 +29138,38 @@
       "required": false
     },
     {
+      "id": "iceandfire:armor_copper_metal_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_copper_metal_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_copper_metal_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_copper_metal_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_silver_metal_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_silver_metal_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_silver_metal_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_silver_metal_leggings",
+      "required": false
+    },
+    {
       "id": "iceandfire:bestiary",
       "required": false
     },
@@ -29146,7 +29178,43 @@
       "required": false
     },
     {
+      "id": "iceandfire:copper_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_block",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_hoe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_ingot",
+      "required": false
+    },
+    {
       "id": "iceandfire:copper_nugget",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_ore",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_pickaxe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_pile",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:copper_sword",
       "required": false
     },
     {
@@ -29154,7 +29222,71 @@
       "required": false
     },
     {
+      "id": "iceandfire:deathworm_gauntlet_red",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_gauntlet_white",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_gauntlet_yellow",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_red_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_red_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_red_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_red_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_white_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_white_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_white_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_white_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_yellow_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_yellow_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_yellow_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:deathworm_yellow_leggings",
+      "required": false
+    },
+    {
       "id": "iceandfire:deepslate_silver_ore",
+      "required": false
+    },
+    {
+      "id": "iceandfire:diamond_hippogryph_armor",
       "required": false
     },
     {
@@ -29182,6 +29314,126 @@
       "required": false
     },
     {
+      "id": "iceandfire:dragonarmor_copper",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_copper_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_copper_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_copper_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_copper_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_diamond",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_diamond_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_diamond_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_diamond_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_diamond_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_gold",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_gold_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_gold_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_gold_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_gold_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_iron",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_iron_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_iron_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_iron_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_iron_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_netherite_tail",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_silver",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_silver_body",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_silver_head",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_silver_neck",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonarmor_silver_tail",
+      "required": false
+    },
+    {
       "id": "iceandfire:dragonbone_axe",
       "required": false
     },
@@ -29206,7 +29458,127 @@
       "required": false
     },
     {
+      "id": "iceandfire:dragonbone_sword_fire",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_sword_ice",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone_sword_lightning",
+      "required": false
+    },
+    {
       "id": "iceandfire:dragonscale_silver",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_hoe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_pickaxe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_hoe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_pickaxe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_hoe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_pickaxe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_sword",
       "required": false
     },
     {
@@ -29226,11 +29598,55 @@
       "required": false
     },
     {
+      "id": "iceandfire:epic_dragon_seeker",
+      "required": false
+    },
+    {
       "id": "iceandfire:fishing_spear",
       "required": false
     },
     {
+      "id": "iceandfire:forest_troll_leather_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:forest_troll_leather_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:forest_troll_leather_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:forest_troll_leather_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:frost_troll_leather_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:frost_troll_leather_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:frost_troll_leather_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:frost_troll_leather_leggings",
+      "required": false
+    },
+    {
       "id": "iceandfire:ghost_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:godly_dragon_seeker",
+      "required": false
+    },
+    {
+      "id": "iceandfire:gold_hippogryph_armor",
       "required": false
     },
     {
@@ -29242,7 +29658,43 @@
       "required": false
     },
     {
+      "id": "iceandfire:iron_hippogryph_armor",
+      "required": false
+    },
+    {
+      "id": "iceandfire:legendary_dragon_seeker",
+      "required": false
+    },
+    {
       "id": "iceandfire:lich_staff",
+      "required": false
+    },
+    {
+      "id": "iceandfire:mountain_troll_leather_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:mountain_troll_leather_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:mountain_troll_leather_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:mountain_troll_leather_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:netherite_hippogryph_armor",
+      "required": false
+    },
+    {
+      "id": "iceandfire:raw_silver",
+      "required": false
+    },
+    {
+      "id": "iceandfire:raw_silver_block",
       "required": false
     },
     {
@@ -29274,7 +29726,31 @@
       "required": false
     },
     {
+      "id": "iceandfire:sheep_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sheep_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sheep_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sheep_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_axe",
+      "required": false
+    },
+    {
       "id": "iceandfire:silver_block",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_hoe",
       "required": false
     },
     {
@@ -29290,7 +29766,115 @@
       "required": false
     },
     {
+      "id": "iceandfire:silver_pickaxe",
+      "required": false
+    },
+    {
       "id": "iceandfire:silver_pile",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_shovel",
+      "required": false
+    },
+    {
+      "id": "iceandfire:silver_sword",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_amphithere",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_cockatrice",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_cyclops",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_death_worm",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_beast",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_ghoul",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_horse",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_knight",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_scuttler",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_dread_thrall",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_fire_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_ghost",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_gorgon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_hippocampus",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_hippogryph",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_hydra",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_ice_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_lich",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_lightning_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_pixie",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_sea_serpent",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_siren",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_stymphalian_bird",
+      "required": false
+    },
+    {
+      "id": "iceandfire:spawn_egg_troll",
       "required": false
     },
     {
@@ -29299,6 +29883,34 @@
     },
     {
       "id": "iceandfire:tide_trident",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_axe",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_column",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_column_forest",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_column_frost",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_hammer",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_trunk",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll_weapon_trunk_frost",
       "required": false
     },
     {
@@ -32078,6 +32690,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:casters_tea",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:chronicle_open",
       "required": false
     },
@@ -32382,6 +32998,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:evasion_elixir",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:evocation_rune",
       "required": false
     },
@@ -32411,6 +33031,10 @@
     },
     {
       "id": "irons_spellbooks:fiery_dagger",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:fire_ale",
       "required": false
     },
     {
@@ -32459,6 +33083,22 @@
     },
     {
       "id": "irons_spellbooks:greater_conjurers_talisman",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:greater_evasion_elixir",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:greater_healing_potion",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:greater_invisibility_elixir",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:greater_oakskin_elixir",
       "required": false
     },
     {
@@ -32543,6 +33183,10 @@
     },
     {
       "id": "irons_spellbooks:inscription_table_placeholder",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:invisibility_elixir",
       "required": false
     },
     {
@@ -32639,6 +33283,10 @@
     },
     {
       "id": "irons_spellbooks:netherite_mage_leggings",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:oakskin_elixir",
       "required": false
     },
     {
@@ -47102,6 +47750,14 @@
       "required": false
     },
     {
+      "id": "pamhc2crops:barrelcactusitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:barrelcactusseeditem",
+      "required": false
+    },
+    {
       "id": "pamhc2crops:beanitem",
       "required": false
     },
@@ -47126,6 +47782,14 @@
       "required": false
     },
     {
+      "id": "pamhc2crops:bokchoyitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:bokchoyseeditem",
+      "required": false
+    },
+    {
       "id": "pamhc2crops:cabbageitem",
       "required": false
     },
@@ -47142,6 +47806,14 @@
       "required": false
     },
     {
+      "id": "pamhc2crops:canolaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:canolaseeditem",
+      "required": false
+    },
+    {
       "id": "pamhc2crops:cantaloupeitem",
       "required": false
     },
@@ -47155,6 +47827,14 @@
     },
     {
       "id": "pamhc2crops:cassavaseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cattailitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:cattailseeditem",
       "required": false
     },
     {
@@ -47258,7 +47938,19 @@
       "required": false
     },
     {
+      "id": "pamhc2crops:guaranaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:guaranaseeditem",
+      "required": false
+    },
+    {
       "id": "pamhc2crops:hotcoffeeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:hotnettleteaitem",
       "required": false
     },
     {
@@ -47294,6 +47986,30 @@
       "required": false
     },
     {
+      "id": "pamhc2crops:lotusitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:lotusseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:nettlesitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:nettlesseeditem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:nopalesitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:nopalesseeditem",
+      "required": false
+    },
+    {
       "id": "pamhc2crops:oatsitem",
       "required": false
     },
@@ -47322,6 +48038,10 @@
       "required": false
     },
     {
+      "id": "pamhc2crops:pambarrelcactuscrop",
+      "required": false
+    },
+    {
       "id": "pamhc2crops:pambeancrop",
       "required": false
     },
@@ -47334,6 +48054,10 @@
       "required": false
     },
     {
+      "id": "pamhc2crops:pambokchoycrop",
+      "required": false
+    },
+    {
       "id": "pamhc2crops:pamcabbagecrop",
       "required": false
     },
@@ -47342,11 +48066,19 @@
       "required": false
     },
     {
+      "id": "pamhc2crops:pamcanolacrop",
+      "required": false
+    },
+    {
       "id": "pamhc2crops:pamcantaloupecrop",
       "required": false
     },
     {
       "id": "pamhc2crops:pamcassavacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcattailcrop",
       "required": false
     },
     {
@@ -47398,6 +48130,10 @@
       "required": false
     },
     {
+      "id": "pamhc2crops:pamguaranacrop",
+      "required": false
+    },
+    {
       "id": "pamhc2crops:pamjutecrop",
       "required": false
     },
@@ -47414,11 +48150,27 @@
       "required": false
     },
     {
+      "id": "pamhc2crops:pamlotuscrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamnettlescrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamnopalescrop",
+      "required": false
+    },
+    {
       "id": "pamhc2crops:pamoatscrop",
       "required": false
     },
     {
       "id": "pamhc2crops:pamonioncrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pampapyruscrop",
       "required": false
     },
     {
@@ -47451,6 +48203,18 @@
     },
     {
       "id": "pamhc2crops:pamtomatocrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamtrufflecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:papyrusitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:papyrusseeditem",
       "required": false
     },
     {
@@ -47527,6 +48291,14 @@
     },
     {
       "id": "pamhc2crops:tropicalgarden",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:truffleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:truffleseeditem",
       "required": false
     },
     {
@@ -47870,11 +48642,23 @@
       "required": false
     },
     {
+      "id": "pamhc2foodextended:sweetberryjellysandwichitem",
+      "required": false
+    },
+    {
       "id": "pamhc2foodextended:tortillachipsitem",
       "required": false
     },
     {
       "id": "pamhc2foodextended:tortillaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:acorn_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:acornitem",
       "required": false
     },
     {
@@ -48019,6 +48803,10 @@
     },
     {
       "id": "pamhc2trees:orangeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamacorn",
       "required": false
     },
     {
@@ -61939,618 +62727,6 @@
     },
     {
       "id": "wok_and_bowl:wok_and_bowl_wall_banner",
-      "required": false
-    },
-    {
-      "id": "iceandfire:armor_copper_metal_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:armor_copper_metal_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:armor_copper_metal_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:armor_copper_metal_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:armor_silver_metal_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:armor_silver_metal_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:armor_silver_metal_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:armor_silver_metal_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:copper_axe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:copper_block",
-      "required": false
-    },
-    {
-      "id": "iceandfire:copper_hoe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:copper_ingot",
-      "required": false
-    },
-    {
-      "id": "iceandfire:copper_ore",
-      "required": false
-    },
-    {
-      "id": "iceandfire:copper_pickaxe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:copper_pile",
-      "required": false
-    },
-    {
-      "id": "iceandfire:copper_shovel",
-      "required": false
-    },
-    {
-      "id": "iceandfire:copper_sword",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_gauntlet_red",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_gauntlet_white",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_gauntlet_yellow",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_red_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_red_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_red_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_red_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_white_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_white_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_white_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_white_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_yellow_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_yellow_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_yellow_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:deathworm_yellow_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:diamond_hippogryph_armor",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_copper",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_copper_body",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_copper_head",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_copper_neck",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_copper_tail",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_diamond",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_diamond_body",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_diamond_head",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_diamond_neck",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_diamond_tail",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_gold",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_gold_body",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_gold_head",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_gold_neck",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_gold_tail",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_iron",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_iron_body",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_iron_head",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_iron_neck",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_iron_tail",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_netherite",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_netherite_body",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_netherite_head",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_netherite_neck",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_netherite_tail",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_silver",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_silver_body",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_silver_head",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_silver_neck",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonarmor_silver_tail",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonbone_sword_fire",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonbone_sword_ice",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonbone_sword_lightning",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_fire_axe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_fire_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_fire_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_fire_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_fire_hoe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_fire_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_fire_pickaxe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_fire_shovel",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_fire_sword",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_ice_axe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_ice_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_ice_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_ice_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_ice_hoe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_ice_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_ice_pickaxe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_ice_shovel",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_ice_sword",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_lightning_axe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_lightning_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_lightning_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_lightning_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_lightning_hoe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_lightning_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_lightning_pickaxe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_lightning_shovel",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dragonsteel_lightning_sword",
-      "required": false
-    },
-    {
-      "id": "iceandfire:epic_dragon_seeker",
-      "required": false
-    },
-    {
-      "id": "iceandfire:forest_troll_leather_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:forest_troll_leather_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:forest_troll_leather_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:forest_troll_leather_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:frost_troll_leather_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:frost_troll_leather_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:frost_troll_leather_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:frost_troll_leather_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:godly_dragon_seeker",
-      "required": false
-    },
-    {
-      "id": "iceandfire:gold_hippogryph_armor",
-      "required": false
-    },
-    {
-      "id": "iceandfire:iron_hippogryph_armor",
-      "required": false
-    },
-    {
-      "id": "iceandfire:legendary_dragon_seeker",
-      "required": false
-    },
-    {
-      "id": "iceandfire:mountain_troll_leather_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:mountain_troll_leather_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:mountain_troll_leather_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:mountain_troll_leather_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:netherite_hippogryph_armor",
-      "required": false
-    },
-    {
-      "id": "iceandfire:raw_silver",
-      "required": false
-    },
-    {
-      "id": "iceandfire:raw_silver_block",
-      "required": false
-    },
-    {
-      "id": "iceandfire:sheep_boots",
-      "required": false
-    },
-    {
-      "id": "iceandfire:sheep_chestplate",
-      "required": false
-    },
-    {
-      "id": "iceandfire:sheep_helmet",
-      "required": false
-    },
-    {
-      "id": "iceandfire:sheep_leggings",
-      "required": false
-    },
-    {
-      "id": "iceandfire:silver_axe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:silver_hoe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:silver_pickaxe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:silver_shovel",
-      "required": false
-    },
-    {
-      "id": "iceandfire:silver_sword",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_amphithere",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_cockatrice",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_cyclops",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_death_worm",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_dread_beast",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_dread_ghoul",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_dread_horse",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_dread_knight",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_dread_scuttler",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_dread_thrall",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_fire_dragon",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_ghost",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_gorgon",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_hippocampus",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_hippogryph",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_hydra",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_ice_dragon",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_lich",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_lightning_dragon",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_pixie",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_sea_serpent",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_siren",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_stymphalian_bird",
-      "required": false
-    },
-    {
-      "id": "iceandfire:spawn_egg_troll",
-      "required": false
-    },
-    {
-      "id": "iceandfire:troll_weapon_axe",
-      "required": false
-    },
-    {
-      "id": "iceandfire:troll_weapon_column",
-      "required": false
-    },
-    {
-      "id": "iceandfire:troll_weapon_column_forest",
-      "required": false
-    },
-    {
-      "id": "iceandfire:troll_weapon_column_frost",
-      "required": false
-    },
-    {
-      "id": "iceandfire:troll_weapon_hammer",
-      "required": false
-    },
-    {
-      "id": "iceandfire:troll_weapon_trunk",
-      "required": false
-    },
-    {
-      "id": "iceandfire:troll_weapon_trunk_frost",
       "required": false
     }
   ]

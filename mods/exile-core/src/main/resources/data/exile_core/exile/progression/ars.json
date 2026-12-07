@@ -2649,7 +2649,7 @@
     {
       "id": "ars_nouveau:ritual_gravity",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 30,
       "station": "ars_nouveau:ritual_brazier"
@@ -2678,7 +2678,7 @@
     {
       "id": "ars_nouveau:ritual_restoration",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 30,
       "station": "ars_nouveau:ritual_brazier"
@@ -2686,7 +2686,7 @@
     {
       "id": "ars_nouveau:ritual_sanctuary",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 30,
       "station": "ars_nouveau:ritual_brazier"

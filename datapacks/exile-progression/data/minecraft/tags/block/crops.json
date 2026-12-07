@@ -168,6 +168,42 @@
     {
       "id": "pamhc2crops:pamzucchinicrop",
       "required": false
+    },
+    {
+      "id": "pamhc2crops:pamalfalfacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamaloecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcalabashcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamchiacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamcloudberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsorghumcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsunchokecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamwolfberrycrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamyuccacrop",
+      "required": false
     }
   ]
 }

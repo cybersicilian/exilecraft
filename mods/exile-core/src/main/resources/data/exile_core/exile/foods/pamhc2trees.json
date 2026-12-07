@@ -152,6 +152,15 @@
     "tier": "raw",
     "group": "fruit"
   },
+  "pamhc2trees:roastedacornitem": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
   "pamhc2trees:roastedpinenutitem": {
     "calories": 160,
     "carbs": 7,

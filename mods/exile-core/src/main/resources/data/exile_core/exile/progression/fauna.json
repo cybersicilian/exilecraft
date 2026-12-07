@@ -6103,7 +6103,7 @@
     {
       "id": "species:spectralibur",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "species:spectralibur_0",

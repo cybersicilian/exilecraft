@@ -19,7 +19,7 @@
     {
       "id": "apotheosis:augmenting_table",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 30,
       "station": "exile:arcana_bench"
@@ -397,7 +397,7 @@
     {
       "id": "apotheosis:reforging_table",
       "act": 4,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 22,
       "station": "exile:forge"
@@ -453,7 +453,7 @@
     {
       "id": "apotheosis:simple_reforging_table",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 5,
       "station": "exile:forge"
@@ -1137,6 +1137,11 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:abattoir",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:acacia_crafting_stump",
       "act": 1,
       "change": "keep"
@@ -1262,6 +1267,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:biogas_digester",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:birch_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -1383,6 +1393,11 @@
     {
       "id": "exile_core:cloak",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cloning_vat",
+      "act": 10,
       "change": "keep"
     },
     {
@@ -1713,6 +1728,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:deep_bore",
+      "act": 7,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:dreamwood_crafting_stump",
       "act": 6,
       "change": "keep"
@@ -1788,6 +1808,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:field_gantry",
+      "act": 6,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:fig_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -1813,6 +1838,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:gene_swab",
+      "act": 10,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:goety_rotten_crafting_stump",
       "act": 5,
       "change": "keep"
@@ -1820,6 +1850,11 @@
     {
       "id": "exile_core:goety_rotten_crate",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:grain_silo",
+      "act": 2,
       "change": "keep"
     },
     {
@@ -1835,6 +1870,11 @@
     {
       "id": "exile_core:greenheart_crate",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:greenhouse",
+      "act": 3,
       "change": "keep"
     },
     {
@@ -1876,6 +1916,11 @@
       "id": "exile_core:hunt_banner",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_core:hydroponic_tray",
+      "act": 9,
+      "change": "keep"
     },
     {
       "id": "exile_core:implant_frame",
@@ -1921,6 +1966,11 @@
     {
       "id": "exile_core:larder",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:latex_works",
+      "act": 7,
       "change": "keep"
     },
     {
@@ -2008,6 +2058,11 @@
     {
       "id": "exile_core:meadow_pine_crate",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:milking_parlour",
+      "act": 3,
       "change": "keep"
     },
     {
@@ -2134,6 +2189,11 @@
     {
       "id": "exile_core:raw_hide",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:reclaimer",
+      "act": 9,
       "change": "keep"
     },
     {
@@ -2265,6 +2325,11 @@
     {
       "id": "exile_core:stockpile_stake",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:stoneworks_yard",
+      "act": 4,
       "change": "keep"
     },
     {

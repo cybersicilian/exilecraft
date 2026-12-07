@@ -869,7 +869,7 @@
     {
       "id": "createbiomass:mechanical_fertilizer",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "farming",
       "level": 5,
       "station": "create:mechanical_mixer"
@@ -2158,7 +2158,7 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:flare_stack",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
@@ -2166,7 +2166,7 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:flare_stack_pipe",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
