@@ -30,13 +30,15 @@ import org.jetbrains.annotations.Nullable;
  * </ul>
  * Both phases: the <b>Cog Toss</b> ({@link MossbackCogToss}), one cog, two from phase 2. Dissonant's phase 3, "Thrown
  * gear": hot burrows every {@link #THROWN_EVERY} and the <b>Gyre</b> ({@link MossbackGyre}).
- * Not yet (later slices, each with its issue): the vent cycle and Hollow's arch walls (#2578), Dissonant's rolling
- * plates (#2052).
+ * Phase 2 on, beside the rest: the <b>Vent Cycle</b> ({@link MossbackVents}). Not yet: Dissonant's rolling plates
+ * (#2052).
  */
 final class MossbackAttacks {
     static final int BURROW_EVERY = 200, HOT_EVERY = 180, STAMP_EVERY = 240, STAMP_AFTER_BURROW = 120, SLAM_COOLDOWN = 60,
             DOUBLE_COOLDOWN = 80, EXHAUST_COOLDOWN = 100, EXHAUST_LINGER = 20, PLOUGH_DELAY = 30, DOCK = 100,
             THROWN_EVERY = 140;
+    /** Where it docks: this far from the plinth's centre, on the side it came from. */
+    static final double DOCK_OFF = 2.5;
     static final int SLAM_TELL = MossbackRig.SLAM_IMPACT, STAMP_TELL = MossbackRig.STAMP_IMPACT, EXHAUST_TELL = MossbackRig.EXHAUST_BLOW,
             EXHAUST_LASTS = 20;
     /** Weights of its attack damage: the burrow is the unit (40%). */
@@ -54,11 +56,17 @@ final class MossbackAttacks {
     private final Map<UUID, Integer> behind = new HashMap<>();
     private final MossbackCogToss cogs;
     private final MossbackGyre gyre;
+    private final MossbackVents vents;
 
     MossbackAttacks(MossbackEngineEntity engine) {
         this.engine = engine;
         this.cogs = new MossbackCogToss(engine);
         this.gyre = new MossbackGyre(engine);
+        this.vents = new MossbackVents(engine);
+    }
+
+    MossbackVents vents() {
+        return vents;
     }
 
     MossbackCogToss cogs() {
@@ -80,8 +88,9 @@ final class MossbackAttacks {
     }
 
     void tick(ServerLevel level) {
+        vents.tick(level);
         if (dockIn >= 0) {
-            dock(level);
+            docked(level);
             return;
         }
         tickExhaust(level);
@@ -268,22 +277,33 @@ final class MossbackAttacks {
 
     // ---- the Burn-off ----
 
-    /** Phase 2 begins: it drops whatever it does and makes for the plinth. */
+    /**
+     * Phase 2 begins: it drops whatever it does and burrows to the plinth, its lane marked like a burrow's but hurting
+     * nobody, erupts beside it and docks.
+     */
     void burnOff(ServerLevel level) {
         engine.burrow().stop();
         gyre.stop();
         exhaustLeft = 0;
         ploughIn = -1;
         engine.director().clear();
+        Vec3 c = engine.centre(), off = engine.position().subtract(c);
+        Vec3 side = off.x * off.x + off.z * off.z < 1.0E-4 ? new Vec3(1.0, 0.0, 0.0) : new Vec3(off.x, 0.0, off.z).normalize();
+        Vec3 beside = c.add(side.scale(DOCK_OFF));
+        if (engine.position().distanceToSqr(beside) < 9.0) dock(level, beside);
+        else engine.burrow().approach(level, beside, () -> dock(level, beside));
+    }
+
+    /** Beside the plinth: it sits astride its heart and the moss begins to burn. */
+    private void dock(ServerLevel level, Vec3 at) {
         Vec3 c = engine.centre();
-        engine.setPos(c.x + 2.5, c.y, c.z);
+        engine.setPos(at.x, c.y, at.z);
         engine.face(c);
-        engine.act(Act.ERUPT);
         dockIn = DOCK;
         MossbackRig.sound(level, c, "dock", 3.0F, 0.6F);
     }
 
-    private void dock(ServerLevel level) {
+    private void docked(ServerLevel level) {
         dockIn--;
         engine.getNavigation().stop();
         Vec3 at = engine.position();

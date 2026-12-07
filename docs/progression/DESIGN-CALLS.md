@@ -7936,12 +7936,37 @@ The guard and law code already have what these three need, so each became a lean
   - Hidden Compartment: the pack's last slot is never searched.
   - Rum Run: at night aboard a boat, a town's guards neither stop nor shadow you.
 
-## Bosses to Act 4, slice 1 (2026-12-07, agent defaults, #2297, #2578-#2581)
+## Mossback Engine, slice 2: shrine, plinth, cog toss, Gyre (#2578, agent defaults, 2026-12-07)
 
-- **Mossback Engine health 1400** (solo base), between the Matriarch (1150) and the Keeper (1650); the plan's 222 predates the yardstick. Attack damage 9, the burrow's blow (40%). **Ooze Regent 900**, damage 5 (the Settle, 25%). **Thrummother 1050**, damage 7 (a charge, 30%); the plan's 160 predates the yardstick.
-- **A root is struggled free with three crouch presses, not jumps**: the server never sees a jump press from a rooted player. An ally's hit on the vine still frees you, and it lets go on its own after 3 seconds. Other road: a jump key packet.
-- **Until each arena is built, the spawn egg wakes the boss anywhere and the arena's centre is where it woke.** The Mossback's piers are any column of `exile_frontier:mossback_footings`. The Thrummother's danced spoke is drawn on the floor in particles as she turns, standing in for the Royal Chamber's dial (#2580).
-- **The Ooze's nucleus refuses a blow from anyone not inside**, so a lucky line through the gel from outside never reaches it (`OozeRegentEntity.hurtPart`).
-- **The Thrummother's glow flashes by swelling her glow bones** until the renderer drives the glow layer's alpha (#2581).
-- **The Ooze Regent drops no coins yet**: the plan's "30-40 copper" doesn't match the coin value the Mossback's table uses; to settle in #2579.
-
+- **The crank is a held use.** The plan says "turn the frame with a Create hand crank for 3 seconds". Reading Create's
+  kinetic API would make Exile Frontier depend on Create's code, so the plinth takes the hand crank item worked on it
+  (held use repeats every 4 ticks) for 60 ticks. Its parts are named by item tags, so a pack without Create could name
+  its own.
+- **A reset puts it back to sleep.** An Engine woken at a shrine is removed by a reset, and the plinth heaps its mound
+  again once nobody is within 30 blocks. A retry is a new wake from the crank, and the frame keeps its parts. A
+  spawn-egg Engine still resets where it stands.
+- **The empty-arena reset waits for a blow to finish.** It counts only while the Engine stands idle, so a burrow,
+  flip, dock or Gyre in progress always finishes first.
+- **The cog's tell is the clank plus its flight.** The clip gives 15 ticks before release. The cog only goes for
+  players more than 8 blocks off, at 0.7 blocks a tick, so nobody it picks can be hit sooner than 26 ticks after the
+  clank. Hops are low, about 0.6 blocks: two bounces, then it rolls to the wall or a block and falls flat.
+- **The Gyre's pace.** The plan gives three laps at radius 15 and no speed. It tunnels at 1.5 blocks a tick, about
+  9.5 seconds for the laps. Its first Gyre comes 80 ticks into phase 3, then one every 400 ticks. A player in its track
+  takes the burrow's blow once a lap and is thrown inward. Vines over the track burn by the hot burrow's rule (60
+  ticks), not the plan's 100.
+- **The burrow runs under the plinth.** The 3×3 plinth stands a block proud of the floor. Any lane within 2 blocks of
+  the centre ignores it, so it never acts as a wall.
+- **The shrine's materials:**
+  - floor: waxed oxidized cut copper;
+  - vents: copper grates;
+  - wall: tuff bricks, so a burrow into it comes up dazed;
+  - piers: stone bricks with mossy patches and chiseled caps, all in `mossback_footings`;
+  - plinth: oxidized copper textures, until the art follow-up draws the gear frame and the shrine tile.
+- **Placement:** `exile_wilderness:globe_spread` in the Verdigris Wilds, spacing 40 and separation 12, placed only
+  when Exile Wilderness is loaded.
+- **The rest of slice 2's defaults (the same issue):**
+  - **Placed blocks are the ones a player set in the fight.** Only those, noted by the place event while the Engine is awake, are crushed by a burrow (removed, no drop, as the plan says; the issue's "items returned" was not taken). Any other block in a lane is a wall, so a spawn-egg arena behaves as before.
+  - **The arena guard covers the whole arena.** In a shrine arena with the Engine awake, nothing breaks except blocks placed in the fight and cogvines. It covers the space within 21.6 blocks of the plinth, from 5 below the floor to 12 above it. Creative players are exempt. Explosions are not guarded yet.
+  - **The vents are found, not computed.** The vent cycle looks for copper grates on the ring at radius 16 (±2.5), so the shrine's rotation never matters. The plan doesn't say how much grows at a burst: the vines within 4 of a vent grow in at the stamp's share of tiles. Its first cycle comes 120 ticks into phase 2.
+  - **Hollow's arch walls** are a new solid block, `mossback_vine_wall`, drawn in the grown cogvine texture until #2648. It goes up in each arch (3 wide, 4 high) once the Engine is awake in Hollow. It comes down when the fight is won, reset or unloaded, and goes up again when the Engine reloads.
+  - **The Burn-off's approach** tunnels under everything to 2.5 blocks from the plinth, on the side it came from. Its lane is marked but hurts nobody and tears no vines.

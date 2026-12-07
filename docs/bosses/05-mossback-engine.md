@@ -6,9 +6,12 @@
 Burn-off, reset, loot and four GameTests. Slice 2 (#2578): the shrine (`tools/structures/mossback_shrine.py`, the
 `mossback_shrine` jigsaw structure), the heart plinth and its mound (`MossbackPlinthBlockEntity`, `MossbackMound`), the
 cog toss with its own projectile (`MossbackCogToss`, `MossbackCog`), Dissonant's Gyre (`MossbackGyre`) and four more
-GameTests (`MossbackShrineGameTest`). A spawn egg still wakes one anywhere. Still open in #2578: the vents, the burrow
-crushing placed blocks, the Burn-off's burrow to the plinth, Hollow's arch walls and the arena block guard; the
-rolling plates are #2052; the cog's model, the plinth's and tile's art and the sounds are the art follow-up.
+GameTests (`MossbackShrineGameTest`). Slice 2's second half, also #2578: the vent cycle (`MossbackVents`, the
+shrine's copper grates found on the ring), the burrow crushing blocks placed in the fight, the Burn-off burrowing to
+the plinth (a harmless marked lane, `MossbackBurrow.approach`), Hollow's arch walls and the arena block guard
+(`MossbackGuard`), with three more GameTests. A spawn egg still wakes one anywhere (no guard, no vents). The rolling
+plates are #2052; the cog's model, the plinth's and tile's art and the sounds are #2648 (the cog and the Selenarch's
+slab fly placeholder cubes until then).
 **Signature verb:** lead its burrow: aim the Engine's tunnelling charge so it ploughs the cogvines out by the root and
 breaks itself on the footings of the shrine's piers.
 

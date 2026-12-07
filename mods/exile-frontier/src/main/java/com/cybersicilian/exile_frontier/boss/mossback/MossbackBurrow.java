@@ -61,6 +61,10 @@ final class MossbackBurrow {
     private Vec3 from = Vec3.ZERO, to = Vec3.ZERO;
     private @Nullable BlockPos footing;
     private boolean hot, second, braked;
+    /** The Burn-off's approach: a marked lane that hurts nobody, to {@link #dest}, then {@link #arrive}. */
+    private boolean harmless;
+    private Vec3 dest = Vec3.ZERO;
+    private @Nullable Runnable arrive;
     private double travelled;
     private final Set<UUID> hit = new HashSet<>();
     /** Pier strikes so far, by the column struck; Hollow's memory of piers that have flipped it. */
@@ -118,7 +122,27 @@ final class MossbackBurrow {
         MossbackRig.sound(level, engine.position(), "dig", 2.0F, 0.9F);
     }
 
+    /**
+     * The Burn-off's approach (§ The memorable moment): it digs in and tunnels to {@code to}, under everything, its lane
+     * marked as a burrow's but hurting nobody, then erupts there and calls {@code then}.
+     */
+    void approach(ServerLevel level, Vec3 to, Runnable then) {
+        target = null;
+        hot = false;
+        second = false;
+        harmless = true;
+        dest = to;
+        arrive = then;
+        step = Step.DIG;
+        ticks = DIG;
+        engine.getNavigation().stop();
+        engine.face(to);
+        MossbackRig.sound(level, engine.position(), "dig", 2.0F, 0.9F);
+    }
+
     void stop() {
+        harmless = false;
+        arrive = null;
         step = Step.NONE;
         engine.setNoGravity(false);
         engine.noPhysics = false;
@@ -130,6 +154,7 @@ final class MossbackBurrow {
         switch (step) {
             case DIG -> {
                 Player p = player(level);
+                if (harmless) engine.face(dest);
                 if (p != null) {
                     engine.face(p.position());
                     beam(level, p);
@@ -172,6 +197,15 @@ final class MossbackBurrow {
         step = Step.LOCK;
         ticks = tell;
         from = engine.position();
+        if (harmless) {
+            Vec3 run = flat(dest.subtract(from));
+            footing = null;
+            braked = false;
+            to = new Vec3(dest.x, from.y, dest.z);
+            if (run.lengthSqr() > 1.0E-4) engine.face(from.add(run));
+            MossbackRig.sound(level, engine.position(), "lock", 3.0F, 1.0F);
+            return;
+        }
         Vec3 dir = at != null ? flat(at.position().subtract(from)) : engine.getLookAngle();
         dir = flat(dir);
         if (dir.lengthSqr() < 1.0E-4) dir = new Vec3(0.0, 0.0, 1.0);
@@ -199,13 +233,17 @@ final class MossbackBurrow {
     }
 
     /** The first block that stands in the lane at body height (either edge or the middle), or null. */
-    private static @Nullable BlockPos blocking(ServerLevel level, Vec3 at, Vec3 dir) {
+    /** Blocks a player placed in the fight never stop it: the furrow heaves up and crushes them as it passes. */
+    private @Nullable BlockPos blocking(ServerLevel level, Vec3 at, Vec3 dir) {
         Vec3 side = new Vec3(-dir.z, 0.0, dir.x).scale(HALF_WIDTH - 0.3);
         for (Vec3 p : new Vec3[] {at, at.add(side), at.subtract(side)}) {
             for (int dy = 0; dy <= 1; dy++) {
                 BlockPos pos = BlockPos.containing(p.x, at.y + dy + 0.1, p.z);
                 BlockState state = level.getBlockState(pos);
-                if (!state.getCollisionShape(level, pos).isEmpty() && !(state.getBlock() instanceof CogvineBlock)) return pos;
+                if (!state.getCollisionShape(level, pos).isEmpty() && !(state.getBlock() instanceof CogvineBlock)
+                        && !engine.guard().placed(pos)) {
+                    return pos;
+                }
             }
         }
         return null;
@@ -220,6 +258,13 @@ final class MossbackBurrow {
         Vec3 at = from.add(dir.scale(travelled));
         engine.setPos(at.x, from.y, at.z);
         Vec3 segFrom = from.add(dir.scale(before));
+        for (BlockPos placed : engine.guard().inLane(segFrom, at, HALF_WIDTH)) engine.guard().crush(level, placed);
+        if (harmless) {
+            whistles(level);
+            level.sendParticles(MossbackRig.fx(MossbackRig.P_HEAVE), at.x, at.y + 0.2, at.z, 6, 1.0, 0.1, 1.0, 0.05);
+            if (travelled >= length) surface(level);
+            return;
+        }
         if (hot) engine.vines().burn(level, segFrom, at, HALF_WIDTH);
         else engine.vines().tear(level, segFrom, at, HALF_WIDTH);
         whistles(level);
@@ -248,6 +293,15 @@ final class MossbackBurrow {
         level.sendParticles(MossbackRig.fx(MossbackRig.P_CLOD), at.x, at.y + 0.5, at.z, 30, 1.5, 0.5, 1.5, 0.2);
         BossImpact.shake(level, at, 24.0, 0.6F, 12);
         MossbackRig.sound(level, at, "erupt", 3.0F, 0.9F);
+        if (harmless) {
+            Runnable then = arrive;
+            harmless = false;
+            arrive = null;
+            step = Step.NONE;
+            engine.act(Act.ERUPT);
+            if (then != null) then.run();
+            return;
+        }
         if (braked) {
             MossbackRig.sound(level, at, "brake", 2.0F, 0.6F);
             level.sendParticles(MossbackRig.fx(MossbackRig.P_SPARK), at.x, at.y + 0.5, at.z, 20, 1.0, 0.3, 1.0, 0.2);

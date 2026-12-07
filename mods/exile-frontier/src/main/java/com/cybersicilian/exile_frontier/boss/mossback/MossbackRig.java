@@ -130,6 +130,8 @@ final class MossbackRig {
             Map.entry("gyre_spin", Holder.direct(SoundEvents.GRINDSTONE_USE)),
             Map.entry("crank", Holder.direct(SoundEvents.CHAIN_HIT)),
             Map.entry("socket", Holder.direct(SoundEvents.COPPER_PLACE)),
+            Map.entry("vent_rattle", Holder.direct(SoundEvents.COPPER_GRATE_HIT)),
+            Map.entry("vent_burst", Holder.direct(SoundEvents.FIRE_EXTINGUISH)),
             Map.entry("death", Holder.direct(SoundEvents.IRON_GOLEM_DEATH)));
 
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {

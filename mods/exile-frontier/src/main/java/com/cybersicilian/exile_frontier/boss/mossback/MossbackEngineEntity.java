@@ -71,6 +71,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     private final MossbackVines vines = new MossbackVines(this);
     private final MossbackBurrow burrow = new MossbackBurrow(this);
     private final MossbackAttacks attacks = new MossbackAttacks(this);
+    private final MossbackGuard guard = new MossbackGuard(this);
     private int empty;
     /** The heart plinth that woke it, or null for one a spawn egg made. */
     private @Nullable BlockPos plinth;
@@ -122,6 +123,15 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
 
     MossbackAttacks attacks() {
         return attacks;
+    }
+
+    MossbackGuard guard() {
+        return guard;
+    }
+
+    /** Woken at a shrine's plinth (the arena rules hold), not by a spawn egg. */
+    boolean shrine() {
+        return plinth != null;
     }
 
     public Stance stance() {
@@ -245,6 +255,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         vines.tick(level);
         burrow.tick(level);
         attacks.gyre().tick(level);
+        guard.tick(level);
         if (resetIfEmpty(level)) return;
         if (!busy()) phases(level);
         attacks.tick(level);
@@ -304,6 +315,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         attacks.gyre().stop();
         burrow.restore(level);
         vines.clear(level);
+        guard.end(level);
         director().clear();
         if (plinth != null) {
             discard(); // back to sleep: the plinth heaps its mound again and the crank wakes it anew
@@ -346,6 +358,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         if (level() instanceof ServerLevel server) {
             vines.clear(server);
             burrow.restore(server);
+            guard.end(server);
             MossbackRig.sound(server, position(), "death", 3.0F, 0.6F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -356,9 +369,13 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void remove(RemovalReason reason) {
-        if (reason.shouldDestroy() && level() instanceof ServerLevel server) {
-            vines.clear(server);
-            burrow.restore(server);
+        if (level() instanceof ServerLevel server) {
+            guard.open(server); // the arch walls come down when it is unloaded too, and go up again with it
+            if (reason.shouldDestroy()) {
+                vines.clear(server);
+                burrow.restore(server);
+                guard.end(server);
+            }
         }
         super.remove(reason);
     }
@@ -384,6 +401,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         arena.save(tag);
         vines.save(tag);
         attacks.save(tag);
+        guard.save(tag);
         if (plinth != null) tag.putLong("Plinth", plinth.asLong());
     }
 
@@ -393,6 +411,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         arena.load(tag);
         vines.load(tag);
         attacks.load(tag);
+        guard.load(tag);
         plinth = tag.contains("Plinth") ? BlockPos.of(tag.getLong("Plinth")) : null;
         setNoGravity(false); // a burrow is not saved: it surfaces on load
     }

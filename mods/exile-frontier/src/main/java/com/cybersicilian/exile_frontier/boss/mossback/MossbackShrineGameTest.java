@@ -24,7 +24,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * The Mossback shrine's slice (#2578), headless: the plinth heaps its mound with nobody near, and once fitted a crank
  * worked on it for {@link MossbackPlinthBlockEntity#CRANK} ticks wakes the Engine out of that mound, the plinth its
  * arena's centre; a tossed cog is its own projectile that bounces {@link MossbackCog#BOUNCES} times and stops at a wall;
- * the Gyre buries it for its laps and brings it up where it started; and every new blow's tell is 20 ticks or more.
+ * the Gyre buries it for its laps and brings it up where it started; every new blow's tell is 20 ticks or more; a burrow
+ * crushes a block placed in its lane and still reaches the pier; the Burn-off burrows to the plinth and docks beside it;
+ * the vent cycle finds the shrine's eight grates.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -112,6 +114,70 @@ public final class MossbackShrineGameTest {
                     helper.assertTrue(engine.getX() > c.x + MossbackGyre.RADIUS - 1.0, "it came up away from where it started");
                 })
                 .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "mossback_crush")
+    public static void burrowCrushesPlacedBlocks(GameTestHelper helper) {
+        Floor floor = Floor.lay(helper);
+        ServerLevel level = floor.level();
+        MossbackEngineEntity engine = floor.engine();
+        BlockPos placed = floor.centre().offset(0, 0, 4), pier = floor.centre().offset(0, 0, 8);
+        level.setBlock(placed, Blocks.COBBLESTONE.defaultBlockState(), Block.UPDATE_ALL);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int y = 0; y < 3; y++) level.setBlock(pier.offset(dx, y, 0), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        engine.guard().notePlaced(placed);
+        helper.startSequence()
+                .thenExecute(() -> {
+                    engine.wakeForTest();
+                    engine.burrow().startAhead(level, false);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(engine.burrow().flipped(), "the placed block stopped it short of the pier"))
+                .thenExecute(() -> helper.assertTrue(level.getBlockState(placed).isAir(), "the placed block still stands"))
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 300, batch = "mossback_burnoff")
+    public static void burnOffBurrowsToThePlinth(GameTestHelper helper) {
+        Floor floor = Floor.lay(helper);
+        ServerLevel level = floor.level();
+        MossbackEngineEntity engine = floor.engine();
+        engine.moveTo(engine.getX() + 12.0, engine.getY(), engine.getZ(), 0.0F, 0.0F);
+        helper.startSequence()
+                .thenExecute(() -> {
+                    engine.wakeForTest();
+                    engine.attacks().burnOff(level);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(engine.burrow().buried(), "it never dug in"))
+                .thenWaitUntil(() -> helper.assertTrue(engine.attacks().docking(), "it never docked"))
+                .thenExecute(() -> {
+                    Vec3 c = Vec3.atBottomCenterOf(floor.centre());
+                    double d = Math.hypot(engine.getX() - c.x, engine.getZ() - c.z);
+                    helper.assertTrue(Math.abs(d - MossbackAttacks.DOCK_OFF) < 0.5, "it docked " + d + " from the plinth");
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "mossback_vents")
+    public static void ventsAreTheGrates(GameTestHelper helper) {
+        Floor floor = Floor.lay(helper);
+        ServerLevel level = floor.level();
+        MossbackEngineEntity engine = floor.engine();
+        for (int k = 0; k < 8; k++) {
+            double a = Math.toRadians(22.5 + 45 * k);
+            int x = (int) Math.floor(MossbackVents.RING * Math.cos(a)), z = (int) Math.floor(MossbackVents.RING * Math.sin(a));
+            for (int i = 0; i < 2; i++) {
+                for (int j = 0; j < 2; j++) {
+                    level.setBlock(floor.centre().offset(x + i, -1, z + j), Blocks.WAXED_OXIDIZED_COPPER_GRATE.defaultBlockState(),
+                            Block.UPDATE_CLIENTS);
+                }
+            }
+        }
+        int found = engine.attacks().vents().find(level).size();
+        helper.assertTrue(found == 8, "found " + found + " vents, not 8");
+        engine.attacks().vents().start(level);
+        helper.assertTrue(engine.attacks().vents().running(), "the cycle never started");
+        helper.succeed();
     }
 
     /** A stone floor 21 blocks round the test's centre, its chunks held, an Engine (asleep) on it. */
