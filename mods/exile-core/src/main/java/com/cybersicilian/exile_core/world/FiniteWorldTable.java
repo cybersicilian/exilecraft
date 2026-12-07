@@ -18,11 +18,14 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * <pre>{ "mob_loot": { "enabled": true, "player_radius": 16 },
  *   "breeding": { "enabled": true, "radius": 8, "max_same_kind": 12, "overrides": { "minecraft:chicken": 16 } },
  *   "irrigation": { "parched_growth": 0.333, "stage_mb": 25, "hot_factor": 1.5, "source_mb": 1000 },
- *   "spawners": { "enabled": true, "max_spawns": 64 } }</pre>
+ *   "spawners": { "enabled": true, "max_spawns": 64 },
+ *   "trial_spawners": { "enabled": true, "max_trials": 3 } }</pre>
  * {@code player_radius}: a mob that dies with no real player this close (and not killed by one) drops only basic loot.
  * {@code max_same_kind}: animals of the parents' kind within {@code radius} blocks at which breeding is refused;
  * {@code overrides} sets it per entity type. {@code irrigation} tunes {@link Irrigation} (#475, {@link FieldWater}).
- * {@code spawners}: mobs a monster spawner makes before it runs dry ({@link DrySpawners}, #778). Later files override
+ * {@code spawners}: mobs a monster spawner makes before it runs dry ({@link DrySpawners}, #778).
+ * {@code trial_spawners}: trials (waves cleared) a trial spawner runs before it stays in cooldown for good
+ * ({@link DryTrialSpawners}, #2504). Later files override
  * earlier keys; with no file the defaults hold.
  */
 public final class FiniteWorldTable extends SimpleJsonResourceReloadListener {
@@ -39,10 +42,16 @@ public final class FiniteWorldTable extends SimpleJsonResourceReloadListener {
     private volatile Rules rules = Rules.DEFAULTS;
     private volatile Irrigation.Tuning irrigation = Irrigation.Tuning.DEFAULTS;
     private volatile SpawnerLimit spawners = SpawnerLimit.DEFAULTS;
+    private volatile TrialLimit trialSpawners = TrialLimit.DEFAULTS;
 
     /** Monster spawners stop after {@code maxSpawns} mobs ({@link DrySpawners}, #778). */
     public record SpawnerLimit(boolean enabled, int maxSpawns) {
         public static final SpawnerLimit DEFAULTS = new SpawnerLimit(true, 64);
+    }
+
+    /** Trial spawners run {@code maxTrials} trials, then stay spent in cooldown ({@link DryTrialSpawners}, #2504). */
+    public record TrialLimit(boolean enabled, int maxTrials) {
+        public static final TrialLimit DEFAULTS = new TrialLimit(true, 3);
     }
 
     private FiniteWorldTable() { super(new Gson(), "exile/finite_world"); }
@@ -55,11 +64,15 @@ public final class FiniteWorldTable extends SimpleJsonResourceReloadListener {
     /** How many mobs a spawner makes before it runs dry (#778). */
     public SpawnerLimit spawners() { return spawners; }
 
+    /** How many trials a trial spawner runs before it is spent (#2504). */
+    public TrialLimit trialSpawners() { return trialSpawners; }
+
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         Rules r = Rules.DEFAULTS;
         Irrigation.Tuning irr = Irrigation.Tuning.DEFAULTS;
         SpawnerLimit sp = SpawnerLimit.DEFAULTS;
+        TrialLimit tr = TrialLimit.DEFAULTS;
         Map<ResourceLocation, Integer> overrides = new HashMap<>();
         for (Map.Entry<ResourceLocation, JsonElement> file : files.entrySet()) {
             try {
@@ -86,6 +99,11 @@ public final class FiniteWorldTable extends SimpleJsonResourceReloadListener {
                     sp = new SpawnerLimit(GsonHelper.getAsBoolean(o, "enabled", sp.enabled()),
                             Math.max(1, GsonHelper.getAsInt(o, "max_spawns", sp.maxSpawns())));
                 }
+                if (root.has("trial_spawners")) {
+                    JsonObject o = GsonHelper.getAsJsonObject(root, "trial_spawners");
+                    tr = new TrialLimit(GsonHelper.getAsBoolean(o, "enabled", tr.enabled()),
+                            Math.max(1, GsonHelper.getAsInt(o, "max_trials", tr.maxTrials())));
+                }
                 r = new Rules(mobLoot, Math.max(0, playerRadius), breeding, Math.max(1, breedRadius), Math.max(1, cap), Map.of());
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad finite-world file {}: {}", file.getKey(), ex.getMessage());
@@ -93,6 +111,7 @@ public final class FiniteWorldTable extends SimpleJsonResourceReloadListener {
         }
         irrigation = irr;
         spawners = sp;
+        trialSpawners = tr;
         rules = new Rules(r.mobLoot(), r.playerRadius(), r.breeding(), r.breedRadius(), r.maxSameKind(), Map.copyOf(overrides));
         ExileCore.LOGGER.info("Exile Core: finite world, mob loot rule {} (radius {}), breeding cap {} within {} ({} overrides)",
                 rules.mobLoot(), rules.playerRadius(), rules.maxSameKind(), rules.breedRadius(), overrides.size());

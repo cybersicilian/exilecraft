@@ -1,5 +1,5 @@
 {
-  "_comment": "Farm limits of the finite world (design bible: Finite world, #16). mob_loot: a mob that dies with no real player within player_radius blocks, and not killed by one, drops only basic loot (no gear, nothing in #exile_core:player_kill_loot). breeding: two animals refuse to breed while max_same_kind animals of their kind are within radius blocks; overrides set the cap per entity type. irrigation (#475, docs/irrigation-and-water.md): where the outdoor band is dry, a crop on dry farmland keeps parched_growth of its growth unless it is in #exile_core:crops/dry; on moist farmland each stage draws stage_mb (times hot_factor in a hot place) on its chunk's ledger, and each source_mb owed drinks one still water block near the field. spawners (#778, rule 5): a monster spawner makes max_spawns mobs, then its cage goes out for good.",
+  "_comment": "Farm limits of the finite world (design bible: Finite world, #16). mob_loot: a mob that dies with no real player within player_radius blocks, and not killed by one, drops only basic loot (no gear, nothing in #exile_core:player_kill_loot). breeding: two animals refuse to breed while max_same_kind animals of their kind are within radius blocks; overrides set the cap per entity type. irrigation (#475, docs/irrigation-and-water.md): where the outdoor band is dry, a crop on dry farmland keeps parched_growth of its growth unless it is in #exile_core:crops/dry; on moist farmland each stage draws stage_mb (times hot_factor in a hot place) on its chunk's ledger, and each source_mb owed drinks one still water block near the field. spawners (#778, rule 5): a monster spawner makes max_spawns mobs, then its cage goes out for good. trial_spawners (#2504): a trial spawner runs max_trials trials (waves cleared), pays that last reward, then stays in cooldown for good.",
   "mob_loot": {
     "enabled": true,
     "player_radius": 16
@@ -27,5 +27,9 @@
   "spawners": {
     "enabled": true,
     "max_spawns": 64
+  },
+  "trial_spawners": {
+    "enabled": true,
+    "max_trials": 3
   }
 }

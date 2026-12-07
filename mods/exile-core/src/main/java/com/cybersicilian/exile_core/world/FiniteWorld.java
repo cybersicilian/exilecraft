@@ -35,6 +35,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
  *   <li><b>Measured buckets.</b> A bucket holds what is in it, in mB: pouring into a vessel that takes less leaves
  *   the rest in the bucket, and a part-full one places no source ({@link com.cybersicilian.exile_core.measure.Measure}).</li>
  *   <li><b>Spawners run dry.</b> A monster spawner stops after a set number of mobs ({@link DrySpawners}, #778).</li>
+ *   <li><b>Trials run out.</b> A trial spawner runs a set number of trials, then stays in cooldown
+ *   ({@link DryTrialSpawners}, #2504; its mixins count and hold it).</li>
  *   <li><b>Cut mobs.</b> Types in {@code #exile_core:never_spawns} never spawn ({@link NeverSpawns}, #716).</li>
  * </ul>
  */

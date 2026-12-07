@@ -7756,3 +7756,8 @@ Agent defaults made wiring the remaining importance 1-2 perks. Each changes play
 - **Palette stones get Chipped groups** (`chipped:exile/stone/<stone>`, `gen_chipped_stones.py`): Create's seven, gabbro, dolomite and breccia, each block's full-block looks only; chalk joins our stones' groups in exile_wilderness. The stonecutter is cut, so without these a palette stone had no way between its looks.
 - **Every Compat's drawers:** taken as copying the Resonium oak recipe (Moonlight reads the overridden one); `EveryCompDrawersGameTest` proves it in a full-pack run.
 - **Mechanical crafter patterns** are a system of their own (#2570), and Things and Misc's sails for every wood are logical completion's (#88): moved there, not stand-ins.
+
+## Vanilla teardown hooks settled (2026-12-07, agent defaults, #2504)
+
+- **A trial spawner runs 3 trials, then rests for good** (`world/DryTrialSpawners`, `trial_spawners` in `finite_world/rules.json`): it pays its last trial's reward and stays in cooldown, smoking, with no reset and no Bad Omen re-trigger. Options: 1, 3, 5 trials, or unlimited (`enabled: false`); or break or empty it when spent.
+- **Mob spawning stays a hook on #21** (regional populations) rather than being cut; levels by ring and the never-spawn list are built.
