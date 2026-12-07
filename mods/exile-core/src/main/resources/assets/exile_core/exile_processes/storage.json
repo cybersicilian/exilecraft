@@ -1,0 +1,117 @@
+{
+  "_note": "Process registry (docs/processes.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "storage",
+  "processes": {
+    "stockpile": {
+      "act": 0,
+      "skill": "logistics",
+      "blocks": [
+        "exile_core:stick_post",
+        "exile_core:stockpile_pile",
+        "exile_core:stockpile_stake"
+      ],
+      "hint": "exile_core.hint.first_stockpile",
+      "kit": "storage",
+      "in": [
+        "exile_core:stick_post",
+        "exile_tinkers:cordage"
+      ],
+      "feeds": [
+        "recipe_rack"
+      ],
+      "steps": 4,
+      "tests": [
+        "StockpileGameTest"
+      ]
+    },
+    "recipe_rack": {
+      "act": 0,
+      "skill": "construction",
+      "blocks": [
+        "exile_core:workbench",
+        "exile_core:engineering_bench",
+        "exile_core:grand_assembly_table",
+        "*:*_crafting_stump"
+      ],
+      "hint": "exile_core.hint.process.board_rack",
+      "kit": "stump",
+      "steps": 4,
+      "tests": [
+        "RecipeRackGameTest"
+      ]
+    },
+    "gear_racks": {
+      "act": 0,
+      "blocks": [
+        "exile_core:weapon_rack",
+        "exile_core:armour_rack"
+      ],
+      "hint": "exile_core.process.gear_racks.goal",
+      "kit": "storage",
+      "steps": 2,
+      "tests": [
+        "GearRackGameTest",
+        "BenchShelfGameTest"
+      ]
+    },
+    "ammo_stores": {
+      "act": 0,
+      "skill": "archery",
+      "blocks": [
+        "exile_core:arrow_rack",
+        "exile_core:munitions_rack"
+      ],
+      "hint": "exile_core.process.ammo_stores.goal",
+      "kit": "storage",
+      "feeds": [
+        "defence"
+      ],
+      "steps": 3,
+      "tests": [
+        "AmmoStoreGameTest",
+        "TurretFeedGameTest"
+      ]
+    },
+    "work_crates": {
+      "act": 1,
+      "skill": "logistics",
+      "blocks": [
+        "exile_core:work_crate"
+      ],
+      "hint": "exile_core.hint.first_work_crate",
+      "kit": "storage",
+      "steps": 4,
+      "tests": [
+        "WorkCrateGameTest",
+        "CrateHaulGameTest"
+      ]
+    },
+    "storehouse": {
+      "act": 2,
+      "skill": "logistics",
+      "blocks": [
+        "exile_core:storehouse_controller",
+        "exile_core:storehouse_rack"
+      ],
+      "hint": "exile_core.process.storehouse.goal",
+      "kit": "storage",
+      "steps": 3,
+      "tests": [
+        "StorehouseGameTest"
+      ]
+    },
+    "rod_holder": {
+      "act": 0,
+      "skill": "fishing",
+      "blocks": [
+        "exile_core:rod_holder"
+      ],
+      "hint": "exile_core.process.rod_holder.goal",
+      "kit": "storage",
+      "steps": 3,
+      "tests": [
+        "NightLinesGameTest"
+      ]
+    }
+  }
+}

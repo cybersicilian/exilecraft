@@ -1,0 +1,50 @@
+{
+  "_note": "Process registry (docs/processes.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "land",
+  "processes": {
+    "genomics": {
+      "act": 0,
+      "skill": "farming",
+      "blocks": [],
+      "kit": "genomics",
+      "in": [
+        "exile_genomics:breeders_loupe"
+      ],
+      "feeds": [
+        "prep_table"
+      ],
+      "steps": 4,
+      "tests": [
+        "CropGenomicsGameTest",
+        "BeeLoupeGameTest"
+      ]
+    },
+    "critter_net": {
+      "act": 0,
+      "skill": "exploration",
+      "blocks": [],
+      "kit": "critters",
+      "in": [
+        "exile_core:netted_critter"
+      ],
+      "steps": 3,
+      "tests": [
+        "CritterNetGameTest",
+        "CritterCatchGameTest",
+        "GildingGameTest"
+      ]
+    },
+    "coppice": {
+      "act": 0,
+      "skill": "logging",
+      "blocks": [
+        "exile_wilderness:coppice_stool"
+      ],
+      "hint": "exile_core.process.coppice.goal",
+      "steps": 3,
+      "tests": [
+        "SapTappingGameTest"
+      ]
+    }
+  }
+}

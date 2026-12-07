@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.hints.client;
 import com.cybersicilian.exile.rules.hints.Hint;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.hints.HintTip;
+import com.cybersicilian.exile_core.process.Process;
+import com.cybersicilian.exile_core.process.client.Processes;
 import com.cybersicilian.exile_core.scene.client.Cinematics;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
@@ -15,6 +17,8 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -75,14 +79,32 @@ public final class HintCards {
             Component name = tip.where().title();
             title = name.getString().isBlank() ? null : name.getVisualOrderText();
             Component line = Component.translatable(tip.text());
-            rows = font.split(line, WRAP);
+            Optional<Process> process = Processes.forCard(tip.text());
+            rows = process.map(p -> stepped(font, p)).orElseGet(() -> font.split(line, WRAP));
             boolean bound = !HowToKey.KEY.isUnbound();
             key = bound ? HowToKey.KEY.getTranslatedKeyMessage().getVisualOrderText() : null;
             again = bound ? Component.translatable("hint.exile_core.card.again").getVisualOrderText() : null;
             int widest = Math.max(title == null ? 0 : font.width(title), rows.stream().mapToInt(font::width).max().orElse(0));
             width = key == null ? widest : Math.max(widest, footWidth(font));
-            readMs = Hint.readingMillis(Hint.words(line.getString()));
+            readMs = Hint.readingMillis(Hint.words(process.map(HintCards::allWords).orElse(line.getString())));
             born = now;
+        }
+
+        /**
+         * A process's card (docs/processes.md): its goal, then its steps numbered, so a player halfway through can see
+         * what comes next. The prose card it replaces stays in the Diary.
+         */
+        static List<FormattedCharSequence> stepped(Font font, Process p) {
+            List<FormattedCharSequence> out = new ArrayList<>(font.split(p.goal().copy().withStyle(ChatFormatting.ITALIC), WRAP));
+            FormattedCharSequence indent = Component.literal("   ").getVisualOrderText();
+            for (int n = 1; n <= p.steps(); n++) {
+                List<FormattedCharSequence> lines = font.split(p.step(n), WRAP - font.width("   "));
+                for (int i = 0; i < lines.size(); i++) {
+                    FormattedCharSequence lead = i == 0 ? Component.literal(n + ". ").withStyle(ChatFormatting.GOLD).getVisualOrderText() : indent;
+                    out.add(FormattedCharSequence.composite(lead, lines.get(i)));
+                }
+            }
+            return out;
         }
 
         int footWidth(Font font) { return font.width(key) + KEY_PAD * 2 + 4 + font.width(again); }
@@ -105,6 +127,13 @@ public final class HintCards {
     public static void init() {
         ExileHints.onTip = HintCards::arrive;
         NeoForge.EVENT_BUS.addListener(HintCards::render);
+    }
+
+    /** Everything a process's card says, to time its reading. */
+    private static String allWords(Process p) {
+        StringBuilder b = new StringBuilder(p.goal().getString());
+        for (int n = 1; n <= p.steps(); n++) b.append(' ').append(p.step(n).getString());
+        return b.toString();
     }
 
     static void arrive(HintTip tip) {

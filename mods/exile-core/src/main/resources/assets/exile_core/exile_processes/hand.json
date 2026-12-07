@@ -1,0 +1,249 @@
+{
+  "_note": "Process registry (docs/processes.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "hand",
+  "processes": {
+    "knapping": {
+      "act": 0,
+      "skill": "smithing",
+      "blocks": [
+        "exile_tinkers:knapping_surface"
+      ],
+      "hint": "exile_core.hint.first_knap_stone",
+      "kit": "knapping",
+      "in": [
+        "minecraft:flint"
+      ],
+      "feeds": [
+        "assembly",
+        "stump"
+      ],
+      "steps": 4,
+      "tests": [
+        "KnapStrikeGameTest",
+        "KnapTagsGameTest"
+      ]
+    },
+    "carving": {
+      "act": 0,
+      "skill": "construction",
+      "blocks": [
+        "exile_tinkers:carving"
+      ],
+      "hint": "exile_core.hint.first_tool_head",
+      "kit": "knapping",
+      "in": [
+        "minecraft:stick",
+        "minecraft:bone"
+      ],
+      "feeds": [
+        "assembly"
+      ],
+      "steps": 3,
+      "tests": [
+        "WhittleGameTest"
+      ]
+    },
+    "stump": {
+      "act": 0,
+      "skill": "construction",
+      "blocks": [
+        "*:*_crafting_stump"
+      ],
+      "hint": "exile_core.hint.first_stump",
+      "kit": "stump",
+      "in": [
+        "minecraft:oak_log"
+      ],
+      "out": [
+        "minecraft:oak_planks",
+        "minecraft:stick"
+      ],
+      "feeds": [
+        "assembly",
+        "recipe_rack"
+      ],
+      "steps": 4,
+      "tests": [
+        "StumpCutGameTest",
+        "StumpWorkGameTest",
+        "StumpWoodsGameTest"
+      ]
+    },
+    "bow_drill": {
+      "act": 0,
+      "skill": "firemaking",
+      "blocks": [
+        "#minecraft:campfires"
+      ],
+      "hint": "exile_core.hint.first_campfire",
+      "kit": "pottery",
+      "in": [
+        "exile_core:bow_drill"
+      ],
+      "out": [
+        "minecraft:campfire"
+      ],
+      "feeds": [
+        "pit_kiln",
+        "crucible",
+        "forge",
+        "cauldron"
+      ],
+      "steps": 3,
+      "tests": [
+        "BowDrillGameTest"
+      ]
+    },
+    "tanning": {
+      "act": 0,
+      "skill": "tailoring",
+      "blocks": [
+        "*:*drying_rack*"
+      ],
+      "hint": "exile_core.hint.first_raw_hide",
+      "kit": "kitchen",
+      "in": [
+        "exile_core:raw_hide",
+        "exile_tinkers:bark_strip"
+      ],
+      "out": [
+        "minecraft:leather"
+      ],
+      "feeds": [
+        "textile"
+      ],
+      "steps": 4,
+      "tests": [
+        "PeltGameTest"
+      ]
+    },
+    "clay_forming": {
+      "act": 0,
+      "skill": "pottery",
+      "blocks": [
+        "exile_core:clay_forming"
+      ],
+      "hint": "exile_core.hint.first_clay",
+      "kit": "pottery",
+      "in": [
+        "minecraft:clay_ball"
+      ],
+      "out": [
+        "exile_core:unfired_crucible",
+        "exile_core:unfired_ingot_mould"
+      ],
+      "feeds": [
+        "pit_kiln",
+        "kiln"
+      ],
+      "steps": 4,
+      "tests": [
+        "ClayFormingGameTest"
+      ]
+    },
+    "pit_kiln": {
+      "act": 0,
+      "skill": "pottery",
+      "blocks": [
+        "exile_core:pit_kiln"
+      ],
+      "hint": "exile_core.hint.first_unfired",
+      "kit": "pottery",
+      "in": [
+        "exile_core:unfired_crucible"
+      ],
+      "out": [
+        "exile_core:crucible"
+      ],
+      "feeds": [
+        "crucible"
+      ],
+      "steps": 4,
+      "tests": [
+        "KilnGameTest"
+      ]
+    },
+    "charcoal_pit": {
+      "act": 0,
+      "skill": "pottery",
+      "blocks": [
+        "exile_core:charcoal_pit",
+        "exile_core:charcoal_pile"
+      ],
+      "hint": "exile_core.process.charcoal_pit.goal",
+      "kit": "pottery",
+      "in": [
+        "minecraft:oak_log"
+      ],
+      "out": [
+        "minecraft:charcoal"
+      ],
+      "feeds": [
+        "crucible",
+        "kiln"
+      ],
+      "steps": 4
+    },
+    "crucible": {
+      "act": 0,
+      "skill": "smithing",
+      "blocks": [
+        "exile_core:crucible",
+        "exile_core:*_mould"
+      ],
+      "hint": "exile_core.hint.process.crucible",
+      "kit": "pottery",
+      "in": [
+        "minecraft:raw_copper"
+      ],
+      "out": [
+        "minecraft:copper_ingot"
+      ],
+      "feeds": [
+        "assembly"
+      ],
+      "steps": 4,
+      "tests": [
+        "CrucibleGameTest",
+        "CopperCastingGameTest"
+      ]
+    },
+    "salt_pan": {
+      "act": 0,
+      "skill": "cooking",
+      "blocks": [
+        "exile_core:salt_pan"
+      ],
+      "hint": "exile_core.hint.process.salt_pan",
+      "kit": "kitchen",
+      "in": [
+        "minecraft:water_bucket"
+      ],
+      "out": [
+        "exile_core:sea_salt"
+      ],
+      "feeds": [
+        "cauldron",
+        "salt_line",
+        "larder"
+      ],
+      "steps": 3
+    },
+    "salt_line": {
+      "act": 0,
+      "skill": "warding",
+      "blocks": [
+        "exile_core:salt_line"
+      ],
+      "hint": "exile_core.process.salt_line.goal",
+      "kit": "kitchen",
+      "in": [
+        "exile_core:sea_salt"
+      ],
+      "steps": 3,
+      "tests": [
+        "SaltLineGameTest"
+      ]
+    }
+  }
+}

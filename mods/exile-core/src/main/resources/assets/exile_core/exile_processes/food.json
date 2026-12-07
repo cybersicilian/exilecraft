@@ -1,0 +1,96 @@
+{
+  "_note": "Process registry (docs/processes.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "food",
+  "processes": {
+    "prep_table": {
+      "act": 0,
+      "skill": "cooking",
+      "blocks": [
+        "exile_core:prep_table"
+      ],
+      "hint": "exile_core.hint.process.prep_table",
+      "kit": "kitchen",
+      "in": [
+        "minecraft:wheat"
+      ],
+      "out": [
+        "create:wheat_flour"
+      ],
+      "feeds": [
+        "cooks_table",
+        "cauldron"
+      ],
+      "steps": 3,
+      "tests": [
+        "PrepTableGameTest"
+      ]
+    },
+    "cooking_pot": {
+      "act": 1,
+      "skill": "cooking",
+      "blocks": [
+        "farmersdelight:cooking_pot"
+      ],
+      "hint": "exile_core.process.cooking_pot.goal",
+      "kit": "kitchen",
+      "steps": 4,
+      "tests": [
+        "CookingPotHandGameTest",
+        "CookingPotXpGameTest"
+      ]
+    },
+    "keg": {
+      "act": 1,
+      "skill": "fermentation",
+      "blocks": [
+        "brewinandchewin:keg"
+      ],
+      "hint": "exile_core.process.keg.goal",
+      "kit": "kitchen",
+      "steps": 4,
+      "tests": [
+        "HandFedGameTest"
+      ]
+    },
+    "cooks_table": {
+      "act": 1,
+      "skill": "cooking",
+      "blocks": [
+        "exile_core:cooks_table"
+      ],
+      "hint": "exile_core.hint.process.cooks_table",
+      "kit": "cooks_kitchen",
+      "steps": 4,
+      "tests": [
+        "CooksTableWorkGameTest"
+      ]
+    },
+    "pickling": {
+      "act": 1,
+      "skill": "preserving",
+      "blocks": [
+        "exile_core:crock",
+        "exile_core:pickling_crock"
+      ],
+      "hint": "exile_core.hint.process.pickling",
+      "kit": "kitchen",
+      "in": [
+        "minecraft:potion"
+      ],
+      "steps": 4
+    },
+    "larder": {
+      "act": 1,
+      "skill": "preserving",
+      "blocks": [
+        "exile_core:larder"
+      ],
+      "hint": "exile_core.hint.process.larder",
+      "kit": "kitchen",
+      "steps": 4,
+      "tests": [
+        "CuringChamberGameTest"
+      ]
+    }
+  }
+}

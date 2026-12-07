@@ -1,0 +1,28 @@
+{
+  "_note": "Process registry (docs/processes.md): one entry per diegetic process. Read by the Ledger's Processes page, the item tooltip's goal line, the stepped how-to cards and tools/diegetics/audit.py. Words are in lang: exile_core.process.<id>, .goal, .step.<n>.",
+  "family": "looks",
+  "processes": {
+    "textile": {
+      "act": 1,
+      "skill": "tailoring",
+      "blocks": [
+        "minecraft:loom"
+      ],
+      "hint": "exile_core.hint.process.workshop_table",
+      "steps": 3,
+      "tests": [
+        "TextileRoomGameTest",
+        "LoomXpGameTest"
+      ]
+    },
+    "paint": {
+      "act": 2,
+      "skill": "dyeing",
+      "blocks": [],
+      "steps": 3,
+      "tests": [
+        "PaintGameTest"
+      ]
+    }
+  }
+}
