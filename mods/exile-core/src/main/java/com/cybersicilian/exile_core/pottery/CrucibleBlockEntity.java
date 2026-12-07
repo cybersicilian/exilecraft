@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
@@ -29,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * A fired crucible's contents: the metal melted so far (one fluid, in mB) and a charge of pieces still melting.
  * Over a fire it melts one piece at a time. Picked up, it keeps its metal as item data ({@link Molten}).
  */
-public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
+public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell {
     @Override
     public java.util.Set<String> spilledKeys() { return java.util.Set.of("charge"); }
 
@@ -81,6 +82,12 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         if (!player.getAbilities().instabuild) stack.shrink(n);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.5f, 1.5f);
         changed();
+    }
+
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        return amount <= 0 && charge.isEmpty() ? null : Tell.Dial.of(Cue.Gauge.FILL, amount / (double) CAPACITY, charge);
     }
 
     public void status(ServerPlayer player) {

@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_core.cue.Cue;
+import javax.annotation.Nullable;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile_core.fire.FuelTable;
@@ -58,7 +60,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * load: each item's energy is summed and the stage is re-read the next time a player touches it.
  */
 @KeepsState.Exempt("A worksite built in place from fuel and pieces; breaking it returns them, there is no kiln item.")
-public class PitKilnBlockEntity extends BlockEntity implements Workable.Station {
+public class PitKilnBlockEntity extends BlockEntity implements Workable.Station, Tell {
     public static final int SLOTS = 4;
     /** Most of a day, when the pieces don't say. */
     public static final int DEFAULT_TICKS = 16000;
@@ -190,6 +192,14 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
      * and once the fuel is in but it still won't catch, a ghost of kindling asks for it. The stage model already
      * shows the pile growing.
      */
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        if (stage() >= BURNING) return Tell.Dial.of(Cue.Gauge.HEAT, progress());
+        int need = need();
+        return energy <= 0 ? null : Tell.Dial.of(Cue.Gauge.FUEL, need <= 0 ? 1 : energy / (double) need);
+    }
+
     private void glance(Worker who) {
         int need = need(), min = FuelTable.kilnMinKindling();
         if (energy >= need && kindling < min) {

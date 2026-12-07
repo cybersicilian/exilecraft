@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.lumber;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Lumber;
 import com.cybersicilian.exile_core.cue.Cue;
+import javax.annotation.Nullable;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -38,7 +40,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * has room for all it gives, so nothing is lost. Turns in progress are saved.
  */
 @KeepsState.Exempt("Its logs and tray spill when broken; turns in progress are a moment's work, and it has no settings.")
-public final class CrankSawmillBlockEntity extends BlockEntity implements Workable.Station {
+public final class CrankSawmillBlockEntity extends BlockEntity implements Workable.Station, Tell {
     static final int TRAY_SLOTS = 4;
     /** Calories a log costs a player at the crank: less than at the sawhorse, the crank does the pulling. */
     static final double CALORIES = 2;
@@ -226,5 +228,13 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
         super.loadAdditional(tag, registries);
         if (tag.contains("items")) items.deserializeNBT(registries, tag.getCompound("items"));
         turns = tag.getInt("turns");
+    }
+
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        ItemStack log = items.getStackInSlot(0);
+        if (log.isEmpty() || !(level instanceof ServerLevel sl)) return null;
+        return Tell.Dial.of(Cue.Gauge.PROGRESS, Lumber.CRANK_SAWMILL.progress(turns), Sawing.planks(sl, log, Lumber.CRANK_SAWMILL));
     }
 }

@@ -10,6 +10,8 @@ import com.cybersicilian.exile.rules.pottery.BlastRules;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile_core.cue.Cue;
+import javax.annotation.Nullable;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.fire.FuelTable;
@@ -59,7 +61,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * sometimes taps an extra metal.
  */
 @KeepsState.Exempt("A worksite: breaking the hearth drops its charge, fuel is spent, metal is dropped.")
-public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Station {
+public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Station, Tell {
     /** Most fuel energy it banks (about sixteen coke). */
     private static final int MAX_FUEL = 16 * 3200;
     private static final double XP_PER_INGOT = 2.0;
@@ -196,6 +198,12 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         if (level != null) level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 1.2f);
         changed();
         return s;
+    }
+
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        return Tell.Dial.of(Cue.Gauge.HEAT, (celsius - BlastRules.AMBIENT) / (BlastRules.PEAK - BlastRules.AMBIENT), charge);
     }
 
     private void status(Worker who) {

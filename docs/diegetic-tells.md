@@ -63,6 +63,21 @@ by `tools/textures/whole_icons.py` (sheets may now fix their ramps, so the set s
 (`ledger/client/MarksPage`): the 14 marks with their names on the left, the one picked large on the right with a plain
 line on what it means and what answers it (`exile_core.ledger.marks.*`). Still open on #2540: a look in game.
 
+## Layer 2, landed (2026-12-07, not compiled)
+
+Every half second the server reads where each player's crosshair rests (`cue/Tells`). On a block within reach that is a
+station (`Workables`) or a `cue/Tell`, it sends that player alone a reading; looking away sends a fold. The next step
+is the station's own `Workable.next()`, the one townsfolk read, so every station gets a next-step mark with no per-block
+code: `Load` shows ADD (FUEL when it wants fuel) with ghosts of what goes in, `Stroke` shows WORK with the tool, `Take`
+shows TAKE with the thing, `Wait` the clock beside the dial, and `Blocked` the brass MISSING mark. A block entity
+implements `Tell.dial()` to add its dial (gauge, share, what it holds); the first seven mirror their click glances:
+blast furnace (heat), kiln hatch (fill, then progress once lit), pit kiln (fuel, then heat), crank sawmill, workshop
+appliances, charcoal pit (progress) and crucible (fill). The client (`cue/client/TellRenderer`) draws the dial on the
+left and the steel verb mark (`cue/verb/*.png`, `tools/cue/verb_drafts/`) on the right, pops in and out, lingers 0.9 s
+past the last reading, and steps aside while a click glance or refusal stands at the same block. Steel says "do this",
+brass says "it won't". Still open on #2541: a look in game, and the FUEL mark, which reads more like an eject sign than a
+flame at 16 px.
+
 ## Shape in code (reusable, not per block)
 
 - `cue/Why.java`: the enum above; `Cue.no(player, pos, Why, stacks...)`. Bare `Cue.no` stays for one release, then a

@@ -1,0 +1,140 @@
+package com.cybersicilian.exile_core.cue;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
+import com.cybersicilian.exile_core.work.Step;
+import com.cybersicilian.exile_core.work.Workables;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Consumer;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+
+/**
+ * Tells at rest (docs/diegetic-tells.md, layer 2): every half second the server looks where each player's crosshair
+ * rests; on a block within reach that is a station ({@link Workables}) or a {@link Tell}, it sends that player alone
+ * the block's dial and the mark of what to do next. Looking away sends a fold. Refusals and click glances are unchanged.
+ */
+public final class Tells {
+    private Tells() {}
+
+    /** How often each player's look is read, in ticks. */
+    static final int EVERY = 10;
+
+    /** Server to client: what the block at {@code pos} tells, or a fold ({@code on} false). */
+    public record Show(BlockPos pos, boolean on, boolean dialed, int tint, float share, List<ItemStack> holds,
+                       byte verb, byte why, List<ItemStack> ghosts) implements CustomPacketPayload {
+        public static final Type<Show> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "tell"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = StreamCodec.of(
+                (buf, m) -> {
+                    buf.writeBlockPos(m.pos);
+                    buf.writeBoolean(m.on);
+                    buf.writeBoolean(m.dialed);
+                    buf.writeInt(m.tint);
+                    buf.writeFloat(m.share);
+                    items(buf, m.holds);
+                    buf.writeByte(m.verb);
+                    buf.writeByte(m.why);
+                    items(buf, m.ghosts);
+                },
+                buf -> new Show(buf.readBlockPos(), buf.readBoolean(), buf.readBoolean(), buf.readInt(), buf.readFloat(),
+                        items(buf), buf.readByte(), buf.readByte(), items(buf)));
+
+        static Show fold(BlockPos pos) { return new Show(pos, false, false, 0, 0, List.of(), (byte) -1, (byte) -1, List.of()); }
+
+        /** The next step's mark, or null. */
+        public Verb mark() { return Verb.of(verb); }
+
+        /** Why it can't work as built, or null. */
+        public Why reason() { return Why.of(why); }
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Set by the client init so this class never loads client code on a server. */
+    public static volatile Consumer<Show> onShow = s -> {};
+
+    /** The block each player was last told of, to fold it when they look away. */
+    private static final Map<UUID, BlockPos> LOOKING = new HashMap<>();
+
+    static void register(PayloadRegistrar r) {
+        r.playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg)));
+    }
+
+    static void listen() {
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
+            if (e.getServer().getTickCount() % EVERY != 0) return;
+            for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) look(p);
+        });
+    }
+
+    static void look(ServerPlayer p) {
+        BlockPos was = LOOKING.get(p.getUUID());
+        Show show = p.isSpectator() ? null : read(p);
+        if (show != null) {
+            if (was != null && !was.equals(show.pos)) ToClient.send(p, Show.fold(was));
+            LOOKING.put(p.getUUID(), show.pos);
+            ToClient.send(p, show);
+        } else if (was != null) {
+            LOOKING.remove(p.getUUID());
+            ToClient.send(p, Show.fold(was));
+        }
+    }
+
+    /** What the block under the player's crosshair tells, or null when it tells nothing. */
+    @Nullable
+    static Show read(ServerPlayer p) {
+        HitResult hit = p.pick(p.blockInteractionRange(), 1.0f, false);
+        if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) return null;
+        return read(p.serverLevel(), bh.getBlockPos());
+    }
+
+    @Nullable
+    public static Show read(ServerLevel level, BlockPos pos) {
+        BlockEntity be = level.getBlockEntity(pos);
+        Tell tell = be instanceof Tell t ? t : null;
+        Tell.Dial dial = tell == null ? null : tell.dial();
+        Step step = Workables.at(level, pos).map(w -> w.next(level, pos)).orElse(tell == null ? null : tell.next());
+        if (dial == null && step == null) return null;
+        Verb verb = step == null ? null : Verb.of(step);
+        List<ItemStack> ghosts = switch (step) {
+            case Step.Load l -> l.ghosts();
+            case Step.Stroke s -> s.ghosts();
+            case Step.Take t -> List.of(t.what());
+            case null, default -> List.of();
+        };
+        Why why = step instanceof Step.Blocked ? Why.MISSING : null;
+        return new Show(pos, true, dial != null, dial == null ? 0 : dial.gauge().tint, dial == null ? 0 : (float) dial.share(),
+                dial == null ? List.of() : dial.holds(), (byte) (verb == null ? -1 : verb.ordinal()),
+                (byte) (why == null ? -1 : why.ordinal()), ghosts.stream().filter(s -> !s.isEmpty()).limit(8).map(s -> s.copyWithCount(1)).toList());
+    }
+
+    private static void items(RegistryFriendlyByteBuf buf, List<ItemStack> items) {
+        buf.writeVarInt(items.size());
+        for (ItemStack s : items) ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, s);
+    }
+
+    private static List<ItemStack> items(RegistryFriendlyByteBuf buf) {
+        int n = Math.min(buf.readVarInt(), 8);
+        List<ItemStack> out = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) out.add(ItemStack.OPTIONAL_STREAM_CODEC.decode(buf));
+        return out;
+    }
+}

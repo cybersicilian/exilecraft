@@ -10,6 +10,7 @@ import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -50,7 +51,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * efficiency cuts the fuel it needs, capacity holds more pieces, yield sometimes fires an extra piece.
  */
 @KeepsState.Exempt("A worksite: breaking the hatch drops the pieces and, unlit, the fuel.")
-public class KilnHatchBlockEntity extends BlockEntity implements Workable.Station {
+public class KilnHatchBlockEntity extends BlockEntity implements Workable.Station, Tell {
     private final List<ItemStack> pieces = new ArrayList<>();
     private final List<ItemStack> fuel = new ArrayList<>();
     private int energy, kindling, burnLeft, burnTotal;
@@ -516,4 +517,11 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
 
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        if (lit()) return Tell.Dial.of(Cue.Gauge.PROGRESS, progress(), pieces);
+        return pieces.isEmpty() ? null : Tell.Dial.of(Cue.Gauge.FILL, count() / (double) capacity(), pieces);
+    }
 }

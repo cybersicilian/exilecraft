@@ -113,10 +113,12 @@ public final class Cue {
             Talk.register(r);
             Marks.init(r);
             Made.register(r);
+            Tells.register(r);
         });
         Why.init(modBus);
         CueCommand.init();
         Marks.listen();
+        Tells.listen();
         Dialogues.init();
     }
 

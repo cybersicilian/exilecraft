@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.workshop;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.Worker;
@@ -43,7 +44,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  */
 @KeepsState.Exempt("A worksite: its batch belongs to the table and room that planned it (Batch.table), and finished "
         + "products spill when it is broken.")
-public final class ApplianceBlockEntity extends BlockEntity {
+public final class ApplianceBlockEntity extends BlockEntity implements Tell {
     private static final Map<String, TagKey<Item>> TOOLS = new ConcurrentHashMap<>();
 
     @Nullable private Batch batch;
@@ -102,6 +103,12 @@ public final class ApplianceBlockEntity extends BlockEntity {
             return;
         }
         stroke(who, held);
+    }
+
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        return batch == null ? null : Tell.Dial.of(Cue.Gauge.PROGRESS, batch.progress(), working);
     }
 
     /** One stroke of hand work: a share of the batch's time off, twice that with the workshop's tool. */

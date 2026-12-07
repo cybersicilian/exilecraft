@@ -1,0 +1,21 @@
+{
+ "verb": {
+  "grid": [
+   5,
+   1
+  ],
+  "cells": [
+   "add",
+   "fuel",
+   "work",
+   "take",
+   "wait"
+  ],
+  "ramps": [
+   "steel",
+   "silver",
+   "deepslate",
+   "ink"
+  ]
+ }
+}

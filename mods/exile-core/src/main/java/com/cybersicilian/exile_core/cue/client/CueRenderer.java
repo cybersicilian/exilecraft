@@ -136,6 +136,11 @@ public final class CueRenderer {
 
     /** The brass dial: a dark face, a ring of ticks lit up to the share in the measure's tint, the held thing inside. */
     static void dial(PoseStack pose, MultiBufferSource buffers, Minecraft mc, Cue.Show s, long age, float shown) {
+        dial(pose, buffers, mc, s.tint(), s.items(), age, shown);
+    }
+
+    /** The dial for any reading: a click glance or a tell at rest (TellRenderer). */
+    static void dial(PoseStack pose, MultiBufferSource buffers, Minecraft mc, int tint, List<ItemStack> items, long age, float shown) {
         // the needle settles on its value over a third of a second, like a gauge (Live.needle)
         VertexConsumer v = buffers.getBuffer(RenderType.debugQuads());
         Matrix4f m = pose.last().pose();
@@ -148,11 +153,11 @@ public final class CueRenderer {
         for (int i = 0; i < TICKS; i++) {
             float a0 = i / (float) TICKS, a1 = (i + 1) / (float) TICKS;
             ring(v, m, r0, r1, FACE, a0, a0 + gap, 1);
-            ring(v, m, r0, r1, i < lit ? s.tint() : 0xFF4A3A28, a0 + gap, a1 - gap, 3);
+            ring(v, m, r0, r1, i < lit ? tint : 0xFF4A3A28, a0 + gap, a1 - gap, 3);
             ring(v, m, r0, r1, FACE, a1 - gap, a1, 1);
         }
-        if (!s.items().isEmpty()) {
-            ItemStack stack = s.items().get((int) (age / CYCLE_MS) % s.items().size());
+        if (!items.isEmpty()) {
+            ItemStack stack = items.get((int) (age / CYCLE_MS) % items.size());
             pose.pushPose();
             pose.translate(0, 0, 0.02f);   // local +z faces the camera
             pose.scale(0.17f, 0.17f, 0.17f);

@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.pottery;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import javax.annotation.Nullable;
+import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -30,7 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * countdown ends the logs become charcoal piles and the firepit goes out. Only counts down while loaded.
  */
 @KeepsState.Exempt("A worksite: a smouldering log pile with no item of its own.")
-public class CharcoalPitBlockEntity extends BlockEntity {
+public class CharcoalPitBlockEntity extends BlockEntity implements Tell {
     /** Half a day to char a pile. */
     public static final int TICKS = 12000;
     /** Logs in the biggest pile one firepit chars. */
@@ -103,6 +105,12 @@ public class CharcoalPitBlockEntity extends BlockEntity {
         }
         level.playSound(null, fire, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
         return true;
+    }
+
+    /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
+    @Override
+    public @Nullable Tell.Dial dial() {
+        return logs.isEmpty() ? null : Tell.Dial.of(Cue.Gauge.PROGRESS, (TICKS - left) / (double) TICKS, new ItemStack(Items.CHARCOAL));
     }
 
     public void status(ServerPlayer player) {
