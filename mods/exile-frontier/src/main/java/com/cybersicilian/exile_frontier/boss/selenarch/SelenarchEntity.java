@@ -470,6 +470,7 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
         super.addAdditionalSaveData(tag);
         arena.save(tag);
         fall.save(tag);
+        attacks.save(tag);
     }
 
     @Override
@@ -477,6 +478,7 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
         super.readAdditionalSaveData(tag);
         arena.load(tag);
         fall.load(tag);
+        attacks.load(tag);
         setNoGravity(false); // a leap is not saved: it lands on load
     }
 

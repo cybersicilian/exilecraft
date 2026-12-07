@@ -16,6 +16,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -25,6 +27,10 @@ import java.util.Map;
  * gives way. {@link #take} notes what stands in the box; {@link #clear} takes it all away (to air, no drops); {@link
  * #restore} puts back what was noted, block for block, after a reset, a re-lay or a win. Saved with the boss as a
  * palette and an index per block. Block entities are not kept: a box holds plain blocks (timber, stone, rails).
+ *
+ * <p>Its other half, {@link Laid}, is for the blocks a fight puts down rather than takes away (#2490 M12): the
+ * Regent's slag and fire, the Selenarch's fallen plates. Every fight-placed block goes through one of the two, so each
+ * decays on time, is undone at the fight's end and survives a reload with its boss.</p>
  */
 public final class FightBlocks {
     private final BoundingBox box;
@@ -120,5 +126,78 @@ public final class FightBlocks {
             out[i] = palette.get(c);
         }
         states = out;
+    }
+
+    /**
+     * Blocks a fight laid, each with the game time it goes: {@link #tick} undoes those whose time has come, and
+     * {@link #undoAll} undoes every one at the fight's end (a win, a wipe, a discard). The {@link Undo} says what undoing
+     * means for this boss's blocks (fire put out, slag crusted, a plate crumbled); it is told whether the fight ended
+     * early, before the block's own time. A block in an unloaded chunk waits for its chunk on a tick and is dropped at the
+     * end. Saved with the boss as two long arrays, {@code <key>Pos} and {@code <key>Until} (game times are absolute).
+     */
+    public static final class Laid {
+        /** What undoing one laid block does; {@code early} when the fight ended before its time. */
+        @FunctionalInterface
+        public interface Undo {
+            void undo(ServerLevel level, BlockPos pos, boolean early);
+        }
+
+        private final Map<BlockPos, Long> until = new LinkedHashMap<>();
+        private final Undo undo;
+
+        public Laid(Undo undo) {
+            this.undo = undo;
+        }
+
+        /** Notes a block something else laid at {@code pos} (a projectile's slag), to go at game time {@code until}. */
+        public void lay(BlockPos pos, long until) {
+            this.until.put(pos.immutable(), until);
+        }
+
+        /** Sets {@code state} at {@code pos} and notes it, to go at game time {@code until}. */
+        public void place(ServerLevel level, BlockPos pos, BlockState state, long until) {
+            level.setBlock(pos, state, Block.UPDATE_ALL);
+            lay(pos, until);
+        }
+
+        /** Undoes every block whose time has come, in a loaded chunk. Call each server tick. */
+        public void tick(ServerLevel level) {
+            if (until.isEmpty()) return;
+            long now = level.getGameTime();
+            Iterator<Map.Entry<BlockPos, Long>> it = until.entrySet().iterator();
+            while (it.hasNext()) {
+                Map.Entry<BlockPos, Long> e = it.next();
+                if (e.getValue() > now || !level.isLoaded(e.getKey())) continue;
+                undo.undo(level, e.getKey(), false);
+                it.remove();
+            }
+        }
+
+        /** Undoes every block it laid that stands in a loaded chunk, early, and forgets the rest. */
+        public void undoAll(ServerLevel level) {
+            for (BlockPos p : until.keySet()) if (level.isLoaded(p)) undo.undo(level, p, true);
+            until.clear();
+        }
+
+        public boolean isEmpty() {
+            return until.isEmpty();
+        }
+
+        public void save(CompoundTag tag, String key) {
+            long[] pos = new long[until.size()], end = new long[until.size()];
+            int i = 0;
+            for (Map.Entry<BlockPos, Long> e : until.entrySet()) {
+                pos[i] = e.getKey().asLong();
+                end[i++] = e.getValue();
+            }
+            tag.putLongArray(key + "Pos", pos);
+            tag.putLongArray(key + "Until", end);
+        }
+
+        public void load(CompoundTag tag, String key) {
+            until.clear();
+            long[] pos = tag.getLongArray(key + "Pos"), end = tag.getLongArray(key + "Until");
+            for (int i = 0; i < Math.min(pos.length, end.length); i++) until.put(BlockPos.of(pos[i]), end[i]);
+        }
     }
 }

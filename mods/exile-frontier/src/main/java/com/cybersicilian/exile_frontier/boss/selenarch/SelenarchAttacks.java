@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.selenarch;
 
 import com.cybersicilian.exile_frontier.boss.BossImpact;
+import com.cybersicilian.exile_frontier.boss.FightBlocks;
 import com.cybersicilian.exile_frontier.boss.GroundArc;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
@@ -13,6 +14,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -76,13 +78,13 @@ final class SelenarchAttacks {
         }
     }
 
-    /** A plate's fragment standing as cover: its blocks and the tick it crumbles. */
-    private record Shard(List<BlockPos> blocks, long until) {}
-
     private final SelenarchEntity ram;
     private int cooldown = 60;
     private final List<Flare> flares = new ArrayList<>();
-    private final List<Shard> shards = new ArrayList<>();
+    /** The plates' fragments standing as cover, each block with the tick it crumbles back to air. */
+    private final FightBlocks.Laid shards = new FightBlocks.Laid((level, pos, early) -> {
+        if (level.getBlockState(pos).is(Blocks.CALCITE)) level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+    });
 
     SelenarchAttacks(SelenarchEntity ram) {
         this.ram = ram;
@@ -104,18 +106,12 @@ final class SelenarchAttacks {
     /** Server, every tick whatever it does: runs its flares, and crumbles fragments past their time. */
     void tickHazards(ServerLevel level) {
         flares.removeIf(f -> flare(level, f));
-        long now = level.getGameTime();
-        shards.removeIf(s -> {
-            if (now < s.until()) return false;
-            crumble(level, s);
-            return true;
-        });
+        shards.tick(level);
     }
 
     /** Takes down everything it left: fragments back to air, flares out (death, reset). */
     void clear(ServerLevel level) {
-        for (Shard s : shards) crumble(level, s);
-        shards.clear();
+        shards.undoAll(level);
         flares.clear();
     }
 
@@ -371,25 +367,23 @@ final class SelenarchAttacks {
         }
         BlockPos base = BlockPos.containing(spot);
         int sx = (int) Math.round(-Math.sin(flight)), sz = (int) Math.round(Math.cos(flight));
-        List<BlockPos> placed = new ArrayList<>();
         BlockState plate = Blocks.CALCITE.defaultBlockState();
+        long until = level.getGameTime() + SHED_LIFE;
         for (int w = -1; w <= 1; w++) {
             for (int h = 0; h < 2; h++) {
                 BlockPos p = base.offset(sx * w, h, sz * w);
-                if (!level.getBlockState(p).canBeReplaced()) continue;
-                level.setBlock(p, plate, Block.UPDATE_ALL);
-                placed.add(p);
+                if (level.getBlockState(p).canBeReplaced()) shards.place(level, p, plate, until);
             }
         }
-        if (!placed.isEmpty()) shards.add(new Shard(List.copyOf(placed), level.getGameTime() + SHED_LIFE));
         SelenarchRig.sound(level, spot, SelenarchRig.S_LAND, 1.5F, 1.4F);
     }
 
-    private static void crumble(ServerLevel level, Shard s) {
-        for (BlockPos p : s.blocks()) {
-            if (level.isLoaded(p) && level.getBlockState(p).is(Blocks.CALCITE)) {
-                level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-            }
-        }
+    /** The fragments are saved with the ram, so a reload mid-fight still crumbles them on time. */
+    void save(CompoundTag tag) {
+        shards.save(tag, "Shard");
+    }
+
+    void load(CompoundTag tag) {
+        shards.load(tag, "Shard");
     }
 }

@@ -178,8 +178,14 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private int waveTimer;
     private final List<Wave> waves = new ArrayList<>();
     private int globTimer;
-    /** Fire the globs left, and the game time each one goes out. */
-    private final Map<BlockPos, Long> fires = new HashMap<>();
+    /**
+     * Slag and fire the globs left, and the game time each one goes ({@link FightBlocks.Laid}): in time only fire is put
+     * out (slag cools on its own); when the fight ends early, slag is crusted over too.
+     */
+    private final FightBlocks.Laid fires = new FightBlocks.Laid((level, pos, early) -> {
+        if (level.getBlockState(pos).is(BlockTags.FIRE)) level.removeBlock(pos, false);
+        else if (early) RegentSlag.quench(level, pos);
+    });
     /** Hollow: how long each player has kept above the Regent, and the eruptions on their way. */
     private final Map<UUID, Integer> aboveTicks = new HashMap<>();
     private final List<Eruption> eruptions = new ArrayList<>();
@@ -842,27 +848,16 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
      * ({@link RegentSlag}), so the Regent can crust it over when it falls; the slag cools away on its own.
      */
     void rememberFire(BlockPos pos) {
-        fires.put(pos.immutable(), level().getGameTime() + GLOB_FIRE_TICKS);
+        fires.lay(pos, level().getGameTime() + GLOB_FIRE_TICKS);
     }
 
     /**
-     * Forgets the slag laid long enough ago (it cools on its own), or, with {@code all}, crusts all of it over at once.
-     * Fire an older Regent set (a world saved before #2086) is put out.
+     * Puts out the fire laid long enough ago (slag cools on its own), or, with {@code all}, puts out the fire and crusts
+     * all the slag over at once. Fire an older Regent set (a world saved before #2086) is put out.
      */
     private void putOutFires(ServerLevel level, boolean all) {
-        long now = level.getGameTime();
-        Iterator<Map.Entry<BlockPos, Long>> it = fires.entrySet().iterator();
-        while (it.hasNext()) {
-            Map.Entry<BlockPos, Long> e = it.next();
-            if (all || e.getValue() <= now) {
-                if (level.getBlockState(e.getKey()).is(BlockTags.FIRE)) {
-                    level.removeBlock(e.getKey(), false);
-                } else if (all) {
-                    RegentSlag.quench(level, e.getKey());
-                }
-                it.remove();
-            }
-        }
+        if (all) fires.undoAll(level);
+        else fires.tick(level);
     }
 
     /** Hollow: anyone who keeps more than 3 blocks above it for three seconds gets a column of magma. */
@@ -967,16 +962,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         arena.save(tag);
         draught.save(tag);
         // The globs' fire is saved so it still goes out after a reload; the game time is absolute.
-        long[] firePos = new long[fires.size()];
-        long[] fireUntil = new long[fires.size()];
-        int i = 0;
-        for (Map.Entry<BlockPos, Long> e : fires.entrySet()) {
-            firePos[i] = e.getKey().asLong();
-            fireUntil[i] = e.getValue();
-            i++;
-        }
-        tag.putLongArray("FirePos", firePos);
-        tag.putLongArray("FireUntil", fireUntil);
+        fires.save(tag, "Fire");
     }
 
     @Override
@@ -988,11 +974,6 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         if (phase() >= 2) {
             shedCrust();
         }
-        long[] firePos = tag.getLongArray("FirePos");
-        long[] fireUntil = tag.getLongArray("FireUntil");
-        fires.clear();
-        for (int i = 0; i < Math.min(firePos.length, fireUntil.length); i++) {
-            fires.put(BlockPos.of(firePos[i]), fireUntil[i]);
-        }
+        fires.load(tag, "Fire");
     }
 }
