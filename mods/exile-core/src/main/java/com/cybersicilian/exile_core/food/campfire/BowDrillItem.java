@@ -108,7 +108,8 @@ public final class BowDrillItem extends Item {
             ExileXp.of(player).calories().drain(DRAW_CALORIES);
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
         }
-        boolean wet = Sky.precipitating(level, pos);
+        // Foraging's Tinder: dry tinder catches in the rain as in the dry
+        boolean wet = Sky.precipitating(level, pos) && !com.cybersicilian.exile_core.skills.ForagePerks.tinder(player);
         boolean open = CampWeather.openSky(level, pos);
         double chance = player.isCreative() ? 1.0 : CampRules.bowDrillChance(Cooking.baseLevel(player), wet, open);
         if (player.getRandom().nextDouble() < chance) {

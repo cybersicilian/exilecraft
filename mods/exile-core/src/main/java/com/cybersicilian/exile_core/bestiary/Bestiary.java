@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.bestiary.StudyTrack;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.ExplorationPerks;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
@@ -64,6 +65,7 @@ public final class Bestiary {
     private static Set<Field> shown(ServerPlayer p, ResourceLocation id, BestiaryEntry entry, int count, double fill, boolean one) {
         Set<Field> shown = EnumSet.noneOf(Field.class);
         if (count > 0) shown.addAll(entry.revealed(count, fill, one));
+        if (count > 0 && ExplorationPerks.notesWeakness(p, entry.stageReached(count, fill, one))) shown.add(Field.WEAKNESSES);   // Field Notes
         if (ExileServices.trophyWards().revealsNear(p, id)) {
             shown.add(Field.WEAKNESSES);
             shown.add(Field.RESISTANCES);

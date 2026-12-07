@@ -43,12 +43,17 @@ public final class ExileGenomics {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<PlantedGenes>> PLANTED =
             ATTACHMENTS.register("planted", () -> AttachmentType.builder(PlantedGenes::new)
                     .serialize(PlantedGenes.CODEC, p -> !p.isEmpty()).build());
+    /** Hand-brushed pollen on crops (Farming's Hand Pollination, {@link CropPerks}). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<PlantedGenes>> HAND_POLLEN =
+            ATTACHMENTS.register("hand_pollen", () -> AttachmentType.builder(PlantedGenes::new)
+                    .serialize(PlantedGenes.CODEC, p -> !p.isEmpty()).build());
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<CropHarvest>> CROP_HARVEST =
             LOOT_MODIFIERS.register("crop_harvest", () -> CropHarvest.CODEC);
     public static final DeferredItem<BreedersLoupe> BREEDERS_LOUPE = ITEMS.registerItem("breeders_loupe", BreedersLoupe::new);
 
     public ExileGenomics(IEventBus modBus, ModContainer container) {
         PlantedGenes.type = PLANTED;
+        PlantedGenes.pollen = HAND_POLLEN;
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
         LOOT_MODIFIERS.register(modBus);
@@ -59,6 +64,7 @@ public final class ExileGenomics {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(BREEDERS_LOUPE);
         });
         CropEvents.init();
+        CropPerks.init();   // Farming's Backcross and Hand Pollination, Foraging's Wild Seed (#2421)
         if (net.neoforged.fml.ModList.get().isLoaded("complicated_bees")) {   // the loupe reads bees (#804)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile_genomics.gametest.BeeLoupeGameTest.class));

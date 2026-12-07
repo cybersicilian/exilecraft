@@ -778,12 +778,6 @@
  "exploration.echo_runner": {
   "impl": "Map run generation: expose or flag secret rooms for holders."
  },
- "exploration.field_notes": {
-  "impl": "Bestiary page: unlock the weakness line one study stage earlier."
- },
- "exploration.field_sketch": {
-  "impl": "Sketching kit use: allow sketches at long range without alerting the mob."
- },
  "exploration.map_sense": {
   "impl": "Map device tooltip: reveal modifiers for holders."
  },
@@ -817,9 +811,6 @@
  "falling.walk_it_off": {
   "impl": "Limb system tick: heal fall-wounded limbs while the player moves."
  },
- "farming.backcross": {
-  "impl": "Crop breeding recipe: output parent line from hybrid plus parent."
- },
  "farming.cold_frames": {
   "impl": "Season check treats crop blocks under a cold-frame structure as in season."
  },
@@ -831,9 +822,6 @@
  },
  "farming.geneweaver": {
   "impl": "Gene lock flag on genes; breeding passes locked genes unchanged."
- },
- "farming.hand_pollination": {
-  "impl": "Interact on flowering crops storing pollen source; crossing uses the chosen pair."
  },
  "farming.hot_compost": {
   "impl": "Compost block heat source feeding the room climate of an adjacent greenhouse."
@@ -855,9 +843,6 @@
  },
  "farming.topworking": {
   "impl": "Use item on a log/leaf block with a scion: convert crown to the scion's fruit."
- },
- "farming.tree_sense": {
-  "impl": "Look-at tooltip for fruit tree blocks showing season and timing."
  },
  "farming.twin_graft": {
   "impl": "Topworking variant: graft a half crown with a second fruit and separate seasons."
@@ -937,12 +922,6 @@
  "foraging.net_sweep": {
   "impl": "Net swing: catch every critter entity in an arc instead of one."
  },
- "foraging.off_the_land": {
-  "impl": "Food variety tracker: treat foraged food as cooked."
- },
- "foraging.poultice": {
-  "impl": "Use on herbs: produce a poultice applying a limb treatment."
- },
  "foraging.rare_find": {
   "impl": "Daily biome check: glow or mark the rarest herb nearby."
  },
@@ -952,17 +931,11 @@
  "foraging.terrarium": {
   "impl": "Terrarium block entity holding several critters, rendered as decor."
  },
- "foraging.tinder": {
-  "impl": "Fire-lighting action: allow lighting in rain with a tinder drop."
- },
  "foraging.wild_cutting": {
   "impl": "Shear interaction on wild plants: give a cutting item that plants as a crop."
  },
  "foraging.wild_fibre": {
   "impl": "Loom recipes for nettle and reed to cordage, gated on the perk."
- },
- "foraging.wild_seed": {
-  "impl": "BlockDropsEvent on wild crops: add a seed item stamped with a new line."
  },
  "forgery.aged_ink": {
   "impl": "Forged paper item: set an age component years in the past."
@@ -1339,9 +1312,6 @@
  "hunting.bounty": {
   "impl": "Town quest generator: bounty posts on dangerous mobs near a town."
  },
- "hunting.field_dressing": {
-  "impl": "Use action with a knife on a corpse: raise the hide grade."
- },
  "hunting.hide": {
   "impl": "Blind block: set animal visibility of the player inside to zero."
  },
@@ -1389,12 +1359,6 @@
  },
  "husbandry.pedigree": {
   "impl": "Add a pedigree component to bred animals storing parents; show it on hover and in the Ledger."
- },
- "husbandry.pollination_routes": {
-  "impl": "Hive block entity tick: apply a growth tick to crops within range when the owner holds the node."
- },
- "husbandry.rotational_grazing": {
-  "impl": "Animal tick on grass: apply a bonemeal-like growth and night soil to the block under the grazing animal, owner holds the node."
  },
  "husbandry.swarm_calling": {
   "impl": "Interact on a beehive: spawn a new colony (bees plus a nest item) and reduce the original's occupants."
@@ -2697,9 +2661,6 @@
  },
  "trade.sharp_eye": {
   "impl": "Item tooltip event: add the fair price line."
- },
- "trade.warm_greeting": {
-  "impl": "First-meeting regard: raise the starting standing by a step."
  },
  "trapfinding.cut_loose": {
   "impl": "On attack while stuck in a web/net, clear the stuck state and the block immediately."

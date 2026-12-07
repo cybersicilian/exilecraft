@@ -40,8 +40,10 @@ public final class TownFolk {
         Relationship.firstImpression = (person, player) -> {
             int felt = prejudice.of(person, player);
             MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-            if (server == null || felt >= Species.KIN_REGARD) return felt;
-            return ownKind(server, person, player) || fromHere(server, person, player) ? Species.KIN_REGARD : felt;
+            if (server != null && felt < Species.KIN_REGARD && (ownKind(server, person, player) || fromHere(server, person, player))) {
+                felt = Species.KIN_REGARD;
+            }
+            return com.cybersicilian.exile_core.skills.TradePerks.greeting(server, player, felt);   // Trade's Warm Greeting
         };
         Homes.register(TownFolk::places);
     }

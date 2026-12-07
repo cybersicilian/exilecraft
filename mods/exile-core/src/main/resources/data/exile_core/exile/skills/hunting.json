@@ -149,7 +149,7 @@
           "text": "dress a kill on the spot for a better hide",
           "level": 5,
           "needs": "a knife",
-          "how": "Dress a kill on the spot for a better hide."
+          "how": "Kill game with a knife in hand to dress it on the spot: its pelt always comes away."
         },
         {
           "id": "mount",

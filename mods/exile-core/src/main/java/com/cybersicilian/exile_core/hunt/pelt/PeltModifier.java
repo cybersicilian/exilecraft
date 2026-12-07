@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.hunt.pelt;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.hunt.PeltRules;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.HuntingPerks;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -32,7 +33,10 @@ final class PeltModifier extends LootModifier {
         if (victim == null || !context.hasParam(LootContextParams.DAMAGE_SOURCE) || !victim.getType().is(Pelts.PELTED)) return loot;
         Player killer = context.getParamOrNull(LootContextParams.LAST_DAMAGE_PLAYER);
         if (!(killer instanceof ServerPlayer hunter)) return loot;
-        if (PeltRules.drops(ExileSkills.level(hunter, Skill.HUNTING), context.getRandom().nextDouble())) loot.add(Pelts.peltOf(victim.getType()));
+        // Hunting's Field Dressing: a kill dressed with a knife always gives up its pelt
+        if (HuntingPerks.dresses(hunter) || PeltRules.drops(ExileSkills.level(hunter, Skill.HUNTING), context.getRandom().nextDouble())) {
+            loot.add(Pelts.peltOf(victim.getType()));
+        }
         return loot;
     }
 

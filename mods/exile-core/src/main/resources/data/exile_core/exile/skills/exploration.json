@@ -114,7 +114,7 @@
           "text": "sketch a creature from a distance without it noticing",
           "level": 5,
           "needs": "a sketching kit",
-          "how": "Sketch a creature from a distance without it noticing."
+          "how": "Works by itself: your sketching kit reaches twice as far, so you sketch a creature before it notices you."
         },
         {
           "id": "field_notes",

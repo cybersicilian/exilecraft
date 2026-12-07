@@ -75,8 +75,8 @@
           "name": "Rotational Grazing",
           "text": "animals graze a field and fertilise it as they go",
           "level": 40,
-          "needs": "a fenced field with animals",
-          "how": "Works by itself: animals graze a field and fertilise it as they go."
+          "needs": "livestock",
+          "how": "Works by itself: livestock near you manure the field as they graze, feeding crops beside them and greening bare dirt."
         },
         {
           "id": "training",
@@ -129,8 +129,8 @@
           "name": "Pollination Routes",
           "text": "bees you keep pollinate crops in range",
           "level": 65,
-          "needs": "bees you keep",
-          "how": "Works by itself: bees you keep pollinate crops in range."
+          "needs": "hives near you",
+          "how": "Works by itself: bees from hives near you pollinate the crops around their hive."
         },
         {
           "id": "true_queen",

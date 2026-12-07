@@ -31,6 +31,11 @@ public final class PlantedGenes {
 
     /** Registered in {@link ExileGenomics}; saved with the chunk, only when it holds an entry. */
     static Supplier<AttachmentType<PlantedGenes>> type;
+    /**
+     * The same map kept for pollen a farmer brushed onto a crop by hand (Farming's Hand Pollination, {@link CropPerks}):
+     * by position, the genome of the chosen father. Registered in {@link ExileGenomics}.
+     */
+    static Supplier<AttachmentType<PlantedGenes>> pollen;
 
     private final Map<Long, Genome> byPos = new HashMap<>();
 
@@ -55,20 +60,45 @@ public final class PlantedGenes {
     }
 
     public static Optional<Genome> get(Level level, BlockPos pos) {
-        LevelChunk c = chunk(level, pos);
-        if (!c.hasData(type.get())) return Optional.empty();
-        return Optional.ofNullable(c.getData(type.get()).byPos.get(pos.asLong()));
+        return get(type.get(), level, pos);
     }
 
     public static void put(Level level, BlockPos pos, Genome genome) {
-        LevelChunk c = chunk(level, pos);
-        c.getData(type.get()).byPos.put(pos.asLong(), genome);
-        c.setUnsaved(true);
+        put(type.get(), level, pos, genome);
     }
 
     public static void remove(Level level, BlockPos pos) {
+        remove(type.get(), level, pos);
+    }
+
+    /** The pollen brushed onto the crop at {@code pos} by hand, if any. */
+    static Optional<Genome> pollenAt(Level level, BlockPos pos) {
+        return get(pollen.get(), level, pos);
+    }
+
+    static void pollinate(Level level, BlockPos pos, Genome father) {
+        put(pollen.get(), level, pos, father);
+    }
+
+    static void clearPollen(Level level, BlockPos pos) {
+        remove(pollen.get(), level, pos);
+    }
+
+    private static Optional<Genome> get(AttachmentType<PlantedGenes> t, Level level, BlockPos pos) {
         LevelChunk c = chunk(level, pos);
-        if (!c.hasData(type.get())) return;
-        if (c.getData(type.get()).byPos.remove(pos.asLong()) != null) c.setUnsaved(true);
+        if (!c.hasData(t)) return Optional.empty();
+        return Optional.ofNullable(c.getData(t).byPos.get(pos.asLong()));
+    }
+
+    private static void put(AttachmentType<PlantedGenes> t, Level level, BlockPos pos, Genome genome) {
+        LevelChunk c = chunk(level, pos);
+        c.getData(t).byPos.put(pos.asLong(), genome);
+        c.setUnsaved(true);
+    }
+
+    private static void remove(AttachmentType<PlantedGenes> t, Level level, BlockPos pos) {
+        LevelChunk c = chunk(level, pos);
+        if (!c.hasData(t)) return;
+        if (c.getData(t).byPos.remove(pos.asLong()) != null) c.setUnsaved(true);
     }
 }

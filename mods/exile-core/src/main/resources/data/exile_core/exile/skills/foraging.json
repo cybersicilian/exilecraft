@@ -165,15 +165,15 @@
           "text": "chew herbs into a field poultice that treats a limb",
           "level": 40,
           "needs": "herbs",
-          "how": "Chew herbs into a field poultice that treats a limb."
+          "how": "Crouch and use a herb to chew it into a poultice that dresses your worst wound."
         },
         {
           "id": "tinder",
           "name": "Tinder",
           "text": "find tinder anywhere and start a fire in the rain",
           "level": 65,
-          "needs": "",
-          "how": "Find tinder anywhere and start a fire in the rain."
+          "needs": "a bow drill",
+          "how": "Works by itself: your bow drill catches in the rain as in the dry."
         },
         {
           "id": "off_the_land",
@@ -181,7 +181,7 @@
           "text": "foraged food counts as cooked for meal variety",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: foraged food counts as cooked for meal variety."
+          "how": "Works by itself: raw fruit, berries and vegetables count as cooked dishes for meal variety."
         }
       ]
     }

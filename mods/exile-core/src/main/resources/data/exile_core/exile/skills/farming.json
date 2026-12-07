@@ -102,8 +102,8 @@
           "name": "Backcross",
           "text": "return a hybrid to a parent line in one generation",
           "level": 5,
-          "needs": "a hybrid crop and a parent line",
-          "how": "Breed a hybrid back to a parent to return to that line in one generation."
+          "needs": "a hybrid crop beside its true-bred parent line",
+          "how": "Harvest a hybrid grown beside its true-bred parent line and its seed comes back as that line."
         },
         {
           "id": "hand_pollination",
@@ -111,7 +111,7 @@
           "text": "choose which flowers pollinate each other",
           "level": 25,
           "needs": "",
-          "how": "Right-click one flower then another to pollinate them together."
+          "how": "Crouch and touch a flowering crop bare-handed, then another of its kind: the first becomes the second's only pollen father."
         },
         {
           "id": "mutation_sense",
@@ -146,10 +146,10 @@
         {
           "id": "tree_sense",
           "name": "Tree Sense",
-          "text": "see when a fruit tree next flowers and fruits, and its season",
+          "text": "see how near a fruit tree's fruit is to ripe",
           "level": 5,
           "needs": "",
-          "how": "Look at a fruit tree to see when it next flowers and fruits."
+          "how": "Touch a fruit tree's trunk bare-handed to see how near its fruit is to ripe."
         },
         {
           "id": "shake_the_tree",
