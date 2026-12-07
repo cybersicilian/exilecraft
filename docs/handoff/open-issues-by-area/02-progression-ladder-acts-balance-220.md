@@ -1,0 +1,225 @@
+[← Every open issue, by area (snapshot 2026-12-06) (index)](../open-issues-by-area.md)
+
+## Progression ladder, acts & balance (220)
+
+- #2487 Mob roster to 400+: families and ports, Acts 9-10, 0 and 6-8 first
+- #2482 Gear ladder reaches the Terraria-shaped target at every act
+- #2480 Yardstick: count modifiers, affixes, ranged, magic, summoning, healing and hearts
+- #2472 Mob scaling: Ian's calls on affixes, verb tiers, provocation, nemesis
+- #2440 Command Post: a town layer on the strategy bar (stations and hands, rooms, people and tier)
+- #2439 Spacetime 4h: delete the Java realm and story packages
+- #2438 Spacetime 4g: move Legends, Wilderness and Core off the Java realm and story packages
+- #2429 Multiblock plan: a page picker (table + preview) and copy as blueprint code
+- #2419 The Lumen: hard-light conveyance, Mk3 of the belt (Act 9)
+- #2406 Machine upgrades: workshops and station ladders read upgrades
+- #2404 Machine upgrades: per-act grades for Acts 1-6 and pack machine cores
+- #2392 Belt bodies: kelp, brass-laced, steel mesh, sealed (Acts 0, 2, 4, 7), the second axis beside belt power
+- #2387 Liquid Resonance (liquid XP) harvestable and producible before Act 7
+- #2386 Belt Mk2: the beam pulley, laser-fed (Act 7)
+- #2383 Belt Mk1: the drive pulley, electric with speed control (Act 3)
+- #2381 Formed multiblocks: greenhouse, Act 3 (holds a climate; one ladder up to the Hydroponic Bay)
+- #2380 The End restyled at Act 8: the eldritch palette and shapes
+- #2379 Act 10's broken world: the sky breaks, gravity goes wrong, music detunes
+- #2378 Rift stabilizer: the Act 10 multiblock that makes a rift a Reach's door
+- #2377 The rift: open, spill, seal, scar; the eldritch end from Act 8 to Act 10
+- #2376 Multiblock plans: every multiblock viewable and placeable through MineTorio's blueprints, by hand from Act 1
+- #2370 Satiscraftory resource scanner: ore present at Act 1, richness at Act 6 (prospecting signature)
+- #2368 Recursion at Act 8: Factory Gauge and Redstone Requester move from Act 4; AE2 assembler and pattern provider from ledger Act 7
+- #2365 Processing ladders: from Act 4 a formed factory rung adds a new step (Ian: both, by act)
+- #2360 Formed multiblocks: Cloning vat, Act 10: grow a creature from a genome
+- #2359 Late food: a food problem for Acts 6-9 (grow under lamps, grow clean, grow without soil)
+- #2358 Formed multiblocks: Stoneworks yard, Act 4: dress rubble into building stone in bulk
+- #2356 Formed multiblocks: Biogas digester, Act 4: methane from rot
+- #2355 Formed multiblocks: Grain silo, Act 2: one crop in bulk, kept from rot
+- #2354 Formed multiblocks: Fish weir, Act 2: trap the fish of a river
+- #2353 Formed multiblocks: Field gantry, Act 6: reap and resow a whole plot
+- #2352 Formed multiblocks: Abattoir, Act 4: butcher penned livestock in bulk
+- #2351 Formed multiblocks: Latex works, Act 7: plastic from a plantation
+- #2350 Formed multiblocks: Milking parlour, Act 3: husbandry's formed top tier
+- #2349 Formed multiblocks: Reclaimer, Act 9: waste to fertiliser and soil
+- #2348 Formed multiblocks: Hydroponic Bay, Act 9: grow without soil
+- #2347 Formed multiblocks: Deep Bore, Act 7: the laser's first job
+- #2345 Formed multiblocks: Teleporter pads, Act 9: a frame between two built pads
+- #2343 Formed multiblocks: Dissolving plant, Act 9: dissolve and recrystallise Moon ores
+- #2342 Formed multiblocks: Fusion reactor and daylight breeder, Act 9
+- #2341 Formed multiblocks: Evaporation tower, Act 5: distil brine up a heated tower
+- #2340 Formed multiblocks: Act 6 ore tier: purification plant (x3, oxygen) and injection plant (x4, hydrochloric acid)
+- #2338 Parts pouch: bundle code, 512 small items, crafting draws from pouches in storage
+- #2337 Metal stock ladder: hand plates, wire and screws, crank drawing bench
+- #2336 Ore dressing ladder: spalling, rocker box, crank stamp mill
+- #2335 Stone ladder: the banker and the crank stone saw
+- #2332 Wood ladder: the lumber mill (electric factory rung)
+- #2331 Processing ladders and the craft tools (GregTech suite, reimplemented)
+- #2324 Sim core migration: Commons' town day beyond the economy (tier, mood, needs, migration, arrivals, upkeep)
+- #2323 Sim core migration: the price level and inflation run in the economy's database
+- #2318 CK3 layer: the Ledger's Realm pages
+- #2303 Formed multiblocks: observatory (Arcana tier 4)
+- #2302 Formed multiblocks: great cauldron (apothecary tier 4)
+- #2301 Formed multiblocks: grand assembly table (joinery tier 4)
+- #2300 Formed multiblocks: power loom (textile tier 4)
+- #2299 Formed multiblocks: trip-hammer forge (smithy tier 4), the first one
+- #2297 Mossback Engine: build the fight (Act 3's boss: AI, arena, clips, loot)
+- #2296 The Hollow Star: Act 10's boss and the finale (model, animation, AI, arena, loot)
+- #2295 The Ender Dragon rework: Act 8's boss (model, animation, AI, arena, loot)
+- #2294 Act 3 electrolysis cell: current splits water and brine (the Electric Age's new process)
+- #2293 The Wither rework: Act 7's boss (model, animation, AI, arena, loot)
+- #2292 The Warden rework: Act 6's boss (model, animation, AI, arena, loot)
+- #2291 Progression plan: close Acts 1-9, add the kept Acts 5-10 content, then redraft Act 10
+- #2290 The Selenarch: Act 9's Moon boss (model, animation, AI, arena, loot)
+- #2289 Progression: one place per act for Acts 5-9 from the Hardlands and Outlands drafts
+- #2288 The Starwake: Act 8's alien counter-biome spreading from the craters
+- #2287 Invasions: the Eclipse (Act 8) and a second-wave roster (Act 9)
+- #2286 Act 10: redraft the Reaches (themes, verbs, size, names) before any is built
+- #2285 Pacing: content volume is front-loaded (Acts 0-3) and Act 6 is a trough
+- #2284 Act 10 signature challenge: build the Starlit Lens (synthesis)
+- #2279 Town NPCs: everyday requests from townsfolk (errands from wants, shortages, seasons, letters)
+- #2254 Boss data drift: HP convention, stale Act 9 names, boss_fights tag and shares
+- #2253 Town economy reserve scales with level^2 against a 999 level cap
+- #2250 Monster level curve is applied nowhere (Scaling.monsterMultiplier)
+- #2249 Progression canvas in Modlab: open the board, carry out a sketch
+- #2220 Knacks: grow the list past seven so early levels stay varied
+- #2194 Terraria audit wave 2: tracker for the item-level catalogue (enemies, building, consumables, gear)
+- #2192 Kit swap at an armour stand: diegetic equipment loadouts (Act 0)
+- #2190 Alchemy: about thirteen new brews so every Act 0-2 reagent has a role, plus coated rounds and potted herbs
+- #2188 Live bait from netted critters, and earthworms after rain (Act 0)
+- #2185 Exile Legends: the Hollowed outrider, a scout to catch before it reports (Act 1)
+- #2182 Mob variant traits: Dissonant (Act 2, with the shardling) and Starborn (Act 8) from one trait table
+- #2174 Conlang: translation both ways, English <-> the language `enhancement,conlang`
+- #2135 Crafting stations: the textile ladder (hand loom to power loom)
+- #2134 Crafting stations: the apothecary ladder (bench to the great cauldron)
+- #2133 Crafting stations: the lab ladder (Chemist's bench to the full lab)
+- #2132 Crafting stations: the smithy ladder (anvil to trip hammer)
+- #2130 Crafting stations: the Arcana ladder (bench tray to the observatory)
+- #2129 Crafting stations: the kitchen ladder (prep table tray to the full kitchen)
+- #2116 Show a character's dialogue tags on the creation sheet and the Self page
+- #2108 Ledger alchemy pages: draw the brew map in the scheme's drawn look
+- #2101 Act 9 trio: model the adds and shots (plate louse, goad-hand, rigger, merlin; gorge clod, girder, harrier bomb)
+- #2094 Bosses in drafts: breakable limbs, limb losses and clean clips (Act 9 engines, Mossback, Ooze, Leviathan, Kaplan)
+- #2081 Slag Regent: Flue Barrage, its organ of stacks lobs jets of fire
+- #2080 Rename the old Act 9 trio's ids to the new trio's across data and docs
+- #2079 Model the new Act 9 trio on GeckoLib (Sapper Leviathan, Crane Foreman, Iron Harrier) and retire the old trio's assets
+- #2074 The Concord Engine: the three Act 9 engines coupled into one boss (plan 25)
+- #2068 Vohr Ym Terat: the Masque Stage and the obol at the Vigil
+- #1977 Caretaker: inspect bestiary page and Latin name
+- #1942 Kaplan, Lieutenant of Einhar: build the Core's final fight (Exile Frontier)
+- #1925 Command Post: Buildings as plans, and rooms that report tier features
+- #1898 Townsfolk age: elders, deaths of age, heirs
+- #1896 Act 1 crushing: crushing wheels need electron tubes the ledger puts in Acts 2-4
+- #1895 Advancements: plain how-to descriptions and checklist lines for Acts 4-10 and the trade tabs
+- #1862 Bench shelves: storage under the grid benches, shown on their shelves
+- #1836 Exile Tinkers: Apothic table's Eterna and Quanta on Tinkers tools (modifier tier, bonus slot or curse)
+- #1835 Mob levels on the 1 to 999 scale (Ian, via a side chat)
+- #1831 Holy and blood schools: wand, staff, construct, sentry and pages
+- #1825 Recommended levels: the dimensions off the map, the map viewer, a client look
+- #1822 Cooking: Signature Dish and Master Chef as real features (#98, #84)
+- #1808 Join chat: CSC whitelist notice and the other mods' join messages
+- #1790 Map: theodolite ore and level layers, star chart crater layer, atlas graticule
+- #1789 F3 as an instrument roll; compass bar and map by technology level
+- #1766 Bestiary: facts the 387 new pages guessed, and four pages out of step with the ledger
+- #1759 HUD body figure: drawn as your species, like the Ledger's Body page
+- #1756 Spacetime 4: the story rules in Rust, then the Java realm and story packages go
+- #1751 Rooms: quality and aesthetics, the Realtor's verdict through Jev, and a better Home page
+- #1731 The exported .mrpack leaves out our data packs (ores, progression, tags, world) `bug`
+- #1704 Character creation, BG3-style: page tabs, a live figure, a character sheet and a Look page
+- #1698 Exile AI 10: events and letters you answer (deaths, friends, rivals, leverage, gatherings, reactions to deeds)
+- #1665 Exile AI 7: the Dwarf Fortress yardstick (tools/df-yardstick)
+- #1663 New biomes for the Frontier, Hardlands and Outlands: Tepui, Termite Savanna, Cactus Forest, Cork Dehesa, Polygon Tundra, Lichen Woodland, Outwash Plain, Obsidian Flows, Titan's Rest
+- #1627 World-map export: include the drainage plan's water (streams, lakes, buried runs)
+- #1620 Drainage: planned lakes in jagged peaks carve dry
+- #1619 Drainage: the plan's first read takes 100 s since it reads the real ground
+- #1597 Paint on block entities riding contraptions and on Sable sub-level blocks
+- #1583 Regenerate progression outputs after Streams Reflowing's cut `documentation`
+- #1582 Drainage: spring heads and river fish on the named streams (#485, #1039)
+- #1581 Drainage: currents for boats a player rides
+- #1580 Drainage: microbiome pools join the plan (kettle ponds, spring heads, crater lakes)
+- #1542 Names: townsfolk heritage weighted by the town's ring
+- #1539 Dyes: a signature dye from every boss
+- #1488 Dripstone and cauldrons as Act 0-1 verbs
+- #1483 A damage type for each boss signature attack
+- #1476 Mielon's The Sift: sculk realm at Act 5, the Ancient City's first door
+- #1420 Realms 2: irregular regions and the holdings tree in the world (banners, boundary stones, atlas borders, Ledger page)
+- #1417 Settings in the back of the Ledger: in-game check and the pages left out
+- #1409 Advancements: trade tabs as full ladders (~130 nodes)
+- #1408 Advancements: Acts 8-10 to 15+ required nodes, exists-keyed where designed
+- #1405 Finer advancements: Acts 4-10 and the trade tabs (umbrella)
+- #1403 Tighten the content: phased plan (docs/progression/TIGHTENING.md)
+- #1402 Act 5 smokehouse: spiced sausages and smoked meats that take spice mix
+- #1389 Rule 12: smooth the curve (Act 2 and 6 valleys, Act 5 boss crowd, Act 0-1 wall)
+- #1385 Rule 1/2: late-tech stat tiers and third machines left by the oritech:* and celestech:* catch-alls
+- #1382 Ledger: flip the four storage and grid hook rows once playtested (#165 follow-up)
+- #1380 Acts 7, 9 and 10 need new content: pacing moves can't fill them
+- #1372 Acts 1-3 deepened tabs: in-game check, mineshaft and ruin nodes, Discord Heart node
+- #1362 CelesTech's sky sprites allocate ~4% of the game's garbage every frame (#1358)
+- #1351 Power towers for long spans, and MineTorio circuits on the poles (Act 6)
+- #1346 Switched Laser Mirror: a wiring signal flips the beam between two faces (Act 7)
+- #1345 Beam processing: items in a beam's path are cut, engraved or blasted (Act 7)
+- #1344 Beam on the Electric Heater gives Superheated (Act 7)
+- #1343 Electric Heater: Heated from a wire under a basin or in a fan's path (Act 3)
+- #1322 Finish the Create compat review: Infinite Railways trial, vanilla villages out for Commons settlements
+- #1240 The Drowned Muster: a Deep One invasion from the water (Act 4)
+- #1177 Exile Legends: rare-creature bounties on the reeve's board (Act 1+)
+- #1175 Exile Tinkers: Lineage, the Starforge's capstone verb (Act 10)
+- #1173 Guns and turrets: charge cells as a third ammo kind (Acts 3 and 7)
+- #1171 Invasions: the Long Toll, a summoned night of climbing waves (Acts 6-7)
+- #1170 World: the Deep, breath, pressure and light by depth (Act 5)
+- #1166 Invasions: each invasion's leader becomes a barred miniboss (Acts 4, 5, 7, 8)
+- #1165 Fishing: a boss catch, so the water bosses can be fished up (Acts 4-5)
+- #1164 Exile Frontier: the Surveyor, a Moon chase miniboss that must not report (Act 9)
+- #1118 Geothermal vents: site-bound fuel-free power (Act 7)
+- #1093 Pacing: review the 88 act_audit flags in world, loot and boss families
+- #1092 Pacing: Act 6 is still the thinnest act per level
+- #1086 In-world check: soft recipe gates botch instead of refusing (pacing keys, grafting)
+- #1082 Alchemy: the still for tincture (Act 2) and recipe cards repeated in a Create basin (Act 3)
+- #1081 The four Reach dimensions: biomes, hazards and signature verbs (Act 10)
+- #1080 Act 9 metals: tungsten carbide by sintering, aluminium airframe sheet, both from the Moon's ores
+- #1077 Nullium bin: a garbage sink that unmakes waste and tailings (Act 10)
+- #1076 The Reaches' rules: one hazard and one building rule per Reach (Act 10)
+- #1075 Sealed rooms on the Moon: an airlocked room counts as a home, greenhouse or barn (Act 9)
+- #1074 Residents for Act 6 and the Reaches: the Delver, Horologist, Glassblower, Lineman and Lens-grinder
+- #1012 Exile Genomics: the Ledger's Breeding page for crops (odds before you plant)
+- #961 Twilight: bestiary entries, act-band levels, theodolite, gear, tree cores
+- #943 The Moon's Act 9 content
+- #941 Asteroid loot and multiblock costs held to Acts 8-9
+- #925 Cutting-board salvage joins teardown
+- #912 AstikorCarts: hand cart as nearby storage, soil fertility in the seed drill, calories for a loaded cart
+- #907 Progression: new hint triggers for the tree's approximated nodes
+- #890 Frontier bosses: BossParts + PoseTrack spike on the Tolling Ring
+- #872 Try Simple Greenhouses (Acts 5-7) under Core's crop climate
+- #871 Try Oh My Meteors with its AE2 addon (Act 9)
+- #805 Nature: Ledger Breeding page replaces the microscope and Apid Library
+- #747 Food table: placeholder stats and wrong tiers from the generator templates
+- #735 Spellcraft: tomes hold cards as pages (Ars sentences in Iron's spellbook slots)
+- #734 Aether rework 3: the four Meridian Keepers as our own fights, split across Acts 6 and 7
+- #705 Surfaces, Acts 8-9: CelesTech's machine monitors are the top style
+- #700 Big grids at higher tiers: exile_core:shaped up to 6x6, tier stations, key recipes retooled
+- #682 Exile Legends family life: follow-ups (player-to-player marriage, children who follow, ledger rows)
+- #673 Pace: check the slower clocks in play (crops, trees, seasons, calories, spoilage)
+- #667 Crabber's and Dusty follow-ups: beverages, coconut, tags, burlap, snowy stones, town props
+- #591 Ribbits villages and The Lost Castle: place in the act rings, Lens tour, traders and loot
+- #589 Fit Additional Structures to the world (Lens tour, spacing, adopted names, loot)
+- #558 Magic meets industry: eight seams for Acts 4-10
+- #420 Accessories: more combinations, across mods and Frontier's own
+- #381 Industrial vehicles, Eco-style: skid steer, excavator, dump truck, garbage truck
+- #329 Immersive Engineering: a seam of content between Create and Oritech (Acts 4 to 6)
+- #321 Deep mine: canary cage, Davy lamp, firedamp and timber props
+- #301 Forging: the smeltery casts rough blanks, not finished parts (Cast a blank, Act 1)
+- #262 Progression: the party (players share one advancement tree)
+- #260 Progression tree: tabs and nodes waiting on content (Acts 2-3 bosses, Act 10, Afterlight)
+- #242 Bestiary book follow-ups: art, held book, lectern, drops list, level tag
+- #241 Wield levels: Tinkers material source, modifiers and affixes off, offhand
+- #182 Exile Frontier: Afterlight tier (Echoes and the Archon) and the Recurrence boss rush
+- #169 Act 0 food follow-ups: quern flour, salting, one salt, rack XP, pot verb, cellar climate
+- #167 Act 0 storage follow-ups: backpacks, other containers, in-world trays, wiring craft-from-nearby
+- #128 Progression hooks: vehicles
+- #127 Progression hooks: vanilla
+- #121 Progression hooks: magic
+- #114 Progression hooks: bosses
+- #84 Food: stack merging, storage aging, tastes, draft numbers, kitchen follow-ups
+- #56 Exile Frontier: the Sunken Foundry's own guardians (mob roster)
+- #55 Exile Frontier: the slime sovereigns, the Ooze Regent and the Gleam Consort
+- #53 Exile Frontier: the Waxen Hollow and the Thrummother (jungle hive and bee boss)
+- #52 Materials: one table, alloy recipes, heat ladder and processing chain
+- #29 Exile Commons: links between towns, migration in the world, tiers' buildings, village worldgen
+- #20 Exile Core: crafting overhaul (stations, Terraria-style menu, craft from nearby storage)
+- #13 Exile Frontier: rest of the first wave (Dissonance + Matriarch, Mossback Engine, residents 4-10)
+
