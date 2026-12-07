@@ -107,12 +107,12 @@ public final class FactionHooks {
             return;
         }
         Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).nearest(level, member.blockPosition(), Double.MAX_VALUE);
-        if (town.isEmpty() || !step(level, town.get(), faction.get(), FactionStanding.Event.GIFT, List.of(player.getUUID())).moved()) {
+        if (town.isEmpty() || !step(level, town.get(), faction.get(), FactionStanding.Event.GIFT, List.of(Characters.id(player))).moved()) {
             Cue.no(player, member);   // no town to stand for, or enough gifts for today
             return;
         }
         if (kin(player, faction.get())) {   // a gift from one of their own counts twice
-            step(level, town.get(), faction.get(), FactionStanding.Event.GIFT, List.of(player.getUUID()));
+            step(level, town.get(), faction.get(), FactionStanding.Event.GIFT, List.of(Characters.id(player)));
         }
         gift.consume(1, player);
         Cue.done(level, member.blockPosition());
@@ -150,7 +150,7 @@ public final class FactionHooks {
             default -> FactionStanding.Event.MEMBER_KILLED;
         };
         Faction f = faction.get();
-        FactionStanding.Change c = step(level, town.get(), f, e, List.of(killer.getUUID()));
+        FactionStanding.Change c = step(level, town.get(), f, e, List.of(Characters.id(killer)));
         // One player's kill costs the whole town (co-op shares towns), and the herald says so once a day.
         if (c.moved() && FactionStandings.get(level.getServer()).herald(town.get().settlement.id, f, ChronicleData.day(level.getServer()))) {
             ChronicleData.record(level, "faction_remembers", dead.blockPosition(), Map.of("faction", f.name(),
