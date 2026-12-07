@@ -33,7 +33,7 @@ public final class ZombieFolkRenderer extends FolkRenderer<ZombieVillager> {
      * The townsperson a zombie was. Asked several times a frame for each zombie, so it is worked out once a tick and
      * kept per zombie (weak keys: an unloaded zombie is dropped; render thread only).
      */
-    private record Was(UUID lookSeed, String outfit, String village, int tick) implements Wearer {
+    private record Was(UUID lookSeed, String outfit, String village, String species, int tick) implements Wearer {
         private static final Map<ZombieVillager, Was> SEEN = new WeakHashMap<>();
 
         static Was of(ZombieVillager z) {
@@ -41,7 +41,8 @@ public final class ZombieFolkRenderer extends FolkRenderer<ZombieVillager> {
             if (last != null && last.tick == z.tickCount) return last;
             String trade = BuiltInRegistries.VILLAGER_PROFESSION.getKey(z.getVillagerData().getProfession()).getPath();
             Was now = new Was(z.getUUID(), Risen.trade(z.getUUID()).orElseGet(() -> TRADES.getOrDefault(trade, trade)),
-                    BuiltInRegistries.VILLAGER_TYPE.getKey(z.getVillagerData().getType()).getPath(), z.tickCount);
+                    BuiltInRegistries.VILLAGER_TYPE.getKey(z.getVillagerData().getType()).getPath(),
+                    Risen.species(z.getUUID()).orElse(Looks.HUMAN), z.tickCount);
             SEEN.put(z, now);
             return now;
         }
