@@ -1,6 +1,7 @@
 {
   "skill": "grave_robbing",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Grave Robbing. Respect the dead. Rob them anyway.",
   "trained_by": "taking goods from coffins, tombs and graves",
   "stations": "None",
@@ -12,12 +13,14 @@
     {
       "stat": "grave_robbing.grave_goods",
       "at99": 0.3,
-      "text": "grave goods"
+      "text": "grave goods",
+      "kind": "custom"
     },
     {
       "stat": "grave_robbing.chance_robbed_grave",
       "at99": 0.5,
-      "text": "less chance a robbed grave wakes its dead"
+      "text": "less chance a robbed grave wakes its dead",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,31 +50,41 @@
           "id": "quiet_spade",
           "name": "Quiet Spade",
           "text": "digging or brushing in a crypt makes no vibration",
-          "level": 15
+          "level": 5,
+          "needs": "a shovel or brush, inside a crypt",
+          "how": "Dig or brush inside a crypt; sculk and wardens don't hear it."
         },
         {
           "id": "witching_hour",
           "name": "Witching Hour",
           "text": "grave goods roll better after midnight",
-          "level": 30
+          "level": 25,
+          "needs": "a crypt",
+          "how": "Rob a crypt between midnight and dawn; its grave goods roll twice."
         },
         {
           "id": "fill_it_in",
           "name": "Fill It In",
           "text": "a grave you fill back in looks untouched: no grudge, no report",
-          "level": 50
+          "level": 40,
+          "needs": "a shovel",
+          "how": "Fill a grave back in and it looks untouched, with no grudge and no report."
         },
         {
           "id": "restless_help",
           "name": "Restless Help",
-          "text": "a grave you rob at night raises its occupant to fight beside you for a minute",
-          "level": 70
+          "text": "the first robbing of a grave at night may raise its occupant (one in three) to fight beside you for a minute",
+          "level": 65,
+          "needs": "a crypt grave",
+          "how": "Rob a grave at night and its dead may rise to fight beside you for a minute."
         },
         {
           "id": "let_them_lie",
           "name": "Let Them Lie",
           "text": "a crypt's spawners raise nothing while you're near",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: a crypt's spawners raise nothing while you're within 16 blocks."
         }
       ]
     }

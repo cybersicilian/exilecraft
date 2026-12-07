@@ -336,3 +336,42 @@ Look-alikes and dead ends in the Move pillar, read from the jars. Nothing was bo
   the wire coil (strings overhead wire between two connection points). The ram rod and vector core had theirs.
 - **Same name, different thing:** the wheel (Astikor's cart wheel goes into every cart; Superb Warfare's goes into
   its track).
+
+## Carts work like Eco's: use the thing, weighed holds, loads you can see (2026-12-04)
+
+Ian, of a supply cart: "how do I use the carts? vehicles like this really should work like eco", then "Let's also
+keep storage balanced like in eco and limited; and have it be visual". Astikor hid everything behind its cart key
+(R) and gave the carts chests of 27 and 54 slots with no weight.
+
+- **Use the vehicle itself** (Core `compat/astikor/CartControls`, a `PlayerInteractEvent.EntityInteract` listener,
+  so it covers every drawn vehicle): use a parked one to take hold (riding a horse, the horse is hitched); use the one
+  you or your horse draw to let go; use a cart something else draws to take its seat (supply and animal carts).
+  Sneak-use a goods cart to open its hold; a wheelbarrow you push with its nose at a stockpile or container tips
+  instead (and opens when nothing would go). Sneak-use the plow you draw to raise or lower the share; the seed drill's
+  and plow's trays and the animal cart's unloading keep Astikor's sneak-use, as does a banner on a supply cart. R and
+  Z (slow) still work.
+- **Holds are slots and weight** (Core `vehicle/Loads`, `vehicle/HoldMenu`, `VehicleKind.slots/capacity`). The unit
+  is a stone block: metal and gem blocks 2, stone and earth 1, wood ½, wool, leaves and plants ⅒; any other item 1/16,
+  ingots and raw ore ¼. The guess comes from the block's sound; `#exile_core:load/heavy|light|featherweight` override
+  it, and tags reach the client, so the screen predicts what the server takes.
+
+  | Vehicle | Slots | Weight (stone) |
+  | --- | --- | --- |
+  | Wheelbarrow | 9 | 48 |
+  | Hand cart | 18 (was 27) | 96 |
+  | Supply cart | 27 (was 54) | 256 |
+
+  Loose items fill the slots first, blocks the weight. Every slot takes only what fits (clicks, drags, shift-clicks);
+  hoppers and nearby storage put in only what fits too (`canPlaceItem`). The hold screen has a gauge by the title,
+  green, amber, red, the figure on hover. Slots past the count stay shut; an older cart's goods there are set down
+  beside it when its hold is opened.
+- **A load drags**: whoever draws a cart loses up to 30% of their speed at a full load; a person between the shafts
+  of a cart built for an animal (supply cart) loses up to 60%.
+- **The load is visible** (`compat/astikor/client/LoadPile`): the bed is a grid of cells (supply cart 36, hand cart
+  18, barrow 8), filled layer by layer from the middle out as the share of the weight carried, so a full cart heaps
+  over its boards. The goods are the four things it holds most of, each given cells in proportion; blocks sit as small
+  blocks, other things lie flat. The share is synced on the cart (mixin on `AbstractCargoCart`). Astikor's flowers,
+  paintings and wheel displays stay.
+- **A how-to card** stands by a drawn vehicle the first time the crosshair rests on one (new hint trigger
+  `look_entity`, `processes.json` `drawn_vehicle`).
+- Not yet seen in a client: [#2246](https://github.com/cybersicilian/exilecraft/issues/2246).

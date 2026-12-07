@@ -67,7 +67,9 @@
     ],
     [
       "minecraft:freeze_top_layer",
-      "exile_wilderness:barrens_ground"
+      "exile_wilderness:barrens_ground",
+      "exile_wilderness:petrified_trunk",
+      "exile_wilderness:petrified_deadfall"
     ]
   ],
   "spawn_costs": {},

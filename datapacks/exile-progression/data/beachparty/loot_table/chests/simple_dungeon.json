@@ -10,26 +10,23 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:overgrown_disc"
+          ]
         },
         {
           "type": "minecraft:empty",
           "weight": 5
         },
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
           "weight": 1
         },
         {
@@ -78,19 +75,16 @@
       },
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true,
           "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 1.0,
-                "type": "minecraft:uniform"
-              }
+              "count": 1
             }
-          ],
-          "name": "beachparty:overgrown_disc"
+          ]
         },
         {
           "type": "minecraft:empty",
@@ -98,7 +92,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/zinc",
+          "name": "c:ingots/tin",
           "expand": true,
           "weight": 1
         },

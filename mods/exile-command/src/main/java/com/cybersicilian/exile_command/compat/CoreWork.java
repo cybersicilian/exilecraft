@@ -56,6 +56,11 @@ public final class CoreWork {
         return Workables.is(level, pos);
     }
 
+    /** The skill the station at {@code pos} trains ("smithing" at a forge), when a station stands there and trains one. */
+    public static Optional<String> stationSkill(ServerLevel level, BlockPos pos) {
+        return Workables.at(level, pos).flatMap(Workable::skill).map(Skill::id);
+    }
+
     /**
      * What one step came to: what the roster shows, the ticks until the next step ({@code pause}), whether the worker swung at it,
      * the skill its stroke trained, and what the station was short of (for the cue over the in crate).
@@ -127,6 +132,33 @@ public final class CoreWork {
             out.add(new Crate(c.getBlockPos(), c.mark() == WorkMark.OUT, !c.isEmpty(), sample, held));
         }
         return out;
+    }
+
+    /** Whether the animal ate today (Core's husbandry gate); true without Core, where nothing is gated. */
+    public static boolean fed(net.minecraft.world.entity.animal.Animal animal) {
+        return !loaded() || com.cybersicilian.exile_core.food.husbandry.Livestock.fed(animal);
+    }
+
+    /** Records that the animal ate today, as a trough or a hand feeding it does (a pasture's herder, #2449). */
+    public static void ate(net.minecraft.world.entity.animal.Animal animal) {
+        if (loaded()) com.cybersicilian.exile_core.food.husbandry.Livestock.ate(animal);
+    }
+
+    /** Whether a pail milks this animal: Core's {@code exile_core:milked_when_fed}, else vanilla's cows. */
+    public static boolean milked(net.minecraft.world.entity.animal.Animal animal) {
+        return loaded() ? animal.getType().is(com.cybersicilian.exile_core.food.husbandry.Livestock.MILKED)
+                : animal instanceof net.minecraft.world.entity.animal.Cow;
+    }
+
+    /** Whether the block is a Work Crate chalked "out" (a district's output, #2445). */
+    public static boolean isOutCrate(BlockGetter level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.is(WorkRegistry.WORK_CRATE.get()) && state.getValue(WorkCrateBlock.MARK) == WorkMark.OUT;
+    }
+
+    /** Whether a crop may be sown at {@code pos} now (Core's season read; true without Core or Serene Seasons). */
+    public static boolean inSeason(net.minecraft.world.level.Level level, BlockPos pos, BlockState crop) {
+        return !loaded() || com.cybersicilian.exile_core.food.WildHarvest.inSeason(level, pos, crop);
     }
 
     /** Whether the block is a Work Crate chalked "in" (a squad's supply crate, #1049); the client asks it too. */

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "chipped:loom_table",
+      "required": false
+    }
+  ]
+}

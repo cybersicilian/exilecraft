@@ -1,19 +1,7 @@
 {
-  "#minecraft:anvil": {
+  "exile_tinkers:iron_anvil": {
     "category": "anvil",
     "value": 4,
-    "room": "workshop",
-    "act": 0
-  },
-  "minecraft:grindstone": {
-    "category": "tool_rack",
-    "value": 2,
-    "room": "workshop",
-    "act": 0
-  },
-  "minecraft:smithing_table": {
-    "category": "tool_rack",
-    "value": 2,
     "room": "workshop",
     "act": 0
   },
@@ -39,12 +27,6 @@
     "category": "sink",
     "value": 2,
     "room": "kitchen",
-    "act": 0
-  },
-  "minecraft:cartography_table": {
-    "category": "desk",
-    "value": 3,
-    "room": "study",
     "act": 0
   },
   "#minecraft:banners": {

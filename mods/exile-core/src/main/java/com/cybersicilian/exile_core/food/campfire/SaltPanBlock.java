@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.food.campfire;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.measure.Measure;
+import com.cybersicilian.exile_core.measure.Measures;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,6 +32,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -126,12 +129,13 @@ public final class SaltPanBlock extends Block {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(Items.WATER_BUCKET)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // a pan takes a whole bucket of water, of any bucket kind; a part-full one is refused (Measure)
+        if (!Measure.holds(stack, Fluids.WATER) || Measure.part(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (state.getValue(WATER) > 0) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide()) {
+            if (!Measures.pourBucket(player, hand, Fluids.WATER)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             // A bucket filled nearby: seawater when the pan stands in a salt-water biome.
             level.setBlock(pos, state.setValue(WATER, CampRules.PAN_WATER).setValue(SEAWATER, seawater(level, pos)), Block.UPDATE_ALL);
-            if (!player.getAbilities().instabuild) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide());

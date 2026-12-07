@@ -2207,6 +2207,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_legends:rhev_boul",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_scp:breach",
       "act": 3,
       "change": "hide"

@@ -22,8 +22,12 @@ import net.minecraft.world.phys.Vec3;
 final class BoardDrawing {
     private BoardDrawing() {}
 
-    /** What a lit thing is read by, however dark the room. */
-    private static final int READ_LIGHT = 11;
+    /** What a lit thing is read by, however dark the room; a thing out of reach is read this many levels darker. */
+    private static final int READ_LIGHT = 11, SHADE = 5;
+    /** The brass corners round the card pointed at, and where they are on the sheet. */
+    private static final int POINT_W = 16, POINT_H = 15, POINT_U = 112, POINT_V = 0;
+    /** The name plate's words keep this far in from the board's sides, clear of its tacks. */
+    private static final int PLATE_IN = 13;
     private static final int EDGE = 2, LEG = 7, LEG_W = 3;
     /** The search lens on the plate, and where it is on the sheet. */
     private static final int LENS = 7, LENS_U = 100, LENS_V = 0;
@@ -31,7 +35,7 @@ final class BoardDrawing {
     private static final int SLIP_W = 40, SLIP_H = 56, SLIP_GAP = 2, SLIP_TOP = 8, GRID_BOX = 32, SLIP_U = 84, SLIP_V = 68;
     /** A ruled cell on the slip, and the row its results stand on. */
     private static final int CELL = 11, CELL_U = 100, CELL_V = 12, RESULTS_Y = 44;
-    private static final int SLIP_INK = 0xFF2B1C12;
+    private static final int SLIP_INK = 0xFF2B1C12, SLIP_FIGURE = 0xFFF6EBCF;
     /** Others' boards farther than this are not drawn. */
     private static final double FAR = 48;
 
@@ -43,7 +47,9 @@ final class BoardDrawing {
         if (shown <= 0) return;
         Vec3 face = u.middle().add(Vec3.directionFromRotation(0, -u.yaw).scale(0.2));
         int world = LevelRenderer.getLightColor(u.level, BlockPos.containing(face));
-        int read = LightTexture.pack(Math.max(READ_LIGHT, LightTexture.block(world)), LightTexture.sky(world));
+        int block = Math.max(READ_LIGHT, LightTexture.block(world)), sky = LightTexture.sky(world);
+        int read = LightTexture.pack(block, sky);
+        int dim = LightTexture.pack(block - SHADE, Math.max(0, sky - SHADE));   // dimmer than the rest, still made out
         pose.pushPose();
         pose.translate(u.foot.x - cam.x, u.foot.y - cam.y, u.foot.z - cam.z);
         pose.mulPose(Axis.YP.rotationDegrees(u.yaw));
@@ -52,7 +58,7 @@ final class BoardDrawing {
         pose.scale(grown * WorldBoard.PX, grown * WorldBoard.PX, grown * WorldBoard.PX);
         pose.translate(-WorldBoard.SIDE / 2f, 0, 0);
         BoardPainter by = new BoardPainter(pose, buffers, world);
-        board(u, by, by.by(read), by.by(LightTexture.pack(2, 2)));
+        board(u, by, by.by(read), by.by(dim));
         pose.popPose();
     }
 
@@ -74,8 +80,9 @@ final class BoardDrawing {
             float x = WorldBoard.GRID.x(s - first), y = WorldBoard.GRID.y(s - first);
             boolean at = i == u.entry;
             if (b.look.cards) {
-                float g = at ? 1 : 0;   // the one pointed at is lifted off its ledge
+                float g = at ? 1 : 0;   // the one pointed at is lifted off its ledge, brass corners round it
                 (b.lit(i) ? read : by).piece(x + 0.5f - g, y - g * 1.5f, at ? 3 : 0.5f, 10 + 2 * g, 9 + 2 * g, 84, 0, 10, 9, b.lit(i) ? 255 : 120);
+                if (at) read.piece(x - 2.5f, y - 3.5f, 3.2f, POINT_W, POINT_H, POINT_U, POINT_V, POINT_W, POINT_H, 255);
             } else if (at) {
                 read.piece(x, y, 0.4f, 11, 11, 84, 12);
             }
@@ -93,8 +100,9 @@ final class BoardDrawing {
             int i = u.at(s);
             String figure = b.figure(i);
             if (figure.isEmpty()) continue;
-            float x = WorldBoard.GRID.x(s - first), y = WorldBoard.GRID.y(s - first);
-            (b.lit(i) ? read : by).text(Component.literal(figure), x + 1, y + 6, i == u.entry ? 5.2f : 2.2f, 9.5f, 4, 1, b.look.figure);
+            float x = WorldBoard.GRID.x(s - first), y = WorldBoard.GRID.y(s - first), g = i == u.entry ? 1 : 0;
+            // in the card's lower right corner, inside its rim (the lifted card's corner sits a pixel out)
+            (b.lit(i) ? read : shade).figure(Component.literal(figure), x + 1 + g, y + 4.6f + g / 2, g > 0 ? 5.2f : 2.2f, 9, 4, b.look.figure, b.look.rim);
         }
         if (u.entry >= 0 && u.entry < b.size() && u.side != null) slip(u, u.side, read, shade);
     }
@@ -107,14 +115,14 @@ final class BoardDrawing {
         WorldBoard b = u.board;
         int side = WorldBoard.SIDE;
         if (u.entry >= 0 && u.entry < b.size()) {
-            read.text(b.name(u.entry), 11, 5.5f, 0.4f, side - 22, 7, 0.5f, b.look.ink);
+            read.text(b.name(u.entry), PLATE_IN, 5.5f, 0.4f, side - 2 * PLATE_IN, 7, 0.5f, b.look.ink);
             return;
         }
         boolean head = u.headShown();
         if (head) b.head(read);
         else {
             String line = u.typed + (u.writing && Util.getMillis() / 500 % 2 == 0 ? "_" : "");
-            if (!line.isEmpty()) read.text(Component.literal(line), 11, 5.5f, 0.4f, side - 30, 7, 0, b.look.ink);
+            if (!line.isEmpty()) read.text(Component.literal(line), PLATE_IN, 5.5f, 0.4f, side - PLATE_IN - 20, 7, 0, b.look.ink);
         }
         if (head && !b.look.lens) return;
         float g = u.plate || u.writing ? 1 : 0;
@@ -139,7 +147,7 @@ final class BoardDrawing {
             read.piece(cx, cy, 0.2f, step, step, CELL_U, CELL_V, CELL, CELL, 255);
             ItemStack kind = c.shown(now);
             (c.lit() ? read : shade).item(kind, cx + step / 2, cy + step / 2, 0.8f, step * 0.72f);
-            count(read, kind, cx, cy, step);
+            count(c.lit() ? read : shade, kind, cx, cy, step);
         }
         int n = s.results().size();
         float rx = x0 + (SLIP_W - n * CELL) / 2f, ry = y0 + RESULTS_Y;
@@ -150,10 +158,10 @@ final class BoardDrawing {
         }
     }
 
-    /** How many, in a cell's lower right corner, when more than one. */
+    /** How many, in a cell's lower right corner inside its rule, when more than one. */
     private static void count(BoardPainter p, ItemStack stack, float x, float y, float step) {
         if (stack.getCount() > 1) {
-            p.text(Component.literal(String.valueOf(stack.getCount())), x + 0.5f, y + step * 0.55f, 1.6f, step - 1, step * 0.4f, 1, SLIP_INK);
+            p.figure(Component.literal(String.valueOf(stack.getCount())), x + 1, y + step * 0.56f, 1.6f, step - 2, step * 0.36f, SLIP_FIGURE, SLIP_INK);
         }
     }
 }

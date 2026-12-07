@@ -1,6 +1,7 @@
 {
   "skill": "stargazing",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Stargazing. The sky is enormous and has no idea who you are.",
   "trained_by": "looking at the night sky through a spyglass",
   "stations": "None",
@@ -10,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "stargazing.spyglass_zoom",
-      "at99": 0.3,
-      "text": "spyglass zoom"
-    },
-    {
       "stat": "stargazing.falling_star_chance",
       "at99": 0.5,
-      "text": "falling star chance"
+      "text": "falling star chance",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "north_star",
           "name": "North Star",
           "text": "one star always points north",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: one star always points north."
         },
         {
           "id": "make_a_wish",
           "name": "Make a Wish",
           "text": "wish on a falling star and your next catch, harvest or chest gives its best",
-          "level": 30
+          "level": 25,
+          "needs": "a spyglass",
+          "how": "Wish on a falling star and your next catch, harvest or chest gives its best."
         },
         {
           "id": "meteor_watch",
           "name": "Meteor Watch",
           "text": "a night of watching can bring one more falling star",
-          "level": 50
+          "level": 40,
+          "needs": "a spyglass",
+          "how": "Watch the night sky for a night and one more falling star may come."
         },
         {
           "id": "lunar_calendar",
           "name": "Lunar Calendar",
           "text": "see the moon's phase for the next seven nights",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: you see the moon's phase for the next seven nights."
         },
         {
           "id": "star_crossed",
           "name": "Star-Crossed",
           "text": "two players stargazing together each get a wish",
-          "level": 90
+          "level": 90,
+          "needs": "a spyglass and a friend",
+          "how": "Stargaze together with another player and each of you gets a wish."
         }
       ]
     }

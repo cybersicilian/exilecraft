@@ -150,12 +150,13 @@ public final class Locks {
         return Optional.ofNullable(was);
     }
 
-    /** Whether {@code player} holds the key: the owner or someone on the owner's team. */
+    /** Whether {@code player} holds the key: the owner, a member of the owner's house (docs/companies.md), or someone on the owner's team. */
     public static boolean keyHolder(ServerLevel level, LockRecord lock, ServerPlayer player) {
         if (Characters.is(player, lock.owner())) return true;
         if (!lock.player()) return false;
         UUID account = Characters.account(level.getServer(), lock.owner());   // teams are the account's
         if (account.equals(player.getUUID())) return false;   // the account's other sleepers hold no key (Ian, 1 Dec)
+        if (com.cybersicilian.exile_core.company.Fellows.housemate(player, lock.owner())) return true;   // a house's locks are all its members'
         PlayerTeam mine = player.getTeam();
         if (mine == null) return false;
         ServerPlayer online = level.getServer().getPlayerList().getPlayer(account);

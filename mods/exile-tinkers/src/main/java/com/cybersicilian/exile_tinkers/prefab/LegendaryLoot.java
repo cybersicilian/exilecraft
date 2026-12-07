@@ -9,6 +9,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
@@ -31,8 +32,13 @@ public final class LegendaryLoot extends LootItemConditionalFunction {
     @Override public LootItemFunctionType<LegendaryLoot> getType() { return TYPE.get(); }
 
     @Override protected ItemStack run(ItemStack stack, LootContext context) {
+        return grade(stack, context.getRandom());
+    }
+
+    /** Grades a found or bought legendary: Fine 60%, Superior 35%, Masterwork 5% (with a socket). Also Artefacts'. */
+    public static ItemStack grade(ItemStack stack, RandomSource random) {
         if (!ToolStack.isInitialized(stack)) return stack;
-        int roll = context.getRandom().nextInt(100);
+        int roll = random.nextInt(100);
         ForgeQuality grade = roll < 60 ? ForgeQuality.FINE : roll < 95 ? ForgeQuality.SUPERIOR : ForgeQuality.MASTERWORK;
         ToolStack tool = ToolStack.from(stack);
         tool.addModifier(ForgedTools.qualityModifier(grade), 1);

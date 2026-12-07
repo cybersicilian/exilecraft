@@ -31,4 +31,17 @@ public final class Duties {
         int watch = population < WATCH_FROM ? 0 : Math.max(1, population / PEOPLE_PER_GUARD);
         return watch + GUARDS_PER_GUARDHOUSE * Math.max(0, guardhouses);
     }
+
+    /** At most one in this many townsfolk is drafted to stand the posts a commander set (#1923). */
+    public static final int MOST_POSTED = 3;
+
+    /**
+     * Guards wanted with {@code posts} guard posts set from a Command Post (#1923): every post wants a guard, so the
+     * books draft for them, but never more than one in {@link #MOST_POSTED} of the people. Standing posts costs the
+     * town hands at its stations: the trade between work and watch.
+     */
+    public static int guardsWanted(int population, int guardhouses, int posts) {
+        int base = guardsWanted(population, guardhouses);
+        return Math.max(base, Math.min(Math.max(0, posts), population / MOST_POSTED));
+    }
 }

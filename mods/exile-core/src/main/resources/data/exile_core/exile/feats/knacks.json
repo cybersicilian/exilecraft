@@ -1,0 +1,21 @@
+{
+  "_doc": "Knacks: small feats that fill the level-up offer's perk and feat slots when too few perks and feats are eligible, so every early level has choices (Ian, 2026-12-04). They never use the feat allowance and are never creation boons. Levers in exile/characters/knacks.json, code in character/KnackVerbs.",
+  "feats": [
+    {"id": "ember_soles", "name": "Ember Soles", "text": "Magma and hot ground never burn your feet.", "knack": true},
+    {"id": "soft_tread", "name": "Soft Tread", "text": "Crouch-walk nearly as fast as you walk.", "knack": true},
+    {"id": "pincushion", "name": "Pincushion", "text": "Crouch to pull out the arrows stuck in you, and keep them.", "knack": true},
+    {"id": "steady_gaze", "name": "Steady Gaze", "text": "Look an Enderman in the eye and it doesn't mind.", "knack": true},
+    {"id": "gravewarden", "name": "Gravewarden", "text": "Your blows set the undead alight.", "knack": true},
+    {"id": "spider_kin", "name": "Spider Kin", "text": "Spiders never attack you unless you strike first.", "knack": true},
+    {"id": "unwithering", "name": "Unwithering", "text": "Withering never hurts you.", "knack": true},
+    {"id": "goat_kin", "name": "Goat Kin", "text": "A goat's ram neither hurts you nor throws you.", "knack": true},
+    {"id": "slime_kin", "name": "Slime Kin", "text": "Slimes and magma cubes leave you be unless you strike first.", "knack": true},
+    {"id": "polar_kin", "name": "Polar Kin", "text": "Polar bears leave you be unless you strike first.", "knack": true},
+    {"id": "puffer_proof", "name": "Puffer-Proof", "text": "A pufferfish's spines never sting or poison you.", "knack": true},
+    {"id": "spit_shy", "name": "Spit-Shy", "text": "Llama spit never lands on you.", "knack": true},
+    {"id": "fang_dancer", "name": "Fang Dancer", "text": "Evoker fangs never bite you.", "knack": true},
+    {"id": "clear_sighted", "name": "Clear-Sighted", "text": "The Darkness of wardens and shriekers never dims your sight.", "knack": true},
+    {"id": "tireless", "name": "Tireless", "text": "Mining fatigue never takes hold of you.", "knack": true},
+    {"id": "frostproof", "name": "Frostproof", "text": "Powder snow's cold never hurts you.", "knack": true}
+  ]
+}

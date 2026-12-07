@@ -62,7 +62,10 @@ public final class History {
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % LOOK_EVERY == 0 && NicheActs.real(p)) look(p, false);
         });
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> LOOKED.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+            LOOKED.remove(e.getEntity().getUUID());
+            com.cybersicilian.exile_core.ledger.HistoryPage.forget(e.getEntity().getUUID());
+        });
     }
 
     static int level(ServerPlayer p) { return ExileSkills.level(p, Skill.require(SKILL)); }

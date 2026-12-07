@@ -2,7 +2,7 @@
   "entity": "tide:magma_mackerel",
   "kind": "critter",
   "act": 4,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "minecraft:the_nether"
   ],

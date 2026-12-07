@@ -1,0 +1,293 @@
+{
+  "__comment": "The trip hammer's arm (#2299): the helve on its pin over the crossbeam, the head over the workpiece on the anvil. Drawn level it is down, striking. The renderer turns it about the X axis through the pin, (8, 13.5, 9) in pixels, by minus the machine's data \"arm\" degrees (head up), before the machine's own quarter turns.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/dark_oak_log",
+    "log": "minecraft:block/dark_oak_log",
+    "log_top": "minecraft:block/dark_oak_log_top",
+    "iron": "minecraft:block/iron_block",
+    "head": "minecraft:block/anvil",
+    "head_top": "minecraft:block/anvil_top"
+  },
+  "elements": [
+    {
+      "__comment": "helve",
+      "from": [
+        6.5,
+        12,
+        1
+      ],
+      "to": [
+        9.5,
+        15,
+        28
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            3
+          ],
+          "texture": "#log_top"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            3
+          ],
+          "texture": "#log_top"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ],
+          "texture": "#log",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ],
+          "texture": "#log",
+          "rotation": 90
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            16
+          ],
+          "texture": "#log"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            16
+          ],
+          "texture": "#log"
+        }
+      }
+    },
+    {
+      "__comment": "pin",
+      "from": [
+        5,
+        12.5,
+        8
+      ],
+      "to": [
+        11,
+        14.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            2.0
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            2.0
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            2.0
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            2.0
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            6,
+            2
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            6,
+            2
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "__comment": "band",
+      "from": [
+        6,
+        11.5,
+        18
+      ],
+      "to": [
+        10,
+        15.5,
+        20
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4.0
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4.0
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            4.0
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            4.0
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "__comment": "hammer head",
+      "from": [
+        4.5,
+        2,
+        21
+      ],
+      "to": [
+        11.5,
+        15,
+        28
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            7.0,
+            13
+          ],
+          "texture": "#head"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            7.0,
+            13
+          ],
+          "texture": "#head"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            7,
+            13
+          ],
+          "texture": "#head"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            7,
+            13
+          ],
+          "texture": "#head"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            7.0,
+            7
+          ],
+          "texture": "#head_top"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            7.0,
+            7
+          ],
+          "texture": "#head_top"
+        }
+      }
+    }
+  ]
+}

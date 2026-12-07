@@ -55,7 +55,11 @@ import java.util.UUID;
  * "@cursor <x> <y>" moves the mouse, "@key <name>" presses a key binding by its mapping name (key.exile_core.ledger)
  * or else that key in the open screen (tab, period), and "@drag <x1> <y1> <x2> <y2>" drags the left button across
  * it, for shooting screens. "@perf <label> <seconds>" measures frame times (LensPerf). "@data <attachment> <SNBT>"
- * merges into one of the player's data attachments (LensData).
+ * merges into one of the player's data attachments (LensData). "@record <name> [fps]" films the game to
+ * recordings/<name>.mp4 until "@record stop" or the tour's end (LensRecorder); "@hud on|off" shows or hides the HUD;
+ * "@mark <label>" notes the video time; "@track <entity type> [height]" keeps the view on an entity, "@cam x y z
+ * [x2 y2 z2 seconds]" films from a standing camera ("@cam orbit" and "@cam shoulder" from one that moves with the
+ * fight) and "@useitem" uses the held item (LensCamera).
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.
@@ -347,6 +351,9 @@ final class LensClient {
             ExileLens.LOGGER.error("Exile Lens: can't write {}", out, e);
         }
         ExileLens.LOGGER.info("Exile Lens: tour {} done, {} shots, report {}", tourName, report.size(), out);
+        LensRecorder.stop();
+        LensCamera.track(mc, "off");
+        LensCamera.release(mc);
         tourName = null;
         mc.options.hideGui = false;
         mc.options.pauseOnLostFocus = pausedOnLostFocus;
@@ -355,6 +362,7 @@ final class LensClient {
             Util.backgroundExecutor().execute(() -> {
                 try {
                     Thread.sleep(3000);
+                    LensRecorder.awaitFinished(); // ffmpeg finishes the last video first
                 } catch (InterruptedException ignored) {
                     Thread.currentThread().interrupt();
                 }
@@ -382,6 +390,30 @@ final class LensClient {
                 }
             }
             if (!binding) key(mc, name);
+            return;
+        }
+        if (c.startsWith("@record")) {
+            LensRecorder.command(mc, c.substring("@record".length()));
+            return;
+        }
+        if (c.startsWith("@mark ")) {
+            LensRecorder.mark(c.substring("@mark ".length()));
+            return;
+        }
+        if (c.startsWith("@track")) {
+            LensCamera.track(mc, c.substring("@track".length()));
+            return;
+        }
+        if (c.startsWith("@cam")) {
+            LensCamera.cam(mc, c.substring("@cam".length()));
+            return;
+        }
+        if (c.equals("@useitem")) {
+            LensCamera.useItem(mc);
+            return;
+        }
+        if (c.startsWith("@hud ")) {
+            mc.options.hideGui = !c.substring("@hud ".length()).trim().equals("on");
             return;
         }
         if (c.startsWith("@data ")) {

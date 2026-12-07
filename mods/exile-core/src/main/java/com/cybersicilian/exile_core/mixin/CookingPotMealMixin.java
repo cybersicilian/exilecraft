@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_core.mixin;
 
+import com.cybersicilian.exile.rules.Toxins;
+import com.cybersicilian.exile_core.food.GrownWhere;
 import com.cybersicilian.exile_core.food.Vessels;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.inventory.RecipeCraftingHolder;
 import net.minecraft.world.item.ItemStack;
@@ -11,6 +15,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -22,6 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * used the pot. The pot also pays the soft Cooking gate (#1085): a meal whose recipe a recipe_skills rule names (the
  * pacing keys: fine dining, the stockpot) may botch for a cook below its level ({@link Vessels#botches}); the meal just
  * made is taken back, its ingredients spent. Only vanilla types are named, so Exile Core needs no compile dependency.
+ * The meal also carries its ingredients' toxin load (#2456), read from the ingredient slots as cooking starts.
  * Pseudo: skipped without Farmer's Delight; {@code require = 0} so a renamed method only loses the XP and the gate.
  */
 @Pseudo
@@ -29,16 +37,43 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class CookingPotMealMixin extends BlockEntity {
     private CookingPotMealMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
 
+    /** The toxin load of one batch's ingredients (one item from each ingredient slot), read before the pot uses them. */
+    @Unique
+    private Toxins.Load exile$taint = Toxins.Load.NONE;
+
+    @Inject(method = "processCooking", at = @At("HEAD"), require = 0)
+    private void exile$readTaint(CallbackInfoReturnable<Boolean> cir) {
+        if (level == null || level.isClientSide()) return;
+        List<ItemStack> one = new ArrayList<>();
+        IItemHandler inv = getInventory();
+        for (int i = 0; i < INGREDIENT_SLOTS && i < inv.getSlots(); i++) {
+            ItemStack s = inv.getStackInSlot(i);
+            if (!s.isEmpty()) one.add(s.copyWithCount(1));
+        }
+        exile$taint = GrownWhere.total(one);
+    }
+
     @Inject(method = "processCooking", at = @At("RETURN"), require = 0)
     private void exile$mealCooked(CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValueZ() || level == null || level.isClientSide()) return;
         RecipeHolder<?> recipe = ((RecipeCraftingHolder) (Object) this).getRecipeUsed();
         if (recipe == null) return;
         ItemStack meal = recipe.value().getResultItem(level.registryAccess());
-        if (Vessels.botches(this, recipe.id())) getMeal().shrink(meal.getCount());
-        else Vessels.batchDone(this, meal);
+        if (Vessels.botches(this, recipe.id())) {
+            getMeal().shrink(meal.getCount());
+            return;
+        }
+        GrownWhere.carry(getMeal(), exile$taint, meal.getCount());   // tainted ingredients taint the meal (#2456)
+        Vessels.batchDone(this, meal);
     }
+
+    /** Farmer's Delight's pot: six ingredient slots first, then the meal display, container and output. */
+    @Unique
+    private static final int INGREDIENT_SLOTS = 6;
 
     @Shadow
     public abstract ItemStack getMeal();
+
+    @Shadow
+    public abstract ItemStackHandler getInventory();
 }

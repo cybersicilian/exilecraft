@@ -2,7 +2,7 @@
   "entity": "celestech:stellar_alien",
   "kind": "creature",
   "act": 9,
-  "level": 45,
+  "level": 450,
   "habitat": [
     "rocketnautics:deep_space"
   ],

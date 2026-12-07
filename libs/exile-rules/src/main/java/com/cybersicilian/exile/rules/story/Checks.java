@@ -43,6 +43,37 @@ public final class Checks {
         return bad;
     }
 
+    /**
+     * What every event must satisfy before anyone sees it (docs/exile-ai.md § Events, #1698): it cites a fact and every
+     * one is there; every reference is in the ledger and whoever writes it lives; two or three replies, each doing a
+     * different thing; every road one the server can test; every reply names each wrong it does; and silence, which is
+     * the last reply of all but a scheme's, sends no one anywhere.
+     */
+    public static List<String> check(Happening h, Circle c) {
+        List<String> bad = new ArrayList<>();
+        StoryWorld w = c.w();
+        if (h.facts().isEmpty()) bad.add("no fact");
+        for (Fact f : h.facts()) if (!c.holds(f)) bad.add("not there to cite: " + f);
+        for (Cast k : h.cast()) if (!w.resolves(k.ref())) bad.add("not in the ledger: " + k);
+        h.role(Role.PATRON).filter(r -> !w.alive(r)).ifPresent(r -> bad.add("the dead write: " + r));
+        int n = h.replies().size();
+        if (n < 2 || n > 3) bad.add(n + " replies");
+        if (h.replies().stream().map(Reply::does).distinct().count() != n) bad.add("two replies do one thing");
+        for (Reply r : h.replies()) {
+            r.road().filter(o -> !fits(o, w)).ifPresent(o -> bad.add(o.verb() + " cannot act on " + o.target()));
+            r.deeds().forEach(d -> {
+                if (!w.resolves(d.subject())) bad.add("not in the ledger: " + d);
+                d.object().filter(x -> !w.resolves(x)).ifPresent(x -> bad.add("not in the ledger: " + d));
+            });
+            for (Reward t : r.terms()) {
+                if (t instanceof Reward.Standing s && !s.gained()
+                        && !r.prices().contains(new Reply.Price.Wrongs(s.with()))) bad.add(r.key() + " hides its price");
+            }
+        }
+        h.silence().filter(r -> r.road().isPresent()).ifPresent(r -> bad.add("silence takes a road"));
+        return bad;
+    }
+
     private static Stream<Objective> objectives(Questline q) {
         return Stream.concat(
                 q.undertakings().stream().flatMap(u -> u.stages().stream()).flatMap(s -> s.objectives().stream()),

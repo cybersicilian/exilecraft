@@ -1,0 +1,36 @@
+{
+  "_comment": "Oritech's burning machines smoke the chunk (#945, on pollution.json's scale: a lit furnace is 2 a minute). Oritech's block states don't say whether a machine runs, so each row is 'working': OritechCompat's probe asks MachineBlockEntity.isActivelyWorking, and an idle machine adds nothing. Combustion smokes most: the fuel generator (liquid fuels) 5, the refinery 6, the foundry 4, the basic (solid fuel) and lava generators 3, the bio generator 2; the powered furnace is electric and only fumes, 1. Drive shards and echo cores scale these through boost_per_minute (#1116). Skipped without Oritech.",
+  "requires": [
+    "oritech"
+  ],
+  "emitters": {
+    "oritech:basic_generator_block": {
+      "per_minute": 3,
+      "working": true
+    },
+    "oritech:fuel_generator_block": {
+      "per_minute": 5,
+      "working": true
+    },
+    "oritech:bio_generator_block": {
+      "per_minute": 2,
+      "working": true
+    },
+    "oritech:lava_generator_block": {
+      "per_minute": 3,
+      "working": true
+    },
+    "oritech:foundry_block": {
+      "per_minute": 4,
+      "working": true
+    },
+    "oritech:refinery_block": {
+      "per_minute": 6,
+      "working": true
+    },
+    "oritech:powered_furnace_block": {
+      "per_minute": 1,
+      "working": true
+    }
+  }
+}

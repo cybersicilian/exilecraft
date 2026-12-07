@@ -86,5 +86,21 @@
         "stream": true
       }
     ]
+  },
+  "music.s03": {
+    "sounds": [
+      {
+        "name": "exile_frontier:music/s03_the_sunken_foundry",
+        "stream": true
+      }
+    ]
+  },
+  "music.b06": {
+    "sounds": [
+      {
+        "name": "exile_frontier:music/b06_the_foundry_keeper",
+        "stream": true
+      }
+    ]
   }
 }

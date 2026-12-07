@@ -101,7 +101,7 @@ public final class PollutionService implements PollutionAccess {
         for (Map.Entry<Long, LevelChunk> c : chunks.entrySet()) {
             if (!level.shouldTickBlocksAt(c.getKey())) continue;
             for (BlockEntity be : c.getValue().getBlockEntities().values()) {
-                PollutionTable.Row row = table.rowFor(be.getBlockState());
+                PollutionTable.Row row = table.rowFor(be);
                 MachineBoost boost = MachineBoosts.get(be);   // a seated shard or core scales the smoke (#1116)
                 if (row != null || !boost.empty()) out.merge(c.getKey(), p.perStep(table.emitted(row, boost.pollution())), Double::sum);
                 if (findNests && table.nest(be.getBlockState()) != null) nests.add(be.getBlockPos());
@@ -241,7 +241,7 @@ public final class PollutionService implements PollutionAccess {
         double rate = 0;
         if (c != null) {
             for (BlockEntity be : c.getBlockEntities().values()) {
-                PollutionTable.Row row = PollutionTable.INSTANCE.rowFor(be.getBlockState());
+                PollutionTable.Row row = PollutionTable.INSTANCE.rowFor(be);
                 if (row != null && row.perMinute() > rate) {
                     rate = row.perMinute();
                     best = be.getBlockPos();

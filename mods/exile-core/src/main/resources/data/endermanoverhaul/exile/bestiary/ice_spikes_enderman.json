@@ -2,7 +2,7 @@
   "entity": "endermanoverhaul:ice_spikes_enderman",
   "kind": "monster",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "#endermanoverhaul:ice_spikes_spawns"
   ],

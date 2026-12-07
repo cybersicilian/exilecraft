@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:bomber",
   "kind": "monster",
   "act": 3,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "minecraft:desert",
     "legendary_monsters:ruined_pyramid"

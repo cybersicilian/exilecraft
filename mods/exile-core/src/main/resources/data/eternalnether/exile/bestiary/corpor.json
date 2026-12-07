@@ -2,7 +2,7 @@
   "entity": "eternalnether:corpor",
   "kind": "monster",
   "act": 4,
-  "level": 34,
+  "level": 340,
   "habitat": [
     "eternalnether:catacomb"
   ],

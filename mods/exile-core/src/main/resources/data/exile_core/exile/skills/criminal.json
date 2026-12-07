@@ -1,6 +1,7 @@
 {
   "skill": "criminal",
   "area": "super",
+  "importance": 4,
   "discovered": "New skill: Criminal. We saw nothing.",
   "trained_by": "training any skill under it",
   "stations": "None",
@@ -56,7 +57,8 @@
     {
       "stat": "criminal.learning",
       "at99": 0.25,
-      "text": "Criminal skills train faster"
+      "text": "Criminal skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -86,19 +88,25 @@
           "id": "soft_latch",
           "name": "Soft Latch",
           "text": "doors, gates and containers you open or shut make no vibration",
-          "level": 15
+          "level": 15,
+          "needs": "",
+          "how": "Works by itself: doors, gates and containers you open or shut make no vibration."
         },
         {
           "id": "cut_and_run",
           "name": "Cut and Run",
           "text": "train a Criminal skill and you are off at a run for 6 seconds",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: whenever you train any criminal skill, you run faster for 6 seconds."
         },
         {
           "id": "nobody_saw",
           "name": "Nobody Saw a Thing",
           "text": "train a Criminal skill while you sneak and every hostile within 16 blocks loses you for 5 seconds, or until you strike, once a minute",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Crouch while you train a criminal skill; hostiles within 16 blocks lose you for 5 seconds, once a minute."
         }
       ]
     }

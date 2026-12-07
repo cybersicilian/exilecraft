@@ -30,6 +30,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.neoforged.bus.api.IEventBus;
@@ -214,10 +215,19 @@ public final class NearbyStorage {
 
     /** The containers and stockpile cells within reach holding any of {@code items}. */
     static List<BlockPos> find(ServerPlayer p, Set<ResourceLocation> items) {
+        if (items.isEmpty() || !(p.level() instanceof ServerLevel level)) return new ArrayList<>();
+        return find(level, p.blockPosition(), reach(p), items, false);
+    }
+
+    /**
+     * The containers, stockpile cells and pack animals within {@code reach} of {@code c} holding any of {@code items}.
+     * {@code byBlockEntity} reads containers off the loaded chunks' block entities instead of every block in the box,
+     * for reaches past {@link NearbyReach#MAX} (the listening shelf's, {@link ListeningShelfBlock}).
+     */
+    static List<BlockPos> find(ServerLevel level, BlockPos c, int reach, Set<ResourceLocation> items, boolean byBlockEntity) {
         List<BlockPos> out = new ArrayList<>();
-        if (items.isEmpty() || !(p.level() instanceof ServerLevel level)) return out;
-        int reach = reach(p);
-        BlockPos c = p.blockPosition(), min = c.offset(-reach, -reach, -reach), max = c.offset(reach, reach, reach);
+        if (items.isEmpty()) return out;
+        BlockPos min = c.offset(-reach, -reach, -reach), max = c.offset(reach, reach, reach);
         Set<BlockPos> seen = new HashSet<>();
         for (Stockpiles.Area area : StockpileData.get(level).touching(min, max)) {
             for (Pos cell : area.cellsIn(StockpileData.pos(min), StockpileData.pos(max))) {
@@ -229,34 +239,51 @@ public final class NearbyStorage {
                 if (held != null && items.contains(BuiltInRegistries.ITEM.getKey(held.item())) && seen.add(bp)) out.add(bp);
             }
         }
-        for (BlockPos bp : BlockPos.betweenClosed(min, max)) {
+        for (BlockPos bp : byBlockEntity ? blockEntitiesIn(level, min, max) : BlockPos.betweenClosed(min, max)) {
             if (out.size() >= MAX_FOUND) break;
             if (!level.isLoaded(bp)) continue;
             BlockState s = level.getBlockState(bp);
             if (!s.is(StorageRules.ITEMS_ONLY)) continue;
             if (s.hasProperty(BlockStateProperties.CHEST_TYPE) && s.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT) continue;
             IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, bp.immutable(), null);
-            if (h == null) continue;
-            for (int i = 0; i < h.getSlots(); i++) {
-                ItemStack st = h.getStackInSlot(i);
-                if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) {
-                    if (seen.add(bp.immutable())) out.add(bp.immutable());
-                    break;
-                }
-            }
+            if (h != null && holdsAny(h, items) && seen.add(bp.immutable())) out.add(bp.immutable());
         }
         // Pack animals light up where they stand.
         for (PackAnimals.MobileStorage storage : PackAnimals.mobileStorage(level, min, max)) {
             if (out.size() >= MAX_FOUND) break;
-            IItemHandler h = storage.handler();
-            for (int i = 0; i < h.getSlots(); i++) {
-                ItemStack st = h.getStackInSlot(i);
-                if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) {
-                    if (seen.add(storage.entity().blockPosition())) out.add(storage.entity().blockPosition());
-                    break;
+            if (holdsAny(storage.handler(), items) && seen.add(storage.entity().blockPosition())) out.add(storage.entity().blockPosition());
+        }
+        return out;
+    }
+
+    /** Where the block entities stand in the loaded chunks touching the box from {@code min} to {@code max}. */
+    private static List<BlockPos> blockEntitiesIn(ServerLevel level, BlockPos min, BlockPos max) {
+        List<BlockPos> out = new ArrayList<>();
+        for (int cx = min.getX() >> 4; cx <= max.getX() >> 4; cx++) {
+            for (int cz = min.getZ() >> 4; cz <= max.getZ() >> 4; cz++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+                if (chunk == null) continue;
+                for (BlockPos bp : chunk.getBlockEntities().keySet()) {
+                    if (bp.getX() >= min.getX() && bp.getX() <= max.getX() && bp.getY() >= min.getY() && bp.getY() <= max.getY()
+                            && bp.getZ() >= min.getZ() && bp.getZ() <= max.getZ()) out.add(bp);
                 }
             }
         }
         return out;
+    }
+
+    /** Whether {@code h}, or a parts pouch lying in it, holds any of {@code items}. */
+    private static boolean holdsAny(IItemHandler h, Set<ResourceLocation> items) {
+        if (slotsHold(h, items)) return true;
+        for (IItemHandler pouch : com.cybersicilian.exile_core.storage.pouch.Pouches.inside(h)) if (slotsHold(pouch, items)) return true;
+        return false;
+    }
+
+    private static boolean slotsHold(IItemHandler h, Set<ResourceLocation> items) {
+        for (int i = 0; i < h.getSlots(); i++) {
+            ItemStack st = h.getStackInSlot(i);
+            if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) return true;
+        }
+        return false;
     }
 }

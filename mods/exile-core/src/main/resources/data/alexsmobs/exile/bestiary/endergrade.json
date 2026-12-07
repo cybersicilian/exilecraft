@@ -2,7 +2,7 @@
   "entity": "alexsmobs:endergrade",
   "kind": "creature",
   "act": 8,
-  "level": 80,
+  "level": 800,
   "habitat": [
     "minecraft:the_end"
   ],

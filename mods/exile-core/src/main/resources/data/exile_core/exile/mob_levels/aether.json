@@ -1,9 +1,9 @@
 {
   "_comment": "The Aether's level bands (docs/progression/ledger/aether.csv, #671): the dimension is Act 5, the silver dungeon Act 6, the gold dungeon Act 7. Per-creature bands from the ledger are in ledger.json.",
   "bands": [
-    { "dimension": "aether:the_aether", "levels": [36, 45] },
-    { "structure": "aether:bronze_dungeon", "levels": [36, 45] },
-    { "structure": "aether:silver_dungeon", "levels": [45, 55] },
-    { "structure": "aether:gold_dungeon", "levels": [55, 65] }
+    { "dimension": "aether:the_aether", "levels": [360, 450] },
+    { "structure": "aether:bronze_dungeon", "levels": [360, 450] },
+    { "structure": "aether:silver_dungeon", "levels": [450, 550] },
+    { "structure": "aether:gold_dungeon", "levels": [550, 650] }
   ]
 }

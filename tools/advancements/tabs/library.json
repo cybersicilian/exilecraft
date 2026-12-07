@@ -17,14 +17,14 @@
         "exile_frontier:first_spark/root"
       ],
       "frame": "goal",
-      "icon": "apothic_enchanting:apothic_enchanting_table",
+      "icon": "exile_core:arcana_bench",
       "title": "The library",
-      "description": "A table that reads the books around it. The more shelves, the deeper it sees.",
+      "description": "Place an Arcana bench and eight bookshelves near it. Use the bench with lapis to enchant; more shelves, stronger enchantments.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "apothic_enchanting:apothic_enchanting_table|apothic_enchanting:raven_enchanting_table"
+          "match": "exile_core:arcana_bench"
         },
         {
           "kind": "hint",

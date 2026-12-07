@@ -1,7 +1,8 @@
 """Checks the landmark decor palettes (data/*/exile/decor_palettes/*.json, #602).
 
 Fails when an entry names a block the generated progression ledger cuts, hides or merges (what the pack itself loads,
-not one sheet of it), when a role has no vanilla fallback, or a fallback isn't vanilla. With --blocks
+not one sheet of it), when a role has no vanilla fallback, a fallback isn't vanilla, or a standing block (UPRIGHT)
+names no facing. With --blocks
 (tools/decor/block_ids.py's JSON from the pack's jars; our own mods' blockstates are read from the checkout) it also
 fails on ids no jar registers and on state properties the block doesn't have. Every {wood} template is tried over WOODS
 for the ledger check, since builders may pick another wood. A vanilla fallback may be a cut block: it stands only where
@@ -12,7 +13,12 @@ Usage: python3 -I tools/decor/check_decor_palettes.py [--blocks blocks.json]
 import glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WOODS = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'bamboo', 'crimson', 'warped']
+# Blocks that stand on their base but have a six-way facing. The builders turn an entry's facing to the room unless it
+# names one (DecorPalettes.state), which lays these on their side, so each entry must say "facing" itself.
+UPRIGHT = {'supplementaries:hourglass', 'create:desk_bell', 'ars_nouveau:arcane_pedestal', 'alexscaves:bone_nodule',
+           'minecraft:lightning_rod', 'minecraft:end_rod', 'minecraft:amethyst_cluster', 'minecraft:large_amethyst_bud',
+           'minecraft:medium_amethyst_bud', 'minecraft:small_amethyst_bud', 'tconstruct:sky_slime_crystal_cluster'}
+WOODS =['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'bamboo', 'crimson', 'warped']
 
 
 def ledger_gone():
@@ -51,6 +57,8 @@ def main(argv):
                 errors.append(f'{name}: role {role} has no fallback')
             for e in entries:
                 t = e['block']
+                if fill(t, vars_) in UPRIGHT and 'facing' not in e.get('state', {}):
+                    errors.append(f'{name}: {role} places {t} with no facing, so it is laid on its side')
                 if e.get('fallback'):
                     if not fill(t, vars_).startswith('minecraft:'):
                         errors.append(f'{name}: {role} fallback {t} is not vanilla')

@@ -1,6 +1,7 @@
 {
   "skill": "skating",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Skating. Ice is just a floor that's trying too hard.",
   "trained_by": "moving fast on ice",
   "stations": "None",
@@ -12,12 +13,12 @@
     {
       "stat": "skating.speed_ice",
       "at99": 0.3,
-      "text": "speed on ice"
-    },
-    {
-      "stat": "skating.fall_damage_onto",
-      "at99": 0.5,
-      "text": "less fall damage onto ice"
+      "text": "speed on ice",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "on_ice"
+      ]
     }
   ],
   "unlocks": [
@@ -47,31 +48,41 @@
           "id": "slapshot",
           "name": "Slapshot",
           "text": "hit a block or item on ice and it slides far",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Hit a block or item on ice and it slides far."
         },
         {
           "id": "sled",
           "name": "Sled",
           "text": "a boat on snow rides like one on ice",
-          "level": 30
+          "level": 25,
+          "needs": "a boat",
+          "how": "Ride a boat on snow as on ice."
         },
         {
           "id": "packed_snow",
           "name": "Packed Snow",
           "text": "snow you skate over packs into ice",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: snow you skate over packs into ice."
         },
         {
           "id": "blade_kick",
           "name": "Blade Kick",
           "text": "a kick while skating throws ice shards",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Kick while skating to throw ice shards."
         },
         {
           "id": "figure_eight",
           "name": "Figure Eight",
           "text": "skate a full loop on ice, and foes inside it freeze in place for three seconds",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Skate a full loop on ice to freeze foes inside it for three seconds."
         }
       ]
     }

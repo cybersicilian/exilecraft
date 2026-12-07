@@ -68,4 +68,5 @@ In all, **5,995 Jev calls, 15,191,698 input tokens, $0.638** (Jev 1.14 at $0.042
 
 - #1684 In-game look pass (not booted by an agent).
 - #1685 Seat each capital at its realm's seat in the lore ledger.
-- #1686 The Settler and Starwatch capitals as living Commons towns.
+- #1686 The Settler and Starwatch capitals as living Commons towns. Since 2026-12-05 each is founded as one town at
+  its middle (`#exile_commons:one_town`, docs/townsfolk-and-merchants.md); room typing and the hub role remain.

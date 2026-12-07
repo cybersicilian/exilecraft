@@ -2,7 +2,7 @@
   "entity": "goety:rattled",
   "kind": "monster",
   "act": 5,
-  "level": 42,
+  "level": 420,
   "habitat": [
     "#minecraft:is_overworld"
   ],

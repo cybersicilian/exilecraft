@@ -1,6 +1,7 @@
 {
   "skill": "gift_giving",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Gift Giving. It's the thought that counts. We counted.",
   "trained_by": "giving items to townsfolk and other players",
   "stations": "None",
@@ -12,12 +13,9 @@
     {
       "stat": "gift_giving.liking_gifts",
       "at99": 0.5,
-      "text": "liking from gifts"
-    },
-    {
-      "stat": "gift_giving.wrapping_paper_used",
-      "at99": 0.5,
-      "text": "less wrapping paper used"
+      "text": "liking from gifts",
+      "kind": "custom",
+      "pending": "#2421"
     }
   ],
   "unlocks": [
@@ -47,31 +45,41 @@
           "id": "gift_horse",
           "name": "Gift Horse",
           "text": "a tamed animal given to a friend stays tame for them",
-          "level": 15
+          "level": 5,
+          "needs": "a tamed animal",
+          "how": "Give a tamed animal to a friend; it stays tame for them."
         },
         {
           "id": "care_package",
           "name": "Care Package",
           "text": "a wrapped bundle left on a friend's bed keeps its food from turning",
-          "level": 30
+          "level": 25,
+          "needs": "a wrapped bundle and a friend's bed",
+          "how": "Leave a wrapped bundle on a friend's bed; its food does not turn."
         },
         {
           "id": "ribbon",
           "name": "Ribbon",
           "text": "a gift left in a friend's chest shows a ribbon on the chest until they find it",
-          "level": 50
+          "level": 40,
+          "needs": "a gift and a friend's chest",
+          "how": "Leave a gift in a friend's chest; a ribbon shows on the chest until they find it."
         },
         {
           "id": "token",
           "name": "Token",
           "text": "while an ally carries a token you gave them, they know which way you are",
-          "level": 70
+          "level": 65,
+          "needs": "a token",
+          "how": "Give an ally a token; while they carry it, they know which way you are."
         },
         {
           "id": "keepsake",
           "name": "Keepsake",
           "text": "a gift its receiver wears lends them one of your perks",
-          "level": 90
+          "level": 90,
+          "needs": "a gift",
+          "how": "A gift its receiver wears lends them one of your perks."
         }
       ]
     }

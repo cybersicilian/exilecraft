@@ -25,7 +25,12 @@ public final class MerchantRules {
     public static final long START_PURSE = 300;
     /** One merchant for every this many links, at least one where any link exists. */
     public static final int LINKS_PER_MERCHANT = 2;
-    public static final int MAX_MERCHANTS = 12;
+    /**
+     * Most merchants on a server (Ian, 2026-12-05: "towns need merchants, traders"). Twelve served a dozen towns; now
+     * every settlement is on the road network (realm and high roads), so the cap is set for a world of a hundred-odd
+     * towns. A merchant is a record until a player is near, and they don't count against {@link RoadPlanner#MAX_ON_ROAD}.
+     */
+    public static final int MAX_MERCHANTS = 64;
     /** Most units a merchant carries. */
     public static final int PACK = 48;
     /** Share of a town's price a merchant pays a player for goods it is short of. */

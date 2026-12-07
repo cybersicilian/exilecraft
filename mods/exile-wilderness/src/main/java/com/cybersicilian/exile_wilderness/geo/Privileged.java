@@ -19,8 +19,11 @@ import java.util.Optional;
  * @param label  what the arrival line says it is ("Old coppice")
  * @param radius how far it reaches from its centre: true distance on the ball, or on the map when that is flat
  * @param biome  the biome id it lays over its land, or null for none
+ * @param leaving the scene a player is shown the first time they walk out of it, or null for none (the Grove's
+ *               "grove_leaving": a reflection on a beginning, Ian 2026-12-03)
  */
-public record Privileged(String id, String name, String kind, String label, int x, int z, int radius, String biome) {
+public record Privileged(String id, String name, String kind, String label, int x, int z, int radius, String biome,
+        String leaving) {
     /** The group its records and register entries are kept under. */
     public static final String GROUP = "privileged";
 
@@ -34,6 +37,11 @@ public record Privileged(String id, String name, String kind, String label, int 
         kind = kind == null || kind.isBlank() ? "place" : kind;
         label = label == null || label.isBlank() ? name : label;
         biome = biome == null || biome.isBlank() ? null : biome;
+        leaving = leaving == null || leaving.isBlank() ? null : leaving;
+    }
+
+    public Privileged(String id, String name, String kind, String label, int x, int z, int radius, String biome) {
+        this(id, name, kind, label, x, z, radius, biome, null);
     }
 
     /** Its owner key, in the name register and on the player's record of places: "privileged:grove_of_einhar". */
@@ -46,7 +54,7 @@ public record Privileged(String id, String name, String kind, String label, int 
         return GROUP + "/" + kind;
     }
 
-    /** Reads {@code {"places": [{id, name, kind, label, x, z, radius, biome}, ...]}}; ids must be unique. */
+    /** Reads {@code {"places": [{id, name, kind, label, x, z, radius, biome, leaving}, ...]}}; ids must be unique. */
     public static List<Privileged> parse(JsonObject o) {
         List<Privileged> out = new ArrayList<>();
         if (o == null || !o.has("places")) {
@@ -56,7 +64,7 @@ public record Privileged(String id, String name, String kind, String label, int 
             JsonObject p = e.getAsJsonObject();
             Privileged place = new Privileged(str(p, "id"), str(p, "name"), str(p, "kind"), str(p, "label"),
                     p.has("x") ? p.get("x").getAsInt() : 0, p.has("z") ? p.get("z").getAsInt() : 0,
-                    p.has("radius") ? p.get("radius").getAsInt() : 0, str(p, "biome"));
+                    p.has("radius") ? p.get("radius").getAsInt() : 0, str(p, "biome"), str(p, "leaving"));
             if (out.stream().anyMatch(q -> q.id().equals(place.id()))) {
                 throw new IllegalArgumentException("Two privileged places share the id " + place.id());
             }

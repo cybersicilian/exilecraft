@@ -2,7 +2,7 @@
   "entity": "mobs_of_mythology:pegasus",
   "kind": "creature",
   "act": 2,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "#c:is_mountain"
   ],

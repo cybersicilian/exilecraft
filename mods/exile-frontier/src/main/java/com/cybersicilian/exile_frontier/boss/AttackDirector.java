@@ -74,6 +74,11 @@ public final class AttackDirector {
         return graceUntil.getOrDefault(player, Long.MIN_VALUE) > now;
     }
 
+    /** Starts this player's grace as a big hit would: a finisher they were freed from ({@link BossFinisher}). */
+    public void grace(UUID player, long now) {
+        graceUntil.put(player, now + GRACE);
+    }
+
     /** Records a hit the boss landed; a big one starts that player's grace (also Legends' invasion leaders, #1166). */
     public void hitTaken(Player player, float amount, long now) {
         if (amount >= player.getMaxHealth() * BIG_HIT) graceUntil.put(player.getUUID(), now + GRACE);

@@ -53,3 +53,27 @@ Frontier biomes, and the Sunken Foundry at the world's center.
     versionRange="[0.1.0,)"
     ordering="AFTER"
     side="BOTH"
+
+# The bosses' animated models.
+[[dependencies.${mod_id}]]
+    modId="geckolib"
+    type="required"
+    versionRange="[4.9,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# The bosses' part hitboxes and server poses (boss/parts, #890).
+[[dependencies.${mod_id}]]
+    modId="monsterexpansion"
+    type="required"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# The Wake Road's gradients are cart ramps (foundry/WakeRoad; Ian, 2026-12-03).
+[[dependencies.${mod_id}]]
+    modId="exile_ramps"
+    type="required"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

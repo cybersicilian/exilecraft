@@ -73,15 +73,16 @@
       "notes": "Commons has the TRAIN link and rail migration; reporting the train_station feature from the world is owed."
     },
     "6": {
-      "verb": "Bring the Delver home: freed from the Ancient City, the Act 6 resident moves into a town, maps the echo caverns and repairs sculk gadgets.",
-      "materials": [],
+      "verb": "Bring the Delver home: found bound in the first Ancient City you enter, freed once the Warden falls, he moves into a town, charts the next Ancient City for coin and sells sculk parts.",
+      "materials": ["echo shard"],
       "gate": "The Warden",
       "by": [
         "exile_frontier:residents",
         "deeperdarker:otherside"
       ],
-      "status": "designed",
-      "issue": "#1074"
+      "status": "built",
+      "issue": "#1074",
+      "notes": "exile_frontier/delver: DelverCaptive (seated once per world, freed by boss/warden), ChartDeep (exile_frontier:chart, an explorer map to an uncharted city), DelverGameTest. Not yet compiled or booted (2026-12-06). Repairing sculk gadgets became his sculk wares: nothing in the pack wears sculk gadgets out."
     },
     "7": {
       "verb": "Grow ore on farmland: essence seeds raise materials as crops, the first renewable source a farm can be.",
@@ -109,9 +110,9 @@
         "rocketnautics:space",
         "exile_core:home"
       ],
-      "status": "designed",
+      "status": "wired",
       "issue": "#1075",
-      "notes": "The Magnum ward torch (keeps natural spawns off a whole base) is the act's other Settle piece."
+      "notes": "Wired 2026-12-06 (f2fc49a1, unbuilt): GrowRoom adds SEALED in vacuum (grow_room.json vacuum list), Houses.scan marks an unsealed room 'unsealed'. A barn needs no rule of its own: its animals live in the same sealed room. The Magnum ward torch (keeps natural spawns off a whole base) is the act's other Settle piece."
     },
     "10": {
       "verb": "Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear.",

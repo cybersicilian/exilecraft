@@ -92,8 +92,14 @@ def rotated(p: tuple[float, float, float], rot: dict | None) -> tuple[float, flo
 def quads(model: dict) -> list[Quad]:
     """Every face of the model: corners in Blender metres (counter-clockwise from outside), UVs in 0-16 texture
     pixels (top-left origin) and the texture ref it shows."""
-    out: list[Quad] = []
+    return [q for box in boxes(model) for q in box]
+
+
+def boxes(model: dict) -> list[list[Quad]]:
+    """The faces of each element, element by element (as `quads`)."""
+    out: list[list[Quad]] = []
     for el in model["elements"]:
+        out.append([])
         for name, face in el.get("faces", {}).items():
             ref = texture(face.get("texture", ""), model["textures"])
             if ref is None:
@@ -104,8 +110,8 @@ def quads(model: dict) -> list[Quad]:
             turn = int(face.get("rotation", 0)) // 90 % 4  # the texture turned clockwise on the face
             uvs = [uvs[(i - turn) % 4] for i in range(4)]
             blender = [((x - 8) / 16, -(z - 8) / 16, y / 16) for x, y, z in pts]
-            out.append((blender[::-1], uvs[::-1], ref))
-    return out
+            out[-1].append((blender[::-1], uvs[::-1], ref))
+    return [box for box in out if box]
 
 
 def material(ref: str, roots: Roots):
@@ -137,13 +143,25 @@ def material(ref: str, roots: Roots):
 
 
 def build(name: str, model: dict, roots: Roots, collection):
-    """The model as one mesh object in the collection, a material slot per texture."""
+    """The model as one mesh object in the collection, a material slot per texture. Each element is one loose part
+    (its faces share their corners), which is how block_export reads it back."""
     import bpy
-    faces = quads(model)
+    faces, verts, polys = [], [], []
+    for box in boxes(model):
+        seen: dict[tuple[float, float, float], int] = {}
+        for quad in box:
+            faces.append(quad)
+            ring = []
+            for p in quad[0]:
+                key = tuple(round(c, 6) for c in p)
+                if key not in seen:
+                    seen[key] = len(verts)
+                    verts.append(p)
+                ring.append(seen[key])
+            polys.append(tuple(ring))
     refs = sorted({ref for _, _, ref in faces})
     mesh = bpy.data.meshes.new(name)
-    verts = [p for pts, _, _ in faces for p in pts]
-    mesh.from_pydata(verts, [], [tuple(range(4 * i, 4 * i + 4)) for i in range(len(faces))])
+    mesh.from_pydata(verts, [], polys)
     uv = mesh.uv_layers.new(name="UVMap")
     squash = []  # an animated strip shows its first square only
     for ref in refs:
@@ -160,5 +178,8 @@ def build(name: str, model: dict, roots: Roots, collection):
     mesh.validate()
     mesh.update()
     obj = bpy.data.objects.new(name, mesh)
+    particle = texture("#particle", model["textures"])
+    if particle:
+        obj["mc_particle"] = particle  # block_export writes it back
     collection.objects.link(obj)
     return obj

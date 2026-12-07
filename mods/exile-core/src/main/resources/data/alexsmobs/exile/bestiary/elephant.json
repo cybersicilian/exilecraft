@@ -2,7 +2,7 @@
   "entity": "alexsmobs:elephant",
   "kind": "creature",
   "act": 1,
-  "level": 10,
+  "level": 100,
   "habitat": [
     "#c:is_savanna"
   ],

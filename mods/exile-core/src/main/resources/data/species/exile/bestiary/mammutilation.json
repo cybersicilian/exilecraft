@@ -2,7 +2,7 @@
   "entity": "species:mammutilation",
   "kind": "monster",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "minecraft:frozen_peaks",
     "minecraft:ice_spikes",

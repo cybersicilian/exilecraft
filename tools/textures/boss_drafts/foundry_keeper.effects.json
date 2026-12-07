@@ -1,0 +1,557 @@
+{
+ "_doc": "What each Foundry Keeper clip throws off, on the clip's own clock (anim_fx.py bakes it in; BossFx plays it). The server keeps what lands: the pour's line of flame and its lava, the clap's blow, the throw's projectile, the quench's steam cloud, the blowout's six jets, the Mould Torch's jet and the whirligigs (FoundryKeeperEntity). These are the body's own: the crucible slopping and smoking as it moves, sparks off the tongs, steam off the quenched iron, its parting lines splitting before a blowout. It has no chimney or door: those are the Slag Regent's. Seconds. Points are model pixels from each bone's pivot.",
+ "points": {
+  "mouth": {
+   "crucible_molten": [
+    0,
+    1,
+    -2
+   ]
+  },
+  "spout": {
+   "spout_glow": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "chest": {
+   "shell": [
+    0,
+    12,
+    -4
+   ]
+  },
+  "shoulders": {
+   "left_arm": [
+    0,
+    3,
+    0
+   ],
+   "right_arm": [
+    0,
+    3,
+    0
+   ]
+  },
+  "tongs": {
+   "right_tongs": [
+    0,
+    -10,
+    0
+   ],
+   "left_tongs": [
+    0,
+    -10,
+    0
+   ]
+  },
+  "left_tongs": {
+   "left_tongs": [
+    0,
+    -8,
+    0
+   ]
+  },
+  "nozzle": {
+   "right_nozzle": [
+    0,
+    -5,
+    0
+   ]
+  }
+ },
+ "clips": {
+  "idle": [
+   {
+    "t": 2.0,
+    "particle": "exile_frontier:foundry_keeper/spatter", "up": 0.2, "speed": 0.06,
+    "from": "mouth",
+    "count": 1,
+    "note": "a bubble pops"
+   }
+  ],
+  "walk": [
+   {
+    "t": [
+     0.0,
+     0.7
+    ],
+    "every": 0.7,
+    "sound": "minecraft:entity.iron_golem.step",
+    "volume": 1.6,
+    "pitch": 0.5
+   }
+  ],
+  "tong_clap": [
+   {
+    "t": 0.05,
+    "sound": "minecraft:block.chain.place",
+    "volume": 1.6,
+    "pitch": 0.5,
+    "note": "the arms swing wide, jaws grinding open"
+   },
+   {
+    "t": [
+     0.3,
+     0.8
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:foundry_keeper/flare",
+    "from": "tongs",
+    "count": 1,
+    "spread": 0.15
+   },
+   {
+    "t": [
+     0.74,
+     0.82
+    ],
+    "every": 0.04,
+    "particle": "exile_frontier:foundry_keeper/flare",
+    "from": "tongs",
+    "count": 3,
+    "spread": 0.25,
+    "note": "the sweep's trail"
+   },
+   {
+    "t": 0.8,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 1.8,
+    "pitch": 1.6,
+    "note": "the jaws meet with a ringing clang"
+   },
+   {
+    "t": 0.8,
+    "particle": "exile_frontier:foundry_keeper/spark",
+    "from": "tongs",
+    "count": 12,
+    "speed": 0.35,
+    "spread": 0.2
+   },
+   {
+    "t": 0.95,
+    "particle": "exile_frontier:foundry_keeper/spatter", "up": 0.2, "speed": 0.06,
+    "from": "mouth",
+    "count": 2,
+    "note": "the crucible slops"
+   }
+  ],
+  "pour": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.chain.step",
+    "volume": 1.6,
+    "pitch": 0.6
+   },
+   {
+    "t": [
+     0.4,
+     1.1
+    ],
+    "every": 0.15,
+    "particle": "exile_frontier:foundry_keeper/soot",
+    "from": "mouth",
+    "count": 2,
+    "spread": 0.2,
+    "up": 0.03
+   },
+   {
+    "t": [
+     1.1,
+     1.55
+    ],
+    "every": 0.05,
+    "particle": "exile_frontier:foundry_keeper/spatter",
+    "from": "spout",
+    "count": 2,
+    "spread": 0.05,
+    "note": "the stream off the spout"
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:block.lava.extinguish",
+    "volume": 1.2,
+    "pitch": 0.6
+   }
+  ],
+  "cast_throw": [
+   {
+    "t": 0.35,
+    "sound": "minecraft:block.lava.pop",
+    "volume": 1.6,
+    "pitch": 0.6,
+    "note": "the tongs dip into the crucible"
+   },
+   {
+    "t": [
+     0.3,
+     0.6
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:foundry_keeper/spatter", "up": 0.2, "speed": 0.06,
+    "from": "mouth",
+    "count": 1
+   },
+   {
+    "t": [
+     0.6,
+     1.05
+    ],
+    "every": 0.05,
+    "particle": "exile_frontier:foundry_keeper/flare",
+    "from": "left_tongs",
+    "count": 2,
+    "spread": 0.1,
+    "note": "the glowing copy in the tongs"
+   },
+   {
+    "t": 1.05,
+    "sound": "minecraft:entity.player.attack.sweep",
+    "volume": 2.0,
+    "pitch": 0.6
+   }
+  ],
+  "quenched": [
+   {
+    "t": [
+     0.0,
+     1.4
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:foundry_keeper/steam",
+    "from": "mouth",
+    "count": 3,
+    "spread": 0.4,
+    "up": 0.08,
+    "note": "steam pours off the iron"
+   },
+   {
+    "t": [
+     0.0,
+     1.0
+    ],
+    "every": 0.15,
+    "particle": "exile_frontier:foundry_keeper/steam",
+    "from": "shoulders",
+    "count": 2,
+    "spread": 0.3,
+    "up": 0.1,
+    "note": "steam off the iron"
+   },
+   {
+    "t": 0.12,
+    "sound": "minecraft:entity.iron_golem.hurt",
+    "volume": 2.4,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0.3,
+     1.05
+    ],
+    "every": 0.15,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.0,
+    "pitch": 1.4
+   }
+  ],
+  "blowout": [
+   {
+    "t": [
+     0.5,
+     1.9
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:foundry_keeper/spatter", "up": 0.2, "speed": 0.06,
+    "from": "chest",
+    "count": 1,
+    "note": "its parting lines split"
+   },
+   {
+    "t": [
+     1.0,
+     1.95
+    ],
+    "every": 0.05,
+    "particle": "exile_frontier:foundry_keeper/flare",
+    "from": "shoulders",
+    "count": 2,
+    "spread": 0.15,
+    "note": "white heat bleeding from the seams"
+   },
+   {
+    "t": 0.75,
+    "sound": "minecraft:entity.iron_golem.damage",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "the iron splitting"
+   },
+   {
+    "t": 2.0,
+    "particle": "exile_frontier:foundry_keeper/flare",
+    "from": "chest",
+    "count": 30,
+    "speed": 0.35,
+    "note": "the jets leave its feet along the six lines (the server's)"
+   },
+   {
+    "t": 2.4,
+    "sound": "minecraft:block.lava.extinguish",
+    "volume": 1.6,
+    "pitch": 0.6
+   }
+  ],
+  "summon": [
+   {
+    "t": 4.0,
+    "particle": "exile_frontier:foundry_keeper/soot",
+    "from": "mouth",
+    "count": 8,
+    "spread": 0.15,
+    "up": 0.12,
+    "note": "the crucible flares as it wakes"
+   },
+   {
+    "t": 4.0,
+    "particle": "exile_frontier:foundry_keeper/spatter", "up": 0.2, "speed": 0.06,
+    "from": "mouth",
+    "count": 6
+   },
+   {
+    "t": [
+     4.5,
+     15.5
+    ],
+    "every": 1.0,
+    "particle": "exile_frontier:foundry_keeper/soot",
+    "from": "mouth",
+    "count": 1,
+    "spread": 0.1,
+    "up": 0.04
+   },
+   {
+    "t": 9.5,
+    "sound": "minecraft:block.chain.place",
+    "volume": 1.6,
+    "pitch": 0.6,
+    "note": "the tongs clack"
+   },
+   {
+    "t": 15.5,
+    "sound": "minecraft:block.chain.place",
+    "volume": 2.0,
+    "pitch": 0.5
+   }
+  ],
+  "death": [
+   {
+    "t": [
+     0.0,
+     1.0
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:foundry_keeper/steam",
+    "from": "shoulders",
+    "count": 2,
+    "spread": 0.4,
+    "up": 0.08,
+    "note": "quenched: steam boils off its iron"
+   },
+   {
+    "t": [
+     1.6,
+     2.6
+    ],
+    "every": 0.08,
+    "particle": "exile_frontier:foundry_keeper/spatter",
+    "from": "spout",
+    "count": 2,
+    "spread": 0.1,
+    "note": "the crucible tips and pours"
+   },
+   {
+    "t": [
+     1.0,
+     3.0
+    ],
+    "every": 0.2,
+    "particle": "exile_frontier:foundry_keeper/soot",
+    "from": "mouth",
+    "count": 2,
+    "spread": 0.3,
+    "up": 0.05,
+    "note": "the crucible cools"
+   },
+   {
+    "t": 1.1,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.4,
+    "note": "its knees hit the floor"
+   },
+   {
+    "t": 2.4,
+    "sound": "minecraft:block.chain.place",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "it settles over its tongs"
+   }
+  ],
+  "slop": [
+   {
+    "t": 0.4,
+    "sound": "minecraft:block.lava.ambient",
+    "volume": 1.8,
+    "pitch": 0.7,
+    "note": "the crucible rocks back, its iron slopping"
+   },
+   {
+    "t": [
+     0.45,
+     0.75
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:foundry_keeper/flare",
+    "from": "mouth",
+    "count": 1,
+    "spread": 0.2
+   },
+   {
+    "t": 0.8,
+    "particle": "exile_frontier:foundry_keeper/spatter",
+    "from": "mouth",
+    "count": 10,
+    "speed": 0.25,
+    "spread": 0.3,
+    "note": "the iron leaves the rim"
+   }
+  ],
+  "vault": [
+   {
+    "t": 0.45,
+    "sound": "minecraft:block.chain.place",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "the tongs plant"
+   },
+   {
+    "t": 0.6,
+    "particle": "exile_frontier:foundry_keeper/soot",
+    "from": "tongs",
+    "count": 6,
+    "spread": 0.4,
+    "up": 0.05,
+    "note": "it pushes off"
+   },
+   {
+    "t": [
+     0.7,
+     1.45
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:foundry_keeper/flare",
+    "from": "mouth",
+    "count": 1,
+    "spread": 0.2,
+    "note": "the crucible streams as it flies"
+   },
+   {
+    "t": 1.5,
+    "particle": "exile_frontier:foundry_keeper/spark",
+    "from": "tongs",
+    "count": 16,
+    "speed": 0.35,
+    "spread": 0.3,
+    "note": "the tongs bite the floor"
+   }
+  ],
+  "flame_arm": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 1.6,
+    "pitch": 0.6,
+    "note": "the jaws peel open and the nozzle slides out"
+   },
+   {
+    "t": [
+     0.6,
+     0.95
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:foundry_keeper/flare",
+    "from": "nozzle",
+    "count": 1,
+    "spread": 0.05,
+    "note": "the pilot sputters"
+   },
+   {
+    "t": 0.95,
+    "sound": "minecraft:item.firecharge.use",
+    "volume": 1.6,
+    "pitch": 0.8,
+    "note": "the pilot catches"
+   },
+   {
+    "t": [
+     1.0,
+     3.5
+    ],
+    "every": 0.2,
+    "particle": "exile_frontier:foundry_keeper/soot",
+    "from": "nozzle",
+    "count": 1,
+    "spread": 0.1,
+    "up": 0.04,
+    "note": "smoke off the nozzle; the jet itself is the server's"
+   },
+   {
+    "t": 3.55,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.2,
+    "pitch": 1.2
+   },
+   {
+    "t": 3.8,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 1.4,
+    "pitch": 0.6,
+    "note": "the nozzle withdraws"
+   }
+  ],
+  "whirligig": [
+   {
+    "t": 0.35,
+    "sound": "minecraft:block.lava.pop",
+    "volume": 1.6,
+    "pitch": 0.7,
+    "note": "the right tongs dip into the crucible"
+   },
+   {
+    "t": [
+     0.3,
+     0.6
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:foundry_keeper/spatter", "up": 0.2, "speed": 0.06,
+    "from": "mouth",
+    "count": 1
+   },
+   {
+    "t": 0.8,
+    "sound": "minecraft:entity.player.attack.sweep",
+    "volume": 2.0,
+    "pitch": 0.8,
+    "note": "the whip overhead; the rotors and their whistle are the server's"
+   },
+   {
+    "t": 0.8,
+    "particle": "exile_frontier:foundry_keeper/spatter", "up": 0.2, "speed": 0.06,
+    "from": "mouth",
+    "count": 6,
+    "note": "the crucible spits"
+   }
+  ]
+ }
+}

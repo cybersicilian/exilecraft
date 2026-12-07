@@ -111,6 +111,9 @@ final class TacticalInput {
             case GLFW.GLFW_KEY_PERIOD -> nextIdle();
             case GLFW.GLFW_KEY_TAB -> screen.roster.open = !screen.roster.open;
             case GLFW.GLFW_KEY_T -> TerritoryLayer.toggle();
+            case GLFW.GLFW_KEY_L -> DefenceLayer.toggle();
+            case GLFW.GLFW_KEY_G -> WatchTool.toggle();
+            case GLFW.GLFW_KEY_Y -> TownLayer.toggle();
             case GLFW.GLFW_KEY_ESCAPE -> {
                 if (armed == null) return false;
                 armed = null;
@@ -126,6 +129,7 @@ final class TacticalInput {
         if (screen.selected.isEmpty()) return;
         armed = kind;
         screen.plans.drop();
+        screen.districts.drop();
     }
 
     /** Whether the right button has moved far enough since it went down to be a turn, not a click. */
@@ -280,7 +284,8 @@ final class TacticalInput {
             screen.mark(foe.position(), ATTACK_MARK);
         } else if (ground != null && CoreWork.loaded() && CoreWork.isInCrate(mc.level, ground.getBlockPos())) {
             supply(ground.getBlockPos());
-        } else if (ground != null && CoreWork.loaded() && CoreWork.isStation(mc.level, ground.getBlockPos())) {
+        } else if (ground != null && (CoreWork.loaded() && CoreWork.isStation(mc.level, ground.getBlockPos())
+                || screen.districts.hires(ground.getBlockPos()))) {     // a station, or district ground with the tray out (#2465)
             send(OrderKind.WORK, ground.getBlockPos(), -1, false, Stance.DEFENSIVE);
             screen.mark(Vec3.atCenterOf(ground.getBlockPos()), WORK_MARK);
         } else {
@@ -322,6 +327,16 @@ final class TacticalInput {
         BlockHitResult ground = Sight.hit(mc.level, ray[0], ray[0].add(ray[1].scale(screen.range + 16)), true, Footprint.NONE);
         if (ground == null) return null;
         return ground.getDirection() == Direction.UP ? ground.getBlockPos().above() : ground.getBlockPos().relative(ground.getDirection());
+    }
+
+    /** The block the view sees under screen point (x, y): ground, or a roof seen from above (the rally point's pick). */
+    @Nullable
+    BlockPos seenAt(double x, double y) {
+        Minecraft mc = Minecraft.getInstance();
+        Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
+        if (ray == null || mc.level == null) return null;
+        BlockHitResult hit = Sight.hit(mc.level, ray[0], ray[0].add(ray[1].scale(screen.range + 16)), true, Footprint.NONE);
+        return hit == null ? null : hit.getBlockPos();
     }
 
     private void send(OrderKind kind, BlockPos target, int entity, boolean queue, Stance stance) {

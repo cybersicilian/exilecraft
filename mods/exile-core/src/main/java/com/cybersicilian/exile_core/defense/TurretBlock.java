@@ -70,6 +70,19 @@ public final class TurretBlock extends FacingEntityBlock {
 
     Launcher launcher() { return launcher; }
 
+    /**
+     * Rounds the containers touching the turret at {@code pos} hold for it, or -1 when no turret of this kind stands
+     * there: the Command Post's prep list counts the dry ones (#1908).
+     */
+    public static int rounds(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        return level.getBlockState(pos).getBlock() instanceof TurretBlock t ? TurretBlockEntity.rounds(level, pos, t.launcher) : -1;
+    }
+
+    /** The crate a fed turret wants topped up, if it does (#1924; the Command Post's haulers read it). */
+    public static java.util.Optional<TurretBlockEntity.Feed> feed(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        return level.getBlockState(pos).getBlock() instanceof TurretBlock t ? TurretBlockEntity.feed(level, pos, t.launcher) : java.util.Optional.empty();
+    }
+
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 

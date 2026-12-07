@@ -232,6 +232,46 @@ Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`tak
 - Not built: beside a crafting station, the *out* crate's sample naming the *in* crate's needs. That comes with the
   crafting stations (#693).
 
+## Watching teaches
+
+Ian, 2026-12-03: "When you have an NPC using an artisanal process, I actually want to see them act out the steps if
+I'm a player watching them. Observing them, depending on some skill (Observing, Learning?) can give me XP depending on
+THEIR skill."
+
+A worker acts out the station's real steps through the shared format above (`Workable`, `Step`, `StationWork`): load,
+stroke, wait, take, one after another, paced by its level. Nothing is a separate animation, so a player and a
+townsperson work alike. Townsfolk who aren't hired still make their goods from the ledger; walking them to their own
+trade's station in a loaded town is [#2155](https://github.com/cybersicilian/exilecraft/issues/2155).
+
+Each stroke a worker that isn't a player lands pays every player who is watching (`work/Watchers`, rule
+`libs/exile-rules` `work/Watching`, `WatchingTest`):
+
+- **Who is watching:** within 8 blocks, looking at the station (within about 25 degrees), able to see the worker, and
+  not idle (some input in the last minute). Spectators don't count.
+- **What it pays:** XP in the station's own skill (a station that trains nothing, such as a kiln, teaches nothing),
+  plus 1 Observation XP. The craft XP is 1 a stroke at a ten-level gap, scaling with the gap up to 30 levels (3 a
+  stroke).
+- **Observation** is the watching skill (`docs/progression/skills-niche-observation.md`): it sharpens the lesson up to
+  twice as much at level 99, and watching is its second source of XP past the first looks
+  ([#2143](https://github.com/cybersicilian/exilecraft/issues/2143)).
+- **Limits** (defaults, DESIGN-CALLS § Watching teaches):
+  - Only a better artisan teaches. Nothing comes until the worker is 5 levels above you in the craft, so watching your
+    equal or worse pays nothing, and watching alone never brings you closer than 5 levels to the one you watch.
+  - The same artisan teaches less through the day: the 20th paying stroke pays half, and after 120 nothing more until
+    tomorrow. Another artisan starts fresh.
+  - Idle watchers get nothing.
+
+### Lessons
+
+Ian, 2026-12-03: "sufficiently skilled NPCs should also be able to teach you skills (for a price) too".
+
+A townsperson at least 5 levels above you in their trade's skill offers **a lesson** in their talk box, with its price
+in coins beside it (`world/TownLessons`, rule `libs/exile-rules` `work/Lessons`, `LessonsTest`). Paid, it gives XP in
+that skill: 25 at a ten-level gap, scaling with the gap up to 30 levels (75). It costs 2 copper a level of the teacher,
+times the price level, and the coin goes into the teacher's own purse (docs/economy.md § Purses). Each teacher gives
+each player one lesson a day. As with watching, nobody five levels or less above you has a lesson for you, so lessons
+never carry you closer than that.
+
 ## Feedback
 
 Everything is shown in the world (`feedback.md`):

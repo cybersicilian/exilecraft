@@ -7,6 +7,8 @@
     "exile_core:drive_shards",
     "exile_core:echo_cores",
     "exile_core:chest_finds",
-    "exile_core:rumble_sacs"
+    "exile_core:rumble_sacs",
+    "exile_core:grown_where",
+    "exile_core:wild_in_season"
   ]
 }

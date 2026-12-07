@@ -49,7 +49,7 @@ final class DrainageCommands {
                         .then(Commands.literal("here").executes(DrainageCommands::here))
                         .then(Commands.literal("nearest").then(Commands.argument("kind", StringArgumentType.word())
                                 .suggests((c, b) -> {
-                                    for (String s : new String[] {"lake", "stream", "tunnel", "sealed"}) {
+                                    for (String s : new String[] {"lake", "stream", "river", "fall", "tunnel", "sealed"}) {
                                         b.suggest(s);
                                     }
                                     return b.buildFuture();
@@ -150,6 +150,9 @@ final class DrainageCommands {
         return (int) blocks;
     }
 
+    /** How far a cell's water stands over the next cell's for "nearest fall" to find it: a steep run, a fall likely. */
+    private static final int FALL = 4;
+
     private static int nearest(CommandContext<CommandSourceStack> ctx, Go go) {
         Drainage.Planned p = ready(ctx.getSource());
         if (p == null) {
@@ -163,12 +166,16 @@ final class DrainageCommands {
         IntPredicate test = switch (kind) {
             case "lake" -> k -> plan.lake(k) != DrainagePlan.DRY && plan.level(k) == plan.lake(k) && !g.water(k);
             case "stream" -> k -> plan.wet(k) && plan.lake(k) == DrainagePlan.DRY && g.top(k) - plan.level(k) <= c.tunnelCover();
+            case "river" -> k -> plan.wet(k) && plan.lake(k) == DrainagePlan.DRY && plan.catchment(k) >= c.riverArea()
+                    && g.top(k) - plan.level(k) <= c.tunnelCover();
+            case "fall" -> k -> plan.wet(k) && plan.lake(k) == DrainagePlan.DRY && g.top(k) - plan.level(k) <= c.tunnelCover()
+                    && plan.parent(k) >= 0 && !plan.sea(plan.parent(k)) && plan.level(k) - plan.level(plan.parent(k)) >= FALL;
             case "tunnel" -> k -> plan.wet(k) && g.top(k) - plan.level(k) > c.tunnelCover();
             case "sealed" -> k -> g.water(k) && plan.lake(k) != DrainagePlan.DRY;
             default -> null;
         };
         if (test == null) {
-            ctx.getSource().sendFailure(Component.literal("Kinds: lake, stream, tunnel, sealed."));
+            ctx.getSource().sendFailure(Component.literal("Kinds: lake, stream, river, fall, tunnel, sealed."));
             return 0;
         }
         Vec3 at = ctx.getSource().getPosition();

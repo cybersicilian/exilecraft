@@ -92,7 +92,7 @@ public final class StorehouseControllerBlockEntity extends MultiblockControllerB
             y0 = Math.min(y0, p.getY()); y1 = Math.max(y1, p.getY());
             z0 = Math.min(z0, p.getZ()); z1 = Math.max(z1, p.getZ());
         }
-        Stockpiles.Area area = StockpileData.get(sl).addFixed(worldPosition, x0, z0, x1, z1, y0, y1 - y0 + 1, cfg.perCell(addons()));
+        Stockpiles.Area area = StockpileData.get(sl).addFixed(worldPosition, x0, z0, x1, z1, y0, y1 - y0 + 1, upgrades().scaled(cfg.perCell(addons())));
         StockpileWatcher.recompute(sl, area);
     }
 }

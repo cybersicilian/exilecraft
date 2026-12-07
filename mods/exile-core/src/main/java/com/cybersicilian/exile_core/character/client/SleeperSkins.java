@@ -47,13 +47,18 @@ public final class SleeperSkins {
         return layers(look).map(l -> LookBaker.texture(l, fallback));
     }
 
+    /** Whether a look can be drawn this frame without overrunning the frame's bakes ({@link LookBaker#ready}). */
+    static boolean ready(Appearance look) {
+        return layers(look).map(LookBaker::ready).orElse(true);
+    }
+
     /** What a built look's texture is baked to, or empty likewise. */
     static Optional<NativeImage> image(Appearance look, ResourceLocation fallback) {
         return layers(look).flatMap(l -> LookBaker.image(l, fallback));
     }
 
     /** The boxes a built look wears (ponytails, ears, horns, tails, ...); none for the own skin. */
-    static List<LookKit.Worn> shapes(Appearance look) {
+    public static List<LookKit.Worn> shapes(Appearance look) {
         return look.own() ? List.of() : SHAPES.computeIfAbsent(look, LookKitLoader.current()::shapes);
     }
 

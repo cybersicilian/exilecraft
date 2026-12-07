@@ -20,6 +20,7 @@
   },
   "recheck_ticks": 100,
   "properties": {
+    "plan": { "controller": "exile_core:factory_controller" },
     "factory": {
       "interior": [32, 12, 32],
       "door_key": "D",

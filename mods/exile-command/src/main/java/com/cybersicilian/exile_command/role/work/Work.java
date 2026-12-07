@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role.work;
 
+import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.List;
@@ -18,6 +19,8 @@ import net.minecraft.world.phys.Vec3;
  */
 public abstract class Work {
     protected final PathfinderMob mob;
+    /** What the town's alarm asks of the unit now (#1922), set by {@code RoleGoal} before each {@link #find}. */
+    protected Alarm.Duty duty = Alarm.Duty.USUAL;
     private BlockPos walkingTo;
     private int repath;
     /** What the unit held before the work put something in its hand, given back when the work ends. */
@@ -26,6 +29,10 @@ public abstract class Work {
 
     protected Work(PathfinderMob mob) {
         this.mob = mob;
+    }
+
+    public void duty(Alarm.Duty duty) {
+        this.duty = duty;
     }
 
     /** Looks for work; true starts it. */
@@ -79,7 +86,11 @@ public abstract class Work {
 
     /** Hostiles within {@code r} blocks; the town's own units (an enlisted Deep One is an {@code Enemy}) are not. */
     public static List<Mob> hostiles(PathfinderMob mob, double r) {
-        AABB box = mob.getBoundingBox().inflate(r);
-        return mob.level().getEntitiesOfClass(Mob.class, box, e -> e instanceof Enemy && e.isAlive() && !Roles.unit(e));
+        return hostiles(mob.level(), mob.getBoundingBox().inflate(r));
+    }
+
+    /** Hostiles inside {@code box}. */
+    public static List<Mob> hostiles(net.minecraft.world.level.Level level, AABB box) {
+        return level.getEntitiesOfClass(Mob.class, box, e -> e instanceof Enemy && e.isAlive() && !Roles.unit(e));
     }
 }

@@ -2,7 +2,7 @@
   "entity": "create_confectionery:little_gingerbread_man",
   "kind": "creature",
   "act": 3,
-  "level": 15,
+  "level": 150,
   "habitat": [
     "minecraft:overworld"
   ],

@@ -212,6 +212,7 @@ Aesthetic cohesion pass (2026-11-29, `f490c11d`, `dc097c94`): one palette (`tool
 
 Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanics and story #533 ([plot](docs/inspiration/2026-11-29-acts-5-onward.md), [mechanics](docs/inspiration/2026-11-29-acts-5-onward-mechanics.md), [story](docs/inspiration/2026-11-29-story-acts-0-11.md)), the Abiotic Factor notes ([docs/inspiration/](docs/inspiration/)). Compatibility matrix: 125 mods, `check_matrix.py` clean. Memory budget #443; energy wires #406; Oritech fork #8; Leads #259, #260, #470; Living world #153.
 
+## Additional parts
 ## Additional archived parts
 
 - [43-moved-from-handoffmd-current-state-2026-12-01-twenty-first-pass](pack-state/43-moved-from-handoffmd-current-state-2026-12-01-twenty-first-pass.md)
@@ -263,3 +264,36 @@ Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanic
 - [103-moved-from-handoffmd-current-state-2026-12-03-forty-seventh-pass](pack-state/103-moved-from-handoffmd-current-state-2026-12-03-forty-seventh-pass.md)
 - [104-moved-from-handoffmd-current-state-2026-12-03-forty-eighth-pass](pack-state/104-moved-from-handoffmd-current-state-2026-12-03-forty-eighth-pass.md)
 - [106-moved-from-handoffmd-current-state-2026-12-03-crime-above-the-town](pack-state/106-moved-from-handoffmd-current-state-2026-12-03-crime-above-the-town.md)
+- [107-moved-from-handoffmd-current-state-2026-12-03-boss-parts-pass](pack-state/107-moved-from-handoffmd-current-state-2026-12-03-boss-parts-pass.md)
+- [108-moved-from-handoffmd-current-state-2026-12-03-history-realm-roads-pass](pack-state/108-moved-from-handoffmd-current-state-2026-12-03-history-realm-roads-pass.md)
+- [109-moved-from-handoffmd-open-work-2026-12-03-sea-lanes-pass](pack-state/109-moved-from-handoffmd-open-work-2026-12-03-sea-lanes-pass.md)
+- [110-moved-from-handoffmd-current-state-2026-12-03-skald-p0-pass](pack-state/110-moved-from-handoffmd-current-state-2026-12-03-skald-p0-pass.md)
+- [111-moved-from-handoffmd-current-state-2026-12-03-ferry-pass](pack-state/111-moved-from-handoffmd-current-state-2026-12-03-ferry-pass.md)
+- [112-moved-from-handoffmd-current-state-2026-12-03-mock-players-pass](pack-state/112-moved-from-handoffmd-current-state-2026-12-03-mock-players-pass.md)
+- [113-moved-from-handoffmd-current-state-2026-12-03-boss-stack-pass](pack-state/113-moved-from-handoffmd-current-state-2026-12-03-boss-stack-pass.md)
+- [114-moved-from-handoffmd-current-state-2026-12-03-mossback-pass](pack-state/114-moved-from-handoffmd-current-state-2026-12-03-mossback-pass.md)
+- [115-moved-from-handoffmd-current-state-2026-12-03-summon-ground-pass](pack-state/115-moved-from-handoffmd-current-state-2026-12-03-summon-ground-pass.md)
+- [116-moved-from-handoffmd-current-state-2026-12-03-petrified-pass](pack-state/116-moved-from-handoffmd-current-state-2026-12-03-petrified-pass.md)
+- [117-moved-from-handoffmd-current-state-2026-12-03-vohr-pass](pack-state/117-moved-from-handoffmd-current-state-2026-12-03-vohr-pass.md)
+- [118-moved-from-handoffmd-current-state-2026-12-03-act-9-trio-pass](pack-state/118-moved-from-handoffmd-current-state-2026-12-03-act-9-trio-pass.md)
+- [119-moved-from-handoffmd-current-state-2026-12-03-boss-deaths-pass](pack-state/119-moved-from-handoffmd-current-state-2026-12-03-boss-deaths-pass.md)
+- [120-moved-from-handoffmd-current-state-2026-12-03-vanity-pass](pack-state/120-moved-from-handoffmd-current-state-2026-12-03-vanity-pass.md)
+- [122-moved-from-handoffmd-current-state-2026-12-03-alchemy-scheme-pass](pack-state/122-moved-from-handoffmd-current-state-2026-12-03-alchemy-scheme-pass.md)
+- [123-moved-from-handoffmd-current-state-2026-12-03-homes-pass](pack-state/123-moved-from-handoffmd-current-state-2026-12-03-homes-pass.md)
+- [124-moved-from-handoffmd-current-state-2026-12-03-act-9-models-pass](pack-state/124-moved-from-handoffmd-current-state-2026-12-03-act-9-models-pass.md)
+- [125-moved-from-handoffmd-current-state-2026-12-04-perk-page-pass](pack-state/125-moved-from-handoffmd-current-state-2026-12-04-perk-page-pass.md)
+- [126-moved-from-handoffmd-current-state-2026-12-04-knapping-pass](pack-state/126-moved-from-handoffmd-current-state-2026-12-04-knapping-pass.md)
+- [128-moved-from-handoffmd-current-state-2026-12-04-land-survey-pass](pack-state/128-moved-from-handoffmd-current-state-2026-12-04-land-survey-pass.md)
+- [129-moved-from-handoffmd-current-state-2026-12-04-loot-ledger-pass](pack-state/129-moved-from-handoffmd-current-state-2026-12-04-loot-ledger-pass.md)
+- [130-moved-from-handoffmd-current-state-2026-12-04-master-list-pass](pack-state/130-moved-from-handoffmd-current-state-2026-12-04-master-list-pass.md)
+- [131-moved-from-handoffmd-current-state-2026-12-04-canvas-readme-pass](pack-state/131-moved-from-handoffmd-current-state-2026-12-04-canvas-readme-pass.md)
+- [132-moved-from-handoffmd-current-state-2026-12-05-signatures-pass](pack-state/132-moved-from-handoffmd-current-state-2026-12-05-signatures-pass.md)
+
+
+2026-12-03: **The Gale Orrery's glass and planets break, the storm runs loose, and the rings clear the planets (64c8fd93; compiled, not seen: [#1966](https://github.com/cybersicilian/exilecraft/issues/1966)).** Ian: "The orrery's glass middle should be destructible as should the planets", then "The storm should run loose when the glass is broken". The glass cracks (glowing) and shatters at 6% of the Orrery's health taken (2.0 after); the storm escapes as `loose_storm` (`LooseStormEntity`), a 4-block thundercloud that drifts over one player and then another at half a walk and every 3.5 s (2.25 s Dissonant) rings the ground under itself and brings lightning down 1.5 s later, through the attack director. It cannot be hurt, is never saved (the Orrery lets it out again) and blows apart with the Orrery or the storm. Loose planets crack as they are hurt and burst when knocked out. Ian: "The orrery's rotating rings shouldn't cut through the planets": the gimbal (32 px) and gale ring (33 to 42.5, about 5.6 blocks across) were grown, planet A moved out, B's band trimmed and its moon on a shorter crank, the orbit wires run under the planets; a sweep of every clip finds nothing through a planet. Models from `tools/textures/boss_drafts/gale_orrery_rig.py`; [docs/bosses/08-gale-orrery.md](docs/bosses/08-gale-orrery.md), DESIGN-CALLS.
+
+
+2026-12-03: **Trapdoor floors in structures become slabs of their wood ([#1987](https://github.com/cybersicilian/exilecraft/issues/1987); compiled, not seen).** Ian, of a spruce walkway of shut trapdoors in a snowy ruin: "you're also using trapdoors as a motif here that's not appropriate". A sixth structure motif, `floor` (Exile Wilderness `world/motif/Floors.java`): a group of shut trapdoors with a 2×2 square and more than four, or a free bridge of 3+ over a drop, becomes slabs of its wood at the same walking height (bottom-half ones sink into the block below as a top slab or planks); hatches, ceilings and lone rows by a wall stay. Motifs now run one after another over the whole piece. 2,206 hits in 10,644 templates (`tools/structures/census.py`); `docs/worldgen.md` "Structure motifs".
+- [127-moved-from-handoffmd-current-state-2026-12-04-look-page-pass](pack-state/127-moved-from-handoffmd-current-state-2026-12-04-look-page-pass.md)
+
+- [95 moved from handoff, thirty-ninth pass](pack-state/95-moved-from-handoffmd-current-state-2026-12-02-thirty-ninth-pass.md)

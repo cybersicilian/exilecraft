@@ -1,0 +1,1029 @@
+{
+ "close": [
+  {
+   "n": 1996,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "DuskArt.barFill is committed: mods/exile-core/.../ui/client/dusk/DuskArt.java:70 defines it and BossBars.java:66 calls it; main compiles past this."
+  },
+  {
+   "n": 1965,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "b59a1c0f (on main) 'game-slot: count dev runs started from ModDevGradle's @RunVmArgs files'; tools/game-slot/game-slot.sh:32 pattern now includes moddev/<run>RunVmArgs.txt."
+  },
+  {
+   "n": 2283,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "cf546211 (on main) fixes it; EVERY moved to mods/exile-compat/.../compat/SnowBatch.java outside the mixin package, as the issue's Fix says."
+  },
+  {
+   "n": 1797,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "de3510a0 (on main) 'Stream particles: one that finds no water is removed, not given a zero lifetime'. Only a client confirmation remains; fold into #672."
+  },
+  {
+   "n": 1738,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "9d944437 on main; pack/config/perception.yaml:4 enabledChromaticAberrationModule: false; issue comment confirms the test instance loaded false. Remaining TNT look is already in #1354's human lane."
+  },
+  {
+   "n": 1714,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "84ee14c8 on main; mods/exile-wilderness/tools/gen_wake.py:135 now skips writing polished_chalk's blockstate ('The texture family owns polished chalk's Athena connected-texture blockstate')."
+  },
+  {
+   "n": 1502,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "5e9d7048 'HANDOFF.md within Composite's limits for good (45 KB)'; HANDOFF.md is 58,737 bytes today (< 60 KB limit) and merges have gone through since (Deltas written daily)."
+  },
+  {
+   "n": 1503,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "Built in 27f461dd, then superseded by 4091d8f9 'The Ledger is a journal in eight chapters' (memory journal-look 2026-12-02: drawn journal, still full screen). The sidebar design this issue asks a look at no longer exists."
+  },
+  {
+   "n": 1228,
+   "kind": "done",
+   "by": [
+    1572
+   ],
+   "confidence": "high",
+   "evidence": "7dd08275 dropped Immersive Portals; no immersive-portals .pw.toml in pack/mods. Ian's 1 Dec comment moves see-through portals to Exile Portals (#1572). Only 'a client boot reaching a world' was left, and clients have booted since (#1544 comment, #1354 playtests)."
+  },
+  {
+   "n": 1446,
+   "kind": "done",
+   "by": [
+    2421
+   ],
+   "confidence": "high",
+   "evidence": "7be4cbf0 'Perks: Stealth Strike and Vanish wired' on main; mods/exile-core/.../stealth/StealthStrike.java exists and Stealth.java:40 cites #1446."
+  },
+  {
+   "n": 1130,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "Built in 25ee986c (on main). Its only open item was the four BossLeverGameTests; #2090's 2026-12-06 comment: BossLeverGameTest fixed with Arena.whenLoaded in da3cdd6e and 'Two runs then passed 5 of 5'."
+  },
+  {
+   "n": 1431,
+   "kind": "done",
+   "by": [
+    1947
+   ],
+   "confidence": "high",
+   "evidence": "Lockpicking landed on main in 13bea2c5 (+344b2137 break-ins); LockpickGameTest passed per comment. Follow-ups are #1449, whose remainder rides #1947."
+  },
+  {
+   "n": 1883,
+   "kind": "done",
+   "by": [],
+   "confidence": "high",
+   "evidence": "de95a298 on main; mods/exile-lens/tours/perf.json:29-30 has night-high and snow-rain-high stops. The 'one run's TSV' half is #1332's measurement run."
+  },
+  {
+   "n": 1319,
+   "kind": "done",
+   "by": [
+    672
+   ],
+   "confidence": "medium",
+   "evidence": "Fix on main in bd1bc15d (Exile Compat SEAMLESS_LEAVE_SCREENSHOT). Only a client leaving a world is owed; fold into the playtest checklist."
+  },
+  {
+   "n": 1265,
+   "kind": "done",
+   "by": [
+    672
+   ],
+   "confidence": "medium",
+   "evidence": "b8e2cb6a on main (ELECTRICITY_LAZY_TEXTURES). Remaining is a camera look in a client."
+  },
+  {
+   "n": 1223,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "0e8d70b3 fixes the test's root cause (thunder fade, stray monster); passed in full plain and DynamicTrees runs. Only repeat runs were owed; not in #2458's 6 Dec failure list."
+  },
+  {
+   "n": 1243,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "b90ad67f moved the depth-verb tests into a 7x8x7 room (root cause: neighbouring 1x1 templates). None of the three depth tests appears in #2458's 6 Dec Tinkers failures."
+  },
+  {
+   "n": 1101,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "c5714e62 on main; Iris now registers SHADOWS and GENERATED_DEPTH (bare #ifdef lines, shaders/build.py lint). Only a client toggle look is left."
+  },
+  {
+   "n": 1126,
+   "kind": "done",
+   "by": [
+    672
+   ],
+   "confidence": "medium",
+   "evidence": "Salt line built in af512cd0 (exile_core:salt_line, SaltLineGameTest exists); only the GameTest run is owed."
+  },
+  {
+   "n": 1115,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "60fd3a1b: absorption as data, cumulative total, ThreatPressure.EVOLUTION; unit tests pass. Only PollutionGameTest.forestClearsFasterThanStone run is owed."
+  },
+  {
+   "n": 1152,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Night Lines built per Ian's card in 94bcc34a (rod holder, NightLinesGameTest). Only GameTests and a model look are owed."
+  },
+  {
+   "n": 956,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "051087a5: driving any machine pays Exploration and Engineering (Ian: keep both). Remainder (airship Sable hook) is a separate small item."
+  },
+  {
+   "n": 1803,
+   "kind": "done",
+   "by": [
+    1587
+   ],
+   "confidence": "medium",
+   "evidence": "Title premise fixed: comment on 695ba1aa says the wilderness GameTest server starts and runs. Its maple-sap-tap failure is #1587; the Welkin/Core-dimension failures belong with the globe GameTests."
+  },
+  {
+   "n": 90,
+   "kind": "done",
+   "by": [
+    1826,
+    1828,
+    1829,
+    1830,
+    1832
+   ],
+   "confidence": "medium",
+   "evidence": "404f458e family audit: 939 gaps to 0, check.py in CI; the remaining 252 members are split into #1826-#1833, #1468, #88, #683, #1517. The author's own comment: 'Close it if the split is enough'."
+  },
+  {
+   "n": 108,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Fixes landed (1258fc25, f3315d19, a665670e); the 'clean boot log rides #632' and #632 is closed (2026-11-30)."
+  },
+  {
+   "n": 835,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "245500a5 fixed all three play-changing errors (comment); boot 632-6 shows the Species/Spawn/Chromatic Return errors gone. Only a noise-list sort is left."
+  },
+  {
+   "n": 758,
+   "kind": "done",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Ian's call 'Keep it all' applied (90ab3ed5, DESIGN-CALLS decocraft). Left: a client look and a regen --check, both generic playtest/CI items."
+  },
+  {
+   "n": 1805,
+   "kind": "superseded",
+   "by": [
+    2458
+   ],
+   "confidence": "high",
+   "evidence": "#2458 (6 Dec, 570 Core tests) is the newer run of the same suite and says it overlaps #1805; of #1805's 9 failures only thirtyCoreSkillsHaveTables recurs there. The five combat-XP tests, the crates and the mock-player one no longer fail."
+  },
+  {
+   "n": 1820,
+   "kind": "superseded",
+   "by": [
+    2421
+   ],
+   "confidence": "medium",
+   "evidence": "#2421 'Perks: every perk in play' tracks every deferred perk via check_perks.py and lists #1820 as related; Warrior 16/21 and Sentinel 14/21 landed under #2421, and commits now land as '(#2421, 269 -> 276 live)'."
+  },
+  {
+   "n": 179,
+   "kind": "superseded",
+   "by": [
+    1354
+   ],
+   "confidence": "medium",
+   "evidence": "Premise was Sable vs Immersive Portals at client start; IP is out (#1228). Full-pack clients have reached worlds since (#1544 comment: 'a client boot reached a singleplayer world'; #1354 playtests). BOOT_CLIENT=1 never landed in pack/tools/boot-test.sh; pack/tools/boot-client.sh does that job."
+  },
+  {
+   "n": 17,
+   "kind": "superseded",
+   "by": [
+    1649,
+    1722
+   ],
+   "confidence": "medium",
+   "evidence": "Parked by Ian (2026-11-29). The concrete AI-content path is now Exile AI (#1649, docs/exile-ai.md: Jev + Claude writer + director) and the Skald quest language (#1722), both data-driven."
+  },
+  {
+   "n": 1047,
+   "kind": "superseded",
+   "by": [
+    1358
+   ],
+   "confidence": "medium",
+   "evidence": "Memory cuts landed (714b509d, 03ec2292, 7c96f3c9, f08c1ed0...), #1262's measurement issue is closed; Ian made 8 GB a hard cap (30 Nov) and #1358 carries the remaining heap work."
+  },
+  {
+   "n": 1932,
+   "kind": "obsolete",
+   "by": [],
+   "confidence": "high",
+   "evidence": "EMI was removed (a987aa48 'EMI is out, the Ledger is the recipe viewer', #1758); no emi .pw.toml in pack/mods. There are no EMI side panels to avoid."
+  },
+  {
+   "n": 847,
+   "kind": "obsolete",
+   "by": [],
+   "confidence": "high",
+   "evidence": "Create: Threaded Trains is not in pack/mods or pack/ROSTER.md (it appears only in the f21875a8 worktree snapshot, never landed on main), and the 'before Friendsgiving' deadline passed. Town rails were also cut (Via Romana)."
+  },
+  {
+   "n": 868,
+   "kind": "obsolete",
+   "by": [],
+   "confidence": "medium",
+   "evidence": "Ian's call (DESIGN-CALLS.md:2571 and the issue's comment): don't add Immersive Machinery; find a thematic Act 6 replacement. Title and done-when are dead; close or retitle to 'Act 6 vehicle replacing the Copperfin'."
+  },
+  {
+   "n": 1269,
+   "kind": "duplicate",
+   "by": [
+    1297
+   ],
+   "confidence": "high",
+   "evidence": "Both are the same unload.json 'enabled' list: #1297's comment says the fix is to resume the keep-list bisection and restore 'enabled' to the namespaces that pass; #1269's 16 mods are part of that list."
+  },
+  {
+   "n": 1972,
+   "kind": "duplicate",
+   "by": [
+    1741
+   ],
+   "confidence": "high",
+   "evidence": "#1741 (still open) says it splits its client look into #1972-#1976 and stays open until the look is done; the same check is tracked twice. Keep #1741 with a checklist."
+  },
+  {
+   "n": 1973,
+   "kind": "duplicate",
+   "by": [
+    1741
+   ],
+   "confidence": "high",
+   "evidence": "#1741 (still open) says it splits its client look into #1972-#1976 and stays open until the look is done; the same check is tracked twice. Keep #1741 with a checklist."
+  },
+  {
+   "n": 1974,
+   "kind": "duplicate",
+   "by": [
+    1741
+   ],
+   "confidence": "high",
+   "evidence": "#1741 (still open) says it splits its client look into #1972-#1976 and stays open until the look is done; the same check is tracked twice. Keep #1741 with a checklist."
+  },
+  {
+   "n": 1975,
+   "kind": "duplicate",
+   "by": [
+    1741
+   ],
+   "confidence": "high",
+   "evidence": "#1741 (still open) says it splits its client look into #1972-#1976 and stays open until the look is done; the same check is tracked twice. Keep #1741 with a checklist."
+  },
+  {
+   "n": 1976,
+   "kind": "duplicate",
+   "by": [
+    1741
+   ],
+   "confidence": "high",
+   "evidence": "#1741 (still open) says it splits its client look into #1972-#1976 and stays open until the look is done; the same check is tracked twice. Keep #1741 with a checklist."
+  },
+  {
+   "n": 1449,
+   "kind": "duplicate",
+   "by": [
+    1947
+   ],
+   "confidence": "high",
+   "evidence": "Comment 2026-12-03: lock sync and padlock landed in bfac1403, hoppers decided; 'What's left here is the client look; it rides with #1947's client checks.'"
+  },
+  {
+   "n": 1448,
+   "kind": "duplicate",
+   "by": [
+    1947
+   ],
+   "confidence": "high",
+   "evidence": "Comment 2026-12-03: pocket view and lift on main in bfac1403; '#1947 carries the crime GameTests and client checks for the whole lane.'"
+  },
+  {
+   "n": 1907,
+   "kind": "duplicate",
+   "by": [
+    1938
+   ],
+   "confidence": "medium",
+   "evidence": "Pieces built in 3f450709; #1938's comment asks for DefenceAnswersGameTest/WallSurveyGameTest/ListeningDrumGameTest in the same pass and says '#1907 closes when they pass'."
+  },
+  {
+   "n": 1986,
+   "kind": "duplicate",
+   "by": [
+    1966
+   ],
+   "confidence": "medium",
+   "evidence": "Same bosses (Regent, Orrery, Tolling Ring), same commit 1e37df55, same client look; #1966 already gathers every boss-look check (10 comments)."
+  },
+  {
+   "n": 1989,
+   "kind": "duplicate",
+   "by": [
+    1966
+   ],
+   "confidence": "medium",
+   "evidence": "Same bosses (Regent, Orrery, Tolling Ring), same commit 1e37df55, same client look; #1966 already gathers every boss-look check (10 comments)."
+  },
+  {
+   "n": 1990,
+   "kind": "duplicate",
+   "by": [
+    1966
+   ],
+   "confidence": "medium",
+   "evidence": "Same bosses (Regent, Orrery, Tolling Ring), same commit 1e37df55, same client look; #1966 already gathers every boss-look check (10 comments)."
+  },
+  {
+   "n": 2196,
+   "kind": "duplicate",
+   "by": [
+    2364
+   ],
+   "confidence": "medium",
+   "evidence": "Both reconcile the game with Maincloud's off-screen days on server start (EconomyLink). #2196's open question (should the calendar advance?) was answered by Ian on 5 Dec in #2364 ('time should progress'). Fold the market/treasury readback into #2364."
+  },
+  {
+   "n": 276,
+   "kind": "duplicate",
+   "by": [
+    780
+   ],
+   "confidence": "medium",
+   "evidence": "Both sync the design-document Claude Doc with repo copies; the diagrams already exist as plates (caa88146, tools/encyclopedia draw_diagrams.py, 'the starting point for the Claude Doc's diagrams (#276)')."
+  },
+  {
+   "n": 1839,
+   "kind": "duplicate",
+   "by": [
+    2458
+   ],
+   "confidence": "medium",
+   "evidence": "The horn (aHornCallRalliesAndTrainsPerformance) and whip (aWhipCrackSetsYourWolfOnTheFoe) failures recur in #2458's Tinkers list; copy #1839's fix ideas (UUID compare in MarkingModifier.mark, non-FakePlayer bard) there."
+  },
+  {
+   "n": 629,
+   "kind": "duplicate",
+   "by": [
+    1050
+   ],
+   "confidence": "medium",
+   "evidence": "Golems wired (69e8ee80) and Summoning XP in code (SkillActs.onMinionKill); comment: 'Still to check in game, under #1050'."
+  },
+  {
+   "n": 2012,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2013,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2014,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2015,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2016,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2017,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2018,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2019,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2020,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2021,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2022,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2023,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2024,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2025,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2026,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2027,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2028,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2029,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2030,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2031,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2032,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2033,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2034,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2035,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2036,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 2037,
+   "kind": "duplicate",
+   "by": [
+    2008
+   ],
+   "confidence": "medium",
+   "evidence": "One of 26 per-perk 'verify in play' issues split from closed #1761 on 3 Dec because a sandbox blocked the client; identical boilerplate. Fold into one superskills checklist (keep #2008/#2011) or a 'verified' column in #2421's perk tally."
+  },
+  {
+   "n": 1979,
+   "kind": "duplicate",
+   "by": [
+    1978
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1645 on 3 Dec when the sandbox blocked a client; all one client session. Fold into #1978 as a checklist."
+  },
+  {
+   "n": 1980,
+   "kind": "duplicate",
+   "by": [
+    1978
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1645 on 3 Dec when the sandbox blocked a client; all one client session. Fold into #1978 as a checklist."
+  },
+  {
+   "n": 1981,
+   "kind": "duplicate",
+   "by": [
+    1978
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1645 on 3 Dec when the sandbox blocked a client; all one client session. Fold into #1978 as a checklist."
+  },
+  {
+   "n": 1982,
+   "kind": "duplicate",
+   "by": [
+    1978
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1645 on 3 Dec when the sandbox blocked a client; all one client session. Fold into #1978 as a checklist."
+  },
+  {
+   "n": 1983,
+   "kind": "duplicate",
+   "by": [
+    1978
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1645 on 3 Dec when the sandbox blocked a client; all one client session. Fold into #1978 as a checklist."
+  },
+  {
+   "n": 1984,
+   "kind": "duplicate",
+   "by": [
+    1978
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1645 on 3 Dec when the sandbox blocked a client; all one client session. Fold into #1978 as a checklist."
+  },
+  {
+   "n": 1933,
+   "kind": "duplicate",
+   "by": [
+    1931
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1745 (buff tray, purse, tabs) on 3 Dec; one inventory-screen client look. Fold into #1931 as a checklist."
+  },
+  {
+   "n": 1934,
+   "kind": "duplicate",
+   "by": [
+    1931
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1745 (buff tray, purse, tabs) on 3 Dec; one inventory-screen client look. Fold into #1931 as a checklist."
+  },
+  {
+   "n": 1935,
+   "kind": "duplicate",
+   "by": [
+    1931
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1745 (buff tray, purse, tabs) on 3 Dec; one inventory-screen client look. Fold into #1931 as a checklist."
+  },
+  {
+   "n": 1936,
+   "kind": "duplicate",
+   "by": [
+    1931
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1745 (buff tray, purse, tabs) on 3 Dec; one inventory-screen client look. Fold into #1931 as a checklist."
+  },
+  {
+   "n": 1937,
+   "kind": "duplicate",
+   "by": [
+    1931
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1745 (buff tray, purse, tabs) on 3 Dec; one inventory-screen client look. Fold into #1931 as a checklist."
+  },
+  {
+   "n": 1851,
+   "kind": "duplicate",
+   "by": [
+    1850
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1749 (townsfolk look kit client check) on 3 Dec; one town walk covers all. Fold into #1850 as a checklist."
+  },
+  {
+   "n": 1852,
+   "kind": "duplicate",
+   "by": [
+    1850
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1749 (townsfolk look kit client check) on 3 Dec; one town walk covers all. Fold into #1850 as a checklist."
+  },
+  {
+   "n": 1853,
+   "kind": "duplicate",
+   "by": [
+    1850
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1749 (townsfolk look kit client check) on 3 Dec; one town walk covers all. Fold into #1850 as a checklist."
+  },
+  {
+   "n": 1854,
+   "kind": "duplicate",
+   "by": [
+    1850
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1749 (townsfolk look kit client check) on 3 Dec; one town walk covers all. Fold into #1850 as a checklist."
+  },
+  {
+   "n": 1855,
+   "kind": "duplicate",
+   "by": [
+    1850
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1749 (townsfolk look kit client check) on 3 Dec; one town walk covers all. Fold into #1850 as a checklist."
+  },
+  {
+   "n": 1856,
+   "kind": "duplicate",
+   "by": [
+    1850
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1749 (townsfolk look kit client check) on 3 Dec; one town walk covers all. Fold into #1850 as a checklist."
+  },
+  {
+   "n": 1857,
+   "kind": "duplicate",
+   "by": [
+    1850
+   ],
+   "confidence": "medium",
+   "evidence": "Split from closed #1749 (townsfolk look kit client check) on 3 Dec; one town walk covers all. Fold into #1850 as a checklist."
+  }
+ ],
+ "improvements": [
+  {
+   "title": "Verification-only issues: one checklist per area, not one issue per look",
+   "issues": [
+    1506,
+    672,
+    1354,
+    2008,
+    2011,
+    1978,
+    1931,
+    1850,
+    1741,
+    1966,
+    1947,
+    2040,
+    2051,
+    1963,
+    1959,
+    1897,
+    1891,
+    1672,
+    1635,
+    1323,
+    1330,
+    1138,
+    1016,
+    712,
+    680,
+    300,
+    1342,
+    1254,
+    1308,
+    1460,
+    1595
+   ],
+   "code": [
+    "docs/handoff/",
+    "HANDOFF.md"
+   ],
+   "problem": "About 120 of lane A's 328 open issues have only a client look or a GameTest run left (code on main, 'needs a boot'). On 3 Dec four umbrella checks (#1645, #1745, #1749, #1761) were closed and re-split into 47 single-check issues because a sandbox blocked the client. #1506 tracks 103 such issues and #672 already set the opposite precedent (close the issue, list its look on the checklist). Ian runs tests himself (straight updates), so the per-check issues add triage noise without adding work.",
+   "proposal": "Adopt #672's rule pack-wide: when code lands and only a look/GameTest remains, close the issue and add a line to an area checklist (bosses #1966, crime #1947, characters #1978, inventory #1931, townsfolk #1850, world/worldgen, perf #1332). Optionally generate the checklists from a 'needs-look' label with a small script so they stay current. Retire #1506 once its list is moved.",
+   "size": "medium"
+  },
+  {
+   "title": "Perk status: one tally with a 'verified in play' state",
+   "issues": [
+    2421,
+    1820,
+    2008,
+    2011,
+    2012,
+    2037
+   ],
+   "code": [
+    "tools/skills/check_perks.py",
+    "docs/skills/perk-tally.md",
+    "mods/exile-core/src/main/resources/data/exile_core/exile/perk_status/live.json"
+   ],
+   "problem": "#2421 already tracks all 1,194 perks (live/deferred, Needs/How tooltip) from data; #1818-#1821 by area and 26 'Superskills: verify X perk in play' issues track the same perks a second and third way.",
+   "proposal": "Add a 'verified' state (who, date, how: GameTest name or playtest) beside 'live' in perk_status and print it in perk-tally.md; close #1820 and the 26 superskill verify issues into #2421. Done when check_perks.py reports live/verified counts and no per-perk issues remain.",
+   "size": "small"
+  },
+  {
+   "title": "Performance and memory: one tracker gated on the #1332 measurement",
+   "issues": [
+    1332,
+    1333,
+    1880,
+    2261,
+    1394,
+    1395,
+    2257,
+    2259,
+    896,
+    1450,
+    1361,
+    1358,
+    1047
+   ],
+   "code": [
+    "docs/performance.md",
+    "docs/memory-budget.md",
+    "mods/exile-lens/tours/perf.json",
+    "tools/perf/jfr_hot.py"
+   ],
+   "problem": "Thirteen open perf/memory issues overlap (each pass files 'leftovers from the previous pass'), several carry stale lines (Streams Reflowing's client tick in #1333/#1394 after Streams Reflowing was cut; Immersive Portals). None can close until the before/after run in #1332 is done, which Ian marked high priority.",
+   "proposal": "Keep #1332 (measure) and #1358 (8 GB hard cap) as the two parents; fold #1047 into #1358 and #1333/#1880/#1394 leftovers into #2261's numbered list; record per-item 'kept with share' decisions in docs/performance.md so each pass edits one list.",
+   "size": "small"
+  },
+  {
+   "title": "Sky: stars drawn by three systems",
+   "issues": [
+    1332,
+    1688,
+    1883,
+    1784
+   ],
+   "code": [
+    "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/client/sky/",
+    "docs/sky.md",
+    "pack/mods/celestech.pw.toml",
+    "pack/mods/create-cosmonatics.pw.toml",
+    "pack/mods/enhanced-celestials-2-core.pw.toml"
+   ],
+   "problem": "#1332's live profile: Cosmonautics' DeepSpaceHandler.renderUniverse 11.2% of the render thread even in the overworld, CelesTech's CampoEstelar star field 9.3% every frame, plus Exile Lantern/local sky's own stars (docs/sky.md) and Enhanced Celestials' moons. The comment itself says 'Two sky mods drawing stars: one job' (rule 1). docs/sky.md made them agree rather than picking one.",
+   "proposal": "Let the local sky (Exile Lantern / vanilla sky turned by the globe frame) own overworld stars; switch CelesTech's star field and Cosmonautics' universe draw to space/orbit only (config or a one-line Exile Compat gate), keep CelesTech's catalogue as data the star sights read. Measure in #1332's night-high stop.",
+   "size": "small"
+  },
+  {
+   "title": "Soil nutrients exist only as a rule nobody calls",
+   "issues": [
+    924,
+    21
+   ],
+   "code": [
+    "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/SoilNutrients.java",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/event/HarvestEvents.java",
+    "mods/exile-genomics/"
+   ],
+   "problem": "SoilNutrients (5435c9d0, #21) has a JUnit test but no mod references it: no farmland stores N-P-K and breaking a crop draws nothing. #924 ('RightClickHarvest draws nutrients like breaking does') was designed against a world store that doesn't exist (its own sweep comment says so). Genomics keeps crop genes per block (PlantedGenes) without soil.",
+   "proposal": "Decide once: either add one chunk attachment for soil read by HarvestEvents (both break and right-click paths) and Genomics' growth, or cut soil nutrients from #21 and close #924. A lean version fits the 'verbs, not numbers' rule only if the player can see and fix depleted soil (manure, rotation).",
+   "size": "medium"
+  },
+  {
+   "title": "Base defence: retire the #556 umbrella into the tower-defence plan",
+   "issues": [
+    556,
+    1907,
+    1909,
+    1911,
+    1912,
+    1913,
+    1938
+   ],
+   "code": [
+    "docs/plans/tower-defence-deepening.md",
+    "docs/invasions-and-defense.md",
+    "mods/exile-legends/src/main/java/com/cybersicilian/exile_legends/raids/defence/"
+   ],
+   "problem": "#556 (29 Nov) lists nine defence pieces; the 3 Dec plan re-filed them as P2-P8 issues (#1907, #1909, #1911-#1913), and the Command Post shipped the alarm bell and weak-points layer (4766d98c). Coping, drum and bound chest are built (3f450709). #556 now duplicates the plan for the pieces that remain (pitch arrows, storm lens, damper, spotter's glass).",
+   "proposal": "Close #556; move the four remaining pieces into #1912 (killing grounds and lures, same 'pick where to fight' verb) or cut ones whose job another piece already does (rule 1).",
+   "size": "small"
+  },
+  {
+   "title": "Off-screen sim catch-up: one link-time step",
+   "issues": [
+    2196,
+    2364
+   ],
+   "code": [
+    "mods/exile-commons/src/main/java/com/cybersicilian/exile_commons/world/EconomyLink.java",
+    "libs/exile-sim/economy",
+    "docs/spacetime.md"
+   ],
+   "problem": "Two issues each add a 'read back Maincloud on server start' step (markets/treasuries vs calendar/seasons), and #2322 (seasons on the database clock) is a third consumer. Built separately they would race the first econ_push.",
+   "proposal": "One EconomyLink.onLink catch-up: read econ_world time and market/treasury rows, advance the overworld day time forward-only, apply market state, then push. Keep #2364, fold #2196.",
+   "size": "medium"
+  },
+  {
+   "title": "Bounties and posted jobs: one board",
+   "issues": [
+    1472,
+    1649,
+    1947
+   ],
+   "code": [
+    "mods/monster-expansion/src/main/java/net/saksolm/monsterexpansion/quest/SlayQuest.java",
+    "mods/exile-commons/src/main/java/com/cybersicilian/exile_commons/law/watch/WantedNotices.java",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/crime/Bounty.java",
+    "pack/config/wildernature-common.toml"
+   ],
+   "problem": "Monster hunts are to be 'bounties only' (#1472, Ian) on Monster Expansion's own QuestManager/SlayQuest UI; crime bounties live in Core crime/Bounty and Commons WantedNotices; Wildernature's bounty board is switched off (enableBountyBoard = false) but its loot overrides remain (#1548); Exile AI (#1649) will post generated quests. That is up to three boards for 'take a posted job, get paid'.",
+   "proposal": "Post hunt bounties as notices on the Commons board the law already uses (WantedNotices/Census Board), driven by ME's SlayQuest spawn logic only; hide ME's quest screen. Exile AI quests post to the same board.",
+   "size": "medium"
+  },
+  {
+   "title": "Satiscraftory and other issues written against cut systems",
+   "issues": [
+    1225,
+    1548,
+    1635,
+    1333,
+    1394
+   ],
+   "code": [
+    "docs/plans/one-belt.md",
+    "pack/ROSTER.md"
+   ],
+   "problem": "Several open issues still ask to check things that were cut: #1225 asks for Satiscraftory belt rendering and its node worldgen (lane belts cut in one-belt.md; node blocks 'not generated' since Resource Nodes was cut); #1548 asks about belt_mk3's titanium; #1635's first comment checks cloud banks (replaced by the one cloud layer, #1887); #1333/#1394 list Streams Reflowing (cut).",
+   "proposal": "Rescope #1225 to the miner, build gun, biomass burner and Manifold screens; strike the dead lines from #1548/#1635/#1333/#1394 so a playtester doesn't hunt for removed content.",
+   "size": "small"
+  },
+  {
+   "title": "Starglass, Resonium and meteors: pick the one crater source",
+   "issues": [
+    948,
+    1122,
+    707
+   ],
+   "code": [
+    "tools/progression/generators/materials/tags.py",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/chemistry/ChemistsChart.java"
+   ],
+   "problem": "#1122's Resonium glimpse waits on exile_core:starglass_shard, which #948 won't register until Starfall craters exist (Ian, 30 Nov: no interim sources). Meanwhile AE2 meteorites stand in (structure:ae2:meteorite hook) and CelesTech's tracking antenna logs meteorite impacts (#707). Three meteor ideas, none producing Starglass.",
+   "proposal": "Make the Starfall crater the one meteorite structure: AE2's meteorite placement off, crater worldgen reusing AE2's meteorite shape, CelesTech's impact log reading crater sites. That unblocks #948 and #1122 with one worldgen piece. Ian's call (he chose craters first).",
+   "size": "medium"
+  }
+ ]
+}

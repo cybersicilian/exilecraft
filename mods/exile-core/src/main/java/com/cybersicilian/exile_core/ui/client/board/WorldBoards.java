@@ -101,6 +101,7 @@ public final class WorldBoards {
         u.entry = entry;
         u.side = entry < 0 ? null : u.board.side(entry);
         u.board.pointed(entry);
+        if (entry >= 0) play(SoundEvents.BAMBOO_WOOD_BUTTON_CLICK_ON, 0.12f);   // a light tick as the next card lifts
     }
 
     private static void play(SoundEvent sound, float volume) {
@@ -212,8 +213,9 @@ public final class WorldBoards {
             BoardDrawing.draw(u, e.getPoseStack(), buffers, cam);
             any = true;
         }
-        Set<StoodBoard> drawn = new HashSet<>();   // two boards on one side of one block would show through each other
-        for (StoodBoard other : BoardMirrors.all()) {
+        var others = BoardMirrors.all();
+        Set<StoodBoard> drawn = others.isEmpty() ? Set.of() : new HashSet<>();   // two boards on one side of one block would show through each other
+        for (StoodBoard other : others) {
             if (other.level != mc.level || u != null && !u.folding() && u.board.pos().equals(other.board.pos())) continue;
             if (drawn.stream().anyMatch(d -> d.board.pos().equals(other.board.pos()) && d.facing == other.facing)) continue;
             drawn.add(other);

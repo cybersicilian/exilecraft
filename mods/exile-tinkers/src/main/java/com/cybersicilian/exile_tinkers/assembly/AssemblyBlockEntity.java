@@ -158,6 +158,7 @@ public class AssemblyBlockEntity extends BlockEntity {
         Cue.done(server, worldPosition);
         server.removeBlock(worldPosition, false);
         Block.popResource(server, worldPosition, tool);
+        for (ItemStack more : chosen.byproducts()) Block.popResource(server, worldPosition, more.copy());
     }
 
     /** Everything laid here, for lifting back or for breaking the block. */

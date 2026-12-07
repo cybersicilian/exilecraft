@@ -1,12 +1,19 @@
 package com.cybersicilian.exile_command.skill;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.order.Order;
+import com.cybersicilian.exile_command.post.Alarms;
+import com.cybersicilian.exile_command.post.Battles;
+import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -32,13 +39,13 @@ public final class CommandingGameTest {
     }
 
     private static ServerPlayer commander(GameTestHelper h, String... perks) {
-        ServerPlayer p = h.makeMockServerPlayerInLevel();
+        ServerPlayer p = MockPlayers.join(h, "commander");
         for (String perk : perks) ExileXp.of(p).progress().restorePerk(perk);
         return p;
     }
 
     private static void dismiss(GameTestHelper h, ServerPlayer p) {
-        h.getLevel().getServer().getPlayerList().remove(p);
+        MockPlayers.leave(p);
     }
 
     @SuppressWarnings("unchecked")
@@ -113,6 +120,31 @@ public final class CommandingGameTest {
         h.assertTrue(guard.hasEffect(MobEffects.DAMAGE_BOOST), "the guard hits harder");
         h.assertTrue(mine.hasEffect(MobEffects.MOVEMENT_SPEED), "the ringer's unit moves faster");
         h.assertFalse(idle.hasEffect(MobEffects.DAMAGE_BOOST), "a civilian under no one's orders stays as they are");
+        dismiss(h, p);
+        h.succeed();
+    }
+
+    /** A battle in which a hostile fell trains the commander at the town's post when it ends; a bell rung for nothing doesn't. */
+    @GameTest(template = "field")
+    public static void aBattleSeenOutTrainsTheCommanderAtThePost(GameTestHelper h) {
+        floor(h);
+        ServerPlayer p = commander(h);
+        BlockPos post = h.absolutePos(new BlockPos(1, 1, 1));
+        Sessions.track(p.getUUID(), h.getLevel().dimension(), post, 64);
+        UUID town = Alarms.town(h.getLevel(), post);
+        Skill commanding = Skill.require("commanding");
+        Alarms.set(h.getLevel(), town, Alarm.State.BATTLE);
+        Alarms.set(h.getLevel(), town, Alarm.State.PEACE);
+        h.assertTrue(ExileXp.of(p).progress().xp(commanding) == 0, "a battle where nothing fell trains no one");
+        Alarms.set(h.getLevel(), town, Alarm.State.BATTLE);
+        h.spawn(EntityType.ZOMBIE, new BlockPos(3, 1, 3)).kill();
+        h.assertTrue(Battles.report(h.getLevel(), town).filter(r -> r.running() && r.byWorks() == 1).isPresent(),
+                "the battle report counts the zombie as it falls");
+        Alarms.set(h.getLevel(), town, Alarm.State.ALERT);
+        h.assertTrue(ExileXp.of(p).progress().xp(commanding) > 0, "the commander who saw it out trains");
+        h.assertTrue(Battles.report(h.getLevel(), town).filter(r -> !r.running() && r.felled() == 1).isPresent(),
+                "the town keeps the last battle's report");
+        Sessions.forget(p.getUUID());
         dismiss(h, p);
         h.succeed();
     }

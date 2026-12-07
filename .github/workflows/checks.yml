@@ -26,6 +26,8 @@ jobs:
         run: python3 tools/pack-audit/alchemy_lang.py
       - name: Every block entity keeps its state on the item or says why (#664)
         run: python3 tools/pack-audit/keeps_state.py
+      - name: No mixin class declares a non-private static of its own (a refused mixin breaks every mod's registration, #2283)
+        run: python3 tools/pack-audit/mixin_statics.py
       - name: One mod per job and logical completion (the redundancy and family audits, #31, #90)
         run: python3 tools/pack-audit/check.py
       - name: Packwiz hashes match the pack files (#1403)
@@ -50,6 +52,8 @@ jobs:
         run: python3 tools/progression/check_ladder.py --check
       - name: Advancement tabs are current, and every act tab moves every pillar its ladder builds (#1410)
         run: python3 tools/advancements/gen.py --check
+      - name: Skald's Curve module matches its sources and receipt (#1723)
+        run: python3 tools/skald/receipt.py --check && python3 tools/skald/receipt.py --self-test
       - name: Every later-tier problem has several orthogonal roads (problem register)
         run: python3 tools/progression/check_problems.py --check
       - name: Every gem is a mineral with its own verb, and gems.md is current (gem roster, #1517)

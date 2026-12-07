@@ -1,0 +1,6 @@
+{
+  "values": [
+    {"id": "create:depot", "required": false},
+    {"id": "create:weighted_ejector", "required": false}
+  ]
+}

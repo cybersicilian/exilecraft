@@ -2,7 +2,7 @@
   "entity": "alexsmobs:bone_serpent",
   "kind": "monster",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "minecraft:the_nether"
   ],

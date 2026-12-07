@@ -7,7 +7,8 @@ on a station and the stockpile's tally board. One sheet, `textures/entity/world_
   ledges that the cards stand on, a brass peg at each place. Empty, it is bare ledges and pegs.
 - tally board (0,80 72x72): slate in the same frame, with the ghosts of rubbed-out chalk and a ruled line.
 - pieces (x 72 on): the frame's edge, a parchment card, the chalk mark round the pointed-at picture, the brass slider,
-  chalk, the box it fills (how full) and an up-and-down arrow (how high); the search lens on the plate (100,0), a
+  chalk, the box it fills (how full) and an up-and-down arrow (how high); the search lens on the plate (100,0), brass
+  corners round the card pointed at (112,0), a
   cell ruled in faded ink (100,12) and the recipe slip held up beside the board (84,68 40x56): parchment pinned by a
   brass tack, an inked arrow down from its grid to the row of what comes out, its lower corner curling.
 
@@ -168,6 +169,20 @@ def ink_cell(g: Img) -> None:
             g.put(100 + x, 12 + y, ramp("parchment", 2 if noise(x, y, 109) < 60 else 3))
 
 
+POINT_X, POINT_Y, POINT_W, POINT_H, POINT_ARM = 112, 0, 16, 15, 5   # BoardDrawing.POINT_*
+
+
+def pointer(g: Img) -> None:
+    """Brass corners round the card pointed at (112,0 16x15): bright outside to read on the dark rack, dark inside
+    against the card's parchment; open along the sides so the cards beside it still show."""
+    for y in range(POINT_H):
+        for x in range(POINT_W):
+            dx, dy = min(x, POINT_W - 1 - x), min(y, POINT_H - 1 - y)
+            if min(dx, dy) > 1 or max(dx, dy) >= POINT_ARM:
+                continue
+            g.put(POINT_X + x, POINT_Y + y, ramp("brass", 5 if min(dx, dy) == 0 else 2))
+
+
 def slip(g: Img) -> None:
     """The recipe slip: plain parchment, ruled under its grid, an arrow down to what comes out, a tack, a curling corner."""
     for y in range(SLIP_H):
@@ -180,13 +195,13 @@ def slip(g: Img) -> None:
             g.put(SLIP_X + x, SLIP_Y + y, ramp("parchment", base))
     for i in range(4):                                  # the fold's edge across the curl
         g.put(SLIP_X + SLIP_W - 1 - i, SLIP_Y + SLIP_H - 5 + i, ramp("parchment", 2))
-    for x in range(4, SLIP_W - 4):                      # ruled off under the grid
-        if noise(x, 1, 131) < 90:
-            g.put(SLIP_X + x, SLIP_Y + 38, ramp("parchment", 3))
     mid = SLIP_W // 2
-    for y, half in ((39, 0), (40, 0), (41, 2), (42, 1), (43, 0)):   # the arrow down to the results
+    for x in range(4, SLIP_W - 4):                      # ruled off under the grid, broken where the arrow stands
+        if noise(x, 1, 131) < 90 and abs(x - mid) > 4:
+            g.put(SLIP_X + x, SLIP_Y + 38, ramp("parchment", 3))
+    for y, half in ((38, 0), (39, 0), (40, 3), (41, 2), (42, 1), (43, 0)):   # the arrow down to the results
         for x in range(mid - half, mid + half + 1):
-            g.put(SLIP_X + x, SLIP_Y + y, ramp("ink", 2))
+            g.put(SLIP_X + x, SLIP_Y + y, ramp("ink", 1 if abs(x - mid) == half and half else 2))
     g.put(SLIP_X + mid, SLIP_Y + 1, ramp("brass", 5))   # the tack that pins it
     g.put(SLIP_X + mid, SLIP_Y + 2, ramp("brass", 2))
     g.put(SLIP_X + mid - 1, SLIP_Y + 2, ramp("parchment", 3))
@@ -199,6 +214,7 @@ def main() -> int:
     pieces(g)
     lens(g)
     ink_cell(g)
+    pointer(g)
     slip(g)
     png = g.png()
     if "--check" in sys.argv:

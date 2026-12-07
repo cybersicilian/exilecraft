@@ -1,0 +1,79 @@
+package com.cybersicilian.exile_core.multiblock.form.client;
+
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import java.util.Map;
+import javax.annotation.Nullable;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelManager;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * Draws a formed machine from its master (#2298): its formed model, turned with the machine about the controller, or,
+ * for a machine with no model of its own, each replaced cell's original block where it stood, so it looks exactly like
+ * its frame. The parts themselves are invisible. What the machine holds is drawn after, by its {@link FormedDressings}.
+ */
+public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMasterBlockEntity> {
+    private final BlockRenderDispatcher blocks;
+
+    public FormedMasterRenderer(BlockEntityRendererProvider.Context ctx) { this.blocks = ctx.getBlockRenderDispatcher(); }
+
+    @Override
+    public void render(FormedMasterBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        Level level = be.getLevel();
+        if (level == null) return;
+        BakedModel model = model(be.model());
+        if (model != null) {
+            pose.pushPose();
+            pose.translate(0.5, 0, 0.5);
+            pose.mulPose(Axis.YP.rotationDegrees(-90f * be.rotation()));   // quarter turns clockwise seen from above
+            pose.translate(-0.5, 0, -0.5);
+            blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
+                    1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
+            pose.popPose();
+            FormedDressings.draw(be, partial, pose, buffers, light, overlay);
+            return;
+        }
+        BlockPos origin = be.getBlockPos();
+        for (Map.Entry<BlockPos, BlockState> cell : be.originals().entrySet()) {
+            BlockState state = cell.getValue();
+            if (state.getRenderShape() == RenderShape.INVISIBLE) continue;
+            BlockPos o = cell.getKey();
+            pose.pushPose();
+            pose.translate(o.getX(), o.getY(), o.getZ());
+            int lit = o.equals(BlockPos.ZERO) ? light : LevelRenderer.getLightColor(level, origin.offset(o));
+            blocks.renderSingleBlock(state, pose, buffers, lit, OverlayTexture.NO_OVERLAY);
+            pose.popPose();
+        }
+        FormedDressings.draw(be, partial, pose, buffers, light, overlay);
+    }
+
+    /** The baked formed model, or null when there is none (or it failed to load) and the frame is drawn instead. */
+    @Nullable
+    private static BakedModel model(String id) {
+        if (id.isEmpty()) return null;
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        if (rl == null) return null;
+        ModelManager models = Minecraft.getInstance().getModelManager();
+        BakedModel model = models.getModel(ModelResourceLocation.standalone(rl));
+        return model == models.getMissingModel() ? null : model;
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(FormedMasterBlockEntity be) { return be.renderBox(); }
+}

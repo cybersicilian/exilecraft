@@ -1,6 +1,221 @@
 {
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 3. No vanilla gear (Tinkers casts instead), no emeralds (coins), no XP bottles, no vanilla enchanted books or brewed potions; out-of-act materials swapped for this act's.",
   "type": "minecraft:equipment",
-  "pools": [],
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "bonus_rolls": 0.0,
+                "conditions": [
+                  {
+                    "chance": 0.5,
+                    "condition": "minecraft:random_chance"
+                  }
+                ],
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:leather"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:travelers_helmet"
+                  }
+                ],
+                "rolls": 1.0
+              },
+              {
+                "bonus_rolls": 0.0,
+                "conditions": [
+                  {
+                    "chance": 0.5,
+                    "condition": "minecraft:random_chance"
+                  }
+                ],
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:leather"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:travelers_chestplate"
+                  }
+                ],
+                "rolls": 1.0
+              }
+            ]
+          },
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "bonus_rolls": 0.0,
+                "conditions": [
+                  {
+                    "chance": 0.5,
+                    "condition": "minecraft:random_chance"
+                  }
+                ],
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_helmet"
+                  }
+                ],
+                "rolls": 1.0
+              },
+              {
+                "bonus_rolls": 0.0,
+                "conditions": [
+                  {
+                    "chance": 0.5,
+                    "condition": "minecraft:random_chance"
+                  }
+                ],
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_chestplate"
+                  }
+                ],
+                "rolls": 1.0
+              }
+            ]
+          },
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "bonus_rolls": 0.0,
+                "conditions": [
+                  {
+                    "chance": 0.5,
+                    "condition": "minecraft:random_chance"
+                  }
+                ],
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_helmet"
+                  }
+                ],
+                "rolls": 1.0
+              },
+              {
+                "bonus_rolls": 0.0,
+                "conditions": [
+                  {
+                    "chance": 0.5,
+                    "condition": "minecraft:random_chance"
+                  }
+                ],
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_chestplate"
+                  }
+                ],
+                "rolls": 1.0
+              }
+            ]
+          }
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
   "random_sequence": "minecraft:equipment/trial_chamber"
 }

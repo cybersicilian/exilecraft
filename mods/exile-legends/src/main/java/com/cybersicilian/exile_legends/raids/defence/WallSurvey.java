@@ -53,7 +53,7 @@ public final class WallSurvey {
 
     /** The town's eight stretches, side 0 at {@code first} (the herald's side) and each next an eighth round. */
     public static List<Front> read(ServerLevel level, BlockPos center, double first) {
-        List<BlockPos> guns = turrets(level, center);
+        List<BlockPos> guns = armed(level, turrets(level, center));
         List<Front> out = new ArrayList<>(Approach.SIDES);
         for (int s = 0; s < Approach.SIDES; s++) out.add(front(level, center, Approach.angle(first, s), OUTER, INNER, guns));
         return List.copyOf(out);
@@ -85,6 +85,14 @@ public final class WallSurvey {
     public static BlockPos out(ServerLevel level, BlockPos center, double angle, int r) {
         Ray ray = new Ray(level, center, angle, List.of());
         return ray.at(r, ray.ground(r));
+    }
+
+    /**
+     * The turrets that count as guns (#1924): an Exile Core turret with nothing to fire in the containers touching it
+     * doesn't. Other mods' turrets (MineTorio's, Guardian Beam's) can't be counted that way and always do.
+     */
+    public static List<BlockPos> armed(ServerLevel level, List<BlockPos> turrets) {
+        return turrets.stream().filter(p -> com.cybersicilian.exile_core.defense.TurretBlock.rounds(level, p) != 0).toList();
     }
 
     /** The turrets among the block entities of the loaded chunks round a town. */

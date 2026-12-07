@@ -2,7 +2,7 @@
   "entity": "alexsmobs:mimic_octopus",
   "kind": "critter",
   "act": 3,
-  "level": 30,
+  "level": 300,
   "habitat": [
     "#c:is_ocean"
   ],

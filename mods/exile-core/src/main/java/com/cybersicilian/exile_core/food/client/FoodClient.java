@@ -38,6 +38,7 @@ public final class FoodClient {
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, FoodClient::onTooltip);
         modBus.addListener(FoodClient::drinkFluids);
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, VesselRenderer::register);
+        modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, LarderRenderer::register);
     }
 
     static final ResourceLocation WATER_STILL = ResourceLocation.withDefaultNamespace("block/water_still");
@@ -67,7 +68,12 @@ public final class FoodClient {
             case ROTTEN -> ChatFormatting.DARK_RED;
         };
         event.getToolTip().add(Component.translatable("exile_core.food.stage." + stage.name().toLowerCase(Locale.ROOT)).withStyle(colour));
-        if (event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) {
+        boolean nitre = event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.NITRE.get());
+        if (event.getItemStack().has(ExileFood.CURED.get())) {
+            event.getToolTip().add(Component.translatable(nitre ? "exile_core.food.cured_nitre" : "exile_core.food.cured").withStyle(ChatFormatting.GRAY));
+        } else if (nitre) {
+            event.getToolTip().add(Component.translatable("exile_core.food.nitre").withStyle(ChatFormatting.GRAY));
+        } else if (event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) {
             event.getToolTip().add(Component.translatable("exile_core.food.salted").withStyle(ChatFormatting.GRAY));
         }
         if (stamp.grade() > 0) {

@@ -18,6 +18,10 @@ import net.neoforged.fml.ModList;
  * Out of the work phase it lets the townsperson's own day run (home, market, bed); RoleGoal shelters it from hostiles
  * like every role but the guard. A station that is gone ends the job: the unit goes back to its default role. With
  * Commons, each day's work waits for payday (the wage from the in crates); a worker who quits stops being one.
+ *
+ * <p>A townsperson nobody hired whose default role is this one works their own trade (#2467): in the work phase they
+ * take a station in their town that trains their trade's skill ({@link TradeStations}), unpaid, and while they do real
+ * work there the trade makes no abstract daily figure. With no such station they stay idle and the figure goes on.
  */
 public final class StationHand extends Work {
     /** How near the station it stands to work it: next to it, reaching over its crates. */
@@ -28,6 +32,9 @@ public final class StationHand extends Work {
     private Task task = Task.WORKING;
     private Task idle = Task.IDLE;
     private int wait;
+    /** The station of their own trade they took, when nobody hired them (#2467), and their town's centre. */
+    @javax.annotation.Nullable private BlockPos own;
+    @javax.annotation.Nullable private BlockPos town;
 
     public StationHand(PathfinderMob mob) {
         super(mob);
@@ -36,8 +43,9 @@ public final class StationHand extends Work {
     @Override
     public boolean find() {
         Optional<BlockPos> station = Roles.station(mob);
-        if (station.isEmpty() || !CoreWork.loaded()) return false;
+        if (!CoreWork.loaded()) return false;
         ServerLevel level = (ServerLevel) mob.level();
+        if (station.isEmpty()) return findOwn(level);
         if (!level.isLoaded(station.get())) return false;
         if (!CoreWork.isStation(level, station.get())) {
             Roles.unassign(mob);
@@ -63,6 +71,23 @@ public final class StationHand extends Work {
         return false;
     }
 
+    /** A station of their own trade in their town, when they have a trade and one stands free (#2467). */
+    private boolean findOwn(ServerLevel level) {
+        idle = Task.IDLE;
+        if (!commons() || !workPhase(level)) return false;
+        Optional<String> skill = CommonsRoles.tradeSkill(mob);
+        Optional<BlockPos> center = CommonsRoles.townCenter(level, mob.blockPosition());
+        if (skill.isEmpty() || center.isEmpty()) return false;
+        if (own != null && !CoreWork.isStation(level, own)) {
+            TradeStations.release(own, mob);
+            own = null;
+        }
+        Optional<BlockPos> got = TradeStations.claim(level, mob, skill.get(), center.get());
+        own = got.orElse(null);
+        town = center.get();
+        return own != null;
+    }
+
     @Override
     public Task idleTask() {
         return idle;
@@ -78,10 +103,11 @@ public final class StationHand extends Work {
 
     @Override
     public boolean tick() {
-        Optional<BlockPos> station = Roles.station(mob);
+        Optional<BlockPos> station = Roles.station(mob).or(() -> Optional.ofNullable(own));
         ServerLevel level = (ServerLevel) mob.level();
         if (station.isEmpty() || !workPhase(level)) return false;
         BlockPos at = station.get();
+        boolean mine = Roles.station(mob).isEmpty();
         if (!walk(at, REACH)) {
             task = Task.WORKING;
             return true;
@@ -93,10 +119,18 @@ public final class StationHand extends Work {
         Optional<CoreWork.Turn> turn = CoreWork.step(level, at, mob, trade,
                 skill -> commons() ? CommonsRoles.level(level, mob, skill) : 1);
         if (turn.isEmpty()) {
-            Roles.unassign(mob);
+            if (mine) {
+                TradeStations.release(at, mob);
+                own = null;
+            } else {
+                Roles.unassign(mob);
+            }
             return false;
         }
         CoreWork.Turn t = turn.get();
+        if (mine && t.task() == Task.WORKING && town != null) {   // real work at their own trade's station: no figure today
+            CommonsRoles.profession(mob).ifPresent(p -> TradeStations.worked(level, mob, at, town, p));
+        }
         if (t.task() != task) CoreWork.cue(level, at, mob, t);
         task = t.task();
         wait = t.pause();
@@ -110,6 +144,8 @@ public final class StationHand extends Work {
         super.stop();
         task = Task.WORKING;
         wait = 0;
+        if (own != null) TradeStations.release(own, mob);
+        own = null;
     }
 
     @Override

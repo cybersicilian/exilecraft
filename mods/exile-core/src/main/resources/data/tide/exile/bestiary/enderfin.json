@@ -2,7 +2,7 @@
   "entity": "tide:enderfin",
   "kind": "critter",
   "act": 8,
-  "level": 40,
+  "level": 400,
   "habitat": [
     "minecraft:the_end"
   ],

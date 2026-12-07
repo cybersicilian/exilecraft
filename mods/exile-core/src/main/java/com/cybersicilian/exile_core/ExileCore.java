@@ -48,8 +48,10 @@ public final class ExileCore {
         com.cybersicilian.exile_core.pottery.PotteryRegistry.init(modBus);
         com.cybersicilian.exile_core.cosmetics.HeadMugs.init(modBus);
         com.cybersicilian.exile_core.work.WorkRegistry.init(modBus);
+        com.cybersicilian.exile_core.lumber.LumberRegistry.init(modBus);
         com.cybersicilian.exile_core.rockhound.Specimens.init(modBus);
         com.cybersicilian.exile_core.skills.ChestFinds.init(modBus);
+        com.cybersicilian.exile_core.skills.SkillLevels.init(modBus);   // bonus skill levels from gear, past 99
         com.cybersicilian.exile_core.smelting.SmeltingRegistry.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.client.motion.MotionClient.init(modBus, container);
@@ -63,6 +65,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.cue.Cue.init(modBus);
         com.cybersicilian.exile_core.house.Houses.init();
         com.cybersicilian.exile_core.house.Buildings.init();   // what building you stand in and whose, for the location tag
+        com.cybersicilian.exile_core.house.RoomCards.init();   // the room you stand in, its owner and uses, for the room panel
         com.cybersicilian.exile_core.house.Sleep.init();
         com.cybersicilian.exile_core.body.Grime.init(modBus);
         com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);
@@ -77,12 +80,16 @@ public final class ExileCore {
         com.cybersicilian.exile_core.implant.ImplantInit.init(modBus, container);
         com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
         com.cybersicilian.exile_core.skills.Bravery.init(modBus);   // steadies the view in a fight
+        com.cybersicilian.exile_core.skills.Senses.init(modBus);   // Navigation and Self Awareness sharpen the HUD
+        com.cybersicilian.exile_core.skills.Precision.init(modBus);   // Precision: how exactly figures read
         com.cybersicilian.exile_core.naming.NameTags.init(modBus);
-        com.cybersicilian.exile_core.character.Characters.init(modBus);   // sleepers and character creation (docs/characters.md)
+        com.cybersicilian.exile_core.character.Characters.init(modBus, container);   // sleepers and character creation (docs/characters.md)
+        com.cybersicilian.exile_core.company.Fellows.init(modBus, container);   // parties, houses, the rubber band (docs/companies.md)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.character.client.CharacterClient.init(modBus);
         com.cybersicilian.exile_core.lockpick.Lockpick.init(modBus);   // locks and picks (#1431)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.naming.client.NameTagScreen.install();
         com.cybersicilian.exile_core.killcam.KillCams.init(modBus);
+        com.cybersicilian.exile_core.bossfight.BossFights.init(modBus);   // respawn waits and wipes in boss fights
         com.cybersicilian.exile_core.scene.Scenes.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.Cinematics.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.SceneClient.init();
@@ -90,13 +97,17 @@ public final class ExileCore {
         com.cybersicilian.exile_core.stamina.Stamina.init(modBus);
         com.cybersicilian.exile_core.food.SureFoot.init(modBus);
         com.cybersicilian.exile_core.inventory.ExileInventory.init(modBus);
+        com.cybersicilian.exile_core.vehicle.HoldMenu.init(modBus);   // a vehicle's hold, limited by weight (vehicle/Loads)
         com.cybersicilian.exile_core.accessory.AccessoryRegistry.init(modBus);
         com.cybersicilian.exile_core.purse.Purse.init(modBus);
         com.cybersicilian.exile_core.pickpocket.Pickpocket.init(modBus);   // pickpocketing (#1430)
+        com.cybersicilian.exile_core.explosive.Explosives.init(modBus);   // thrown charges, Terraria's spread (docs/explosives.md)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.pickpocket.client.PocketClient.init();
         com.cybersicilian.exile_core.vanity.Vanity.init(modBus);
         com.cybersicilian.exile_core.resist.Resistances.init(modBus);   // what clothes and armour resist (docs/resistances.md)
         com.cybersicilian.exile_core.paint.Paints.init(modBus);   // paint on any placed block (#1555)
+        com.cybersicilian.exile_core.artefact.Artefacts.init(modBus);   // one-per-server weapons (#2485)
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.artefact.client.ArtefactTooltip.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemTextClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemSubtitles.init();
@@ -198,6 +209,82 @@ public final class ExileCore {
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);
         com.cybersicilian.exile_core.event.MobLevels.init(game);
         com.cybersicilian.exile_core.skills.PerkUses.init();
+        com.cybersicilian.exile_core.skills.WarriorPerks.init();   // Warrior perks by weapon kind (#98)
+        com.cybersicilian.exile_core.skills.SentinelPerks.init();   // Sentinel perks: shield, plate, guarding (#98)
+        com.cybersicilian.exile_core.skills.MiningPerks.init();   // Mining hand perks: stairs, cut stone, tap test (#98)
+        com.cybersicilian.exile_core.skills.ArcheryPerks.init();   // Archery hit perks: headshots, snares (#2421)
+        com.cybersicilian.exile_core.combat.RangedAim.init(modBus);   // ranged shots stray until their skill is levelled (Abiotic Factor)
+        com.cybersicilian.exile_core.skills.ArcheryVolleys.init();   // Archery loose perks: Piercing, Rain, Stormfront (#2421)
+        com.cybersicilian.exile_core.skills.GunneryPerks.init();   // Gunnery hit perks: Point Blank, Crippling Shot (#2421)
+        com.cybersicilian.exile_core.skills.MishapPerks.init();   // Falling, Bomb Squad, Cursed, Getting Ambushed perks (#2421)
+        com.cybersicilian.exile_core.skills.GritPerks.init();   // Haymaker, Witching Hour, Last Legs perks (#2421)
+        com.cybersicilian.exile_core.skills.LastStandPerks.init();   // Live to Run Again, Not Today (#2421)
+        com.cybersicilian.exile_core.skills.StreetPerks.init();   // Breaststroke, Bad Omen, Brick, Scritches (#2421)
+        com.cybersicilian.exile_core.skills.StillnessPerks.init();   // Standing Still: Steady, Coiled, Immovable Object (#2421)
+        com.cybersicilian.exile_core.skills.RestPerks.init();   // Break Fast, Light Feet, Walk It Off, Cannonball, Catnap, Well Rested (#2421)
+        com.cybersicilian.exile_core.skills.MovePerks.init();   // Pounce, Bounce, Barge, Kick Up Dust, Distraction, Trail Gone Cold (#2421)
+        com.cybersicilian.exile_core.skills.NightPerks.init();   // Phantom Bait, Zombie Walk, Frostbite, Frosted Breath, Deep Dweller (#2421)
+        com.cybersicilian.exile_core.skills.WildPerks.init();   // Eye of the Storm, Static, Gills, Wolf Kin, Hamstring, Bull, Warning Shot (#2421)
+        com.cybersicilian.exile_core.skills.HazardPerks.init();   // Overload, Arc, Splash Back, Pitted, Forged, Trailblazer, Venomous, Wash It Off, Hot Touch (#2421)
+        com.cybersicilian.exile_core.skills.KnockaboutPerks.init();   // Drain, Mole, Hexed Ground, Clang (#2421)
+        com.cybersicilian.exile_core.skills.BruntPerks.init();   // Still Standing, Pass It On, Relay, Ride Down (#2421)
+        com.cybersicilian.exile_core.skills.LieLowPerks.init();   // Cling, Snow Angel, Impale, Rain Dance (#2421)
+        com.cybersicilian.exile_core.skills.ChasePerks.init();   // Not the Fastest, Waiting Game (#2421)
+        com.cybersicilian.exile_core.skills.WerewolfPerks.init();   // beast shape: Claws, Shrug It Off, Moonlit Mending, Undying Beast (#2421)
+        com.cybersicilian.exile_core.skills.VampirePerks.init();   // Mesmerize, Hemorrhage, Sanguine Tide, Lord of Night (#2421)
+        com.cybersicilian.exile_core.skills.RecoveryPerks.init();   // Put Your Feet Up, Scab Over, Walk It Off, Warm Blood, Back for More (#2421)
+        com.cybersicilian.exile_core.skills.TidyPerks.init();   // Dust Off (#2421)
+        com.cybersicilian.exile_core.skills.MannersPerks.init();   // Belch, Doff, Doorbell (#2421)
+        com.cybersicilian.exile_core.skills.ThrownStones.init();   // a dropped stone: Pebble Drop, Distraction (#2421)
+        com.cybersicilian.exile_core.skills.LichPerks.init();   // Lich: Chill Touch, necromancy, dread (#2421)
+        com.cybersicilian.exile_core.skills.ResiliencePerks.init();   // Resilience: Callus (#2421)
+        com.cybersicilian.exile_core.skills.FirePerks.init();   // on fire: Pat It Out, Flare, Stop Drop and Roll (#2421)
+        com.cybersicilian.exile_core.skills.OddJobPerks.init();   // Strong Stomach, Shiny (#2421)
+        com.cybersicilian.exile_core.skills.BodyPerks.init();   // Lungful, Already Dead, Bleed It Out (#2421)
+        com.cybersicilian.exile_core.skills.EngineeringPerks.init();   // Insulation (#2421)
+        com.cybersicilian.exile_core.skills.KnackPerks.init();   // Cut Loose, Stalactite Drop, Swatter, Down the Collar (#2421)
+        com.cybersicilian.exile_core.skills.TouchPerks.init();   // empty hand on an ally or TNT: breath, poison, Hot Potato (#2421)
+        com.cybersicilian.exile_core.skills.StealthPerks.init();   // Quiet Gate, In Character, Play Dead (#2421)
+        com.cybersicilian.exile_core.skills.LoggingPerks.init();  // Logging hand perks: bark, timber, limbing (#2421)
+        com.cybersicilian.exile_core.skills.ArcanaPerks.init();   // Arcana: hum, tingle, grounding, resonant soul, charged strike, pick early (#2421)
+        com.cybersicilian.exile_core.skills.ThrowPerks.init();   // Throwing: Hobble, Ricochet, Tether, Thunderspear, Volley Throw (#2421)
+        com.cybersicilian.exile_core.skills.SentinelGuard.init();   // Sentinel: Interpose, Thin Line, Drag to Safety, Dead Weight (#2421)
+        com.cybersicilian.exile_core.skills.ChannelPerks.init();   // Channeling: Echo (#2421)
+        com.cybersicilian.exile_core.skills.HugLickPerks.init();   // Hugging and Licking (#2421)
+        com.cybersicilian.exile_core.skills.CompanionPerks.init();   // Riding Bond, Petting Pack Leader and Emotional Support (#2421)
+        com.cybersicilian.exile_core.skills.WaterPerks.init();   // Undertow, Pop the Cork, Tremor (#2421)
+        com.cybersicilian.exile_core.skills.FarmPerks.init();   // Farming: Shake the Tree (#2421)
+        com.cybersicilian.exile_core.skills.FireworkPerks.init();   // Pyrotechnics: Scatter, Homing Rocket (#2421)
+        com.cybersicilian.exile_core.skills.UnseenPerks.init();   // Vanish, Tail, Just a Barrel, Cave Ears (#2421)
+        com.cybersicilian.exile_core.skills.StormPerks.init();   // Thunderclap, Charged Up, Lightning Rod (#2421)
+        com.cybersicilian.exile_core.skills.QuirkPerks.init();   // Allergies, Trinket, Sour Blood, Scream, Moss, Spit It Out, Mirror Curse, I Knew It (#2421)
+        com.cybersicilian.exile_core.skills.FieldPerks.init();   // Hoglin Calm, Brute Respect, Hide in the Herd, Hush, Disaster Magnet, Trip, Packed Snow, Dew Trap (#2421)
+        com.cybersicilian.exile_core.skills.HornPerks.init();   // Performance songs by goat horn call (#2421)
+        com.cybersicilian.exile_core.skills.WardPerks.init();   // Warding: Second Breath, Sanctuary, Last Stand (#2421)
+        com.cybersicilian.exile_core.skills.ArmsPerks.init();   // Summoning Baton Mark, Swap, Salvage; Gunnery Suppress, Through and Through, Shell Shock; Counter Battery (#2421)
+        com.cybersicilian.exile_core.skills.ArcheryMarks.init();   // Archery: Hunter's Mark, Split Shot, Net Arrows (#2421)
+        com.cybersicilian.exile_core.skills.Servants.init();   // the raised dead and thralls (#2421)
+        com.cybersicilian.exile_core.skills.LichSouls.init();   // Lich: Reap, Soul Lantern, Soul Shield, Soul Storm (#2421)
+        com.cybersicilian.exile_core.skills.WerewolfHunt.init();   // Werewolf: Scent Trail, Pounce, Run Them Down, Moonsworn, Lord of the Hunt, Silverscar (#2421)
+        com.cybersicilian.exile_core.skills.WardBonds.init();   // Warding: Lifeline, Aegis Ward, Spell Ward, Rekindle, Tourniquet (#2421)
+        com.cybersicilian.exile_core.skills.GunneryRest.init();   // Gunnery: Rest, One Shot (#2421)
+        com.cybersicilian.exile_core.skills.TrackPerks.init();   // Hunting: Spoor; Archery: Smoke Arrows (#2421)
+        com.cybersicilian.exile_core.skills.HandyPerks.init();   // Pie Face, Tame the Blaze, Blow It Back, Mend in Passing (#2421)
+        com.cybersicilian.exile_core.skills.ArcheryDraw.init();   // Archery: Deadeye, Barrage (#2421)
+        com.cybersicilian.exile_core.skills.CompanyPerks.init();   // Toast, Pied Piper, Pass It On (#2421)
+        com.cybersicilian.exile_core.skills.GlidePerks.init();   // Gliding: Barrel Roll, Strafe, Dive Bomb, Slipstream (#2421)
+        com.cybersicilian.exile_core.skills.TrickPerks.init();   // Gentle Touch, Boomerang Brim, Finale, Tip Over (#2421)
+        com.cybersicilian.exile_core.skills.SkinPerks.init();   // Wash Off, Hard Head, Glow, Hear It Tick (#2421)
+        com.cybersicilian.exile_core.skills.SocialFieldPerks.init();   // Tag Team, Never Alone, Arcane Mending, Hold Your Nose, Litter Pick, Trench Legs (#2421)
+        com.cybersicilian.exile_core.skills.SensePerks.init();   // Gossan, Clay Nose, Geode Sense, Nose for It, Light Fingers (#2421)
+        com.cybersicilian.exile_core.skills.HandfulPerks.init();   // Bulk Deal, Gold Standard, Molt, Dirty Fighting, Window Work (#2421)
+        com.cybersicilian.exile_core.skills.OddmentPerks.init();   // Jury Rig, Cutting, Brain Freeze, Coffee Run (#2421)
+        com.cybersicilian.exile_core.skills.WarriorMoves.init();   // Sunder, Drop Strike, Earthsplitter, Swordsaint, Mounted, Stink Bomb (#2421)
+        com.cybersicilian.exile_core.skills.AlongsidePerks.init();   // Watch Your Back, Safety Catch, Nap in Transit, Flying V (#2421)
+        com.cybersicilian.exile_core.skills.NoticePerks.init();   // Ember Eyes, Signal Boost, Wash Out, Good Catch (#2421)
+        com.cybersicilian.exile_core.skills.HungerPerks.init();   // Grumbling, Pity, Wet Rag (#2421)
+        com.cybersicilian.exile_core.skills.DigPerks.init();   // Backfill, Sinkhole (#2421)
+        com.cybersicilian.exile_core.skills.HearthPerks.init();   // Bank the Fire, Slab Split (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

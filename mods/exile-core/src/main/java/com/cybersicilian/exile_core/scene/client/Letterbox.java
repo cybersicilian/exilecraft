@@ -6,18 +6,24 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
-/** The one letterbox every cinematic draws: thin bars, and a name standing on the lower one. */
+/**
+ * The one letterbox every cinematic draws: thin bars, and a name standing on the lower one. A boss's reveal draws the
+ * thick {@link #INTRO} bars instead, with its {@link IntroCard}.
+ */
 public final class Letterbox {
-    /** One bar's share of the screen's height. */
-    private static final double BAR = 0.05;
+    /** One bar's share of the screen's height: the thin bars every cinematic shares, and a boss intro's. */
+    public static final double THIN = 0.05, INTRO = 0.12;
     private static final float TITLE_SCALE = 1.5F;
     private static final int GAP = 3, TITLE = 0xFFD27A, SMALL = 0xB8B0A0;
 
     private Letterbox() {}
 
-    /** Draws the bars {@code in} (0 to 1) of the way in and returns one bar's height (0 when they are out). */
-    public static int bars(GuiGraphics g, double in) {
-        int bar = (int) Math.round(g.guiHeight() * BAR * in);
+    /** Draws the thin bars {@code in} (0 to 1) of the way in and returns one bar's height (0 when they are out). */
+    public static int bars(GuiGraphics g, double in) { return bars(g, in, THIN); }
+
+    /** Draws bars of {@code share} of the screen's height each, {@code in} (0 to 1) of the way in; returns one's height. */
+    public static int bars(GuiGraphics g, double in, double share) {
+        int bar = (int) Math.round(g.guiHeight() * share * in);
         if (bar <= 0) return 0;
         g.fill(0, 0, g.guiWidth(), bar, 0xFF000000);
         g.fill(0, g.guiHeight() - bar, g.guiWidth(), g.guiHeight(), 0xFF000000);

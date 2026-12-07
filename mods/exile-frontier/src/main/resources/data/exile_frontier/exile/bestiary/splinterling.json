@@ -1,0 +1,19 @@
+{
+  "entity": "exile_frontier:splinterling",
+  "kind": "monster",
+  "act": 2,
+  "level": 120,
+  "habitat": ["minecraft:overworld"],
+  "drops": "exile_frontier:entities/splinterling",
+  "weaknesses": ["blunt"],
+  "resistances": ["poison"],
+  "lore": "exile_frontier.bestiary.splinterling.lore",
+  "behaviour": "exile_frontier.bestiary.splinterling.behaviour",
+  "stages": [
+    {"at": 1, "reveals": ["name", "sketch"]},
+    {"at": 3, "reveals": ["habitat", "level", "health"]},
+    {"at": 6, "reveals": ["drops"]},
+    {"at": 10, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 15, "reveals": ["lore"]}
+  ]
+}

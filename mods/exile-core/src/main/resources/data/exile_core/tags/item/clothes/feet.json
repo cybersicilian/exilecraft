@@ -6,6 +6,18 @@
     "exile_core:clothes/sandals",
     "exile_core:clothes/foot_wraps",
     "exile_core:clothes/fur_boots",
-    "exile_core:clothes/clogs"
+    "exile_core:clothes/clogs",
+    "exile_core:clothes/slippers",
+    "exile_core:clothes/moccasins",
+    "exile_core:clothes/riding_boots",
+    "exile_core:clothes/buckled_shoes",
+    "exile_core:clothes/pointed_shoes",
+    "exile_core:clothes/ankle_boots",
+    "exile_core:clothes/wool_socks",
+    "exile_core:clothes/spats",
+    "exile_core:clothes/pattens",
+    "exile_core:clothes/straw_sandals",
+    "exile_core:clothes/hobnail_boots",
+    "exile_core:clothes/wading_boots"
   ]
 }

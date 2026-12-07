@@ -29,6 +29,7 @@ public final class ExileTinkers {
     public ExileTinkers(IEventBus modBus, ModContainer container) {
         TinkersItems.register(modBus);
         com.cybersicilian.exile_tinkers.classtools.ClassTools.register(modBus);   // the class tools' verbs (#542)
+        com.cybersicilian.exile_tinkers.vessel.Vessels.register(modBus);   // wands and staves (#736)
         com.cybersicilian.exile_tinkers.act0.Act0.register(modBus);
         com.cybersicilian.exile_tinkers.forge.Forge.register(modBus);
         com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
@@ -48,10 +49,13 @@ public final class ExileTinkers {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.ThunderstrikeModifier::spareWielder);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.BreathingTank::onTick);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.vessel.BladeCasting::onHit);   // Rune Strike, Spellblade (#2421)
         com.cybersicilian.exile_tinkers.modifier.BroadheadModifier.register();
         com.cybersicilian.exile_tinkers.modifier.DisplaceModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Hushed.register();
+        com.cybersicilian.exile_tinkers.vessel.VesselTraits.register();   // vessel trait verbs (#2401)
         com.cybersicilian.exile_tinkers.modifier.WreckingModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Shrouded.register();
         com.cybersicilian.exile_tinkers.modifier.SonicWard.register();
         com.cybersicilian.exile_tinkers.station.Worktops.register();

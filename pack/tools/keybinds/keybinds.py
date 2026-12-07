@@ -74,6 +74,9 @@ REMAP = {
     "key.irons_artifice.open_modifier_menu": (U, "the vise replaces Iron's modifier menu; the server refuses its packet"),
     "key.ntgl.attachments": (U, "the vise replaces NTGL's attachment screen"),
     "key.ntgl.leave": (U, "G is accessories; NTGL's power armor is cut (guns.csv: NTGL is CGS's runtime only)"),
+    # M is the atlas (Ian, 2026-12-04); what sat beside it keeps its letter on a modifier.
+    "key.mute_microphone": ("key.keyboard.m:CONTROL", "M is the atlas; on Ctrl a map press never mutes you"),
+    "key.goety.lich.nightVision": ("key.keyboard.m:SHIFT", "M is the atlas; only a lich uses it"),
 }
 REMAP.update({f"key.ntgl.debug_{k}": (U, "NTGL's model-tuning debug keys") for k in (
     "x_add", "x_sub", "y_add", "y_sub", "z_add", "z_sub", "rx_add", "rx_sub", "ry_add", "ry_sub", "rz_add", "rz_sub",

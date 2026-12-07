@@ -4,9 +4,11 @@ import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -34,6 +36,9 @@ final class Piece {
     private final BitSet changed = new BitSet();
     private final BitSet done = new BitSet();
     private final BitSet keep = new BitSet();
+    /** Blocks a stamp put where the template had none (structure void inside the piece's box), world frame. */
+    private final Map<BlockPos, BlockState> added = new LinkedHashMap<>();
+    private final int[] box = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
 
     Piece(List<StructureBlockInfo> infos, Mirror mirror, Rotation rotation) {
         this.infos = infos;
@@ -49,8 +54,11 @@ final class Piece {
         this.state = new BlockState[infos.size()];
         this.world = new BlockState[infos.size()];
         for (int i = 0; i < infos.size(); i++) {
-            at.put(infos.get(i).pos().asLong(), i);
+            BlockPos p = infos.get(i).pos();
+            at.put(p.asLong(), i);
             state[i] = infos.get(i).state();
+            box[0] = Math.min(box[0], p.getX()); box[1] = Math.min(box[1], p.getY()); box[2] = Math.min(box[2], p.getZ());
+            box[3] = Math.max(box[3], p.getX()); box[4] = Math.max(box[4], p.getY()); box[5] = Math.max(box[5], p.getZ());
         }
     }
 
@@ -71,6 +79,32 @@ final class Piece {
 
     boolean done(int i) {
         return done.get(i);
+    }
+
+    /** The index of the block the template places at {@code pos}, or -1 (structure void or outside the piece). */
+    int index(BlockPos pos) {
+        return at.get(pos.asLong());
+    }
+
+    /** Whether {@code pos} lies inside the box the piece's blocks span. */
+    boolean inside(BlockPos pos) {
+        return pos.getX() >= box[0] && pos.getY() >= box[1] && pos.getZ() >= box[2]
+                && pos.getX() <= box[3] && pos.getY() <= box[4] && pos.getZ() <= box[5];
+    }
+
+    /** The world state at {@code pos}: the template's block, one a stamp added, or null for structure void. */
+    @Nullable
+    BlockState worldAt(BlockPos pos) {
+        int i = index(pos);
+        if (i >= 0) return world(i);
+        return added.get(pos);
+    }
+
+    /** Puts a world state at {@code pos}, claiming it: over the template's block, or added into a void cell. */
+    void put(BlockPos pos, BlockState to) {
+        int i = index(pos);
+        if (i >= 0) claim(i, to);
+        else added.put(pos.immutable(), to);
     }
 
     /**
@@ -129,7 +163,7 @@ final class Piece {
 
     /** The piece's blocks with the rewrites in; the same list when nothing changed. */
     List<StructureBlockInfo> result() {
-        if (changed.isEmpty()) return infos;
+        if (changed.isEmpty() && added.isEmpty()) return infos;
         List<StructureBlockInfo> out = new ArrayList<>(infos);
         for (int i = changed.nextSetBit(0); i >= 0; i = changed.nextSetBit(i + 1)) {
             StructureBlockInfo old = infos.get(i);
@@ -137,6 +171,7 @@ final class Piece {
             CompoundTag nbt = same || keep.get(i) && state[i].getBlock() instanceof EntityBlock ? old.nbt() : null;
             out.set(i, new StructureBlockInfo(old.pos(), state[i], nbt));
         }
+        added.forEach((pos, w) -> out.add(new StructureBlockInfo(pos, w.rotate(back).mirror(mirror), null)));
         return out;
     }
 }

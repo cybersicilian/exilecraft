@@ -77,17 +77,15 @@
       "notes": "Icestone joins #exile_core:room_cold through the data pack (#634). Storm fronts and the Deflector (WS&T) are the act's weather."
     },
     "6": {
-      "verb": "Keep your hearing: a long stay near sculk muffles sound and footsteps, and amethyst-tuned ear-cups restore it.",
-      "materials": [
-        "amethyst"
-      ],
+      "verb": "Read the Otherside's floor: past the Ancient City's portal, sculk jaws bite from the ground, gloomy geysers erupt and tendrils grab, so you learn which ground is safe before you cross it.",
+      "materials": [],
       "gate": "The Warden; the Ancient City and the Otherside",
       "by": [
-        "deeperdarker:otherside",
-        "exile_core:body"
+        "deeperdarker:otherside"
       ],
-      "status": "designed",
-      "issue": "#1079"
+      "status": "built",
+      "issue": "#1079",
+      "notes": "Ian, 2026-12-06: sculk muffling and its ear-cups cut (hazards only where they earn their place); the cell is the Otherside's own hazards, as Deeper and Darker ships them."
     },
     "7": {
       "verb": "Raise a beacon: a Nether Star on a built pyramid holds an area effect over a base.",
@@ -109,7 +107,7 @@
         "oritech:reactor",
         "exile_core:body"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#938",
       "notes": "The dose rule and exposure row landed (#875); the lead-lining GameTest is owed. Geiger counter #1033, cure #1037."
     },

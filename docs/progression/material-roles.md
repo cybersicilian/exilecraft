@@ -78,13 +78,13 @@ have a row here.
 | Shardglass | 2 | Soured Resonium: purified in the Harmonizer into Act 2 focus shards; the Dissonance's crystal | magic | ok |
 | Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); AE2's growth accelerator already speeds budding amethyst (Act 7) | machine, gear | ok |
 | Mercury | 2 | Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed redstone ore, roasted in the retort, #1083) | alchemy | ok (C9 applied) |
-| Bronze | 3 | Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can) | gear, machine | ok (C2, C16 applied) |
+| Bronze | 3 | The Electric Age's core material ([ages.md](ages.md)). Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can) | gear, machine | ok (C2, C16 applied) |
 | Verdigris alloy | 3 | Sunfed: stronger in daylight (the Mossback Engine's drop); the material lands with #934 | gear | ok (C3 applied) |
 | Verdigris (copper carbonate) | 3 | The blue-green pigment (cyan dye, #1288) and verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
 | Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541) | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
 | Lapis | 3 | Ultramarine: the blue pigment of ink (rare ink, scribing); synthetic ultramarine from Act 7 (#1527). Glaze is cobalt's (C12) | magic | ok (C12 applied; its Luck modifier is re-cut in silver, C4 and #1083) |
-| Neodymium | 3 | Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths) | world | ok (#621) |
+| Neodymium | 3 | Polarity: permanent magnets. The poles of every alternator and electric motor, and magnets that push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths). Nickel's coils are electromagnets, not permanent poles | machine, world | ok (#621) |
 | Acids and lye | 1 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
 | Scorchsteel | 4 | Harder on what burns (Scorching): pairs with fiery, which lights them | gear | ok (C5 applied) |
@@ -99,7 +99,7 @@ have a row here.
 | Rogdorium (Undergarden) | 4 | The purifying catalyst: a rogdorium block under a mana pool (it was the infuser's fuel) | magic | ok |
 | Cloggrum (Undergarden) | 4 | The way home: the Crumbling Catalyst. Otherwise Undergarden decor (bars, tiles, lanterns); not a Tinkers tier | world | ok (undergarden call 2) |
 | Regalium (Undergarden) | 4 | The Stoneborn's barter crystal: what the Undergarden's one market pays in, never coin and never melted to coin (#617) | world | ok |
-| Cobalt | 5 | Light, fast heads. As an ingredient, cobalt blue: the glaze fired onto ceramics and stained glass, and light heat-proof parts. Ink is lapis's (C12) | gear, world | ok (C12 applied) |
+| Cobalt | 5 | The Alloy Age's core material ([ages.md](ages.md)): the base metal of the Nether alloys (manyullyn, hepatizon). Light, fast heads. As an ingredient, cobalt blue: the glaze fired onto ceramics and stained glass, and light heat-proof parts. Ink is lapis's (C12) | gear, world | ok (C12 applied) |
 | Cinderite | 5 | Slagcutter: cuts Foundry stone faster than any other head (cobalt and its alloys only pass the breaker line); the Slag Regent's metal, and its Ember fires cobalt into more (#65, #1337) | gear | ok |
 | Pyrium (Iron's Spellbooks) | 5 | The trophy metal: proof of the Echo of Tyros, found only in his citadel's vault and drops, cast into his statue and the disc "Flame Still Burns". No gear, no crop, no nugget or block (DESIGN-CALLS, the mithril and pyrium call, #545); it melts and casts as ingots only | world | ok (#1386); the gear ledger's `mod_metals` hook still names it as a future Tinkers material, which would need a trait |
 | Manyullyn | 5 | Insatiable: each hit in a fight hits harder than the last | gear | ok (C1 applied) |
@@ -159,6 +159,7 @@ have a row here.
 | Engine bronze, gunmetal, drill carbide | 9 | Folded: drill carbide is tungsten's form, gunmetal merged into nethersteel, engine bronze cut | none | resolved (C8) |
 | Nethersteel (Big Cannons) | 5+ | Cannon barrels; gunmetal merged into it | machine | ok (C8 applied) |
 | Prometheum | 9 | Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade | machine | ok (C7 applied) |
+| Moonhorn | 9 | Unmoored: a hit on anything off the ground (leaping, flying, knocked aloft, falling) strikes half again as hard. The Selenarch's drop, its lesson as a trait (`docs/bosses/26-selenarch.md`). Not Heavyweight's Wrecking (shove into a wall), gravitite's Uplift (the launch, which it pays off) or lead's mass; the boss's material, not Act 9's core (tungsten) | gear | ok (#2290) |
 | Titanium, iridium, helium | 9 | Titanium takes rocket exhaust (nozzles); iridium alloy contains stellar matter (containment cells, top tanks and pipes); helium is what the condenser packs into star cores | machine | ok (C9 applied) |
 | Starlight crystal (CelesTech) | 9 | Stardust's richest source: one collided with charged certus gives four stardust for the condenser (stellar slag gives one and presolar grain two: three finds of one job, so they have no rows). A space find, never made | machine | C18: 20 tier II and III implants take it as Act 9's gate |
 | Pulsing crystal (CelesTech) | 9 | The pulse of a variable star: the condenser's seed for the Cepheid variable's nebula core, and nothing else. A space find, never made | machine | ok (#1386) |

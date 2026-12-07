@@ -240,7 +240,9 @@ Opener: the eyes of ender. Closer: the Dragon falls (Hardmode), which starts the
 
 ## Act 9: Above the Sky (`exile_frontier:above_the_sky`, 4 have, 9 new)
 
-Opener: the Second Starfall. Closer: the Stellar Cannon built, which opens the Reaches.
+Opener: the Second Starfall. Closer: the Stellar Cannon reached and its chargers woken, which opens the Reaches. The
+Cannon stands at the south pole with the Vigil round it ([stellar-cannon.md](stellar-cannon.md)); it is found, not
+built. CelesTech's placeable one is the Portable Stellar Cannon.
 
 | Lead | After | Steps | Opens | Status |
 | --- | --- | --- | --- | --- |
@@ -248,7 +250,7 @@ Opener: the Second Starfall. Closer: the Stellar Cannon built, which opens the R
 | **loom_falls** | hangar_key | kill the Siege Loom | — | waits |
 | **walker_falls** | hangar_key | kill the Cannon Walker | — | waits |
 | **abbot_falls** | hangar_key | kill the Drill Abbot | — | waits |
-| **stellar_cannon** | loom_falls, walker_falls, abbot_falls | place the Stellar Cannon | — | waits |
+| **stellar_cannon** | loom_falls, walker_falls, abbot_falls | reach the Stellar Cannon at the south pole; wake its four chargers | — | waits |
 | **pilot** | moon | find the Pilot at the Moon observatory; bring them home | resident | new |
 | **rocket** | shipyard | build a crewed rocket | — | new |
 | orbit | dragon_falls | reach space | — | have |

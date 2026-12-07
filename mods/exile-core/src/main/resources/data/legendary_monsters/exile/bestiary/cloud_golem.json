@@ -2,7 +2,7 @@
   "entity": "legendary_monsters:cloud_golem",
   "kind": "boss",
   "act": 3,
-  "level": 20,
+  "level": 200,
   "habitat": [
     "legendary_monsters:cloudy_temple"
   ],

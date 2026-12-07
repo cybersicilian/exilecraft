@@ -311,7 +311,8 @@ public final class TownShop {
         Item item = goods(commodity).orElseThrow();
         int stack = item.getDefaultMaxStackSize();
         Optional<ShopLots.Lot> lot = side == ShopLots.Side.SELLS
-                ? ShopLots.sells(s.market, c, s.target(c), stack, markup)
+                ? ShopLots.sells(s.market, c, s.target(c), stack, markup,
+                        com.cybersicilian.exile_commons.economy.TownWants.reserve(s, c))
                 : ShopLots.buys(s.market, c, s.target(c), stack);
         lot.ifPresent(l -> {
             MerchantOffer o = offerFor(l, item);

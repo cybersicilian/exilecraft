@@ -2,7 +2,7 @@
   "entity": "tconstruct:ender_slime",
   "kind": "critter",
   "act": 8,
-  "level": 40,
+  "level": 400,
   "habitat": [
     "#minecraft:is_end",
     "tconstruct:end_slime_island"

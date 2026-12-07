@@ -7,6 +7,15 @@
   "icon": "minecraft:flint",
   "background": "exile_core:textures/gui/advancements/backgrounds/landfall.png",
   "sequence": true,
+  "signature": {
+    "node": "turning",
+    "type": "siting",
+    "challenge": "Put a water wheel in flowing water and run its shaft to a millstone: for the first time the work is done by the place you chose, not your hands.",
+    "keystones": [
+      "create:water_wheel",
+      "create:millstone"
+    ]
+  },
   "nodes": {
     "awake": {
       "pillar": "survive",

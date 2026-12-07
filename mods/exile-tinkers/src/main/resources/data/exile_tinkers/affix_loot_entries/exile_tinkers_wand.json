@@ -1,0 +1,26 @@
+{
+  "type": "apotheosis:affix_loot_entry",
+  "stack": {
+    "id": "exile_tinkers:wand",
+    "components": {
+      "exile_tinkers:found_deck": {}
+    }
+  },
+  "weights": {
+    "haven": {
+      "weight": 10
+    },
+    "frontier": {
+      "weight": 15
+    },
+    "ascent": {
+      "weight": 15
+    },
+    "summit": {
+      "weight": 10
+    },
+    "pinnacle": {
+      "weight": 5
+    }
+  }
+}

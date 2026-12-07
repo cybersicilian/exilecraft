@@ -2,7 +2,7 @@
   "entity": "alexsmobs:crimson_mosquito",
   "kind": "monster",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "minecraft:crimson_forest"
   ],

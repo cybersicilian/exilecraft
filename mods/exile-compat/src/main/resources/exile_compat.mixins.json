@@ -40,7 +40,15 @@
     "dustydecorations.TextureRollMixin",
     "gravestone.DeathLikenessMixin",
     "gravestone.GraveNameMixin",
-    "names.ChosenNameMixin"
+    "names.ChosenNameMixin",
+    "snowundertrees.SnowBatchMixin",
+    "snowundertrees.SnowMeltBatchMixin",
+    "enhancedcelestials.LunarEventMemoMixin",
+    "witherreincarnated.AvoidEntityGoalAccess",
+    "witherreincarnated.AvoidWitherGateMixin",
+    "curios.ItemKeyCacheMixin",
+    "viaromana.SignWarpOffMixin",
+    "viaromana.ServerWarpOffMixin"
   ],
   "client": [
     "weather2.LeafColorMixin",
@@ -58,7 +66,8 @@
     "gravestone.ObituaryLikenessMixin",
     "gravestone.GraveSkullMixin",
     "names.ChosenNameScreensMixin",
-    "minetorio.NoHandCraftKeyMixin",
+    "minetorio.CutKeysMixin",
+    "minetorio.NoMinimapMixin",
     "minetorio.HiddenTabsMixin",
     "minetorio.KitTabsMixin"
   ],

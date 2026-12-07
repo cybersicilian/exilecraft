@@ -65,6 +65,8 @@ neoForge {
 
 // The GameTest server keeps its world between runs, so the second run found the Keeper already fallen and the
 // Archivist gone (#1022). It gets a world of its own (runServer's run/world is left alone), wiped before each run.
+// The wipe waits for the GameTest slot: game-slot.init.gradle takes it in an onlyIf, ahead of this doFirst, so a run
+// queued behind another in this checkout leaves the running world alone (#1750).
 neoForge.runs.gameTestServer.programArguments.addAll '--world', 'gametestworld'
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     doFirst { delete file('run/gametestworld') }
@@ -96,6 +98,16 @@ dependencies {
     localRuntime project(':exile-core')
     compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     localRuntime "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
+    // GeckoLib 4.9.5 (geckolib-neoforge-1.21.1), the pack's pin (pack/mods/geckolib.pw.toml): the bosses' animated
+    // models (docs/bosses/README.md § Models). Required.
+    implementation 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+    // Monster Expansion (our private port, mods/monster-expansion): the bosses' part hitboxes and their server pose
+    // player (boss/parts, #890). Required; the pack ships its jar like ours.
+    compileOnly project(':monster-expansion')
+    localRuntime project(':monster-expansion')
+    // Exile Ramps: the Wake Road climbs and falls on cart ramps, four long to a block (foundry/WakeRoad). Required.
+    compileOnly project(':exile-ramps')
+    localRuntime project(':exile-ramps')
 
     // Plain JUnit for logic with no Minecraft types in it (the room scan).
 }

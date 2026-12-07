@@ -159,14 +159,15 @@ The ways between the overworld and the underground are the two poles and the Out
 - **South: the Rising.** The Foundry sits at the centre, so its antipode is the whole rim of the disc. A sphere's
   south pole is one point, but on the map it is the full circle. The south pole is set **due south** (+z) on
   every layer's rim:
-  - In the overworld at (0, 10,000), in the Boundary Seas 19 blocks short of the pole. The Rising stands there as
-    a sea stack.
+  - In the overworld at (0, 9,876), in the Boundary Seas 143 blocks short of the pole. The Rising comes up there as
+    the bore of the **Stellar Cannon**, with the Vigil, Maserrinth's city of the dead, round it
+    ([stellar-cannon.md](stellar-cannon.md)). The lower mouths are the Cannon's barrel and breech.
   - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,489), Nether (0, 1,236),
     Core (0, 610).
 
   Each mouth leads up to the next layer's mouth (Ian's call 3), so an Act 4 player can cross 2,505 blocks of
   Undergarden and come up in the Outlands. The only thing stopping them is danger.
-  - *Default:* the stack's hatch opens from below first. Once someone has come up through it, it works both ways.
+  - *Default:* the hatch (the tompion, at the foot of the Cannon's bore) opens from below first. Once someone has come up through it, it works both ways.
     That keeps the Foundry Keeper as the only first way down.
 
 ## Going down
@@ -325,7 +326,9 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
 3. #1573 the Descent lands in the Undergarden; Undergarden portals never light. **Built** (15e1b7fb): Exile Frontier `foundry/Below`, landing at (0, 48, 0); `NetherPortalLockout` denies both Catalysts.
 4. #1574 layer seams: dig through a floor into the layer below. **Built** (01344283).
 5. #1575 the Core dimension and the crossing through the centre. **Built** (01344283).
-6. #1576 the Rising, the south-pole shaft with mouths in every layer.
+6. #1576 the Rising, the south-pole shaft with mouths in every layer. The overworld's mouth is **built** as the
+   Stellar Cannon's muzzle and the Vigil (2026-12-03, [stellar-cannon.md](stellar-cannon.md)); the lower mouths and
+   the crossings are not.
 7. #1577 realm portals and the ziggurat's Egress on Exile Portals.
 
 #1573, #1574, #1575 and #1576 work with plain teleports before #1572 lands, and become see-through when it does. Their GameTests are written but not yet run. Follow-ups: #1592 seam art, #1593 cutting the Catalysts from the ledger, #1594 the Slag Regent's Forge on the Nether's polar axis.
@@ -354,7 +357,9 @@ Ian's, 2026-12-01:
 Defaults applied:
 
 - a. The south pole is due south (+z) on every rim (for the Rising; a ship crosses the overworld's pole anywhere).
-- b. The Rising is a sea stack in the Boundary Seas at (0, 10,000), 19 blocks short of the pole.
+- b. The Rising is a sea stack in the Boundary Seas at (0, 10,000), 19 blocks short of the pole. *Superseded*
+  (Ian, 2026-12-03): the Rising is the Stellar Cannon, its muzzle at (0, 9,876) with the Vigil round it
+  ([stellar-cannon.md](stellar-cannon.md)).
 - c. The overworld hatch opens from below first.
 - d. Seams open anywhere a floor is dug through, with the scales above. Seam rock takes an Act 4 pick in the
   Undergarden and an endgame pick in the Nether.

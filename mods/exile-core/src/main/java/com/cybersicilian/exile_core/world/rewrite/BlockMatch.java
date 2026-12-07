@@ -18,10 +18,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * Blocks named in data by id or by tag ({@code "#ns:path"}), one name or a list. A name that isn't registered matches
  * nothing, so a file may name blocks of mods the pack later drops.
  */
-record BlockMatch(Set<Block> blocks, List<TagKey<Block>> tags) implements Predicate<BlockState> {
-    static final BlockMatch NONE = new BlockMatch(Set.of(), List.of());
+public record BlockMatch(Set<Block> blocks, List<TagKey<Block>> tags) implements Predicate<BlockState> {
+    public static final BlockMatch NONE = new BlockMatch(Set.of(), List.of());
 
-    static BlockMatch parse(JsonElement json) {
+    public static BlockMatch parse(JsonElement json) {
         Set<Block> blocks = new HashSet<>();
         List<TagKey<Block>> tags = new ArrayList<>();
         List<JsonElement> names = new ArrayList<>();
@@ -39,7 +39,7 @@ record BlockMatch(Set<Block> blocks, List<TagKey<Block>> tags) implements Predic
     }
 
     /** The registered block of that id; air and unknown ids are empty. */
-    static java.util.Optional<Block> block(String id) {
+    public static java.util.Optional<Block> block(String id) {
         ResourceLocation rl = ResourceLocation.tryParse(id);
         if (rl == null) return java.util.Optional.empty();
         return BuiltInRegistries.BLOCK.getOptional(rl).filter(b -> b != Blocks.AIR);

@@ -43,12 +43,6 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
     static final ResourceLocation CELL_OWNED = ResourceLocation.fromNamespaceAndPath("exile_core", "block/stump_cell_owned");
     static final ResourceLocation CELL_BARE = ResourceLocation.fromNamespaceAndPath("exile_core", "block/stump_cell_bare");
     private final ItemRenderer items;
-    /**
-     * Blocks within which the shelf and the items laid on the grid are drawn. Past it they are three pixels or less, and
-     * a workshop of benches drew hundreds of them a frame (Exilecraft FPS pass, 2 Dec); what is made, turning above the
-     * grid, shows to the block entity's full range.
-     */
-    private static final double DETAIL = 24;
     /** Length of the lift-and-merge tween, in ticks; the merge takes the first {@link #MERGE} of it, the pop the rest. */
     private static final float CRAFT_TICKS = 12f, MERGE = 0.6f;
 
@@ -61,7 +55,33 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         ItemStack[] flying;
         ItemStack made = ItemStack.EMPTY;
         long start = -1;
+        /** Cell centres for this bench's kind, facing and size, {x, z} by row then column; rebuilt when one changes. */
+        float[] cells;
+        StationKind cellsKind;
+        Direction cellsFront;
+        int cellsSize;
+
+        float[] cells(StationKind kind, Direction front, int size) {
+            if (cells == null || cellsKind != kind || cellsFront != front || cellsSize != size) {
+                cells = new float[size * size * 2];
+                for (int r = 0; r < size; r++) {
+                    for (int c = 0; c < size; c++) {
+                        float[] o = CraftingStumpBlock.cellCentre(kind, front, r, c);
+                        cells[(r * size + c) * 2] = o[0];
+                        cells[(r * size + c) * 2 + 1] = o[1];
+                    }
+                }
+                cellsKind = kind;
+                cellsFront = front;
+                cellsSize = size;
+            }
+            return cells;
+        }
     }
+
+    /** The cell art, resolved once per block-atlas stitch ({@link #forgetSprites}); null while it isn't in the pack. */
+    private static TextureAtlasSprite owned, bare;
+    private static boolean spritesResolved;
 
     private final Map<CraftingStumpBlockEntity, Memory> memory = new WeakHashMap<>();
 
@@ -73,30 +93,33 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         BlockState state = be.getBlockState();
         if (!state.hasProperty(CraftingStumpBlock.FACING)) return;
         Direction front = state.getValue(CraftingStumpBlock.FACING);
-        boolean near = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
-                .closerThan(be.getBlockPos().getCenter(), DETAIL);
+        // the shelf and the items laid on the grid are drawn within PartRenderer.DETAIL (a workshop of benches drew
+        // hundreds of them a frame, FPS pass 2 Dec); what is made, turning above the grid, shows to the full range
+        boolean near = PartRenderer.near(be);
         if (near) PartRenderer.shows(be, pose, buffers, light);
         StationKind kind = be.kind();
         int size = be.size();
         float y = kind.top() + 0.002f, half = kind.cell() / 2 - INSET * kind.cell() * 4;
         float itemScale = 0.22f * kind.cell() * 4;
+        Memory mem = memory(be);
+        float[] o = mem.cells(kind, front, size);
 
-        TextureAtlasSprite owned = sprite(CELL_OWNED), bare = sprite(CELL_BARE);
+        resolveSprites();
         Matrix4f m = pose.last().pose();
         if (owned != null && bare != null) {
             VertexConsumer vc = buffers.getBuffer(RenderType.translucent());
             for (int r = 0; r < size; r++) {
                 for (int c = 0; c < size; c++) {
-                    float[] o = CraftingStumpBlock.cellCentre(kind, front, r, c);
-                    texturedQuad(vc, pose.last(), 0.5f + o[0], 0.5f + o[1], half, y, be.owns(r, c) ? owned : bare, light);
+                    int i = (r * size + c) * 2;
+                    texturedQuad(vc, pose.last(), 0.5f + o[i], 0.5f + o[i + 1], half, y, be.owns(r, c) ? owned : bare, light);
                 }
             }
         } else {
             VertexConsumer vc = buffers.getBuffer(RenderType.debugQuads());
             for (int r = 0; r < size; r++) {
                 for (int c = 0; c < size; c++) {
-                    float[] o = CraftingStumpBlock.cellCentre(kind, front, r, c);
-                    quad(vc, m, 0.5f + o[0], 0.5f + o[1], half, y, be.owns(r, c) ? OWNED : BARE);
+                    int i = (r * size + c) * 2;
+                    quad(vc, m, 0.5f + o[i], 0.5f + o[i + 1], half, y, be.owns(r, c) ? OWNED : BARE);
                 }
             }
         }
@@ -107,9 +130,9 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
                 boolean ghost = stack.isEmpty();
                 if (ghost) stack = StumpGhost.at(be.getBlockPos(), r, c);   // the hovered rack card (#170)
                 if (stack.isEmpty()) continue;
-                float[] o = CraftingStumpBlock.cellCentre(kind, front, r, c);
+                int i = (r * size + c) * 2;
                 pose.pushPose();
-                pose.translate(0.5f + o[0], y + (ghost ? 0.06f : 0.01f), 0.5f + o[1]);
+                pose.translate(0.5f + o[i], y + (ghost ? 0.06f : 0.01f), 0.5f + o[i + 1]);
                 pose.mulPose(Axis.YP.rotationDegrees(180f - front.toYRot()));
                 pose.mulPose(Axis.XP.rotationDegrees(90f));
                 float scale = ghost ? itemScale * 0.73f : itemScale;
@@ -125,7 +148,7 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         boolean tweening = false;
         if (be.getLevel() != null) {
             float now = be.getLevel().getGameTime() + partialTick;
-            Memory mem = remember(be, (long) now);
+            remember(be, (long) now);
             if (mem.start >= 0) {
                 float t = (now - mem.start) / CRAFT_TICKS;
                 if (t >= 1f) mem.start = -1;
@@ -147,14 +170,20 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
     }
 
     /** Keeps last frame's grid and result; a new craft count starts the tween from them. */
-    private Memory remember(CraftingStumpBlockEntity be, long now) {
+    private Memory memory(CraftingStumpBlockEntity be) {
         Memory mem = memory.get(be);
-        boolean fresh = mem != null && now - mem.seen <= 3;
         if (mem == null) {
             mem = new Memory();
             mem.crafts = be.crafts();
+            mem.seen = Long.MIN_VALUE / 2;
             memory.put(be, mem);
         }
+        return mem;
+    }
+
+    private Memory remember(CraftingStumpBlockEntity be, long now) {
+        Memory mem = memory(be);
+        boolean fresh = now - mem.seen <= 3;
         if (be.crafts() != mem.crafts) {
             if (fresh) {
                 mem.flying = mem.grid.clone();
@@ -178,6 +207,7 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
                        MultiBufferSource buffers, int light, int overlay) {
         StationKind kind = be.kind();
         int size = be.size();
+        float[] o = mem.cells(kind, front, size);
         float tx = 0.5f, ty = kind.top() + 0.4f, tz = 0.5f;
         if (t < MERGE && mem.flying != null) {
             float k = t / MERGE;
@@ -186,8 +216,8 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
                 for (int c = 0; c < size; c++) {
                     ItemStack stack = mem.flying[r * size + c];
                     if (stack == null || stack.isEmpty()) continue;
-                    float[] o = CraftingStumpBlock.cellCentre(kind, front, r, c);
-                    float sx = 0.5f + o[0], sz = 0.5f + o[1], sy = y + 0.01f;
+                    int i = (r * size + c) * 2;
+                    float sx = 0.5f + o[i], sz = 0.5f + o[i + 1], sy = y + 0.01f;
                     pose.pushPose();
                     pose.translate(sx + (tx - sx) * e, sy + (ty - sy) * e + 0.12f * (float) Math.sin(k * Math.PI), sz + (tz - sz) * e);
                     pose.mulPose(Axis.YP.rotationDegrees(180f - front.toYRot() + 90f * e));
@@ -211,6 +241,19 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         }
     }
 
+    /** Called when the block atlas is stitched again (resource reload): the cell art is looked up afresh. */
+    static void forgetSprites() {
+        spritesResolved = false;
+        owned = bare = null;
+    }
+
+    private static void resolveSprites() {
+        if (spritesResolved) return;
+        owned = sprite(CELL_OWNED);
+        bare = sprite(CELL_BARE);
+        spritesResolved = true;
+    }
+
     /** The atlas sprite, or null while the art isn't in the resource pack yet. */
     private static TextureAtlasSprite sprite(ResourceLocation id) {
         TextureAtlasSprite s = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(id);
@@ -219,13 +262,16 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
 
     private static void texturedQuad(VertexConsumer vc, PoseStack.Pose pose, float cx, float cz, float half, float y,
                                      TextureAtlasSprite s, int light) {
-        Matrix4f m = pose.pose();
-        float[][] p = {{cx - half, cz - half, 0, 0}, {cx - half, cz + half, 0, 1}, {cx + half, cz + half, 1, 1}, {cx + half, cz - half, 1, 0}};
-        for (float[] v : p) {
-            vc.addVertex(m, v[0], y, v[1]).setColor(255, 255, 255, 255)
-                    .setUv(s.getU0() + (s.getU1() - s.getU0()) * v[2], s.getV0() + (s.getV1() - s.getV0()) * v[3])
-                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0, 1, 0);
-        }
+        float u0 = s.getU0(), u1 = s.getU1(), v0 = s.getV0(), v1 = s.getV1();
+        texturedVertex(vc, pose, cx - half, y, cz - half, u0, v0, light);
+        texturedVertex(vc, pose, cx - half, y, cz + half, u0, v1, light);
+        texturedVertex(vc, pose, cx + half, y, cz + half, u1, v1, light);
+        texturedVertex(vc, pose, cx + half, y, cz - half, u1, v0, light);
+    }
+
+    private static void texturedVertex(VertexConsumer vc, PoseStack.Pose pose, float x, float y, float z, float u, float v, int light) {
+        vc.addVertex(pose.pose(), x, y, z).setColor(255, 255, 255, 255).setUv(u, v)
+                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0, 1, 0);
     }
 
     private static void quad(VertexConsumer vc, Matrix4f m, float cx, float cz, float half, float y, int argb) {

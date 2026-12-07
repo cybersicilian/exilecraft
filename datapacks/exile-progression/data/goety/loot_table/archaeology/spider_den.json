@@ -8,7 +8,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "name": "minecraft:amethyst_shard",
           "weight": 20
         },
         {
@@ -22,9 +22,8 @@
           "weight": 20
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 20
         },
         {
@@ -39,19 +38,25 @@
         },
         {
           "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
+          "weight": 10
+        },
+        {
+          "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "name": "minecraft:name_tag",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:name_tag",
-          "weight": 10
+          "name": "create:andesite_alloy",
+          "weight": 7
         },
         {
           "type": "minecraft:tag",
@@ -63,11 +68,6 @@
           "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
-          "weight": 7
-        },
-        {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
           "weight": 7
         },
         {
@@ -80,9 +80,8 @@
           "weight": 7
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 7
         },
         {
@@ -92,7 +91,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/copper",
+          "name": "c:nuggets/copper",
           "expand": true,
           "weight": 5
         },

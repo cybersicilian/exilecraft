@@ -29,6 +29,7 @@ public final class AlchemyClient {
     public static void init(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerBlockEntityRenderer(AlchemyRegistry.CAULDRON_BE.get(), ctx -> new CauldronMapRenderer()));
+        BaseFluids.init();
         modBus.addListener(BrewBottles::register);
         MotionClient.init();
         modBus.addListener(AlchemyClient::brine);

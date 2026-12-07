@@ -1,5 +1,5 @@
 {
-  "_note": "Tailoring's hand and machine steps (#99): barking a raw hide on the stump is tanning's first step (2 per craft, in place of the stump's own XP); Create taking wool apart for string (milling, crushing) or washing it white (splashing) is spinning, so a machine's first run of those recipes pays Tailoring, not Engineering (compat/MachineBuilding). Drying the barked hide to leather pays at the rack (act_xp exile_core:tan); weaving at the loom (minecraft:loom).",
+  "_note": "Tailoring's hand and machine steps (#99): barking a raw hide on the stump is tanning's first step (2 per craft, in place of the stump's own XP); Create taking wool apart for string (milling, crushing) or washing it white (splashing) is spinning, so a machine's first run of those recipes pays Tailoring, not Engineering (compat/MachineBuilding). Drying the barked hide to leather pays at the rack (act_xp exile_core:tan); weaving banners at the loom table's sides (the act minecraft:loom, #2413).",
   "skill": "tailoring",
   "xp": 2,
   "recipes": [

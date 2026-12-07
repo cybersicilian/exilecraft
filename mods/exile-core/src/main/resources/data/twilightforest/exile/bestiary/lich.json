@@ -2,7 +2,7 @@
   "entity": "twilightforest:lich",
   "kind": "boss",
   "act": 4,
-  "level": 30,
+  "level": 300,
   "habitat": [
     "twilightforest:lich_tower"
   ],

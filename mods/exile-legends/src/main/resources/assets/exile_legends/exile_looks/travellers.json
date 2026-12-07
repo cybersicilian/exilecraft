@@ -17,6 +17,10 @@
         "tint": "#684a38"
        },
        {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
         "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
        }
       ]

@@ -75,6 +75,7 @@ final class PlanTool {
             } else if (button == 0) {
                 picked = blocks.get(cell).equals(picked) ? null : blocks.get(cell);
                 screen.input.armed = null;
+                screen.districts.drop();
             }
             return true;
         }

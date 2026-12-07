@@ -212,6 +212,15 @@
             {"from": "chemlib:elements", "via": "material", "what": "what it isolates are ChemLib's elements and compounds (sulfur, quicklime, the salts)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Chemistry"},
             {"from": "exile_core:stations", "via": "gate", "what": "its pieces are made on the crafting stump"}
+          ]},
+        "belt_pulleys": {"name": "The one belt's grades: drive pulley, beam pulley, Lumen Lens", "pillar": "store", "act": 3,
+          "role": "Graded upgrades on Create's belt, up the power ladder (docs/plans/one-belt.md, #2369): the drive pulley drives a belt from a wire with speed control (Act 3), the beam pulley from a laser where no wire reaches (Act 7), the Lumen Lens carries anything through open space (Act 9).",
+          "gap": "#2383",
+          "takes": [
+            {"from": "create:logistics", "via": "host", "what": "fitted to a Create belt in place of an end pulley"},
+            {"from": "create:processing", "via": "material", "what": "brass and Create's casing"},
+            {"from": "createaddition:power", "via": "power", "what": "the drive pulley's wire (Act 3)"},
+            {"from": "oritech:machines", "via": "power", "what": "the beam pulley's laser and the Lumen Lens's superconductor (Acts 7-9)", "optional": true}
           ]}
       }
     },

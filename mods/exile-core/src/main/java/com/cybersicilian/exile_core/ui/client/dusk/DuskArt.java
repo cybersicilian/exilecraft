@@ -63,6 +63,11 @@ public final class DuskArt {
     /** A bar on its dark backing (one pixel out on each side), filled from the left, or from the right when mirrored. */
     public static void bar(GuiGraphics g, int x, int y, int w, int h, float fraction, int rgb, boolean mirrored) {
         g.fill(x - 1, y - 1, x + w + 1, y + h + 1, argb(0x0A0705, 190));
+        barFill(g, x, y, w, h, fraction, rgb, mirrored);
+    }
+
+    /** A bar's fill alone, lit along its top and shaded along its bottom, for drawing one fill over another. */
+    public static void barFill(GuiGraphics g, int x, int y, int w, int h, float fraction, int rgb, boolean mirrored) {
         int n = Math.round(w * Mth.clamp(fraction, 0f, 1f));
         if (n == 0) return;
         int bx = mirrored ? x + w - n : x;

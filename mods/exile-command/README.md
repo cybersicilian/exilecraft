@@ -36,6 +36,9 @@ player opens a tactical view and directs their townspeople anywhere the post can
   | Ctrl+1-9 / 1-9 | Make or refill the town's squad N from the selection / select squad N in sight (twice quickly: look at it) |
   | Right click an in crate | With one squad selected: that Work Crate (chalked "in") becomes the squad's supply |
   | . / Ctrl+A | Select the next idle unit and look at it / select every unit in sight |
+  | Left click a turret | Its card (#1924), over the turret: rounds in reach, whom it shoots first (click steps on, right-click back: invaders, nearest, fliers, strongest), its lamp (click to hold fire) and the feed barrel (click: haulers keep its crate in rounds or leave it). Esc shuts it |
+  | G, or the strategy bar | The guard posts layer (#1923). The bar, bottom left, also toggles the town edge (T) and weak points (L) and shows guards on watch / wanted, posts manned / set, and the town's safety |
+  | The stand on the strategy bar | The posts tool: click the ground or a wall top to set a guard post, click a post to pick it, shift-click to lengthen its beat, right-click a post to take it up (the picked one with a beat: stand still), Esc to put the tool down |
   | Tab | The roster |
   | Esc | Cancel an armed A, P, F or B, else leave |
 

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_tinkers:block/iron_anvil",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "exile_tinkers:block/iron_anvil",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "exile_tinkers:block/iron_anvil"
+    },
+    "facing=west": {
+      "model": "exile_tinkers:block/iron_anvil",
+      "y": 90
+    }
+  }
+}

@@ -20,9 +20,12 @@ import net.minecraft.world.level.Level;
 /**
  * A bandage or a splint (Design tab: The body, "Treated by"). No screen: hold use to dress the part that most needs
  * it, or use it on a friend to dress theirs. Treating trains nothing; making it trains its own skill.
+ * <p>Warding's <b>Splint Self</b> puts your own splint on in half the time; its <b>Field Surgeon</b> dresses a second
+ * part of an ally's in the same go (#2421).
  */
 public final class TreatmentItem extends Item {
     private static final int USE_TICKS = 40;
+    public static final String SPLINT_SELF = "warding.splint_self", FIELD_SURGEON = "warding.field_surgeon";
     private final Treatment treatment;
 
     public TreatmentItem(Properties properties, Treatment treatment) {
@@ -38,7 +41,11 @@ public final class TreatmentItem extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity) { return USE_TICKS; }
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+        boolean quick = treatment == Treatment.SPLINT && entity instanceof ServerPlayer p
+                && com.cybersicilian.exile_core.skills.ExileSkills.has(p, SPLINT_SELF);
+        return quick ? USE_TICKS / 2 : USE_TICKS;
+    }
 
     @Override
     public UseAnim getUseAnimation(ItemStack stack) { return UseAnim.BOW; }
@@ -64,6 +71,7 @@ public final class TreatmentItem extends Item {
         }
         ExileHints.fire(healer, "exile_core:limb_treated", stack);   // the progression's "Patched up"
         stack.consume(1, healer);
+        if (healer != patient && com.cybersicilian.exile_core.skills.ExileSkills.has(healer, FIELD_SURGEON)) ExileBody.treatNeediest(patient, treatment);
         // the wrap goes on: a soft cloth sound; the part shows bandaged or splinted on the patient's body figure
         patient.level().playSound(null, patient.blockPosition(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(),
                 net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.2f);

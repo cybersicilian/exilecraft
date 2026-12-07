@@ -19,11 +19,24 @@ class LevelBandsTest {
     }
 
     @Test
-    void theMostSpecificMatchWins() {
+    void thePlaceComesBeforeTheCreature() {
         assertEquals(36, at(aether, Set.of("aether:the_aether", "aether:zephyr")).min());
-        assertEquals(45, at(aether, Set.of("aether:the_aether", "aether:silver_dungeon", "aether:valkyrie")).min());
-        assertEquals(55, at(aether, Set.of("aether:the_aether", "aether:silver_dungeon", "aether:fire_minion")).min());
+        assertEquals(36, at(aether, Set.of("aether:the_aether", "aether:fire_minion")).min());
+        assertEquals(55, at(aether, Set.of("minecraft:overworld", "aether:fire_minion")).min());
         assertNull(at(aether, Set.of("minecraft:overworld")));
+    }
+
+    @Test
+    void aStructureIsAFloor() {
+        assertEquals(45, at(aether, Set.of("aether:the_aether", "aether:silver_dungeon", "aether:valkyrie")).min());
+        List<Band> rings = List.of(
+                new Band(Scope.RING, "hardlands", 35, 55),
+                new Band(Scope.RING, "wake", 1, 6),
+                new Band(Scope.STRUCTURE, "minecraft:village_plains", 1, 5),
+                new Band(Scope.DIMENSION, "minecraft:overworld", 1, 5));
+        assertEquals(35, at(rings, Set.of("hardlands", "minecraft:village_plains", "minecraft:overworld")).min());
+        assertEquals(1, at(rings, Set.of("wake", "minecraft:village_plains", "minecraft:overworld")).min());
+        assertEquals(1, at(rings, Set.of("minecraft:overworld")).min());
     }
 
     @Test
@@ -40,8 +53,8 @@ class LevelBandsTest {
     @Test
     void anActNamesItsBand() {
         Band b = Band.ofAct(Scope.BIOME, "#minecraft:is_ocean", 5);
-        assertEquals(36, b.min());
-        assertEquals(45, b.max());
+        assertEquals(360, b.min());
+        assertEquals(450, b.max());
     }
 
     @Test

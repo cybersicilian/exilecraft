@@ -64,18 +64,21 @@ public final class LookKitLoader extends SimplePreparableReloadListener<LookKit>
                 palettes,
                 list(json, "slots", o -> new LookKit.Slot(str(o, "id"), str(o, "name"), str(o, "palette"), str(o, "follows"),
                         flag(o, "required"), o.get("slender").getAsInt(), o.get("broad").getAsInt(), o.get("z").getAsInt(),
-                        str(o, "view"))),
+                        str(o, "view"), o.has("firm") ? o.get("firm").getAsInt() : 0)),
                 list(json, "parts", o -> new LookKit.Part(str(o, "id"), str(o, "name"), str(o, "slot"), strings(o, "species"),
-                        list(o, "layers", LookKitLoader::layer), o.has("shape") ? shape(o.getAsJsonObject("shape")) : null)),
+                        list(o, "layers", LookKitLoader::layer), o.has("shape") ? shape(o.getAsJsonObject("shape")) : null,
+                        o.has("build") ? build(o.getAsJsonObject("build")) : null)),
                 str(json, "iris"), list(json, "forms", LookKitLoader::form));
     }
 
     private static Form form(JsonObject o) {
         Map<String, String> features = new LinkedHashMap<>();
         if (o.has("features")) o.getAsJsonObject("features").entrySet().forEach(e -> features.put(e.getKey(), e.getValue().getAsString()));
-        JsonObject b = o.getAsJsonObject("build");
-        return new Form(str(o, "species"), new Build(scale(b, "head"), scale(b, "body"), scale(b, "arms"), scale(b, "legs")),
-                features, strings(o, "bare"));
+        return new Form(str(o, "species"), build(o.getAsJsonObject("build")), features, strings(o, "bare"));
+    }
+
+    private static Build build(JsonObject b) {
+        return new Build(scale(b, "head"), scale(b, "body"), scale(b, "arms"), scale(b, "legs"));
     }
 
     private static Build.Scale scale(JsonObject build, String part) {

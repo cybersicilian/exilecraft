@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlock;
+import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlockEntity;
 import com.cybersicilian.exile_frontier.mixin.ChunkAccessAccessor;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_core.world.DropFreeBuild;
@@ -8,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -95,6 +98,7 @@ public final class FoundryBuilder {
 
         List<CryoData.Pod> pods = new WakeHall(this).build(surface);
         new WakeLibrary(this).build(surface); // the antechamber in front of its door, where the guides are kept
+        new WakeLodge(this).build(surface); // the residential wing, where rescued people lodge until placed
         WakeGround.grade(this, surface); // banked down to the land or cut back to it, on a slope, not sheer
         spawn = new BlockPos(0, surface + 1, 5);
         Style forge = new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
@@ -189,7 +193,7 @@ public final class FoundryBuilder {
         // and the chunk logs a failed block entity load when it saves (#93). A live block entity is removed by
         // setBlock as usual.
         ((ChunkAccessAccessor) level.getChunkAt(pos)).exileFrontier$pendingBlockEntities().remove(pos);
-        level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+        level.setBlock(pos, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(state), Block.UPDATE_CLIENTS);   // pack stations, never vanilla work blocks (#2417)
     }
 
     void set(int x, int y, int z, Block block) {
@@ -197,7 +201,12 @@ public final class FoundryBuilder {
     }
 
     void mix(int x, int y, int z, FoundryPalette.Mix mix) {
-        set(x, y, z, mix.pick(seed, x, y, z));
+        set(x, y, z, pick(mix, x, y, z));
+    }
+
+    /** What {@link #mix} would set at a spot, without setting it. */
+    BlockState pick(FoundryPalette.Mix mix, int x, int y, int z) {
+        return mix.pick(seed, x, y, z);
     }
 
     boolean chance(int x, int y, int z, int inN) {
@@ -463,6 +472,14 @@ public final class FoundryBuilder {
         for (int[] p : new int[][]{{2, 2}, {-2, -2}, {2, -2}, {-2, 2}}) {
             below.setBlock(at.offset(p[0], 4, p[1]), Blocks.CHAIN.defaultBlockState(), Block.UPDATE_CLIENTS);
             below.setBlock(at.offset(p[0], 3, p[1]), hanging(Blocks.SOUL_LANTERN), Block.UPDATE_CLIENTS);
+        }
+        // The Slag Regent's omen by the south wall, facing the arrival: the boss called in the Nether below, on the
+        // column this landing stands over (docs/bosses/README.md § Boss omens, #2041).
+        BlockPos omen = at.offset(0, 0, 2);
+        below.setBlock(omen, FrontierRegistries.BOSS_OMEN.get().defaultBlockState()
+                .setValue(BossOmenBlock.FACING, Direction.NORTH), Block.UPDATE_CLIENTS);
+        if (below.getBlockEntity(omen) instanceof BossOmenBlockEntity shown) {
+            shown.show(FrontierRegistries.SLAG_REGENT.get(), Vec3i.ZERO);
         }
     }
 

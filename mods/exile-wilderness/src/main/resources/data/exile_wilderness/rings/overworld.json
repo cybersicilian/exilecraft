@@ -32,12 +32,12 @@
       "exile_wilderness:blackmoss_fen": "minecraft:swamp",
       "exile_wilderness:heathmoor": "minecraft:windswept_hills",
       "exile_wilderness:fogwood": "minecraft:taiga",
-      "exile_wilderness:banded_scarps": "minecraft:badlands",
-      "exile_wilderness:saltcrust_flats": "minecraft:desert",
+      "exile_wilderness:banded_scarps": "minecraft:savanna_plateau",
+      "exile_wilderness:saltcrust_flats": "terralith:steppe",
       "exile_wilderness:sinkwater_karst": "minecraft:jungle",
-      "exile_wilderness:stormglass_erg": "minecraft:desert",
-      "exile_wilderness:smokewater_hollows": "minecraft:snowy_taiga",
-      "exile_wilderness:tusk_steppe": "minecraft:snowy_plains",
+      "exile_wilderness:stormglass_erg": "minecraft:savanna_plateau",
+      "exile_wilderness:smokewater_hollows": "minecraft:taiga",
+      "exile_wilderness:tusk_steppe": "terralith:steppe",
       "exile_wilderness:stonewood_barrens": "minecraft:wooded_badlands",
       "exile_wilderness:barrier_reef": "minecraft:warm_ocean"
     }

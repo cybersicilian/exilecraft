@@ -2,7 +2,7 @@
   "entity": "goety:warlock",
   "kind": "monster",
   "act": 5,
-  "level": 42,
+  "level": 420,
   "habitat": [
     "goety:mangrove_tower"
   ],

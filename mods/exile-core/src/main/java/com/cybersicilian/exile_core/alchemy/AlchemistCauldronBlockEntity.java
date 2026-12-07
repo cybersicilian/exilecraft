@@ -288,24 +288,35 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             RememberedBrews.brewed(player, c);   // #1220: never steered twice
             xpPaid = true;
         }
+        int charges = brew.kind() == BrewKind.FLASK ? AlchemyPlayers.flaskCharges(player, baseCharges(brew)) : 0;
+        ItemStack out = vessel(brew, c.map().id(), charges, seed + vialsLeft);
+        vialsLeft--;
+        if (vialsLeft <= 0) reset();
+        else changed();
+        return out;
+    }
+
+    /** A flask's charges before the brewer's perks: its first effect's, else 3. */
+    static int baseCharges(AlchemyBrew brew) {
+        AlchemyTables.EffectSpec spec = AlchemyTables.effect(brew.effects().get(0).id());
+        return spec == null ? 3 : spec.charges();
+    }
+
+    /**
+     * One filled vessel of {@code brew} from a pot of base {@code mapId}: a vial, a coating vial, or a flask holding
+     * {@code charges}. The cauldron's bottling and the basin's ({@link BasinBrews}) both fill through here.
+     */
+    static ItemStack vessel(AlchemyBrew brew, String mapId, int charges, long seed) {
         List<AlchemyComponents.BrewEffect> effects = new ArrayList<>();
         for (AlchemyBrew.Effect e : brew.effects()) effects.add(new AlchemyComponents.BrewEffect(e.id(), e.grade(), (float) e.accuracy()));
-        int charges = 0;
-        if (brew.kind() == BrewKind.FLASK) {
-            AlchemyTables.EffectSpec spec = AlchemyTables.effect(brew.effects().get(0).id());
-            charges = AlchemyPlayers.flaskCharges(player, spec == null ? 3 : spec.charges());
-        }
-        AlchemyComponents.Brew data = new AlchemyComponents.Brew(brew.kind().id(), c.map().id(), effects, brew.sludge(),
-                brew.masterwork(), List.of(), charges, charges, seed + vialsLeft, (float) brew.lasting());
+        AlchemyComponents.Brew data = new AlchemyComponents.Brew(brew.kind().id(), mapId, effects, brew.sludge(),
+                brew.masterwork(), List.of(), charges, charges, seed, (float) brew.lasting());
         ItemStack out = new ItemStack(switch (brew.kind()) {
             case FLASK -> AlchemyRegistry.FLASK.get();
             case DRAUGHT -> AlchemyRegistry.DRAUGHT.get();
             case COATING -> AlchemyRegistry.COATING_VIAL.get();
         });
         out.set(AlchemyRegistry.BREW.get(), data);
-        vialsLeft--;
-        if (vialsLeft <= 0) reset();
-        else changed();
         return out;
     }
 
@@ -480,7 +491,10 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         v.putBoolean("bottling", bottling());
         v.putInt("heat", c.heatProgress());
         v.putInt("pumps", AlchemyEffects.CFG.heatPumps());
-        if (AlchemySkill.previewsPath(viewerLevel)) v.put("path", points(c.pendingPath()));
+        boolean preview = AlchemySkill.previewsPath(viewerLevel);
+        v.putBoolean("preview", preview);
+        v.putFloat("stir", (float) c.brewer().stirStep(AlchemyEffects.CFG));
+        if (preview) v.put("path", points(c.pendingPath()));
         List<Integer> nodes = new ArrayList<>();
         ListTag nodeIds = new ListTag();
         for (AlchemyMap.Node n : map.nodes()) {

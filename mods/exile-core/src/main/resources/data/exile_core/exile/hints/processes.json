@@ -1,5 +1,11 @@
 {
   "_note": "Diegetic processes met in the world (docs/feedback.md, \"How a process is taught\"): each stands as a card by its thing the first time, and is kept in the Diary. Blocks on `look` (crosshair first rests on it); world boards on exile_core:board, fired when one first stands up (RecipeRack, WorkshopRack, StockpileView).",
+  "drawn_vehicle": {
+    "trigger": "look_entity",
+    "match": "exile_core:wheelbarrow|astikorcartsredux:hand_cart|astikorcartsredux:supply_cart|astikorcartsredux:animal_cart|astikorcartsredux:plow|astikorcartsredux:seed_drill",
+    "text": "exile_core.hint.process.drawn_vehicle",
+    "tooltip": true
+  },
   "board_rack": {
     "trigger": "exile_core:board",
     "match": "rack",
@@ -24,6 +30,36 @@
     "text": "exile_core.hint.process.prep_table",
     "tooltip": true
   },
+  "feeding_trough": {
+    "trigger": "look",
+    "match": "animal_feeding_trough:feeding_trough",
+    "text": "exile_core.hint.process.feeding_trough",
+    "tooltip": true
+  },
+  "grow_room": {
+    "trigger": "exile_core:grow_room",
+    "match": "*",
+    "text": "exile_core.hint.process.grow_room",
+    "tooltip": true
+  },
+  "pickling": {
+    "trigger": "look",
+    "match": "exile_core:crock|exile_core:pickling_crock",
+    "text": "exile_core.hint.process.pickling",
+    "tooltip": true
+  },
+  "larder": {
+    "trigger": "look",
+    "match": "exile_core:larder",
+    "text": "exile_core.hint.process.larder",
+    "tooltip": true
+  },
+  "curing_chamber": {
+    "trigger": "look",
+    "match": "formed:exile_core:curing_chamber",
+    "text": "exile_core.hint.process.curing_chamber",
+    "tooltip": true
+  },
   "workshop_table": {
     "trigger": "look",
     "match": "exile_core:chemists_bench",
@@ -32,26 +68,21 @@
   },
   "appliance": {
     "trigger": "look",
-    "match": "exile_core:leaching_tub|exile_core:roasting_hearth|exile_core:retort|exile_core:cupel_hearth",
+    "match": "exile_core:leaching_tub|exile_core:roasting_hearth|exile_core:retort|exile_core:cupel_hearth|exile_core:electrolysis_cell",
     "text": "exile_core.hint.process.appliance",
+    "tooltip": true
+  },
+  "flame_test": {
+    "trigger": "look",
+    "match": "#exile_core:workshop/lab/hearth",
+    "text": "exile_core.hint.process.flame_test",
+    "order": 1,
     "tooltip": true
   },
   "cooks_table": {
     "trigger": "look",
     "match": "exile_core:cooks_table",
     "text": "exile_core.hint.process.cooks_table",
-    "tooltip": true
-  },
-  "fletching_table": {
-    "trigger": "look",
-    "match": "minecraft:fletching_table",
-    "text": "exile_core.hint.process.fletching_table",
-    "tooltip": true
-  },
-  "grindstone": {
-    "trigger": "look",
-    "match": "minecraft:grindstone",
-    "text": "exile_core.hint.process.grindstone",
     "tooltip": true
   },
   "crucible": {
@@ -112,6 +143,12 @@
     "trigger": "look",
     "match": "exile_tinkers:gunsmith_vise",
     "text": "exile_core.hint.process.vise",
+    "tooltip": true
+  },
+  "listening_shelf": {
+    "trigger": "look",
+    "match": "exile_core:listening_shelf",
+    "text": "exile_core.hint.process.listening_shelf",
     "tooltip": true
   }
 }

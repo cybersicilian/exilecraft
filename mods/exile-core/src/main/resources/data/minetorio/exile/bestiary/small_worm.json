@@ -2,7 +2,7 @@
   "entity": "minetorio:small_worm",
   "kind": "monster",
   "act": 5,
-  "level": 36,
+  "level": 360,
   "habitat": [
     "minecraft:overworld",
     "minetorio:biter_dimension"

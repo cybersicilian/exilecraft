@@ -510,11 +510,8 @@
     },
     {
       "id": "apothic_enchanting:apothic_enchanting_table",
-      "act": 3,
-      "change": "recipe",
-      "skill": "arcana",
-      "level": 15,
-      "station": "exile:arcana_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apothic_enchanting:basic_bookshelf",
@@ -835,11 +832,8 @@
     },
     {
       "id": "apothic_enchanting:raven_enchanting_table",
-      "act": 3,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 15,
-      "station": "exile:arcana_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apothic_enchanting:reforging_table",
@@ -1135,6 +1129,12 @@
       "id": "creategoggles:module_goggle_unit",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "exile_compat:multiblock_plan",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:acacia_crafting_stump",
@@ -1641,6 +1641,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:crank_sawmill",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:crimson_crafting_stump",
       "act": 4,
       "change": "keep"
@@ -1666,6 +1671,11 @@
       "change": "keep",
       "skill": "construction",
       "level": 1
+    },
+    {
+      "id": "exile_core:curing_chamber",
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "exile_core:cypress_crafting_stump",
@@ -1909,6 +1919,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:larder",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:leaching_tub",
       "act": 0,
       "change": "keep",
@@ -2048,6 +2063,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:parts_pouch",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:peach_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -2093,6 +2113,13 @@
       "id": "exile_core:pick_head_mould",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:pickling_crock",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1
     },
     {
       "id": "exile_core:pit_kiln",
@@ -2162,6 +2189,11 @@
     },
     {
       "id": "exile_core:salt_pan",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:sawhorse",
       "act": 0,
       "change": "keep"
     },
@@ -2608,6 +2640,13 @@
       "skill": "smithing"
     },
     {
+      "id": "exile_tinkers:iron_anvil",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
       "id": "exile_tinkers:kelpweave_blade",
       "act": 1,
       "change": "keep",
@@ -2950,6 +2989,14 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:saw",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:silkweave_bindings",
       "act": 1,
       "change": "keep",
@@ -2996,6 +3043,12 @@
       "skill": "smithing",
       "level": 1,
       "station": "tconstruct:tinker_station"
+    },
+    {
+      "id": "exile_tinkers:starsteel_ingot",
+      "act": 7,
+      "change": "keep",
+      "station": "tconstruct:casting_basin"
     },
     {
       "id": "exile_tinkers:steel_anvil",
@@ -3348,7 +3401,7 @@
       "id": "minecraft:bolt_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:bow",
@@ -3379,7 +3432,7 @@
       "id": "minecraft:coast_armor_trim_smithing_template",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:crossbow",
@@ -3440,7 +3493,7 @@
       "id": "minecraft:dune_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:elytra",
@@ -3451,7 +3504,7 @@
       "id": "minecraft:eye_armor_trim_smithing_template",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:fishing_rod",
@@ -3467,7 +3520,7 @@
       "id": "minecraft:flow_armor_trim_smithing_template",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:golden_axe",
@@ -3523,7 +3576,7 @@
       "id": "minecraft:host_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:iron_axe",
@@ -3659,25 +3712,25 @@
       "id": "minecraft:raiser_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:rib_armor_trim_smithing_template",
       "act": 4,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:sentry_armor_trim_smithing_template",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:shaper_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:shears",
@@ -3693,13 +3746,13 @@
       "id": "minecraft:silence_armor_trim_smithing_template",
       "act": 6,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:snout_armor_trim_smithing_template",
       "act": 5,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:spectral_arrow",
@@ -3710,7 +3763,7 @@
       "id": "minecraft:spire_armor_trim_smithing_template",
       "act": 8,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:stone_axe",
@@ -3741,7 +3794,7 @@
       "id": "minecraft:tide_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:tipped_arrow",
@@ -3762,25 +3815,25 @@
       "id": "minecraft:vex_armor_trim_smithing_template",
       "act": 2,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:ward_armor_trim_smithing_template",
       "act": 6,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:wayfinder_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:wild_armor_trim_smithing_template",
       "act": 3,
       "change": "keep",
-      "station": "minecraft:smithing_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "minecraft:wolf_armor",
@@ -4028,9 +4081,9 @@
       "id": "tconstruct:arrow",
       "act": 0,
       "change": "recipe",
-      "skill": "smithing",
+      "skill": "archery",
       "level": 1,
-      "station": "minecraft:fletching_table"
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "tconstruct:arrow_cast",

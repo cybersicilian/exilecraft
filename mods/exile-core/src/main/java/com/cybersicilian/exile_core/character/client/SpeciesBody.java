@@ -16,10 +16,33 @@ public final class SpeciesBody {
 
     private SpeciesBody() {}
 
-    /** The build an entity is drawn in; a human's for anything but a player's character. */
+    /** Who is being drawn by a renderer that knows their build (townsfolk), and that build: render thread only. */
+    private static LivingEntity drawing;
+    private static Build drawn = Build.HUMAN;
+
+    /**
+     * Draws {@code e} in {@code build}: what another mod's renderer calls round its own drawing, so that the body mixin
+     * shapes the model as for a player (exile-commons' FolkRenderer: a townsperson's species and physique).
+     */
+    public static void drawing(LivingEntity e, Build build, Runnable draw) {
+        LivingEntity was = drawing;
+        Build wasBuild = drawn;
+        drawing = e;
+        drawn = build;
+        try {
+            draw.run();
+        } finally {
+            drawing = was;
+            drawn = wasBuild;
+        }
+    }
+
+    /** The build an entity is drawn in: a player's character's, one being drawn by {@link #drawing}, or a human's. */
     public static Build of(LivingEntity e) {
+        if (e == drawing && e != null) return drawn;
         if (!(e instanceof AbstractClientPlayer p) || !p.hasData(Characters.DATA.get())) return Build.HUMAN;
-        return LookKitLoader.current().form(p.getData(Characters.DATA).species()).build();
+        var d = p.getData(Characters.DATA);
+        return LookKitLoader.current().build(d.species(), d.look());
     }
 
     /** Puts a model posed as a human's in a build: after the pose, before the overlays copy their parts. */

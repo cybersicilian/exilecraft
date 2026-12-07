@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "immersiveengineering:wire_shock", "required": false},
+    {"id": "light_bulb_addon_create_crafts_and__addions:electric_shock", "required": false},
+    {"id": "light_bulb_addon_create_crafts_and__addions:electric_fence", "required": false}
+  ]
+}

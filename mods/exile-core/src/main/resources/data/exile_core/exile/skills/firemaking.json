@@ -1,6 +1,7 @@
 {
   "skill": "firemaking",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Firemaking. Welcome to the cutting edge of 400,000 BC.",
   "trained_by": "lighting fires, campfires and torches by hand",
   "stations": "None",
@@ -10,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "firemaking.fuel_burned_fires",
-      "at99": 0.3,
-      "text": "less fuel burned by fires you lit"
-    },
-    {
-      "stat": "firemaking.healing_campfire_radius",
-      "at99": 0.5,
-      "text": "Healing Campfire radius around them"
+      "stat": "firemaking.igniter_wear",
+      "at99": 0.6,
+      "text": "chance a fire starter takes no wear",
+      "kind": "wear",
+      "items": "#exile_core:igniters"
     }
   ],
   "unlocks": [
@@ -47,31 +45,53 @@
           "id": "bank_the_fire",
           "name": "Bank the Fire",
           "text": "a banked campfire keeps its embers overnight and relights at a touch",
-          "level": 15
+          "level": 5,
+          "needs": "a campfire",
+          "how": "Put a campfire out with a shovel to bank it; for a day after, an empty hand lights it again."
         },
         {
           "id": "fire_walk",
           "name": "Fire Walk",
           "text": "cross fire and campfires without burning",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: you cross fire and campfires without burning.",
+          "effects": [
+            {
+              "kind": "harm",
+              "damage": "minecraft:in_fire",
+              "value": 1.0
+            },
+            {
+              "kind": "harm",
+              "damage": "minecraft:campfire",
+              "value": 1.0
+            }
+          ]
         },
         {
           "id": "firebreak",
           "name": "Firebreak",
           "text": "a fire you put out spreads no further, and its burnt blocks drop charcoal",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Put a fire out and it spreads no further, and its burnt blocks drop charcoal."
         },
         {
           "id": "ember_eyes",
           "name": "Ember Eyes",
           "text": "fires, furnaces and lava glow through walls within 16 blocks",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: fires, lit furnaces and campfires, and lava glint within 16 blocks, through walls."
         },
         {
           "id": "tame_the_blaze",
           "name": "Tame the Blaze",
           "text": "point at a spreading fire and it stops spreading",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Point at a spreading fire and it stops spreading."
         }
       ]
     }

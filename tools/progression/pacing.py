@@ -6,8 +6,9 @@
     python3 tools/progression/pacing.py check [--index DIR]
 
 report  Per act: the ledger's live rows (cut, hide and merge left out; blocks and the decor and weathering families too,
-        unless --all), per level of the act's skill span, and the acts that sit far below their neighbours (valleys)
-        or far above (crowds). Also writes nothing.
+        unless --all) and its verbs (distinct things to do: a row's "verb:" note, else its mod, kind and the last word
+        of its id, so one family of more resources counts once, #2371), each per level of the act's skill span, and
+        the acts whose verbs per level sit far below their neighbours' (valleys) or far above (crowds). Writes nothing.
 apply   Applies docs/progression/pacing.json: every selected ledger row moves to its move's act (act, level and the
         "Act N" and "<Skill> L" in its gate; notes gain "paced: <id>"), the named matrix subsystems' first act moves,
         and each move's keys are written as a soft recipe-skill rule (Exile Core's ReachRules: below the level a craft
@@ -49,8 +50,8 @@ LEDGER, MATRIX, MOVES = os.path.join(DOC, "ledger"), os.path.join(DOC, "matrix")
 KEYS = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile/recipe_skills/pacing")
 DATAPACKS = os.path.join(ROOT, "datapacks")
 RING_FILE = os.path.join(ROOT, "mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/structures.json")
-# Exile Core's Scaling.ACT_BANDS; the fauna family writes single-number bands as act * 10
-ACT_BANDS = [(1, 5), (5, 12), (12, 20), (20, 28), (28, 36), (36, 45), (45, 55), (55, 65), (65, 75), (75, 85), (85, 100)]
+# Exile Core's Scaling.ACT_BANDS; the fauna family writes single-number bands as act * 100 (to 999, #1835)
+ACT_BANDS = [(1, 50), (50, 120), (120, 200), (200, 280), (280, 360), (360, 450), (450, 550), (550, 650), (650, 750), (750, 850), (850, 999)]
 ACTS = range(11)
 HIDDEN = {"cut", "hide", "merge"}
 COSMETIC_FAMILIES = {"decor", "weathering"}
@@ -111,7 +112,7 @@ def repace(row, move, levels, to=None):
         gate = re.sub(rf"\b{skill} {old_level}\b", f"{skill} {levels[to]}", gate)
     a, b = ACT_BANDS[old_act], ACT_BANDS[to]
     gate = re.sub(rf"\blevel band {a[0]}-{a[1]}\b", f"level band {b[0]}-{b[1]}", gate)
-    gate = re.sub(rf"\blevel band {max(1, old_act * 10)}\b(?!-)", f"level band {max(1, to * 10)}", gate)
+    gate = re.sub(rf"\blevel band {min(999, max(1, old_act * 100))}\b(?!-)", f"level band {min(999, max(1, to * 100))}", gate)
     new["gate"] = gate
     tag = f"paced: {move['id']}"
     if tag not in row.get("notes", ""):
@@ -328,9 +329,23 @@ def plan(index=None):
     return out, summary
 
 
+VERB_NOTE = re.compile(r"\bverb:\s*([^;:]+)")
+
+
+def verb_key(r):
+    """What one row adds as a thing to do (#2371): its "verb:" note when it has one, else its mod, kind and the last
+    word of its id, so a family of more resources (Mystical Agriculture's 100-odd essences, seeds and crops; a wood's
+    planks) counts once per act instead of once per row."""
+    m = VERB_NOTE.search(r.get("notes", ""))
+    if m:
+        return ("verb", m.group(1).strip().lower())
+    path = r.get("item", "").split(":")[-1]
+    return (r.get("mod", ""), r.get("kind") or "item", path.rsplit("_", 1)[-1])
+
+
 def report(include_all):
     levels = act_levels()
-    per, fams = Counter(), defaultdict(Counter)
+    per, fams, verbs = Counter(), defaultdict(Counter), defaultdict(set)
     for fam, (header, lines) in ledger_lines().items():
         if not include_all and fam in COSMETIC_FAMILIES:
             continue
@@ -342,14 +357,17 @@ def report(include_all):
                 continue
             per[int(r["act"])] += 1
             fams[int(r["act"])][fam] += 1
-    print("act  rows  levels  rows/level  shape   biggest families")
+            verbs[int(r["act"])].add(verb_key(r))
+    print("act  rows  verbs  levels  rows/level  verbs/level  shape   biggest families")
+    print("(shape reads verbs per level: a family of more resources counts once; see verb_key)")
     for a in ACTS:
         span = (levels.get(a + 1, 100) - levels[a]) or 1
-        near = [per[b] for b in (a - 1, a + 1) if b in ACTS]
+        nv = len(verbs[a])
+        near = [len(verbs[b]) / ((levels.get(b + 1, 100) - levels[b]) or 1) for b in (a - 1, a + 1) if b in ACTS]
         mean = sum(near) / len(near)
-        shape = "valley" if per[a] < 0.5 * mean else "crowd" if per[a] > 2 * mean else ""
+        shape = "valley" if nv / span < 0.5 * mean else "crowd" if nv / span > 2 * mean else ""
         top = ", ".join(f"{f} {n}" for f, n in fams[a].most_common(3))
-        print(f"{a:>3} {per[a]:>5} {span:>7} {per[a] / span:>11.0f}  {shape:<7} {top}")
+        print(f"{a:>3} {per[a]:>5} {nv:>6} {span:>7} {per[a] / span:>11.0f} {nv / span:>12.1f}  {shape:<7} {top}")
 
 
 def main(argv):

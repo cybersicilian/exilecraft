@@ -1,0 +1,51 @@
+{
+  "_note": "The joinery's ladder (docs/crafting-stations.md): general crafting, so a tiered grid (Ian, 2026-12-03: \"the crafting grid can still be used, it's just for these artisinal processes, I want something else\"). A tier's ring is the grid side the bench works to; inlaid cells past it lie idle until the tier stands. Tier 2 is the same workbench in its dedicated workroom with a carpenter's table at hand (Chipped's; the vanilla grindstone is cut, #2415); the grand assembly table works as tier 3 until a Create press and deployer touch it (#723's multiblock cap). Parts are kinds of the joinery workshop domain (tags exile_core:workshop/joinery/<kind>); the workroom is exile_core:workroom/joinery.",
+  "domain": "joinery",
+  "tiers": [
+    {
+      "station": "exile_core:workbench",
+      "act": 1,
+      "skill": "construction",
+      "level": 0,
+      "ring": 3,
+      "grade": "plain",
+      "parts": [],
+      "workroom": false
+    },
+    {
+      "station": "exile_core:workbench",
+      "act": 2,
+      "skill": "construction",
+      "level": 20,
+      "ring": 4,
+      "grade": "fine",
+      "parts": [
+        "carpenters_table"
+      ],
+      "workroom": true
+    },
+    {
+      "station": "exile_core:engineering_bench",
+      "act": 4,
+      "skill": "engineering",
+      "level": 45,
+      "ring": 5,
+      "grade": "superior",
+      "parts": [],
+      "workroom": true
+    },
+    {
+      "station": "exile_core:grand_assembly_table",
+      "act": 7,
+      "skill": "engineering",
+      "level": 70,
+      "ring": 6,
+      "grade": "masterwork",
+      "parts": [
+        "press",
+        "arm"
+      ],
+      "workroom": true
+    }
+  ]
+}

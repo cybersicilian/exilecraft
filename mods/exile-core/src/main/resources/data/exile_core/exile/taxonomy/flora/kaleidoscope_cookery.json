@@ -1,5 +1,8 @@
 {
+  "chili_seed": "Capsicum annuum",
   "fresh_tea_leaves": "Camellia sinensis",
+  "lettuce_seed": "Lactuca sativa",
   "tea_seed": "Camellia sinensis",
-  "tea_tree": "Camellia sinensis"
+  "tea_tree": "Camellia sinensis",
+  "tomato_seed": "Solanum lycopersicum"
 }

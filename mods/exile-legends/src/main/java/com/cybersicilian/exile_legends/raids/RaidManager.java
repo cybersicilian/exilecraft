@@ -13,6 +13,7 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.factions.FactionHooks;
 import com.cybersicilian.exile_legends.pace.TownPace;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
+import com.cybersicilian.exile_legends.raids.defence.BandMuster;
 import com.cybersicilian.exile_legends.raids.roles.RaiderRoles;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import com.mojang.brigadier.CommandDispatcher;
@@ -163,8 +164,8 @@ public final class RaidManager {
         if (data.active != null) return Optional.of(Component.translatable("commands.exile_legends.raid.busy"));
         ServerLevel level = level(server, town.dimension);
         if (level == null) return Optional.of(Component.translatable("commands.exile_legends.raid.no_level"));
-        BlockPos muster = muster(level, town.center);
-        if (muster == null) return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
+        BlockPos drawn = muster(level, town.center);
+        if (drawn == null) return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
         Settlement s = town.settlement;
         ThreatPressure.TownThreat threat = threat(level, town);
         int act = act(level, town.center);
@@ -194,6 +195,8 @@ public final class RaidManager {
         Optional<RaidForce> force = RaidsInit.Forces.INSTANCE.get(leader.force);
         double pressure = RaidDirector.pressure(threat, TownPace.PACE, TownPace.get(server).tension(s.id));
         List<RaidRole> roles = RaidDirector.band(RaidDirector.bandSize(pressure), leader.trick);
+        BlockPos weak = BandMuster.weakSide(level, town.center, roles, MUSTER, RNG); // the least-ready side (#1911)
+        BlockPos muster = weak != null ? weak : drawn;
         RaidData.Active raid = new RaidData.Active(UUID.randomUUID(), leader.id, s.id, town.dimension,
                 town.center.getX(), town.center.getY(), town.center.getZ());
         raid.startDay = day;
@@ -218,6 +221,7 @@ public final class RaidManager {
         }
         raid.bandTotal = raid.band.size();
         data.active = raid;
+        BandMuster.arrived(level, raid, town.center, muster, roles); // the post reads its side; the town goes to battle
         TownPace.get(server).blow(s.id, Blow.RAID, raid.id.toString());
         data.setDirty();
 
@@ -393,6 +397,7 @@ public final class RaidManager {
         }
         data.active = null;
         data.setDirty();
+        BandMuster.gone(level, raid.town); // the town's posts stand down
     }
 
     private static void vanish(ServerLevel level, Entity e) {
@@ -512,7 +517,13 @@ public final class RaidManager {
                         ChronicleData.day(level.getServer())));
                 dead.spawnAtLocation(trophy);
                 // Bounty Hunting (#1501): each escape it made raises the bounty; one run to ground at its lair escaped.
-                com.cybersicilian.exile_core.event.CrimeActs.bountyHunted((Player) killer, l.raidsLed - 1 + (atLair ? 1 : 0));
+                // The killer's party near the body shares the bounty (docs/companies.md § The party).
+                List<net.minecraft.server.level.ServerPlayer> hunters = killer instanceof net.minecraft.server.level.ServerPlayer sp
+                        ? com.cybersicilian.exile_core.company.Fellows.partyNear(sp, dead.position(),
+                                com.cybersicilian.exile_core.company.CompanyConfig.shareRange())
+                        : List.of();
+                if (hunters.isEmpty()) com.cybersicilian.exile_core.event.CrimeActs.bountyHunted((Player) killer, l.raidsLed - 1 + (atLair ? 1 : 0));
+                for (Player hunter : hunters) com.cybersicilian.exile_core.event.CrimeActs.bountyHunted(hunter, l.raidsLed - 1 + (atLair ? 1 : 0));
             }
             ChronicleData.record(level, atLair ? "raid_leader_ended" : "raid_leader_slain", dead.blockPosition(),
                     Map.of("who", l.name, "by", who, "town", l.townName), people, true);

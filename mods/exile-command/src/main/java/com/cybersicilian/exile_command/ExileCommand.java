@@ -28,12 +28,22 @@ public final class ExileCommand {
         container.registerConfig(ModConfig.Type.SERVER, CommandConfig.SPEC);
         modBus.addListener(CommandNetwork::register);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(CommandRegistries.COMMAND_POST_ITEM.get());
+            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+                e.accept(CommandRegistries.COMMAND_POST_ITEM.get());
+                e.accept(CommandRegistries.ALARM_BELL_ITEM.get());
+            }
         });
-        modBus.addListener((RegisterGameTestsEvent e) -> e.register(CommandGameTest.class));
+        modBus.addListener((RegisterGameTestsEvent e) -> {
+            e.register(CommandGameTest.class);
+            e.register(com.cybersicilian.exile_command.post.AlarmGameTest.class);
+            if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.post.ZoningGameTest.class);
+            if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.post.TownReadoutGameTest.class);
+        });
         NeoForge.EVENT_BUS.addListener(OrderGoal::onJoin);
         NeoForge.EVENT_BUS.addListener(OrderGoal::onShieldBlock);
         Sessions.registerEvents(NeoForge.EVENT_BUS);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_command.post.Alarms::onTick);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_command.post.Posts::onTick);
         com.cybersicilian.exile_command.role.RolesInit.init(modBus, NeoForge.EVENT_BUS);
         com.cybersicilian.exile_command.squad.SquadsInit.init(modBus, NeoForge.EVENT_BUS);
     }

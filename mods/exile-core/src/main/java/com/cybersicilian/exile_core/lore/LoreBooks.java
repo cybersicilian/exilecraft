@@ -49,9 +49,11 @@ public final class LoreBooks {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
     public static final Supplier<Item> BOOK = ITEMS.register("lore_book", () -> new BookItem(new Item.Properties().stacksTo(1)));
+    /** A folded note: a lore book of the {@code note} kind on one small sheet, read unfolding like a letter. */
+    public static final Supplier<Item> NOTE = ITEMS.register("note", () -> new BookItem(new Item.Properties().stacksTo(1)));
     public static final Supplier<AttachmentType<Library>> LIBRARY = ATTACHMENTS.register("library", () -> AttachmentType.serializable(Library::new).copyOnDeath().build());
     private static final Map<ResourceLocation, Definition> DEFINITIONS = new LinkedHashMap<>();
-    private static final Set<String> KINDS = Set.of("journal", "letter", "field_notes", "treatise");
+    private static final Set<String> KINDS = Set.of("journal", "letter", "note", "field_notes", "treatise");
     private LoreBooks() {}
 
     public record Definition(ResourceLocation id, String kind, String title, String author, int act, List<String> text, Skill skill, ResourceLocation entity, String tongue) {}
@@ -107,7 +109,7 @@ public final class LoreBooks {
         if (library.record(key.toString(), player)) {
             if (def.skill() != null) ExileXp.grantLevel(player, def.skill());
             if (def.kind().equals("field_notes") && def.entity() != null) Bestiary.study(player, def.entity(), 1);
-            if (def.kind().equals("journal") || def.kind().equals("letter")) NicheActs.credit(player, History.READ_ACCOUNT, null, 0);
+            if (def.kind().equals("journal") || def.kind().equals("letter") || def.kind().equals("note")) NicheActs.credit(player, History.READ_ACCOUNT, null, 0);
             Ledger.noted(player);
         }
         show(player, def);
@@ -122,6 +124,12 @@ public final class LoreBooks {
         show(player, def); return true;
     }
     private static void show(ServerPlayer player, Definition def) {
+        if (def.kind().equals("letter") || def.kind().equals("note")) {   // a sheet: the writing alone, unfolding
+            List<Component> body = new ArrayList<>();
+            for (String page : def.text()) body.add(Component.literal(page));
+            Words.read(player, body, Hearing.page(player, def.tongue(), def.id().toString()), 0, true);
+            return;
+        }
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal(def.title())); lines.add(Component.literal("by " + def.author()));
         for (String page : def.text()) lines.add(Component.literal(page));

@@ -98,6 +98,7 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         TownShop.goods(commodity.id()).ifPresent(item -> drop(level, pos, new ItemStack(item, trade.units())));
         change(level, pos, offered - trade.coins());
         traded(server, town, merchant, player);
+        com.cybersicilian.exile_core.event.HandActs.traded(player, trade.coins());   // Trade (#2145)
         return InteractionResult.SUCCESS;
     }
 
@@ -120,6 +121,7 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
             stack.shrink(trade.units());
             change(level, pos, trade.coins());
             traded(server, town, merchant, player);
+            com.cybersicilian.exile_core.event.HandActs.traded(player, trade.coins());   // Trade (#2145)
         }
         return ItemInteractionResult.SUCCESS;
     }

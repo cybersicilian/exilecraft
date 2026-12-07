@@ -299,6 +299,22 @@ def dump(obj):
     return json.dumps(obj, indent=2) + "\n"
 
 
+def post_passes(index):
+    """What regen.sh's loot post-passes (scrub_gear_loot.py, scrub_purposeless_loot.py) leave of a built table, so a
+    rebuild writes it once and --check compares like with like (#1640): cut vanilla gear as its Tinkers build, no
+    item without a purpose, no cut or merged item, coins by worth."""
+    import scrub_gear_loot, scrub_purposeless_loot
+    swap = scrub_gear_loot.replacements()
+    settle, _ = scrub_purposeless_loot.rules(*([index] if index else []))
+
+    def after(tid, tbl):
+        tbl, _ = scrub_gear_loot.scrub(tbl, swap, scrub_gear_loot.kept(tbl))
+        tbl, _ = settle(tid, tbl)
+        coin_worth.convert(tbl)
+        return tbl
+    return after
+
+
 def main(argv):
     run = argv[argv.index("--run") + 1] if "--run" in argv else os.path.join(ROOT, "pack-run")
     check = "--check" in argv
@@ -308,6 +324,7 @@ def main(argv):
     only = argv[argv.index("--only") + 1:] if "--only" in argv else None
     cfg = json.load(open(CONFIG))
     G.load_ledger(LEDGER)
+    after = post_passes(argv[argv.index("--index") + 1] if "--index" in argv else None)
     check_install(run)
     tables = shipped(run)
     report, stale, bad = {}, [], []
@@ -320,6 +337,7 @@ def main(argv):
         kind, tier = kind_of(tid.split(":", 1)[1], base), tier_of(tid, cfg)
         tbl, groups, changes = build(tid, base, kind, place, tier, cfg)
         coin_worth.convert(tbl)  # an emerald the rules turned into coins pays by worth too
+        tbl = after(tid, tbl)
         report[tid] = {"from": jar, "base": source, "place": place[0], "kind": kind, "tier": tier,
                        "acts": [g[1] for g in groups], "changes": changes}
         text = dump(tbl)

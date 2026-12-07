@@ -2,7 +2,7 @@
   "entity": "endermanoverhaul:nether_wastes_enderman",
   "kind": "monster",
   "act": 5,
-  "level": 50,
+  "level": 500,
   "habitat": [
     "#endermanoverhaul:nether_wastes_spawns"
   ],

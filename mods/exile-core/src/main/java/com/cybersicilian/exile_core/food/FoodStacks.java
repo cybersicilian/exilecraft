@@ -14,7 +14,8 @@ import net.minecraft.world.level.Level;
  * Batch days on food stacks (Design tab: Calories and cuisine, food spoils). A food stack with a shelf life gets
  * today's batch day the first time it reaches a player's inventory, or when a cook makes it. Rotten stacks become
  * rot. Stacks that differ only by batch day merge into one, keeping the older day: vanilla refuses to stack items
- * whose components differ, so the inventory pass does the merging instead.
+ * whose components differ, so the inventory pass does the merging instead. Two tainted stacks ({@link GrownWhere})
+ * merge keeping the worse toxin load; a tainted stack never merges into a clean one.
  */
 public final class FoodStacks {
     public static final long TICKS_PER_DAY = 24000L;
@@ -30,7 +31,10 @@ public final class FoodStacks {
     /** The food profile of a stack, or null when it is not food. */
     public static Food food(ItemStack stack) {
         if (stack.isEmpty()) return null;
-        return FoodTable.INSTANCE.forStack(stack, stack.get(DataComponents.FOOD));
+        Food f = FoodTable.INSTANCE.forStack(stack, stack.get(DataComponents.FOOD));
+        if (f != null && stack.has(ExileFood.CURED.get())) return com.cybersicilian.exile.rules.Curing.cured(f);
+        return f != null && stack.has(com.cybersicilian.exile_core.food.pickle.PickleRegistry.PICKLED.get())
+                ? com.cybersicilian.exile.rules.Pickling.pickled(f) : f;
     }
 
     /** A food's shelf at the world's pace (docs/pacing.md): the food table's days times the pace's shelf life. */
@@ -41,9 +45,13 @@ public final class FoodStacks {
     /** Salt ({@code Pelts.SALTED}, from {@code SaltRecipe}) keeps a food this many times as long. */
     public static final double SALT_KEEPS = 3;
 
-    /** The shelf of this stack: its food's, lengthened when it is salted. */
+    /** The shelf of this stack: its food's, lengthened when it is cured (the larder) or salted. */
     public static Spoilage.Shelf shelf(ItemStack stack, Food f) {
         Spoilage.Shelf s = shelf(f);
+        if (s.rots() && stack.has(ExileFood.CURED.get()))
+            return com.cybersicilian.exile.rules.Curing.curedShelf(s, stack.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.NITRE.get()));
+        if (s.rots() && stack.has(com.cybersicilian.exile_core.food.pickle.PickleRegistry.PICKLED.get()))
+            return com.cybersicilian.exile.rules.Pickling.pickledShelf(s);
         if (!s.rots() || !stack.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) return s;
         return new Spoilage.Shelf(s.freshDays() * SALT_KEEPS, s.rotDays() * SALT_KEEPS, true);
     }
@@ -100,6 +108,8 @@ public final class FoodStacks {
                 int move = Math.min(b.getCount(), a.getMaxStackSize() - a.getCount());
                 sa = FoodStamp.merge(sa, sb);
                 a.set(ExileFood.STAMP.get(), sa);
+                if (a.has(ExileFood.TOXINS.get())) a.set(ExileFood.TOXINS.get(),
+                        com.cybersicilian.exile.rules.Toxins.Load.worse(GrownWhere.load(a), GrownWhere.load(b)));
                 a.grow(move);
                 b.shrink(move);
                 if (b.isEmpty()) items.set(j, ItemStack.EMPTY);
@@ -113,6 +123,10 @@ public final class FoodStacks {
         ItemStack cb = b.copyWithCount(1);
         ca.remove(ExileFood.STAMP.get());
         cb.remove(ExileFood.STAMP.get());
+        if (a.has(ExileFood.TOXINS.get()) && b.has(ExileFood.TOXINS.get())) {   // two tainted stacks merge; clean never takes taint
+            ca.remove(ExileFood.TOXINS.get());
+            cb.remove(ExileFood.TOXINS.get());
+        }
         return ItemStack.isSameItemSameComponents(ca, cb);
     }
 }

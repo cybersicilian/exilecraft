@@ -79,21 +79,27 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
 
     /**
      * A vessel: what heats it, how far across the map its marker can go (0 is the whole map), which bases it holds
-     * (empty is every base), and where its liquid sits (block-local height and radius, in sixteenths).
+     * (empty is every base), and where its liquid sits, block-local in sixteenths: the brim it fills to, the floor of
+     * its hollow, and the half-width of its square mouth.
      */
-    public record Vessel(String id, TagKey<Block> heat, double reach, Set<String> bases, float surface,
+    public record Vessel(String id, TagKey<Block> heat, double reach, Set<String> bases, float surface, float floor,
                          float radius, VoxelShape shape) {
         public boolean holds(String base) { return bases.isEmpty() || bases.contains(base); }
 
         public AlchemyMap map(AlchemyMap full) {
             return reach > 0 ? full.within(reach) : full;
         }
+
+        /** The liquid's height, in sixteenths, at this many thirds of plain water (a brew stands at the brim). */
+        public float level(int thirds) {
+            return floor + (surface - floor) * Math.max(1, Math.min(3, thirds)) / 3f;
+        }
     }
 
-    public static final Vessel IRON = new Vessel("iron", HEAT_SOURCES, 0, Set.of(), 14, 6,
+    public static final Vessel IRON = new Vessel("iron", HEAT_SOURCES, 0, Set.of(), 14, 4, 6,
             Shapes.join(Shapes.block(), box(2, 4, 2, 14, 16, 14), BooleanOp.ONLY_FIRST));
     /** Reach 6.5 of the water map's 10: the eight basic draughts nearest the centre; the life flask is out of reach. */
-    public static final Vessel CLAY = new Vessel("clay", CLAY_HEAT_SOURCES, 6.5, Set.of("water"), 12.5f, 4,
+    public static final Vessel CLAY = new Vessel("clay", CLAY_HEAT_SOURCES, 6.5, Set.of("water"), 12.5f, 10, 4,
             Shapes.join(box(2, 0, 2, 14, 13.5, 14), box(4, 10, 4, 12, 16, 12), BooleanOp.ONLY_FIRST));
 
     private final Vessel vessel;
@@ -137,7 +143,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) {
-            return be.view().liquid() || stack.is(Items.WATER_BUCKET) || waterBottle(stack) || stack.is(BASE_FILLS)
+            return be.view().liquid() || CauldronBuckets.water(stack) || waterBottle(stack) || stack.is(BASE_FILLS)
                     ? ItemInteractionResult.SUCCESS : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         ServerPlayer sp = (ServerPlayer) player;
@@ -149,6 +155,10 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             if (base == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             if (!vessel.holds(base.map().base())) {
                 Cue.want(sp, pos, new ItemStack(Items.WATER_BUCKET));   // a clay cauldron takes only water
+                return ItemInteractionResult.SUCCESS;
+            }
+            if (com.cybersicilian.exile_core.measure.Measure.part(stack)) {
+                Cue.want(sp, pos, com.cybersicilian.exile_core.measure.Measure.brim(stack));   // a base takes a whole bucket
                 return ItemInteractionResult.SUCCESS;
             }
             be.fill(base, sp);
@@ -341,7 +351,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
 
     /**
      * The vanilla cauldron's uses, kept now that this is the only cauldron: a water bottle pours in a third, a glass
-     * bottle draws one, an empty bucket takes a full cauldron back, and plain water washes dye off leather, the top
+     * bottle draws one, a bucket pours or draws by measure ({@link CauldronBuckets}), and plain water washes dye off leather, the top
      * layer off a banner and the colour off a shulker box. Lava, powder snow, rain and dripping water are left out
      * (no infinite fluids). Returns false when none applies, so the alchemy uses get the click.
      */
@@ -355,24 +365,11 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1f, 1f);
             return true;
         }
+        // buckets by measure: pour the thirds that fit and keep the rest, or draw what is there (CauldronBuckets)
+        if (CauldronBuckets.pour(stack, be, player, hand, level, pos)) return true;
         if (!be.plainWater()) return false;
-        if (stack.is(Items.WATER_BUCKET)) {
-            if (!be.topUp()) return false;
-            if (!creative) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
-            level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
-            return true;
-        }
+        if (CauldronBuckets.draw(be, player, hand, level, pos)) return true;
         ItemStack out = null;
-        if (stack.is(Items.BUCKET)) {
-            if (be.waterLevels() < AlchemistCauldronBlockEntity.WATER_FULL) return false;
-            be.reset();
-            level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1f, 1f);
-            if (!creative) {
-                stack.shrink(1);
-                give(player, new ItemStack(Items.WATER_BUCKET));
-            }
-            return true;
-        }
         if (stack.is(Items.GLASS_BOTTLE)) {
             out = PotionContents.createItemStack(Items.POTION, Potions.WATER);
             level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1f, 1f);

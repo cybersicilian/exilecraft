@@ -14,7 +14,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** A save's character slots under its row in the world list; a click on one opens the save as that character (docs/characters.md § The door). */
+/**
+ * A save's character slots under its row in the world list; a click on one opens the save as that character, and its ×
+ * deletes it after Delete or Keep (docs/characters.md § The door).
+ */
 @Mixin(WorldSelectionList.WorldListEntry.class)
 public abstract class WorldListEntrySlotsMixin {
     @Shadow @Final LevelSummary summary;
@@ -32,9 +35,9 @@ public abstract class WorldListEntrySlotsMixin {
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void exile$clickSlot(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
-        if (button == 0 && summary.primaryActionActive() && exile$slots.click(summary, mouseX, mouseY)) {
-            joinWorld();
-            cir.setReturnValue(true);
-        }
+        if (button != 0 || !summary.primaryActionActive()) return;
+        SlotStrip.Click click = exile$slots.click(summary, mouseX, mouseY);
+        if (click == SlotStrip.Click.JOIN) joinWorld();
+        if (click != SlotStrip.Click.NONE) cir.setReturnValue(true);
     }
 }

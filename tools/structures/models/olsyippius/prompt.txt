@@ -1,0 +1,6 @@
+Use your image generation tool to make two PNG images and save them in this folder. Do not write code to draw them.
+
+Subject: OLSYIPPIUS, a colossal citadel that rises straight out of the open sea and climbs into the clouds, for a Minecraft modpack. One sheer basalt sea-stack, its lower third wave-cut and barnacled, carries the city up in stacked tiers: a sea-gate and drowned docks at the waterline with arched boat tunnels, a harbour ring with lighthouses, terraced quarters of pale weathered stone with verdigris copper roofs, buttresses and flying bridges between needle towers, waterfalls of seawater lifted by great wheels and spilling down the tiers, and a slender crown spire that pierces a flat layer of cloud. Gulls, rain squalls, late-afternoon light. Original design; nothing from an existing game or film.
+
+1. concept.png: a painterly establishing shot from sea level, 16:9, the whole citadel in frame, small ships for scale.
+2. elevation.png: a clean orthographic side elevation of the same citadel, the whole thing from sea floor to spire tip, centred on a flat plain light-grey background, no perspective, no text, no water surface drawn except a thin line at sea level. Square. This image will be turned into a 3D model, so keep the silhouette crisp.

@@ -1,6 +1,7 @@
 {
   "skill": "agility",
   "area": "settle",
+  "importance": 3,
   "trained_by": "rolling, climbing, wall running, and rooftop courses in towns",
   "stations": "None",
   "root": {
@@ -11,12 +12,30 @@
     {
       "stat": "agility.move_speed",
       "at99": 0.2,
-      "text": "movement speed"
+      "text": "movement speed",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed"
     },
     {
       "stat": "agility.stamina_cost",
-      "at99": 0.3,
-      "text": "less stamina per move"
+      "at99": 0.4,
+      "text": "less stamina per move",
+      "kind": "custom"
+    },
+    {
+      "stat": "agility.safe_fall",
+      "at99": 2,
+      "text": "blocks you can fall without harm",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.safe_fall_distance",
+      "op": "add"
+    },
+    {
+      "stat": "agility.step_height",
+      "at99": 0.7,
+      "text": "step height: a full block at 99",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.step_height"
     }
   ],
   "unlocks": [
@@ -62,31 +81,41 @@
           "id": "vault",
           "name": "Vault",
           "text": "hop low walls and fences mid-sprint",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Sprint at a low wall or fence to hop over it."
         },
         {
           "id": "pace_setter",
           "name": "Pace Setter",
           "text": "a steady jog that spends no stamina",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: whenever you jog with a plain sprint."
         },
         {
           "id": "kick_off",
           "name": "Kick Off",
-          "text": "kick off a wall or a foe to change direction in the air",
-          "level": 50
+          "text": "kick off a wall to change direction in the air",
+          "level": 40,
+          "needs": "",
+          "how": "Jump at a wall in the air to kick off it."
         },
         {
           "id": "ledge_catch",
           "name": "Ledge Catch",
           "text": "grab a ledge as you fall past it",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Fall past a ledge to grab it."
         },
         {
           "id": "windrunner",
           "name": "Windrunner",
           "text": "air dashes cost no stamina while you sprint",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: air dashes cost no stamina while you sprint."
         }
       ]
     },
@@ -98,31 +127,41 @@
           "id": "rope_climb",
           "name": "Rope Climb",
           "text": "climb ropes and chains",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Climb ropes and chains by moving into them."
         },
         {
           "id": "chimney",
           "name": "Chimney",
           "text": "climb between two walls",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Press between two walls to climb up."
         },
         {
           "id": "ledge_hang",
           "name": "Ledge Hang",
           "text": "hang without stamina",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: hanging from a ledge spends no stamina."
         },
         {
           "id": "shimmy",
           "name": "Shimmy",
           "text": "move sideways along any edge while hanging",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Move sideways while hanging from an edge."
         },
         {
           "id": "mountaineer",
           "name": "Mountaineer",
           "text": "climb any natural stone face",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Move into a natural stone face to climb it."
         }
       ]
     },
@@ -134,31 +173,41 @@
           "id": "combat_roll",
           "name": "Combat Roll",
           "text": "roll through an attack",
-          "level": 15
+          "level": 5,
+          "needs": "",
+          "how": "Roll as an attack lands to go through it."
         },
         {
           "id": "wall_kick",
           "name": "Wall Kick",
           "text": "kick off a wall into a foe to stagger it",
-          "level": 30
+          "level": 25,
+          "needs": "",
+          "how": "Kick off a wall toward a foe to stagger it."
         },
         {
           "id": "air_turn",
           "name": "Air Turn",
           "text": "change direction mid-dash",
-          "level": 50
+          "level": 40,
+          "needs": "",
+          "how": "Change direction in the middle of a dash."
         },
         {
           "id": "flip",
           "name": "Flip",
           "text": "a dodge with a brief window of no damage",
-          "level": 70
+          "level": 65,
+          "needs": "",
+          "how": "Dodge to flip with a brief window of no damage."
         },
         {
           "id": "ghost_step",
           "name": "Ghost Step",
           "text": "dash through enemies",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Dash through enemies."
         }
       ]
     }

@@ -1,6 +1,7 @@
 {
   "skill": "gliding",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Gliding. Like falling, but you meant it.",
   "trained_by": "distance glided",
   "stations": "None",
@@ -12,12 +13,20 @@
     {
       "stat": "gliding.glide_distance",
       "at99": 0.3,
-      "text": "glide distance"
+      "text": "slower drop while gliding",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.gravity",
+      "per": -1,
+      "when": [
+        "gliding"
+      ]
     },
     {
       "stat": "gliding.elytra_wear",
-      "at99": 0.3,
-      "text": "less elytra wear"
+      "at99": 0.6,
+      "text": "chance gliding wings take no wear",
+      "kind": "wear",
+      "items": "minecraft:elytra"
     }
   ],
   "unlocks": [
@@ -47,31 +56,41 @@
           "id": "barrel_roll",
           "name": "Barrel Roll",
           "text": "roll mid-glide to dodge projectiles",
-          "level": 15
+          "level": 5,
+          "needs": "wings",
+          "how": "Roll mid-glide to dodge projectiles."
         },
         {
           "id": "strafe",
           "name": "Strafe",
           "text": "shoot or throw while gliding, at full aim",
-          "level": 30
+          "level": 25,
+          "needs": "wings and a bow or thrown weapon",
+          "how": "Shoot or throw while gliding at full aim."
         },
         {
           "id": "dive_bomb",
           "name": "Dive Bomb",
           "text": "in a steep dive, what you let go of lands where you aim",
-          "level": 50
+          "level": 40,
+          "needs": "wings",
+          "how": "In a steep dive, drop an item and it lands on the block you look at."
         },
         {
           "id": "slipstream",
           "name": "Slipstream",
           "text": "glide behind an ally and spend nothing",
-          "level": 70
+          "level": 65,
+          "needs": "wings",
+          "how": "Glide just behind a party member and your wings take no wear."
         },
         {
           "id": "flying_v",
           "name": "Flying V",
           "text": "allies gliding behind you match your speed",
-          "level": 90
+          "level": 90,
+          "needs": "wings",
+          "how": "Works by itself: allies gliding behind you match your speed."
         }
       ]
     }

@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "chipped:loom_table",
-      "required": false
-    },
-    {
       "id": "furniture:sewing_kit",
       "required": false
     }
