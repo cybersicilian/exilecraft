@@ -7,7 +7,7 @@
  "biome_tags": [
   "#c:is_swamp",
   "#c:is_jungle",
-  "#c:is_dark_forest"
+  "minecraft:dark_forest"
  ],
  "never": [
   "mayanarmyforge",

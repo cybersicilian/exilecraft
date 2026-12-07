@@ -6,8 +6,8 @@
  ],
  "biome_tags": [
   "#c:is_taiga",
-  "#millenaire:is_cherry_grove",
-  "#millenaire:is_meadow"
+  "minecraft:cherry_grove",
+  "minecraft:meadow"
  ],
  "never": [
   "japanesepalace",

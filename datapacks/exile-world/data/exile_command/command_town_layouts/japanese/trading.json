@@ -7,7 +7,7 @@
  "biome_tags": [
   "#c:is_taiga",
   "#c:is_hill",
-  "#millenaire:is_meadow"
+  "minecraft:meadow"
  ],
  "never": [
   "japanesefort",

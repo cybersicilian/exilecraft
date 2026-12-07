@@ -223,6 +223,21 @@ def convert_building(path: Path, style: str, ns: str, out: Path, blocks: BlockMa
     return bp
 
 
+#: Millénaire biome tags with no counterpart in the pack, as the tag or biome id that does exist (#2569): his own
+#: `millenaire:` tags, and `c:is_dark_forest`, which NeoForge 1.21.1 does not define. Anything else passes through.
+BIOME_TAGS = {
+    "#millenaire:is_temperate_forest": "#c:is_forest",
+    "#millenaire:is_cherry_grove": "minecraft:cherry_grove",
+    "#millenaire:is_meadow": "minecraft:meadow",
+    "#c:is_dark_forest": "minecraft:dark_forest",
+}
+
+
+def biome_tags(src: list) -> list[str]:
+    """A layout's biome tags with BIOME_TAGS applied, in order, without repeats."""
+    return list(dict.fromkeys(BIOME_TAGS.get(t, t) for t in src))
+
+
 def convert_layout(path: Path, style: str, ns: str, known: set[str], tiers: dict, peoples: list[str],
                    report: Report) -> dict | None:
     """One village type: its slots in order, each a blueprint of ours and its growth tier."""
@@ -243,5 +258,5 @@ def convert_layout(path: Path, style: str, ns: str, known: set[str], tiers: dict
         return None
     report.layouts += 1
     return {"style": style, "weight": int(src.get("weight", 1)), "peoples": peoples,
-            "biome_tags": _list(src, "biome_tags"), "never": _list(src, "never"),
+            "biome_tags": biome_tags(_list(src, "biome_tags")), "never": _list(src, "never"),
             "max_constructions": int(src.get("max_simultaneous_constructions", 1)), "slots": slots}

@@ -41,7 +41,8 @@ def make_culture(root: Path) -> Path:
     ])
     nbt_write.write_template(c / "buildings" / "houses" / "hut_a_1.nbt", (3, 3, 3), [
         ((0, 0, 0), "minecraft:air", {}), ((0, 2, 0), "millenaire:thatch_stairs", {"facing": "east", "half": "bottom"})])
-    (c / "villages" / "smallvillage.json").write_text(json.dumps({"weight": 3, "layout": [
+    (c / "villages" / "smallvillage.json").write_text(json.dumps({"weight": 3, "biome_tags": [
+        "#c:is_plains", "#millenaire:is_temperate_forest", "#c:is_forest", "#millenaire:is_meadow"], "layout": [
         {"plan": "millenaire:testfolk/townhall", "role": "centre"},
         {"plan": "millenaire:testfolk/hut", "role": "start"},
         {"plan": "millenaire:testfolk/hut", "role": "core"}]}))
@@ -120,6 +121,8 @@ class Convert(unittest.TestCase):
         layout = json.loads((self.out / "data/exile_command/command_town_layouts/testfolk/smallvillage.json").read_text())
         self.assertEqual(["start", "core"], [s["tier"] for s in layout["slots"]])  # no townhall blueprint: dropped
         self.assertEqual(["settler"], layout["peoples"])
+        # his own tags become ones the pack has, without repeats (#2569)
+        self.assertEqual(["#c:is_plains", "#c:is_forest", "minecraft:meadow"], layout["biome_tags"])
 
     def test_names_culture_is_markov_only(self):
         culture = json.loads((self.work / "data/exile_core/exile/naming/cultures/testfolk.json").read_text())
