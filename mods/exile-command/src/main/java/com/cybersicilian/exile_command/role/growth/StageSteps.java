@@ -60,6 +60,7 @@ public final class StageSteps {
     /** Forgets every read stage (a data reload may have changed them). */
     public static void forget() {
         CACHE.clear();
+        Fittings.forget(); // fitted stages are read from these (#2451)
     }
 
     /** A stage's steps in plan coordinates; empty when its structure file is missing. */

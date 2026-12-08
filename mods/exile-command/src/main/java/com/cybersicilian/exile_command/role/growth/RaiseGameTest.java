@@ -151,7 +151,7 @@ public final class RaiseGameTest {
                 List<String> kinds = st.get().points().stream().map(Blueprint.Point::kind).toList();
                 if (kinds.stream().noneMatch(SitePoints.STALL::contains) || kinds.stream().noneMatch(SitePoints.WORK::contains)
                         || kinds.stream().noneMatch(SitePoints.STORES::contains)) continue;
-                Optional<StageSteps.Steps> steps = StageSteps.of(level, st.get().structure());
+                Optional<StageSteps.Steps> steps = Fittings.steps(level, bp, v, st.get()); // with any fittings (#2451)
                 if (steps.isEmpty()) continue;
                 if (best == null || steps.get().steps().size() < best.steps().steps().size()) best = new Pick(bp, v, st.get(), steps.get());
             }

@@ -147,7 +147,7 @@ public final class ResidentialGameTest {
             for (Blueprint.Variant v : bp.variants()) {
                 Optional<Blueprint.Stage> st = v.stage(0);
                 if (st.isEmpty() || st.get().beds() <= 0 || st.get().size().getX() > 12 || st.get().size().getZ() > 12) continue;
-                Optional<StageSteps.Steps> steps = StageSteps.of(level, st.get().structure());
+                Optional<StageSteps.Steps> steps = Fittings.steps(level, bp, v, st.get()); // with any fittings (#2451)
                 if (steps.isEmpty()) continue;
                 if (best == null || steps.get().steps().size() < best.steps().steps().size()) best = new House(bp, v, st.get(), steps.get());
             }

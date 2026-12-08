@@ -34,7 +34,7 @@ final class BuildWork {
     private BuildWork() {
     }
 
-    /** What one work needs: its blueprint, variant and stage, and the stage's steps set in the world. */
+    /** What one work needs: its blueprint, variant and stage, and the stage's steps (fittings last, #2451) set in the world. */
     record Job(Blueprint blueprint, Blueprint.Variant variant, Blueprint.Stage stage, List<StageSteps.Step> steps) {
     }
 
@@ -45,7 +45,7 @@ final class BuildWork {
         Optional<Blueprint.Stage> st = v.flatMap(x -> x.stage(work.stage));
         Optional<Blueprint.Stage> base = v.flatMap(x -> x.stage(0));
         if (st.isEmpty() || base.isEmpty()) return Optional.empty();
-        return StageSteps.of(level, st.get().structure()).map(s -> new Job(bp.get(), v.get(), st.get(),
+        return Fittings.steps(level, bp.get(), v.get(), st.get()).map(s -> new Job(bp.get(), v.get(), st.get(),
                 StageSteps.turned(s, site.origin, site.rotation, base.get().size())));
     }
 

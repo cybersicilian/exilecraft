@@ -53,6 +53,16 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
     private volatile List<WorkGoal> goals = BUILT_IN;
     /** Each goal's {@code icon} item, for the look-at card (#2517); a goal without one shows what the worker holds. */
     private volatile Map<String, ResourceLocation> icons = Map.of();
+    /** The station goals' {@code fitting}s (#2451): what a raised building of their trades is fitted with. */
+    private volatile List<Fitting> fittings = List.of();
+
+    /**
+     * What a station goal fits a raised workshop of its trades with (#2451, {@code role/growth/Fittings}): the station
+     * block set by the building's work spot, and the item chalked on its in crate's lid so haulers stock it. In a goal
+     * file: {@code "fitting": {"station": "<block id>", "sample": "<item id>"}}.
+     */
+    public record Fitting(String goal, Set<String> trades, ResourceLocation station, ResourceLocation sample) {
+    }
 
     private WorkGoals() {
         super(new Gson(), "work_goals");
@@ -69,6 +79,11 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
         return INSTANCE.goals;
     }
 
+    /** Every station goal's fitting loaded (#2451), in goal id order. */
+    public static List<Fitting> fittings() {
+        return INSTANCE.fittings;
+    }
+
     /** The item a goal's file names as its {@code icon}; empty when it names none or nothing by that id is loaded. */
     public static Optional<ItemStack> icon(WorkGoal goal) {
         return Optional.ofNullable(INSTANCE.icons.get(goal.id())).flatMap(BuiltInRegistries.ITEM::getOptional)
@@ -79,6 +94,7 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         List<WorkGoal> next = new ArrayList<>();
         Map<String, ResourceLocation> nextIcons = new HashMap<>();
+        List<Fitting> nextFittings = new ArrayList<>();
         files.forEach((rl, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
@@ -87,6 +103,11 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
                 if (problems.isEmpty()) {
                     next.add(g);
                     if (o.has("icon")) nextIcons.put(g.id(), ResourceLocation.parse(o.get("icon").getAsString()));
+                    if (o.has("fitting") && g.handler().equals(WorkGoal.STATION)) {
+                        JsonObject f = o.getAsJsonObject("fitting");
+                        nextFittings.add(new Fitting(g.id(), Set.copyOf(trades(o)), ResourceLocation.parse(f.get("station").getAsString()),
+                                ResourceLocation.parse(f.get("sample").getAsString())));
+                    }
                 } else LOG.error("Work goal {} skipped: {}", rl, problems);
             } catch (RuntimeException ex) {
                 LOG.error("Work goal {} skipped: {}", rl, ex.getMessage());
@@ -94,11 +115,19 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
         });
         goals = next.isEmpty() ? BUILT_IN : List.copyOf(next);
         icons = Map.copyOf(nextIcons);
+        nextFittings.sort(Comparator.comparing(Fitting::goal));
+        fittings = List.copyOf(nextFittings);
+        com.cybersicilian.exile_command.role.growth.Fittings.forget();
+    }
+
+    private static Set<String> trades(JsonObject o) {
+        Set<String> trades = new HashSet<>();
+        if (o.has("trades")) o.getAsJsonArray("trades").forEach(t -> trades.add(t.getAsString()));
+        return trades;
     }
 
     static WorkGoal parse(String id, JsonObject o) {
-        Set<String> trades = new HashSet<>();
-        if (o.has("trades")) o.getAsJsonArray("trades").forEach(t -> trades.add(t.getAsString()));
+        Set<String> trades = trades(o);
         Map<String, Integer> limits = new HashMap<>();
         if (o.has("town_limits")) o.getAsJsonObject("town_limits").entrySet().forEach(e -> limits.put(e.getKey(), e.getValue().getAsInt()));
         WorkGoal.Hours hours = new WorkGoal.Hours(bool(o, "day", true), bool(o, "night", false), num(o, "from", -1), num(o, "to", -1));

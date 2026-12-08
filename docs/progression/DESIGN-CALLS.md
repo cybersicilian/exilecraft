@@ -8333,3 +8333,20 @@ stayed unlinked.
    town's centre, once the post's chunk is loaded.
 5. **Not changed**: the job market and the watch draft may still give them another trade or a guard's duty; a
    guard post keeper walks the watch round the post. Revisit if they are drafted away from posts in play.
+
+## Workshop quarter: fitted smithies (2026-12-08, agent defaults, docs/plans/districts.md § 6 D9, #2451)
+
+1. **"Where the chain readout shows a gap" is growth's `Needs.shortTrades` (agent default).** A trade whose goods ran
+   short on the town's last day weighs up every stage housing that trade, and `Sites.find` puts a workshop in the
+   largest workshop district. The post's readout tab (#753) shows the gap to the player; nothing waits on it.
+2. **A raised workshop is fitted for its trade (agent default).** A station work goal may name a `fitting`; the builders
+   raise that station by the first stage's work spot and an in and an out Work Crate against it, as the stage's last
+   steps, paid from the stores like every other block (`role/growth/Fittings`). Nothing is set free.
+3. **The smith's fitting is the bench vise, its in crate chalked for iron ingots (agent default).** It is Act 0-1, a
+   single block, and trains Smithing, so the smith's goal (`tend_furnace`, place `smithing`) finds it. The blast furnace
+   is a multiblock and too late. The sample is chalked free when the stage stands: it is a lid mark, and the town's
+   haulers stock the crate from the stores.
+4. **One fitting per trade per building, at its first stage only (agent default).** Spots are read from every stage of
+   the variant, so a later upgrade never builds over the station. A workshop with no room for a station and two crates
+   by its work spot (the Japanese forge) gets none, and its trade keeps the daily figure (never leave a hole). Other
+   trades' fittings: #2749. Generated settlements: #2750.

@@ -6,5 +6,9 @@
   ],
   "priority": 80,
   "priority_random": 10,
-  "icon": "minecraft:iron_ingot"
+  "icon": "minecraft:iron_ingot",
+  "fitting": {
+    "station": "exile_core:bench_vise",
+    "sample": "minecraft:iron_ingot"
+  }
 }

@@ -162,6 +162,19 @@ public final class CoreWork {
         return !loaded() || com.cybersicilian.exile_core.food.WildHarvest.inSeason(level, pos, crop);
     }
 
+    /** A Work Crate chalked "in" or "out", as builders raise one against a workshop's station (#2451); empty without Core. */
+    public static Optional<BlockState> crate(boolean in) {
+        if (!loaded()) return Optional.empty();
+        return Optional.of(WorkRegistry.WORK_CRATE.get().defaultBlockState().setValue(WorkCrateBlock.MARK, in ? WorkMark.IN : WorkMark.OUT));
+    }
+
+    /** Chalks {@code sample} on the lid of the Work Crate at {@code pos} when it has none (#2451); false when no crate stands there. */
+    public static boolean chalk(ServerLevel level, BlockPos pos, ItemStack sample) {
+        if (!loaded() || !(level.getBlockEntity(pos) instanceof WorkCrateBlockEntity)) return false;
+        if (WorkCrates.sample(level, pos).isEmpty()) WorkCrateBlock.setSample(level, pos, sample);
+        return true;
+    }
+
     /** Whether the block is a Work Crate chalked "in" (a squad's supply crate, #1049); the client asks it too. */
     public static boolean isInCrate(BlockGetter level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);

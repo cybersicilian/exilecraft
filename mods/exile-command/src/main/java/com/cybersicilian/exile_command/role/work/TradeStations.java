@@ -100,7 +100,7 @@ public final class TradeStations {
     }
 
     /** Whether a tradesperson of {@code trade} did real work at a station of the town at {@code center} in the last day. */
-    static boolean workedToday(ServerLevel level, BlockPos center, String trade) {
+    public static boolean workedToday(ServerLevel level, BlockPos center, String trade) {
         Long last = WORKED.getOrDefault(new Town(level.dimension(), center), Map.of()).get(trade);
         long now = level.getGameTime();
         return last != null && now >= last && now - last < DAY;

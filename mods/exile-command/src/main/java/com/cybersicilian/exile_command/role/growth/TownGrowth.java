@@ -74,6 +74,7 @@ public final class TownGrowth {
             }
             if (BuildWork.advance(level, site, w, job.get())) {
                 BuildWork.finish(site, w, job.get());
+                Fittings.chalk(level, site, job.get()); // a workshop's in crates take their samples (#2451)
                 it.remove();
                 t.growth.finished();
                 changed = true;
@@ -155,10 +156,11 @@ public final class TownGrowth {
     /** What the stores lack to pay for a stage, after {@code claims}, by item; empty when they can pay. */
     static Map<Item, Integer> lacking(ServerLevel level, VillageGrowth.Stage stage, Map<ResourceLocation, Long> stock, Map<Item, Integer> claims) {
         Map<Item, Integer> out = new HashMap<>();
-        Optional<Blueprint.Stage> st = Blueprints.INSTANCE.get(stage.blueprint())
-                .flatMap(b -> b.variant(stage.variant())).flatMap(v -> v.stage(stage.stage()));
+        Optional<Blueprint> bp = Blueprints.INSTANCE.get(stage.blueprint());
+        Optional<Blueprint.Variant> v = bp.flatMap(b -> b.variant(stage.variant()));
+        Optional<Blueprint.Stage> st = v.flatMap(x -> x.stage(stage.stage()));
         if (st.isEmpty()) return out;
-        Optional<StageSteps.Steps> steps = StageSteps.of(level, st.get().structure());
+        Optional<StageSteps.Steps> steps = Fittings.steps(level, bp.get(), v.get(), st.get()); // fittings are paid for too (#2451)
         if (steps.isEmpty()) {
             out.put(net.minecraft.world.item.Items.BARRIER, 1); // a stage with no structure is never affordable
             return out;
