@@ -70,10 +70,8 @@ final class StreetGrowth {
             Sites.Beside b = Sites.beside(f, orientation, first.size());
             if (taken.stream().anyMatch(t -> t.overlaps(b.rect(), Sites.MARGIN)) || Sites.onRoad(b.rect(), all)) continue;
             if (!Sites.ground(town, b.rect(), kind, quarter)) continue;
-            Optional<Integer> base = Sites.level(level, b.rect(), ground);
-            if (base.isPresent()) {
-                return Optional.of(new Sites.Placement(new BlockPos(b.rect().x0(), base.get() + first.ground(), b.rect().z0()), b.rotation()));
-            }
+            Optional<Integer> y = Sites.origin(level, b.rect(), ground, first);
+            if (y.isPresent()) return Optional.of(new Sites.Placement(new BlockPos(b.rect().x0(), y.get(), b.rect().z0()), b.rotation()));
         }
         return Optional.empty();
     }

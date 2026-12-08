@@ -50,6 +50,14 @@ public final class TownPlan {
         int surface(int x, int z);
 
         boolean wet(int x, int z);
+
+        /**
+         * The first solid block over the column's ground, what a building there must stay under (#2829): a cavern's roof;
+         * {@link Integer#MAX_VALUE} under open sky, the default.
+         */
+        default int roof(int x, int z) {
+            return Integer.MAX_VALUE;
+        }
     }
 
     /** Level, dry ground whose first open block is at {@code y} everywhere: a cavern's floor, or a test's field. */

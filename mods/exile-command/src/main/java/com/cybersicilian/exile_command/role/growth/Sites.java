@@ -27,7 +27,8 @@ import net.minecraft.world.level.block.Rotation;
  * houses line its streets. When every road is lined, the town opens its next street off one, drawn with the house
  * that first lines it ({@link StreetGrowth}, #2816); the spiral is the fallback when no lot by a road, old or new, fits.
  * A settlement laid out at generation lines its street the same way ({@link TownPlan}, #2804). A cavern town reads all of
- * this on its chamber's floor, not the surface over it, and keeps its cut rooms clear ({@link LiveGround}, #2826).
+ * this on its chamber's floor, not the surface over it, and keeps its cut rooms clear ({@link LiveGround}, #2826);
+ * a lot whose chamber roof comes lower than the building's top is passed over ({@link #origin}, #2829).
  */
 public final class Sites {
     /** Free ground kept round each building, and round the hall. */
@@ -92,8 +93,8 @@ public final class Sites {
                     Rect rect = new Rect(at[0], at[1], at[0] + fp[0], at[1] + fp[1]);
                     if (taken.stream().anyMatch(t -> t.overlaps(rect, MARGIN))) continue;
                     if (!ground(town, rect, kind, quarter.isPresent())) continue;
-                    Optional<Integer> base = level(level, rect, ground);
-                    if (base.isPresent()) return Optional.of(new Placement(new BlockPos(at[0], base.get() + first.ground(), at[1]), r));
+                    Optional<Integer> y = origin(level, rect, ground, first);
+                    if (y.isPresent()) return Optional.of(new Placement(new BlockPos(at[0], y.get(), at[1]), r));
                 }
             }
         }
@@ -131,8 +132,8 @@ public final class Sites {
             Beside b = beside(edges.get(i), orientation, first.size());
             if (taken.stream().anyMatch(t -> t.overlaps(b.rect(), MARGIN))) continue;
             if (!ground(town, b.rect(), kind, quarter)) continue;
-            Optional<Integer> base = level(level, b.rect(), ground);
-            if (base.isPresent()) return Optional.of(new Placement(new BlockPos(b.rect().x0(), base.get() + first.ground(), b.rect().z0()), b.rotation()));
+            Optional<Integer> y = origin(level, b.rect(), ground, first);
+            if (y.isPresent()) return Optional.of(new Placement(new BlockPos(b.rect().x0(), y.get(), b.rect().z0()), b.rotation()));
         }
         return Optional.empty();
     }
@@ -259,6 +260,21 @@ public final class Sites {
      */
     static Optional<Integer> level(ServerLevel level, Rect r) {
         return level(level, r, LiveGround.surface(level, 0));
+    }
+
+    /**
+     * The origin's y for a building of {@code first} on the footprint: its {@link #level} plus the stage's ground, or
+     * empty when no level is found or a column's roof ({@link TownPlan.Ground#roof}, a cavern's) comes down into the
+     * building's height, so nothing is placed to poke through a chamber's roof (#2829).
+     */
+    static Optional<Integer> origin(ServerLevel level, Rect r, TownPlan.Ground ground, Blueprint.Stage first) {
+        return level(level, r, ground).map(base -> base + first.ground()).filter(y -> {
+            int top = y + first.size().getY();
+            for (int x = r.x0(); x < r.x1(); x++) {
+                for (int z = r.z0(); z < r.z1(); z++) if (ground.roof(x, z) < top) return false;
+            }
+            return true;
+        });
     }
 
     /** As {@link #level(ServerLevel, Rect)}, over {@code ground}: a cavern town's floor (#2826) or the surface. */

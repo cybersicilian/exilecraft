@@ -131,7 +131,7 @@ public final class SettlementFounding {
         if (town.size == null || first.settlement.ordinal() > town.size.ordinal()) town.size = first.settlement;   // the road tree (#2699)
         book.setDirty();
         if (streets.isEmpty()) streets.add(first.street());   // a start saved before #2808 keeps its line on the hall
-        street(level, first, hall, streets);
+        street(level, hall, streets);
         List<String> trades = new ArrayList<>();
         List<BlockPos> beds = new ArrayList<>();
         for (SettlementPiece p : pieces) {
@@ -167,7 +167,7 @@ public final class SettlementFounding {
      * hall, once with the founding. A cavern town's are drawn too (#2826): its growth reads its chamber's floor
      * ({@link LiveGround}), so houses line them there, and its road gang paves them on that floor, not the surface above.
      */
-    static void street(ServerLevel level, SettlementPiece first, BlockPos hall, List<List<int[]>> streets) {
+    static void street(ServerLevel level, BlockPos hall, List<List<int[]>> streets) {
         CommonsDistricts.of(level, hall).ifPresent(b -> {
             boolean drawn = false;
             for (List<int[]> line : streets) {

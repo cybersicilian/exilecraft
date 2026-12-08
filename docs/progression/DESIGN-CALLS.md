@@ -10043,3 +10043,13 @@ A loot entry naming `minecraft:potion`, `splash_potion` or `lingering_potion` wi
 no contents, which reads "Uncraftable Potion": a hole. The structure-loot rules (`gen_loot.py`) now give it
 `set_potion` water, the one potion vanilla's rules let loot keep. Underground Bunkers' supply table was the case
 found; other tables pick it up at their next `structure_loot.py` rebuild.
+
+## A cavern lot is refused under a low roof, not dug into it (#2829)
+
+Growth places a building in a cavern town only where the chamber's roof clears its whole height (`Sites.origin`, each
+column's roof read up from its floor by `LiveGround`); it never plans the builders to cut the roof. Cutting would open
+the chamber's ceiling over every house (cave-ins, light, the look of the hall) and would need new rules for how far up
+they may dig; refusing costs only a lot (growth counts it as a failed placement and tries another
+building later), and the town's cut rooms (`CavernRooms.grow`) still give it beds. Levelling on a cavern lot reads the chamber floor too, so a pit in the floor is filled from its
+bottom and nothing over the building's top is cut. A building raised before this, standing into the roof, keeps what
+its own steps cut.

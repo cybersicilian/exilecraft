@@ -17,6 +17,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public final class LiveGround {
     /** How far over and under a cavern's floor its ground is looked for: the builders' own levelling reach. */
     static final int HEAD = Sites.MAX_LEVEL;
+    /** How far over a cavern's floor its roof is looked for: past any blueprint's height (#2829). */
+    static final int ROOF_REACH = 48;
 
     private LiveGround() {
     }
@@ -83,7 +85,26 @@ public final class LiveGround {
                 return y == Integer.MIN_VALUE || !level.getFluidState(new BlockPos(x, y, z)).isEmpty()
                         || !level.getFluidState(new BlockPos(x, y - 1, z)).isEmpty();
             }
+
+            @Override
+            public int roof(int x, int z) {
+                int y = open(level, x, z, floor);
+                return y == Integer.MIN_VALUE ? floor : LiveGround.roof(level, x, z, y);
+            }
         };
+    }
+
+    /**
+     * The first solid block over {@code open} in the column, read up at most {@link #ROOF_REACH}; MAX_VALUE when none
+     * is within it (a shaft to the sky), so a building there is not held back (#2829).
+     */
+    static int roof(ServerLevel level, int x, int z, int open) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, open, z);
+        int last = Math.min(open + ROOF_REACH, level.getMaxBuildHeight());
+        for (int y = open; y < last; y++) {
+            if (!clear(level.getBlockState(p.setY(y)))) return y;
+        }
+        return Integer.MAX_VALUE;
     }
 
     /**

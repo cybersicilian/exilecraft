@@ -49,7 +49,7 @@ public final class TownGrowth {
         for (CommonsTowns.View town : CommonsTowns.in(level)) {
             if (!level.isLoaded(town.hall())) continue;
             TownBuilds.Town t = book.town(town.id());
-            if (work(level, t)) book.setDirty();
+            if (work(level, t, LiveGround.of(level, town))) book.setDirty();
             if (now % GROW_EVERY == 0 && grow(level, book, t, town, now)) book.setDirty();
             // A cavern town's cut rooms (#2784): the room being cut goes forward, and while beds are short another is begun.
             if (CavernRooms.work(level, t)) book.setDirty();
@@ -59,9 +59,14 @@ public final class TownGrowth {
 
     /**
      * One pass over a town's works, and the fittings of its standing sites whose crates were in chunks not loaded when
-     * they were chalked (#2796), chalked now where they are; true when anything changed.
+     * they were chalked (#2796), chalked now where they are; true when anything changed. On the open surface.
      */
     static boolean work(ServerLevel level, TownBuilds.Town t) {
+        return work(level, t, LiveGround.surface(level, level.getMinBuildHeight()));
+    }
+
+    /** As {@link #work(ServerLevel, TownBuilds.Town)}, levelling new sites on the town's {@code ground} (#2829). */
+    static boolean work(ServerLevel level, TownBuilds.Town t, TownPlan.Ground ground) {
         boolean changed = false;
         for (TownBuilds.Site s : t.sites.values()) {
             if (s.unchalked && Fittings.chalk(level, s)) {
@@ -82,7 +87,7 @@ public final class TownGrowth {
             if (!level.isLoaded(site.origin)) continue;
             int before = w.cursor, out = w.outstanding.size();
             if (!w.grounded) {
-                w.grounded = BuildWork.groundwork(level, site, w, job.get());
+                w.grounded = BuildWork.groundwork(level, site, w, job.get(), ground);
                 if (w.grounded || w.outstanding.size() != out) changed = true;
                 if (!w.grounded) continue;
             }

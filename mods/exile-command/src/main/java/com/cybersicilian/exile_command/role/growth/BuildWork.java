@@ -13,7 +13,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Raises one stage of a site (#2508; Kinniken's construction task, reshaped): the stage's steps are handed to the
@@ -137,12 +136,13 @@ final class BuildWork {
      * down, and for a first stage the ground is cut and filled to the site's level: earth above it taken down into the
      * stores, hollows below it filled with dirt from them. Menders do it all, as they raise any plan. Planned again
      * each pass from what stands, so it needs no memory; true once nothing is left to do and every spot it planned is
-     * done. A block it may not take down (an inventory, bedrock) stays, and is counted once in {@code skipped}.
+     * done. A block it may not take down (an inventory, bedrock) stays, and is counted once in {@code skipped}. The
+     * ground is the town's own ({@link LiveGround}): a cavern town's chamber floor, else the heightmap (#2829).
      */
-    static boolean groundwork(ServerLevel level, TownBuilds.Site site, TownBuilds.Work work, Job job) {
+    static boolean groundwork(ServerLevel level, TownBuilds.Site site, TownBuilds.Work work, Job job, TownPlan.Ground ground) {
         PlanBook plans = PlanBook.get(level);
         work.outstanding.removeIf(p -> plans.at(BlockPos.of(p)).isEmpty());
-        Optional<Earthworks> e = earthworks(level, site, job);
+        Optional<Earthworks> e = earthworks(level, site, job, ground);
         if (e.isEmpty()) return false; // not all loaded
         int skipped = work.skipped; // refusals are counted once, when the ground is ready, not once a pass
         for (BlockPos p : e.get().cuts()) {
@@ -172,10 +172,12 @@ final class BuildWork {
     /**
      * A site's ground work as it stands: for any stage, what stands where its steps go and is not theirs; for a first
      * stage also the footprint levelled (earth above the site's level cut, up to {@link Sites#MAX_LEVEL} over the
-     * stage's top; hollows below it filled). An upgrade touches nothing its stage doesn't name, so the stage it stands
-     * on keeps every block. Empty while any of it is not loaded.
+     * stage's top; hollows below it filled), each column read from {@code ground}: on a cavern's floor its first open
+     * block, not the heightmap of the surface over the chamber, so a hollow in an uneven floor is filled and the roof
+     * over the lot is not cut (#2829). An upgrade touches nothing its stage doesn't name, so the stage it stands on keeps
+     * every block. Empty while any of it is not loaded.
      */
-    static Optional<Earthworks> earthworks(ServerLevel level, TownBuilds.Site site, Job job) {
+    static Optional<Earthworks> earthworks(ServerLevel level, TownBuilds.Site site, Job job, TownPlan.Ground ground) {
         Optional<Blueprint.Stage> first = job.variant().stage(0);
         if (first.isEmpty()) return Optional.empty();
         BlockPos size = first.get().size();
@@ -201,7 +203,7 @@ final class BuildWork {
             for (int z = 0; z < fp[1]; z++) {
                 int wx = site.origin.getX() + x, wz = site.origin.getZ() + z;
                 if (!level.isLoaded(new BlockPos(wx, base, wz))) return Optional.empty();
-                int h = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, wx, wz);
+                int h = ground.surface(wx, wz);
                 for (int y = base; y < Math.max(top, Math.min(h, top + Sites.MAX_LEVEL)); y++) {
                     BlockPos p = new BlockPos(wx, y, wz);
                     if (own.contains(p.asLong())) continue;

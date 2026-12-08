@@ -33,8 +33,13 @@ public final class SettlementGameTest {
     }
 
     static Blueprint bp(String id, int w, int d, int beds, String trade) {
+        return bp(id, w, 6, d, beds, trade);
+    }
+
+    /** A test plan {@code w} by {@code d} and {@code high} blocks tall, one block of it under the ground. */
+    static Blueprint bp(String id, int w, int high, int d, int beds, String trade) {
         String json = "{\"trades\":[\"" + trade + "\"],\"variants\":[{\"variant\":\"a\",\"orientation\":0,\"stages\":[{\"stage\":0,"
-                + "\"structure\":\"exile_command:test/" + id + "\",\"size\":[" + w + ",6," + d + "],\"beds\":" + beds + ",\"ground\":-1}]}]}";
+                + "\"structure\":\"exile_command:test/" + id + "\",\"size\":[" + w + "," + high + "," + d + "],\"beds\":" + beds + ",\"ground\":-1}]}]}";
         return Blueprint.parse(ExileCommand.id("test/" + id), JsonParser.parseString(json).getAsJsonObject());
     }
 

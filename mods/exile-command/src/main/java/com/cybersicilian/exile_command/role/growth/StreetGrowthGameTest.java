@@ -136,7 +136,7 @@ public final class StreetGrowthGameTest {
      * Stone to {@code floor}, air over it; with {@code roof} past 0, two courses of stone {@code roof} blocks up, over
      * the whole of x0..x1, z0..z1 (relative, inclusive).
      */
-    private static void ground(GameTestHelper h, int x0, int x1, int z0, int z1, int floor, int roof) {
+    static void ground(GameTestHelper h, int x0, int x1, int z0, int z1, int floor, int roof) {
         for (int x = x0; x <= x1; x++) {
             for (int z = z0; z <= z1; z++) {
                 for (int y = -1; y <= floor + (roof > 0 ? roof + 2 : 8); y++) {
@@ -148,7 +148,7 @@ public final class StreetGrowthGameTest {
         }
     }
 
-    private static CommonsTowns.View view(ServerLevel level, UUID id) {
+    static CommonsTowns.View view(ServerLevel level, UUID id) {
         return CommonsTowns.in(level).stream().filter(v -> v.id().equals(id)).findFirst().orElseThrow();
     }
 }
