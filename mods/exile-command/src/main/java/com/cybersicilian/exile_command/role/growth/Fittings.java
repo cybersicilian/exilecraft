@@ -37,8 +37,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * A work spot with no room for a station and two crates gets no fitting, and the trade keeps its daily figure.
  */
 public final class Fittings {
-    /** One fitting in plan coordinates: the station, its in and out crates, and the in crate's sample. */
-    public record Fit(BlockPos station, BlockPos in, BlockPos out, Item sample) {
+    /** One fitting in plan coordinates: the station, its in and out crates, the in crate's sample, and the out crate's order (#2749). */
+    public record Fit(BlockPos station, BlockPos in, BlockPos out, Item sample, Optional<Item> order) {
     }
 
     /** A stage's steps with its fittings appended, and the fittings. */
@@ -82,7 +82,9 @@ public final class Fittings {
             Optional<Block> block = BuiltInRegistries.BLOCK.getOptional(f.station());
             Optional<Item> sample = BuiltInRegistries.ITEM.getOptional(f.sample());
             if (block.isEmpty() || sample.isEmpty() || sample.get() == Items.AIR) continue;
-            Optional<Fit> fit = place(g, work.get(), block.get(), sample.get(), taken);
+            Optional<Item> order = f.order().flatMap(BuiltInRegistries.ITEM::getOptional).filter(i -> i != Items.AIR);
+            if (f.order().isPresent() && order.isEmpty()) continue;   // an order nothing loaded makes: the station would stand idle
+            Optional<Fit> fit = place(g, work.get(), block.get(), sample.get(), order, taken);
             if (fit.isEmpty()) continue;
             Fit got = fit.get();
             if (!block.get().equals(g.block(got.station()))) {
@@ -114,7 +116,7 @@ public final class Fittings {
      * building sets within a block of it, else the first open floored spot beside it (sides first, then corners); the
      * crates on two open floored sides of the station, never on the work spot.
      */
-    static Optional<Fit> place(Ground g, BlockPos w, Block block, Item sample, Set<BlockPos> taken) {
+    static Optional<Fit> place(Ground g, BlockPos w, Block block, Item sample, Optional<Item> order, Set<BlockPos> taken) {
         List<BlockPos> stations = new ArrayList<>();
         for (BlockPos p : BlockPos.betweenClosed(w.offset(-1, -1, -1), w.offset(1, 1, 1))) {
             if (block.equals(g.block(p))) stations.add(p.immutable());
@@ -131,7 +133,7 @@ public final class Fittings {
                 BlockPos c = s.relative(d);
                 if (crates.size() < 2 && !c.equals(w) && !taken.contains(c) && g.free(c)) crates.add(c);
             }
-            if (crates.size() == 2) return Optional.of(new Fit(s, crates.get(0), crates.get(1), sample));
+            if (crates.size() == 2) return Optional.of(new Fit(s, crates.get(0), crates.get(1), sample, order));
         }
         return Optional.empty();
     }
@@ -145,8 +147,9 @@ public final class Fittings {
     }
 
     /**
-     * After a stage stands: chalks the sample on each fitting's in crate that has none, so haulers stock it. A crate
-     * the builders could not raise is passed over.
+     * After a stage stands: chalks the sample on each fitting's in crate that has none, so haulers stock it, and its
+     * order on the out crate when it names one (#2749), so the station knows what to make. A crate the builders could
+     * not raise is passed over.
      */
     static void chalk(ServerLevel level, TownBuilds.Site site, BuildWork.Job job) {
         Optional<Plan> p = plan(level, job.blueprint(), job.variant(), job.stage());
@@ -155,6 +158,9 @@ public final class Fittings {
         for (Fit f : p.get().fits()) {
             BlockPos in = StageSteps.place(site.origin, site.rotation, first.get().size(), f.in());
             if (level.isLoaded(in)) CoreWork.chalk(level, in, new ItemStack(f.sample()));
+            if (f.order().isEmpty()) continue;
+            BlockPos out = StageSteps.place(site.origin, site.rotation, first.get().size(), f.out());
+            if (level.isLoaded(out)) CoreWork.chalk(level, out, new ItemStack(f.order().get()));
         }
     }
 

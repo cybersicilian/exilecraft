@@ -8395,3 +8395,22 @@ Defaults for the rest of the cavern site kind (`role/growth/CavernSite`); tune o
    before they grow a stage), shown as a figure only.
 6. **A parent taken by hand restarts the cross (agent default)** with two fresh seeds and two new beds; the picker's
    first true-line harvest pays Farming XP as by hand.
+
+## Workshop fittings for every trade (2026-12-08, agent defaults, docs/plans/districts.md § 6 D9, #2749)
+
+1. **The four smithing trades share the bench vise (agent default).** Toolsmith, armorer and weaponsmith join the
+   smith on `tend_furnace` (place `smithing`), so their workshops are fitted with a bench vise and an in crate chalked
+   for iron ingots, as the smithy is. Converted workshops with room: smith 4 of 7, toolsmith 1 of 2, armorer 1 of 1,
+   weaponsmith 3 of 5; the rest (the Japanese forge, the Byzantine toolsmith) have no room or no work spot and keep the
+   daily figure.
+2. **The cook's fitting is the prep table: wheat in, bread ordered (agent default).** It is one block, trains Cooking and
+   works from crates alone; the cook's table needs a whole kitchen of appliances. A station that makes what it is asked
+   for needs an order, so a fitting may name one (`"order"`), chalked on the out crate's lid as the sample is on the in
+   crate's. No converted kitchen has room for it yet (the Seljuk kitchen's work spot is boxed in; the Inuit food prep
+   house has no work spot), so cooks keep the daily figure until one does (#2754).
+3. **No fitting for trades that don't work a station (agent default).** The builder's default role is mender and the
+   butcher's is hauler, so neither works a station unhired, and a fitting would stand idle. Farmers, fishers, gardeners,
+   hunters, miners, woodcutters, shepherds and masons work their districts or the land.
+4. **Tailor, cleric, dyer, glassblower and brewer wait for a station (agent default).** No Exile Core station trains
+   tailoring, alchemy, dyeing, pottery or fermentation yet (the textile and apothecary workshops have no table block;
+   kilns train nothing), so they keep the daily figure (#2755, with #2135 and #2134).

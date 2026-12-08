@@ -2,7 +2,10 @@
   "handler": "station",
   "place": "smithing",
   "trades": [
-    "smith"
+    "smith",
+    "toolsmith",
+    "armorer",
+    "weaponsmith"
   ],
   "priority": 80,
   "priority_random": 10,

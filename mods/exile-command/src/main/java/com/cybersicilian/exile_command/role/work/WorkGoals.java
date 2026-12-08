@@ -58,10 +58,13 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
 
     /**
      * What a station goal fits a raised workshop of its trades with (#2451, {@code role/growth/Fittings}): the station
-     * block set by the building's work spot, and the item chalked on its in crate's lid so haulers stock it. In a goal
-     * file: {@code "fitting": {"station": "<block id>", "sample": "<item id>"}}.
+     * block set by the building's work spot, and the item chalked on its in crate's lid so haulers stock it. A station
+     * that makes what an out crate orders (a crafting stump, the prep table) also names its {@code order}, chalked on the
+     * out crate's lid (#2749). In a goal file: {@code "fitting": {"station": "<block id>", "sample": "<item id>",
+     * "order": "<item id>"}}, {@code order} optional.
      */
-    public record Fitting(String goal, Set<String> trades, ResourceLocation station, ResourceLocation sample) {
+    public record Fitting(String goal, Set<String> trades, ResourceLocation station, ResourceLocation sample,
+                          Optional<ResourceLocation> order) {
     }
 
     private WorkGoals() {
@@ -106,7 +109,8 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
                     if (o.has("fitting") && g.handler().equals(WorkGoal.STATION)) {
                         JsonObject f = o.getAsJsonObject("fitting");
                         nextFittings.add(new Fitting(g.id(), Set.copyOf(trades(o)), ResourceLocation.parse(f.get("station").getAsString()),
-                                ResourceLocation.parse(f.get("sample").getAsString())));
+                                ResourceLocation.parse(f.get("sample").getAsString()),
+                                f.has("order") ? Optional.of(ResourceLocation.parse(f.get("order").getAsString())) : Optional.empty()));
                     }
                 } else LOG.error("Work goal {} skipped: {}", rl, problems);
             } catch (RuntimeException ex) {
