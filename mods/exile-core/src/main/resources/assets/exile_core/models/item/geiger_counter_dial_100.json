@@ -1,6 +1,5 @@
 {
   "parent": "minecraft:item/generated",
-  "_comment": "placeholder dial (#2769): tools/textures/geiger_dial.py draws the needle on the fitted sprite until a ChatGPT-drafted dial replaces it (docs/sprite-style.md)",
   "textures": {
     "layer0": "exile_core:item/geiger_counter_dial_100"
   }

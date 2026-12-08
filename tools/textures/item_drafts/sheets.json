@@ -1218,5 +1218,13 @@
     {"exile_wilderness:item/dried_sunmelon": ["honey", "linen"]},
     {"exile_wilderness:item/starmoss": ["rainleaf_leaf", "foliage"]},
     {"exile_core:item/herb/stormbloom_bloom": ["resonance", "steel", "foliage"]}
+  ]},
+  "geiger_ooze_01": {"grid": [3, 2], "cells": [
+    {"exile_core:item/geiger_counter_dial_0": ["foliage", "parchment", "iron"]},
+    {"exile_core:item/geiger_counter_dial_1": ["foliage", "parchment", "iron"]},
+    {"exile_core:item/geiger_counter_dial_10": ["foliage", "parchment", "iron"]},
+    {"exile_core:item/geiger_counter_dial_100": ["foliage", "parchment", "iron", "blood"]},
+    {"exile_frontier:item/clotted_gel": ["earth_slime"]},
+    {"exile_frontier:item/cured_slime_binding": ["earth_slime", "leather"]}
   ]}
 }

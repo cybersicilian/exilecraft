@@ -51,6 +51,13 @@
       {"dir": "tool/screwdriver", "layers": {"handle": "brown", "ferrule": "green", "shaft": "blue"},
        "top": {"handle": 4}}
     ]},
+    "craft2": {"grid": [2, 1], "cells": [
+      {"dir": "tool/chisel", "layers": {"handle": "brown", "ferrule": "green", "blade": "blue"}, "top": {"handle": 4}},
+      null
+    ]},
+    "craft3": {"grid": [1, 1], "cells": [
+      {"dir": "tool/soft_mallet", "layers": {"handle": "brown", "head": "blue"}, "top": {"handle": 4}}
+    ]},
     "vessels": {"grid": [3, 2], "cells": [
       {"dir": "tool/wand", "layers": {"shaft": "brown", "binding": "green", "crystal": "blue"}, "top": {"shaft": 4},
        "bevel": ["shaft"]},

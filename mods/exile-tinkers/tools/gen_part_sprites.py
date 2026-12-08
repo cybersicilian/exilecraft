@@ -39,7 +39,9 @@ for part, stat in class_tool_art.STATS.items():  # the class tools (#542)
 for part, stat in (("saw/blade", "head"), ("saw/handle", "handle"),  # craft tools (processing-ladders.md, #2333)
                    ("file/blade", "head"), ("file/ferrule", "binding"), ("file/handle", "handle"),
                    ("wire_cutters/jaws", "head"), ("wire_cutters/pivot", "binding"), ("wire_cutters/handles", "handle"),
-                   ("screwdriver/shaft", "head"), ("screwdriver/ferrule", "binding"), ("screwdriver/handle", "handle")):
+                   ("screwdriver/shaft", "head"), ("screwdriver/ferrule", "binding"), ("screwdriver/handle", "handle"),
+                   ("chisel/blade", "head"), ("chisel/ferrule", "binding"), ("chisel/handle", "handle"),  # #2689
+                   ("soft_mallet/head", "head"), ("soft_mallet/handle", "handle")):
     BASES[f"tool/{part}"] = stat
 for part, stat in (("barrel", "head"), ("lock", "binding"), ("stock", "handle")):
     BASES[f"gun/{part}"] = stat

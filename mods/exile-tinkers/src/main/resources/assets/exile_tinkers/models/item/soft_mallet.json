@@ -2,8 +2,8 @@
   "loader": "tconstruct:tool",
   "parent": "minecraft:item/handheld",
   "textures": {
-    "head": "exile_tinkers:item/tool/mace/head",
-    "handle": "exile_tinkers:item/tool/mace/handle"
+    "head": "exile_tinkers:item/tool/soft_mallet/head",
+    "handle": "exile_tinkers:item/tool/soft_mallet/handle"
   },
   "parts": [
     {
