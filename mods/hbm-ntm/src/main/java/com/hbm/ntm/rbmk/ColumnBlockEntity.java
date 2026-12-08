@@ -52,14 +52,14 @@ public final class ColumnBlockEntity extends BlockEntity {
         return coolest;
     }
 
-    /** Takes {@link #peekRod()} out as a stack. */
+    /** Takes {@link #peekRod()} out as a stack; a fully bred breeder comes out as the fuel it bred (#2775). */
     public ItemStack takeRod() {
         Rod rod = peekRod();
         if (rod == null) return ItemStack.EMPTY;
         if (state.type == ColumnType.FUEL) state.rod = null;
         else state.stored.remove(rod);
         setChanged();
-        return FuelRodItem.stackOf(rod);
+        return FuelRodItem.stackOf(rod.takenOut());
     }
 
     /** Loads the outgasser from {@code stack} (shrinking it); false when it doesn't take it. */
@@ -119,8 +119,8 @@ public final class ColumnBlockEntity extends BlockEntity {
 
     /** Drops everything it holds (broken, or melted into nothing). */
     public void dropContents(Level level, BlockPos pos) {
-        if (state.rod != null) Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), FuelRodItem.stackOf(state.rod));
-        for (Rod r : state.stored) Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), FuelRodItem.stackOf(r));
+        if (state.rod != null) Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), FuelRodItem.stackOf(state.rod.takenOut()));
+        for (Rod r : state.stored) Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), FuelRodItem.stackOf(r.takenOut()));
         Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), outgasIn);
         Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), outgasOut);
         state.rod = null;

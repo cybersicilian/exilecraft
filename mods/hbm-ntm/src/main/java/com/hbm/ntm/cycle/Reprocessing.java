@@ -34,15 +34,17 @@ public final class Reprocessing {
     /**
      * What one spent rod of {@code spec} gives. MEU: recovered uranium (about natural grade, the pile's fuel), the
      * plutonium-239 it bred, the neptunium-237 an outgasser turns into plutonium-238, and waste. ThMEU: its thorium
-     * and uranium back. MOX: its plutonium is burnt, so only depleted uranium comes back. Neutron sources are not
-     * reprocessed (empty).
+     * and uranium back. MOX: its plutonium is burnt, so only depleted uranium comes back. HEU-233 (bred from thorium,
+     * #2775): recovered uranium and waste. Neutron sources and breeders are not reprocessed (empty): a breeder comes
+     * out of the core as the fuel it bred.
      */
     public static List<Out> products(RodSpec spec) {
         return switch (spec) {
             case MEU -> List.of(new Out(URANIUM, 4), new Out(PLUTONIUM, 1), new Out(NEPTUNIUM, 1), new Out(WASTE, 2));
             case THMEU -> List.of(new Out(THORIUM, 2), new Out(URANIUM, 2), new Out(WASTE, 2));
             case MOX -> List.of(new Out(DEPLETED, 1), new Out(WASTE, 3));
-            case RA226BE, PO210BE -> List.of();
+            case HEU233 -> List.of(new Out(URANIUM, 2), new Out(WASTE, 2));
+            case RA226BE, PO210BE, U238, TH232 -> List.of();
         };
     }
 

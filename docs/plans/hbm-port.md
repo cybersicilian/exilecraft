@@ -197,6 +197,13 @@ is separate blocks (lever, AZ-5, gauge, a four-key keypad) that serve the neares
 columns give Create heat level 1, 2 or 3 at 100, 400 and 700 °C. Crane and autoloader (#2774), breeders (#2775) and
 deep or rectangular grids (#2776) follow. Calls: DESIGN-CALLS § "HBM slice 3"; the port's side: `mods/hbm-ntm/FORK.md`.
 
+**Breeders as landed (2026-12-08, #2775; unbuilt).** Two breeder rods go in fuel columns: U-238 (depleted uranium)
+and Th-232. They burn nothing and send no neutrons on, so they are a neutron sink the core must feed; every neutron
+caught counts toward a dose of 5e7 (half a fuel rod's life), times the yield upgrade. A fully bred rod comes out as a
+fresh fuel rod: U-238 as MOX, Th-232 as HEU-233 (upstream's `rbmk_fuel_heu233`, bred only, a linear burn that never
+levels off). Spent rods still go to PUREX (slice 4), HEU-233 for uranium and waste. GameTests
+`RbmkGameTest.breederRodComesOutAsBredFuel`, `yieldUpgradeBreedsMore`. Calls: DESIGN-CALLS § "RBMK breeder columns (#2775)".
+
 ### 2.2 Nukes: crater, fallout, claims and limits
 
 **Crater.** NTM's batched ray explosion (`ExplosionNukeRayBatched`) is ported as one crater engine for every nuke and

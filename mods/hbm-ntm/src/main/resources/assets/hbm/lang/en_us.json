@@ -87,5 +87,10 @@
   "hbm.hint.process.purex": "PUREX: 1. Use a spent fuel rod on it (75% burnt, hull under 200 °C). 2. Use 2 nitric acid on it. 3. FE on its wire: 100 FE/t for 20 s. 4. Empty hand takes out uranium, plutonium, neptunium and waste.",
   "hbm.hint.process.waste_drum": "Waste drum: use nuclear waste on it, 16 at most. Hot waste needs 1 water face per 4 waste (a pond). Dry for 5 minutes, or broken, it spills into the land.",
   "hbm.hint.process.pile_channel": "Pile channel: load natural uranium, a Ra-226Be source rod or a control rod. Neutrons cross 1+ graphite to count, 5 blocks at most. A control rod is in unless powered. Bred uranium comes out under 200 °C.",
-  "hbm.hint.process.rtg": "RTG: use Pu-238 pellets on it, 6 at most. 10 FE/t per fresh pellet into any wire against it; halves every 2 years. Empty hand takes the oldest out."
+  "hbm.hint.process.rtg": "RTG: use Pu-238 pellets on it, 6 at most. 10 FE/t per fresh pellet into any wire against it; halves every 2 years. Empty hand takes the oldest out.",
+  "item.hbm.rbmk_fuel_u238": "U-238 Breeder Rod",
+  "item.hbm.rbmk_fuel_th232": "Th-232 Breeder Rod",
+  "item.hbm.rbmk_fuel_heu233": "HEU-233 Fuel Rod",
+  "item.hbm.rbmk_fuel.bred": "%s%% bred",
+  "item.hbm.rbmk_fuel.breeds": "Breeder: catches neutrons; comes out as a %s when fully bred"
 }

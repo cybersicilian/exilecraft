@@ -8,7 +8,7 @@ package com.hbm.ntm.rbmk.sim;
  * @param burnup     share of a rod one unit of flux uses (1 none; efficiency lowers it, so rods last longer)
  * @param capacity   column heat limit and boiler draw (1 none)
  * @param maxGrid    the widest grid the console addresses: 15, two columns more a side with chambers, 19 at most
- * @param yield      outgasser output per neutron (1 none)
+ * @param yield      outgasser output and breeder dose per neutron (1 none; #2775)
  */
 public record Boost(double rodSpeed, double burnup, double capacity, int maxGrid, double yield) {
     public static final int BASE_GRID = 15, MAX_GRID = 19;

@@ -225,7 +225,7 @@ public final class RbmkReactor {
         int n = 0;
         double left = 0;
         for (ColumnState s : grid.cells)
-            if (s != null && s.rod != null && !s.rod.spec.source()) {
+            if (s != null && s.rod != null && s.rod.spec.fissile()) {
                 n++;
                 left += s.rod.enrichment();
             }

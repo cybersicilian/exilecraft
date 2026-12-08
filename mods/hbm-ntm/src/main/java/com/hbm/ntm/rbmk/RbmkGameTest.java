@@ -5,6 +5,7 @@ import com.hbm.ntm.api.ContaminationSink;
 import com.hbm.ntm.api.ReactorUpgrades;
 import com.hbm.ntm.rbmk.sim.Boost;
 import com.hbm.ntm.rbmk.sim.ColumnType;
+import com.hbm.ntm.rbmk.sim.Rod;
 import com.hbm.ntm.rbmk.sim.RodSpec;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +22,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * The RBMK's rules in a world (#2525's done-when, the port's half): a grid of columns under lids is opened as a reactor
  * directly (forming is Exile Core's, checked in play), then stepped. Every rod out melts it down into land
  * contamination; AZ-5 drives the rods in and holds them; a speed upgrade drives rods faster; a boiler column next to a
- * hot core shows Create a heater level.
+ * hot core shows Create a heater level. Breeders (#2775): a breeder rod between neutron sources comes out as the fuel it
+ * bred, and breeds more under a yield upgrade.
  */
 @GameTestHolder(HbmNtm.MODID)
 @PrefixGameTestTemplate(false)
@@ -130,6 +132,56 @@ public final class RbmkGameTest {
         RbmkReactor r = open(h, cells);
         for (int t = 0; t < 20_000 && column(h, 1, 1).state.boilerLevel < 1 && !r.melted(); t++) r.tick();
         h.assertTrue(column(h, 1, 1).state.boilerLevel >= 1, "the boiler column never reached boiling (" + Math.round(column(h, 1, 1).state.heat) + " °C)");
+        h.succeed();
+    }
+
+    /** Loads {@code rod} (its state on the stack) into the fuel column at {@code x, z}. */
+    private static void load(GameTestHelper h, int x, int z, Rod rod) {
+        h.assertTrue(column(h, x, z).insertRod(FuelRodItem.stackOf(rod)), "column took no rod");
+    }
+
+    /** Sources either side of each breeder: {@code S U S T S}, one row. */
+    private static List<BlockPos> breederRow(GameTestHelper h, double dose) {
+        ColumnType F = ColumnType.FUEL;
+        List<BlockPos> cells = build(h, new ColumnType[][] {{F, F, F, F, F}});
+        for (int x = 0; x < 5; x += 2) load(h, x, 0, RodSpec.RA226BE);
+        load(h, 1, 0, new Rod(RodSpec.U238, dose, 0, 20, 20));
+        load(h, 3, 0, new Rod(RodSpec.TH232, dose, 0, 20, 20));
+        return cells;
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void breederRodComesOutAsBredFuel(GameTestHelper h) {
+        RbmkReactor r = open(h, breederRow(h, 2_000));
+        for (int t = 0; t < 400; t++) r.tick();
+        h.assertTrue(!r.melted(), "two sources and two breeders melted down");
+        ItemStack mox = column(h, 1, 0).takeRod(), heu = column(h, 3, 0).takeRod();
+        h.assertTrue(mox.is(RbmkRegistry.ROD_ITEMS.get(RodSpec.MOX).get()), "the uranium-238 breeder came out as " + mox);
+        h.assertTrue(heu.is(RbmkRegistry.ROD_ITEMS.get(RodSpec.HEU233).get()), "the thorium breeder came out as " + heu);
+        h.assertTrue(FuelRodItem.rodOf(mox).enrichment() > 0.99, "the bred MOX rod was not fresh");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void yieldUpgradeBreedsMore(GameTestHelper h) {
+        ReactorUpgrades was = ReactorUpgrades.get();
+        try {
+            List<BlockPos> cells = breederRow(h, RodSpec.BREED_DOSE);
+            RbmkReactor plain = open(h, cells);
+            for (int t = 0; t < 200; t++) plain.tick();
+            double slow = plain.rodAt(cells.get(1)).bredShare();
+            RbmkReactors.close(h.getLevel(), plain.console());
+            column(h, 1, 0).takeRod();
+            load(h, 1, 0, Rod.fresh(RodSpec.U238));
+            ReactorUpgrades.install((level, console) -> new Boost(1, 1, 1, Boost.BASE_GRID, 2));
+            RbmkReactor rich = open(h, cells);
+            for (int t = 0; t < 200; t++) rich.tick();
+            double quick = rich.rodAt(cells.get(1)).bredShare();
+            h.assertTrue(slow > 0, "a breeder between two sources bred nothing");
+            h.assertTrue(quick > slow * 1.8, "a yield upgrade bred " + quick + ", without it " + slow);
+        } finally {
+            ReactorUpgrades.install(was);
+        }
         h.succeed();
     }
 }

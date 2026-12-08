@@ -38,7 +38,13 @@ public final class FuelRodItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
         Rod rod = rodOf(stack);
-        lines.add(Component.translatable("item.hbm.rbmk_fuel.left", Math.round(rod.enrichment() * 1000) / 10.0).withStyle(ChatFormatting.GRAY));
+        RodSpec into = rod.spec.bredInto();
+        if (into != null) {
+            lines.add(Component.translatable("item.hbm.rbmk_fuel.bred", Math.round(rod.bredShare() * 1000) / 10.0).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("item.hbm.rbmk_fuel.breeds", RbmkRegistry.ROD_ITEMS.get(into).get().getDescription())
+                    .withStyle(ChatFormatting.GRAY));
+        } else
+            lines.add(Component.translatable("item.hbm.rbmk_fuel.left", Math.round(rod.enrichment() * 1000) / 10.0).withStyle(ChatFormatting.GRAY));
         if (rod.hull > 20)
             lines.add(Component.translatable("item.hbm.rbmk_fuel.hull", Math.round(rod.hull), Math.round(rod.spec.meltingPoint))
                     .withStyle(rod.handSafe() ? ChatFormatting.GRAY : ChatFormatting.RED));

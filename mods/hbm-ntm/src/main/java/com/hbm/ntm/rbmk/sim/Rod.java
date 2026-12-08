@@ -53,6 +53,28 @@ public final class Rod {
         return out;
     }
 
+    /**
+     * A breeder's tick (#2775): it catches {@code inFlux} and sends nothing on. Each unit counts {@code yieldMult}
+     * toward its dose (the yield upgrade raises it), and the core warms by capture heat. Returns 0, the out-flux.
+     */
+    public double breed(double inFlux, double yieldMult) {
+        yield = Math.max(0, yield - inFlux * yieldMult);
+        core = rectify(core + inFlux * spec.heat);
+        return 0;
+    }
+
+    /** Share of a breeder's dose taken, 0 to 1. */
+    public double bredShare() { return 1 - enrichment(); }
+
+    /**
+     * What this rod is once out of the core: a fully bred breeder is a fresh rod of what it breeds into, at the
+     * breeder's heat (so a hot one still burns a hand); every other rod is itself.
+     */
+    public Rod takenOut() {
+        RodSpec into = spec.bredInto();
+        return into == null || !spent() ? this : new Rod(into, into.yield, 0, core, hull);
+    }
+
     /** Upstream {@code updateHeat}: the core heats the hull. */
     public void diffuse() {
         if (core <= hull) return;

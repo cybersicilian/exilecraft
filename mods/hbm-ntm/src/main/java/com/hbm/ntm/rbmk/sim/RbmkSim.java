@@ -122,7 +122,10 @@ public final class RbmkSim {
         }
     }
 
-    /** A fuel column's tick: the rod burns on last tick's flux, heats the column, and sends four streams. */
+    /**
+     * A fuel column's tick: the rod burns on last tick's flux, heats the column, and sends four streams; a breeder
+     * (#2775) catches the flux toward its dose under the yield upgrade and sends none.
+     */
     private static double burn(ColumnState s, int i, Boost boost, List<Stream> out) {
         Rod rod = s.rod;
         if (rod == null) {
@@ -135,7 +138,7 @@ public final class RbmkSim {
             case FAST -> fast + slow * 0.3;
             case ANY -> s.fluxIn;
         };
-        double outFlux = rod.burn(in, boost.burnup());
+        double outFlux = rod.spec.breeder() ? rod.breed(in, boost.yield()) : rod.burn(in, boost.burnup());
         double ratio = rod.spec.givesOff == RodSpec.Neutron.SLOW ? 0 : 1;
         rod.diffuse();
         s.heat += rod.provide(s.heat, HEAT_PROVISION);

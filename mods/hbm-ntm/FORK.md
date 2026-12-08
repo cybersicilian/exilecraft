@@ -79,7 +79,16 @@ and the RBMK steam tank.
 | `rbmk/Outgassing` | `RBMKOutgasserRecipes` | a third recipe: neptunium to plutonium-238 |
 | `recipe/rbmk/fuel_mox.json` | | the MOX rod takes `#c:dusts/plutonium` (the merged plutonium) instead of ChemLib's hidden element item |
 
-**Not here, and where it is:** the radiation of drums, RTGs and carried waste is Exile Core data (`exile/exposure/fuel_cycle.json`, tags `exposure/fuel_cycle`, `exposure/fission_products`); the process cards are `exile/hints/hbm_cycle.json`; the pile's plutonium is parted out at the Chemist's lab with no power (`exile/workshop_recipes/lab/reprocessing.json`, the bismuth phosphate process). Breeder rods in the RBMK are #2775.
+**Not here, and where it is:** the radiation of drums, RTGs and carried waste is Exile Core data (`exile/exposure/fuel_cycle.json`, tags `exposure/fuel_cycle`, `exposure/fission_products`); the process cards are `exile/hints/hbm_cycle.json`; the pile's plutonium is parted out at the Chemist's lab with no power (`exile/workshop_recipes/lab/reprocessing.json`, the bismuth phosphate process). Breeder rods in the RBMK follow.
+
+### Breeder rods (2026-12-08, #2775)
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `rbmk/sim/RodSpec` `U238`, `TH232` (`hbm:rbmk_fuel_u238`, `hbm:rbmk_fuel_th232`) | none (upstream breeds in its separate breeding reactor) | breeder rods for the fuel column: they burn nothing and send nothing on; every neutron caught counts toward a dose of 5e7 (times the yield upgrade), and a fully bred rod comes out (`Rod.takenOut`, on take or drop) as a fresh MOX or HEU-233 rod. Thorium breeds on slow neutrons only |
+| `rbmk/sim/RodSpec` `HEU233` (`hbm:rbmk_fuel_heu233`) | `ModItems.rbmk_fuel_heu233` | bred only (no recipe); linear burn, stats after upstream |
+| `rbmk/sim/RbmkSim.burn`, `Rod.breed` | `ItemRBMKRod.burn` | a breeder's tick: capture heat, no out-flux |
+| `recipe/rbmk/breeder_u238.json`, `breeder_th232.json` | | 4 steel and 2 depleted uranium, or 2 `#c:ingots/thorium` |
 
 ### Cut from upstream (plan § 2)
 

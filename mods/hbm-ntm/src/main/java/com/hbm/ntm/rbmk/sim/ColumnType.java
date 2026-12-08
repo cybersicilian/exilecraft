@@ -7,7 +7,7 @@ import java.util.Locale;
  * upstream's {@code RBMKNeutronHandler.RBMKType}: how a neutron stream meets the column.
  */
 public enum ColumnType {
-    /** {@code TileEntityRBMKRod}: holds one fuel rod; burns on the flux it catches and sends flux four ways. */
+    /** {@code TileEntityRBMKRod}: holds one fuel rod; burns on the flux it catches and sends flux four ways. Or a breeder rod, which only catches (#2775). */
     FUEL(Role.ROD),
     /** {@code TileEntityRBMKControlManual}: driven by the console's lever. Inserting from high up surges first. */
     CONTROL(Role.CONTROL),

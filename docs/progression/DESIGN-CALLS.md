@@ -9167,3 +9167,28 @@ Agent defaults, 2026-12-08 (follow-up of #2784; `role/growth/CavernRooms.ruins`,
    ceiling or cracked trim (lean, and the builders' steps relay the whole room anyway).
 3. **The ruin is recorded on the cut** (`Cut.derelict`, saved as `derelict`), so the founding counts it as no one's
    home; growth still finds rooms to reopen by the world, and marks the cut whole once the builders finish it.
+
+## RBMK breeder columns (#2775)
+
+Agent defaults, 2026-12-08 (follow-up of #2525 and #2526; `mods/hbm-ntm` `rbmk/sim/RodSpec`, `Rod`, `RbmkSim`).
+
+1. **Breeders are rods, not a new column.** A breeder rod goes in the fuel column every core already has (one more
+   item, no new block; the crane and autoloader of #2774 will move it like any rod). It burns nothing and gives off nothing: it is a
+   neutron sink the core has to feed, so breeding costs power and reactivity, which is the trade.
+2. **Two breeders, each with its own product.** U-238 (depleted uranium, 4 steel and 2 depleted uranium) breeds
+   plutonium and comes out as a fresh MOX rod, skipping the plutonium dust. Th-232 (4 steel, 2 `#c:ingots/thorium`)
+   breeds uranium-233 on slow neutrons only (it wants moderators) and comes out as an HEU-233 rod. The ThMEU rod
+   would have been a pointless product (it is cheaper to craft than the breeder), so thorium's bred fuel is upstream's
+   `rbmk_fuel_heu233`, kept bred-only: thorium's verb is "breed the runaway fuel", and HEU-233's linear burn never
+   levels off, so it needs control rods where MEU self-limits.
+3. **Dose 5e7, half a fuel rod's life; yield multiplies it.** A rod's out-flux is about 0.8 of its in-flux, so a
+   fuel rod's life breeds a bit under two breeders on a full surround, fewer on a real lattice. Above one on paper,
+   because the breeder rod itself costs steel and a fuel rod's worth of reactivity; balance is open (rule "don't
+   block on balance"). The yield upgrade counts each neutron for more (Boost.yield, the same multiplier the
+   outgasser uses), so it breeds faster, not more per rod.
+4. **The change happens when the rod comes out.** A fully bred breeder stays a breeder in the column (still a sink,
+   no surprise criticality in a running core) and turns into its fuel when taken out or dropped (`Rod.takenOut`),
+   keeping its heat so a hot one still refuses a hand. A partly bred rod comes out as a breeder with its share
+   bred, and goes back in to finish.
+5. **PUREX:** breeders are not reprocessed (they come out as fuel); a spent HEU-233 rod gives 2 uranium and 2 waste.
+   HEU-233 stats are after upstream (reactivity 27.5, heat 1.25, melts 2,865 °C), not checked line by line.

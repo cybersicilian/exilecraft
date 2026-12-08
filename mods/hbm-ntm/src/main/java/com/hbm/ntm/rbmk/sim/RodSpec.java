@@ -16,7 +16,27 @@ public enum RodSpec {
     /** Upstream {@code rbmk_fuel_ra226be}: radium-beryllium, the cold start's neutron source. */
     RA226BE(1e8, 0, 20, Burn.PASSIVE, Deplete.LINEAR, 0.035, 700, 0.5, 0.0, 50, Neutron.SLOW, Neutron.SLOW),
     /** Upstream {@code rbmk_fuel_po210be}: polonium-beryllium, a stronger, shorter source from the outgasser's polonium. */
-    PO210BE(2.5e7, 0, 50, Burn.PASSIVE, Deplete.LINEAR, 0.1, 1287, 0.05, 0.0, 50, Neutron.SLOW, Neutron.SLOW);
+    PO210BE(2.5e7, 0, 50, Burn.PASSIVE, Deplete.LINEAR, 0.1, 1287, 0.05, 0.0, 50, Neutron.SLOW, Neutron.SLOW),
+    /**
+     * After upstream {@code rbmk_fuel_heu233}: uranium-233, bred only (a thorium breeder comes out as one). Linear burn:
+     * it never levels off, so four around one another run away without rods. The hot fuel thorium buys.
+     */
+    HEU233(1e8, 27.5, 0, Burn.LINEAR, Deplete.RAISING_SLOPE, 1.25, 2865, 0.02, 0.5, 50, Neutron.SLOW, Neutron.FAST),
+    /**
+     * Breeder (#2775): depleted uranium-238. It burns nothing and gives off nothing: every neutron it catches (fast or
+     * slow) counts toward its dose ({@link #yield}), and a fully bred one comes out as a fresh {@link #MOX} rod.
+     */
+    U238(RodSpec.BREED_DOSE, 0, 0, Burn.LINEAR, Deplete.STATIC, RodSpec.BREED_HEAT, 2865, 0.02, 0, 50, Neutron.ANY, Neutron.SLOW),
+    /** Breeder (#2775): thorium-232 blanket. Breeds on slow neutrons only, and comes out as {@link #HEU233}. */
+    TH232(RodSpec.BREED_DOSE, 0, 0, Burn.LINEAR, Deplete.STATIC, RodSpec.BREED_HEAT, 3350, 0.02, 0, 50, Neutron.SLOW, Neutron.SLOW);
+
+    /**
+     * In-flux a breeder takes before it is fully bred: half a fuel rod's life, so a rod's out-flux (about 0.8 of its
+     * in-flux) breeds a bit under two breeders on a full surround, more with yield upgrades (#2775).
+     */
+    public static final double BREED_DOSE = 5e7;
+    /** A breeder's core heat per unit of in-flux: capture heat only, about an absorber's. */
+    public static final double BREED_HEAT = 0.05;
 
     /** Upstream {@code EnumBurnFunc}: out-flux from in-flux. */
     public enum Burn { PASSIVE, LOG_TEN, PLATEAU, ARCH, SIGMOID, SQUARE_ROOT, LINEAR, QUADRATIC }
@@ -89,4 +109,19 @@ public enum RodSpec {
 
     /** Whether this is a neutron source (it burns on its own flux, and stays cool). */
     public boolean source() { return burn == Burn.PASSIVE; }
+
+    /** What a fully bred breeder comes out as; null for every rod that is not a breeder (#2775). */
+    public RodSpec bredInto() {
+        return switch (this) {
+            case U238 -> MOX;
+            case TH232 -> HEU233;
+            default -> null;
+        };
+    }
+
+    /** A breeder: catches neutrons toward its dose instead of burning (#2775). */
+    public boolean breeder() { return bredInto() != null; }
+
+    /** Fission fuel: neither a neutron source nor a breeder. */
+    public boolean fissile() { return !source() && !breeder(); }
 }

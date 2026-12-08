@@ -5,6 +5,9 @@
     "hbm:rbmk_fuel_thmeu",
     "hbm:rbmk_fuel_mox",
     "hbm:rbmk_fuel_ra226be",
-    "hbm:rbmk_fuel_po210be"
+    "hbm:rbmk_fuel_po210be",
+    "hbm:rbmk_fuel_heu233",
+    "hbm:rbmk_fuel_u238",
+    "hbm:rbmk_fuel_th232"
   ]
 }
