@@ -55,6 +55,13 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     private final long start;
 
     private long cells;
+    /**
+     * Cells a town inlaid free for its order ({@link #inlayFor}), and the spot they were given at (#2802): they belong to
+     * that spot, so they never travel on the item when the station is broken, and a station carried off the spot sheds them.
+     */
+    private long free;
+    @Nullable
+    private BlockPos freeAt;
     private final NonNullList<ItemStack> items;
     /** The shelf under a bench's top, or null for a stump or the prep table. */
     @Nullable
@@ -186,10 +193,15 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return false;
         long bits = work.inlaidFor(server, order, from);
         if (bits == cells) return false;
+        free |= bits & ~cells;   // the town's gift stays with the spot (#2802)
+        freeAt = worldPosition;
         cells = bits;
         changed();
         return true;
     }
+
+    /** The cells a player owns here: every inlaid cell but the town's free ones (#2802). */
+    private long ownCells() { return cells & ~free; }
 
     public boolean owns(int row, int col) {
         if (kind.tray()) return row >= 0 && col >= 0 && col < size && row * size + col < places();
@@ -630,6 +642,10 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (shelf != null) shelf.save(tag, registries);
         if (kind.tray()) tag.putInt("places", places);
         else tag.putInt("tier_ring", tierRing);
+        if (free != 0 && freeAt != null) {
+            tag.putLong("free_cells", free);
+            tag.putLong("free_at", freeAt.asLong());
+        }
     }
 
     @Override
@@ -644,6 +660,13 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (shelf != null) shelf.load(tag, registries);
         if (kind.tray() && tag.contains("places")) places = tag.getInt("places");
         if (!kind.tray() && tag.contains("tier_ring")) tierRing = tag.getInt("tier_ring");
+        free = tag.getLong("free_cells");
+        freeAt = tag.contains("free_at") ? BlockPos.of(tag.getLong("free_at")) : null;
+        if (free != 0 && !worldPosition.equals(freeAt)) {   // carried whole off the town's spot: the gift stays there (#2802)
+            cells = ownCells() | start;
+            free = 0;
+            freeAt = null;
+        }
     }
 
     @Override
@@ -656,11 +679,13 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 
-    // The owned cells travel with the item when the stump is broken (loot table copy_components) and come back on placing.
+    // The owned cells travel with the item when the stump is broken (loot table copy_components) and come back on placing;
+    // a town's free inlay does not (#2802).
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
-        if (cells != start) components.set(CraftingRegistry.CELLS.get(), cells);
+        long own = ownCells() | start;
+        if (own != start) components.set(CraftingRegistry.CELLS.get(), own);
     }
 
     @Override
@@ -674,5 +699,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     public void removeComponentsFromTag(CompoundTag tag) {
         super.removeComponentsFromTag(tag);
         tag.remove("cells");
+        tag.remove("free_cells");
+        tag.remove("free_at");
     }
 }

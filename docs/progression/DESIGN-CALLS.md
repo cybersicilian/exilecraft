@@ -9493,3 +9493,38 @@ Agent defaults, 2026-12-08 (follow-up of #2804).
    the spiral stays the fallback once both are full. Each arm is cut back to its last house (at least 8). Hamlets
    never fill one street, so they keep one. A third street, or Via Romana-style bends on generated streets, is not
    done: streets stay straight, as the road district draws them.
+
+## A town's free inlay stays with the town; a case per fitted kitchen (#2802)
+
+1. **Strip on break, not protect.** A town station's free inlay (#2800) is kept apart from cells a player paid for
+   (`CraftingStumpBlockEntity.free`, saved as `free_cells`). Broken, the station's item carries only the paid cells
+   (`collectImplicitComponents` writes `cells & ~free`); the free ones never reach the item. Town-block protection
+   was not chosen: it is a claims question for every town block, and the station should stay breakable (a player
+   who wrecks the kitchen loses the gift, the town keeps working from a rebuilt table at its fitting).
+2. **The gift belongs to the spot.** The free cells record where they were given (`free_at`). A station loaded at
+   another position (carried whole by Carry On, which moves the full block entity) sheds them on load. Chunk loads
+   at the same spot keep them.
+3. **Paid cells stay paid.** A player's own inlays on a town station travel on the item as before, even if one
+   touches only a free cell (the grid then owns a cell not joined to the rest; it still works).
+4. **A case per fitted kitchen.** `WorkshopGameTest` names the kitchen (`shop(..., only)`): the Seljuk kitchen keeps
+   the original raised and generated cook cases, the Inuit food prep house gets its own pair, so the smallest
+   kitchen never hides the other. A third case checks the prep table's item and a moved copy carry no free cells.
+
+## Grazing dose: clean feed and calves (#2814)
+
+Agent defaults, 2026-12-08 (follow-up of #2798).
+
+1. **The way down is clean fodder, not a cure item.** Feeding an animal its own breeding food, when it will eat (an
+   adult ready to pair, or a young one), clears `FED_CLEAR_DAYS` (1) more of its body load, but never more than the
+   time since its last feeding (`GrazeDose.fed`, a new optional field, so #2798 saves load). Fed clean once a day an
+   animal clears twice as fast (half in 2 days, not 4); feeding it more often adds nothing, so there is no wheat-spam
+   cure. Loaded fodder clears nothing and brings the body up to the fodder's load, so a pen fed hot hay stays hot. No
+   cure item: the pack has no animal (or player) radiation remedy to reuse, and a new item fails rule 1 when the
+   verb already exists; one can call `GrazeDose.set` later.
+2. **A newborn carries half its parents' average** (`INHERIT_SHARE` 0.5, `Contamination.inherited`), set at
+   `BabyEntitySpawnEvent` when the pairing is not barren. Averaged because the game has no mother; halved so a herd
+   bred off the land clears by generations as well as by time.
+3. **Scraped soil merges loaded with loaded only.** The inventory pass (`FoodStacks.merge`) now joins two stacks of
+   any non-food item that differ only by load, averaged by count; a clean stack never joins a loaded one, since
+   averaging hot soil into 63 clean blocks would round each under the 0.01 floor and launder the load away. Food keeps
+   #2798's rule (clean joins loaded).

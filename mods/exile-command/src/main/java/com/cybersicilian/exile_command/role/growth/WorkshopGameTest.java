@@ -10,6 +10,9 @@ import com.cybersicilian.exile_command.role.RoleGameTest;
 import com.cybersicilian.exile_command.role.work.TradeStations;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.crafting.CraftingRegistry;
+import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
+import com.cybersicilian.exile_core.keep.KeptState;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +20,9 @@ import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,6 +30,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -49,6 +55,9 @@ public final class WorkshopGameTest {
     private static final String SMITH = "smith", COOK = "cook", BREWER = "brewer";
     /** The brewer's workshop is the Norman large orchard (19 by 23), the one workshop-quarter building housing the trade. */
     private static final int BREWERY_SIDE = 23;
+    /** The two fitted kitchens housing the cook (#2754, #2800); each gets its own cases (#2802). */
+    private static final ResourceLocation SELJUK_KITCHEN = ExileCommand.id("seljuk/kitchen"),
+            INUIT_PREP_HOUSE = ExileCommand.id("inuits/foodprephouse");
 
     private WorkshopGameTest() {
     }
@@ -63,14 +72,20 @@ public final class WorkshopGameTest {
     }
 
     /**
-     * The cook's kitchen (#2754): the smallest converted kitchen whose work spot has room (the Inuit food prep house or
-     * the Seljuk kitchen, both re-marked on open floor, #2800) is raised with its prep table and both crates, the in crate
-     * chalked for wheat and the out crate for bread (#2749); the prep table comes inlaid for bread's row of three, so the
-     * cook does real work there from the crates alone.
+     * The cook's kitchen (#2754): the Seljuk kitchen, its work spot re-marked on open floor, is raised with its prep table
+     * and both crates, the in crate chalked for wheat and the out crate for bread (#2749); the prep table comes inlaid for
+     * bread's row of three (#2800), so the cook does real work there from the crates alone. Each fitted kitchen has its
+     * own case (#2802), so the smallest one never hides the other.
      */
     @GameTest(template = "field", timeoutTicks = 16000, batch = "growth_workshop")
     public static void aTownLackingAKitchenRaisesOneFittedWithAPrepTableAndACookWorksIt(GameTestHelper h) {
-        raiseAndWork(h, COOK, "cooking", Items.WHEAT, 16);
+        raiseAndWork(h, COOK, "cooking", Items.WHEAT, 16, List.of(), false, Optional.of(SELJUK_KITCHEN));
+    }
+
+    /** The Inuit food prep house (#2800), fitted like the Seljuk kitchen: raised, its prep table worked by the cook (#2802). */
+    @GameTest(template = "field", timeoutTicks = 16000, batch = "growth_workshop")
+    public static void aTownLackingAFoodPrepHouseRaisesOneFittedWithAPrepTableAndACookWorksIt(GameTestHelper h) {
+        raiseAndWork(h, COOK, "cooking", Items.WHEAT, 16, List.of(), false, Optional.of(INUIT_PREP_HOUSE));
     }
 
     /**
@@ -119,8 +134,14 @@ public final class WorkshopGameTest {
      * must also turn out its order, into its out crate or (carried off by the hauler) the stores.
      */
     private static void raiseAndWork(GameTestHelper h, String trade, String skill, Item goods, int max, List<ItemStack> extra, boolean made) {
+        raiseAndWork(h, trade, skill, goods, max, extra, made, Optional.empty());
+    }
+
+    /** As above, in the workshop {@code only} when given rather than the smallest (#2802). */
+    private static void raiseAndWork(GameTestHelper h, String trade, String skill, Item goods, int max, List<ItemStack> extra, boolean made,
+            Optional<ResourceLocation> only) {
         ServerLevel level = h.getLevel();
-        Optional<Shop> found = shop(level, trade, max);
+        Optional<Shop> found = shop(level, trade, max, only);
         if (found.isEmpty()) {
             h.fail("no converted workshop housing the " + trade + " whose first stage loads and takes a fitting");
             return;
@@ -233,7 +254,37 @@ public final class WorkshopGameTest {
      */
     @GameTest(template = "field", timeoutTicks = 100, batch = "growth_workshop")
     public static void aGeneratedKitchenHasItsPrepTableAndBothCratesChalkedWheatInAndBreadOut(GameTestHelper h) {
-        generated(h, COOK, "cooking", Items.WHEAT, 16);
+        generatedStation(h, COOK, "cooking", Items.WHEAT, 16, false, Optional.of(SELJUK_KITCHEN));
+        h.succeed();
+    }
+
+    /** A generated Inuit food prep house (#2802): its prep table and crates as the Seljuk kitchen's, and it takes the order. */
+    @GameTest(template = "field", timeoutTicks = 100, batch = "growth_workshop")
+    public static void aGeneratedFoodPrepHouseHasItsPrepTableAndBothCratesChalkedWheatInAndBreadOut(GameTestHelper h) {
+        generatedStation(h, COOK, "cooking", Items.WHEAT, 16, false, Optional.of(INUIT_PREP_HOUSE));
+        h.succeed();
+    }
+
+    /**
+     * A town's prep table comes inlaid free for its order (#2800), but the gift stays with the town (#2802): broken, the
+     * table's item carries no inlaid cells, and carried off its spot whole (Carry On) it sheds them.
+     */
+    @GameTest(template = "field", timeoutTicks = 100, batch = "growth_workshop")
+    public static void aTownsPrepTableKeepsItsFreeInlayWhenBrokenOrCarriedOff(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos station = generatedStation(h, COOK, "cooking", Items.WHEAT, 16, false, Optional.of(INUIT_PREP_HOUSE));
+        if (!(level.getBlockEntity(station) instanceof CraftingStumpBlockEntity grid)) {
+            h.fail("the town's prep table should stand at " + station);
+            return;
+        }
+        h.assertTrue(grid.upgraded(), "the town's prep table should come inlaid for its order");
+        ItemStack dropped = KeptState.stackFor(grid, level.registryAccess());
+        h.assertFalse(dropped.has(CraftingRegistry.CELLS.get()), "breaking the town's prep table should not hand over its free inlay");
+        BlockEntity moved = BlockEntity.loadStatic(station.above(8), grid.getBlockState(),
+                grid.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
+        h.assertTrue(moved instanceof CraftingStumpBlockEntity off && !off.upgraded(),
+                "the town's prep table carried off its spot should shed its free inlay");
+        h.succeed();
     }
 
     /** A generated brewery (#2806): its keg and both crates by the work spot, chalked wheat in and beer out, and the keg takes the order. */
@@ -260,18 +311,21 @@ public final class WorkshopGameTest {
         generated(h, trade, skill, sample, max, false);
     }
 
-    /**
-     * A generated workshop for {@code trade}: its {@code skill} station and both crates set, the in crate chalked for
-     * {@code sample}; when {@code late}, by the town's work pass over an unchalked site rather than at founding.
-     */
     private static void generated(GameTestHelper h, String trade, String skill, Item sample, int max, boolean late) {
+        generatedStation(h, trade, skill, sample, max, late, Optional.empty());
+        h.succeed();
+    }
+
+    /**
+     * A generated workshop for {@code trade} (the smallest, or {@code only} when given): its {@code skill} station and
+     * both crates set, the in crate chalked for {@code sample}; when {@code late}, by the town's work pass over an
+     * unchalked site rather than at founding. Returns the station's spot; a failed check throws.
+     */
+    private static BlockPos generatedStation(GameTestHelper h, String trade, String skill, Item sample, int max, boolean late,
+            Optional<ResourceLocation> only) {
         ServerLevel level = h.getLevel();
-        Optional<Shop> found = shop(level, trade, max);
-        if (found.isEmpty()) {
-            h.fail("no converted workshop housing the " + trade + " whose first stage loads and takes a fitting");
-            return;
-        }
-        Shop shop = found.get();
+        Shop shop = shop(level, trade, max, only).orElseThrow(() -> new GameTestAssertException(
+                "no converted workshop housing the " + trade + " whose first stage loads and takes a fitting"));
         int side = Math.max(shop.stage().size().getX(), shop.stage().size().getZ()) + 2;
         for (int x = X0 - 1; x <= X0 + side; x++) {   // flat ground open at y 2, as TownPlan lays a lot on it
             for (int z = Z0 - 1; z <= Z0 + side; z++) {
@@ -308,17 +362,18 @@ public final class WorkshopGameTest {
             h.assertTrue(WorkCrates.sample(level, out).is(o), "the generated workshop's out crate should be chalked with its order, " + o);
             h.assertTrue(CoreWork.takesOrder(level, station), "the generated workshop's station should take its order, " + o + ", not refuse it");
         });
-        h.succeed();
+        return station;
     }
 
     /**
      * The smallest workshop (fewest blocks in its first stage, at most {@code max} a side) housing {@code trade} whose
-     * first stage takes a fitting.
+     * first stage takes a fitting; only the blueprint {@code only} when given (#2802).
      */
-    private static Optional<Shop> shop(ServerLevel level, String trade, int max) {
+    private static Optional<Shop> shop(ServerLevel level, String trade, int max, Optional<ResourceLocation> only) {
         Shop best = null;
         for (Blueprint bp : Blueprints.INSTANCE.all()) {
             if (DistrictKind.of(bp.district()).orElse(DistrictKind.RESIDENTIAL) != DistrictKind.WORKSHOP || !bp.trades().contains(trade)) continue;
+            if (only.isPresent() && !only.get().equals(bp.id())) continue;
             for (Blueprint.Variant v : bp.variants()) {
                 Optional<Blueprint.Stage> st = v.stage(0);
                 if (st.isEmpty() || st.get().size().getX() > max || st.get().size().getZ() > max) continue;
