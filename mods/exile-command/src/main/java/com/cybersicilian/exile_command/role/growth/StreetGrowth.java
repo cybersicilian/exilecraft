@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * A full town opens its next street as it grows (#2816): when a building finds no lot beside any of the town's drawn
@@ -19,7 +18,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * the first lot beside it, front to it. The street is drawn as one of the town's roads only together with that first
  * house, so a town never opens a street nobody lines; its road gang paves it and later houses line it as they do any
  * road. A branch keeps inside the town, off every road, building and doorstep and any district but the quarter it
- * serves, on dry loaded ground. A town
+ * serves, on dry loaded ground: the town's own ({@link LiveGround}), so a cavern town's new street bends over its
+ * chamber's floor (#2826). A town
  * with no drawn road opens none: its first street comes from its founding ({@link SettlementFounding}) or a player.
  */
 final class StreetGrowth {
@@ -36,10 +36,10 @@ final class StreetGrowth {
      * town's districts when one is found. Empty when the town has no road or no branch fits.
      */
     static Optional<Sites.Placement> open(ServerLevel level, CommonsTowns.View town, Blueprint.Stage first, int orientation,
-                                          List<Sites.Rect> taken, DistrictKind kind, boolean quarter, int[] centre) {
+                                          List<Sites.Rect> taken, DistrictKind kind, boolean quarter, int[] centre,
+                                          TownPlan.Ground ground) {
         List<Cells> roads = town.districts().all().stream().filter(d -> d.kind.crosses()).map(d -> d.cells).toList();
         if (roads.isEmpty()) return Optional.empty();
-        TownPlan.Ground ground = live(level, town.hall().getY());
         List<int[]> edges = Sites.edges(roads, centre);
         long seed = level.getSeed() ^ town.id().getLeastSignificantBits();
         for (int i = 0; i < Math.min(TRIES, edges.size()); i++) {
@@ -51,7 +51,7 @@ final class StreetGrowth {
             if (!clear(level, town, street, taken, ground, kind, quarter)) continue;
             List<Cells> all = new ArrayList<>(roads);
             all.add(street);
-            Optional<Sites.Placement> lot = lot(level, town, first, orientation, taken, kind, quarter, centre, street, side, all);
+            Optional<Sites.Placement> lot = lot(level, town, first, orientation, taken, kind, quarter, centre, street, side, all, ground);
             if (lot.isEmpty()) continue;
             BlockPos hall = town.hall();
             if (town.districts().road(line, Districts.NARROW, (x, z) -> true, hall.getX(), hall.getZ()).isEmpty()) continue;
@@ -64,13 +64,13 @@ final class StreetGrowth {
     /** The first lot beside the new street's sides (not its ends), clear of {@code taken} and every road, level enough. */
     static Optional<Sites.Placement> lot(ServerLevel level, CommonsTowns.View town, Blueprint.Stage first, int orientation,
                                          List<Sites.Rect> taken, DistrictKind kind, boolean quarter, int[] centre, Cells street,
-                                         int side, List<Cells> all) {
+                                         int side, List<Cells> all, TownPlan.Ground ground) {
         for (int[] f : Sites.edges(all, centre)) {
             if (!street.contains(f[0], f[1]) || f[2] == side || f[2] == (side + 2) % 4) continue;
             Sites.Beside b = Sites.beside(f, orientation, first.size());
             if (taken.stream().anyMatch(t -> t.overlaps(b.rect(), Sites.MARGIN)) || Sites.onRoad(b.rect(), all)) continue;
             if (!Sites.ground(town, b.rect(), kind, quarter)) continue;
-            Optional<Integer> base = Sites.level(level, b.rect());
+            Optional<Integer> base = Sites.level(level, b.rect(), ground);
             if (base.isPresent()) {
                 return Optional.of(new Sites.Placement(new BlockPos(b.rect().x0(), base.get() + first.ground(), b.rect().z0()), b.rotation()));
             }
@@ -93,22 +93,5 @@ final class StreetGrowth {
         if (!ok[0]) return false;
         return taken.stream().noneMatch(t -> Sites.onRoad(new Sites.Rect(t.x0() - Sites.GAP, t.z0() - Sites.GAP,
                 t.x1() + Sites.GAP, t.z1() + Sites.GAP), List.of(street)));
-    }
-
-    /** The loaded world's ground as a street's line reads it; a column not loaded reads as wet at {@code y}, so it is skirted. */
-    static TownPlan.Ground live(ServerLevel level, int y) {
-        return new TownPlan.Ground() {
-            @Override
-            public int surface(int x, int z) {
-                return level.isLoaded(new BlockPos(x, 0, z)) ? level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : y;
-            }
-
-            @Override
-            public boolean wet(int x, int z) {
-                if (!level.isLoaded(new BlockPos(x, 0, z))) return true;
-                int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-                return !level.getFluidState(new BlockPos(x, top - 1, z)).isEmpty() || !level.getFluidState(new BlockPos(x, top, z)).isEmpty();
-            }
-        };
     }
 }

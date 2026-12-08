@@ -645,9 +645,11 @@ town itself (`role/growth/TownGrowth`). In Exile Command, `role/growth/`:
   building that finds no ground is left for growth. Each street is cut back to its last house, worn into the ground
   as a dirt path as its chunks generate (`StreetPiece`, grass and soil only, by the trail rule Commons shares,
   `Trodden`, #2808, #2816), and `SettlementFounding` draws it as the town's road district for the road gang to pave.
-  A cavern town's street wears into its chamber's floor instead, its rock smooth to the polished form (#2816), and
-  stays undrawn. Once every drawn road of a town is lined, growth opens the next street off one, drawn with its first
-  house (`StreetGrowth`, #2816). A
+  A cavern town's street wears into its chamber's floor instead, its rock smooth to the polished form (#2816), or,
+  on a floor already polished (the Undergarden's polished depthrock), laid in the rock's bricks (#2826); it is drawn
+  as the town's road too, and the town's growth, new streets and road gang read its chamber's floor, not the surface
+  above (`LiveGround`, #2826). Once every drawn road of a town is lined, growth opens the next street off one, drawn
+  with its first house (`StreetGrowth`, #2816). A
   steading is one homestead (a start building with beds), a hamlet is the hall and two start buildings, a hub is the
   hall, every start building and three core ones. No hall ground, no settlement.
 - **`SettlementPiece`**, one per building: cuts the earth over the floor, fills hollows under it, sets the first

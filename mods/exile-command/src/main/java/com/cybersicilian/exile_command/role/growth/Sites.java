@@ -13,7 +13,6 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Where a town puts a new building (#2508): a footprint on fairly level dry ground inside the town, clear of its other
@@ -27,7 +26,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * beside it come first (#2748, {@link #roadside}): {@link #GAP} back from its edge, turned to face it, so a quarter's
  * houses line its streets. When every road is lined, the town opens its next street off one, drawn with the house
  * that first lines it ({@link StreetGrowth}, #2816); the spiral is the fallback when no lot by a road, old or new, fits.
- * A settlement laid out at generation lines its street the same way ({@link TownPlan}, #2804).
+ * A settlement laid out at generation lines its street the same way ({@link TownPlan}, #2804). A cavern town reads all of
+ * this on its chamber's floor, not the surface over it, and keeps its cut rooms clear ({@link LiveGround}, #2826).
  */
 public final class Sites {
     /** Free ground kept round each building, and round the hall. */
@@ -73,13 +73,15 @@ public final class Sites {
         for (TownBuilds.Site s : standing) rect(s).ifPresent(taken::add);
         BlockPos hall = town.hall();
         taken.add(new Rect(hall.getX() - HALL_CLEAR, hall.getZ() - HALL_CLEAR, hall.getX() + HALL_CLEAR, hall.getZ() + HALL_CLEAR));
+        TownBuilds.get(level).existing(town.id()).ifPresent(t -> taken.addAll(cut(t)));
+        TownPlan.Ground ground = LiveGround.of(level, town);   // a cavern town's chamber floor, else the heightmap (#2826)
         DistrictKind kind = DistrictKind.of(bp.district()).orElse(DistrictKind.RESIDENTIAL);
         Optional<Districts.District> quarter = town.districts().largest(kind);
         int[] centre = quarter.map(d -> d.cells.middle()).orElse(new int[] {hall.getX(), hall.getZ()});
-        Optional<Placement> byRoad = roadside(level, town, first, v.orientation(), taken, kind, quarter.isPresent(), centre);
+        Optional<Placement> byRoad = roadside(level, town, first, v.orientation(), taken, kind, quarter.isPresent(), centre, ground);
         if (byRoad.isPresent()) return byRoad;
         // Every road lined: a full town opens its next street, drawn with its first house (#2816).
-        Optional<Placement> byNewStreet = StreetGrowth.open(level, town, first, v.orientation(), taken, kind, quarter.isPresent(), centre);
+        Optional<Placement> byNewStreet = StreetGrowth.open(level, town, first, v.orientation(), taken, kind, quarter.isPresent(), centre, ground);
         if (byNewStreet.isPresent()) return byNewStreet;
         int tries = 0;
         for (int ring = 0; ring * STRIDE <= com.cybersicilian.exile_commons.town.TownGround.RADIUS && tries < TRIES; ring++) {
@@ -90,7 +92,7 @@ public final class Sites {
                     Rect rect = new Rect(at[0], at[1], at[0] + fp[0], at[1] + fp[1]);
                     if (taken.stream().anyMatch(t -> t.overlaps(rect, MARGIN))) continue;
                     if (!ground(town, rect, kind, quarter.isPresent())) continue;
-                    Optional<Integer> base = level(level, rect);
+                    Optional<Integer> base = level(level, rect, ground);
                     if (base.isPresent()) return Optional.of(new Placement(new BlockPos(at[0], base.get() + first.ground(), at[1]), r));
                 }
             }
@@ -99,12 +101,29 @@ public final class Sites {
     }
 
     /**
+     * What a cavern town's kit keeps clear of new buildings (#2826): each cut room bay, and its walls' mouth and lift
+     * (not the chamber itself, which a hub's room digging keeps clear and its buildings stand in). Empty on the surface.
+     */
+    static List<Rect> cut(TownBuilds.Town t) {
+        List<Rect> out = new ArrayList<>();
+        for (CavernKitPiece.Cut c : t.kit) out.add(rect(c.bay().box()));
+        if (t.walls != null) {
+            for (net.minecraft.world.level.levelgen.structure.BoundingBox b : t.walls.keep()) if (!b.equals(t.walls.chamber())) out.add(rect(b));
+        }
+        return out;
+    }
+
+    private static Rect rect(net.minecraft.world.level.levelgen.structure.BoundingBox b) {
+        return new Rect(b.minX(), b.minZ(), b.maxX() + 1, b.maxZ() + 1);
+    }
+
+    /**
      * A lot beside one of the town's drawn roads ({@link DistrictKind#crosses()}), nearest {@code centre} first: for each
      * road cell with open ground on a side ({@link #edges}), the footprint stands where {@link #beside} puts it; held to
      * the same ground, clearance and level as the spiral. Empty with no road.
      */
     static Optional<Placement> roadside(ServerLevel level, CommonsTowns.View town, Blueprint.Stage first, int orientation,
-                                        List<Rect> taken, DistrictKind kind, boolean quarter, int[] centre) {
+                                        List<Rect> taken, DistrictKind kind, boolean quarter, int[] centre, TownPlan.Ground ground) {
         List<Cells> roads = town.districts().all().stream().filter(d -> d.kind.crosses()).map(d -> d.cells).toList();
         if (roads.isEmpty()) return Optional.empty();
         List<int[]> edges = edges(roads, centre);
@@ -112,7 +131,7 @@ public final class Sites {
             Beside b = beside(edges.get(i), orientation, first.size());
             if (taken.stream().anyMatch(t -> t.overlaps(b.rect(), MARGIN))) continue;
             if (!ground(town, b.rect(), kind, quarter)) continue;
-            Optional<Integer> base = level(level, b.rect());
+            Optional<Integer> base = level(level, b.rect(), ground);
             if (base.isPresent()) return Optional.of(new Placement(new BlockPos(b.rect().x0(), base.get() + first.ground(), b.rect().z0()), b.rotation()));
         }
         return Optional.empty();
@@ -236,19 +255,21 @@ public final class Sites {
     /**
      * The level a footprint is built at: the y of the first open block over its ground, the median over its columns
      * (the least earth to move), or empty when the ground rises and falls more than {@link #MAX_LEVEL}, is under water,
-     * or is not loaded.
+     * or is not loaded. Read from the heightmap; a town's own ground ({@link LiveGround}) through the overload.
      */
     static Optional<Integer> level(ServerLevel level, Rect r) {
+        return level(level, r, LiveGround.surface(level, 0));
+    }
+
+    /** As {@link #level(ServerLevel, Rect)}, over {@code ground}: a cavern town's floor (#2826) or the surface. */
+    static Optional<Integer> level(ServerLevel level, Rect r, TownPlan.Ground ground) {
         int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
         int[] heights = new int[(r.x1() - r.x0()) * (r.z1() - r.z0())];
         int n = 0;
         for (int x = r.x0(); x < r.x1(); x++) {
             for (int z = r.z0(); z < r.z1(); z++) {
-                if (!level.isLoaded(new BlockPos(x, 0, z))) return Optional.empty();
-                int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-                if (!level.getFluidState(new BlockPos(x, y - 1, z)).isEmpty() || !level.getFluidState(new BlockPos(x, y, z)).isEmpty()) {
-                    return Optional.empty();
-                }
+                if (!level.isLoaded(new BlockPos(x, 0, z)) || ground.wet(x, z)) return Optional.empty();
+                int y = ground.surface(x, z);
                 lo = Math.min(lo, y);
                 hi = Math.max(hi, y);
                 if (hi - lo > MAX_LEVEL) return Optional.empty();

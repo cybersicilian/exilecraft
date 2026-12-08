@@ -29,7 +29,9 @@ import net.neoforged.neoforge.common.Tags;
  * grade is cut (the spoil falls loose for the haulers), ground below is filled with cobblestone, and the surface is the
  * town roads' paving; every block laid takes a cobblestone from the stores. Where the grade climbs, Exile Ramps' units
  * from the stores' stairs take it up (two stairs a ramp); without them the step stays. A road paved end to end is
- * charted on the road network with a signpost at each end, so merchants and coaches use it.
+ * charted on the road network with a signpost at each end, so merchants and coaches use it. A cavern town's road is
+ * paved on its chamber's floor (#2826): its ground is read down from a few blocks over the floor
+ * ({@code LiveGround.roof}), not from the heightmap, which there is the surface above.
  */
 final class Paving {
     /** Columns one job lays before the gang looks again. */
@@ -55,9 +57,13 @@ final class Paving {
         return out;
     }
 
-    /** The surface block's y at a cell: the top block under any plants, and under a ramp laid on it. */
-    static int ground(ServerLevel level, int x, int z) {
+    /**
+     * The surface block's y at a cell: the top block under any plants, and under a ramp laid on it; read from no higher
+     * than {@code roof} (a cavern town's, #2826; {@link Integer#MAX_VALUE} on the surface).
+     */
+    static int ground(ServerLevel level, int x, int z, int roof) {
         BlockPos p = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).below();
+        if (p.getY() > roof) p = new BlockPos(x, roof, z);
         while (p.getY() > level.getMinBuildHeight() && (RampsCompat.isRamp(level.getBlockState(p)) || replaceable(level, p))) p = p.below();
         return p.getY();
     }
@@ -79,31 +85,32 @@ final class Paving {
     static Optional<DistrictJob> next(ServerLevel level, Districts.District road, BlockPos stores) {
         List<Column> cols = columns(road);
         if (cols.isEmpty()) return Optional.empty();
+        int roof = com.cybersicilian.exile_command.role.growth.LiveGround.roof(level, new BlockPos(cols.get(0).x(), 0, cols.get(0).z()));
         int[] ground = new int[cols.size()];
-        for (int i = 0; i < cols.size(); i++) ground[i] = ground(level, cols.get(i).x(), cols.get(i).z());
+        for (int i = 0; i < cols.size(); i++) ground[i] = ground(level, cols.get(i).x(), cols.get(i).z(), roof);
         RoadGrade.Cell[] cells = RoadGrade.cells(RoadGrade.grade(ground));
         List<Integer> todo = new ArrayList<>();
-        for (int i = 0; i < cols.size() && todo.size() < BATCH; i++) if (!laid(level, cols.get(i), road.width(), cells[i])) todo.add(i);
+        for (int i = 0; i < cols.size() && todo.size() < BATCH; i++) if (!laid(level, cols.get(i), road.width(), cells[i], roof)) todo.add(i);
         if (todo.isEmpty()) {
             List<BlockPos> points = new ArrayList<>();
             for (int i = 0; i < cols.size(); i++) points.add(new BlockPos(cols.get(i).x(), cells[i].height() + 1, cols.get(i).z()));
             CommonsDistricts.chart(level, points);
             return Optional.empty();
         }
-        return Optional.of(new Lay(cols, cells, todo, road.width(), stores));
+        return Optional.of(new Lay(cols, cells, todo, road.width(), stores, roof));
     }
 
     /** A cell whose top is a container (the gang's crate stood on the road): left as it is. */
-    static boolean kept(ServerLevel level, BlockPos cell) {
-        BlockPos top = new BlockPos(cell.getX(), ground(level, cell.getX(), cell.getZ()), cell.getZ());
+    static boolean kept(ServerLevel level, BlockPos cell, int roof) {
+        BlockPos top = new BlockPos(cell.getX(), ground(level, cell.getX(), cell.getZ(), roof), cell.getZ());
         return level.getBlockEntity(top) != null;
     }
 
     /** Whether a column is paved at its grade, cleared above, with its ramp where it climbs. */
-    static boolean laid(ServerLevel level, Column c, int width, RoadGrade.Cell cell) {
+    static boolean laid(ServerLevel level, Column c, int width, RoadGrade.Cell cell, int roof) {
         BlockState surface = CommonsDistricts.roadSurface();
         for (BlockPos p : across(c, width, cell.height())) {
-            if (kept(level, p)) continue;
+            if (kept(level, p, roof)) continue;
             if (!level.getBlockState(p).is(surface.getBlock())) return false;
             BlockState over = level.getBlockState(p.above());
             if (cell.ramp() && RampsCompat.loaded() ? !RampsCompat.isRamp(over) : !over.isAir() && !over.canBeReplaced()) return false;
@@ -118,15 +125,18 @@ final class Paving {
         private final List<Integer> todo;
         private final int width;
         private final BlockPos stores;
+        /** The highest the ground is read from: a cavern town's, else no cap. */
+        private final int roof;
         private int next;
         @Nullable private Block stairs;
 
-        Lay(List<Column> cols, RoadGrade.Cell[] cells, List<Integer> todo, int width, BlockPos stores) {
+        Lay(List<Column> cols, RoadGrade.Cell[] cells, List<Integer> todo, int width, BlockPos stores, int roof) {
             this.cols = cols;
             this.cells = cells;
             this.todo = todo;
             this.width = width;
             this.stores = stores;
+            this.roof = roof;
         }
 
         @Override
@@ -148,8 +158,8 @@ final class Paving {
             boolean worked = false;
             BlockState surface = CommonsDistricts.roadSurface();
             for (BlockPos p : across(c, width, cell.height())) {
-                if (kept(level, p)) continue;
-                int top = ground(level, p.getX(), p.getZ());
+                if (kept(level, p, roof)) continue;
+                int top = ground(level, p.getX(), p.getZ(), roof);
                 for (int y = top; y > p.getY(); y--) {                     // cut down to the grade
                     level.destroyBlock(new BlockPos(p.getX(), y, p.getZ()), true, hand);
                     worked = true;

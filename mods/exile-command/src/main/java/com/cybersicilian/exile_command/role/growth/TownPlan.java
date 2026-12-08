@@ -23,7 +23,8 @@ import net.minecraft.world.level.block.Rotation;
  * ({@link Sites#edges}, {@link Sites#beside}); the street is cut back to its last house, worn into the ground as a dirt
  * path at generation ({@link StreetPiece}, #2808) and drawn as the town's road when it is founded
  * ({@link SettlementFounding}), for its road gang to pave. A hub whose street is full opens a cross street (#2808): a
- * second narrow road square across it past its last house, {@link #CROSS} each way, and its later buildings line that.
+ * second narrow road square across it past its last house, {@link #CROSS} each way, each arm bending as the street
+ * does (#2826), and its later buildings line that.
  * A building with no lot by a street
  * spirals out from the hall over {@link Sites#ring} with a seeded stride, turned to face the hall ({@link Sites#facing}).
  * Every building is kept {@link Sites#MARGIN} clear of the others and off the street, on ground that rises and falls no
@@ -161,14 +162,20 @@ public final class TownPlan {
         /** How far along the street its last house stands, once one does. */
         int reach;
         boolean used;
-        /** The cross street once opened: how far along the street it meets it, its cells and flanks. */
+        /** The cross street once opened: how far along the street it meets it, its two arms' bends (#2826), cells and flanks. */
         int junction = -1;
+        StreetLine left, right;
         Cells cross;
         List<int[]> crossFlanks = List.of();
         /** How far each way across from the junction the cross street's last houses stand (lo &le; 0 &le; hi). */
         int lo, hi;
+        /** The ground and seed the cross street's arms are bent by. */
+        final Ground ground;
+        final long seed;
 
         Street(Lot hall, int orientation, boolean crosses, Ground ground, long seed) {
+            this.ground = ground;
+            this.seed = seed;
             side = Sites.faces(orientation, hall.rotation());
             start = Sites.ahead(hall.rect(), side, 1 + Sites.GAP + Districts.NARROW / 2);
             this.crosses = crosses;
@@ -217,17 +224,22 @@ public final class TownPlan {
         }
 
         /**
-         * Opens the cross street: square across the street, {@link #CROSS} each way, at the first point past its last
-         * house where it runs clear of every building and its doorstep; the street runs on to meet it when that is past
-         * its end. False when no such point lies within {@link #CROSS_PAST} of the end.
+         * Opens the cross street: square across the street, {@link #CROSS} each way, each arm bending with the ground as
+         * the street does ({@link StreetLine}, #2826), at the first point past its last house where it runs clear of
+         * every building and its doorstep; the street runs on to meet it when that is past its end. False when no such
+         * point lies within {@link #CROSS_PAST} of the end.
          */
         boolean open(List<Sites.Rect> taken) {
             for (int at = Math.max(MIN_STREET, reach + 1); at <= STREET + CROSS_PAST; at++) {
                 int[] j = point(at);
-                Cells c = TownPlan.cells(List.of(off(j, -CROSS), off(j, CROSS)));
+                long s = seed ^ 0x2826L ^ ((long) at << 20);
+                StreetLine l = StreetLine.plan(j, (side + 3) % 4, CROSS, ground, s), r = StreetLine.plan(j, (side + 1) % 4, CROSS, ground, ~s);
+                Cells c = TownPlan.cells(arms(l, r, CROSS, CROSS));
                 if (taken.stream().anyMatch(t -> Sites.onRoad(new Sites.Rect(t.x0() - Sites.GAP, t.z0() - Sites.GAP,
                         t.x1() + Sites.GAP, t.z1() + Sites.GAP), List.of(c)))) continue;
                 junction = at;
+                left = l;
+                right = r;
                 cross = c;
                 if (at > STREET) cells = TownPlan.cells(line.line(at));
                 Cells main = cells;
@@ -254,10 +266,12 @@ public final class TownPlan {
             return line.point(n);
         }
 
-        /** The point {@code n} across from {@code j}, positive a quarter turn clockwise of the street. */
-        int[] off(int[] j, int n) {
-            int perp = (side + 1) % 4;
-            return new int[] {j[0] + Sites.DX[perp] * n, j[1] + Sites.DZ[perp] * n};
+        /** The cross street as one line: the left arm from {@code back} out in to the junction, then the right arm out to {@code on}. */
+        static List<int[]> arms(StreetLine left, StreetLine right, int back, int on) {
+            List<int[]> out = new ArrayList<>(left.line(back).reversed());
+            List<int[]> r = right.line(on);
+            out.addAll(r.subList(1, r.size()));
+            return out;
         }
 
         /**
@@ -272,8 +286,7 @@ public final class TownPlan {
             List<List<int[]>> out = new ArrayList<>();
             out.add(line.line(len));
             if (crossed) {
-                int[] j = point(junction);
-                out.add(List.of(off(j, lo < 0 ? Math.min(lo, -MIN_STREET) : 0), off(j, hi > 0 ? Math.max(hi, MIN_STREET) : 0)));
+                out.add(arms(left, right, lo < 0 ? Math.max(-lo, MIN_STREET) : 0, hi > 0 ? Math.max(hi, MIN_STREET) : 0));
             }
             return out;
         }

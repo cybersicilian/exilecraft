@@ -164,11 +164,10 @@ public final class SettlementFounding {
 
     /**
      * Draws the settlement's streets (the street, then a hub's cross street, #2808) as road districts of the town at the
-     * hall, once with the founding. A cavern town's lane stays undrawn: the road gang paves to the heightmap, which in a
-     * cavern is the surface above it.
+     * hall, once with the founding. A cavern town's are drawn too (#2826): its growth reads its chamber's floor
+     * ({@link LiveGround}), so houses line them there, and its road gang paves them on that floor, not the surface above.
      */
     static void street(ServerLevel level, SettlementPiece first, BlockPos hall, List<List<int[]>> streets) {
-        if (first.cavern) return;
         CommonsDistricts.of(level, hall).ifPresent(b -> {
             boolean drawn = false;
             for (List<int[]> line : streets) {
