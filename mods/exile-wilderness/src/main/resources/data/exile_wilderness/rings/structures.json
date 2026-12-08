@@ -1,6 +1,7 @@
 {
   "_comment": "Minimum rings for structures the ring filter cannot hold (RingStructures, #618; the bosses family's hook 2): oceans and caves pass it, so these would otherwise start in every ring, by spawn too. Structure id -> the innermost ring (a name from rings/overworld.json) it may start in. Ids a run doesn't have never match.",
   "structures": {
+    "betteroceanmonuments:ocean_monument": "hardlands",
     "explorify:dark_forest_settlement": "settling",
     "explorify:supply_cache/dark": "settling",
     "explorify:supply_cache/taiga": "settling",
@@ -17,6 +18,9 @@
     "iceandfire:mausoleum": "frontier",
     "iceandfire:pixie_village": "settling",
     "iceandfire:siren_island": "frontier",
+    "minecraft:ancient_city": "hardlands",
+    "minecraft:monument": "hardlands",
+    "minecraft:trial_chambers": "frontier",
     "monsterexpansion:ignathos_structure": "frontier",
     "monsterexpansion:leivekilth_structure": "hardlands",
     "monsterexpansion:rakoth_structure": "frontier",

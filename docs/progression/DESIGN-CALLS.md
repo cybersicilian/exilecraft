@@ -10103,3 +10103,21 @@ pattern providers) do not ask `allows` and are not covered.
   usual. Any place that should go quiet can push it.
 - **Bell-metal face for the cold works**: not done; the cold ladles and moulds keep the kit's `bronze`. Optional polish,
   left to the sprite pass.
+
+## Story structures inside the border, held to their rings (#158)
+
+- **The border check is answered off-game.** `tools/worldgen/structure_spread.json` counts each story structure's
+  placement attempts inside the disc: ancient cities about 856, trial chambers 426, vanilla monuments 481 and YUNG's
+  197, woodland mansions 75, Mowzie's Monastery and Umvuthana Grove 789 each, Wrought Chamber 2,190; every one is
+  thinned on the ball, none converted, and no required biome is missing from the rings. Strongholds are switched off
+  and the Sealed Gate, a landmark placed in code, carries the End portal. Cataclysm is not in the pack, so its Acropolis
+  and Sunken City need nothing.
+- **Ocean and cave structures get a minimum ring** (`rings/structures.json`, RingStructures, #618), since the biome
+  ring filter lets oceans and caves through: `minecraft:ancient_city` Hardlands (Act 6), `minecraft:monument` and
+  `betteroceanmonuments:ocean_monument` Hardlands (Act 5, the Elder Guardian's act in bosses.csv), and
+  `minecraft:trial_chambers` Frontier (Act 3, its ledger act; ominous vaults stay Act 5 by loot). Mansions and
+  Mowzie's lairs stand on land biomes, so the rings already hold them. The vanilla ledger's monument row moves from
+  Act 3 to Act 5 to agree with bosses.csv and the Elder Guardian.
+- **The YUNG's jars stay until the tour.** Better Witch Huts and Better Desert Temples are switched off by data, but
+  their ledger rows hold the jars until the Hedge House and Reliquary pass the look tour, so they are kept as the
+  fallback until then.

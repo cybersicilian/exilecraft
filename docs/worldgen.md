@@ -437,7 +437,8 @@ calls in docs/progression/DESIGN-CALLS.md "structure loot by place"). Rerun it a
 lives in them would start in every ring, by spawn too. `data/exile_wilderness/rings/structures.json` gives such a
 structure its minimum ring, and `RingStructures` (a `tryGenerateStructure` hook, like Frontier's Foundry clearing)
 refuses a start whose cell lies inside it. Held today: D&T's Trident Trial Monument (Hardlands) and Conduit Ruin
-(Settling), and Trek's Sunken City (Frontier). D&T's crypt, house and deepslate camp and Trek's underwater sword stay
+(Settling), Trek's Sunken City (Frontier), and the adopted story structures (#158): ancient cities and ocean
+monuments, vanilla's and YUNG's (Hardlands, Acts 5 and 6), and trial chambers (Frontier, Act 3). D&T's crypt, house and deepslate camp and Trek's underwater sword stay
 under every ring at Act 1. `/locate` and explorer maps skip a refused spot (#763). The `minecraft:` sets that Trek and D&T both
 overwrite are held in `datapacks/exile-world`: pillager outposts at frequency 0 (the Hollowed Watch rebuilt them),
 strongholds switched off (a random spread at frequency 0, so no ring positions are computed; the Sealed Gate replaces them), End cities on Nullscape's spacing 26 and separation 18, and Trek's
@@ -927,9 +928,11 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   border?" prompt is pre-answered in the shipped client config, since its Yes resizes the border to 40,000.
 - **Story structures always generate.** Our landmarks are placed in code inside their ring (below), so they stand
   inside the border on every seed. Other mods' structures sparse enough to miss the disc are given the same placement
-  by `tools/worldgen/structure_spread.py` (below). Other mods' story structures (ancient cities, monuments, Mowzie's
-  Monastery, Umvuthana Grove and Wrought Chamber) use their own placement; checking that each has a copy inside the
-  border is #158's job.
+  by `tools/worldgen/structure_spread.py` (below). Other mods' story structures (ancient cities, monuments, trial
+  chambers, woodland mansions, Mowzie's Monastery, Umvuthana Grove and Wrought Chamber) keep their own spread, thinned
+  on the ball: each expects some hundreds of attempts inside the disc (`structure_spread.json`), and none needs a
+  biome missing from the rings. Strongholds are gone (the Sealed Gate is a landmark). The ones that live in oceans or
+  caves are held to their act's ring (below, #158).
 - **Structure spread** (Ian, 2026-12-01: "better distribution for mods structures"). Mods tuned their spacing for
   endless worlds. `tools/worldgen/structure_spread.py` reads every structure set the pack ships, works out the annulus
   each may stand in (its rings, the Foundry clearing, its dimension's disc less 128 blocks) and the placement attempts
