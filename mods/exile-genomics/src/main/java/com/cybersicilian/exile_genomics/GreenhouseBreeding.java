@@ -243,20 +243,23 @@ public final class GreenhouseBreeding implements GreenhouseHub {
         }
     }
 
-    /** The carry is set down: a parent planted, the seed at the plate, the best replanted, the rest in a chest. */
+    /**
+     * The carry is set down: a parent planted, the seed at the plate, the best replanted, the rest in a chest. What goes
+     * back to the chests folds into a seed packet holding its line, else lies loose (#2795).
+     */
     private static void arrive(ServerLevel level, FormedMachine house, List<GreenhouseCross> crosses, Carry carry) {
         int colon = carry.kind().indexOf(':');
         int id = colon < 0 ? -1 : Integer.parseInt(carry.kind().substring(colon + 1));
         GreenhouseCross c = crosses.stream().filter(x -> x.id == id).findFirst().orElse(null);
         List<HubStores.Bin> bins = bins(level, house);
         if (c == null) {   // its cross is gone: the item goes back to a chest
-            HubStores.store(level, bins, carry.from(), carry.item().copy());
+            HubStores.storeFolding(level, bins, carry.from(), carry.item().copy());
             return;
         }
         switch (c.step) {
             case PLANT_A, PLANT_B -> {
                 if (!plant(level, carry.to(), carry.item(), c.species())) {   // the bed was taken meanwhile: the next pass chooses again
-                    HubStores.store(level, bins, carry.from(), carry.item().copy());
+                    HubStores.storeFolding(level, bins, carry.from(), carry.item().copy());
                     return;
                 }
                 if (c.step == GreenhouseCross.Step.PLANT_A) c.step = GreenhouseCross.Step.PLANT_B;
@@ -271,10 +274,10 @@ public final class GreenhouseBreeding implements GreenhouseHub {
             }
             case STORE -> {
                 ItemStack first = c.harvest.remove(0);
-                HubStores.store(level, bins, carry.to(), first);
+                HubStores.storeFolding(level, bins, carry.to(), first);
                 if (c.harvest.isEmpty()) c.step = GreenhouseCross.Step.DONE;
             }
-            default -> HubStores.store(level, bins, carry.from(), carry.item().copy());
+            default -> HubStores.storeFolding(level, bins, carry.from(), carry.item().copy());
         }
     }
 

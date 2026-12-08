@@ -21,7 +21,8 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * A process hub's stores (docs/process-command-centers.md): the containers around it (chests, crocks, crates) that its
  * courier fetches inputs from and sets products down in. Found by a box around the hub, never a formed machine's own
  * cells (their item faces reach the machine, not a store) nor whatever the hub itself skips (its stations). Server side;
- * made per read, never kept. Used by the kiln yard (#2673) and the cellar (#2672).
+ * made per read, never kept. Used by the kiln yard (#2673), the cellar (#2672) and the greenhouse breeding hub, which
+ * also reads and returns through holders (#2751, #2795).
  */
 public final class HubStores {
     private HubStores() {}
@@ -119,5 +120,31 @@ public final class HubStores {
         for (Bin b : bins) if (b.at().equals(first)) rest = ItemHandlerHelper.insertItem(b.items(), rest, false);
         for (Bin b : bins) if (!rest.isEmpty()) rest = ItemHandlerHelper.insertItem(b.items(), rest, false);
         if (!rest.isEmpty()) Block.popResource(level, first, rest);
+    }
+
+    /**
+     * Like {@link #store}, but what is returned first goes back onto a matching line of a holder in the bins (a seed
+     * back into its packet, #2795), the bin at {@code first} before the others; the rest is stored loose. A holder is
+     * lifted from its slot, filled and set back, as {@link #takeOrUnpack} does. Used by the greenhouse breeding hub; the
+     * kiln yard, cellar and apothecary keep plain {@link #store}.
+     */
+    public static void storeFolding(ServerLevel level, List<Bin> bins, BlockPos first, ItemStack stack) {
+        if (stack.isEmpty()) return;
+        ItemStack rest = stack.copy();
+        stack.setCount(0);
+        for (Bin b : bins) if (b.at().equals(first)) foldInto(level, bins, b, rest);
+        for (Bin b : bins) if (!rest.isEmpty() && !b.at().equals(first)) foldInto(level, bins, b, rest);
+        store(level, bins, first, rest);
+    }
+
+    /** Folds what fits of {@code rest} into the holders in {@code b} with a line it matches, shrinking it. */
+    private static void foldInto(ServerLevel level, List<Bin> bins, Bin b, ItemStack rest) {
+        for (int i = 0; i < b.items().getSlots() && !rest.isEmpty(); i++) {
+            ItemStack peek = b.items().getStackInSlot(i);
+            if (!HolderItem.is(peek) || HolderItem.lines(peek).lines().stream().noneMatch(l -> l.matches(rest))) continue;
+            ItemStack holder = b.items().extractItem(i, 1, false);
+            HolderItem.foldBack(level, holder, rest);
+            if (!holder.isEmpty()) store(level, bins, b.at(), b.items().insertItem(i, holder, false));
+        }
     }
 }

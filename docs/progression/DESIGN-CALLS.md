@@ -9017,3 +9017,20 @@ Agent defaults, 2026-12-08 (docs/plans/hbm-port.md § 2.2; numbers are drafts in
    are slowed (amplifier 0, 1 from 10 units, 2 from 100), renewed every 30 s with the wash pass; a pairing there fails
    with chance level/100 (vanilla's failed-breeding cooldown). Meat takes its load at death from where the animal dies,
    not from where it grazed. Why: no per-mob saved state; an animal led off hot land before slaughter gives clean meat (a follow-up could keep a grazing record).
+
+## Returns fold into packets (#2795)
+
+Agent defaults, 2026-12-08 (follow-up of #2751; docs/genomics.md § Seed packets).
+
+1. **Only onto a line the packet already holds.** What the greenhouse breeding hub sets back in its chests (a parent it
+   could not plant, a cross's harvest) goes onto the matching line (same item, same components) of a holder in the bins,
+   the bin it came from first; with no such line it goes in loose. It never opens a new line in a packet, even one of the
+   same crop with room. Why: a seed goes back where it came from; a new line in someone's packet would be the hub
+   sorting the player's storage for them, and a child line from a harvest is not the packet's yet.
+2. **A sibling, not a change to `HubStores.store`.** `HubStores.storeFolding` (Exile Core) on `HolderItem.foldBack`
+   (the holder's own fill, guarded to matching lines); the greenhouse uses it for every return. The kiln yard, cellar
+   and apothecary keep plain `store`: none of their products is a line a holder in their stores keeps (bricks, crocks),
+   and the apothecary's brews in a bandolier on a shelf is a separate call (folding them back would be right if a
+   bandolier is shelved; not done until asked).
+3. **The STORE step's room check stays loose.** The hub still waits with "chests full" when no bin has loose room for
+   the harvest, even if a packet could take it: harvest seeds are mostly new child lines, which never fold.

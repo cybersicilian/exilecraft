@@ -20,6 +20,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.process.hub.HubStores;
 import com.cybersicilian.exile_genomics.CropGenetics;
 import com.cybersicilian.exile_genomics.ExileGenomics;
 import com.cybersicilian.exile_genomics.GreenhouseBreeding;
@@ -50,7 +51,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * never ages them: here the test stands in for the random ticks); ripe, they are harvested, the seed read through a
  * loupe in the chest, the best line (their hybrid) replanted and the rest stored; the board shows each step. The
  * machine is a stand-in for the master block entity, as in Core's GreenhouseGameTest. Lines kept in a seed packet are
- * offered and unpacked one seed at a time (#2751).
+ * offered and unpacked one seed at a time (#2751), and a returned seed folds back into its packet's line (#2795).
  */
 @GameTestHolder(ExileGenomics.MODID)
 @PrefixGameTestTemplate(false)
@@ -189,6 +190,41 @@ public final class GreenhouseBreedingGameTest {
         } finally {
             if (house != null) behaviour.unforming(house);
             for (BlockPos p : BlockPos.betweenClosed(stove.offset(-2, -1, -5), stove.offset(3, 3, 3))) level.removeBlock(p, false);
+        }
+    }
+
+    /**
+     * #2795: a seed the hub returns (an unplanted parent, the stored harvest) goes back onto its line in a seed packet in
+     * the chests; a seed of a line no packet holds lies loose. Through {@code HubStores.storeFolding}, as the hub returns.
+     */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "greenhouse_breeding", timeoutTicks = 100)
+    public static void aReturnedSeedFoldsBackIntoItsPacketsLine(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        CropGenomicsGameTest.set(h);
+        BlockPos chestAt = h.absolutePos(STOVE);
+        try {
+            Genome gold = CropGenomicsGameTest.line("minecraft:wheat", "bountiful", "steady", "tender");
+            Genome hardy = CropGenomicsGameTest.line("minecraft:wheat", "fair", "brisk", "frost_hardy");
+            HolderType type = HolderType.of(level.registryAccess(), ExileGenomics.SEED_PACKET.get())
+                    .orElseThrow(() -> new AssertionError("the seed packet has no holder type"));
+            level.setBlockAndUpdate(chestAt, Blocks.CHEST.defaultBlockState());
+            ChestBlockEntity chest = (ChestBlockEntity) level.getBlockEntity(chestAt);
+            chest.setItem(0, HolderItem.of(ExileGenomics.SEED_PACKET.get(), type, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 2), gold)));
+            List<HubStores.Bin> bins = HubStores.around(level, chestAt, 1, 1, 1, be -> false);
+
+            HubStores.storeFolding(level, bins, chestAt, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 1), gold));
+            HolderLines lines = HolderItem.lines(chest.getItem(0));
+            h.assertTrue(lines.lines().size() == 1 && lines.lines().getFirst().count() == 3, "the returned seed joined its line in the packet: " + lines);
+            h.assertTrue(chest.getItem(1).isEmpty(), "nothing of the packet's line lies loose");
+
+            HubStores.storeFolding(level, bins, chestAt, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 1), hardy));
+            h.assertTrue(HolderItem.lines(chest.getItem(0)).lines().size() == 1, "no packet holds the other line, so none is opened for it");
+            ItemStack loose = chest.getItem(1);
+            h.assertTrue(loose.is(Items.WHEAT_SEEDS) && loose.getCount() == 1
+                    && CropGenetics.seedGenome(loose).map(g -> g.genes().equals(hardy.genes())).orElse(false), "the other line's seed lies loose");
+            h.succeed();
+        } finally {
+            level.removeBlock(chestAt, false);
         }
     }
 

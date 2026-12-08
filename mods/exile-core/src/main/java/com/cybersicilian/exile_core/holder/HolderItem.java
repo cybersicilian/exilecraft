@@ -117,6 +117,16 @@ public class HolderItem extends Item {
     }
 
     /**
+     * Folds what fits of {@code stack} back onto the line of {@code holder} it matches (same item, same components),
+     * shrinking the stack by as many; never opens a new line. Returns how many went in: none when it is no holder or
+     * holds no such line. A hub's courier returns a seed to its packet this way (#2795, {@code HubStores.storeFolding}).
+     */
+    public static int foldBack(Level level, ItemStack holder, ItemStack stack) {
+        if (stack.isEmpty() || !is(holder) || lines(holder).lines().stream().noneMatch(l -> l.matches(stack))) return 0;
+        return type(level, holder).map(t -> fill(t, holder, stack)).orElse(0);
+    }
+
+    /**
      * Runs {@code use} with one of the selected item in {@code hand}, then puts the holder back: the item is drawn
      * from the line if the use spent it, and whatever the use left behind (a bottle, a letter's reply) goes to the
      * inventory.
