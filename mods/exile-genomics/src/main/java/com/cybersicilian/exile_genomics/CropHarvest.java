@@ -77,6 +77,7 @@ public final class CropHarvest extends LootModifier {
                 loot, level.random, backcross);
         PlantedGenes.clearPollen(level, pos);   // hand-brushed pollen serves one harvest
         r.firstSeed().ifPresent(g -> PlantedGenes.put(level, pos, g));
+        if (mature) PinnedPackets.harvested(level, pos, state, seed, r.firstSeed());   // a pinned packet replants it
         if (mature && ctx.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer p && !(p instanceof FakePlayer))
             payTrueLine(p, set.get(), genome.get());
         return r.loot();

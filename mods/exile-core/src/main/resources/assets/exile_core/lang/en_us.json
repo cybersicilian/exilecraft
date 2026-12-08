@@ -6926,5 +6926,21 @@
   "exile_core.belt_drive.why.running": "Running at %s RPM",
   "exile_core.belt_drive.why.running_back": "Running back at %s RPM",
   "exile_core.ledger.settings.config.exile_core-quest_tracker": "Quest tracker",
-  "exile_core.ledger.settings.config.exile_core-quest_tracker.view": "Quests shown"
+  "exile_core.ledger.settings.config.exile_core-quest_tracker.view": "Quests shown",
+  "exile_core.holder.which": " (%s of %s)",
+  "exile_core.holder.line": "  %s × %s",
+  "exile_core.holder.line_selected": "▸ %s × %s",
+  "exile_core.holder.more": "  and %s more lines",
+  "exile_core.holder.fill": "%s of %s",
+  "exile_core.holder.how": "Sneak-use in the air: next line",
+  "item.exile_core.creel": "Creel",
+  "item.exile_core.creel.of": "Creel of %s",
+  "item.exile_core.brew_bandolier": "Brew Bandolier",
+  "item.exile_core.brew_bandolier.of": "Bandolier of %s",
+  "item.exile_core.critter_jar": "Critter Jar",
+  "item.exile_core.critter_jar.of": "Jar of %s",
+  "item.exile_core.specimen_tray": "Specimen Tray",
+  "item.exile_core.specimen_tray.of": "Tray of %s",
+  "item.exile_core.letter_bundle": "Letter Bundle",
+  "item.exile_core.letter_bundle.of": "Bundle: %s"
 }

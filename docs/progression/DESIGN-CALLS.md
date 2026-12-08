@@ -8035,3 +8035,49 @@ well." Agent defaults:
 5. **The Regent's grades:** slam and leap break to an iron block's hardness plus its own Forge stone; the bonk to
    deepslate's, never the court's wall; wading anything softer than stone.
 6. **The roster is a proposal** for every other boss, folded into each plan as it is built (#2718).
+
+## Holders (2026-12-07, Ian's words plus agent defaults, #2712-#2715)
+
+Ian, after seed packets: "What other systems of this can we implement diegetically?". The answer proposed eight, and
+he replied "Yeah, I like all of these suggestions". All are built on one core in Exile Core (docs/holders.md),
+and the seed packet moved onto it.
+
+1. **One core, data per holder.** One `HolderItem` class, one contents component (`exile_core:holder`), one
+   datapack registry (`exile_core:holder`: tag, kind key, capacity, fold trigger, pickup, use). A new holder is a
+   data file, a tag, two lang lines and a sprite.
+2. **The map case is cut.** Exile Wilderness's atlas already gathers and opens maps; a case would be a second item
+   for that job (rule 1).
+3. **"One kind" is named in data** (`KindKeys`):
+   - fish by species;
+   - brews by family (base and effects, so grades and charges are separate lines in one bandolier);
+   - critters by creature;
+   - gems by gem id;
+   - letters by sender;
+   - bees by species, registered by Genomics.
+4. **Capacities:**
+   - seed packet: 4 stacks;
+   - creel: 64 fish;
+   - bandolier: 8 brews;
+   - critter jar: 12;
+   - specimen tray: 24;
+   - letter bundle: 32;
+   - bee box: 64.
+
+   Finite like the rest of the inventory.
+5. **Using a holder is the item's own use.** The selected item is handed to the hand for the moment of use. A timed
+   use (drinking, eating) starts only when the item's own `use()` agrees, so brew tolerance and empty flasks still
+   refuse. What a use leaves goes back into the holder when it is the same kind (a flask with one charge less).
+6. **Letters aren't picked up into a bundle** (`pickup: false`); a letter on the ground is usually meant to be read.
+   Bundles still fold from two letters by one sender.
+7. **The bee box has no use**; bees go to the apiary by hand, out of the box. The loupe reads the selected bee.
+8. **The creel takes the cut Tide fish satchel's job.** The critter jar is a carrying holder, not the Supplementaries
+   display jar; a live terrarium is #2714.
+9. **Holders on the belt have no slot.** The first three kinds you carry hang at the waist, hotbar first. The server
+   sends which holder items (not their contents) to whoever sees you.
+10. **Pinned packets:** sneak-use a seed packet on a fence post's top. It replants ripe crops of its kind within 4
+    blocks from its line and pays one seed each time. Farmhands are #2713.
+11. **Left for later:**
+    - the in-game check (#2712);
+    - sprites for every holder (#2685);
+    - recipes, composting, feeding and the backpack (#2686);
+    - bee discovery inside boxes (#2715).

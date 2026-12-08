@@ -6,7 +6,7 @@ import com.cybersicilian.exile_genomics.CropGenetics;
 import com.cybersicilian.exile_genomics.ExileGenomics;
 import com.cybersicilian.exile_genomics.GenomeKind;
 import com.cybersicilian.exile_genomics.GenomeText;
-import com.cybersicilian.exile_genomics.packet.SeedPacketItem;
+import com.cybersicilian.exile_core.holder.HolderItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -22,15 +22,6 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 @EventBusSubscriber(modid = ExileGenomics.MODID, value = Dist.CLIENT)
 public final class LoupeTooltip {
     private LoupeTooltip() {}
-
-    /** A packet line's gene summary, with a loupe carried; a seed with no genes yet is a landrace, unbred. */
-    public static Component packetLine(ItemStack seed) {
-        Player player = net.minecraft.client.Minecraft.getInstance().player;
-        if (player == null || !BreedersLoupe.carried(player)) return null;
-        return GenomeKind.get(player.level().registryAccess(), GenomeKind.CROP).map(kind ->
-                CropGenetics.seedGenome(seed).map(g -> GenomeText.summary(kind.set(), g))
-                        .orElseGet(() -> Component.translatable("exile_genomics.unbred"))).orElse(null);
-    }
 
     /** Complicated Bees' own prompts to analyze: the loupe reads without them. */
     private static boolean analyzerLine(Component c) {
@@ -50,8 +41,12 @@ public final class LoupeTooltip {
             });
             return;
         }
-        // a packet reads as its selected line
-        CropGenetics.seedGenome(SeedPacketItem.seedOf(e.getItemStack())).ifPresent(genome ->
+        if (HolderItem.is(e.getItemStack()) && BeeGenes.isBee(HolderItem.itemOf(e.getItemStack()))) {   // a bee box: its selected bee
+            BeeGenes.lines(HolderItem.itemOf(e.getItemStack()), 0).ifPresent(e.getToolTip()::addAll);
+            return;
+        }
+        // a holder reads as its selected line
+        CropGenetics.seedGenome(HolderItem.itemOf(e.getItemStack())).ifPresent(genome ->
                 GenomeKind.get(player.level().registryAccess(), GenomeKind.CROP).ifPresent(kind -> {
                     for (Component line : GenomeText.lines(kind.set(), genome, 0)) e.getToolTip().add(line);
                 }));

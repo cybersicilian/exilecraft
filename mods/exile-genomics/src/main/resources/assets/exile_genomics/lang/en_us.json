@@ -22,12 +22,9 @@
   "exile_genomics.not_true_bred_bee": "Not true-bred: its young will vary",
   "item.exile_genomics.seed_packet": "Seed Packet",
   "item.exile_genomics.seed_packet.of": "Packet of %s",
-  "exile_genomics.seed_packet.which": " (%s of %s)",
-  "exile_genomics.seed_packet.line": "  %s × %s",
-  "exile_genomics.seed_packet.line_selected": "▸ %s × %s",
-  "exile_genomics.seed_packet.more": "  and %s more lines",
-  "exile_genomics.seed_packet.fill": "%s of %s seeds",
-  "exile_genomics.seed_packet.how": "Sneak-use in the air: next line",
   "exile_genomics.wild_type": "Wild type",
-  "exile_genomics.unbred": "Unbred"
+  "exile_genomics.unbred": "Unbred",
+  "item.exile_genomics.bee_box": "Bee Box",
+  "item.exile_genomics.bee_box.of": "Bee Box of %s",
+  "block.exile_genomics.pinned_packet": "Pinned Seed Packet"
 }

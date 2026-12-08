@@ -160,6 +160,7 @@ tide,tide:fish_display,Fish Display,block,7,"Tide's recipe; placed only with the
 tide,tide:jelly_torch,Jelly Torch,block,0,From a luminescent jellyfish or a sun emblem,,,,keep,none,,Light
 tide,tide:obsidian_fragment,Obsidian Fragment,item,4,Lava fishing junk,,,,keep,none,,"Four make obsidian from Act 7 (Fishing 46, a hard lock: lava fishing is renewable, rule 5; #1134)"
 tide,tide:fish_satchel,Fish Satchel,item,-,Not offered,,,,cut,datapack,sophisticatedbackpacks,One portable storage system (backpacks)
+exile_core,exile_core:creel,Creel,item,0,Forms by itself from two stacks of one fish,,,,keep,none,,"verb: holds one species of fish, line by line, each kept whole (length, food stamp). Forms by itself from two stacks of one kind in your inventory (Exile Core holder, docs/holders.md, holder data exile_core:creel); use eats the selected fish; picked-up fish join it; sneak-use in the air steps lines; bundle-style clicks; holds 64; takes over the cut Tide fish satchel's job"
 tide,tide:starlight_bow,Starlight Bow,item,-,Not offered,,,,cut,datapack,Tinkers bows (gear family),rule 6: gear is Tinkers
 tide,tide:dragonfin_boots,Dragonfin Boots,item,-,Not offered,,,,cut,datapack,The gear family's armor,rule 6
 tide,recipe:tide:iron_from_tetra,Iron from a fish,recipe,-,Not offered,,,,cut,datapack,The ore chain and mob drops,"Rule 5, finite early: fishing is renewable"

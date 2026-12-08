@@ -1,0 +1,7 @@
+{
+  "takes": "#exile_core:holder/letter_bundle",
+  "key": "book_author",
+  "capacity": 32,
+  "fold_at": 2,
+  "pickup": false
+}

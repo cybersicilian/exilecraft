@@ -19,9 +19,9 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
     installed into Exile Core's `ExileServices.cropTraits()` (Core's `FieldWater` asks them for frost and dry fields).
   - `CropHarvest`: a global loot modifier, so breaking a crop, RightClickHarvest and Create's harvesters all agree.
   - `BreedersLoupe`, `client/LoupeTooltip` and `BeeGenes` (Complicated Bees, by name): reading genes.
-  - `packet/`: seed packets. `SeedPacketContents` (the data component: lines of whole seeds), `SeedPacketItem`
-    (planting, clicks, name, tooltip, bar), `SeedPackets` (folding stacks into packets, pickup into packets);
-    `client/SeedPacketDecorator` draws the selected seed and the count on the packet.
+  - Seed packets and bee boxes are holders (docs/holders.md): the items in `ExileGenomics`, their data in
+    `data/exile_genomics/exile_core/holder/`, `SeedLines` (the loupe's note on each packet line) and
+    `BeeGenes.species` (the bee box's kind). `PinnedPackets` and `client/PinRenderer`: packets pinned on fence posts.
   - `gametest/CropGenomicsGameTest`: the hooks in a real level; `gametest/SeedPacketGameTest`: packets keep seeds whole.
 - **Art**: `tools/textures/item_drafts.py` draws the loupe.
 
@@ -83,16 +83,24 @@ stack, so a few harvests used to fill the inventory with one kind of seed.
   type", "Unbred" for a landrace not yet planted). The loupe reads a packet in the other hand as its selected seed.
 - **Holds four stacks** of its kind (1,024 seeds at the pack's x4 stacks); past that the next stacks wait loose and
   fold into a second packet.
+- **Pinned on a fence post** (sneak-use the packet on the post's top), it replants every ripe crop of its kind within
+  4 blocks from its selected line: a replanting harvester's crop takes the pinned genes, a broken crop is planted
+  again from the packet.
 
-Known limits: a recipe or a composter doesn't reach into a packet (take the seeds out first); only your own rows are
-folded, not a worn backpack's; the sprite is vanilla paper until its own is drawn. Issues under Next.
+The seed packet is the first holder: the same core gives the bee box (one bee species, read with the loupe), the
+creel, brew bandolier, critter jar, specimen tray and letter bundle, and hangs carried holders at the belt
+(docs/holders.md). Known limits: a recipe or a composter doesn't reach into a packet (take the seeds out first);
+only your own rows are folded, not a worn backpack's; the sprite is vanilla paper until its own is drawn. Issues under
+Next.
 
 ## Next
 
-- #2687 seed packets: the in-game check (uncompiled when they landed)
+- #2712 holders: the in-game check (uncompiled when they landed)
 - #2684 a seed library: storage made for seeds, past the packet
-- #2685 the seed packet's own sprite
-- #2686 packets with composting, feeding, seed recipes and the worn backpack
+- #2685 the holders' own sprites (seed packet, bee box, pin among them)
+- #2686 holders with composting, feeding, recipes and the worn backpack
+- #2713 farmhands replant from pinned packets
+- #2715 bees in a bee box are still discovered
 - #1012 the Ledger's Breeding page (odds before you plant)
 - #1013 crop mutations (new crops from crosses, with the bad-luck floor)
 - #1014 a flavor gene that feeds dish quality
