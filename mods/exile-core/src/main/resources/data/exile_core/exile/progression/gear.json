@@ -1661,6 +1661,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:crank_stamp_mill",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:crank_stone_saw",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:crimson_crafting_stump",
       "act": 4,
       "change": "keep"
@@ -1875,6 +1885,16 @@
     {
       "id": "exile_core:greenhouse",
       "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:guava_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:guava_crate",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -2097,6 +2117,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:olive_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:olive_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:optic_lens",
       "act": 7,
       "change": "hide"
@@ -2119,6 +2149,16 @@
     },
     {
       "id": "exile_core:parts_pouch",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pawpaw_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pawpaw_crate",
       "act": 0,
       "change": "keep"
     },
@@ -2231,6 +2271,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:rocker_box",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:roof_shingles",
       "act": 0,
       "change": "keep"
@@ -2288,6 +2333,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:spalling_stone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:spawn_rotten_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -2310,6 +2360,16 @@
     {
       "id": "exile_core:spruce_crate",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:starfruit_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:starfruit_crate",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -10656,76 +10716,6 @@
       "id": "tconstruct:zombified_piglin_wall_head",
       "act": 4,
       "change": "keep"
-    },
-    {
-      "id": "exile_core:crank_stamp_mill",
-      "act": 1,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rocker_box",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:spalling_stone",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:crank_stone_saw",
-      "act": 1,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:bench_vise",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:drawing_bench",
-      "act": 1,
-      "change": "keep"
-    },
-    {
-      "id": "exile_tinkers:chisel",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile_tinkers:assembly"
-    },
-    {
-      "id": "exile_tinkers:file",
-      "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile_tinkers:assembly"
-    },
-    {
-      "id": "exile_tinkers:screwdriver",
-      "act": 3,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile_tinkers:assembly"
-    },
-    {
-      "id": "exile_tinkers:soft_mallet",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile_tinkers:assembly"
-    },
-    {
-      "id": "exile_tinkers:wire_cutters",
-      "act": 3,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile_tinkers:assembly"
     }
   ]
 }

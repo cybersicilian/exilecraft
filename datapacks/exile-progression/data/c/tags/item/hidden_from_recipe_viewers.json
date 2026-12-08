@@ -24274,14 +24274,6 @@
       "required": false
     },
     {
-      "id": "exile_frontier:comb_light",
-      "required": false
-    },
-    {
-      "id": "exile_frontier:comb_wall",
-      "required": false
-    },
-    {
       "id": "exile_frontier:cryopod",
       "required": false
     },
@@ -24302,15 +24294,7 @@
       "required": false
     },
     {
-      "id": "exile_frontier:glow_propolis",
-      "required": false
-    },
-    {
       "id": "exile_frontier:glyph_tile",
-      "required": false
-    },
-    {
-      "id": "exile_frontier:honeyed_wax",
       "required": false
     },
     {
@@ -24334,14 +24318,6 @@
       "required": false
     },
     {
-      "id": "exile_frontier:royal_wax",
-      "required": false
-    },
-    {
-      "id": "exile_frontier:sealed_royal_comb",
-      "required": false
-    },
-    {
       "id": "exile_frontier:selenarch_spawn_egg",
       "required": false
     },
@@ -24351,14 +24327,6 @@
     },
     {
       "id": "exile_frontier:slag_regent_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "exile_frontier:smoke_pot",
-      "required": false
-    },
-    {
-      "id": "exile_frontier:soft_wax",
       "required": false
     },
     {
@@ -28795,6 +28763,10 @@
     },
     {
       "id": "guideme:guide_base",
+      "required": false
+    },
+    {
+      "id": "hbm:rbmk_debris",
       "required": false
     },
     {
@@ -47746,6 +47718,10 @@
       "required": false
     },
     {
+      "id": "oritech:uranium_gem",
+      "required": false
+    },
+    {
       "id": "oritech:white_paint",
       "required": false
     },
@@ -48714,6 +48690,10 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:apricot_sapling",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:avocado_sapling",
       "required": false
     },
@@ -48727,6 +48707,14 @@
     },
     {
       "id": "pamhc2trees:bananaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:breadfruit_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:candlenut_sapling",
       "required": false
     },
     {
@@ -48778,6 +48766,10 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:dragonfruit_sapling",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:durian_sapling",
       "required": false
     },
@@ -48794,6 +48786,18 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:gooseberry_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:grapefruit_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:guava_sapling",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:hazelnut_sapling",
       "required": false
     },
@@ -48802,11 +48806,19 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:jackfruit_sapling",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:lemon_sapling",
       "required": false
     },
     {
       "id": "pamhc2trees:lemonitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:lime_sapling",
       "required": false
     },
     {
@@ -48834,6 +48846,14 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:nutmeg_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:olive_sapling",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:orange_sapling",
       "required": false
     },
@@ -48854,11 +48874,23 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:pamapricot",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:pamavocado",
       "required": false
     },
     {
       "id": "pamhc2trees:pambanana",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pambreadfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamcandlenut",
       "required": false
     },
     {
@@ -48886,6 +48918,10 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:pamdragonfruit",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:pamdurian",
       "required": false
     },
@@ -48894,11 +48930,31 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:pamgooseberry",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamgrapefruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamguava",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:pamhazelnut",
       "required": false
     },
     {
+      "id": "pamhc2trees:pamjackfruit",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:pamlemon",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamlime",
       "required": false
     },
     {
@@ -48914,11 +48970,31 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:pamnutmeg",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamolive",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:pamorange",
       "required": false
     },
     {
+      "id": "pamhc2trees:pampapaya",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:pampaperbark",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampassionfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pampawpaw",
       "required": false
     },
     {
@@ -48934,6 +49010,10 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:pampeppercorn",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:pampersimmon",
       "required": false
     },
@@ -48946,7 +49026,19 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:pamplum",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:pampomegranate",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamrambutan",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamsoursop",
       "required": false
     },
     {
@@ -48954,11 +49046,35 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:pamstarfruit",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamtamarind",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pamvanillabean",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:pamwalnut",
       "required": false
     },
     {
+      "id": "pamhc2trees:papaya_sapling",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:paperbark_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:passionfruit_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:pawpaw_sapling",
       "required": false
     },
     {
@@ -48986,6 +49102,10 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:peppercorn_sapling",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:persimmon_sapling",
       "required": false
     },
@@ -49010,11 +49130,19 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:plum_sapling",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:pomegranate_sapling",
       "required": false
     },
     {
       "id": "pamhc2trees:pomegranateitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:rambutan_sapling",
       "required": false
     },
     {
@@ -49046,7 +49174,23 @@
       "required": false
     },
     {
+      "id": "pamhc2trees:soursop_sapling",
+      "required": false
+    },
+    {
       "id": "pamhc2trees:spiderweb_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:starfruit_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:tamarind_sapling",
+      "required": false
+    },
+    {
+      "id": "pamhc2trees:vanillabean_sapling",
       "required": false
     },
     {

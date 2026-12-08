@@ -24,6 +24,67 @@
       "station": "exile_core:retort"
     },
     {
+      "id": "hbm:rbmk_az5",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:rbmk_console",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:rbmk_cooling_tower",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:rbmk_debris",
+      "act": 8,
+      "change": "hide"
+    },
+    {
+      "id": "hbm:rbmk_gauge",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:rbmk_keypad",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:rbmk_lever",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:rbmk_lid",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:rbmk_shield",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
       "id": "hbm:reactor_grade_uranium",
       "act": 8,
       "change": "keep",
@@ -38,6 +99,13 @@
       "skill": "engineering",
       "level": 46,
       "station": "oritech:centrifuge_block"
+    },
+    {
+      "id": "hbm:tritium_cell",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
     },
     {
       "id": "hbm:uranium_hexafluoride_bucket",

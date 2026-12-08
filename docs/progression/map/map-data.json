@@ -1489,6 +1489,22 @@
    "status": "ok"
   },
   {
+   "material": "Fluorite",
+   "act": 1,
+   "acts": "1, 8",
+   "role": "Its gem (Act 1) fluoresces; crushed to fluorspar (CaF2) it is the one fluorine reagent: distilled with sulfuric acid to hydrogen fluoride, which fluorinates yellowcake to UF6 (#2523, docs/plans/hbm-port.md keep row 2)",
+   "where": "alchemy (reagent)",
+   "status": "ok"
+  },
+  {
+   "material": "Depleted uranium",
+   "act": 8,
+   "acts": "8",
+   "role": "Open (#2763): the enrichment cascade's tails (#2523). Dense; plate, shielding or penetrators are candidates for a later slice",
+   "where": "-",
+   "status": "open: needs its verb"
+  },
+  {
    "material": "Duratium",
    "act": 8,
    "acts": "8",
@@ -31984,6 +32000,16 @@
     "issue": "#938",
     "also": [
      {
+      "verb": "Enrich the fuel: uranium leached to yellowcake, fluorinated to UF6 with hydrogen fluoride distilled off fluorite, and spun a grade a pass through centrifuges piped in a row, to reactor grade for the reactor's pellets.",
+      "materials": [
+       "fluorite"
+      ],
+      "gate": "Act 8; Chemistry 55 at the Chemist's lab, Oritech's centrifuge with its fluid addon",
+      "status": "wired",
+      "issue": "#2523",
+      "notes": "HBM's Nuclear Tech port, slice 1 (mods/hbm-ntm, docs/plans/hbm-port.md keep rows 1-3). Code uncompiled, sprites placeholders."
+     },
+     {
       "verb": "Carry power off the grid: the advanced battery is a lithium cell, light enough to ride in a vehicle, a jetpack or a backtank.",
       "materials": [
        "lithium"
@@ -32738,28 +32764,28 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25170,
+   "rows": 25341,
    "byChange": {
-    "keep": 11848,
-    "loot": 529,
-    "cut": 5831,
-    "hide": 2378,
+    "keep": 11953,
+    "loot": 532,
+    "cut": 5833,
+    "hide": 2421,
     "merge": 1192,
     "retag": 50,
-    "recipe": 1732,
+    "recipe": 1751,
     "config": 86,
-    "gate": 855,
+    "gate": 854,
     "hook": 503,
     "worldgen": 166
    },
    "byActChange": {
     "1": {
-     "keep": 2419,
+     "keep": 2424,
      "merge": 243,
      "hook": 53,
-     "hide": 410,
+     "hide": 416,
      "recipe": 420,
-     "loot": 54,
+     "loot": 56,
      "worldgen": 27,
      "retag": 13,
      "gate": 72,
@@ -32767,11 +32793,11 @@
      "cut": 8
     },
     "2": {
-     "loot": 67,
+     "loot": 68,
      "merge": 98,
      "keep": 1221,
      "hook": 37,
-     "recipe": 118,
+     "recipe": 123,
      "hide": 44,
      "worldgen": 19,
      "config": 13,
@@ -32806,10 +32832,10 @@
     },
     "8": {
      "loot": 26,
-     "keep": 470,
-     "recipe": 53,
-     "gate": 157,
-     "hide": 149,
+     "keep": 493,
+     "recipe": 54,
+     "gate": 156,
+     "hide": 150,
      "worldgen": 23,
      "hook": 84,
      "config": 6,
@@ -32818,11 +32844,11 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5787
+     "cut": 5789
     },
     "0": {
-     "hide": 1104,
-     "keep": 3847,
+     "hide": 1108,
+     "keep": 3937,
      "merge": 453,
      "loot": 52,
      "hook": 41,
@@ -32834,11 +32860,11 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1179,
+     "keep": 1166,
      "merge": 64,
-     "recipe": 152,
+     "recipe": 165,
      "gate": 111,
-     "hide": 213,
+     "hide": 245,
      "loot": 43,
      "worldgen": 20,
      "hook": 32,
@@ -32933,10 +32959,10 @@
      "5": 113,
      "0": 115,
      "3": 101,
-     "1": 105,
+     "1": 107,
      "6": 14,
      "4": 51,
-     "2": 71,
+     "2": 72,
      "8": 35,
      "7": 22,
      "9": 14,
@@ -32953,7 +32979,7 @@
      "9": 1
     },
     "brewing": {
-     "1": 29,
+     "1": 30,
      "4": 9,
      "2": 11,
      "7": 1,
@@ -32969,7 +32995,7 @@
      "4": 115,
      "2": 108,
      "5": 32,
-     "3": 8,
+     "3": 9,
      "7": 14,
      "8": 24,
      "6": 6
@@ -33043,7 +33069,7 @@
      "9": 1
     },
     "fishing": {
-     "0": 192,
+     "0": 193,
      "6": 3,
      "10": 38,
      "8": 16,
@@ -33056,12 +33082,12 @@
      "9": 1
     },
     "food": {
-     "1": 459,
-     "3": 603,
+     "1": 462,
+     "3": 634,
      "4": 114,
-     "0": 770,
+     "0": 772,
      "8": 72,
-     "2": 597,
+     "2": 602,
      "6": 38,
      "7": 1,
      "5": 90,
@@ -33077,8 +33103,8 @@
      "5": 6
     },
     "gear": {
-     "1": 192,
-     "0": 322,
+     "1": 194,
+     "0": 332,
      "4": 108,
      "8": 57,
      "6": 34,
@@ -33129,7 +33155,7 @@
     },
     "late-tech": {
      "7": 145,
-     "8": 249,
+     "8": 248,
      "9": 205,
      "0": 1,
      "10": 55
@@ -33172,9 +33198,9 @@
      "6": 4
     },
     "nature": {
-     "0": 462,
+     "0": 542,
      "4": 55,
-     "1": 119,
+     "1": 124,
      "8": 216,
      "2": 50,
      "3": 37,
@@ -33187,6 +33213,9 @@
     "nether": {
      "4": 18,
      "5": 4
+    },
+    "nuclear": {
+     "8": 25
     },
     "pastimes": {
      "0": 18,
@@ -33208,7 +33237,7 @@
      "7": 110,
      "8": 47,
      "1": 30,
-     "0": 12,
+     "0": 13,
      "9": 29,
      "3": 30,
      "4": 14,

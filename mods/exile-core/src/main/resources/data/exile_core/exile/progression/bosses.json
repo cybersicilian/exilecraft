@@ -92,6 +92,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:clotted_gel",
+      "act": 1,
+      "change": "loot"
+    },
+    {
       "id": "exile_frontier:cobbled_forge_stone",
       "act": 5,
       "change": "keep"
@@ -161,6 +166,11 @@
       "id": "exile_frontier:cryopod",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_frontier:cured_slime_binding",
+      "act": 1,
+      "change": "loot"
     },
     {
       "id": "exile_frontier:cut_forge_stone",
@@ -441,6 +451,11 @@
       "id": "exile_frontier:polished_foundry_stone_wall",
       "act": 5,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:queens_pipe",
+      "act": 2,
+      "change": "loot"
     },
     {
       "id": "exile_frontier:reckoning_board",

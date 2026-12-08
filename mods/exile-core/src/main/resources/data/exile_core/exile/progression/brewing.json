@@ -390,6 +390,12 @@
       "skill": "alchemy"
     },
     {
+      "id": "exile_core:brew_bandolier",
+      "act": 1,
+      "change": "keep",
+      "skill": "alchemy"
+    },
+    {
       "id": "exile_core:brine",
       "act": 1,
       "change": "keep",

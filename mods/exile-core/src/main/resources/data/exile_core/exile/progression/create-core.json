@@ -14362,6 +14362,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:drive_pulley",
+      "act": 3,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "extendedwrenches:extended_wrench",
       "act": -1,
       "change": "cut"

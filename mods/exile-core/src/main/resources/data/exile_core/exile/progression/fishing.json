@@ -1002,6 +1002,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:creel",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:fish_weir",
       "act": 2,
       "change": "keep"

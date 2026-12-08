@@ -2845,6 +2845,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:letter_bundle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:listening_shelf",
       "act": 6,
       "change": "keep"

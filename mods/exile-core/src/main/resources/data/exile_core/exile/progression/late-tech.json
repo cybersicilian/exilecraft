@@ -5409,10 +5409,8 @@
     },
     {
       "id": "oritech:uranium_gem",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:uranium_pellet",

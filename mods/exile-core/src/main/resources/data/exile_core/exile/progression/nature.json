@@ -8852,6 +8852,11 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:critter_jar",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:crystal_crabapple_branch",
       "act": 0,
       "change": "hide"
@@ -10345,6 +10350,12 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:specimen_tray",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining"
+    },
+    {
       "id": "exile_core:stripped_arolla_pine_branch",
       "act": 0,
       "change": "hide"
@@ -10831,6 +10842,12 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:wild_guava_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:wild_hawthorn_sapling",
       "act": 0,
       "change": "keep"
@@ -10875,6 +10892,18 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:wild_olive_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_pawpaw_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:wild_peach_sapling",
       "act": 0,
       "change": "keep"
@@ -10892,6 +10921,12 @@
     },
     {
       "id": "exile_core:wild_pear_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_starfruit_seed",
       "act": 0,
       "change": "keep",
       "skill": "farming"
@@ -10960,11 +10995,28 @@
       "change": "keep"
     },
     {
+      "id": "exile_genomics:bee_box",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_genomics:breeders_loupe",
       "act": 1,
       "change": "keep",
       "skill": "farming",
       "level": 1
+    },
+    {
+      "id": "exile_genomics:pinned_packet",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_genomics:seed_packet",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_wilderness:anemone",
@@ -11403,6 +11455,91 @@
       "change": "hide"
     },
     {
+      "id": "exile_wilderness:guava_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_hanging_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:guava_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:hawthorn_boat",
       "act": 0,
       "change": "keep"
@@ -11783,7 +11920,177 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:olive_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_hanging_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:olive_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:oyster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_hanging_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pawpaw_wood",
       "act": 0,
       "change": "keep"
     },
@@ -12170,6 +12477,91 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:starfruit_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_hanging_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starfruit_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:starwort",
       "act": 8,
       "change": "keep"
@@ -12206,6 +12598,16 @@
     },
     {
       "id": "exile_wilderness:stripped_fig_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_guava_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_guava_wood",
       "act": 0,
       "change": "keep"
     },
@@ -12250,6 +12652,26 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:stripped_olive_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_olive_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_pawpaw_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_pawpaw_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:stripped_peach_log",
       "act": 0,
       "change": "keep"
@@ -12277,6 +12699,16 @@
     {
       "id": "exile_wilderness:stripped_redwood_wood",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_starfruit_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_starfruit_wood",
+      "act": 0,
       "change": "keep"
     },
     {
