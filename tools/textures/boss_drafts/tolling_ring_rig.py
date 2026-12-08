@@ -175,6 +175,8 @@ def geometry(name: str, bones: list[dict], width: float, height: float, offset: 
 
 def materials() -> dict:
     out = {"ring": {"material": "iron", "finish": ["rivets", "rust"]},
+           # Embers in the joints (#2088): the hub, where the spokes meet, glows through its cracks at night.
+           "hub": {"material": "iron", "finish": ["rivets", "rust", "cracks"]},
            "hub_window": {"material": "resonance", "finish": ["glow"]},
            "chain_0": {"material": "blackened_iron"},
            "tenor": {"material": "blackened_iron"},
@@ -190,7 +192,7 @@ def materials() -> dict:
     for i in range(BELLS):
         out[f"bell_{i}"] = {"material": "bellbronze",
                             "finish": ["verdigris", "lightning"] if i in CRACKED else ["verdigris"]}
-        out[f"bell_{i}_yoke"] = {"material": "iron", "finish": ["rivets"]}
+        out[f"bell_{i}_yoke"] = {"material": "iron", "finish": ["rivets", "cracks"]}  # the hoop's corner joints
         out[f"bell_{i}_clapper"] = {"material": "blackened_iron"}
         out[f"bell_{i}_glow"] = {"material": "resonance", "finish": ["glow"]}
     out["bell"] = {"material": "bellbronze", "finish": ["verdigris", "lightning"]}
