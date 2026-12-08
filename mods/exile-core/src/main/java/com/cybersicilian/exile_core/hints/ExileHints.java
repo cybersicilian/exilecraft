@@ -175,6 +175,14 @@ public final class ExileHints {
                 .map(m -> "formed:" + m.definition()).orElse(null);
         if (formed != null) matches = matches.or(m -> m.startsWith("formed:") && HintBook.glob(m, formed));
         fire(player, trigger, matches, 1, HintTip.Where.of(state, pos));
+        for (HintPlaces.Place place : HintPlaces.at(player.serverLevel(), pos, state)) {   // place:<name> (#2780)
+            fire(player, trigger, HintPlaces.matcher(place), 1, placeWhere(player, place));
+        }
+    }
+
+    /** A place's card stands by its anchor, under the anchor block's name. */
+    static HintTip.Where placeWhere(ServerPlayer player, HintPlaces.Place place) {
+        return HintTip.Where.of(player.level().getBlockState(place.anchor()), place.anchor());
     }
 
     static Predicate<String> blockMatcher(BlockState state) {

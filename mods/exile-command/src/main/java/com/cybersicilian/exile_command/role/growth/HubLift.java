@@ -39,6 +39,10 @@ public record HubLift(int x, int z, int floor, int bottom) {
     static final int CLEAR = 2;
     /** How high the headframe and spring stand over the hall's floor (the spring's cap is the highest block). */
     static final int HEAD = 9;
+    /** How far south of the shaft's middle you board at the hall, outside the gate ({@link #landing}). */
+    static final int BOARD = 3;
+    /** How high over the hall's floor the pulley hangs, over the car's roof. */
+    static final int PULLEY_UP = 3;
 
     /** What stands at one of the lift's fixed spots. */
     enum Part {
@@ -66,7 +70,24 @@ public record HubLift(int x, int z, int floor, int bottom) {
 
     /** Where you stand to board at the hall: outside the gate, on the hall's floor. */
     int[] landing() {
-        return new int[] {x, floor, z + 3};
+        return new int[] {x, floor, z + BOARD};
+    }
+
+    /**
+     * The pulley's block, from the boarding spot a town keeps ({@link #landing}; {@code TownBuilds.Town.lift}): what the
+     * lift's how-to card stands by (#2780).
+     */
+    public static int[] pulleyFrom(int lx, int ly, int lz) {
+        return new int[] {lx, ly + PULLEY_UP, lz - BOARD};
+    }
+
+    /**
+     * Whether a block is part of the lift's top at the hall (car, rail, gate, headframe, drive, spring and the boarding
+     * spot), from the boarding spot a town keeps; the shaft below the deck is left out.
+     */
+    public static boolean atTop(int lx, int ly, int lz, int bx, int by, int bz) {
+        int cz = lz - BOARD;
+        return Math.abs(bx - lx) <= REACH && Math.abs(bz - cz) <= REACH && by >= ly - 1 && by <= ly + HEAD;
     }
 
     boolean shaft(int bx, int bz) {
@@ -156,7 +177,7 @@ public record HubLift(int x, int z, int floor, int bottom) {
         }
         out.add(new Fitting(Part.BEAM, x, f + 4, z - 1));
         out.add(new Fitting(Part.BEAM, x, f + 4, z));
-        out.add(new Fitting(Part.PULLEY, x, f + 3, z));
+        out.add(new Fitting(Part.PULLEY, x, f + PULLEY_UP, z));
         // The drive, west and up: wheel, large cog on its shaft, small cog meshed, large on its shaft, small into the pulley.
         out.add(new Fitting(Part.WHEEL, x - 3, f + 5, z + 2));
         out.add(new Fitting(Part.LARGE_COG, x - 2, f + 5, z + 2));

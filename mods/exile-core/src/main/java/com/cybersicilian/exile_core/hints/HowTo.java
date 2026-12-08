@@ -73,14 +73,21 @@ public record HowTo() implements CustomPacketPayload {
     private static boolean standCards(ServerPlayer player, BlockPos pos) {
         BlockState state = player.level().getBlockState(pos);
         if (state.isAir()) return false;
-        List<Hint> cards = HintTable.INSTANCE.book().cards(BLOCK_TRIGGERS, ExileHints.blockMatcher(state));
-        if (cards.isEmpty()) return false;
-        HintTip.Where where = HintTip.Where.of(state, pos);
+        boolean any = stand(player, HintTable.INSTANCE.book().cards(BLOCK_TRIGGERS, ExileHints.blockMatcher(state)),
+                HintTip.Where.of(state, pos));
+        for (HintPlaces.Place place : HintPlaces.at(player.serverLevel(), pos, state)) {   // a place's cards too (#2780)
+            any |= stand(player, HintTable.INSTANCE.book().cards(BLOCK_TRIGGERS, HintPlaces.matcher(place)),
+                    ExileHints.placeWhere(player, place));
+        }
+        return any;
+    }
+
+    private static boolean stand(ServerPlayer player, List<Hint> cards, HintTip.Where where) {
         for (Hint h : cards) {
             ExileHints.markSeen(player, h);
             ExileHints.showCard(player, new HintTip(h.text(), where));
         }
-        return true;
+        return !cards.isEmpty();
     }
 
     /** Notes the card a player was just shown as its learner. */

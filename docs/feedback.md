@@ -195,6 +195,10 @@ card, *use* is right-click and *hit* is left-click; a hammer blow on hammered wo
 - **When it fires**: `look` (the crosshair first rests on the block within reach) for things met in the world, which
   covers ones the player made too; `place` and `pickup` and mods' own triggers otherwise. A trigger fired at a thing
   says where with `ExileHints.fire(player, trigger, state, pos)` or `fire(player, trigger, subject, HintTip.Where.of(...))`.
+- **Scoped to a place** (#2780): a `look` or `place` hint matching `place:<name>` fires only where a mod's
+  `HintPlaces` source names the block's spot, and its card stands by the place's anchor rather than the block looked
+  at. A hub's lift is the first (`place:exile_command:hub_lift`, card by its pulley): one elevator of Create's taught
+  where the town built it, not every elevator pulley.
 - **Only processes**: news, states and story lines (a form gained, night falling, a law broken) stay Diary-only. The
   line follows "Plain words": what to do, in order, with which hand and key.
 - **Called back with H**: looking at a block, the How-to key (H) stands every card that block has again, by it, for you

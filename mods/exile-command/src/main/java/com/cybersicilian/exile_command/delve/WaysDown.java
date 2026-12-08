@@ -18,12 +18,25 @@ import net.minecraft.server.level.ServerLevel;
  * guide sells a route slip ({@link RouteSlip}) to the nearest one. Built in: {@link #FLOORS}, the layers whose floor is
  * seam rock opening onto the layer below, so the way down from a town there is straight under it. Ways placed by other
  * mods come through Exile Core's {@link Descents} (#2764): the Outlands' burrows (Exile Wilderness) and the Descent
- * under the Foundry (Exile Frontier). Others join by {@link #register}. Thanok's lift registers when the Mines are
- * built (#2267); the Rising's hatch when its crossing is (#1576).
+ * under the Foundry (Exile Frontier). Others join by {@link #register}: a hub's lift (#2757); Thanok's lift when the
+ * Mines are built (#2267); the Rising's hatch when its crossing is (#1576).
+ *
+ * <p>The guide sells the way that costs least to reach ({@link Way#cost}, #2779): the walk across the ground plus
+ * {@link #DIG_COST} for each block a way leaves you to dig down by hand ({@link Way#dig}). A made way (a lift, a burrow,
+ * a stair) digs nothing; a bare floor seam under a town digs the whole drop, so a hub's lift 20 blocks off beats the
+ * seam 120 blocks under the hall, and the seam still wins where nothing is made.
  */
 public final class WaysDown {
-    /** One way down: what kind it is ({@code exile_command.way.<kind>} names it) and where it opens. */
-    public record Way(String kind, ResourceLocation dimension, BlockPos at) {
+    /**
+     * One way down: what kind it is ({@code exile_command.way.<kind>} names it), where it opens, and how many blocks it
+     * leaves you to dig down by hand to reach it ({@code 0} for a made way).
+     */
+    public record Way(String kind, ResourceLocation dimension, BlockPos at, int dig) {
+        /** A made way: nothing to dig. */
+        public Way(String kind, ResourceLocation dimension, BlockPos at) {
+            this(kind, dimension, at, 0);
+        }
+
         public Component name() {
             return Component.translatable("exile_command.way." + kind);
         }
@@ -31,6 +44,11 @@ public final class WaysDown {
         /** Blocks across the ground from {@code from} (height left out: the way is dug down to). */
         public double across(BlockPos from) {
             return Math.hypot(at.getX() - from.getX(), at.getZ() - from.getZ());
+        }
+
+        /** What reaching it from {@code from} costs, in blocks walked: the walk plus {@link #DIG_COST} a block dug. */
+        public double cost(BlockPos from) {
+            return across(from) + DIG_COST * Math.max(0, dig);
         }
     }
 
@@ -51,6 +69,11 @@ public final class WaysDown {
             "minecraft:the_nether", "core_roof");
     /** Rows of a seamed floor over the layer's bottom: the way is dug through these (LayerSeamFeature's six). */
     static final int SEAM_ROWS = 6;
+    /**
+     * Blocks of walking one block dug down by hand is worth (#2779): a stair down cuts two blocks and steps one forward
+     * for each block of drop, at a pick's pace, so about four times a block walked.
+     */
+    static final double DIG_COST = 4;
 
     private static final List<Source> SOURCES = new CopyOnWriteArrayList<>(List.of(WaysDown::floor, WaysDown::placed));
 
@@ -61,16 +84,16 @@ public final class WaysDown {
         SOURCES.add(source);
     }
 
-    /** The nearest way down any source knows from {@code from}, across the ground; empty when none does. */
+    /** The way down any source knows that costs least to reach from {@code from} ({@link Way#cost}); empty when none does. */
     public static Optional<Way> nearest(ServerLevel level, BlockPos from) {
         List<Way> all = new ArrayList<>();
         for (Source s : SOURCES) all.addAll(s.near(level, from));
         return nearest(all, level.dimension().location(), from);
     }
 
-    /** The nearest of {@code ways} in {@code dimension}. */
+    /** The cheapest of {@code ways} in {@code dimension} to reach from {@code from}. */
     static Optional<Way> nearest(List<Way> ways, ResourceLocation dimension, BlockPos from) {
-        return ways.stream().filter(w -> w.dimension().equals(dimension)).min(Comparator.comparingDouble(w -> w.across(from)));
+        return ways.stream().filter(w -> w.dimension().equals(dimension)).min(Comparator.comparingDouble(w -> w.cost(from)));
     }
 
     /** The ways other mods placed and told Exile Core of (#2764). */
@@ -78,11 +101,15 @@ public final class WaysDown {
         return Descents.near(level, from).stream().map(d -> new Way(d.kind(), d.dimension(), d.at())).toList();
     }
 
-    /** A seamed floor straight under {@code from}, where the layer's floor opens onto the one below. */
+    /**
+     * A seamed floor straight under {@code from}, where the layer's floor opens onto the one below; the whole drop to it
+     * is dug by hand.
+     */
     static List<Way> floor(ServerLevel level, BlockPos from) {
         ResourceLocation dim = level.dimension().location();
         String below = FLOORS.get(dim.toString());
         if (below == null) return List.of();
-        return List.of(new Way(below, dim, new BlockPos(from.getX(), level.getMinBuildHeight() + SEAM_ROWS, from.getZ())));
+        int y = level.getMinBuildHeight() + SEAM_ROWS;
+        return List.of(new Way(below, dim, new BlockPos(from.getX(), y, from.getZ()), Math.max(0, from.getY() - y)));
     }
 }

@@ -120,10 +120,17 @@ first guess, tuned like the surface ones.
   runs on electricity), which decays like any cell. Without Create the shaft keeps a ladder down its east wall instead.
 - **Marked.** The town keeps the lift (`TownBuilds.Town.lift`, the spot outside its gate, and `liftDrop`). The Town
   Ledger desk adds "Lift to the seam: N blocks down" with where to board (Commons `TownLedgerBlock.LINES`, through
-  `compat/HubLifts`), and the delve guides know it as a way down (`WaysDown.register`, kind `hub_lift`). A guide in the hub itself still
-  sells the bare seam straight under the hall, which is nearer across the ground
-  ([#2779](https://github.com/cybersicilian/exilecraft/issues/2779)); a how-to card at the pulley is
-  [#2780](https://github.com/cybersicilian/exilecraft/issues/2780).
+  `compat/HubLifts`), and the delve guides know it as a way down (`WaysDown.register`, kind `hub_lift`). A guide in the
+  hub sells the lift over the bare seam under the hall: ways are ranked by cost, the walk plus 4 blocks for each block
+  left to dig by hand, and a made way digs nothing
+  ([#2779](https://github.com/cybersicilian/exilecraft/issues/2779), § Delve as built).
+- **Its card (#2780; not compiled).** The first time a player looks at any part of the lift's top at the hall (car,
+  rail, gate, headframe, drive, the boarding spot), a how-to card stands by the pulley, once, seen by everyone within
+  24 blocks; H stands it again. "Lift to the seam. 1. Use the pulley once with an empty hand to hang the car. 2. Step
+  on through the gate; the controls on board pick the floor. 3. A landing's button calls the car." Only at hub lifts
+  whose pulley stands (Create loaded), not at every elevator pulley: Core's hints gained places (`hints/HintPlaces`, a
+  match `place:<name>` answered by the mod that builds the place), and `compat/HubLifts` names the lift's top
+  `exile_command:hub_lift` (hint `exile_command:hub_lift` in `exile/hints/processes.json`).
 - **Tests.** `HubLiftGameTest`: the site and its fittings, the laid shaft, pocket, car, contacts, drive and glue (a ladder
   without Create), and with Create loaded the ride down to the pocket and back.
 
@@ -175,7 +182,10 @@ Three things, each built from what towns already have:
   before the price level and their mood; to the town), gives a route slip to the nearest way down they know
   (`delve/WaysDown`), reckoned from the town's mouth. Known today: a seamed floor straight under the town (the
   Undergarden's onto the Nether's roof, the hive's onto the Undergarden, the Nether's onto the Core); other ways join
-  by `WaysDown.register`. The slip (paper carrying the way, `delve/RouteSlip`) marks the spot on the map while carried
+  by `WaysDown.register`. "Nearest" is by cost (#2779): blocks walked across the ground plus 4 for each block the way
+  leaves you to dig down by hand (`Way.dig`: the whole drop for a bare floor seam, 0 for a made way such as a hub's
+  lift, a burrow or the Descent), so a lift 20 blocks off beats a 120-block dig under the hall, and the seam wins over
+  a lift more than about 480 blocks off. The slip (paper carrying the way, `delve/RouteSlip`) marks the spot on the map while carried
   (`RouteSlipLayer` over Core's map layers) and crumbles once you stand within 8 blocks of it.
 - **The guide's walk and the overworld's ways (2026-12-08, #2764; not compiled).** *Walk me down* in the guide's talk
   box, with the fee in coins (80 copper, twice the slip, before the price level and their mood; slip included; to the

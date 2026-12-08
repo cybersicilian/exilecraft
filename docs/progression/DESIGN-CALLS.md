@@ -8747,3 +8747,26 @@ Defaults for the first slice of the HBM's Nuclear Tech port (`mods/hbm-ntm`, mod
    the dusk and dawn rounds happen even though they fall on the edges of the sleep hours.
 6. **Never a hole.** With a lamplighter on the books and in the world, `LampDay` leaves the lamps to them; with none
    (unloaded, dead, a steading, no Commons) the lamps follow the daylight curve on their own as before.
+
+## Ways down by preference, and the lift's card (2026-12-08, agent defaults, docs/cavern-towns.md, #2779, #2780)
+
+1. **A way carries what it costs to reach, not a kind's rank.** `WaysDown.Way` gains `dig`, the blocks it leaves you
+   to dig down by hand (0 for a made way: a hub's lift, a burrow, the Descent, Thanok's lift when it comes; the whole
+   drop for a bare floor seam). The guide sells the way with the least `cost`: blocks walked across the ground plus
+   `DIG_COST` (4) a block dug. No lift special case: any source can say how much digging its way leaves. Four because a
+   stair down cuts two blocks and steps one forward per block of drop at a pick's pace. So a hub's lift 20 blocks off
+   beats a 120-block dig under the hall, and the seam still wins over a lift more than about 480 blocks off. Route
+   slips keep the dig (`RouteSlip` tag `dig`).
+2. **The lift's card shows only at hub lifts, not at every elevator pulley.** Its text names the hub lift's own parts
+   (the gate, the landing's button backed by a cell), which a player's own elevator need not have; Create's Ponder
+   covers elevators in general. Scoping needed a small general mechanism in Core: hint places (`hints/HintPlaces`). A
+   mod registers a source that names the place a block stands in; a hint matching `place:<name>` fires on `look` or
+   `place` only there, and its card stands by the place's anchor. Like `formed:<definition>` for formed machines, and
+   H recalls place cards too. Exile Command names a hub lift's top at the hall (the 9 by 9 footprint from the hall's
+   floor to the spring's cap) `exile_command:hub_lift`, anchored at the pulley, and only while the pulley stands (no
+   card for the ladder shaft without Create).
+3. **Seen from anywhere on the lift's top.** A player meets the car and gate first; the pulley hangs 3 up over the
+   car. Looking at any part shows the card, but it always stands by the pulley, so it reads "use this".
+4. **Plain text, three steps, once.** "Lift to the seam. 1. Use the pulley once with an empty hand to hang the car.
+   2. Step on through the gate; the controls on board pick the floor. 3. A landing's button calls the car." The ride
+   time stays out (it is the Ledger line's job to give the drop).

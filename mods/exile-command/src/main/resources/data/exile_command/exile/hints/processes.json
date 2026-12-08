@@ -5,5 +5,11 @@
     "match": "exile_command:alarm_bell",
     "text": "exile_command.hint.process.alarm_bell",
     "tooltip": true
+  },
+  "hub_lift": {
+    "trigger": "look",
+    "match": "place:exile_command:hub_lift",
+    "text": "exile_command.hint.process.hub_lift",
+    "tooltip": true
   }
 }

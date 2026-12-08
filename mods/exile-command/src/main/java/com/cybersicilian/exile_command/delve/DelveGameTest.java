@@ -105,6 +105,25 @@ public final class DelveGameTest {
         h.succeed();
     }
 
+    /** #2779: a way is ranked by what reaching it costs, the walk plus four blocks a block dug, so a made way beats a bare dig. */
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aMadeWayBeatsABareDigUnderTheTown(GameTestHelper h) {
+        ResourceLocation ug = ResourceLocation.parse("undergarden:undergarden");
+        BlockPos hall = new BlockPos(0, 60, 0);
+        WaysDown.Way seam = new WaysDown.Way("nether_roof", ug, new BlockPos(0, -58, 0), 118);
+        WaysDown.Way lift = new WaysDown.Way("hub_lift", ug, new BlockPos(20, 60, 3));
+        WaysDown.Way farLift = new WaysDown.Way("hub_lift", ug, new BlockPos(600, 60, 0));
+        h.assertTrue(seam.cost(hall) == 118 * WaysDown.DIG_COST, "the seam's cost is not its dig: " + seam.cost(hall));
+        h.assertTrue(WaysDown.nearest(List.of(seam, lift), ug, hall).equals(Optional.of(lift)),
+                "the guide sold the bare seam under the hall over the hub's lift 20 blocks off");
+        h.assertTrue(WaysDown.nearest(List.of(seam), ug, hall).equals(Optional.of(seam)), "with nothing made the seam is not sold");
+        h.assertTrue(WaysDown.nearest(List.of(seam, farLift), ug, hall).equals(Optional.of(seam)),
+                "a lift 600 blocks off was sold over a 118-block dig under the town");
+        ItemStack slip = RouteSlip.of(seam);
+        h.assertTrue(RouteSlip.way(slip).equals(Optional.of(seam)), "the slip lost its way's dig: " + RouteSlip.way(slip));
+        h.succeed();
+    }
+
     @GameTest(template = "field", timeoutTicks = 20)
     public static void freedRunehandsGoWhereThereIsABed(GameTestHelper h) {
         UUID full = UUID.randomUUID(), far = UUID.randomUUID(), happy = UUID.randomUUID();

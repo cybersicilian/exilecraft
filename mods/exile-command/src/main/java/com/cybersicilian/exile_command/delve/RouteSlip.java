@@ -48,6 +48,7 @@ public final class RouteSlip {
         t.putString("kind", way.kind());
         t.putString("dim", way.dimension().toString());
         t.putLong("at", way.at().asLong());
+        t.putInt("dig", way.dig());
         CompoundTag root = new CompoundTag();
         root.put(KEY, t);
         slip.set(DataComponents.CUSTOM_DATA, CustomData.of(root));
@@ -62,7 +63,7 @@ public final class RouteSlip {
         CompoundTag t = data.copyTag().getCompound(KEY);
         ResourceLocation dim = ResourceLocation.tryParse(t.getString("dim"));
         if (dim == null) return Optional.empty();
-        return Optional.of(new WaysDown.Way(t.getString("kind"), dim, BlockPos.of(t.getLong("at"))));
+        return Optional.of(new WaysDown.Way(t.getString("kind"), dim, BlockPos.of(t.getLong("at")), t.getInt("dig")));
     }
 
     /** Whether a player standing at {@code pos} in {@code dimension} has reached the way. */

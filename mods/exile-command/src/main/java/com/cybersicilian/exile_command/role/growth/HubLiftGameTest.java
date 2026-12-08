@@ -58,6 +58,31 @@ public final class HubLiftGameTest {
         h.succeed();
     }
 
+    /**
+     * #2780: the lift's how-to card. The place a town keeps (the boarding spot) finds the pulley and the lift's top at
+     * the hall, not the shaft or the pocket below; the card is a {@code place:exile_command:hub_lift} look hint.
+     */
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void theLiftsCardStandsByItsPulley(GameTestHelper h) {
+        HubLift l = HubLift.site(new HubHollow(0, 40, 0, 12345L), -20, 20, -20, 20, HubLift.bottomOver(-64)).orElseThrow();
+        int[] b = l.landing();
+        HubLift.Fitting pulley = l.find(HubLift.Part.PULLEY).orElseThrow();
+        int[] p = HubLift.pulleyFrom(b[0], b[1], b[2]);
+        h.assertTrue(p[0] == pulley.x() && p[1] == pulley.y() && p[2] == pulley.z(), "the card's anchor is not the pulley");
+        for (HubLift.Part part : new HubLift.Part[] {HubLift.Part.PULLEY, HubLift.Part.GATE, HubLift.Part.CONTROLS, HubLift.Part.WHEEL}) {
+            HubLift.Fitting f = l.find(part).orElseThrow();
+            h.assertTrue(HubLift.atTop(b[0], b[1], b[2], f.x(), f.y(), f.z()), "looking at the lift's " + part + " shows no card");
+        }
+        h.assertTrue(HubLift.atTop(b[0], b[1], b[2], b[0], b[1], b[2]), "the boarding spot is not on the lift's top");
+        h.assertFalse(HubLift.atTop(b[0], b[1], b[2], l.x(), l.bottom(), l.z()), "the bottom landing counts as the lift's top");
+        h.assertFalse(HubLift.atTop(b[0], b[1], b[2], l.x() + 10, l.floor(), l.z()), "the hall 10 blocks off counts as the lift");
+        com.cybersicilian.exile.rules.hints.Hint card =
+                com.cybersicilian.exile_core.hints.HintTable.INSTANCE.book().byId("exile_command:hub_lift");
+        h.assertTrue(card != null && card.tooltip() && "look".equals(card.trigger())
+                && "place:exile_command:hub_lift".equals(card.match()), "the lift's how-to card is not declared: " + card);
+        h.succeed();
+    }
+
     /** Rock round a small lift in the test's field (drop 10), laid by {@link HubLiftBlocks}; returns it. */
     private static HubLift laid(GameTestHelper h) {
         BlockPos o = h.absolutePos(new BlockPos(5, 1, 5));
