@@ -12,6 +12,7 @@ import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_core.ask.AskStars;
 import com.cybersicilian.exile_core.ask.Asks;
 import com.cybersicilian.exile_core.ask.Errands;
+import com.cybersicilian.exile_core.ask.Places;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Talk;
@@ -46,6 +47,8 @@ final class TownErrands {
     static final int SPREAD = 3;
     /** How far a nearby town may be for an ERRAND, in blocks from centre to centre. */
     static final double NEAR = 2048;
+    /** How far from the town a CLEAR errand may send the player. */
+    static final double PLACE_REACH = 1536;
 
     private TownErrands() {
     }
@@ -61,7 +64,7 @@ final class TownErrands {
             public boolean canHandIn(ServerPlayer player, Ask ask) {
                 return switch (ask.kind()) {
                     case DELIVERY, ERRAND -> held(player, ask.want()) >= ask.remaining();
-                    case HUNT -> Errands.get(player.server).progress(Characters.id(player), ask.id()) >= ask.amount();
+                    case HUNT, CLEAR -> Errands.get(player.server).progress(Characters.id(player), ask.id()) >= ask.amount();
                     default -> false;
                 };
             }
@@ -128,6 +131,7 @@ final class TownErrands {
         int regard = p.relationship(who);
         Stars.Table stars = AskStars.table(player.server);
         List<String> pests = null;
+        List<Errand.Place> places = null;
         int start = Math.floorMod(p.id.hashCode(), forms.size());
         for (int i = 0; i < forms.size(); i++) {
             Errand.Template t = forms.get((start + i) % forms.size());
@@ -138,6 +142,12 @@ final class TownErrands {
                 Optional<String> pest = Errand.pick(pests, p.id, posted, SPREAD);
                 if (pest.isEmpty()) continue;
                 out = Errand.compileHunt(t, pest.get(), p.id, s.id, p.purse, today, tags, regard, stars);
+            } else if (t.kind() == Ask.Kind.CLEAR) {
+                if (places == null) places = Places.near(player.server, town.get().dimension, town.get().center, PLACE_REACH);
+                Optional<Errand.Place> place = Errand.pick(places, p.id, posted, SPREAD);
+                if (place.isEmpty()) continue;
+                out = Errand.compilePlace(t, place.get(), p.id, s.id, Places.distance(place.get(), town.get().center),
+                        p.purse, today, tags, regard, stars);
             } else {
                 Optional<Errand.Shortage> sh = Errand.pick(Errand.worst(lacking, t.below()), p.id, posted, SPREAD);
                 if (sh.isEmpty()) continue;
@@ -150,9 +160,11 @@ final class TownErrands {
             }
             if (out.isEmpty() || book.met(who, out.get().ask().id())) continue;
             Errand e = out.get();
-            int done = book.progress(who, e.ask().id());   // a hunt's heads so far
-            return Optional.of(done == 0 ? e : new Errand(e.ask().withDone(done), e.from(), e.pay(), e.regard(),
-                    e.penalty(), e.gift(), e.townRegard(), e.onDone(), e.onFailed()));
+            if (e.stars() >= Errand.LEAD_STARS) {
+                e = e.withLead(Places.lead(player.server, s.id, town.get().dimension, town.get().center).orElse(null));
+            }
+            int done = book.progress(who, e.ask().id());   // a hunt's heads or a clear so far
+            return Optional.of(done == 0 ? e : e.withDone(done));
         }
         return Optional.empty();
     }
@@ -199,13 +211,19 @@ final class TownErrands {
         Errand x = found.get();
         if (ready(player, x.ask())) {
             Optional<ErrandRewards.Paid> paid = ErrandRewards.handIn(player, e, x);
-            TownTalk.say(player, e, paid.map(TownErrands::thanks)
-                    .orElse(Component.translatable("exile_commons.errand.no_room")));
+            MutableComponent said = paid.<MutableComponent>map(TownErrands::thanks)
+                    .orElse(Component.translatable("exile_commons.errand.no_room"));
+            if (paid.isPresent() && x.lead() != null) {
+                Places.say(player.server, x.lead()).ifPresent(l -> said.append(" ").append(l));
+                Places.pointed(player, x.lead());
+            }
+            TownTalk.say(player, e, said);
             return;
         }
         boolean promised = Errands.get(player.server).promised(Characters.id(player), x.ask().id());
         MutableComponent line = stars(x.stars()).append(" ").append(describe(player, x));
         if (x.gift() > 0) line.append(" ").append(Component.translatable("exile_commons.errand.gift_offered"));
+        if (x.lead() != null) line.append(" ").append(Component.translatable("exile_commons.errand.lead_offered"));
         if (promised) line.append(" ").append(Component.translatable("exile_commons.errand.promised"));
         TownTalk.say(player, e, line, promised ? List.of()
                 : List.of(new Talk.Option(TAKE, Component.translatable("exile_commons.talk.errand_take"), icons(x))));
@@ -218,7 +236,7 @@ final class TownErrands {
     }
 
     /** The giver's thanks, naming the gift when there was one. */
-    private static Component thanks(ErrandRewards.Paid paid) {
+    private static MutableComponent thanks(ErrandRewards.Paid paid) {
         return paid.gift().isEmpty() ? Component.translatable("exile_commons.errand.thanks")
                 : Component.translatable("exile_commons.errand.thanks_gift", paid.gift().getCount(),
                 paid.gift().getHoverName());
@@ -226,7 +244,8 @@ final class TownErrands {
 
     /** Whether the player can meet an errand now: holds the goods, or has taken the hunt's heads. */
     private static boolean ready(ServerPlayer player, Ask a) {
-        return a.kind() == Ask.Kind.HUNT ? a.done() >= a.amount() : held(player, a.want()) >= a.remaining();
+        return a.kind() == Ask.Kind.HUNT || a.kind() == Ask.Kind.CLEAR ? a.done() >= a.amount()
+                : held(player, a.want()) >= a.remaining();
     }
 
     /** The stars as gilt glyphs ("★★★☆☆"), with the plain count for a hover or a reader. */
@@ -240,12 +259,34 @@ final class TownErrands {
      */
     static MutableComponent describe(ServerPlayer player, Errand x) {
         Ask a = x.ask();
-        Component what = a.kind() == Ask.Kind.HUNT ? TownPests.name(a.want())
-                : TownShop.goods(a.want()).<Component>map(Item::getDescription).orElse(Component.literal(a.want()));
+        Component what = switch (a.kind()) {
+            case HUNT -> TownPests.name(a.want());
+            case CLEAR -> placeName(player, a);
+            default -> TownShop.goods(a.want()).<Component>map(Item::getDescription).orElse(Component.literal(a.want()));
+        };
         long days = Math.max(1, a.due() - WorldCalendar.today(player.server) + 1);
         Component town = x.from() == null ? Component.empty() : SettlementData.get(player.server).town(x.from())
                 .filter(t -> t.settlement.name != null).<Component>map(t -> Component.literal(t.settlement.name)).orElse(Component.empty());
         return Component.translatable(formKey(a), a.remaining(), what, days, town);
+    }
+
+    /** A CLEAR errand's place as the giver names it, with which way it lies and how far ("Hrolf's camp, north, 900"). */
+    private static Component placeName(ServerPlayer player, Ask a) {
+        Optional<SettlementData.Town> home = a.town() == null ? Optional.empty() : SettlementData.get(player.server).town(a.town());
+        if (home.isEmpty()) return Component.literal(a.want());
+        return Places.near(player.server, home.get().dimension, home.get().center, PLACE_REACH * 2).stream()
+                .filter(p -> p.id().equals(a.want())).findFirst()
+                .<Component>map(p -> Component.translatable("exile_commons.errand.place_at", p.name(),
+                        Component.translatable("exile_commons.direction." + bearing(home.get().center, p)),
+                        Math.round(Places.distance(p, home.get().center) / 50.0) * 50))
+                .orElse(Component.literal(a.want()));
+    }
+
+    /** One of eight compass points from {@code from} to the place (north is -z). */
+    static String bearing(net.minecraft.core.BlockPos from, Errand.Place to) {
+        double deg = Math.toDegrees(Math.atan2(to.x() - from.getX(), -(to.z() - from.getZ())));
+        String[] points = {"north", "north_east", "east", "south_east", "south", "south_west", "west", "north_west"};
+        return points[Math.floorMod((int) Math.round(deg / 45.0), 8)];
     }
 
     /** A form's line key from its ask, whose id starts with the form's id ({@code ns:form:want:giver:day}). */
@@ -258,6 +299,7 @@ final class TownErrands {
     /** What an ask wants as an icon: the good (one stack at most), or a hunt's pest as its egg. */
     static ItemStack icon(Ask a) {
         if (a.kind() == Ask.Kind.HUNT) return TownPests.icon(a.want(), a.remaining());
+        if (a.kind() == Ask.Kind.CLEAR) return new ItemStack(net.minecraft.world.item.Items.FILLED_MAP);
         return TownShop.goods(a.want())
                 .map(i -> new ItemStack(i, Math.max(1, Math.min(a.remaining(), i.getDefaultMaxStackSize()))))
                 .orElse(ItemStack.EMPTY);

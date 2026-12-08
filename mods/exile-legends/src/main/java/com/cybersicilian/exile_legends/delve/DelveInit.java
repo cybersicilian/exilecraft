@@ -15,6 +15,7 @@ public final class DelveInit {
     private DelveInit() {}
 
     public static void init() {
+        RadiantPlaces.init();   // camps and delves for radiant errands (#2726)
         NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> {
             if (e.getLevel() instanceof ServerLevel level && level == level.getServer().overworld()) DelveMouths.look(level);
         });

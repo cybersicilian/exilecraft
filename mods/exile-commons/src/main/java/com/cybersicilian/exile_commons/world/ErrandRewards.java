@@ -44,7 +44,7 @@ final class ErrandRewards {
         Optional<Townsperson> person = town.flatMap(t -> t.settlement.person(giver.getUUID()));
         if (person.isEmpty()) return Optional.empty();
         UUID who = Characters.id(player);
-        if (e.ask().kind() == Ask.Kind.HUNT) {
+        if (e.ask().kind() == Ask.Kind.HUNT || e.ask().kind() == Ask.Kind.CLEAR) {
             if (Errands.get(player.server).progress(who, e.ask().id()) < e.ask().amount()) return Optional.empty();
         } else if (!takeGoods(player, level, town.get(), e)) {
             return Optional.empty();

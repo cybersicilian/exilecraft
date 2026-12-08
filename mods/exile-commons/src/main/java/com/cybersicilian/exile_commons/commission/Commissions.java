@@ -74,8 +74,12 @@ public final class Commissions extends SimpleJsonResourceReloadListener {
      * is Exile Core's {@code Asks}' ("!" while one is open, "?" with a photo that meets it, {@link #meets}).
      */
     public static List<Ask> asks(ServerLevel level, SettlementData.Town town, ResourceLocation resident, java.util.UUID giver) {
+        // rated in stars by what the brief pays (#2726): a commission is a build, so it never counts as a rush
         return open(level, town, resident).stream().map(e -> new Ask(Ask.Kind.COMMISSION, e.getKey().toString(), giver,
-                town.settlement.id, e.getKey().toString(), 1, 0, Long.MAX_VALUE)).toList();
+                town.settlement.id, e.getKey().toString(), 1, 0, Long.MAX_VALUE,
+                com.cybersicilian.exile.rules.ask.Stars.rate(new com.cybersicilian.exile.rules.ask.Stars.Effort(
+                        Ask.Kind.COMMISSION, 0, e.getValue().copper(), Integer.MAX_VALUE),
+                        com.cybersicilian.exile.rules.ask.Stars.Scale.DEFAULT))).toList();
     }
 
     /** Whether {@code player} carries a survey photo that meets the brief {@code ask} stands for. */

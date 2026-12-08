@@ -424,6 +424,9 @@ public final class RaidManager {
             Entity killer = event.getSource().getEntity();
             List<UUID> people = killer instanceof Player p ? List.of(p.getUUID()) : List.of();
             String who = killer instanceof Player p ? Characters.name(p) : "the wilds";
+            if (killer instanceof net.minecraft.server.level.ServerPlayer sp) {
+                com.cybersicilian.exile_legends.delve.RadiantPlaces.chiefKilled(sp, l.id);   // radiant errands (#2726)
+            }
             if (killer instanceof Player) {
                 ItemStack trophy = new ItemStack(RaidsInit.RAIDER_TROPHY.get());
                 trophy.set(RaidsInit.TROPHY.get(), new RaiderTrophyItem.Trophy(l.name, l.townName, l.trick.id(),

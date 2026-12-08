@@ -11,9 +11,11 @@ import java.util.UUID;
  * A townsperson's everyday errand (#2279), adapted from Millénaire's quest steps (with Kinniken's permission, #2495):
  * a step binds a role (the giver, or someone in a nearby town), stands for a time, wants something, pays and moves regard
  * when met and costs regard when a promise lapses, and sets or needs tags on the player. Here a step is a data
- * {@link Template} filled from something true in the sim (a town's {@link Shortage}, or a pest that comes up where the
- * town stands) and compiled into an {@link Ask} (DELIVERY, ERRAND or HUNT) the board and the giver's mark read like every
- * other ask. Every errand is rated in {@link Stars} from what it asks, and its stars pick the reward's step: pay and
+ * {@link Template} whose slot is filled from something true in the world, as Skyrim's radiant quests fill their aliases
+ * (#2726): a town's {@link Shortage}, a pest that comes up where the town stands, or a {@link Place} near it (a raid
+ * chief's camp, a delve the history left), compiled into an {@link Ask} (DELIVERY, ERRAND, HUNT or CLEAR) the board and
+ * the giver's mark read like every other ask. An errand of {@link #LEAD_STARS} or more may carry a {@code lead}: a
+ * pointer the giver passes on to a generated questline or place, so the everyday layer leads into the authored one. Every errand is rated in {@link Stars} from what it asks, and its stars pick the reward's step: pay and
  * regard grow with them, and from three stars the giver adds a gift of their own goods and their town warms to you.
  * Coin comes from the giver's own purse and gifts from goods the town holds, never made from nothing; regard is the
  * bounded rule's ({@code regard.Regard}). Pure: no Minecraft types.
@@ -25,22 +27,44 @@ import java.util.UUID;
  * @param penalty    regard lost when a promised errand lapses
  * @param gift       copper's worth of the giver's own goods given on top (0 for none), found at hand-in
  * @param townRegard regard every other townsperson of the giver's town gains for the player on hand-in (0 for none)
+ * @param lead       the id of what the giver points to on hand-in (a questline's lead, a delve), or null
  * @param onDone     player tags set when it is met
  * @param onFailed   player tags set when a promise lapses
  */
-public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long gift, int townRegard,
+public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long gift, int townRegard, String lead,
                      List<String> onDone, List<String> onFailed) {
+    /** The fewest stars an errand needs to carry a lead to a questline. */
+    public static final int LEAD_STARS = 4;
+
     public Errand {
         onDone = List.copyOf(onDone);
         onFailed = List.copyOf(onFailed);
+    }
+
+    /** The same errand with {@code n} come in so far. */
+    public Errand withDone(int n) {
+        return new Errand(ask.withDone(n), from, pay, regard, penalty, gift, townRegard, lead, onDone, onFailed);
+    }
+
+    /** The same errand pointing to {@code to}, when it has the stars for a lead; else unchanged. */
+    public Errand withLead(String to) {
+        return stars() < LEAD_STARS || to == null ? this
+                : new Errand(ask, from, pay, regard, penalty, gift, townRegard, to, onDone, onFailed);
     }
 
     public int stars() {
         return ask.stars();
     }
 
-    /** Who a template's step is with: the giver's own town, or a nearby town with the good to spare. */
-    public enum Binding { GIVER, NEARBY_TOWN }
+    /** Who or where a template's step is with: the giver, a nearby town with the good to spare, or a place near the town. */
+    public enum Binding { GIVER, NEARBY_TOWN, PLACE }
+
+    /**
+     * A place a CLEAR errand sends the player to, filled from the world (#2726): its id (as the mod that knows it names
+     * it, {@code lair:<uuid>} or {@code delve:<site>}), its kind, a name to say, and where it stands.
+     */
+    public record Place(String id, String kind, String name, String dimension, int x, int z) {
+    }
 
     /**
      * One errand form, as data.
@@ -54,18 +78,21 @@ public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long
      * @param payShare  pay as a share of the goods' worth at today's price
      * @param requires  player tags the player must hold
      * @param forbids   player tags the player must not hold
-     * @param hunt      HUNT only: how many heads and the bounty on each; null for goods
+     * @param hunt      HUNT and CLEAR: how many heads and the bounty on each (a clear has one: the place's holder);
+     *                  null for goods
      */
     public record Template(String id, Ask.Kind kind, Binding to, int days, double daysOfUse, double below, int minRegard,
                            double payShare, int regard, int penalty, List<String> requires, List<String> forbids,
                            List<String> onDone, List<String> onFailed, Hunt hunt) {
         public Template {
-            if (kind != Ask.Kind.DELIVERY && kind != Ask.Kind.ERRAND && kind != Ask.Kind.HUNT) {
+            if (kind != Ask.Kind.DELIVERY && kind != Ask.Kind.ERRAND && kind != Ask.Kind.HUNT && kind != Ask.Kind.CLEAR) {
                 throw new IllegalArgumentException("errand kind " + kind);
             }
             if (days < 1) throw new IllegalArgumentException("errand days " + days);
-            if ((kind == Ask.Kind.HUNT) != (hunt != null)) throw new IllegalArgumentException("a hunt form, and only one, has heads");
+            boolean heads = kind == Ask.Kind.HUNT || kind == Ask.Kind.CLEAR;
+            if (heads != (hunt != null)) throw new IllegalArgumentException("hunt and clear forms, and only they, have heads");
             if (kind == Ask.Kind.HUNT && to != Binding.GIVER) throw new IllegalArgumentException("a hunt is near the giver");
+            if ((kind == Ask.Kind.CLEAR) != (to == Binding.PLACE)) throw new IllegalArgumentException("a clear, and only a clear, is at a place");
             requires = List.copyOf(requires);
             forbids = List.copyOf(forbids);
             onDone = List.copyOf(onDone);
@@ -140,6 +167,18 @@ public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long
                 purse, today, stars));
     }
 
+    /**
+     * The clear a giver asks of a place near their town (a raid chief's camp, a delve's heart), or empty when the form
+     * isn't a clear or isn't open to the player. {@code travel} is how far the place is from the town in blocks.
+     */
+    public static Optional<Errand> compilePlace(Template t, Place place, UUID giver, UUID town, double travel, long purse,
+                                                long today, Set<String> tags, int regardOfGiver, Stars.Table stars) {
+        if (t.kind() != Ask.Kind.CLEAR || !t.open(tags, regardOfGiver)) return Optional.empty();
+        long worth = t.hunt().heads() * t.hunt().perHead();
+        return Optional.of(make(t, place.id(), 1, worth, Math.round(worth * t.payShare()), giver, town, null, travel,
+                purse, today, stars));
+    }
+
     /** Rates the errand, then pays by its step: coin within the purse, regard, a gift and the town's regard. */
     private static Errand make(Template t, String want, int units, long worth, long basePay, UUID giver, UUID town,
                                UUID from, double travel, long purse, long today, Stars.Table stars) {
@@ -151,7 +190,7 @@ public record Errand(Ask ask, UUID from, long pay, int regard, int penalty, long
         long pay = pay(basePay, step.pay(), purse);
         long gift = Math.round(basePay * step.gift());
         return new Errand(ask, from, pay, (int) Math.round(t.regard() * step.regard()), t.penalty(), gift,
-                step.townRegard(), t.onDone(), t.onFailed());
+                step.townRegard(), null, t.onDone(), t.onFailed());
     }
 
     /**

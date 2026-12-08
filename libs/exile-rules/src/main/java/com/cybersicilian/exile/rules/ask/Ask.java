@@ -6,7 +6,8 @@ import java.util.function.Predicate;
 
 /**
  * One thing someone in the world asks of the players (#2490 M4): the reeve's delivery and relief asks, a specialist's
- * commission, a wanted notice's bounty, a monster hunt, a calling, an Exile AI undertaking, an everyday errand (#2279).
+ * commission, a wanted notice's bounty, a monster hunt, a calling, an Exile AI undertaking, an everyday errand (#2279),
+ * a place to clear (a raid chief's camp, a delve's heart; #2726).
  * Every quest giver reads as asks, so the mark over their head, the board's page and the party's share are decided once
  * here and in Exile Core's {@code Asks}, never per system. Each system keeps its own save and adapts its asks to this.
  *
@@ -31,7 +32,7 @@ public record Ask(Kind kind, String id, UUID giver, UUID town, String want, int 
     }
 
     /** What sort of ask; its order is the board's (relief first). */
-    public enum Kind { RELIEF, DELIVERY, ERRAND, COMMISSION, BOUNTY, HUNT, CALLING, UNDERTAKING }
+    public enum Kind { RELIEF, DELIVERY, ERRAND, COMMISSION, BOUNTY, HUNT, CALLING, UNDERTAKING, CLEAR }
 
     /**
      * Who is credited when an ask is met (#1847). Ian's card of 2026-12-02: a party shares questlines and bounties, so
@@ -56,7 +57,7 @@ public record Ask(Kind kind, String id, UUID giver, UUID town, String want, int 
 
     public Share share() {
         return switch (kind) {
-            case BOUNTY, HUNT, UNDERTAKING -> Share.PARTY;
+            case BOUNTY, HUNT, UNDERTAKING, CLEAR -> Share.PARTY;
             default -> Share.GIVER;
         };
     }

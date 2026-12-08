@@ -52,6 +52,7 @@ public final class Stars {
             m.put(Ask.Kind.BOUNTY, 2);
             m.put(Ask.Kind.CALLING, 2);
             m.put(Ask.Kind.UNDERTAKING, 3);
+            m.put(Ask.Kind.CLEAR, 2);
             return m;
         }
     }

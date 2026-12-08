@@ -86,6 +86,24 @@ class ErrandTest {
     }
 
     @Test
+    void clearsAreAtAPlaceAndHighStarsCarryALead() {
+        Errand.Template clear = new Errand.Template("clear", Ask.Kind.CLEAR, Errand.Binding.PLACE, 10, 0, 1, 0, 1.0, 8, 4,
+                List.of(), List.of(), List.of(), List.of(), new Errand.Hunt(1, 160));
+        Errand.Place camp = new Errand.Place("lair:x", "lair", "Hrolf's camp", "minecraft:overworld", 900, 0);
+        Errand near = Errand.compilePlace(clear, camp, GIVER, TOWN, 200, 1000, 7, Set.of(), 0, STARS).orElseThrow();
+        assertEquals("lair:x", near.ask().want());
+        assertEquals(4, near.stars(), "a clear (2) worth 160 (1)");
+        assertEquals("delve:3", near.withLead("delve:3").lead());
+        Errand far = Errand.compilePlace(clear, camp, GIVER, TOWN, 1200, 1000, 7, Set.of(), 0, STARS).orElseThrow();
+        assertEquals(5, far.stars(), "and two travel points past 1024");
+        Errand small = Errand.compile(template(Ask.Kind.DELIVERY, Errand.Binding.GIVER, 0, List.of()), GRAIN, GIVER, TOWN,
+                null, 0, 1000, 7, Set.of(), 0, STARS).orElseThrow();
+        assertEquals(null, small.withLead("delve:3").lead(), "a one-star bring points nowhere");
+        assertThrows(IllegalArgumentException.class, () -> new Errand.Template("x", Ask.Kind.CLEAR, Errand.Binding.GIVER,
+                4, 0, 1, 0, 1, 1, 1, List.of(), List.of(), List.of(), List.of(), new Errand.Hunt(1, 1)), "a clear is at a place");
+    }
+
+    @Test
     void onlyDeliveriesErrandsAndHunts() {
         assertThrows(IllegalArgumentException.class, () -> template(Ask.Kind.BOUNTY, Errand.Binding.GIVER, 0, List.of()));
     }

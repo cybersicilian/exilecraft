@@ -1,4 +1,5 @@
 {
+  "exile_legends.errand.lead_delve": "And since you asked: there's an old %1$s out by %2$s, %3$s. %4$s",
   "story.recovery.end.lay": "Lay the heirloom to rest",
   "story.recovery.end.price": "Ask the price of its return",
   "story.recovery.end.duel": "Win the heirloom by duel",
@@ -389,6 +390,5 @@
   "exile_legends.hint.process.burial": "Set a filled coffin down in town within 2 blocks of a headstone. Use the headstone to carve the name and lay them to rest.",
   "exile_legends.hint.process.display_case": "Use an item on the empty case to set it inside. Use it with an empty hand to take it back out.",
   "exile_legends.hint.process.notice_board": "Use it to read what the town is asking for. Use the goods it asks for on it to deliver them.",
-  "exile_legends.hint.process.rat_trap": "Set it on the floor near your stores; a rat that steps on it is caught. Use a sprung trap to set it again.",
-  "exile_legends.tracker.calling": "Calling: %s"
+  "exile_legends.hint.process.rat_trap": "Set it on the floor near your stores; a rat that steps on it is caught. Use a sprung trap to set it again."
 }

@@ -67,9 +67,24 @@ public final class Ask {
      * own, so it stands while the board keeps it open ({@code ReeveData.open} drops lapsed ones).
      */
     public com.cybersicilian.exile.rules.ask.Ask asAsk(UUID reeve) {
-        return new com.cybersicilian.exile.rules.ask.Ask(isRelief() ? com.cybersicilian.exile.rules.ask.Ask.Kind.RELIEF
-                : com.cybersicilian.exile.rules.ask.Ask.Kind.DELIVERY, id, reeve, town, commodity, amount, delivered, Long.MAX_VALUE);
+        com.cybersicilian.exile.rules.ask.Ask.Kind kind = isRelief() ? com.cybersicilian.exile.rules.ask.Ask.Kind.RELIEF
+                : com.cybersicilian.exile.rules.ask.Ask.Kind.DELIVERY;
+        return new com.cybersicilian.exile.rules.ask.Ask(kind, id, reeve, town, commodity, amount, delivered, Long.MAX_VALUE,
+                stars(kind));
     }
+
+    /**
+     * The ask's stars on the default scale (#2726): a delivery at the board, so its weight is its size and its rush. The
+     * reeve's board knows no prices, so a unit counts as {@link #UNIT_WORTH} copper.
+     */
+    int stars(com.cybersicilian.exile.rules.ask.Ask.Kind kind) {
+        int days = (int) Math.max(1, Math.min(Integer.MAX_VALUE, due - posted + 1));
+        return com.cybersicilian.exile.rules.ask.Stars.rate(new com.cybersicilian.exile.rules.ask.Stars.Effort(kind, 0,
+                (long) amount * UNIT_WORTH, days), com.cybersicilian.exile.rules.ask.Stars.Scale.DEFAULT);
+    }
+
+    /** What one unit of a reeve's ask counts as worth, in copper, for its stars. */
+    static final long UNIT_WORTH = 5;
 
     public ServiceGate.LedgerObjective asObjective() {
         return new ServiceGate.LedgerObjective(objective());
