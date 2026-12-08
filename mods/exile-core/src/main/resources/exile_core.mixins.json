@@ -67,6 +67,7 @@
     "character.ThickSkinMixin",
     "GrappleReachMixin",
     "MerchantPurseMixin",
+    "QuickMovePurseMixin",
     "MerchantCounterMixin",
     "ItemCostRefusedMixin",
     "AmmoPickupMixin",

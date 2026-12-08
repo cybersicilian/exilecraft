@@ -20,6 +20,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
@@ -39,7 +40,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * The coin purse (Ian, 2026-11-29): coins live on the player, not in inventory slots. Coins picked up off the
- * ground go straight in, and coins left in the main inventory (not the hotbar) are swept in, so the purse holds one
+ * ground go straight in, coins shift-clicked out of a container go straight in (Ian, 2026-12-07; {@link #quickMove}),
+ * and coins left in the main inventory (not the hotbar) are swept in, so the purse holds one
  * amount in copper and the four coins convert on their own (100 of one make one of the next, {@link Coins}).
  * The inventory and every container screen show it as a leather purse beside the window; clicking a coin there takes
  * it out as a physical item (for a trade window, a chest, the Town Ledger or a coin pile), and clicking the purse with
@@ -278,9 +280,40 @@ public final class Purse {
         int count = stack.getCount();
         player.take(entity, count);
         entity.discard();
+        clink(player);
+        add(player, each * count);
+    }
+
+    /**
+     * Shift-clicking these beads goes to the purse: they sit in a slot outside the player's own inventory (a chest,
+     * a backpack, a crafting grid, a trade window's output) and can be taken. Either side, so the client skips
+     * vanilla's move too.
+     */
+    public static boolean quickMovable(Player player, Slot slot) {
+        return !player.isSpectator() && !(slot.container instanceof Inventory)
+                && value(slot.getItem()) > 0 && slot.mayPickup(player);
+    }
+
+    /**
+     * Takes the beads in a {@link #quickMovable} slot into the purse. A result slot (a trade that pays in beads)
+     * refills after each take, so it repeats while beads keep coming, as vanilla's shift-click repeats a trade.
+     */
+    public static void quickMove(ServerPlayer player, Slot slot) {
+        long found = 0;
+        for (int i = 0; i < 64 && quickMovable(player, slot); i++) {
+            ItemStack taken = slot.safeTake(slot.getItem().getCount(), Integer.MAX_VALUE, player);
+            if (taken.isEmpty()) break;
+            found += value(taken) * taken.getCount();
+        }
+        if (found <= 0) return;
+        clink(player);
+        add(player, found);
+        player.containerMenu.broadcastChanges();
+    }
+
+    private static void clink(ServerPlayer player) {
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CHAIN_STEP,
                 SoundSource.PLAYERS, 0.4F, 1.6F + player.getRandom().nextFloat() * 0.3F);
-        add(player, each * count);
     }
 
     /** On death, half the purse (rounded up) spills as coins with the rest of the drops. */
