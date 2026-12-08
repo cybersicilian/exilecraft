@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -32,6 +33,7 @@ public final class PieceView {
     private final Long2IntOpenHashMap index;
     private final BlockState[] world;
     private final Long2ObjectOpenHashMap<BlockState> writes = new Long2ObjectOpenHashMap<>();
+    private final Long2ObjectOpenHashMap<CompoundTag> tags = new Long2ObjectOpenHashMap<>();
     private final LongOpenHashSet judged = new LongOpenHashSet();
 
     PieceView(List<StructureBlockInfo> infos, Mirror mirror, Rotation rotation) {
@@ -116,7 +118,25 @@ public final class PieceView {
     public void put(BlockPos pos, @Nullable BlockState state) {
         if (state != null && index.get(pos.asLong()) >= 0) {
             writes.put(pos.asLong(), state);
+            tags.remove(pos.asLong()); // a block entity's data belongs to the block it was written with
         }
+    }
+
+    /**
+     * Stand {@code state} with block-entity data {@code tag} (a flower box's flowers); as {@link #put(BlockPos,
+     * BlockState)}, and a null tag sets none.
+     */
+    public void put(BlockPos pos, @Nullable BlockState state, @Nullable CompoundTag tag) {
+        put(pos, state);
+        if (state != null && tag != null && taken(pos)) {
+            tags.put(pos.asLong(), tag);
+        }
+    }
+
+    /** What a motif earlier in the order stood at {@code pos} (in world facing); null where none has. */
+    @Nullable
+    public BlockState written(BlockPos pos) {
+        return writes.get(pos.asLong());
     }
 
     int size() {
@@ -136,7 +156,7 @@ public final class PieceView {
         for (Long2ObjectMap.Entry<BlockState> e : writes.long2ObjectEntrySet()) {
             int i = index.get(e.getLongKey());
             BlockState template = e.getValue().rotate(undo).mirror(mirror);
-            out.set(i, new StructureBlockInfo(infos.get(i).pos(), template, null));
+            out.set(i, new StructureBlockInfo(infos.get(i).pos(), template, tags.get(e.getLongKey())));
         }
         return out;
     }

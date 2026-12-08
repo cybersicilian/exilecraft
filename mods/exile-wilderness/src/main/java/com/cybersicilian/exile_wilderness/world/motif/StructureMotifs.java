@@ -26,11 +26,13 @@ import org.slf4j.LoggerFactory;
  */
 public final class StructureMotifs {
     /**
-     * In order, each over the whole piece before the next: seats and tables claim their trapdoors before railings and
-     * shutters look at them, and floors judge only the shut trapdoors no other motif took.
+     * In order, each over the whole piece before the next: seats and tables claim their trapdoors before planters,
+     * railings and shutters look at them; chairs come after tables so they find the tables made; edge railings take
+     * only what railings and shutters left; shelves come before floors, which judge only the shut trapdoors no other
+     * motif took.
      */
-    private static final List<Motif> MOTIFS = List.of(new Seats(), new Tables(), new Railings(), new Shutters(),
-            new LogStraps(), new Floors());
+    private static final List<Motif> MOTIFS = List.of(new Seats(), new Tables(), new Chairs(), new Planters(),
+            new Railings(), new Shutters(), new EdgeRailings(), new LogStraps(), new Shelves(), new Floors());
     private static final Logger LOG = LoggerFactory.getLogger("exile_wilderness/motifs");
     private static final Set<String> FAILED = ConcurrentHashMap.newKeySet();
     private static final ModConfigSpec SPEC;
@@ -39,7 +41,7 @@ public final class StructureMotifs {
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         OFF = builder.comment("Structure motifs to leave as the structure's own blocks, by id: "
-                        + "seat, table, railing, shutter, log_strap, floor.")
+                        + "seat, table, chair, planter, railing, shutter, edge_railing, log_strap, shelf, floor.")
                 .defineListAllowEmpty("off", List.of(), () -> "", o -> o instanceof String);
         SPEC = builder.build();
     }

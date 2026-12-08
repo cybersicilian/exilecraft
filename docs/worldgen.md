@@ -495,6 +495,10 @@ one-for-one swaps by mod stay with #602.
 | Seat (`seat`) | Stairs with arms: an open trapdoor or a wall sign hugging the stair's side | Handcrafted chair (one stair) or couch (a straight row of 2 to 4) of the stairs' wood; the arms go | 1,127 arms |
 | Log strap (`log_strap`) | A flat, straight rail lying on a log (#1451); curved and sloped rails stay rails | An Exile Wilderness log strap | 309 |
 | Floor (`floor`, #1987) | Shut trapdoors laid side by side as a floor: walkways across halls, galleries, lofts, decks. A group of one half at one height holding a 2×2 square and more than four trapdoors, or a straight bridge of 3+ over a drop with nothing solid beside it | Slabs of the trapdoors' wood at the same walking height: top-half trapdoors become top slabs; bottom-half ones sink into the block below (a top slab over air, planks in the floor they covered), else bottom slabs where the player still stands under what is over them | 2,206 (2026-12-03 scan, 10,644 templates) |
+| Chair (`chair`, #1865) | A lone stair with no arms and no stair beside it, its open side drawn up to a Handcrafted table (one the `table` motif made or the template's own) | Handcrafted chair of the stairs' wood, facing the table | not in the scan; counted at the next one |
+| Planter (`planter`, #1865) | A block of soil (dirt, grass, farmland) against a wall, boxed in by open trapdoors hugging its open sides; not soil over soil (a bed in the ground), nothing solid on it | Supplementaries' flower box hung on the wall (`face=wall`), the flower or sapling that grew on the soil moved into its middle slot; other plants on the soil and the trapdoors go | 313 |
+| Edge railing (`edge_railing`, #1865) | An open trapdoor one high on a solid floor, its panel facing out of the piece (what lies past it is the next piece's), no wall at its back | The same balcony rail as `railing`: a rail is an upright panel, so it is never worse than the trapdoor whatever the neighbour places | 1,289 |
+| Shelf (`shelf`, #1865) | A row of one to four shut top-half trapdoors with air under them, a wall on one side only that goes on solid and unglazed below, nothing solid over them and a floor within three blocks under | Dusty Decorations' large shelf of the trapdoors' wood (a chiselled variant of Handcrafted's shelf), its back to the wall | part of 5,970 shut top-half trapdoors over air; counted at the next scan |
 
 - **Which blocks.** The decor dedup picked them (`docs/progression/families/decor.md`): Handcrafted's chair, table
   and couch are kept over Macaw's hidden ones, Macaw's shutter is its group's base, and Macaw's balcony is not
@@ -510,14 +514,20 @@ one-for-one swaps by mod stay with #602.
   logged once per motif (`exile_wilderness/motifs`). A null replacement is ignored (`PieceView.put`). Before this, a
   curved rail on a log handed the piece a null block and crashed the integrated server on the opening cutscene
   (2026-12-03).
-- **Left alone, on purpose.** Trapdoors at a piece's edge (what lies past them is another piece's), shutters swung out
-  square to the wall, wall panelling, ceiling and awning trapdoors, single stairs used as chairs with no arms,
-  L-shaped and longer stair rows, and tracks on anything but logs. Planter boxes, trapdoor shelves and the rest of the
-  motifs the scan found are #1865. Of trapdoor floors: hatches (four or fewer, or over a ladder, vine, scaffolding or
+- **Left alone, on purpose (#1865 settled each).** Wall panelling (open trapdoors flat on a wall, no window: 10,410)
+  is a texture use, and no decor block does its job. Shutters swung out square to the wall (78): too few to read, and
+  Macaw's shutter has no swung-out state. Ceiling, awning and lintel trapdoors (top-half rows under a ceiling, over a
+  door or a window, or with no floor in reach; ceiling-hung: 2,870) stay: the pack's awnings are cloth, not a
+  trapdoor's wood. L-shaped stair couches and rows longer than 4: Handcrafted's couch corners need the row's turn read
+  both ways, and a long row is a bench or a stand. Fence-gate counters (shut trapdoor over a fence gate: 381): the
+  counter is already a fence gate and a lid, and no kept counter is a single block of any wood. Iron and copper
+  trapdoor railings stay: the pack has no metal balcony. Edge trapdoors stacked two high or with a wall at their back
+  are panelling and stay; tracks on anything but logs stay. Of trapdoor floors: hatches (four or fewer, or over a ladder, vine, scaffolding or
   stair), ceilings (solid over more than a quarter of the group), lone rows beside a wall (shelves, awnings), and
   iron and copper trapdoors (no slab of their own). A floor cut by a piece's edge is judged on the part in each piece.
-- **Order.** Motifs run one after another over the whole piece: seats and tables claim their trapdoors first, then
-  railings and shutters, then log straps, and floors judge only the shut trapdoors no other motif took.
+- **Order.** Motifs run one after another over the whole piece: seats and tables claim their trapdoors first, chairs
+  next (so they find the tables made), then planters, railings, shutters and edge railings, then log straps and
+  shelves, and floors judge only the shut trapdoors no other motif took.
 - **Turning one off.** `config/exile_wilderness-motifs.toml`, `off = ["shutter"]` and so on; the piece then keeps its
   own blocks.
 - **Found decor is the player's.** Breaking a structure's table gives a Handcrafted table before the player could make

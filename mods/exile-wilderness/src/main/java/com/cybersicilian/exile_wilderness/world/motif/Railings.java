@@ -36,7 +36,12 @@ final class Railings implements Motif {
         if (!view.isSet(pos.below()) || !view.isAir(out) || !view.isAir(out.below())) {
             return;
         }
-        WoodPieces.find(state.getBlock(), BALCONY).ifPresent(balcony -> {
+        rail(view, pos, state, panel);
+    }
+
+    /** Stand the balcony rail of {@code trapdoor}'s wood at {@code pos}, railed on {@code panel}; none, nothing. */
+    static void rail(PieceView view, BlockPos pos, BlockState trapdoor, Direction panel) {
+        WoodPieces.find(trapdoor.getBlock(), BALCONY).ifPresent(balcony -> {
             BlockState rail = balcony.defaultBlockState();
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 rail = PieceView.with(rail, side.getSerializedName(), Boolean.toString(side == panel));

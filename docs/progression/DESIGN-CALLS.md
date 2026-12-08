@@ -9814,3 +9814,11 @@ Agent defaults, 2026-12-08 (follow-up of #2816).
 - **The angling table has no shelf**: it is cut (`recipe_rules/tide.json`, #349; the Tinkers rod takes Tide's tackle by
   hand), and it lives in the Tide fork, which does not depend on Exile Core.
 - The grid benches' shelf use in `CraftingEvents` now goes through the same `TableShelf.use`.
+
+## More structure motifs (#1865)
+
+- **Planter boxes** become Supplementaries' flower box (kept; its duplicate recipe with `furniture:wooden_planter` is a known #2231 conflict, not a cut), hung on the wall the soil was against, with the soil's flower or sapling moved into the box. Soil over soil (a bed in the ground) and soil under leaves or a block stay.
+- **Trapdoor shelves** become Dusty Decorations' `{wood}_large_shelf`, not Handcrafted's shelf: Handcrafted's is a full-height bookcase, and the Dusty board sits where a top-half trapdoor's did. It is in Handcrafted shelf's Chipped group, so a kept block. Only rows of one to four on an indoor wall with the wall going on below; lintels, awnings, cornices and eaves stay trapdoors.
+- **Edge railings** become the balcony rail without seeing the neighbouring piece: a rail is an upright panel like the trapdoor, so it is never worse whatever the neighbour places. Panelling (two high, or a wall at its back) stays.
+- **Armless chairs**: a lone stair drawn up to a Handcrafted table (made by the `table` motif or placed) becomes a Handcrafted chair; any other armless stair is a step.
+- **Left as trapdoors**, with reasons in `docs/worldgen.md` "Left alone": wall panelling, square-swung shutters, ceiling/awning/lintel trapdoors, L-shaped and long stair couches, fence-gate counters, iron and copper railings.
