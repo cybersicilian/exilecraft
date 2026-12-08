@@ -19,7 +19,10 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
     installed into Exile Core's `ExileServices.cropTraits()` (Core's `FieldWater` asks them for frost and dry fields).
   - `CropHarvest`: a global loot modifier, so breaking a crop, RightClickHarvest and Create's harvesters all agree.
   - `BreedersLoupe`, `client/LoupeTooltip` and `BeeGenes` (Complicated Bees, by name): reading genes.
-  - `gametest/CropGenomicsGameTest`: the hooks in a real level.
+  - `packet/`: seed packets. `SeedPacketContents` (the data component: lines of whole seeds), `SeedPacketItem`
+    (planting, clicks, name, tooltip, bar), `SeedPackets` (folding stacks into packets, pickup into packets);
+    `client/SeedPacketDecorator` draws the selected seed and the count on the packet.
+  - `gametest/CropGenomicsGameTest`: the hooks in a real level; `gametest/SeedPacketGameTest`: packets keep seeds whole.
 - **Art**: `tools/textures/item_drafts.py` draws the loupe.
 
 ## How it plays
@@ -56,8 +59,40 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
 - **Not for resource crops.** Mystical Agriculture's and Agradditions' crops carry no genes (`exclude_namespaces`),
   so genes never multiply ore essence. Torchflowers carry none (`#exile_genomics:no_genes`).
 
+## Seed packets
+
+Ian, 2026-12-07: "once you have multiple seeds of the same type, they auto-consolidate into a 'seed packet' which
+acts as a storage just for that type of seed", "seed packets, of course, should be conscientious of preserving
+genetics and other properties", and "then we can have better seed-specific storage later on". Bred seeds rarely
+stack, so a few harvests used to fill the inventory with one kind of seed.
+
+- **Forms by itself.** When one kind in `#exile_genomics:packetable` (`#c:seeds`, `#minecraft:saplings`,
+  `#dynamictrees:seeds`) stands in two or more stacks in your inventory, they fold into one packet in the first
+  stack's slot (every half second, server side, never while something is on the cursor). One stack alone stays loose.
+  Seeds you pick up go straight into a packet of their kind. Nothing crafts a packet; an emptied packet is gone.
+- **Keeps every seed whole.** A packet holds lines: each line is every seed with the same item and the same
+  components (genome, the anvil's line name, anything another mod put there). A seed taken out or planted is exactly
+  the seed that went in.
+- **Plants.** Use it on the ground and it plants one seed of the selected line. The real seed sits in your hand for
+  that moment and does the planting, so the genome hook, Dynamic Trees seeds and saplings all work as they would
+  loose. Sneak-use in the air steps to the next line; the name above the hotbar says "Packet of Wheat Seeds (2 of 5)".
+- **In screens**, like a bundle: click a seed of its kind onto the packet (or the packet onto the seed) to put it
+  in; right-click the packet with an empty hand to take a stack of the selected line out.
+- **Reads at a glance.** The packet shows its selected seed in its window and how many it holds; the tooltip lists the
+  lines with counts and, with a Breeder's Loupe carried, what each line's genes show ("Bountiful, Brisk", "Wild
+  type", "Unbred" for a landrace not yet planted). The loupe reads a packet in the other hand as its selected seed.
+- **Holds four stacks** of its kind (1,024 seeds at the pack's x4 stacks); past that the next stacks wait loose and
+  fold into a second packet.
+
+Known limits: a recipe or a composter doesn't reach into a packet (take the seeds out first); only your own rows are
+folded, not a worn backpack's; the sprite is vanilla paper until its own is drawn. Issues under Next.
+
 ## Next
 
+- #2687 seed packets: the in-game check (uncompiled when they landed)
+- #2684 a seed library: storage made for seeds, past the packet
+- #2685 the seed packet's own sprite
+- #2686 packets with composting, feeding, seed recipes and the worn backpack
 - #1012 the Ledger's Breeding page (odds before you plant)
 - #1013 crop mutations (new crops from crosses, with the bad-luck floor)
 - #1014 a flavor gene that feeds dish quality

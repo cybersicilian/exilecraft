@@ -6,8 +6,10 @@ import com.cybersicilian.exile_genomics.CropGenetics;
 import com.cybersicilian.exile_genomics.ExileGenomics;
 import com.cybersicilian.exile_genomics.GenomeKind;
 import com.cybersicilian.exile_genomics.GenomeText;
+import com.cybersicilian.exile_genomics.packet.SeedPacketItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -20,6 +22,15 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 @EventBusSubscriber(modid = ExileGenomics.MODID, value = Dist.CLIENT)
 public final class LoupeTooltip {
     private LoupeTooltip() {}
+
+    /** A packet line's gene summary, with a loupe carried; a seed with no genes yet is a landrace, unbred. */
+    public static Component packetLine(ItemStack seed) {
+        Player player = net.minecraft.client.Minecraft.getInstance().player;
+        if (player == null || !BreedersLoupe.carried(player)) return null;
+        return GenomeKind.get(player.level().registryAccess(), GenomeKind.CROP).map(kind ->
+                CropGenetics.seedGenome(seed).map(g -> GenomeText.summary(kind.set(), g))
+                        .orElseGet(() -> Component.translatable("exile_genomics.unbred"))).orElse(null);
+    }
 
     /** Complicated Bees' own prompts to analyze: the loupe reads without them. */
     private static boolean analyzerLine(Component c) {
@@ -39,7 +50,8 @@ public final class LoupeTooltip {
             });
             return;
         }
-        CropGenetics.seedGenome(e.getItemStack()).ifPresent(genome ->
+        // a packet reads as its selected line
+        CropGenetics.seedGenome(SeedPacketItem.seedOf(e.getItemStack())).ifPresent(genome ->
                 GenomeKind.get(player.level().registryAccess(), GenomeKind.CROP).ifPresent(kind -> {
                     for (Component line : GenomeText.lines(kind.set(), genome, 0)) e.getToolTip().add(line);
                 }));

@@ -26,6 +26,25 @@ public final class GenomeText {
         return Component.translatable("exile_genomics.allele." + gene.id() + "." + allele);
     }
 
+    /**
+     * What shows, in a few words: the alleles that show and aren't the wild type ({@code Bountiful, Brisk}), the
+     * line's name before them when it has one, or "Wild type". A seed packet's tooltip names its lines with this.
+     */
+    public static Component summary(GeneSet set, Genome genome) {
+        MutableComponent out = Component.empty();
+        genome.line().ifPresent(l -> out.append(Component.literal(l).withStyle(ChatFormatting.GOLD)).append(": "));
+        boolean any = false;
+        for (Gene g : set.genes()) {
+            String shows = set.showing(genome, g).id();
+            if (shows.equals(g.wild().id())) continue;
+            if (any) out.append(", ");
+            out.append(allele(g, shows));
+            any = true;
+        }
+        if (!any) out.append(Component.translatable("exile_genomics.wild_type"));
+        return out;
+    }
+
     /** One line per gene, {@code Yield: bountiful (carries meagre)}, then the true-bred mark and hybrid vigor. */
     public static List<Component> lines(GeneSet set, Genome genome, int farmingLevel) {
         List<Component> out = new ArrayList<>();

@@ -19,5 +19,15 @@
   "exile_genomics.allele.hardiness.frost_hardy": "Frost-hardy",
   "exile_genomics.allele.hardiness.drought_hardy": "Drought-hardy",
   "exile_genomics.true_bred_bee": "True-bred: its young come out the same",
-  "exile_genomics.not_true_bred_bee": "Not true-bred: its young will vary"
+  "exile_genomics.not_true_bred_bee": "Not true-bred: its young will vary",
+  "item.exile_genomics.seed_packet": "Seed Packet",
+  "item.exile_genomics.seed_packet.of": "Packet of %s",
+  "exile_genomics.seed_packet.which": " (%s of %s)",
+  "exile_genomics.seed_packet.line": "  %s × %s",
+  "exile_genomics.seed_packet.line_selected": "▸ %s × %s",
+  "exile_genomics.seed_packet.more": "  and %s more lines",
+  "exile_genomics.seed_packet.fill": "%s of %s seeds",
+  "exile_genomics.seed_packet.how": "Sneak-use in the air: next line",
+  "exile_genomics.wild_type": "Wild type",
+  "exile_genomics.unbred": "Unbred"
 }

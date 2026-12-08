@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_genomics;
 
 import com.cybersicilian.exile.rules.genome.Genome;
+import com.cybersicilian.exile_genomics.packet.SeedPacketContents;
+import com.cybersicilian.exile_genomics.packet.SeedPacketItem;
+import com.cybersicilian.exile_genomics.packet.SeedPackets;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.component.DataComponentType;
@@ -24,7 +27,7 @@ import org.slf4j.Logger;
  * Exile Genomics (#54): the one genome for everything you breed, crops first. The genetics itself is pure rules in
  * libs/exile-rules ({@code com.cybersicilian.exile.rules.genome}); this mod puts genes on seeds and planted crops,
  * crosses crops that stand side by side, and reads genes with the Breeder's Loupe. Gene sets are data
- * ({@link GenomeKind}). Design: the design document's "Bees and genetics"; docs/genomics.md.
+ * ({@link GenomeKind}). Seeds of one kind fold into a seed packet that keeps each seed whole ({@link SeedPackets}). Design: the design document's "Bees and genetics"; docs/genomics.md.
  */
 @Mod(ExileGenomics.MODID)
 public final class ExileGenomics {
@@ -50,6 +53,11 @@ public final class ExileGenomics {
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<CropHarvest>> CROP_HARVEST =
             LOOT_MODIFIERS.register("crop_harvest", () -> CropHarvest.CODEC);
     public static final DeferredItem<BreedersLoupe> BREEDERS_LOUPE = ITEMS.registerItem("breeders_loupe", BreedersLoupe::new);
+    /** What a seed packet holds: one kind of seed in lines, each seed kept whole (genes and all). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<SeedPacketContents>> SEED_PACKET_CONTENTS =
+            COMPONENTS.registerComponentType("seed_packet", b -> b.persistent(SeedPacketContents.CODEC).networkSynchronized(SeedPacketContents.STREAM));
+    /** Formed by itself from two or more stacks of one seed ({@link SeedPackets}); never crafted. */
+    public static final DeferredItem<SeedPacketItem> SEED_PACKET = ITEMS.registerItem("seed_packet", SeedPacketItem::new);
 
     public ExileGenomics(IEventBus modBus, ModContainer container) {
         PlantedGenes.type = PLANTED;
@@ -65,6 +73,7 @@ public final class ExileGenomics {
         });
         CropEvents.init();
         CropPerks.init();   // Farming's Backcross and Hand Pollination, Foraging's Wild Seed (#2421)
+        SeedPackets.init();   // seeds of one kind fold into a packet
         if (net.neoforged.fml.ModList.get().isLoaded("complicated_bees")) {   // the loupe reads bees (#804)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile_genomics.gametest.BeeLoupeGameTest.class));

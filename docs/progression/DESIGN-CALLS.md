@@ -7994,3 +7994,27 @@ Ian: "let's also maybe have underground / cavern cities too?" Design in `docs/ca
 - **The town's day is the local surface sun** (the lamp-day): the lamplighter raises and dims the lamps.
 - **The inverted market is data only:** production and needs in the site data; prices from stock do the rest.
 - **The bunk is the existing bed claim, for a fee**, not a new inn system.
+
+## Seed packets (2026-12-07, Ian's words plus agent defaults, #2684-#2687)
+
+Ian: "we need a better way to manage seeds and saplings". The card named carrying, storing and telling them apart,
+and that genetics keeps seeds from stacking. Then: "once you have multiple seeds of the same type, they
+auto-consolidate into a 'seed packet' which acts as a storage just for that type of seed", "seed packets, of course,
+should be conscientious of preserving genetics and other properties", "then we can have better seed-specific storage
+later on" (#2684). Built in exile-genomics; docs/genomics.md § Seed packets.
+
+1. **One verb: hold one kind of seed, line by line.** A line is same item, same components, so genome, line name
+   and anything else survive in and out. No recipe; it forms by itself and an emptied one is gone.
+2. **Trigger: two or more stacks of one kind** in your own 36 slots (seeds, saplings, Dynamic Trees seeds by
+   `#exile_genomics:packetable`). One stack alone stays loose, since it already takes one slot. Picked-up seeds join
+   a packet of their kind.
+3. **Plants by handing the real seed to the hand for the use**, so every planting rule (genome hook, Dynamic Trees,
+   saplings, creative) works unchanged; no per-mod planting code.
+4. **Line choice: sneak-use in the air,** shown by the item name above the hotbar ("Packet of Wheat Seeds (2 of 5)").
+   No actionbar text, no menu.
+5. **Capacity: four stacks of its kind** (1,024 at x4 stacks), finite like the rest of the inventory; the next
+   stacks wait loose and fold into a second packet.
+6. **Reading:** the packet draws its selected seed and the count (icons before words); with a loupe carried, each
+   tooltip line says what its genes show.
+7. **Left for later:** a seed library (#2684); its sprite (#2685); composting, feeding, seed recipes and the worn
+   backpack (#2686).
