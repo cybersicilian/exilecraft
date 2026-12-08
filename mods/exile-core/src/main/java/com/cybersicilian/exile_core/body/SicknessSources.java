@@ -176,6 +176,20 @@ public final class SicknessSources {
         return false;
     }
 
+    /**
+     * Something drinks worn protection that runs out (an Airleech at a suit's air, #2654): the first registered shield
+     * of {@code tag} the player wears spends {@code times} over, as if it had cut that many doses. False when none is
+     * worn; armour that merely carries the tag has nothing to drink.
+     */
+    public static boolean drain(ServerPlayer player, TagKey<Item> tag, int times) {
+        for (Shield shield : SHIELDS) {
+            if (!shield.counts().equals(tag) || !shield.worn().test(player)) continue;
+            for (int i = 0; i < times && shield.worn().test(player); i++) shield.spend().accept(player);
+            return true;
+        }
+        return false;
+    }
+
     private static boolean wearing(ServerPlayer player, TagKey<Item> tag) {
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             if (slot.isArmor() && player.getItemBySlot(slot).is(tag)) return true;

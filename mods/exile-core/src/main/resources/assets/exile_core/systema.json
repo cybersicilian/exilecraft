@@ -223,6 +223,12 @@
       "Oegopsida",
       "Architeuthidae"
     ],
+    "Arctanthropus": [
+      "Animalia",
+      "Mammalia",
+      "Carnivora",
+      "Ursidae"
+    ],
     "Ardea": [
       "Animalia",
       "Aves",
@@ -505,6 +511,12 @@
       "Artiodactyla",
       "Bovidae"
     ],
+    "Capranthropus": [
+      "Animalia",
+      "Mammalia",
+      "Artiodactyla",
+      "Bovidae"
+    ],
     "Caprisuga": [
       "Animalia",
       "Mammalia",
@@ -606,6 +618,12 @@
       "Actinopterygii",
       "Perciformes",
       "Channichthyidae"
+    ],
+    "Chelanthropus": [
+      "Animalia",
+      "Reptilia",
+      "Testudines",
+      "Testudinidae"
     ],
     "Chelonia": [
       "Animalia",
@@ -882,6 +900,12 @@
       "Actinopterygii",
       "Scorpaeniformes",
       "Scorpaenidae"
+    ],
+    "Didelphanthropus": [
+      "Animalia",
+      "Mammalia",
+      "Didelphimorphia",
+      "Didelphidae"
     ],
     "Dinornis": [
       "Animalia",
@@ -1813,6 +1837,12 @@
       "Magiformes",
       "Mortimagidae"
     ],
+    "Muranthropus": [
+      "Animalia",
+      "Mammalia",
+      "Rodentia",
+      "Muridae"
+    ],
     "Musca": [
       "Animalia",
       "Insecta",
@@ -1830,6 +1860,12 @@
       "Mammalia",
       "Carnivora",
       "Mustelidae"
+    ],
+    "Mycanthropus": [
+      "Fungi",
+      "Agaricomycetes",
+      "Agaricales",
+      "Agaricaceae"
     ],
     "Mycopiscis": [
       "Fungi",
@@ -2317,6 +2353,12 @@
       "Scombriformes",
       "Scombridae"
     ],
+    "Procyanthropus": [
+      "Animalia",
+      "Mammalia",
+      "Carnivora",
+      "Procyonidae"
+    ],
     "Procyon": [
       "Animalia",
       "Mammalia",
@@ -2610,6 +2652,12 @@
       "Actinopterygii",
       "Gobiiformes",
       "Speluncambulidae"
+    ],
+    "Spheniscanthropus": [
+      "Animalia",
+      "Aves",
+      "Sphenisciformes",
+      "Spheniscidae"
     ],
     "Spheniscus": [
       "Animalia",
@@ -5850,6 +5898,7 @@
     "aerieborn": "Pteranthropus rupestris",
     "aurochs": "Bovanthropus montanus",
     "barrowkin": "Necrosus fasciatus",
+    "capran": "Capranthropus rupicola",
     "cinderborn": "Homo cinereus",
     "coilkin": "Ophidrakon civilis",
     "deep_one": "Bathyanthropus abyssalis",
@@ -5858,6 +5907,8 @@
     "endling": "Transitor brevipes",
     "fellborn": "Daemonium mutabile",
     "fenhulk": "Trollus paludosus",
+    "floekin": "Spheniscanthropus glacialis",
+    "gnawling": "Muranthropus cloacinus",
     "graven": "Lithanthropus profundus",
     "gravewoken": "Necrosus redivivus",
     "grimalkin": "Ailuranthropus erectus",
@@ -5869,15 +5920,20 @@
     "mosskin": "Bryanthropus viridis",
     "myrmid": "Myrmecanthropus alvearius",
     "piglin": "Porcinus aurifer",
+    "possumkin": "Didelphanthropus simulans",
+    "ringtail": "Procyanthropus nocturnus",
     "runehand": "Homo faber",
     "scentfolk": "Cynanthropus campestris",
     "shardborn": "Astranthropus crystallinus",
+    "shellback": "Chelanthropus testudineus",
     "smallfolk": "Homo pumilio",
     "smokeborn": "Flammator fumosus",
+    "sporeling": "Mycanthropus umbrosus",
     "starborn": "Homo resonans",
     "tidekin": "Homo branchiatus",
     "torfolk": "Gigantopithecus minor",
     "umvuthana": "Larvatus solaris",
+    "ursan": "Arctanthropus silvestris",
     "wrought": "Golemus cogitans"
   }
 }

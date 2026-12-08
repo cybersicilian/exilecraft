@@ -1518,5 +1518,14 @@
   "entity.exile_frontier.ringhorn": "Ringhorn",
   "exile_frontier.bestiary.ringhorn.lore": "The old ram of the herd, its horns grown round into a full ring and its patience worn to nothing. It rarely troubles to charge; it rises on its hind legs and brings its forefeet down, and the ground answers for a fair distance in every direction. The younger rams are observed to stand well back when it does.",
   "exile_frontier.bestiary.ringhorn.behaviour": "The herd's old ram. It rears before it stamps; be outside the ring of cracked dust when it lands.",
-  "death.attack.exile_frontier.selenarch_shed": "%1$s was struck by a plate shed by %2$s"
+  "death.attack.exile_frontier.selenarch_shed": "%1$s was struck by a plate shed by %2$s",
+  "entity.exile_frontier.airleech": "Airleech",
+  "exile_frontier.bestiary.airleech.lore": "A translucent drifter of the airless places, swimming in no medium at all with every sign of comfort. It has no lungs and an evident interest in those of others, and fastens on a traveller's back to sip at whatever he carries to breathe. Its spread from the End to the Moon is held by some to be a migration and by others to be an omen, and the two camps have stopped corresponding.",
+  "exile_frontier.bestiary.airleech.behaviour": "Drifts close and hums before it latches on. It lets go when hit; a companion can strike it off.",
+  "entity.exile_frontier.tidewraith": "Tidewraith",
+  "exile_frontier.bestiary.tidewraith.lore": "The larger drifter circles rather than fastens, turning slowly about whatever has caught its notice and drawing loose dust, small stones and the occasional surveyor in toward itself. How it pulls without anything to pull through is unsettled. Those who have measured it near a cliff edge mostly did so once.",
+  "exile_frontier.bestiary.tidewraith.behaviour": "Circles slowly and pulls at those near it, its pull shown by drawn dust. Keep away from edges while it circles.",
+  "entity.exile_frontier.mare_lurker": "Mare Lurker",
+  "exile_frontier.bestiary.mare_lurker.lore": "Lies beneath the dark plains with only its breathing pores above the dust, and these are easily mistaken for small craters by anyone in a hurry. Its whole body is a mouth with opinions, and it attends to whatever stands still above it for long enough. The plains it favours are noticeably quieter than those it does not.",
+  "exile_frontier.bestiary.mare_lurker.behaviour": "Waits under the dust for anyone who stands still. The trembling ring is its warning; keep moving."
 }

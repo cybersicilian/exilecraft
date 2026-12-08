@@ -377,6 +377,12 @@
     "Oegopsida",
     "Architeuthidae"
   ],
+  "Arctanthropus": [
+    "Animalia",
+    "Mammalia",
+    "Carnivora",
+    "Ursidae"
+  ],
   "Ardea": [
     "Animalia",
     "Aves",
@@ -797,6 +803,12 @@
     "Artiodactyla",
     "Bovidae"
   ],
+  "Capranthropus": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Bovidae"
+  ],
   "Caprisuga": [
     "Animalia",
     "Mammalia",
@@ -952,6 +964,12 @@
     "Actinopterygii",
     "Perciformes",
     "Channichthyidae"
+  ],
+  "Chelanthropus": [
+    "Animalia",
+    "Reptilia",
+    "Testudines",
+    "Testudinidae"
   ],
   "Chelonia": [
     "Animalia",
@@ -1420,6 +1438,12 @@
     "Actinopterygii",
     "Scorpaeniformes",
     "Scorpaenidae"
+  ],
+  "Didelphanthropus": [
+    "Animalia",
+    "Mammalia",
+    "Didelphimorphia",
+    "Didelphidae"
   ],
   "Digitalis": [
     "Plantae",
@@ -2915,6 +2939,12 @@
     "Rosales",
     "Moraceae"
   ],
+  "Muranthropus": [
+    "Animalia",
+    "Mammalia",
+    "Rodentia",
+    "Muridae"
+  ],
   "Murraya": [
     "Plantae",
     "Magnoliopsida",
@@ -2950,6 +2980,12 @@
     "Magnoliopsida",
     "Crepusculales",
     "Thaumaxylaceae"
+  ],
+  "Mycanthropus": [
+    "Fungi",
+    "Agaricomycetes",
+    "Agaricales",
+    "Agaricaceae"
   ],
   "Mycena": [
     "Fungi",
@@ -3743,6 +3779,12 @@
     "Scombriformes",
     "Scombridae"
   ],
+  "Procyanthropus": [
+    "Animalia",
+    "Mammalia",
+    "Carnivora",
+    "Procyonidae"
+  ],
   "Procyon": [
     "Animalia",
     "Mammalia",
@@ -4282,6 +4324,12 @@
     "Bryopsida",
     "Sphagnales",
     "Sphagnaceae"
+  ],
+  "Spheniscanthropus": [
+    "Animalia",
+    "Aves",
+    "Sphenisciformes",
+    "Spheniscidae"
   ],
   "Spheniscus": [
     "Animalia",
