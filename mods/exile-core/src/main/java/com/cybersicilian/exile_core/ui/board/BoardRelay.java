@@ -31,8 +31,11 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class BoardRelay {
     private BoardRelay() {}
 
-    /** How near a player sees someone else's board, and how near its owner must stay for it to stand. */
-    private static final double SEEN = 24, KEPT = 8;
+    /**
+     * How near a player sees someone else's board, how far off a watcher lets it go (folded for them, shown again when
+     * they come back within {@code SEEN}), and how near its owner must stay for it to stand.
+     */
+    private static final double SEEN = 24, LOST = SEEN + 8, KEPT = 8;
     private static final int EVERY = 10;
 
     private static final class Shown {
@@ -70,10 +73,10 @@ public final class BoardRelay {
             if (e.getServer().getTickCount() % EVERY == 0) tick(e.getServer());
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
-            if (e.getEntity() instanceof ServerPlayer sp) fold(sp);
+            if (e.getEntity() instanceof ServerPlayer sp) left(sp);
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> {
-            if (e.getEntity() instanceof ServerPlayer sp) fold(sp);
+            if (e.getEntity() instanceof ServerPlayer sp) left(sp);
         });
     }
 
@@ -113,9 +116,22 @@ public final class BoardRelay {
                 for (UUID seer : s.seers) send(server, seer, new BoardPayloads.Gone(owner.getId()));
                 continue;
             }
-            s.seers.removeIf(seer -> server.getPlayerList().getPlayer(seer) == null);
+            Vec3 at = Vec3.atCenterOf(s.face.pos());
+            s.seers.removeIf(seer -> {   // a watcher gone off, or into another world, is shown it again on coming back
+                ServerPlayer p = server.getPlayerList().getPlayer(seer);
+                if (p == null) return true;
+                if (p.level() == owner.level() && p.distanceToSqr(at) <= LOST * LOST) return false;
+                ToClient.send(p, new BoardPayloads.Gone(owner.getId()));
+                return true;
+            });
             reach(s);
         }
+    }
+
+    /** A player left the world or the dimension: their board folds, and they see none of the boards here any more. */
+    private static void left(ServerPlayer p) {
+        fold(p);
+        for (Shown s : UP.values()) s.seers.remove(p.getUUID());
     }
 
     /** Shows the board to each player near it who hasn't seen it yet. */

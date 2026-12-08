@@ -69,10 +69,15 @@ public final class BoardMirrors {
                 || m.folding() && Util.getMillis() - m.folded > StoodBoard.POP_MS
                 || !m.level.getBlockState(m.board.pos()).is(m.on.getBlock()));
         if (wait > 0) wait--;
-        if (own == null || own.board.size() > BoardPayloads.MOST_ENTRIES) return;
-        Sent now = new Sent(own.scroll, own.entry, own.typed, own.writing, own.kept);
+        if (own == null) return;
+        // others hold the first MOST_ENTRIES things only (stood): what lies past them is not pointed at or kept for them
+        int most = BoardPayloads.MOST_ENTRIES;
+        int entry = own.entry < most ? own.entry : -1;
+        List<Integer> kept = own.kept == null || own.board.size() <= most ? own.kept
+                : own.kept.stream().filter(i -> i < most).toList();
+        Sent now = new Sent(own.scroll, entry, own.typed, own.writing, kept);
         if (now.equals(sent) || wait > 0) return;
-        send(new BoardPayloads.Point(new State(own.scroll, own.entry, own.typed, own.writing, own.kept, own.side)));
+        send(new BoardPayloads.Point(new State(own.scroll, entry, own.typed, own.writing, kept, entry < 0 ? null : own.side)));
         sent = now;
         wait = EVERY;
     }

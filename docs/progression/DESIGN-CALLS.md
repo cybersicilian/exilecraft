@@ -9855,3 +9855,15 @@ Agent defaults, 2026-12-08 (follow-up of #2816).
   all on its next start (the Keeper's flag without the hall's `foundry/keepers_hall_cold`). The `keeper_fallen` demo
   state starts the same cooling, for a client check.
 - **Left to the soundtrack session**: the music director's Keeper cue following the cold hall (FoundryMusic).
+
+## World boards seen by others: watchers come and go (#1874)
+
+- **A watcher who walks off or changes world loses the board and gets it back on return** (`ui/board/BoardRelay`). The
+  server drops a watcher past `LOST` (24 + 8 blocks, so the edge doesn't flicker) or in another dimension, sends them
+  the board's fold, and shows it whole again (`Seen`) once they are back within 24. Before this a watcher who left and
+  came back never saw it again, and one who walked off kept a stale board standing after its owner folded it.
+- **Logging out or changing dimension also forgets what that player watched**, so a quick relog is shown the boards
+  around afresh.
+- **Boards with more than 160 things still pass their reader's place on**: others hold the first 160 (`MOST_ENTRIES`),
+  so a card past them is sent as nothing pointed at and the search's keeps are cut to those 160, instead of the
+  board's search, scroll and slip not being passed on at all.
