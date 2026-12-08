@@ -159,5 +159,6 @@ iceandfire,iceandfire:hippocampus_slapper,Hippocampus slapper,item,2,A joke weap
 iceandfire,iceandfire:fishing_spear,Fishing spear,item,2,Vanilla-material spear,,,,cut,datapack,a Tinkers build (no vanilla gear),A Tinkers spear does it
 iceandfire,iceandfire:custom_banner*,Banner patterns,item,0,"Many patterns, one family",,,,keep,none,,All twenty or none (consistency)
 iceandfire,iceandfire:banner_pattern_*,Banner patterns,item,0,Banner patterns,,,,keep,none,,
+iceandfire,iceandfire:banner_pattern_weezer,,item,-,Cut,,,,cut,datapack,nothing (a joke pattern),"Its one recipe needs the cut Weezer disc: recipe removed (weave_holes.json, #1368)"
 iceandfire,iceandfire:bestiary,Bestiary,item,0,The Ledger's Bestiary replaces its guide book,,,,hide,datapack,,Guide books are hidden
 iceandfire,iceandfire:manuscript,Manuscript,item,0,Loot,,,,keep,none,,

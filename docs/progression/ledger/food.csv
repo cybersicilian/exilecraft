@@ -70,7 +70,7 @@ createcafe,createcafe:lavender_tea*,,item,3,"Mixer (heated): lilac, milk, carame
 createcafe,createcafe:lemon_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/lemon and c:foods/lemon hold fruitsdelight:lemon
 createcafe,createcafe:lime_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:lychee_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/lychee and c:foods/lychee hold fruitsdelight:lychee
-createcafe,createcafe:mana_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:mana_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it. mana_tea_mixing is switched off (neoforge:false): it needs mana berries, which have no source (#1368)"
 createcafe,createcafe:mana_berry_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:mandarin_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:orange_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/orange and c:foods/orange hold fruitsdelight:orange
@@ -351,8 +351,8 @@ createcafe,createcafe:coconut_iced_coffee,Coconut Iced Coffee,item,3,Needs a fru
 createcafe,createcafe:mint_syrup,Mint Syrup,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
 createcafe,createcafe:mint_syrup_bucket,Mint Syrup Bucket,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
 createcafe,createcafe:mint_iced_coffee,Mint Iced Coffee,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
-createcafe,createcafe:blood_orange,Blood Orange,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,blood_orange and mana_berries only come from Blood Magic/Botania loot (absent)
-createcafe,createcafe:mana_berries,Mana Berries,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,blood_orange and mana_berries only come from Blood Magic/Botania loot (absent)
+createcafe,createcafe:blood_orange,Blood Orange,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,"No source: Blood Magic is absent, and Botania is in but createcafe's mana-infusion recipe for the berries fails at boot and is dropped (recipe_rules/boot_errors.json, #1368)"
+createcafe,createcafe:mana_berries,Mana Berries,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,"No source: Blood Magic is absent, and Botania is in but createcafe's mana-infusion recipe for the berries fails at boot and is dropped (recipe_rules/boot_errors.json, #1368)"
 createcafe,createcafe:caramel_syrup,Caramel Syrup,block,3,Merged into Confectionery caramel,,,,merge,datapack,create_confectionery:caramel,One caramel. Caramel iced coffee is filled with Confectionery caramel; the syrup mixing recipe is removed
 createcafe,createcafe:caramel_syrup_bucket,Caramel Syrup Bucket,item,3,Merged with the syrup,,,,merge,datapack,create_confectionery:caramel_bucket,
 createcafe,createcafe:black_coffee,,item,3,Legacy item,,,,hide,none,,No recipe; createcafe:coffee fluid and iced coffee are the coffee

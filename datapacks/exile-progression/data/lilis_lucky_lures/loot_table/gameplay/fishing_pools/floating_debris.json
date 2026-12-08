@@ -201,11 +201,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond_horse_armor",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "tconstruct:javelin",
           "weight": 1,
           "functions": [
@@ -340,11 +335,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:saddle",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond_horse_armor",
           "weight": 2
         },
         {
