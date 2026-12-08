@@ -9572,3 +9572,63 @@ Agent defaults, 2026-12-08 (follow-up of #2798).
    `LettingsGameTest` (exile-commons, beside `ShowingGameTest`): a cavern town, a room another player claimed (no
    option) and a room whose bed the town laid (an option). The test builds plain stone rooms rather than Exile
    Command's kit, since Commons does not depend on Command.
+
+## Keg, drying rack, syrup and fire keep both loads (#2811, rest)
+
+1. **A keg's drink batch waits in the tank as servings, each stamped as it is poured.** The inputs' toxin and
+   contamination loads are read as `processFermenting` takes one of each, and shared over the batch's servings: the
+   tank's amount over the drink's `Beverages` serving (250 mB when it has no row), each metal rounded up
+   (`Toxins.Load.dish`). `TankLoads` keeps one serving's loads on the keg, saved with it, and `fluidExtract` stamps
+   each drink at `assemble`, before the keg compares it with its output slot. Splitting the tank's remaining load by
+   the share each pour draws was passed over: rounding would give a batch's drinks different loads, and drinks of
+   unlike loads never stack, so the keg's own insert into its output slot would drop one. Stamped at `assemble`, a
+   batch's drinks are alike; a batch of other loads waits until the output is taken, never lost.
+2. **Drinks poured back into a keg pool with its servings** (`Toxins.Load.pooled`), one poured item a serving, so a
+   loaded drink is never washed by pouring it in and out. Drawing off into a non-drink (a bucket) leaves the
+   per-serving load as it was.
+3. **An item ferment goes into the output slot with the slot's own loads**, so it merges (a clean result could not
+   stack on a loaded stack and the keg ignores the insert's remainder), and the slot's loads are pooled after, as at
+   the Farmer's Delight pot.
+4. **A syrup's candied skewer carries one dip's share of the syrup's inputs plus the skewer's own loads.** A dip is a
+   serving, the pot's own count: one per input, at most nine.
+5. **Furnaces and the campfire carry the toxin load too**, pooled at the furnace's output as the contamination load
+   is, and the furnace's output match ignores both loads (`GrownWhere.unloaded`). The drying rack keeps both loads of
+   the raw item (`GrownWhere.carry`, `LandContamination.carryFrom`), on any product, so a hot pelt dries to a hot rug.
+
+## Brewin' and Chewin' on the GameTest runtime (#2810)
+
+Agent defaults, 2026-12-08 (`mods/exile-core/build.gradle`, `mods/exile-command/build.gradle`, `food/larder/KegWorkGameTest`):
+
+1. **One flag, `-PwithBrewin`, in both builds.** It puts the pack-pinned Brewin' and Chewin' 4.5.0 (Modrinth
+   `hIu9KJTT:MbcR48Ou`) and Farmer's Delight 1.3.4 (`R2OftAxM:XTVZDOol`), which it requires, on the run classpath; its
+   Greenhouse Config comes in its own jar-in-jar. Exile Command's run does not inherit Exile Core's flags, so it has
+   its own. Exile Core's congruency audit leaves the four mod ids out, as for the other opt-in flags.
+2. **The KegWork test reads the batch from the mod's recipe** (`KegBrews.forOrder`) and the cup from the beverage
+   table, so it follows the pack's beer recipe rather than restating it. Fermentation XP is checked as the station's
+   contract: the keg's skill is Fermentation and each serving is one `STRUCK` pour, which is what the caller trains
+   (`CoreWork`, `Watchers`).
+3. **No hook shortens the ferment**: the test waits for the keg's own clock (timeout 30,000 ticks).
+
+## RBMK breeder follow-up (#2805)
+
+Agent defaults, 2026-12-08 (follow-up of § RBMK breeder columns, #2775; `RbmkReactor.breeding`, `HbmRbmk.bred`).
+
+1. **Thorium's role row** (material-roles.md) names the Th-232 breeder rod and HEU-233 as thorium's breeding route;
+   ThMEU stays as a mixed fuel. The ore road stays #2782.
+2. **The panel shows breeding as outputs.** Each breeder kind in the core adds an output buffer: the rod it turns into,
+   filled by the mean share bred, its hover "n breeders, x% bred; each becomes a ...". Hints: the console and lid
+   hints name breeders, and crafting a breeder rod shows a how-to card (`rbmk_breeder`). No new gauge (lean).
+3. **Carried radiation by kind, not by burnup.** Exposure tags cannot read a rod's state, so a rod doses by what it is:
+   MEU, ThMEU and MOX at the enriched rate (0.0002), HEU-233 at the weapons-grade rate (0.001, it is uranium-233),
+   the Ra-226Be and Po-210Be sources at the fission-products rate (0.001). Breeders stay out, like depleted uranium
+   and thorium. A spent rod doses as its fresh kind; its hot hull is the spent-rod hazard. Declined for now: a
+   state-aware dose (needs an item predicate in `ExposureTable`).
+4. **Balance checked, dose kept at 5e7.** Every stream carries the rod's whole out-flux, so in a steady lattice where a
+   fuel rod has k fuel neighbours its in-flux is k streams and it sends (4 - k)/k lives of flux into breeders:
+   2(4 - k)/k bred rods per fuel rod burnt, whatever the fuel (2 in alternating fuel and breeder rows, 2/3 at k = 3;
+   a fuel rod fully surrounded by breeders gets no flux and is a dead core, so #2775's "full surround" wording was
+   wrong). Th-232 gets half without a moderator in between. Kept: breeding above one costs half the core's columns,
+   and the yield upgrade scales it. Retune `RodSpec.BREED_DOSE` if bred fuel floods Act 8.
+5. **HEU-233 against upstream, line by line:** yield 1e8, reactivity 27.5, linear burn, heat 1.25, melts 2,865 °C,
+   diffusion 0.02, xenon 0.5/50, slow in, fast out all match; upstream sets no depletion function, so it takes the
+   default gentle slope; the port had raising slope, now gentle slope.

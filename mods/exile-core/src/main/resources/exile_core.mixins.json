@@ -33,6 +33,7 @@
     "ChippedVariantXpMixin",
     "DinosaurChopBiteMixin",
     "KegFermentingMixin",
+    "KegLoadsMixin",
     "StillwingAvoidMixin",
     "TreeStopGrowthMixin",
     "VineryBarrelMixin",
