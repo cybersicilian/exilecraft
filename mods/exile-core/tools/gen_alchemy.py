@@ -97,7 +97,7 @@ ING = {
     "goat_horn": (["minecraft:goat_horn"], [(-1, -1)], None, "Goat horn"),
     "reed": (["minecraft:sugar_cane"], [(-1, 0.5)], None, "Reed"),
     "bramble_berries": (["minecraft:sweet_berries"], [(1, 1.5)], None, "Bramble berries"),
-    "earthworm": (["minecraft:wheat_seeds"], [(0.5, -0.5)], None, "Earthworm"),
+    "earthworm": (["fishofthieves:earthworms"], [(0.5, -0.5)], None, "Earthworm"),  # dug after rain (#2188)
     "raw_meat": (["naturalist:venison", "naturalist:bushmeat", "naturalist:mammoth_meat", "alexsmobs:kangaroo_meat", "alexsmobs:moose_ribs", "minecraft:beef", "minecraft:porkchop", "minecraft:mutton"], [(1, -1)], None, "Raw meat"),
     "goat_milk": (["minecraft:milk_bucket"], [(0, 1)], None, "Goat milk"),
     "magnetite_dust": (["chemlib:iron_oxide_dust"], [(1, 0.5)], None, "Magnetite dust"),  # black iron oxide (#1127)

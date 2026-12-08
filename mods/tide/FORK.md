@@ -123,6 +123,12 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
     needed or used and no bait luck is added, the rest as change 10 (the angler's gates, the spot's tables and season).
     Exile Core's fish weir (#2354, #2598) uses it; a rod's line without bait still catches nothing.
 
+15. **Live bait from other mods.** `CatchGates` also takes `"bait"` (`Function<ItemStack, int[]>`: {speed, luck,
+    lavaproof 0/1}, or null) and `"bait_left"` (`Function<ItemStack, ItemStack>`). `BaitUtils.getBaitData` asks the
+    gate for a stack Tide's bait data doesn't know, so one item can bait by what it holds (Exile Core's netted critter,
+    by its critter, #2188). In lava a gate bait that isn't lavaproof burns: its speed and luck come off the hook there
+    (`TideFishingHook`). A spent bait gives back what `"bait_left"` returns (the empty net).
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack

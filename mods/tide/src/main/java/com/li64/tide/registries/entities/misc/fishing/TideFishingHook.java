@@ -545,7 +545,9 @@ public class TideFishingHook extends Projectile {
         }
         else {
             this.timeUntilLured = (int) (Mth.nextInt(this.random, 200, 600) * this.medium.biteTimeMultiplier());
-            this.timeUntilLured -= (int) (2000.0 / (1.0 + Math.exp(-0.2 * this.lureSpeed)) - 1000.0);
+            // Exilecraft fork (FORK.md, change 15): bait that isn't lavaproof burns in lava and doesn't speed the bite.
+            int lure = this.lureSpeed - (this.medium == FishingMedium.LAVA ? BaitUtils.getBurntSpeed(this.rod) : 0);
+            this.timeUntilLured -= (int) (2000.0 / (1.0 + Math.exp(-0.2 * lure)) - 1000.0);
             double globalBiteTimeMultiplier = Tide.PLATFORM.isModLoaded("stardew_fishing") ? CompatHelper.stardewFishingBiteTimeMultiplier() : 1.0;
             this.timeUntilLured = Math.max((int) (this.timeUntilLured * globalBiteTimeMultiplier), 10);
         }
@@ -699,6 +701,11 @@ public class TideFishingHook extends Projectile {
                             if (!player.isCreative() && BaitUtils.hasBait(rod)) {
                                 // consume used bait
                                 BaitContents.Mutable contents = new BaitContents.Mutable(TideItemData.BAIT_CONTENTS.getOrDefault(rod, new BaitContents()));
+                                // Exilecraft fork (FORK.md, change 15): a spent bait may leave something (a netted critter's net).
+                                for (ItemStack spent : BaitUtils.getBaitItems(rod)) {
+                                    ItemStack left = CatchGates.baitLeft(spent);
+                                    if (!left.isEmpty() && !player.getInventory().add(left)) player.drop(left, false);
+                                }
                                 contents.shrinkAll();
                                 TideItemData.BAIT_CONTENTS.set(rod, contents.toImmutable());
                             }
@@ -720,7 +727,7 @@ public class TideFishingHook extends Projectile {
                             .withParameter(LootContextParams.THIS_ENTITY, this);
 
                     LootParams params = lootParamsBuilder
-                            .withLuck((float)luck + player.getLuck())
+                            .withLuck((float)(luck - (medium == FishingMedium.LAVA ? BaitUtils.getBurntLuck(rod) : 0)) + player.getLuck())
                             .create(LootContextParamSets.FISHING);
 
                     level.setBlockAndUpdate(this.blockPosition(), lootCrate);

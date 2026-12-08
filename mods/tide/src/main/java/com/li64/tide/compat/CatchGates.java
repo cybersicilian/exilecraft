@@ -44,6 +44,10 @@ import java.util.function.ToIntFunction;
  *   player stands (the pack's Deep), 0 for none; the depth meter shows the highest beside its depth.</li>
  *   <li>{@code "season"} (FORK.md, change 13): a {@code BiFunction<Level, BlockPos, String>}, the season at a place
  *   ({@code spring}, {@code summer}, {@code autumn} or {@code winter}), or null for the seasons mod's own.</li>
+ *   <li>{@code "bait"} (FORK.md, change 15): a {@code Function<ItemStack, int[]>}, bait Tide's own data doesn't know (a
+ *   netted critter): {speed, luck, 1 when it works in lava}, or null when the stack is no bait.</li>
+ *   <li>{@code "bait_left"} (FORK.md, change 15): a {@code Function<ItemStack, ItemStack>}, what one spent bait leaves
+ *   in the angler's hands (a netted critter's empty net), or empty.</li>
  * </ul>
  * Only JDK and Minecraft types cross the boundary, so neither mod compiles against the other.
  */
@@ -57,6 +61,8 @@ public final class CatchGates {
     public static final String CATCH_ROLLER = "catch_roller";
     public static final String DEPTH_BAND = "depth_band";
     public static final String SEASON = "season";
+    public static final String BAIT = "bait";
+    public static final String BAIT_LEFT = "bait_left";
     /** Tide's hook in flight: it falls this much a tick and keeps {@link #DRAG} of its speed ({@code TideFishingHook.tick}). */
     private static final double GRAVITY = 0.03, DRAG = 0.92;
 
@@ -68,6 +74,8 @@ public final class CatchGates {
     private static final List<BiFunction<Level, BlockPos, String>> SEASONS = new CopyOnWriteArrayList<>();
     private static final List<Function<Player, Vec3>> AIM = new CopyOnWriteArrayList<>();
     private static final List<ToDoubleBiFunction<Player, Item>> TARGET = new CopyOnWriteArrayList<>();
+    private static final List<Function<ItemStack, int[]>> BAITS = new CopyOnWriteArrayList<>();
+    private static final List<Function<ItemStack, ItemStack>> BAIT_LEFTS = new CopyOnWriteArrayList<>();
     /** The angler of a catch picked with no hook ({@link UnattendedCatch}), so their gates still apply. */
     private static final ThreadLocal<Player> ANGLER = new ThreadLocal<>();
 
@@ -86,6 +94,14 @@ public final class CatchGates {
         }
         if (method.equals(SEASON) && gate instanceof BiFunction<?, ?, ?> season) {
             SEASONS.add((BiFunction<Level, BlockPos, String>) season);
+            return;
+        }
+        if (method.equals(BAIT) && gate instanceof Function<?, ?> bait) {
+            BAITS.add((Function<ItemStack, int[]>) bait);
+            return;
+        }
+        if (method.equals(BAIT_LEFT) && gate instanceof Function<?, ?> left) {
+            BAIT_LEFTS.add((Function<ItemStack, ItemStack>) left);
             return;
         }
         if (method.equals(CAST_AIM) && gate instanceof Function<?, ?> aim) {
@@ -158,6 +174,25 @@ public final class CatchGates {
     /** The angler whose catch is being picked with no hook, or null. */
     public static @Nullable Player hooklessAngler() {
         return ANGLER.get();
+    }
+
+    /** Bait another mod knows (FORK.md, change 15): {speed, luck, lavaproof 0 or 1}, or null. */
+    @Nullable
+    public static int[] bait(ItemStack stack) {
+        for (Function<ItemStack, int[]> b : BAITS) {
+            int[] found = b.apply(stack);
+            if (found != null && found.length >= 3) return found;
+        }
+        return null;
+    }
+
+    /** What one spent {@code bait} leaves the angler (FORK.md, change 15); empty with none registered. */
+    public static ItemStack baitLeft(ItemStack bait) {
+        for (Function<ItemStack, ItemStack> l : BAIT_LEFTS) {
+            ItemStack left = l.apply(bait);
+            if (left != null && !left.isEmpty()) return left;
+        }
+        return ItemStack.EMPTY;
     }
 
     /** Where {@code player}'s cast should land (FORK.md, change 9); null for Tide's own cast. */

@@ -25,6 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.ItemLike;
 
 /**
@@ -32,7 +33,8 @@ import net.minecraft.world.level.ItemLike;
  * on the left every species caught out of every fish a line brings up, each with its icon, its best length and its bar to
  * the next Bestiary stage (a catch is a study), then a "???" for each not yet caught; on the right the fish picked, with
  * its own creature's model inked as the Bestiary inks it, its scientific name once its page shows it, its best length against the record, the Tide Reader's hours, weather and
- * moon, and a link to its Bestiary page; under it the waters the Fishing level has opened.
+ * moon, and a link to its Bestiary page; under it the waters the Fishing level has opened, or, a click on "Bait" away,
+ * every bait with its bite speed, luck and whether it works in lava (#2188).
  */
 final class FishGallery {
     private static final int ROW = 18, ICON = 18, PLATE_H = 64;
@@ -49,6 +51,8 @@ final class FishGallery {
 
     final ListSearch<Caught> search = new ListSearch<>(FishGallery::words);
     private String selected;
+    /** The panel under the fish shows the baits instead of the waters. */
+    private boolean showBaits;
     private final BestiaryPlates plates = new BestiaryPlates();
 
     /** Draws both pages; {@code toBestiary} opens a creature's Bestiary page. */
@@ -148,11 +152,18 @@ final class FishGallery {
         c.g().pose().popPose();
     }
 
-    /** The waters, and which the Fishing level has opened. */
-    private static void waters(LedgerCtx c, FishingPage page, int y) {
+    /** The waters, and which the Fishing level has opened; or the baits, one click away in the header. */
+    private void waters(LedgerCtx c, FishingPage page, int y) {
         int x = c.rx();
-        c.header(tr("fishing.waters"), x, y);
+        c.header(tr(showBaits ? "fishing.baits" : "fishing.waters"), x, y);
+        Component other = tr(showBaits ? "fishing.waters" : "fishing.baits");
+        c.right(other.getString(), x + w(), y, RESONANT);
+        c.hot().add(x + w() - c.font().width(other), y - 1, c.font().width(other), 10, () -> showBaits = !showBaits, null);
         y += 20;
+        if (showBaits) {
+            baits(c, page, x, y);
+            return;
+        }
         for (FishingPage.WaterLine w : page.waters()) {
             if (y > c.bottom() - 10) return;
             c.text(tr("fishing.water." + w.water()), x, y, w.open() ? INK : FADED);
@@ -163,6 +174,36 @@ final class FishGallery {
         }
         if (page.reader() && y <= c.bottom() - 20) c.wrap(tr("fishing.reader"), x, y + 6, FADED);
     }
+
+    /** Each bait: its icon and name, then its bite speed and luck as figures, and a flame when it works in lava. */
+    private static void baits(LedgerCtx c, FishingPage page, int x, int y) {
+        if (page.baits().isEmpty()) {
+            c.wrap(tr("fishing.bait.none"), x, y, FADED);
+            return;
+        }
+        for (FishingPage.BaitLine b : page.baits()) {
+            if (y > c.bottom() - ROW) return;
+            ItemStack icon = baitIcon(b);
+            Component name = b.critter() ? BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(b.id())).getDescription() : icon.getHoverName();
+            String figures = tr("fishing.bait.figures", signed(b.speed()), signed(b.luck())).getString() + (b.lava() ? " " + tr("fishing.bait.lava_mark").getString() : "");
+            c.g().renderItem(icon, x, y);
+            c.text(Component.literal(c.font().plainSubstrByWidth(name.getString(), w() - ICON - c.font().width(figures) - 4)), x + ICON, y + 4, INK);
+            c.right(figures, x + w(), y + 4, b.lava() ? GOLD : FADED);
+            c.hot().add(x, y - 1, w(), ROW, null, List.of(name, tr("fishing.bait.speed", signed(b.speed())), tr("fishing.bait.luck", signed(b.luck())),
+                    tr(b.lava() ? "fishing.bait.lavaproof" : "fishing.bait.burns").copy().withStyle(ChatFormatting.GRAY)));
+            y += ROW;
+        }
+    }
+
+    /** An item bait is its item; a critter in a net is drawn by its spawn egg, else the net. */
+    private static ItemStack baitIcon(FishingPage.BaitLine b) {
+        ResourceLocation id = ResourceLocation.parse(b.id());
+        if (!b.critter()) return new ItemStack(BuiltInRegistries.ITEM.get(id));
+        SpawnEggItem egg = SpawnEggItem.byId(BuiltInRegistries.ENTITY_TYPE.get(id));
+        return new ItemStack(egg != null ? egg : BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("exile_core", "netted_critter")));
+    }
+
+    private static String signed(int n) { return (n < 0 ? "" : "+") + n; }
 
     /** What a fish is found by: its name, its water, its scientific name once learned, and when it bites. */
     private static String words(Caught f) {

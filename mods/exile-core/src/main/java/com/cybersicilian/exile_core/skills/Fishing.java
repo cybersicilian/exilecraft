@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.AreaExposure;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.fishing.CritterBait;
 import com.cybersicilian.exile_core.fishing.FishRecords;
 import com.cybersicilian.exile_core.fishing.FlyCasting;
 import com.cybersicilian.exile_core.fishing.LegendSeeker;
@@ -83,6 +84,7 @@ public final class Fishing {
         FishingPerks.init();
         Tackle.init(modBus);
         LegendSeeker.init(modBus);
+        CritterBait.init();   // netted critters are live bait (#2188)
         if (ModList.get().isLoaded(TIDE)) modBus.addListener(Fishing::sendGates);
     }
 
@@ -146,6 +148,11 @@ public final class Fishing {
         BiFunction<Level, BlockPos, String> season = (level, at) ->
                 LocalSeasons.local(level) ? LocalSeasons.at(level, at).season().id() : null;
         InterModComms.sendTo(TIDE, "season", () -> season);
+        // Live bait (#2188, FORK.md change 15): a netted critter's bait levels, and the empty net it leaves when spent.
+        Function<ItemStack, int[]> bait = stack -> CritterBait.of(stack).map(CritterBait.Bait::forTide).orElse(null);
+        Function<ItemStack, ItemStack> left = CritterBait::left;
+        InterModComms.sendTo(TIDE, "bait", () -> bait);
+        InterModComms.sendTo(TIDE, "bait_left", () -> left);
         ExileCore.LOGGER.info("Exile Core: Fishing gates sent to Tide");
     }
 }

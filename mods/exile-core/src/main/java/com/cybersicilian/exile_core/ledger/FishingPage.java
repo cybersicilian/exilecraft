@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.bestiary.BestiaryBook;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.fishing.CritterBait;
 import com.cybersicilian.exile_core.fishing.FishBook;
 import com.cybersicilian.exile_core.fishing.FishRecords;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -15,6 +16,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -29,10 +31,10 @@ import net.minecraft.world.item.Item;
  * up ({@link FishBook}), each with its water, its Bestiary page and how far that is studied (a catch is a study), its
  * scientific name once the page shows it, the angler's best length against the species record, and which waters the
  * Fishing level has opened. With the Tide Reader node (Deepwater, Fishing 30) each catch also shows its best hours,
- * weather and moon. Sent inside the Ledger's pages under {@code "fishing"}; the client keeps the last one in
+ * weather and moon. Every bait and what it does (Tide's bait and live critters, #2188) is listed too. Sent inside the Ledger's pages under {@code "fishing"}; the client keeps the last one in
  * {@link #latest}.
  */
-public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters, boolean reader) {
+public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters, boolean reader, List<BaitLine> baits) {
     /**
      * One species caught.
      *
@@ -48,8 +50,11 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
     /** One water: its id, the Fishing level that opens it, the node it also needs (or ""), whether it is open. */
     public record WaterLine(String water, int level, String perk, boolean open) {}
 
+    /** One bait: an item, or a critter in a net ({@code critter}); its bite speed and luck levels; whether it works in lava. */
+    public record BaitLine(String id, boolean critter, int speed, int luck, boolean lava) {}
+
     static final String KEY = "fishing", FIRST = "catch:", READER = "fishing.tide_reader";
-    public static final FishingPage EMPTY = new FishingPage(List.of(), 0, List.of(), false);
+    public static final FishingPage EMPTY = new FishingPage(List.of(), 0, List.of(), false, List.of());
     /** Client: the page from the last Ledger the server sent. */
     public static FishingPage latest = EMPTY;
 
@@ -101,6 +106,33 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
         t.putInt("total", every.size());
         t.put("waters", waters);
         t.putBoolean("reader", reader);
+        t.put("baits", baits(player));
+        return t;
+    }
+
+    /** Every bait whose item or critter is in the game: Tide's own and the live ones ({@link CritterBait}). */
+    private static ListTag baits(ServerPlayer player) {
+        Map<ResourceLocation, CritterBait.Bait> items = new TreeMap<>(CritterBait.tide(player.server.getResourceManager()));
+        Map<ResourceLocation, CritterBait.Bait> live = CritterBait.byItem();
+        live.forEach(items::putIfAbsent);
+        ListTag out = new ListTag();
+        items.forEach((id, b) -> {
+            boolean lava = live.containsKey(id) ? live.get(id).lavaproof() : b.lavaproof();
+            if (BuiltInRegistries.ITEM.containsKey(id)) out.add(bait(new BaitLine(id.toString(), false, b.speed(), b.luck(), lava)));
+        });
+        new TreeMap<>(CritterBait.byCritter()).forEach((id, b) -> {
+            if (BuiltInRegistries.ENTITY_TYPE.containsKey(id)) out.add(bait(new BaitLine(id.toString(), true, b.speed(), b.luck(), b.lavaproof())));
+        });
+        return out;
+    }
+
+    private static CompoundTag bait(BaitLine b) {
+        CompoundTag t = new CompoundTag();
+        t.putString("id", b.id());
+        t.putBoolean("critter", b.critter());
+        t.putInt("speed", b.speed());
+        t.putInt("luck", b.luck());
+        t.putBoolean("lava", b.lava());
         return t;
     }
 
@@ -117,6 +149,11 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
             CompoundTag w = (CompoundTag) x;
             waters.add(new WaterLine(w.getString("water"), w.getInt("level"), w.getString("perk"), w.getBoolean("open")));
         }
-        return new FishingPage(caught, t.getInt("total"), waters, t.getBoolean("reader"));
+        List<BaitLine> baits = new ArrayList<>();
+        for (Tag x : t.getList("baits", Tag.TAG_COMPOUND)) {
+            CompoundTag b = (CompoundTag) x;
+            baits.add(new BaitLine(b.getString("id"), b.getBoolean("critter"), b.getInt("speed"), b.getInt("luck"), b.getBoolean("lava")));
+        }
+        return new FishingPage(caught, t.getInt("total"), waters, t.getBoolean("reader"), baits);
     }
 }

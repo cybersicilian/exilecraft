@@ -1,0 +1,6 @@
+{
+  "_comment": "Live bait (#2188): the Foxfire Hollows' glowworm. Tide's own bait data (exile_wilderness/bait/glowworm) gives its levels; this entry keeps it out of lava.",
+  "item": "exile_wilderness:glowworm",
+  "speed_bonus": 1,
+  "luck_bonus": 3
+}

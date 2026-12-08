@@ -1,0 +1,6 @@
+{
+  "_comment": "Live bait (#2188): a netted grasshopper kicks on the hook; the bite comes fast.",
+  "entity": "exile_wilderness:grasshopper",
+  "speed_bonus": 2,
+  "luck_bonus": 0
+}

@@ -7313,5 +7313,13 @@
   "exile_core.creation.clothes.cut.short": "Short cape",
   "exile_core.creation.clothes.cut.long": "Long cloak",
   "exile_core.creation.clothes.cut.mantle": "Mantle",
-  "exile_core.creation.clothes.cut.wide": "Wide cloak"
+  "exile_core.creation.clothes.cut.wide": "Wide cloak",
+  "exile_core.ledger.fishing.baits": "Bait",
+  "exile_core.ledger.fishing.bait.none": "No bait known.",
+  "exile_core.ledger.fishing.bait.figures": "⚡%s ☘%s",
+  "exile_core.ledger.fishing.bait.lava_mark": "♨",
+  "exile_core.ledger.fishing.bait.speed": "Bite speed %s",
+  "exile_core.ledger.fishing.bait.luck": "Luck %s",
+  "exile_core.ledger.fishing.bait.lavaproof": "Works in lava",
+  "exile_core.ledger.fishing.bait.burns": "Burns in lava: no effect there"
 }

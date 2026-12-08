@@ -10218,3 +10218,30 @@ out because a despawn would strand them. Defaults taken:
   health and armour: one rule for a creature's figures wherever they show. Its size caption stays as written.
 - **Pictures stay pictures.** Hearts, armour icons and progress bars on the look-at panel are drawn, not written; a Jade
   progress bar's own label stays as Jade writes it (its figure isn't reachable through Jade's API).
+
+## Live bait and earthworms (#2188)
+
+- **The earthworm is Fish of Thieves' (rule 1).** The pack already had `fishofthieves:earthworms` dug from dirt and
+  grass and baiting Tide, so no `exile_core:earthworm` was added: the same item also drops (30%) from grass, dirt,
+  coarse or rooted dirt and farmland dug while it rains there (`loot_modifiers/earthworms_after_rain`, weather by
+  `Sky`), is the Alchemy earthworm in place of wheat seeds, and is a sure compost layer (chance 1.0). A heat-giving
+  compost heap waits for #2421.
+- **Live bait is data by critter** (`data/<ns>/exile/bait/`, `fishing/CritterBait`): an `entity` entry baits that
+  critter in Exile Core's net (one item for every critter), an `item` entry a critter that is an item (Bok's lava moth
+  in its fireproof net, earthworms, the glowworm, the lanternfish boss lure). Levels: firefly +1 bite +1 luck, cricket
+  and grasshopper +2 bite, dragonfly +1 bite, lava moth +1/+1 and lavaproof. A spent netted critter gives its net back;
+  the lava moth its fireproof net.
+- **Water kind is lava or not.** Only a lavaproof bait works on a hook in lava; any other critter bait burns there and
+  its speed and luck come off (Tide FORK.md change 15). Tide's own baits are unchanged in every medium.
+- **The Ledger's Fishing page lists every bait** (Tide's and the live ones) one click from the Waters header: icon,
+  bite and luck as figures, a mark when it works in lava, the words on hover.
+
+## Rough opal from the petrified heart (#2063)
+
+- **The heart's 0.5 is split 0.35 nodule, 0.15 rough opal**, each row rolled on its own as every specimen row is, so a
+  heart now and then gives both (about one in twenty). The opal's first find pays 60 Mining XP, the nodule's 30: it is
+  the rarer and the Act 7 gem's only rough.
+- **Rough opal is a specimen block like the others** (`rockhound/Specimens.IDS`), drawn as wood opal: petrified grain
+  threaded with milky seams and flecks of play of colour (`tools/textures/specimens.py`, block-texture rules, not the
+  item sprite guide, since a specimen is a placed lump). It is decor, sits on the specimen tray and in storage, and is
+  the Lapidary opal page's find.
