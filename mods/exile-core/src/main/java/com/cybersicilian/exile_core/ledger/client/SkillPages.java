@@ -213,12 +213,7 @@ final class SkillPages {
 
     private static List<Component> about(LedgerView.SkillPage p) {
         List<Component> tip = new ArrayList<>(List.of(skillName(p.skill())));
-        Skill s = p.skill();
-        tip.add((s.levelled()
-                ? Component.translatableWithFallback("exile_core.ledger.skill_weight", "Counts x%s toward your character level (rank %s of 5)",
-                        weight(s.importance()), s.importance())
-                : Component.translatableWithFallback("exile_core.ledger.skill_unlevelled", "A bonus skill: it stays out of your character level"))
-                .copy().withStyle(ChatFormatting.GOLD));
+        tip.add(weightLine(p.skill()));
         if (!p.trainedBy().isEmpty()) tip.add(tr("trained_by", p.trainedBy()).copy().withStyle(ChatFormatting.GRAY));
         if (p.taken() > 0) tip.add(tr("perks_taken", p.taken()).copy().withStyle(ChatFormatting.GRAY));
         return tip;
@@ -307,13 +302,25 @@ final class SkillPages {
         return Component.literal(text + ": " + b.value());
     }
 
-    /** An XP figure, read at your Precision ("1,200ish" untrained; skills-niche-13.md). */
+    /**
+     * The skill's weight on the character level in its tooltip as the row's pips, filled to its rank and hollow past
+     * it, then the multiplier: "■■■■■ ×4" for rank 1, "■■■□□ ×1" for rank 3, all hollow "×0" for a bonus skill
+     * (icons before words, 2026-12-02; the pips are the row's own, so the tooltip teaches what they mean).
+     */
+    private static Component weightLine(Skill s) {
+        int filled = s.levelled() ? 6 - s.importance() : 0;
+        return Component.literal("■".repeat(filled)).withStyle(ChatFormatting.GOLD)
+                .append(Component.literal("□".repeat(5 - filled)).withStyle(ChatFormatting.DARK_GRAY))
+                .append(Component.literal(" ×" + (s.levelled() ? weight(s.importance()) : "0")).withStyle(ChatFormatting.GOLD));
+    }
+
     /** A rank's weight as the Ledger writes it: 4, 2, 1, 1/2, 1/4. */
     private static String weight(int importance) {
         double w = com.cybersicilian.exile.rules.CharacterLevel.weight(importance);
         return w >= 1 ? Integer.toString((int) w) : "1/" + Math.round(1 / w);
     }
 
+    /** An XP figure, read at your Precision ("1,200ish" untrained; skills-niche-13.md). */
     private static String num(double v) {
         return com.cybersicilian.exile.rules.sense.Figures.read(v, 0, true, com.cybersicilian.exile_core.skills.Senses.precision());
     }
