@@ -110,8 +110,8 @@ def tag_add(path: str, ids: list[str]) -> None:
     data = json.load(open(full)) if os.path.exists(full) else {"values": []}
     if full in out:
         data = out[full]
-    for i in ids:
-        if i not in data["values"]:
+    for i in ids:  # an entry may be {"id": ..., "required": false}: the same id, already present
+        if i not in (v["id"] if isinstance(v, dict) else v for v in data["values"]):
             data["values"].append(i)
     put(full, data)
 

@@ -9976,3 +9976,30 @@ defaults (keep, verb named):
   no Tinkers build has, so rule 6 doesn't cut it. If Ian wants it as a prefab instead, that's the gear family's call.
 - **A named ledger row under a cut or hidden wildcard is a deliberate exception** (the named row wins). The groups the
   issue listed (fan-dyeing catalysts, copycats, flagstone paths, knives) are already settled.
+
+## Ranged and cast weapons keep their own use poses (#1813)
+
+- **Only melee weapons get Better Combat swings.** Better Combat animates attacks, not use: a bow, crossbow, sling,
+  gun, wand or focus is held and used, so it keeps the pose its item already has (Tinkers' bow and crossbow draw, the
+  sling's raised-arm `UseAnim.SPEAR` in `SlingingModifier`, the guns' and spell mods' own aim and cast poses). No
+  playerAnimator work is planned for them. If Ian wants bespoke draw, throw or cast animations, that is a new piece of
+  art work, not a gap in this one.
+- **`tools/progression/check_weapon_animations.py` reads the repo's Tinkers tags as well as the content index**, so a
+  prefab added since the last index build is checked. A tool tagged ranged or harvest and not `melee/primary` or
+  `melee/sword` (the prefab bows, crossbows, pickaxes, shovels, hoes and the deathworm gauntlets) is not held to a
+  swing.
+- **A prefab swings as its Tinkers base does** (`gen_iceandfire_prefabs.py` SWINGS): the cleaver-based troll column and
+  trunk take the claymore, the javelin-based sea serpent tide trident the spear, as Tinkers' own cleaver and javelin do.
+
+## Other mods' names: shown as the character, typed as either (#1799)
+
+- **What a mod only shows, names the character.** NeoVitae's bindings (the binding is still matched by account id,
+  so its name follows whichever character holds it), Botania's relic line, Jade's owner line and Monster Expansion's
+  party and quest chat now read the chosen name. Jade falls back to the account's last known name for an owner who is
+  offline: the server only knows online accounts' characters.
+- **What a mod compares by a name a player types, matches either name.** A Supplementaries present, a Create Mobile
+  Packages address and an Immersive Engineering turret list accept the character's name as well as the account's, so
+  neither old saves nor players who type the account break. What those mods write down for themselves (a present's
+  sender, a turret's owner) stays the account's, because they compare it later.
+- **A grave's skull shows the face, not the look's boxes** (horns, ears): written off as a skull's limit for now;
+  drawing the boxes needs a renderer of its own (follow-up issue if wanted).

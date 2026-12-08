@@ -102,7 +102,8 @@ STAFFS = {
                           [ia("dread_shard"), ia("dread_shard"), ia("dread_key")], "Dread Queen's Staff",
                           "A staff: casts the deck laid in it. Blood spells wither what they hit, hard."),
 }
-SWINGS = {"sword": "sword", "fishing_rod": None, "dagger": "dagger", "hand_axe": "axe", "broad_axe": "axe", "sledge_hammer": "hammer"}
+SWINGS = {"sword": "sword", "fishing_rod": None, "dagger": "dagger", "hand_axe": "axe", "broad_axe": "axe", "sledge_hammer": "hammer",
+          "cleaver": "claymore", "javelin": "spear"}  # as Tinkers' own cleaver and javelin swing (#1813)
 
 # --- armour sets: set -> (piece names by slot, born traits, act, skill, fittings, lang name, description)
 ARMOUR = {}
