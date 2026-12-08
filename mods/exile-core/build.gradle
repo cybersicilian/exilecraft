@@ -58,6 +58,7 @@ neoForge {
                 withAe2: ['ae2', 'guideme'],
                 withIntegratedFarming: ['create', 'create_dragons_plus', 'create_integrated_farming'],
                 withIncubation: ['incubation', 'blueprint'],
+                withBrewin: ['brewinandchewin', 'farmersdelight', 'greenhouseconfig', 'greenhouseconfig_toml'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
@@ -196,6 +197,13 @@ dependencies {
         localRuntime 'maven.modrinth:1DWmBJVA:NmoLFrhq'
         localRuntime 'maven.modrinth:fUmGbGfK:eJNr3phb'
         localRuntime 'maven.modrinth:lhGA9TYQ:xGfBrBzj'
+    }
+    // Pack-pinned Brewin' and Chewin' 4.5.0 (Modrinth hIu9KJTT, version MbcR48Ou; Greenhouse Config in its jar-in-jar)
+    // with Farmer's Delight 1.3.4 (R2OftAxM/XTVZDOol), which it requires, optional: KegWorkGameTest and the keg cases of
+    // FermentGameTest (food/larder/KegWork, #2806, #2810).
+    if (project.hasProperty('withBrewin')) {
+        localRuntime 'maven.modrinth:hIu9KJTT:MbcR48Ou'
+        localRuntime 'maven.modrinth:R2OftAxM:XTVZDOol'
     }
     // Other pack mods this one integrates with go here, e.g. compileOnly for an API, localRuntime to test with it.
     // The nuclear port (mods/hbm-ntm, LGPL-3.0-only): Core answers its ContaminationSink (#2524). Soft: only compat/hbm
