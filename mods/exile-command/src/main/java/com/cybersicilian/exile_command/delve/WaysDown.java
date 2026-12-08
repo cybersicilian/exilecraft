@@ -18,8 +18,9 @@ import net.minecraft.server.level.ServerLevel;
  * guide sells a route slip ({@link RouteSlip}) to the nearest one. Built in: {@link #FLOORS}, the layers whose floor is
  * seam rock opening onto the layer below, so the way down from a town there is straight under it. Ways placed by other
  * mods come through Exile Core's {@link Descents} (#2764): the Outlands' burrows (Exile Wilderness) and the Descent
- * under the Foundry (Exile Frontier). Others join by {@link #register}: a hub's lift (#2757); Thanok's lift when the
- * Mines are built (#2267); the Rising's hatch when its crossing is (#1576).
+ * under the Foundry (Exile Frontier), and the ways marked once when built or opened through Core's {@code KnownWays}
+ * (#2772): Thanok's lift when the Mines generate (#2267), the Rising's hatch once it opens from above (#1576). Others
+ * join by {@link #register}: a hub's lift (#2757).
  *
  * <p>The guide sells the way that costs least to reach ({@link Way#cost}, #2779): the walk across the ground plus
  * {@link #DIG_COST} for each block a way leaves you to dig down by hand ({@link Way#dig}). A made way (a lift, a burrow,

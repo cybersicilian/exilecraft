@@ -9650,3 +9650,15 @@ Agent defaults, 2026-12-08 (follow-up of #2798 and #2814; rules in exile-rules `
    animal took it (`FeedWatch`). Non-food items (leads, saddles, name tags, buckets) never count. Creative players'
    stacks never shrink, so only vanilla's rule counts for them. Only `Animal` mobs carry a body load.
 4. **No cure item yet** (issue part 4 is not in its done-when); `GrazeDose.set` stays the hook.
+
+## Built ways down are marked once in Core (#2772)
+
+1. **One index for ways fixed when built.** Thanok's lift and the Rising's hatch don't move once they exist, so
+   neither gets its own `Descents.Source`: the placer calls `KnownWays.mark(new Descents.Way(kind, dim, at))` (Exile
+   Core, `world/structure/KnownWays`, safe from worldgen threads), and `Descents` answers the marked ways as a
+   built-in source. Ways that move or close on a state (the Descent's seal, burrows) keep their own sources.
+   `KnownWays.forget` drops one that closes.
+2. **Reach 3,000 blocks**, the burrows' reach: a guide knows a built way within about a ring's width, in its layer.
+3. **The hatch is marked only when it first opens from above.** `RisingWay.openedFromAbove()` (Exile Wilderness,
+   `world/cannon`) is the call the Rising's crossing (#1576) makes; the slip leads onto the tompion's dais at the
+   bore's foot (0, y −55, 9,876). Until the crossing exists, nothing calls it and no guide sells the hatch.

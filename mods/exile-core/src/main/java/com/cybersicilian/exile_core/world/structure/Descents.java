@@ -27,7 +27,8 @@ public final class Descents {
         List<Way> near(ServerLevel level, BlockPos from);
     }
 
-    private static final List<Source> SOURCES = new CopyOnWriteArrayList<>();
+    /** Built in: the ways marked once when built or opened ({@link KnownWays}, #2772). */
+    private static final List<Source> SOURCES = new CopyOnWriteArrayList<>(List.of(KnownWays::near));
 
     private Descents() {
     }

@@ -17,6 +17,7 @@ import com.cybersicilian.exile_commons.world.Resettle;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.world.structure.Descents;
+import com.cybersicilian.exile_core.world.structure.KnownWays;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -168,6 +169,31 @@ public final class DelveGameTest {
         h.assertTrue(way.map(WaysDown.Way::kind).equals(Optional.of("test_near")), "the nearest placed way was not sold: " + way);
         Optional<String> other = WaysDown.nearest(h.getLevel(), new BlockPos(40_000, marker + 1, 40_000)).map(WaysDown.Way::kind);
         h.assertFalse(other.filter(k -> k.startsWith("test_")).isPresent(), "a source answered where it places nothing: " + other);
+        h.succeed();
+    }
+
+    /**
+     * #2772: Thanok's lift and the Rising's hatch, marked once when built or opened ({@code KnownWays}), are sold by a
+     * guide near each, and not past their reach. Far off the globe, so the world's own ways don't answer.
+     */
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aBuiltLiftAndAnOpenedHatchAreSold(GameTestHelper h) {
+        ResourceLocation dim = h.getLevel().dimension().location();
+        int off = h.getLevel().getRandom().nextInt(1_000);
+        Descents.Way lift = new Descents.Way("thanok_lift", dim, new BlockPos(70_000 + off, 90, 70_000));
+        Descents.Way hatch = new Descents.Way("rising", dim, new BlockPos(70_000 + off, -55, 80_000));
+        KnownWays.mark(lift);
+        KnownWays.mark(hatch);
+        KnownWays.mark(lift);
+        Optional<String> atMines = WaysDown.nearest(h.getLevel(), lift.at().offset(200, 0, 0)).map(WaysDown.Way::kind);
+        Optional<String> atPole = WaysDown.nearest(h.getLevel(), hatch.at().offset(0, 120, -300)).map(WaysDown.Way::kind);
+        Optional<WaysDown.Way> between = WaysDown.nearest(h.getLevel(), new BlockPos(70_000 + off, 64, 75_000));
+        KnownWays.forget(h.getLevel().getServer(), lift);
+        KnownWays.forget(h.getLevel().getServer(), hatch);
+        h.assertTrue(atMines.equals(Optional.of("thanok_lift")), "a guide near the Mines did not sell the lift: " + atMines);
+        h.assertTrue(atPole.equals(Optional.of("rising")), "a guide near the south pole did not sell the hatch: " + atPole);
+        h.assertFalse(between.map(WaysDown.Way::kind).filter(k -> k.equals("thanok_lift") || k.equals("rising")).isPresent(),
+                "a way 5,000 blocks off, past KnownWays' reach, was sold: " + between);
         h.succeed();
     }
 
