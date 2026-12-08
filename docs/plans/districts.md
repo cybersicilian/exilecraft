@@ -147,7 +147,7 @@ The pit is the riskiest piece: mobs digging, ramps placed by a mob, fluids, cave
 | D6 | **Commercial** | The market and merchants gather in the commercial district | Commons `DayPlan` market leash; merchant and caravan pitch spot | GameTest: at market phase townsfolk stand in the district, not the square | S |
 | D7 | **Pasture** | Herders keep, breed and shear livestock | rules `PasturePlan`; herd job | GameTest: a fenced pasture with four sheep is sheared and breeds to the head count | M |
 | D8 | **Residential** | Houses go up as the town needs bedrooms | Commons migration reads lots; builders raise #1925 templates | Blocked on #1925. GameTest: a town short a bedroom raises a house in its district and a newcomer moves in | L |
-| D9 | **Workshop quarter** | Workshops go up where the chain shows a gap | Chain readout (#753) and #1925 templates | Code in place, uncompiled (2026-12-08): `role/growth/Fittings`, `WorkshopGameTest` | M |
+| D9 | **Workshop quarter** | Workshops go up where the chain shows a gap | Chain readout (#753) and #1925 templates | Code in place, uncompiled (2026-12-08): `role/growth/Fittings`, `WorkshopGameTest`; generated settlements' workshops get the same fittings, lids chalked at founding (#2750) | M |
 | D10 | **Unloaded yield** | Districts keep producing while nobody is near | Commons day report; later the simulation | JUnit: a woodlot's unloaded yield never passes its tree count | S |
 
 D11, the wider cut of abstract output (§9), is filed beside these.

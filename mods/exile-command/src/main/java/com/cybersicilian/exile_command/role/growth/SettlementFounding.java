@@ -130,6 +130,7 @@ public final class SettlementFounding {
             Optional<Blueprint.Variant> v = bp.flatMap(b -> b.variant(p.variant));
             if (v.isEmpty()) continue;
             book.standing(town, bp.get(), v.get(), p.origin, p.rotation);
+            v.get().stage(0).ifPresent(st -> Fittings.chalk(level, bp.get(), v.get(), st, p.origin, p.rotation));   // its workshop's crates (#2750)
             trades.addAll(bp.get().trades());
             v.get().stage(0).ifPresent(st -> {
                 for (Blueprint.Point pt : st.points()) {

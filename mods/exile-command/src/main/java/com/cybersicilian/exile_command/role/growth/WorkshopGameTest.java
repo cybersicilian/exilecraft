@@ -2,6 +2,7 @@ package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile.rules.district.Districts;
+import com.cybersicilian.exile.rules.growth.VillageGrowth;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.compat.CoreWork;
@@ -20,7 +21,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -139,6 +142,46 @@ public final class WorkshopGameTest {
                 h.fail("the smith should hold the smithy's station");
             }
         });
+    }
+
+    /**
+     * A settlement laid out at generation (#2750): its smithy's piece sets the vise and both crates by the work spot as
+     * it sets the template, and founding the town chalks the in crate for iron ({@link SettlementFounding} makes the same
+     * {@link Fittings#chalk} call; Commons' founding itself is not needed to see it).
+     */
+    @GameTest(template = "field", timeoutTicks = 100, batch = "growth_workshop")
+    public static void aGeneratedSmithyHasItsViseAndBothCratesAndItsInCrateChalkedForIron(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        Optional<Smithy> found = smithy(level);
+        if (found.isEmpty()) {
+            h.fail("no converted workshop housing the smith whose first stage loads and takes a fitting");
+            return;
+        }
+        Smithy smithy = found.get();
+        int side = Math.max(smithy.stage().size().getX(), smithy.stage().size().getZ()) + 2;
+        for (int x = X0 - 1; x <= X0 + side; x++) {   // flat ground open at y 2, as TownPlan lays a lot on it
+            for (int z = Z0 - 1; z <= Z0 + side; z++) {
+                for (int y = -2; y <= 16; y++) h.setBlock(x, y, z, y <= 1 ? (y == 1 ? Blocks.DIRT : Blocks.STONE) : Blocks.AIR);
+            }
+        }
+        BlockPos origin = h.absolutePos(new BlockPos(X0, 2 + smithy.stage().ground(), Z0));
+        TownPlan.Lot lot = new TownPlan.Lot(smithy.blueprint().id(), smithy.variant().name(), smithy.stage(), origin,
+                Rotation.CLOCKWISE_90, VillageGrowth.Tier.CORE);
+        SettlementPiece piece = new SettlementPiece(lot, false, ExileCommand.id("test/layout"), Settlements.Size.HAMLET, false);
+        piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.random,
+                piece.getBoundingBox(), new ChunkPos(origin), origin);
+        Fittings.chalk(level, smithy.blueprint(), smithy.variant(), smithy.stage(), origin, Rotation.CLOCKWISE_90);
+
+        Fittings.Fit fit = smithy.plan().fits().get(0);
+        BlockPos station = StageSteps.place(origin, Rotation.CLOCKWISE_90, smithy.stage().size(), fit.station());
+        BlockPos in = StageSteps.place(origin, Rotation.CLOCKWISE_90, smithy.stage().size(), fit.in());
+        BlockPos out = StageSteps.place(origin, Rotation.CLOCKWISE_90, smithy.stage().size(), fit.out());
+        h.assertTrue(CoreWork.stationSkill(level, station).filter("smithing"::equals).isPresent(),
+                "the generated smithy should have its smithing station (the bench vise) by its work spot at " + station);
+        h.assertTrue(CoreWork.isInCrate(level, in), "the generated smithy should have an in Work Crate at " + in);
+        h.assertTrue(CoreWork.isOutCrate(level, out), "the generated smithy should have an out Work Crate at " + out);
+        h.assertTrue(WorkCrates.sample(level, in).is(Items.IRON_INGOT), "the generated smithy's in crate should be chalked for iron");
+        h.succeed();
     }
 
     /** The smallest workshop (fewest blocks in its first stage) housing the smith whose first stage takes a fitting. */

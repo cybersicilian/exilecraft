@@ -19,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
@@ -35,14 +36,21 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * block there and it lies inside the footprint at or above the first open level, and it has a floor when a stage sets a
  * solid block under it or it stands on the levelled ground. The work spot itself stays open (the worker stands there).
  * A work spot with no room for a station and two crates gets no fitting, and the trade keeps its daily figure.
+ *
+ * <p>A settlement laid out at generation gets the same fittings (#2750): {@code SettlementPiece} sets the plan's
+ * {@link Plan#raised} steps straight after its template, and {@code SettlementFounding} chalks the crates when it founds
+ * the town (a lid sample is an item display, which needs the loaded world).
  */
 public final class Fittings {
     /** One fitting in plan coordinates: the station, its in and out crates, the in crate's sample, and the out crate's order (#2749). */
     public record Fit(BlockPos station, BlockPos in, BlockPos out, Item sample, Optional<Item> order) {
     }
 
-    /** A stage's steps with its fittings appended, and the fittings. */
-    public record Plan(StageSteps.Steps steps, List<Fit> fits) {
+    /**
+     * A stage's steps with its fittings appended, the fittings, and the steps the fittings add (in plan coordinates), which
+     * a settlement laid out at generation sets straight after its template (#2750).
+     */
+    public record Plan(StageSteps.Steps steps, List<Fit> fits, List<StageSteps.Step> raised) {
     }
 
     private static final Direction[] AROUND = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
@@ -68,10 +76,10 @@ public final class Fittings {
     }
 
     private static Plan fitted(ServerLevel level, Blueprint bp, Blueprint.Variant v, Blueprint.Stage st, StageSteps.Steps base) {
-        if (st.n() != 0 || !CoreWork.loaded()) return new Plan(base, List.of());
+        if (st.n() != 0 || !CoreWork.loaded()) return new Plan(base, List.of(), List.of());
         Optional<BlockState> inCrate = CoreWork.crate(true), outCrate = CoreWork.crate(false);
         Optional<BlockPos> work = workSpot(st);
-        if (inCrate.isEmpty() || outCrate.isEmpty() || work.isEmpty()) return new Plan(base, List.of());
+        if (inCrate.isEmpty() || outCrate.isEmpty() || work.isEmpty()) return new Plan(base, List.of(), List.of());
         Ground g = Ground.of(level, v, st);
         List<StageSteps.Step> extra = new ArrayList<>();
         List<Fit> fits = new ArrayList<>();
@@ -97,12 +105,12 @@ public final class Fittings {
             taken.add(got.out());
             fits.add(got);
         }
-        if (extra.isEmpty()) return new Plan(base, List.of());
+        if (extra.isEmpty()) return new Plan(base, List.of(), List.of());
         List<StageSteps.Step> steps = new ArrayList<>(base.steps());
         steps.addAll(extra);
         Map<Item, Integer> cost = new LinkedHashMap<>(base.cost());
         for (StageSteps.Step s : extra) if (s.cost() != Items.AIR) cost.merge(s.cost(), 1, Integer::sum);
-        return new Plan(new StageSteps.Steps(List.copyOf(steps), Map.copyOf(cost)), List.copyOf(fits));
+        return new Plan(new StageSteps.Steps(List.copyOf(steps), Map.copyOf(cost)), List.copyOf(fits), List.copyOf(extra));
     }
 
     /** The stage's work spot: its first {@code work} point, else its first other work point (the furnace marker). */
@@ -152,14 +160,22 @@ public final class Fittings {
      * not raise is passed over.
      */
     static void chalk(ServerLevel level, TownBuilds.Site site, BuildWork.Job job) {
-        Optional<Plan> p = plan(level, job.blueprint(), job.variant(), job.stage());
-        Optional<Blueprint.Stage> first = job.variant().stage(0);
+        chalk(level, job.blueprint(), job.variant(), job.stage(), site.origin, site.rotation);
+    }
+
+    /**
+     * Chalks the fittings of {@code st} standing at {@code origin} turned by {@code rotation}: a raised stage's, or a
+     * settlement building's when its town is founded (#2750). Crates in chunks not loaded are passed over.
+     */
+    static void chalk(ServerLevel level, Blueprint bp, Blueprint.Variant v, Blueprint.Stage st, BlockPos origin, Rotation rotation) {
+        Optional<Plan> p = plan(level, bp, v, st);
+        Optional<Blueprint.Stage> first = v.stage(0);
         if (p.isEmpty() || first.isEmpty()) return;
         for (Fit f : p.get().fits()) {
-            BlockPos in = StageSteps.place(site.origin, site.rotation, first.get().size(), f.in());
+            BlockPos in = StageSteps.place(origin, rotation, first.get().size(), f.in());
             if (level.isLoaded(in)) CoreWork.chalk(level, in, new ItemStack(f.sample()));
             if (f.order().isEmpty()) continue;
-            BlockPos out = StageSteps.place(site.origin, site.rotation, first.get().size(), f.out());
+            BlockPos out = StageSteps.place(origin, rotation, first.get().size(), f.out());
             if (level.isLoaded(out)) CoreWork.chalk(level, out, new ItemStack(f.order().get()));
         }
     }

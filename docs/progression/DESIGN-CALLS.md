@@ -8977,3 +8977,17 @@ Ian kept catchable sky critters by card (2026-12-07); these are the defaults tak
    packet set back in the same slot (an emptied packet is used up, as by hand). A parent the hub could not plant and
    the stored harvest go into the chests loose (`HubStores.store`), not back into a packet. Why: putting things into
    a holder in a chest is a second verb (folding), and the player's own pickup folds them when they take them.
+
+## Settlement workshop fittings (#2750)
+
+(2026-12-08, agent defaults; follows #2451 and #2749)
+
+1. **A generated workshop gets exactly the fittings a raised one would.** `SettlementPiece.postProcess` sets the
+   `Fittings.plan` steps for the building's first stage (`Plan.raised`: the station where the building has none, then the
+   in and out Work Crates) straight after its template, turned as the template is. Why: one plan, so a hamlet's smithy and
+   a grown town's smithy are the same building; nothing is paid, as nothing in a generated settlement is.
+2. **The lids are chalked when the town is founded, not at generation.** A crate's sample is an item display on its lid
+   (Core `Worktop`), which needs the loaded world, so `SettlementFounding` makes the same `Fittings.chalk` call a finished
+   stage makes, for every building it records. Why: no block-entity or entity writing in a world-generation region, and no
+   second chalking path. A crate whose chunk is not loaded at founding is passed over, as a raised stage's is; it is
+   chalked by hand like any crate.

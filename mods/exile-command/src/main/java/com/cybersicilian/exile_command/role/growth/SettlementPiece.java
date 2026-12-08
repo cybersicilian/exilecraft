@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -123,7 +124,21 @@ public final class SettlementPiece extends StructurePiece {
                 .addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
         BlockPos at = StageSteps.place(origin, rotation, size, BlockPos.ZERO);
         template.get().placeInWorld(level, at, at, settings, random, Block.UPDATE_CLIENTS);
+        fittings(level, chunkBox);
         if (hall) ledger(level, chunkBox);
+    }
+
+    /**
+     * A workshop's fittings (#2750): the station and in and out Work Crates a town's builders add by its work spot
+     * ({@link Fittings}), set as the template is; their lids are chalked when the town is founded ({@link SettlementFounding}).
+     */
+    void fittings(WorldGenLevel level, BoundingBox chunkBox) {
+        Blueprints.INSTANCE.get(blueprint).ifPresent(bp -> bp.variant(variant).ifPresent(v -> v.stage(0)
+                .flatMap(st -> Fittings.plan(level.getLevel(), bp, v, st)).ifPresent(p -> {
+                    for (StageSteps.Step s : StageSteps.turned(new StageSteps.Steps(p.raised(), Map.of()), origin, rotation, size)) {
+                        if (chunkBox.isInside(s.rel())) level.setBlock(s.rel(), s.state(), 2);
+                    }
+                })));
     }
 
     /** Cuts the earth standing over the floor and fills the hollows under it, column by column in this chunk. */
