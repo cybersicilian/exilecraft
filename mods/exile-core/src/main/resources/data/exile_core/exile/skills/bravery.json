@@ -13,7 +13,7 @@
     {
       "stat": "bravery.shake_pale_edge",
       "at99": 0.7,
-      "text": "less shake and pale edge in a fight",
+      "text": "less shake, blur and muffle in a fight",
       "kind": "custom"
     },
     {
@@ -37,11 +37,11 @@
     },
     {
       "level": 70,
-      "text": "Clear Eyes: a fight no longer pales the whole screen, only its edge"
+      "text": "Clear Eyes: a fight no longer blurs or greys your view"
     },
     {
       "level": 99,
-      "text": "Fearless: a fight never shakes your view or pales its edge"
+      "text": "Fearless: a fight never shakes, blurs or muffles you"
     }
   ],
   "branches": [

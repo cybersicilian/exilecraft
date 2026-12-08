@@ -57,8 +57,9 @@ public final class HudPlate {
     static final ResourceLocation LAYER = id("plate");
     /**
      * First Aid New's own body overlay: the plate's figure reads the same damage model, so it would be a second one.
-     * Its status layer ({@code firstaid:status_overlay}) stays for its vignettes and bars; its words are taken out by
-     * a compat mixin ({@code mixin/compat/firstaid}) and its countdown and medicines are drawn on the figure (#283).
+     * Its status layer ({@code firstaid:status_overlay}) draws only the rescuer's prompt: its words and overlays are
+     * taken out by compat mixins ({@code mixin/compat/firstaid}) and its countdown and medicines are drawn on the
+     * figure (#283).
      */
     static final ResourceLocation FIRST_AID_FIGURE = ResourceLocation.fromNamespaceAndPath("firstaid", "hud_overlay");
     /** What the crown replaces, the mount's hearts and jump meter included ({@link #mount}, {@link #jump}). */

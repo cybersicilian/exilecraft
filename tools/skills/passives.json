@@ -200,7 +200,7 @@
    {
     "stat": "bravery.shake_pale_edge",
     "at99": 0.7,
-    "text": "less shake and pale edge in a fight",
+    "text": "less shake, blur and muffle in a fight",
     "kind": "custom"
    },
    {
