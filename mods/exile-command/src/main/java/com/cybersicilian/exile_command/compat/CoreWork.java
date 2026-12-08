@@ -175,6 +175,21 @@ public final class CoreWork {
         return true;
     }
 
+    /**
+     * Readies the station at {@code pos} for the order chalked on its out crate (#2800): a grid station (a stump, the
+     * prep table) inlays the cells the order's recipe needs, preferring one made from the in crate's {@code sample}
+     * alone. False when nothing changed (no grid there, it already fits, or the recipe is past its cap).
+     */
+    public static boolean readyFor(ServerLevel level, BlockPos pos, ItemStack order, ItemStack sample) {
+        return loaded() && level.getBlockEntity(pos) instanceof com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity grid
+                && grid.inlayFor(order, sample);
+    }
+
+    /** Whether the station at {@code pos} would work toward its order: any next step but a refusal. */
+    public static boolean takesOrder(ServerLevel level, BlockPos pos) {
+        return loaded() && Workables.at(level, pos).map(w -> !(w.next(level, pos) instanceof Step.Blocked)).orElse(false);
+    }
+
     /** Whether the block is a Work Crate chalked "in" (a squad's supply crate, #1049); the client asks it too. */
     public static boolean isInCrate(BlockGetter level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);

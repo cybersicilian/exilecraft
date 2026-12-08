@@ -178,6 +178,19 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     /** Whether any cell beyond the starting 2x2 has been inlaid. */
     public boolean upgraded() { return cells != start; }
 
+    /**
+     * A town readies the station for a worker's order (#2800): inlays, free, the fewest cells a recipe for {@code order}
+     * needs, preferring one made from {@code from} alone ({@link StumpWork#inlaidFor}). True when it inlaid any.
+     */
+    public boolean inlayFor(ItemStack order, ItemStack from) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return false;
+        long bits = work.inlaidFor(server, order, from);
+        if (bits == cells) return false;
+        cells = bits;
+        changed();
+        return true;
+    }
+
     public boolean owns(int row, int col) {
         if (kind.tray()) return row >= 0 && col >= 0 && col < size && row * size + col < places();
         return grid().owns(row, col) && CraftGrid.ringOf(row, col) <= tierRing();

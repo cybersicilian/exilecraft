@@ -9079,3 +9079,57 @@ Core `chemistry/HydroactiveMetals`, data `exile/hydroactive/alkali.json`).
    `hydroactive-metals` sits at Act 0 to say the rule is ungated.
 6. **Not done here:** storing the metal under oil (a jar of kerosene that keeps it safe even in water), and a GameTest
    of the rain case (rain is a weather call in a shared GameTest level; the rule's rain chance is unit-tested).
+
+## Single-kind perk slots (#265)
+
+1. **Curios slot types, not an Exile Core attachment.** The ammo slots already are Curios slot types grown by a
+   transient slot modifier from perks (`CuriosAmmo`), and the inventory's accessory column already shows every visible
+   slot type with its own icon, so the ore bag and the hod reuse both: size 0 in data, opened by a modifier
+   (`compat/curios/CuriosKindSlots`), shown beside the other worn slots, and filled only from `#curios:<slot>`.
+2. **Counts from the existing perk grants.** A node opens slots with `"grants": {"kind_slot.<slot>": n}` in its skill
+   table, the same mechanism as Tailoring's `inventory.rows` and Joinery's `hand_grid.ring`; at most a row (9) of one
+   kind (exile-rules `SingleKind`).
+3. **Which perks (Skills and perks tab's call, taken by sensible default).** Exploration's **Core Samples** (Surveyor,
+   level 40) opens one ore bag slot: the surveyor who reads the veins carries samples. Construction's **Rubble Fill**
+   (Mason, level 5) and **Dry Stone** (Mason, level 15) open one hod slot each: the mason carries stone. No new nodes,
+   so the branches' seven-step ladder and perk budget are unchanged; each node's text and how-line name the slot.
+4. **What each takes.** Ore bag: `#c:ores` and `#c:raw_materials`. Hod: planks, logs, stone and cobblestone, stone
+   bricks, bricks and mud bricks, terracotta, glass, wool, sand, gravel, dirt, clay, concrete, sandstone, slabs, stairs
+   and walls. Neither holds `#exile_core:storable_blocks` exceptions on purpose; carrying blocks is carried inventory,
+   so the stockpile rule is untouched.
+5. **On Ian's only-these slot list.** The two kinds join `Accessories.PLAYER_SLOTS` and `APART` (through
+   `SingleKind.SLOTS`), so players keep them and the accessory pool never takes ore or blocks as accessories.
+6. **Pickups top up, as ammo does.** Picked-up items go into a kind slot already holding the same item before the bag;
+   an empty slot never fills itself (`Ammo.room`).
+7. **Icons are placeholders:** vanilla's quartz (ore bag) and ingot (hod, a brick) empty-slot silhouettes until drawn
+   ones follow docs/sprite-style.md.
+
+## Cook's order and the Inuit prep house (#2800)
+
+Agent defaults, 2026-12-08 (follow-up of #2749 and #2754; `role/growth/Fittings`, Exile Core `crafting/StumpWork`).
+
+1. **Bread stays the cook's order; the oven was not the blocker.** `exile/kitchen_recipes/vanilla.json` (bread
+   `"needs": ["oven"]`) is the Cook's Table workshop's list, not the prep table's. The prep table makes grid recipes
+   (`exile/stations/prep_table.json` claims every `cooked`-tier dish, and bread is `cooked`), so vanilla's three-wheat
+   bread is its own, as R11 keeps that route. What refused it is the grid: a fresh prep table owns the starting 2x2,
+   and bread's row of three does not fit, so `StumpWork.next` answered `Blocked` and the cook never worked. Wheat to
+   bread is the cook's one plain verb from one crate sample; no 2x2 single-ingredient dish exists to swap in.
+2. **A town's fitted station comes ready for its order.** When `Fittings.chalk` chalks the order on the out crate (a
+   raised stage, or a generated town's founding), `CoreWork.readyFor` asks a grid station to inlay, free, the fewest
+   cells the order's recipe needs (`CraftingStumpBlockEntity.inlayFor`, `StumpWork.inlaidFor`): the shaped recipe's
+   rectangle at the grid's corner, or cells nearest the corner for a shapeless one, never past the station's cap,
+   preferring a recipe made from the in crate's sample alone. For bread that is one ring-3 cell. General: any later
+   fitting with a grid station and an order gets the same. Why not order something else or add an oven: either
+   changes the cook's verb to fit a gap the town itself would have filled (the builders paid for the kitchen).
+3. **The inlaid cell travels with the block.** A player who breaks a town's prep table takes the one ring-3 cell
+   (three garnet coins' worth) with it, as any inlaid stump does. Accepted as small; protecting town stations is
+   separate.
+4. **The Inuit food prep house gets a work spot at (4, 1, 5) in plan coordinates** (`trades.json` `work_spots`
+   `inuits/foodprephouse/a_0`; his first stage marked none). The cook stands in the south of the 4 by 4 floor with the
+   stage-1 fire pit (4, 1, 6) at their back; `Fittings.place` sets the prep table north of them at (4, 1, 4), the in
+   crate at (4, 1, 3) and the out crate at (3, 1, 4). Kept clear: the bed point (3, 1, 2), the stores' side (2, 1, 3)
+   and (2, 1, 4) in front of the two chests, both crafting stumps' fronts, and the door's way in at (6, 1, 3) and
+   (6, 1, 4). This overrides #2754's call 3 (the house without a spot): the earlier spots tried sat on the bed point.
+5. **The WorkshopGameTest kitchen cases take whichever kitchen is smallest**, now likely the Inuit house rather than the
+   Seljuk kitchen; both assert the station takes its order (`CoreWork.takesOrder`: not a refusal), and the raised case
+   still waits for real work (`workedToday`).

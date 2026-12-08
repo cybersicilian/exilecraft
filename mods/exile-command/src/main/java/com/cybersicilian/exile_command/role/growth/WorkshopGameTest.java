@@ -38,7 +38,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * and all, from the barrels; the in crate is chalked with iron; a hauler stocks it from the stores; and a smith takes the
  * vise as their own trade's station and does real work there ({@code TradeStations}). Runs in its own batch: the smithy
  * stands past the field template. The cook's kitchen (#2754) goes the same way: its prep table is chalked for wheat in
- * and bread out, and the cook works it.
+ * and bread out, comes inlaid for bread's row of three (#2800), and the cook works it.
  */
 @GameTestHolder(ExileCommand.MODID)
 @PrefixGameTestTemplate(false)
@@ -61,9 +61,10 @@ public final class WorkshopGameTest {
     }
 
     /**
-     * The cook's kitchen (#2754): the converted kitchen whose work spot has room (the Seljuk kitchen, re-marked on open
-     * floor) is raised with its prep table and both crates, the in crate chalked for wheat and the out crate for bread
-     * (#2749), and the cook does real work at the prep table.
+     * The cook's kitchen (#2754): the smallest converted kitchen whose work spot has room (the Inuit food prep house or
+     * the Seljuk kitchen, both re-marked on open floor, #2800) is raised with its prep table and both crates, the in crate
+     * chalked for wheat and the out crate for bread (#2749); the prep table comes inlaid for bread's row of three, so the
+     * cook does real work there from the crates alone.
      */
     @GameTest(template = "field", timeoutTicks = 16000, batch = "growth_workshop")
     public static void aTownLackingAKitchenRaisesOneFittedWithAPrepTableAndACookWorksIt(GameTestHelper h) {
@@ -157,6 +158,7 @@ public final class WorkshopGameTest {
             if (!WorkCrates.sample(level, in).is(goods)) h.fail("the station's in crate should be chalked for " + goods);
             fit.order().ifPresent(o -> {
                 if (!WorkCrates.sample(level, out).is(o)) h.fail("the station's out crate should be chalked with its order, " + o);
+                if (!CoreWork.takesOrder(level, station)) h.fail("the station should take its order, " + o + ", not refuse it");
             });
             if (worker[0] == null) {   // the tradesperson comes once the workshop stands, so their first look finds it
                 worker[0] = h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 6));
@@ -179,7 +181,10 @@ public final class WorkshopGameTest {
         generated(h, SMITH, "smithing", Items.IRON_INGOT, 12);
     }
 
-    /** A generated kitchen (#2754): its prep table and both crates stand by the work spot, chalked wheat in and bread out. */
+    /**
+     * A generated kitchen (#2754): its prep table and both crates stand by the work spot, chalked wheat in and bread out,
+     * and the prep table takes the order (#2800: inlaid for bread's row of three, so it asks for wheat, not refuses).
+     */
     @GameTest(template = "field", timeoutTicks = 100, batch = "growth_workshop")
     public static void aGeneratedKitchenHasItsPrepTableAndBothCratesChalkedWheatInAndBreadOut(GameTestHelper h) {
         generated(h, COOK, "cooking", Items.WHEAT, 16);
@@ -217,8 +222,10 @@ public final class WorkshopGameTest {
         h.assertTrue(CoreWork.isInCrate(level, in), "the generated workshop should have an in Work Crate at " + in);
         h.assertTrue(CoreWork.isOutCrate(level, out), "the generated workshop should have an out Work Crate at " + out);
         h.assertTrue(WorkCrates.sample(level, in).is(sample), "the generated workshop's in crate should be chalked for " + sample);
-        fit.order().ifPresent(o -> h.assertTrue(WorkCrates.sample(level, out).is(o),
-                "the generated workshop's out crate should be chalked with its order, " + o));
+        fit.order().ifPresent(o -> {
+            h.assertTrue(WorkCrates.sample(level, out).is(o), "the generated workshop's out crate should be chalked with its order, " + o);
+            h.assertTrue(CoreWork.takesOrder(level, station), "the generated workshop's station should take its order, " + o + ", not refuse it");
+        });
         h.succeed();
     }
 

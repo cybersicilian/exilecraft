@@ -156,8 +156,8 @@ public final class Fittings {
 
     /**
      * After a stage stands: chalks the sample on each fitting's in crate that has none, so haulers stock it, and its
-     * order on the out crate when it names one (#2749), so the station knows what to make. A crate the builders could
-     * not raise is passed over.
+     * order on the out crate when it names one (#2749), so the station knows what to make, and readies the station for
+     * that order (#2800: a grid station gets the cells its recipe needs). A crate the builders could not raise is passed over.
      */
     static void chalk(ServerLevel level, TownBuilds.Site site, BuildWork.Job job) {
         chalk(level, job.blueprint(), job.variant(), job.stage(), site.origin, site.rotation);
@@ -177,6 +177,9 @@ public final class Fittings {
             if (f.order().isEmpty()) continue;
             BlockPos out = StageSteps.place(origin, rotation, first.get().size(), f.out());
             if (level.isLoaded(out)) CoreWork.chalk(level, out, new ItemStack(f.order().get()));
+            // the station comes ready for its order (#2800): a prep table gets the cell bread's row of three needs
+            BlockPos station = StageSteps.place(origin, rotation, first.get().size(), f.station());
+            if (level.isLoaded(station)) CoreWork.readyFor(level, station, new ItemStack(f.order().get()), new ItemStack(f.sample()));
         }
     }
 

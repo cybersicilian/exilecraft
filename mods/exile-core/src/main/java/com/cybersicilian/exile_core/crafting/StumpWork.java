@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import org.joml.Vector3f;
 
 /**
@@ -92,6 +94,44 @@ final class StumpWork {
             if (!found) return false;
         }
         return true;
+    }
+
+    /**
+     * The grid's cells once a town has readied the station for {@code order} (#2800): the fewest cells inlaid so a recipe
+     * making it that this station may make fits, one whose every ingredient {@code from} (the in crate's sample) is
+     * preferred. A shaped recipe gets its w x h rectangle at the grid's corner (bread's row of three on the starting 2x2
+     * is one cell more), a shapeless one cells nearest the corner until each ingredient has one. Nothing past the
+     * station's cap is inlaid, and a grid the recipe already fits is left as it is.
+     */
+    long inlaidFor(ServerLevel level, ItemStack order, ItemStack from) {
+        CraftGrid g = stump.grid();
+        if (order.isEmpty() || stump.kind().tray()) return g.bits();
+        CraftingRecipe best = null;
+        int bestRank = -1;
+        for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+            if (!ItemStack.isSameItem(h.value().getResultItem(level.registryAccess()), order)) continue;
+            if (!StationAssignments.INSTANCE.allows(stump.station(), h, level.registryAccess())) continue;
+            boolean fromSample = !from.isEmpty() && RecipeRack.ingredients(h.value()).stream().allMatch(i -> i.test(from));
+            int rank = (fromSample ? 2 : 0) + (StationAssignments.INSTANCE.owns(stump.station(), h, level.registryAccess()) ? 1 : 0);
+            if (rank > bestRank) {
+                best = h.value();
+                bestRank = rank;
+            }
+        }
+        if (best == null || RecipeRack.layout(best, stump) != null) return g.bits();
+        if (best instanceof ShapedRecipe shaped) {
+            // row by row from the corner: each new cell touches one owned before it
+            for (int r = 0; r < shaped.getHeight(); r++) for (int c = 0; c < shaped.getWidth(); c++) g.buy(r, c);
+        } else {
+            int n = RecipeRack.ingredients(best).size();
+            while (g.size() < n) {
+                List<int[]> next = g.buyable();
+                if (next.isEmpty()) break;
+                int[] cell = next.stream().min(java.util.Comparator.comparingInt((int[] p) -> CraftGrid.ringOf(p[0], p[1]))).orElseThrow();
+                g.buy(cell[0], cell[1]);
+            }
+        }
+        return g.bits();
     }
 
     Step next() {

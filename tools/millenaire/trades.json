@@ -74,7 +74,8 @@
     "mayan": ["starwatch"]
   },
   "work_spots": {
-    "_comment": "Stage work spots we re-mark ('style/building/variant_stage': [x, y, z] in plan coordinates; plans.work_spot moves the first work point there, or adds one). Where his marker is boxed in, the trade's fitting (role/growth/Fittings: a station and two Work Crates by the spot) finds no room. Seljuk kitchen: his spot sits in the aisle between the hearth's campfires and the counter; ours stands in the kitchen's open floor, west of the stall, so the prep table goes north of it and its crates north and west (DESIGN-CALLS 'Cook's prep-table spot (#2754)').",
-    "seljuk/kitchen/a_0": [10, 1, 13]
+    "_comment": "Stage work spots we re-mark ('style/building/variant_stage': [x, y, z] in plan coordinates; plans.work_spot moves the first work point there, or adds one). Where his marker is boxed in, the trade's fitting (role/growth/Fittings: a station and two Work Crates by the spot) finds no room. Seljuk kitchen: his spot sits in the aisle between the hearth's campfires and the counter; ours stands in the kitchen's open floor, west of the stall, so the prep table goes north of it and its crates north and west (DESIGN-CALLS 'Cook's prep-table spot (#2754)'). Inuit food prep house: his first stage marks no work spot; ours stands in the south of the room, the stage-1 hearth at the cook's back, so the prep table goes north of it and its crates north and west, clear of the bed point, the stores' side and the door (DESIGN-CALLS 'Cook's order and the Inuit prep house (#2800)').",
+    "seljuk/kitchen/a_0": [10, 1, 13],
+    "inuits/foodprephouse/a_0": [4, 1, 5]
   }
 }
