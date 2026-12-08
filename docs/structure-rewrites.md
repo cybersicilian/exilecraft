@@ -106,10 +106,17 @@ at load ~300. What changed in `Stamp` and `stations.json`:
 Left in [#2418](https://github.com/cybersicilian/exilecraft/issues/2418): hand reworks in a data pack of the crowded
 templates the census names (smithies such as `incendium:castle/rooms/2x1/blacksmith`,
 `neovitae:mini_dungeon/armoury`; one-of-everything rooms such as `trek:overworld/common/mushroom_house`;
-`trek:overworld/rare/pillager_mansion`, `goety:dark_manor/dark_manor`). They wait on a lossless template rewriter:
-`tools/structures/nbt_write.py` writes blocks only, so an override written with it would drop the templates' chest
-loot tables, entities and typed NBT. The Incendium blacksmith, for one, is a lava forge (two blast furnaces flanking
-lava falls, six anvils, a grindstone) whose rework is a design job, best done from a look in the game. The full
+`trek:overworld/rare/pillager_mansion`, `goety:dark_manor/dark_manor`).
+
+**Hand reworks (#2621, 2026-12-07; written, not seen in a game).** `tools/structures/nbt_patch.py` reads a template
+keeping every tag's type, order and bytes and changes only the cells named; `python3 tools/structures/nbt_patch.py
+roundtrip <jar>...` re-encodes every template unchanged (1,689 templates in the Incendium, Goety, Neo Vitae and Trek
+jars: every NBT payload byte-identical). `tools/structures/station_rework.py` writes the five named reworks into
+`datapacks/exile-world/data/<mod>/structure/` from the client's jars and checks that no cell it did not name changed:
+the Incendium blacksmith and the Neo Vitae armoury each fold into one bloomery (hearth, brick shaft) with the smithy's
+anvil and tinker station; the Trek mushroom house into one kitchen counter and a crafting stump; the pillager mansion's
+kitchen run and two tool racks and the dark manor's weaving room and kitchen into one counter, set or loom table each,
+their other stations left to the runtime stamp. The other smithy and mixed-house sets in the census are next. The full
 report, definitions and tables: [structures/station-census.md](structures/station-census.md); the scripts in
 `tools/structures/station_census/` rebuild it (`collect.py` then `stations_census.py`).
 
