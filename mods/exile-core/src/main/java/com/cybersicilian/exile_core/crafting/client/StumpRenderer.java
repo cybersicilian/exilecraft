@@ -10,6 +10,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -107,7 +108,7 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         resolveSprites();
         Matrix4f m = pose.last().pose();
         if (owned != null && bare != null) {
-            VertexConsumer vc = buffers.getBuffer(RenderType.translucent());
+            VertexConsumer vc = buffers.getBuffer(Sheets.translucentCullBlockSheet());
             for (int r = 0; r < size; r++) {
                 for (int c = 0; c < size; c++) {
                     int i = (r * size + c) * 2;

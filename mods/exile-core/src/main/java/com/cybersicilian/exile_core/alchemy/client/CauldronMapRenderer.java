@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -40,7 +41,7 @@ public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldro
         AlchemistCauldronBlock.Vessel vessel = AlchemistCauldronBlock.vessel(be.getBlockState());
         // less plain water stands lower, between the hollow's floor and the brim
         float surface = vessel.level(v.water()) / 16f;
-        surface(buffers.getBuffer(RenderType.translucent()), pose.last(), look.still(), vessel.radius() / 16f, surface, tint, light);
+        surface(buffers.getBuffer(Sheets.translucentCullBlockSheet()), pose.last(), look.still(), vessel.radius() / 16f, surface, tint, light);
         if (!v.sludge()) depthCue(buffers.getBuffer(RenderType.debugQuads()), pose.last().pose(), v, vessel, surface,
                 be.getLevel().getGameTime() + partialTick);
     }

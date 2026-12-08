@@ -64,7 +64,7 @@ public final class AlchemyRegistry {
                     .requiresCorrectToolForDrops().strength(2.0f).sound(SoundType.METAL).noOcclusion());
     public static final DeferredBlock<AlchemyBenchBlock> BENCH = BLOCKS.registerBlock("alchemy_bench",
             AlchemyBenchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
-                    .strength(2.5f).sound(SoundType.WOOD));
+                    .strength(2.5f).sound(SoundType.WOOD).noOcclusion());   // a table: the floor under it still draws
 
     /** The Act 0 vessel: formed from clay, fired in the pit kiln, set over a campfire; water and basic draughts only. */
     public static final DeferredBlock<AlchemistCauldronBlock> CLAY_CAULDRON = BLOCKS.registerBlock("clay_cauldron",

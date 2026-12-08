@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -89,7 +90,7 @@ public class ClayFormingRenderer implements BlockEntityRenderer<ClayFormingBlock
         }
 
         if (working < 0) return;
-        VertexConsumer glass = buffers.getBuffer(RenderType.translucent());
+        VertexConsumer glass = buffers.getBuffer(Sheets.translucentCullBlockSheet());
         for (int y = working; y < pattern.height(); y++) {
             ghost(glass, p, clay, form.missing(pattern, y), y, y == working ? GHOST : FAINT, light);
         }

@@ -290,8 +290,9 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
     }
 
     /**
-     * Turns what the cauldron answered into a cue (no text): heating shows the heat dial, a finished brew chimes,
-     * a curdle belches dark smoke, the wrong vessel shows a ghost of the right one, no fire puffs ash under the pot,
+     * Turns what the cauldron answered into a cue (no text): heating shows the heat dial, a finished brew chimes
+     * and floats the empty vessel it bottles into over the pot, bottling or carding an unbrewed pot shows the bellows
+     * it still wants, a curdle belches dark smoke, the wrong vessel shows a ghost of the right one, no fire puffs ash under the pot,
      * and every other refusal is the plain knock. Outcomes that already make their own sound (bottled, card written)
      * show nothing more.
      */
@@ -305,7 +306,12 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                         ? p.doubleValue() / n.doubleValue() : 0.5;
                 Cue.glance(sp, pos, Cue.Gauge.HEAT, share);
             }
-            case "brewed", "card_repeated" -> Cue.done(level, pos);
+            case "brewed", "card_repeated" -> {
+                Cue.done(level, pos);
+                ItemStack vessel = vesselFor(level, pos);   // what bottles it now, floated over the pot
+                if (!vessel.isEmpty()) Cue.show(sp, pos, vessel);
+            }
+            case "nothing_brewed" -> Cue.no(sp, pos, Why.MISSING, new ItemStack(AlchemyRegistry.BELLOWS.get()));
             case "bottled", "card_written" -> {}
             case "curdled", "sludged" -> {
                 Cue.burst(level, net.minecraft.world.phys.Vec3.atCenterOf(pos).add(0, 0.5, 0), SoundEvents.MUD_BREAK, 0.7f, 0.6f,
@@ -320,6 +326,14 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             }
             default -> Cue.no(sp, pos, Why.MISSING);
         }
+    }
+
+    /** The empty vessel the pot's finished brew goes into (a glass bottle or a flask body), or empty with none brewed. */
+    private static ItemStack vesselFor(Level level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be)) return ItemStack.EMPTY;
+        BrewKind kind = be.brewKind();
+        if (kind == null) return ItemStack.EMPTY;
+        return new ItemStack(kind == BrewKind.FLASK ? AlchemyRegistry.FLASK_BODY.get() : Items.GLASS_BOTTLE);
     }
 
     @Override

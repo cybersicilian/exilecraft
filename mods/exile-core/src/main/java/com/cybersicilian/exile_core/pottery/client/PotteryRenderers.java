@@ -13,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -39,7 +40,7 @@ final class PotteryRenderers {
 
     /** A flat molten surface over the given square (block units), glowing. */
     static void molten(PoseStack pose, MultiBufferSource buffers, int argb, float x0, float z0, float x1, float z1, float y) {
-        Boxes.box(buffers.getBuffer(RenderType.translucent()), pose.last(), Boxes.sprite(Boxes.LAVA),
+        Boxes.box(buffers.getBuffer(Sheets.translucentCullBlockSheet()), pose.last(), Boxes.sprite(Boxes.LAVA),
                 x0, y - 0.01f, z0, x1, y, z1, argb, Boxes.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1 << net.minecraft.core.Direction.UP.ordinal());
     }
 
@@ -87,7 +88,7 @@ final class PotteryRenderers {
         public void render(MouldBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             if (be.empty() || be.fluid() == null) return;
             int c = Molten.colour(be.fluid()) & 0xFFFFFF;
-            Boxes.box(buffers.getBuffer(RenderType.translucent()), pose.last(), Boxes.sprite(CAST),
+            Boxes.box(buffers.getBuffer(Sheets.translucentCullBlockSheet()), pose.last(), Boxes.sprite(CAST),
                     LO, LEVEL - 0.02f, LO, HI, LEVEL - 0.01f, HI, 0xFF000000 | c, light, OverlayTexture.NO_OVERLAY,
                     1 << net.minecraft.core.Direction.UP.ordinal());
             if (be.hot()) molten(pose, buffers, ((int) (0xF0 * be.heat()) << 24) | c, LO, LO, HI, HI, LEVEL);
