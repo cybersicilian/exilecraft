@@ -22,8 +22,8 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * The quests you have taken on, pinned to the screen's top right corner (#2683, Ian 2026-12-07: "active quests should
  * show in a privileged area"). A Dusk panel, one row each: the thing wanted as an icon with how many, who asked, where
- * (the town, or the town to fetch it from), and the days left, red on the last; a gilt "?" and a lit name when you hold
- * what they want, as over the giver's head. Ready ones first, then the soonest due; past {@link #MOST} the rest are
+ * (the town, or the town to fetch it from), the job's stars ({@code Stars}, 2026-12-07) and the days left, red on the
+ * last; a gilt "?" and a lit name when you hold what they want, as over the giver's head. Ready ones first, then the soonest due; past {@link #MOST} the rest are
  * counted. The Plan's pinned list stands under it ({@link #bottom}).
  * <p>Sneak and press the Ledger key (with no player in view) to turn it: the whole panel, then only the wanted things
  * with their ready marks and days, then nothing, then whole again ({@link QuestTrackerConfig}, saved, and in the
@@ -132,8 +132,13 @@ public final class QuestTracker {
         String giver = font.plainSubstrByWidth(h.giver().getString(), right - tx - markW);
         g.drawString(font, giver, tx, ry + 1, DuskArt.opaque(h.ready() ? Dusk.GILT_HI : Dusk.TEXT), false);
         if (h.ready()) g.drawString(font, "?", right - markW + 2, ry + 1, DuskArt.opaque(Dusk.GILT_HI), false);
-        String where = font.plainSubstrByWidth(h.where().getString(), right - tx - leftW - 3);
+        String stars = com.cybersicilian.exile.rules.ask.Stars.compact(h.ask().stars());
+        int starsW = stars.isEmpty() ? 0 : font.width(stars) + 3;
+        String where = font.plainSubstrByWidth(h.where().getString(), right - tx - leftW - starsW - 3);
         g.drawString(font, where, tx, ry + 11, DuskArt.opaque(Dusk.MUTED), false);
+        if (!stars.isEmpty()) {
+            g.drawString(font, stars, right - leftW - starsW, ry + 11, DuskArt.opaque(Dusk.GILT_HI), false);
+        }
         g.drawString(font, left, right - leftW, ry + 11, DuskArt.opaque(days <= 1 ? Dusk.HEALTH : Dusk.MUTED), false);
     }
 }

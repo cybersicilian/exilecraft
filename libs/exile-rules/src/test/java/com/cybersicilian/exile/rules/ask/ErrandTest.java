@@ -9,14 +9,16 @@ import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/** Errands from shortages (#2279): Millénaire's step form compiled into asks, paid from the giver's purse. */
+/** Errands from shortages and pests (#2279): Millénaire's step form compiled into rated asks, paid from the giver's purse. */
 class ErrandTest {
     static final UUID GIVER = new UUID(1, 2), TOWN = new UUID(3, 4), NEAR = new UUID(5, 6);
 
     static Errand.Template template(Ask.Kind kind, Errand.Binding to, int minRegard, List<String> forbids) {
         return new Errand.Template("t", kind, to, 3, 2.0, 0.6, minRegard, 1.25, 5, 3, List.of(), forbids,
-                List.of("helped"), List.of("let_down"));
+                List.of("helped"), List.of("let_down"), null);
     }
+
+    static final Stars.Table STARS = Stars.Table.DEFAULT;
 
     static final Errand.Shortage GRAIN = new Errand.Shortage("grain", 0.2, 1.5, 10);
 
@@ -31,25 +33,60 @@ class ErrandTest {
     @Test
     void compilesADeliveryPaidFromThePurse() {
         Errand e = Errand.compile(template(Ask.Kind.DELIVERY, Errand.Binding.GIVER, 0, List.of()), GRAIN, GIVER, TOWN,
-                null, 1000, 7, Set.of(), 0).orElseThrow();
+                null, 0, 1000, 7, Set.of(), 0, STARS).orElseThrow();
         assertEquals(3, e.ask().amount());                     // two days of 1.5 a day
         assertEquals(8, e.ask().due());                        // posted day 6, stands days 6 to 8
-        assertEquals(38, e.pay());                             // 30 copper of goods at 1.25
+        assertEquals(1, e.stars(), "a small bring at the giver's door");
+        assertEquals(38, e.pay());                             // 30 copper of goods at 1.25, one star pays as is
+        assertEquals(5, e.regard());
+        assertEquals(0, e.gift());
         assertEquals(5, Errand.compile(template(Ask.Kind.DELIVERY, Errand.Binding.GIVER, 0, List.of()), GRAIN, GIVER,
-                TOWN, null, 5, 7, Set.of(), 0).orElseThrow().pay(), "never more than the giver holds");
+                TOWN, null, 0, 5, 7, Set.of(), 0, STARS).orElseThrow().pay(), "never more than the giver holds");
     }
 
     @Test
     void errandsNeedANearbyTownAndOpenTerms() {
         Errand.Template fetch = template(Ask.Kind.ERRAND, Errand.Binding.NEARBY_TOWN, 10, List.of("let_down"));
-        assertTrue(Errand.compile(fetch, GRAIN, GIVER, TOWN, null, 100, 7, Set.of(), 20).isEmpty(), "nowhere to send");
-        assertTrue(Errand.compile(fetch, GRAIN, GIVER, TOWN, NEAR, 100, 7, Set.of(), 5).isEmpty(), "regard too low");
-        assertTrue(Errand.compile(fetch, GRAIN, GIVER, TOWN, NEAR, 100, 7, Set.of("let_down"), 20).isEmpty(), "forbidden tag");
-        assertEquals(NEAR, Errand.compile(fetch, GRAIN, GIVER, TOWN, NEAR, 100, 7, Set.of(), 20).orElseThrow().from());
+        assertTrue(Errand.compile(fetch, GRAIN, GIVER, TOWN, null, 0, 100, 7, Set.of(), 20, STARS).isEmpty(), "nowhere to send");
+        assertTrue(Errand.compile(fetch, GRAIN, GIVER, TOWN, NEAR, 600, 100, 7, Set.of(), 5, STARS).isEmpty(), "regard too low");
+        assertTrue(Errand.compile(fetch, GRAIN, GIVER, TOWN, NEAR, 600, 100, 7, Set.of("let_down"), 20, STARS).isEmpty(),
+                "forbidden tag");
+        Errand e = Errand.compile(fetch, GRAIN, GIVER, TOWN, NEAR, 600, 100, 7, Set.of(), 20, STARS).orElseThrow();
+        assertEquals(NEAR, e.from());
+        assertEquals(3, e.stars(), "a fetch (1) from a town past 256 blocks (1)");
     }
 
     @Test
-    void onlyDeliveriesAndErrands() {
+    void moreStarsPayMoreAndGiveGoods() {
+        Errand.Template haul = new Errand.Template("haul", Ask.Kind.ERRAND, Errand.Binding.NEARBY_TOWN, 2, 40, 0.6, 0, 1.0,
+                4, 3, List.of(), List.of(), List.of(), List.of(), null);
+        // 60 units at 10 = 600 copper: fetch 1 + far 2 + worth 2 + rush 1 = 6 points, held to five stars
+        Errand e = Errand.compile(haul, GRAIN, GIVER, TOWN, NEAR, 1500, 10_000, 7, Set.of(), 0, STARS).orElseThrow();
+        assertEquals(5, e.stars());
+        assertEquals(1200, e.pay());                           // 600 x 2.0
+        assertEquals(12, e.regard());                          // 4 x 3
+        assertEquals(900, e.gift());                           // 600 x 1.5 in the giver's own goods
+        assertEquals(2, e.townRegard());
+    }
+
+    @Test
+    void huntsAreHeadsAtABountyNearTheGiver() {
+        Errand.Template hunt = new Errand.Template("pests", Ask.Kind.HUNT, Errand.Binding.GIVER, 4, 0, 1, 0, 1.0, 4, 2,
+                List.of(), List.of(), List.of(), List.of(), new Errand.Hunt(12, 8));
+        Errand e = Errand.compileHunt(hunt, "minecraft:zombie", GIVER, TOWN, 1000, 7, Set.of(), 0, STARS).orElseThrow();
+        assertEquals(Ask.Kind.HUNT, e.ask().kind());
+        assertEquals("minecraft:zombie", e.ask().want());
+        assertEquals(12, e.ask().amount());
+        assertEquals(2, e.stars(), "a hunt (1), 96 copper of heads");
+        assertEquals(115, e.pay());                            // 96 x 1.2
+        assertTrue(Errand.compile(hunt, GRAIN, GIVER, TOWN, null, 0, 1000, 7, Set.of(), 0, STARS).isEmpty(),
+                "a hunt form asks for no goods");
+        assertThrows(IllegalArgumentException.class, () -> new Errand.Template("x", Ask.Kind.HUNT, Errand.Binding.GIVER, 4,
+                0, 1, 0, 1, 1, 1, List.of(), List.of(), List.of(), List.of(), null), "a hunt needs its heads");
+    }
+
+    @Test
+    void onlyDeliveriesErrandsAndHunts() {
         assertThrows(IllegalArgumentException.class, () -> template(Ask.Kind.BOUNTY, Errand.Binding.GIVER, 0, List.of()));
     }
 

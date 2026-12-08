@@ -2,13 +2,14 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile.rules.ask.Ask;
 import com.cybersicilian.exile.rules.ask.Errand;
+import com.cybersicilian.exile.rules.ask.Stars;
 import com.cybersicilian.exile.rules.regard.Regard;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_commons.economy.TownWants;
-import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_core.ask.AskStars;
 import com.cybersicilian.exile_core.ask.Asks;
 import com.cybersicilian.exile_core.ask.Errands;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
@@ -32,11 +33,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Townsfolk's everyday errands (#2279): each asks, at most one at a time, for a good their town ran short of
- * ({@link TownWants#shortages}), in one of the data's errand forms ({@link Errands#templates}, Millénaire's quest steps
- * adapted): bring it to them (DELIVERY), or fetch it from a nearby town that has it to spare (ERRAND). Handing it in
- * puts the goods in the town's storage, pays from the giver's own purse and moves their regard; a promised errand that
- * lapses costs regard. Shown through Exile Core's {@link Asks}, like every other ask.
+ * Townsfolk's everyday errands (#2279), radiant: each townsperson asks, at most one at a time, in one of the data's errand
+ * forms ({@link Errands#templates}, Millénaire's quest steps adapted), its slot filled from what is true where they live:
+ * a good their town ran short of ({@link TownWants#shortages}) to bring them (DELIVERY) or fetch from a nearby town that
+ * has it to spare (ERRAND), or a pest that comes up where the town stands to clear (HUNT, {@link TownPests}). Each is
+ * rated one to five stars from what it asks ({@code Stars}, data {@code exile_core:exile/stars.json}), and its stars
+ * pick the reward ({@link ErrandRewards}): pay, regard, and from three stars a gift of the giver's own goods. A promised
+ * errand that lapses costs regard. Shown through Exile Core's {@link Asks}, like every other ask.
  */
 final class TownErrands {
     /** How many of the worst shortages neighbours spread their asks over. */
@@ -56,14 +59,17 @@ final class TownErrands {
 
             @Override
             public boolean canHandIn(ServerPlayer player, Ask ask) {
-                return ask.kind() == Ask.Kind.DELIVERY || ask.kind() == Ask.Kind.ERRAND
-                        ? held(player, ask.want()) >= ask.remaining() : false;
+                return switch (ask.kind()) {
+                    case DELIVERY, ERRAND -> held(player, ask.want()) >= ask.remaining();
+                    case HUNT -> Errands.get(player.server).progress(Characters.id(player), ask.id()) >= ask.amount();
+                    default -> false;
+                };
             }
 
             @Override
             public boolean handIn(ServerPlayer player, Entity giver, Ask ask) {
                 return errand(player, giver).filter(e -> e.ask().id().equals(ask.id()))
-                        .map(e -> deliver(player, (TownspersonEntity) giver, e)).orElse(false);
+                        .flatMap(e -> ErrandRewards.handIn(player, (TownspersonEntity) giver, e)).isPresent();
             }
 
             @Override
@@ -77,6 +83,7 @@ final class TownErrands {
                 return TownErrands.held(player);
             }
         });
+        TownPests.init();
     }
 
     /** The errands {@code player} promised that still stand, as the quest tracker shows them (#2683). */
@@ -86,11 +93,7 @@ final class TownErrands {
         for (Errands.Promise p : Errands.get(player.server).promises(Characters.id(player)).values()) {
             Ask a = p.ask();
             if (a.want().isEmpty() || a.due() < today) continue;   // saved before the tracker, or lapsed and not yet charged
-            ItemStack icon = TownShop.goods(a.want())
-                    .map(i -> new ItemStack(i, Math.max(1, Math.min(a.remaining(), i.getDefaultMaxStackSize()))))
-                    .orElse(ItemStack.EMPTY);
-            out.add(new Asks.Held(a, Component.literal(p.name()), where(player, a.town(), p.from()), icon,
-                    held(player, a.want()) >= a.remaining()));
+            out.add(new Asks.Held(a, Component.literal(p.name()), where(player, a.town(), p.from()), icon(a), ready(player, a)));
         }
         return out;
     }
@@ -123,67 +126,52 @@ final class TownErrands {
         List<Errand.Shortage> lacking = TownWants.shortages(s, DailyTick.goods, 1.0);
         Set<String> tags = book.tags(who);
         int regard = p.relationship(who);
+        Stars.Table stars = AskStars.table(player.server);
+        List<String> pests = null;
         int start = Math.floorMod(p.id.hashCode(), forms.size());
         for (int i = 0; i < forms.size(); i++) {
             Errand.Template t = forms.get((start + i) % forms.size());
             long posted = Errand.posted(today, t.days());
-            Optional<Errand.Shortage> sh = Errand.pick(Errand.worst(lacking, t.below()), p.id, posted, SPREAD);
-            if (sh.isEmpty()) continue;
-            UUID from = t.to() == Errand.Binding.NEARBY_TOWN ? spare(level, town.get(), sh.get().good()) : null;
-            Optional<Errand> out = Errand.compile(t, sh.get(), p.id, s.id, from, p.purse, today, tags, regard);
-            if (out.isPresent() && !book.met(who, out.get().ask().id())) return out;
+            Optional<Errand> out;
+            if (t.kind() == Ask.Kind.HUNT) {
+                if (pests == null) pests = TownPests.of(level, town.get());
+                Optional<String> pest = Errand.pick(pests, p.id, posted, SPREAD);
+                if (pest.isEmpty()) continue;
+                out = Errand.compileHunt(t, pest.get(), p.id, s.id, p.purse, today, tags, regard, stars);
+            } else {
+                Optional<Errand.Shortage> sh = Errand.pick(Errand.worst(lacking, t.below()), p.id, posted, SPREAD);
+                if (sh.isEmpty()) continue;
+                Optional<SettlementData.Town> from = t.to() == Errand.Binding.NEARBY_TOWN
+                        ? spare(level, town.get(), sh.get().good()) : Optional.empty();
+                if (t.to() == Errand.Binding.NEARBY_TOWN && from.isEmpty()) continue;
+                double travel = from.map(f -> Math.sqrt(f.center.distSqr(town.get().center))).orElse(0.0);
+                out = Errand.compile(t, sh.get(), p.id, s.id, from.map(f -> f.settlement.id).orElse(null), travel,
+                        p.purse, today, tags, regard, stars);
+            }
+            if (out.isEmpty() || book.met(who, out.get().ask().id())) continue;
+            Errand e = out.get();
+            int done = book.progress(who, e.ask().id());   // a hunt's heads so far
+            return Optional.of(done == 0 ? e : new Errand(e.ask().withDone(done), e.from(), e.pay(), e.regard(),
+                    e.penalty(), e.gift(), e.townRegard(), e.onDone(), e.onFailed()));
         }
         return Optional.empty();
     }
 
-    /** The nearest other town in reach that holds more of a good than it needs, or null. */
-    static UUID spare(ServerLevel level, SettlementData.Town home, String good) {
+    /** The nearest other town in reach that holds more of a good than it needs. */
+    static Optional<SettlementData.Town> spare(ServerLevel level, SettlementData.Town home, String good) {
         Optional<Commodity> c = DailyTick.goods.get(good);
-        if (c.isEmpty()) return null;
-        UUID best = null;
+        if (c.isEmpty()) return Optional.empty();
+        SettlementData.Town best = null;
         double bestDist = NEAR * NEAR;
         for (SettlementData.Town t : SettlementData.get(level.getServer()).towns()) {
             if (t == home || !t.dimension.equals(home.dimension)) continue;
             double d = t.center.distSqr(home.center);
             if (d <= bestDist && t.settlement.market.stock(good) > t.settlement.target(c.get())) {
-                best = t.settlement.id;
+                best = t;
                 bestDist = d;
             }
         }
-        return best;
-    }
-
-    /** Hands an errand in: the goods into the town's storage, the pay from the giver's purse, their regard moved. */
-    static boolean deliver(ServerPlayer player, TownspersonEntity giver, Errand e) {
-        ServerLevel level = player.serverLevel();
-        Optional<SettlementData.Town> town = giver.talkTown(level);
-        Optional<Townsperson> person = town.flatMap(t -> t.settlement.person(giver.getUUID()));
-        Optional<Item> item = TownShop.goods(e.ask().want());
-        if (person.isEmpty() || item.isEmpty()) return false;
-        int units = e.ask().remaining();
-        if (!TownStock.put(level, town.get(), new ItemStack(item.get(), units), true).isEmpty()) return false;
-        TagKey<Item> tag = EconomyData.tag(e.ask().want()).orElse(null);
-        if (tag == null || held(player, e.ask().want()) < units) return false;
-        int left = units;
-        for (int i = 0; i < player.getInventory().getContainerSize() && left > 0; i++) {
-            ItemStack s = player.getInventory().getItem(i);
-            if (!s.is(tag)) continue;
-            int n = Math.min(left, s.getCount());
-            s.shrink(n);
-            left -= n;
-        }
-        TownStock.put(level, town.get(), new ItemStack(item.get(), units), false);
-        Townsperson p = person.get();
-        UUID who = Characters.id(player);
-        long pay = Math.min(e.pay(), p.purse);   // never money from nowhere: only what they hold now
-        p.purse -= pay;
-        if (pay > 0) Purse.add(player, pay);
-        p.relationships.put(who, Regard.move(p.relationship(who), e.regard(), Relationship.warmth.applyAsDouble(who),
-                java.util.concurrent.ThreadLocalRandom.current().nextDouble()));
-        Relationship.witness.felt(p, who, Relationship.Event.WORK_ORDER_DONE);
-        Errands.get(player.server).done(who, e);
-        SettlementData.get(player.server).setDirty();
-        return true;
+        return Optional.ofNullable(best);
     }
 
     // --- talk (#2514) ---
@@ -191,13 +179,17 @@ final class TownErrands {
     /** Talk option ids: the errand's button, and taking it on from its offer. */
     static final String ERRAND = "errand", TAKE = "errand_take";
 
-    /** The errand's talk button: Errand, or Hand in when the player holds the goods; the good and the pay as icons. */
+    /**
+     * The errand's talk button: Errand, or Hand in when the player can meet it now, with its stars; the thing wanted and
+     * the pay as icons.
+     */
     static Optional<Talk.Option> option(ServerPlayer player, TownspersonEntity e) {
-        return errand(player, e).map(x -> new Talk.Option(ERRAND, Component.translatable(ready(player, x)
-                ? "exile_commons.talk.errand_hand_in" : "exile_commons.talk.errand"), icons(x)));
+        return errand(player, e).map(x -> new Talk.Option(ERRAND, Component.translatable(ready(player, x.ask())
+                        ? "exile_commons.talk.errand_hand_in" : "exile_commons.talk.errand")
+                .append(" ").append(stars(x.stars())), icons(x)));
     }
 
-    /** Errand pressed: hand it in when the player holds the goods, else say what is wanted and offer to take it on. */
+    /** Errand pressed: hand it in when the player can meet it, else say what is wanted and offer to take it on. */
     static void press(ServerPlayer player, TownspersonEntity e) {
         Optional<Errand> found = errand(player, e);
         if (found.isEmpty()) {
@@ -205,13 +197,15 @@ final class TownErrands {
             return;
         }
         Errand x = found.get();
-        if (ready(player, x)) {
-            boolean in = Asks.handIn(player, e) > 0;
-            TownTalk.say(player, e, Component.translatable(in ? "exile_commons.errand.thanks" : "exile_commons.errand.no_room"));
+        if (ready(player, x.ask())) {
+            Optional<ErrandRewards.Paid> paid = ErrandRewards.handIn(player, e, x);
+            TownTalk.say(player, e, paid.map(TownErrands::thanks)
+                    .orElse(Component.translatable("exile_commons.errand.no_room")));
             return;
         }
         boolean promised = Errands.get(player.server).promised(Characters.id(player), x.ask().id());
-        MutableComponent line = describe(player, x);
+        MutableComponent line = stars(x.stars()).append(" ").append(describe(player, x));
+        if (x.gift() > 0) line.append(" ").append(Component.translatable("exile_commons.errand.gift_offered"));
         if (promised) line.append(" ").append(Component.translatable("exile_commons.errand.promised"));
         TownTalk.say(player, e, line, promised ? List.of()
                 : List.of(new Talk.Option(TAKE, Component.translatable("exile_commons.talk.errand_take"), icons(x))));
@@ -223,35 +217,57 @@ final class TownErrands {
         TownTalk.say(player, e, Component.translatable("exile_commons.errand.taken"));
     }
 
-    private static boolean ready(ServerPlayer player, Errand x) {
-        return held(player, x.ask().want()) >= x.ask().remaining();
+    /** The giver's thanks, naming the gift when there was one. */
+    private static Component thanks(ErrandRewards.Paid paid) {
+        return paid.gift().isEmpty() ? Component.translatable("exile_commons.errand.thanks")
+                : Component.translatable("exile_commons.errand.thanks_gift", paid.gift().getCount(),
+                paid.gift().getHoverName());
+    }
+
+    /** Whether the player can meet an errand now: holds the goods, or has taken the hunt's heads. */
+    private static boolean ready(ServerPlayer player, Ask a) {
+        return a.kind() == Ask.Kind.HUNT ? a.done() >= a.amount() : held(player, a.want()) >= a.remaining();
+    }
+
+    /** The stars as gilt glyphs ("★★★☆☆"), with the plain count for a hover or a reader. */
+    static MutableComponent stars(int n) {
+        return Component.literal(Stars.glyphs(n)).withStyle(net.minecraft.ChatFormatting.GOLD);
     }
 
     /**
-     * What the errand asks, in its form's own words ({@code <ns>.errand.<form>}): %1$s how many, %2$s of what, %3$s
-     * within how many days, %4$s the nearby town to fetch it from (ERRAND forms; empty for DELIVERY).
+     * What the errand asks, in its form's own words ({@code <ns>.errand.<form>}): %1$s how many, %2$s of what (a good, or
+     * a pest for a hunt), %3$s within how many days, %4$s the nearby town to fetch it from (ERRAND forms; else empty).
      */
     static MutableComponent describe(ServerPlayer player, Errand x) {
         Ask a = x.ask();
-        Component good = TownShop.goods(a.want()).<Component>map(Item::getDescription).orElse(Component.literal(a.want()));
+        Component what = a.kind() == Ask.Kind.HUNT ? TownPests.name(a.want())
+                : TownShop.goods(a.want()).<Component>map(Item::getDescription).orElse(Component.literal(a.want()));
         long days = Math.max(1, a.due() - WorldCalendar.today(player.server) + 1);
         Component town = x.from() == null ? Component.empty() : SettlementData.get(player.server).town(x.from())
                 .filter(t -> t.settlement.name != null).<Component>map(t -> Component.literal(t.settlement.name)).orElse(Component.empty());
-        return Component.translatable(formKey(a), a.remaining(), good, days, town);
+        return Component.translatable(formKey(a), a.remaining(), what, days, town);
     }
 
-    /** A form's line key from its ask, whose id starts with the form's id ({@code ns:form:good:giver:day}). */
+    /** A form's line key from its ask, whose id starts with the form's id ({@code ns:form:want:giver:day}). */
     static String formKey(Ask a) {
         String[] parts = a.id().split(":", 3);
         return parts.length < 3 ? "exile_commons.errand." + a.kind().name().toLowerCase(Locale.ROOT)
                 : parts[0] + ".errand." + parts[1];
     }
 
-    /** The good (as many as one stack shows) and the pay in coins, at most four icons (Talk's limit). */
+    /** What an ask wants as an icon: the good (one stack at most), or a hunt's pest as its egg. */
+    static ItemStack icon(Ask a) {
+        if (a.kind() == Ask.Kind.HUNT) return TownPests.icon(a.want(), a.remaining());
+        return TownShop.goods(a.want())
+                .map(i -> new ItemStack(i, Math.max(1, Math.min(a.remaining(), i.getDefaultMaxStackSize()))))
+                .orElse(ItemStack.EMPTY);
+    }
+
+    /** The thing wanted and the pay in coins, at most four icons (Talk's limit). */
     private static List<ItemStack> icons(Errand x) {
         List<ItemStack> out = new ArrayList<>();
-        TownShop.goods(x.ask().want()).ifPresent(i ->
-                out.add(new ItemStack(i, Math.min(x.ask().remaining(), i.getDefaultMaxStackSize()))));
+        ItemStack want = icon(x.ask());
+        if (!want.isEmpty()) out.add(want);
         for (ItemStack c : Purse.asCoins(x.pay())) if (out.size() < 4) out.add(c);
         return out;
     }

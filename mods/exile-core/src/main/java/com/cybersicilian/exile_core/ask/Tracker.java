@@ -66,6 +66,7 @@ public final class Tracker {
         buf.writeVarInt(a.amount());
         buf.writeVarInt(a.done());
         buf.writeLong(a.due());
+        buf.writeVarInt(a.stars());
         ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, h.giver());
         ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, h.where());
         ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, h.icon());
@@ -75,7 +76,8 @@ public final class Tracker {
     static Asks.Held read(RegistryFriendlyByteBuf buf) {
         Ask.Kind[] kinds = Ask.Kind.values();
         Ask.Kind kind = kinds[Math.floorMod(buf.readVarInt(), kinds.length)];
-        Ask a = new Ask(kind, buf.readUtf(), null, null, buf.readUtf(), buf.readVarInt(), buf.readVarInt(), buf.readLong());
+        Ask a = new Ask(kind, buf.readUtf(), null, null, buf.readUtf(), buf.readVarInt(), buf.readVarInt(), buf.readLong(),
+                buf.readVarInt());
         return new Asks.Held(a, ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf),
                 ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf),
                 buf.readBoolean());

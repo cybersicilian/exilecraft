@@ -17,8 +17,19 @@ import java.util.function.Predicate;
  * @param amount how many are wanted (1 for a one-off)
  * @param done   how many have come in
  * @param due    the last day it stands (inclusive), or {@link Long#MAX_VALUE}
+ * @param stars  how big a job it is, 1 to 5 ({@link Stars}), or 0 for an ask its source doesn't rate
  */
-public record Ask(Kind kind, String id, UUID giver, UUID town, String want, int amount, int done, long due) {
+public record Ask(Kind kind, String id, UUID giver, UUID town, String want, int amount, int done, long due, int stars) {
+    /** An unrated ask, as sources that don't rate their asks make them. */
+    public Ask(Kind kind, String id, UUID giver, UUID town, String want, int amount, int done, long due) {
+        this(kind, id, giver, town, want, amount, done, due, 0);
+    }
+
+    /** The same ask with {@code n} come in so far. */
+    public Ask withDone(int n) {
+        return new Ask(kind, id, giver, town, want, amount, n, due, stars);
+    }
+
     /** What sort of ask; its order is the board's (relief first). */
     public enum Kind { RELIEF, DELIVERY, ERRAND, COMMISSION, BOUNTY, HUNT, CALLING, UNDERTAKING }
 

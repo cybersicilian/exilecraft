@@ -27,7 +27,8 @@ import net.minecraft.world.level.saveddata.SavedData;
  * What a character has done with everyday errands (#2279, {@link Errand}): the player tags errands set and need
  * (Millénaire's player tags), the errands met (so one isn't paid twice in its stand) and the errands promised (whose
  * lapse costs regard). Keyed by {@code Characters.id}; the errand forms themselves are data,
- * {@code data/<ns>/exile/errands/*.json}, read by {@link #templates}. A town mod fills the errands from its shortages
+ * {@code data/<ns>/exile/errands/*.json}, read by {@link #templates}; the stars they are rated in and the reward ladder
+ * are {@code data/<ns>/exile/stars.json} ({@link AskStars}). A town mod fills the errands from its shortages and pests
  * and registers them as an {@link Asks.Source}.
  */
 public final class Errands extends SavedData {
@@ -80,6 +81,26 @@ public final class Errands extends SavedData {
         promised.computeIfAbsent(who, k -> new HashMap<>()).put(e.ask().id(),
                 new Promise(e.ask(), e.from(), giverName, e.penalty(), e.onFailed()));
         setDirty();
+    }
+
+    /**
+     * Counts {@code n} more towards a promised errand (a hunt's heads), never past what it asks; false when {@code who}
+     * holds no such promise.
+     */
+    public boolean count(UUID who, String askId, int n) {
+        Promise p = promised.getOrDefault(who, Map.of()).get(askId);
+        if (p == null || n <= 0 || p.ask().met()) return false;
+        Ask a = p.ask();
+        promised.get(who).put(askId, new Promise(a.withDone(Math.min(a.amount(), a.done() + n)), p.from(), p.name(),
+                p.penalty(), p.onFailed()));
+        setDirty();
+        return true;
+    }
+
+    /** How far {@code who} has come on a promised errand: its heads so far, or 0 when it isn't promised. */
+    public int progress(UUID who, String askId) {
+        Promise p = promised.getOrDefault(who, Map.of()).get(askId);
+        return p == null ? 0 : p.ask().done();
     }
 
     /** An errand met: remembered through its stand, its promise kept, its tags set. */
@@ -135,12 +156,14 @@ public final class Errands extends SavedData {
     static Errand.Template template(String id, JsonObject j) {
         JsonObject reward = j.has("reward") ? j.getAsJsonObject("reward") : new JsonObject();
         JsonObject tagsOf = j.has("tags") ? j.getAsJsonObject("tags") : new JsonObject();
+        JsonObject hunt = j.has("hunt") ? j.getAsJsonObject("hunt") : null;
         return new Errand.Template(id,
                 Ask.Kind.valueOf(j.get("kind").getAsString().toUpperCase(Locale.ROOT)),
                 Errand.Binding.valueOf(j.has("with") ? j.get("with").getAsString().toUpperCase(Locale.ROOT) : "GIVER"),
                 j.get("days").getAsInt(), num(j, "days_of_use", 1), num(j, "below", 0.6), (int) num(j, "min_regard", 0),
                 num(reward, "pay", 1.2), (int) num(reward, "regard", 3), (int) num(j, "penalty", 0),
-                strings(j, "requires"), strings(j, "forbids"), strings(tagsOf, "done"), strings(tagsOf, "failed"));
+                strings(j, "requires"), strings(j, "forbids"), strings(tagsOf, "done"), strings(tagsOf, "failed"),
+                hunt == null ? null : new Errand.Hunt((int) num(hunt, "heads", 1), (long) num(hunt, "per_head", 0)));
     }
 
     private static double num(JsonObject j, String key, double fallback) {
@@ -180,8 +203,8 @@ public final class Errands extends SavedData {
                 for (Tag s : q.getList("failed", Tag.TAG_STRING)) failed.add(s.getAsString());
                 // promises saved before #2683 hold only giver, due, penalty and failed: they lapse as before, untracked
                 Ask ask = new Ask(kind(q.getString("kind")), id, q.getUUID("giver"),
-                        q.hasUUID("town") ? q.getUUID("town") : null, q.getString("want"), q.getInt("amount"), 0,
-                        q.getLong("due"));
+                        q.hasUUID("town") ? q.getUUID("town") : null, q.getString("want"), q.getInt("amount"),
+                        q.getInt("done"), q.getLong("due"), q.getInt("stars"));
                 pm.put(id, new Promise(ask, q.hasUUID("from") ? q.getUUID("from") : null, q.getString("name"),
                         q.getInt("penalty"), failed));
             }
@@ -212,6 +235,8 @@ public final class Errands extends SavedData {
                 if (q.ask().town() != null) t.putUUID("town", q.ask().town());
                 t.putString("want", q.ask().want());
                 t.putInt("amount", q.ask().amount());
+                t.putInt("done", q.ask().done());
+                t.putInt("stars", q.ask().stars());
                 if (q.from() != null) t.putUUID("from", q.from());
                 t.putString("name", q.name());
                 p.put(id, t);
