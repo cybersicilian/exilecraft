@@ -106,7 +106,8 @@ final class SodiumBridge {
         for (OptionGroup group : page.groups()) {
             List<InkLine> opts = new ArrayList<>();
             for (Option o : group.options()) {
-                if (VideoTopic.ELSEWHERE.contains(VideoTopic.key(o.getName()))) continue;
+                String key = VideoTopic.key(o.getName());   // null for a literal name; Set.of's contains(null) throws (#2667)
+                if (key != null && VideoTopic.ELSEWHERE.contains(key)) continue;
                 InkLine line = line(o);
                 if (line != null) opts.add(line);
             }
