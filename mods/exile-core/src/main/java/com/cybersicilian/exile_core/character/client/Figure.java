@@ -167,13 +167,13 @@ final class Figure {
         pose.scale(0.9375f, 0.9375f, 0.9375f);
         pose.translate(0, -1.501f, 0);
         Lighting.setupForEntityInInventory();
-        worn(pose, g.bufferSource(), model, b, clothes, age);
+        worn(pose, g.bufferSource(), model, b, build, clothes, age);
         g.flush();
         Lighting.setupFor3DItems();
         pose.popPose();
     }
 
-    private static void worn(PoseStack pose, MultiBufferSource buffer, PlayerModel<LivingEntity> model, Body b,
+    private static void worn(PoseStack pose, MultiBufferSource buffer, PlayerModel<LivingEntity> model, Body b, Build build,
                              Map<Place, ItemStack> clothes, float age) {
         int light = LightTexture.FULL_BRIGHT, overlay = OverlayTexture.NO_OVERLAY;
         if (b.overlays() != null) {
@@ -188,7 +188,7 @@ final class Figure {
                 ClothesLayer.coversCrown(clothes.getOrDefault(Place.HEAD, ItemStack.EMPTY)), !cloak.isEmpty()), age, 0, light, overlay,
                 ClothesLayer.shapes(clothes.values(), b.shapes()));
         clothes.values().forEach(s -> ClothesLayer.draw(pose, buffer, model, s, b.slim(), age, 0, light, b.shapes()));
-        if (!cloak.isEmpty()) CloakLayer.still(pose, buffer, light, cloak);
+        if (!cloak.isEmpty()) CloakLayer.still(pose, buffer, light, cloak, build);
     }
 
     /** The pod's floor: a dark ellipse of shadow under the feet. */

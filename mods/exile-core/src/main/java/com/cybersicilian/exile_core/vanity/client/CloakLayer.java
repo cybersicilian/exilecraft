@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.vanity.client;
 
+import com.cybersicilian.exile.rules.look.Build;
+import com.cybersicilian.exile_core.character.client.SpeciesBody;
 import com.cybersicilian.exile_core.vanity.CloakItem;
 import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.dye.client.DyedBuffers;
@@ -47,12 +49,15 @@ public final class CloakLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
         MultiBufferSource dyed = DyedBuffers.cape(buffer, pose, p);
         pose.pushPose();
         pose.translate(0.0F, 0.0F, 0.125F);
+        Build build = SpeciesBody.of(p);
+        SpeciesBody.back(pose, build);
         swing(pose, p, partialTicks);
         // Vanilla's cloak part offsets (PlayerModel#setupAnim), applied here since the flag is not the player's part.
         boolean armoured = !chest.isEmpty(), crouching = p.isCrouching();
         float y = armoured ? (crouching ? 0.8F : -0.85F) : (crouching ? 1.85F : 0.0F);
         float z = armoured ? (crouching ? 0.3F : -1.1F) : (crouching ? 1.4F : 0.0F);
         pose.translate(0.0F, y / 16.0F, z / 16.0F);
+        SpeciesBody.hang(pose, build);
         cut(pose, cloak);
         flag(pose, dyed, light, cloak);
         pose.popPose();
@@ -70,12 +75,14 @@ public final class CloakLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
                 CloakItem.color(cloak), CloakItem.patterns(cloak));
     }
 
-    /** Draws a cloak hanging still behind a standing model (the creation sheet's figure). */
-    public static void still(PoseStack pose, MultiBufferSource buffer, int light, ItemStack cloak) {
+    /** Draws a cloak hanging still behind a standing model in its build (the creation sheet's figure). */
+    public static void still(PoseStack pose, MultiBufferSource buffer, int light, ItemStack cloak, Build build) {
         pose.pushPose();
         pose.translate(0.0F, 0.0F, 0.125F);
+        SpeciesBody.back(pose, build);
         pose.mulPose(Axis.XP.rotationDegrees(6.0F));
         pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+        SpeciesBody.hang(pose, build);
         cut(pose, cloak);
         flag(pose, buffer, light, cloak);
         pose.popPose();

@@ -200,7 +200,9 @@ is told by its body, not only its colours:
 - **Build**: how many times a human's the head, body, arms and legs are across, long and deep (`Build`, pure; every
   species but the Human has one). `SpeciesBody` scales and moves the posed player model's parts, in the world
   (`SpeciesBodyMixin`), in the hand (`SpeciesHandMixin`) and on the sheet's figure; armour, clothes, features and held
-  things follow the parts. A build keeps about a human's height, so the hitbox and eyes fit; only `generic.scale`
+  things follow the parts. A held thing sits at the scaled hand but keeps its own size (`SpeciesHeldMixin`). Capes,
+  cloaks and elytra hang from the build's neck and back, as wide as its chest and as long against what lies below the
+  neck as a human's (`SpeciesBody.back`/`hang`: `CloakLayer`, `SpeciesBackMixin`, `SpeciesElytraMixin`). A build keeps about a human's height, so the hitbox and eyes fit; only `generic.scale`
   (Smallfolk, Torfolk) changes those. The own skin has the build too.
 - **Features**: the parts it is born with (a Kobold's stubs, long muzzle, belly and tail). Picking the species puts them
   on and takes the last one's off (`LookKit.become`); a rolled look always has something of its own in those slots. Any of

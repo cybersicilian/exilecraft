@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.character.client;
 import com.cybersicilian.exile.rules.look.Build;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.character.Characters;
+import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -12,10 +13,11 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Draws a body in its species' build (docs/characters.md, Species bodies): the posed player model's parts are scaled and
- * moved to meet. Armour, clothes, features and what is held follow, since they copy or stand on the parts.
+ * moved to meet. Armour, clothes, features and what is held follow, since they copy or stand on the parts; what is held
+ * keeps its own size ({@link #unscaleHeld}), and capes, cloaks and elytra hang from the build's back ({@link #back}).
  */
 public final class SpeciesBody {
-    private static final float HIP = 12, SHOULDER = 2, SPAN = 5;
+    private static final float HIP = 12, SHOULDER = 2, SPAN = 5, BACK = 2;
 
     private SpeciesBody() {}
 
@@ -70,6 +72,32 @@ public final class SpeciesBody {
         arm(m.leftArm, b, shoulder, span);
         leg(m.rightLeg, b, hips, -b.hipSpan());
         leg(m.leftLeg, b, hips, b.hipSpan());
+    }
+
+    /**
+     * Moves what hangs from a human's shoulders (capes, cloaks, elytra) to this build's: down to its neck and out to its
+     * back. In the layer's pose, after its step back ({@code translate(0, 0, 0.125)}) and before its swing.
+     */
+    public static void back(PoseStack pose, Build b) {
+        if (b.equals(Build.HUMAN)) return;
+        pose.translate(0.0F, b.neck() / 16.0F, BACK * (b.body().z() - 1) / 16.0F);
+    }
+
+    /**
+     * Fits what hangs from the shoulders to this build: as wide as its chest, and as long against what lies below its
+     * neck as a human's is. Last before the cloth is drawn, after its swing.
+     */
+    public static void hang(PoseStack pose, Build b) {
+        if (b.equals(Build.HUMAN)) return;
+        pose.scale(b.body().x(), (Build.SOLES - b.neck()) / Build.SOLES, 1.0F);
+    }
+
+    /**
+     * Gives what a hand holds its own size again, where the arm's end is. ItemInHandLayer stands the item on the arm's
+     * frame turned -90 about x and 180 about y, so the arm's scale (x, y, z) is undone there as (x, z, y).
+     */
+    public static void unscaleHeld(PoseStack pose, ModelPart arm) {
+        pose.scale(1.0F / arm.xScale, 1.0F / arm.zScale, 1.0F / arm.yScale);
     }
 
     private static void arm(ModelPart p, Build b, float down, float span) {
