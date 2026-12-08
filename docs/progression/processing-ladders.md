@@ -74,15 +74,16 @@ Only the idea of the tool suite is taken: **a crafting tool is a verb**, used on
 | Mortar | Exists | Grind | `exile_core:mortar_and_pestle` (`#exile_core:kitchen_tools/mortar`) | 0 | Prep table handwork, alchemy |
 | Wrench | Exists | Turn, set and take down machines | Create's wrench (`compat/MachineWrench`) | 1 | Every machine |
 | **File** | **Built** ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | True up: cut a thread on a rod (screws and bolts), deburr a casting, put an edge on a blade | `exile_tinkers:file` (small blade + tool binding + tool handle), `#exile_core:tools/files` | 1 | The bench vise: a rod files into screws (#2337) |
-| **Wire cutters** | **Built**, no surface yet ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Cut and strip wire: drawn wire to lengths, insulation off a wire bundle | `exile_tinkers:wire_cutters` (small blade + tool binding + tool handle), `#exile_core:tools/wire_cutters` | 3 | Wiring (docs/wiring.md), the metal ladder |
+| **Wire cutters** | **Built** ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)), surface [#2690](https://github.com/cybersicilian/exilecraft/issues/2690) | Cut a strand out of a wire tile and get the wire back (`wiring/WireCutters`) | `exile_tinkers:wire_cutters` (small blade + tool binding + tool handle), `#exile_core:tools/wire_cutters` | 3 | Wiring (docs/wiring.md), the metal ladder |
 | **Chisel** | **Built**, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Dress stone: rough block to ashlar, brick or carved face | `exile_tinkers:chisel` (small blade + tool binding + tool handle), `#exile_core:tools/chisels` | 0 | The stone ladder's mason table (#2335) |
-| **Screwdriver** | **Built**, no surface yet, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Drive screws: fasten a casing shut, open a machine's panel | `exile_tinkers:screwdriver` (small blade + tool binding + tool handle), `#exile_core:tools/screwdrivers` | 3 | Machines; the metal ladder's screws |
-| **Soft mallet** | **Built**, no surface yet, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) | Knock: start or stop a machine by hand, seat a bearing or a soft part without denting it | `exile_tinkers:soft_mallet` (hammer head + tool handle), `#exile_core:tools/soft_mallets` | 1 | Machines; the metal ladder's fitting |
+| **Screwdriver** | **Built**, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)), surface [#2690](https://github.com/cybersicilian/exilecraft/issues/2690) | Unscrew a machine's upgrade plate to take back its drive shards or echo core (`MachineBoosts.unscrew`) | `exile_tinkers:screwdriver` (small blade + tool binding + tool handle), `#exile_core:tools/screwdrivers` | 3 | Machines; the metal ladder's screws |
+| **Soft mallet** | **Built**, Ian's card ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333)), surface [#2690](https://github.com/cybersicilian/exilecraft/issues/2690) | True a seated head on the assembly bench a step at a time, without driving it (`Fitting.tap`) | `exile_tinkers:soft_mallet` (hammer head + tool handle), `#exile_core:tools/soft_mallets` | 1 | Machines; the metal ladder's fitting |
 | Crowbar, plunger, scoop | Cut | GregTech's cover removal, fluid unclogging, bee catching | none | - | The wrench, pipes, and the bug net already cover these |
 
 The sprites follow [docs/sprite-style.md](../sprite-style.md): `tools/textures/tinkers_tool_drafts/craft_raw.png`
-(ChatGPT, prompt beside it) draws the saw, file, wire cutters and screwdriver as one set. `tinkers_tool_drafts.py`
-fits the saw now (`craft` sheet), and the other cells are filled in when their tools land.
+(ChatGPT, prompt beside it) draws the saw, file, wire cutters and screwdriver as one set; `tinkers_tool_drafts.py`
+fits all four (`craft` sheet). The chisel and the soft mallet are not in that draft: until their own draft is drawn the
+chisel wears the screwdriver's sprites and the mallet the mace's.
 
 ## The ladders
 

@@ -142,6 +142,21 @@ public class AssemblyBlockEntity extends BlockEntity {
         return true;
     }
 
+    /**
+     * A soft-mallet tap (#2690): trues a seated, undriven head one step toward straight without driving it
+     * ({@link Fitting#tap}); true when it moved (and so wears the mallet).
+     */
+    boolean tap(ServerPlayer player) {
+        if (!Fitting.trues(joint)) {
+            Cue.no(player, worldPosition, joint.seated() && joint.driven() > 0 ? Why.DONE : Why.MISSING);
+            return false;
+        }
+        joint = Fitting.tap(joint);
+        level.playSound(null, worldPosition, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.9F, 0.7F);
+        sync();
+        return true;
+    }
+
     /** The joint is locked: build the tool, grade it, and pop it up off the bench. */
     private void finish(ServerPlayer player, Plan chosen) {
         ForgeQuality fit = Fitting.grade(joint.tilt());

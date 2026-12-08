@@ -28,7 +28,10 @@ beam, its own grid (`docs/progression/design-calls-laser-power.md`, #1104); a La
 - on an arm to a block: cycles that colour's side **both → insert → extract → off**; a comparator click tells which (high in, low out,
   middling both, dull off) with sparks drawn into the block, thrown off it, both ways, or a wisp of smoke (#1300);
 - on an arm to another wire, or on the core toward a side: turns that join **on or off**;
-- sneaking: takes the facade off first, then the strand aimed at (dropping the wire); the last strand breaks the tile.
+- sneaking: takes the facade off.
+
+**The wire cutters** (`#exile_core:tools/wire_cutters`, #2690) cut the strand aimed at out of the tile and hand its wire back,
+wearing by one; the last strand breaks the tile. A facade keeps the strands out of reach until the wrench lifts it.
 
 **Flow.** Wires hold nothing. Each tick a wire pulls from blocks on its *extract* sides and takes what is pushed into
 it, and hands it round-robin to every *insert* end of that colour's network, at most 10,000 FE per connection per
