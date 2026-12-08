@@ -97,7 +97,9 @@ above the clouds. Change the numbers in the data file, not the code.
 
 - **One biome, "Above the Clouds"** (`exile_wilderness:welkin`): cold, never rains, deep blue sky. Surfaces are
   packed snow, with bare stone where it is steep; vanilla's freeze step lays snow and ice. The snow line is the cloud
-  line.
+  line: from the layer's underside (256) up, the overworld's ground is built by the Welkin's own surface rule too, so
+  the two copies of the band (272 to 320) are the same block for block and the ground doesn't change as you cross
+  (`CloudLine`, applied to the overworld only by `mixin/CloudLineMixin`; #1888).
 - **Major floating islands**, **summits** (both below) and **life**: goats, snow leopards and bald eagles on the
   peaks, pegasi, eagles, sunbirds, hummingbirds and crows on the islands, and a Skrythe on every wyvern roost
   ([sky-life.md](sky-life.md)). No
@@ -313,7 +315,10 @@ Many roads, no keys (README rule 13): the only test is altitude.
 - The lift changes overworld terrain above 240 in **new chunks only**. An existing world shows a seam where old high
   ground meets newly generated chunks; start a new world.
 - Blocks placed in the band both worlds hold (272 to 320) are not mirrored; only the crossing pad carries anything
-  over. With the cloud see-through, a difference there shows within 18 blocks of the crossing (#1888).
+  over. With the cloud see-through, a difference there shows within 18 blocks of the crossing. The ground itself is
+  the same on both sides (`CloudLine`, #1888); what each world's features place on it (trees, boulders, snow layers)
+  is still its own, and `steep` may read differently in the last few blocks over the Welkin's floor and under the
+  overworld's top, out of sight of the crossing. Chunks generated before #1888 keep the old ground.
 - The layer is broken from below and closed from above (§ The cloud layer). A flyer who comes down through the sea
   over the lowlands may find a break overhead once under the layer.
 - A waterfall in the Welkin stops in the air after its drop, so a long fall a player builds there (a water ladder
@@ -329,7 +334,8 @@ Many roads, no keys (README rule 13): the only test is altitude.
 
 - #1606: look at the cloud layer, the crossing and the Aether portal in a client (Sodium and Iris), run the survey,
   tune.
-- #1888: make the two copies of the crossing band look the same, now the cloud is see-through.
+- #1888: the ground of the crossing band is the same on both sides (`CloudLine`); still to look at in a client on
+  three peaks.
 - #1609: cross without the loading screen (with #1572).
 - #1607: airships and contraptions across the deck.
 - #1672: summits, Welkin life and Welkin weather in a client: where cairns and storm-watches stand, their names and

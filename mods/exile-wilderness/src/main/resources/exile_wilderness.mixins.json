@@ -15,6 +15,7 @@
     "SeaCoordinateMixin",
     "StreamFlowMixin",
     "FallEndMixin",
+    "CloudLineMixin",
     "RandomStateAccessor",
     "ServerLevelLightningInvoker"
   ],

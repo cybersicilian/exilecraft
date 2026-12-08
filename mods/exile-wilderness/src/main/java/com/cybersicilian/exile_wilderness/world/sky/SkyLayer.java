@@ -34,6 +34,7 @@ public final class SkyLayer {
             SkyCrossing.onServerStopped();
             SkyWiring.onServerStopped();
             WelkinSky.reset();
+            CloudLine.reset();
         });
     }
 
@@ -43,6 +44,9 @@ public final class SkyLayer {
         }
         if (level.dimension() == Level.OVERWORLD) {
             SkyWiring.installOverworld(level);
+            if (SkyWiring.config().on()) {
+                CloudLine.install(level); // the snow line is the cloud line (#1888)
+            }
         } else if (Welkin.is(level)) {
             SkyWiring.installWelkin(level);
         }
