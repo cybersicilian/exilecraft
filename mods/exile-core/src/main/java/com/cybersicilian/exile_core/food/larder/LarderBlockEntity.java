@@ -6,7 +6,10 @@ import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.world.RoomClimates;
+import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -15,6 +18,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -27,14 +31,19 @@ import net.minecraft.world.level.block.state.BlockState;
  * hooks are brought up to today, reading the room's storage band once (the season reaches it through the room's
  * outdoor climate), so a shed cures in Salting and not in Highsun. Each day a hook moves, clients get the new count,
  * which the look-at mark reads.
+ *
+ * <p>The larder is the cellar's hub (#2672, {@link Cellar}): its plate opens the panel ({@link CellarPanel}), and while it
+ * runs its courier keeps the hooks and crocks around it filled and emptied, one carry a tick at a time.
  */
-public class LarderBlockEntity extends BlockEntity implements KeepsState {
+public class LarderBlockEntity extends BlockEntity implements KeepsState, MachineHost.Hosted {
 
     /** The hung cuts drop when it is broken, so they never travel on the item (KeepsState). */
     @Override
     public Set<String> spilledKeys() { return Set.of("hooks"); }
 
     private static final long CHECK_TICKS = 200;
+    /** How often the plate is read again while nothing is clicked. */
+    private static final long PLATE_TICKS = 100;
 
     private final CuringRack rack = new CuringRack(Curing.HOOKS);
 
@@ -44,7 +53,15 @@ public class LarderBlockEntity extends BlockEntity implements KeepsState {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, LarderBlockEntity be) {
         if ((level.getGameTime() + pos.asLong()) % CHECK_TICKS == 0) be.advance();
+        if (!(level instanceof ServerLevel sl)) return;
+        CellarPanel panel = new CellarPanel(be);
+        if (MachineSettings.running(panel) && Cellar.tick(sl, be, panel.data(), panel.mode())) be.setChanged();
+        if ((level.getGameTime() + pos.asLong()) % PLATE_TICKS == 0) panel.refreshPlate();
     }
+
+    /** The cellar's panel (#2672), opened from the plate on the larder's post. */
+    @Override
+    public Optional<MachineHost> machineHost() { return Optional.of(new CellarPanel(this)); }
 
     /** The hooks, for the renderer and the look-at mark. */
     public CuringRack rack() { return rack; }
@@ -52,7 +69,7 @@ public class LarderBlockEntity extends BlockEntity implements KeepsState {
     private long today() { return level == null ? 0L : FoodStacks.today(level); }
 
     /** Brings every hook up to today; the room is read once, and only when a hook needs it. */
-    private void advance() {
+    void advance() {
         if (level == null) return;
         Level l = level;
         if (rack.advance(today(), () -> RoomClimates.at(l, worldPosition, RoomClimate.AVERAGE_SUN).storage())) changed();
@@ -70,6 +87,15 @@ public class LarderBlockEntity extends BlockEntity implements KeepsState {
         advance();
         if (level == null) return ItemStack.EMPTY;
         ItemStack cut = rack.takeDown(level, cook);
+        if (!cut.isEmpty()) changed();
+        return cut;
+    }
+
+    /** The most-cured cut that is cured, taken down with no cook (the cellar's courier, #2672); empty when none is. */
+    ItemStack takeCured() {
+        advance();
+        if (level == null) return ItemStack.EMPTY;
+        ItemStack cut = rack.takeDown(level, null, s -> !CuringRack.cheese(s), true);
         if (!cut.isEmpty()) changed();
         return cut;
     }

@@ -8,9 +8,9 @@
       "issue": 2671
     },
     "cellar": {
-      "host": "exile_core:larder", "act": 1, "status": "planned",
-      "checks": { "manual": "yes", "pick": "no", "moves": "no", "timing": "yes", "stages": "no" },
-      "gap": "No hub: every keg, barrel, crock and hook is filled, read and emptied by hand, one by one.",
+      "host": "exile_core:larder", "act": 1, "status": "built",
+      "checks": { "manual": "yes", "pick": "part", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar in code for hooks and pickling crocks (#2672, not compiled or played): the courier hangs salted cuts from the cupboards, keeps each crock going with the produce it last held (vinegar, produce, lid), and carries cured cuts and pickles to the cupboards; each vessel is a row on the Jobs band with days left, ready ones lit. Pick is part: the Cellar setting chooses cure, pickle or both, and a crock's kind is picked by its first produce in by hand. Kegs and barrels: #2731.",
       "issue": 2672
     },
     "kiln_yard": {

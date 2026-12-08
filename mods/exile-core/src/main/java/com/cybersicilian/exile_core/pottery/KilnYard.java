@@ -3,11 +3,11 @@ package com.cybersicilian.exile_core.pottery;
 import com.cybersicilian.exile.rules.ProcessJob;
 import com.cybersicilian.exile.rules.StageBoard;
 import com.cybersicilian.exile_core.fire.FuelTable;
-import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
-import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.process.hub.Carry;
 import com.cybersicilian.exile_core.process.hub.Courier;
+import com.cybersicilian.exile_core.process.hub.HubStores;
 import com.cybersicilian.exile_core.process.hub.HubBoard;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Worker;
@@ -23,12 +23,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * The kiln yard (#2673, docs/process-command-centers.md): the formed built kiln as a process hub. Unfired pieces wait in
@@ -61,9 +56,6 @@ final class KilnYard {
 
     private KilnYard() {}
 
-    /** A container in the yard. */
-    record Bin(BlockPos at, IItemHandler items) {}
-
     /** A piece on the board: as it is now, what it fires into, and where it stands. */
     record Piece(ItemStack shown, ItemStack product, BlockPos at) {}
 
@@ -79,18 +71,13 @@ final class KilnYard {
             yard.remove(DONE);
             changed = true;
         }
-        if (yard.contains(CARRY)) {
-            CompoundTag c = yard.getCompound(CARRY);
-            ItemStack item = ItemStack.parseOptional(level.registryAccess(), c.getCompound("item"));
-            BlockPos from = BlockPos.of(c.getLong("from")), to = BlockPos.of(c.getLong("to"));
-            int left = c.getInt("left") - 1, total = Math.max(1, c.getInt("total"));
-            if (left > 0) {
-                c.putInt("left", left);
-                Courier.step(level, from, to, item, 1 - left / (double) total, level.getGameTime());
-            } else {
+        Optional<Carry> carry = Carry.read(yard, CARRY, level.registryAccess());
+        if (carry.isPresent()) {
+            Optional<Carry> on = carry.get().step(level);
+            if (on.isPresent()) on.get().write(yard, CARRY, level.registryAccess());
+            else {
                 yard.remove(CARRY);
-                Courier.arrive(level, to);
-                arrive(level, kiln, yard, c.getString("kind"), item, from, to);
+                arrive(level, kiln, yard, carry.get());
                 yard.putInt(IDLE, 0);   // set down: the next carry is planned at once
                 changed = true;
             }
@@ -109,13 +96,13 @@ final class KilnYard {
     }
 
     /** Starts the carry {@code step} wants, or says why it can't (empty: nothing to do). */
-    private static String plan(ServerLevel level, KilnHatchBlockEntity kiln, CompoundTag yard, Mode mode, List<Bin> bins, Step step) {
+    private static String plan(ServerLevel level, KilnHatchBlockEntity kiln, CompoundTag yard, Mode mode, List<HubStores.Bin> bins, Step step) {
         BlockPos hatch = kiln.getBlockPos();
         return switch (step) {
             case Step.Take t -> {
-                Optional<Bin> to = bins.stream().filter(b -> ItemHandlerHelper.insertItem(b.items(), t.what().copy(), true).isEmpty()).findFirst();
+                Optional<HubStores.Bin> to = HubStores.roomFor(bins, t.what());
                 if (to.isEmpty()) yield CHESTS_FULL;
-                start(level, yard, OUT, kiln.takeFired(), hatch, to.get().at());
+                Carry.start(OUT, kiln.takeFired(), hatch, to.get().at()).write(yard, CARRY, level.registryAccess());
                 yield "";
             }
             case Step.Load l when "piece".equals(l.what()) -> {
@@ -134,54 +121,34 @@ final class KilnYard {
     }
 
     /** Takes up to {@code most} of the first yard stack {@code takes} accepts and sets it off to the hatch. */
-    private static boolean fetch(ServerLevel level, CompoundTag yard, List<Bin> bins, Predicate<ItemStack> takes, int most,
+    private static boolean fetch(ServerLevel level, CompoundTag yard, List<HubStores.Bin> bins, Predicate<ItemStack> takes, int most,
                                  String kind, BlockPos hatch) {
-        for (Bin b : bins) {
-            for (int i = 0; i < b.items().getSlots(); i++) {
-                ItemStack peek = b.items().getStackInSlot(i);
-                if (peek.isEmpty() || !takes.test(peek)) continue;
-                ItemStack got = b.items().extractItem(i, Math.min(most, peek.getCount()), false);
-                if (got.isEmpty()) continue;
-                start(level, yard, kind, got, b.at(), hatch);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static void start(ServerLevel level, CompoundTag yard, String kind, ItemStack item, BlockPos from, BlockPos to) {
-        CompoundTag c = new CompoundTag();
-        c.putString("kind", kind);
-        c.put("item", item.saveOptional(level.registryAccess()));
-        c.putLong("from", from.asLong());
-        c.putLong("to", to.asLong());
-        int ticks = Courier.ticks(from, to);
-        c.putInt("total", ticks);
-        c.putInt("left", ticks);
-        yard.put(CARRY, c);
+        Optional<HubStores.Taken> got = HubStores.take(bins, takes, most);
+        got.ifPresent(t -> Carry.start(kind, t.stack(), t.from().at(), hatch).write(yard, CARRY, level.registryAccess()));
+        return got.isPresent();
     }
 
     /** The carry is set down: pieces and fuel go in, an igniter lights it and comes back, fired pieces go in a chest. */
-    private static void arrive(ServerLevel level, KilnHatchBlockEntity kiln, CompoundTag yard, String kind, ItemStack item,
-                               BlockPos from, BlockPos to) {
-        List<Bin> bins = bins(level, kiln);
+    private static void arrive(ServerLevel level, KilnHatchBlockEntity kiln, CompoundTag yard, Carry c) {
+        List<HubStores.Bin> bins = bins(level, kiln);
         Worker hand = hand(level, bins, kiln.getBlockPos());
-        switch (kind) {
+        ItemStack item = c.item();
+        switch (c.kind()) {
             case IN -> {
                 kiln.offer(hand, item);
-                store(level, bins, from, item);   // what the kiln left goes back where it came from
+                HubStores.store(level, bins, c.from(), item);   // what the kiln left goes back where it came from
             }
             case LIGHT -> {
                 kiln.ignite(hand, item);
-                store(level, bins, from, item);
+                HubStores.store(level, bins, c.from(), item);
             }
             default -> {
                 ItemStack done = item.copy();
-                store(level, bins, to, item);
+                HubStores.store(level, bins, c.to(), item);
                 ListTag list = yard.getList(DONE, Tag.TAG_COMPOUND);
                 CompoundTag d = new CompoundTag();
                 d.put("item", done.saveOptional(level.registryAccess()));
-                d.putLong("at", to.asLong());
+                d.putLong("at", c.to().asLong());
                 list.add(d);
                 while (list.size() > StageBoard.MAX_ROWS) list.remove(0);
                 yard.put(DONE, list);
@@ -189,36 +156,17 @@ final class KilnYard {
         }
     }
 
-    /** Puts {@code stack} in the container at {@code first}, else any in the yard, else sets it down there. */
-    private static void store(ServerLevel level, List<Bin> bins, BlockPos first, ItemStack stack) {
-        if (stack.isEmpty()) return;
-        ItemStack rest = stack.copy();   // a handler may keep the stack it is given, so the caller's is emptied first
-        stack.setCount(0);
-        for (Bin b : bins) if (b.at().equals(first)) rest = ItemHandlerHelper.insertItem(b.items(), rest, false);
-        for (Bin b : bins) if (!rest.isEmpty()) rest = ItemHandlerHelper.insertItem(b.items(), rest, false);
-        if (!rest.isEmpty()) Block.popResource(level, first, rest);
-    }
-
     /** The yard's hands at the hatch: it spends what it uses, and what it is handed goes to the yard's containers. */
-    private static Worker hand(ServerLevel level, List<Bin> bins, BlockPos hatch) {
+    private static Worker hand(ServerLevel level, List<HubStores.Bin> bins, BlockPos hatch) {
         return Worker.mob(FakePlayerFactory.getMinecraft(level), skill -> 0, rest -> {
-            store(level, bins, hatch, rest.copy());
+            HubStores.store(level, bins, hatch, rest.copy());
             return ItemStack.EMPTY;
         });
     }
 
-    /** The containers in the yard, nearest rows first; never the kiln itself or another machine's formed cells. */
-    static List<Bin> bins(ServerLevel level, KilnHatchBlockEntity kiln) {
-        BlockPos h = kiln.getBlockPos();
-        List<Bin> out = new ArrayList<>();
-        for (BlockPos p : BlockPos.betweenClosed(h.offset(-RADIUS, -BELOW, -RADIUS), h.offset(RADIUS, ABOVE, RADIUS))) {
-            BlockEntity be = level.getBlockEntity(p);
-            if (be == null || be instanceof KilnHatchBlockEntity || be instanceof FormedPartBlockEntity
-                    || be instanceof FormedMasterBlockEntity) continue;
-            IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, p, null);
-            if (items != null) out.add(new Bin(p.immutable(), items));
-        }
-        return out;
+    /** The containers in the yard; never a kiln hatch (this one or another). */
+    static List<HubStores.Bin> bins(ServerLevel level, KilnHatchBlockEntity kiln) {
+        return HubStores.around(level, kiln.getBlockPos(), RADIUS, BELOW, ABOVE, be -> be instanceof KilnHatchBlockEntity);
     }
 
     // --- the board ----------------------------------------------------------------------------------------------
@@ -228,7 +176,7 @@ final class KilnYard {
         CompoundTag yard = data.getCompound(TAG);
         String why = mode == Mode.HAND ? BY_HAND : yard.getString(WHY);
         BlockPos hatch = kiln.getBlockPos();
-        List<Bin> bins = bins(level, kiln);
+        List<HubStores.Bin> bins = bins(level, kiln);
         List<StageBoard.Entry<Piece>> out = new ArrayList<>();
         int out0 = bins.isEmpty() ? ProcessJob.MIN_CARRY_TICKS : Courier.ticks(hatch, bins.get(0).at());
         for (ItemStack s : kiln.pieces()) {
@@ -241,23 +189,21 @@ final class KilnYard {
                 out.add(entry(new Piece(s.copy(), fired(level, s), hatch), 0, fire, 1, fire, why.isEmpty() ? null : why));
             }
         }
-        if (yard.contains(CARRY)) {
-            CompoundTag c = yard.getCompound(CARRY);
-            ItemStack item = ItemStack.parseOptional(level.registryAccess(), c.getCompound("item"));
-            boolean goingOut = OUT.equals(c.getString("kind"));
-            if (goingOut || IN.equals(c.getString("kind")) && item.is(PotteryRegistry.FIRABLE)) {
-                int total = c.getInt("total"), left = c.getInt("left");
-                out.add(goingOut ? entry(new Piece(item, item, BlockPos.of(c.getLong("to"))), 0, total, 2, left, null)
-                        : entry(new Piece(item, fired(level, item), hatch), total, kiln.firingTicks(List.of(item)), 0, left, null));
+        Carry.read(yard, CARRY, level.registryAccess()).ifPresent(c -> {
+            ItemStack item = c.item();
+            boolean goingOut = OUT.equals(c.kind());
+            if (goingOut || IN.equals(c.kind()) && item.is(PotteryRegistry.FIRABLE)) {
+                out.add(goingOut ? entry(new Piece(item, item, c.to()), 0, c.total(), 2, c.left(), null)
+                        : entry(new Piece(item, fired(level, item), hatch), c.total(), kiln.firingTicks(List.of(item)), 0, c.left(), null));
             }
-        }
+        });
         for (Tag t : yard.getList(DONE, Tag.TAG_COMPOUND)) {
             CompoundTag d = (CompoundTag) t;
             ItemStack item = ItemStack.parseOptional(level.registryAccess(), d.getCompound("item"));
             out.add(entry(new Piece(item, item, BlockPos.of(d.getLong("at"))), 0, 0, 3, 0, null));
         }
         if (mode != Mode.HAND) {
-            for (Bin b : bins) {
+            for (HubStores.Bin b : bins) {
                 for (int i = 0; i < b.items().getSlots(); i++) {
                     ItemStack s = b.items().getStackInSlot(i);
                     if (s.isEmpty() || !s.is(PotteryRegistry.FIRABLE) || KilnRecipes.firing(level, s, true) == null) continue;

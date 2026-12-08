@@ -35,13 +35,24 @@ public final class HubBoard {
         for (StageBoard.Row<K> row : StageBoard.board(entries, false)) {
             List<MachinePanel.Chip> chips = new ArrayList<>(row.chips().size());
             for (StageBoard.Chip c : row.chips()) {
-                String figure = c.status() == ProcessJob.Status.DONE || c.kind() == ProcessJob.Kind.COLLECT ? "" : Tell.Figure.time(c.ticksLeft());
+                String figure = c.status() == ProcessJob.Status.DONE || c.kind() == ProcessJob.Kind.COLLECT ? "" : figure(c.ticksLeft());
                 Component why = c.why() == null ? Component.empty() : Component.translatable(KEY + "why." + c.why());
                 chips.add(new MachinePanel.Chip(look.icon().apply(row.key(), c), c.kind(), c.status(), figure, why));
             }
             out.add(new MachinePanel.Job(look.product().apply(row.key()), List.copyOf(chips), look.at().apply(row.key())));
         }
         return List.copyOf(out);
+    }
+
+    /** A day of game time, in ticks. */
+    public static final int DAY_TICKS = 24000;
+
+    /**
+     * Time left as a chip writes it: minutes and seconds ("2:05"), or whole days rounded up ("3d") for a stage of a
+     * day or more, such as a cellar's cure or pickle (#2672).
+     */
+    public static String figure(int ticks) {
+        return ticks >= DAY_TICKS ? (ticks + DAY_TICKS - 1) / DAY_TICKS + "d" : Tell.Figure.time(ticks);
     }
 
     /**

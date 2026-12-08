@@ -75,7 +75,7 @@ moving items with `Courier`. Batches saved before the core load at their work st
 | --- | --- | --- | --- | --- | --- |
 | Lab | Chemist's bench | 0 | lab, flame test | Meets it (GameTests pass; client look on #2489) | [#2670](https://github.com/cybersicilian/exilecraft/issues/2670) (proof of the core) |
 | Kitchen | Cook's Table | 1 | prep table, cooking pot, stove, tea kettle, cook's table | Moves, timing, stages: cook at the real appliances, several dishes | [#2671](https://github.com/cybersicilian/exilecraft/issues/2671) |
-| Cellar | Larder | 1 | keg, fermentation barrel, pickling, larder | No hub: pick, fill, list days left | [#2672](https://github.com/cybersicilian/exilecraft/issues/2672) |
+| Cellar | Larder | 1 | keg, fermentation barrel, pickling, larder | Hooks and crocks meet it in code (not compiled; see below); kegs and barrels #2731 | [#2672](https://github.com/cybersicilian/exilecraft/issues/2672) |
 | Kiln yard | Built kiln, formed | 1 | clay forming, pit kiln, charcoal pit, kiln | Meets it in code (not compiled; see below) | [#2673](https://github.com/cybersicilian/exilecraft/issues/2673) |
 | Smithy | Trip-hammer forge, formed | 7 | crucible, blast furnace, forge, assembly, salvage, vise | Meets it in code (not compiled; see below) | [#2674](https://github.com/cybersicilian/exilecraft/issues/2674) |
 | Apothecary | Alchemy bench | 0 | cauldron, apothecary | Water, heat, draught, bottling by hand; no board | [#2675](https://github.com/cybersicilian/exilecraft/issues/2675) |
@@ -143,6 +143,29 @@ Calls made by default (Ian may overrule):
   hand road and is not part of the hub.
 - **One piece on the anvil at a time**: a job that has begun its part keeps the anvil while it reheats; the others wait
   hot in the hearth.
+
+### The cellar, as built (#2672)
+
+Written 2026-12-08, **not compiled or played**. `food/larder/Cellar` (courier and board) and `CellarPanel` (the
+larder's panel, plate on its right post), ticked by `LarderBlockEntity` while the larder runs. The cellar is every
+larder and pickling crock within 6 blocks of the hub larder (2 down, 3 up); every other container there is a cupboard.
+One courier carries one load at a time: cured cuts and finished pickles out to a cupboard first, then salted cuts to
+free hooks, then each open crock kept going (a bottle of vinegar when the produce waiting is more than the brine
+covers, the bottle back; then the produce; the lid when no more is coming). It works through the vessels' own calls,
+so a cure and a pickle take their full days and the cool-room rule is unchanged. The Jobs band has a row per vessel at
+work (filled, curing or pickling with days left, ready lit) and one for the carry under way; stopped rows say why
+(`vinegar`, `warm`, `chests_full`, `by_hand`). A chip shows whole days for a stage of a day or more (`HubBoard.figure`,
+"3d"). The carry and store helpers are shared with the kiln yard (`process/hub/Carry`, `HubStores`). GameTest
+`CellarGameTest.aCureAndAPickleFromTheLarderTakeTheirDaysAndComeOutToAChest`.
+
+Calls made by default (Ian may overrule):
+
+- **A crock's kind is picked by hand.** The courier only keeps a crock going with the produce it holds or last held
+  (remembered by the hub), so eggs and vegetables kept in the cellar's chests are never pickled unasked. That first
+  piece is the pick; there is no rack card.
+- **The Cellar setting: Cure and pickle (default), Cure only, Pickle only, By hand.**
+- **Only salted cuts are hung; cheese wheels age by hand**, as how long a wheel ages is the player's call.
+- **Kegs and fermentation barrels** are other mods' blocks and wait for an adapter: [#2731](https://github.com/cybersicilian/exilecraft/issues/2731).
 
 ## Order of work
 

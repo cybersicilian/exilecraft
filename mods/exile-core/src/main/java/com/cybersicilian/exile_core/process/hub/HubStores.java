@@ -1,0 +1,86 @@
+package com.cybersicilian.exile_core.process.hub;
+
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+/**
+ * A process hub's stores (docs/process-command-centers.md): the containers around it (chests, crocks, crates) that its
+ * courier fetches inputs from and sets products down in. Found by a box around the hub, never a formed machine's own
+ * cells (their item faces reach the machine, not a store) nor whatever the hub itself skips (its stations). Server side;
+ * made per read, never kept. Used by the kiln yard (#2673) and the cellar (#2672).
+ */
+public final class HubStores {
+    private HubStores() {}
+
+    /** A container in reach. */
+    public record Bin(BlockPos at, IItemHandler items) {}
+
+    /** What was taken out of a bin. */
+    public record Taken(Bin from, ItemStack stack) {}
+
+    /**
+     * Every container within {@code radius} across, {@code below} down and {@code above} up of {@code centre}, in
+     * scan order, skipping formed machines' cells and any block entity {@code skip} names.
+     */
+    public static List<Bin> around(ServerLevel level, BlockPos centre, int radius, int below, int above, Predicate<BlockEntity> skip) {
+        List<Bin> out = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(centre.offset(-radius, -below, -radius), centre.offset(radius, above, radius))) {
+            BlockEntity be = level.getBlockEntity(p);
+            if (be == null || be instanceof FormedPartBlockEntity || be instanceof FormedMasterBlockEntity || skip.test(be)) continue;
+            IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, p, null);
+            if (items != null) out.add(new Bin(p.immutable(), items));
+        }
+        return out;
+    }
+
+    /** Takes up to {@code most} of the first stack {@code which} accepts; empty when none is there. */
+    public static Optional<Taken> take(List<Bin> bins, Predicate<ItemStack> which, int most) {
+        for (Bin b : bins) {
+            for (int i = 0; i < b.items().getSlots(); i++) {
+                ItemStack peek = b.items().getStackInSlot(i);
+                if (peek.isEmpty() || !which.test(peek)) continue;
+                ItemStack got = b.items().extractItem(i, Math.min(most, peek.getCount()), false);
+                if (!got.isEmpty()) return Optional.of(new Taken(b, got));
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** How many items {@code which} accepts the bins hold. */
+    public static int count(List<Bin> bins, Predicate<ItemStack> which) {
+        int n = 0;
+        for (Bin b : bins)
+            for (int i = 0; i < b.items().getSlots(); i++) if (which.test(b.items().getStackInSlot(i))) n += b.items().getStackInSlot(i).getCount();
+        return n;
+    }
+
+    /** The first bin that takes the whole of {@code stack}. */
+    public static Optional<Bin> roomFor(List<Bin> bins, ItemStack stack) {
+        return bins.stream().filter(b -> ItemHandlerHelper.insertItem(b.items(), stack.copy(), true).isEmpty()).findFirst();
+    }
+
+    /**
+     * Puts {@code stack} in the bin at {@code first}, else any bin, else sets it down at {@code first}; {@code stack} is
+     * emptied first, as a handler may keep the stack it is given.
+     */
+    public static void store(ServerLevel level, List<Bin> bins, BlockPos first, ItemStack stack) {
+        if (stack.isEmpty()) return;
+        ItemStack rest = stack.copy();
+        stack.setCount(0);
+        for (Bin b : bins) if (b.at().equals(first)) rest = ItemHandlerHelper.insertItem(b.items(), rest, false);
+        for (Bin b : bins) if (!rest.isEmpty()) rest = ItemHandlerHelper.insertItem(b.items(), rest, false);
+        if (!rest.isEmpty()) Block.popResource(level, first, rest);
+    }
+}
