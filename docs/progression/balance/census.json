@@ -244,25 +244,23 @@
     },
     {
       "act": 8,
-      "hostile": 18,
+      "hostile": 19,
       "target": 40,
-      "short": 22,
-      "spanning": 0,
+      "short": 21,
+      "spanning": 1,
       "bosses": 10,
       "roles": {
-        "unrecorded": 18
+        "unrecorded": 18,
+        "skirmisher": 1
       },
       "missing_roles": [
         "swarm",
         "common",
-        "skirmisher",
         "bruiser"
       ],
-      "native": 0,
-      "planned": 1,
-      "planned_roles": [
-        "skirmisher"
-      ],
+      "native": 1,
+      "planned": 0,
+      "planned_roles": [],
       "sources": {
         "legendary_monsters": 5,
         "goety": 4,
@@ -273,51 +271,49 @@
     },
     {
       "act": 9,
-      "hostile": 0,
+      "hostile": 7,
       "target": 40,
-      "short": 40,
-      "spanning": 0,
+      "short": 33,
+      "spanning": 7,
       "bosses": 2,
-      "roles": {},
-      "missing_roles": [
-        "swarm",
-        "common",
-        "skirmisher",
-        "bruiser"
-      ],
-      "native": 0,
-      "planned": 7,
-      "planned_roles": [
-        "bruiser",
-        "common",
-        "skirmisher",
-        "swarm"
-      ],
-      "sources": {}
+      "roles": {
+        "skirmisher": 2,
+        "swarm": 1,
+        "bruiser": 2,
+        "common": 2
+      },
+      "missing_roles": [],
+      "native": 7,
+      "planned": 0,
+      "planned_roles": [],
+      "sources": {
+        "exile_frontier": 7
+      }
     },
     {
       "act": 10,
-      "hostile": 0,
+      "hostile": 7,
       "target": 40,
-      "short": 40,
-      "spanning": 0,
+      "short": 33,
+      "spanning": 7,
       "bosses": 1,
-      "roles": {},
-      "missing_roles": [
-        "swarm",
-        "common",
-        "skirmisher",
-        "bruiser"
-      ],
-      "native": 0,
-      "planned": 10,
+      "roles": {
+        "skirmisher": 2,
+        "swarm": 1,
+        "bruiser": 2,
+        "common": 2
+      },
+      "missing_roles": [],
+      "native": 7,
+      "planned": 3,
       "planned_roles": [
         "bruiser",
-        "common",
         "skirmisher",
         "swarm"
       ],
-      "sources": {}
+      "sources": {
+        "exile_frontier": 7
+      }
     }
   ],
   "weapons": [
@@ -940,9 +936,9 @@
     }
   },
   "totals": {
-    "hostile": 350,
-    "hostile_short_of_total": 50,
-    "presence_short": 170,
+    "hostile": 357,
+    "hostile_short_of_total": 43,
+    "presence_short": 155,
     "artefacts_short": 0,
     "acts_without_weapon_material": [
       10
