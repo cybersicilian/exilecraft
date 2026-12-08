@@ -10686,6 +10686,46 @@
       "id": "exile_core:drawing_bench",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:chisel",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:file",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:screwdriver",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:soft_mallet",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:wire_cutters",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
     }
   ]
 }

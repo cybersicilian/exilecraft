@@ -1726,5 +1726,15 @@
   "modifier.exile_tinkers.anchor.description": "Keeps you standing on a ship's deck in zero gravity, as copper anchor boots do.",
   "modifier.exile_tinkers.piping": "Piping",
   "modifier.exile_tinkers.piping.flavor": "The pipe that stills the hive",
-  "modifier.exile_tinkers.piping.description": "When you drop below 25% health, hostile mobs (not bosses) within 8 blocks freeze for 2 seconds. Once a minute."
+  "modifier.exile_tinkers.piping.description": "When you drop below 25% health, hostile mobs (not bosses) within 8 blocks freeze for 2 seconds. Once a minute.",
+  "item.exile_tinkers.file": "File",
+  "item.exile_tinkers.file.description": "A metal file. Clamp a metal rod in a bench vise and file it into screws; it wears a little each rod. Trains Smithing.",
+  "item.exile_tinkers.wire_cutters": "Wire Cutters",
+  "item.exile_tinkers.wire_cutters.description": "Cuts and strips wire. Trains Engineering.",
+  "item.exile_tinkers.chisel": "Chisel",
+  "item.exile_tinkers.chisel.description": "A stone chisel. Dress a block on a mason table into ashlar, brick or a carved face; it wears a little each block.",
+  "item.exile_tinkers.screwdriver": "Screwdriver",
+  "item.exile_tinkers.screwdriver.description": "Drives screws: fastens a casing shut or opens a machine's panel. Trains Engineering.",
+  "item.exile_tinkers.soft_mallet": "Soft Mallet",
+  "item.exile_tinkers.soft_mallet.description": "Knocks without denting: starts or stops a machine by hand and seats soft parts. Trains Engineering."
 }

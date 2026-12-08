@@ -51,9 +51,20 @@ public final class TinkersItems {
             () -> new RepeaterItem(new Item.Properties().stacksTo(1), REPEATER_DEFINITION));
     /** The craft tools (docs/progression/processing-ladders.md): the saw saws logs on the sawhorse. */
     public static final DeferredItem<ModifiableItem> SAW = tool("saw");
+    /**
+     * The rest of the craft kit (#2333), each in its {@code #exile_core:tools/<verb>} tag: the file threads a rod in the
+     * bench vise, the chisel dresses stone on the mason table; the wire cutters, screwdriver and soft mallet carry
+     * their verbs for the wiring and machine surfaces that take them.
+     */
+    public static final DeferredItem<ModifiableItem> FILE = tool("file");
+    public static final DeferredItem<ModifiableItem> WIRE_CUTTERS = tool("wire_cutters");
+    public static final DeferredItem<ModifiableItem> CHISEL = tool("chisel");
+    public static final DeferredItem<ModifiableItem> SCREWDRIVER = tool("screwdriver");
+    public static final DeferredItem<ModifiableItem> SOFT_MALLET = tool("soft_mallet");
 
     public static final List<DeferredItem<? extends ModifiableItem>> TOOLS = List.of(SPEAR, WARHAMMER, SLING, QUARTERSTAFF,
-            MACE, THROWING_KNIFE, CHAKRAM, WHIP, BRASS_HORN, LUTE, SAW, FLAIL, REPEATER);
+            MACE, THROWING_KNIFE, CHAKRAM, WHIP, BRASS_HORN, LUTE, SAW, FILE, WIRE_CUTTERS, CHISEL, SCREWDRIVER, SOFT_MALLET,
+            FLAIL, REPEATER);
 
     /**
      * The End-ship frame's prize in place of the elytra (#936): Lootr's {@code lootr:chests/elytra} pays it, and it

@@ -211,6 +211,11 @@
     {
       "id": "#exile_tinkers:artefacts/whip",
       "required": false
-    }
+    },
+    "exile_tinkers:file",
+    "exile_tinkers:wire_cutters",
+    "exile_tinkers:chisel",
+    "exile_tinkers:screwdriver",
+    "exile_tinkers:soft_mallet"
   ]
 }
