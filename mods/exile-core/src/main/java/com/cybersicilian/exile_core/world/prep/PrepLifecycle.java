@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.world.prep;
 
-import net.minecraft.network.chat.Component;
+import com.cybersicilian.exile_core.geo.GeoText;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -62,6 +62,6 @@ public final class PrepLifecycle {
             return;
         }
         LAYERS.begin();
-        LAYERS.detail(Component.literal(level.dimension().location().toString()));
+        LAYERS.detail(GeoText.dimension(level.dimension().location()));
     }
 }

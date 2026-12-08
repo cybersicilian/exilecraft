@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.geo;
 import com.cybersicilian.exile.rules.world.Geo;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
@@ -63,5 +64,30 @@ public final class GeoText {
     /** As {@link #clientPlace(ResourceLocation, int, int, int)}, for a block position. */
     public static String clientPlace(ResourceLocation dimension, BlockPos pos) {
         return clientPlace(dimension, pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    /**
+     * A dimension's name for the player, never its id: its {@code dimension.<namespace>.<path>} lang key, or else its
+     * path in words ({@code the_quiet} reads "The Quiet").
+     */
+    public static Component dimension(ResourceLocation dimension) {
+        return Component.translatableWithFallback(dimension.toLanguageKey("dimension"), words(dimension.getPath()));
+    }
+
+    /** As {@link #dimension(ResourceLocation)}, for a dimension id read from saved data. */
+    public static Component dimension(String dimension) {
+        ResourceLocation id = ResourceLocation.tryParse(dimension);
+        return id == null ? Component.literal(words(dimension)) : dimension(id);
+    }
+
+    private static String words(String path) {
+        String last = path.substring(path.lastIndexOf('/') + 1);
+        StringBuilder out = new StringBuilder();
+        for (String word : last.split("_")) {
+            if (word.isEmpty()) continue;
+            if (!out.isEmpty()) out.append(' ');
+            out.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+        }
+        return out.toString();
     }
 }

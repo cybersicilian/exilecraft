@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.ledger.client;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
 import com.cybersicilian.exile_core.bestiary.client.BestiaryPage.Hot;
+import com.cybersicilian.exile_core.geo.GeoText;
 import com.cybersicilian.exile_core.ledger.LibraryPage.Book;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import java.util.LinkedHashMap;
@@ -27,7 +28,7 @@ final class LibraryPage {
     }
 
     private String selected;
-    final ListSearch<Book> search = new ListSearch<>(b -> b.title() + " " + b.author() + " " + kind(b.kind()).getString() + " " + b.dimension());
+    final ListSearch<Book> search = new ListSearch<>(b -> b.title() + " " + b.author() + " " + kind(b.kind()).getString() + " " + GeoText.dimension(b.dimension()).getString());
 
     void draw(GuiGraphics g, Font font, List<Book> books,
               int lx, int rx, int top, int bottom, Hot hot, Consumer<String> read) {
@@ -60,8 +61,8 @@ final class LibraryPage {
         y += 6;
         line(g, font, Component.translatable("exile_core.ledger.library.by", open.author()), rx, y, FADED);
         y += 14;
-        Component location = Component.translatable("exile_core.ledger.library.found", open.dimension(),
-                com.cybersicilian.exile_core.geo.GeoText.clientPlace(open.dimension(), open.x(), open.y(), open.z()));
+        Component location = Component.translatable("exile_core.ledger.library.found", GeoText.dimension(open.dimension()),
+                GeoText.clientPlace(open.dimension(), open.x(), open.y(), open.z()));
         for (var text : font.split(location, pageW() - 6)) {
             g.drawString(font, text, rx, y, FADED, false); y += 10;
         }
