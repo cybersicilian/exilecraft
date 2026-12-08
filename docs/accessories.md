@@ -15,6 +15,16 @@ to add to it.
 | Arrows (`ammo`) | arrows and rockets, drawn by bows and crossbows after a hand and before the bag | 1, growing to 3 |
 | Bullets (`bullets`) | rounds, drawn by guns | 1, growing to 3 |
 | Shield (`shield`) | any item that blocks as a shield; raised as if held (below) | 1 |
+| Ore bag (`ore_bag`) | ore and raw ore only (`#curios:ore_bag`) | 0; perks open it (Exploration's Core Samples: 1) |
+| Hod (`hod`) | building blocks only (`#curios:hod`: planks, logs, stone, bricks, glass, slabs, stairs, walls...) | 0; perks open it (Construction's Rubble Fill and Dry Stone: 1 each) |
+
+**Single-kind slots (#265).** The ore bag and the hod are carried slots outside the bag that take one kind of thing.
+A perk opens them by a grant in its skill table, `"grants": {"kind_slot.<slot>": n}`; a player has as many as their
+perks grant, up to a row (exile-rules `SingleKind`). Each slot type is size 0 in `data/exile_core/curios/slots/`, given
+to players by `entities/kind_slots.json`, and takes only its `#curios:<slot>` tag. Picked-up items top up a kind slot
+already holding the same item, as the ammo slots do; an empty one never fills itself. A new kind is its slot file, tag,
+lang line and grants, plus its name in `SingleKind.SLOTS` (the only-these list below). Code: Exile Core
+`inventory/KindSlots`, `compat/curios/CuriosKindSlots`.
 
 Coins are not a slot: they live in the purse beside the slots.
 

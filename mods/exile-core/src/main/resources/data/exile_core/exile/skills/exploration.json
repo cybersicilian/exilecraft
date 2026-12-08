@@ -81,10 +81,13 @@
         {
           "id": "core_samples",
           "name": "Core Samples",
-          "text": "core samples show each vein's saturation and the yield left",
+          "text": "core samples show each vein's saturation and the yield left; an ore bag slot carries ore",
           "level": 40,
+          "grants": {
+            "kind_slot.ore_bag": 1
+          },
           "needs": "a core sample from the sample drill",
-          "how": "Read a core sample, in hand or set down: each mineral also shows its saturation (%) and how many more loads it yields before it runs dry."
+          "how": "Read a core sample, in hand or set down: each mineral also shows its saturation (%) and how many more loads it yields before it runs dry. An ore bag slot opens beside your bag: it holds ore and raw ore only."
         },
         {
           "id": "star_reader",

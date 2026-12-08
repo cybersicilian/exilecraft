@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:planks",
+    "#minecraft:logs",
+    "#minecraft:stone_bricks",
+    "#minecraft:terracotta",
+    "#minecraft:wool",
+    "#minecraft:slabs",
+    "#minecraft:stairs",
+    "#minecraft:walls",
+    "#c:stones",
+    "#c:cobblestones",
+    "#c:glass_blocks",
+    {"id": "#c:sandstone/blocks", "required": false},
+    {"id": "#c:sands", "required": false},
+    {"id": "#c:gravels", "required": false},
+    {"id": "#c:concretes", "required": false},
+    "minecraft:bricks",
+    "minecraft:mud_bricks",
+    "minecraft:dirt",
+    "minecraft:coarse_dirt",
+    "minecraft:clay",
+    "minecraft:gravel"
+  ]
+}

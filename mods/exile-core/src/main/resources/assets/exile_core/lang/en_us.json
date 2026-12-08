@@ -7286,5 +7286,7 @@
   "species.exile_core.wild_olive": "Wild Olive",
   "species.exile_core.wild_pawpaw": "Wild Pawpaw",
   "species.exile_core.wild_starfruit": "Wild Star Fruit",
-  "item.exile_core.dyed_leather": "%s Leather"
+  "item.exile_core.dyed_leather": "%s Leather",
+  "curios.identifier.ore_bag": "Ore bag",
+  "curios.identifier.hod": "Hod"
 }

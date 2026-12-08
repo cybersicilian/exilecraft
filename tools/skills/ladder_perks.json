@@ -122,7 +122,7 @@
       "mouldings", "heirloom", "fine_work", "master_builder"
     ],
     "mason": [
-      {"id": "rubble_fill", "name": "Rubble Fill", "text": "a wall with a core of rubble and gravel stands as well as solid stone"},
+      {"id": "rubble_fill", "name": "Rubble Fill", "text": "a wall with a core of rubble and gravel stands as well as solid stone; a hod slot carries building blocks"},
       {"id": "good_draw", "name": "Good Draw", "text": "a fireplace you build carries its smoke up and out, so it never fills the room"},
       "dry_stone", "arches", "murder_holes", "breach_mender", "bastion"
     ],

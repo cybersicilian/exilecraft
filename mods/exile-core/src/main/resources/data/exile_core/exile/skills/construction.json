@@ -136,10 +136,13 @@
         {
           "id": "rubble_fill",
           "name": "Rubble Fill",
-          "text": "a wall with a core of rubble and gravel stands as well as solid stone",
+          "text": "a wall with a core of rubble and gravel stands as well as solid stone; a hod slot carries building blocks",
           "level": 5,
+          "grants": {
+            "kind_slot.hod": 1
+          },
           "needs": "a wall of stone with rubble and gravel inside",
-          "how": "Works by itself: a stone wall with a rubble core counts as solid."
+          "how": "Works by itself: a stone wall with a rubble core counts as solid. A hod slot opens beside your bag: it holds building blocks only."
         },
         {
           "id": "good_draw",
@@ -152,10 +155,13 @@
         {
           "id": "dry_stone",
           "name": "Dry Stone",
-          "text": "mortarless walls that drain and never crack",
+          "text": "mortarless walls that drain and never crack; a second hod slot",
           "level": 15,
+          "grants": {
+            "kind_slot.hod": 1
+          },
           "needs": "stone laid without mortar",
-          "how": "Works by itself: mortarless stone walls you lay drain water and never crack."
+          "how": "Works by itself: mortarless stone walls you lay drain water and never crack. A second hod slot opens beside your bag."
         },
         {
           "id": "arches",

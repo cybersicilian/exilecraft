@@ -64,6 +64,7 @@ public final class ExileCompat {
         if (mods.isLoaded("apothic_enchanting")) com.cybersicilian.exile_core.compat.apothic.ArcanaEnchanting.init(game);   // #2416
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosAmmo.init();
+        if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosKindSlots.init();   // perk slots, #265
         if (mods.isLoaded(TWILIGHT) && com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.get().isPresent()) {
             com.cybersicilian.exile_core.compat.twilight.TwilightPools.init();
         }

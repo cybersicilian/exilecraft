@@ -829,7 +829,7 @@
  },
  "construction.dry_stone": {
   "needs": "stone laid without mortar",
-  "how": "Works by itself: mortarless stone walls you lay drain water and never crack."
+  "how": "Works by itself: mortarless stone walls you lay drain water and never crack. A second hod slot opens beside your bag."
  },
  "construction.fine_work": {
   "needs": "",
@@ -877,7 +877,7 @@
  },
  "construction.rubble_fill": {
   "needs": "a wall of stone with rubble and gravel inside",
-  "how": "Works by itself: a stone wall with a rubble core counts as solid."
+  "how": "Works by itself: a stone wall with a rubble core counts as solid. A hod slot opens beside your bag: it holds building blocks only."
  },
  "construction.skylights": {
   "needs": "glass in the roof, open to the sky",
@@ -1365,7 +1365,7 @@
  },
  "exploration.core_samples": {
   "needs": "a core sample from the sample drill",
-  "how": "Read a core sample, in hand or set down: each mineral also shows its saturation (%) and how many more loads it yields before it runs dry."
+  "how": "Read a core sample, in hand or set down: each mineral also shows its saturation (%) and how many more loads it yields before it runs dry. An ore bag slot opens beside your bag: it holds ore and raw ore only."
  },
  "exploration.echo_runner": {
   "needs": "a map to run",
