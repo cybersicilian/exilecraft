@@ -6895,5 +6895,7 @@
   "block.exile_core.bench_vise": "Bench Vise",
   "block.exile_core.drawing_bench": "Crank Drawing Bench",
   "exile_core.hint.process.bench_vise": "Use an ingot or a plate on it to clamp it at the draw plate, then use the draw plate on its side with an empty hand to pull it through, five pulls: an ingot gives rods, a plate gives wire. Clamp a metal rod and use a file on it, four strokes, for screws. Use the jaws with an empty hand to take the piece back.",
-  "exile_core.hint.process.drawing_bench": "Use ingots or plates on it to load a stack. Use the crank with an empty hand, three turns a piece: ingots roll into plates, plates draw into wire. Use the tray at the front with an empty hand to take them."
+  "exile_core.hint.process.drawing_bench": "Use ingots or plates on it to load a stack. Use the crank with an empty hand, three turns a piece: ingots roll into plates, plates draw into wire. Use the tray at the front with an empty hand to take them.",
+  "exile_core.lumber_factory.panel.plan.4": "Beams",
+  "exile_core.lumber_factory.panel.plan.beams": "beams"
 }

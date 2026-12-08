@@ -42,8 +42,9 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 /**
  * The formed lumber mill (#2332; docs/progression/processing-ladders.md, wood): the wood ladder's factory rung, Act 4,
  * on electricity. Its verb is planning the cut, which Create's saw (one recipe a pass) does not have: each log on the
- * deck is cut to the {@link CutPlan} set on the panel, planks, slabs and sticks in one pass with sawdust besides
- * ({@link Milling}), and every product lands on the sorting table, stacked by species. Built in a row on a timber frame
+ * deck is debarked and cut to the {@link CutPlan} set on the panel, planks, slabs, sticks or beams in one pass with
+ * sawdust and bark besides, the offcuts graded down to sticks ({@link Milling}, #2682), and every product lands on the
+ * sorting table, stacked by species. Built in a row on a timber frame
  * ({@code exile/multiblocks/lumber_factory.json}): a log deck of two sawhorses, the gang saw (the controller), two
  * tables, and a copper power block behind the saw that takes FE from any wire ({@link FormedEnergyFaces}).
  *

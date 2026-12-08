@@ -112,6 +112,22 @@ are recorded under § Ian's answers.
     - The crank stone saw is Act 1 (iron blade, smooth stone bed). Its sand is the feed, so sand is not also an
       output: the by-product is a gravel of offcuts every eighth block. Water comes by the bucket (a deployer can pour
       one, and pipes fill it through its fluid handler, #2681).
+21. **The lumber mill's own steps are debarking, beams, and grading offcuts down to parts; 400 FE a log stays**
+    ([#2682](https://github.com/cybersicilian/exilecraft/issues/2682), defaults applied).
+    - Products are the pack's own items. A beam is Hearth & Timber's `<wood>_beam` of the log's wood, two planks'
+      worth a beam, on a new fifth plan, Beams (added after Mixed, so a saved plan keeps its meaning). A wood with no
+      beam keeps that share as planks. Bark is the pack's bark strip (`#exile_core:bark_strips`, where Farmer's
+      Delight's tree bark is merged), one a log; a stripped log gives none.
+    - Grading is the grader sending what can't make a whole piece down a grade: the odd plank of a beam share is an
+      offcut, cut into sticks by the stick recipe, never rounded back into planks or lost. Quality grades of boards
+      (clear and common) are not added, since the pack has no board-quality items and a grade that only changes a
+      number breaks rule 2.
+    - 400 FE a log is checked against Act 4 power: electricity arrives at Act 3, and Act 4 adds HV lines and the HV
+      battery, not a new generator, so the unit of generation is still one Crafts & Additions alternator, 72 FE/t
+      (144 kW, `fe_at_max_rpm = 96`). The mill at its base rate (four logs a 100 ticks) draws 16 FE/t (32 kW), about a
+      fifth of one alternator, and even four times that rate from upgrades fits in one. 40 kJ a log buys 1.5 times
+      the grid's yield and the planned products. Its 800 FE/t intake is only a cap and its 16,000 FE buffer is 40 logs.
+      Kept. The cut timing stays a default until it is played.
 
 ## Issues
 

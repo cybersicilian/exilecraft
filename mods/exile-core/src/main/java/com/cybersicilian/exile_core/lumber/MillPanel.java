@@ -19,12 +19,12 @@ import net.minecraft.world.item.Items;
 /**
  * The lumber mill's panel and plate (#2332): on the plate, the deck, the tables and the charge. Flow is the deck in (a
  * click takes a stack back, a right-click loads the main hand) and the tables out; Recipe shows what one log of the
- * deck's species is cut into on the plan set. Settings: Plan (boards, slabs, sticks, mixed), then the shared Run/Hold
- * and redstone rule. Server side.
+ * deck's species is cut into on the plan set. Settings: Plan (boards, slabs, sticks, mixed, beams), then the shared
+ * Run/Hold and redstone rule. Server side.
  */
 final class MillPanel {
     static final String KEY = "exile_core.lumber_factory.panel.";
-    /** The cutting plan: boards (0), slabs (1), sticks (2) or mixed (3). */
+    /** The cutting plan: boards (0), slabs (1), sticks (2), mixed (3) or beams (4). */
     static final MachineSettings.Def PLAN = new MachineSettings.Def("plan", Items.OAK_SLAB, KEY + "plan", CutPlan.values().length);
     static final List<MachineSettings.Def> SETTINGS = List.of(PLAN, MachineSettings.RUN, MachineSettings.REDSTONE);
 

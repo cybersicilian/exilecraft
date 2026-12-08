@@ -42,7 +42,8 @@ import net.neoforged.neoforge.items.IItemHandler;
  * hammer; a stick doesn't load on the deck, oak logs do; with no charge a cut makes nothing; FE fed through the power
  * block's energy face pays for a cut, and on the Boards plan four logs come out as twenty-four planks on the tables
  * (six a log, the crank sawmill's yield). On the Mixed plan a log comes out as planks, slabs and sticks together; a
- * funnel takes from the tables; breaking the frame unforms the mill and drops the deck's logs. Without the definition
+ * debarker peels each log (none off a stripped one); on the Beams plan a log comes out as Hearth &amp; Timber's beams
+ * (or planks with no beam item, #2682); a funnel takes from the tables; breaking the frame unforms the mill and drops the deck's logs. Without the definition
  * or a forming hammer, the test passes as skipped.
  */
 @GameTestHolder(ExileCore.MODID)
@@ -96,6 +97,22 @@ public final class LumberMillGameTest {
             h.assertTrue(LumberMill.cut(master, level, 1) >= 1, "a mixed cut saws");
             s = LumberMill.stock(master);
             h.assertTrue(count(s, Items.OAK_SLAB) > 0 && count(s, Items.STICK) > 0, "mixed: slabs and sticks beside the planks");
+            ItemStack bark = Milling.bark(new ItemStack(Items.OAK_LOG));
+            h.assertTrue(bark.isEmpty() || count(s, bark.getItem()) >= LumberMill.BATCH, "the debarker peels each oak log");
+            h.assertTrue(Milling.bark(new ItemStack(Items.STRIPPED_OAK_LOG)).isEmpty(), "a stripped log gives no bark");
+
+            MachineSettings.set(master, MillPanel.PLAN, CutPlan.BEAMS.ordinal());
+            int planksBefore = count(LumberMill.stock(master), Items.OAK_PLANKS);
+            power.receiveEnergy(LumberMill.FE_PER_LOG, false);   // one log, so the deck keeps some for the drop check
+            h.assertTrue(LumberMill.cut(master, level, 1) >= 1, "a beam cut saws");
+            s = LumberMill.stock(master);
+            Optional<Item> beam = Milling.beam(new ItemStack(Items.OAK_PLANKS));
+            if (beam.isPresent()) {
+                h.assertTrue(count(s, beam.get()) > 0, "beams: oak beams on the tables");
+                h.assertTrue(count(s, Items.OAK_PLANKS) == planksBefore, "beams: no planks cut on the beam plan");
+            } else {
+                h.assertTrue(count(s, Items.OAK_PLANKS) > planksBefore, "no beam item: the beam share stays planks");
+            }
 
             IItemHandler tables = level.getCapability(Capabilities.ItemHandler.BLOCK, controller.offset(1, 0, 0), Direction.UP);
             h.assertTrue(tables != null && tables.extractItem(0, 64, true).is(Items.OAK_PLANKS), "a funnel can take the planks");
