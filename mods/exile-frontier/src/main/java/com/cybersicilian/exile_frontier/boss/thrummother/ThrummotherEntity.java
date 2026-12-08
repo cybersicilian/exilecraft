@@ -81,6 +81,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
     private final ThrumFlood flood = new ThrumFlood(this);
     private final ThrumHabits habits = new ThrumHabits();
     private final ThrumChamber chamber = new ThrumChamber(this);
+    private final ThrumHeat heat = new ThrumHeat(this);
     /** When each player last took a hit of 20% or more from her (game time). */
     private final Map<UUID, Long> bigHits = new HashMap<>();
     private @Nullable Resonance.Mode testMode;
@@ -149,6 +150,10 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
 
     ThrumChamber chamber() {
         return chamber;
+    }
+
+    ThrumHeat heat() {
+        return heat;
     }
 
     ThrumAttacks attacks() {
@@ -323,6 +328,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         curtains.tick(level);
         flood.tick(level);
         chamber.tick(level);
+        heat.tick(level);
         if (swarming >= 0) {
             tickSwarming(level);
             return;
@@ -435,6 +441,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         curtains.clear();
         flood.dry(level);
         habits.clear();
+        heat.end(level);
         bigHits.clear();
         cluster = -1;
     }
@@ -507,6 +514,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
             server.getEntitiesOfClass(GuardDroneEntity.class, getBoundingBox().inflate(PRESENT * 2), d -> d.serves(this))
                     .forEach(d -> d.kill());
             ThrumRig.sound(server, position(), "death", 3.0F, 0.5F);
+            if (dissonant()) spawnAtLocation(ThrumRegistry.QUEENS_PIPE.get()); // Piping, Dissonant kills only (#2651)
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
             server.getServer().getPlayerList().broadcastSystemMessage(

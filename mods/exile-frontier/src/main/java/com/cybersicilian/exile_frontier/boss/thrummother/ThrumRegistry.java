@@ -42,6 +42,12 @@ public final class ThrumRegistry {
                     .sized(0.5F, 0.5F).noSave().noSummon().fireImmune().clientTrackingRange(4).updateInterval(1)
                     .build(ExileFrontier.MOD_ID + ":thrum_curtain"));
 
+    /** A heat ball's body round its victim (#2651): takes hits, blocks nobody, never saved. */
+    public static final Supplier<EntityType<ThrumHeatBallEntity>> HEAT_BALL = ENTITIES.register("thrum_heat_ball",
+            () -> EntityType.Builder.<ThrumHeatBallEntity>of(ThrumHeatBallEntity::new, MobCategory.MISC)
+                    .sized(ThrumHeatBallEntity.RADIUS * 2.0F, ThrumHeatBallEntity.RADIUS * 2.0F).noSave().noSummon()
+                    .fireImmune().clientTrackingRange(4).updateInterval(1).build(ExileFrontier.MOD_ID + ":thrum_heat_ball"));
+
     // ---- the Royal Chamber (docs/bosses/04-thrummother.md § Summon and arena) ----
 
     private static BlockBehaviour.Properties wax(MapColor colour) {
@@ -90,6 +96,10 @@ public final class ThrumRegistry {
     public static final DeferredItem<UncappingKnifeItem> UNCAPPING_KNIFE = ITEMS.registerItem("uncapping_knife",
             UncappingKnifeItem::new, new Item.Properties().stacksTo(1));
 
+    /** Her Dissonant drop (#2651): set in a Tinkers helmet it gives Piping (exile_tinkers:piping). */
+    public static final DeferredItem<Item> QUEENS_PIPE = ITEMS.registerSimpleItem("queens_pipe",
+            new Item.Properties().stacksTo(16));
+
     /** The Royal Chamber, standing in jungle and the Verdigris Wilds until the Waxen Hollow is built round it (#53). */
     public static final Supplier<RoyalChamberFeature> ROYAL_CHAMBER = FEATURES.register("royal_chamber",
             () -> new RoyalChamberFeature(NoneFeatureConfiguration.CODEC));
@@ -109,6 +119,7 @@ public final class ThrumRegistry {
     private static void tab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() != FrontierRegistries.TAB.get()) return;
         event.accept(UNCAPPING_KNIFE.get());
+        event.accept(QUEENS_PIPE.get());
         BLOCK_ITEMS.forEach(i -> event.accept(i.get()));
     }
 }

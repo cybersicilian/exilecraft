@@ -16,7 +16,11 @@ ticks and lets her out; `ThrumChamber` carries the smoke (dances, stings, darts 
 puts pots out), the Swarming's covered lights, honeyed wax (her honey and the charge's wall patches), the soft-wax door
 (Hollow's can't be broken), the arena blocks' no-mining rule and the wax-over of placed blocks; a reset sends her back
 into the comb; GameTests 2, 5 and 6 (`ThrumChamberGameTest`). Block and knife art are vanilla stand-ins. Still to
-come: the heat ball and Piping, her own sounds, particles and curtain renderer (issues from #2581). Model, skin and
+come: her own sounds, particles and curtain renderer (issues from #2581). The heat ball and Piping (#2651, 2026-12-07,
+uncompiled): `ThrumHeat` alternates heat and strike dances in Dissonant's third phase and balls the player nearest the
+landing (`ThrumHeatBallEntity`, 4 hits or smoke break it, `thrum_heat` damage never scaled, 27.5% at most), the Fan
+waits while a ball is up; a Dissonant kill drops a Queen's Pipe, which sets Piping (`exile_tinkers:piping`) in a
+helmet. Model, skin and
 clips drafted with ChatGPT and `thrummother_clips.py`.
 **Signature verb:** read her dance. The spoke she waggles along and the number of buzzes she makes say where the swarm
 will land, a second or more before the landing shows.

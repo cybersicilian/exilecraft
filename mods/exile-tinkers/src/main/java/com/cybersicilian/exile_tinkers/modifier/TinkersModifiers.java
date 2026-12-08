@@ -61,6 +61,8 @@ public final class TinkersModifiers {
     public static final ModifierId SONG = new ModifierId(ExileTinkers.id("song"));
     /** The flail's born verb (#2488): hold use to whirl the head round you. */
     public static final ModifierId WHIRLING = new ModifierId(ExileTinkers.id("whirling"));
+    /** The Thrummother's Dissonant drop (#2651): below a quarter of your health, hostile mobs near you freeze. */
+    public static final ModifierId PIPING = new ModifierId(ExileTinkers.id("piping"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
     public static final ModifierId SOCKET = new ModifierId(ExileTinkers.id("socket"));
     /** The rawhide binding's trait: a tool used wet wears half as fast (data). */
@@ -98,6 +100,7 @@ public final class TinkersModifiers {
         event.registerStatic(CALL, new com.cybersicilian.exile_tinkers.classtools.CallModifier());
         event.registerStatic(SONG, new com.cybersicilian.exile_tinkers.classtools.SongModifier());
         event.registerStatic(WHIRLING, new com.cybersicilian.exile_tinkers.classtools.WhirlingModifier());
+        event.registerStatic(PIPING, new PipingModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
         }

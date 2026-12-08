@@ -98,7 +98,10 @@ final class ThrumAttacks {
                 if (hugged() && sinceThrum >= THRUM_COOLDOWN) thrum(level);
                 else queen.dance().at(level, target);
             }
-            case FAN -> fan(level, target.position());
+            case FAN -> { // never while a heat ball is up (#2651): a dance instead
+                if (queen.heat().up()) queen.dance().at(level, target);
+                else fan(level, target.position());
+            }
         }
     }
 

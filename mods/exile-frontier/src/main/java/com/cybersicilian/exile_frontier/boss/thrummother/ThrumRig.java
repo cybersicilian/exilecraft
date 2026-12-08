@@ -90,7 +90,8 @@ final class ThrumRig {
             Map.entry("fan", SoundEvents.ELYTRA_FLYING), Map.entry("swarming", SoundEvents.BEEHIVE_DRIP),
             Map.entry("wake", SoundEvents.BEEHIVE_WORK), Map.entry("death", SoundEvents.BEE_DEATH),
             Map.entry("curtain", SoundEvents.BEE_LOOP_AGGRESSIVE), Map.entry("honey", SoundEvents.HONEY_BLOCK_SLIDE),
-            Map.entry("uncap", SoundEvents.HONEYCOMB_WAX_ON), Map.entry("royal_comb_wake", SoundEvents.BEEHIVE_WORK));
+            Map.entry("uncap", SoundEvents.HONEYCOMB_WAX_ON), Map.entry("royal_comb_wake", SoundEvents.BEEHIVE_WORK),
+            Map.entry("heat_ball", SoundEvents.FIRE_EXTINGUISH));
 
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {
         SoundEvent sound = SOUND.get(name);
@@ -102,6 +103,8 @@ final class ThrumRig {
     static final String P_SWARM = "swarm", P_WAX = "wax", P_GLINT = "glint";
     /** Tells on the floor: the gold shimmer of a landing, the wax dust of a lane, the Thrum's ring. */
     static final DustParticleOptions SHIMMER = new DustParticleOptions(new Vector3f(0.95F, 0.75F, 0.25F), 1.4F);
+    /** A heat dance (#2651): her stripes, its landing and the ball glow orange. */
+    static final DustParticleOptions HEAT = new DustParticleOptions(new Vector3f(1.0F, 0.42F, 0.08F), 1.3F);
     static final DustParticleOptions WAX_DUST = new DustParticleOptions(new Vector3f(0.92F, 0.85F, 0.63F), 1.5F);
     static final DustParticleOptions SPOKE = new DustParticleOptions(new Vector3f(0.81F, 0.9F, 1.0F), 1.1F);
     /** Honey on the floor (#2581), a glisten over each flooded cell. */

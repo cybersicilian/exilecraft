@@ -27,7 +27,9 @@ import net.minecraft.world.phys.Vec3;
  * <p>Under phase two's curtain (#2581) a dance never lands within {@link #CURTAIN_CLEAR} spokes of where a curtain will
  * be at landing (it turns to the nearest spoke that is clear), and its strike peels a gap in the curtain at its band.
  * In a Hollow world it leans one spoke the way you have dodged twice ({@link ThrumHabits}). In the Royal Chamber it
- * never lands in a smoke pot's column, and its bees sting no one standing in smoke (#2580).
+ * never lands in a smoke pot's column, and its bees sting no one standing in smoke (#2580). In a Dissonant world's
+ * third phase every other dance is a heat dance ({@link ThrumHeat}): orange stripes, a low sizzle, and where it lands
+ * the swarm balls the nearest player instead of striking (#2651).
  */
 final class ThrumDance {
     static final int SPOKES = 12, BANDS = 4, SHIMMER = 20, LINGER = 40, FLIGHT_TICKS = 10;
@@ -37,7 +39,7 @@ final class ThrumDance {
 
     private final ThrummotherEntity queen;
     private int t = -1, spoke, buzzes;
-    private boolean fast;
+    private boolean fast, heat;
     private final Set<UUID> stung = new HashSet<>();
     /** Who stood in the circle as it began to shimmer, and their bearing then: their way out feeds Hollow's habits. */
     private final Map<UUID, Double> caughtAt = new HashMap<>();
@@ -125,13 +127,14 @@ final class ThrumDance {
         int band = bandOf(c, target.position());
         int lean = queen.hollow() ? queen.habits().lean(target.getUUID()) : 0;
         int aim = spokeOf(c, target.position()) + lean;
+        boolean hot = queen.heat().wantHeat();
         boolean two = queen.phase() >= 2;
         int ticks = (two ? 8 : 10) + band * (two ? 6 : 8) + (two ? 10 : 12) + SHIMMER;
         for (int off = 0; off <= SPOKES / 2; off++) {
             for (int s : new int[] {aim + off, aim - off}) {
                 if (!queen.curtains().near(Math.floorMod(s, SPOKES), ticks, CURTAIN_CLEAR)
                         && !queen.chamber().smoke(landing(c, s, band))) {
-                    start(level, s, band);
+                    start(level, s, band, hot);
                     return true;
                 }
             }
@@ -140,6 +143,13 @@ final class ThrumDance {
     }
 
     void start(ServerLevel level, int spoke, int buzzes) {
+        start(level, spoke, buzzes, false);
+    }
+
+    /** A dance along {@code spoke} of {@code buzzes}; {@code heat} for a heat dance (#2651). */
+    void start(ServerLevel level, int spoke, int buzzes, boolean heat) {
+        this.heat = heat;
+        queen.heat().danced(heat);
         this.spoke = Math.floorMod(spoke, SPOKES);
         this.buzzes = Mth.clamp(buzzes, 1, BANDS);
         this.fast = queen.phase() >= 2;
@@ -150,6 +160,11 @@ final class ThrumDance {
         queen.act(Act.DANCE_TURN);
         ThrumRig.sound(level, queen.position(), "turn", 1.6F, 1.2F);
         tick(level); // the turn's own tick, so the landing comes exactly lands() after it, whoever started it
+    }
+
+    /** Whether the dance running (or the last one) is a heat dance. */
+    boolean heat() {
+        return heat;
     }
 
     Vec3 landedAt() {
@@ -177,6 +192,10 @@ final class ThrumDance {
             queen.act(fast ? Act.BUZZ_FAST : Act.BUZZ);
             queen.pulseGlow();
             ThrumRig.sound(level, queen.position(), "buzz", 2.0F, 1.0F); // the same pitch each time: count them
+            if (heat) { // the stripes glow orange, and a low sizzle under the buzz
+                level.sendParticles(ThrumRig.HEAT, queen.getX(), queen.getY() + 1.4, queen.getZ(), 12, 0.9, 0.5, 0.9, 0.0);
+                ThrumRig.sound(level, queen.position(), "heat_ball", 1.2F, 0.5F);
+            }
         } else if (t == launch - back() / 2) {
             queen.act(Act.LAUNCH);
             ThrumRig.sound(level, queen.position(), "launch", 2.0F, 0.8F);
@@ -186,12 +205,20 @@ final class ThrumDance {
             swarm(level, at, 18);
             sting(level, at);
         }
-        if (t >= shimmer && t < lands()) new GroundMark(land, RADIUS, ThrumRig.SHIMMER).draw(level, (t - shimmer) / (double) SHIMMER);
+        if (t >= shimmer && t < lands()) new GroundMark(land, RADIUS, heat ? ThrumRig.HEAT : ThrumRig.SHIMMER).draw(level, (t - shimmer) / (double) SHIMMER);
         if (t == shimmer) {
             caughtAt.clear();
             for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
                 if (inside(p.position(), land)) caughtAt.put(p.getUUID(), ThrumCurtains.bearing(c, p.position()));
             }
+        }
+        if (t == lands() && heat) { // the swarm balls the nearest player, and the dance is done
+            landedAt = land;
+            landedTick = level.getGameTime();
+            caughtAt.clear();
+            queen.heat().ball(level, land);
+            t = -1;
+            return;
         }
         if (t == lands()) {
             stung.clear();

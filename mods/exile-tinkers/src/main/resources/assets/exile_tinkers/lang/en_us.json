@@ -1723,5 +1723,8 @@
   "modifier.exile_tinkers.whirling.description": "Hold use to whirl the head round you. Each turn hits every foe within 3 blocks, from 40% of a blow up to a full blow.",
   "modifier.exile_tinkers.anchor": "Anchor",
   "modifier.exile_tinkers.anchor.flavor": "Feet on the deck.",
-  "modifier.exile_tinkers.anchor.description": "Keeps you standing on a ship's deck in zero gravity, as copper anchor boots do."
+  "modifier.exile_tinkers.anchor.description": "Keeps you standing on a ship's deck in zero gravity, as copper anchor boots do.",
+  "modifier.exile_tinkers.piping": "Piping",
+  "modifier.exile_tinkers.piping.flavor": "The pipe that stills the hive",
+  "modifier.exile_tinkers.piping.description": "When you drop below 25% health, hostile mobs (not bosses) within 8 blocks freeze for 2 seconds. Once a minute."
 }

@@ -1478,5 +1478,8 @@
   "block.exile_frontier.soft_wax": "Soft Wax",
   "block.exile_frontier.sealed_royal_comb": "Sealed Royal Comb",
   "block.exile_frontier.smoke_pot": "Smoke Pot",
-  "item.exile_frontier.uncapping_knife": "Uncapping Knife"
+  "item.exile_frontier.uncapping_knife": "Uncapping Knife",
+  "item.exile_frontier.queens_pipe": "Queen's Pipe",
+  "entity.exile_frontier.thrum_heat_ball": "Heat Ball",
+  "death.attack.exile_frontier.thrum_heat": "%1$s was cooked in %2$s's swarm"
 }
