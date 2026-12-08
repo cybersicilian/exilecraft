@@ -161,6 +161,18 @@ public final class FightBlocks {
             return until.containsKey(pos);
         }
 
+        /** Forgets the block at {@code pos} without undoing it (a player broke it). True if it held one. */
+        public boolean forget(BlockPos pos) {
+            return until.remove(pos) != null;
+        }
+
+        /** Undoes the block at {@code pos} now, before its time (a charge ran through it). True if it held one. */
+        public boolean undo(ServerLevel level, BlockPos pos) {
+            if (until.remove(pos) == null) return false;
+            if (level.isLoaded(pos)) undo.undo(level, pos, false);
+            return true;
+        }
+
         /** Sets {@code state} at {@code pos} and notes it, to go at game time {@code until}. */
         public void place(ServerLevel level, BlockPos pos, BlockState state, long until) {
             level.setBlock(pos, state, Block.UPDATE_ALL);

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.selenarch;
 
+import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossArena;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
@@ -11,17 +12,21 @@ import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchRig.Act;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -51,8 +56,10 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * Return in {@link SelenarchFall}; its rig, parts and clips in {@link SelenarchRig}. Its finisher, Hoof-Pinned
  * ({@link SelenarchFinisher}), is freed by any push that moves it.
  *
- * <p>Slice 1 (#2290): until the Shelf on the Moon is built, the Air Lure ({@link AirLureItem}) calls it anywhere and
- * the arena's centre is where the lure was opened.
+ * <p>Its ground is the Shelf ({@link SelenarchShelf}, #2425): the arena's centre is the tether stone, the Terminator
+ * lies across it from the Wane ({@link SelenarchTerminator}), Perigee climbs its dome ({@link SelenarchPerigee}), and
+ * its rules on fight blocks and pillars are {@link SelenarchGuard}'s. An Air Lure opened away from a Shelf still calls
+ * it (slice 1): the centre is where the lure was opened, and the Shelf's set pieces are left out.
  */
 public class SelenarchEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/selenarch";
@@ -75,6 +82,14 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
     /** What its body is doing, for the client's loop. */
     public enum Stance { BRACED, CHARGING, AIRBORNE, FALLING }
 
+    /** Its blows, each its own damage type ({@code exile_frontier:selenarch_<name>}), for the death message. */
+    enum Blow {
+        CHARGE, BOUND, HOOK, TOSS, RING, SHED;
+
+        final ResourceKey<DamageType> type = ResourceKey.create(Registries.DAMAGE_TYPE,
+                ExileFrontier.id("selenarch_" + name().toLowerCase(Locale.ROOT)));
+    }
+
     private static final EntityDataAccessor<Byte> STANCE =
             SynchedEntityData.defineId(SelenarchEntity.class, EntityDataSerializers.BYTE);
 
@@ -84,6 +99,10 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
     private final SelenarchFall fall = new SelenarchFall(this);
     private final SelenarchCharge charge = new SelenarchCharge(this);
     private final SelenarchAttacks attacks = new SelenarchAttacks(this);
+    private final SelenarchShelf shelf = new SelenarchShelf(this);
+    private final SelenarchGuard guard = new SelenarchGuard(this);
+    private final SelenarchTerminator terminator = new SelenarchTerminator(this);
+    private final SelenarchPerigee perigee = new SelenarchPerigee(this);
     /** A scripted leap in flight, how far through, the drift pushes have given it, and what its landing does. */
     private @Nullable Leap flight;
     private int flightAt;
@@ -149,6 +168,18 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
         return arena;
     }
 
+    SelenarchShelf shelf() {
+        return shelf;
+    }
+
+    SelenarchGuard guard() {
+        return guard;
+    }
+
+    SelenarchTerminator terminator() {
+        return terminator;
+    }
+
     /** Client and server: its stance, for the loop its model plays. */
     public Stance stance() {
         return Stance.values()[Mth.clamp(entityData.get(STANCE), 0, Stance.values().length - 1)];
@@ -159,9 +190,23 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
         return phase();
     }
 
-    /** Sets the Shelf's centre: where the Air Lure was opened (slice 1), the tether stone once the Shelf is built. */
+    /**
+     * Sets the fight's centre: a Shelf's tether stone (the fight binds to that Shelf, and Hollow's seal stands round the
+     * whole crater) or, away from any Shelf, where the Air Lure was opened.
+     */
     public void setCentre(BlockPos centre) {
         arena.setCentre(centre);
+        if (shelf.bind(level(), centre)) seal.setRadius(SelenarchShelf.CRATER_R + 2.0);
+    }
+
+    /** A Zenith Return: the first broken plate grows back. */
+    void regrowPlate() {
+        for (String plate : SelenarchRig.PLATES) {
+            if (parts().broken(plate)) {
+                parts().mend(plate);
+                return;
+            }
+        }
     }
 
     /** Plates broken so far. */
@@ -224,8 +269,10 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
      * A blow on {@code victim}: its share of the Charge's damage, and a throw along {@code away} of {@code strength}
      * (halved for a crouching player: the suit's boots clamp). True when it landed.
      */
-    boolean strike(LivingEntity victim, float weight, Vec3 away, double strength) {
-        if (!victim.hurt(damageSources().mobAttack(this), damage(weight))) return false;
+    boolean strike(LivingEntity victim, Blow blow, float weight, Vec3 away, double strength) {
+        DamageSource source = new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(blow.type), this);
+        if (!victim.hurt(source, damage(weight))) return false;
         Vec3 flat = new Vec3(away.x, 0.0, away.z);
         if (strength > 0.0 && flat.lengthSqr() > 1.0E-4) {
             victim.knockback(victim.isCrouching() ? strength * CLAMP : strength, -flat.x, -flat.z);
@@ -341,6 +388,10 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
         fall.tick(level);
         charge.tick(level);
         attacks.tickHazards(level);
+        guard.tick(level);
+        terminator.tick(level);
+        shelf.slide(level);
+        if (heft.light() && horizontalCollision) guard.smash(level, getBoundingBox().inflate(0.6, 0.0, 0.6));
         entityData.set(STANCE, (byte) stanceNow().ordinal());
         if (resetIfEmpty()) return;
         if (fall.down() || flight != null) return;
@@ -359,6 +410,11 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
 
     /** Between blows it turns to its target, head low, and closes on a far one at a slow gallop. */
     private void approach(LivingEntity target) {
+        Vec3 shade = terminator.shade(position()); // from the Wane it fights from the shadow side
+        if (shade != null && tickCount % 10 == 0) {
+            getNavigation().moveTo(shade.x, shade.y, shade.z, 0.9);
+            return;
+        }
         float want = (float) (Mth.atan2(target.getZ() - getZ(), target.getX() - getX()) * Mth.RAD_TO_DEG) - 90.0F;
         float yaw = Mth.approachDegrees(getYRot(), want, TURN);
         setYRot(yaw);
@@ -380,7 +436,7 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
         if (arena.centre().equals(BlockPos.ZERO)) return false;
         empty = players(PRESENT).isEmpty() ? empty + 1 : 0;
         if (empty < RESET) return false;
-        attacks.clear((ServerLevel) level());
+        end((ServerLevel) level());
         discard();
         return true;
     }
@@ -395,10 +451,13 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
         SelenarchRig.sound(level, position(), SelenarchRig.S_RING, 4.0F, 0.8F + 0.1F * to);
         BossImpact.shake(level, position(), 40.0, 0.6F, 24);
         switch (to) {
-            case 2 -> attacks.firstRing(level);
+            case 2 -> {
+                attacks.firstRing(level);
+                terminator.start();
+            }
             case 3 -> {
                 parts().shatter(SelenarchRig.HORN_L, false);
-                attacks.perigee(level);
+                perigee.start(level);
             }
             default -> reel(30);
         }
@@ -434,7 +493,7 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
         flight = null;
         charge.stop();
         if (level() instanceof ServerLevel server) {
-            attacks.clear(server);
+            end(server);
             SelenarchRig.sound(server, position(), SelenarchRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -445,8 +504,16 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void remove(RemovalReason reason) {
-        if (reason.shouldDestroy() && level() instanceof ServerLevel server) attacks.clear(server);
+        if (reason.shouldDestroy() && level() instanceof ServerLevel server) end(server);
         super.remove(reason);
+    }
+
+    /** The fight is over (a win, a reset, a discard): its hazards go, fight blocks crumble, the Shelf is put back. */
+    private void end(ServerLevel level) {
+        attacks.clear(level);
+        guard.end(level);
+        terminator.stop();
+        shelf.restore(level);
     }
 
     @Override
@@ -471,6 +538,9 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
         arena.save(tag);
         fall.save(tag);
         attacks.save(tag);
+        shelf.save(tag);
+        guard.save(tag);
+        terminator.save(tag);
     }
 
     @Override
@@ -479,6 +549,9 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
         arena.load(tag);
         fall.load(tag);
         attacks.load(tag);
+        shelf.load(tag, level());
+        guard.load(tag);
+        terminator.load(tag);
         setNoGravity(false); // a leap is not saved: it lands on load
     }
 

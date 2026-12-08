@@ -56,6 +56,10 @@ MODELS.crane_foreman = { ...PLAIN,
 MODELS.iron_harrier = { ...PLAIN, ambient: ['beat'], under: ['beat'],
   cracks: [...['fl', 'fr', 'bl', 'br'].flatMap((w) => range(`sail_${w}_`, 4)), 'eye'],
   reveal: { afterburner: ['burn'], grapnel: ['grapnel', 'grapnel_drag', 'grapnel_reel'] } };
+// The Selenarch (#2425): eight anorthosite plates and the two horns break on their own (SelenarchRig.PARTS).
+MODELS.selenarch = { ...PLAIN, zones: [...Array.from({ length: 8 }, (_, i) => `plate_${i + 1}`), 'horn_l', 'horn_r'],
+  hitboxes: [...Array.from({ length: 8 }, (_, i) => `plate_${i + 1}`), 'head', 'jaw', 'horn_l', 'horn_r', 'body'],
+  cracks: [...Array.from({ length: 8 }, (_, i) => `plate_${i + 1}`), 'horn_l', 'horn_r'] };
 const LIGHT = { day: 1.0, dusk: 0.82, night: 0.45 };
 const VIEWS = { '¾': [-35, 18], Front: [0, 10], Right: [90, 10], Back: [180, 10], Left: [-90, 10], Top: [-20, 70] };
 

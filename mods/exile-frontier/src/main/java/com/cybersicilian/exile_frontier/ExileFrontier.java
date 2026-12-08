@@ -48,6 +48,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.foundry.BreakerLoot.register(modBus);
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
         com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.register(modBus);
+        com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)
         com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);
         com.cybersicilian.exile_frontier.boss.ooze.OozeRegistry.register(modBus); // the Ooze Regent's glob, corks, film, weight
         modBus.addListener(this::attributes);

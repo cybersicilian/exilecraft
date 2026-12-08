@@ -26,12 +26,15 @@ import net.minecraft.world.phys.Vec3;
  * plume, and the Selenarch, which has scented no air in a thousand orbits, climbs out {@link #AHEAD} blocks before the
  * player over {@code SelenarchRig.RISE_TICKS} ticks, horns first, for its reveal. One is spent per summon.
  *
- * <p>Slice 1 (#2290): until the Shelf and its tether stone stand on the Moon, it works on any open ground, and where it
- * was opened is the arena's centre.
+ * <p>Opened at the Shelf's tether stone (within {@code SelenarchShelf.FIND} blocks), the stone is the arena's centre and
+ * the ram climbs out of the crater at the Lip the player faces ({@link #LIP_IN} blocks in from it). Opened anywhere
+ * else under the open sky (slice 1), where it was opened is the centre and the ram rises {@link #AHEAD} blocks ahead.
  */
 public class AirLureItem extends Item {
     /** How far before the player the ram rises. */
     static final double AHEAD = 14.0;
+    /** On the Shelf, how far in from the Lip it climbs up. */
+    static final double LIP_IN = 5.0;
     /** No second ram within this many blocks. */
     private static final double ALONE = 128.0;
 
@@ -54,9 +57,14 @@ public class AirLureItem extends Item {
         }
         SelenarchEntity ram = FrontierRegistries.SELENARCH.get().create(server);
         if (ram == null) return InteractionResultHolder.fail(stack);
-        Vec3 ahead = ram.ground(player.position().add(Vec3.directionFromRotation(0.0F, player.getYRot()).scale(AHEAD)));
+        BlockPos tether = SelenarchShelf.tetherNear(server, at);
+        BlockPos centre = tether != null ? tether : at;
+        Vec3 facing = Vec3.directionFromRotation(0.0F, player.getYRot());
+        Vec3 from = tether != null ? Vec3.atBottomCenterOf(tether) : player.position();
+        double reach = tether != null ? SelenarchShelf.MESA_R - LIP_IN : AHEAD;
+        Vec3 ahead = ram.ground(from.add(facing.scale(reach)));
         ram.moveTo(ahead.x, ahead.y, ahead.z, player.getYRot() + 180.0F, 0.0F);
-        ram.setCentre(at);
+        ram.setCentre(centre);
         ram.setTarget(player);
         server.addFreshEntity(ram);
         ram.reveal(); // its reveal and the rise clip (docs/score-and-scenes.md)

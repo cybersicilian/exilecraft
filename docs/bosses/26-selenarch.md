@@ -236,12 +236,42 @@ carries through the ground. Its sounds are muffled and low-passed, and that is p
   (Shelf restore, shed plates), `BossShot` (regolith slab), `BossFinisher`, `BossCombo` for the Double Charge and the
   Stampede.
 - **Structure:** the Shelf variant of the Starwatch observatory, placed in the Highlands near the Moon's first
-  landing site (worldgen issue, the Moon's biomes).
+  landing site. Built in #2425: `tools/structures/selenarch_shelf.py` writes `structure/selenarch_shelf.nbt` (83 x 56 x
+  83: the 56-block mesa, the 36-block drop, six tors, the half dome with its gimbal and telescope, the star on the
+  crater floor, the ledge stair); one copy by `structure_set/selenarch_shelf.json` (a landmark 320 blocks north,
+  steered to `#exile_frontier:has_selenarch_shelf`: Rocketnautics' `lunar_highlands`, then `lunar_maria`).
 - **Data:** the Reckoning Board row (`boss_ladder/frontier.json`, act 9), the epithet lang key, the ledger rows
   (`bosses.csv`: Air Lure, Lodestar, Moonhorn, trophy), and the act tab: `above_the_sky` ends on its kill, and the
   Act 10 tab opens on the Lodestar. The three engine cores move into the Stellar Cannon's frame recipe.
 - **GameTests:** a push while braced moves it a fifth; a push in the skid window moves it fully; a fall of 12 or more
-  breaks exactly one plate; the Return's mark is placed 60 ticks ahead; the Hollow brace after two same-side falls.
+  breaks exactly one plate; the Return's mark is placed 60 ticks ahead (`SelenarchGameTest`); the Hollow brace after
+  two same-side falls; a fight block crumbles on its time; a charge runs through fight blocks and nothing else; the
+  Terminator's lit and shaded sides; the real Shelf, set down turned, binds, slumps its tors, breaks its bowl and is put
+  back (`SelenarchShelfGameTest`).
+
+### Slice 2 defaults (#2425)
+
+Ian can overturn any of these.
+
+- **The fight binds to a Shelf** when the Air Lure is opened within 3 blocks of its tether stone (a lodestone, until
+  the tether's own block is drawn, #2426). The Shelf's turn is read from where the gimbal stands, so a rotated jigsaw
+  placement needs no saved data. Away from a Shelf, the lure still calls it as in slice 1, without the set pieces.
+- **Fight blocks** (any block a player sets inside the fight) crumble to air with regolith dust 20 seconds after they
+  are set; a charge or a light skid runs through them, and a lane is never cut short by one. The Shelf's own blocks
+  cannot be dug or blown up while it fights (as the Mossback's shrine); the set pieces it breaks itself are put back.
+- **Anti-pillar:** a player standing 4 or more blocks over the Shelf on fight blocks is butted: a 1-second rear with
+  the tower's foot marked, the tower comes down, and the player is thrown toward the Lip.
+- **Hollow's curtain:** in Hollow a player on the top who walks to the Lip is turned back in, with dust where they
+  meet it; the seal stands round the whole crater (radius 42), so crater players are not pulled into the cliff.
+- **The Terminator:** cold side slows (frost short of freezing damage) and halves healing; warm side makes the ram
+  glow; it seeks the shade between blows. The line itself deals no damage.
+- **Perigee:** climbs to the gimbal (1.5 s), flares, a starlight beam from the star to its horns, the Bound drawn for
+  4 seconds, and the landing breaks a bowl 10 across and 3 deep, deepest 2 blocks lipward; grounded things in it
+  slide slowly outward and lipward, the ram too.
+- **The First Ring** slumps the two southern tors to their first block. **Zenith:** each Return regrows one broken
+  plate.
+- **Clips:** `walk` now plays between blows; a placeholder `flare` clip (a rear with the horn rings swelling) plays
+  for the Ring Flare and at the gimbal. Art and sound left over: #2426.
 - **Bestiary page:** a scholarly account: the Starwatch flock, the horn calendar, the comic note that it "has not
   drawn breath in a thousand orbits and resents yours".
 

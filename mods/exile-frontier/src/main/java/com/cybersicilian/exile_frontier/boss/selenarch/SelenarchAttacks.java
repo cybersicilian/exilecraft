@@ -6,6 +6,7 @@ import com.cybersicilian.exile_frontier.boss.GroundArc;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Leap;
+import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity.Blow;
 import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchCharge.Leg;
 import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchRig.Act;
 import java.util.ArrayList;
@@ -42,19 +43,20 @@ import org.jetbrains.annotations.Nullable;
  *   <li>Phase 3, Perigee: the <b>Stampede</b> (three lanes fanned, four with eight players) and the <b>Ring Flare</b>
  *   (a ring of light per phase so far, each with one dark gap to step through).</li>
  * </ul>
- * Not yet: the Terminator (the Core's climate line sweeping the Shelf), Perigee's climb of the dome and its tilting
- * bowl, and the First Ring's slumping tors, all of which wait for the Shelf structure.
+ * The phase beats: the First Ring slumps the Shelf's southern tors ({@link SelenarchShelf#slump}); Perigee is its own
+ * set piece ({@link SelenarchPerigee}); the Terminator lies across the Shelf from the Wane on ({@link SelenarchTerminator}).
  */
 final class SelenarchAttacks {
     enum Move { CHARGE, BOUND, HOOK, TOSS, DOUBLE, STAMPEDE, FLARE }
 
     static final int REST = 30, REST_LATE = 20;
-    static final int BOUND_TELL = 40, BOUND_FLIGHT = 30, HOOK_TELL = 18, TOSS_TELL = 28, TOSS_FLIGHT = 22,
-            FLARE_TELL = 24, FLARE_EVERY = 12, PERIGEE_TELL = 80, PERIGEE_FLIGHT = 36, SHED_TELL = 24, SHED_LIFE = 600;
+    /** The Toss's tell is the clip's release mark: the slab leaves the horns 26 ticks in (selenarch.choreo.json). */
+    static final int BOUND_TELL = 40, BOUND_FLIGHT = 30, HOOK_TELL = 18, TOSS_TELL = 26, TOSS_FLIGHT = 22,
+            FLARE_TELL = 24, FLARE_EVERY = 12, SHED_TELL = 24, SHED_LIFE = 600;
     /** Weights of its attack damage: the Charge is the unit. */
     static final float BOUND = 0.83F, RING = 0.27F, HOOK = 0.67F, TOSS = 0.6F, SHED = 0.4F, FLARE = 0.5F;
     static final double BOUND_RADIUS = 5.0, BOUND_RISE = 7.0, RING_OUTER = 10.0, HOOK_INNER = 1.5, HOOK_OUTER = 8.0,
-            HOOK_HALF = 60.0, TOSS_RADIUS = 3.0, PERIGEE_RADIUS = 16.0, PERIGEE_RISE = 14.0;
+            HOOK_HALF = 60.0, TOSS_RADIUS = 3.0;
     /** The Ring Flare: walking pace, how far a ring runs, its dark gap's half width (degrees), how thick it hits. */
     static final double FLARE_SPEED = 0.21, FLARE_REACH = 28.0, FLARE_GAP = 22.0, FLARE_BAND = 0.7;
     /** The Double Charge's hinge angle and first leg; the Stampede's fan. */
@@ -201,7 +203,7 @@ final class SelenarchAttacks {
     }
 
     /** A leap onto {@code land}: the crouch for {@code tell} ticks, then {@code flight} in the air, its circle drawn throughout. */
-    private void leap(ServerLevel level, Vec3 land, int tell, int flight, double rise, double radius, float weight) {
+    void leap(ServerLevel level, Vec3 land, int tell, int flight, double rise, double radius, float weight) {
         ram.face(land);
         ram.act(Act.BOUND_WINDUP);
         ram.windUp(tell + flight, new GroundMark(land, radius, SelenarchRig.DUST), () -> {});
@@ -227,9 +229,9 @@ final class SelenarchAttacks {
             double d = Math.sqrt(out.x * out.x + out.z * out.z);
             if (Math.abs(p.getY() - at.y) > 4.0) continue;
             if (d <= radius) {
-                ram.strike(p, weight, out, THROW_BOUND);
+                ram.strike(p, Blow.BOUND, weight, out, THROW_BOUND);
             } else if (ring && d <= outer && clear(level, at, p.position())) {
-                ram.strike(p, RING, out, THROW_RING);
+                ram.strike(p, Blow.BOUND, RING, out, THROW_RING);
             }
         }
     }
@@ -253,7 +255,7 @@ final class SelenarchAttacks {
             for (Player p : ram.players(HOOK_OUTER + 1.0)) {
                 if (!arc.contains(p.position()) || Math.abs(p.getY() - ram.getY()) > 5.0) continue;
                 Vec3 out = p.position().subtract(arc.centre());
-                ram.strike(p, HOOK, new Vec3(out.z, 0.0, -out.x).add(out.scale(0.3)), THROW_HOOK); // along the sweep
+                ram.strike(p, Blow.HOOK, HOOK, new Vec3(out.z, 0.0, -out.x).add(out.scale(0.3)), THROW_HOOK); // along the sweep
             }
         });
         return true;
@@ -279,6 +281,7 @@ final class SelenarchAttacks {
     /** Its horns blaze; a ring of light per phase so far runs outward at walking pace, each with one dark gap. */
     private boolean ringFlare(ServerLevel level) {
         if (!ram.director().admit(null, now(), FLARE_TELL)) return false;
+        ram.act(Act.FLARE);
         Vec3 at = ram.position();
         RandomSource random = ram.getRandom();
         List<Flare> lit = new ArrayList<>();
@@ -304,7 +307,7 @@ final class SelenarchAttacks {
             Vec3 out = p.position().subtract(f.centre);
             double d = Math.sqrt(out.x * out.x + out.z * out.z);
             if (Math.abs(d - f.radius) > FLARE_BAND || Math.abs(p.getY() - f.centre.y) > 3.0 || inGap(f, out)) continue;
-            if (f.hit.add(p.getUUID())) ram.strike(p, FLARE, out, THROW_FLARE);
+            if (f.hit.add(p.getUUID())) ram.strike(p, Blow.RING, FLARE, out, THROW_FLARE);
         }
         return f.radius >= FLARE_REACH;
     }
@@ -328,23 +331,13 @@ final class SelenarchAttacks {
 
     // ---- the phase beats ----
 
-    /** 65%, the First Ring: it stops and roars, and one horn ring lights. */
+    /** 65%, the First Ring: it stops and roars, one horn ring lights, and the Shelf's two southern tors slump. */
     void firstRing(ServerLevel level) {
         ram.charge().stop();
         ram.reel(30);
+        ram.shelf().slump(level);
         level.sendParticles(SelenarchRig.fx(SelenarchRig.P_BREATH), ram.getX(), ram.getEyeY(), ram.getZ(),
                 40, 1.0, 0.5, 1.0, 0.05);
-    }
-
-    /**
-     * 30%, Perigee: in slice 1 it gathers where it stands and comes down across the Shelf's middle in one Bound whose
-     * shadow covers a third of the mesa ({@link #PERIGEE_RADIUS}), {@link #PERIGEE_TELL} ticks drawn.
-     */
-    void perigee(ServerLevel level) {
-        ram.charge().stop();
-        ram.director().admit(null, now(), PERIGEE_TELL);
-        leap(level, ram.ground(ram.centre()), PERIGEE_TELL - PERIGEE_FLIGHT, PERIGEE_FLIGHT, PERIGEE_RISE,
-                PERIGEE_RADIUS, 1.0F);
     }
 
     // ---- the Plate Shed ----
@@ -363,7 +356,7 @@ final class SelenarchAttacks {
     /** A fragment lands: whoever stands under it is struck, and it stands three wide and two high, square to its flight. */
     private void fragment(ServerLevel level, Vec3 spot, double flight) {
         for (Player p : ram.players(SelenarchEntity.PRESENT)) {
-            if (p.position().distanceToSqr(spot) <= 1.5 * 1.5 + 0.5) ram.strike(p, SHED, p.position().subtract(spot), 0.5);
+            if (p.position().distanceToSqr(spot) <= 1.5 * 1.5 + 0.5) ram.strike(p, Blow.SHED, SHED, p.position().subtract(spot), 0.5);
         }
         BlockPos base = BlockPos.containing(spot);
         int sx = (int) Math.round(-Math.sin(flight)), sz = (int) Math.round(Math.cos(flight));

@@ -102,7 +102,8 @@ public final class SelenarchGameTest {
                 .thenSucceed();
     }
 
-    private record Shelf(GameTestHelper helper, ServerLevel level, AABB around) {
+    /** A ram on the test's floor (shared with {@link SelenarchShelfGameTest}). */
+    record Shelf(GameTestHelper helper, ServerLevel level, AABB around) {
         /** A ram {@code above} blocks over the test's floor, its Shelf's centre on the floor under it. */
         static Shelf open(GameTestHelper helper, double above) {
             ServerLevel level = helper.getLevel();

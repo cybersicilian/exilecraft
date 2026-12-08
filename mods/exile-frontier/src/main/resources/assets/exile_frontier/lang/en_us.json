@@ -1517,5 +1517,6 @@
   "exile_frontier.bestiary.moonram.behaviour": "Paws the dust and lowers its head before it charges in a straight line. A ledge behind its target is the danger.",
   "entity.exile_frontier.ringhorn": "Ringhorn",
   "exile_frontier.bestiary.ringhorn.lore": "The old ram of the herd, its horns grown round into a full ring and its patience worn to nothing. It rarely troubles to charge; it rises on its hind legs and brings its forefeet down, and the ground answers for a fair distance in every direction. The younger rams are observed to stand well back when it does.",
-  "exile_frontier.bestiary.ringhorn.behaviour": "The herd's old ram. It rears before it stamps; be outside the ring of cracked dust when it lands."
+  "exile_frontier.bestiary.ringhorn.behaviour": "The herd's old ram. It rears before it stamps; be outside the ring of cracked dust when it lands.",
+  "death.attack.exile_frontier.selenarch_shed": "%1$s was struck by a plate shed by %2$s"
 }

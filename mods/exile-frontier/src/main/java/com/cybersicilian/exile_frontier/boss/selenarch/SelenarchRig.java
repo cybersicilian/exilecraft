@@ -54,9 +54,10 @@ final class SelenarchRig {
     // ---- clips (lane A's animation file, animation.selenarch.<clip>) ----
     static final String RISE = "rise", IDLE = "idle_braced", CHARGE_WINDUP = "charge_windup", CHARGE = "charge",
             SKID = "skid", BOUND_WINDUP = "bound_windup", BOUND = "bound", LAND = "land", HOOK = "hook", TOSS = "toss",
-            FALL = "fall", FALLEN = "fallen", RETURN_WINDUP = "return_windup", DEATH = "death", HOOF_PIN = "hoof_pin";
-    /** The model has no walk: it repositions at a slow gallop. */
-    static final String WALK = CHARGE;
+            FALL = "fall", FALLEN = "fallen", RETURN_WINDUP = "return_windup", DEATH = "death", HOOF_PIN = "hoof_pin",
+            FLARE = "flare";
+    /** Its walk between blows (the slow gallop is the charge's). */
+    static final String WALK = "walk";
     /** Ticks into {@link #HOOF_PIN} the forehoof comes down (the finisher's seize). */
     static final int HOOF_PIN_IMPACT = 16;
     /** The rise clip's length: the summon holds it this long. */
@@ -97,13 +98,13 @@ final class SelenarchRig {
 
     /**
      * What the clients play by entity event, each a clip of the same name on its "action" controller (the design's
-     * events 70 to 77; 78, its death, plays on vanilla's death event; the rise is 79).
+     * events 70 to 77; 78, its death, plays on vanilla's death event; the rise is 79, the Ring Flare 80).
      */
     enum Act {
         CHARGE_WINDUP(SelenarchRig.CHARGE_WINDUP, 70), SKID(SelenarchRig.SKID, 71),
         BOUND_WINDUP(SelenarchRig.BOUND_WINDUP, 72), LAND(SelenarchRig.LAND, 73), HOOK(SelenarchRig.HOOK, 74),
         TOSS(SelenarchRig.TOSS, 75), FALLEN(SelenarchRig.FALLEN, 76), RETURN_WINDUP(SelenarchRig.RETURN_WINDUP, 77),
-        RISE(SelenarchRig.RISE, 79);
+        RISE(SelenarchRig.RISE, 79), FLARE(SelenarchRig.FLARE, 80);
 
         final String clip;
         final byte event;
@@ -114,11 +115,11 @@ final class SelenarchRig {
         }
     }
 
-    // ---- sounds (exile_frontier:selenarch.<name>, registered by the data lane) ----
+    // ---- sounds (exile_frontier:entity.selenarch.<name>, as sounds.json registers them) ----
 
-    /** Plays {@code exile_frontier:selenarch.<name>} at {@code at}, muffled as the suit carries it. */
+    /** Plays {@code exile_frontier:entity.selenarch.<name>} at {@code at}, muffled as the suit carries it. */
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {
-        ResourceLocation id = ExileFrontier.id(MODEL + "." + name);
+        ResourceLocation id = ExileFrontier.id("entity." + MODEL + "." + name);
         SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(id);
         level.playSound(null, at.x, at.y, at.z, sound != null ? sound : SoundEvent.createVariableRangeEvent(id),
                 SoundSource.HOSTILE, volume, pitch);

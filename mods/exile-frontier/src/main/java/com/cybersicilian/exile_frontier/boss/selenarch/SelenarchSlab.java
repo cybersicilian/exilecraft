@@ -69,7 +69,7 @@ public class SelenarchSlab extends BossShot {
             Vec3 out = p.position().subtract(at);
             if (out.x * out.x + out.z * out.z > r * r) continue;
             if (getOwner() instanceof SelenarchEntity ram) {
-                ram.strike(p, SelenarchAttacks.TOSS, out, 0.8);
+                ram.strike(p, SelenarchEntity.Blow.TOSS, SelenarchAttacks.TOSS, out, 0.8);
             } else {
                 p.hurt(damageSources().thrown(this, getOwner()), ORPHAN_DAMAGE);
             }

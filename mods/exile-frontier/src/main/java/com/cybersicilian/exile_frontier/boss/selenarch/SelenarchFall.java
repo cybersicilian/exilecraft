@@ -181,9 +181,13 @@ final class SelenarchFall {
         return ram.shelfSpot(land.add(dir.scale(BOUNCE_REACH)), RETURN_RADIUS + 1.0);
     }
 
-    /** Back on the Shelf: the broken plate's fragments scatter as cover (the Wane on), and the fight goes on. */
+    /**
+     * Back on the Shelf: the broken plate's fragments scatter as cover (the Wane on), in Zenith the first broken plate
+     * grows back, and the fight goes on.
+     */
     private void returned() {
         down = false;
+        if (ram.phase() >= 4) ram.regrowPlate();
         if (ram.phase() >= 2 && ram.level() instanceof ServerLevel level) ram.attacks().shed(level, ram.position());
     }
 

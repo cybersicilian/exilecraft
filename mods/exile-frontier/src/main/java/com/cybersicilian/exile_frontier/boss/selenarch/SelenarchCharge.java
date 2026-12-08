@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.selenarch;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
 import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
+import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity.Blow;
 import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchRig.Act;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -28,7 +29,8 @@ import org.jetbrains.annotations.Nullable;
  * the hinge is light too), three or four fanned for the Stampede. Each leg after the first starts from wherever the
  * last skid stopped, aimed at its drawn end, after a {@link #TURN}-tick turn. A gallop that meets a wall skids early.
  *
- * <p>Not yet: a charge through fight blocks (blocks placed on the Shelf mid-fight), with the Shelf's placed-block rule.
+ * <p>Fight blocks (blocks set in the fight, {@link SelenarchGuard}) neither end a lane nor stop a gallop: it runs
+ * through them, and they crumble.
  */
 final class SelenarchCharge {
     static final int TELL = 30, STAMPEDE_TELL = 36, TURN = 10;
@@ -109,7 +111,10 @@ final class SelenarchCharge {
         for (double d = 1.0; d <= reach; d += 1.0) {
             Vec3 at = from.add(flat.scale(d));
             BlockPos feet = BlockPos.containing(at.x, from.y + 0.5, at.z);
-            if (!level.getBlockState(feet.above()).getCollisionShape(level, feet.above()).isEmpty()) break; // a wall
+            BlockPos shoulder = feet.above();
+            if (!level.getBlockState(shoulder).getCollisionShape(level, shoulder).isEmpty() && !ram.guard().placed(shoulder)) {
+                break; // a wall; a fight block is no wall
+            }
             if (!hasFooting(level, feet)) break; // the Lip
             ok = d;
         }
@@ -174,6 +179,7 @@ final class SelenarchCharge {
         double gallop = Math.max(0.0, leg.length() - SKID_LENGTH);
         double step = Math.min(SPEED, gallop - run);
         if (step > 1.0E-3) {
+            ram.guard().smash(level, ram.getBoundingBox().move(dir.x * step, 0.0, dir.z * step).inflate(0.3, 0.0, 0.3));
             ram.move(MoverType.SELF, new Vec3(dir.x * step, -0.08, dir.z * step));
             run += step;
             trample(level, dir);
@@ -193,6 +199,7 @@ final class SelenarchCharge {
 
     /** The skid: it decelerates evenly over {@link #SKID_LENGTH} blocks, throwing sparks, and then the next leg. */
     private void skid(ServerLevel level) {
+        ram.guard().smash(level, ram.getBoundingBox().move(skidDir.x * skidSpeed, 0.0, skidDir.z * skidSpeed).inflate(0.3, 0.0, 0.3));
         ram.move(MoverType.SELF, new Vec3(skidDir.x * skidSpeed, -0.08, skidDir.z * skidSpeed));
         level.sendParticles(SelenarchRig.fx(SelenarchRig.P_SPARK), ram.getX(), ram.getY() + 0.2, ram.getZ(),
                 6, 1.6, 0.1, 1.6, 0.1);
@@ -220,7 +227,7 @@ final class SelenarchCharge {
             Vec3 side = new Vec3(-dir.z, 0.0, dir.x);
             Vec3 rel = p.position().subtract(ram.position());
             if (side.dot(rel) < 0.0) side = side.scale(-1.0);
-            if (ram.strike(p, WEIGHT, dir.scale(1.2).add(side).normalize(), THROW)) BossImpact.hitStop(ram, p, 3);
+            if (ram.strike(p, Blow.CHARGE, WEIGHT, dir.scale(1.2).add(side).normalize(), THROW)) BossImpact.hitStop(ram, p, 3);
         }
     }
 }
