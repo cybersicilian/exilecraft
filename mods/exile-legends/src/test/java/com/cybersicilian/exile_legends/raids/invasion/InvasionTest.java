@@ -290,4 +290,16 @@ class InvasionTest {
         assertEquals(plain.waves().size(), plain.waveCount(), "no climb: the file's waves");
         assertEquals(java.util.List.of(), plain.dropsFor(9));
     }
+
+    /** Storm Night (#2702): Gale-riders, every one a flier, on a thunder night after the Gale Orrery, heralded any day. */
+    @Test
+    void stormNightBringsTheGaleRiders() throws java.io.IOException {
+        InvasionDefinition d = InvasionDefinition.parse("exile_legends:storm_night", json(java.nio.file.Files.readString(
+                java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/invasions/storm_night.json"))));
+        assertEquals("boss/gale_orrery", d.unlock(), "Act 5");
+        assertEquals(InvasionDefinition.When.THUNDER, d.when());
+        assertTrue(InvasionPlan.heralds(d.when(), 3), "heralded like a night one");
+        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream())
+                .allMatch(g -> g.entity().equals("exile_frontier:gale_rider") && g.role() == RaidRole.FLIER));
+    }
 }

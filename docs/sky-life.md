@@ -92,7 +92,7 @@ grows cloudcotton; sandy and badlands palettes grow none.
 | **Crow** | Alex's Mobs | Sky Isles, Bloom Isles, fens; minor islands | — they raid sky crops; keeping them off is the farmer's problem, answered any way that works | Built (`sky_isle_crow`; `spawn_overrides`) |
 | Bald eagle | Alex's Mobs | Peaks, Sky and Gale Isles | — | Built (widened to Gale Isles) |
 | **Skrythe** | Monster Expansion | A **wyvern roost** on Gale Isles | raid | Built: the roost and its wyvern. Its overworld lair is gone: `skrythe_biomes` now names the Gale and Sky Isles, which its jigsaw lair never finds, and its hunt quests point there |
-| **Gale-riders** | Exile Frontier (new) | Thunderstorms over minor islands; Welkin thunderheads; Storm Night | dive (you take cover) | Designed (invasions-and-defense.md, Storm Night), not built: #2702 |
+| **Gale-riders** | Exile Frontier (new) | Thunderstorms over minor islands; Welkin thunderheads; Storm Night | dive (you take cover) | Written, not compiled (#2702): `exile_frontier:gale_rider`, Frontier `galerider/` (`GaleDive`, `GaleRiderSpawns`); placeholder art |
 | **Skyjelly** | Exile Wilderness (new) | Drifts round every Welkin island biome (Sky Fens too) by day, bobbing; an updraft carries it up | catch (for the terrarium) | Built, uncompiled (`sky_isle_skyjelly`; #2703). Placeholder look (#2785) |
 | **Sky moth** | Exile Wilderness (new) | Round minor islands at night, drawn to light: lanterns on a sky platform by an island bring them | catch (for the terrarium) | Built, uncompiled (minor islands' `spawn_overrides`, ambient; #2703). Placeholder look (#2785) |
 

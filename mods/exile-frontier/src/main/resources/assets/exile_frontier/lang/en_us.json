@@ -1539,5 +1539,8 @@
   "exile_frontier.adv.warden.listening_shelf.desc": "Echo shards remember sound. Set in a shelf, they hear which chest within thirty-two blocks holds what I ask for, and each one clicks back.",
   "betteradvancements.criterion.exile_frontier:warden/listening_shelf.c0": "Hold listening shelf",
   "item.exile_frontier.cured_slime_binding": "Cured Slime Binding",
-  "item.exile_frontier.clotted_gel": "Clotted Gel"
+  "item.exile_frontier.clotted_gel": "Clotted Gel",
+  "entity.exile_frontier.gale_rider": "Gale-rider",
+  "exile_frontier.bestiary.gale_rider.lore": "A storm-riding raptor of the high air, seldom seen below the clouds unless a thunderstorm brings it down to look. It hangs in the wind over anything that walks in the open, then folds its wings and falls on it like a thrown stone. Those who have watched it from cover report that it ignores a roofed walk entirely and appears to resent the invention.",
+  "exile_frontier.bestiary.gale_rider.behaviour": "Circles high over anyone in the open during a thunderstorm. Before each dive it stalls, throws its wings up and shrieks, then dives straight at where you stood: step aside or get under a roof. A missed dive leaves it on the ground for a moment. Lightning does not hurt it."
 }

@@ -232,6 +232,9 @@ public final class InvasionManager {
         ChronicleData.record(level, "invasion_begun", town.center,
                 Map.of("invasion", def.name(), "town", town.settlement.name), List.of(), true);
         level.playSound(null, town.center, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 96F, 0.7F);
+        if (def.when() == InvasionDefinition.When.THUNDER) { // Storm Night brings its own storm (#2702)
+            com.cybersicilian.exile_core.world.weather.Sky.summonThunder(level, town.center);
+        }
         return Optional.empty();
     }
 

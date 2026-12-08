@@ -233,7 +233,10 @@ Notes, one per row:
    water and menders are the answer; a burnt store goes through relief like a wildfire. Cinder pitch, its drop,
    waits on #556.
 6. **Storm Night.** Gale-riders (the Orrery's weather) dive at players in the open and above the treeline. Roofed
-   walks, the storm lens and archers answer them.
+   walks, the storm lens and archers answer them. **Written, not compiled (#2702):** `legends/invasions/storm_night.json`,
+   three waves of fliers after `boss/gale_orrery`; `when: thunder` (now built) brings a thunderstorm over the town as
+   it begins. The rider's dive is told (a stall, wings up, a shriek) and straight; it won't dive at anyone under a roof
+   or a canopy, and turrets set to fliers first pick it. Each rider leaves 1 to 3 feathers for the arrows.
 7. **The Hush.** Listeners go to the loudest block in town: a running Create machine, a bell, a fight. Dampers
    quiet the machines. To draw them into a killing ground, ring the alarm bell there or loose a Trapper's lure arrow
    (one lure, no separate lure block: design call, 2026-11-29).

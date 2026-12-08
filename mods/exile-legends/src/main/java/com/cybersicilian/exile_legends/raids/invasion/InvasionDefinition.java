@@ -57,6 +57,11 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         NIGHT,
         /** Moon phase 4: the herald goes up the night before. */
         NEW_MOON,
+        /**
+         * A thunderstorm night (Storm Night, #2702): heralded like a night one, and it brings its storm, a thunderstorm
+         * over the town as it begins ({@code Sky.summonThunder}), since a local storm over one town is too rare to wait for.
+         */
+        THUNDER,
         /** Never by chance and never heralded: a loud enough toll at a town at night calls it there and then (#1171). */
         SUMMONED
     }
