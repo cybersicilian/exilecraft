@@ -95,6 +95,14 @@ public final class Leases {
         return OthersBeds.theirs(level, at, house, player);
     }
 
+    /**
+     * Whether the building is the town's or the world's to let (#2789): a bed the world was made with or a town laid
+     * stands in it, or it is a lived-in structure. A player's building, anyone's, is not.
+     */
+    public static boolean townsOwn(ServerLevel level, BlockPos at, HouseScan.House house) {
+        return OthersBeds.theirs(level, at, house, null);
+    }
+
     /** Whether a lease of this character's runs on the bed's room, the house's first. */
     static boolean lodges(ServerLevel level, UUID tenant, BlockPos bed, HouseScan.House house) {
         HouseData.Lease l = HouseData.get(level.getServer()).lease(tenant);

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile_command.compat.CommonsTowns;
+import com.cybersicilian.exile_core.house.OthersBeds;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -113,11 +114,20 @@ final class CavernRooms {
         if (!level.isLoaded(cut.bay().at(0, 0, 0))) return false;
         int before = w.cursor, out = w.outstanding.size();
         if (BuildWork.advance(level, w, cut.steps(level.dimension().location().toString()))) {
+            townsBeds(level, cut);
             t.cutting = null;
             t.cuttingAt = -1;
             return true;
         }
         return w.cursor != before || w.outstanding.size() != out;
+    }
+
+    /**
+     * Marks a finished room's beds as the town's (#2789), as the beds it was generated with are: lettable as bunks and
+     * never a player's home ({@link OthersBeds#townMade}).
+     */
+    static void townsBeds(ServerLevel level, CavernKitPiece.Cut cut) {
+        for (CavernKitPlan.Cell bed : cut.bay().beds()) OthersBeds.townMade(level, cut.bay().at(bed));
     }
 
     /** One choice: while the town is short of beds and cuts nothing, reopen a derelict room, else dig a new bay. */

@@ -82,10 +82,12 @@ final class Lettings {
         BlockPos at = e.blockPosition();
         HouseScan.House house = scan(level, at);
         // A cavern town's cut rooms are cells off the cave, each its own house (#2784): ask anyone of the town from
-        // inside the room you want, and that room is the one let.
+        // inside the room you want, and that room is the one let. A room with a bed that isn't the town's (a player's,
+        // anyone's) is let by no one (#2789).
         if (cavern) {
             HouseScan.House here = scan(level, player.blockPosition());
             if (here.rooms().stream().anyMatch(r -> bed(r).isPresent())) {
+                if (!Leases.townsOwn(level, player.blockPosition(), here)) return Optional.empty();
                 house = here;
                 at = player.blockPosition();
             }

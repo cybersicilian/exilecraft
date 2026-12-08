@@ -82,6 +82,19 @@ public final class OthersBeds {
         chunk.setUnsaved(true);
     }
 
+    /**
+     * A bed a town laid for itself, as a cavern room its growth dug or reopened (#2789): the town's, as one the world was
+     * made with is, so lettable and never a player's home. A night kept on the bed's own block moves above it.
+     */
+    public static void townMade(ServerLevel level, BlockPos bed) {
+        LevelChunk chunk = level.getChunkAt(bed);
+        Long2LongOpenHashMap beds = chunk.getData(ExileAttachments.OTHERS_BEDS);
+        long was = beds.put(bed.asLong(), BedRights.ALWAYS);
+        if (was == BedRights.ALWAYS) return;
+        if (was > beds.get(bed.above().asLong())) beds.put(bed.above().asLong(), was);
+        chunk.setUnsaved(true);
+    }
+
     /** Whether the house around {@code bed} is the world's or someone else's, and so never {@code who}'s home. */
     static boolean theirs(ServerLevel level, BlockPos bed, HouseScan.House house, @Nullable ServerPlayer who) {
         if (BedRights.worldMade(house, pos(bed), around(level, bed, house)) || livedIn(level, bed)) return true;

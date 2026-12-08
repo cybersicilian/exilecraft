@@ -8,6 +8,8 @@ import java.util.OptionalInt;
 import com.cybersicilian.exile.rules.HouseScan;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomScan;
+import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.house.Leases;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,6 +17,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -219,6 +222,30 @@ public final class CavernKitGameTest {
         h.getLevel().setBlock(bay.at(bay.beds().get(0)), Blocks.AIR.defaultBlockState(), 3);
         h.assertTrue(CavernRooms.derelict(h.getLevel(), piece.cut()), "a room with its bed gone is not derelict");
         h.succeed();
+    }
+
+    /** #2789: a room growth dug is the town's once finished, let as a generated one is; a room that isn't the town's is not. */
+    @GameTest(template = "field", timeoutTicks = 40)
+    public static void aDugRoomsBedIsTheTownsToLet(GameTestHelper h) {
+        BlockPos o = h.absolutePos(BlockPos.ZERO);
+        for (int x = 2; x <= 10; x++) for (int y = 0; y <= 6; y++) for (int z = 1; z <= 8; z++) h.setBlock(x, y, z, Blocks.STONE);
+        CavernKitPlan.Bay bay = new CavernKitPlan.Bay(CavernKitPlan.Part.ROOMS, o.getX() + 6, o.getZ() + 8, Direction.NORTH, o.getY() + 2, false, false, 0);
+        CavernKitPiece piece = new CavernKitPiece(bay, DeepPeoples.GRAVEN, Blocks.STONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState());
+        piece.lay(h.getLevel(), bay.box().inflatedBy(2));
+        BlockPos in = bay.at(0, -3, 0), bed = bay.at(bay.beds().get(0));
+        HouseScan.House house = HouseScan.scan(new LevelBlockGrid(h.getLevel()), new Pos(in.getX(), in.getY(), in.getZ()), RoomScan.DEFAULT_MAX_VOLUME);
+        h.assertTrue(house.valid(), "the dug room is not a room");
+        h.assertFalse(Leases.townsOwn(h.getLevel(), bed, house), "a room no town laid reads as the town's: a player's room would be let");
+        CavernRooms.townsBeds(h.getLevel(), piece.cut());
+        ServerPlayer delver = MockPlayers.join(h, "delver");
+        try {
+            h.assertTrue(Leases.townsOwn(h.getLevel(), bed, house), "a finished dug room's bed is not the town's");
+            h.assertTrue(Leases.someoneElses(delver, h.getLevel(), bed, house), "a player could make a home of a dug room");
+            h.assertTrue(Leases.free(h.getLevel(), bed, house, house.rooms().get(0)), "a dug room's bed is not free to let");
+            h.succeed();
+        } finally {
+            MockPlayers.leave(delver);
+        }
     }
 
     @GameTest(template = "field", timeoutTicks = 20)

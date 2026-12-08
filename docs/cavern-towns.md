@@ -281,6 +281,11 @@ Three things, each built from what towns already have:
   The town's builders lay it as any stage (`BuildWork.advance`): the rock taken down into the stores first, then the
   floor and frame, the fittings, a bed's head and the door's top last. A face with water or lava in its box is passed
   over. Generation still lays every room whole; derelict rooms come from what happens to them.
+  A room growth dug or reopened is the town's once it is finished, as a generated one is ([#2789](https://github.com/cybersicilian/exilecraft/issues/2789);
+  not compiled): its beds are marked as the town's (`CavernRooms.townsBeds`, Core `OthersBeds.townMade`), so the
+  bunkhouse lets them and no player makes a home of them. The bunkhouse lets the room you stand in only when it is the
+  town's (`Leases.townsOwn`: a bed the world or the town laid, or a lived-in building); standing in a bedded room that
+  is a player's, anyone's, nothing is let. A room a tenant or a sleeping townsperson holds is not free, as before.
 - **Threats.** The deep's creatures raid by the existing raid and invasion rules; kobold bands where kobold
   standing is low. Nothing new.
 - **Growth.** Hubs grow as surface hubs do: derelict cut rooms the builder reopens, then new rooms dug from marked
