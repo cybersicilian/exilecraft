@@ -156,7 +156,7 @@ public final class PollutionService implements PollutionAccess {
         for (Catch c : scan.scrubbers())   // by the shares before the step, as the compounds are scrubbed
             c.scrubber().caught(c.perStep() * data.shares(chunk(c.scrubber().getBlockPos())).getOrDefault(Compound.SULPHUR_DIOXIDE, 0.0));
         data.setMix(AirMix.step(data.mix(), scan.emitted(), scan.scrubbed(), land, p));
-        Map<Long, Double> rates = land.get(level.dimension());
+        Map<Long, Double> rates = this.land.get(level.dimension());   // the field, not the step's land function
         if (rates != null) rates.keySet().retainAll(next.keySet());
         data.set(next);
         wither(level, next);

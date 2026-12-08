@@ -74,11 +74,11 @@ public record TrialView(boolean open, Switches switches, List<SkillRow> skills, 
         List<String> live = FightLog.status(p).stream().map(Component::getString).map(String::strip).toList();
         Path dir = FightReport.dir(p.server).toAbsolutePath();
         return new TrialView(open, sw, skills, perks, attrs, Loadouts.names(p.server), fights(dir.resolve("fights").resolve("index.jsonl")),
-                live, dir.toString(), said.text(), !said.ok(), bosses(), BossCallCommand.standing(p.server));
+                live, dir.toString(), said.text(), !said.ok(), bossRows(), BossCallCommand.standing(p.server));
     }
 
     /** Every callable boss as a row of the Bosses tab, in the order registered. */
-    private static List<BossRow> bosses() {
+    private static List<BossRow> bossRows() {   // not bosses(): that is the record's accessor
         List<BossRow> out = new ArrayList<>();
         for (BossCalls.Call call : BossCalls.all()) {
             List<String> needs = new ArrayList<>();

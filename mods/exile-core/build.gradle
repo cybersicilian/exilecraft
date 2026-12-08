@@ -134,6 +134,15 @@ tasks.register('createFlywheel', Copy) {
     eachFile { it.path = 'flywheel-neoforge.jar' }
     includeEmptyDirs = false
 }
+// The belt drive (compat/belt, #2383, #2680) names Create's registered entries (AllBlockEntityTypes.BELT, AllItems),
+// whose types are Registrate's (BlockEntityEntry, ItemEntry); Create carries Registrate in its jar-in-jar too.
+def createRegistrateJar = layout.buildDirectory.file('create-registrate/registrate.jar')
+tasks.register('createRegistrate', Copy) {
+    from({ zipTree(configurations.createOuter.singleFile).matching { include 'META-INF/jarjar/Registrate-*.jar' } })
+    into layout.buildDirectory.dir('create-registrate')
+    eachFile { it.path = 'registrate.jar' }
+    includeEmptyDirs = false
+}
 def sodiumFrapiJar = layout.buildDirectory.file('sodium-frapi/fabric-renderer-api.jar')
 tasks.register('sodiumFrapi', Copy) {
     from({ zipTree(configurations.sodiumOuter.singleFile).matching { include 'META-INF/jarjar/fabric-renderer-api-v1-*.jar' } })
@@ -282,6 +291,7 @@ dependencies {
     createOuter 'maven.modrinth:LNytGWDc:UjX6dr61'
     compileOnly files(createPonderJar).builtBy('createPonder')
     compileOnly files(createFlywheelJar).builtBy('createFlywheel')
+    compileOnly files(createRegistrateJar).builtBy('createRegistrate')
     if (project.hasProperty('withIntegratedFarming')) {
         localRuntime 'maven.modrinth:LNytGWDc:UjX6dr61'   // Create 6.0.10
         localRuntime 'maven.modrinth:dzb1a5WV:b0u9vk8C'   // Create Dragons Plus 1.11.9

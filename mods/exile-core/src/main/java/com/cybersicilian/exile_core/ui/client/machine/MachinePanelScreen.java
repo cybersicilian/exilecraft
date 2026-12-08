@@ -93,9 +93,9 @@ public final class MachinePanelScreen extends Screen {
     public void render(GuiGraphics g, int mx, int my, float pt) {
         super.render(g, mx, my, pt);
         hits.clear();
-        int h = H + jobsHeight();
-        int x0 = (width - W) / 2, y0 = (height - h) / 2;
-        DuskArt.panel(g, x0, y0, W, h, 240);
+        int tall = H + jobsHeight();
+        int x0 = (width - W) / 2, y0 = (height - tall) / 2;
+        DuskArt.panel(g, x0, y0, W, tall, 240);
         DuskArt.spaced(g, font, panel.name(), x0 + W / 2, y0 + 8, DuskArt.opaque(Dusk.HEADING), 1);
         for (int i = 0; i < BANDS.length; i++) {
             int by = y0 + HEAD + i * BAND;
