@@ -1508,7 +1508,7 @@
    "material": "Thorium",
    "act": 8,
    "acts": "8",
-   "role": "Breeding fuel: thorium-232 bred to uranium-233 beside uranium in a rod (the RBMK's ThMEU rod, its safer plateau; PUREX gives the thorium back, #2526). Not fission fuel itself, which is uranium's",
+   "role": "Breeding fuel: the RBMK's Th-232 breeder rod catches slow neutrons and comes out as an HEU-233 rod, the runaway fuel that never levels off (#2775, #2805). Not fission fuel itself, which is uranium's; the ThMEU rod stays as a mixed fuel",
    "where": "machine",
    "status": "open: no thorium road (New Age's ore was cut); Ian's call, #2782"
   },
