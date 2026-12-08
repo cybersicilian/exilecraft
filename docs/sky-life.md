@@ -93,10 +93,27 @@ grows cloudcotton; sandy and badlands palettes grow none.
 | Bald eagle | Alex's Mobs | Peaks, Sky and Gale Isles | — | Built (widened to Gale Isles) |
 | **Skrythe** | Monster Expansion | A **wyvern roost** on Gale Isles | raid | Built: the roost and its wyvern. Its overworld lair is gone: `skrythe_biomes` now names the Gale and Sky Isles, which its jigsaw lair never finds, and its hunt quests point there |
 | **Gale-riders** | Exile Frontier (new) | Thunderstorms over minor islands; Welkin thunderheads; Storm Night | dive (you take cover) | Designed (invasions-and-defense.md, Storm Night), not built: #2702 |
-| **Skyjellies**, **sky moths** | New critters | Skyjellies drift round Welkin islands and fens by day; sky moths round minor islands at night, drawn to light | catch (for the terrarium) | Designed, not built: #2703 |
+| **Skyjelly** | Exile Wilderness (new) | Drifts round every Welkin island biome (Sky Fens too) by day, bobbing; an updraft carries it up | catch (for the terrarium) | Built, uncompiled (`sky_isle_skyjelly`; #2703). Placeholder look (#2785) |
+| **Sky moth** | Exile Wilderness (new) | Round minor islands at night, drawn to light: lanterns on a sky platform by an island bring them | catch (for the terrarium) | Built, uncompiled (minor islands' `spawn_overrides`, ambient; #2703). Placeholder look (#2785) |
 
 Minor islands float in the overworld's biomes, so their creatures come from the structure's `spawn_overrides`
 (hummingbirds and crows), which replace the ground's creatures inside the island's box: no cows on a sky island.
+
+**Sky critters** (#2703, Exile Wilderness `entity/SkyCritter`). Both are ambient fliers with no weight, and both are
+bestiary critters, so the critter net takes them whole, netted ones fold into a critter jar, and
+`#supplementaries:jar_catchable` lets a Supplementaries jar on a shelf hold one (the terrarium for now; #2714 makes
+the critter jar one).
+
+- **Skyjelly** (*Nephelomedusa diurna*, Act 4): spawns by local day in `#exile_wilderness:sky_isles` (2 to 4, ambient,
+  weight 8), in open air with ground within 12 blocks above or below, in the sky (`SkyGround.skyward`). It drifts slowly
+  round its island, its bell bobbing, and an updraft block under it lifts it.
+- **Sky moth** (*Aerobiston lucipeta*, Act 1): spawns by local night inside a minor island's box (its
+  `spawn_overrides`, ambient: 2 to 4, weight 10; this replaces the ground's bats there), by the same open-air,
+  near-land and sky tests. Every half second it tries eight spots within 6 blocks and flies to the one with the most
+  block light; at block light 12 it has found its lamp and circles. A platform's lanterns draw the moths of an island
+  near it; a platform far from any island draws none, since moths spawn only on the islands.
+- Neither wanders to a spot with no ground within 12 blocks, so they never drift off over the void. Neither drops
+  anything: the verb is catch.
 
 **The wyvern roost** (`WyvernRoost`, a pad building): a ring of torn-up dark oak logs and mangrove roots 13 across,
 a lining of hay and bone over coarse dirt, three skulls, the island's sky chest sunk as a barrel under the middle
@@ -110,12 +127,16 @@ Every new block and item draws a stand-in vanilla texture until its sprite is ma
 roots, stormbloom rainleaf's (`block/herb/rainleaf_*`). The art
 pass is #2701.
 
+The skyjelly and the sky moth are drawn by a **placeholder** renderer (Exile Wilderness `client/SkyCritterRenderer`,
+flat-fill skins `textures/entity/sky/`). Their briefs are rows in `tools/textures/creature_drafts/briefs.py`; the
+drafts and their `Remodel.ALL` rows are #2785.
+
 ## Open work
 
 - #2701 art: sprites for cloudcotton (8 stages, seeds, boll, cloudcloth), sunmelon (8 stages, seeds, slice, dried),
   starmoss, stormbloom (bud, bloom, bloom item).
 - #2702 Gale-riders: the mob, its model and its two spawn rules.
-- #2703 skyjellies and sky moths: critters to catch for the terrarium.
+- #2785 the sky critters' models: remodel drafts in place of the placeholder look. Play-check #2703 on #2489.
 - Look in a client: wild patches, starmoss density, updraft lift and height in Paragliders, the three new biomes,
   the roost and its Skrythe, crows and hummingbirds on minor islands — on #1635.
 
@@ -129,5 +150,6 @@ pass is #2701.
 | Island growth | `world/island/IslandShape` (`starmoss`, `updraft`, `wild`; `IslandShapeTest`), `SkyIslandPiece`, `IslandSpec.Palette.wild`, `IslandPlan` (saves `wild`) |
 | Biomes and islands | `worldgen/biome/{gale_isle,bloom_isle,sky_fen}.json`, `worldgen/structure/{gale,bloom,fen}_sky_island.json`, `structure_set/major_sky_islands.json`, `dimension/welkin.json`, `tags/worldgen/biome/sky_isles.json` |
 | Roost | `world/island/WyvernRoost`, `IslandBuilding.WYVERN_ROOST`; Monster Expansion `tags/worldgen/biome/skrythe_biomes.json` |
-| Spawns | `neoforge/biome_modifier/sky_isle_{pegasus,sunbird,hummingbird,crow}.json`, `welkin_bald_eagle.json`; `minor_sky_island.json` `spawn_overrides` |
+| Spawns | `neoforge/biome_modifier/sky_isle_{pegasus,sunbird,hummingbird,crow,skyjelly}.json`, `welkin_bald_eagle.json`; `minor_sky_island.json` `spawn_overrides` |
+| Sky critters | Exile Wilderness `entity/SkyCritter` (registered in `WildEntities.SKY_CRITTERS`), `entity/SkyCrittersGameTest`, `client/SkyCritterRenderer` (placeholder); bestiary `exile/bestiary/{skyjelly,sky_moth}.json`; `supplementaries/tags/entity_type/jar_catchable.json`; names in `tools/bestiary/` |
 | Seed store | `loot_table/chests/sky_glasshouse.json` |

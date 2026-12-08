@@ -19,6 +19,17 @@
           "maxCount": 3
         }
       ]
+    },
+    "ambient": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "exile_wilderness:sky_moth",
+          "weight": 10,
+          "minCount": 2,
+          "maxCount": 4
+        }
+      ]
     }
   },
   "terrain_adaptation": "none",

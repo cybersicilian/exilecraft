@@ -94,6 +94,24 @@ CRITTERS: dict[str, dict] = {
         "variants": {"green": "bright green", "brown": "sandy brown with darker bands", "beardie": "bearded dragon: sandy tan, spiny beard", "leopard_gecko": "leopard gecko: pale yellow with dark spots, plump banded tail"},
         "extra": "ALSO model the dropped tail as a second model, lizard_tail.geo.json (identifier geometry.exile_core.lizard_tail): the same tail cubes as the lizard's, laid along +z from the origin, bones root and tail_1..tail_3, its own lizard_tail.materials.json, lizard_tail.variants.json (same variants and swaps) and lizard_tail.animation.json with clips flop (loop, 0.3 s: thrashing side to side on the ground) and idle (loop, 2 s: twitching weaker).",
     },
+    # Our own sky critters (#2703, docs/sky-life.md): Exile Wilderness's placeholder renderer draws them until these
+    # are drafted and given rows in Remodel.ALL (clips: skyjelly "lift", "idle"; sky_moth "idle").
+    "skyjelly": {
+        "look": "a small floating jellyfish of the sky, original design: a round translucent bell of pale blue-violet with a warm pale glow inside it like a gas bladder, a frilled rim, and four long fine trailing threads; light and airy, no face",
+        "size": "bell 6 wide, 4 tall; threads 5 to 7 long; floats with the threads' tips at y = 0",
+        "bones": {"root": "none, [0, 0, 0]", "bell": "root", "bladder": "bell (the glowing gas heart inside)", "rim": "bell (the frilled lower edge)", "thread_1 .. thread_4": "bell, each at its root under the rim"},
+        "clips": {"lift": "loop (1 s): rising on an updraft, the bell squeezed tall and narrow, the threads streaming straight down", "idle": "loop (3 s): drifting, the bell pulsing wider and flatter then back, the threads swaying out of step"},
+        "variants": {"skyjelly": ""},
+        "extra": "A flying model: its clips are free of the ground check. The bell and threads use translucent ramps (alpha in the ramp shades is fine); the bladder bone's material gets \"finish\": [\"glow\"] (the game lights it always). Thread planes are zero-thickness cubes (size [1, h, 0]), the only cubes allowed a 0 size.",
+    },
+    "sky_moth": {
+        "look": "a pale moth of the high islands, original design: a furry cream-white body, broad rounded cream wings with faint grey-silver bands and a small dark eye-spot on each hind wing, feathered antennae, six thin legs tucked under",
+        "size": "body 2 x 2 x 4; each wing pair about 5 x 0 x 5 planes; antennae 3 long",
+        "bones": {"root": "none, [0, 0, 0]", "body": "root", "head": "body", "antenna_l, antenna_r": "head", "wing_l, wing_r": "body (zero-thickness planes, hinged along the body's sides)", "legs": "body"},
+        "clips": {"idle": "loop (0.3 s): flying, the wings beating fast through a wide arc, the body bobbing a little, antennae swept back"},
+        "variants": {"sky_moth": ""},
+        "extra": "A flying model: its clip is free of the ground check. Wing planes are cubes of zero thickness (size [w, 0, d]), the only cubes allowed a 0 size; the eye-spots are decals on the hind wings.",
+    },
 }
 
 # The butterflies' second sheet, for a draft whose first run stopped before it (2026-12-08: the concept brief then said

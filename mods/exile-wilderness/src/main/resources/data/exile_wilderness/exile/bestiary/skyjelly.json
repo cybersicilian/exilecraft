@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:skyjelly",
+  "kind": "critter",
+  "act": 4,
+  "level": 40,
+  "habitat": [
+    "#exile_wilderness:sky_isles"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.skyjelly",
+  "behaviour": "exile_core.bestiary.exile_wilderness.skyjelly.behaviour"
+}
