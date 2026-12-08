@@ -90,6 +90,7 @@
     "stack.ContainerStackMixin",
     "stack.ItemEntityStackMixin",
     "stack.ItemHandlerStackMixin",
+    "stack.ItemStackEmptyParseMixin",
     "StaminaSprintMixin",
     "elytra.LivingEntityBackFlightMixin",
     "elytra.PlayerBackFlightMixin",
