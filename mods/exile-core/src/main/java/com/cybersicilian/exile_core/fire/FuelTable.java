@@ -150,6 +150,11 @@ public final class FuelTable extends SimpleJsonResourceReloadListener {
 
     public static boolean kindling(ItemStack stack) { return stack.is(PotteryRegistry.KINDLING); }
 
+    /** The energy of the first of {@code samples} (a step's fuel ghost, #2818); 0 when there is none. */
+    public static int energyOfFirst(ItemStack... samples) {
+        return samples.length == 0 ? 0 : energy(samples[0]);
+    }
+
     /** Uses up one of the held fuel, handing back what it leaves (a lava bucket's bucket), unless in creative. */
     public static void consume(Player player, ItemStack held) {
         if (player.getAbilities().instabuild) return;

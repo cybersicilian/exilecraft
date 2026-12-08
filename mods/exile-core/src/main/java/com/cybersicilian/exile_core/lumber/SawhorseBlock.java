@@ -163,7 +163,7 @@ public class SawhorseBlock extends HorizontalDirectionalBlock implements Tell.So
     public static final Workable WORK = new Workable() {
         @Override
         public Step next(ServerLevel level, BlockPos pos) {
-            if (Worktop.get(level, pos, LOG).isEmpty()) return Step.Load.of("log", Sawing::isLog, new ItemStack(Blocks.OAK_LOG));
+            if (Worktop.get(level, pos, LOG).isEmpty()) return Step.Load.batchOf("log", Sawing::isLog, Step.Load.ARMLOAD, new ItemStack(Blocks.OAK_LOG));
             return new Step.Stroke(s -> s.is(Sawing.SAWS), List.of());
         }
 

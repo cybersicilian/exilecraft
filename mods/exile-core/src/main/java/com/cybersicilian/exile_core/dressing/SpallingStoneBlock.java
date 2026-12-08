@@ -166,7 +166,7 @@ public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Te
     public static final Workable WORK = new Workable() {
         @Override
         public Step next(ServerLevel level, BlockPos pos) {
-            if (Worktop.items(level, pos).isEmpty()) return Step.Load.of("raw ore", OreDressing::isRaw, new ItemStack(Items.RAW_IRON));
+            if (Worktop.items(level, pos).isEmpty()) return Step.Load.batchOf("raw ore", OreDressing::isRaw, Step.Load.ARMLOAD, new ItemStack(Items.RAW_IRON));
             return new Step.Stroke(s -> s.is(FormRegistry.FORMING_HAMMERS), List.of());
         }
 

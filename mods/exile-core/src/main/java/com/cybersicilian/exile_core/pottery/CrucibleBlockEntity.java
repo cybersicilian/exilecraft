@@ -105,9 +105,12 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         PotteryTables.Melting m = charge.isEmpty() ? null : PotteryTables.melting(charge);
         int room = m == null ? CAPACITY - amount : (CAPACITY - amount) / m.amount() - charge.getCount();
         if (room <= 0) return null;
-        return com.cybersicilian.exile_core.work.Step.Load.of("charge",
+        ItemStack ghost = charge.isEmpty() ? new ItemStack(net.minecraft.world.item.Items.RAW_COPPER) : charge.copyWithCount(1);
+        PotteryTables.Melting first = m == null ? PotteryTables.melting(ghost) : null;   // the room in pieces, a haul (#2818)
+        int pieces = m != null ? room : first == null ? 1 : room / first.amount();
+        return com.cybersicilian.exile_core.work.Step.Load.batchOf("charge",
                 s -> PotteryTables.melting(s) != null && (charge.isEmpty() || ItemStack.isSameItemSameComponents(charge, s)),
-                charge.isEmpty() ? new ItemStack(net.minecraft.world.item.Items.RAW_COPPER) : charge.copyWithCount(1));
+                pieces, ghost);
     }
 
     /** The sneak-look slip (layer 4): molten metal against room, and pieces still melting. */

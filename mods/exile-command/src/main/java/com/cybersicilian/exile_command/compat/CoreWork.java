@@ -147,7 +147,8 @@ public final class CoreWork {
      */
     public static void showWant(ServerLevel level, BlockPos inCrate, PathfinderMob hauler, Want want) {
         WorkCrates.station(level, inCrate).ifPresent(station ->
-                worker(level, station, hauler, Optional.empty(), 1).cue(p -> Cue.show(p, station, want.ghost())));
+                worker(level, station, hauler, Optional.empty(), 1).cue(p ->   // with how many it brings, a stack at most (#2818)
+                        Cue.show(p, station, want.ghost(), Math.min(want.count(), want.ghost().getMaxStackSize()))));
     }
 
     /** The Work Crates within {@code range} of {@code center}, nearest first. */

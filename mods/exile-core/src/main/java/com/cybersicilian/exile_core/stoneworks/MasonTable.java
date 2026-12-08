@@ -219,8 +219,8 @@ public final class MasonTable {
         @Override
         public Step next(ServerLevel level, BlockPos pos) {
             if (Worktop.get(level, pos, STONE).isEmpty()) {
-                return Step.Load.of("stone", s -> s.getItem() instanceof BlockItem && StoneDressing.face(level, s, null) != null,
-                        new ItemStack(Items.COBBLESTONE));
+                return Step.Load.batchOf("stone", s -> s.getItem() instanceof BlockItem && StoneDressing.face(level, s, null) != null,
+                        Step.Load.ARMLOAD, new ItemStack(Items.COBBLESTONE));   // an armload a haul (#2818)
             }
             return new Step.Stroke(s -> s.is(CHISELS), List.of());
         }

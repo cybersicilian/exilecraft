@@ -102,7 +102,8 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
         Optional<ItemStack> out = trayStack();
         if (out.isPresent() && (!hasStock() || !roomFor(items.getStackInSlot(0)))) return new Step.Take(out.get());
         if (!hasStock()) {
-            return Step.Load.of("ingots or plates", s -> level instanceof ServerLevel sl && !made(sl, s).isEmpty(), MetalStock.ingotSample());
+            return Step.Load.batchOf("ingots or plates", s -> level instanceof ServerLevel sl && !made(sl, s).isEmpty(),   // a stack a haul (#2818)
+                    Stock.CRANK_BENCH.batch(), MetalStock.ingotSample());
         }
         return Step.Stroke.bareHanded();
     }

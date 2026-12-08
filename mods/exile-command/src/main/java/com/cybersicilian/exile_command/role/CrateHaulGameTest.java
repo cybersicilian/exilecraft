@@ -151,4 +151,24 @@ public final class CrateHaulGameTest {
             h.assertTrue(count(stores, Items.CLAY_BALL) == 0, "the stores should be out of clay");
         });
     }
+
+    /**
+     * An empty crank sawmill names a carriage-load of logs (#2818): the hauler brings all 64 in one trip, gathered
+     * from four stacks of 16 in the stores in one take, and the in crate never holds a part of it.
+     */
+    @GameTest(template = "field", timeoutTicks = 1200)
+    public static void aHaulerBringsASawmillsWholeLoadInOneTrip(GameTestHelper h) {
+        BarrelBlockEntity stores = town(h, "Sawpit", ItemStack.EMPTY);
+        for (int i = 0; i < 4; i++) stores.setItem(i, new ItemStack(Items.OAK_LOG, 16));
+        h.setBlock(CRATE.north(), com.cybersicilian.exile_core.lumber.LumberRegistry.CRANK_SAWMILL.get());
+        WorkCrateBlockEntity in = crate(h, WorkMark.IN);
+        int load = com.cybersicilian.exile.rules.work.Lumber.CRANK_SAWMILL.batch();
+        boolean[] part = {false};
+        h.onEachTick(() -> part[0] |= count(in, Items.OAK_LOG) > 0 && count(in, Items.OAK_LOG) < load);
+        h.succeedWhen(() -> {
+            h.assertFalse(part[0], "the in crate held part of the load: the logs came in more than one trip");
+            h.assertTrue(count(in, Items.OAK_LOG) == load, "the in crate should hold the whole load, has " + count(in, Items.OAK_LOG));
+            h.assertTrue(count(stores, Items.OAK_LOG) == 0, "every log should have left the stores");
+        });
+    }
 }

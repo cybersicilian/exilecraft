@@ -156,7 +156,7 @@ public class RockerBoxBlock extends HorizontalDirectionalBlock implements Tell.S
     public static final Workable WORK = new Workable() {
         @Override
         public Step next(ServerLevel level, BlockPos pos) {
-            if (Worktop.get(level, pos, ORE).isEmpty()) return Step.Load.of("crushed ore", OreDressing::isCrushed, OreDressing.crushedSample());
+            if (Worktop.get(level, pos, ORE).isEmpty()) return Step.Load.batchOf("crushed ore", OreDressing::isCrushed, Step.Load.ARMLOAD, OreDressing.crushedSample());
             return Step.Stroke.bareHanded();
         }
 

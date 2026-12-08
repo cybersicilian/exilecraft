@@ -303,11 +303,12 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     public Step next() {
         if (!scan().formed()) return new Step.Blocked(List.of(worldPosition.above()));
         if (!metal.isEmpty()) return new Step.Take(metal.get(0).copy());
-        Step.Load fuelStep = Step.Load.of("fuel", s -> s.is(SmeltingRegistry.BLAST_FUELS) && take(s, true) > 0,
-                Cue.of(SmeltingRegistry.BLAST_FUELS));
+        ItemStack[] fuels = Cue.of(SmeltingRegistry.BLAST_FUELS);   // the room left, a haul each (#2818)
+        Step.Load fuelStep = Step.Load.batchOf("fuel", s -> s.is(SmeltingRegistry.BLAST_FUELS) && take(s, true) > 0,
+                (MAX_FUEL - fuel) / Math.max(1, FuelTable.energyOfFirst(fuels)), fuels);
         if (fuel == 0) return fuelStep;
-        Step.Load oreStep = Step.Load.of("ore", s -> take(s, true) > 0 && !s.is(SmeltingRegistry.BLAST_FUELS),
-                new ItemStack(net.minecraft.world.item.Items.RAW_IRON));
+        Step.Load oreStep = Step.Load.batchOf("ore", s -> take(s, true) > 0 && !s.is(SmeltingRegistry.BLAST_FUELS),
+                chargeRoom() - charged(), new ItemStack(net.minecraft.world.item.Items.RAW_IRON));
         Step work = blast <= BlastRules.MAX_BLAST - BlastRules.PUMP_TICKS
                 ? new Step.Stroke(s -> s.is(AlchemyRegistry.BELLOWS.get()), List.of(new ItemStack(AlchemyRegistry.BELLOWS.get())))
                 : new Step.Wait(blast);

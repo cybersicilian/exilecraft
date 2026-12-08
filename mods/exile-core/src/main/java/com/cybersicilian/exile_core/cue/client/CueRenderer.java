@@ -120,7 +120,10 @@ public final class CueRenderer {
         buffers.endBatch();
     }
 
-    /** A ghost of what's wanted, cycling through the options, gently bobbing. */
+    /**
+     * A ghost of what's wanted, cycling through the options, gently bobbing; a ghost sent with a count over one (a
+     * hauler's fetch, #2818) carries it at its lower right, as an item's count sits in a slot.
+     */
     static void ghost(PoseStack pose, MultiBufferSource buffers, Minecraft mc, List<ItemStack> items, long age) {
         if (items.isEmpty()) return;
         ItemStack stack = items.get((int) (age / CYCLE_MS) % items.size());
@@ -129,6 +132,14 @@ public final class CueRenderer {
         pose.scale(0.42f, 0.42f, 0.42f);
         mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, LightTexture.FULL_BRIGHT,
                 OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, 0);
+        if (stack.getCount() > 1) {
+            pose.pushPose();
+            pose.translate(0.2f, -0.2f, 0.05f);
+            pose.scale(0.05f, -0.05f, 0.05f);   // font units, y down, as a name tag is drawn
+            mc.font.drawInBatch(String.valueOf(stack.getCount()), 0, 0, 0xFFFFFFFF, true, pose.last().pose(), buffers,
+                    net.minecraft.client.gui.Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+            pose.popPose();
+        }
     }
 
     static final int RIM = 0xFFB8913E, FACE = 0xFF2A1E12;

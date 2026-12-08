@@ -210,6 +210,16 @@ public final class Cue {
         ToClient.send(player, new Show(SHOW, Vec3.atCenterOf(pos), 0, 0, items));
     }
 
+    /**
+     * Shows a ghost of {@code what} with {@code count} beside it (#2818): what a hauler sets off to fetch for a station,
+     * and how many it brings. {@link #show(ServerPlayer, BlockPos, ItemStack...)} keeps a ghost's count at one.
+     */
+    public static void show(ServerPlayer player, BlockPos pos, ItemStack what, int count) {
+        if (what == null || what.isEmpty()) return;
+        player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.25f, 1.6f);
+        ToClient.send(player, new Show(SHOW, Vec3.atCenterOf(pos), 0, 0, List.of(what.copyWithCount(Math.max(1, count)))));
+    }
+
     /** Points at a spot without a sound (a puff of dust): the gap in a kiln's lining, the open side of a pit. */
     public static void mark(ServerPlayer player, BlockPos pos) {
         ToClient.send(player, new Show(MARK, Vec3.atCenterOf(pos), 0, 0, List.of()));

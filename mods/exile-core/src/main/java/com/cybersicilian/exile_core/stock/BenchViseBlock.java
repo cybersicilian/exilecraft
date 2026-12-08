@@ -193,7 +193,8 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
         @Override
         public Step next(ServerLevel level, BlockPos pos) {
             ItemStack piece = Worktop.get(level, pos, PIECE);
-            if (piece.isEmpty()) return Step.Load.of("metal stock", s -> MetalStock.files(s) || MetalStock.draws(level, s), MetalStock.ingotSample());
+            if (piece.isEmpty())
+                return Step.Load.batchOf("metal stock", s -> MetalStock.files(s) || MetalStock.draws(level, s), Step.Load.ARMLOAD, MetalStock.ingotSample());
             if (MetalStock.files(piece)) return new Step.Stroke(s -> s.is(MetalStock.FILES), List.of());
             return Step.Stroke.bareHanded();
         }

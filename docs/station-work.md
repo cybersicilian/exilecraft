@@ -235,6 +235,11 @@ Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`tak
   serving still in the tank); a single-input load names its batch size with `Step.Load.batchOf` (the kiln hatch's
   and the pit kiln's free places). As the hauler sets off, players near it see a ghost of the want over the station
   (`CoreWork.showWant`, `Cue.show`).
+- **Every single-input station names its batch (#2818).** Crank stations want their bed's load (rung `batch`);
+  one-place hand stations (sawhorse, spalling stone, rocker box, bench vise, mason table) an armload
+  (`Step.Load.ARMLOAD`, 16); the blast furnace, crucible and kilns their room or fuel deficit (`FireRules.kilnLoad`).
+  The fetch ghost shows the count it brings. Tests: `KilnWorkGameTest.anEmptyPitKilnWantsEveryFreePlaceAtOnce`,
+  `CrateHaulGameTest.aHaulerBringsASawmillsWholeLoadInOneTrip`.
 - An *out* crate is emptied a stack per trip, into the stores round home (else the town's centre). An *in* crate gets
   up to the stack it is short of, as much as the stores have, matched by item. A coin works as a sample like
   anything else, so a crate sampled with copper keeps a worker's wages stocked.

@@ -39,6 +39,12 @@ public sealed interface Step {
      * can stock them all at once (#2809); empty when {@code takes} is the whole story.
      */
     record Load(String what, Predicate<ItemStack> takes, List<ItemStack> ghosts, Optional<Step> orElse, List<Need> batch) implements Step {
+        /**
+         * The batch a one-place hand station names (a sawhorse's beam, a spalling stone, a bench vise, #2818): it works
+         * a piece at a time, but its in crate is stocked a quarter stack a haul, so one trip feeds a stretch of work.
+         */
+        public static final int ARMLOAD = 16;
+
         public Load {
             ghosts = List.copyOf(ghosts);
             batch = List.copyOf(batch);
