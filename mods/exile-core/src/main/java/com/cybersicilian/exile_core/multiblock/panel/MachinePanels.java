@@ -57,6 +57,8 @@ public final class MachinePanels {
     static final int REFRESH_TICKS = 10;
     static final int MAX_GHOSTS = 8;
     public static final String CLOSE = "close", SETTING = "setting", WHY = "why", GHOST = "ghost";
+    /** A click on a row of the Jobs band (#2669): ghosts the station the job stands at, with what it makes. */
+    public static final String JOB = "job";
     /**
      * The Flow and Recipe bands' acts, which go to the machine's {@link MachinePanelSource#act} (#2582). Flow: {@code arg}
      * is {@link #IN} or {@link #OUT}, {@code value} the buffer's index; {@link #TAKE} takes its stack to the player,
@@ -211,6 +213,12 @@ public final class MachinePanels {
                 MachinePanel.State s = host.state();
                 if (s.at() != null) Cue.want(player, s.at(), s.wanted().isEmpty() ? new ItemStack[0] : new ItemStack[] {s.wanted()});
             }
+            case JOB -> {
+                List<MachinePanel.Job> jobs = host.jobs();
+                int i = msg.value();
+                if (i >= 0 && i < jobs.size() && jobs.get(i).at() != null)
+                    Cue.want(player, jobs.get(i).at(), jobs.get(i).product().isEmpty() ? new ItemStack[0] : new ItemStack[] {jobs.get(i).product()});
+            }
             case GHOST -> {
                 List<UpgradeSearch.Pos> open = upgrades(host).open();
                 for (UpgradeSearch.Pos p : open.subList(0, Math.min(MAX_GHOSTS, open.size())))
@@ -232,7 +240,7 @@ public final class MachinePanels {
         return new MachinePanel(h.controllerPos(), h.name(), h.era(), h.state(), h.gauges(), h.flow(), h.recipe(),
                 MachineSettings.shown(h, h.settings()), upgradeBand(h),
                 cell.map(c -> CrewAccess.get().hands(viewer, c)).orElse(List.of()),
-                cell.isPresent() && CrewAccess.any(), MachineRecord.series(h), opens);
+                cell.isPresent() && CrewAccess.any(), MachineRecord.series(h), h.jobs(), opens);
     }
 
     /** The cell a machine's crew works (#2583): its source's {@link MachinePanelSource#workCell}, else its kept station. */

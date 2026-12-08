@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile.rules.ProcessJob;
+import com.cybersicilian.exile.rules.StageBoard;
+import com.cybersicilian.exile_core.process.hub.HubBoard;
+
 import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -32,6 +36,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * the rack's card does; Settings Run/Hold, which stops a townsperson starting batches (work under way still finishes);
  * Upgrades the table's own slots, as {@link WorkshopTableBlockEntity#start} reads them; Crew the table; Record the
  * batches finished ({@link Batch#finish}). The rack and the hand verbs stay on the bench and the appliances.
+ *
+ * <p>The lab is the first process hub (#2669, docs/process-command-centers.md): the Jobs band lists every batch in the
+ * room as a row of stages (carried, worked, waiting to be taken), stopped ones first with why; a click on a row ghosts
+ * its appliance. The plate's first gauge is the jobs running of all, with the stopped ones marked.
  */
 final class WorkshopPanel extends BlockEntityHost<WorkshopTableBlockEntity> {
     static final String KEY = "exile_core.workshop.panel.";
@@ -51,6 +59,48 @@ final class WorkshopPanel extends BlockEntityHost<WorkshopTableBlockEntity> {
     }
 
     private List<ApplianceBlockEntity> appliances() { return be.appliances(room(), null); }
+
+    /**
+     * Every batch in the room as a job, keyed by where it is: the table's own, each appliance's, and each appliance's
+     * finished products as a job at its collect stage. Read once per panel build.
+     */
+    private List<StageBoard.Entry<BlockPos>> entries() {
+        List<StageBoard.Entry<BlockPos>> out = new ArrayList<>();
+        if (be.held() != null) out.add(new StageBoard.Entry<>(be.getBlockPos(), be.held().job()));
+        for (ApplianceBlockEntity a : appliances()) {
+            if (a.batch() != null) out.add(new StageBoard.Entry<>(a.getBlockPos(), a.batch().job()));
+            else if (!a.shownDone().isEmpty()) out.add(new StageBoard.Entry<>(a.getBlockPos(), READY));
+        }
+        return out;
+    }
+
+    /** Finished products waiting at an appliance: carried, worked, waiting to be taken. */
+    private static final ProcessJob READY = ProcessJob.restore(
+            List.of(ProcessJob.Stage.carry(0), ProcessJob.Stage.work("work", 1), ProcessJob.Stage.collect()), 2, 0, null);
+
+    private final HubBoard.Lookups<BlockPos> lookups = new HubBoard.Lookups<>(this::product, at -> at, this::chipIcon);
+
+    /** What the job at {@code at} makes: the waiting product, else the batch's result. */
+    private ItemStack product(BlockPos at) {
+        if (be.getLevel().getBlockEntity(at) instanceof ApplianceBlockEntity a) {
+            if (!a.shownDone().isEmpty()) return a.shownDone().get(0).copy();
+            if (a.batch() != null && a.batch().recipe() != null) return a.batch().recipe().result();
+        }
+        return be.held() != null && be.held().recipe() != null ? be.held().recipe().result() : ItemStack.EMPTY;
+    }
+
+    /** A carry shows what is carried, the work the appliance doing it, the collect what it made. */
+    private ItemStack chipIcon(BlockPos at, StageBoard.Chip chip) {
+        return switch (chip.kind()) {
+            case CARRY -> be.getLevel().getBlockEntity(at) instanceof ApplianceBlockEntity a && !a.shownWorking().isEmpty()
+                    ? a.shownWorking().copy() : product(at);
+            case WORK -> new ItemStack(be.getLevel().getBlockState(at).getBlock().asItem());
+            case COLLECT -> product(at);
+        };
+    }
+
+    @Override
+    public List<MachinePanel.Job> jobs() { return HubBoard.jobs(entries(), lookups); }
 
     /** The batch at work: the table's own, else the first appliance's. */
     private Optional<Batch> working() {
@@ -80,14 +130,12 @@ final class WorkshopPanel extends BlockEntityHost<WorkshopTableBlockEntity> {
 
     @Override
     public List<MachinePanel.Gauge> gauges() {
-        Optional<Batch> b = working();
         List<ApplianceBlockEntity> all = appliances();
         long busy = all.stream().filter(ApplianceBlockEntity::busy).count();
         int done = waiting().stream().mapToInt(a -> a.shownDone().stream().mapToInt(ItemStack::getCount).sum()).sum();
         ItemStack first = waiting().stream().findFirst().map(a -> a.shownDone().get(0)).orElse(ItemStack.EMPTY);
         return List.of(
-                new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.CLOCK, b.map(x -> (float) x.progress()).orElse(0f),
-                        b.map(x -> Tell.Figure.time(x.ticksLeft())).orElse("-"), "", KEY + "gauge.batch"),
+                HubBoard.gauge(entries()),   // jobs running of all, stopped marked (#2669)
                 new MachinePanel.Gauge(Cue.Gauge.FILL, be.getBlockState().getBlock().asItem(), all.isEmpty() ? 0f : busy / (float) all.size(),
                         busy + "/" + all.size(), "", KEY + "gauge.appliances"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, first.isEmpty() ? Items.GLASS_BOTTLE : first.getItem(), Math.min(1f, done / 16f),
@@ -96,6 +144,9 @@ final class WorkshopPanel extends BlockEntityHost<WorkshopTableBlockEntity> {
 
     @Override
     public MachinePanel.State state() {
+        StageBoard.Row<BlockPos> stopped = HubBoard.firstStopped(entries());
+        if (stopped != null) return MachinePanel.State.of(MachinePanel.Kind.STARVED, HubBoard.why(stopped))
+                .pointing(stopped.key(), ItemStack.EMPTY);   // a job waiting for power (#2669)
         List<ApplianceBlockEntity> waiting = waiting();
         if (!waiting.isEmpty()) {
             ItemStack s = waiting.get(0).shownDone().get(0);

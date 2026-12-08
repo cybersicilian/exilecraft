@@ -83,6 +83,33 @@ public final class MachineKit {
         return w;
     }
 
+    /** The width {@link #stage} takes. */
+    public static int stageWidth(Font font, MachinePanel.Chip chip) {
+        return 17 + (chip.figure().isEmpty() ? 0 : font.width(chip.figure()) + 2);
+    }
+
+    /**
+     * One stage of a job on the Jobs band (#2669): its icon, dimmed once done or while waiting; a gilt bar under a
+     * running one; a red frame and a why-mark on a stopped one; then its time left. Returns its width.
+     */
+    public static int stage(GuiGraphics g, Font font, int x, int y, MachinePanel.Chip chip) {
+        g.renderItem(chip.icon(), x, y + 1);
+        switch (chip.status()) {
+            case DONE -> g.fill(x, y + 1, x + 16, y + 17, 0xA0000000 | Dusk.PANEL);
+            case WAITING -> g.fill(x, y + 1, x + 16, y + 17, 0x60000000 | Dusk.PANEL);
+            case RUNNING -> g.fill(x, y + 16, x + 16, y + 18, DuskArt.opaque(Dusk.GILT));
+            case STOPPED -> {
+                DuskArt.box(g, x - 1, y, 18, 18, DuskArt.opaque(Dusk.HEALTH));
+                whyMark(g, font, x + 8, y - 2, false);
+            }
+        }
+        if (!chip.figure().isEmpty()) {
+            int colour = chip.status() == com.cybersicilian.exile.rules.ProcessJob.Status.RUNNING ? Dusk.TEXT : Dusk.MUTED;
+            g.drawString(font, chip.figure(), x + 18, y + 5, DuskArt.opaque(colour), false);
+        }
+        return stageWidth(font, chip);
+    }
+
     /** {@code n} gilt diamonds in a row from (x, cy): a core grade. Returns the width. */
     public static int grade(GuiGraphics g, int x, int cy, int n) {
         for (int i = 0; i < n; i++) DuskArt.diamond(g, x + 3 + i * 7, cy, 2, DuskArt.opaque(Dusk.GILT));

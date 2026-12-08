@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile.rules.ProcessJob;
+
 import com.cybersicilian.exile_core.api.CrewAccess;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.ArrayList;
@@ -71,6 +73,18 @@ final class MachinePanelCodec {
         });
         b.writeBoolean(p.worked());
         list(b, p.record(), (o, n) -> o.writeVarInt(n));
+        list(b, p.jobs(), (o, j) -> {
+            stack(o, j.product());
+            list(o, j.chips(), (q, c) -> {
+                stack(q, c.icon());
+                q.writeEnum(c.kind());
+                q.writeEnum(c.status());
+                q.writeUtf(c.figure());
+                text(q, c.why());
+            });
+            o.writeBoolean(j.at() != null);
+            if (j.at() != null) o.writeBlockPos(j.at());
+        });
         b.writeBoolean(p.opens());
     }
 
@@ -95,8 +109,12 @@ final class MachinePanelCodec {
         List<CrewAccess.Hand> crew = readList(b, o -> new CrewAccess.Hand(o.readUUID(), readText(o), o.readVarInt(), o.readBoolean()));
         boolean worked = b.readBoolean();
         List<Integer> record = readList(b, o -> o.readVarInt());
+        List<MachinePanel.Job> jobs = readList(b, o -> new MachinePanel.Job(readStack(o),
+                readList(o, q -> new MachinePanel.Chip(readStack(q), q.readEnum(ProcessJob.Kind.class), q.readEnum(ProcessJob.Status.class),
+                        q.readUtf(), readText(q))),
+                o.readBoolean() ? o.readBlockPos() : null));
         return new MachinePanel(at, name, era, state, gauges, new MachinePanel.Flow(in, progress, out), recipe, settings,
-                upgrades, crew, worked, record, b.readBoolean());
+                upgrades, crew, worked, record, jobs, b.readBoolean());
     }
 
     private static void buffer(RegistryFriendlyByteBuf o, MachinePanel.Buffer f) {

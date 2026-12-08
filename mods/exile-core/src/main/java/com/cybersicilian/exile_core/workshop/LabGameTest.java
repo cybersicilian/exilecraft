@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+
 import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
@@ -28,7 +30,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * {@code runGameTestServer}) only rows whose items exist load; run with {@code -PwithChemLib} to work every appliance.
  * The fire test needs no ChemLib: a hearth recipe is refused until the campfire touching the lab is lit. The
  * electrolysis cell (#2294) is fed FE each tick as a wire would; unwired it is refused, and it never takes FE from the
- * null side. A speed upgrade touching the bench runs a batch faster (#2406).
+ * null side. A speed upgrade touching the bench runs a batch faster (#2406). The lab is the first process hub (#2669):
+ * two batches at once are two rows on the Jobs band, each carried over, then worked in its full time.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -124,6 +127,56 @@ public final class LabGameTest {
         } finally {
             MockPlayers.leave(chemist);
         }
+    }
+
+    /**
+     * The hub (#2669, docs/process-command-centers.md): two tub batches started at once are two jobs on the Jobs band.
+     * Each is carried over first, then worked; neither ends sooner than its carry and its full work time, and both end.
+     */
+    @GameTest(template = "empty", timeoutTicks = 1400)
+    public static void twoJobsShowAsRowsAndRunInFullTime(GameTestHelper helper) {
+        Optional<WorkshopRecipes.Recipe> pick = runnable("tub");
+        if (pick.isEmpty()) {
+            ExileCore.LOGGER.info("LabGameTest: no runnable tub recipe without its mods; run with -PwithChemLib");
+            helper.succeed();
+            return;
+        }
+        WorkshopRecipes.Recipe r = pick.get();
+        BlockPos second = TABLE.north();   // a second tub touching the bench
+        helper.setBlock(TABLE, Workshops.CHEMISTS_BENCH.get().defaultBlockState());
+        helper.setBlock(APPLIANCE, Workshops.LEACHING_TUB.get().defaultBlockState());
+        helper.setBlock(second, Workshops.LEACHING_TUB.get().defaultBlockState());
+        helper.setBlock(FIRE, Blocks.CAMPFIRE.defaultBlockState());
+        ServerPlayer chemist = MockPlayers.join(helper, "lab_jobs");
+        WorkshopTableBlockEntity lab = table(helper);
+        lab.choose(r.id());
+        for (int n = 0; n < 2; n++) {
+            for (WorkshopRecipes.Ingredient i : r.ingredients()) chemist.getInventory().add(i.icon().get());
+            lab.make(chemist);
+        }
+        ApplianceBlockEntity a = appliance(helper, APPLIANCE), b = appliance(helper, second);
+        helper.assertTrue(a.batch() != null && b.batch() != null, "both tubs took a batch");
+        int least = Math.min(a.batch().job().ticksToGo(), b.batch().job().ticksToGo());
+        helper.assertTrue(a.batch().carrying() && b.batch().carrying(), "each batch is carried over first");
+        helper.assertTrue(a.batch().job().ticksToGo() == a.batch().job().stages().get(0).ticks() + a.batch().ticksLeft(),
+                "a job takes its carry plus the work in full");
+        List<MachinePanel.Job> rows = new WorkshopPanel(lab).jobs();
+        helper.assertTrue(rows.size() == 2, "two jobs, two rows on the Jobs band, got " + rows.size());
+        helper.assertTrue(rows.stream().allMatch(j -> j.chips().size() == 3
+                && j.chips().get(0).status() == com.cybersicilian.exile.rules.ProcessJob.Status.RUNNING),
+                "each row shows carry, work and collect, the carry running");
+        long started = helper.getLevel().getGameTime();
+        helper.succeedWhen(() -> {
+            helper.assertTrue(!a.shownDone().isEmpty() && !b.shownDone().isEmpty(), "both tubs finished");
+            long took = helper.getLevel().getGameTime() - started;
+            helper.assertTrue(took >= least, "a job ended after " + took + " ticks, sooner than its " + least);
+            MockPlayers.leave(chemist);
+        });
+    }
+
+    private static ApplianceBlockEntity appliance(GameTestHelper helper, BlockPos at) {
+        if (helper.getBlockEntity(at) instanceof ApplianceBlockEntity a) return a;
+        throw new IllegalStateException("no appliance entity at " + at);
     }
 
     /** Starts a batch of {@code r} for {@code chemist} with fresh ingredients; the ticks the tub's batch takes. */

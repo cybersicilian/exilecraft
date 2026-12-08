@@ -37,6 +37,12 @@ public interface MachineHost extends PanelHost {
     /** What it makes now and after. */
     default MachinePanel.Recipe recipe() { return MachinePanel.Recipe.NONE; }
 
+    /**
+     * The jobs it runs as a process hub (#2669, docs/process-command-centers.md), for the Jobs band: rows of stage
+     * chips, stopped first ({@link com.cybersicilian.exile_core.process.hub.HubBoard#jobs}). None by default.
+     */
+    default List<MachinePanel.Job> jobs() { return List.of(); }
+
     /** The settings it has, in the order shown, kept in {@link #data()} by {@link MachineSettings}. */
     default List<MachineSettings.Def> settings() { return List.of(); }
 

@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile.rules.ProcessJob;
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -21,6 +21,11 @@ import net.minecraft.world.item.ItemStack;
  * that planned it. A Core appliance holds it while it works (#1156); a batch whose appliances are all other mods'
  * stays on the table, as before. It runs down on its own in its full time; a stroke of hand work takes time off it
  * (#1158), so it can only ever finish sooner.
+ *
+ * <p>The lab is the first process hub (#2669, docs/process-command-centers.md): a batch is a {@link ProcessJob}. One an
+ * appliance takes is carried there first by the hub's courier ({@link #carry}, at walking pace from the table), then
+ * worked in the full time, then waits to be collected; the panel's Jobs band shows each stage. The carry adds time and
+ * never takes any off the work.
  */
 public final class Batch {
     private final ResourceLocation recipe;
@@ -28,8 +33,10 @@ public final class Batch {
     private final BlockPos table;
     /** The worker's id ({@link Characters#idOf}): a character's, or a townsperson's own. */
     @Nullable private final UUID worker;
+    /** The work stage's full time. */
     private final int ticksTotal;
-    private int ticksLeft;
+    /** The stages: a carry (once an appliance takes it), the work, the collect. */
+    private ProcessJob job;
 
     Batch(ResourceLocation recipe, String domain, BlockPos table, @Nullable UUID worker, int ticks) {
         this.recipe = recipe;
@@ -37,17 +44,40 @@ public final class Batch {
         this.table = table.immutable();
         this.worker = worker;
         this.ticksTotal = Math.max(1, ticks);
-        this.ticksLeft = ticksTotal;
+        this.job = ProcessJob.of(stages(0, station(recipe), ticksTotal));
     }
 
-    private Batch(ResourceLocation recipe, String domain, BlockPos table, @Nullable UUID worker, int total, int left) {
+    private Batch(ResourceLocation recipe, String domain, BlockPos table, @Nullable UUID worker, int total, ProcessJob job) {
         this.recipe = recipe;
         this.domain = domain;
         this.table = table;
         this.worker = worker;
         this.ticksTotal = Math.max(1, total);
-        this.ticksLeft = left;
+        this.job = job;
     }
+
+    /** The stages of a batch: a carry of {@code carry} ticks (none at 0), the work at {@code station}, the collect. */
+    private static List<ProcessJob.Stage> stages(int carry, String station, int work) {
+        ProcessJob.Stage w = ProcessJob.Stage.work(station, work), c = ProcessJob.Stage.collect();
+        return carry > 0 ? List.of(ProcessJob.Stage.carry(carry), w, c) : List.of(w, c);
+    }
+
+    /** The appliance kind the recipe needs first, naming the work stage on the board. */
+    private static String station(ResourceLocation id) {
+        WorkshopRecipes.Recipe r = WorkshopRecipes.WORKSHOPS.get(id);
+        return r == null || r.needs().isEmpty() ? "work" : r.needs().get(0);
+    }
+
+    /** Its stages, for the stage board. */
+    public ProcessJob job() { return job; }
+
+    /** The hub's courier carries it to an appliance first: {@code ticks} of walking before the work starts. */
+    void carry(int ticks) {
+        if (ticks > 0 && !job.at(ProcessJob.Kind.CARRY)) job = job.withCarry(ticks);
+    }
+
+    /** Whether the courier is still carrying it to its appliance. */
+    public boolean carrying() { return job.at(ProcessJob.Kind.CARRY); }
 
     @Nullable
     public WorkshopRecipes.Recipe recipe() {
@@ -58,16 +88,31 @@ public final class Batch {
 
     public String domain() { return domain; }
 
-    public int ticksLeft() { return ticksLeft; }
+    /** Ticks of work left: all of it while it is carried, none once the work is done. */
+    public int ticksLeft() {
+        if (job.at(ProcessJob.Kind.WORK)) return job.left();
+        return carrying() ? ticksTotal : 0;
+    }
 
-    /** How far along it is, 0 to 1. */
-    public double progress() { return 1.0 - ticksLeft / (double) ticksTotal; }
+    /** How far the work is along, 0 to 1 (0 while it is carried). */
+    public double progress() { return 1.0 - ticksLeft() / (double) ticksTotal; }
 
-    /** One tick of work on its own; true when it is done. */
-    boolean tick() { return --ticksLeft <= 0; }
+    /** One tick: the carry, then the work, running down on its own; true on the tick the work is done. */
+    boolean tick() {
+        ProcessJob.Stage ended = job.tick();
+        return ended != null && ended.kind() == ProcessJob.Kind.WORK;
+    }
 
-    /** A stroke of hand work: takes {@code share} of the whole time off. */
-    void stroke(double share) { ticksLeft = Workshop.afterStroke(ticksLeft, ticksTotal, share); }
+    /** A stroke of hand work: takes {@code share} of the work's whole time off; false while it is carried or stopped. */
+    boolean stroke(double share) { return job.stroke(share); }
+
+    /** Stops it for {@code why} (an id under {@code exile_core.hub.why.}), or lets it run on; true when that changed. */
+    boolean hold(@Nullable String why) {
+        if (java.util.Objects.equals(why, job.stopped())) return false;
+        if (why == null) job.resume();
+        else job.stop(why);
+        return true;
+    }
 
     /** The products, with the worker's share: one more on the workshop's yield bonus or a perk, and the XP. */
     List<ItemStack> finish(ServerLevel level) {
@@ -99,7 +144,10 @@ public final class Batch {
         t.put("table", NbtUtils.writeBlockPos(table));
         if (worker != null) t.putUUID("worker", worker);
         t.putInt("total", ticksTotal);
-        t.putInt("left", ticksLeft);
+        t.putInt("left", job.left());
+        t.putInt("stage", job.index());
+        if (job.stages().get(0).kind() == ProcessJob.Kind.CARRY) t.putInt("carry", job.stages().get(0).ticks());
+        if (job.stopped() != null) t.putString("stopped", job.stopped());
         return t;
     }
 
@@ -108,7 +156,10 @@ public final class Batch {
         ResourceLocation id = ResourceLocation.tryParse(t.getString("recipe"));
         if (id == null) return null;
         BlockPos table = NbtUtils.readBlockPos(t, "table").orElse(BlockPos.ZERO);
-        return new Batch(id, t.getString("domain"), table, t.hasUUID("worker") ? t.getUUID("worker") : null,
-                t.getInt("total"), t.getInt("left"));
+        int total = Math.max(1, t.getInt("total"));
+        // A batch saved before the hub (#2669) has no stage: it is at its work, with "left" of it to go.
+        ProcessJob job = ProcessJob.restore(stages(t.getInt("carry"), station(id), total), t.getInt("stage"), t.getInt("left"),
+                t.getString("stopped"));
+        return new Batch(id, t.getString("domain"), table, t.hasUUID("worker") ? t.getUUID("worker") : null, total, job);
     }
 }

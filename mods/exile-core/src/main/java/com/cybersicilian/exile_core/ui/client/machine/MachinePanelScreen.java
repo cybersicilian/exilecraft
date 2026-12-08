@@ -22,9 +22,13 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * Upgrades, Crew, Record), icons and figures with words on hover. Every click is one {@link MachinePanels.Act}; the
  * server answers with the panel again, and refreshes it while it stays open. The game isn't paused, and walking out of
  * reach closes it.
+ *
+ * <p>A process hub (#2669, docs/process-command-centers.md) adds an eighth band under the seven, Jobs: one row per job,
+ * what it makes and a chip per stage, stopped ones first. A click on the band's filter shows only the stopped jobs (and
+ * back), on the client at once; a click on a row ghosts the station it stands at.
  */
 public final class MachinePanelScreen extends Screen {
-    static final int W = 268, HEAD = 22, BAND = 26, H = HEAD + 7 * BAND + 6, LABEL = 62;
+    static final int W = 268, HEAD = 22, BAND = 26, H = HEAD + 7 * BAND + 6, LABEL = 62, ROW = 20;
     private static final String[] BANDS = {"state", "flow", "recipe", "settings", "upgrades", "crew", "record"};
 
     /**
@@ -47,6 +51,8 @@ public final class MachinePanelScreen extends Screen {
     private MachinePanel panel;
     private final List<Hit> hits = new ArrayList<>();
     private boolean closed;
+    /** The Jobs band shows only stopped jobs: a client view, kept while the panel stays open. */
+    private boolean stoppedOnly;
 
     MachinePanelScreen(MachinePanel panel) {
         super(panel.name());
@@ -87,8 +93,9 @@ public final class MachinePanelScreen extends Screen {
     public void render(GuiGraphics g, int mx, int my, float pt) {
         super.render(g, mx, my, pt);
         hits.clear();
-        int x0 = (width - W) / 2, y0 = (height - H) / 2;
-        DuskArt.panel(g, x0, y0, W, H, 240);
+        int h = H + jobsHeight();
+        int x0 = (width - W) / 2, y0 = (height - h) / 2;
+        DuskArt.panel(g, x0, y0, W, h, 240);
         DuskArt.spaced(g, font, panel.name(), x0 + W / 2, y0 + 8, DuskArt.opaque(Dusk.HEADING), 1);
         for (int i = 0; i < BANDS.length; i++) {
             int by = y0 + HEAD + i * BAND;
@@ -105,6 +112,7 @@ public final class MachinePanelScreen extends Screen {
                 default -> record(g, x, y);
             }
         }
+        if (!panel.jobs().isEmpty()) jobs(g, x0, y0 + HEAD + BANDS.length * BAND, mx, my);
         for (Hit h : hits) {
             if (h.over(mx, my)) {
                 if (h.hint() == null) g.renderTooltip(font, h.hover(), mx, my);
@@ -258,6 +266,59 @@ public final class MachinePanelScreen extends Screen {
         int fx = x + r.size() * 4 + 6;
         g.drawString(font, fig, fx, y + 5, DuskArt.opaque(Dusk.TEXT), false);
         hits.add(new Hit(x, y, fx - x + font.width(fig), 18, Component.translatable("exile_core.machine.record.hover", r.size()), null));
+    }
+
+    /** The Jobs band's height: none without jobs, else its filter line and a row per job shown. */
+    private int jobsHeight() {
+        if (panel.jobs().isEmpty()) return 0;
+        return BAND + ROW * shownRows();
+    }
+
+    /** The rows shown: the jobs the filter lets through, as many as fit the screen (stopped ones come first). */
+    private int shownRows() {
+        int fit = Math.max(1, (height - H - BAND - 8) / ROW);
+        return (int) Math.min(fit, panel.jobs().stream().filter(j -> !stoppedOnly || j.stopped()).count());
+    }
+
+    /** The Jobs band (#2669): the filter chip, then a row per job: what it makes, a chip per stage, its time left. */
+    private void jobs(GuiGraphics g, int x0, int by, int mx, int my) {
+        g.fill(x0 + 8, by, x0 + W - 8, by + 1, DuskArt.opaque(Dusk.SLOT_EDGE));
+        g.drawString(font, Component.translatable("exile_core.machine.band.jobs"), x0 + 10, by + 9, DuskArt.opaque(Dusk.MUTED), false);
+        long stopped = panel.jobs().stream().filter(MachinePanel.Job::stopped).count();
+        Component filter = Component.translatable(stoppedOnly ? "exile_core.hub.filter.stopped" : "exile_core.hub.filter.all", stopped);
+        int fx = x0 + LABEL, fy = by + 4;
+        int fw = MachineKit.chipWidth(font, ItemStack.EMPTY, filter);
+        MachineKit.chip(g, font, fx, fy, ItemStack.EMPTY, filter, stoppedOnly || mx >= fx && mx < fx + fw && my >= fy && my < fy + MachineKit.CHIP_H);
+        hits.add(new Hit(fx, fy, fw, MachineKit.CHIP_H, Component.translatable("exile_core.hub.filter.hint"), () -> stoppedOnly = !stoppedOnly));
+        int y = by + BAND, shown = 0, fit = shownRows();
+        for (int i = 0; i < panel.jobs().size() && shown < fit; i++) {
+            MachinePanel.Job job = panel.jobs().get(i);
+            if (stoppedOnly && !job.stopped()) continue;
+            int index = i;   // the server's row: a click ghosts its station
+            Runnable show = job.at() == null ? null : () -> send(MachinePanels.JOB, "", index);
+            g.renderItem(job.product(), x0 + 12, y + 1);
+            hits.add(new Hit(x0 + 10, y, 20, ROW, job.product().getHoverName(), show, null, null,
+                    job.at() == null ? null : Component.translatable("exile_core.hub.job.hint")));
+            int x = x0 + LABEL;
+            for (int c = 0; c < job.chips().size(); c++) {
+                MachinePanel.Chip chip = job.chips().get(c);
+                int w = MachineKit.stageWidth(font, chip);
+                if (x + w > x0 + W - 8) break;
+                MachineKit.stage(g, font, x, y, chip);
+                Component hover = Component.translatable("exile_core.hub.stage." + chip.kind().name().toLowerCase(java.util.Locale.ROOT))
+                        .append(" · ").append(Component.translatable("exile_core.hub.status." + chip.status().name().toLowerCase(java.util.Locale.ROOT)));
+                if (!chip.figure().isEmpty()) hover = hover.copy().append(" · " + chip.figure());
+                if (!chip.why().getString().isEmpty()) hover = hover.copy().append(": ").append(chip.why());
+                hits.add(new Hit(x, y, w, ROW, hover, show));
+                x += w;
+                if (c < job.chips().size() - 1) {
+                    g.drawString(font, "\u203A", x + 2, y + 5, DuskArt.opaque(Dusk.MARK), false);
+                    x += 9;
+                }
+            }
+            y += ROW;
+            shown++;
+        }
     }
 
     private void none(GuiGraphics g, int x, int y) {

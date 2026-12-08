@@ -271,7 +271,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         Workshop.Layout w = scan();
         WorkshopRecipes.Recipe order = running() ? order(w) : null;
         if (order != null && startable(order, w)) return start(who, order, true);
-        for (ApplianceBlockEntity a : appliances(w, null)) if (a.working()) return a.stroke(who, tool);
+        for (ApplianceBlockEntity a : appliances(w, null)) if (a.working() && a.stroke(who, tool)) return true;   // a carried batch takes no stroke
         if (held != null) {
             held.stroke(domain().stroke());
             setChanged();

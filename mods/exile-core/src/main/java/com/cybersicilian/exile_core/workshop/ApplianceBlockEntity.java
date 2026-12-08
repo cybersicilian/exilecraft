@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.workshop;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.process.hub.Courier;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.Worker;
@@ -41,11 +42,18 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * table (#1160), or by a hopper or funnel through {@link #output()}. Products go straight into an <i>out</i> Work
  * Crate touching the appliance or its table when there is one. An electric appliance (the electrolysis cell, #2294)
  * also holds a small FE buffer filled from a wire, and its batch stops while the buffer can't cover a tick's draw.
+ *
+ * <p>As the lab's hub stations (#2669): a batch the table plans is carried here by the hub's {@link Courier} first, seen
+ * crossing the room, and its work starts when it lands; a batch stopped for want of power shows as stopped on the Jobs
+ * band, with why.
  */
 @KeepsState.Exempt("A worksite: its batch belongs to the table and room that planned it (Batch.table), and finished "
         + "products spill when it is broken.")
 public final class ApplianceBlockEntity extends BlockEntity implements Tell {
     private static final Map<String, TagKey<Item>> TOOLS = new ConcurrentHashMap<>();
+
+    /** Why a batch stops at an electric appliance with no current: {@code exile_core.hub.why.power}. */
+    static final String POWER = "power";
 
     @Nullable private Batch batch;
     private ItemStack working = ItemStack.EMPTY;
@@ -90,6 +98,7 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
     /** Takes a batch to work; false when busy. */
     boolean begin(Batch b, ItemStack look) {
         if (busy()) return false;
+        b.carry(Courier.ticks(b.table(), worldPosition));   // the hub's courier walks it over (#2669)
         batch = b;
         working = look.copyWithCount(1);
         changed();
@@ -123,9 +132,9 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
 
     /** One stroke of hand work: a share of the batch's time off, twice that with the workshop's tool. */
     boolean stroke(Worker who, ItemStack tool) {
-        if (batch == null || !(level instanceof ServerLevel sl)) return false;
+        if (batch == null || batch.carrying() || !(level instanceof ServerLevel sl)) return false;   // nothing to work yet
         WorkshopDomains.Domain d = WorkshopDomains.INSTANCE.get(batch.domain());
-        batch.stroke(d.stroke() * (!tool.isEmpty() && tool.is(tools(d.id())) ? 2 : 1));
+        if (!batch.stroke(d.stroke() * (!tool.isEmpty() && tool.is(tools(d.id())) ? 2 : 1))) return false;
         sl.playSound(null, worldPosition, look().strokeSound(), SoundSource.BLOCKS, 0.6f, 0.9f + sl.random.nextFloat() * 0.2f);
         sl.sendParticles(look().working(), worldPosition.getX() + 0.5, worldPosition.getY() + 0.9, worldPosition.getZ() + 0.5,
                 3, 0.2, 0.05, 0.2, 0.01);
@@ -152,8 +161,19 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ApplianceBlockEntity be) {
         if (be.batch == null || !(level instanceof ServerLevel sl)) return;
+        if (be.batch.carrying()) {   // the hub's courier is on its way with it (#2669)
+            Courier.step(sl, be.batch.table(), pos, be.working, be.batch.job().progress(), level.getGameTime());
+            be.batch.tick();
+            if (!be.batch.carrying()) {
+                Courier.arrive(sl, pos);
+                be.changed();
+            }
+            return;
+        }
         if (be.electric()) {
-            if (!Electrolysis.powered(be.stored)) return;   // no current: the batch waits, nothing is lost
+            boolean powered = Electrolysis.powered(be.stored);
+            if (be.batch.hold(powered ? null : POWER)) be.changed();   // the Jobs band shows it stopped, and why
+            if (!powered) return;   // no current: the batch waits, nothing is lost
             be.stored -= Electrolysis.FE_PER_TICK;
         }
         if (be.batch.ticksLeft() % 20 == 0) {

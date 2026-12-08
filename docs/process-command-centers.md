@@ -52,11 +52,28 @@ item; a stage board draws it. Every hub below is a consumer of it, not its own s
    kiln's lining checked only at lighting, a cold cauldron that looks fine, a too-cold forge blow that cracks, and
    more). They are listed with a fix each in [#2677](https://github.com/cybersicilian/exilecraft/issues/2677).
 
+## The core, as built (#2669)
+
+Written 2026-12-07, **not compiled or played** (no Gradle build by default). The pure rules pass their unit tests.
+
+| Piece | Code |
+| --- | --- |
+| A job: stages (carry, work, collect), one tick at a time; only a hand stroke takes time off a work stage; stop and resume in place; walking-pace carry time | `libs/exile-rules/.../ProcessJob` (`ProcessJobTest`) |
+| The board: a row per job, a chip per stage, stopped first, at most 8; the tally for the plate | `libs/exile-rules/.../StageBoard` (`StageBoardTest`) |
+| The courier: the carried item rides an arc across the room with a dust trail (server particles, no client code) and is set down with a sound | `exile_core/process/hub/Courier` |
+| Board to panel: rows into the Jobs band, the jobs gauge, the first stopped row for the State band | `exile_core/process/hub/HubBoard` |
+| The Jobs band: `MachineHost.jobs()` (none by default), `MachinePanel.Job` and `Chip` on the wire, drawn under the seven bands only when there are jobs; a one-click stopped-only filter on the client; a click on a row ghosts its station (`MachinePanels.JOB`) | `multiblock/panel/`, `ui/client/machine/MachinePanelScreen`, `MachineKit.stage` |
+| The lab on it | `workshop/Batch` holds a `ProcessJob`; `ApplianceBlockEntity` takes a batch through the courier's carry before its work, refuses strokes while it is carried, stops it with why (`power`) while an electrolysis cell has no current; `WorkshopPanel.jobs()` lists every batch, table-held and waiting products included |
+| GameTests | `LabGameTest.twoJobsShowAsRowsAndRunInFullTime`; `WorkshopWorldGameTest.aLeftBatchKeepsItsTimeAndStrokesOnlyTakeTimeOff` now checks a carried batch takes no stroke and the carry takes nothing off the work |
+
+A hub joins by implementing `MachineHost.jobs()` with `HubBoard.jobs(entries, lookups)` over its own `ProcessJob`s, and
+moving items with `Courier`. Batches saved before the core load at their work stage, as they were.
+
 ## Hub by hub
 
 | Hub | Host | Act | Processes | Short of the bar | Issue |
 | --- | --- | --- | --- | --- | --- |
-| Lab | Chemist's bench | 0 | lab, flame test | Stages: a row per batch | [#2670](https://github.com/cybersicilian/exilecraft/issues/2670) (proof of the core) |
+| Lab | Chemist's bench | 0 | lab, flame test | Meets it in code (not yet compiled) | [#2670](https://github.com/cybersicilian/exilecraft/issues/2670) (proof of the core) |
 | Kitchen | Cook's Table | 1 | prep table, cooking pot, stove, tea kettle, cook's table | Moves, timing, stages: cook at the real appliances, several dishes | [#2671](https://github.com/cybersicilian/exilecraft/issues/2671) |
 | Cellar | Larder | 1 | keg, fermentation barrel, pickling, larder | No hub: pick, fill, list days left | [#2672](https://github.com/cybersicilian/exilecraft/issues/2672) |
 | Kiln yard | Built kiln, formed | 1 | clay forming, pit kiln, charcoal pit, kiln | No hub: carry drying to firing to chests | [#2673](https://github.com/cybersicilian/exilecraft/issues/2673) |
