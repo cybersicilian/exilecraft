@@ -134,6 +134,37 @@ campsite.json` gives it stumps, Chipped tables, stone stoves and the clay cauldr
 (capitals, landmarks, the Foundry, the Emporium) and Twilight's Lich Tower markers place blocks directly: [#2417](https://github.com/cybersicilian/exilecraft/issues/2417).
 Vanilla's mineshafts and strongholds place no work block; its swamp hut does, but it is switched off.
 
+## Loot holds
+
+Every loot container in the world is per-player: Lootr turns it into its own chest, barrel, shulker or pot, so friends
+never race for one. Lootr takes only blocks in `#lootr:convert/blocks` (vanilla's chests, barrels, trapped chests,
+shulker boxes, pots, suspicious sand and gravel, and modded chests and barrels tagged `#c:chests/wooden` or
+`#c:barrels`). Any other container given a loot table stayed one shared box the first player emptied. The 2026-12-07
+scan of the client's templates found about 650 of them: Goety's crypt urns (197), stash urns, crypt chests, spider
+sacs and pithoi, Vitae's spirit caches (133), Spawn's ant mounds (101), Immersive Engineering's crates (74), and a
+handful more (Aether treasure chests, a Supplementaries safe, a Let's Do palm cabinet). The pack's own builders put
+loot in Handcrafted cupboards, drawers and nightstands, Let's Do cabinets and Lili's pots, and the wayside carts in
+their holds.
+
+`world/rewrite/LootHolds` is the one rule: a container with a loot table that Lootr would not take becomes a vanilla
+stand-in, keeping its facing and its table, and Lootr takes that: a chest for `#exile_core:loot_holds/as_chest`
+(`#c:chests`, Goety's crypt chest), a decorated pot for `#exile_core:loot_holds/as_pot` (urns, amphorae, pots), else a
+barrel. It leaves alone `#exile_core:loot_holds/kept` (Aether's locked treasure chest, Ice and Fire's ghost chest,
+Twilight's keepsake casket and sinister spawner, the Supplementaries cannon, Goety's pithos, Spawn's ant mound: each
+does something a stand-in would lose), what Lootr itself never converts (`#lootr:convert/blacklist`, by block or
+entity: dispensers, droppers, hoppers, furnaces) and blocks whose entity is no container. Without Lootr it does
+nothing.
+
+- **Templates:** `StructureRewrites.rewrite` applies it after the swaps, to every block whose template data holds a
+  `LootTable`.
+- **The pack's builders:** landmarks (`Placer.loot`) and capitals (`CityInterior`) place `LootHolds.forLoot(block)`.
+  The Foundry keeps its furniture: a cupboard or urn Lootr can't take stays furniture, empty, and only its barrels,
+  crates, casks and pots get loot (`FoundryFurnish.stocked`, `LootHolds.asIs`).
+- **Wayside carts:** a cart's hold is an entity Lootr can't make per-player, so its `loot_table` fills a barrel of
+  cargo set down two or three blocks from the cart, and the hold starts empty (`vehicle/WaysideVehicleFeature`).
+- **Not covered:** a code-built piece (`StructurePiece`) that puts loot straight into a modded container's entity
+  without a template. None is known in the pack.
+
 ## What the swaps leave alone
 
 `gen_ledger_swaps.py` keeps a row out when:

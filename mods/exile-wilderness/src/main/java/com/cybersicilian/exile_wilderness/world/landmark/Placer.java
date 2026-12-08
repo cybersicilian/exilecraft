@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.loot.LootTable;
 import com.cybersicilian.exile_core.world.decor.DecorPalettes;
+import com.cybersicilian.exile_core.world.rewrite.LootHolds;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -219,7 +220,7 @@ public final class Placer {
     public void loot(int x, int y, int z, BlockState container, ResourceKey<LootTable> table, RandomSource rnd) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            level.setBlock(p, container, 2);
+            level.setBlock(p, LootHolds.forLoot(container), 2); // loot only in what Lootr makes per-player
             RandomizableContainer.setBlockEntityLootTable(level, rnd, p, table);
         }
     }
