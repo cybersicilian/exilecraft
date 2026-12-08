@@ -138,9 +138,14 @@ No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-men
   sells). Icons before words.
 - **Wants in talk** (#2124): a townsperson whose need went short says so once in plain words ("No fuel in town for two
   days."), from `TownWants.lastDay`.
-- **Price slips** (#2125): copy the market board onto paper with a quill; the slip keeps that town's prices and day, and
-  the Ledger's Plan page reads the slips you carry to show where a good sells best. Prices travel by players, as they
-  would.
+- **Price slips** (#2125, built, not yet seen in a world): use a book and quill on a market stall and a sheet of paper
+  from your pack becomes a slip (Commons `economy/PriceSlips`): the town's name, the day, and each good the town deals
+  in at today's price. A slip is plain paper with Core's `exile_core:price_slip` component (`shop/PriceSlip`), named
+  for its town, its tooltip giving its age. The Ledger's Craft > Plan page reads the slips you carry (and those in a
+  backpack or box you carry) under "Prices on your slips" (`ledger/client/PriceNews`): each good with the town where
+  it sold dearest and the one where it sold cheapest, and how many days old each figure is, widest gap first; a
+  town's newest slip stands for it. The market board (#2123) will copy through the same call when it stands. Prices
+  travel by players, as they would.
 - **Haggling** (#2126): a short haggle at the counter (Ian's call). Offer under the asking price; the keeper meets you
   within a band that Bartering widens and goodwill shifts. A bad offer sours them for the day; a blind offer is
   never worse than the asking price.

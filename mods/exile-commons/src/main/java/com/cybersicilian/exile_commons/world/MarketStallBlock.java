@@ -37,7 +37,8 @@ import net.minecraft.world.phys.BlockHitResult;
  * A market counter (#1838): the merchant's goods stand on its six trays, three to a step, and its blind is down while no
  * merchant keeps it. Point at a tray to ask that good's price; with beads piled on the counter, the same use buys it and
  * hands back the change. Hold a good to it to sell; goods that bear an owner's mark are refused with a knock and a word
- * from the merchant (docs/crime/stores.md).
+ * from the merchant (docs/crime/stores.md). Use a book and quill on it to copy the town's prices onto a sheet of paper
+ * from your pack, a price slip (#2125, {@code economy/PriceSlips}).
  */
 public final class MarketStallBlock extends FacingEntityBlock implements Part.Parted {
     public static final com.mojang.serialization.MapCodec<MarketStallBlock> CODEC = simpleCodec(MarketStallBlock::new);
@@ -116,6 +117,13 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
             Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.getItem() instanceof CoinItem) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (!(level instanceof ServerLevel server)) return ItemInteractionResult.SUCCESS;
+        if (stack.is(net.minecraft.world.item.Items.WRITABLE_BOOK) && player instanceof ServerPlayer sp) {
+            // a book and quill copies the town's prices onto a sheet of paper (#2125)
+            SettlementData.get(server.getServer()).townAt(server, pos).ifPresentOrElse(
+                    town -> com.cybersicilian.exile_commons.economy.PriceSlips.copy(server, sp, town, pos),
+                    () -> Cue.no(sp, pos, Why.PLACE));
+            return ItemInteractionResult.SUCCESS;
+        }
         TownspersonEntity merchant = merchant(server, pos);
         var commodity = EconomyData.commodityFor(stack);
         if (merchant == null) return itemNo(player, pos, Why.EMPTY);   // nobody keeps the stall (#2549)

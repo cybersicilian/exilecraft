@@ -105,6 +105,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.vehicle.HoldMenu.init(modBus);   // a vehicle's hold, limited by weight (vehicle/Loads)
         com.cybersicilian.exile_core.accessory.AccessoryRegistry.init(modBus);
         com.cybersicilian.exile_core.purse.Purse.init(modBus);
+        com.cybersicilian.exile_core.shop.PriceSlip.init(modBus);   // price slips carried between towns (#2125)
         com.cybersicilian.exile_core.pickpocket.Pickpocket.init(modBus);   // pickpocketing (#1430)
         com.cybersicilian.exile_core.explosive.Explosives.init(modBus);   // thrown charges, Terraria's spread (docs/explosives.md)
         if (FMLEnvironment.dist == Dist.CLIENT && net.neoforged.fml.ModList.get().isLoaded("geckolib"))

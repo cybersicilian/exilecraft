@@ -23,13 +23,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * What making a list of things takes: on the left each goal and, under it, what it is made of, down to what has to be
  * gathered; on the right all there is to gather and what would be left over. What is carried or lies in storage nearby is
  * counted first. The wheel over a goal, or its arrows, change how many; a way is chosen on the recipe's own slip, and a
- * thing only one recipe makes is made by it.
+ * thing only one recipe makes is made by it. Under them, the prices on the slips carried ({@link PriceNews}, #2125).
  */
 final class PlanPage extends ThingPage {
     private static final int ROW = 18, STEP = 10, LOOK_MS = 2000;
 
     private final ListScroll rows = new ListScroll(), gather = new ListScroll();
     private final PlanSheet sheet = new PlanSheet();
+    private final PriceNews news = new PriceNews();
     private long asked;
     private final List<int[]> goalRows = new ArrayList<>();
 
@@ -48,15 +49,19 @@ final class PlanPage extends ThingPage {
         pin(c);
         goalRows.clear();
         int y = c.top() + 20, w = LedgerCtx.w();
+        List<PriceNews.Line> prices = PriceNews.lines();
         if (Jotter.goals().isEmpty()) {
             c.wrap(tr("plan.none"), c.lx(), y, FADED);
+            news.draw(this, c, prices, c.top(), c.bottom());
             return;
         }
         int fit = (c.bottom() - y) / ROW, from = rows.from(written.size(), fit, c.lx(), y, w, c.bottom() - y);
         for (int i = from; i < Math.min(written.size(), from + fit); i++, y += ROW) row(c, written.get(i), i, y);
 
-        y = list(c, tr("plan.gather"), sheet.plan().gather(), c.top(), (c.bottom() - c.top()) * 2 / 3, true);
-        list(c, tr("plan.spare"), sheet.plan().spare(), y, c.bottom(), false);
+        int high = c.bottom() - c.top();
+        y = list(c, tr("plan.gather"), sheet.plan().gather(), c.top(), c.top() + high * (prices.isEmpty() ? 2 : 1) / 3, true);
+        y = list(c, tr("plan.spare"), sheet.plan().spare(), y, prices.isEmpty() ? c.bottom() : c.top() + high * 2 / 3, false);
+        news.draw(this, c, prices, y, c.bottom());
     }
 
     /** The pin by the title: what the Plan still lacks, pinned to the screen as a shopping list ({@link PinnedList}), or not. */
@@ -136,6 +141,6 @@ final class PlanPage extends ThingPage {
                 return true;
             }
         }
-        return rows.scrolled(mx, my, dy) || gather.scrolled(mx, my, dy);
+        return rows.scrolled(mx, my, dy) || gather.scrolled(mx, my, dy) || news.scrolled(mx, my, dy);
     }
 }

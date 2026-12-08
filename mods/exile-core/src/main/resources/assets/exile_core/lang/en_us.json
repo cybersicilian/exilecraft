@@ -7322,5 +7322,10 @@
   "exile_core.ledger.fishing.bait.luck": "Luck %s",
   "exile_core.ledger.fishing.bait.lavaproof": "Works in lava",
   "exile_core.ledger.fishing.bait.burns": "Burns in lava: no effect there",
-  "block.exile_core.rough_opal": "Rough opal"
+  "block.exile_core.rough_opal": "Rough opal",
+  "item.exile_core.price_slip": "Price slip: %s",
+  "item.exile_core.price_slip.age": "Copied %s days ago, %s goods",
+  "exile_core.recipes.plan.prices": "Prices on your slips",
+  "exile_core.recipes.plan.prices.dear": "Dearest: %s, %s, %s days ago",
+  "exile_core.recipes.plan.prices.cheap": "Cheapest: %s, %s, %s days ago"
 }
