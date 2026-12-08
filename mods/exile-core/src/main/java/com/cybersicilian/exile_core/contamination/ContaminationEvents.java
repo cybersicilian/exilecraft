@@ -26,6 +26,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Game-bus side of land contamination (#2524): a player digging a contaminated chunk's topsoil scrapes it (the drop
@@ -111,14 +112,19 @@ public final class ContaminationEvents {
 
     /**
      * Feeding livestock what it takes (its breeding food, when it will eat: an adult ready to pair, or a young one) clears
-     * its body load faster on clean fodder and loads it on hot fodder (#2814). Read before the animal eats the item.
+     * its body load faster on clean fodder and loads it on hot fodder (#2814). Read before the animal eats the item. Food
+     * that rule misses (a horse healing, mod livestock's own feeding) counts if the stack shrinks ({@link FeedWatch}, #2817).
      */
     @SubscribeEvent
     public void onFeed(PlayerInteractEvent.EntityInteract e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !(e.getTarget() instanceof Animal a)) return;
-        ItemStack held = e.getItemStack();
-        if (held.isEmpty() || !a.isFood(held)) return;
-        if (a.isBaby() || (a.getAge() == 0 && a.canFallInLove())) GrazeDose.feed(a, held, LandContamination.now(level));
+        FeedWatch.offer(level, e.getEntity(), a, e.getHand(), e.getItemStack());
+    }
+
+    /** The tick after an offer: did the animal take it ({@link FeedWatch#settle}, #2817)? */
+    @SubscribeEvent
+    public void onPlayerTick(PlayerTickEvent.Post e) {
+        if (e.getEntity() instanceof ServerPlayer p) FeedWatch.settle(p);
     }
 
     /** Icon and figure: the trefoil and the load each item carries. */

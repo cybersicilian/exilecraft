@@ -124,8 +124,8 @@ public final class LandContamination {
     /** Puts {@code total} on {@code stack}, shared by its count; under {@link Contamination#FLOOR} an item stays clean. */
     static void carry(ItemStack stack, double total) {
         if (stack.isEmpty()) return;
-        double each = Math.round(total / stack.getCount() * 100) / 100.0;
-        if (each >= Contamination.FLOOR) stack.set(ContaminationRegistry.LOAD.get(), load(stack) + each);
+        double each = Contamination.pooled(total, stack.getCount());
+        if (each > 0) stack.set(ContaminationRegistry.LOAD.get(), load(stack) + each);
     }
 
     /** Eating one item of {@code eaten} doses its load as radiation exposure (#2767); nothing worn cuts it, it is inside you. */

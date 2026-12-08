@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.Spoilage;
+import com.cybersicilian.exile.rules.world.Contamination;
 import com.cybersicilian.exile_core.contamination.ContaminationRegistry;
 import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.data.FoodTable;
@@ -103,7 +104,8 @@ public final class FoodStacks {
     /**
      * Merges stacks of one food that differ only by stamp or load, keeping the older batch day and averaging the load;
      * any other item (scraped soil) merges only loaded with loaded, averaged the same way, so clean soil never dilutes a
-     * load under the floor (#2814).
+     * load under the floor (#2814). A food merge that would round a load under the floor is refused, so a hot item
+     * keeps its own stack beside the clean ones ({@link Contamination#poolKeeps}, #2817).
      */
     static void merge(NonNullList<ItemStack> items) {
         for (int i = 0; i < items.size(); i++) {
@@ -118,13 +120,15 @@ public final class FoodStacks {
                 FoodStamp sb = b.get(ExileFood.STAMP.get());
                 if ((sa == null) != (sb == null) || !sameButStamp(a, b)) continue;
                 int move = Math.min(b.getCount(), a.getMaxStackSize() - a.getCount());
+                double load = LandContamination.load(b) * move;
+                if (!Contamination.poolKeeps(LandContamination.load(a) * a.getCount() + load, a.getCount() + move))
+                    continue;   // a hot item never vanishes into a clean stack (#2817)
                 if (sa != null) {
                     sa = FoodStamp.merge(sa, sb);
                     a.set(ExileFood.STAMP.get(), sa);
                 }
                 if (a.has(ExileFood.TOXINS.get())) a.set(ExileFood.TOXINS.get(),
                         com.cybersicilian.exile.rules.Toxins.Load.worse(GrownWhere.load(a), GrownWhere.load(b)));
-                double load = LandContamination.load(b) * move;
                 a.grow(move);
                 LandContamination.carryBatch(a, load, move);
                 b.shrink(move);

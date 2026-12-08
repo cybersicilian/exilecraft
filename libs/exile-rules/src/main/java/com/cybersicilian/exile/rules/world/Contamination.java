@@ -41,6 +41,8 @@ public final class Contamination {
     public static final double FED_CLEAR_DAYS = 1;
     /** The share of its parents' average body load a newborn carries (#2814). */
     public static final double INHERIT_SHARE = 0.5;
+    /** Blocks a held Geiger counter reaches to read the animal it is pointed at (#2817). */
+    public static final double PROBE_REACH = 4;
 
     /** How long a kind of contamination lasts: short-lived fallout, or a meltdown's or a spill's long-lived isotopes. */
     public enum Kind {
@@ -159,5 +161,32 @@ public final class Contamination {
     public static double inherited(double a, double b) {
         double load = (Math.max(0, a) + Math.max(0, b)) / 2 * INHERIT_SHARE;
         return load < FLOOR ? 0 : load;
+    }
+
+    /**
+     * What each of {@code count} items carries when {@code total} is pooled over them: the share, to the hundredth; 0
+     * (clean) under {@link #FLOOR}.
+     */
+    public static double pooled(double total, int count) {
+        if (count <= 0 || total <= 0) return 0;
+        double each = Math.round(total / count * 100) / 100.0;
+        return each < FLOOR ? 0 : each;
+    }
+
+    /**
+     * Whether pooling {@code total} over {@code count} items keeps it (#2817): a clean pool does, and a loaded one does
+     * while each item still carries at least {@link #FLOOR}. A merge that would round a hot item away into clean ones is
+     * refused, so the load never vanishes.
+     */
+    public static boolean poolKeeps(double total, int count) {
+        return total <= 0 || pooled(total, count) > 0;
+    }
+
+    /**
+     * An animal's body load read as land (#2817): the chunk level whose food carries {@code load}, the inverse of
+     * {@link #foodLoad}, so a Geiger counter pointed at a cow reads the same figure as the land it grazed.
+     */
+    public static double bodyUnits(double load) {
+        return load <= 0 ? 0 : load / FOOD_SHARE;
     }
 }

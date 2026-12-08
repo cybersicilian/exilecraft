@@ -21,6 +21,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Inventory;
@@ -379,6 +380,50 @@ public final class ContaminationGameTest {
         } finally {
             inv.clearContent();
         }
+        helper.succeed();
+    }
+
+    /**
+     * #2817, done when: a hot item never vanishes into a clean stack. One beef at 0.02 beside 63 clean: pooled, each would
+     * round under the floor, so the merge is refused and the hot beef keeps its load.
+     */
+    @GameTest(template = "empty", batch = "contamination")
+    public static void aHotItemNeverVanishesIntoClean(GameTestHelper helper) {
+        ServerPlayer holder = FakePlayerFactory.get(helper.getLevel(), STANDER);
+        Inventory inv = holder.getInventory();
+        inv.clearContent();
+        try {
+            inv.setItem(0, beef(1, 0.02));
+            inv.setItem(1, beef(63, 0));
+            FoodStacks.maintain(inv, helper.getLevel());
+            helper.assertTrue(inv.getItem(0).getCount() == 1 && inv.getItem(1).getCount() == 63, "merge refused: " + inv.getItem(0));
+            close(helper, LandContamination.load(inv.getItem(0)), 0.02, "the hot beef keeps its load");
+        } finally {
+            inv.clearContent();
+        }
+        helper.succeed();
+    }
+
+    /**
+     * #2817, done when: fed modded livestock clear. Food outside vanilla's will-it-eat rule (an apple, which a cow never
+     * takes) counts only when the hand's stack shrinks by the player's next tick, as a mod's own feeding would take it.
+     */
+    @GameTest(template = "empty", batch = "contamination")
+    public static void foodTheAnimalTookCountsAsFeeding(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        long now = LandContamination.now(level);
+        ServerPlayer feeder = FakePlayerFactory.get(level, STANDER);
+        Cow cow = helper.spawn(EntityType.COW, AT);
+        GrazeDose.set(cow, 1, now - DAY);
+        feeder.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.APPLE, 4));
+        FeedWatch.offer(level, feeder, cow, InteractionHand.MAIN_HAND, feeder.getMainHandItem());
+        FeedWatch.settle(feeder);
+        close(helper, GrazeDose.of(cow, now), Contamination.cleared(1, 1), "refused (the stack kept its count): no feeding");
+        FeedWatch.offer(level, feeder, cow, InteractionHand.MAIN_HAND, feeder.getMainHandItem());
+        feeder.getMainHandItem().shrink(1);
+        FeedWatch.settle(feeder);
+        close(helper, GrazeDose.of(cow, now), Contamination.cleared(1, 2), "taken: a clean feeding, a day more cleared");
+        feeder.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         helper.succeed();
     }
 

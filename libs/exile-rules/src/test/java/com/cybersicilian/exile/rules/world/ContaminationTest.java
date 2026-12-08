@@ -95,4 +95,15 @@ class ContaminationTest {
         assertEquals(0.5, Contamination.inherited(1, 1), 1e-9);
         assertEquals(0, Contamination.inherited(0.01, 0.01), "clean under the floor");
     }
+
+    @Test
+    void poolsKeepTheirLoadAndAnimalsReadAsLand() {
+        assertEquals(0.4, Contamination.pooled(1.6, 4), 1e-9);
+        assertEquals(0, Contamination.pooled(0.02, 64), "rounded under the floor: clean");
+        assertTrue(Contamination.poolKeeps(0, 64), "a clean pool keeps");
+        assertTrue(Contamination.poolKeeps(0.04, 4), "0.01 each still carries");
+        assertTrue(!Contamination.poolKeeps(0.02, 64), "one hot item into many clean would vanish: refused");
+        assertEquals(10, Contamination.bodyUnits(Contamination.foodLoad(10)), 1e-9, "a cow grazed full reads its land");
+        assertEquals(0, Contamination.bodyUnits(0));
+    }
 }

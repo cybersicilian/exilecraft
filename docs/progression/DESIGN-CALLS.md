@@ -9632,3 +9632,21 @@ Agent defaults, 2026-12-08 (follow-up of § RBMK breeder columns, #2775; `RbmkRe
 5. **HEU-233 against upstream, line by line:** yield 1e8, reactivity 27.5, linear burn, heat 1.25, melts 2,865 °C,
    diffusion 0.02, xenon 0.5/50, slow in, fast out all match; upstream sets no depletion function, so it takes the
    default gentle slope; the port had raising slope, now gentle slope.
+
+## Contamination: no dilution, the Geiger reads animals, modded feeding (#2817)
+
+Agent defaults, 2026-12-08 (follow-up of #2798 and #2814; rules in exile-rules `world/Contamination`).
+
+1. **A merge that would lose the load is refused, not floored.** `FoodStacks` merges food of different loads only while
+   the pooled load per item stays at or over 0.01 (`Contamination.poolKeeps`); otherwise the hot item keeps its own
+   stack. Declined: a per-stack floor (it would invent load) and a partial move (more rules for an edge case).
+   Stations that pool a batch (`carryBatch` in furnace, keg, pot) are unchanged and can still round a load away.
+2. **The Geiger counter reads the animal it points at, on the same needle.** Within 4 blocks (`PROBE_REACH`, not
+   through blocks) the animal's body load is added to the reading as the land that would put it on its food
+   (`bodyUnits` = load / 0.05), so a cow off a 10-unit field reads 10 and clicks like that field. No text, no new
+   dial: the needle and the clicks are the readout.
+3. **Feeding the vanilla rule misses counts when the stack shrinks.** An offer of the animal's breeding food or any
+   food outside vanilla's will-it-eat rule is held until the player's next tick; if the hand's stack shrank, the
+   animal took it (`FeedWatch`). Non-food items (leads, saddles, name tags, buckets) never count. Creative players'
+   stacks never shrink, so only vanilla's rule counts for them. Only `Animal` mobs carry a body load.
+4. **No cure item yet** (issue part 4 is not in its done-when); `GrazeDose.set` stays the hook.
