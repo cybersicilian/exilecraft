@@ -16,5 +16,11 @@
     "match": "hbm:rbmk_lid",
     "text": "hbm.hint.process.rbmk_lid",
     "tooltip": true
+  },
+  "rbmk_breeder": {
+    "trigger": "craft",
+    "match": "hbm:rbmk_fuel_u238|hbm:rbmk_fuel_th232",
+    "text": "hbm.hint.process.rbmk_breeder",
+    "tooltip": true
   }
 }

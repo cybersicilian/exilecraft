@@ -92,5 +92,7 @@
   "item.hbm.rbmk_fuel_th232": "Th-232 Breeder Rod",
   "item.hbm.rbmk_fuel_heu233": "HEU-233 Fuel Rod",
   "item.hbm.rbmk_fuel.bred": "%s%% bred",
-  "item.hbm.rbmk_fuel.breeds": "Breeder: catches neutrons; comes out as a %s when fully bred"
+  "item.hbm.rbmk_fuel.breeds": "Breeder: catches neutrons; comes out as a %s when fully bred",
+  "hbm.rbmk.panel.flow.bred": "%d %s, %d%% bred; each becomes a %s",
+  "hbm.hint.process.rbmk_breeder": "Breeder rod: 1. Load it in a fuel column lid beside running fuel. 2. It burns nothing; every neutron it catches breeds it (U-238 any, Th-232 slow only: put graphite between). 3. At 100% bred, take it out (hull under 200 °C): U-238 is a MOX rod, Th-232 an HEU-233 rod. Yield upgrades breed faster."
 }

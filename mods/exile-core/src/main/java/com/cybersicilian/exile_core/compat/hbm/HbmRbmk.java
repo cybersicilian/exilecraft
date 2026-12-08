@@ -38,7 +38,8 @@ import net.minecraft.world.phys.BlockHitResult;
  *
  * <p>This behaviour owns the reactor's life: it opens the port's {@link RbmkReactor} over the kept column cells, ticks
  * it, saves its controls into the machine's data, and drops every rod in (a fail-safe SCRAM) when the reactor unforms.
- * Hold (or the redstone rule) on the panel is an AZ-5. The panel shows heat, rods and boiler heat; the console's own
+ * Hold (or the redstone rule) on the panel is an AZ-5. The panel shows heat, rods and boiler heat, and each breeder kind's
+ * share bred beside the rod it turns into (#2805); the console's own
  * world panel (lever, AZ-5, keypad, gauges) is the port's. Loaded only with the port ({@link HbmCompat}).
  */
 public final class HbmRbmk implements FormedBehaviour, MachinePanelSource {
@@ -152,10 +153,23 @@ public final class HbmRbmk implements FormedBehaviour, MachinePanelSource {
         ItemStack rod = new ItemStack(RbmkRegistry.ROD_ITEMS.get(RodSpec.MEU).get(), Math.max(1, (int) fuel[0]));
         MachinePanel.Buffer in = new MachinePanel.Buffer(rod, (float) fuel[1], Cue.Gauge.FUEL.tint, false,
                 Component.translatable(KEY + "flow.fuel", (int) fuel[0], Math.round(fuel[1] * 100)));
-        MachinePanel.Buffer out = new MachinePanel.Buffer(new ItemStack(Items.WATER_BUCKET),
+        List<MachinePanel.Buffer> out = new ArrayList<>();
+        out.add(new MachinePanel.Buffer(new ItemStack(Items.WATER_BUCKET),
                 r.condensate() / (float) RbmkReactor.CONDENSATE_MAX, Cue.Gauge.WATER.tint, false,
-                Component.translatable(KEY + "flow.condensate", r.condensate()));
-        return new MachinePanel.Flow(List.of(in), (float) share(r.last().hottest(), r.heatLimit()), List.of(out));
+                Component.translatable(KEY + "flow.condensate", r.condensate())));
+        for (RbmkReactor.Breeding b : r.breeding()) out.add(bred(b));
+        return new MachinePanel.Flow(List.of(in), (float) share(r.last().hottest(), r.heatLimit()), out);
+    }
+
+    /**
+     * A breeder kind's buffer (#2805): the rod it comes out as, filled by the mean share bred, its hover naming the
+     * breeder, how many and what it turns into.
+     */
+    private static MachinePanel.Buffer bred(RbmkReactor.Breeding b) {
+        ItemStack into = new ItemStack(RbmkRegistry.ROD_ITEMS.get(b.spec().bredInto()).get(), b.rods());
+        Component breeder = RbmkRegistry.ROD_ITEMS.get(b.spec()).get().getDescription();
+        return new MachinePanel.Buffer(into, (float) b.bred(), Cue.Gauge.PROGRESS.tint, false,
+                Component.translatable(KEY + "flow.bred", b.rods(), breeder, Math.round(b.bred() * 100), into.getHoverName()));
     }
 
     @Override

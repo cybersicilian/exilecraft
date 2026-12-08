@@ -12,7 +12,7 @@
       "protection": 0.9
     },
     {
-      "_comment": "Waste, irradiated uranium, Pu-238 and RTG pellets in a pocket: the weapons-grade rate, about 17 minutes for one, a minute for a stack of 16.",
+      "_comment": "Waste, irradiated uranium, Pu-238, RTG pellets and RBMK neutron source rods (#2805) in a pocket: the weapons-grade rate, about 17 minutes for one, a minute for a stack of 16.",
       "sickness": "radiation_sickness",
       "trigger": "carried",
       "items": "#exile_core:exposure/fission_products",

@@ -19,9 +19,10 @@ public enum RodSpec {
     PO210BE(2.5e7, 0, 50, Burn.PASSIVE, Deplete.LINEAR, 0.1, 1287, 0.05, 0.0, 50, Neutron.SLOW, Neutron.SLOW),
     /**
      * After upstream {@code rbmk_fuel_heu233}: uranium-233, bred only (a thorium breeder comes out as one). Linear burn:
-     * it never levels off, so four around one another run away without rods. The hot fuel thorium buys.
+     * it never levels off, so four around one another run away without rods. The hot fuel thorium buys. Checked
+     * against upstream line by line (#2805): upstream sets no depletion function, so it takes the default gentle slope.
      */
-    HEU233(1e8, 27.5, 0, Burn.LINEAR, Deplete.RAISING_SLOPE, 1.25, 2865, 0.02, 0.5, 50, Neutron.SLOW, Neutron.FAST),
+    HEU233(1e8, 27.5, 0, Burn.LINEAR, Deplete.GENTLE_SLOPE, 1.25, 2865, 0.02, 0.5, 50, Neutron.SLOW, Neutron.FAST),
     /**
      * Breeder (#2775): depleted uranium-238. It burns nothing and gives off nothing: every neutron it catches (fast or
      * slow) counts toward its dose ({@link #yield}), and a fully bred one comes out as a fresh {@link #MOX} rod.
@@ -31,8 +32,11 @@ public enum RodSpec {
     TH232(RodSpec.BREED_DOSE, 0, 0, Burn.LINEAR, Deplete.STATIC, RodSpec.BREED_HEAT, 3350, 0.02, 0, 50, Neutron.SLOW, Neutron.SLOW);
 
     /**
-     * In-flux a breeder takes before it is fully bred: half a fuel rod's life, so a rod's out-flux (about 0.8 of its
-     * in-flux) breeds a bit under two breeders on a full surround, more with yield upgrades (#2775).
+     * In-flux a breeder takes before it is fully bred: half a fuel rod's life (#2775). Every stream carries the rod's
+     * whole out-flux, so in a steady lattice where each fuel rod has {@code k} fuel neighbours its in-flux is {@code k}
+     * streams, and over its life it sends {@code (4 - k) / k} lives of flux into breeders: {@code 2 (4 - k) / k} bred
+     * rods per fuel rod burnt, whatever the fuel's reactivity (2 in rows of fuel between rows of breeders, 2/3 at
+     * {@code k = 3}); less at the shield, half for Th-232 without a moderator between, more with yield upgrades (#2805).
      */
     public static final double BREED_DOSE = 5e7;
     /** A breeder's core heat per unit of in-flux: capture heat only, about an absorber's. */

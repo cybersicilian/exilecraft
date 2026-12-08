@@ -7,6 +7,7 @@ import com.hbm.ntm.rbmk.sim.ColumnState;
 import com.hbm.ntm.rbmk.sim.ColumnType;
 import com.hbm.ntm.rbmk.sim.RbmkSim;
 import com.hbm.ntm.rbmk.sim.Rod;
+import com.hbm.ntm.rbmk.sim.RodSpec;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -230,6 +231,26 @@ public final class RbmkReactor {
                 left += s.rod.enrichment();
             }
         return new double[] {n, n == 0 ? 0 : left / n};
+    }
+
+    /** One kind of breeder rod in the core (#2805): how many are loaded, and their mean share bred (0 to 1). */
+    public record Breeding(RodSpec spec, int rods, double bred) {}
+
+    /** The breeder rods loaded, one entry per kind present, in {@link RodSpec} order (#2805). */
+    public List<Breeding> breeding() {
+        List<Breeding> out = new ArrayList<>();
+        for (RodSpec spec : RodSpec.values()) {
+            if (!spec.breeder()) continue;
+            int n = 0;
+            double bred = 0;
+            for (ColumnState s : grid.cells)
+                if (s != null && s.rod != null && s.rod.spec == spec) {
+                    n++;
+                    bred += s.rod.bredShare();
+                }
+            if (n > 0) out.add(new Breeding(spec, n, bred / n));
+        }
+        return out;
     }
 
     /** The mean level of the control rods (0 in, 1 out), or −1 when it has none. */
