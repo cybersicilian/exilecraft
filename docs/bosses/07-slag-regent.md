@@ -15,6 +15,17 @@ trapdoor for its damper (shut by hand, by redstone or by a machine). Draught, gu
 except that Stoke is a 20-tick tell (a line of flame from the Regent to the flue) and the flue blows open from where
 it stands, with no walk. The stacks crumble when it dies.
 
+**Wreck and passives (Ian, 2026-12-07: "certain bosses, like the Slag Regent, should be more destructive";
+[wreck-and-passives.md](wreck-and-passives.md), `RegentWreck`).** The Regent is heavy. The maul's slam dents the
+floor where it lands; the jump smash digs a stepped crater the size of its ring (two deep at the middle, one at the
+edge, so it can be climbed out of); from the shed on, both fill with molten slag. The pummel's bonk breaks the block
+that stops it, two high, no harder than deepslate and never the court's wall: a wall saves you once. Slam and leap cut
+its own Forge stone. Its passives: it wades through anything softer than stone in its way; its heat scorches the
+ground within 4.5 (nylium to netherrack, grass to dirt, snow and ice to nothing and water, leaves and plants burnt
+off), each change puffing clinker; shed, each footfall leaves a cell of molten slag (don't follow in its steps); and at
+rest it walks its four flues in turn, plays its stoke and throws each damper open. The flue stacks are never touched. A
+wipe mends it all; after a kill only the Forge stone comes back.
+
 ## Who it is
 
 The order set a Regent over every forge it could not staff. This one kept the Nether forges at the foot of the

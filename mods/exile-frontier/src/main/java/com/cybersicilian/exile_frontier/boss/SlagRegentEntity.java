@@ -175,6 +175,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private final RegentPummel pummel = new RegentPummel(this);
     private final RegentLeap leap = new RegentLeap(this, arena);
     private final RegentOrgan organ = new RegentOrgan(this, arena);
+    /** What it breaks and its passives (docs/bosses/wreck-and-passives.md). */
+    private final RegentWreck wrecker = new RegentWreck(this);
     private int waveTimer;
     private final List<Wave> waves = new ArrayList<>();
     private int globTimer;
@@ -527,6 +529,16 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         return draught.flues();
     }
 
+    /** Its craters, breaches and passives. */
+    RegentWreck wrecker() {
+        return wrecker;
+    }
+
+    @Override
+    protected List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
+        return wrecker.passives();
+    }
+
     /** Whether it stands guttering or drawing breath, when it swings at nobody. */
     boolean stands() {
         return draught.stands();
@@ -614,6 +626,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             }
         }
         BossImpact.shake(level, at, 16.0, radius < SLAM_RADIUS ? 0.25F : 0.45F, 12);
+        wrecker.dent(level, at, radius); // the maul bites into the floor
         level.sendParticles(FX.get("clinker"),
                 at.x, at.y + 0.2, at.z, 40, 1.2, 0.1, 1.2, 0.15);
         level.sendParticles(FX.get("spatter"), at.x, at.y + 0.2, at.z, 8, 0.8, 0.1, 0.8, 0.0);

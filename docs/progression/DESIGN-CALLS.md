@@ -8018,3 +8018,20 @@ later on" (#2684). Built in exile-genomics; docs/genomics.md § Seed packets.
    tooltip line says what its genes show.
 7. **Left for later:** a seed library (#2684); its sprite (#2685); composting, feeding, seed recipes and the worn
    backpack (#2686).
+
+## Boss wreck and passives (2026-12-07, Ian's words plus agent defaults, docs/bosses/wreck-and-passives.md, #2717, #2718)
+
+Ian: "Certain bosses, like the Slag Regent, should be more destructive. Also, bosses should have passive behavior as
+well." Agent defaults:
+
+1. **"Passive" means both stances.** What a boss does on its own at rest (its round, `Tend`) and in the fight (a wake,
+   a field, wading), with no wind-up; Kaplan's Ember Wake was the precedent. Every passive is shown, never hidden damage.
+2. **Scars stay after a kill, not after a wipe.** A wipe, reset or discard mends everything, so a second try meets the
+   same ground; a kill mends only the arena's built stone (`#exile_frontier:arena_built`), so the wild ground keeps
+   its craters. A block a player set in a scar since is left alone. Nothing broken drops.
+3. **Mob griefing is obeyed.** Off, bosses break and scorch nothing.
+4. **Destruction never takes the counterplay away.** The Regent's bonk breaks the wall that stops it, so a wall saves
+   you once; craters are stepped; the flue stacks are spared.
+5. **The Regent's grades:** slam and leap break to an iron block's hardness plus its own Forge stone; the bonk to
+   deepslate's, never the court's wall; wading anything softer than stone.
+6. **The roster is a proposal** for every other boss, folded into each plan as it is built (#2718).

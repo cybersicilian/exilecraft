@@ -11,6 +11,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -125,7 +126,8 @@ final class RegentPummel {
         Vec3 from = regent.parts().boneAt(CLIP, AIMED, "maul");
         Vec3 out = regent.parts().boneAt(CLIP, tick, "maul");
         if (from == null || out == null) return;
-        Vec3 to = stop(level, from, out);
+        BlockHitResult wall = level.clip(new ClipContext(from, out, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, regent));
+        Vec3 to = wall.getType() == HitResult.Type.MISS ? out : wall.getLocation();
         Vec3 shove = new Vec3(to.x - from.x, 0.0, to.z - from.z).normalize().scale(push);
         float damage = (float) regent.getAttributeValue(Attributes.ATTACK_DAMAGE) * share;
         boolean bonk = tick == BONK;
@@ -146,6 +148,8 @@ final class RegentPummel {
         level.sendParticles(FX.get(bonk ? "blast" : "spark"), to.x, to.y, to.z, bonk ? 1 : 8, 0.3, 0.3, 0.3, 0.1);
         level.playSound(null, to.x, to.y, to.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, bonk ? 2.0F : 1.2F,
                 bonk ? 1.3F : 1.7F);
+        // The fist stops at the first wall, and the bonk breaks it if it is soft enough: a wall saves you once.
+        if (bonk && wall.getType() == HitResult.Type.BLOCK) regent.wrecker().breach(level, wall.getBlockPos());
     }
 
     /** Where the fist stops between {@code from} and {@code to}: short of the first block in its way. */

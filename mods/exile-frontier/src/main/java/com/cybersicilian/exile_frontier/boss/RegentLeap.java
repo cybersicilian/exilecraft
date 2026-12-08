@@ -197,6 +197,7 @@ final class RegentLeap {
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2.5F, 0.4F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.5F, 0.6F);
         BossImpact.shake(level, at, 24.0, 0.85F, 20); // the heaviest landing it has
+        regent.wrecker().crater(level, at, RADIUS); // guttered or not, its weight digs the floor out
         if (regent.stands()) return; // guttered in the air: it comes down, but swings at nobody
         BossImpact.hitStop(regent, null, 3); // its weight hits the floor, struck or not
         float damage = (float) regent.getAttributeValue(Attributes.ATTACK_DAMAGE);

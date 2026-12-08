@@ -6,6 +6,8 @@ import com.cybersicilian.exile_core.music.MusicLayer;
 import com.cybersicilian.exile_core.scene.Scenes;
 import com.cybersicilian.exile_core.trial.FightLog;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.passive.Passive;
+import com.cybersicilian.exile_frontier.boss.passive.Passives;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -48,6 +50,10 @@ import org.jetbrains.annotations.Nullable;
  *   <li><b>Bestiary</b>: one kill fills its whole page for everyone who fought it ({@link Bestiary#fill}).</li>
  *   <li><b>Beats</b>: a phase change is a moment ({@link #phaseBeat}), its death plays out ({@link #deathBeat}) and ends
  *       its own way ({@link #deathEnd}); its blows shake the camera and stop on a hit ({@link BossImpact}).</li>
+ *   <li><b>Wreck and passives</b> (Ian, 2026-12-07; {@code docs/bosses/wreck-and-passives.md}): what it breaks and
+ *       scorches goes through its {@link #wreck}, mended in full when the fight ends without a kill and only in the
+ *       arena's built stone when it falls; what it does on its own, at rest or in the fight, is its
+ *       {@link #passiveList passives}, run here every tick it is not held.</li>
  * </ul>
  * Each boss keeps its own attacks, phases, death and drops; BossArena and Telegraph join here as the plan in
  * {@code docs/bosses/README.md} extracts them.
@@ -66,6 +72,10 @@ public abstract class FrontierBoss extends Monster {
     protected final AttackDirector director = new AttackDirector();
     /** Its seize-and-kill on a spent player, if {@link BossFinishers} gives it one (docs/bosses/finishers.md). */
     private final BossFinisher finisher = new BossFinisher(this);
+    /** What it has broken and scorched, to mend (a subclass names its levers to spare in its constructor). */
+    private final BossWreck wreck = new BossWreck(this);
+    /** Its passives, built on first use (a subclass's fields are not set while this constructor runs). */
+    private @Nullable Passives passives;
 
     /** Who sees the reveal and hears the music: players this near. */
     static final double PRESENT = 48;
@@ -163,6 +173,28 @@ public abstract class FrontierBoss extends Monster {
         return finisher;
     }
 
+    /** What it breaks and scorches, and mends ({@link BossWreck}). */
+    public BossWreck wreck() {
+        return wreck;
+    }
+
+    /**
+     * Its passives ({@code docs/bosses/wreck-and-passives.md}): what it does on its own every tick it stands, at rest or
+     * in the fight, with no wind-up. Called once; default none.
+     */
+    protected List<Passive> passiveList() {
+        return List.of();
+    }
+
+    /** Its passives, as {@link #passiveList} built them. */
+    public final Passives passives() {
+        if (passives == null) {
+            List<Passive> list = passiveList();
+            passives = list.isEmpty() ? Passives.NONE : new Passives(list);
+        }
+        return passives;
+    }
+
     /** Whether it may start a finisher now; false through a stand-down of its own (guttering, quenched). */
     protected boolean canFinish() {
         return true;
@@ -243,6 +275,7 @@ public abstract class FrontierBoss extends Monster {
         seal.tick(this, Resonance.hollow(level().getServer()));
         director.tick(this);
         if (isAlive()) finisher.tick((ServerLevel) level());
+        if (isAlive()) passives().tick(this, (ServerLevel) level());
         if (tickCount % 20 == 0) score(getTarget() != null);
         if (windingUp()) hold();
     }
@@ -440,6 +473,8 @@ public abstract class FrontierBoss extends Monster {
         super.die(source);
         if (level() instanceof ServerLevel level) {
             finisher.end(); // a held player drops when it falls
+            passives().end(this, level, true);
+            wreck.mend(level, false); // a won fight keeps its scars; the arena's built stone comes back
             unscore(0);
             ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(getType());
             for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(this) < PRESENT * PRESENT
@@ -470,6 +505,10 @@ public abstract class FrontierBoss extends Monster {
     public void remove(RemovalReason reason) {
         if (!isDeadOrDying()) unscore(-1);
         if (!level().isClientSide) finisher.end();
+        if (reason.shouldDestroy() && !isDeadOrDying() && level() instanceof ServerLevel level) {
+            passives().end(this, level, false); // a wipe or a discard: the next try meets the ground as it was
+            wreck.mend(level, true);
+        }
         super.remove(reason);
     }
 
@@ -502,6 +541,8 @@ public abstract class FrontierBoss extends Monster {
         super.addAdditionalSaveData(tag);
         tag.putInt("Phase", phase());
         tag.putBoolean("Revealed", revealed);
+        wreck.save(tag, "Wreck");
+        passives().save(tag, "Passives");
     }
 
     @Override
@@ -509,6 +550,8 @@ public abstract class FrontierBoss extends Monster {
         super.readAdditionalSaveData(tag);
         setPhase(Math.max(1, tag.getInt("Phase")));
         revealed = tag.getBoolean("Revealed");
+        wreck.load(tag, "Wreck", BuiltInRegistries.BLOCK.asLookup());
+        passives().load(tag, "Passives");
         if (hasCustomName()) {
             bossEvent.setName(Resonance.barName(this));
         }
