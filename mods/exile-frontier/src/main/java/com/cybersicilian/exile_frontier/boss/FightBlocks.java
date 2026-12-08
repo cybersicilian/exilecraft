@@ -190,6 +190,11 @@ public final class FightBlocks {
             return until.isEmpty();
         }
 
+        /** The blocks it holds now, oldest first (read only). */
+        public java.util.Set<BlockPos> positions() {
+            return java.util.Collections.unmodifiableSet(until.keySet());
+        }
+
         /** How many laid blocks it holds now. */
         public int size() {
             return until.size();

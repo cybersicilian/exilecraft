@@ -5,12 +5,20 @@ Matriarch), level band 5-12; the boss is level 10. **Fight:** 2.5 minutes (2-3),
 **Status:** slice 1 built, not yet compiled or seen in a game (2026-12-07, `boss/ooze/`): go inside, the fixed
 cycles of both phases, the Drink, reset, loot and a GameTest; the spawn egg raises it anywhere. Slice 2 written, not
 compiled (2026-12-07, #2579): the Sounding Weight raises it from a slime island's pool (`SoundingWeightItem`, the
-arena sized from the island, held to 12-16 blocks while the leash stays 20; the earth skin on an earth island), Spit
+arena sized from the island, then held to 12-16 blocks; the earth skin on an earth island), Spit
 and Spray throw its own `gel_glob` (`OozeSpit`, `GelGlobProjectile`), gel corks pop, hop and seat on open faces
 (`OozeCorks`, `GelCorkEntity`), and the film (`regent_gel`, `GelFilm`) lies under the 40% cap; GameTests for corks,
-the film cap and a Spray volley. Left: Dissonant's third phase and the Pulse, the Drink's terrain, softening placed
-blocks, the Seep and the Hollow curtain, its own sounds, and the film's own texture. Modelled and animated on GeckoLib
-(2026-12-03).
+the film cap and a Spray volley. Slice 3 written, not compiled (2026-12-07, #2650): the leash is per boss
+(`BossArena.setLeash`, saved as `ArenaLeash`; old saves keep the default), so a weighed arena reaches 20 with its leash
+at R + 4 and the Hollow curtain at R + 1 (`ArenaSeal.setRadius`); Dissonant's third phase at 25% (the wake, 40 ticks
+untouchable; the 280-tick cycle; the Pulse, `OozePulse`; film lies 600 ticks); the Drink drains the pool a layer every
+20 ticks into a film-floored pit and leaves a 5 x 5 x 3 crater (`OozeTerrain`, FightBlocks boxes saved with the boss);
+placed blocks crack at 40 ticks and melt at 100, their items owed back at the fight's end; the Seep fills a dug hole
+with `regent_gel_fill` (climbable, honey-thick, no damage); the Hollow face pick; reset after 100 ticks with every
+player out of the ground (`OozeGround`); GameTests in `OozeGroundGameTest`. The curtain is drawn in the Regent's own
+particles over the shared seal, not built of blocks. Left: its own sounds, the film's and the Seep gel's own textures,
+and the issue's non-agent items (Spit to the legs, the weight's bench recipe, loot, jarring corks). Modelled and
+animated on GeckoLib (2026-12-03).
 **Signature verb:** go inside. Its heart can only be struck from within its gel, so the group chooses who dives in
 through the opening, and gets them out again before it clenches.
 

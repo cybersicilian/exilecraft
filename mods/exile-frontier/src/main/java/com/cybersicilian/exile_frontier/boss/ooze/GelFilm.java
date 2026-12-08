@@ -17,8 +17,8 @@ import net.minecraft.world.phys.Vec3;
  * Laid through {@link FightBlocks.Laid}, so it is all taken up on a win, a reset or a discard, and kept across a reload.
  */
 final class GelFilm {
-    /** How long a puddle lies, in ticks. */
-    static final int LIES = 300;
+    /** How long a puddle lies, in ticks; in Dissonant phase three, once the nucleus wakes (#2650). */
+    static final int LIES = 300, LIES_WOKE = 600;
     /** The most of the arena's floor the film may cover. */
     static final double CAP = 0.4;
     /** How far up and down from where it splats a puddle looks for the floor. */
@@ -60,7 +60,7 @@ final class GelFilm {
         }
         int over = laid.size() + spots.size() - cap();
         if (over > 0) laid.undoOldest(level, over);
-        long until = level.getGameTime() + LIES;
+        long until = level.getGameTime() + (regent.phase() >= 3 ? LIES_WOKE : LIES);
         for (BlockPos p : spots) {
             if (!level.getBlockState(p).is(film.getBlock())) level.setBlock(p, film, Block.UPDATE_ALL);
             laid.lay(p, until);
@@ -83,6 +83,11 @@ final class GelFilm {
             if (level.getBlockState(below).isFaceSturdy(level, below, Direction.UP) && film.canSurvive(level, p)) return p;
         }
         return null;
+    }
+
+    /** The film it has laid, oldest first (read only). */
+    java.util.Set<BlockPos> positions() {
+        return laid.positions();
     }
 
     /** Whether {@code pos} is film the fight laid. */

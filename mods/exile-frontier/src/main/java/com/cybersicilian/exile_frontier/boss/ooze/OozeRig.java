@@ -110,7 +110,10 @@ final class OozeRig {
             Map.entry("gulp", SoundEvents.HONEY_DRINK), Map.entry("spray", SoundEvents.SLIME_JUMP),
             Map.entry("splat", SoundEvents.HONEY_BLOCK_FALL), Map.entry("cork_pop", SoundEvents.SLIME_JUMP_SMALL),
             Map.entry("cork_seat", SoundEvents.HONEY_BLOCK_PLACE), Map.entry("cork_squish", SoundEvents.SLIME_HURT_SMALL),
-            Map.entry("line", SoundEvents.LEASH_KNOT_PLACE), Map.entry("tug", SoundEvents.FISHING_BOBBER_RETRIEVE));
+            Map.entry("line", SoundEvents.LEASH_KNOT_PLACE), Map.entry("tug", SoundEvents.FISHING_BOBBER_RETRIEVE),
+            Map.entry("pulse_hum", SoundEvents.AMETHYST_BLOCK_RESONATE), Map.entry("pulse", SoundEvents.AMETHYST_CLUSTER_BREAK),
+            Map.entry("drip", SoundEvents.POINTED_DRIPSTONE_DRIP_WATER), Map.entry("melt", SoundEvents.HONEY_BLOCK_BREAK),
+            Map.entry("curtain", SoundEvents.HONEY_BLOCK_SLIDE), Map.entry("wake", SoundEvents.BEACON_POWER_SELECT));
 
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {
         SoundEvent sound = SOUND.get(name);

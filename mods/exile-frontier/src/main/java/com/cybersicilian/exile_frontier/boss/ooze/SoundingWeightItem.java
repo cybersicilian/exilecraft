@@ -155,4 +155,22 @@ public class SoundingWeightItem extends Item {
         lines.add(Component.translatable("item.exile_frontier.sounding_weight.lore")
                 .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
     }
+
+    /**
+     * Tick {@code t} of a weight's sounding at the pool's centre {@code c}: the line pays out (a creak every 10 ticks),
+     * goes taut and tugs twice, then the pool heaves until the Regent rises ({@link OozeRegentEntity#LINE} +
+     * {@link OozeRegentEntity#HEAVE} ticks in all).
+     */
+    static void sounding(ServerLevel level, net.minecraft.world.phys.Vec3 c, int t) {
+        int line = OozeRegentEntity.LINE;
+        if (t < line && t % 10 == 0) OozeRig.sound(level, c, "line", 1.0F, 0.8F + t / 200.0F);
+        if (t == line - 10 || t == line) {
+            OozeRig.sound(level, c, "tug", 1.4F, 0.7F);
+            level.sendParticles(OozeRig.fx(OozeRig.P_SPRAY), c.x, c.y + 0.2, c.z, 12, 0.6, 0.1, 0.6, 0.08);
+        }
+        if (t >= line) {
+            if (t % 8 == 0) OozeRig.sound(level, c, "gurgle", 1.6F, 0.6F);
+            level.sendParticles(OozeRig.fx(OozeRig.P_BUBBLE), c.x, c.y + 0.1, c.z, 4, 2.5, 0.1, 2.5, 0.02);
+        }
+    }
 }

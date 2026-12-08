@@ -20,7 +20,9 @@ import net.minecraft.world.phys.Vec3;
  *   <li><b>Up</b> ({@link #UP_TELL}): a patch at the group's middle bubbles and darkens, then it bursts up through it
  *   ({@link #ERUPT}) and phase two begins.</li>
  * </ol>
- * Not yet: the pool draining a layer at a time and the crater it leaves (FightBlocks, once it rises from a real pool).
+ * The island keeps the marks ({@link OozeTerrain}, #2650): as it goes down the pool drains a layer every
+ * {@link OozeTerrain#DRAIN_EVERY} ticks into a pit floored with film, and it bursts up out of a 5 x 5 x 3 crater; both
+ * are put back when the fight ends.
  */
 final class OozeDrink {
     static final int BENEATH = 140, UPWELLS = 3, UPWELL_EVERY = 40, UPWELL_TELL = 40, UP_TELL = 40;
@@ -55,6 +57,8 @@ final class OozeDrink {
     void tick(ServerLevel level) {
         if (t < 0) return;
         int down = OozeRig.DRINK_TICKS, up = down + BENEATH;
+        int every = OozeTerrain.DRAIN_EVERY;
+        if (t > 0 && t <= down && t % every == 0) regent.terrain().drain(level, t / every - 1); // the pool, top first
         if (t == down) regent.setBeneath(true);
         if (t >= down && t < up) {
             int into = t - down;
@@ -113,6 +117,7 @@ final class OozeDrink {
             }
         }
         level.sendParticles(OozeRig.fx(OozeRig.P_CLOD), at.x, at.y + 0.5, at.z, 40, 2.0, 0.6, 2.0, 0.2);
+        regent.terrain().crater(level, at);
         BossImpact.shake(level, at, 30.0, 0.7F, 16);
         regent.cycle().restart();
     }

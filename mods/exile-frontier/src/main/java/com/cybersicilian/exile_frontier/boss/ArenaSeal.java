@@ -11,6 +11,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Hollow's arena seal (#183), the seal BossArena will carry (#560): a Resonance wall, a vertical cylinder around
@@ -30,12 +31,29 @@ public final class ArenaSeal {
     /** The wall is drawn this far along its edge either side of each sealed player. */
     private static final double DRAW_REACH = 10.0;
 
-    private final double radius;
+    private double radius;
     private Vec3 centre;
     private final Set<UUID> sealedIn = new HashSet<>();
 
     public ArenaSeal(double radius) {
         this.radius = radius;
+    }
+
+    /**
+     * Sets the wall's radius for a boss whose ground is sized when it rises (the Ooze Regent's curtain stands at its
+     * rim + 1, #2650). The constructor's figure holds until then.
+     */
+    public void setRadius(double radius) {
+        this.radius = radius;
+    }
+
+    public double radius() {
+        return radius;
+    }
+
+    /** Where the wall stands (its centre), or null while it is open. */
+    public @Nullable Vec3 centre() {
+        return centre;
     }
 
     public boolean sealed() {

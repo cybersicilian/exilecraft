@@ -1468,5 +1468,6 @@
   "exile_frontier.bestiary.gel_cork.lore": "A knot of the Regent's clot in a dome of its gel, with a slime crystal on top for a stopper. The Regent pumps them off its crown when it opens up, and they go straight for the opening.",
   "exile_frontier.bestiary.gel_cork.behaviour": "Pops off the Regent's top while a face is open, lands beside it and hops to the opening. A cork sitting on a face lets nobody in through it. Bites whoever touches it. Two sword hits or one full-drawn arrow kill it. When its Regent dies it turns harmless.",
   "entity.exile_frontier.thrum_curtain": "Curtain of Bees",
-  "block.exile_frontier.mossback_vine_wall": "Cogvine Tangle"
+  "block.exile_frontier.mossback_vine_wall": "Cogvine Tangle",
+  "block.exile_frontier.regent_gel_fill": "Regent's Gel"
 }

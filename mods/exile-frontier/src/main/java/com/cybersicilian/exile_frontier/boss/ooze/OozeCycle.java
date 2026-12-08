@@ -4,6 +4,7 @@ import com.cybersicilian.exile_frontier.boss.BossImpact;
 import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.Leap;
+import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.ooze.OozeInside.Face;
 import com.cybersicilian.exile_frontier.boss.ooze.OozeRig.Act;
 import com.cybersicilian.exile_frontier.boss.ooze.OozeRig.Gape;
@@ -30,11 +31,21 @@ import org.jetbrains.annotations.Nullable;
  *   {@code t140}, the Clench at {@code t190}; then the Double Settle lands at {@code t240} and {@code t270} (each leaves a
  *   6 x 6 puddle), or on every second cycle the Sky Slam at {@code t240} (a 3 x 3 puddle); Spray again at
  *   {@code t280}.</li>
+ *   <li><b>Dissonant phase three</b> (#2650), {@link #CYCLE_THREE} ticks: front and back gape ({@code t30} to
+ *   {@code t150}), Spray at {@code t50} and {@code t270}, three corks at {@code t60}, the Undertow from {@code t90};
+ *   the first Pulse's hum from {@code t100} lands at {@code t130} ({@link OozePulse}: be inside or on clear floor), and
+ *   the Clench's tell starts on it, landing at {@code t170}; the Double Settle lands at {@code t224} and {@code t254}
+ *   (the Sky Slam at {@code t224} on every second cycle), and the second Pulse lands at {@code t260}, while it is
+ *   closed. No Half-Clench.</li>
  * </ul>
- * Not yet: Dissonant's third phase (the Pulse rides the film).
+ * In Hollow it answers a group that camps the gape ({@link #pickFace}): {@link #HOLLOW_EARLY} ticks before each gape's
+ * tell it settles on the face (or pair) with the fewest players within {@link #CAMP} blocks, ties going to the face
+ * toward its target, and turns that face out; the 30-tick tell is unchanged, so a group that watches the rinds still
+ * makes it in.
  */
 final class OozeCycle {
-    static final int CYCLE_ONE = 260, CYCLE_TWO = 300;
+    static final int CYCLE_ONE = 260, CYCLE_TWO = 300, CYCLE_THREE = 280, HOLLOW_EARLY = 20;
+    static final double CAMP = 5.0;
     /** Weights of its attack damage, the Settle's landing (25%). */
     static final float SETTLE = 1.0F, CLENCH = 0.8F, SURGE = 0.8F, BUFFET = 0.48F, HALF = 0.6F, SLAM = 1.0F;
     static final double SETTLE_FOOT = 2.0, SETTLE_SHADOW = 3.0, SURGE_LENGTH = 6.0, SURGE_HALF = 2.0, SLAM_HALF = 1.5,
@@ -45,7 +56,10 @@ final class OozeCycle {
 
     private final OozeRegentEntity regent;
     private final OozeSpit spit;
+    private final OozePulse pulse;
     private int t, cycles, buffetIn;
+    /** In Hollow: the point it turns its gaping face to, picked {@link #HOLLOW_EARLY} ticks ahead (null: its target). */
+    private @Nullable Vec3 picked;
     private boolean pulling;
     private @Nullable Player slamTarget;
     private Vec3 slamAt = Vec3.ZERO;
@@ -53,6 +67,7 @@ final class OozeCycle {
     OozeCycle(OozeRegentEntity regent) {
         this.regent = regent;
         this.spit = new OozeSpit(regent);
+        this.pulse = new OozePulse(regent);
     }
 
     /** Starts the phase's cycle over from {@code t0} (a phase begins, a reset). */
@@ -60,15 +75,25 @@ final class OozeCycle {
         t = 0;
         cycles = 0;
         pulling = false;
+        picked = null;
+    }
+
+    private int length() {
+        return regent.phase() >= 3 ? CYCLE_THREE : regent.phase() >= 2 ? CYCLE_TWO : CYCLE_ONE;
     }
 
     void tick(ServerLevel level) {
         tickUndertow(level);
+        pulse.tick(level);
         if (regent.flying()) return;
-        if (regent.phase() >= 2) two(level);
+        if (t == length() - HOLLOW_EARLY || t == 0 && picked == null) {
+            picked = Resonance.hollow(level.getServer()) ? pickFace(regent.phase() >= 2) : null;
+        }
+        if (regent.phase() >= 3) three(level);
+        else if (regent.phase() >= 2) two(level);
         else one(level);
         buffet(level);
-        if (++t >= (regent.phase() >= 2 ? CYCLE_TWO : CYCLE_ONE)) {
+        if (++t >= length()) {
             t = 0;
             cycles++;
         }
@@ -113,12 +138,86 @@ final class OozeCycle {
         }
     }
 
+    // ---- Dissonant phase three ----
+
+    /**
+     * Dissonant, at 25%: it clenches everyone out unhurt, and the nucleus shudders and flares while veins light the gel
+     * and every puddle brightens ({@link OozeRig#WAKE_TICKS}; the Regent is untouchable meanwhile); then the third
+     * phase's cycle begins.
+     */
+    void wake(ServerLevel level) {
+        regent.director().clear();
+        regent.inside().release(level);
+        regent.inside().closeAll();
+        regent.gape(Gape.CLENCH_TWO);
+        regent.act(Act.WAKE);
+        OozeRig.sound(level, regent.position(), "wake", 3.0F, 0.6F);
+        for (var p : regent.film().positions()) {
+            level.sendParticles(OozeRig.fx(OozeRig.P_MOTE), p.getX() + 0.5, p.getY() + 0.1, p.getZ() + 0.5, 3, 0.35, 0.02, 0.35, 0.0);
+        }
+        restart();
+        regent.windUp(OozeRig.WAKE_TICKS, null, this::restart);
+    }
+
+    private void three(ServerLevel level) {
+        switch (t) {
+            case 0 -> gape(level, true);
+            case 50, 270 -> spit.spray(level);
+            case 60 -> corks(level, CORKS_TWO);
+            case 90 -> undertow(level);
+            case 100, 230 -> pulse.cue(level);
+            case 130 -> clenchTell(level, true);
+            case 184 -> {
+                if (cycles % 2 == 0) settle(level, 0);
+                else skySlam(level);
+            }
+            case 214 -> {
+                if (cycles % 2 == 0) settle(level, 1);
+            }
+            default -> { }
+        }
+    }
+
     // ---- the gape and the clench: the verb's windows ----
 
-    /** It turns a quarter at a time to bring its front to its target, then the front (and back) rind sags open. */
+    /**
+     * Hollow's counter: the point to turn toward so the face (or the front and back pair) with the fewest players
+     * within {@link #CAMP} blocks gapes; ties go to the face toward its target.
+     */
+    private @Nullable Vec3 pickFace(boolean two) {
+        List<Player> all = regent.players(OozeRegentEntity.PRESENT);
+        if (all.isEmpty()) return null;
+        Player target = nearest();
+        Vec3 at = regent.position(), best = null;
+        int fewest = Integer.MAX_VALUE;
+        double bestToward = Double.MAX_VALUE;
+        for (int q = 0; q < 4; q++) {
+            double yaw = Math.toRadians(q * 90.0);
+            Vec3 dir = new Vec3(-Math.sin(yaw), 0.0, Math.cos(yaw));
+            Vec3 face = at.add(dir.scale(OozeInside.HALF)), back = at.subtract(dir.scale(OozeInside.HALF));
+            int near = 0;
+            for (Player p : all) {
+                if (p.position().distanceTo(face) <= CAMP || two && p.position().distanceTo(back) <= CAMP) near++;
+            }
+            double toward = target == null ? 0.0 : target.position().distanceTo(face);
+            if (near < fewest || near == fewest && toward < bestToward) {
+                fewest = near;
+                bestToward = toward;
+                best = at.add(dir.scale(CAMP));
+            }
+        }
+        return best;
+    }
+
+    /**
+     * It turns a quarter at a time to bring its front to its target (in Hollow, to the face it picked), then the front
+     * (and back) rind sags open.
+     */
     private void gape(ServerLevel level, boolean two) {
         Player p = nearest();
-        if (p != null) regent.faceQuarter(p.position());
+        if (picked != null) regent.faceQuarter(picked);
+        else if (p != null) regent.faceQuarter(p.position());
+        picked = null;
         regent.gape(two ? Gape.TWO : Gape.OPEN);
         OozeRig.sound(level, regent.position(), "gape", 1.5F, 0.8F);
         regent.windUp(OozeRig.GAPE_TELL, () -> {
@@ -307,6 +406,7 @@ final class OozeCycle {
 
     void load(CompoundTag tag) {
         t = Mth.clamp(tag.getInt("CycleT"), 0, CYCLE_TWO - 1);
+        picked = null;
         cycles = tag.getInt("Cycles");
     }
 }

@@ -70,7 +70,7 @@ public final class OozeGameTest {
     }
 
     /** A Regent woken for a test on a stone floor {@code half} blocks out, its arena that floor; cleared at the end. */
-    private static OozeRegentEntity standUp(GameTestHelper helper, int half) {
+    static OozeRegentEntity standUp(GameTestHelper helper, int half) {
         ServerLevel level = helper.getLevel();
         BlockPos floor = helper.absolutePos(new BlockPos(1, 1, 1));
         ChunkHold hold = ChunkHold.box(level, new ChunkPos(floor.offset(-half, 0, -half)), new ChunkPos(floor.offset(half, 0, half)));
@@ -91,6 +91,8 @@ public final class OozeGameTest {
         AABB around = new AABB(at, at).inflate(half + 8.0);
         TestEnd.then(helper, () -> {
             regent.film().clear(level);
+            regent.terrain().restore(level);
+            regent.ground().end(level);
             level.getEntitiesOfClass(GelCorkEntity.class, around).forEach(Entity::discard);
             level.getEntitiesOfClass(GelGlobProjectile.class, around).forEach(Entity::discard);
             regent.discard();

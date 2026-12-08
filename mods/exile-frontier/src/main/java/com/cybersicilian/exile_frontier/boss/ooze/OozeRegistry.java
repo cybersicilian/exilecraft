@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -22,8 +23,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * The Ooze Regent's slice-2 pieces (#2579), on registers of their own so the Frontier's main registry stays as it is:
  * its glob ({@link GelGlobProjectile}), its gel corks ({@link GelCorkEntity}), its film ({@link GelFilmBlock}) and the
- * Sounding Weight that raises it ({@link SoundingWeightItem}). The Regent itself and its spawn egg stay in
- * {@link FrontierRegistries}.
+ * Sounding Weight that raises it ({@link SoundingWeightItem}); and slice 3's Seep gel ({@link GelFillBlock}, #2650).
+ * The Regent itself and its spawn egg stay in {@link FrontierRegistries}.
  */
 public final class OozeRegistry {
     private OozeRegistry() {
@@ -46,6 +47,12 @@ public final class OozeRegistry {
                     .speedFactor(GelFilmBlock.KEPT).instabreak().noLootTable().replaceable()
                     .sound(SoundType.HONEY_BLOCK).pushReaction(PushReaction.DESTROY));
 
+    /** The Seep's gel (#2650): swum through as thick as honey, climbed out of; no collision, no drops. */
+    public static final DeferredBlock<GelFillBlock> GEL_FILL = BLOCKS.registerBlock("regent_gel_fill", GelFillBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).noCollission().noOcclusion()
+                    .strength(0.6F).noLootTable().sound(SoundType.HONEY_BLOCK).pushReaction(PushReaction.DESTROY)
+                    .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false));
+
     public static final DeferredItem<SoundingWeightItem> SOUNDING_WEIGHT = ITEMS.registerItem("sounding_weight",
             SoundingWeightItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
@@ -55,6 +62,7 @@ public final class OozeRegistry {
         ITEMS.register(modBus);
         modBus.addListener(OozeRegistry::attributes);
         modBus.addListener(OozeRegistry::tab);
+        NeoForge.EVENT_BUS.addListener(OozeGround::onPlace);
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {
