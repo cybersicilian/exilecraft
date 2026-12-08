@@ -12,6 +12,8 @@ import java.util.function.Function;
 import javax.annotation.Nullable;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.EntityElement;
 import net.createmod.ponder.api.element.InputElementBuilder;
 import net.createmod.ponder.api.scene.PonderStoryBoard;
 import net.createmod.ponder.api.scene.SceneBuilder;
@@ -24,6 +26,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,8 +47,15 @@ record ProcessScene(String id, String process, String family, @Nullable String r
     record Cells(String state, List<BlockPos> at) {}
 
     /** One step of the card: what appears, changes and goes, where the eye goes and what the hand does. */
-    record Beat(List<Cells> show, List<BlockPos> dig, List<Cells> set, List<Integer> hide, BlockPos focus,
-                @Nullable String item, boolean left, boolean sneak, boolean smoke, @Nullable WhyMark why) {}
+    record Beat(List<Cells> show, List<BlockPos> dig, List<Cells> set, List<Integer> hide, List<Spawn> entity,
+                List<Spawn> drop, BlockPos focus, @Nullable String item, boolean left, boolean sneak, boolean smoke,
+                @Nullable WhyMark why) {}
+
+    /**
+     * A thing the step needs that is no block (#2636): a creature ({@code entity}, by entity type id) or an item lying
+     * on the ground ({@code drop}, by item id), stood on the cell {@code at}. Hiding the beat takes it away too.
+     */
+    record Spawn(String id, BlockPos at) {}
 
     /**
      * A why-mark the step can meet ({@code cue/Why}), shown once where it would knock: the brass mark, and in red its
@@ -64,19 +75,27 @@ record ProcessScene(String id, String process, String family, @Nullable String r
             scene.world().showSection(rest, Direction.DOWN);
         }
         scene.idle(10);
-        for (int i = 0; i < beats.size(); i++) play(scene, util, claims, i + 1, beats.get(i));
+        Map<Integer, List<ElementLink<EntityElement>>> spawned = new LinkedHashMap<>();
+        for (int i = 0; i < beats.size(); i++) play(scene, util, claims, spawned, i + 1, beats.get(i));
         scene.markAsFinished();
     }
 
-    private void play(SceneBuilder scene, SceneBuildingUtil util, Map<BlockPos, Integer> claims, int n, Beat beat) {
+    private void play(SceneBuilder scene, SceneBuildingUtil util, Map<BlockPos, Integer> claims,
+                      Map<Integer, List<ElementLink<EntityElement>>> spawned, int n, Beat beat) {
         Selection shown = shownIn(util, claims, n);
         if (shown != null) {
             scene.world().showSection(shown, Direction.DOWN);
             scene.idle(15);
         }
+        List<ElementLink<EntityElement>> mine = spawn(scene, util, beat);
+        if (!mine.isEmpty()) {
+            spawned.put(n, mine);
+            scene.idle(10);
+        }
         for (int h : beat.hide()) {
             Selection gone = shownIn(util, claims, h);
             if (gone != null) scene.world().hideSection(gone, Direction.UP);
+            for (ElementLink<EntityElement> link : spawned.getOrDefault(h, List.of())) scene.world().modifyEntity(link, Entity::discard);
         }
         for (BlockPos p : beat.dig()) scene.world().destroyBlock(p);
         for (Cells c : beat.set()) {
@@ -98,6 +117,29 @@ record ProcessScene(String id, String process, String family, @Nullable String r
         }
         scene.idle(TEXT_TICKS + 10);
         if (beat.why() != null) why(scene, util, beat.why());
+    }
+
+    /** The beat's creatures and dropped items, each stood on its cell; an unknown id is left out. */
+    private static List<ElementLink<EntityElement>> spawn(SceneBuilder scene, SceneBuildingUtil util, Beat beat) {
+        List<ElementLink<EntityElement>> out = new ArrayList<>();
+        for (Spawn s : beat.entity()) {
+            EntityType<?> type = EntityType.byString(s.id()).orElse(null);
+            if (type == null) continue;
+            Vec3 at = util.vector().topOf(s.at().below());
+            out.add(scene.world().createEntity(level -> {
+                Entity e = type.create(level);
+                if (e == null) e = EntityType.ARMOR_STAND.create(level);   // never null for a summonable type
+                e.setPos(at);
+                e.setYRot(180);
+                e.setYHeadRot(180);
+                return e;
+            }));
+        }
+        for (Spawn s : beat.drop()) {
+            ItemStack stack = stack(s.id());
+            if (!stack.isEmpty()) out.add(scene.world().createItemEntity(util.vector().topOf(s.at().below()), Vec3.ZERO, stack));
+        }
+        return out;
     }
 
     private static void why(SceneBuilder scene, SceneBuildingUtil util, WhyMark why) {
@@ -154,9 +196,14 @@ record ProcessScene(String id, String process, String family, @Nullable String r
 
     private static Beat beat(JsonObject o) {
         return new Beat(cellsList(o, "show"), list(o.getAsJsonArray("dig"), ProcessScene::pos), cellsList(o, "set"),
-                list(o.getAsJsonArray("hide"), JsonElement::getAsInt), pos(o.get("focus")), str(o, "item", null),
+                list(o.getAsJsonArray("hide"), JsonElement::getAsInt), spawns(o, "entity"), spawns(o, "drop"),
+                pos(o.get("focus")), str(o, "item", null),
                 "left".equals(str(o, "click", "right")), bool(o, "sneak"), bool(o, "smoke"),
                 o.has("why") ? whyMark(o.getAsJsonObject("why")) : null);
+    }
+
+    private static List<Spawn> spawns(JsonObject o, String key) {
+        return list(o.getAsJsonArray(key), e -> new Spawn(str(e.getAsJsonObject(), "id", ""), pos(e.getAsJsonObject().get("at"))));
     }
 
     private static WhyMark whyMark(JsonObject o) {

@@ -8,7 +8,8 @@
     "beat number), puff smoke at its focus, and show the hand: item, click (right or left) and sneak. why: a why-mark",
     "(cue/Why) drawn where it would knock, with its two-word name and a say line, after the step's. requires: a mod the",
     "scene needs; without it the scene is not registered. Read by compat/ponder/ExilePonderPlugin; checked by",
-    "gen_ponder.py --check."
+    "gen_ponder.py --check. entity and drop (#2636): a creature (entity type id) or an item lying on the ground (item",
+    "id), each {\"id\", \"at\"} stood on a cell; hiding their beat takes them away too."
   ],
   "scenes": {
     "pit_kiln": {
@@ -373,6 +374,97 @@
         {"item": "create:wrench", "focus": [1, 1, 2]},
         {"item": "exile_core:conduit_facade", "focus": [1, 1, 2]},
         {"focus": [4, 1, 2]}
+      ]
+    },
+    "cooks_table": {
+      "family": "food", "requires": "farmersdelight", "components": ["exile_core:cooks_table"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:cooks_table[facing=south]", "at": [2, 1, 2]}, {"id": "farmersdelight:stove[facing=south,lit=true]", "at": [1, 1, 2]}, {"id": "farmersdelight:cooking_pot[facing=south]", "at": [1, 2, 2]}, {"id": "minecraft:furnace[facing=south,lit=false]", "at": [3, 1, 2]}, {"id": "farmersdelight:cutting_board[facing=south]", "at": [3, 1, 1]}, {"id": "minecraft:chest[facing=south]", "at": [1, 1, 1]}, {"id": "minecraft:chest[facing=south]", "at": [2, 1, 1]}], "focus": [2, 1, 2], "item": "farmersdelight:cooking_pot"},
+        {"focus": [2, 1, 2]},
+        {"set": [{"id": "minecraft:furnace[facing=south,lit=true]", "at": [3, 1, 2]}], "focus": [2, 1, 2], "smoke": true},
+        {"focus": [3, 1, 1], "item": "farmersdelight:flint_knife"}
+      ]
+    },
+    "tanning": {
+      "family": "hand", "requires": "twilightforest", "components": ["exile_core:raw_hide", "twilightforest:oak_drying_rack"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_log[axis=y]", "at": [1, 1, 2]}], "set": [{"id": "minecraft:stripped_oak_log[axis=y]", "at": [1, 1, 2]}], "focus": [1, 1, 2], "item": "tconstruct:hand_axe"},
+        {"show": [{"id": "exile_core:oak_crafting_stump[facing=south]", "at": [3, 1, 2]}], "focus": [3, 1, 2], "item": "exile_tinkers:bark_strip"},
+        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 1]}, {"id": "twilightforest:oak_drying_rack", "at": [2, 2, 1]}], "focus": [2, 2, 1], "item": "exile_core:raw_hide", "smoke": true, "why": {"mark": "wet", "at": [2, 2, 1], "say": "rain stops the hide drying."}},
+        {"focus": [2, 2, 1]}
+      ]
+    },
+    "genomics": {
+      "family": "land", "components": ["exile_genomics:breeders_loupe"], "plate": 5, "ground": ["minecraft:dirt"],
+      "beats": [
+        {"show": [{"id": "minecraft:water", "at": [2, 1, 2]}, {"id": "minecraft:farmland[moisture=7]", "from": [0, 1, 0], "to": [4, 1, 4]}, {"id": "minecraft:wheat[age=0]", "at": [0, 2, 0]}, {"id": "minecraft:wheat[age=0]", "at": [0, 2, 1]}, {"id": "minecraft:wheat[age=0]", "at": [0, 2, 2]}, {"id": "minecraft:wheat[age=0]", "at": [0, 2, 3]}, {"id": "minecraft:wheat[age=0]", "at": [0, 2, 4]}, {"id": "minecraft:wheat[age=0]", "at": [1, 2, 0]}, {"id": "minecraft:wheat[age=0]", "at": [1, 2, 1]}, {"id": "minecraft:wheat[age=0]", "at": [1, 2, 2]}, {"id": "minecraft:wheat[age=0]", "at": [1, 2, 3]}, {"id": "minecraft:wheat[age=0]", "at": [1, 2, 4]}, {"id": "minecraft:wheat[age=0]", "at": [2, 2, 0]}, {"id": "minecraft:wheat[age=0]", "at": [2, 2, 1]}, {"id": "minecraft:wheat[age=0]", "at": [2, 2, 3]}, {"id": "minecraft:wheat[age=0]", "at": [2, 2, 4]}, {"id": "minecraft:wheat[age=0]", "at": [3, 2, 0]}, {"id": "minecraft:wheat[age=0]", "at": [3, 2, 1]}, {"id": "minecraft:wheat[age=0]", "at": [3, 2, 2]}, {"id": "minecraft:wheat[age=0]", "at": [3, 2, 3]}, {"id": "minecraft:wheat[age=0]", "at": [3, 2, 4]}, {"id": "minecraft:wheat[age=0]", "at": [4, 2, 0]}, {"id": "minecraft:wheat[age=0]", "at": [4, 2, 1]}, {"id": "minecraft:wheat[age=0]", "at": [4, 2, 2]}, {"id": "minecraft:wheat[age=0]", "at": [4, 2, 3]}, {"id": "minecraft:wheat[age=0]", "at": [4, 2, 4]}], "focus": [1, 2, 1], "item": "minecraft:wheat_seeds"},
+        {"set": [{"id": "minecraft:wheat[age=7]", "at": [0, 2, 0]}, {"id": "minecraft:wheat[age=7]", "at": [0, 2, 1]}, {"id": "minecraft:wheat[age=7]", "at": [0, 2, 2]}, {"id": "minecraft:wheat[age=7]", "at": [0, 2, 3]}, {"id": "minecraft:wheat[age=7]", "at": [0, 2, 4]}, {"id": "minecraft:wheat[age=7]", "at": [1, 2, 0]}, {"id": "minecraft:wheat[age=7]", "at": [1, 2, 1]}, {"id": "minecraft:wheat[age=7]", "at": [1, 2, 2]}, {"id": "minecraft:wheat[age=7]", "at": [1, 2, 3]}, {"id": "minecraft:wheat[age=7]", "at": [1, 2, 4]}, {"id": "minecraft:wheat[age=7]", "at": [2, 2, 0]}, {"id": "minecraft:wheat[age=7]", "at": [2, 2, 1]}, {"id": "minecraft:wheat[age=7]", "at": [2, 2, 3]}, {"id": "minecraft:wheat[age=7]", "at": [2, 2, 4]}, {"id": "minecraft:wheat[age=7]", "at": [3, 2, 0]}, {"id": "minecraft:wheat[age=7]", "at": [3, 2, 1]}, {"id": "minecraft:wheat[age=7]", "at": [3, 2, 2]}, {"id": "minecraft:wheat[age=7]", "at": [3, 2, 3]}, {"id": "minecraft:wheat[age=7]", "at": [3, 2, 4]}, {"id": "minecraft:wheat[age=7]", "at": [4, 2, 0]}, {"id": "minecraft:wheat[age=7]", "at": [4, 2, 1]}, {"id": "minecraft:wheat[age=7]", "at": [4, 2, 2]}, {"id": "minecraft:wheat[age=7]", "at": [4, 2, 3]}, {"id": "minecraft:wheat[age=7]", "at": [4, 2, 4]}], "focus": [2, 2, 1]},
+        {"focus": [1, 2, 1], "item": "exile_genomics:breeders_loupe"},
+        {"dig": [[1, 2, 1]], "focus": [1, 2, 1], "click": "left"}
+      ]
+    },
+    "critter_net": {
+      "family": "land", "components": ["butterflies:butterfly_net", "exile_core:netted_critter"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"entity": [{"id": "minecraft:frog", "at": [2, 1, 2]}], "focus": [2, 1, 2], "item": "butterflies:butterfly_net", "click": "left"},
+        {"hide": [1], "focus": [2, 1, 2], "item": "exile_core:netted_critter"},
+        {"entity": [{"id": "minecraft:bee", "at": [2, 1, 2]}], "focus": [2, 1, 2], "item": "minecraft:brush"}
+      ]
+    },
+    "coppice": {
+      "family": "land", "components": ["exile_wilderness:coppice_stool"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_log[axis=y]", "at": [2, 1, 2]}, {"id": "minecraft:oak_log[axis=y]", "at": [2, 2, 2]}, {"id": "minecraft:oak_leaves[persistent=true]", "at": [2, 3, 2]}], "dig": [[2, 3, 2], [2, 2, 2]], "set": [{"id": "exile_wilderness:coppice_stool[age=0]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "item": "tconstruct:hand_axe", "click": "left"},
+        {"set": [{"id": "exile_wilderness:coppice_stool[age=3]", "at": [2, 1, 2]}], "focus": [2, 1, 2]},
+        {"show": [{"id": "exile_wilderness:rubber_log[axis=y,weeping=false]", "at": [3, 1, 1]}, {"id": "exile_wilderness:rubber_log[axis=y,weeping=true]", "at": [3, 2, 1]}], "set": [{"id": "exile_wilderness:coppice_stool[age=0]", "at": [2, 1, 2]}], "focus": [3, 2, 1], "item": "minecraft:bowl"}
+      ]
+    },
+    "textile": {
+      "family": "looks", "requires": "chipped", "components": ["chipped:loom_table", "amendments:dye_cauldron"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "chipped:loom_table", "at": [2, 1, 2]}, {"id": "minecraft:barrel[facing=up]", "at": [3, 1, 2]}, {"id": "minecraft:chest[facing=south]", "at": [3, 1, 1]}], "focus": [2, 1, 2], "item": "minecraft:string"},
+        {"focus": [2, 1, 2]},
+        {"show": [{"id": "amendments:dye_cauldron", "at": [1, 1, 2]}], "focus": [1, 1, 2], "item": "minecraft:white_wool"}
+      ]
+    },
+    "paint": {
+      "family": "looks", "components": ["exile_core:paint"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:calcite", "from": [1, 1, 1], "to": [3, 2, 1]}], "focus": [2, 1, 1], "item": "minecraft:red_dye"},
+        {"set": [{"id": "minecraft:red_terracotta", "from": [1, 1, 1], "to": [3, 2, 1]}], "focus": [2, 1, 1], "item": "exile_core:paint", "sneak": true},
+        {"set": [{"id": "minecraft:calcite", "at": [2, 1, 1]}], "focus": [2, 1, 1], "item": "supplementaries:soap"}
+      ]
+    },
+    "factory": {
+      "family": "power", "components": ["exile_core:factory_controller", "exile_core:factory_port"], "plate": 9, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_core:factory_controller[facing=south,formed=false]", "at": [3, 2, 7]}, {"id": "minecraft:air", "at": [4, 2, 7]}, {"id": "minecraft:air", "at": [4, 3, 7]}, {"id": "minecraft:air", "from": [2, 2, 2], "to": [6, 4, 6]}, {"id": "minecraft:stone_bricks", "from": [1, 1, 1], "to": [7, 5, 7]}], "focus": [3, 2, 7], "item": "minecraft:stone_bricks"},
+        {"set": [{"id": "exile_core:factory_port[role=item_in]", "at": [7, 3, 4]}], "focus": [7, 3, 4], "item": "create:wrench"},
+        {"set": [{"id": "exile_core:factory_controller[facing=south,formed=true]", "at": [3, 2, 7]}], "focus": [4, 2, 7]}
+      ]
+    },
+    "storehouse": {
+      "family": "storage", "components": ["exile_core:storehouse_controller", "exile_core:storehouse_rack"], "plate": 9, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_core:storehouse_controller[facing=south,formed=false]", "at": [3, 2, 6]}, {"id": "minecraft:air", "at": [4, 2, 6]}, {"id": "minecraft:air", "at": [4, 3, 6]}, {"id": "minecraft:air", "from": [2, 2, 3], "to": [6, 3, 5]}, {"id": "minecraft:oak_planks", "from": [1, 1, 2], "to": [7, 1, 6]}, {"id": "minecraft:oak_log[axis=y]", "from": [1, 2, 2], "to": [7, 3, 6]}, {"id": "minecraft:oak_slab[type=bottom]", "from": [1, 4, 2], "to": [7, 4, 6]}], "set": [{"id": "exile_core:storehouse_rack", "at": [2, 2, 6]}, {"id": "exile_core:storehouse_rack", "at": [5, 2, 6]}, {"id": "exile_core:storehouse_rack", "at": [6, 2, 6]}, {"id": "exile_core:storehouse_controller[facing=south,formed=true]", "at": [3, 2, 6]}], "focus": [5, 2, 6], "item": "exile_core:storehouse_rack"},
+        {"focus": [4, 2, 6], "item": "minecraft:cobblestone"},
+        {"focus": [3, 2, 6]}
+      ]
+    },
+    "toll_post": {
+      "family": "town", "components": ["exile_legends:toll_post"], "plate": 7, "ground": ["minecraft:stone", "minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:dirt_path", "from": [0, 1, 1], "to": [6, 1, 5]}, {"id": "exile_legends:toll_post[facing=south,law=tolled,open=false]", "at": [3, 2, 0]}, {"id": "exile_legends:toll_bar[axis=z,open=false,shut=false]", "from": [3, 2, 1], "to": [3, 2, 5]}], "focus": [3, 2, 0], "item": "minecraft:wheat"},
+        {"set": [{"id": "exile_legends:toll_post[facing=south,law=tolled,open=true]", "at": [3, 2, 0]}, {"id": "exile_legends:toll_bar[axis=z,open=true,shut=false]", "from": [3, 2, 1], "to": [3, 2, 5]}], "focus": [3, 2, 3], "why": {"mark": "time", "at": [3, 2, 3], "say": "the bar drops again after 30 seconds."}},
+        {"set": [{"id": "exile_legends:toll_post[facing=south,law=tolled,open=false]", "at": [3, 2, 0]}, {"id": "exile_legends:toll_bar[axis=z,open=false,shut=false]", "from": [3, 2, 1], "to": [3, 2, 5]}], "focus": [3, 2, 3]}
+      ]
+    },
+    "explosives": {
+      "family": "power", "components": ["exile_core:clay_grenade", "exile_core:powder_bomb", "exile_core:dynamite"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"drop": [{"id": "exile_core:clay_grenade", "at": [1, 1, 3]}, {"id": "exile_core:powder_bomb", "at": [2, 1, 3]}, {"id": "exile_core:dynamite", "at": [3, 1, 3]}], "focus": [2, 1, 3], "item": "exile_core:powder_bomb"},
+        {"show": [{"id": "minecraft:stone", "from": [1, 1, 0], "to": [3, 3, 0]}], "hide": [1], "dig": [[2, 2, 0], [2, 1, 0], [1, 2, 0]], "focus": [2, 2, 0], "item": "exile_core:powder_bomb", "smoke": true},
+        {"set": [{"id": "minecraft:coarse_dirt", "at": [3, 0, 3]}], "focus": [3, 0, 3], "item": "exile_core:powder_bomb", "sneak": true}
       ]
     }
   }

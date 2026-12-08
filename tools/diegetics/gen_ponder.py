@@ -44,6 +44,8 @@ TAGS = {
     "storage": ("Storage", "Keeping, counting and handing out stock"),
     "power": ("Power", "Wiring, pollution and defences"),
     "town": ("Town", "Trade, accounts and memorials"),
+    "land": ("The land", "Crops, critters and woodland"),
+    "looks": ("Cloth and paint", "Weaving, dyeing and painting"),
 }
 
 
@@ -138,6 +140,11 @@ def problems(scenes: dict, lang: dict) -> list[str]:
                     for c in (cells(entry) if isinstance(entry, dict) else [tuple(entry)]):
                         if not (0 <= c[0] < plate and 0 <= c[2] < plate) or c[1] < (1 if key == "show" else 0):
                             bad.append(f"{sid} beat {n}: {key} cell {c} off the plate")
+            for key in ("entity", "drop"):   # a creature or a dropped item stands on a cell (#2636)
+                for entry in beat.get(key, []):
+                    c = tuple(entry.get("at", (-1, -1, -1)))
+                    if not entry.get("id") or not (0 <= c[0] < plate and 0 <= c[2] < plate) or c[1] < 1:
+                        bad.append(f"{sid} beat {n}: {key} {entry} needs an id and a cell on the plate")
             for h in beat.get("hide", []):
                 if not 1 <= h < n:
                     bad.append(f"{sid} beat {n}: hides beat {h}, which is not an earlier one")
