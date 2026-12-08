@@ -9307,3 +9307,28 @@ Agent defaults (rule 10), 2026-12-08, for `compat/hbm/HbmRbmkGameTest` (body in 
    check.
 3. **`hbm:rbmk_3` only.** Every size comes from one generator (`tools/multiblocks/rbmk.py`), so the smallest frame
    stands for them all; larger frames would only lengthen the run.
+
+## The keg as the brewer's station (#2806)
+
+Agent defaults, 2026-12-08 (follow-up of #2755 item 5; `food/larder/KegWork`, `KegBrews`, `work_goals/brew.json`):
+
+1. **The skill is Fermentation** (`exile/skills/fermentation.json`, a data skill; the economy table already names it as
+   the brewer's). The keg is a `Workable` by the block tag `exile_core:station_kegs` (Brewin' and Chewin's keg,
+   `required: false`), so nothing matches without the mod. Its skill table's `stations` now says Keg.
+2. **The pour is the stroke.** Station work trains only on a stroke, and a keg ferments on its own, so the hand work is
+   tapping it: one serving a stroke, the drink's container (from the beverage table: a tankard for beer) set in the
+   keg's tap from the in crate, the poured drink taken to the out crate. Laying inputs in and filling the base are
+   loads (real work, no XP), the ferment is a wait. A player's keg is unchanged (`KegHandUseMixin`, `HandFed`); the
+   player keeps Fermentation from finished batches (`Vessels.batchDone`).
+3. **The batch is the out crate's order, else the keg's last batch.** The order (`brewinandchewin:beer`) picks the
+   fermenting recipe that makes it; a hired hand at a player's keg with no out crate order repeats what it last
+   brewed; with neither it stands idle. Recipes are read without a compile dependency: inputs and result through
+   vanilla `Recipe`, the base fluid by encoding the recipe through its own codec. Each input goes in its own slot.
+4. **The fitting is the keg, wheat in, beer ordered.** Grain is the sample the issue named and the one input a town
+   is sure to hold. Beer also needs wheat seeds, a brown mushroom, a bucket of water and four tankards, which haulers
+   do not stock (they keep only the lid sample), so a town brewer lays the wheat in (the day's real work) and then
+   waits on the rest, shown as ghosts over the in crate, until a player or hauler supplies them. No grain-only keg
+   recipe was added: it would undercut beer's own recipe. Haulers stocking what a fitted station is short of (any
+   ghost the stores hold, not only the sample) is the general fix, left for a follow-up.
+5. **Not built or run.** Type-checked with javac against the last build's classes; the WorkshopGameTest cases (raised
+   and generated brewery) pass without Brewin' and Chewin' on the GameTest classpath, so they need it there to bite.

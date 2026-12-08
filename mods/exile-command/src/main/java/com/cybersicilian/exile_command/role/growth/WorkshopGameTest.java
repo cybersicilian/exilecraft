@@ -46,7 +46,9 @@ public final class WorkshopGameTest {
     /** The quarter's corner, east of the hall's clearing. */
     private static final int X0 = 14, Z0 = 0;
     private static final int BUILDERS = 6;
-    private static final String SMITH = "smith", COOK = "cook";
+    private static final String SMITH = "smith", COOK = "cook", BREWER = "brewer";
+    /** The brewer's workshop is the Norman large orchard (19 by 23), the one workshop-quarter building housing the trade. */
+    private static final int BREWERY_SIDE = 23;
 
     private WorkshopGameTest() {
     }
@@ -69,6 +71,24 @@ public final class WorkshopGameTest {
     @GameTest(template = "field", timeoutTicks = 16000, batch = "growth_workshop")
     public static void aTownLackingAKitchenRaisesOneFittedWithAPrepTableAndACookWorksIt(GameTestHelper h) {
         raiseAndWork(h, COOK, "cooking", Items.WHEAT, 16);
+    }
+
+    /**
+     * The brewery (#2806): the raised workshop gets Brewin' and Chewin's keg, a station training Fermentation, with its
+     * in crate chalked for wheat and its out crate for beer, and the brewer does real work at it (lays the wheat in).
+     * Passes without Brewin' and Chewin', whose keg is the station.
+     */
+    @GameTest(template = "field", timeoutTicks = 24000, batch = "growth_workshop")
+    public static void aTownLackingABreweryRaisesOneFittedWithAKegAndABrewerWorksIt(GameTestHelper h) {
+        if (!brewin()) {
+            h.succeed();
+            return;
+        }
+        raiseAndWork(h, BREWER, "fermentation", Items.WHEAT, BREWERY_SIDE);
+    }
+
+    private static boolean brewin() {
+        return net.neoforged.fml.ModList.get().isLoaded("brewinandchewin");
     }
 
     /**
@@ -188,6 +208,16 @@ public final class WorkshopGameTest {
     @GameTest(template = "field", timeoutTicks = 100, batch = "growth_workshop")
     public static void aGeneratedKitchenHasItsPrepTableAndBothCratesChalkedWheatInAndBreadOut(GameTestHelper h) {
         generated(h, COOK, "cooking", Items.WHEAT, 16);
+    }
+
+    /** A generated brewery (#2806): its keg and both crates by the work spot, chalked wheat in and beer out, and the keg takes the order. */
+    @GameTest(template = "field", timeoutTicks = 100, batch = "growth_workshop")
+    public static void aGeneratedBreweryHasItsKegAndBothCratesChalkedWheatInAndBeerOut(GameTestHelper h) {
+        if (!brewin()) {
+            h.succeed();
+            return;
+        }
+        generated(h, BREWER, "fermentation", Items.WHEAT, BREWERY_SIDE);
     }
 
     /** A generated workshop for {@code trade}: its {@code skill} station and both crates set, the in crate chalked for {@code sample}. */

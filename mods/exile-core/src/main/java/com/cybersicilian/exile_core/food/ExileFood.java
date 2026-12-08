@@ -129,6 +129,7 @@ public final class ExileFood {
         Beverages.init(modBus);
         com.cybersicilian.exile_core.food.husbandry.Livestock.init(modBus);
         com.cybersicilian.exile_core.food.pickle.PickleRegistry.init(modBus);
+        com.cybersicilian.exile_core.food.larder.KegWork.register();   // Brewin's keg, a station a brewer works (#2806)
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
                 e.accept(COOKS_TABLE_ITEM.get());

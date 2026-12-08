@@ -5,7 +5,7 @@
   "foundation": "farming",
   "discovered": "New skill: Fermentation. You've taught yeast to work for you. It does not know.",
   "trained_by": "finishing batches in kegs and wine barrels",
-  "stations": "None",
+  "stations": "Keg",
   "root": {
     "name": "Fermentation",
     "text": "Free: names Fermentation as a skill you're working at and opens its branch"
