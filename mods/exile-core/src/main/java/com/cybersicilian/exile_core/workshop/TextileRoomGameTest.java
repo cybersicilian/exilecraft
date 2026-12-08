@@ -234,6 +234,92 @@ public final class TextileRoomGameTest {
         }
     }
 
+    /** Leather takes a plain dye on the grid (#2747): the rule a dye vat dyes by, so the dye road has a rack product to dye. */
+    @GameTest(template = "empty")
+    public static void leatherTakesADyeOnTheGrid(GameTestHelper h) {
+        ItemStack red = TextileDye.dyed(h.getLevel(), new ItemStack(Items.LEATHER), DyeColor.RED);
+        h.assertTrue(red.is(Items.LEATHER) && red.get(DataComponents.BASE_COLOR) == DyeColor.RED, "red dye makes red leather: " + red);
+        ItemStack blue = TextileDye.dyed(h.getLevel(), red, DyeColor.BLUE);
+        h.assertTrue(blue.get(DataComponents.BASE_COLOR) == DyeColor.BLUE, "dyed leather takes another dye: " + blue);
+        h.succeed();
+    }
+
+    /**
+     * The rack road dyed (#2747): a red leather pick hangs a barked hide from the shelf on the yard's rack, and once dry
+     * the courier carries the leather to the room's red vat, which dyes it as it dyes leather dipped by hand, then sets
+     * it on the shelf by the loom. The red card shows only once a vat of the room holds red. Needs Chipped, Twilight
+     * Forest and Amendments ({@code -PwithChipped -PwithTwilight -PwithAmendments}).
+     */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void aDyedRackPickHangsDriesAndIsDyedAtTheVat(GameTestHelper h) {
+        Block rack = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("twilightforest", "oak_drying_rack"));
+        Block vat = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("amendments", "dye_cauldron"));
+        if (noLoomTable(h)) return;
+        if (rack == Blocks.AIR || vat == Blocks.AIR) {
+            ExileCore.LOGGER.info("TextileRoomGameTest: the dyed rack road needs Twilight Forest and Amendments; run with -PwithTwilight -PwithAmendments");
+            h.succeed();
+            return;
+        }
+        ServerLevel level = h.getLevel();
+        h.setBlock(LOOM, loomTable());
+        h.setBlock(LOOM.east(), Blocks.BARREL);
+        h.setBlock(LOOM.north(), Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
+        h.setBlock(LOOM.west(3), rack);   // the drying yard: in reach, touching nothing of the room
+        BlockPos loom = h.absolutePos(LOOM), shelf = h.absolutePos(LOOM.east()), at = h.absolutePos(LOOM.north()),
+                yard = h.absolutePos(LOOM.west(3));
+        IItemHandler barrel = level.getCapability(Capabilities.ItemHandler.BLOCK, shelf, null);
+        h.assertTrue(barrel != null, "the barrel has no item handler");
+        barrel.insertItem(0, new ItemStack(CampfireRegistry.BARKED_HIDE.get()), false);
+        h.assertTrue(redLeather(TextileHub.picks(level, loom)) < 0, "no red card while no vat holds red");
+
+        ServerPlayer hand = MockPlayers.join(h, "exile_rack_dye_hand");
+        ItemStack byHand = ItemStack.EMPTY;
+        try {
+            use(level, hand, at, new ItemStack(Items.RED_DYE));   // the hand's way to a vat: red dye into the water
+            h.assertTrue(TextileDye.colour(level, at).orElse(null) == DyeColor.RED, "the water became a red vat: " + level.getBlockState(at));
+            hand.getInventory().clearContent();
+            use(level, hand, at, new ItemStack(Items.LEATHER));   // leather dipped by hand
+            for (int i = 0; i < hand.getInventory().getContainerSize(); i++)
+                if (hand.getInventory().getItem(i).has(DataComponents.BASE_COLOR)) byHand = hand.getInventory().getItem(i).copy();
+        } finally {
+            MockPlayers.leave(hand);
+        }
+        h.assertTrue(byHand.get(DataComponents.BASE_COLOR) == DyeColor.RED, "the hand dyed leather red at the vat: " + byHand);
+
+        List<TextileHub.Pick> picks = TextileHub.picks(level, loom);
+        int red = redLeather(picks);
+        h.assertTrue(red >= 0, "the loom offers red leather from a barked hide and the red vat: " + picks);
+        h.assertTrue(picks.get(red).product().get(DataComponents.BASE_COLOR) == DyeColor.RED, "the card shows the leather red");
+        CompoundTag hub = new CompoundTag();
+        h.assertTrue(TextileHub.pick(level, loom, hub, red, null), "the pick queues a job");
+        for (int i = 0; i < 400 && DryingRacks.read(level, yard).empty(); i++) TextileHub.tick(level, loom, hub);
+        h.assertTrue(DryingRacks.read(level, yard).hung().is(CampfireRegistry.BARKED_HIDE.get()), "the courier hung the hide");
+
+        BlockEntity be = level.getBlockEntity(yard);   // dried: its clock run to the end
+        CompoundTag tag = be.saveWithoutMetadata(level.registryAccess());
+        tag.putInt("dry_time", tag.getInt("total_dry_time"));
+        be.loadWithComponents(tag, level.registryAccess());
+        ItemStack dipped = byHand;
+        h.onEachTick(() -> TextileHub.tick(level, loom, hub));   // the rack turns the hide to leather on its own tick
+        h.succeedWhen(() -> {
+            ItemStack shelved = shelvedRed(barrel);
+            h.assertTrue(!shelved.isEmpty(), "the red leather is on the shelf by the loom");
+            h.assertTrue(ItemStack.isSameItemSameComponents(shelved, dipped), "the vat dyed it as it dyes by hand: " + shelved + " vs " + dipped);
+            h.assertTrue(count(barrel, Items.LEATHER) == 1, "one leather, dyed, and nothing plain left behind");
+        });
+    }
+
+    private static int redLeather(List<TextileHub.Pick> picks) {
+        for (int i = 0; i < picks.size(); i++) if (picks.get(i).product().is(Items.LEATHER) && "red".equals(picks.get(i).dye())) return i;
+        return -1;
+    }
+
+    private static ItemStack shelvedRed(IItemHandler items) {
+        for (int i = 0; i < items.getSlots(); i++)
+            if (items.getStackInSlot(i).is(Items.LEATHER) && items.getStackInSlot(i).get(DataComponents.BASE_COLOR) == DyeColor.RED) return items.getStackInSlot(i);
+        return ItemStack.EMPTY;
+    }
+
     /** {@code p} uses {@code stack} on {@code at} as a click does: the use event, then the block's own use. */
     private static void use(ServerLevel level, ServerPlayer p, BlockPos at, ItemStack stack) {
         p.setItemInHand(InteractionHand.MAIN_HAND, stack);

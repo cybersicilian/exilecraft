@@ -201,9 +201,11 @@ Calls made by default (Ian may overrule):
   through the game's own use of an item on a block, held by the courier's hand (a fake player), so the result is the
   vat's; the picker is paid by `TextileRoom.dyed`, the hand's hook, which never pays the courier's hand. Then the
   dyed good goes to the shelf by the loom. The row's "dye" chip is the dye of its colour; a row with no vat of its
-  colour stops with `no_vat`. No rack product has a dye recipe yet, so today the road dyes shelf goods. Which vat:
-  docs/progression/DESIGN-CALLS.md § "Textile hub: which vat dyes a pick". GameTest
-  `TextileRoomGameTest.aDyedPickIsDyedAtTheVatAsByHandAndShelved`.
+  colour stops with `no_vat`. Leather is the rack product a dye dyes (#2747: leather and a plain dye make leather of
+  that colour, `recipe/dyed_leather/`), so a red leather pick hangs the hide, dries it, dyes it at the red vat and
+  shelves it. Which vat: docs/progression/DESIGN-CALLS.md § "Textile hub: which vat dyes a pick"; dyed leather:
+  § "Dyed rack goods (#2747)". GameTests `TextileRoomGameTest.aDyedPickIsDyedAtTheVatAsByHandAndShelved` and
+  `aDyedRackPickHangsDriesAndIsDyedAtTheVat`.
 - **Racks still work by hand.** A hide hung by hand shows as a row (drying, ready to take) but the courier never takes
   it down.
 - **Leather the hub takes down pays its picker Tailoring**, as the hand's take does, if the picker is on line.

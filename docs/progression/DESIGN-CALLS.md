@@ -8860,3 +8860,42 @@ Ian kept catchable sky critters by card (2026-12-07); these are the defaults tak
    Nephelomedusidae) and *Aerobiston lucipeta* (Lepidoptera, Geometridae).
 6. **Placeholder look until the remodel drafts** (#2785): a box renderer with flat-fill skins, no spawn eggs (like the
    wild insects).
+
+## Dyed rack goods (#2747)
+
+(2026-12-08, agent defaults, docs/process-command-centers.md § The textile room, as built)
+
+1. **Leather is the rack product that takes dye.** Leather and one plain dye on the grid (so at a dye vat, which
+   crafts by the grid) make leather of that colour: the same `minecraft:leather` carrying the dye as `base_color`, as
+   dyed clothes do, named "Red Leather" and the like. Why: one rule for all 16 colours, no new item, and dyed leather
+   still counts as leather in every recipe (no hole). Re-dyeing takes the new colour.
+2. **The pelt rug and rawhide strips stay undyed.** The rug is a species trophy with its own drawing or the species'
+   egg colours; a dye over it would hide what it is. Rawhide strips are a Tinkers binding, where colour does nothing.
+3. **Drawn as a tint over the leather sprite** (`vanity/dye/client/DyeClient`). Pale dyes read weakly over brown
+   leather; a pale dyed-leather sprite fitted to the style guide would fix that.
+4. **The colour stays on the leather for now.** Clothes cut from dyed leather (belt, shoes, gloves) come out in their
+   own colour; carrying the leather's colour into them is a follow-up.
+
+## Cavern rooms as buildings (#2784)
+
+(2026-12-08, agent defaults, docs/cavern-towns.md § The kit as built, "Rooms as buildings")
+
+1. **Each bay's floor room is a home, its ledge room a bunk.** The founding settles one townsperson per floor-room bed,
+   besides the buildings' capped settlers; the ledge room is left free for the bunkhouse. Why: a bed a townsperson
+   sleeps in keeps its room from being let, so settling every kit bed would leave no bunk below; a home below and a
+   delver's bunk on the ledge is the delve verb in one bay. Low chambers (no ledge) have homes only; their bunks are
+   the buildings' free beds.
+2. **Cut rooms hang a door** (kit `door`, a vanilla door matching each people's planks; spruce by default). Why: a
+   doorway open to the cave makes the room scan leak into the cavern, so the room is no room and can't be let.
+3. **In a cavern town you rent the room you stand in.** Ask anyone of the town from inside a free room with a bed
+   and that room is offered (Commons `Lettings`, cavern towns only). Why: the rooms stand apart off the cave, so
+   nobody of the town is inside the free one to ask, and walking into the room you want is the fewest steps.
+4. **A bed the world was made with is not "slept in" for that** (exile-rules `BedRights.slept`); the nights a
+   townsperson sleeps in one are kept on the block over it (`OthersBeds.sleptIn`). Why: the world-made mark
+   (`ALWAYS`) read as slept for ever, so no generated bed, an inn's included (#1793), could be let at all. The mark
+   still keeps the building from ever being a player's home.
+5. **Growth cuts rooms only while the town is short of bedrooms, one at a time,** reopening a derelict room (bed
+   gone, or door's foot blocked) before digging a new bay, up to twice its size's room bays, at the next free face of
+   its walls (a hub's hall every 8 blocks along each face). Paid as builders pay any stage: the rock dug into the
+   stores, the dressing taken from them; it does not go through the layout's purse or the Asks hook. A face with water
+   or lava in its box is passed over (a room is dug only into dry rock). Generation still lays every room whole.
