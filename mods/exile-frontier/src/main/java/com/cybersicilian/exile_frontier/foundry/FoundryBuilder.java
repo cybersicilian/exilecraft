@@ -91,10 +91,34 @@ public final class FoundryBuilder {
         return worldSeed ^ 0x5EED_F0DEL;
     }
 
+    /** How far under the hall's floor the Archive's floor lies (at most), the Keeper's under that, the maze's top under that. */
+    static final int ARCHIVE_DEPTH = 16;
+    static final int KEEPER_DEPTH = 28;
+    static final int MAZE_DEPTH = 6;
+    /** The labyrinth's layers, one dressing each (the build's {@code mazeStyles}). */
+    static final int MAZE_LAYERS = 4;
+
+    /**
+     * The Wake Hall's floor for the land at the centre, {@code ground}: at sea level over water or land a little under
+     * it, as the land is otherwise. Dry land far under sea level means the world has no sea there (a superflat world,
+     * #1889): the hall sinks to the land, but never so low that the labyrinth's last layer would pass the world's floor.
+     * What then stands over the land is heaped into a hill by {@link WakeGround#bury}.
+     */
+    static int surface(ServerLevel level, int ground) {
+        boolean dry = level.getFluidState(new BlockPos(0, ground, 0)).isEmpty();
+        int sea = level.getSeaLevel();
+        int y = dry && sea - ground > WakeGround.REACH ? ground : Math.max(ground, sea);
+        int lowest = ARCHIVE_DEPTH + KEEPER_DEPTH + MAZE_DEPTH
+                + FoundryLabyrinth.lowestTop(level.getMinBuildHeight(), MAZE_LAYERS);
+        return Math.max(y, lowest);
+    }
+
     public Layout build() {
-        int surface = Math.max(groundAt(level, 0, 0), level.getSeaLevel());
-        int upperFloor = Math.min(24, surface - 16);
-        int keeperFloor = upperFloor - 28;
+        int ground = groundAt(level, 0, 0);
+        int surface = surface(level, ground);
+        int upperFloor = Math.min(24, surface - ARCHIVE_DEPTH);
+        int keeperFloor = upperFloor - KEEPER_DEPTH;
+        int mazeTop = keeperFloor - MAZE_DEPTH;
 
         List<CryoData.Pod> pods = new WakeHall(this).build(surface);
         new WakeLibrary(this).build(surface); // the antechamber in front of its door, where the guides are kept
@@ -129,7 +153,7 @@ public final class FoundryBuilder {
         dressForge(keeperFloor);
 
         // Under the Keeper's Hall: the labyrinth, cast in Foundry stone, with the Descent at its far end.
-        FoundryLabyrinth maze = new FoundryLabyrinth(this, level, seed, keeperFloor - 6, mazeStyles.length,
+        FoundryLabyrinth maze = new FoundryLabyrinth(this, level, seed, mazeTop, MAZE_LAYERS,
                 k -> mazeStyles[Math.min(k, mazeStyles.length - 1)],
                 k -> k == 0 ? FoundryLabyrinth.Theme.PRISON
                         : k >= 3 ? FoundryLabyrinth.Theme.DEEP : FoundryLabyrinth.Theme.FORGE);
@@ -148,6 +172,9 @@ public final class FoundryBuilder {
                 level.setBlock(p, FrontierRegistries.KEEPER_SEAL.get().defaultBlockState(), Block.UPDATE_CLIENTS);
                 seals.add(p);
             }
+        }
+        if (surface - ground > WakeGround.REACH) {
+            WakeGround.bury(this, surface, mazeTop, ground); // the land lies too far under it to grade to (#1889)
         }
 
         return new Layout(new BlockPos(0, upperFloor + 1, -9), new BlockPos(0, keeperFloor + 1, -8),

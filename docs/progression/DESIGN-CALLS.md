@@ -9783,3 +9783,34 @@ Agent defaults, 2026-12-08 (follow-up of #2816).
   socket and taking gems out. Setting itself is on the vise's card.
 - `first_copper` and `first_tool_head` now say the lift-and-pour and the bench assembly in their own words, since a
   pickup card is often read before the crucible's or the bench's own card.
+
+## The Foundry on a world without land under it (#1889)
+
+- **Superflat stays in scope; the Foundry is heaped into a hill there.** A superflat world's land is three blocks over
+  bedrock, so the Foundry cannot sink into it. Where the centre is dry land more than `WakeGround.REACH` (24) under sea
+  level, the Wake Hall now sinks to the land, but no lower than the floor that still fits all four labyrinth layers
+  over the world's bottom (`FoundryBuilder.surface`: y 31 on a -64 world, so the labyrinth's base meets the land). When
+  the hall still stands more than 24 over the land, `WakeGround.bury` runs the hall's bank out until it meets the land,
+  roofs the labyrinth's stone block in four blocks of earth (grass on dirt), and banks its sides down to the land on a
+  block-a-block slope. It reads as a barrow hill with the hall on top, walkable down any side.
+- **Noise worlds are unchanged**: over water or land near sea level the hall stays at sea level or on the land, and the
+  burial never runs (the land is within the usual 24-block grading).
+- The burial writes past the chunks `FoundryWorld` loads ahead (out to roughly 150 blocks); a flat world's chunks
+  generate at once, so the ticket was left as it is.
+
+## Shelves under the station tables (#1863)
+
+- **One shelf for every table with room under its top**: the cook's table, the Chemist's bench (every workshop table,
+  as they share `WorkshopTableBlock`) and the Alchemy bench keep the grid benches' six-place `Shelf` (same feet and
+  scale as `StationKind.BENCH_SHELF`), through `storage/TableShelf`: used by pointing under the top, saved, drawn by
+  `PartRenderer`, an item-handler capability, and `#exile_core:items_only`, so nearby crafting borrows from it.
+- **Faced tables use the front, unfaced ones every side.** The cook's table faces its placer, so its shelf is reached
+  from the front only, as the benches' (`TableShelf.FRONT`). The Chemist's and Alchemy benches face nowhere, so their
+  shelf part is the whole space under the top (`TableShelf.ROUND`) and any side reaches it; giving them a facing was
+  more churn (blockstates, existing worlds) than the shelf needs.
+- **The baked-on pots under the cook's table and the jars under the Chemist's bench are gone**, replaced by the
+  benches' step board behind the bottom board: what stands there is now what the player keeps, and a baked pot would
+  stand inside it. No new art: the step reuses each model's own board textures. The Alchemy bench gets the same step.
+- **The angling table has no shelf**: it is cut (`recipe_rules/tide.json`, #349; the Tinkers rod takes Tide's tackle by
+  hand), and it lives in the Tide fork, which does not depend on Exile Core.
+- The grid benches' shelf use in `CraftingEvents` now goes through the same `TableShelf.use`.
