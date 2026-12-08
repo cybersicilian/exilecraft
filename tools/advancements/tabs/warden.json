@@ -282,6 +282,25 @@
         }
       ]
     },
+    "rich_ground": {
+      "pillar": "explore",
+      "parent": "core_sample",
+      "required": false,
+      "icon": "satiscraftory:resource_scanner",
+      "title": "How much is down there",
+      "description": "Until now the scanner only told me what lay under each chunk. With a miner's eye behind it, it shows how much, and where the deposit sits.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "satiscraftory:resource_scanner"
+        },
+        {
+          "kind": "skill",
+          "skill": "mining",
+          "level": 45
+        }
+      ]
+    },
     "excavator": {
       "pillar": "make",
       "parent": "core_sample",

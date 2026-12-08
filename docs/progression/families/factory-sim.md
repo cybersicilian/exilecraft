@@ -48,6 +48,11 @@ no special node blocks: ore is the world's ore.
   and the HUD draws the counts top-down, north up (`ResourceScanMap`), and marks chunks with at least twice the median
   on its bearing bar (`RichnessMap`). The pack has no world-map mod with an overlay API, so the scanner draws its own;
   a filter on the Wilderness minimap is #1329.
+- **Presence first, richness at Act 6 (#2370).** Seeing the unseen is Act 6's signature (prospecting), so at Act 1 the
+  scanner says only which chunks hold the kind: every such chunk shades alike and none is marked rich
+  (`RichnessMap.presence`). From Mining 45, where Act 6's band starts and the prospector's pick reads a vein's size,
+  the same scan reads the counts, beside IE's core sample. The rule is Satiscraftory's `ScanReading` hook, installed by
+  Exile Compat's `ScannerReading`: a skill level, never an unlock flag.
 - **What is left of "finite early".** Hand and Create drills still mine the ore table's finite veins. The miner is Act
   6 and endless on its patch, but a patch worth a miner is far out; whether a miner's ground should drain is Ian's
   call (DESIGN-CALLS, "Resource Nodes cut").
@@ -132,7 +137,7 @@ New rows by act. Act 6, the thinnest act per level (#1092), takes the engine's f
 | Act | New |
 | --- | --- |
 | 0 | Unloaded Create lines keep running at measured rates |
-| 1 | The lab and brass kits; resource scanner (ore richness map); the planner |
+| 1 | The lab and brass kits; resource scanner (which kinds of ore lie where; richness from Mining 45, Act 6, #2370); the planner |
 | 2 | Build gun; Shardglass kits |
 | 3 | Small biters and their nests wake where the air is bad; withered leaves; gearwork kits; stone walls, gates, the gun turret and firearm magazines, land mines, repair packs |
 | 4 | Combinators and numeric signals; medium biters and spitters; foundry kits; the radar (Create Things and Misc's, the pack's one) |

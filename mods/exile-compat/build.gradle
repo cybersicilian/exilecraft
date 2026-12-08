@@ -137,6 +137,9 @@ dependencies {
     // Manifold (mods/manifold, MIT; a project in the root build): only compiled against, for the pollution bridge
     // (manifold.ManifoldAir). In the dev run only with -PwithManifold (runs ManifoldAirGameTest).
     compileOnly project(':manifold')
+    // Satiscraftory (mods/satiscraftory, GPLv3; a project in the root build): only compiled against, for the resource
+    // scanner's reading rule (satiscraftory.ScannerReading, #2370).
+    compileOnly project(':satiscraftory')
     // Monster Expansion (mods/monster-expansion, our private port of Saksolm's ARR mod; a project in the root build):
     // only compiled against, for its PlayerRollEvent (monsterexpansion.OneDodge, #1474).
     compileOnly project(':monster-expansion')

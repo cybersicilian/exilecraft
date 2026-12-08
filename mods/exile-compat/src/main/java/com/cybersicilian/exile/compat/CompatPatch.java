@@ -74,6 +74,11 @@ public enum CompatPatch {
      */
     MANIFOLD_PACE(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
     /**
+     * Satiscraftory's resource scanner reads richness from Mining 45, Act 6's prospecting, and presence only before
+     * ({@code satiscraftory.ScannerReading}, #2370). No mixin: the bridge installs the scanner's reading rule.
+     */
+    SATISCRAFTORY_SCAN_READING(Set.of(), Set.of(), Mods.SATISCRAFTORY, Mods.EXILE_CORE),
+    /**
      * One dodge (Ian, 2026-12-01; #1474): Monster Expansion's roll is the pack's dodge. A full Adrenaline meter makes a
      * roll a burst, Dodging's bonuses widen and cheapen it, and a hit it evades trains Dodging
      * ({@code monsterexpansion.OneDodge}). No mixin: it listens to the port's {@code PlayerRollEvent}.
@@ -294,6 +299,7 @@ public enum CompatPatch {
         public static final String CC_TWEAKED = "computercraft";
         public static final String ACCESSORIES = "accessories";
         public static final String MANIFOLD = "manifold";
+        public static final String SATISCRAFTORY = "satiscraftory";
         public static final String MONSTER_EXPANSION = "monsterexpansion";
         public static final String GNKINETICS = "gnkinetics";
         public static final String IRIS = "iris";

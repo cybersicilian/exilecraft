@@ -108,7 +108,7 @@ is a ritual chain. The required Magic step is the apprentice's book, the next pa
 | --- | --- | --- | --- |
 | The deep | **deep_dark** | echo_shards, soundproof, eldritch, echo_shelf | sculk_radar |
 | The sky | **aether** (from the gimbal) | icestone_room, ambrosium, skyroot, zanite | gravitite, moa, aether_dungeons, valkyrie_queen |
-| The vein | **core_sample** (from cinderite) | excavator | |
+| The vein | **core_sample** (from cinderite) | excavator | rich_ground (the resource scanner reads richness at Mining 45, #2370) |
 | The boss | **warden_falls** | | |
 
 `deep_dark` was one node asking for the biome and an echo shard; it is two now (reach the dark; open the city's chests).
