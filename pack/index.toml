@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/CSC/config.toml"
+hash = "85b24724c2336e62ebc1d64ad03fc1715486be1ce79ad4a373f483db95d64464"
+
+[[files]]
 file = "config/Weather2/Misc.toml"
 hash = "65d11feb50651d48d1aeb4f4c519ed1f2ec3ed190b632a9afea7a6bbf2bb3562"
 

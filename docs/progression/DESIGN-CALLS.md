@@ -9913,3 +9913,23 @@ each with what settled it:
    `FoundryLoot`), the Keeper is fought in Act 4, and the bell-foundry look is the place's own. Recorded in the canon.
 
 No call here needed Ian: every one but 6's block choice was settled by something built.
+
+## Create: SchematicChecker ships with its whitelist notice off, whitelist kept (#1812)
+
+`pack/config/CSC/config.toml` is the file CSC 3.30.63 generates, shipped whole with `core.ShowWhitelistModeNotice =
+false` and its two per-install lines left out (`UUID` and `online.reportToken`; CSC writes them on first start, so no
+two installs share a credential). Shipped whole rather than partial because CSC fills missing keys by appending them,
+which would put a missing `[core]` key in the last table; `ConfigVersion` matches the jar, so it is not archived. On a
+CSC update the version changes, CSC archives the file and migrates its values (`writeMigratedConfigValues`), so the
+notice stays off; refresh this file from the new default then.
+
+**Agent default: whitelist mode stays on with CSC's own list.** On a multiplayer pack the schematicannon is the known
+exploit route, and the list is what keeps a crafted schematic from carrying block data. The pack's Create add-ons
+outside the list (Create Connected, Enchantment Industry, Big Cannons, Bits 'n' Bobs, Dragons Plus and others) print
+from a schematic without their block data, as plain blocks; Create's own, Diesel Generators, Create Addition,
+Copycats and Aeronautics keep theirs. A mod is added to `WhiteListModList` when a player meets a schematic that prints
+wrong because of it, not ahead of time.
+
+**Ian's call, not changed:** `online.report = true` (CSC's default) uploads schematics it flags as cheating,
+unreadable or whitelist-filtered to the mod author's server (`reportEndpoint`). Cloud rule updates
+(`enableAutoUpdate`) are already off. Shipped as the default; set `report = false` here if uploads are unwanted.
