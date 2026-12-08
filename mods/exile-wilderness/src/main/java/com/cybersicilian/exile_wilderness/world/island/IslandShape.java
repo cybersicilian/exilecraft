@@ -16,7 +16,9 @@ import java.util.SplittableRandom;
  *   <li><b>Underside</b>: a rounded mass with a few hanging lobes, the deepest near the middle, roughened in blobs a
  *   few blocks across (never single spikes), and a rim a few blocks thick.</li>
  *   <li><b>Growth</b> for overgrown islands: vine curtains down the rim, hanging roots under the soil at the edge,
- *   glow berry vines under the stone.</li>
+ *   glow berry vines under the stone. On every island, starmoss in clumps under the hanging rock (docs/sky-life.md).</li>
+ *   <li><b>Updrafts</b> rise off the windward rim (docs/sky-life.md): a few columns just outside the outline on the side
+ *   the island's long axis faces into the wind.</li>
  * </ul>
  */
 public final class IslandShape {
@@ -273,6 +275,33 @@ public final class IslandShape {
     /** Length of a vine down the rim from an open column beside it, 0 for none; vines hang in curtains. */
     public int vine(int dx, int dz) {
         return noise(dx, dz, 3, 19) > 0.64 ? 2 + (int) (hash(dx, dz, 20) * 7) : 0;
+    }
+
+    /** Whether starmoss hangs under a column of the hanging rock: clumps a few blocks across, over about a fifth of it. */
+    public boolean starmoss(int dx, int dz) {
+        return bottom(dx, dz) >= 3 && noise(dx, dz, 4, 23) > 0.7 && hash(dx, dz, 24) < 0.75;
+    }
+
+    /**
+     * Which of {@code kinds} wild plants stands on a column's top, or -1 for none: patches a few blocks across over
+     * about one column in twenty-five, each patch of one kind (the kind is drawn per 8-block cell).
+     */
+    public int wild(int dx, int dz, int kinds) {
+        if (kinds <= 0 || noise(dx, dz, 3, 26) < 0.78 || hash(dx, dz, 27) > 0.6) return -1;
+        return (int) (hash(Math.floorDiv(dx, 8), Math.floorDiv(dz, 8), 28) * kinds);
+    }
+
+    /**
+     * Whether an updraft rises from an open column just off the rim: beside the outline, on the windward side (the
+     * end of the long axis that faces the heading), at about half of such columns.
+     */
+    public boolean updraft(int dx, int dz) {
+        if (inside(dx, dz) || !(inside(dx + 1, dz) || inside(dx - 1, dz) || inside(dx, dz + 1) || inside(dx, dz - 1))) {
+            return false;
+        }
+        double len = Math.sqrt(dx * dx + dz * dz);
+        double facing = len == 0 ? 0 : (dx * cosHeading + dz * sinHeading) / len;
+        return facing > 0.85 && hash(dx, dz, 25) < 0.5;
     }
 
     // ------------------------------------------------------------------------------------------------ noise

@@ -47,6 +47,7 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
+        com.cybersicilian.exile_wilderness.block.sky.SkyBlocks.bootstrap(); // what grows on the floating islands (docs/sky-life.md)
         // Woodland mushrooms: flushes, spore prints and truffle pigs (#1776).
         com.cybersicilian.exile_wilderness.block.mushroom.WildMushrooms.bootstrap();
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.SporePaperBlock::onUse);

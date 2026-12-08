@@ -6,7 +6,7 @@
     }
   ],
   "type": "neoforge:add_spawns",
-  "biomes": "exile_wilderness:sky_isle",
+  "biomes": "#exile_wilderness:sky_isles",
   "spawners": [
     {
       "type": "mobs_of_mythology:pegasus",

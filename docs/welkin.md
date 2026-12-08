@@ -99,7 +99,8 @@ above the clouds. Change the numbers in the data file, not the code.
   packed snow, with bare stone where it is steep; vanilla's freeze step lays snow and ice. The snow line is the cloud
   line.
 - **Major floating islands**, **summits** (both below) and **life**: goats, snow leopards and bald eagles on the
-  peaks, pegasi and eagles on the Sky Isles, all mobs the pack already has (their mountain spawns, carried up). No
+  peaks, pegasi, eagles, sunbirds, hummingbirds and crows on the islands, and a Skrythe on every wyvern roost
+  ([sky-life.md](sky-life.md)). No
   ores of its own. **Thin air** above 600 and **thunderheads** over the cloud sea (both below).
 - **Border.** 1:1 with the overworld, as the Aether: a disc of 10,019, the sphere map's south pole
   (`rings/dimensions.json`). The Boundary Seas' wrap is the overworld's alone.
@@ -122,7 +123,7 @@ differ only in numbers (`worldgen/structure/minor_sky_island.json`, `major_sky_i
 | Where | The overworld's sky, over dry land | The Welkin, over the cloud sea |
 | Height | Level 150 to 226: at least 24 blocks clear of the ground, never into the fog at 240 | Level 350 to 620 (sky lakes 340), underside never below 304 (the cloud sea is at 296), 16 clear of any peak |
 | Size | Radius 5 to 12 | Radius 20 to 36 (sky lakes 18 to 30), with up to three islets round it |
-| Made of | The land below it: grass and dirt over banded stone, andesite and tuff, overgrown; sand over sandstone in deserts and on beaches; red sand over banded terracotta in badlands. The biome's own plants, trees and ores dress it | Grass and dirt over banded stone, andesite and tuff, overgrown, in a biome of its own, the **Sky Isle** (temperate, no rain, the Welkin's sky): birch and oak, meadow flowers, grass |
+| Made of | The land below it: grass and dirt over banded stone, andesite and tuff, overgrown; sand over sandstone in deserts and on beaches; red sand over banded terracotta in badlands. The biome's own plants, trees and ores dress it; wild cloudcotton on the grassy ones | Grass and dirt over banded stone, andesite and tuff, overgrown, in a biome of its own: the **Sky Isle** (temperate, no rain, the Welkin's sky: birch and oak, meadow flowers, grass), or since 2026-12-07 a **Gale Isle**, **Bloom Isle** or **Sky Fen** ([sky-life.md](sky-life.md) § Island biomes). Sky crops grow wild on them |
 | On it | Nothing built: the bare island and its own plants and ores (the climbers' scaffold was cut, Ian 2026-12-07: "hideous") | **A building** with the sky chest on every one, one of six (below); a pond on 2 in 5. **Sky lakes**: a lake about half the island across, 4 to 6 deep on clay, with a **boathouse** or a **drowned dome** holding the sky chest |
 | Water | None: overworld water belongs to the drainage plan | Every lake sits in a basin and spills over the rim by a stream that meanders down a valley; the waterfall drops 48 blocks and ends in mist |
 | How often | A try every 24 chunks (about 384 blocks); water and mountains rule some out | A try every 16 chunks (256 blocks) |
@@ -141,6 +142,7 @@ the others are tried in turn. Every kind holds the island's chest and has a verb
 | Aether gate | Major, pad (2) | A glowstone frame on a pale dais with two or three blocks fallen out, a full cauldron; the sky chest's glowstone mends it | mend |
 | Boathouse | Sky lake, shore (1) | On stilts over the water, a slip open to the lake, a jetty to the bank, Tide tackle (`sky_boathouse`) | fish |
 | Drowned dome | Sky lake, bed (1) | A copper-ribbed glass dome on the bed at the middle, dry inside round a sea lantern | dive |
+| Wyvern roost | Gale Isle, pad (4) | A ring of torn-up logs and roots round a hay-and-bone lining, a Skrythe at home, the chest sunk under the middle as its hoard ([sky-life.md](sky-life.md)) | raid |
 
 Half the islets of major islands and sky lakes that float level enough (a rise of at most one in two) are joined to
 the island by a **plank bridge** three wide, sagging a little, in half-block steps (`IsletBridge`; `bridges` in the
@@ -187,6 +189,10 @@ that generated part of an island before 2026-12-02 draws the rest in the new sha
 `tools/worldgen/island_preview.py` renders islands from the real `IslandShape` without a game (below). In the Welkin, the generator paints each major island's box with
 the Sky Isle once a chunk's biomes are filled (`PaintedBiomeSource`, the Welkin's biome source now), so its own
 decoration dresses the island and its lake doesn't freeze.
+
+**What grows and lives there** is in [sky-life.md](sky-life.md): sky crops that grow only high up
+(cloudcotton, starmoss, sunmelon, stormbloom), updrafts off the windward rims, the four island biomes, and the sky
+mobs.
 
 ## Summits
 

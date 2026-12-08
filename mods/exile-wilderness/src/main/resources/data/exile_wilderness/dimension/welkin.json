@@ -7,7 +7,10 @@
       "type": "exile_wilderness:painted",
       "biome": "exile_wilderness:welkin",
       "paints": [
-        "exile_wilderness:sky_isle"
+        "exile_wilderness:sky_isle",
+        "exile_wilderness:gale_isle",
+        "exile_wilderness:bloom_isle",
+        "exile_wilderness:sky_fen"
       ]
     }
   }

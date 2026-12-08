@@ -331,7 +331,7 @@
     },
     "starmoss": {
       "items": [
-        "minecraft:moss_carpet"
+        "exile_wilderness:starmoss"
       ],
       "path": [
         [
@@ -1593,6 +1593,21 @@
         [
           1,
           1
+        ]
+      ]
+    },
+    "stormbloom": {
+      "items": [
+        "exile_core:stormbloom_bloom"
+      ],
+      "path": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          0.5
         ]
       ]
     }

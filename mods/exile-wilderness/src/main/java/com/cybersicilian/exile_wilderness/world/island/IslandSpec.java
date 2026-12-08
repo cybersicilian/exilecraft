@@ -74,22 +74,24 @@ public record IslandSpec(IntProvider radius, float depth, IntProvider level, int
     /**
      * An island's blocks: its top, the soil under it, and the rock below, in bands of the strata when it has them
      * (cycled downwards, three blocks a band). An overgrown island grows vines down its rim, hanging roots under its
-     * soil and glow berries under its rock.
+     * soil and glow berries under its rock. {@code wild} are the plants that stand wild in patches on its top, each
+     * patch of one (docs/sky-life.md: ripe sky crops, the stormbloom), placed where they survive.
      */
     public record Palette(Optional<HolderSet<Biome>> biomes, BlockState top, BlockState filler, BlockState body,
-                          List<BlockState> strata, boolean overgrown) {
+                          List<BlockState> strata, boolean overgrown, List<BlockState> wild) {
         public static final Palette MEADOW = new Palette(Optional.empty(), Blocks.GRASS_BLOCK.defaultBlockState(),
                 Blocks.DIRT.defaultBlockState(), Blocks.STONE.defaultBlockState(),
                 List.of(Blocks.STONE.defaultBlockState(), Blocks.STONE.defaultBlockState(),
                         Blocks.ANDESITE.defaultBlockState(), Blocks.STONE.defaultBlockState(),
-                        Blocks.STONE.defaultBlockState(), Blocks.TUFF.defaultBlockState()), true);
+                        Blocks.STONE.defaultBlockState(), Blocks.TUFF.defaultBlockState()), true, List.of());
         public static final Codec<Palette> CODEC = RecordCodecBuilder.create(i -> i.group(
                 RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("biomes").forGetter(Palette::biomes),
                 BlockState.CODEC.fieldOf("top").forGetter(Palette::top),
                 BlockState.CODEC.fieldOf("filler").forGetter(Palette::filler),
                 BlockState.CODEC.fieldOf("body").forGetter(Palette::body),
                 BlockState.CODEC.listOf().optionalFieldOf("strata", List.of()).forGetter(Palette::strata),
-                Codec.BOOL.optionalFieldOf("overgrown", false).forGetter(Palette::overgrown)
+                Codec.BOOL.optionalFieldOf("overgrown", false).forGetter(Palette::overgrown),
+                BlockState.CODEC.listOf().optionalFieldOf("wild", List.of()).forGetter(Palette::wild)
         ).apply(i, Palette::new));
 
         /** The rock of a stratum: the strata cycled, or the body when there are none. */

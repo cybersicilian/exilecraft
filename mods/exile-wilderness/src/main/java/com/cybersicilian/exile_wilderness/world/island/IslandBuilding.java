@@ -33,7 +33,9 @@ public enum IslandBuilding implements StringRepresentable {
     /** A boathouse on stilts in a sky lake with a jetty to the shore and a fisher's tackle. Verb: fish. */
     BOATHOUSE("boathouse", Siting.SHORE, 3, 7, LakeBuildings::boathouse),
     /** A glass dome sunk on a sky lake's bed, dry inside. Verb: dive. */
-    DROWNED_DOME("drowned_dome", Siting.LAKE_BED, 3, 1, LakeBuildings::dome);
+    DROWNED_DOME("drowned_dome", Siting.LAKE_BED, 3, 1, LakeBuildings::dome),
+    /** A skrythe's nest of torn-up logs with the wyvern at home and its hoard under the lining. Verb: raid. */
+    WYVERN_ROOST("wyvern_roost", Siting.PAD, 7, 4, WyvernRoost::build);
 
     public static final Codec<IslandBuilding> CODEC = StringRepresentable.fromEnum(IslandBuilding::values);
 

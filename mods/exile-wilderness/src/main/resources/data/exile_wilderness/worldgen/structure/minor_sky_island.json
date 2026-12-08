@@ -2,7 +2,25 @@
   "type": "exile_wilderness:sky_island",
   "biomes": "#exile_wilderness:has_structure/minor_sky_island",
   "step": "surface_structures",
-  "spawn_overrides": {},
+  "spawn_overrides": {
+    "creature": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "alexsmobs:hummingbird",
+          "weight": 6,
+          "minCount": 1,
+          "maxCount": 3
+        },
+        {
+          "type": "alexsmobs:crow",
+          "weight": 4,
+          "minCount": 2,
+          "maxCount": 3
+        }
+      ]
+    }
+  },
   "terrain_adaptation": "none",
   "radius": {
     "type": "minecraft:uniform",
@@ -18,6 +36,46 @@
   "ceiling": 226,
   "clearance": 24,
   "dry_land": true,
+  "palette": {
+    "top": {
+      "Name": "minecraft:grass_block"
+    },
+    "filler": {
+      "Name": "minecraft:dirt"
+    },
+    "body": {
+      "Name": "minecraft:stone"
+    },
+    "strata": [
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:andesite"
+      },
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    "overgrown": true,
+    "wild": [
+      {
+        "Name": "exile_wilderness:cloudcotton",
+        "Properties": {
+          "age": "7"
+        }
+      }
+    ]
+  },
   "palettes": [
     {
       "biomes": "#minecraft:is_badlands",

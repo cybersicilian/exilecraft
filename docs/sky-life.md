@@ -1,0 +1,135 @@
+# Sky life: what grows and lives on the floating islands
+
+Ian, 2026-12-07: "let's flesh out floating islands. certain crops should only grow up there, we need certain mobs,
+etc." By card the same day he kept every piece offered: four sky crops (cloudcotton, starmoss, sunmelon, stormbloom),
+four kinds of sky mob (gale-riders, Skrythe roosts, sky birds, catchable critters), rim updrafts, more island biomes,
+and wild patches with a seed store. The islands themselves (shape, buildings, the sky chest) are in
+[welkin.md](welkin.md) § Floating islands.
+
+Status: **written, not compiled or seen in a client** (2026-12-07). Art is stand-in (§ Art). Open work: § Open work.
+
+## Where sky crops grow
+
+Ian, 2026-12-07, of a first draft that tested for open air under the soil: "we don't need aloft, do we? we can lock it
+to the welkin or y level". So a sky crop grows only in its places, a dimension and a lowest y:
+
+| Tag | Grows in | Plants |
+|---|---|---|
+| `#exile_core:crops/sky` | the Welkin, or the overworld from y 150 up (the lowest minor island's level) | cloudcotton, stormbloom; starmoss spreads by the same places |
+| `#exile_core:crops/welkin` | the Welkin only | sunmelon |
+
+A high mountain field at y 150 or more grows cloudcotton too; that's fair, it's high air.
+
+- **Mist-fed.** Sky crops need no watering: they drink the mist of the high air. They grow at a watered crop's pace
+  with no water near, and they are `#exile_core:crops/dry`, so a dry band doesn't parch them. Minor islands hold no
+  water (it belongs to the drainage plan, [welkin.md](welkin.md)), so this keeps them farmable.
+- **Too low, they wait.** Out of its places the crop doesn't grow, and the players near see a feather over it, the
+  sky it wants (a why-mark, [diegetic-tells.md](diegetic-tells.md)).
+- **Data.** Exile Core's `world/SkyGround` reads `data/<ns>/exile/sky_ground/*.json` (a tag and its `places`, each a
+  `dimension` and an optional `min_y`) and is asked on every crop's `CropGrowEvent.Pre` from `FieldWater`. Files are
+  read in name order and the first whose tag holds a plant decides.
+
+## Sky crops
+
+| Plant | Where it grows | Verb | Its job | Act | Found |
+|---|---|---|---|---|---|
+| **Cloudcotton** | Farmland in the Welkin, or the overworld from y 150 | loft | Bolls spin into **cloudcloth**, the lift cloth: 2 cloudcloth and 2 rods make 8 airship envelopes (Create Aeronautics), the farmed road beside wool's 4 | 0 | Wild on minor and major islands; the glasshouse seed store |
+| **Starmoss** | Hangs under the islands' rock, spreading slowly where sky crops grow | scrape | The real species for alchemy's starmoss (it was moss carpet): the weatherglass draught (Act 1) and the moonstep draught (Act 4) | 1 | In clumps under every island's hanging rock |
+| **Sunmelon** | Farmland in the Welkin only | bask | Slices to eat; dried by a campfire, the climbers' ration for the summits and the thin air | 4 | Wild on major islands, thickest on Bloom Isles; the seed store |
+| **Stormbloom** | The eighth keystone herb, where cloudcotton grows | catch | Opens only under a thunderstorm: an overworld storm over a minor island, or a Welkin thunderhead. Its bloom is an alchemy ingredient (a long stride north, a turn east); its brew is open (§ Open work) | 4 | Wild on major islands, most on Gale Isles; one or two in the seed store |
+
+How each is had:
+
+- **Cloudcotton** grows wild as ripe stands on island grass (a ripe stand holds on bare soil; a sown seed wants
+  farmland). Breaking a ripe one gives 2 to 4 bolls and seeds; a boll also splits into 2 seeds. Four bolls weave one
+  cloudcloth.
+- **Starmoss** is broken off from below (it drops itself) and hangs again under any sturdy block. It creeps to a
+  neighbouring underside only where sky crops grow (the Welkin, or the overworld from y 150), so it spreads across an
+  island's belly. It glints at night.
+- **Sunmelon** drops 2 to 4 slices when ripe; a slice gives a seed. A slice dried by a campfire (30 s) is dried
+  sunmelon.
+- **Stormbloom** is picked like the other keystone herbs: use the open flower for its bloom, break the plant to move
+  it. The coaxing draught opens it too, as it opens the rest.
+
+Code: Exile Wilderness `block/sky/` (`SkyBlocks`, `SkyCropBlock`, `StarmossBlock`); stormbloom is Exile Core's
+`alchemy/KeystoneHerbBlock.Herb.STORMBLOOM`, moment `KeystoneBloom.Moment.STORM_ALOFT` (`KeystoneBloomTest`). Recipes:
+`data/exile_wilderness/recipe/sky/`. Alchemy: `exile/alchemy_ingredients/roster.json` (`starmoss`, `stormbloom`).
+
+## Rim updrafts
+
+Air rises off every island's windward rim: the end of its long axis that faces its heading. A few open columns
+just off the rim there carry an **updraft** at the underside's level and at the top's (`IslandShape.updraft`,
+`SkyIslandPiece`). An updraft has no body; it shows as wisps drifting up. Paragliders lifts a glider in it as over a
+fire (`data/exile_wilderness/paraglider/wind_sources/updraft.json`), so a glider climbs from one island to the next.
+Verb: ride. The block (`exile_wilderness:updraft`) is placed only by islands.
+
+## Island biomes
+
+The Welkin's major islands now come in four biomes. Each is its own structure JSON in the one structure set (16
+chunks apart, as before), and the Welkin paints each island with its biome (`dimension/welkin.json` `paints`):
+
+| Island | Biome | Look | Wild plants | Building drawn | Weight |
+|---|---|---|---|---|---|
+| `major_sky_island` | Sky Isle | Meadow, birch and oak | cloudcotton, sunmelon, stormbloom | the six (welkin.md) | 3 |
+| `sky_lake` | Sky Isle | A lake half the island | cloudcotton, sunmelon | boathouse, drowned dome | 2 |
+| `gale_sky_island` | **Gale Isle** | The biggest (radius 28 to 40) and highest (to 600), bare grass on calcite-banded stone, no trees, a pond on 3 in 20 | stormbloom (twice as often), cloudcotton | **wyvern roost** 4, fallen aerie 2, lookout 1 | 2 |
+| `bloom_sky_island` | **Bloom Isle** | Thick with flowers | sunmelon (twice as often), cloudcotton | glasshouse 4, pegasus mews 2, lookout 1 | 2 |
+| `fen_sky_island` | **Sky Fen** | A broad shallow mere on mud and moss, reeds, lilies | cloudcotton | boathouse 3, drowned dome 1 | 2 |
+
+Wild plants are the island palette's `wild` list (`IslandSpec.Palette`, saved in the plan): patches a few blocks
+across over about one column in twenty-five, each of one kind (`IslandShape.wild`). Minor islands' meadow palette
+grows cloudcotton; sandy and badlands palettes grow none.
+
+## Sky mobs
+
+| Mob | From | Where | Verb | State |
+|---|---|---|---|---|
+| Pegasus | Mobs of Mythology | All four island biomes; the mews | tame | Built (spawns widened to `#exile_wilderness:sky_isles`) |
+| **Sunbird** | Alex's Mobs | Over the cloud sea and every island biome | watch | Built (`sky_isle_sunbird`) |
+| **Hummingbird** | Alex's Mobs | Bloom and Sky Isles; minor islands | — they pollinate | Built (`sky_isle_hummingbird`; minor islands' `spawn_overrides`) |
+| **Crow** | Alex's Mobs | Sky Isles, Bloom Isles, fens; minor islands | — they raid sky crops; keeping them off is the farmer's problem, answered any way that works | Built (`sky_isle_crow`; `spawn_overrides`) |
+| Bald eagle | Alex's Mobs | Peaks, Sky and Gale Isles | — | Built (widened to Gale Isles) |
+| **Skrythe** | Monster Expansion | A **wyvern roost** on Gale Isles | raid | Built: the roost and its wyvern. Its overworld lair is gone: `skrythe_biomes` now names the Gale and Sky Isles, which its jigsaw lair never finds, and its hunt quests point there |
+| **Gale-riders** | Exile Frontier (new) | Thunderstorms over minor islands; Welkin thunderheads; Storm Night | dive (you take cover) | Designed (invasions-and-defense.md, Storm Night), not built: #2702 |
+| **Skyjellies**, **sky moths** | New critters | Skyjellies drift round Welkin islands and fens by day; sky moths round minor islands at night, drawn to light | catch (for the terrarium) | Designed, not built: #2703 |
+
+Minor islands float in the overworld's biomes, so their creatures come from the structure's `spawn_overrides`
+(hummingbirds and crows), which replace the ground's creatures inside the island's box: no cows on a sky island.
+
+**The wyvern roost** (`WyvernRoost`, a pad building): a ring of torn-up dark oak logs and mangrove roots 13 across,
+a lining of hay and bone over coarse dirt, three skulls, the island's sky chest sunk as a barrel under the middle
+(the hoard), and a Skrythe at home. One wyvern per roost; once it is killed the roost stands empty. Without Monster
+Expansion the roost is still built, empty.
+
+## Art
+
+Every new block and item draws a stand-in vanilla texture until its sprite is made by the sprite style guide
+([sprite-style.md](sprite-style.md)): cloudcotton the wheat stages, sunmelon the potato stages, starmoss hanging
+roots, stormbloom rainleaf's (`block/herb/rainleaf_*`). The art
+pass is #2701.
+
+## Open work
+
+- #2701 art: sprites for cloudcotton (8 stages, seeds, boll, cloudcloth), sunmelon (8 stages, seeds, slice, dried),
+  starmoss, stormbloom (bud, bloom, bloom item).
+- #2702 Gale-riders: the mob, its model and its two spawn rules.
+- #2703 skyjellies and sky moths: critters to catch for the terrarium.
+- #2704 stormbloom's brew: a draught keyed on the bloom (proposed: a soaring draught that makes an updraft under the
+  drinker's glider), placed on the map with the alchemy generator.
+- Look in a client: wild patches, starmoss density, updraft lift and height in Paragliders, the three new biomes,
+  the roost and its Skrythe, crows and hummingbirds on minor islands — on #1635.
+- #2705 food data: sunmelon slice and dried sunmelon in Exile Core's foods, tastes and spoilage tables (the dried
+  ration should keep), and drying on the drying rack.
+
+## Where the code is
+
+| Piece | Where |
+|---|---|
+| Where sky crops grow | Exile Core `world/SkyGround`, `world/FieldWater.onPre`; data `exile_core/exile/sky_ground/`, tags `crops/sky`, `crops/welkin`, `crops/dry` |
+| Stormbloom | Exile Core `alchemy/KeystoneHerbBlock`, rules `alchemy/KeystoneBloom` (+test); assets `exile_core:stormbloom*`; soil `keystone_soil/stormbloom` |
+| Sky crops, starmoss, updraft | Exile Wilderness `block/sky/`; assets and loot under `exile_wilderness`; recipes `recipe/sky/` |
+| Island growth | `world/island/IslandShape` (`starmoss`, `updraft`, `wild`; `IslandShapeTest`), `SkyIslandPiece`, `IslandSpec.Palette.wild`, `IslandPlan` (saves `wild`) |
+| Biomes and islands | `worldgen/biome/{gale_isle,bloom_isle,sky_fen}.json`, `worldgen/structure/{gale,bloom,fen}_sky_island.json`, `structure_set/major_sky_islands.json`, `dimension/welkin.json`, `tags/worldgen/biome/sky_isles.json` |
+| Roost | `world/island/WyvernRoost`, `IslandBuilding.WYVERN_ROOST`; Monster Expansion `tags/worldgen/biome/skrythe_biomes.json` |
+| Spawns | `neoforge/biome_modifier/sky_isle_{pegasus,sunbird,hummingbird,crow}.json`, `welkin_bald_eagle.json`; `minor_sky_island.json` `spawn_overrides` |
+| Seed store | `loot_table/chests/sky_glasshouse.json` |

@@ -8091,3 +8091,28 @@ and the seed packet moved onto it.
     - sprites for every holder (#2685);
     - recipes, composting, feeding and the backpack (#2686);
     - bee discovery inside boxes (#2715).
+
+## Sky life on the floating islands (2026-12-07, Ian's card plus agent defaults, docs/sky-life.md, #2701-#2705)
+
+Ian: "let's flesh out floating islands. certain crops should only grow up there, we need certain mobs, etc." By card
+he kept every piece offered: cloudcotton, starmoss, sunmelon and stormbloom; gale-riders, Skrythe roosts, sky birds
+and catchable critters; rim updrafts, more island biomes, wild patches with a seed store. Agent defaults:
+
+1. **"Only up there" is a place lock** (Ian, the same day: "we don't need aloft, do we? we can lock it to the welkin
+   or y level"): sky crops grow in the Welkin or in the overworld from y 150, the lowest minor island's level;
+   sunmelon in the Welkin only (`SkyGround`, data `exile/sky_ground/`). A first draft's open-air-under-the-soil test
+   was dropped.
+2. **Sky crops are mist-fed**: no watering, a watered crop's pace, `crops/dry`. Minor islands hold no water, so
+   anything else would make them unfarmable.
+3. **Cloudcloth's job is lift cloth**: 2 cloudcloth and 2 rods make 8 Aeronautics envelopes beside wool's 4 (a
+   farmed road, rule 13). The paraglider keeps its wool canopy (Ian, 2026-11-29: "Paraglider early").
+4. **Starmoss replaces alchemy's moss-carpet placeholder** for the starmoss ingredient (weatherglass, moonstep).
+5. **Stormbloom is the eighth keystone herb**, moment STORM_ALOFT. Its brew is proposed, not built (#2704).
+6. **Three new island biomes** (Gale Isle, Bloom Isle, Sky Fen) beside the Sky Isle, each its own structure in the
+   one set; the Gale Isles are the biggest and hold the wyvern roosts.
+7. **The Skrythe leaves the overworld**: `skrythe_biomes` names the Gale and Sky Isles, so its jigsaw lair no longer
+   places and its quests point up there; one wyvern per roost, no respawn (finite).
+8. **Minor islands' creatures come from `spawn_overrides`** (hummingbirds, crows), so the ground's cows don't spawn
+   on them.
+9. **Wild sky crops stand ripe on bare soil**; a sown seed still wants farmland.
+10. **Art is stand-in** until #2701.

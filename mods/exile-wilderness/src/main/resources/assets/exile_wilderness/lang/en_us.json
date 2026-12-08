@@ -471,5 +471,18 @@
   "exile_wilderness.hint.process.rubber_log": "When the cut in the bark shows white latex, use a bowl on it to fill the bowl. The log weeps again after a while.",
   "exile_wilderness.hint.process.spore_paper": "Leave it out through a night. Use it the next day to lift the cap, named by its print. To lay one, hold a cap in your main hand and paper in the other and use the top of a block.",
   "exile_wilderness.hint.process.wild_garden": "When it ripens in its season, use it with an empty hand to forage seeds and crops. It ripens again later.",
-  "exile_wilderness.hint.process.wild_mushroom": "When caps are up, use it to pick 1 to 2. The threads put up caps again after rain in season."
+  "exile_wilderness.hint.process.wild_mushroom": "When caps are up, use it to pick 1 to 2. The threads put up caps again after rain in season.",
+  "block.exile_wilderness.cloudcotton": "Cloudcotton",
+  "item.exile_wilderness.cloudcotton_seeds": "Cloudcotton Seeds",
+  "item.exile_wilderness.cloudcotton_boll": "Cloudcotton Boll",
+  "item.exile_wilderness.cloudcloth": "Cloudcloth",
+  "block.exile_wilderness.sunmelon": "Sunmelon",
+  "item.exile_wilderness.sunmelon_seeds": "Sunmelon Seeds",
+  "item.exile_wilderness.sunmelon_slice": "Sunmelon Slice",
+  "item.exile_wilderness.dried_sunmelon": "Dried Sunmelon",
+  "block.exile_wilderness.starmoss": "Starmoss",
+  "block.exile_wilderness.updraft": "Updraft",
+  "biome.exile_wilderness.gale_isle": "Gale Isle",
+  "biome.exile_wilderness.bloom_isle": "Bloom Isle",
+  "biome.exile_wilderness.sky_fen": "Sky Fen"
 }

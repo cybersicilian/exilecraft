@@ -6352,7 +6352,7 @@
   "exile_core.hint.process.arrow_turret": "Set a container of arrows touching it; it shoots hostiles within 16 blocks. Use it to see how many arrows it can reach.",
   "exile_core.hint.process.coin_turret": "Set a container of beads touching it; it fires them at hostiles within 16 blocks, and each bead fired is spent. Use it to see how many it can reach.",
   "exile_core.hint.process.fire_control": "Face it toward a built cannon mount and set a munitions rack touching it; it fires the cannon at hostiles within 48 blocks. Use it to see how many rounds it can reach.",
-  "exile_core.hint.process.keystone_herb": "Use the open flower to pick its bloom; it rests until its moment comes again. Each opens at its own time: sunwort in the noon sun, nightlace at night, flickerroot on and off, rainleaf in rain, frostspine on a frosty morning, gravebell under a full moon, cinderbloom by day near lava. Break it to take the plant.",
+  "exile_core.hint.process.keystone_herb": "Use the open flower to pick its bloom; it rests until its moment comes again. Each opens at its own time: sunwort in the noon sun, nightlace at night, flickerroot on and off, rainleaf in rain, frostspine on a frosty morning, gravebell under a full moon, cinderbloom by day near lava, stormbloom high in the sky under a thunderstorm. Break it to take the plant.",
   "exile_core.hint.process.kiln_form": "Load and empty the kiln at its hatch. Use fuel, then something to light it, on the floor. While it burns, use the roof with an empty hand to see how far the firing has come.",
   "exile_core.hint.process.bloomery": "Use ore or fuel on the top ring to charge it. Use bellows on the lowest ring to pump it hot. Tap it at the hearth.",
   "exile_core.hint.process.greenhouse": "Use fuel on the stove to keep the house warm. Crops inside grow out of season and are safe from frost.",
@@ -6952,5 +6952,8 @@
   "item.exile_core.specimen_tray": "Specimen Tray",
   "item.exile_core.specimen_tray.of": "Tray of %s",
   "item.exile_core.letter_bundle": "Letter Bundle",
-  "item.exile_core.letter_bundle.of": "Bundle: %s"
+  "item.exile_core.letter_bundle.of": "Bundle: %s",
+  "block.exile_core.stormbloom": "Stormbloom",
+  "item.exile_core.stormbloom_bloom": "Stormbloom Bloom",
+  "exile_core.alchemy.ingredient.stormbloom": "Stormbloom"
 }

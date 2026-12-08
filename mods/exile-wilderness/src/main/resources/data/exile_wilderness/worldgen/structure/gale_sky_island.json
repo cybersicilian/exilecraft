@@ -1,0 +1,110 @@
+{
+  "type": "exile_wilderness:sky_island",
+  "biomes": "#exile_wilderness:has_structure/major_sky_island",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "radius": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "depth": 0.6,
+  "level": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 380,
+    "max_inclusive": 600
+  },
+  "floor": 304,
+  "ceiling": 620,
+  "clearance": 16,
+  "lake": {
+    "chance": 0.15,
+    "size": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 0.1,
+      "max_exclusive": 0.16
+    },
+    "offset": 0.4,
+    "depth": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "spill": true
+  },
+  "hut": {
+    "chance": 1.0,
+    "loot": "exile_wilderness:chests/sky_aerie",
+    "buildings": [
+      {
+        "kind": "wyvern_roost",
+        "weight": 4
+      },
+      {
+        "kind": "fallen_aerie",
+        "weight": 2
+      },
+      {
+        "kind": "lookout_aerie",
+        "weight": 1
+      }
+    ]
+  },
+  "satellites": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 1,
+    "max_inclusive": 4
+  },
+  "bridges": 0.3,
+  "palette": {
+    "top": {
+      "Name": "minecraft:grass_block"
+    },
+    "filler": {
+      "Name": "minecraft:dirt"
+    },
+    "body": {
+      "Name": "minecraft:stone"
+    },
+    "strata": [
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:andesite"
+      },
+      {
+        "Name": "minecraft:calcite"
+      },
+      {
+        "Name": "minecraft:stone"
+      },
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    "overgrown": false,
+    "wild": [
+      {
+        "Name": "exile_core:stormbloom",
+        "Properties": {
+          "bloom": "bud"
+        }
+      },
+      {
+        "Name": "exile_core:stormbloom",
+        "Properties": {
+          "bloom": "bud"
+        }
+      },
+      {
+        "Name": "exile_wilderness:cloudcotton",
+        "Properties": {
+          "age": "7"
+        }
+      }
+    ]
+  },
+  "biome": "exile_wilderness:gale_isle"
+}

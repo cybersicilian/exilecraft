@@ -241,6 +241,11 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
         }
         t.put("strata", strata);
         t.putBoolean("overgrown", palette.overgrown());
+        ListTag wild = new ListTag();
+        for (BlockState b : palette.wild()) {
+            wild.add(NbtUtils.writeBlockState(b));
+        }
+        t.put("wild", wild);
         if (lake != null) {
             t.putIntArray("lake", new int[] {lake.cx(), lake.cz(), lake.radius(), lake.depth(), lake.spill()});
             t.put("bed", NbtUtils.writeBlockState(bed));
@@ -262,6 +267,16 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
         return t;
     }
 
+    /** The palette's wild plants; none on an island saved before they grew (docs/sky-life.md). */
+    private static List<BlockState> wild(net.minecraft.core.HolderGetter<net.minecraft.world.level.block.Block> blocks,
+                                         CompoundTag t) {
+        List<BlockState> out = new ArrayList<>();
+        for (Tag b : t.getList("wild", Tag.TAG_COMPOUND)) {
+            out.add(NbtUtils.readBlockState(blocks, (CompoundTag) b));
+        }
+        return List.copyOf(out);
+    }
+
     static IslandPlan load(CompoundTag t) {
         var blocks = BuiltInRegistries.BLOCK.asLookup();
         List<BlockState> strata = new ArrayList<>();
@@ -271,7 +286,8 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
         IslandSpec.Palette palette = new IslandSpec.Palette(java.util.Optional.empty(),
                 NbtUtils.readBlockState(blocks, t.getCompound("top")),
                 NbtUtils.readBlockState(blocks, t.getCompound("filler")),
-                NbtUtils.readBlockState(blocks, t.getCompound("body")), List.copyOf(strata), t.getBoolean("overgrown"));
+                NbtUtils.readBlockState(blocks, t.getCompound("body")), List.copyOf(strata), t.getBoolean("overgrown"),
+                wild(blocks, t));
         IslandShape.Lake lake = null;
         BlockState bed = null;
         if (t.contains("lake", Tag.TAG_INT_ARRAY)) {

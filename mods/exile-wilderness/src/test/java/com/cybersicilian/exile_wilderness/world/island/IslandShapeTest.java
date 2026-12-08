@@ -206,4 +206,50 @@ class IslandShapeTest {
         }
         return n;
     }
+
+    /** docs/sky-life.md: starmoss clumps under some of the hanging rock, never all of it, never off the island. */
+    @Test
+    void starmossClumpsUnderSomeOfTheRock() {
+        for (long seed : SEEDS) {
+            IslandShape s = new IslandShape(seed, 24, 18);
+            int e = s.extent(), under = 0, moss = 0;
+            for (int x = -e; x <= e; x++) {
+                for (int z = -e; z <= e; z++) {
+                    if (!s.inside(x, z)) continue;
+                    if (s.bottom(x, z) >= 3) under++;
+                    if (s.starmoss(x, z)) moss++;
+                }
+            }
+            assertTrue(moss > 0, "seed " + seed + ": some starmoss");
+            assertTrue(moss < under / 2, "seed " + seed + ": " + moss + " of " + under + " is too much");
+        }
+    }
+
+    /** docs/sky-life.md: updrafts rise just off the rim, on one side only. */
+    @Test
+    void updraftsRiseOffOneSideOfTheRim() {
+        for (long seed : SEEDS) {
+            IslandShape s = new IslandShape(seed, 24, 18);
+            int e = s.extent(), n = 0;
+            double sx = 0, sz = 0;
+            for (int x = -e; x <= e; x++) {
+                for (int z = -e; z <= e; z++) {
+                    if (!s.updraft(x, z)) continue;
+                    n++;
+                    sx += x;
+                    sz += z;
+                    assertFalse(s.inside(x, z), "an updraft stands in the open");
+                    boolean beside = false;
+                    for (int[] d : SIDES) beside |= s.inside(x + d[0], z + d[1]);
+                    assertTrue(beside, "an updraft stands beside the rim");
+                }
+            }
+            assertTrue(n >= 2, "seed " + seed + ": a few updrafts, got " + n);
+            for (int x = -e; x <= e; x++) {
+                for (int z = -e; z <= e; z++) {
+                    if (s.updraft(x, z)) assertTrue(x * sx + z * sz > 0, "seed " + seed + ": all on one side");
+                }
+            }
+        }
+    }
 }

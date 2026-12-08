@@ -36,6 +36,7 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  *   none in reach the debt waits for the next stage.</li>
  * </ul>
  * Frost stops crops where the air is freezing, unless they stand in a warm room ({@link #frostHolds}, #750).
+ * Sky crops ({@link SkyGround}) grow only high up (the Welkin, or the overworld from y 150), and need no watering (they are {@code crops/dry}).
  * A crop's own genes can make it frost or drought hardy ({@link ExileServices#cropTraits}, Exile Genomics, #54).
  * Moisture from flowing water fed by a source out of reach still counts as watered; the source is charged once
  * one is in reach. Ditches, ollas and cisterns (#475 steps 2 and 3) will become further places to draw from.
@@ -59,6 +60,7 @@ public final class FieldWater {
         NeoForge.EVENT_BUS.addListener(FieldWater::onPost);
         NeoForge.EVENT_BUS.addListener(FieldWater::onHarvest);
         GrowRooms.init();
+        SkyGround.init();
     }
 
     /** A ripe crop taken by hand from a field kept watered in a dry place trains Hydrology (#2145). */
@@ -82,6 +84,11 @@ public final class FieldWater {
 
     private static void onPre(CropGrowEvent.Pre e) {
         if (!(e.getLevel() instanceof ServerLevel level) || e.getResult() == CropGrowEvent.Pre.Result.DO_NOT_GROW) return;
+        // Sky crops grow only high up (docs/sky-life.md), on farmland or not.
+        if (SkyGround.holds(level, e.getPos(), e.getState())) {
+            e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
+            return;
+        }
         // One roll for the world's pace (every crop) times irrigation's share (crops on farmland), docs/pacing.md.
         Irrigation.Field field = fieldAt(level, e.getPos(), e.getState());
         if (field != null && (GrowRooms.holds(level, e.getPos(), e.getState()) || frostHolds(level, e.getPos(), e.getState()))) {

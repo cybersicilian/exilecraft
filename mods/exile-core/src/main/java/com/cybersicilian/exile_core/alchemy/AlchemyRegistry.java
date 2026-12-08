@@ -114,7 +114,7 @@ public final class AlchemyRegistry {
     public static final DeferredItem<Item> GILT = ITEMS.registerSimpleItem("gilt");
 
     /**
-     * The seven keystone herbs (#1310): each a plant ({@code exile_core:<herb>}, replanted from its item) whose flower
+     * The eight keystone herbs (#1310; stormbloom, docs/sky-life.md): each a plant ({@code exile_core:<herb>}, replanted from its item) whose flower
      * opens only at its moment, and the picked flower ({@code exile_core:<herb>_bloom}), the cauldron's ingredient.
      * Flickerroot glows faintly while open, so a cave of it blinks.
      */

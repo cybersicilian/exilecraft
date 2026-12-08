@@ -93,6 +93,16 @@
     "apply": { "species": { "random": { "birch": 3, "oak": 2 } }, "density": "noise() * 0.2", "chance": 0.4 }
   },
   {
+    "_comment": "docs/sky-life.md: the Bloom Isles' orchard birches and oaks, a little thicker than the Sky Isle's; Gale Isles stand bare.",
+    "select": { "names": [ "exile_wilderness:bloom_isle" ] },
+    "apply": { "species": { "random": { "birch": 2, "oak": 2 } }, "density": "noise() * 0.3", "chance": 0.5 }
+  },
+  {
+    "_comment": "docs/sky-life.md: a few oaks round the sky fens' meres.",
+    "select": { "names": [ "exile_wilderness:sky_fen" ] },
+    "apply": { "species": "oak", "density": "noise() * 0.15", "chance": 0.25 }
+  },
+  {
     "_comment": "Terralith's alpha islands: the oaks of terralith:alpha/trees, four to a chunk.",
     "select": { "names": [ "terralith:alpha_islands", "terralith:alpha_islands_winter" ] },
     "apply": { "species": "oak", "density": "noise() * 0.3", "chance": 0.7 }
