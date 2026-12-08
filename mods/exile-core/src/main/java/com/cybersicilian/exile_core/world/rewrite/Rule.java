@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.world.rewrite;
 
+import com.cybersicilian.exile_core.world.decor.WoodPieces;
+import com.cybersicilian.exile_core.world.structure.PieceView;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
@@ -34,10 +36,6 @@ record Rule(BlockMatch from, List<String> to, @Nullable BlockMatch near, int rad
             List<Map.Entry<String, String>> materials, List<Stamp> stamps) {
     /** How far around a block its building's wood and stone are read. */
     private static final int AROUND = 2;
-    /** Endings of a wood's block ids, longest first, so {@code _wall_hanging_sign} wins over {@code _sign}. */
-    private static final List<String> WOOD_PIECES = List.of("_wall_hanging_sign", "_hanging_sign", "_pressure_plate",
-            "_fence_gate", "_wall_sign", "_trapdoor", "_planks", "_hyphae", "_button", "_stairs", "_fence", "_slab",
-            "_door", "_sign", "_stem", "_log", "_wood");
     private static final Map<String, Optional<Block>> RESOLVED = new ConcurrentHashMap<>();
 
     static Rule parse(JsonObject json) {
@@ -58,12 +56,12 @@ record Rule(BlockMatch from, List<String> to, @Nullable BlockMatch near, int rad
     }
 
     /** Whether this rule may take the block at {@code i}: it matches, and the condition it names is nearby. */
-    boolean applies(Piece piece, int i) {
+    boolean applies(PieceView piece, int i) {
         return from.test(piece.world(i)) && (near == null || piece.near(piece.pos(i), radius, near));
     }
 
     /** The block this rule puts at {@code i}, or empty when none of its targets resolve there. */
-    Optional<Block> target(Piece piece, int i, Map<String, List<String>> aliases) {
+    Optional<Block> target(PieceView piece, int i, Map<String, List<String>> aliases) {
         Fills fills = new Fills(piece, i, aliases);
         for (String pattern : to) {
             Optional<Block> b = fills.block(pattern);
@@ -82,19 +80,19 @@ record Rule(BlockMatch from, List<String> to, @Nullable BlockMatch near, int rad
         return Optional.empty();
     }
 
-    Fills fills(Piece piece, int i, Map<String, List<String>> aliases) {
+    Fills fills(PieceView piece, int i, Map<String, List<String>> aliases) {
         return new Fills(piece, i, aliases);
     }
 
     /** Fills a target's placeholders from the building around index {@code i}, each list read once. */
     final class Fills {
-        private final Piece piece;
+        private final PieceView piece;
         private final int i;
         private final Map<String, List<String>> aliases;
         private List<String> woods;
         private List<String> stones;
 
-        Fills(Piece piece, int i, Map<String, List<String>> aliases) {
+        Fills(PieceView piece, int i, Map<String, List<String>> aliases) {
             this.piece = piece;
             this.i = i;
             this.aliases = aliases;
@@ -135,13 +133,13 @@ record Rule(BlockMatch from, List<String> to, @Nullable BlockMatch near, int rad
     }
 
     /** The woods to try at {@code i}: the block's own, then its building's, each with its mod's name and aliases. */
-    private static List<String> woods(Piece piece, int i, Map<String, List<String>> aliases) {
+    private static List<String> woods(PieceView piece, int i, Map<String, List<String>> aliases) {
         Set<String> out = new LinkedHashSet<>();
         ResourceLocation own = BuiltInRegistries.BLOCK.getKey(piece.world(i).getBlock());
-        String w = woodOf(own.getPath());
+        String w = WoodPieces.woodOf(own.getPath());
         if (w != null) expand(own.getNamespace(), w, aliases, out);
         for (String around : piece.around(piece.pos(i), AROUND, id -> {
-            String wood = woodOf(id.getPath());
+            String wood = WoodPieces.woodOf(id.getPath());
             return wood == null ? null : id.getNamespace() + ":" + wood;
         })) {
             int colon = around.indexOf(':');
@@ -156,32 +154,17 @@ record Rule(BlockMatch from, List<String> to, @Nullable BlockMatch near, int rad
         out.addAll(aliases.getOrDefault(wood, List.of()));
     }
 
-    /** The wood a block id is a piece of ({@code spruce} for {@code stripped_spruce_log}), or null. */
-    @Nullable
-    static String woodOf(String path) {
-        String p = path.startsWith("stripped_") ? path.substring("stripped_".length()) : path;
-        for (String piece : WOOD_PIECES) {
-            if (p.endsWith(piece) && p.length() > piece.length()) return p.substring(0, p.length() - piece.length());
-        }
-        return null;
-    }
-
     /** {@code to}'s default state with every property {@code from} shares by name and value (facing, axis, lit...). */
     static BlockState carry(BlockState from, Block to) {
         BlockState out = to.defaultBlockState();
         for (Property<?> p : out.getProperties()) {
             Property<?> mine = from.getBlock().getStateDefinition().getProperty(p.getName());
-            if (mine != null) out = set(out, p, valueName(mine, from));
+            if (mine != null) out = PieceView.set(out, p, valueName(mine, from));
         }
         return out;
     }
 
     private static <T extends Comparable<T>> String valueName(Property<T> p, BlockState s) {
         return p.getName(s.getValue(p));
-    }
-
-    static <T extends Comparable<T>> BlockState set(BlockState state, Property<T> p, String value) {
-        Optional<T> v = p.getValue(value);
-        return v.isPresent() ? state.setValue(p, v.get()) : state;
     }
 }

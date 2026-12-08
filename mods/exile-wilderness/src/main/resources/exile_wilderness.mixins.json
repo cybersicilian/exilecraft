@@ -8,7 +8,6 @@
     "DryLandMixin",
     "SporeCowMixin",
     "SporeCowShearMixin",
-    "StructureMotifsMixin",
     "DiscBorderMixin",
     "LandmarkLocateMixin",
     "SeaHolderMixin",

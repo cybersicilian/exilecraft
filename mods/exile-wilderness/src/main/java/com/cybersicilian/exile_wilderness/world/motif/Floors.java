@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.motif;
 
 import com.cybersicilian.exile_core.world.decor.WoodPieces;
+import com.cybersicilian.exile_core.world.structure.PieceView;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.ArrayDeque;
 import java.util.ArrayList;

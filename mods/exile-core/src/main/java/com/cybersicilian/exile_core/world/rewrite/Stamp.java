@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world.rewrite;
 
+import com.cybersicilian.exile_core.world.structure.PieceView;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
@@ -72,7 +73,7 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost, BlockM
      * Places the stamp for the station at index {@code i}; false (and nothing changed) when a block it names is not
      * registered or no turn fits. {@code guarded} names blocks a stamp never takes.
      */
-    boolean place(Piece piece, int i, Rule.Fills fills, Predicate<BlockState> guarded) {
+    boolean place(PieceView piece, int i, Rule.Fills fills, Predicate<BlockState> guarded) {
         Map<Cell, BlockState> states = new LinkedHashMap<>();
         for (Cell c : cells) {
             Optional<BlockState> s = state(c.block(), fills);
@@ -93,11 +94,11 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost, BlockM
         BlockState floor = support ? piece.worldAt(origin.below()) : null;
         for (Map.Entry<Cell, BlockState> e : states.entrySet()) {
             BlockPos p = at(origin, e.getKey(), best);
-            piece.put(p, e.getValue().rotate(rot));
+            piece.fill(p, e.getValue().rotate(rot));
             if (floor != null && !floor.isAir() && e.getKey().dy() == 0 && !p.equals(origin)) {
                 BlockPos under = p.below();
                 BlockState u = piece.worldAt(under);
-                if (piece.inside(under) && (u == null || u.isAir()) && !isCell(under, origin, best)) piece.put(under, floor);
+                if (piece.inside(under) && (u == null || u.isAir()) && !isCell(under, origin, best)) piece.fill(under, floor);
             }
         }
         return true;
@@ -108,7 +109,7 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost, BlockM
      * stairs, a wall or a fence), has an open side, and is not one of a run of the same block (building material).
      * A station at the bottom of its piece stands on terrain and passes.
      */
-    static boolean workPlace(Piece piece, BlockPos origin, BlockState station) {
+    static boolean workPlace(PieceView piece, BlockPos origin, BlockState station) {
         BlockState under = piece.worldAt(origin.below());
         if (under != null && (under.isAir() || under.is(BlockTags.STAIRS) || under.is(BlockTags.WALLS)
                 || under.is(BlockTags.FENCES) || under.is(BlockTags.SLABS))) return false;
@@ -124,7 +125,7 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost, BlockM
     }
 
     /** What a turn would disturb, or -1 when it may not be used. */
-    private int cost(Piece piece, BlockPos origin, int turns, Predicate<BlockState> guarded, Map<Cell, BlockState> states) {
+    private int cost(PieceView piece, BlockPos origin, int turns, Predicate<BlockState> guarded, Map<Cell, BlockState> states) {
         int cost = 0;
         for (Map.Entry<Cell, BlockState> e : states.entrySet()) {
             Cell c = e.getKey();
@@ -193,7 +194,7 @@ record Stamp(String name, List<Cell> cells, boolean support, int maxCost, BlockM
                 String[] parts = kv.split("=", 2);
                 if (parts.length != 2) continue;
                 Property<?> p = s.getBlock().getStateDefinition().getProperty(parts[0].trim());
-                if (p != null) s = Rule.set(s, p, parts[1].trim());
+                if (p != null) s = PieceView.set(s, p, parts[1].trim());
             }
         }
         return Optional.of(s);

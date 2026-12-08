@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.motif;
 
+import com.cybersicilian.exile_core.world.structure.PieceView;
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;

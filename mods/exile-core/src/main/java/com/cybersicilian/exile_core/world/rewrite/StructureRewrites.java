@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.world.rewrite;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.world.structure.PieceStage;
+import com.cybersicilian.exile_core.world.structure.PieceStages;
+import com.cybersicilian.exile_core.world.structure.PieceView;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -14,16 +17,12 @@ import java.util.function.Predicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -31,8 +30,8 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
 /**
  * Structures build with the pack's blocks (docs/structure-rewrites.md). Every structure piece, from any mod, passes
- * through here after its own processors ({@code mixin.world.StructureRewriteMixin}), before Exile Wilderness's decor
- * motifs (#1864):
+ * through here after its own processors, as the first {@link PieceStage} over the piece's one {@link PieceView}
+ * ({@link PieceStages}), before Exile Wilderness's decor motifs (#1864, #1869):
  * <ol>
  *   <li><b>Swaps.</b> A block the pack cut, merged or hid becomes the block that replaced it, keeping its facing and
  *   other shared properties ({@code "swaps"}, generated from the ledger by tools/structures/gen_ledger_swaps.py).
@@ -147,7 +146,7 @@ public final class StructureRewrites extends SimpleJsonResourceReloadListener {
      * Tries the rule's multiblock stamps at {@code i}, in order (docs/plans/multiblock-upgrades.md): the first that
      * fits is placed, reworking the building around it.
      */
-    private static boolean stamped(Rule rule, Piece p, int i, Map<String, List<String>> aliases, Predicate<BlockState> guarded) {
+    private static boolean stamped(Rule rule, PieceView p, int i, Map<String, List<String>> aliases, Predicate<BlockState> guarded) {
         if (rule.stamps().isEmpty()) return false;
         Rule.Fills fills = rule.fills(p, i, aliases);
         for (Stamp s : rule.stamps()) {
@@ -156,37 +155,43 @@ public final class StructureRewrites extends SimpleJsonResourceReloadListener {
         return false;
     }
 
-    /** A piece's processed blocks with the pack's rewrites in; the same list when none apply. */
-    public static List<StructureBlockInfo> rewrite(ServerLevelAccessor level, List<StructureBlockInfo> infos,
-                                                   StructurePlaceSettings settings) {
-        if (!(level instanceof WorldGenRegion) && !(level instanceof ServerLevel)) return infos;
-        Table t = INSTANCE.table;
-        if (infos.stream().noneMatch(info -> t.touches(info.state()) || LootHolds.standIn(info, info.state()) != null)) {
-            return infos;
+    /** The rewrites as the first stage over each placed piece ({@link PieceStages#REWRITES}). */
+    public static final PieceStage STAGE = new PieceStage() {
+        @Override
+        public boolean wants(List<StructureBlockInfo> infos) {
+            Table t = INSTANCE.table;
+            return infos.stream().anyMatch(info -> t.touches(info.state()) || LootHolds.standIn(info, info.state()) != null);
         }
-        try {
-            Piece p = new Piece(infos, settings.getMirror(), settings.getRotation());
-            for (int i = 0; i < p.size(); i++) {
-                Block to = t.swaps().get(p.world(i).getBlock());
-                if (to != null) p.set(i, Rule.carry(p.world(i), to), true);
-                BlockState hold = LootHolds.standIn(infos.get(i), p.world(i));
-                if (hold != null) p.set(i, hold, true);
-            }
-            Predicate<BlockState> guarded = s -> s.hasBlockEntity() || s.is(GUARDED) || t.isStation(s);
-            for (Rule rule : t.rules()) {
-                for (int i = 0; i < p.size(); i++) {
-                    if (p.done(i) || !rule.applies(p, i)) continue;
-                    if (stamped(rule, p, i, t.aliases(), guarded)) continue;
-                    final int at = i;
-                    rule.target(p, i, t.aliases()).ifPresent(to -> p.claim(at, Rule.carry(p.world(at), to)));
+
+        @Override
+        public void apply(PieceView p) {
+            try {
+                rewrite(INSTANCE.table, p);
+            } catch (RuntimeException ex) {
+                p.discard();
+                if (FAILED.compareAndSet(false, true)) {
+                    ExileCore.LOGGER.error("Structure rewrite failed; pieces place as built until the next reload", ex);
                 }
             }
-            return p.result();
-        } catch (RuntimeException ex) {
-            if (FAILED.compareAndSet(false, true)) {
-                ExileCore.LOGGER.error("Structure rewrite failed; pieces place as built until the next reload", ex);
+        }
+    };
+
+    /** Puts the pack's rewrites into a piece: swaps and loot holds, then the station rules in file order. */
+    private static void rewrite(Table t, PieceView p) {
+        for (int i = 0; i < p.size(); i++) {
+            Block to = t.swaps().get(p.world(i).getBlock());
+            if (to != null) p.set(i, Rule.carry(p.world(i), to), true);
+            BlockState hold = LootHolds.standIn(p.info(i), p.world(i));
+            if (hold != null) p.set(i, hold, true);
+        }
+        Predicate<BlockState> guarded = s -> s.hasBlockEntity() || s.is(GUARDED) || t.isStation(s);
+        for (Rule rule : t.rules()) {
+            for (int i = 0; i < p.size(); i++) {
+                if (p.done(i) || !rule.applies(p, i)) continue;
+                if (stamped(rule, p, i, t.aliases(), guarded)) continue;
+                final int at = i;
+                rule.target(p, i, t.aliases()).ifPresent(to -> p.claim(at, Rule.carry(p.world(at), to)));
             }
-            return infos;
         }
     }
 }

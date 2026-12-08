@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.motif;
 
 import com.cybersicilian.exile_core.world.decor.WoodPieces;
+import com.cybersicilian.exile_core.world.structure.PieceView;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;

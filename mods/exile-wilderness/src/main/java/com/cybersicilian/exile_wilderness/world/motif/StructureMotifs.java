@@ -1,15 +1,14 @@
 package com.cybersicilian.exile_wilderness.world.motif;
 
+import com.cybersicilian.exile_core.world.structure.PieceStage;
+import com.cybersicilian.exile_core.world.structure.PieceStages;
+import com.cybersicilian.exile_core.world.structure.PieceView;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.WorldGenRegion;
-import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
@@ -20,8 +19,8 @@ import org.slf4j.LoggerFactory;
 /**
  * Every structure piece, from any mod, after its own processors: blocks misused for a look become the decorative block
  * the pack has for it (Ian, 2026-12-02: "Motifs like this in all structures should use actual decorative blocks").
- * No template is edited; the rewrite happens as each piece is placed ({@code StructureMotifsMixin}). The motifs are
- * listed in {@code docs/worldgen.md}, "Structure motifs"; any of them can be turned off by id in
+ * No template is edited; the rewrite happens as each piece is placed, as a stage of Exile Core's {@link PieceStages}.
+ * The motifs are listed in {@code docs/worldgen.md}, "Structure motifs"; any of them can be turned off by id in
  * {@code config/exile_wilderness-motifs.toml}.
  */
 public final class StructureMotifs {
@@ -51,22 +50,29 @@ public final class StructureMotifs {
 
     public static void register(ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, SPEC, "exile_wilderness-motifs.toml");
+        PieceStages.register(PieceStages.MOTIFS, STAGE);
     }
 
     /**
-     * The piece's processed blocks with every motif rewritten; the same list when nothing matched. Only pieces placed
-     * into a world (world generation, {@code /place}): a Create schematic or a Ponder scene keeps the player's blocks.
+     * The motifs as a stage over each piece placed into a world (world generation, {@code /place}), after Exile Core's
+     * structure rewrites, on the same {@link PieceView} (#1869): a Create schematic or a Ponder scene keeps the
+     * player's blocks.
      */
-    public static List<StructureBlockInfo> apply(ServerLevelAccessor level, List<StructureBlockInfo> infos,
-            StructurePlaceSettings settings) {
-        if (!(level instanceof WorldGenRegion) && !(level instanceof ServerLevel)) {
-            return infos;
+    public static final PieceStage STAGE = new PieceStage() {
+        @Override
+        public boolean wants(List<StructureBlockInfo> infos) {
+            List<Motif> on = enabled();
+            return !on.isEmpty() && anyStart(infos, on);
         }
-        List<Motif> on = enabled();
-        if (on.isEmpty() || !anyStart(infos, on)) {
-            return infos;
+
+        @Override
+        public void apply(PieceView view) {
+            StructureMotifs.apply(view, enabled());
         }
-        PieceView view = new PieceView(infos, settings.getMirror(), settings.getRotation());
+    };
+
+    /** Every motif over the whole piece in turn; on a failure the piece keeps what the stages before it left. */
+    private static void apply(PieceView view, List<Motif> on) {
         Motif current = null;
         try {
             for (Motif motif : on) {
@@ -79,15 +85,13 @@ public final class StructureMotifs {
                     }
                 }
             }
-            current = null;
-            return view.result();
         } catch (RuntimeException e) {
             // Decor is never worth a world-generation crash: the piece keeps its own mod's blocks.
+            view.discard();
             String id = current == null ? "result" : current.id();
             if (FAILED.add(id)) {
                 LOG.error("Structure motif '{}' failed; pieces it touches keep their own blocks", id, e);
             }
-            return infos;
         }
     }
 

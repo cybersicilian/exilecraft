@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.motif;
 
+import com.cybersicilian.exile_core.world.structure.PieceView;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 

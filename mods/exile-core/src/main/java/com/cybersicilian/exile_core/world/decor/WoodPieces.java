@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
@@ -17,6 +18,10 @@ import net.minecraft.world.level.block.Block;
  * {@code {ns}} with the block's namespace, so a modded wood can fall back to Every Compat's copy
  * ({@code everycomp:hc/{ns}/{wood}_table}).
  *
+ * <p>{@link #woodOf} names the one wood a block id is a piece of, by its family's ending ({@code spruce} for
+ * {@code stripped_spruce_log}): the structure rewrites' {@code {wood}} placeholder reads a building's woods with it
+ * (#1869), so both wood readings live here.
+ *
  * <p>Every answer is a block the registry holds, so a family a wood lacks gives empty, never a guess: a metal or stone
  * block simply has no wooden piece. Answers are cached, and the class is safe to call from world-generation threads.
  */
@@ -25,6 +30,10 @@ public final class WoodPieces {
     }
 
     private static final Map<Key, Optional<Block>> CACHE = new ConcurrentHashMap<>();
+    /** Endings of a wood's block ids, longest first, so {@code _wall_hanging_sign} wins over {@code _sign}. */
+    private static final List<String> ENDINGS = List.of("_wall_hanging_sign", "_hanging_sign", "_pressure_plate",
+            "_fence_gate", "_wall_sign", "_trapdoor", "_planks", "_hyphae", "_button", "_stairs", "_fence", "_slab",
+            "_door", "_sign", "_stem", "_log", "_wood");
 
     private WoodPieces() {
     }
@@ -43,6 +52,19 @@ public final class WoodPieces {
             cut = path.lastIndexOf('_', cut - 1);
         }
         return out;
+    }
+
+    /**
+     * The wood a block id's path is a piece of ({@code spruce} for {@code stripped_spruce_log}), or null when it ends
+     * in no wood family's ending: one name, not {@link #stems}' guesses, so a building's woods can be counted.
+     */
+    @Nullable
+    public static String woodOf(String path) {
+        String p = path.startsWith("stripped_") ? path.substring("stripped_".length()) : path;
+        for (String ending : ENDINGS) {
+            if (p.endsWith(ending) && p.length() > ending.length()) return p.substring(0, p.length() - ending.length());
+        }
+        return null;
     }
 
     private static Optional<Block> resolve(Key key) {

@@ -9867,3 +9867,49 @@ Agent defaults, 2026-12-08 (follow-up of #2816).
 - **Boards with more than 160 things still pass their reader's place on**: others hold the first 160 (`MOST_ENTRIES`),
   so a card past them is sent as nothing pointed at and the search's keeps are cut to those 160, instead of the
   board's search, scroll and slip not being passed on at all.
+
+## One piece view for structure rewrites and motifs (#1869)
+
+- **One hook, stages in order.** Exile Core's `world/structure/PieceStages` is the single `processBlockInfos` hook
+  (`StructureRewriteMixin`); the structure rewrites (order 900) and Exile Wilderness's motifs (order 1000, registered
+  from `StructureMotifs.register`) run as `PieceStage`s over one `PieceView`. Wilderness's own `StructureMotifsMixin`
+  is gone. Another mod's hook on the same return now sees the piece after both, not between them.
+- **Each stage sees the piece as the last one left it.** `PieceView.settle()` folds a stage's writes in exactly as
+  the old rewritten list did (template facing, entity data by the rewrite's rules, void cells appended), so motifs
+  read the same blocks as before; `discard()` drops a failed stage's writes, as the old hooks returned their input.
+  `at()` reads the block as the stage found it (motifs), `world()`/`worldAt()` include the stage's own writes (rules).
+- **One wood lookup, two readings.** `WoodPieces` owns both: `find` (stems, longest first) for motifs, and `woodOf`
+  (the family ending, `stripped_` dropped) moved from `Rule` for `{wood}`. `Rule` was not switched to stems: stems
+  would count `stone_bricks` as wood `stone` and `bamboo_mosaic` as `bamboo`, changing which stumps buildings get.
+- **Station rules stay rewrites, not a motif.** The issue's optional "station rules as one more motif" is left: they
+  are data-driven (`exile/structure_rewrites`), need void-filling stamps and keep loot, which motifs don't do.
+
+## Sunken Foundry canon (#1892)
+
+2026-12-08. The Foundry's lore disagreed with itself across the docs, the encyclopedia, the lang and comments. Each
+fact is now settled once, in [docs/lore/foundry.md](../lore/foundry.md) § Canon, and the rest point there. Calls,
+each with what settled it:
+
+1. **The Descent opens onto the Undergarden** (built: `foundry/Below`, #1573, `docs/globe.md` § The poles). The
+   order's furnaces go on through the Undergarden's floor to the Nether forges. Encyclopedia, worldgen, history and
+   the Descent Gate's art note now say so; the Archivist already did. Ledger rows that say "Nether, through the
+   Descent" stay: it is still the road, one layer further.
+2. **Sunk on purpose by the order** (built: the letter `foundry_sinking`, "We sank the Foundry ourselves"; the story
+   proposal; worldgen's lore table). Built on the surface (the masters watched the Starfall from its roof,
+   `record_starfall`), sunk over the Sixty Years as the furnaces were cut down. The Archivist's line "The Foundry went
+   down with the first Starfall" is changed (lang, held for landing by the caller).
+3. **Sealed one season** (built: `FoundingRecord` puts the seal in the winter of year 60 and the Wake on the 1st of
+   Thaw, year 61). The halls' decay is the Sixty Years of the order abandoning levels as it went deeper; no dressing
+   changes.
+4. **The Archivist is chained in the Archive's cell block** (built: `FoundryArchive`, his lang lines). The
+   encyclopedia's "stands cursed at the door" is gone.
+5. **The Keeper is grey cast iron with copper** (built: the #2045 caster model, spawn egg `0x5d6066`/`0xb87333`).
+   Ember is its heat only. The encyclopedia's "rust-red automaton" is gone.
+6. **Sea lanterns as Resonance** break the worldgen rule "never on vanilla light sources". The rule stands; the deep's
+   vents (`FoundryBuilder` deep style) and the Descent chamber (`LabyrinthRooms.descentChamber`) need a lit Resonance
+   block of their own. *Agent default* (nothing built settles which block): a lit counterpart of the depleted
+   Resonance crystal; left as a follow-up, not code-changed here (no builds).
+7. **Act: no contradiction.** The Archive and the Keeper's Hall are reached before the Keeper (Act 1 loot,
+   `FoundryLoot`), the Keeper is fought in Act 4, and the bell-foundry look is the place's own. Recorded in the canon.
+
+No call here needed Ian: every one but 6's block choice was settled by something built.
