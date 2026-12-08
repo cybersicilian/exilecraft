@@ -182,6 +182,14 @@ the same seam as the IE and TFMG adapters (#2407, #2408), with the arrow pointin
 - *Beside Oritech.* Oritech's reactor is a sealed block you feed for FE. The RBMK is a plant you build, run by hand or
   by its automatic rods, that heats Create's steam and breeds isotopes. Two roads to Act 8 power, with two verbs.
 
+**As landed (2026-12-08, #2525; unbuilt).** Square grids only, 3x3 to 19x19, one template each
+(`tools/multiblocks/rbmk.py`; over 15 a side runs only with chambers, +4 a side per chamber step); columns are one
+block under a lid layer, and a boiler's lid cell may be the bottom of the Create tank. The sim runs only while formed:
+a shield gap unforms the reactor and drops every rod (fail-safe), not the unshielded run above (#2777). The world panel
+is separate blocks (lever, AZ-5, gauge, a four-key keypad) that serve the nearest reactor within 16 blocks. Boiler
+columns give Create heat level 1, 2 or 3 at 100, 400 and 700 °C. Crane and autoloader (#2774), breeders (#2775) and
+deep or rectangular grids (#2776) follow. Calls: DESIGN-CALLS § "HBM slice 3"; the port's side: `mods/hbm-ntm/FORK.md`.
+
 ### 2.2 Nukes: crater, fallout, claims and limits
 
 **Crater.** NTM's batched ray explosion (`ExplosionNukeRayBatched`) is ported as one crater engine for every nuke and

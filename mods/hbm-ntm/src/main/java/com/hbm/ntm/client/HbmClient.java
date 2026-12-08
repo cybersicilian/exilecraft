@@ -1,8 +1,11 @@
 package com.hbm.ntm.client;
 
 import com.hbm.ntm.fuel.NuclearFluids;
+import com.hbm.ntm.rbmk.RbmkRegistry;
+import com.hbm.ntm.rbmk.client.DisplayRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -21,6 +24,7 @@ public final class HbmClient {
     public static void init(IEventBus modBus) {
         modBus.addListener(HbmClient::fluids);
         modBus.addListener(HbmClient::bucketTints);
+        modBus.addListener(HbmClient::renderers);
     }
 
     private static void fluids(RegisterClientExtensionsEvent e) {
@@ -31,6 +35,11 @@ public final class HbmClient {
                 @Override public int getTintColor() { return c.tint(); }
             }, c.type().get());
         }
+    }
+
+    /** The RBMK console's gauge and keypad draw their figures on their faces (#2525). */
+    private static void renderers(EntityRenderersEvent.RegisterRenderers e) {
+        e.registerBlockEntityRenderer(RbmkRegistry.DISPLAY_BE.get(), DisplayRenderer::new);
     }
 
     private static void bucketTints(RegisterColorHandlersEvent.Item e) {

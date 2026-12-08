@@ -1,0 +1,92 @@
+package com.hbm.ntm.rbmk.sim;
+
+/**
+ * A fuel rod's physics, ported from upstream {@code items/machine/ItemRBMKRod} (its fields, burn functions and depletion
+ * curves) with the stats of the rods {@code ModItems} registers for the fuels the pack keeps (docs/plans/hbm-port.md
+ * § 2.1: reactor-grade uranium, thorium, plutonium MOX, and the two neutron sources that start a cold core). Pure
+ * Java: no game classes, so the reactor's rules read and test on their own.
+ */
+public enum RodSpec {
+    /** Upstream {@code rbmk_fuel_meu}: the pack's reactor-grade uranium. */
+    MEU(1e8, 20, 0, Burn.LOG_TEN, Deplete.RAISING_SLOPE, 0.65, 2865, 0.02, 0.5, 50, Neutron.SLOW, Neutron.FAST),
+    /** Upstream {@code rbmk_fuel_thmeu}: thorium with reactor-grade uranium, the safer plateau. */
+    THMEU(1e8, 20, 0, Burn.PLATEAU, Deplete.BOOSTED_SLOPE, 0.65, 3350, 0.02, 0.5, 50, Neutron.SLOW, Neutron.FAST),
+    /** Upstream {@code rbmk_fuel_mox}: plutonium and depleted uranium, twice the reactivity. */
+    MOX(1e8, 40, 0, Burn.LOG_TEN, Deplete.RAISING_SLOPE, 1.0, 2815, 0.02, 0.5, 50, Neutron.SLOW, Neutron.FAST),
+    /** Upstream {@code rbmk_fuel_ra226be}: radium-beryllium, the cold start's neutron source. */
+    RA226BE(1e8, 0, 20, Burn.PASSIVE, Deplete.LINEAR, 0.035, 700, 0.5, 0.0, 50, Neutron.SLOW, Neutron.SLOW),
+    /** Upstream {@code rbmk_fuel_po210be}: polonium-beryllium, a stronger, shorter source from the outgasser's polonium. */
+    PO210BE(2.5e7, 0, 50, Burn.PASSIVE, Deplete.LINEAR, 0.1, 1287, 0.05, 0.0, 50, Neutron.SLOW, Neutron.SLOW);
+
+    /** Upstream {@code EnumBurnFunc}: out-flux from in-flux. */
+    public enum Burn { PASSIVE, LOG_TEN, PLATEAU, ARCH, SIGMOID, SQUARE_ROOT, LINEAR, QUADRATIC }
+
+    /** Upstream {@code EnumDepleteFunc}: reactivity by how much of the rod is left. */
+    public enum Deplete { LINEAR, RAISING_SLOPE, BOOSTED_SLOPE, GENTLE_SLOPE, STATIC }
+
+    /** Upstream {@code NType}: the neutrons a rod burns best on and the ones it gives off. */
+    public enum Neutron { SLOW, FAST, ANY }
+
+    /** Total in-flux a fresh rod takes in its life. */
+    public final double yield;
+    /** The burn function's endpoint. */
+    public final double reactivity;
+    /** Flux a rod gives itself (neutron sources). */
+    public final double selfRate;
+    public final Burn burn;
+    public final Deplete deplete;
+    /** Core heat per unit of out-flux. */
+    public final double heat;
+    /** The hull's limit: past it the rod dumps its heat into the column, which is always fatal. */
+    public final double meltingPoint;
+    /** How fast the core heats the hull. */
+    public final double diffusion;
+    /** Xenon made per unit of flux, and the divisor of the xenon burned off. */
+    public final double xenonGen, xenonBurn;
+    public final Neutron burnsOn, givesOff;
+
+    RodSpec(double yield, double reactivity, double selfRate, Burn burn, Deplete deplete, double heat, double meltingPoint,
+            double diffusion, double xenonGen, double xenonBurn, Neutron burnsOn, Neutron givesOff) {
+        this.yield = yield;
+        this.reactivity = reactivity;
+        this.selfRate = selfRate;
+        this.burn = burn;
+        this.deplete = deplete;
+        this.heat = heat;
+        this.meltingPoint = meltingPoint;
+        this.diffusion = diffusion;
+        this.xenonGen = xenonGen;
+        this.xenonBurn = xenonBurn;
+        this.burnsOn = burnsOn;
+        this.givesOff = givesOff;
+    }
+
+    /** Upstream {@code reactivityModByEnrichment}: how the rod's reactivity follows what is left of it (0 to 1). */
+    public double byEnrichment(double e) {
+        return switch (deplete) {
+            case LINEAR -> e;
+            case STATIC -> 1;
+            case BOOSTED_SLOPE -> e + Math.sin((e - 1) * (e - 1) * Math.PI);
+            case RAISING_SLOPE -> e + Math.sin(e * Math.PI) / 2;
+            case GENTLE_SLOPE -> e + Math.sin(e * Math.PI) / 3;
+        };
+    }
+
+    /** Upstream {@code reactivityFunc}: out-flux for {@code in} at {@code enrichment}, before xenon. */
+    public double reactivity(double in, double enrichment) {
+        double flux = in * byEnrichment(enrichment);
+        return switch (burn) {
+            case PASSIVE -> selfRate * enrichment;
+            case LOG_TEN -> Math.log10(flux + 1) * 0.5 * reactivity;
+            case PLATEAU -> (1 - Math.exp(-flux / 25)) * reactivity;
+            case ARCH -> Math.max((flux - flux * flux / 10000) / 100 * reactivity, 0);
+            case SIGMOID -> reactivity / (1 + Math.exp(-(flux - 50) / 10));
+            case SQUARE_ROOT -> Math.sqrt(flux) * reactivity / 10;
+            case LINEAR -> flux / 100 * reactivity;
+            case QUADRATIC -> flux * flux / 10000 * reactivity;
+        };
+    }
+
+    /** Whether this is a neutron source (it burns on its own flux, and stays cool). */
+    public boolean source() { return burn == Burn.PASSIVE; }
+}

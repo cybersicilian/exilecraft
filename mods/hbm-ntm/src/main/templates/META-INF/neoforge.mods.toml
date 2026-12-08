@@ -12,8 +12,9 @@ credits="HBM's Nuclear Tech Mod by HbMinecraft and contributors (LGPL-3.0, https
 # LGPL-3.0: the modified source is public here (plan § 3, point 3).
 displayURL="https://github.com/cybersicilian/exilecraft/tree/main/mods/hbm-ntm"
 description='''
-The uranium fuel cycle from HBM's Nuclear Tech, on NeoForge 1.21.1: yellowcake, hydrogen fluoride, uranium
-hexafluoride, and reactor-grade, weapons-grade and depleted uranium.
+The uranium fuel cycle and the RBMK from HBM's Nuclear Tech, on NeoForge 1.21.1: yellowcake, hydrogen fluoride,
+uranium hexafluoride, reactor-grade, weapons-grade and depleted uranium; the RBMK's columns, console, fuel rods and
+cooling tower.
 '''
 
 [[dependencies.${mod_id}]]
@@ -35,5 +36,13 @@ hexafluoride, and reactor-grade, weapons-grade and depleted uranium.
     modId="oritech"
     type="optional"
     versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+# Optional: the RBMK's boiler column is a Create boiler heater when Create is loaded (#2525).
+[[dependencies.${mod_id}]]
+    modId="create"
+    type="optional"
+    versionRange="[6.0,)"
     ordering="NONE"
     side="BOTH"

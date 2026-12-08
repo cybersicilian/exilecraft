@@ -18,7 +18,7 @@ repository first.
 depends on Exile Core or any other pack code. It talks to the pack only through data: tags, recipes in other mods'
 formats behind `mod_loaded` conditions, and Exile Core's own data files that name the port's items (which live in
 Exile Core, not here). Later slices add small interfaces declared here that Exile Core implements at runtime
-(`ContaminationSink`, `ReactorUpgrades`, `StrikeGuard`).
+(`ContaminationSink`, `ReactorUpgrades`, `ReactorCrew`, `StrikeGuard`).
 
 ## What was ported
 
@@ -43,6 +43,31 @@ exposure row (`exile/exposure/nuclear.json`, trigger `carried`); Oritech's pelle
 the progression data pack (`datapacks/exile-progression/data/oritech/recipe/assembler/uranpellet*.json`). Ledger
 rows: `docs/progression/ledger/nuclear.csv`.
 
+### Slice 3 (2026-12-08, #2525): the RBMK
+
+| Here | Upstream reference | Change |
+| --- | --- | --- |
+| `rbmk/sim/RbmkSim`, `Rod`, `RodSpec`, `ColumnState` | `TileEntityRBMKBase`, `TileEntityRBMKRod`, `ItemRBMKRod`, `RBMKNeutronHandler` | a pure grid sim: rod burn, xenon, core-to-hull diffusion, four neutron streams of range 5, moderators, reflectors, absorbers, heat flow and passive cooling, upstream constants. One block per column |
+| `rbmk/sim/RodSpec` | `ModItems.rbmk_fuel_*` | five rods: MEU, ThMEU, MOX, Ra-226Be and Po-210Be sources; upstream stats |
+| `rbmk/sim/ColumnType`, `ColumnBlock`, `ColumnBlockEntity` | `RBMKRod`, `RBMKControl(Auto)`, `RBMKModerator`, `RBMKReflector`, `RBMKAbsorber`, `RBMKBoiler`, `RBMKOutgasser`, `RBMKStorage`, `RBMKBlank` | ten columns; the boiler heats a Create fluid tank instead of upstream's steam fluids |
+| `rbmk/LidBlock` | `RBMKBase` lid states | a lid block you load through; a column without its lid leaks contamination |
+| `rbmk/ControlBlocks`, `DisplayBlock` | `TileEntityRBMKConsole`, `RBMKAZ5`, `RBMKKeypad`, `RBMKDisplay` | a world panel of separate blocks (lever of four notches, AZ-5, heat gauge, four-key band keypad) instead of the console GUI |
+| `rbmk/CoolingTower` | `MachineCoolingTower` | drain-only water return of the boilers' condensate |
+| `rbmk/Meltdown` | `TileEntityRBMKBase.meltdown`, `spawnDebris` | local: lids flung as debris, columns to debris, the console wrecked, an entity-only blast, contamination through `ContaminationSink` (SPILL) |
+| `rbmk/Outgassing` | `RBMKOutgasserRecipes` | lithium to `hbm:tritium_cell`, bismuth to ChemLib's polonium |
+| `api/ReactorUpgrades`, `api/ReactorCrew` | none | seams Exile Core fills: upgrades as a `Boost`, Engineering XP and refusal cues |
+| `data/hbm/exile/multiblocks/rbmk_3..19` | none | the reactor as an Exile Core formed machine, written by `tools/multiblocks/rbmk.py` |
+
+**Not here, and where it is:** forming, the panel, the upgrades read and the Engineering 55 gate are Exile Core's
+(`compat/hbm/HbmRbmk`, `HbmReactorUpgrades`, `HbmReactorCrew`); the Create boiler heater is registered from
+`compat/create/CreateBoilers` only when Create is loaded (Create is an optional dependency, compile-only). Not
+The process cards and the build XP are Exile Core data (`exile/hints/hbm_rbmk.json`, `exile/machine_xp/hbm.json`).
+The one exception to "Core's data lives in Core": the multiblock definitions are the port's own data in Core's format
+(`data/hbm/exile/multiblocks/`), as slice 1 ships Oritech's recipe format, so the machine ids are `hbm:rbmk_<n>`;
+nothing reads them without Exile Core. Not
+ported: the crane and autoloader (#2774), breeder rods (#2775), deep columns and rectangular grids (#2776), ReaSim
+and the RBMK steam tank.
+
 ### Cut from upstream (plan § 2)
 
 Everything outside the 26 kept pieces, including NTM's own gas centrifuge (merged into a centrifuge the pack has),
@@ -60,6 +85,11 @@ They are not art; each is redrawn to [docs/sprite-style.md](../../docs/sprite-st
 - `src/main/resources/assets/hbm/textures/item/depleted_uranium.png`
 
 The buckets use NeoForge's fluid-container model and need no sprite.
+
+The RBMK's (#2525) are placeholders of the same kind, redrawn under #2773: every `textures/block/rbmk_*.png`
+(columns, lid, shield, cooling tower, debris, panel side, console, AZ-5, gauge and keypad fronts, the lever's five
+notch faces), `textures/item/rbmk_fuel_*.png` and `textures/item/tritium_cell.png`; the panels use the vanilla
+`orientable` model.
 
 ## Build and test
 

@@ -8670,3 +8670,39 @@ Defaults for the first slice of the HBM's Nuclear Tech port (`mods/hbm-ntm`, mod
    so Wilderness and Frontier never compile against Command.
 7. **The guide's look** is a person entry by full id, generated from `tools/skins/folk.py` `OTHERS` into the owning
    mod's `exile_looks/residents.json`: the miner's outfit, lamp helmet, madder scarf; no new art.
+
+## HBM slice 3: the RBMK (2026-12-08, agent defaults, docs/plans/hbm-port.md, #2525)
+
+1. **A formed machine on Exile Core's system.** The definitions are the port's own data in Core's format
+   (`data/hbm/exile/multiblocks/rbmk_3..19.json`, `tools/multiblocks/rbmk.py`): columns and lids are kept cells, the
+   console is the controller and the control part (plate and Dusk panel), `"upgrades": {"slots": 6, "act": 8}`. The
+   behaviour is Core's `compat/hbm/HbmRbmk`; the port never imports Core (seams `ReactorUpgrades`, `ReactorCrew`,
+   `ContaminationSink`).
+2. **Square grids, 3x3 to 19x19, one-block columns.** One template per size, all in group `rbmk`, so the largest that
+   matches forms. Over 15 a side forms but runs only with chambers upgrades (+4 a side per chamber step, Boost.maxGrid).
+   A column is one block under the lid layer, not several deep (the sim never needed depth); rectangular grids and
+   deep columns are #2776.
+3. **The sim runs only while formed.** A shield gap unforms the reactor, and unforming drops every rod (a fail-safe
+   SCRAM). The plan's "keeps running unshielded and doses" is deferred to Ian (#2777).
+4. **The world panel is separate blocks.** Lever (four notches: upper half of its face draws rods out 25%, lower half
+   drives them in), AZ-5 (every rod in; holds until the lever moves), heat gauge (hottest column over the limit, on
+   its face), keypad cut to four keys (the automatic rods' band, low and high ±50 °C; default 300 to 900 °C). Each
+   serves the nearest reactor within 16 blocks. The Core plate's Hold or redstone rule is also an AZ-5.
+5. **Boilers are a Create heater by heat.** A boiler column at 100, 400 and 700 °C gives Create heat level 1, 2 and 3
+   (3 is a step over a superheated blaze), and draws 8 °C a tick per level (× capacity) while its tank holds water.
+   The cooling tower pipes back 9 mB per level per tick (Create draws 10), so a closed loop still needs a little
+   make-up water. Create is an optional dependency of the port.
+6. **Upgrade mapping.** Speed = rod drive (crane later, #2774); efficiency = burnup per flux; capacity = the heat
+   limit (1,500 °C × capacity) and the boiler draw (the steam store is not modelled); chambers = grid size; yield =
+   outgasser output (breeders with #2775); extender as Oritech's rule. Core blocks may stand in the lid layer
+   (`#hbm:rbmk_lid_layer`) so they set the quality.
+7. **Meltdown is local.** A column over its limit: lids flung as debris, columns to debris, the console wrecked
+   (which unforms it), an entity-only blast (no blocks broken), and land contamination (SPILL) of 60 + 25 per rodded
+   column on the core chunk, halving per chunk ring out to two. A column with its lid off leaks a little contamination
+   as it runs.
+8. **Neutron sources start a core.** Ra-226Be and Po-210Be rods (upstream's) are needed in a cold core; polonium
+   comes from the outgasser (bismuth in) or ChemLib. Lithium in the outgasser makes `hbm:tritium_cell`.
+9. **Skill.** Forming needs Engineering 55 (a forming-tool use on any RBMK part below it is refused with the
+   unskilled cue). Refuelling pays 4 Engineering XP, a control 1; building pays per Core's machine XP table.
+10. **Recipes are plain crafting** with common tags (steel, lead, boron, graphite, beryllium, thorium, radium,
+    polonium); MOX needs ChemLib's plutonium (`mod_loaded`). Draft, rule 10.

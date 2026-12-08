@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/rbmk_keypad"
+    },
+    "facing=east": {
+      "model": "hbm:block/rbmk_keypad",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hbm:block/rbmk_keypad",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hbm:block/rbmk_keypad",
+      "y": 270
+    }
+  }
+}

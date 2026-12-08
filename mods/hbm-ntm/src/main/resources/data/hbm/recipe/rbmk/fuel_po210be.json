@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "U",
+    "B"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "U": {
+      "tag": "c:ingots/polonium"
+    },
+    "B": {
+      "tag": "c:ingots/beryllium"
+    }
+  },
+  "result": {
+    "id": "hbm:rbmk_fuel_po210be",
+    "count": 1
+  }
+}

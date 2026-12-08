@@ -1,0 +1,135 @@
+package com.hbm.ntm.rbmk;
+
+import com.hbm.ntm.HbmNtm;
+import com.hbm.ntm.api.ContaminationSink;
+import com.hbm.ntm.api.ReactorUpgrades;
+import com.hbm.ntm.rbmk.sim.Boost;
+import com.hbm.ntm.rbmk.sim.ColumnType;
+import com.hbm.ntm.rbmk.sim.RodSpec;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * The RBMK's rules in a world (#2525's done-when, the port's half): a grid of columns under lids is opened as a reactor
+ * directly (forming is Exile Core's, checked in play), then stepped. Every rod out melts it down into land
+ * contamination; AZ-5 drives the rods in and holds them; a speed upgrade drives rods faster; a boiler column next to a
+ * hot core shows Create a heater level.
+ */
+@GameTestHolder(HbmNtm.MODID)
+@PrefixGameTestTemplate(false)
+public final class RbmkGameTest {
+    private RbmkGameTest() {}
+
+    /** Builds a {@code types.length}-square grid at y 1 of the test, each column under a lid; returns the column cells. */
+    private static List<BlockPos> build(GameTestHelper h, ColumnType[][] types) {
+        List<BlockPos> cells = new ArrayList<>();
+        for (int z = 0; z < types.length; z++)
+            for (int x = 0; x < types[z].length; x++) {
+                BlockPos rel = new BlockPos(x + 1, 1, z + 1);
+                h.setBlock(rel, RbmkRegistry.COLUMNS.get(types[z][x]).get());
+                h.setBlock(rel.above(), RbmkRegistry.LID.get());
+                cells.add(h.absolutePos(rel));
+            }
+        return cells;
+    }
+
+    private static ColumnBlockEntity column(GameTestHelper h, int x, int z) {
+        return (ColumnBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(x + 1, 1, z + 1)));
+    }
+
+    private static void load(GameTestHelper h, int x, int z, RodSpec spec) {
+        h.assertTrue(column(h, x, z).insertRod(new ItemStack(RbmkRegistry.ROD_ITEMS.get(spec).get())), "column took no rod");
+    }
+
+    private static RbmkReactor open(GameTestHelper h, List<BlockPos> cells) {
+        ServerLevel level = h.getLevel();
+        return RbmkReactors.open(level, h.absolutePos(new BlockPos(0, 1, 0)), cells, new CompoundTag());
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void everyRodOutMeltsDownIntoContamination(GameTestHelper h) {
+        ColumnType F = ColumnType.FUEL;
+        List<BlockPos> cells = build(h, new ColumnType[][] {{F, F, F}, {F, F, F}, {F, F, F}});
+        for (int z = 0; z < 3; z++) for (int x = 0; x < 3; x++) load(h, x, z, x == 1 && z == 1 ? RodSpec.RA226BE : RodSpec.MEU);
+        double[] written = {0};
+        ContaminationSink was = ContaminationSink.get();
+        ContaminationSink.install(new ContaminationSink() {
+            @Override
+            public void contaminate(ServerLevel level, BlockPos pos, Kind kind, double amount) { written[0] += amount; }
+
+            @Override
+            public double levelAt(ServerLevel level, BlockPos pos) { return written[0]; }
+        });
+        try {
+            RbmkReactor r = open(h, cells);
+            r.lever(1);
+            for (int t = 0; t < 20_000 && !r.melted(); t++) r.tick();
+            h.assertTrue(r.melted(), "an uncontrolled core never melted down (hottest " + Math.round(r.last().hottest()) + " °C)");
+            h.assertTrue(written[0] > 0, "the meltdown wrote no contamination");
+            h.assertBlockPresent(RbmkRegistry.DEBRIS.get(), new BlockPos(2, 1, 2));
+        } finally {
+            ContaminationSink.install(was);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void az5DrivesEveryRodIn(GameTestHelper h) {
+        ColumnType F = ColumnType.FUEL, C = ColumnType.CONTROL, A = ColumnType.CONTROL_AUTO;
+        List<BlockPos> cells = build(h, new ColumnType[][] {{C, F, C}, {F, A, F}, {C, F, C}});
+        RbmkReactor r = open(h, cells);
+        r.lever(1);
+        for (int t = 0; t < 600; t++) r.tick();
+        h.assertTrue(column(h, 0, 0).state.level > 0.99, "the lever didn't draw the manual rods out");
+        r.scram();
+        for (int t = 0; t < 600; t++) r.tick();
+        h.assertTrue(column(h, 0, 0).state.level < 0.01 && column(h, 1, 1).state.level < 0.01, "AZ-5 left a rod out");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void speedUpgradeDrivesRodsFaster(GameTestHelper h) {
+        ColumnType C = ColumnType.CONTROL;
+        List<BlockPos> cells = build(h, new ColumnType[][] {{C, C, C}, {C, C, C}, {C, C, C}});
+        ReactorUpgrades was = ReactorUpgrades.get();
+        try {
+            RbmkReactor plain = open(h, cells);
+            plain.lever(1);
+            for (int t = 0; t < 100; t++) plain.tick();
+            double slow = column(h, 0, 0).state.level;
+            RbmkReactors.close(h.getLevel(), plain.console());
+            for (int z = 0; z < 3; z++) for (int x = 0; x < 3; x++) column(h, x, z).state.level = column(h, x, z).state.target = 0;
+            ReactorUpgrades.install((level, console) -> new Boost(2, 1, 1, Boost.BASE_GRID, 1));
+            RbmkReactor fast = open(h, cells);
+            fast.lever(1);
+            for (int t = 0; t < 100; t++) fast.tick();
+            double quick = column(h, 0, 0).state.level;
+            h.assertTrue(quick > slow * 1.5, "a speed upgrade drove rods to " + quick + ", without it " + slow);
+        } finally {
+            ReactorUpgrades.install(was);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void boilerColumnShowsCreateAHeaterLevel(GameTestHelper h) {
+        ColumnType F = ColumnType.FUEL, B = ColumnType.BOILER, M = ColumnType.MODERATOR;
+        List<BlockPos> cells = build(h, new ColumnType[][] {{F, M, F}, {M, B, M}, {F, M, F}});
+        load(h, 0, 0, RodSpec.RA226BE);
+        load(h, 2, 0, RodSpec.MEU);
+        load(h, 0, 2, RodSpec.MEU);
+        load(h, 2, 2, RodSpec.MEU);
+        RbmkReactor r = open(h, cells);
+        for (int t = 0; t < 20_000 && column(h, 1, 1).state.boilerLevel < 1 && !r.melted(); t++) r.tick();
+        h.assertTrue(column(h, 1, 1).state.boilerLevel >= 1, "the boiler column never reached boiling (" + Math.round(column(h, 1, 1).state.heat) + " °C)");
+        h.succeed();
+    }
+}

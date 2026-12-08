@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "SDS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "P": {
+      "item": "chemlib:plutonium"
+    },
+    "D": {
+      "item": "hbm:depleted_uranium"
+    }
+  },
+  "result": {
+    "id": "hbm:rbmk_fuel_mox",
+    "count": 1
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "hbm:rbmk_console": {
+    "build": 25
+  },
+  "hbm:rbmk_fuel": {
+    "build": 3
+  },
+  "hbm:rbmk_control": {
+    "build": 3
+  },
+  "hbm:rbmk_control_auto": {
+    "build": 3
+  },
+  "hbm:rbmk_moderator": {
+    "build": 3
+  },
+  "hbm:rbmk_reflector": {
+    "build": 3
+  },
+  "hbm:rbmk_absorber": {
+    "build": 3
+  },
+  "hbm:rbmk_boiler": {
+    "build": 3
+  },
+  "hbm:rbmk_outgasser": {
+    "build": 3
+  },
+  "hbm:rbmk_storage": {
+    "build": 3
+  },
+  "hbm:rbmk_blank": {
+    "build": 3
+  },
+  "hbm:rbmk_lid": {
+    "build": 3
+  },
+  "hbm:rbmk_shield": {
+    "build": 1
+  },
+  "hbm:rbmk_lever": {
+    "build": 5
+  },
+  "hbm:rbmk_az5": {
+    "build": 5
+  },
+  "hbm:rbmk_gauge": {
+    "build": 5
+  },
+  "hbm:rbmk_keypad": {
+    "build": 5
+  },
+  "hbm:rbmk_cooling_tower": {
+    "build": 5
+  }
+}
