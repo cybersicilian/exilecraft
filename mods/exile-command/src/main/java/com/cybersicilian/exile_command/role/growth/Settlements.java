@@ -66,7 +66,7 @@ public final class Settlements {
         HAMLET(true, 2, 0, 5),
         HUB(true, 99, 3, 10);
 
-        public static final Codec<Size> CODEC = StringRepresentable.fromEnum(Size::values);
+        public static final StringRepresentable.EnumCodec<Size> CODEC = StringRepresentable.fromEnum(Size::values);
 
         /** Whether it starts with the layout's hall (its {@code centre} slot). */
         final boolean hall;
