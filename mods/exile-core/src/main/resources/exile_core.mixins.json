@@ -153,6 +153,10 @@
     "nature.TemptGoalAccess",
     "nature.TemptGoalMixin",
     "nature.ZombieAccess",
+    "motion.MoveControlGaitMixin",
+    "motion.PathStraighteningMixin",
+    "motion.StrollHerdMixin",
+    "motion.PanicFlightMixin",
     "RespawnHoldMixin",
     "measure.BucketPartMixin",
     "measure.IngredientPartMixin"
