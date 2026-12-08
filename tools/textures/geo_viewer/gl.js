@@ -22,14 +22,16 @@ const MODEL_FS = `#version 300 es
 precision highp float;
 in vec2 vUv; in float vShade; in float vThreshold; in float vGlow;
 uniform sampler2D uTex; uniform sampler2D uGlow; uniform float uHasGlow; uniform int uPass;
-uniform sampler2D uCrack; uniform float uHasCrack;
+uniform sampler2D uCrack; uniform float uHasCrack; uniform sampler2D uHeat; uniform float uHasHeat;
 out vec4 o;
 void main() {
   vec4 b = texture(uTex, vUv);
   vec4 g = texture(uGlow, vUv) * uHasGlow;
   if (uPass == 0 && b.a < 0.996) discard;
   if (uPass == 1 && (b.a >= 0.996 || b.a < 0.004)) discard;
-  o = vec4(mix(b.rgb * vShade, g.rgb, g.a * vGlow), b.a);
+  // The heat sheet (HeatSheet) full bright over the skin, then the glowmask, each as strongly as the bone glows.
+  vec4 h = texture(uHeat, vUv) * uHasHeat;
+  o = vec4(mix(mix(b.rgb * vShade, h.rgb, h.a * vGlow), g.rgb, g.a * vGlow), b.a);
   // A damage texel shows once its alpha reaches the bone's threshold; its newest texels glint (blood red where wet,
   // never on the dark fringe), molten ones glow. Flags: blue's lowest bit glows, green's is wet, red's is quiet.
   vec4 c = texture(uCrack, vUv) * uHasCrack;
@@ -110,8 +112,10 @@ export class Renderer {
     this.tex = this.texture(null);
     this.glow = this.texture(null);
     this.crack = this.texture(null);
+    this.heat = this.texture(null);
     this.hasGlow = 0;
     this.hasCrack = 0;
+    this.hasHeat = 0;
   }
 
   texture(bitmap) {
@@ -126,13 +130,15 @@ export class Renderer {
     return t;
   }
 
-  /** The skin, its glowmask and its crack map (either may be null). */
-  setTextures(base, glow, crack = null) {
+  /** The skin, its glowmask, its crack map and its heat sheet (any but the skin may be null). */
+  setTextures(base, glow, crack = null, heat = null) {
     this.tex = this.texture(base);
     this.glow = this.texture(glow);
     this.crack = this.texture(crack);
+    this.heat = this.texture(heat);
     this.hasGlow = glow ? 1 : 0;
     this.hasCrack = crack ? 1 : 0;
+    this.hasHeat = heat ? 1 : 0;
   }
 
   resize() {
@@ -206,6 +212,10 @@ export class Renderer {
     gl.bindTexture(gl.TEXTURE_2D, this.crack);
     gl.uniform1i(gl.getUniformLocation(p, 'uCrack'), 2);
     gl.uniform1f(gl.getUniformLocation(p, 'uHasCrack'), this.hasCrack);
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, this.heat);
+    gl.uniform1i(gl.getUniformLocation(p, 'uHeat'), 3);
+    gl.uniform1f(gl.getUniformLocation(p, 'uHasHeat'), this.hasHeat);
     for (const [key, name, data, size] of [['pos', 'aPos', mesh.pos, 3], ['uv', 'aUv', mesh.uv, 2],
       ['normal', 'aNormal', mesh.normal, 3], ['damage', 'aDamage', mesh.damage, 1], ['glow', 'aGlow', mesh.glow, 1]]) {
       const loc = gl.getAttribLocation(p, name);

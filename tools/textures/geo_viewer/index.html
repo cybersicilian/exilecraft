@@ -81,6 +81,8 @@
 
   <h2>State</h2>
   <div class="row"><label>Under a move: <select id="base"></select></label></div>
+  <div class="row" id="heatRow" hidden><label title="The heat meter, 0 to white heat (100): the iron warms from its edges past 30, the crucible and eyes burn from 45% to full">Heat <input id="heat" type="range" min="0" max="100" value="0"> <span id="heatValue">0</span></label>
+    <label><input id="phase3" type="checkbox"> Phase 3 (the crucible's crack)</label></div>
   <div class="row" id="flueRow"><label><input id="drawing" type="checkbox" checked> Flues drawing (unchecked: the court has choked them)</label></div>
   <div class="dim">Broken parts</div>
   <div id="zones"></div>

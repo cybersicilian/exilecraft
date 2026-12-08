@@ -20,7 +20,11 @@ const DEG = 180 / Math.PI;
  * breath); cracks: every zone that cracks on its own, as bosses.py CRACKS lists them (BossParts' zones); seams: bones
  * whose glow follows their swell in a clip, from scale rest (coolest) to full, cooling less with strain
  * (SlagRegentGeoModel.glow); quicken: ambient loops that run at 1 + strain (the breathe controller's speed). Strain is
- * SlagRegentEntity.strain, from the crack panel's boss health: 0 at full health, 1 at half.
+ * SlagRegentEntity.strain, from the crack panel's boss health: 0 at full health, 1 at half. heat: a boss whose glow
+ * follows its heat meter (FoundryKeeperGeoModel.glow, the State panel's Heat slider): iron bones' glow (and their heat
+ * sheet's, HeatSheet) is none below `from` of white heat, full at white heat, eased; molten bones burn from `cold` to
+ * full; a bone with no glow of its own keeps its parent's, and each glow multiplies its parent's, as the game hands
+ * glow down; `seam` shows only in phase 3.
  */
 const MODELS = {
   slag_regent: { transition: 0, zones: ['plate_chest', 'plate_back', 'plate_left', 'plate_right', 'maul', 'ladle'],
@@ -32,13 +36,15 @@ const MODELS = {
     cracks: ['head', 'core', 'plate_chest', 'plate_back', 'plate_left', 'plate_right', 'maul', 'ladle'] },
 };
 const PLAIN = { transition: 0, zones: [], hitboxes: [], flues: [], shutClips: {}, deathClip: 'death', ambient: [],
-  cracks: [], quicken: [], seams: null, reveal: {} };
+  cracks: [], quicken: [], seams: null, reveal: {}, heat: null };
 const range = (prefix, n) => Array.from({ length: n }, (_, i) => `${prefix}${i}`);
 MODELS.gale_orrery = { ...PLAIN, cracks: ['glass', 'bob', 'vane', ...range('segment_', 8), 'planet_a', 'planet_b',
   ...range('gimbal_', 8), ...range('orbit_a_', 4), ...range('orbit_b_', 4)] };
 MODELS.tolling_ring = { ...PLAIN, cracks: [...range('bell_', 8), ...range('hoop_', 8), ...range('spoke_', 4)] };
 MODELS.foundry_keeper = { ...PLAIN, zones: ['cradle', 'left_tongs'], hitboxes: ['mask', 'crucible', 'left_tongs'],
-  cracks: ['head', 'cradle', 'left_tongs'] };
+  cracks: ['head', 'cradle', 'left_tongs'],
+  heat: { iron: ['hips', 'shell', 'left_leg', 'right_leg', 'left_arm', 'right_arm'],
+    molten: ['crucible', 'eyes', 'right_pilot'], cold: 0.45, from: 0.3, seam: 'crucible_seam' } };
 MODELS.splinter_matriarch = { ...PLAIN, zones: ['spire_a', 'spire_b1', 'spire_b2', 'spire_c1', 'spire_c2'],
   hitboxes: ['head', 'thorax', 'abdomen', 'core'], deathClip: 'death',
   cracks: ['core', 'spire_a', 'spire_b1', 'spire_b2', 'spire_c1', 'spire_c2'] };
@@ -73,7 +79,7 @@ const state = {
   clips: new Map(), marks: new Map(), bpm: new Map(), clip: params.get('clip') || '',
   t: 0, clocks: new Map(), playing: true, speed: 1, repeat: true, gameTiming: true, base: 'idle', drawing: true,
   fx: /** @type {Effects|null} */ (null), showFx: true,
-  broken: new Set(), light: 'dusk', showPlayer: true, playerAt: [-60, 40], cam: { yaw: -35, pitch: 18, dist: 300, target: [0, 60, 0] },
+  broken: new Set(), heat: 0, phase3: false, light: 'dusk', showPlayer: true, playerAt: [-60, 40], cam: { yaw: -35, pitch: 18, dist: 300, target: [0, 60, 0] },
 };
 
 async function json(url) {
@@ -107,14 +113,16 @@ async function load(model) {
   const base = await bitmap(`${ASSETS}/textures/entity/${model}.png`);
   const glow = await bitmap(`${ASSETS}/textures/entity/${model}_glowmask.png`).catch(() => null);
   const crackMap = await bitmap(`${ASSETS}/textures/entity/${model}_cracks.png`).catch(() => null);
+  const heatSheet = await bitmap(`${ASSETS}/textures/entity/${model}_heat.png`).catch(() => null);
   const choreo = await json(`${DRAFTS}/${model}.choreo.json`).catch(() => null);
-  renderer.setTextures(base, glow, crackMap);
+  renderer.setTextures(base, glow, crackMap, heatSheet);
   Object.assign(state, { model, geo, clips, cfg: MODELS[model] || PLAIN, marks: new Map(), bpm: new Map() });
   cracks.reset(state.cfg.cracks, !!crackMap);
   for (const [name, c] of Object.entries(choreo?.clips || {})) {
     const beat = c.bpm ? 60 / c.bpm : 1;
     if (c.bpm) state.bpm.set(name, c.bpm);
-    state.marks.set(name, (c.marks || []).map((m) => ({ ...m, t: m.t * beat })));
+    // marks are a list; a clip whose choreography keys something else there (the Keeper's kneel_strike ring) has none
+    state.marks.set(name, (Array.isArray(c.marks) ? c.marks : []).map((m) => ({ ...m, t: m.t * beat })));
   }
   const authored = await json(`${DRAFTS}/${model}.effects.json`).catch(() => null);
   state.fx = new Effects(geo, anim, authored, model, (name, t) => poseAt(clips.get(name), t), state.bpm);
@@ -182,7 +190,8 @@ function frame(t) {
     if (wear < 2 || wear >= 3) hidden.add(`${zone}_crack2`);
     if (wear < 3) hidden.add(`${zone}_stump`);
   }
-  for (const [bone, clips] of Object.entries(state.cfg.reveal)) if (!clips.includes(state.clip)) hidden.add(bone);
+  for (const [bone, clips] of Object.entries(state.cfg.reveal || {})) if (!clips.includes(state.clip)) hidden.add(bone);
+  if (state.cfg.heat && !state.phase3) hidden.add(state.cfg.heat.seam); // the crucible's crack: Dissonant phase only
   state.cfg.flues.forEach((flue) => {
     const open = flap(t);
     if (open < 0.35) hidden.add(`${flue}_lit`);
@@ -228,6 +237,7 @@ function tickClocks(dt) {
 
 /** A bone's glow strength in this pose: a seam's follows its swell (SlagRegentGeoModel.glow), the rest glow fully. */
 function glowOf(pose) {
+  if (state.cfg.heat) return heatGlow(state.cfg.heat);
   const seams = state.cfg.seams;
   if (!seams) return null;
   const cool = 0.25 + 0.5 * strain();
@@ -236,6 +246,21 @@ function glowOf(pose) {
     const scale = pose[bone]?.scale?.[0] ?? 1;
     const swell = Math.min(1, Math.max(0, (scale - seams.rest) / (seams.full - seams.rest)));
     return cool + (1 - cool) * swell;
+  };
+}
+
+/** Each bone's glow at the State panel's heat (FoundryKeeperGeoModel.glow, handed down as BossGeoRenderer does). */
+function heatGlow(h) {
+  const skin = Math.min(1, Math.max(0, (state.heat - h.from) / (1 - h.from)));
+  const own = (bone) => (h.iron.includes(bone) ? skin * skin * (3 - 2 * skin)
+    : h.molten.includes(bone) ? h.cold + (1 - h.cold) * state.heat : -1);
+  return (bone) => {
+    let lit = 1;
+    for (let b = bone; b; b = state.geo?.byName.get(b)?.parent || null) {
+      const g = own(b);
+      if (g >= 0) lit *= g;
+    }
+    return lit;
   };
 }
 
@@ -274,6 +299,7 @@ function buildPanels() {
     if (input.checked) state.broken.add(input.value); else state.broken.delete(input.value);
   }));
   $('flueRow').hidden = !state.cfg.flues.length;
+  $('heatRow').hidden = !state.cfg.heat;
   $('timingRow').hidden = !state.cfg.transition;
 }
 
@@ -384,6 +410,11 @@ function wire() {
   $('gameTiming').addEventListener('change', (e) => { state.gameTiming = /** @type {HTMLInputElement} */ (e.target).checked; });
   $('base').addEventListener('change', (e) => { state.base = /** @type {HTMLSelectElement} */ (e.target).value; });
   $('drawing').addEventListener('change', (e) => { state.drawing = /** @type {HTMLInputElement} */ (e.target).checked; });
+  $('heat').addEventListener('input', (e) => {
+    state.heat = Number(/** @type {HTMLInputElement} */ (e.target).value) / 100;
+    $('heatValue').textContent = `${Math.round(state.heat * 100)}`;
+  });
+  $('phase3').addEventListener('change', (e) => { state.phase3 = /** @type {HTMLInputElement} */ (e.target).checked; });
   $('light').addEventListener('change', (e) => { state.light = /** @type {HTMLSelectElement} */ (e.target).value; });
   $('showPlayer').addEventListener('change', (e) => { state.showPlayer = /** @type {HTMLInputElement} */ (e.target).checked; });
   $('showFx').addEventListener('change', (e) => { state.showFx = /** @type {HTMLInputElement} */ (e.target).checked; });
