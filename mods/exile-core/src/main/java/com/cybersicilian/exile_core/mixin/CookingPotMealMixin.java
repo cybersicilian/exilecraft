@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.mixin;
 
 import com.cybersicilian.exile.rules.Toxins;
+import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.food.GrownWhere;
 import com.cybersicilian.exile_core.food.Vessels;
 import java.util.ArrayList;
@@ -12,6 +13,8 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
@@ -41,6 +44,19 @@ abstract class CookingPotMealMixin extends BlockEntity {
     @Unique
     private Toxins.Load exile$taint = Toxins.Load.NONE;
 
+    /** The contamination load of the same batch, and the meal slot's count before it (#2797). */
+    @Unique
+    private double exile$load;
+    @Unique
+    private int exile$mealBefore;
+
+    /** Hot and clean meals of a kind still share the meal slot (the load pools, #2797) instead of stalling the pot. */
+    @WrapOperation(method = {"canCook", "processCooking"}, require = 0, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/item/ItemStack;isSameItemSameComponents(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"))
+    private boolean exile$sameButLoad(ItemStack a, ItemStack b, Operation<Boolean> same) {
+        return same.call(LandContamination.unloaded(a), LandContamination.unloaded(b));
+    }
+
     @Inject(method = "processCooking", at = @At("HEAD"), require = 0)
     private void exile$readTaint(CallbackInfoReturnable<Boolean> cir) {
         if (level == null || level.isClientSide()) return;
@@ -51,6 +67,8 @@ abstract class CookingPotMealMixin extends BlockEntity {
             if (!s.isEmpty()) one.add(s.copyWithCount(1));
         }
         exile$taint = GrownWhere.total(one);
+        exile$load = LandContamination.total(one);   // and its contamination load (#2797)
+        exile$mealBefore = getMeal().getCount();
     }
 
     @Inject(method = "processCooking", at = @At("RETURN"), require = 0)
@@ -64,6 +82,7 @@ abstract class CookingPotMealMixin extends BlockEntity {
             return;
         }
         GrownWhere.carry(getMeal(), exile$taint, meal.getCount());   // tainted ingredients taint the meal (#2456)
+        LandContamination.carryBatch(getMeal(), exile$load, getMeal().getCount() - exile$mealBefore);   // hot ones load it (#2797)
         Vessels.batchDone(this, meal);
         com.cybersicilian.exile_core.food.CookingPerks.bigPot(this, getMeal(), meal.getCount());   // Big Pot (#2421)
     }

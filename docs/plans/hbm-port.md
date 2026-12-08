@@ -236,7 +236,9 @@ The fallout layer block is cosmetic and inside the scorch ring only, and rain wa
 - *Food* (#2767, built): a crop harvested or an animal killed on a chunk at 1 unit or more drops items carrying a
   twentieth of the chunk's level each (loot modifier `exile_core:hot_harvest`, `contamination/HotHarvest`; the crop's
   seed stays clean unless it is food; hide and wool stay clean). The load is the item component the scraped soil uses,
-  shown in the tooltip, and crafting carries it on (hot wheat into bread). Eating doses radiation sickness at 0.1 per
+  shown in the tooltip, and crafting carries it on (hot wheat into bread); so does cooking (#2797): a furnace or
+  smoker (any built on vanilla's), a campfire, a Farmer's Delight pot, the Cook's table, the crafting stump, board
+  hand work and the pickling crock, the load pooled over the output stack so hot and clean food still share a slot. Eating doses radiation sickness at 0.1 per
   unit, cut by nothing. Livestock standing on hot land are slowed (amplifier 0 from 1 unit, 1 from 10, 2 from 100) and
   a pairing fails by level/100. Numbers are drafts in exile-rules `world/Contamination`.
 

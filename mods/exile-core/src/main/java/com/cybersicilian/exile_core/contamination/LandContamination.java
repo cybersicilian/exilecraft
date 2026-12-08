@@ -135,11 +135,44 @@ public final class LandContamination {
     }
 
     /** Puts what {@code ingredients} carried (one item each) on {@code made}, shared by its count: bread from hot wheat. */
-    static void carryFrom(ItemStack made, Iterable<ItemStack> ingredients) {
+    public static void carryFrom(ItemStack made, Iterable<ItemStack> ingredients) {
         if (made.isEmpty() || load(made) > 0) return;
         double total = 0;
         for (ItemStack in : ingredients) total += load(in);
         if (total > 0) carry(made, total);
+    }
+
+    /**
+     * The load {@code taken} carried in all, each stack by its count: what a cooking station reads as it takes its
+     * ingredients, to put on the dish when it is done ({@link #carryBatch}, #2797).
+     */
+    public static double total(Iterable<ItemStack> taken) {
+        double sum = 0;
+        for (ItemStack s : taken) sum += load(s) * s.getCount();
+        return sum;
+    }
+
+    /**
+     * A batch of {@code made} items carrying {@code total} in all has just joined {@code stack} (already grown by it):
+     * the stack's whole load is pooled evenly over its items, so a hot potato baked onto clean ones shares its load and
+     * the output never splits by load (#2797). Under {@link Contamination#FLOOR} an item is clean.
+     */
+    public static void carryBatch(ItemStack stack, double total, int made) {
+        if (stack.isEmpty() || made <= 0 || (total <= 0 && load(stack) <= 0)) return;
+        double all = load(stack) * Math.max(0, stack.getCount() - made) + total;
+        stack.remove(ContaminationRegistry.LOAD.get());
+        carry(stack, all);
+    }
+
+    /**
+     * {@code stack} without its load, for a station's "same as my output?" check (a copy when it carries one): hot and
+     * clean food of a kind still stack in a furnace or pot, which pools the load ({@link #carryBatch}) (#2797).
+     */
+    public static ItemStack unloaded(ItemStack stack) {
+        if (!stack.has(ContaminationRegistry.LOAD.get())) return stack;
+        ItemStack copy = stack.copy();
+        copy.remove(ContaminationRegistry.LOAD.get());
+        return copy;
     }
 
     /**

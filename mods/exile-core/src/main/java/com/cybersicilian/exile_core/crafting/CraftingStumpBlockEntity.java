@@ -499,6 +499,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                     && com.cybersicilian.exile_core.food.FoodStacks.food(out) != null;
             if (dish) com.cybersicilian.exile_core.food.Cooking.dishCooked(player, out, level, null);
             if (dish) com.cybersicilian.exile_core.food.GrownWhere.carry(out, consumed);   // tainted ingredients taint it (#2456)
+            com.cybersicilian.exile_core.contamination.LandContamination.carryFrom(out, consumed);   // hot ones load it (#2797)
             String saving = SkillPassives.materialStat(station.skill());   // Construction: less material per piece
             if (saving != null && !SkillPassives.craftsBack(level, out, consumed)) SkillPassives.spareOne(player, consumed, saving);
             // the stump is a crafting grid too: hints and progression hear what was made here

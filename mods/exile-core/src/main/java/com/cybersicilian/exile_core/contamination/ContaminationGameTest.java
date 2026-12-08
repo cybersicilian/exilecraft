@@ -9,10 +9,14 @@ import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.body.ExposureTable;
 import com.cybersicilian.exile_core.body.ExposureTable.Source;
 import com.cybersicilian.exile_core.body.SicknessSources;
+import com.cybersicilian.exile_core.mixin.AbstractFurnaceAccess;
 import com.mojang.authlib.GameProfile;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -23,17 +27,26 @@ import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * #2524, land contamination: written to a chunk, it halves on its kind's half-life (fallout 8 days, a spill 40), a
@@ -173,6 +186,93 @@ public final class ContaminationGameTest {
             data.clear(chunk);
         }
         helper.succeed();
+    }
+
+    /**
+     * #2797, done when: a hot potato baked in a furnace keeps its load. One smelt at a time through the furnace's own
+     * step (the vanilla furnace is retired and never ticks, so the test calls {@code burn}): the baked potato carries the
+     * potato's load; a clean potato baked onto it shares the slot (no stall) and the load pools, halving; a third, hot,
+     * pools two loads over three potatoes.
+     */
+    @GameTest(template = "empty", batch = "contamination")
+    public static void hotPotatoBakesHot(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        RecipeHolder<?> recipe = level.getRecipeManager()
+                .getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(new ItemStack(Items.POTATO)), level).orElse(null);
+        if (recipe == null) {
+            ExileCore.LOGGER.info("ContaminationGameTest: no potato smelting recipe; the furnace case is skipped");
+            helper.succeed();
+            return;
+        }
+        helper.setBlock(AT, Blocks.FURNACE);
+        if (!(helper.<BlockEntity>getBlockEntity(AT) instanceof AbstractFurnaceBlockEntity furnace)) {
+            helper.fail("no furnace block entity");
+            return;
+        }
+        NonNullList<ItemStack> items = ((AbstractFurnaceAccess) furnace).exile$items();
+        ItemStack hot = hotPotato();
+        ItemStack[] feed = {hot, new ItemStack(Items.POTATO), hot};
+        double[] want = {HOT, HOT / 2, (HOT * 2) / 3};
+        for (int i = 0; i < feed.length; i++) {
+            items.set(0, feed[i].copy());
+            helper.assertTrue(AbstractFurnaceAccess.exile$burn(level.registryAccess(), recipe, items, furnace.getMaxStackSize(), furnace),
+                    "smelt " + (i + 1) + " ran (a loaded output must not stall the furnace)");
+            ItemStack out = items.get(2);
+            helper.assertTrue(out.is(Items.BAKED_POTATO) && out.getCount() == i + 1, "smelt " + (i + 1) + " gave " + out);
+            close(helper, LandContamination.load(out), want[i], "baked potatoes after smelt " + (i + 1));
+        }
+        helper.succeed();
+    }
+
+    /**
+     * #2797, done when: a hot potato cooked in a pot keeps its load. A Farmer's Delight pot over magma cooks a beef stew
+     * from beef, a carrot and a hot potato; the stew carries the potato's load. Passes as skipped without the mod
+     * (run with -PwithFarmersDelight).
+     */
+    @GameTest(template = "empty", batch = "contamination", timeoutTicks = 400)
+    public static void hotPotatoCooksHotInAPot(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("farmersdelight")) {
+            helper.succeed();
+            return;
+        }
+        helper.setBlock(AT.below(), Blocks.MAGMA_BLOCK);
+        helper.setBlock(AT, BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("farmersdelight", "cooking_pot")));
+        BlockEntity pot = helper.getBlockEntity(AT);
+        IItemHandler in = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(AT), Direction.UP);
+        if (pot == null || in == null) {
+            helper.fail("no cooking pot block entity or input handler");
+            return;
+        }
+        for (ItemStack s : new ItemStack[] {new ItemStack(Items.BEEF), new ItemStack(Items.CARROT), hotPotato()}) {
+            for (int i = 0; i < in.getSlots() && !s.isEmpty(); i++) s = in.insertItem(i, s, false);
+            if (!s.isEmpty()) {
+                helper.fail("the pot refused " + s);
+                return;
+            }
+        }
+        helper.succeedWhen(() -> {
+            ItemStack meal = meal(pot);
+            helper.assertTrue(!meal.isEmpty(), "no meal yet");
+            close(helper, LandContamination.load(meal), HOT / meal.getCount(), "the stew keeps the hot potato's load");
+        });
+    }
+
+    /** What the test potatoes carry: a load that survives the 0.01 rounding exactly when halved and pooled. */
+    private static final double HOT = 0.6;
+
+    private static ItemStack hotPotato() {
+        ItemStack potato = new ItemStack(Items.POTATO);
+        LandContamination.carry(potato, HOT);
+        return potato;
+    }
+
+    /** The pot's meal slot, read by name: Exile Core has no compile dependency on Farmer's Delight. */
+    private static ItemStack meal(BlockEntity pot) {
+        try {
+            return (ItemStack) pot.getClass().getMethod("getMeal").invoke(pot);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("the cooking pot has no getMeal", e);
+        }
     }
 
     private static double loadOf(List<ItemStack> drops, Item item) {

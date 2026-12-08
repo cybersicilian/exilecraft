@@ -9345,3 +9345,24 @@ Agent defaults, 2026-12-08 (follow-up of #2755 item 5; `food/larder/KegWork`, `K
    apothecary keep plain `roomFor`.
 4. **Not built or run.** Type-checked with javac against the sources; the GameTest
    `aFullChestStillStoresIntoItsPacketsLine` needs a GameTest run.
+
+## Cooking keeps the load (#2797)
+
+1. **Made from it, carries it.** A cooked item carries what its ingredients carried (`ContaminationRegistry.LOAD`,
+   per item): a furnace, smoker or blast furnace (`FurnaceLoadMixin`, every `AbstractFurnaceBlockEntity`, so other
+   mods' furnaces too; the vanilla ones stay retired), a campfire (`CampfireLoadMixin`), a Farmer's Delight pot
+   (`CookingPotMealMixin`, beside the toxin load), the Cook's table (kept on the block entity while it cooks), the
+   crafting stump, board hand work (`Handwork`) and the pickling crock when it renames (a kept item keeps its own).
+   Not only food: scraped soil smelted keeps its load as crafting does.
+2. **The load pools, it never splits a stack.** A batch joining an output slot spreads the slot's whole load evenly over
+   its items (`LandContamination.carryBatch`), and the furnace's and pot's "same as my output?" checks ignore the load
+   (`LandContamination.unloaded`). Otherwise every harvest's slightly different load would stall the furnace or pot
+   until emptied. Total contamination is conserved; a hot potato baked with clean ones dilutes, which reads as mixing.
+3. **No cooking cleans it.** Heat does not take radioactivity out of food, so no station removes or reduces the total;
+   washing the land is still the cure.
+4. **Left out:** villagers' stump work (`StumpWork`), the Twilight Forest drying rack, Farm & Charm's stove, the
+   stockpot and kegs are not wired (where they make a new stack the load is lost, as the toxin load is). Curing marks
+   the same stack, so its load stays.
+5. **Not built or run.** Type-checked with javac against the sources; the GameTests `hotPotatoBakesHot` (the furnace
+   step called directly, since the vanilla furnace never ticks) and `hotPotatoCooksHotInAPot` (needs
+   -PwithFarmersDelight) need a GameTest run.

@@ -141,6 +141,7 @@ public final class Handwork extends SimpleJsonResourceReloadListener {
             return true;
         }
         ItemStack made = new ItemStack(r.output(), r.count());
+        com.cybersicilian.exile_core.contamination.LandContamination.carryFrom(made, java.util.List.of(on));   // a hot piece stays hot (#2797)
         if (FoodStacks.food(made) != null) Cooking.dishCooked(player, made, level, r.xp());
         else ExileXp.award(player, Skill.COOKING, r.xp());
         ItemStack rest = on.copy();

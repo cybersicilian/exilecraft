@@ -152,7 +152,11 @@ public class PicklingCrockBlockEntity extends BlockEntity implements KeepsState 
         if (to.equals(id)) return in.copy();
         ResourceLocation rl = ResourceLocation.tryParse(to);
         Item target = rl == null ? null : BuiltInRegistries.ITEM.getOptional(rl).orElse(null);
-        return target == null ? in.copy() : new ItemStack(target, in.getCount());
+        if (target == null) return in.copy();
+        ItemStack out = new ItemStack(target, in.getCount());
+        com.cybersicilian.exile_core.contamination.LandContamination.carryBatch(out,
+                com.cybersicilian.exile_core.contamination.LandContamination.total(java.util.List.of(in)), out.getCount());   // hot stays hot (#2797)
+        return out;
     }
 
     /** A new crock state: saved, synced, and the lid on the block state matching it. */

@@ -73,6 +73,8 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     private int cookLevel;
     /** The toxin load of what the dish on the fire was made from (#2456), for the dish when it is served. */
     private com.cybersicilian.exile.rules.Toxins.Load taint = com.cybersicilian.exile.rules.Toxins.Load.NONE;
+    /** The contamination load the dish's ingredients carried, put on it when it is served (#2797). */
+    private double hot;
     /** The character cooking ({@link Characters#id}): only that character, awake, is paid for the dish. */
     @Nullable private UUID cook;
     /** The dish being cooked is a townsperson's: it waits on the table for {@link #take} instead of popping out. */
@@ -257,6 +259,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         take(r, sources, false, who::receive, used::add);
         player.ifPresent(p -> SkillPassives.spareOne(p, used, "cooking.waste"));   // Cooking: less waste
         taint = com.cybersicilian.exile_core.food.GrownWhere.total(used);
+        hot = com.cybersicilian.exile_core.contamination.LandContamination.total(used);
         cooking = r.id();
         ticksLeft = (int) Math.ceil(Kitchen.cookSeconds(r.seconds(), kitchen, ExileFood.CFG) * 20);
         ticksTotal = Math.max(1, ticksLeft);
@@ -291,6 +294,8 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     private void serve(Level level, BlockPos pos, ItemStack dish, WorkshopRecipes.Recipe r) {
         com.cybersicilian.exile_core.food.GrownWhere.carry(dish, taint);   // tainted ingredients taint it (#2456)
         taint = com.cybersicilian.exile.rules.Toxins.Load.NONE;
+        com.cybersicilian.exile_core.contamination.LandContamination.carryBatch(dish, hot, dish.getCount());   // hot ones load it (#2797)
+        hot = 0;
         MachineRecord.add(BlockEntityHost.store(this), 1);   // the panel's Record band (#2556)
         if (level instanceof ServerLevel sl) Cue.made(sl, pos, List.of(dish));   // the dish pops up over the table
         if (forTake) {
@@ -410,6 +415,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
                 tag.putInt("hg", taint.mercury());
                 tag.putInt("as", taint.arsenic());
             }
+            if (hot > 0) tag.putDouble("load", hot);
         }
         if (!ready.isEmpty()) tag.put("ready", ready.save(provider));
     }
@@ -426,6 +432,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         cook = tag.hasUUID("cook") ? tag.getUUID("cook") : null;
         forTake = tag.getBoolean("forTake");
         taint = new com.cybersicilian.exile.rules.Toxins.Load(tag.getInt("hg"), tag.getInt("as"));
+        hot = tag.getDouble("load");
         ready = tag.contains("ready") ? ItemStack.parseOptional(provider, tag.getCompound("ready")) : ItemStack.EMPTY;
     }
 }

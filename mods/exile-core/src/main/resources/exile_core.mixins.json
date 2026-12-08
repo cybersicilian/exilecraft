@@ -102,6 +102,7 @@
     "AbstractArrowAccess",
     "StructureTemplateManagerAccess",
     "RetiredFurnaceMixin",
+    "FurnaceLoadMixin", "AbstractFurnaceAccess", "CampfireLoadMixin",
     "MasonTableStonecutterMixin",
     "SurveyDeskMixin",
     "LoomTableMixin",
