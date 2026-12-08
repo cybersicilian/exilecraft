@@ -49,6 +49,12 @@ public final class ExileMusic {
 
     private ExileMusic() {}
 
+    /**
+     * A track that plays nothing: the layer holding it stops the music under it, and vanilla's, for as long as it is
+     * held (a place gone quiet, such as the Keeper's Hall after the Keeper falls). It has no sound event.
+     */
+    public static final ResourceLocation SILENCE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "music.silence");
+
     /** The sound event of a track in {@code docs/music.md}'s list, by its id ({@code "S03"}). */
     public static ResourceLocation track(String id) {
         return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "music." + id.toLowerCase(java.util.Locale.ROOT));

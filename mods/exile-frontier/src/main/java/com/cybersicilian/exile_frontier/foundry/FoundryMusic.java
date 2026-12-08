@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -21,18 +22,21 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * The Foundry suite ({@code docs/music.md}): each level of the Sunken Foundry has its own piece, pushed as a Place
  * layer while you stand on it, and the Keeper's fight pushes B06 over it as a Boss layer, cut hard when it falls.
+ * Once the Keeper has fallen its hall holds {@link ExileMusic#SILENCE} instead of S05: the hard cut lands in quiet, and
+ * the hall's cooling ({@link KeepersHallCools}) is heard over nothing (#2832).
  * The levels come from what {@link FoundryData} recorded of the build ({@link FoundryBuilder#build}).
  */
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID)
 public final class FoundryMusic {
-    /** The Foundry's levels, each with its track. */
+    /** The Foundry's levels, each with its track; the Keeper's Hall after the Keeper's fall is silent. */
     enum Floor {
-        WAKE_HALL("F02"), STAIR("S03"), KEEPER("S05"), PRISON("S06"), FORGE("S07"), DEEP("S08"), DESCENT("S09");
+        WAKE_HALL("F02"), STAIR("S03"), KEEPER("S05"), COLD_HALL(null), PRISON("S06"), FORGE("S07"), DEEP("S08"),
+        DESCENT("S09");
 
-        final String track;
+        final ResourceLocation track;
 
         Floor(String track) {
-            this.track = track;
+            this.track = track == null ? ExileMusic.SILENCE : ExileMusic.track(track);
         }
     }
 
@@ -56,12 +60,15 @@ public final class FoundryMusic {
         FoundryData town = FoundryData.get(sp.server);
         boolean here = town.foundryBuilt() && sp.level().dimension() == Level.OVERWORLD;
         Floor floor = here ? floorAt(town, sp.serverLevel().getSharedSpawnPos().getY(), sp.blockPosition()) : null;
+        if (floor == Floor.KEEPER && town.hasFlag(FoundryKeeperEntity.FLAG)) {
+            floor = Floor.COLD_HALL; // the Keeper has fallen: its hall goes quiet as it cools
+        }
         Floor was = floor == null ? ON.remove(sp.getUUID()) : ON.put(sp.getUUID(), floor);
         if (floor != was) {
             if (floor == null) {
                 ExileMusic.pop(sp, MusicLayer.PLACE, PLACE);
             } else {
-                ExileMusic.push(sp, MusicLayer.PLACE, PLACE, ExileMusic.track(floor.track));
+                ExileMusic.push(sp, MusicLayer.PLACE, PLACE, floor.track);
             }
         }
         fight(sp, floor, floor == Floor.KEEPER ? keeper(sp) : null);

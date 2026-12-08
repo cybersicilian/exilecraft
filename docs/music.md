@@ -799,7 +799,9 @@ nothing and leaves vanilla's music alone. Gaps, beds, sections from cue sheets a
   code push a Place or Event layer.
 - **The Foundry suite.** Exile Frontier knows the Foundry's levels (`FoundryData`: the Wake Hall, the stair and Archive,
   the Keeper's Hall, each labyrinth layer by its theme, the Descent's room) and pushes a Place layer by the level you
-  stand on: F02, S03, S05, S06, S07 (both forge layers), S08, S09. The Keeper's fight pushes B06 over it.
+  stand on: F02, S03, S05, S06, S07 (both forge layers), S08, S09. The Keeper's fight pushes B06 over it. Once the
+  Keeper has fallen its hall holds silence (`ExileMusic.SILENCE`, a Place track that plays nothing and keeps vanilla's
+  music off) instead of S05, so the hall's cooling is heard alone (#2832).
 - **Bosses (B).** The FrontierBoss primitive's `music` field; its synced PHASE picks the section. The vanilla reworks
   (Warden, Wither, Dragon) push it through their mixins.
 - **Stings and scene cues (F).** The pod respawn, `Resonance.bossFell`, and each scene's timeline.

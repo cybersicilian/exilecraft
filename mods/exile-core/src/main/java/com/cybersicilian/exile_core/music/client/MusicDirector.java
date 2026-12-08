@@ -52,7 +52,7 @@ public final class MusicDirector {
             retry--;
         }
         ExileMusic.Wanted want = SceneClient.scored() ? null : ExileMusic.clientWanted();
-        if (want != null && sounds.getSoundEvent(want.track()) == null) {
+        if (want != null && !silent(want) && sounds.getSoundEvent(want.track()) == null) {
             want = null; // no sound for it yet: leave vanilla's music be
         }
         if (want != null && SceneClient.sounding(want.track())) {
@@ -61,15 +61,17 @@ public final class MusicDirector {
         int asked = ExileMusic.takeClientFade();
         if (want != null && now != null && want.track().equals(now.track())) {
             now = want; // the same track, perhaps on another layer now: keep it going
-            if (!sounds.isActive(playing) && retry == 0) {
+            if (!silent(want) && !sounds.isActive(playing) && retry == 0) {
                 playing = start(sounds, want, 0);
                 retry = RETRY;
             }
             return;
         }
-        if (playing != null) {
-            playing.fadeOut(outgoing(want, asked));
-            leaving.add(playing);
+        if (now != null) {
+            if (playing != null) {
+                playing.fadeOut(outgoing(want, asked));
+                leaving.add(playing);
+            }
             if (want == null && now.layer().breath) {
                 breath = BREATH;
             }
@@ -83,8 +85,13 @@ public final class MusicDirector {
             return;
         }
         mc.getMusicManager().stopPlaying();
-        playing = start(sounds, want, want.layer().fadeIn);
+        playing = silent(want) ? null : start(sounds, want, want.layer().fadeIn);
         now = want;
+    }
+
+    /** Whether {@code want} is {@link ExileMusic#SILENCE}: held like a track, with nothing to play. */
+    private static boolean silent(ExileMusic.Wanted want) {
+        return want.track().equals(ExileMusic.SILENCE);
     }
 
     /** How fast the track now playing goes when {@code want} replaces it (null: nothing does). */
@@ -106,7 +113,7 @@ public final class MusicDirector {
 
     @SubscribeEvent
     static void select(SelectMusicEvent e) {
-        if (playing != null || breath > 0) {
+        if (now != null || breath > 0) { // a held silence keeps vanilla's music off too
             e.setMusic(null);
         }
     }
