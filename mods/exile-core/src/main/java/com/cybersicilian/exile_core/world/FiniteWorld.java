@@ -53,6 +53,8 @@ public final class FiniteWorld {
         com.cybersicilian.exile_core.measure.Measures.init(modBus);
         DrySpawners.init();
         NeverSpawns.init();
+        SpawnRules.init();       // spawn height and weather rules (#2184)
+        Roosts.init();           // a disturbed roost's bats wake and bite (#2184)
         RetiredStations.init();
         NameTagWriting.init();   // a name tag takes a sign's writing (#2481)
         TableSides.init();

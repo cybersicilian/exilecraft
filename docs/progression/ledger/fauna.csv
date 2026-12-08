@@ -124,7 +124,7 @@ alexsmobs,mob:alexsmobs:bison,Bison,mob,0,Found in plains; level band 1,,,,keep,
 alexsmobs,mob:alexsmobs:blobfish,Blobfish,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Psychrolutes marcidus
 alexsmobs,mob:alexsmobs:blue_jay,Blue Jay,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Cyanocitta cristata
 alexsmobs,mob:alexsmobs:bone_serpent,Bone Serpent,mob,5,Found in the nether; level band 500,,,,keep,none,,Scientific name Ossophis ignifluus
-alexsmobs,mob:alexsmobs:bunfungus,Bunfungus,mob,7,Found in mushroom fields; level band 700,,,,keep,none,,Scientific name Fungilepus gigas
+alexsmobs,mob:alexsmobs:bunfungus,Bunfungus,mob,3,Found in the Foxfire Hollows' spore air (#c:is_mushroom below y -24); level band 300,,,,keep,none,,Scientific name Fungilepus gigas
 alexsmobs,mob:alexsmobs:cachalot_whale,Cachalot Whale,mob,3,Found in deep ocean; level band 300,,,,keep,none,,"verb: drops ambergris and its own tooth in code (EntityCachalotWhale.aiStep), the two parts of the echolocator (#1237); Scientific name Physeter macrocephalus"
 alexsmobs,mob:alexsmobs:caiman,Caiman,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Caiman crocodilus
 alexsmobs,mob:alexsmobs:capuchin_monkey,Capuchin Monkey,mob,3,Found in jungle; level band 300,,,,keep,none,,verb: tamed: throws darts at the mobs you strike; Scientific name Cebus capucinus
@@ -168,7 +168,7 @@ alexsmobs,mob:alexsmobs:mimic_octopus,Mimic Octopus,mob,3,Found in ocean; level 
 alexsmobs,mob:alexsmobs:mimicube,Mimicube,mob,8,Found in the end; level band 800,,,,keep,none,,Scientific name Gelatinosus mimeticus
 alexsmobs,mob:alexsmobs:moose,Moose,mob,2,Found in taiga; level band 200,,,,keep,none,,Scientific name Alces alces
 alexsmobs,mob:alexsmobs:mudskipper,Mudskipper,mob,3,Found in mangrove swamp; level band 300,,,,keep,none,,Scientific name Periophthalmus barbarus
-alexsmobs,mob:alexsmobs:mungus,Mungus,mob,7,Found in mushroom fields; level band 700,,,,keep,none,,"verb: spreads its soil: fed a mushroom, turns the ground around it to mycelium or nylium; Scientific name Fungitalpa mungus"
+alexsmobs,mob:alexsmobs:mungus,Mungus,mob,3,Found in the Foxfire Hollows' spore air (#c:is_mushroom below y -24); level band 300,,,,keep,none,,"verb: spreads its soil: fed a mushroom, turns the ground around it to mycelium or nylium; Scientific name Fungitalpa mungus"
 alexsmobs,mob:alexsmobs:murmur,Murmur,mob,3,Found in cave; level band 300,,,,keep,none,,Scientific name Phantasma susurrans
 alexsmobs,mob:alexsmobs:orca,Orca,mob,3,Found in ocean; level band 300,,,,keep,none,,verb: buff: Orca's Might to players swimming beside it; Scientific name Orcinus orca
 alexsmobs,mob:alexsmobs:platypus,Platypus,mob,1,Found in river; level band 100,,,,keep,none,,Scientific name Ornithorhynchus anatinus
@@ -229,7 +229,7 @@ endermanoverhaul,mob:endermanoverhaul:end_enderman,End Enderman,mob,8,Found in e
 endermanoverhaul,mob:endermanoverhaul:end_islands_enderman,End Islands Enderman,mob,8,Found in end islands spawns; level band 800,,,,keep,none,,Scientific name Transitor longipes insularis
 endermanoverhaul,mob:endermanoverhaul:flower_fields_enderman,Flower Fields Enderman,mob,0,Found in flower fields spawns; level band 1,,,,keep,none,,Scientific name Transitor longipes floralis
 endermanoverhaul,mob:endermanoverhaul:ice_spikes_enderman,Ice Spikes Enderman,mob,5,Found in ice spikes spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes glacialis
-endermanoverhaul,mob:endermanoverhaul:mushroom_fields_enderman,Mushroom Fields Enderman,mob,1,Found in mushroom fields spawns; level band 100,,,,keep,none,,Scientific name Transitor longipes fungicola
+endermanoverhaul,mob:endermanoverhaul:mushroom_fields_enderman,Mushroom Fields Enderman,mob,2,Found in the upper Foxfire Hollows (#c:is_mushroom from y -24 up); level band 200,,,,keep,none,,Scientific name Transitor longipes fungicola
 endermanoverhaul,mob:endermanoverhaul:nether_wastes_enderman,Nether Wastes Enderman,mob,5,Found in nether wastes spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes infernalis
 endermanoverhaul,mob:endermanoverhaul:savanna_enderman,Savanna Enderman,mob,1,Found in savanna spawns; level band 100,,,,keep,none,,Scientific name Transitor longipes savannae
 endermanoverhaul,mob:endermanoverhaul:scarab,Scarab,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Scarabaeus transitorius
@@ -655,7 +655,7 @@ spawn,mob:spawn:clam,Clam,mob,0,"Found in beach, ocean, tide pool; level band 1"
 spawn,mob:spawn:coastal_crab,Coastal Crab,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,friendsandfoes:crab (claws extend reach),Duplicate animal; Minuca pugnax. Page kept for eggs and kin
 spawn,mob:spawn:dodo,Dodo,mob,2,Found in dodo island; level band 200,,,,keep,none,,Scientific name Raphus cucullatus
 spawn,mob:spawn:firekeeper,Firekeeper,mob,3,Found in volcanic island; level band 300,,,,keep,none,,Scientific name Pyrocustos torridus
-spawn,mob:spawn:flukeshroom,Flukeshroom,mob,7,Found in mushroom fields; level band 700,,,,keep,none,,Scientific name Dugong dugon fungiferus
+spawn,mob:spawn:flukeshroom,Flukeshroom,mob,3,Found in the Foxfire Hollows' spore-air water (#c:is_mushroom below y -24); level band 300,,,,keep,none,,Scientific name Dugong dugon fungiferus
 spawn,mob:spawn:hamster,Hamster,mob,0,"Found in plains, sunflower plains, meadow; level band 1",,,,keep,none,,"verb: pet: tamed and bred, keeps items in its cheek pouch and runs a hamster wheel into a redstone signal. Caged too; Scientific name Mesocricetus auratus"
 spawn,mob:spawn:herring,Herring,mob,3,"Found in ocean, lukewarm ocean, deep ocean, seagrass meadow; level band 300",,,,keep,none,,Scientific name Clupea harengus
 spawn,mob:spawn:iguana,Iguana,mob,2,"Found in tropical island, volcanic island; level band 200",,,,keep,none,,"verb: husbandry: fed until it trusts one player, bred from iguana eggs, caged (#supplementaries:cage_catchable); Scientific name Iguana iguana"
@@ -737,7 +737,7 @@ mobs_of_mythology,mob:mobs_of_mythology:drake,Drake,mob,3,"Found in badlands, de
 mobs_of_mythology,mob:mobs_of_mythology:kobold,Kobold,mob,1,"Found in wet/overworld, swamp; level band 100",,,,keep,none,,Scientific name Koboldus palustris
 mobs_of_mythology,mob:mobs_of_mythology:kobold_warrior,Kobold Warrior,mob,2,"Found in wet/overworld, swamp; level band 200",,,,keep,none,,Scientific name Koboldus palustris bellator
 mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain and on the Welkin's Sky Isles; level band 200,,,,keep,none,,"verb: mount: a flying horse, tamed and ridden; Scientific name Equus alatus"
-mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Amanita ambulans
+mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,2,Found in the upper Foxfire Hollows (#c:is_mushroom from y -24 up); level band 200,,,,keep,none,,Scientific name Amanita ambulans
 species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 moremobvariants,mechanic:moremobvariants,More Mob Variants,mechanic,0,Vanilla mobs' coats by biome,,,,keep,none,,"Coats and small traits on vanilla mobs (horned sheep in the cold, mossy and sandy skeletons, muddy pigs); no items or entities. Its extra wolf spawns (sparse jungle, savanna plateau, wooded badlands) stand (#592)"
@@ -771,7 +771,7 @@ exile_scp,exile_scp:composer_spawn_egg,Composer Spawn Egg,item,0,Creative only,,
 teallib,teallib:mannequin,Mannequin,item,0,No recipe: Teal Lib's (Spawn's library) test mannequin,,,,hide,none,,Mannequins' mannequin is the pack's (decor)
 alexsmobs,alexsmobs:fish_oil,Fish Oil,item,0,"A glass bottle and four blobfish, in the grid",,,,keep,none,,verb: fed to a bald eagle to tame it (#alexsmobs:bald_eagle_tameables)
 alexsmobs,alexsmobs:ancient_dart,Ancient Dart,item,3,Jungle temple chests and dispensers,,,,keep,none,,"verb: handed to a tamed capuchin monkey, which throws darts at what its owner strikes. Found in jungle temple chests and dispensers (Alex's Mobs' loot modifier)"
-alexsmobs,alexsmobs:mungal_spores,Mungal Spores,item,7,A Mungus sheds them (mushroom fields),,,,keep,none,,"verb: shed by a Mungus the way a hen lays, and fed back to breed it (#alexsmobs:mungus_breedables)"
+alexsmobs,alexsmobs:mungal_spores,Mungal Spores,item,3,A Mungus sheds them (Foxfire Hollows),,,,keep,none,,"verb: shed by a Mungus the way a hen lays, and fed back to breed it (#alexsmobs:mungus_breedables)"
 alexsmobs,alexsmobs:potted_flutter,Potted Flutter,item,3,A flower pot used on a flutter,,,,keep,none,,"verb: a flutter picked up in a flower pot, carried and set down again (its bucket)"
 spawn,spawn:fly_bottle,Bottle of Flies,item,0,A glass bottle used on a swarm of flies,,,,keep,none,,"verb: a bottle of caught flies: thrown, it moves them onto the nearest creature"
 alexsmobs,alexsmobs:halo,Halo,item,0,Not obtainable: a render prop,,,,hide,none,,"Drawn by the gorilla and kangaroo renderers; nothing makes, drops or takes it (purpose audit, #1403)"

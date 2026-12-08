@@ -1,10 +1,10 @@
 {
   "entity": "mobs_of_mythology:sporeling",
   "kind": "critter",
-  "act": 1,
-  "level": 100,
+  "act": 2,
+  "level": 200,
   "habitat": [
-    "#c:is_swamp"
+    "#c:is_mushroom"
   ],
   "drops": "mobs_of_mythology:entities/sporeling",
   "weaknesses": [

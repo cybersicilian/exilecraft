@@ -1,10 +1,10 @@
 {
   "entity": "alexsmobs:bunfungus",
   "kind": "creature",
-  "act": 7,
-  "level": 700,
+  "act": 3,
+  "level": 300,
   "habitat": [
-    "minecraft:mushroom_fields"
+    "#c:is_mushroom"
   ],
   "drops": "alexsmobs:entities/bunfungus",
   "lore": "exile_core.bestiary.alexsmobs.bunfungus.lore",
