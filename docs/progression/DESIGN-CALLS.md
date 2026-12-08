@@ -8839,3 +8839,24 @@ Keep rows 5-7 and 11 of the port plan, in `mods/hbm-ntm/.../cycle/` (LGPL), unbu
 7. **Lanterns are Chipped variants placed by worldgen.** Chipped lanterns are gated to Act 1 at the bench; a town's
    few hung lanterns are found, finite loot, as the mouth's vanilla lantern already is.
 8. **The kit's rooms are not town buildings yet.** Settlers, bunks and growth ignore them for now (#2784).
+
+## Sky critters (2026-12-08, agent defaults, docs/sky-life.md, #2703)
+
+Ian kept catchable sky critters by card (2026-12-07); these are the defaults taken building them.
+
+1. **Exile Wilderness's own mobs, one class.** Beside its insects and birds: `SkyCritter` with two kinds, ambient
+   fliers with no weight. Verb: catch. They drop nothing and feed no recipe; the bestiary page (kind critter) is what
+   makes the net, the critter jar and `#supplementaries:jar_catchable` take them.
+2. **Skyjelly by local day in every Welkin island biome** (`#exile_wilderness:sky_isles`, Gale Isles included), Act 4
+   with the Welkin; it rises on an island's updraft. **Sky moth by local night on minor islands only** (their
+   `spawn_overrides`, ambient), Act 1. The moth's override replaces the ground's ambient list (bats) in the island's
+   box.
+3. **"Drawn to light" is a pull, not a spawn rule.** A moth climbs block light to the brightest lamp near it and
+   circles at light 12. Lanterns on a platform by an island draw that island's moths; a platform far from islands
+   draws none (no overworld-wide moth spawns at y 150+).
+4. **Never off over the void.** Spawn and wander both need ground (an island's top or its hanging rock) within 12
+   blocks above or below.
+5. **Systema names are invented in real families:** *Nephelomedusa diurna* (Scyphozoa, Semaeostomeae,
+   Nephelomedusidae) and *Aerobiston lucipeta* (Lepidoptera, Geometridae).
+6. **Placeholder look until the remodel drafts** (#2785): a box renderer with flat-fill skins, no spawn eggs (like the
+   wild insects).
