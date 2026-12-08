@@ -9475,3 +9475,21 @@ Agent defaults, 2026-12-08 (follow-up of #2768; the four points of #2801 against
    purposeless items. Declined until a consumer is chosen (a reducing agent, e.g. Deville's sodium route to
    aluminium; NaK coolant for the HBM reactors), which is Ian's call; the source recipe lands with it. Until then the
    hazard in play is lithium's (Act 5).
+
+## Generated streets: worn path and cross street (#2808)
+
+Agent defaults, 2026-12-08 (follow-up of #2804).
+
+1. **Worn at generation, not at founding.** The street is worn by its own structure piece (`StreetPiece`) as each
+   chunk it crosses generates, rather than at `SettlementFounding`: founding runs when the start chunk loads, and a
+   56-block street reaches chunks that may not be loaded yet. The piece also carries the lines founding draws as
+   roads; a start saved before #2808 keeps its line on the hall's piece and is drawn from that.
+2. **A trail's rule.** Grass and soil turn to a dirt path, a plant on it is trodden away; sand, stone, mud and water
+   stay as they are (`RoadWorks.wearSegment`'s rule, #2699). No new block: paving lays the cobble over it later.
+   Cavern towns still get no street worn or drawn.
+3. **Hubs only, one cross street, T or cross.** A hub whose street has no lot left opens one cross street square
+   across it at the first point past its last house that clears every building and its doorstep (within 24 of the
+   street's end), up to 28 each way; the street runs on to meet it. Its later houses line it nearest the hall first;
+   the spiral stays the fallback once both are full. Each arm is cut back to its last house (at least 8). Hamlets
+   never fill one street, so they keep one. A third street, or Via Romana-style bends on generated streets, is not
+   done: streets stay straight, as the road district draws them.

@@ -20,8 +20,11 @@ import net.minecraft.world.level.block.Rotation;
  * the origin when the settlement has one; a steading starts from its first homestead instead. A settlement with a hall
  * lays a street (#2804): a {@link Districts#NARROW} road from the hall's door straight out, up to {@link #STREET} long,
  * and each other building takes a lot beside it, nearest the hall first, front to the street, as town growth does
- * ({@link Sites#edges}, {@link Sites#beside}); the street is cut back to its last house and drawn as the town's road
- * when it is founded ({@link SettlementFounding}), for its road gang to pave. A building with no lot by the street
+ * ({@link Sites#edges}, {@link Sites#beside}); the street is cut back to its last house, worn into the ground as a dirt
+ * path at generation ({@link StreetPiece}, #2808) and drawn as the town's road when it is founded
+ * ({@link SettlementFounding}), for its road gang to pave. A hub whose street is full opens a cross street (#2808): a
+ * second narrow road square across it past its last house, {@link #CROSS} each way, and its later buildings line that.
+ * A building with no lot by a street
  * spirals out from the hall over {@link Sites#ring} with a seeded stride, turned to face the hall ({@link Sites#facing}).
  * Every building is kept {@link Sites#MARGIN} clear of the others and off the street, on ground that rises and falls no
  * more than {@link Sites#MAX_LEVEL} and is not under water; its level is the footprint's median height, as town growth
@@ -35,6 +38,8 @@ public final class TownPlan {
     static final int SAMPLES = 3;
     /** How far a street runs from the hall's door at most, and at least once a building stands on it. */
     static final int STREET = 56, MIN_STREET = 8;
+    /** How far a hub's cross street runs each way from where it meets the street, and how far past the street's end it may meet it. */
+    static final int CROSS = 28, CROSS_PAST = 24;
 
     private TownPlan() {
     }
@@ -76,9 +81,22 @@ public final class TownPlan {
         }
     }
 
-    /** A settlement laid out: its lots, the hall first, and its street's line ({x, z} points; empty with none). */
-    public record Plan(List<Lot> lots, List<int[]> street) {
+    /**
+     * A settlement laid out: its lots, the hall first, and its streets' lines ({x, z} points each): the street from the
+     * hall's door first, then a hub's cross street when it has one; empty with none.
+     */
+    public record Plan(List<Lot> lots, List<List<int[]>> streets) {
         static final Plan NONE = new Plan(List.of(), List.of());
+
+        /** The street from the hall's door; empty with none. */
+        public List<int[]> street() {
+            return streets.isEmpty() ? List.of() : streets.get(0);
+        }
+    }
+
+    /** The cells of a street drawn along {@code line} as the founded road will be: {@link Districts#NARROW}, over anything. */
+    static Cells cells(List<int[]> line) {
+        return new Districts().road(line, Districts.NARROW, (x, z) -> true, line.get(0)[0], line.get(0)[1]).orElseThrow().cells;
     }
 
     /** The lots of {@link #layout}. */
@@ -109,7 +127,8 @@ public final class TownPlan {
                 lots.add(lot.get());
                 BlockPos m = lot.get().middle();
                 hall = new int[] {m.getX(), m.getZ()};
-                if (size.hall) street = bp.get().variant(lot.get().variant()).map(hv -> new Street(lot.get(), hv.orientation())).orElse(null);
+                if (size.hall) street = bp.get().variant(lot.get().variant())
+                        .map(hv -> new Street(lot.get(), hv.orientation(), size == Settlements.Size.HUB)).orElse(null);
                 continue;
             }
             Optional<Blueprint.Variant> v = variant(bp.get(), act, rng);
@@ -117,60 +136,143 @@ public final class TownPlan {
             List<Sites.Rect> taken = new ArrayList<>();
             for (Lot l : lots) taken.add(l.rect());
             Optional<Lot> lot = street == null ? Optional.empty() : street.lot(bp.get(), v.get(), slot.tier(), taken, ground);
-            if (lot.isEmpty()) lot = around(bp.get(), v.get(), slot.tier(), hall, taken, street == null ? List.of() : List.of(street.cells), rng, ground);
+            if (lot.isEmpty()) lot = around(bp.get(), v.get(), slot.tier(), hall, taken, street == null ? List.of() : street.roads(), rng, ground);
             lot.ifPresent(lots::add);
         }
-        return new Plan(List.copyOf(lots), street == null ? List.of() : street.line());
+        return new Plan(List.copyOf(lots), street == null ? List.of() : street.lines());
     }
 
     /**
      * A generated settlement's street: a {@link Districts#NARROW} road from the hall's door ({@link Sites#ahead}, a
      * {@link Sites#GAP} doorstep out) straight on for {@link #STREET}, rasterised as a drawn road is, so the lots beside
      * it are the ones the founded road has. Its lots are its two flanks' {@link Sites#edges}, nearest the hall first.
+     * A hub's street, once no lot is left on its flanks, opens a cross street ({@link #open}, #2808) and lines that.
      */
     static final class Street {
         final int side;
         final int[] start;
-        final Cells cells;
+        final int[] hall;
+        /** Whether a full street opens a cross street (a hub's). */
+        final boolean crosses;
+        Cells cells;
         final List<int[]> flanks;
         /** How far along the street its last house stands, once one does. */
         int reach;
         boolean used;
+        /** The cross street once opened: how far along the street it meets it, its cells and flanks. */
+        int junction = -1;
+        Cells cross;
+        List<int[]> crossFlanks = List.of();
+        /** How far each way across from the junction the cross street's last houses stand (lo &le; 0 &le; hi). */
+        int lo, hi;
 
-        Street(Lot hall, int orientation) {
+        Street(Lot hall, int orientation, boolean crosses) {
             side = Sites.faces(orientation, hall.rotation());
             start = Sites.ahead(hall.rect(), side, 1 + Sites.GAP + Districts.NARROW / 2);
-            int[] end = {start[0] + Sites.DX[side] * STREET, start[1] + Sites.DZ[side] * STREET};
-            cells = new Districts().road(List.of(start, end), Districts.NARROW, (x, z) -> true, start[0], start[1]).orElseThrow().cells;
+            this.crosses = crosses;
+            cells = TownPlan.cells(List.of(start, point(STREET)));
             BlockPos m = hall.middle();
-            flanks = Sites.edges(List.of(cells), new int[] {m.getX(), m.getZ()}).stream()
+            this.hall = new int[] {m.getX(), m.getZ()};
+            flanks = Sites.edges(List.of(cells), this.hall).stream()
                     .filter(e -> e[2] != side && e[2] != (side + 2) % 4).toList();
         }
 
-        /** A lot beside the street for the variant, front to it, clear of {@code taken} and level enough; empty when none. */
+        /** The street and the cross street once it is open: what lots keep off. */
+        List<Cells> roads() {
+            return cross == null ? List.of(cells) : List.of(cells, cross);
+        }
+
+        /**
+         * A lot beside the street for the variant, front to it, clear of {@code taken} and level enough; on a hub, once
+         * the street has none left, beside its cross street. Empty when none.
+         */
         Optional<Lot> lot(Blueprint bp, Blueprint.Variant v, VillageGrowth.Tier tier, List<Sites.Rect> taken, Ground ground) {
+            Optional<Lot> lot = lot(flanks, false, bp, v, tier, taken, ground);
+            if (lot.isPresent() || !crosses) return lot;
+            if (cross == null && !open(taken)) return Optional.empty();
+            return lot(crossFlanks, true, bp, v, tier, taken, ground);
+        }
+
+        private Optional<Lot> lot(List<int[]> edges, boolean across, Blueprint bp, Blueprint.Variant v, VillageGrowth.Tier tier,
+                                  List<Sites.Rect> taken, Ground ground) {
             Blueprint.Stage st = v.stage(0).orElseThrow();
-            for (int[] e : flanks) {
+            for (int[] e : edges) {
                 Sites.Beside b = Sites.beside(e, v.orientation(), st.size());
-                if (taken.stream().anyMatch(t -> t.overlaps(b.rect(), Sites.MARGIN + 1)) || Sites.onRoad(b.rect(), List.of(cells))) continue;
+                if (taken.stream().anyMatch(t -> t.overlaps(b.rect(), Sites.MARGIN + 1)) || Sites.onRoad(b.rect(), roads())) continue;
                 Optional<Integer> y = level(b.rect(), ground);
                 if (y.isEmpty()) continue;
-                reach = used ? Math.max(reach, along(e)) : along(e);
-                used = true;
+                if (across) {
+                    lo = Math.min(lo, across(e));
+                    hi = Math.max(hi, across(e));
+                } else {
+                    reach = used ? Math.max(reach, along(e)) : along(e);
+                    used = true;
+                }
                 return Optional.of(new Lot(bp.id(), v.name(), st, new BlockPos(b.rect().x0(), y.get() + st.ground(), b.rect().z0()), b.rotation(), tier));
             }
             return Optional.empty();
+        }
+
+        /**
+         * Opens the cross street: square across the street, {@link #CROSS} each way, at the first point past its last
+         * house where it runs clear of every building and its doorstep; the street runs on to meet it when that is past
+         * its end. False when no such point lies within {@link #CROSS_PAST} of the end.
+         */
+        boolean open(List<Sites.Rect> taken) {
+            for (int at = Math.max(MIN_STREET, reach + 1); at <= STREET + CROSS_PAST; at++) {
+                int[] j = point(at);
+                Cells c = TownPlan.cells(List.of(off(j, -CROSS), off(j, CROSS)));
+                if (taken.stream().anyMatch(t -> Sites.onRoad(new Sites.Rect(t.x0() - Sites.GAP, t.z0() - Sites.GAP,
+                        t.x1() + Sites.GAP, t.z1() + Sites.GAP), List.of(c)))) continue;
+                junction = at;
+                cross = c;
+                if (at > STREET) cells = TownPlan.cells(List.of(start, j));
+                Cells main = cells;
+                crossFlanks = Sites.edges(List.of(main, c), hall).stream()
+                        .filter(e -> !main.contains(e[0], e[1]) && (e[2] == side || e[2] == (side + 2) % 4)).toList();
+                return true;
+            }
+            return false;
         }
 
         int along(int[] cell) {
             return (cell[0] - start[0]) * Sites.DX[side] + (cell[1] - start[1]) * Sites.DZ[side];
         }
 
-        /** The street's line cut back to its last house (at least {@link #MIN_STREET}); empty when no house stands on it. */
-        List<int[]> line() {
-            if (!used) return List.of();
-            int len = Math.max(MIN_STREET, Math.min(STREET, reach));
-            return List.of(start, new int[] {start[0] + Sites.DX[side] * len, start[1] + Sites.DZ[side] * len});
+        /** How far across from the junction a cross street cell is, positive a quarter turn clockwise of the street. */
+        int across(int[] cell) {
+            int[] j = point(junction);
+            int perp = (side + 1) % 4;
+            return (cell[0] - j[0]) * Sites.DX[perp] + (cell[1] - j[1]) * Sites.DZ[perp];
+        }
+
+        /** The point {@code n} along the street from its start. */
+        int[] point(int n) {
+            return new int[] {start[0] + Sites.DX[side] * n, start[1] + Sites.DZ[side] * n};
+        }
+
+        /** The point {@code n} across from {@code j}, positive a quarter turn clockwise of the street. */
+        int[] off(int[] j, int n) {
+            int perp = (side + 1) % 4;
+            return new int[] {j[0] + Sites.DX[perp] * n, j[1] + Sites.DZ[perp] * n};
+        }
+
+        /**
+         * The streets' lines: the street cut back to its last house (at least {@link #MIN_STREET}), or run on to the
+         * cross street; then the cross street cut back to its last house each way (at least {@link #MIN_STREET} on an arm
+         * with one). Empty when no house stands on either.
+         */
+        List<List<int[]>> lines() {
+            boolean crossed = cross != null && (lo < 0 || hi > 0);
+            if (!used && !crossed) return List.of();
+            int len = crossed ? junction : Math.max(MIN_STREET, Math.min(STREET, reach));
+            List<List<int[]>> out = new ArrayList<>();
+            out.add(List.of(start, point(len)));
+            if (crossed) {
+                int[] j = point(junction);
+                out.add(List.of(off(j, lo < 0 ? Math.min(lo, -MIN_STREET) : 0), off(j, hi > 0 ? Math.max(hi, MIN_STREET) : 0)));
+            }
+            return out;
         }
     }
 

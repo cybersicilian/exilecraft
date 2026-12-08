@@ -29,7 +29,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * One building of a settlement laid out at generation ({@link TownPlan.Lot}): its blueprint's first stage, set on
  * ground its piece levels first (earth cut down to the floor over the footprint, hollows under it filled with dirt, as
  * the town's builders would; {@code BuildWork.groundwork}). The hall's piece also carries what the town is founded from
- * (its layout and size, and its street's line, #2804), and sets the Town Ledger on the hall's first sign point. Every chunk lays its own share.
+ * (its layout and size; a start saved before #2808 also its street's line, #2804), and sets the Town Ledger on the hall's first sign point. Every chunk lays its own share.
  */
 public final class SettlementPiece extends StructurePiece {
     /** Earth over the floor cut away up to this far above the building's top. */
@@ -51,15 +51,13 @@ public final class SettlementPiece extends StructurePiece {
     final Settlements.Size settlement;
     /** In a cavern settlement its chamber has levelled and floored the ground already ({@link CavernPiece}). */
     final boolean cavern;
-    /** The street's line as {x, z} pairs flattened, on the first piece only ({@link TownPlan.Plan#street}); empty without one. */
+    /**
+     * The street's line as {x, z} pairs flattened, on the first piece of a start saved before #2808 only; empty on newer
+     * ones, whose streets ride on their {@link StreetPiece}.
+     */
     final int[] street;
 
     SettlementPiece(TownPlan.Lot lot, boolean first, ResourceLocation layout, Settlements.Size settlement, boolean cavern) {
-        this(lot, first, layout, settlement, cavern, List.of());
-    }
-
-    SettlementPiece(TownPlan.Lot lot, boolean first, ResourceLocation layout, Settlements.Size settlement, boolean cavern,
-                    List<int[]> street) {
         super(Settlements.PIECE.get(), 0, box(lot.origin(), lot.rotation(), lot.stage().size(), lot.stage().ground()));
         this.blueprint = lot.blueprint();
         this.variant = lot.variant();
@@ -72,11 +70,7 @@ public final class SettlementPiece extends StructurePiece {
         this.layout = first ? layout.toString() : "";
         this.settlement = settlement;
         this.cavern = cavern;
-        this.street = new int[first ? street.size() * 2 : 0];
-        for (int i = 0; i < this.street.length / 2; i++) {
-            this.street[2 * i] = street.get(i)[0];
-            this.street[2 * i + 1] = street.get(i)[1];
-        }
+        this.street = new int[0];
     }
 
     public SettlementPiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
@@ -185,7 +179,7 @@ public final class SettlementPiece extends StructurePiece {
                 .ifPresent(at -> level.setBlock(at, block.get().defaultBlockState(), 2));
     }
 
-    /** The street's line as {x, z} points; empty on every piece but the first, and on a settlement without one. */
+    /** An older start's street line as {x, z} points; empty on every other piece and on newer starts ({@link StreetPiece}). */
     List<int[]> street() {
         List<int[]> out = new ArrayList<>();
         for (int i = 0; i + 1 < street.length; i += 2) out.add(new int[] {street[i], street[i + 1]});

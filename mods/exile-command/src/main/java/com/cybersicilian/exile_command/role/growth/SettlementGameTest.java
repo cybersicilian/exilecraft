@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile.rules.district.Cells;
-import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile.rules.growth.VillageGrowth;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.google.gson.JsonParser;
@@ -10,15 +9,19 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Settlements laid out at generation (#131): a hub stands its hall first with every first building round it and none
- * overlapping; a hamlet's and a hub's houses line the street from the hall's door, fronts to it (#2804); a steading is
+ * overlapping; a hamlet's and a hub's houses line the street from the hall's door, fronts to it (#2804), a hub's
+ * later ones a cross street, and the street is worn to a path (#2808); a steading is
  * one homestead with beds; nothing is laid out on water. The blueprints and layout are the
  * test's own and the ground is a function, so it needs neither the converted data nor a generated world.
  */
@@ -103,25 +106,91 @@ public final class SettlementGameTest {
                     h.fail(at + "a settlement with a hall and houses lays a street, got " + plan.lots().size() + " lots, " + plan.street().size() + " points");
                     return;
                 }
-                Cells road = new Districts().road(plan.street(), Districts.NARROW, (x, z) -> true, 0, 0).orElseThrow().cells;
+                Cells road = TownPlan.cells(plan.street());
+                List<Cells> roads = plan.streets().stream().map(TownPlan::cells).toList();
                 TownPlan.Lot hall = plan.lots().get(0);
                 if (!road.contains(door(hall)[0], door(hall)[1])) {
                     h.fail(at + "the street should start at the hall's door");
                     return;
                 }
                 for (TownPlan.Lot lot : plan.lots()) {
-                    if (Sites.onRoad(lot.rect(), List.of(road))) {
+                    if (Sites.onRoad(lot.rect(), roads)) {
                         h.fail(at + lot.blueprint() + " stands on the street");
                         return;
                     }
                     int[] d = door(lot);
-                    if (!road.contains(d[0], d[1])) {
+                    if (roads.stream().noneMatch(c -> c.contains(d[0], d[1]))) {
                         h.fail(at + lot.blueprint() + " does not face the street: " + lot.rect() + " " + lot.rotation());
                         return;
                     }
                 }
             }
         }
+        h.succeed();
+    }
+
+    /**
+     * #2808: a hub with more houses than its street holds opens a cross street past the street's last house and lines it,
+     * fronts to it, rather than spiralling them; the street runs on to meet it, and no house stands on either.
+     */
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aHubsLaterHousesLineACrossStreet(GameTestHelper h) {
+        List<VillageGrowth.Slot> slots = new java.util.ArrayList<>();
+        slots.add(new VillageGrowth.Slot("exile_command:test/hall", VillageGrowth.Tier.CENTRE, 0));
+        for (int i = 0; i < 14; i++) slots.add(new VillageGrowth.Slot("exile_command:test/farm", VillageGrowth.Tier.START, i));
+        Blueprints.Layout many = new Blueprints.Layout(ExileCommand.id("test/many"), 1, Set.of("settler"), Set.of(),
+                new VillageGrowth.Layout(slots, Set.of(), 1));
+        for (long seed = 0; seed < 8; seed++) {
+            TownPlan.Plan plan = TownPlan.layout(many, Settlements.Size.HUB, 0, 0, 1, seed, LOOKUP, flat(64, false));
+            String at = "seed " + seed + ": ";
+            if (plan.streets().size() != 2) {
+                h.fail(at + "a hub whose street is full should open a cross street, got " + plan.streets().size() + " streets");
+                return;
+            }
+            Cells main = TownPlan.cells(plan.streets().get(0)), cross = TownPlan.cells(plan.streets().get(1));
+            int[] end = plan.streets().get(0).get(1);
+            if (!cross.contains(end[0], end[1])) h.fail(at + "the street should run on to meet its cross street");
+            int onCross = 0;
+            for (TownPlan.Lot lot : plan.lots()) {
+                if (Sites.onRoad(lot.rect(), List.of(main, cross))) {
+                    h.fail(at + lot.blueprint() + " stands on a street");
+                    return;
+                }
+                int[] d = door(lot);
+                if (cross.contains(d[0], d[1]) && !main.contains(d[0], d[1])) onCross++;
+            }
+            if (onCross < 2) {
+                h.fail(at + "the hub's later houses should line its cross street, " + onCross + " do");
+                return;
+            }
+        }
+        h.succeed();
+    }
+
+    /**
+     * #2808: a generated street is worn into the ground as a dirt path before anyone paves it: grass under it turns to
+     * a path and the plant on it is trodden away; sand under it stays sand, and grass beside it stays grass.
+     */
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aGeneratedStreetIsWornToAPath(GameTestHelper h) {
+        for (int x = 0; x <= 4; x++) {
+            for (int z = 0; z <= 10; z++) {
+                h.setBlock(x, 1, z, Blocks.GRASS_BLOCK);
+                for (int y = 2; y <= 8; y++) h.setBlock(x, y, z, Blocks.AIR);
+            }
+        }
+        h.setBlock(2, 2, 4, Blocks.SHORT_GRASS);
+        h.setBlock(2, 1, 6, Blocks.SAND);
+        BlockPos a = h.absolutePos(new BlockPos(2, 1, 1)), b = h.absolutePos(new BlockPos(2, 1, 9));
+        StreetPiece piece = new StreetPiece(List.of(List.of(new int[] {a.getX(), a.getZ()}, new int[] {b.getX(), b.getZ()})), a.getY());
+        piece.lay(h.getLevel(), piece.getBoundingBox(), Heightmap.Types.MOTION_BLOCKING_NO_LEAVES);
+        h.assertBlockPresent(Blocks.DIRT_PATH, new BlockPos(2, 1, 4));
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(2, 2, 4));
+        h.assertBlockPresent(Blocks.DIRT_PATH, new BlockPos(1, 1, 5));
+        h.assertBlockPresent(Blocks.DIRT_PATH, new BlockPos(3, 1, 5));
+        h.assertBlockPresent(Blocks.SAND, new BlockPos(2, 1, 6));
+        h.assertBlockPresent(Blocks.GRASS_BLOCK, new BlockPos(0, 1, 5));
+        h.assertBlockPresent(Blocks.GRASS_BLOCK, new BlockPos(4, 1, 5));
         h.succeed();
     }
 

@@ -31,6 +31,9 @@ public final class Settlements {
     /** A cavern town's kit: wall rooms and ledges, shelf farms, bridges (#2759). */
     public static final DeferredHolder<StructurePieceType, StructurePieceType> CAVERN_KIT =
             PIECES.register("settlement_cavern_kit", () -> CavernKitPiece::new);
+    /** A generated settlement's streets, worn to a dirt path as they generate (#2808). */
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> STREET =
+            PIECES.register("settlement_street", () -> StreetPiece::new);
 
     private Settlements() {
     }

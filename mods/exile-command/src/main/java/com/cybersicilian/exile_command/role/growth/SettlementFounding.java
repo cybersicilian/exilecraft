@@ -36,8 +36,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * refused where its hall is inside another town's column (#2661). A cavern town also keeps its lamps for the lamp-day
  * and is peopled from the deep species by its site's score ({@link DeepPeoples}, #2662); an Undergarden town has no
  * mouth, its chamber carries the score. A cavern town keeps its kit's cuts, and each floor room of its wall rooms
- * brings a settler to its bed ({@link CavernRooms}, #2784). The street its houses were laid out along ({@link TownPlan},
- * #2804) is drawn as the town's road, for its road gang to pave and growth to line ({@link Sites#roadside}). Without
+ * brings a settler to its bed ({@link CavernRooms}, #2784). The streets its houses were laid out along ({@link TownPlan},
+ * #2804; worn to a path at generation and a hub's cross street, {@link StreetPiece}, #2808) are drawn as the town's
+ * roads, for its road gang to pave and growth to line ({@link Sites#roadside}). Without
  * Commons nothing is founded and the buildings stand empty.
  */
 @EventBusSubscriber(modid = ExileCommand.MODID)
@@ -87,8 +88,10 @@ public final class SettlementFounding {
         List<CavernKitPiece.Cut> kit = new ArrayList<>();
         List<BlockPos> lamps = new ArrayList<>();
         String lead = null;   // the people the kit was cut for (#2759)
+        List<List<int[]>> streets = new ArrayList<>();   // the streets worn at generation (#2808)
         for (StructurePiece p : start.getPieces()) {
             if (p instanceof SettlementPiece sp) pieces.add(sp);
+            else if (p instanceof StreetPiece st) streets.addAll(st.lines());
             else if (p instanceof CavernKitPiece kp) {
                 lead = kp.people;
                 kit.add(kp.cut());
@@ -127,7 +130,8 @@ public final class SettlementFounding {
         if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);
         if (town.size == null || first.settlement.ordinal() > town.size.ordinal()) town.size = first.settlement;   // the road tree (#2699)
         book.setDirty();
-        street(level, first, hall);
+        if (streets.isEmpty()) streets.add(first.street());   // a start saved before #2808 keeps its line on the hall
+        street(level, first, hall, streets);
         List<String> trades = new ArrayList<>();
         List<BlockPos> beds = new ArrayList<>();
         for (SettlementPiece p : pieces) {
@@ -159,14 +163,18 @@ public final class SettlementFounding {
     }
 
     /**
-     * Draws the first piece's street as a road district of the town at the hall, once with the founding. A cavern
-     * town's lane stays undrawn: the road gang paves to the heightmap, which in a cavern is the surface above it.
+     * Draws the settlement's streets (the street, then a hub's cross street, #2808) as road districts of the town at the
+     * hall, once with the founding. A cavern town's lane stays undrawn: the road gang paves to the heightmap, which in a
+     * cavern is the surface above it.
      */
-    static void street(ServerLevel level, SettlementPiece first, BlockPos hall) {
-        List<int[]> line = first.street();
-        if (first.cavern || line.size() < 2) return;
-        CommonsDistricts.of(level, hall).ifPresent(b -> b.districts()
-                .road(line, Districts.NARROW, (x, z) -> true, hall.getX(), hall.getZ())
-                .ifPresent(d -> CommonsDistricts.changed(level)));
+    static void street(ServerLevel level, SettlementPiece first, BlockPos hall, List<List<int[]>> streets) {
+        if (first.cavern) return;
+        CommonsDistricts.of(level, hall).ifPresent(b -> {
+            boolean drawn = false;
+            for (List<int[]> line : streets) {
+                if (line.size() >= 2) drawn |= b.districts().road(line, Districts.NARROW, (x, z) -> true, hall.getX(), hall.getZ()).isPresent();
+            }
+            if (drawn) CommonsDistricts.changed(level);
+        });
     }
 }
