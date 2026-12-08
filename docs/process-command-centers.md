@@ -74,7 +74,7 @@ moving items with `Courier`. Batches saved before the core load at their work st
 | Hub | Host | Act | Processes | Short of the bar | Issue |
 | --- | --- | --- | --- | --- | --- |
 | Lab | Chemist's bench | 0 | lab, flame test | Meets it (GameTests pass; client look on #2489) | [#2670](https://github.com/cybersicilian/exilecraft/issues/2670) (proof of the core) |
-| Kitchen | Cook's Table | 1 | prep table, cooking pot, stove, tea kettle, cook's table | Moves, timing, stages: cook at the real appliances, several dishes | [#2671](https://github.com/cybersicilian/exilecraft/issues/2671) |
+| Kitchen | Cook's Table | 1 | prep table, cooking pot, stove, tea kettle, cook's table | Built (#2671): each dish cooks at a free appliance of its kind in its whole time, the courier carrying out and back, a row per dish; prep-then-pot stages and FD's own pot are [#2856](https://github.com/cybersicilian/exilecraft/issues/2856) | [#2671](https://github.com/cybersicilian/exilecraft/issues/2671) |
 | Cellar | Larder | 1 | keg, fermentation barrel, pickling, larder | Hooks, crocks, kegs and barrels meet it in code (not compiled; see below; kegs and barrels #2731) | [#2672](https://github.com/cybersicilian/exilecraft/issues/2672) |
 | Kiln yard | Built kiln, formed | 1 | clay forming, pit kiln, charcoal pit, kiln | Meets it in code (not compiled; see below) | [#2673](https://github.com/cybersicilian/exilecraft/issues/2673) |
 | Smithy | Trip-hammer forge, formed | 7 | crucible, blast furnace, forge, assembly, salvage, vise | Meets it in code (not compiled; see below) | [#2674](https://github.com/cybersicilian/exilecraft/issues/2674) |

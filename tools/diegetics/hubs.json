@@ -3,8 +3,8 @@
   "hubs": {
     "kitchen": {
       "host": "exile_core:cooks_table", "act": 1, "status": "built",
-      "checks": { "manual": "yes", "pick": "yes", "moves": "no", "timing": "no", "stages": "no" },
-      "gap": "The table cooks the dish itself on its own clock (Kitchen.cookSeconds, faster with more kinds); the appliances are only checked as present; one dish at a time.",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Each dish holds one appliance of its kind and cooks there; the courier carries ingredients out and the dish back. It does not fill Farmer's Delight's own pot inventory (FD's recipes stay by hand), and a prep-then-pot dish spends its whole time at its last kind (#2856).",
       "issue": 2671
     },
     "cellar": {

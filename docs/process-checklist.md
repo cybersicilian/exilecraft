@@ -25,7 +25,7 @@ Goal: Rebrews remembered brews in the room's cauldrons and finishes vials.
 - [ ] 2. With an empty hand, use the bench for your known brews.
 - [ ] 3. Pick one to brew it in the room's cauldrons from the chests.
 - [ ] 4. Holding a brew in your main hand, use the bench to finish the vial.
-- [ ] 5. Use the bench's plate for the board of every cauldron's step; the bench fills empty cauldrons with water and bottles finished brews into the chests.
+- [ ] 5. ?
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## cooks_kitchen

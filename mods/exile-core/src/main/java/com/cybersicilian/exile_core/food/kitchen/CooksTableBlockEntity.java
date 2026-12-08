@@ -63,25 +63,17 @@ import com.cybersicilian.exile_core.workshop.WorkshopRack;
  * inventory, the <i>in</i> crates touching the table and the kitchen's cupboards, spends calories, and when done pops
  * the dish out on top, stamped with the cook's grade, and trains Cooking. A townsperson works it as a station (#1233),
  * like a workshop table: the lid sample of an <i>out</i> crate touching it names the dish, a stroke starts it, and the
- * dish waits on the table, stamped with the grade of the worker's Cooking level, until the worker takes it. Under the
+ * dish waits on the table, stamped with the grade of the worker's Cooking level, until the worker takes it. The table
+ * is the kitchen hub (#2671): each dish cooks at a free appliance of a kind it needs, its courier carrying it out and
+ * back ({@link Dish}), so the kitchen runs a dish per free appliance at once, each in its whole time. Under the
  * top it keeps a {@link Shelf} (#1863), drawn where its things stand and lent to the room as any container.
  */
 public final class CooksTableBlockEntity extends BlockEntity implements KeepsState, RackHost, Workable.Station, Moves, Shows,
         MachineHost.Hosted, Tell, TableShelf.Host {
     public static final int KNIFE = 0;
     @Nullable private ResourceLocation shown;
-    @Nullable private ResourceLocation cooking;
-    private int ticksLeft, ticksTotal;
-    private int grade;
-    private int cookLevel;
-    /** The toxin load of what the dish on the fire was made from (#2456), for the dish when it is served. */
-    private com.cybersicilian.exile.rules.Toxins.Load taint = com.cybersicilian.exile.rules.Toxins.Load.NONE;
-    /** The contamination load the dish's ingredients carried, put on it when it is served (#2797). */
-    private double hot;
-    /** The character cooking ({@link Characters#id}): only that character, awake, is paid for the dish. */
-    @Nullable private UUID cook;
-    /** The dish being cooked is a townsperson's: it waits on the table for {@link #take} instead of popping out. */
-    private boolean forTake;
+    /** The dishes under way, each at its own appliance (the kitchen hub, #2671), oldest first. */
+    private final List<Dish> dishes = new ArrayList<>();
     /** A townsperson's finished dish, stamped, until it is taken. */
     private ItemStack ready = ItemStack.EMPTY;
 
@@ -124,8 +116,12 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     /** The dish on the board now: a waiting one, or the one cooking. */
     private ItemStack board() {
         if (!ready.isEmpty()) return ready;
-        WorkshopRecipes.Recipe r = cooking == null ? null : KitchenRecipes.INSTANCE.get(cooking);
+        WorkshopRecipes.Recipe r = recipe(cooking());
         return r == null ? ItemStack.EMPTY : r.result();
+    }
+
+    @Nullable private static WorkshopRecipes.Recipe recipe(@Nullable ResourceLocation id) {
+        return id == null ? null : KitchenRecipes.INSTANCE.get(id);
     }
 
     @Override
@@ -179,11 +175,16 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     /** The dish on the board: the one a use on the board cooks. */
     @Nullable ResourceLocation boardDish() { return shown; }
 
-    @Nullable ResourceLocation cooking() { return cooking; }
+    /** The oldest dish under way, or null. */
+    @Nullable ResourceLocation cooking() { return dishes.isEmpty() ? null : dishes.get(0).recipe; }
 
-    int ticksLeft() { return ticksLeft; }
+    /** The oldest dish's cooking ticks left. */
+    int ticksLeft() { return dishes.isEmpty() ? 0 : dishes.get(0).cookLeft(); }
 
-    int ticksTotal() { return ticksTotal; }
+    int ticksTotal() { return dishes.isEmpty() ? 1 : dishes.get(0).cookTotal(); }
+
+    /** Every dish under way, oldest first: the kitchen hub's jobs (#2671). */
+    List<Dish> dishes() { return List.copyOf(dishes); }
 
     /** A townsperson's finished dish waiting on the table, or empty. */
     ItemStack ready() { return ready; }
@@ -227,28 +228,24 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     /** Read at rest while a player looks (cue/Tell, #2541): the cooking dial with the dish in its face. */
     @Override
     public @Nullable Tell.Dial dial() {
-        WorkshopRecipes.Recipe r = cooking == null ? null : KitchenRecipes.INSTANCE.get(cooking);
-        return r == null ? null : Tell.Dial.of(Cue.Gauge.PROGRESS, 1.0 - ticksLeft / (double) Math.max(1, ticksTotal),
+        WorkshopRecipes.Recipe r = recipe(cooking());
+        return r == null ? null : Tell.Dial.of(Cue.Gauge.PROGRESS, 1.0 - ticksLeft() / (double) Math.max(1, ticksTotal()),
                 r.result());
     }
 
     @Override
     public List<Tell.Figure> figures() {
-        return cooking == null ? List.of()
-                : List.of(Tell.Figure.of(Tell.Figure.TIME, net.minecraft.world.item.Items.CLOCK, Tell.Figure.time(ticksLeft)));
+        return dishes.isEmpty() ? List.of()
+                : List.of(Tell.Figure.of(Tell.Figure.TIME, net.minecraft.world.item.Items.CLOCK, Tell.Figure.time(ticksLeft())));
     }
 
-    /** Busy cooking (the dial shows), or a townsperson's dish is waiting (the player takes it). */
+    /**
+     * A townsperson's dish is waiting (the player takes it). Dishes under way don't make the table busy: another dish
+     * starts at any free appliance (#2671); {@link #start} shows the oldest dish's dial when none is free.
+     */
     private boolean busy(ServerPlayer player) {
-        if (!ready.isEmpty()) {
-            Worker.of(player).receive(take(Worker.of(player)));
-            return true;
-        }
-        if (cooking == null) return false;
-        // already cooking: the dial runs with the dish in its face
-        WorkshopRecipes.Recipe r = KitchenRecipes.INSTANCE.get(cooking);
-        Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, 1.0 - ticksLeft / (double) Math.max(1, ticksTotal),
-                r == null ? ItemStack.EMPTY : r.result());
+        if (ready.isEmpty()) return false;
+        Worker.of(player).receive(take(Worker.of(player)));
         return true;
     }
 
@@ -261,11 +258,17 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
 
     /** Starts {@code r}; true when it started. A player spends calories and rolls their grade; a townsperson neither. */
     boolean start(Worker who, WorkshopRecipes.Recipe r) {
-        if (cooking != null || !ready.isEmpty()) return false;
+        if (!ready.isEmpty()) return false;
         int cookingLevel = cookingLevel(who);
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);
         if (Kitchen.check(kitchen, r.needs(), r.ring(), cookingLevel) != Workshop.Verdict.OK) {
             who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));   // a station the dish needs is missing, or the grid is too big
+            return false;
+        }
+        Dish.Station station = Dish.pick(r, kitchen, worldPosition, dishes);
+        if (station == null) {   // every appliance it could use is busy: the oldest dish's dial, as before
+            who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, 1.0 - ticksLeft() / (double) Math.max(1, ticksTotal()),
+                    board()));
             return false;
         }
         Optional<ServerPlayer> player = who.asPlayer();
@@ -281,15 +284,13 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         List<ItemStack> used = new ArrayList<>();
         take(r, sources, false, who::receive, used::add);
         player.ifPresent(p -> SkillPassives.spareOne(p, used, "cooking.waste"));   // Cooking: less waste
-        taint = com.cybersicilian.exile_core.food.GrownWhere.total(used);
-        hot = com.cybersicilian.exile_core.contamination.LandContamination.total(used);
-        cooking = r.id();
-        ticksLeft = (int) Math.ceil(Kitchen.cookSeconds(r.seconds(), kitchen, ExileFood.CFG) * 20);
-        ticksTotal = Math.max(1, ticksLeft);
-        grade = player.map(Cooking::rollGrade).orElseGet(() -> Cooking.gradeAt(cookingLevel, level.getRandom()));
-        cookLevel = cookingLevel;
-        cook = Characters.idOf(who.body());
-        forTake = player.isEmpty();
+        // the whole cooking time, as the table kept it alone: the hub adds the courier's walk and takes nothing off
+        int cookTicks = (int) Math.ceil(Kitchen.cookSeconds(r.seconds(), kitchen, ExileFood.CFG) * 20);
+        dishes.add(new Dish(r.id(), station.at(), Dish.job(worldPosition, station.at(), station.kind(), cookTicks),
+                player.map(Cooking::rollGrade).orElseGet(() -> Cooking.gradeAt(cookingLevel, level.getRandom())), cookingLevel,
+                com.cybersicilian.exile_core.food.GrownWhere.total(used),
+                com.cybersicilian.exile_core.contamination.LandContamination.total(used),
+                Characters.idOf(who.body()), player.isEmpty()));
         setChanged();
         level.playSound(null, worldPosition, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6f, 1.0f);
         return true;
@@ -298,37 +299,40 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     // ---- Ticking -------------------------------------------------------------------------------------------
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CooksTableBlockEntity be) {
-        if (be.cooking == null) return;
-        if (be.ticksLeft % 20 == 0 && level instanceof ServerLevel sl) {
-            sl.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 2, 0.2, 0.05, 0.2, 0.01);
-            KitchenPanel.tickPlate(be);   // the plate's clock (#2589)
+        if (be.dishes.isEmpty() || !(level instanceof ServerLevel sl)) return;
+        if (level.getGameTime() % 20 == 0) KitchenPanel.tickPlate(be);   // the plate's clock (#2589)
+        boolean changed = false;
+        for (java.util.Iterator<Dish> it = be.dishes.iterator(); it.hasNext(); ) {
+            Dish d = it.next();
+            WorkshopRecipes.Recipe r = recipe(d.recipe);
+            if (r == null) {   // a dish whose recipe is gone: dropped
+                it.remove();
+                changed = true;
+                continue;
+            }
+            if (!d.tick(sl, pos, icons(r).stream().findFirst().orElse(ItemStack.EMPTY), r.result())) continue;
+            if (d.forTake && !be.ready.isEmpty()) continue;   // a townsperson's dish waits its turn for the board
+            be.serve(level, pos, r.result(), r, d);
+            it.remove();
+            changed = true;
         }
-        if (--be.ticksLeft > 0) return;
-        WorkshopRecipes.Recipe r = KitchenRecipes.INSTANCE.get(be.cooking);
-        if (r != null) be.serve(level, pos, r.result(), r);
-        be.cooking = null;
-        be.cook = null;
-        be.forTake = false;
-        be.ticksLeft = 0;
-        be.setChanged();
+        if (changed) be.setChanged();
     }
 
     /** A finished dish: a townsperson's waits on the table, stamped; a player's pops out and trains Cooking. */
-    private void serve(Level level, BlockPos pos, ItemStack dish, WorkshopRecipes.Recipe r) {
-        com.cybersicilian.exile_core.food.GrownWhere.carry(dish, taint);   // tainted ingredients taint it (#2456)
-        taint = com.cybersicilian.exile.rules.Toxins.Load.NONE;
-        com.cybersicilian.exile_core.contamination.LandContamination.carryBatch(dish, hot, dish.getCount());   // hot ones load it (#2797)
-        hot = 0;
+    private void serve(Level level, BlockPos pos, ItemStack dish, WorkshopRecipes.Recipe r, Dish d) {
+        com.cybersicilian.exile_core.food.GrownWhere.carry(dish, d.taint);   // tainted ingredients taint it (#2456)
+        com.cybersicilian.exile_core.contamination.LandContamination.carryBatch(dish, d.hot, dish.getCount());   // hot ones load it (#2797)
         MachineRecord.add(BlockEntityHost.store(this), 1);   // the panel's Record band (#2556)
         if (level instanceof ServerLevel sl) Cue.made(sl, pos, List.of(dish));   // the dish pops up over the table
-        if (forTake) {
-            ready = FoodStacks.stampCooked(dish, level, grade, cookLevel);
+        if (d.forTake) {
+            ready = FoodStacks.stampCooked(dish, level, d.grade, d.cookLevel);
             if (level instanceof ServerLevel sl) Cue.done(sl, pos);
             return;
         }
-        ServerPlayer player = cook == null || level.getServer() == null ? null : Characters.awake(level.getServer(), cook);
+        ServerPlayer player = d.cook == null || level.getServer() == null ? null : Characters.awake(level.getServer(), d.cook);
         if (player != null) {
-            Cooking.dishCooked(player, dish, level, r.xp(), grade, cookLevel);
+            Cooking.dishCooked(player, dish, level, r.xp(), d.grade, d.cookLevel);
             if (level instanceof ServerLevel sl) Cue.done(sl, pos);
         } else {
             Cooking.dishCooked(null, dish, level, null);   // the cook left or sleeps: the dish still comes out, no XP
@@ -346,19 +350,25 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     }
 
     private boolean startable(WorkshopRecipes.Recipe r, Workshop.Layout kitchen) {
-        return cooking == null && ready.isEmpty() && WorkshopCraft.has(r, KitchenScanner.sources(level, kitchen, null, worldPosition));
+        return ready.isEmpty() && Dish.pick(r, kitchen, worldPosition, dishes) != null
+                && WorkshopCraft.has(r, KitchenScanner.sources(level, kitchen, null, worldPosition));
     }
 
     @Override
     public Step next() {
         if (!ready.isEmpty()) return new Step.Take(ready.copy());
-        if (cooking != null) return new Step.Wait(ticksLeft);
         if (!MachineSettings.running(BlockEntityHost.store(this))) return new Step.Blocked(List.of(worldPosition));   // held from the panel
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);
         Optional<WorkshopRecipes.Recipe> order = order(kitchen);
-        if (order.isEmpty()) return new Step.Blocked(List.of(worldPosition));
-        if (startable(order.get(), kitchen)) return Step.Stroke.bareHanded();   // the stroke starts it
+        if (order.isEmpty()) return dishes.isEmpty() ? new Step.Blocked(List.of(worldPosition)) : waitForDish();
+        if (startable(order.get(), kitchen)) return Step.Stroke.bareHanded();   // the stroke starts it, at a free appliance
+        if (!dishes.isEmpty() && Dish.pick(order.get(), kitchen, worldPosition, dishes) == null) return waitForDish();   // every appliance busy
         return WorkshopCraft.fetch(order.get());
+    }
+
+    /** Waits for the dish nearest done. */
+    private Step waitForDish() {
+        return new Step.Wait(Math.max(1, dishes.stream().mapToInt(d -> d.job.ticksToGo()).min().orElse(1)));
     }
 
     /** Ingredients come from the <i>in</i> crates touching the table, not from the worker's hands. */
@@ -420,25 +430,26 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         return Component.literal(String.join(", ", new java.util.TreeSet<>(kitchen.kinds())));
     }
 
+    /** A dish saved before the kitchen hub (#2671): cooking on the table, with its ticks left. */
+    private Dish oldDish(CompoundTag tag) {
+        int total = Math.max(1, Math.max(tag.getInt("ticks"), tag.getInt("total")));
+        com.cybersicilian.exile.rules.ProcessJob job = com.cybersicilian.exile.rules.ProcessJob.restore(
+                Dish.job(worldPosition, worldPosition, Dish.TABLE, total).stages(), 1, tag.getInt("ticks"), null);
+        return new Dish(ResourceLocation.parse(tag.getString("cooking")), worldPosition, job, tag.getInt("grade"),
+                tag.getInt("cookLevel"), new com.cybersicilian.exile.rules.Toxins.Load(tag.getInt("hg"), tag.getInt("as")),
+                tag.getDouble("load"), tag.hasUUID("cook") ? tag.getUUID("cook") : null, tag.getBoolean("forTake"));
+    }
+
     // ---- Saving --------------------------------------------------------------------------------------------
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         super.saveAdditional(tag, provider);
         if (shown != null) tag.putString("shown", shown.toString());
-        if (cooking != null) {
-            tag.putString("cooking", cooking.toString());
-            tag.putInt("ticks", ticksLeft);
-            tag.putInt("total", ticksTotal);
-            tag.putInt("grade", grade);
-            tag.putInt("cookLevel", cookLevel);
-            if (cook != null) tag.putUUID("cook", cook);
-            if (forTake) tag.putBoolean("forTake", true);
-            if (!taint.clean()) {
-                tag.putInt("hg", taint.mercury());
-                tag.putInt("as", taint.arsenic());
-            }
-            if (hot > 0) tag.putDouble("load", hot);
+        if (!dishes.isEmpty()) {
+            net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
+            for (Dish d : dishes) list.add(d.save());
+            tag.put("dishes", list);
         }
         if (!ready.isEmpty()) tag.put("ready", ready.save(provider));
         shelf.save(tag, provider);
@@ -448,15 +459,12 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         super.loadAdditional(tag, provider);
         shown = tag.contains("shown") ? ResourceLocation.tryParse(tag.getString("shown")) : null;
-        cooking = tag.contains("cooking") ? ResourceLocation.tryParse(tag.getString("cooking")) : null;
-        ticksLeft = tag.getInt("ticks");
-        ticksTotal = Math.max(ticksLeft, tag.getInt("total"));
-        grade = tag.getInt("grade");
-        cookLevel = tag.getInt("cookLevel");
-        cook = tag.hasUUID("cook") ? tag.getUUID("cook") : null;
-        forTake = tag.getBoolean("forTake");
-        taint = new com.cybersicilian.exile.rules.Toxins.Load(tag.getInt("hg"), tag.getInt("as"));
-        hot = tag.getDouble("load");
+        dishes.clear();
+        for (net.minecraft.nbt.Tag t : tag.getList("dishes", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+            Dish d = Dish.load((CompoundTag) t);
+            if (d != null) dishes.add(d);
+        }
+        if (tag.contains("cooking")) dishes.add(oldDish(tag));   // a save from before the hub: the dish on the table itself
         ready = tag.contains("ready") ? ItemStack.parseOptional(provider, tag.getCompound("ready")) : ItemStack.EMPTY;
         shelf.load(tag, provider);
     }

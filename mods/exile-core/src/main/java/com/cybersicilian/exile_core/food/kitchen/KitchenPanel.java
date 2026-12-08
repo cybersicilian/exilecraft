@@ -10,6 +10,9 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile.rules.StageBoard;
+import com.cybersicilian.exile_core.process.hub.HubBoard;
+import net.minecraft.world.level.block.Blocks;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.workshop.WorkshopRecipes;
 import java.util.ArrayList;
@@ -78,9 +81,31 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
         BlockPlates.refresh(be, Optional.of(shown.get().withGauges(now)));
     }
 
-    private MachinePanel.Gauge cookingGauge() {
-        return new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.CLOCK, progress(),
-                be.cooking() == null ? "-" : Tell.Figure.time(be.ticksLeft()), "", KEY + "gauge.cooking");
+    /** The plate's first gauge: the dishes under way, running of all (the kitchen hub, #2671). */
+    private MachinePanel.Gauge cookingGauge() { return HubBoard.gauge(entries()); }
+
+    /** Every dish under way as a hub job. */
+    private List<StageBoard.Entry<Dish>> entries() {
+        return be.dishes().stream().map(d -> new StageBoard.Entry<>(d, d.job)).toList();
+    }
+
+    /** The Jobs band: a row per dish, its stages carry out, cook at its appliance, carry back, serve; a click ghosts the appliance. */
+    @Override
+    public List<MachinePanel.Job> jobs() {
+        return HubBoard.jobs(entries(), new HubBoard.Lookups<Dish>(
+                d -> result(d),
+                d -> d.station,
+                (d, chip) -> switch (chip.kind()) {
+                    case WORK -> new ItemStack(be.getLevel() == null ? Blocks.AIR : be.getLevel().getBlockState(d.station).getBlock());
+                    case CARRY -> KitchenRecipes.INSTANCE.get(d.recipe) == null ? ItemStack.EMPTY
+                            : CooksTableBlockEntity.icons(KitchenRecipes.INSTANCE.get(d.recipe)).stream().findFirst().orElse(ItemStack.EMPTY);
+                    case COLLECT -> result(d);
+                }));
+    }
+
+    private static ItemStack result(Dish d) {
+        WorkshopRecipes.Recipe r = KitchenRecipes.INSTANCE.get(d.recipe);
+        return r == null ? ItemStack.EMPTY : r.result().copy();
     }
 
     @Override
@@ -103,7 +128,7 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
             return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable(KEY + "why.waiting", be.ready().getHoverName()))
                     .pointing(at, be.ready().copy());
         Optional<WorkshopRecipes.Recipe> cooking = recipe(be.cooking());
-        if (cooking.isPresent())
+        if (cooking.isPresent())   // the oldest dish; the Jobs band shows every one
             return MachinePanel.State.of(MachinePanel.Kind.WORKING, Component.translatable(KEY + "why.cooking",
                     cooking.get().result().getHoverName(), Tell.Figure.time(be.ticksLeft())));
         if (!MachineSettings.running(this)) return MachineSettings.stopped(this);
