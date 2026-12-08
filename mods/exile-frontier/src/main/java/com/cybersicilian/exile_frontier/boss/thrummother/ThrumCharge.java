@@ -21,7 +21,8 @@ import org.jetbrains.annotations.Nullable;
  * taken) and flies back to the dance floor. The double charge (phase two) scrapes a second lane while she wheels and
  * runs it too. The charge is a dodge, not an opening: her windows are the dances.
  *
- * <p>Not yet: the honey patch that bleeds from the comb where a lane ends at the wall (the Royal Chamber, #2580).
+ * <p>In the Royal Chamber a lane that ends at the wall bleeds a 3 x 3 honey patch from the comb there, which stays all
+ * fight ({@link ThrumChamber#patch}, #2580); one that ends at a pillar adds nothing.
  */
 final class ThrumCharge {
     static final int WINDUP = 30, TURN = 20;
@@ -120,6 +121,7 @@ final class ThrumCharge {
                     queen.act(Act.CHARGE_TURN);
                     ThrumRig.sound(level, queen.position(), "charge_turn", 1.6F, 0.8F);
                     BossImpact.shake(level, at, 12.0, 0.25F, 6);
+                    queen.chamber().patch(level, to);
                     if (--runs > 0) {
                         Player next = queen.target();
                         if (next != null) lane(level, next.position());

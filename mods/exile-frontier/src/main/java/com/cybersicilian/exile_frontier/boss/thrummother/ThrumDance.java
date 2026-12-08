@@ -26,7 +26,8 @@ import net.minecraft.world.phys.Vec3;
  *
  * <p>Under phase two's curtain (#2581) a dance never lands within {@link #CURTAIN_CLEAR} spokes of where a curtain will
  * be at landing (it turns to the nearest spoke that is clear), and its strike peels a gap in the curtain at its band.
- * In a Hollow world it leans one spoke the way you have dodged twice ({@link ThrumHabits}).
+ * In a Hollow world it leans one spoke the way you have dodged twice ({@link ThrumHabits}). In the Royal Chamber it
+ * never lands in a smoke pot's column, and its bees sting no one standing in smoke (#2580).
  */
 final class ThrumDance {
     static final int SPOKES = 12, BANDS = 4, SHIMMER = 20, LINGER = 40, FLIGHT_TICKS = 10;
@@ -117,7 +118,7 @@ final class ThrumDance {
 
     /**
      * A dance at {@code target}: the spoke under them (leaned by their habit in a Hollow world) and the band they stand
-     * in, turned to the nearest spoke clear of the curtains at landing. False when no spoke is clear: no dance.
+     * in, turned to the nearest spoke clear of the curtains at landing and of smoke. False when none is clear: no dance.
      */
     boolean at(ServerLevel level, Player target) {
         Vec3 c = queen.centre();
@@ -128,7 +129,8 @@ final class ThrumDance {
         int ticks = (two ? 8 : 10) + band * (two ? 6 : 8) + (two ? 10 : 12) + SHIMMER;
         for (int off = 0; off <= SPOKES / 2; off++) {
             for (int s : new int[] {aim + off, aim - off}) {
-                if (!queen.curtains().near(Math.floorMod(s, SPOKES), ticks, CURTAIN_CLEAR)) {
+                if (!queen.curtains().near(Math.floorMod(s, SPOKES), ticks, CURTAIN_CLEAR)
+                        && !queen.chamber().smoke(landing(c, s, band))) {
                     start(level, s, band);
                     return true;
                 }
@@ -198,7 +200,7 @@ final class ThrumDance {
             landedAt = land;
             landedTick = level.getGameTime();
             for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
-                if (inside(p.position(), land) && !queen.director().inGrace(p.getUUID(), level.getGameTime())) {
+                if (inside(p.position(), land) && !calm(p) && !queen.director().inGrace(p.getUUID(), level.getGameTime())) {
                     queen.strike(p, LAND, Vec3.ZERO, 0.0);
                 }
             }
@@ -208,7 +210,7 @@ final class ThrumDance {
             swarm(level, land.add(0, 0.6, 0), 24);
             if ((t - lands()) % 20 == 0) {
                 for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
-                    if (inside(p.position(), land)) queen.strike(p, STAY, Vec3.ZERO, 0.0);
+                    if (inside(p.position(), land) && !calm(p)) queen.strike(p, STAY, Vec3.ZERO, 0.0);
                 }
             }
         }
@@ -236,6 +238,11 @@ final class ThrumDance {
         return at.add(0.0, 1.0 + Math.sin(Math.PI * u) * 2.0, 0.0);
     }
 
+    /** Smoke calms her bees: they sting no one standing in it. */
+    private boolean calm(Player p) {
+        return queen.chamber().smoke(p.position());
+    }
+
     private static boolean inside(Vec3 p, Vec3 land) {
         return Math.hypot(p.x - land.x, p.z - land.z) <= RADIUS && Math.abs(p.y - land.y) < 3.0;
     }
@@ -247,7 +254,7 @@ final class ThrumDance {
     /** Touching the cloud in flight: once a flight per player. */
     private void sting(ServerLevel level, Vec3 at) {
         for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
-            if (p.getBoundingBox().inflate(SWARM_HALF).contains(at) && stung.add(p.getUUID())) {
+            if (p.getBoundingBox().inflate(SWARM_HALF).contains(at) && !calm(p) && stung.add(p.getUUID())) {
                 queen.strike(p, FLIGHT, Vec3.ZERO, 0.0);
             }
         }

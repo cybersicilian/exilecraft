@@ -89,7 +89,8 @@ final class ThrumRig {
             Map.entry("thrum", SoundEvents.BEACON_DEACTIVATE), Map.entry("pipe", SoundEvents.NOTE_BLOCK_FLUTE.value()),
             Map.entry("fan", SoundEvents.ELYTRA_FLYING), Map.entry("swarming", SoundEvents.BEEHIVE_DRIP),
             Map.entry("wake", SoundEvents.BEEHIVE_WORK), Map.entry("death", SoundEvents.BEE_DEATH),
-            Map.entry("curtain", SoundEvents.BEE_LOOP_AGGRESSIVE), Map.entry("honey", SoundEvents.HONEY_BLOCK_SLIDE));
+            Map.entry("curtain", SoundEvents.BEE_LOOP_AGGRESSIVE), Map.entry("honey", SoundEvents.HONEY_BLOCK_SLIDE),
+            Map.entry("uncap", SoundEvents.HONEYCOMB_WAX_ON), Map.entry("royal_comb_wake", SoundEvents.BEEHIVE_WORK));
 
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {
         SoundEvent sound = SOUND.get(name);

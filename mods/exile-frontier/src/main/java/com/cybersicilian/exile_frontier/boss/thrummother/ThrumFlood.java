@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -21,9 +22,10 @@ import net.minecraft.world.phys.Vec3;
  * Honey works as a vanilla honey block does: it slows you to {@link #SLOW} of your speed and you can't jump, and it
  * never hurts. The Fan's wind can't move anyone it holds.
  *
- * <p>It is a state of the dial, not blocks, so a queen woken from an egg floods no one's floor; in the Royal Chamber
- * (#2580) the same cells swap royal wax for honeyed wax. Its hold is two transient attribute modifiers, taken off as
- * you leave it and when she dies or resets.
+ * <p>It is a state of the dial first. In the Royal Chamber (#2580) the same cells swap royal wax for honeyed wax
+ * ({@link ThrumChamber#honey}), and the block itself holds you, as a honey block does; a queen woken from an egg floods
+ * no one's floor, and there its hold is two transient attribute modifiers, taken off as you leave it and when she dies
+ * or resets. Honeyed wax holds anyone on it either way, a charge's patch included ({@link #holds}).
  */
 final class ThrumFlood {
     /** Honey's hold: a honey block's 0.4 of your speed, and no jump. */
@@ -40,17 +42,21 @@ final class ThrumFlood {
         this.queen = queen;
     }
 
-    /** Floods band {@code band} on {@code spoke} (band 3 only its outer half). */
-    void flood(int band, int spoke) {
+    /** Floods band {@code band} on {@code spoke} (band 3 only its outer half); in her chamber, its royal wax turns. */
+    void flood(ServerLevel level, int band, int spoke) {
         flooded[band] |= 1 << Math.floorMod(spoke, ThrumDance.SPOKES);
+        queen.chamber().honey(level, band, spoke);
     }
 
     boolean flooded(int band, int spoke) {
         return (flooded[band] & 1 << Math.floorMod(spoke, ThrumDance.SPOKES)) != 0;
     }
 
-    /** Whether honey holds {@code at}. */
+    /** Whether honey holds {@code at}: honeyed wax underfoot, or a flooded cell of the dial. */
     boolean holds(Vec3 at) {
+        if (queen.level().getBlockState(BlockPos.containing(at.x, at.y - 0.2, at.z)).is(ThrumRegistry.HONEYED_WAX.get())) {
+            return true;
+        }
         Vec3 c = queen.centre();
         double r = Math.hypot(at.x - c.x, at.z - c.z);
         if (r > ThrummotherEntity.WALL || Math.abs(at.y - c.y) > 1.5) return false;
@@ -64,8 +70,9 @@ final class ThrumFlood {
         boolean any = false;
         for (int m : flooded) any |= m != 0;
         if (!any && held.isEmpty()) return;
+        boolean chamber = queen.chamber().on(); // there the honeyed wax holds you itself
         for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
-            boolean in = holds(p.position());
+            boolean in = !chamber && holds(p.position());
             if (in && held.add(p.getUUID())) hold(p, true);
             else if (!in && held.remove(p.getUUID())) hold(p, false);
         }

@@ -24,7 +24,7 @@ import org.jetbrains.annotations.Nullable;
  * <p>Nothing here is random: the same turn, gaps and stand play in every fight. A curtain that has just stood
  * ({@link #raise}) holds still and only pushes, with no damage, until it starts to turn. The state is the queen's
  * (server); each curtain is shown by a {@link ThrumCurtainEntity} at the centre, which every client draws and which
- * carries its drone. Smoke parting it is the Royal Chamber's pots (#2580): {@link #solidAt} is where it will ask.
+ * carries its drone. A lit smoke pot's column parts it (#2580): no bees fill a cell in smoke, a second gap.
  */
 final class ThrumCurtains {
     static final double INNER = 4.0, THICK = 3.0, HEIGHT = 14.0;
@@ -204,7 +204,7 @@ final class ThrumCurtains {
         double d = Math.toRadians(Mth.wrapDegrees(bearing(centre, at) - c.angle));
         if (Math.abs(d) >= Math.PI / 2 || Math.abs(r * Math.sin(d)) > THICK / 2.0) return false;
         int band = ThrumDance.bandOf(centre, at);
-        if (c.peelLeft[band] > 0) return false;
+        if (c.peelLeft[band] > 0 || queen.chamber().smoke(at)) return false;
         return Math.abs(r - mid(c.gapBand)) > GAP_HALF;
     }
 

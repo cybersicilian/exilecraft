@@ -28,7 +28,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * A guard drone, the Thrummother's add (docs/bosses/04-thrummother.md § Adds): piped out of a cracked wall cell, it
  * flies at the nearest player and darts. The dart has a fair tell ({@link #WINDUP} ticks: it rears back and its buzz
  * rises), then a straight {@link #DART_LENGTH}-block line for 8%; then it hovers {@link #OPEN} ticks, open to a hit.
- * One or two blows kill it. It dies with her and drops nothing.
+ * One or two blows kill it. It dies with her and drops nothing. It never darts in her chamber's smoke (#2580).
  */
 public class GuardDroneEntity extends Monster implements GeoEntity {
     static final int WINDUP = 12, DART_TICKS = 8, OPEN = 30;
@@ -97,7 +97,7 @@ public class GuardDroneEntity extends Monster implements GeoEntity {
         }
         Vec3 want = target.position().add(0.0, HOVER, 0.0).subtract(position());
         lookAt(target, 30.0F, 30.0F);
-        if (want.length() <= REACH && hasLineOfSight(target)) {
+        if (want.length() <= REACH && hasLineOfSight(target) && !smoked(level, target)) { // smoke stops their darts
             t = 0;
             dartFrom = position();
             Vec3 aim = target.getEyePosition().subtract(position());
@@ -110,6 +110,12 @@ public class GuardDroneEntity extends Monster implements GeoEntity {
         }
         Vec3 step = want.normalize().scale(CHASE);
         setDeltaMovement(getDeltaMovement().scale(0.5).add(step.scale(0.5)));
+    }
+
+    /** Whether its queen's chamber has smoke round it or its target: no dart into smoke (#2580). */
+    private boolean smoked(ServerLevel level, Player target) {
+        if (queen == null || !(level.getEntity(queen) instanceof ThrummotherEntity q)) return false;
+        return q.chamber().smoke(position()) || q.chamber().smoke(target.position());
     }
 
     /** The tell (reared back, still), the dart along the line it locked, then it hangs there open. */

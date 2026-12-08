@@ -16,6 +16,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Her sequencer (docs/bosses/04-thrummother.md § Attacks, "The sequencer rule"): one telegraphed attack at a time, and
@@ -27,7 +28,8 @@ import net.minecraft.world.phys.Vec3;
  *   {@link #PIPE_EVERY_TWO}.</li>
  * </ul>
  * Under phase two the curtain ({@link ThrumCurtains}) runs at all times: a pipe stalls and reverses it, and the Fan
- * only blows toward the spokes it has just left (#2581). Not yet: smoke pots (#2580).
+ * only blows toward the spokes it has just left (#2581). The Fan's wind puts out the chamber's lit smoke pots in its
+ * cone, and honeyed wax holds anyone on it against the wind (#2580).
  */
 final class ThrumAttacks {
     static final int GAP = 20, PIPE_EVERY = 400, PIPE_EVERY_TWO = 480, PIPE_TICKS = 20;
@@ -96,7 +98,7 @@ final class ThrumAttacks {
                 if (hugged() && sinceThrum >= THRUM_COOLDOWN) thrum(level);
                 else queen.dance().at(level, target);
             }
-            case FAN -> fan(level, target);
+            case FAN -> fan(level, target.position());
         }
     }
 
@@ -187,25 +189,30 @@ final class ThrumAttacks {
      * She plants and spreads her wings flat; dust blows out in a 90-degree cone at {@code target}'s side, or, under the
      * curtain, at the spokes it has just left, so nothing can blow you into it.
      */
-    private void fan(ServerLevel level, Player target) {
+    void fan(ServerLevel level, Vec3 aim) {
         fanT = 0;
-        Vec3 at = queen.curtains().up() ? queen.centre().add(ThrumDance.along(queen.curtains().behind()).scale(8.0))
-                : target.position();
+        Vec3 at = queen.curtains().up() ? queen.centre().add(ThrumDance.along(queen.curtains().behind()).scale(8.0)) : aim;
         fanYaw = Math.toDegrees(Math.atan2(at.z - queen.getZ(), at.x - queen.getX())) - 90.0;
         queen.face(at);
         queen.act(Act.FAN);
         ThrumRig.sound(level, queen.position(), "fan", 2.0F, 0.6F);
     }
 
+    /** The Fan's cone while it runs, else null. */
+    @Nullable GroundArc fanCone() {
+        return fanT < 0 ? null : new GroundArc(queen.position(), (float) fanYaw, 1.0, FAN_REACH, FAN_HALF, ThrumRig.WAX_DUST);
+    }
+
     private void tickFan(ServerLevel level) {
-        if (fanT < 0) return;
-        GroundArc cone = new GroundArc(queen.position(), (float) fanYaw, 1.0, FAN_REACH, FAN_HALF, ThrumRig.WAX_DUST);
+        GroundArc cone = fanCone();
+        if (cone == null) return;
         if (fanT < FAN_TELL) {
             cone.draw(level, fanT / (double) FAN_TELL);
         } else {
+            if (fanT == FAN_TELL) queen.chamber().fan(level, cone); // the wind puts out lit pots in its cone
             for (Player p : queen.players(FAN_REACH)) {
                 if (!cone.contains(p.position()) || shielded(level, p) || p.getBlockStateOn().is(Blocks.HONEY_BLOCK)
-                        || queen.flood().holds(p.position())) {
+                        || queen.flood().holds(p.position())) { // honeyed wax too
                     continue; // honey holds you: the wind stops moving anyone standing in it
                 }
                 Vec3 out = p.position().subtract(queen.position());

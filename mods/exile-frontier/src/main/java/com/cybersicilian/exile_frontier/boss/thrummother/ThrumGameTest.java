@@ -21,9 +21,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * The Thrummother, headless (docs/bosses/04-thrummother.md § GameTests): 1, a dance along spoke b with n buzzes lands
  * its circle on spoke b, {@code 4n - 2} blocks out, exactly {@code 42 + 8n} ticks after its turn; 4, the curtain turns
- * 30 degrees in 40 ticks, reverses on a pipe and opens where a strike peeled (parting at smoke waits for the pots,
- * #2580); 8, a Dissonant queen stands two curtains at 25% and floods band 3, and a Hollow one dances one spoke further
- * the way you dodged twice (the sealed door waits for the chamber, #2580); 9, no player takes two hits of 20% or more
+ * 30 degrees in 40 ticks, reverses on a pipe and opens where a strike peeled (parting at smoke is in
+ * {@link ThrumChamberGameTest}); 8, a Dissonant queen stands two curtains at 25% and floods band 3, and a Hollow one dances one spoke further
+ * the way you dodged twice (its sealed door is in {@link ThrumChamberGameTest}); 9, no player takes two hits of 20% or more
  * within 20 ticks. Each is a batch of its own, its queen woken by hand with nobody near.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
@@ -35,7 +35,7 @@ public final class ThrumGameTest {
     private static final int SPOKE = 4, BUZZES = 3;
 
     /** Her queen at the template's floor, woken by hand; the supplier finds her again each time (a wait retries it). */
-    private static Supplier<ThrummotherEntity> queen(GameTestHelper helper, Vec3 c) {
+    static Supplier<ThrummotherEntity> queen(GameTestHelper helper, Vec3 c) {
         ServerLevel level = helper.getLevel();
         AABB around = new AABB(c, c).inflate(24.0);
         ThrummotherEntity made = FrontierRegistries.THRUMMOTHER.get().create(level);
@@ -51,7 +51,7 @@ public final class ThrumGameTest {
         };
     }
 
-    private static Vec3 floor(GameTestHelper helper) {
+    static Vec3 floor(GameTestHelper helper) {
         return Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 1, 1)));
     }
 

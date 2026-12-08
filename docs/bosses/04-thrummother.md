@@ -9,8 +9,15 @@ and the danced spoke is drawn on the floor. Slice 2 (#2581, 2026-12-07, also unc
 2 spokes clear of it, the Fan aimed behind it; the Swarming's honey round band 4 and the curtain standing on spoke 0
 (`ThrumFlood`, a state of the dial with honey's slow and no jump until the chamber's wax exists); Dissonant's Cluster
 (second curtain, band 3's outer half); Hollow's lean (`ThrumHabits`); the 20-tick big-hit grace; the glow by alpha; and
-GameTests 4, 8 and 9. Still to come: the heat ball and Piping, her own sounds, particles and curtain renderer (issues
-from #2581); smoke, the comb lights' dimming and the sealed door wait for the Royal Chamber (#2580). Model, skin and clips drafted with ChatGPT and `thrummother_clips.py`.
+GameTests 4, 8 and 9. The Royal Chamber (#2580, 2026-12-07, uncompiled): `RoyalChamber` lays the dial, pillars,
+pots, dome lights, the Sealed Royal Comb and the south tunnel, placed rarely in jungle climates by
+`RoyalChamberFeature` (standing alone until the Waxen Hollow, #53); the Uncapping Knife opens the comb, which hums 60
+ticks and lets her out; `ThrumChamber` carries the smoke (dances, stings, darts and the curtain keep out of it; the Fan
+puts pots out), the Swarming's covered lights, honeyed wax (her honey and the charge's wall patches), the soft-wax door
+(Hollow's can't be broken), the arena blocks' no-mining rule and the wax-over of placed blocks; a reset sends her back
+into the comb; GameTests 2, 5 and 6 (`ThrumChamberGameTest`). Block and knife art are vanilla stand-ins. Still to
+come: the heat ball and Piping, her own sounds, particles and curtain renderer (issues from #2581). Model, skin and
+clips drafted with ChatGPT and `thrummother_clips.py`.
 **Signature verb:** read her dance. The spoke she waggles along and the number of buzzes she makes say where the swarm
 will land, a second or more before the landing shows.
 

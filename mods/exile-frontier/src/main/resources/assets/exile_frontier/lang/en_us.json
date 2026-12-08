@@ -1469,5 +1469,14 @@
   "exile_frontier.bestiary.gel_cork.behaviour": "Pops off the Regent's top while a face is open, lands beside it and hops to the opening. A cork sitting on a face lets nobody in through it. Bites whoever touches it. Two sword hits or one full-drawn arrow kill it. When its Regent dies it turns harmless.",
   "entity.exile_frontier.thrum_curtain": "Curtain of Bees",
   "block.exile_frontier.mossback_vine_wall": "Cogvine Tangle",
-  "block.exile_frontier.regent_gel_fill": "Regent's Gel"
+  "block.exile_frontier.regent_gel_fill": "Regent's Gel",
+  "block.exile_frontier.royal_wax": "Royal Wax",
+  "block.exile_frontier.honeyed_wax": "Honeyed Wax",
+  "block.exile_frontier.glow_propolis": "Glowing Propolis",
+  "block.exile_frontier.comb_wall": "Old Comb",
+  "block.exile_frontier.comb_light": "Lit Comb",
+  "block.exile_frontier.soft_wax": "Soft Wax",
+  "block.exile_frontier.sealed_royal_comb": "Sealed Royal Comb",
+  "block.exile_frontier.smoke_pot": "Smoke Pot",
+  "item.exile_frontier.uncapping_knife": "Uncapping Knife"
 }
