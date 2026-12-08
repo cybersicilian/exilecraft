@@ -14,8 +14,8 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * The latex works' panel and plate (#2351): on the plate, the latex waiting in the intake, the batches on the racks
- * and how dry they are. Flow: latex in, sheets out (a click empties the output barrel to the player). Settings are the
+ * The latex works' panel and plate (#2351): on the plate, the latex waiting in the intake, the batches on the racks,
+ * how dry they are and the press's charge (#2618). Flow: latex in, sheets out (a click empties the output barrel to the player). Settings are the
  * shared Run/Hold and redstone rule. Server side.
  */
 final class LatexPanel {
@@ -49,7 +49,9 @@ final class LatexPanel {
                 new MachinePanel.Gauge(Cue.Gauge.FILL, spec.latex(), Math.min(1f, latex / (float) (spec.perSheet() * racks)),
                         Integer.toString(latex), "", KEY + "gauge.latex"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.OAK_FENCE, Math.min(1f, hanging / (float) racks), hanging + "/" + racks, "", KEY + "gauge.racks"),
-                new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.CLOCK, dryness(m), Math.round(dryness(m) * 100) + "%", "", KEY + "gauge.dry"));
+                new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.CLOCK, dryness(m), Math.round(dryness(m) * 100) + "%", "", KEY + "gauge.dry"),
+                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE, LatexWorks.charge(m) / (float) LatexWorks.CAPACITY,
+                        Integer.toString(LatexWorks.charge(m)), KEY + "unit.fe", KEY + "gauge.charge"));
     }
 
     static MachinePanel.State state(FormedMachine m) {
@@ -57,6 +59,8 @@ final class LatexPanel {
         LatexWorks.Spec spec = LatexWorks.Spec.of(m.definition());
         if (m.data().getInt(LatexWorks.HANGING) > 0) {
             if (dryness(m) < 1f) return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("drying"));
+            if (LatexWorks.charge(m) < LatexWorks.feFor(m, spec))
+                return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("power")).pointing(at(m, LatexWorks.POWER), new ItemStack(Items.REDSTONE));
             return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("output_full")).pointing(at(m, LatexWorks.OUTPUT), ItemStack.EMPTY);
         }
         if (latex(m, spec) < spec.perSheet())

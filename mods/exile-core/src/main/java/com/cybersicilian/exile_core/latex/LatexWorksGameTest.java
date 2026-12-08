@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -24,6 +25,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -34,8 +36,9 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 /**
  * The latex works' done criteria (#2351): the line built from its own file forms when its frame is struck with a
  * forming hammer; with no latex it sets nothing; with latex in the intake but no water it waits for water; with both,
- * the tank hangs one batch a rack cell, they dry, and the press puts a plastic sheet a batch into the output barrel;
- * the plate shows the sheets' progress; breaking the frame unforms it and the barrels stand with what they hold.
+ * the tank hangs one batch a rack cell and each latex's bowl comes back into the output barrel (#2618); they dry; with
+ * no charge the press waits, and with FE fed through the power block it puts a plastic sheet a batch into the output
+ * barrel, spending its FE; the plate shows the sheets' progress; breaking the frame unforms it and the barrels stand with what they hold.
  * Steps are run directly, as the clock is the master's. Without the definition, a forming hammer, a frame block, the
  * latex or the sheet the test passes as skipped.
  */
@@ -83,15 +86,28 @@ public final class LatexWorksGameTest {
             h.assertTrue(master.data().getInt(LatexWorks.HANGING) == racks, "one batch a rack cell");
             h.assertTrue(LatexWorks.count(intake, spec.latex()) == 1, "the batches took their latex");
             h.assertTrue(water.getFluidInTank(0).getAmount() == 8000 - spec.waterMb() * racks, "and their water");
+            IItemHandler output = LatexWorks.items(master, level, LatexWorks.OUTPUT);
+            h.assertTrue(output != null && LatexWorks.count(output, spec.container()) == spec.perSheet() * racks, "each latex's bowl comes back");
             h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.DRYING, "wet batches wait");
 
             master.data().putLong(LatexWorks.DRY_AT, level.getGameTime());   // as if the drying time had passed
             MachinePlates.refresh(master);
             Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
             h.assertTrue(plate.isPresent() && plate.get().gauges().get(2).share() >= 1f, "the plate shows them dry");
+            if (spec.fePerSheet() > 0)
+                h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.NO_POWER, "with no charge the press waits");
+            BlockPos powerAt = LatexWorks.cell(master, LatexWorks.POWER).orElseThrow();
+            IEnergyStorage power = level.getCapability(Capabilities.EnergyStorage.BLOCK, powerAt, Direction.NORTH);
+            h.assertTrue(power != null && power.canReceive(), "the power block takes FE");
+            int need = LatexWorks.feFor(master, spec) * racks, fed = 0;
+            while (fed < need) {
+                int took = power.receiveEnergy(LatexWorks.MAX_IN, false);
+                if (took <= 0) break;
+                fed += took;
+            }
             h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.PRESSED, "dry batches are pressed");
-            IItemHandler output = LatexWorks.items(master, level, LatexWorks.OUTPUT);
-            h.assertTrue(output != null && LatexWorks.count(output, spec.sheet()) == racks, "a plastic sheet a batch");
+            h.assertTrue(LatexWorks.count(output, spec.sheet()) == racks, "a plastic sheet a batch");
+            h.assertTrue(LatexWorks.charge(master) == fed - need, "each sheet spent its FE");
             h.assertTrue(master.data().getInt(LatexWorks.HANGING) == 0, "the racks are bare again");
 
             BlockPos outAt = LatexWorks.cell(master, LatexWorks.OUTPUT).orElseThrow();

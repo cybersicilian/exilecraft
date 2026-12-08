@@ -7057,5 +7057,8 @@
   "exile_core.bestiary.iceandfire.dread_queen.behaviour": "Commands its dead with sword and staff.",
   "exile_core.bestiary.goety.redstone_golem.behaviour": "Built from a mould of diamond and stone brick and woken with an Animation Core. It follows, waits or wanders at its master's word, slams the ground and scatters mines; redstone mends it. Wild ones march with illager raids.",
   "exile_core.bestiary.goety.neollager.behaviour": "A villager turned illager by a necromancer's ritual. It serves its master and no longer trades.",
-  "exile_core.bestiary.goety.royal_guard_servant.behaviour": "An illager royal guard raised to serve a necromancer. It keeps to its master's side and fights what its master fights."
+  "exile_core.bestiary.goety.royal_guard_servant.behaviour": "An illager royal guard raised to serve a necromancer. It keeps to its master's side and fights what its master fights.",
+  "exile_core.latex_works.panel.gauge.charge": "Press charge",
+  "exile_core.latex_works.panel.unit.fe": "FE",
+  "exile_core.latex_works.panel.why.power": "The press needs power: feed FE to the copper block behind it"
 }

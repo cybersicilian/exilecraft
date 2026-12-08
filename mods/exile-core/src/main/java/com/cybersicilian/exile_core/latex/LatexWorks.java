@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -22,6 +23,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.InteractionHand;
@@ -51,26 +53,38 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  *       to one batch a rack cell (and the jobs upgrades' share), and hangs them on the racks.</li>
  *   <li><b>Drying racks</b>: the batches dry for {@link Spec#dryTicks}.</li>
  *   <li><b>Press</b>: dry batches are pressed into sheets ({@code oritech:plastic_sheet} by default), one a batch, into
- *       the kept <b>output</b> barrel; a full barrel leaves them hanging.</li>
+ *       the kept <b>output</b> barrel, each spending {@link Spec#fePerSheet} (times the upgrades' draw) from the
+ *       charge; a full barrel or a short charge leaves them hanging.</li>
  * </ol>
+ * Power (#2618): Act 7 runs on electricity, so the press draws FE through the <b>power</b> block behind it (a copper
+ * block: any FE wire or connector feeds it, {@link FormedEnergyFaces}), as the lumber mill does. The racks dry in the
+ * open air and cost nothing. Bowls: latex is tapped into a bowl, so each latex the tank takes gives its bowl back, into
+ * the output barrel, else the intake, else onto the ground by the tank.
  * Latex comes from rubber taps (exile-wilderness, Act 3). Checked every {@link #CYCLE_TICKS}, shortened by speed
- * upgrades. Unformed, the barrels and the tank stand as they were; batches on the racks are lost.
+ * upgrades. Unformed, the barrels and the tank stand as they were; batches on the racks and the charge are lost.
  */
 public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "latex_works");
-    static final String TANK = "tank", WATER = "water", INTAKE = "intake", OUTPUT = "output", RACKS = "racks", PRESS = "press";
+    static final String TANK = "tank", WATER = "water", INTAKE = "intake", OUTPUT = "output", RACKS = "racks", PRESS = "press",
+            POWER = "power";
     static final int CYCLE_TICKS = 100, CHECK_TICKS = 20;
-    static final String NEXT = "next", PERIOD = "period", HANGING = "hanging", DRY_AT = "dry_at", STARTED = "started";
+    static final String NEXT = "next", PERIOD = "period", HANGING = "hanging", DRY_AT = "dry_at", STARTED = "started", CHARGE = "charge";
+    /** FE a sheet costs by default; the charge holds 16 sheets' worth and takes two a tick. */
+    static final int FE_PER_SHEET = 1000, CAPACITY = 16 * FE_PER_SHEET, MAX_IN = 2 * FE_PER_SHEET;
     static final LatexWorks INSTANCE = new LatexWorks();
 
-    /** The definition's {@code properties.latex_works}: the latex, how much of it and of water a sheet takes, how long a batch dries, the sheet. */
-    record Spec(Item latex, int perSheet, int waterMb, int dryTicks, Item sheet) {
+    /**
+     * The definition's {@code properties.latex_works}: the latex, how much of it and of water a sheet takes, how long a
+     * batch dries, the sheet, the FE a sheet costs at the press, and the container the latex was tapped into.
+     */
+    record Spec(Item latex, int perSheet, int waterMb, int dryTicks, Item sheet, int fePerSheet, Item container) {
         static Spec of(ResourceLocation definition) {
             JsonObject j = MultiblockTable.INSTANCE.get(definition)
                     .map(d -> GsonHelper.getAsJsonObject(d.properties(), "latex_works", new JsonObject())).orElseGet(JsonObject::new);
             return new Spec(item(GsonHelper.getAsString(j, "latex", "exile_wilderness:latex")),
                     Math.max(1, GsonHelper.getAsInt(j, "latex_per_sheet", 4)), Math.max(0, GsonHelper.getAsInt(j, "water_mb", 250)),
-                    Math.max(1, GsonHelper.getAsInt(j, "dry_ticks", 1200)), item(GsonHelper.getAsString(j, "sheet", "oritech:plastic_sheet")));
+                    Math.max(1, GsonHelper.getAsInt(j, "dry_ticks", 1200)), item(GsonHelper.getAsString(j, "sheet", "oritech:plastic_sheet")),
+                    Math.max(0, GsonHelper.getAsInt(j, "fe_per_sheet", FE_PER_SHEET)), item(GsonHelper.getAsString(j, "container", "minecraft:bowl")));
         }
 
         private static Item item(String id) {
@@ -79,7 +93,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
         }
     }
 
-    enum Step { HUNG, DRYING, PRESSED, NO_LATEX, NO_WATER, OUTPUT_FULL }
+    enum Step { HUNG, DRYING, PRESSED, NO_LATEX, NO_WATER, OUTPUT_FULL, NO_POWER }
 
     private LatexWorks() {}
 
@@ -89,7 +103,10 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
         private ModEvents() {}
 
         @SubscribeEvent
-        public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+        public static void setup(FMLCommonSetupEvent e) {
+            FormBehaviours.register(ID, INSTANCE);
+            FormedEnergyFaces.register(INSTANCE, (m, level, part) -> POWER.equals(part) ? new FormedEnergyFaces.Charge(m, CHARGE, CAPACITY, MAX_IN) : null);
+        }
     }
 
     // The works has no hand work of its own: clicks fall through to its blocks and its control plate.
@@ -121,13 +138,18 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
         if (hanging > 0) {
             if (level.getGameTime() < m.data().getLong(DRY_AT)) return Step.DRYING;
             IItemHandler out = items(m, level, OUTPUT);
-            int pressed = 0;
+            int pressed = 0, fe = feFor(m, spec);
+            boolean shortCharge = false;
             while (out != null && pressed < hanging
                     && ItemHandlerHelper.insertItemStacked(out, new ItemStack(spec.sheet()), true).isEmpty()) {
+                if (!FormedEnergyFaces.Charge.spend(m, CHARGE, fe)) {
+                    shortCharge = true;
+                    break;
+                }
                 ItemHandlerHelper.insertItemStacked(out, new ItemStack(spec.sheet()), false);
                 pressed++;
             }
-            if (pressed == 0) return Step.OUTPUT_FULL;
+            if (pressed == 0) return shortCharge ? Step.NO_POWER : Step.OUTPUT_FULL;
             m.data().putInt(HANGING, hanging - pressed);
             MachineRecord.add(m, pressed);
             level.playSound(null, cell(m, PRESS).orElse(m.controllerPos()), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4f, 1.4f);
@@ -147,6 +169,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
             }
             if (spec.waterMb() > 0) water.drain(need, IFluidHandler.FluidAction.EXECUTE);
             take(intake, spec.latex(), spec.perSheet());
+            giveBack(m, level, intake, new ItemStack(spec.container(), spec.perSheet()));
             batches++;
         }
         if (batches == 0) return noWater ? Step.NO_WATER : Step.NO_LATEX;
@@ -159,6 +182,25 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
     }
 
     static int rackCells(FormedMachine m) { return m.layout().cellsOf(RACKS).size(); }
+
+    static int charge(FormedMachine m) { return FormedEnergyFaces.Charge.stored(m, CHARGE); }
+
+    /** FE one sheet costs under the machine's upgrades. */
+    static int feFor(FormedMachine m, Spec spec) {
+        return (int) Math.ceil(spec.fePerSheet() * MachinePanels.upgrades(m).stats().draw());
+    }
+
+    /** The tapped latex's bowls go back: into the output barrel, else the intake, else onto the ground by the tank. */
+    private static void giveBack(FormedMachine m, ServerLevel level, IItemHandler intake, ItemStack bowls) {
+        if (bowls.isEmpty()) return;
+        IItemHandler out = items(m, level, OUTPUT);
+        ItemStack left = out == null ? bowls : ItemHandlerHelper.insertItemStacked(out, bowls, false);
+        left = ItemHandlerHelper.insertItemStacked(intake, left, false);
+        if (!left.isEmpty()) {
+            BlockPos at = m.controllerPos().above();
+            Containers.dropItemStack(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, left);
+        }
+    }
 
     static int count(IItemHandler h, Item item) {
         int n = 0;

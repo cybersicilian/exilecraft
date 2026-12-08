@@ -69,3 +69,13 @@ proposal is in `docs/multiblocks.md`. By card:
     anvil, so hand smithing (lay, pick the part, strike, lift) runs unchanged. The Create shaft is the controller, a
     campfire or blaze burner the hearth, and Create's encased fan the bellows (Supplementaries' bellows is cut). The
     arm strikes once per cam turn while a smith stands within 5 blocks, and that smith gets the grade and the XP.
+16. **Latex works: power, bowls, balance** (agents' defaults, #2618; Ian may overrule): Act 7 runs on electricity, so
+    the press draws FE through a copper power block behind it, 1,000 FE a sheet times the upgrades' draw, as the
+    lumber mill does (no rotation: the Create press is the look, not a kinetic part); the racks dry in the open air and
+    cost nothing. Latex stays an item tapped into a bowl, and the bowl comes back: the works returns one a latex (into
+    the output barrel, else the intake), and `exile_wilderness:latex` has the bowl as its crafting remainder. Balance
+    stays at 4 latex and 250 mB water a sheet, 60 s on the racks: Oritech's centrifuge also spends 250 mB water a
+    sheet, but its resin needs naphtha (oil and a refinery) and the two steps cost about 4,500 FE a sheet at 64 FE a
+    tick, at several times the works' rate of four sheets a minute (more with jobs upgrades). The works is the cheap,
+    slow road that rubber plantations pay for in tapping; the refinery is the fast road for those with oil. The racks
+    are still plain fences, as #2351 left them.
