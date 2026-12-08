@@ -243,8 +243,11 @@ The fallout layer block is cosmetic and inside the scorch ring only, and rain wa
   a pairing fails by level/100. Grazing builds a body load (#2798, `contamination/GrazeDose`, an attachment on the
   animal): on hot land it comes halfway to the land's food load in half a day and never past it; off hot land it
   halves every 4 days, reckoned lazily on the unattended clock. Its meat carries the land's load or its own, whichever
-  is more, wherever it dies. Loaded food stacks: stacks differing only by load (clean ones too) merge in the inventory
-  pass (`FoodStacks`) with the load averaged by count. Numbers are drafts in exile-rules `world/Contamination`.
+  is more, wherever it dies. Feeding it its breeding food clean clears one more day for the time since its last
+  feeding (at most twice as fast, fed daily); hot fodder brings it up to the fodder's load. A newborn carries half its
+  parents' average load (#2814). Loaded food stacks: stacks differing only by load (clean ones too) merge in the
+  inventory pass (`FoodStacks`) with the load averaged by count; other loaded items (scraped soil) merge loaded with
+  loaded only (#2814). Numbers are drafts in exile-rules `world/Contamination`.
 
 **Claims and multiplayer.** The pack is played multiplayer, so a nuke must not be a way to wipe a neighbour's work.
 - *Protected ground:* home claims (a bed-claimed house, [houses.md](../houses.md)), outpost deeds, town ground (NPC

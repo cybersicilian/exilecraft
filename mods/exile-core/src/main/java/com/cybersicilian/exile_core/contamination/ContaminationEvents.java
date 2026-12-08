@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -21,6 +22,7 @@ import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -30,7 +32,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * carries the level off), placing that soil above Y 0 spreads it into the chunk it lands in (below Y 0 it is buried),
  * rain and sprinklers wash loaded chunks, and a scraped item's tooltip shows its load. What grows or grazes there
  * carries it ({@link HotHarvest}), into what is crafted from it, and doses whoever eats it; livestock on it slow and
- * breed poorly (#2767).
+ * breed poorly (#2767); clean fodder clears an animal's body load faster and a newborn takes part of its parents' (#2814).
  */
 public final class ContaminationEvents {
     /** Ticks between washes (30 s). */
@@ -91,12 +93,32 @@ public final class ContaminationEvents {
         LandContamination.carryFrom(e.getCrafting(), in);
     }
 
-    /** Livestock on hot land breed poorly: a pairing there fails by {@link Contamination#barren} (#2767). */
+    /**
+     * Livestock on hot land breed poorly: a pairing there fails by {@link Contamination#barren} (#2767). A newborn of
+     * loaded parents carries part of their load ({@link GrazeDose#inherit}, #2814).
+     */
     @SubscribeEvent
     public void onBreed(BabyEntitySpawnEvent e) {
         if (!(e.getParentA().level() instanceof ServerLevel level)) return;
         double chance = Contamination.barren(LandContamination.at(level, e.getParentA().blockPosition()));
-        if (chance > 0 && level.getRandom().nextDouble() < chance) e.setCanceled(true);
+        if (chance > 0 && level.getRandom().nextDouble() < chance) {
+            e.setCanceled(true);
+            return;
+        }
+        if (e.getChild() instanceof Animal child && e.getParentA() instanceof Animal a && e.getParentB() instanceof Animal b)
+            GrazeDose.inherit(child, a, b, LandContamination.now(level));
+    }
+
+    /**
+     * Feeding livestock what it takes (its breeding food, when it will eat: an adult ready to pair, or a young one) clears
+     * its body load faster on clean fodder and loads it on hot fodder (#2814). Read before the animal eats the item.
+     */
+    @SubscribeEvent
+    public void onFeed(PlayerInteractEvent.EntityInteract e) {
+        if (!(e.getLevel() instanceof ServerLevel level) || !(e.getTarget() instanceof Animal a)) return;
+        ItemStack held = e.getItemStack();
+        if (held.isEmpty() || !a.isFood(held)) return;
+        if (a.isBaby() || (a.getAge() == 0 && a.canFallInLove())) GrazeDose.feed(a, held, LandContamination.now(level));
     }
 
     /** Icon and figure: the trefoil and the load each item carries. */

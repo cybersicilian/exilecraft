@@ -323,6 +323,65 @@ public final class ContaminationGameTest {
         helper.succeed();
     }
 
+    /**
+     * #2814, done when: a fed animal clears faster, and a calf of hot parents carries a load. Two cows at 1.0 a day ago:
+     * the one fed clean wheat now carries what two days off the land leave, the unfed one one day's; a second feeding at
+     * once adds nothing; a cow fed hot wheat comes up to the wheat's load. Two cows at 1.0 bred have a calf at 0.5.
+     */
+    @GameTest(template = "empty", batch = "contamination")
+    public static void fedAnimalsClearFasterAndCalvesInherit(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        long now = LandContamination.now(level);
+        Cow fed = helper.spawn(EntityType.COW, AT);
+        Cow unfed = helper.spawn(EntityType.COW, AT.east());
+        GrazeDose.set(fed, 1, now - DAY);
+        GrazeDose.set(unfed, 1, now - DAY);
+        GrazeDose.feed(fed, new ItemStack(Items.WHEAT), now);
+        close(helper, GrazeDose.of(fed, now), Contamination.cleared(1, 2), "a clean feeding: a day more cleared");
+        close(helper, GrazeDose.of(unfed, now), Contamination.cleared(1, 1), "unfed: the day alone");
+        double once = GrazeDose.of(fed, now);
+        GrazeDose.feed(fed, new ItemStack(Items.WHEAT), now);
+        close(helper, GrazeDose.of(fed, now), once, "fed again at once, nothing more");
+        ItemStack hot = new ItemStack(Items.WHEAT);
+        LandContamination.carry(hot, 1.2);
+        GrazeDose.feed(unfed, hot, now);
+        close(helper, GrazeDose.of(unfed, now), 1.2, "hot fodder brings it up to its load");
+
+        Cow ma = helper.spawn(EntityType.COW, AT.south());
+        Cow pa = helper.spawn(EntityType.COW, AT.south().east());
+        GrazeDose.set(ma, 1, now);
+        GrazeDose.set(pa, 1, now);
+        ma.spawnChildFromBreeding(level, pa);
+        Cow calf = helper.getEntities(EntityType.COW).stream().filter(Cow::isBaby).findFirst().orElse(null);
+        helper.assertTrue(calf != null, "the pair bred");
+        close(helper, GrazeDose.of(calf, now), Contamination.inherited(1, 1), "the calf carries half its parents' load");
+        helper.succeed();
+    }
+
+    /** #2814: scraped soil at different loads merges, averaged by count; clean soil keeps its own stack. */
+    @GameTest(template = "empty", batch = "contamination")
+    public static void scrapedSoilStacksAverage(GameTestHelper helper) {
+        ServerPlayer holder = FakePlayerFactory.get(helper.getLevel(), STANDER);
+        Inventory inv = holder.getInventory();
+        inv.clearContent();
+        try {
+            ItemStack hot = new ItemStack(Items.DIRT, 2);
+            LandContamination.carry(hot, 1.2);
+            ItemStack warm = new ItemStack(Items.DIRT, 2);
+            LandContamination.carry(warm, 0.4);
+            inv.setItem(0, hot);
+            inv.setItem(1, warm);
+            inv.setItem(2, new ItemStack(Items.DIRT, 4));
+            FoodStacks.maintain(inv, helper.getLevel());
+            helper.assertTrue(inv.getItem(0).getCount() == 4 && inv.getItem(1).isEmpty(), "two loads merge: " + inv.getItem(0));
+            close(helper, LandContamination.load(inv.getItem(0)), 0.4, "the load averaged");
+            helper.assertTrue(inv.getItem(2).getCount() == 4, "clean soil never dilutes it: " + inv.getItem(2));
+        } finally {
+            inv.clearContent();
+        }
+        helper.succeed();
+    }
+
     private static ItemStack beef(int count, double total) {
         ItemStack s = new ItemStack(Items.BEEF, count);
         if (total > 0) LandContamination.carry(s, total);

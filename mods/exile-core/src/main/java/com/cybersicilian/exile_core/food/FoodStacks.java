@@ -19,7 +19,8 @@ import net.minecraft.world.level.Level;
  * whose components differ, so the inventory pass does the merging instead. Two tainted stacks ({@link GrownWhere})
  * merge keeping the worse toxin load; a tainted stack never merges into a clean one. Stacks that differ by their
  * contamination load ({@code LandContamination.load}, #2798), clean ones too, merge with the load averaged over the
- * items (count-weighted), as a furnace pools it (#2797); a food that never spoils merges by load alone.
+ * items (count-weighted), as a furnace pools it (#2797); a food that never spoils merges by load alone, and so does
+ * any other item carrying a load merges with another loaded stack of it, such as scraped soil (#2814).
  */
 public final class FoodStacks {
     public static final long TICKS_PER_DAY = 24000L;
@@ -99,16 +100,21 @@ public final class FoodStacks {
         merge(items);
     }
 
-    /** Merges stacks of one food that differ only by stamp or load, keeping the older batch day and averaging the load. */
+    /**
+     * Merges stacks of one food that differ only by stamp or load, keeping the older batch day and averaging the load;
+     * any other item (scraped soil) merges only loaded with loaded, averaged the same way, so clean soil never dilutes a
+     * load under the floor (#2814).
+     */
     static void merge(NonNullList<ItemStack> items) {
         for (int i = 0; i < items.size(); i++) {
             ItemStack a = items.get(i);
             if (a.isEmpty() || a.getCount() >= a.getMaxStackSize()) continue;
             FoodStamp sa = a.get(ExileFood.STAMP.get());
-            if (sa == null && food(a) == null) continue;
+            boolean food = sa != null || food(a) != null;
             for (int j = i + 1; j < items.size() && a.getCount() < a.getMaxStackSize(); j++) {
                 ItemStack b = items.get(j);
                 if (b.isEmpty()) continue;
+                if (!food && (a.getItem() != b.getItem() || !(loaded(a) && loaded(b)))) continue;
                 FoodStamp sb = b.get(ExileFood.STAMP.get());
                 if ((sa == null) != (sb == null) || !sameButStamp(a, b)) continue;
                 int move = Math.min(b.getCount(), a.getMaxStackSize() - a.getCount());
@@ -125,6 +131,10 @@ public final class FoodStacks {
                 if (b.isEmpty()) items.set(j, ItemStack.EMPTY);
             }
         }
+    }
+
+    private static boolean loaded(ItemStack s) {
+        return s.has(ContaminationRegistry.LOAD.get());
     }
 
     static boolean sameButStamp(ItemStack a, ItemStack b) {

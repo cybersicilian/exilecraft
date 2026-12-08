@@ -34,6 +34,13 @@ public final class Contamination {
     public static final double GRAZE_HALF_DAYS = 0.5;
     /** In-game days an animal off hot land takes to clear half its load (#2798). */
     public static final double CLEAR_HALF_DAYS = 4;
+    /**
+     * In-game days of extra clearing a feeding of clean fodder is worth, counted only for time since the last one
+     * (#2814): an animal fed clean once a day clears twice as fast, and feeding it more often adds nothing.
+     */
+    public static final double FED_CLEAR_DAYS = 1;
+    /** The share of its parents' average body load a newborn carries (#2814). */
+    public static final double INHERIT_SHARE = 0.5;
 
     /** How long a kind of contamination lasts: short-lived fallout, or a meltdown's or a spill's long-lived isotopes. */
     public enum Kind {
@@ -134,5 +141,23 @@ public final class Contamination {
         if (onDays <= 0) return d;
         if (d >= ceiling) return Math.max(ceiling, cleared(d, onDays));
         return ceiling - (ceiling - d) * Math.pow(0.5, onDays / GRAZE_HALF_DAYS);
+    }
+
+    /**
+     * An animal's body load {@code dose} after one feeding (#2814), {@code sinceFedDays} after its last: clean fodder
+     * ({@code feedLoad} under {@link #FLOOR}) clears {@link #FED_CLEAR_DAYS} more, but no more than the time since the
+     * last feeding, so it doubles the clearing rate at most; loaded fodder clears nothing and brings the body up to its
+     * own load.
+     */
+    public static double fed(double dose, double sinceFedDays, double feedLoad) {
+        double d = Math.max(0, dose);
+        if (feedLoad >= FLOOR) return Math.max(d, feedLoad);
+        return cleared(d, Math.min(FED_CLEAR_DAYS, Math.max(0, sinceFedDays)));
+    }
+
+    /** A newborn's body load from parents carrying {@code a} and {@code b} (#2814): {@link #INHERIT_SHARE} of their average; clean under {@link #FLOOR}. */
+    public static double inherited(double a, double b) {
+        double load = (Math.max(0, a) + Math.max(0, b)) / 2 * INHERIT_SHARE;
+        return load < FLOOR ? 0 : load;
     }
 }

@@ -79,4 +79,20 @@ class ContaminationTest {
         assertEquals(Contamination.foodLoad(5), Contamination.grazed(1, 0, 1000, 5), 1e-9, "a hotter animal on cooler land clears toward it");
         assertEquals(1, Contamination.grazed(1, 0, 0.01, 5), 0.01, "but slowly");
     }
+
+    @Test
+    void cleanFeedClearsFasterAndNewbornsInheritHalf() {
+        double fourDays = Contamination.CLEAR_HALF_DAYS;
+        assertEquals(Contamination.cleared(1, 1), Contamination.fed(1, 1, 0), 1e-9, "a day's clean feed is a day's clearing");
+        assertEquals(Contamination.cleared(1, 1), Contamination.fed(1, 30, 0), 1e-9, "capped at one day however long since");
+        assertEquals(Contamination.cleared(1, 0.1), Contamination.fed(1, 0.1, 0), 1e-9, "feeding again soon adds little");
+        double daily = 1;
+        for (int day = 0; day < fourDays; day++) daily = Contamination.fed(Contamination.cleared(daily, 1), 1, 0);
+        assertEquals(0.25, daily, 1e-9, "fed clean daily, four days halve it twice");
+        assertEquals(0.6, Contamination.fed(0.2, 1, 0.6), 1e-9, "hot fodder brings the body up to its load");
+        assertEquals(0.8, Contamination.fed(0.8, 1, 0.6), 1e-9, "and clears nothing");
+        assertEquals(0.25, Contamination.inherited(1, 0), 1e-9, "half the parents' average");
+        assertEquals(0.5, Contamination.inherited(1, 1), 1e-9);
+        assertEquals(0, Contamination.inherited(0.01, 0.01), "clean under the floor");
+    }
 }
