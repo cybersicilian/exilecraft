@@ -106,4 +106,13 @@ class ContaminationTest {
         assertEquals(10, Contamination.bodyUnits(Contamination.foodLoad(10)), 1e-9, "a cow grazed full reads its land");
         assertEquals(0, Contamination.bodyUnits(0));
     }
+
+    @Test
+    void stationBatchesKeepAHotInputAtTheFloor() {
+        assertEquals(0.4, Contamination.batchShare(1.6, 4), 1e-9, "an even share as pooled");
+        assertEquals(Contamination.FLOOR, Contamination.batchShare(0.02, 64), 1e-9, "one hot item baked onto 63 clean");
+        assertEquals(0, Contamination.batchShare(0, 64), "a clean batch stays clean");
+        assertEquals(0, Contamination.batchShare(0.004, 64), "under the floor in all: no hot input");
+        assertEquals(0, Contamination.batchShare(1, 0), "no items");
+    }
 }

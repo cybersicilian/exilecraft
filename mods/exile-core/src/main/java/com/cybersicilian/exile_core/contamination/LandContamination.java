@@ -15,7 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -121,10 +121,13 @@ public final class LandContamination {
         return sum;
     }
 
-    /** Puts {@code total} on {@code stack}, shared by its count; under {@link Contamination#FLOOR} an item stays clean. */
+    /**
+     * Puts {@code total} on {@code stack}, shared by its count ({@link Contamination#batchShare}): under
+     * {@link Contamination#FLOOR} in all an item stays clean, and a hot input spread thinner keeps the floor (#2822).
+     */
     static void carry(ItemStack stack, double total) {
         if (stack.isEmpty()) return;
-        double each = Contamination.pooled(total, stack.getCount());
+        double each = Contamination.batchShare(total, stack.getCount());   // a hot input never rounds away (#2822)
         if (each > 0) stack.set(ContaminationRegistry.LOAD.get(), load(stack) + each);
     }
 
@@ -166,16 +169,17 @@ public final class LandContamination {
 
     /**
      * Two stacks of a kind about to merge by a station's own move (a pot's meal into its output slot): both take their
-     * joint average load, so the load is kept whatever share of {@code a} moves (#2811).
+     * joint average load, so the load is kept whatever share of {@code a} moves (#2811); a hot item into many clean ones
+     * keeps the floor ({@link Contamination#batchShare}, #2822).
      */
     public static void level(ItemStack a, ItemStack b) {
         double la = load(a), lb = load(b);
         int n = a.getCount() + b.getCount();
         if (la == lb || n <= 0) return;
-        double each = (la * a.getCount() + lb * b.getCount()) / n;
+        double each = Contamination.batchShare(la * a.getCount() + lb * b.getCount(), n);
         for (ItemStack s : new ItemStack[] {a, b}) {
             s.remove(ContaminationRegistry.LOAD.get());
-            carry(s, each * s.getCount());
+            if (each > 0 && !s.isEmpty()) s.set(ContaminationRegistry.LOAD.get(), each);
         }
     }
 
@@ -203,7 +207,7 @@ public final class LandContamination {
                 cp.getMaxBlockX() + 1, level.getMaxBuildHeight(), cp.getMaxBlockZ() + 1);
         int n = 0;
         long now = now(level);
-        for (Animal a : level.getEntitiesOfClass(Animal.class, box)) {
+        for (Mob a : level.getEntitiesOfClass(Mob.class, box, GrazeDose::bodied)) {   // modded livestock too (#2822)
             a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, amp, true, true));
             GrazeDose.graze(a, contamination, now, ticks);
             n++;

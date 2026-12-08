@@ -9,7 +9,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,13 +55,13 @@ public final class HotHarvest extends LootModifier {
         if (state != null) {
             if (!state.is(GrownWhere.TAINTABLE)) return loot;
             seed = state.getBlock().asItem();
-        } else if (dead instanceof Animal && context.hasParam(LootContextParams.DAMAGE_SOURCE)) {
+        } else if (GrazeDose.bodied(dead) && context.hasParam(LootContextParams.DAMAGE_SOURCE)) {   // mod livestock too (#2822)
             seed = null;   // butchered: only the food carries it
         } else {
             return loot;
         }
         double each = Contamination.foodLoad(LandContamination.at(context.getLevel(), BlockPos.containing(origin)));
-        if (seed == null) each = Math.max(each, GrazeDose.of((Animal) dead, LandContamination.now(context.getLevel())));
+        if (seed == null) each = Math.max(each, GrazeDose.of((Mob) dead, LandContamination.now(context.getLevel())));
         if (each <= 0) return loot;
         for (ItemStack stack : loot) {
             boolean food = FoodStacks.food(stack) != null;

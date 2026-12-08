@@ -427,6 +427,26 @@ public final class ContaminationGameTest {
         helper.succeed();
     }
 
+    /** #2822: with food in both hands, the off hand's offer no longer drops the main hand's, which the cow took. */
+    @GameTest(template = "empty", batch = "contamination")
+    public static void foodInBothHandsKeepsTheMainHandsFeeding(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        long now = LandContamination.now(level);
+        ServerPlayer feeder = FakePlayerFactory.get(level, STANDER);
+        Cow cow = helper.spawn(EntityType.COW, AT);
+        GrazeDose.set(cow, 1, now - DAY);
+        feeder.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.APPLE, 4));
+        feeder.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.BREAD, 4));
+        FeedWatch.offer(level, feeder, cow, InteractionHand.MAIN_HAND, feeder.getMainHandItem());
+        FeedWatch.offer(level, feeder, cow, InteractionHand.OFF_HAND, feeder.getOffhandItem());
+        feeder.getMainHandItem().shrink(1);
+        FeedWatch.settle(feeder);
+        close(helper, GrazeDose.of(cow, now), Contamination.cleared(1, 2), "the main hand's apple, taken, counts");
+        feeder.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        feeder.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        helper.succeed();
+    }
+
     private static ItemStack beef(int count, double total) {
         ItemStack s = new ItemStack(Items.BEEF, count);
         if (total > 0) LandContamination.carry(s, total);

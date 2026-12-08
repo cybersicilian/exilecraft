@@ -5,6 +5,10 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.function.Supplier;
+import com.cybersicilian.exile_core.food.husbandry.abattoir.Abattoir;
+import com.cybersicilian.exile_core.world.SaltLicks;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -16,7 +20,9 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * {@link LandContamination#now}, the clock that runs on while nobody plays). Built in {@link LandContamination#graze},
  * cleared lazily off hot land by {@link Contamination#cleared}, and read by {@link HotHarvest} for the meat wherever the
  * animal dies. Clean fodder clears it faster ({@link #feed}, as of {@code fed}, the last feeding) and a newborn takes
- * part of its parents' ({@link #inherit}, #2814). Draft numbers in exile-rules {@code world/Contamination}.
+ * part of its parents' ({@link #inherit}, #2814). Livestock is any {@link Animal} and any mob in
+ * {@code #exile_core:livestock} or {@code #exile_core:grazers}, so modded livestock that is not an {@link Animal} carries
+ * one too ({@link #bodied}, #2822). Draft numbers in exile-rules {@code world/Contamination}.
  */
 public record GrazeDose(double dose, long at, long fed) {
     public static final GrazeDose NONE = new GrazeDose(0, 0, 0);
@@ -30,12 +36,20 @@ public record GrazeDose(double dose, long at, long fed) {
     static final DeferredRegister<AttachmentType<?>> TYPES =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
 
-    /** On an {@link Animal}: its grazing load, saved with it. */
+    /** On livestock ({@link #bodied}): its grazing load, saved with it. */
     public static final Supplier<AttachmentType<GrazeDose>> TYPE = TYPES.register("graze_dose",
             () -> AttachmentType.builder(() -> NONE).serialize(CODEC).build());
 
+    /**
+     * Whether {@code e} is livestock that carries a body load (#2822): an {@link Animal}, or a mob the pack tags as
+     * livestock or a grazer (the husbandry and salt-lick tags), so mod livestock outside {@link Animal} counts.
+     */
+    public static boolean bodied(Entity e) {
+        return e instanceof Mob && (e instanceof Animal || e.getType().is(Abattoir.LIVESTOCK) || e.getType().is(SaltLicks.GRAZERS));
+    }
+
     /** {@code animal}'s body load at {@code now}, cleared for the time since it last grazed hot land. */
-    public static double of(Animal animal, long now) {
+    public static double of(Mob animal, long now) {
         if (!animal.hasData(TYPE)) return 0;
         GrazeDose d = animal.getData(TYPE);
         return Contamination.cleared(d.dose, Math.max(0, now - d.at) / Contamination.TICKS_PER_DAY);
@@ -46,7 +60,7 @@ public record GrazeDose(double dose, long at, long fed) {
      * last grazed clears, the time on the land builds toward its load ({@link Contamination#grazed}). A new animal
      * starts clean.
      */
-    static void graze(Animal animal, double level, long now, long ticks) {
+    static void graze(Mob animal, double level, long now, long ticks) {
         GrazeDose d = animal.hasData(TYPE) ? animal.getData(TYPE) : new GrazeDose(0, now - ticks, 0);
         long gap = Math.max(0, now - d.at);
         long on = Math.min(gap, ticks);
@@ -61,7 +75,7 @@ public record GrazeDose(double dose, long at, long fed) {
      * the time since its last feeding, hot fodder brings it up to the fodder's load ({@link Contamination#fed}). A clean
      * animal fed clean fodder is left without the attachment.
      */
-    public static void feed(Animal animal, ItemStack feed, long now) {
+    public static void feed(Mob animal, ItemStack feed, long now) {
         double load = LandContamination.load(feed);
         if (!animal.hasData(TYPE) && load < Contamination.FLOOR) return;
         GrazeDose d = animal.hasData(TYPE) ? animal.getData(TYPE) : NONE;
@@ -70,13 +84,13 @@ public record GrazeDose(double dose, long at, long fed) {
     }
 
     /** A newborn {@code child} of {@code a} and {@code b} carries part of their loads ({@link Contamination#inherited}, #2814). */
-    static void inherit(Animal child, Animal a, Animal b, long now) {
+    static void inherit(Mob child, Mob a, Mob b, long now) {
         double load = Contamination.inherited(of(a, now), of(b, now));
         if (load > 0) child.setData(TYPE, new GrazeDose(load, now, 0));
     }
 
     /** Sets {@code animal}'s load as of {@code at}, never fed (tests). */
-    public static void set(Animal animal, double dose, long at) {
+    public static void set(Mob animal, double dose, long at) {
         animal.setData(TYPE, new GrazeDose(dose, at, 0));
     }
 }

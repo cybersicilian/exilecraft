@@ -20,7 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -96,21 +96,24 @@ public final class GeigerCounterItem extends Item {
      * as the land it grazed would read ({@link Contamination#bodyUnits}), on top of the ground (#2817).
      */
     public static double animalDose(ServerPlayer player) {
-        Animal a = pointedAnimal(player);
+        Mob a = pointedAnimal(player);
         if (a == null) return 0;
         return Contamination.bodyUnits(GrazeDose.of(a, LandContamination.now(player.serverLevel()))) * unitDose();
     }
 
-    /** The animal {@code player} looks at within {@link Contamination#PROBE_REACH}, not through a block; null for none. */
-    static Animal pointedAnimal(ServerPlayer player) {
+    /**
+     * The livestock ({@link GrazeDose#bodied}, mod livestock too, #2822) {@code player} looks at within
+     * {@link Contamination#PROBE_REACH}, not through a block; null for none.
+     */
+    static Mob pointedAnimal(ServerPlayer player) {
         double reach = Contamination.PROBE_REACH;
         Vec3 eye = player.getEyePosition();
         HitResult block = player.pick(reach, 1.0F, false);
         Vec3 end = block.getType() == HitResult.Type.MISS ? eye.add(player.getViewVector(1.0F).scale(reach)) : block.getLocation();
         AABB box = player.getBoundingBox().expandTowards(end.subtract(eye)).inflate(1);
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(player, eye, end, box,
-                e -> e instanceof Animal && e.isAlive(), eye.distanceToSqr(end));
-        return hit != null && hit.getEntity() instanceof Animal a ? a : null;
+                e -> GrazeDose.bodied(e) && e.isAlive(), eye.distanceToSqr(end));
+        return hit != null && hit.getEntity() instanceof Mob a ? a : null;
     }
 
     /**

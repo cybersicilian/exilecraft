@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -106,7 +106,8 @@ public final class ContaminationEvents {
             e.setCanceled(true);
             return;
         }
-        if (e.getChild() instanceof Animal child && e.getParentA() instanceof Animal a && e.getParentB() instanceof Animal b)
+        if (GrazeDose.bodied(e.getChild()) && e.getChild() instanceof Mob child && e.getParentA() instanceof Mob a
+                && e.getParentB() instanceof Mob b)
             GrazeDose.inherit(child, a, b, LandContamination.now(level));
     }
 
@@ -117,7 +118,8 @@ public final class ContaminationEvents {
      */
     @SubscribeEvent
     public void onFeed(PlayerInteractEvent.EntityInteract e) {
-        if (!(e.getLevel() instanceof ServerLevel level) || !(e.getTarget() instanceof Animal a)) return;
+        if (!(e.getLevel() instanceof ServerLevel level) || !GrazeDose.bodied(e.getTarget()) || !(e.getTarget() instanceof Mob a))
+            return;   // mod livestock too (#2822)
         FeedWatch.offer(level, e.getEntity(), a, e.getHand(), e.getItemStack());
     }
 

@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.Toxins;
+import com.cybersicilian.exile.rules.world.Contamination;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.contamination.LandContamination;
+import com.cybersicilian.exile_core.food.larder.TankLoads;
 import com.cybersicilian.exile_core.mixin.AbstractFurnaceAccess;
 import java.util.List;
 import java.util.Optional;
@@ -27,8 +29,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
@@ -38,7 +42,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * on ({@code CampfireLoadMixin}); Twilight Forest's drying rack keeps the raw item's loads ({@code DryingRackKeepsMixin},
  * {@code -PwithTwilight}); Kaleidoscope's stockpot shares its inputs' loads over its servings, botched or not
  * ({@code StockpotBotchMixin}, {@code -PwithKaleidoscope}). The mod cases pass (skip) without their mod. The keg's cases
- * are {@code KegLoadsGameTest}.
+ * are {@code KegLoadsGameTest}. No station rounds a hot input's load away ({@code Contamination.batchShare}, #2822).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -159,6 +163,30 @@ public final class StationLoadsGameTest {
         Toxins.Load want = Toxins.Load.dish(List.of(GrownWhere.total(in)), result.getCount());
         helper.assertTrue(GrownWhere.load(result).equals(want), "the pot's servings carry " + GrownWhere.load(result) + ", not " + want);
         close(helper, LandContamination.load(result), LandContamination.total(in) / result.getCount(), "the pot's contamination load");
+        helper.succeed();
+    }
+
+    /**
+     * No station rounds a hot input away (#2822): one item at the floor baked onto 63 clean ones, a pot's meal levelled
+     * into a clean output, and a keg batch poured over sixteen servings, then watered down, all keep
+     * {@link Contamination#FLOOR} each.
+     */
+    @GameTest(template = "empty")
+    public static void aHotInputNeverRoundsAway(GameTestHelper helper) {
+        double floor = Contamination.FLOOR;
+        ItemStack baked = new ItemStack(Items.BAKED_POTATO, 64);
+        LandContamination.carryBatch(baked, floor, 1);
+        close(helper, LandContamination.load(baked), floor, "63 clean potatoes with one hot one baked on");
+        ItemStack meal = new ItemStack(Items.BAKED_POTATO, 1), out = new ItemStack(Items.BAKED_POTATO, 63);
+        LandContamination.carryBatch(meal, floor, 1);
+        LandContamination.level(meal, out);
+        close(helper, LandContamination.load(out), floor, "a hot meal levelled into a clean output");
+        FluidStack tank = new FluidStack(Fluids.WATER, 4000);
+        TankLoads keg = new TankLoads();
+        keg.brewed(tank, Toxins.Load.NONE, floor);
+        close(helper, LandContamination.load(keg.stamp(new ItemStack(Items.POTION), tank)), floor, "a hot keg batch's serving");
+        keg.piped(new FluidStack(Fluids.WATER, 8000), 4000);
+        close(helper, LandContamination.load(keg.stamp(new ItemStack(Items.POTION), tank)), floor, "a watered-down keg's serving");
         helper.succeed();
     }
 

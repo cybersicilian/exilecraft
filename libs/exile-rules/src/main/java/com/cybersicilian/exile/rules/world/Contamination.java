@@ -183,6 +183,17 @@ public final class Contamination {
     }
 
     /**
+     * What each of {@code count} items carries when a station pools {@code total} over a batch it has already made or
+     * merged (#2822): the {@link #pooled} share, but never under {@link #FLOOR} while the batch took a hot input (at
+     * least {@link #FLOOR} in all). A station cannot refuse a merge as a stack can ({@link #poolKeeps}), so the load is
+     * kept at the floor instead: clean food can't launder a hot item away.
+     */
+    public static double batchShare(double total, int count) {
+        double each = pooled(total, count);
+        return each > 0 || count <= 0 || total < FLOOR ? each : FLOOR;
+    }
+
+    /**
      * An animal's body load read as land (#2817): the chunk level whose food carries {@code load}, the inverse of
      * {@link #foodLoad}, so a Geiger counter pointed at a cow reads the same figure as the land it grazed.
      */

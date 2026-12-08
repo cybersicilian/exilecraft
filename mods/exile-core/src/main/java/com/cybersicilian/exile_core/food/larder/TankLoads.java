@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.food.larder;
 
 import com.cybersicilian.exile.rules.Toxins;
+import com.cybersicilian.exile.rules.world.Contamination;
 import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.food.Beverages;
 import com.cybersicilian.exile_core.food.GrownWhere;
@@ -23,7 +24,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * pours, each metal rounded up ({@link Toxins.Load#dish}). Every drink poured off the tank is stamped with one
  * serving's loads, so a batch's drinks are alike and stack; a batch of other loads waits until the output is taken.
  * Drinks poured back in pool with what the tank holds ({@link Toxins.Load#pooled}). The serving size is the drink's
- * {@link Beverages} row, else {@link #DEFAULT_MB}. Kept by the tank's block entity (Brewin' and Chewin's keg,
+ * {@link Beverages} row, else {@link #DEFAULT_MB}. A serving's contamination is pooled by {@link Contamination#batchShare},
+ * so neither a big batch nor clean fluid piped or poured in can round a hot input's load away (#2822). Kept by the tank's block entity (Brewin' and Chewin's keg,
  * {@code KegLoadsMixin}) and saved with it; vessel-neutral, so another tank can hold one.
  */
 public final class TankLoads {
@@ -45,7 +47,7 @@ public final class TankLoads {
         servingMb = servingMb(fluid);
         int servings = Math.max(1, tank.getAmount() / servingMb);
         toxins = Toxins.Load.dish(List.of(total), servings);
-        contamination = Math.max(0, totalContamination) / servings;
+        contamination = Contamination.batchShare(totalContamination, servings);   // a hot input keeps the floor (#2822)
     }
 
     /** One serving's loads onto {@code drink} as it is poured from {@code tank} (a copy; the drink itself when clean). */
@@ -73,7 +75,7 @@ public final class TankLoads {
         }
         int kept = Math.max(0, before / servingMb);
         toxins = Toxins.Load.pooled(toxins, kept, new Toxins.Load(in.mercury() * count, in.arsenic() * count), count);
-        contamination = (contamination * kept + inC * count) / (kept + count);
+        contamination = Contamination.batchShare(contamination * kept + inC * count, kept + count);
     }
 
     /**
@@ -92,7 +94,7 @@ public final class TankLoads {
         if (added <= 0) return;
         int kept = before > 0 ? Math.max(1, before / servingMb) : 0, in = Math.max(1, added / servingMb);
         toxins = Toxins.Load.pooled(toxins, kept, Toxins.Load.NONE, in);
-        contamination = contamination * kept / (kept + in);
+        contamination = Contamination.batchShare(contamination * kept, kept + in);   // piped water never dilutes it away
     }
 
     /** The tank ran dry: nothing waits in it. */
