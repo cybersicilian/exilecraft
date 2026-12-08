@@ -10012,3 +10012,19 @@ behaviour (whose whole text is the hover on the Ledger's three-line Habits box) 
 boss's behaviour keeps only its tell and its answer (what warns, what to do, how it opens up); the full fight stays in
 `docs/bosses/` and is learnt by fighting. Lore lines are not tooltips and keep their length. Lines already long elsewhere
 (33 bestiary behaviours in Exile Core and Exile Legends) are listed in `tip_length_known.json` until shortened.
+
+## Recommended levels: rings follow the act bands, dimensions read their mob band (#1825)
+
+Agent default (rule 10), changeable in one table:
+
+1. **Each ring's recommended band is the act bands of the acts it holds** (`Scaling.ACT_BANDS`; ring acts from
+   `tools/globe/js/rings.js`): Wake (Act 0) 1 to 50, Settling (1-2) 50 to 200, Frontier (3-4) 200 to 360, Hardlands (5-6)
+   360 to 550, Outlands (7-9) 550 to 850, past the last ring (10) 850 to 999. The first guesses (1-60, 60-180, 180-350,
+   350-550, 550-800, 800-999) sat off the act scale the dimensions and structures use, so the Nether (Act 4, 280 to 360)
+   and the Frontier disagreed at their edges. Overworld mob levels follow the rings (`mob_levels/rings.json`, regenerated
+   by `tools/progression/gen_place_bands.py`), so what lives in a ring fits its band by construction.
+2. **A dimension's recommended band is its mob band** (`exile_core/exile/mob_levels/places.json`, by its ledger act), not
+   a second table. The Welkin reads the ring under it. `/exile_wilderness places` in a dimension with no regions now
+   names that band.
+3. **The world-map viewer (`tools/globe`) shows each region's band**: a Levels column in the Regions list and a
+   Recommended row in the readout.

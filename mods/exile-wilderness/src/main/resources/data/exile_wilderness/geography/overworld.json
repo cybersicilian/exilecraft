@@ -29,13 +29,13 @@
     ]
   },
   "ring_levels": {
-    "_comment": "The character levels (of 999) each ring's regions are recommended for, lowest and highest (geo/AreaLevels); 'default' covers the world past the last ring.",
-    "wake": [1, 60],
-    "settling": [60, 180],
-    "frontier": [180, 350],
-    "hardlands": [350, 550],
-    "outlands": [550, 800],
-    "default": [800, 999]
+    "_comment": "The character levels (of 999) each ring's regions are recommended for, lowest and highest (geo/AreaLevels); 'default' covers the world past the last ring. Each ring spans the act bands (Scaling.ACT_BANDS) of the acts it holds (Wake 0, Settling 1-2, Frontier 3-4, Hardlands 5-6, Outlands 7-9, past it 10), so a ring and a dimension of the same act read the same levels (#1825).",
+    "wake": [1, 50],
+    "settling": [50, 200],
+    "frontier": [200, 360],
+    "hardlands": [360, 550],
+    "outlands": [550, 850],
+    "default": [850, 999]
   },
   "ring_voices": {
     "wake": {

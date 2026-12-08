@@ -35,8 +35,8 @@ through what mobs *do*, not only their numbers.
 ## The level scale: 1 to 999
 
 **Ian's card (2026-12-06): mob levels run 1 to 999**, the character level's scale (#1835). The globe's area rings
-already use it (`ring_levels` in `exile_wilderness/geography/overworld.json`: Wake 1-60, settling 60-180, frontier
-180-350, hardlands 350-550, outlands 550-800, beyond 800-999), so a mob's level, a place's recommended level and the
+already use it (`ring_levels` in `exile_wilderness/geography/overworld.json`: Wake 1-50, settling 50-200, frontier
+200-360, hardlands 360-550, outlands 550-850, beyond 850-999, each the act bands of the acts the ring holds, #1825), so a mob's level, a place's recommended level and the
 character level become one number a player can compare at a glance.
 
 Agent defaults (rule 10), changeable in one table:
