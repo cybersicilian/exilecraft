@@ -6,7 +6,9 @@ import com.mojang.serialization.Codec;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import net.caffeinemc.mods.sodium.api.config.option.SteppedValidator;
 import net.caffeinemc.mods.sodium.client.SodiumClientMod;
 import net.caffeinemc.mods.sodium.client.config.ConfigManager;
@@ -65,33 +67,57 @@ final class SodiumBridge {
     // ---- Its video settings, page by page, in the Ledger's ink ----------------------------------------------------
 
     /**
-     * Every page Sodium's video settings hold (its own and other mods', Exile's graphics page left out: the profile is on
-     * Sight), each option wrapped as an {@link OptionInstance} that sets Sodium's option and applies it at once, as the
-     * screen's Apply would. A page or button that opens a screen of its own stays a link. Read afresh on each call.
+     * Every page Sodium's video settings hold (its own and other mods'), gathered into {@link VideoTopic}s: one leaf per
+     * topic that has anything, each page a heading in it. Exile's graphics page and the game's options Sight and Comfort
+     * already write are left out, and so are the mods {@link VideoTopic#LEFT_OUT}. Each option is wrapped as an
+     * {@link OptionInstance} that sets Sodium's option and applies it at once, as the screen's Apply would; a page or
+     * button that opens a screen of its own stays a link. {@code shaders}, when there is one, leads the Shaders leaf.
+     * Read afresh on each call.
      */
-    static List<InkLine.Leaf> pages() {
+    static List<InkLine.Leaf> pages(List<InkLine> shaders) {
         var config = ConfigManager.CONFIG;
         if (config == null) return List.of();
         config.resetAllOptionsFromBindings();
-        List<InkLine.Leaf> out = new ArrayList<>();
+        Map<VideoTopic, List<InkLine>> topics = new EnumMap<>(VideoTopic.class);
+        if (!shaders.isEmpty()) topics.put(VideoTopic.SHADERS, new ArrayList<>(shaders));
         for (ModOptions mod : config.getModOptions()) {
-            if (mod.configId().equals(ExileCore.MODID)) continue;
+            String id = mod.configId();
+            if (id.equals(ExileCore.MODID) || VideoTopic.LEFT_OUT.contains(id)) continue;
             for (Page page : mod.pages()) {
-                List<InkLine> lines = new ArrayList<>();
-                if (page instanceof ExternalPage ext) {
-                    lines.add(new InkLine.Link(arrow(ext.name()), null, () -> ext.currentScreenConsumer().accept(Minecraft.getInstance().screen)));
-                }
-                for (OptionGroup group : page.groups()) {
-                    if (group.name() != null && !group.name().getString().isBlank()) lines.add(new InkLine.Head(group.name()));
-                    for (Option o : group.options()) {
-                        InkLine line = line(o);
-                        if (line != null) lines.add(line);
-                    }
-                }
-                if (!lines.isEmpty()) out.add(new InkLine.Leaf(page.name(), lines));
+                if (page instanceof ExternalPage && id.equals(VideoTopic.SHADER_MOD)) continue;   // the Shaders leaf's packs
+                List<InkLine> lines = page(page);
+                if (lines.isEmpty()) continue;
+                List<InkLine> topic = topics.computeIfAbsent(VideoTopic.of(id, page.name()), t -> new ArrayList<>());
+                topic.add(new InkLine.Head(page.name()));
+                topic.addAll(lines);
             }
         }
+        List<InkLine.Leaf> out = new ArrayList<>();
+        topics.forEach((t, lines) -> out.add(new InkLine.Leaf(t.title(), lines)));
         return out;
+    }
+
+    /** One page's lines: its groups, each under its name when it has one; empty when nothing on it is left to show. */
+    private static List<InkLine> page(Page page) {
+        List<InkLine> lines = new ArrayList<>();
+        if (page instanceof ExternalPage ext) {
+            lines.add(new InkLine.Link(arrow(ext.name()), null, () -> ext.currentScreenConsumer().accept(Minecraft.getInstance().screen)));
+        }
+        for (OptionGroup group : page.groups()) {
+            List<InkLine> opts = new ArrayList<>();
+            for (Option o : group.options()) {
+                if (VideoTopic.ELSEWHERE.contains(VideoTopic.key(o.getName()))) continue;
+                InkLine line = line(o);
+                if (line != null) opts.add(line);
+            }
+            if (opts.isEmpty()) continue;
+            Component name = group.name();
+            if (name != null && !name.getString().isBlank() && !name.getString().equals(page.name().getString())) {
+                lines.add(new InkLine.Head(name));
+            }
+            lines.addAll(opts);
+        }
+        return lines;
     }
 
     private static Component arrow(Component name) { return Component.literal("→ ").append(name); }

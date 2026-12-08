@@ -18,11 +18,13 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /**
- * The Video spread: every video setting the game has, in the book. With Sodium, each of its pages (General, Quality,
- * Performance, Advanced, and any other mod's) is a leaf, named in a pencilled row under the title and circled when open;
- * without it, a leaf of vanilla's video options that Sight leaves out. With Iris, a Shaders leaf: shaders on or off, the
- * packs in the folder to choose among, the folder itself, and the chosen pack's own option menus (the one screen left
- * outside the book: each pack draws its own). A leaf's options run down the left page and on to the right; a longer
+ * The Video spread: every video setting the game has, in the book. With Sodium, its pages and every other mod's are
+ * gathered by topic (Quality, Effects, Culling, Performance, Shaders, Misc: {@code client.perf.VideoTopic}), each topic a
+ * leaf named in a pencilled row under the title and circled when open, each page a heading within it, and what Sight
+ * and Comfort already hold left out; without Sodium, a leaf of vanilla's video options that Sight leaves out. With Iris,
+ * the Shaders leaf opens with shaders on or off, the packs in the folder to choose among, the folder itself, and the
+ * chosen pack's own option menus (the one screen left outside the book: each pack draws its own), Iris's own settings
+ * after them. A leaf's options run down the left page and on to the right; a longer
  * one goes on to further spreads behind a pencilled arrow at the foot.
  */
 final class VideoSpread {
@@ -102,18 +104,20 @@ final class VideoSpread {
 
     // ---- The leaves -----------------------------------------------------------------------------------------------
 
+    /** Sodium's topics, the shader lines leading its Shaders leaf; without Sodium, vanilla's leftovers and Shaders. */
     private List<InkLine.Leaf> leaves() {
-        List<InkLine.Leaf> out = new ArrayList<>(PerfClient.videoLeaves());
+        List<InkLine> shaders = PerfClient.hasShaders() ? shaders() : List.of();
+        List<InkLine.Leaf> out = new ArrayList<>(PerfClient.videoLeaves(shaders));
         if (out.isEmpty()) {
             Options o = Minecraft.getInstance().options;
             out.add(new InkLine.Leaf(tr("settings.video_more"), List.of(opt(o.biomeBlendRadius()), opt(o.mipmapLevels()),
                     opt(o.entityDistanceScaling()), opt(o.prioritizeChunkUpdates()))));
+            if (!shaders.isEmpty()) out.add(new InkLine.Leaf(tr("settings.shaders"), shaders));
         }
-        if (PerfClient.hasShaders()) out.add(shaders());
         return out;
     }
 
-    private InkLine.Leaf shaders() {
+    private List<InkLine> shaders() {
         List<InkLine> lines = new ArrayList<>();
         lines.add(new InkLine.Opt(OptionInstance.createBoolean("exile_core.ledger.settings.shaders_on", PerfClient.shadersOn(), on -> {
             PerfClient.shaders(on);
@@ -140,6 +144,6 @@ final class VideoSpread {
                 if (next != null) mc.setScreen(next);
             }));
         }
-        return new InkLine.Leaf(tr("settings.shaders"), lines);
+        return lines;
     }
 }

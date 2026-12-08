@@ -86,9 +86,13 @@ public final class PerfClient {
     /** Whether shader packs can be chosen (Iris is loaded). */
     public static boolean hasShaders() { return PerfSettings.iris(); }
 
-    /** Every page of Sodium's video settings as Ledger lines; empty without Sodium. */
-    public static java.util.List<com.cybersicilian.exile_core.ledger.client.InkLine.Leaf> videoLeaves() {
-        return PerfSettings.sodium() ? SodiumBridge.pages() : java.util.List.of();
+    /**
+     * Sodium's video settings as Ledger leaves, one per {@link VideoTopic} (Quality, Effects, Culling, Performance,
+     * Shaders, Misc), {@code shaders} leading the Shaders leaf; empty without Sodium.
+     */
+    public static java.util.List<com.cybersicilian.exile_core.ledger.client.InkLine.Leaf> videoLeaves(
+            java.util.List<com.cybersicilian.exile_core.ledger.client.InkLine> shaders) {
+        return PerfSettings.sodium() ? SodiumBridge.pages(shaders) : java.util.List.of();
     }
 
     /** Whether Iris draws shaders now (false without Iris). */
