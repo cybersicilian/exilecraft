@@ -1537,5 +1537,7 @@
   "betteradvancements.criterion.exile_frontier:warden/delver_home.c0": "Buy a chart from the Delver",
   "exile_frontier.adv.warden.listening_shelf": "A shelf that listens",
   "exile_frontier.adv.warden.listening_shelf.desc": "Echo shards remember sound. Set in a shelf, they hear which chest within thirty-two blocks holds what I ask for, and each one clicks back.",
-  "betteradvancements.criterion.exile_frontier:warden/listening_shelf.c0": "Hold listening shelf"
+  "betteradvancements.criterion.exile_frontier:warden/listening_shelf.c0": "Hold listening shelf",
+  "item.exile_frontier.cured_slime_binding": "Cured Slime Binding",
+  "item.exile_frontier.clotted_gel": "Clotted Gel"
 }

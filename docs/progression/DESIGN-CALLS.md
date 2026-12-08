@@ -8170,3 +8170,16 @@ docs/windmills.md).
    drops land at the boss for the group to share out, not in each player's own loot. This answers the Tolling Ring's
    open question 3 as (a) for the Ooze Regent only; other bosses take it up as their drops are built.
 3. **Apotheosis "uncommon" is chipped, "common" is cracked** (the purities in rarity order).
+
+## Ooze Regent's Tinkers drops (2026-12-08, agent defaults, docs/bosses/02-ooze-regent.md, #2732)
+
+1. **The slime binding upgrade is a Cured Slime Binding**, a Frontier item set in any Tinkers tool as `cured_binding`:
+   one more upgrade slot, once a tool, no slot to set it. The doc left its form to Exile Tinkers; a slot is the
+   smallest piece that adds no stat of its own, keeps slimesteel's overslime as the only slime verb, and plugs into
+   the modifier system as it is. It drops on every kill, as the table says.
+2. **Gummed is set from Clotted Gel** in a melee weapon (one upgrade slot, salvageable), the Queen's Pipe's pattern.
+   Melee only; a projectile's hit does not count. Its count lives on the target, so a group's hits add up; a boss is
+   anything in `c:bosses`.
+3. **"1, then 10%" for Gummed counts Dissonant kills**: the first Dissonant kill drops it (its own flag,
+   `boss/ooze_regent/dissonant`), every later Dissonant kill 10%, other modes never.
+4. **Art is stand-in** (vanilla lead and slime ball) until a sprite pass.

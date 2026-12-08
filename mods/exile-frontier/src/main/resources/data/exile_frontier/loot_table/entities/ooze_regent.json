@@ -226,6 +226,16 @@
       ]
     },
     {
+      "name": "cured_binding",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:cured_slime_binding"
+        }
+      ]
+    },
+    {
       "name": "gem_first",
       "rolls": 1,
       "conditions": [
@@ -300,6 +310,51 @@
             "min": 20,
             "max": 30
           }
+        }
+      ]
+    },
+    {
+      "name": "gummed_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/ooze_regent/dissonant"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:clotted_gel"
+        }
+      ]
+    },
+    {
+      "name": "gummed_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/ooze_regent/dissonant"
+          }
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:clotted_gel"
         }
       ]
     }

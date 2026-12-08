@@ -56,6 +56,14 @@ public final class OozeRegistry {
     public static final DeferredItem<SoundingWeightItem> SOUNDING_WEIGHT = ITEMS.registerItem("sounding_weight",
             SoundingWeightItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
+    /** A slime binding cured in the Regent's pool (#2732): set in a Tinkers tool, one more upgrade slot (cured_binding). */
+    public static final DeferredItem<Item> CURED_BINDING = ITEMS.registerSimpleItem("cured_slime_binding",
+            new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+
+    /** Its Dissonant drop (#2732): set in a melee weapon it gives Gummed (exile_tinkers:gummed), the pinning verb. */
+    public static final DeferredItem<Item> CLOTTED_GEL = ITEMS.registerSimpleItem("clotted_gel",
+            new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+
     public static void register(IEventBus modBus) {
         ENTITIES.register(modBus);
         BLOCKS.register(modBus);
@@ -70,6 +78,9 @@ public final class OozeRegistry {
     }
 
     private static void tab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTab() == FrontierRegistries.TAB.get()) event.accept(SOUNDING_WEIGHT.get());
+        if (event.getTab() != FrontierRegistries.TAB.get()) return;
+        event.accept(SOUNDING_WEIGHT.get());
+        event.accept(CURED_BINDING.get());
+        event.accept(CLOTTED_GEL.get());
     }
 }

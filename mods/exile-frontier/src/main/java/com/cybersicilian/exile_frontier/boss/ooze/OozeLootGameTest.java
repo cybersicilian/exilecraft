@@ -21,7 +21,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * The Ooze Regent's drops by kill (#2730; docs/bosses/02-ooze-regent.md § Drops), rolled straight from its loot table:
  * the world's first kill gives the nucleus (one per player in the fight, here none, so one), the crown and 6-10 sky
- * slime; a repeat kill 4-8 slime and at most one nucleus; the earth skin drops earth slime and 2-4 sky on top.
+ * slime; a repeat kill 4-8 slime and at most one nucleus; every kill a cured slime binding, and Clotted Gel only in
+ * Dissonant (#2732); the earth skin drops earth slime and 2-4 sky on top.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -64,6 +65,10 @@ public final class OozeLootGameTest {
         helper.assertTrue(count(repeat, "exile_frontier:regents_nucleus") <= 1, "repeat: nucleus " + repeat);
         int sky = count(repeat, "tconstruct:sky_congealed_slime");
         helper.assertTrue(sky == 0 || sky >= 4 && sky <= 8, "repeat: sky slime " + sky);
+        helper.assertTrue(count(repeat, "exile_frontier:cured_slime_binding") == 1, "every kill: binding " + repeat);
+        if (!com.cybersicilian.exile_frontier.boss.Resonance.dissonant(level.getServer())) { // Gummed is Dissonant's
+            helper.assertTrue(count(repeat, "exile_frontier:clotted_gel") == 0, "clotted gel outside Dissonant " + repeat);
+        }
         regent.sound(regent.blockPosition(), OozeRegentEntity.RIM, OozeRegentEntity.Variant.EARTH);
         List<ItemStack> earth = roll(level, regent);
         int dirt = count(earth, "tconstruct:earth_congealed_slime");

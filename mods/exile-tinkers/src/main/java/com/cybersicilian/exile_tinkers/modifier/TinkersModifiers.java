@@ -63,6 +63,10 @@ public final class TinkersModifiers {
     public static final ModifierId WHIRLING = new ModifierId(ExileTinkers.id("whirling"));
     /** The Thrummother's Dissonant drop (#2651): below a quarter of your health, hostile mobs near you freeze. */
     public static final ModifierId PIPING = new ModifierId(ExileTinkers.id("piping"));
+    /** The Ooze Regent's Dissonant drop (#2732): the fifth gel-coated hit in 4 seconds roots a mob. */
+    public static final ModifierId GUMMED = new ModifierId(ExileTinkers.id("gummed"));
+    /** The Ooze Regent's cured slime binding (#2732): one more upgrade slot (data). */
+    public static final ModifierId CURED_BINDING = new ModifierId(ExileTinkers.id("cured_binding"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
     public static final ModifierId SOCKET = new ModifierId(ExileTinkers.id("socket"));
     /** The rawhide binding's trait: a tool used wet wears half as fast (data). */
@@ -101,10 +105,12 @@ public final class TinkersModifiers {
         event.registerStatic(SONG, new com.cybersicilian.exile_tinkers.classtools.SongModifier());
         event.registerStatic(WHIRLING, new com.cybersicilian.exile_tinkers.classtools.WhirlingModifier());
         event.registerStatic(PIPING, new PipingModifier());
+        event.registerStatic(GUMMED, new GummedModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
         }
         event.registerExpected(SOCKET);
+        event.registerExpected(CURED_BINDING);
         event.registerExpected(ROTBANE);
         event.registerExpected(HOMEGROUND);
         event.registerExpected(SLAGCUTTER);

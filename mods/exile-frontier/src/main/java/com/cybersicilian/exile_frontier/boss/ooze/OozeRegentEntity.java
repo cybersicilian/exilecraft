@@ -61,6 +61,8 @@ import net.saksolm.monsterexpansion.entity.custom.MonsterPartEntity;
  */
 public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.Fight {
     public static final String FLAG = "boss/ooze_regent";
+    /** Its first Dissonant kill, for Gummed's first-kill drop (#2732). */
+    public static final String DISSONANT_FLAG = FLAG + "/dissonant";
     static final float DRINK_AT = 0.5F, WAKE_AT = 0.25F;
     /** The pool's rim (its hops stay inside it), its leash, how far players count, and the Hollow seal. */
     static final double RIM = 14.0, LEASH = 20.0, PRESENT = 24.0, SEAL = 16.0;
@@ -516,6 +518,7 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.
             corks.pacify();
             OozeRig.sound(server, position(), "death", 3.0F, 0.5F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
+            if (Resonance.dissonant(server.getServer())) FoundryData.get(server.getServer()).setFlag(DISSONANT_FLAG);
             Resonance.bossFell(server.getServer());
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.ooze_regent.defeated"), false);

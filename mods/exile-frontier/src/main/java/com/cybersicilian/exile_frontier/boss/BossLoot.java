@@ -30,6 +30,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *   <li>{@code {"type": "exile_frontier:fighters", "radius": 32}}, a number: the players in the fight, at least one.
  *       A boss that knows its fight ({@link Fight}) counts it; any other counts players within {@code radius}. As a
  *       pool's rolls it gives one roll per player ("1 per player", "25% per player" with a {@code random_chance}).</li>
+ *   <li>{@code {"condition": "exile_frontier:dissonant"}} holds while the world is in Dissonant ({@link Resonance}), for
+ *       a boss's Dissonant-only drop (#2732).</li>
  * </ul>
  */
 public final class BossLoot {
@@ -47,6 +49,8 @@ public final class BossLoot {
             DeferredRegister.create(Registries.LOOT_NUMBER_PROVIDER_TYPE, ExileFrontier.MOD_ID);
     private static final Supplier<LootItemConditionType> FIRST_KILL =
             CONDITIONS.register("first_kill", () -> new LootItemConditionType(FirstKill.CODEC));
+    private static final Supplier<LootItemConditionType> DISSONANT =
+            CONDITIONS.register("dissonant", () -> new LootItemConditionType(Dissonant.CODEC));
     private static final Supplier<LootNumberProviderType> FIGHTERS =
             NUMBERS.register("fighters", () -> new LootNumberProviderType(Fighters.CODEC));
 
@@ -72,6 +76,21 @@ public final class BossLoot {
         public boolean test(LootContext context) {
             MinecraftServer server = context.getLevel().getServer();
             return !FoundryData.get(server).hasFlag(flag);
+        }
+    }
+
+    /** True while the world is in Dissonant. */
+    public record Dissonant() implements LootItemCondition {
+        static final MapCodec<Dissonant> CODEC = MapCodec.unit(Dissonant::new);
+
+        @Override
+        public LootItemConditionType getType() {
+            return DISSONANT.get();
+        }
+
+        @Override
+        public boolean test(LootContext context) {
+            return Resonance.dissonant(context.getLevel().getServer());
         }
     }
 

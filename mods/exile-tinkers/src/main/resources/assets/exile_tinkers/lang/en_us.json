@@ -1736,5 +1736,11 @@
   "item.exile_tinkers.screwdriver": "Screwdriver",
   "item.exile_tinkers.screwdriver.description": "Use on a machine: unscrews its upgrade plate and gives back the shards or echo core. Trains Engineering.",
   "item.exile_tinkers.soft_mallet": "Soft Mallet",
-  "item.exile_tinkers.soft_mallet.description": "Use on a seated head at the assembly bench: taps it one step straighter without driving it. Trains Engineering."
+  "item.exile_tinkers.soft_mallet.description": "Use on a seated head at the assembly bench: taps it one step straighter without driving it. Trains Engineering.",
+  "modifier.exile_tinkers.gummed": "Gummed",
+  "modifier.exile_tinkers.gummed.flavor": "It holds what it touches",
+  "modifier.exile_tinkers.gummed.description": "Hits coat the target in gel. The fifth hit within 4 seconds roots a mob for 1 second (a boss is slowed 30% for 2 seconds). Once per target every 10 seconds.",
+  "modifier.exile_tinkers.cured_binding": "Cured Binding",
+  "modifier.exile_tinkers.cured_binding.flavor": "Cured in a sounding pool",
+  "modifier.exile_tinkers.cured_binding.description": "One more upgrade slot."
 }
