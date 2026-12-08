@@ -204,6 +204,12 @@ fresh fuel rod: U-238 as MOX, Th-232 as HEU-233 (upstream's `rbmk_fuel_heu233`, 
 levels off). Spent rods still go to PUREX (slice 4), HEU-233 for uranium and waste. GameTests
 `RbmkGameTest.breederRodComesOutAsBredFuel`, `yieldUpgradeBreedsMore`. Calls: DESIGN-CALLS § "RBMK breeder columns (#2775)".
 
+**Depth and shape settled (2026-12-08, #2776; declined).** Columns stay one block under the lid and grids stay square:
+the sim is per column, so depth only adds blocks, and a rectangular core is a square padded with blank columns, which
+burns exactly as the bare shape (`RbmkGameTest.blankPaddedStripBurnsLikeTheBareStrip`). An n x m template set (289
+files, about 13 times the forming search) was rejected; a Core variable-size matcher is the road if one is ever wanted.
+Calls: DESIGN-CALLS § "RBMK tall columns and rectangles (#2776)".
+
 ### 2.2 Nukes: crater, fallout, claims and limits
 
 **Crater.** NTM's batched ray explosion (`ExplosionNukeRayBatched`) is ported as one crater engine for every nuke and

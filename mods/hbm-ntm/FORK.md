@@ -65,8 +65,9 @@ The process cards and the build XP are Exile Core data (`exile/hints/hbm_rbmk.js
 The one exception to "Core's data lives in Core": the multiblock definitions are the port's own data in Core's format
 (`data/hbm/exile/multiblocks/`), as slice 1 ships Oritech's recipe format, so the machine ids are `hbm:rbmk_<n>`;
 nothing reads them without Exile Core. Not
-ported: the crane and autoloader (#2774), breeder rods (#2775), deep columns and rectangular grids (#2776), ReaSim
-and the RBMK steam tank.
+ported: the crane and autoloader (#2774), ReaSim and the RBMK steam tank. Upstream's deep columns
+and free-shaped grids are declined (#2776): columns are one block under the lid and grids square, a rectangular core
+being a square padded with blank columns (DESIGN-CALLS § "RBMK tall columns and rectangles (#2776)").
 
 ### Slice 4 (2026-12-08, #2526): the back of the fuel cycle
 

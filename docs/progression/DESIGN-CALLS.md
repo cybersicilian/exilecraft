@@ -9243,3 +9243,29 @@ two crates beside it) on each trade's converted blueprints, so the follow-ups kn
    works' claims only (`TownGrowth.workClaims`), so it never waits on itself.
 4. **A plan is not dropped.** If beds stop being short before the room is begun, it stays planned and wanted, as a
    Millénaire pending project stays pending. A room begun before this rule (cursor past 0 or spots handed over) goes on.
+
+## RBMK tall columns and rectangles (#2776)
+
+2026-12-08, agent call, not compiled. The RBMK (#2525) forms square grids, 3x3 to 19x19, one template a size, with
+one-block columns under a lid layer. Upstream's columns are several blocks deep and its grids any shape. Both are
+declined; the templates and `tools/multiblocks/rbmk.py` stay as they are.
+
+1. **Columns stay one block deep.** The sim is per column: a column's heat, rod, flux and boiler level are the same
+   whether it is one block tall or four, so depth only adds blocks to place and break (a number, not a verb; rule
+   "verbs, not numbers"). Upstream's depth was a frame for the rod animation, and the lid layer already reads as the
+   reactor's top: you refuel through the lid, and a boiler's lid cell carries the Create tank. Rejected: a fixed depth
+   of 3 or 4 (a third or quarter more parts for nothing that plays), and a choice of depths (a template per depth).
+2. **Grids stay square; a rectangular core is a square padded with blank columns.** What a core's shape does to play
+   is where its rods, moderators and control rods stand, and that is already free inside the square: a blank column
+   carries heat and nothing else, and a stream that crosses it reaches no rod, so a 3x1 strip padded to 3x3 burns
+   exactly the flux of the bare strip (`RbmkGameTest.blankPaddedStripBurnsLikeTheBareStrip`). Padding costs blanks,
+   and the blanks run the core a little cooler (more columns to spread heat into), which is harmless. Rejected: an n x
+   m template set. With the console on one long side, every ordered pair is its own template, 289 files against 17,
+   and FormService tries every candidate on a strike: striking the shield of an unfinished frame goes from about 3
+   million matcher checks to about 43 million, and the Plumb Line runs the same search. Also rejected for now: a
+   Core-side variable-size matcher (a cuboid pattern that stretches, Mekanism-style). It is the right road if sized
+   families ever need it, since it would also fold the bloomery, greenhouse, grain silo, field gantry and evaporation
+   tower sets, but it is a FormSearch, FormLayout and formed-machine save change of its own, not an RBMK slice.
+3. **The reactor itself is shape-blind.** `RbmkReactor` already opens over any cell set (width by depth from the
+   cells' bounds, gaps as nulls) and the chambers limit reads the longer side, so a variable-size matcher, if Core
+   gains one, needs no change on the port's side.

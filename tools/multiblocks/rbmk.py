@@ -7,6 +7,7 @@ control part: plate and panel) is set in the middle of the front (south) side of
 and the lid layer (L) are kept cells: each column keeps its block entity (fuel, heat), each lid stays a block you
 refuel through, and a boiler column's lid cell may be the bottom of a Create fluid tank (#hbm:rbmk_lid_layer).
 Grids over 15 form, but the console runs them only with chambers upgrades (HbmReactorUpgrades, Boost.maxGrid).
+Square and one column deep by design (#2776, DESIGN-CALLS): a rectangular core is a square padded with blank columns.
 
 The definitions are the port's own data in Exile Core's format (data/hbm/exile/multiblocks/), as slice 1 ships
 Oritech's recipe format: nobody reads them without Exile Core. Exile Core's compat/hbm/HbmRbmk registers the

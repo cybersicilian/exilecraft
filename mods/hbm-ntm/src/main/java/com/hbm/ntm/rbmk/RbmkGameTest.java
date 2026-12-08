@@ -23,7 +23,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * directly (forming is Exile Core's, checked in play), then stepped. Every rod out melts it down into land
  * contamination; AZ-5 drives the rods in and holds them; a speed upgrade drives rods faster; a boiler column next to a
  * hot core shows Create a heater level. Breeders (#2775): a breeder rod between neutron sources comes out as the fuel it
- * bred, and breeds more under a yield upgrade.
+ * bred, and breeds more under a yield upgrade. Shape (#2776): a strip core padded out to the square with blank columns
+ * burns exactly as the bare strip, so the square templates lose no core shape.
  */
 @GameTestHolder(HbmNtm.MODID)
 @PrefixGameTestTemplate(false)
@@ -31,11 +32,14 @@ public final class RbmkGameTest {
     private RbmkGameTest() {}
 
     /** Builds a {@code types.length}-square grid at y 1 of the test, each column under a lid; returns the column cells. */
-    private static List<BlockPos> build(GameTestHelper h, ColumnType[][] types) {
+    private static List<BlockPos> build(GameTestHelper h, ColumnType[][] types) { return build(h, types, 0); }
+
+    /** {@link #build(GameTestHelper, ColumnType[][])}, its first row at grid row {@code z0}. */
+    private static List<BlockPos> build(GameTestHelper h, ColumnType[][] types, int z0) {
         List<BlockPos> cells = new ArrayList<>();
         for (int z = 0; z < types.length; z++)
             for (int x = 0; x < types[z].length; x++) {
-                BlockPos rel = new BlockPos(x + 1, 1, z + 1);
+                BlockPos rel = new BlockPos(x + 1, 1, z0 + z + 1);
                 h.setBlock(rel, RbmkRegistry.COLUMNS.get(types[z][x]).get());
                 h.setBlock(rel.above(), RbmkRegistry.LID.get());
                 cells.add(h.absolutePos(rel));
@@ -51,9 +55,12 @@ public final class RbmkGameTest {
         h.assertTrue(column(h, x, z).insertRod(new ItemStack(RbmkRegistry.ROD_ITEMS.get(spec).get())), "column took no rod");
     }
 
-    private static RbmkReactor open(GameTestHelper h, List<BlockPos> cells) {
+    private static RbmkReactor open(GameTestHelper h, List<BlockPos> cells) { return open(h, cells, 0); }
+
+    /** Opens a reactor over {@code cells} whose console stands at grid row {@code z0} (one per reactor in a test). */
+    private static RbmkReactor open(GameTestHelper h, List<BlockPos> cells, int z0) {
         ServerLevel level = h.getLevel();
-        return RbmkReactors.open(level, h.absolutePos(new BlockPos(0, 1, 0)), cells, new CompoundTag());
+        return RbmkReactors.open(level, h.absolutePos(new BlockPos(0, 1, z0)), cells, new CompoundTag());
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
@@ -182,6 +189,32 @@ public final class RbmkGameTest {
         } finally {
             ReactorUpgrades.install(was);
         }
+        h.succeed();
+    }
+
+    /**
+     * #2776: the templates are square, and a rectangular core is a square padded with blank columns. A stream that
+     * crosses a blank reaches no rod, so the padded strip burns exactly the flux of the bare one.
+     */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void blankPaddedStripBurnsLikeTheBareStrip(GameTestHelper h) {
+        ColumnType F = ColumnType.FUEL, B = ColumnType.BLANK;
+        List<BlockPos> padded = build(h, new ColumnType[][] {{B, B, B}, {F, F, F}, {B, B, B}});
+        List<BlockPos> bare = build(h, new ColumnType[][] {{F, F, F}}, 4);
+        for (int z : new int[] {1, 4}) {
+            load(h, 0, z, RodSpec.RA226BE);
+            load(h, 1, z, RodSpec.MEU);
+            load(h, 2, z, RodSpec.MEU);
+        }
+        RbmkReactor square = open(h, padded), strip = open(h, bare, 4);
+        h.assertTrue(square.width() == 3 && square.depth() == 3 && strip.width() == 3 && strip.depth() == 1, "the grids opened at the wrong size");
+        for (int t = 0; t < 200; t++) {
+            square.tick();
+            strip.tick();
+        }
+        double a = square.last().flux(), b = strip.last().flux();
+        h.assertTrue(!square.melted() && !strip.melted(), "a three-rod strip melted down");
+        h.assertTrue(b > 0 && Math.abs(a - b) <= b * 1e-9, "the blank-padded strip burned " + a + ", the bare strip " + b);
         h.succeed();
     }
 }
