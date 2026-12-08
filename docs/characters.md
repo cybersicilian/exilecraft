@@ -758,8 +758,14 @@ A player is shown as their character: the look they built (body, boxes, species 
   in the obituary.
 - **Names**: the nameplate, chat and death messages (`NameFormat`); signed books; maker's marks, chronicle lines,
   memorials, storied items, discoveries and town charters (`Characters.name`); other mods' books, letters, codices,
-  safes and parcels (Exile Compat's `names.ChosenNameMixin`, display uses only). The tab list keeps the account in grey
-  after the name; commands, logs and anything a mod compares by name keep the account's.
+  safes and parcels (Exile Compat's `names.ChosenNameMixin`, display uses only); NeoVitae's bound items, teleposer
+  focuses and demon lanterns (the binding's name follows the character playing; owners still match by account id),
+  Botania's relic line, Jade's owner line (`names.OwnerNameMixin`, the account's last name when the owner is offline)
+  and Monster Expansion's party and quest chat. The tab list keeps the account in grey after the name; commands, logs
+  and anything a mod compares by name keep the account's. A name a player types into another mod reaches either name
+  (`names.TypedNameMixin`, `ChosenNames`): a Supplementaries present's recipient, a Create Mobile Packages address, a
+  name on an Immersive Engineering turret's list. What those mods write down themselves (a present's sender, a turret's
+  owner) stays the account's, since they compare it. A grave's skull shows the character's face, not its look's boxes.
 
 ## Levers (data format)
 

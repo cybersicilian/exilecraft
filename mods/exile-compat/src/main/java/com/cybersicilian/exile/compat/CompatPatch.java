@@ -232,8 +232,13 @@ public enum CompatPatch {
      */
     GRAVESTONE_LIKENESS(Set.of("DeathLikenessMixin", "ObituaryLikenessMixin", "GraveNameMixin", "GraveSkullMixin"), Set.of(),
             Mods.GRAVESTONE, Mods.EXILE_CORE),
-    /** Other mods' books, letters and labels name the character, not the account ({@code names.ChosenNameMixin}). */
-    CHOSEN_NAMES(Set.of("ChosenNameMixin", "ChosenNameScreensMixin"), Set.of(), Mods.EXILE_CORE),
+    /**
+     * Other mods' books, letters, labels, bindings and owner lines name the character, not the account
+     * ({@code names.ChosenNameMixin}); a name typed into a present, parcel address or turret list matches either
+     * ({@code names.TypedNameMixin}; #1799).
+     */
+    CHOSEN_NAMES(Set.of("ChosenNameMixin", "ChosenNameScreensMixin", "BindableNameMixin", "BindingNameMixin",
+            "TypedNameMixin", "OwnerNameMixin"), Set.of(), Mods.EXILE_CORE),
     /**
      * MineTorio lays no starting resource patches or crude oil in a new world ({@code minetorio.NoStartingPatchesMixin});
      * its ore patches are already off (factory-sim, #1146), and the laying cost about 20 s of a new world's wait (#1703).
