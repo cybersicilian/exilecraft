@@ -19,18 +19,21 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
- * The Ledger's History spread (docs/history-skill.md): one timeline across both pages, what happened here above the line
- * and everywhere below it, filling in as events are learned (inked), glimpsed (shaded) and, for a historian who sees the
- * gaps, yet to find (bare). Under it the events themselves, newest first: here on the left, everywhere else on the right.
- * Choosing a stretch of years shows only those; choosing it again shows all. A search and the sorts of event narrow both. Reads {@link HistoryPage#latest}.
+ * The Ledger's History spread (docs/history-skill.md), kept as annals. Across the top, one timeline ruled in pen across
+ * both pages, what happened here above the line and everywhere below it, filling in as events are learned (hatched in
+ * ink), glimpsed (hatched in blue) and, for a historian who sees the gaps, yet to find (an empty pen outline). Under it
+ * the annals themselves on ruled paper, newest first, each year headed in red and each event's sort marked in the margin:
+ * here on the left, everywhere else on the right. Choosing a stretch of years brackets it in red and shows only those;
+ * choosing it again shows all. A search and the sorts of event narrow both. Reads {@link HistoryPage#latest}.
  */
 final class HistorySpread {
-    static final int BAND = 22, AXIS = 11, LEAST_BIN = 5;
+    static final int BAND = 22, AXIS = 11, LEAST_BIN = 5, LINE = 10, MARGIN = 13, TICKS = 10;
 
     private static final Map<EventSort, ItemLike> SORTS = new EnumMap<>(Map.of(EventSort.BATTLE, Items.IRON_SWORD, EventSort.DEATH, Items.SKELETON_SKULL,
             EventSort.FOUNDING, Items.BRICKS, EventSort.PEOPLES, Items.WHITE_BANNER, EventSort.DISASTER, Items.FIRE_CHARGE,
@@ -40,7 +43,7 @@ final class HistorySpread {
     private Long chosen;
     /** Searches both lists; each scrolls on its own. */
     final ListSearch<HistoryPage.Row> search = new ListSearch<>(Component.translatable("exile_core.ledger.search"),
-            r -> text(r).getString() + " " + sort(r.sort()).getString(), 2);
+            r -> text(r).getString() + " " + sort(r.sort()).getString() + " " + year(r.year()), 2);
 
     void draw(LedgerCtx c) {
         HistoryPage page = HistoryPage.latest;
@@ -48,28 +51,34 @@ final class HistorySpread {
         Timeline here = Timeline.cut(page.here(), page.first(), page.now(), most);
         Timeline world = Timeline.cut(page.world(), page.first(), page.now(), most);
         Timeline.Bin open = chosen == null ? null : world.bins().stream().filter(b -> b.holds(chosen)).findFirst().orElse(null);
-        c.text(tr("history.here", known(page.here())), x0, c.top(), INK);
-        c.right(tr("history.world", known(page.world())).getString(), x1, c.top(), INK);
+        c.header(tr("tab.history"), c.lx());
+        c.right((open == null ? tr("history.all") : span(open)).getString(), x1, c.top() + 3, open == null ? FADED : RED_INK);
 
-        int up = c.top() + 12, axis = up + BAND, down = axis + AXIS;
+        int up = c.top() + 22, axis = up + BAND, down = axis + AXIS;
         int n = world.bins().size();
         float step = (x1 - x0) / (float) n;
         for (int i = 0; i < n; i++) {
             int bx = x0 + Math.round(i * step), bw = Math.max(1, x0 + Math.round((i + 1) * step) - bx - 1);
             Timeline.Bin h = here.bins().get(i), o = world.bins().get(i);
-            if (open == o) c.g().fill(bx - 1, up, bx + bw + 1, down + BAND, PAPER_SHADE);
             stack(c, bx, bw, axis, -1, h, here.tallest());
             stack(c, bx, bw, down, 1, o, world.tallest());
             c.hot().add(bx, up, Math.max(2, bw + 1), down + BAND - up, () -> choose(open == o ? null : o), tip(h, o));
+            if (open == o) LedgerInk.outline(c.g(), bx - 2, up - 2, bw + 4, down + BAND - up + 4, RED_INK);
         }
-        c.g().fill(x0, axis, x1, axis + 1, PAPER_EDGE);
-        c.g().fill(x0, down - 1, x1, down, PAPER_EDGE);
-        c.text(Component.literal(year(page.first())), x0, axis + 2, FADED);
-        c.right(year(page.now()), x1, axis + 2, FADED);
-        Component mid = open == null ? tr("history.all") : span(open);
-        c.text(mid, (x0 + x1 - c.font().width(mid)) / 2, axis + 2, open == null ? FADED : INK);
+        c.g().fill(x0, axis, x1, axis + 1, INK);   // the ruler: two pen strokes, crossed every few stretches
+        c.g().fill(x0, down - 1, x1, down, INK);
+        for (int i = 0; i <= n; i += Math.max(1, n / TICKS)) {
+            int tx = Math.min(x1 - 1, x0 + Math.round(i * step));
+            c.g().fill(tx, axis - 1, tx + 1, axis + 3, INK);
+            c.g().fill(tx, down - 3, tx + 1, down + 1, INK);
+        }
+        c.text(Component.literal(year(page.first())), x0 + 2, axis + 2, FADED);
+        c.right(year(page.now()), x1 - 2, axis + 2, FADED);
 
-        int top = search.draw(c.g(), c.font(), c.lx(), down + BAND + 8, w(), page.rows(), filters(), c.hot()) + 2;
+        int heads = down + BAND + 7;
+        c.text(tr("history.here", known(page.here())), c.lx(), heads, RED_INK);
+        c.text(tr("history.world", known(page.world())), c.rx(), heads, RED_INK);
+        int top = search.draw(c.g(), c.font(), c.lx(), heads + 13, w(), page.rows(), filters(), c.hot()) + 3;
         list(c, page, open, true, c.lx(), top);
         list(c, page, open, false, c.rx(), top);
     }
@@ -85,19 +94,20 @@ final class HistorySpread {
 
     private static int known(List<Timeline.Year> years) { return years.stream().mapToInt(Timeline.Year::known).sum(); }
 
-    /** A stretch's column, growing away from the line: what is known, then glimpsed, then the blanks. */
+    /** A stretch's column, growing away from the line: what is known hatched in ink, then glimpsed in blue, then the blanks in outline. */
     private static void stack(LedgerCtx c, int x, int w, int base, int dir, Timeline.Bin b, int tallest) {
         if (tallest == 0) return;
         int at = 0;
-        int[] counts = {b.known(), b.glimpsed(), b.blank()}, colours = {INK, RESONANT, PAPER_EDGE};
+        int[] counts = {b.known(), b.glimpsed(), b.blank()}, colours = {INK, RESONANT, FADED};
         for (int i = 0; i < counts.length; i++) {
             if (counts[i] == 0) continue;
             int h = Math.max(2, Math.round(counts[i] * (BAND - 4) / (float) tallest));
             h = Math.min(h, BAND - 1 - at);
             if (h <= 0) return;
-            int y0 = dir < 0 ? base - at - h : base + at, y1 = y0 + h;
-            c.g().fill(x, y0, x + w, y1, colours[i]);
-            if (i == 2 && h > 2 && w > 2) c.g().fill(x + 1, y0 + 1, x + w - 1, y1 - 1, PAPER);
+            int y0 = dir < 0 ? base - at - h : base + at;
+            if (i < 2) LedgerInk.hatched(c.g(), x, y0, w, h, colours[i]);
+            else if (w > 2 && h > 2) LedgerInk.outline(c.g(), x, y0, w, h, colours[i]);
+            else c.g().fill(x, y0, x + w, y0 + h, PAPER_EDGE);
             at += h;
         }
     }
@@ -125,29 +135,44 @@ final class HistorySpread {
 
     private static Component sort(EventSort s) { return tr("history.sort." + s.name().toLowerCase(Locale.ROOT)); }
 
-    /** The events of the chosen years that the search keeps, newest first, from this list's scroll on. */
+    /**
+     * The events of the chosen years that the search keeps, newest first, from this list's scroll on, as annals on ruled
+     * paper: a red heading for each year, each event's sort in the margin (named on hover).
+     */
     private void list(LedgerCtx c, HistoryPage page, Timeline.Bin open, boolean here, int x, int top) {
+        int lines = Math.max(1, (c.bottom() - 11 - top) / LINE), foot = top + lines * LINE;
+        LedgerInk.ruled(c.g(), x, top, w(), lines, LINE, MARGIN);
         List<HistoryPage.Row> rows = search.kept().stream().filter(r -> r.here() == here && (open == null || open.holds(r.year()))).toList();
         if (rows.isEmpty()) {
-            c.wrap(tr(here && open == null && !search.active() ? "history.none_here" : "history.none"), x, top, FADED);
+            LedgerInk.wrap(c.g(), c.font(), tr(here && open == null && !search.active() ? "history.none_here" : "history.none"),
+                    x + MARGIN, top + 1, w() - MARGIN, FADED);
             return;
         }
-        int foot = c.bottom() - 11, y = top, first = search.scroll(here ? 0 : 1).from(rows.size(), 1, x, top, w(), c.bottom() - top), i = first;
+        ListScroll scroll = search.scroll(here ? 0 : 1);
+        int y = top, first = scroll.from(rows.size(), 1, x, top, w(), c.bottom() - top), i = first;
+        Long headed = null;
         for (; i < rows.size(); i++) {
             HistoryPage.Row r = rows.get(i);
-            List<FormattedCharSequence> lines = c.font().split(text(r), w() - 2);
-            if (y + lines.size() * 9 > foot && y > top) break;
-            int from = y;
-            for (FormattedCharSequence line : lines) {
-                if (y + 9 > foot) break;
-                c.g().drawString(c.font(), line, x, y, r.known() ? INK : RESONANT, false);
-                y += 9;
+            boolean head = headed == null || headed != r.year();
+            List<FormattedCharSequence> said = c.font().split(text(r), w() - MARGIN - 2);
+            if (y + ((head ? 1 : 0) + said.size()) * LINE > foot && y > top) break;
+            if (head) {
+                headed = r.year();
+                LedgerInk.dated(c.g(), c.font(), tr("history.year", year(r.year())).getVisualOrderText(), x + MARGIN, y, LINE);
+                y += LINE;
             }
+            int from = y;
+            LedgerInk.smallItem(c.g(), new ItemStack(SORTS.getOrDefault(r.sort(), Items.BOOK)), x, y + 1);
+            for (FormattedCharSequence line : said) {
+                if (y + LINE > foot) break;
+                c.g().drawString(c.font(), line, x + MARGIN, y + 1, r.known() ? INK : RESONANT, false);
+                y += LINE;
+            }
+            c.hot().add(x, from, MARGIN - 4, LINE, null, List.of(sort(r.sort())));
             if (r.trail()) site(c, r, x, from, y - from);
-            y += 4;
         }
-        search.scroll(here ? 0 : 1).arrows(c.g(), c.font(), x, foot + 2, Math.max(1, i - first), c.hot());
-        if (i < rows.size()) c.text(tr("history.more", rows.size() - i), x + 44, foot + 2, FADED);
+        scroll.arrows(c.g(), c.font(), x + MARGIN, c.bottom() - 9, Math.max(1, i - first), c.hot());
+        if (i < rows.size()) c.text(tr("history.more", rows.size() - i), x + MARGIN + 44, c.bottom() - 9, FADED);
     }
 
     /**
@@ -160,17 +185,19 @@ final class HistorySpread {
         int ground = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, r.x(), r.z());
         GlobalPos at = GlobalPos.of(mc.level.dimension(), new BlockPos(r.x(), ground > mc.level.getMinBuildHeight() ? ground : mc.player.getBlockY(), r.z()));
         boolean on = WorksBeam.marked(at);
-        if (on) c.g().fill(x - 3, y, x - 2, y + h - 1, GOLD);
-        c.hot().add(x, y, w(), h, () -> WorksBeam.toggle(at), List.of(tr(on ? "history.site_unmark" : "history.site_mark")));
+        if (on) c.g().fill(x + MARGIN - 3, y, x + MARGIN - 2, y + h - 1, GOLD);
+        c.hot().add(x + MARGIN, y, w() - MARGIN, h, () -> WorksBeam.toggle(at), List.of(tr(on ? "history.site_unmark" : "history.site_mark")));
     }
 
-    /** A known event's own line; a glimpsed one's year and sort, and which way it lies for a historian on its trail. */
+    /**
+     * A known event's own line; a glimpsed one's sort (its year heads it), and which way it lies for a historian on its
+     * trail. Searched by these words and the year.
+     */
     private static Component text(HistoryPage.Row r) {
         if (r.known()) return Component.literal(r.line());
-        var out = Component.empty().append(tr("history.year", year(r.year()))).append(": ")
-                .append(sort(r.sort()));
+        var out = tr("history.glimpsed", sort(r.sort())).copy();
         var player = Minecraft.getInstance().player;
-        if (r.trail() && player != null) out.append(", ").append(LogPages.way(r.x() - player.getX(), r.z() - player.getZ()));
+        if (r.trail() && player != null) out.append(", ").append(PlacesPage.way(r.x() - player.getX(), r.z() - player.getZ()));
         return out;
     }
 }

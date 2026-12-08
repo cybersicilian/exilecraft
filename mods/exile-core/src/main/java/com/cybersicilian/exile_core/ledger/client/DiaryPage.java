@@ -16,21 +16,25 @@ import com.cybersicilian.exile_core.ledger.LedgerPlaces;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.OptionalLong;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
  * The Diary: the notes written down for this character (hints, word from elsewhere) and the places found, by day in the
- * Reckoning ({@code docs/calendar.md}), newest first, on ruled paper with a mark in the margin. A place opens the Places
- * page. Notes written before they were dated stand under "Earlier".
+ * Reckoning ({@code docs/calendar.md}), newest first, on ruled paper with a mark in the margin. Each day is headed by its
+ * date, underlined in red ("Today" and "Yesterday" said so); the places found on one day are one line ("Found Greywater
+ * (lake), Thornfell (fells)."), which opens the Places page. Notes written before they were dated stand under "Earlier".
  */
 final class DiaryPage {
     private static final int LINE = 10, MARGIN = 13, HEAD = 22;
-    private static final int RULE = 0x2A3A5A8A, MARGIN_RULE = 0x50A03A2A;
 
     /** Something written on a day. */
     private record Entry(long day, String mark, Component text, List<Component> tip) {}
@@ -77,14 +81,15 @@ final class DiaryPage {
     }
 
     private void column(LedgerCtx c, int x, int y0, int rows, int at, Runnable toPlaces) {
-        for (int i = 1; i <= rows; i++) c.g().fill(x, y0 + i * LINE - 1, x + w(), y0 + i * LINE, RULE);
-        c.g().fill(x + MARGIN - 4, y0 - 4, x + MARGIN - 3, y0 + rows * LINE + 4, MARGIN_RULE);
+        LedgerInk.ruled(c.g(), x, y0, w(), rows, LINE, MARGIN);
         if (at >= columns.size()) return;
         int y = y0;
         for (Row r : columns.get(at)) {
             if (r.text() != null) {
-                c.g().drawString(c.font(), r.text(), x + MARGIN, y + 1, r.heading() ? RED_INK : INK, false);
-                if (r.heading()) c.right(r.year(), x + w(), y + 1, FADED);
+                if (r.heading()) {
+                    LedgerInk.dated(c.g(), c.font(), r.text(), x + MARGIN, y, LINE);
+                    c.right(r.year(), x + w(), y + 1, FADED);
+                } else c.g().drawString(c.font(), r.text(), x + MARGIN, y + 1, INK, false);
                 if (r.mark() != null) c.g().blitSprite(sprite("mark/" + r.mark()), x + 1, y + 2, 7, 6);
                 if (r.tip() != null) c.hot().add(x + MARGIN, y, w() - MARGIN, LINE, toPlaces, r.tip());
             }
@@ -94,17 +99,24 @@ final class DiaryPage {
 
     // ---- What is written ---------------------------------------------------------------------------------------
 
+    /** The notes, and one entry a day for the places found that day; newest first, a day's places after its notes. */
     private static List<Entry> entries(LedgerView v) {
         List<Entry> out = new ArrayList<>();
         for (LedgerNotes.Note n : v.notes()) out.add(new Entry(n.day(), "note", Component.translatable(n.key()), null));
-        for (LedgerPlaces.Place p : v.places()) {
-            String kind = LogPages.placeKind(p.kind()).getString().toLowerCase(Locale.ROOT);
-            List<Component> tip = new ArrayList<>(List.of(Component.literal(p.name())));
-            if (!p.in().isEmpty()) tip.add(tr("place_in", p.in()));
-            tip.add(tr("diary.to_places"));
-            out.add(new Entry(CalendarSync.clientDated(p.day()), "place", tr("diary.found", p.name(), kind), tip));
-        }
-        out.sort(Comparator.comparingLong(Entry::day).reversed());
+        Map<Long, List<LedgerPlaces.Place>> byDay = new LinkedHashMap<>();
+        for (LedgerPlaces.Place p : v.places()) byDay.computeIfAbsent(CalendarSync.clientDated(p.day()), d -> new ArrayList<>()).add(p);
+        byDay.forEach((day, places) -> {
+            MutableComponent found = Component.empty();
+            List<Component> tip = new ArrayList<>();
+            for (LedgerPlaces.Place p : places) {
+                if (!found.getSiblings().isEmpty()) found.append(", ");
+                found.append(tr("diary.found_one", p.name(), PlacesPage.kind(p.kind()).getString().toLowerCase(Locale.ROOT)));
+                tip.add(p.in().isEmpty() ? Component.literal(p.name()) : Component.literal(p.name() + " · ").append(tr("place_in", p.in())));
+            }
+            tip.add(tr("diary.to_places").copy().withStyle(ChatFormatting.GRAY));
+            out.add(new Entry(day, "place", tr("diary.found", found), tip));
+        });
+        out.sort(Comparator.comparingLong(Entry::day).reversed());   // stable: a day's notes stay before its places
         return out;
     }
 
@@ -112,13 +124,16 @@ final class DiaryPage {
         List<Row> out = new ArrayList<>();
         Long day = null;
         String year = "";
+        OptionalLong today = CalendarSync.clientToday();
         for (Entry e : entries) {
             if (day == null || day != e.day()) {
                 if (day != null) out.add(Row.BLANK);
                 day = e.day();
                 boolean dated = day != LedgerNotes.UNDATED;
                 String its = dated ? year(day) : "";
-                Component head = dated ? date(day) : tr("diary.earlier");
+                Component head = !dated ? tr("diary.earlier") : today.isEmpty() ? date(day)
+                        : day == today.getAsLong() ? tr("diary.today", date(day))
+                        : day == today.getAsLong() - 1 ? tr("diary.yesterday", date(day)) : date(day);
                 out.add(new Row(head.getVisualOrderText(), null, its.equals(year) ? "" : its, null));
                 year = its;
             }
@@ -147,7 +162,8 @@ final class DiaryPage {
         return out;
     }
 
-    private static Component date(long day) {
+    /** A day of the Reckoning, "3rd of Thaw". */
+    static Component date(long day) {
         CalendarDate d = WorldCalendar.reckoning().date(day);
         return Component.translatable("tooltip.exile_core.calendar.date", Reckoning.ordinal(d.day()),
                 WorldCalendar.reckoning().months().get(d.month()).name());

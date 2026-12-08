@@ -213,7 +213,12 @@ card, *use* is right-click and *hit* is left-click; a hammer blow on hammered wo
   Home, Skills, World, Nature, Craft, Settings): a cloth tab each, the chapter's pages on slips along the top, and every
   page one click away by hovering a tab. A new page joins a chapter (`LedgerScreen.Spread`); it is not a ninth tab. Its
   art is `tools/gui/ledger_sprites.py`, and the Body page's plate, one per species and dressed from its look-kit form,
-  `tools/gui/body_plates.py` (its `--check` fails on a stale plate).
+  `tools/gui/body_plates.py` (its `--check` fails on a stale plate). A page that keeps a record is written the way a
+  journal keeps it, in the pen's kit (`LedgerInk`: `ruled` paper with a red margin, `dated` red headings, `glyph` pen
+  marks, `outline` and `hatched` pen drawing), not as a list or a chart: the Diary by day, History as annals under red
+  year headings with each event's sort in the margin and its timeline ruled in pen, Places as a sketch map (you a red
+  cross, each kind its own mark, compass and scale) beside a gazetteer (`PlacesPage`). A place or a site is one click
+  from a beam on it (`WorksBeam`).
 - **Recipes are the Ledger's** (EMI is out, #1758): Catalogue, Recipes and Plan in the Craft chapter, drawn on its paper
   (`recipes/`, `ledger/client/{CataloguePage,RecipesPage,PlanPage}`). Over a thing on any screen R, U and A open what
   makes it, what it makes, and mark it; J opens the Catalogue and Escape goes back. A recipe is laid out, put on the Plan

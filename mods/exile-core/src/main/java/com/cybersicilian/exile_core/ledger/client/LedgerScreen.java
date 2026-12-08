@@ -127,7 +127,6 @@ public final class LedgerScreen extends Screen {
     private final SpecimenPage herbarium = new SpecimenPage(Specimen.Book.HERBARIUM), lapidary = new SpecimenPage(Specimen.Book.LAPIDARY);
     private final GrowthPage growthPage = new GrowthPage();
     private final SkillPages skillPages = new SkillPages();
-    private final LogPages logPages = new LogPages();
     private final PlacesPage placesPage = new PlacesPage();
     private final FishGallery fishGallery = new FishGallery();
     private final LibraryPage libraryPage = new LibraryPage();
