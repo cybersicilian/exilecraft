@@ -27,7 +27,8 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  * Act 0 or 1 for every converted plan). {@code site} {@code cavern} lays it out on a cave floor in the deepslate instead,
  * in a chamber with a stair up to the ground ({@link CavernPiece}, #2661), on a spot scored for water, a crossing and
  * shelter and clear of other settlements' columns ({@link CavernSite}, its {@code cavern} settings). Where it stands is
- * the structure set's placement.
+ * the structure set's placement. A surface start stands on the best dry spot near the chunk's middle scored for water,
+ * a crossing and a ruin ({@link SurfaceSite}, its {@code surface} settings, #2752).
  */
 public final class SettlementStructure extends Structure {
     public static final MapCodec<SettlementStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -38,7 +39,8 @@ public final class SettlementStructure extends Structure {
             Codec.INT.optionalFieldOf("max_radius", Integer.MAX_VALUE).forGetter(s -> s.maxRadius),
             Codec.INT.optionalFieldOf("act", 1).forGetter(s -> s.act),
             Settlements.Site.CODEC.optionalFieldOf("site", Settlements.Site.SURFACE).forGetter(s -> s.site),
-            CavernSite.Settings.CODEC.optionalFieldOf("cavern", CavernSite.Settings.DEFAULT).forGetter(s -> s.cavern)
+            CavernSite.Settings.CODEC.optionalFieldOf("cavern", CavernSite.Settings.DEFAULT).forGetter(s -> s.cavern),
+            SurfaceSite.Settings.CODEC.optionalFieldOf("surface", SurfaceSite.Settings.DEFAULT).forGetter(s -> s.surface)
     ).apply(i, SettlementStructure::new));
 
     final Settlements.Size size;
@@ -46,9 +48,10 @@ public final class SettlementStructure extends Structure {
     final int minRadius, maxRadius, act;
     final Settlements.Site site;
     final CavernSite.Settings cavern;
+    final SurfaceSite.Settings surface;
 
     public SettlementStructure(StructureSettings settings, Settlements.Size size, String culture, int minRadius, int maxRadius,
-                               int act, Settlements.Site site, CavernSite.Settings cavern) {
+                               int act, Settlements.Site site, CavernSite.Settings cavern, SurfaceSite.Settings surface) {
         super(settings);
         this.size = size;
         this.culture = culture;
@@ -57,6 +60,7 @@ public final class SettlementStructure extends Structure {
         this.act = act;
         this.site = site;
         this.cavern = cavern;
+        this.surface = surface;
     }
 
     @Override
@@ -82,12 +86,18 @@ public final class SettlementStructure extends Structure {
                     (gx, gz) -> Math.min(this.cavern.maxFloor(), gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise) - CavernPiece.ROOF),
                     size, shelter);
             if (pick.isEmpty()) return Optional.empty();
+        } else {
+            // A surface site: the best-scoring dry spot near the chunk's middle for water, a crossing and a ruin (#2752).
+            pick = SurfaceSite.choose(SurfaceSite.noise(gen, height, noise, ctx.biomeSource()), mx, mz, size,
+                    CavernSite.near(ctx, this.surface.shelterFrom(), this.surface.shelterChunks()));
+            if (pick.isEmpty()) return Optional.empty();
         }
         int floor = pick.map(CavernSite.Pick::floor).orElse(0);
         int x = pick.map(CavernSite.Pick::x).orElse(mx), z = pick.map(CavernSite.Pick::z).orElse(mz);
         // A cavern town's layout suits the cave's own biome (dripstone, lush caves), a surface town's the ground's.
         Holder<Biome> biome = cavern ? ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(floor),
-                QuartPos.fromBlock(z), noise.sampler()) : above;
+                QuartPos.fromBlock(z), noise.sampler()) : ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x),
+                QuartPos.fromBlock(floor), QuartPos.fromBlock(z), noise.sampler());
         Optional<Blueprints.Layout> layout = Blueprints.INSTANCE.layoutFor(culture, Blueprints.biome(biome), seed);
         if (layout.isEmpty()) return Optional.empty();
         TownPlan.Ground ground = cavern ? TownPlan.flat(floor) : new TownPlan.Ground() {

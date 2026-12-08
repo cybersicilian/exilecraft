@@ -697,11 +697,18 @@ overworld's deep caves and towns and hubs in the Undergarden, peopled by the dee
 | Hamlet | 3 to 5 | A few huts round a well inside a palisade, a shared stockpile | Wake 2, Settling 3, Frontier 3, Hardlands 2, Outlands 1 |
 | Hub | 6 to 10 | Built into an Artificer ruin: market square, town hall, mill, smithy, a builder's yard, derelict houses and open plots | Wake 0, Settling 1, Frontier 1, Hardlands 1, Outlands 0 |
 
-- **Sited for a reason.** A settlement scores candidate spots for water (river, lake, an old well), a crossing (ford
-  or narrows) and shelter (a ruin to build into), and takes the best one near its placement point. Steadings need
-  one, hamlets two, hubs all three; a hub always sits on a ruin (built for cavern sites, `CavernSite`; the surface
-  scoring is #2752). Spacing: hubs at least 2,500 apart, hamlets 600,
-  steadings 250.
+- **Sited for a reason.** A settlement scores five spots (its placement point and four 32 blocks out) for water, a
+  crossing and shelter, and takes the dry spot meeting the most, the nearer on a tie. Steadings need one, hamlets two,
+  hubs all three; a hub always has its ruin. Cavern sites read them in the rock (`CavernSite`, above). Surface sites
+  (`role/growth/SurfaceSite`, #2752) read the ground from generation noise, one column read per point and kept:
+  **water** is a stream, river, lake or the sea's shore within 20 blocks (the noise's standing water named by biome,
+  and the drainage plan's streams, rivers and lakes through Core's `WaterPlan`, since the plan's water is painted
+  after structures are placed); a **crossing** is a stream to ford, a river whose far bank is in reach (dry again 40
+  blocks out: narrows to bridge), or a pass (on a 20-block ring, level ground two ways through and ground 8 or more
+  higher on two sides); **shelter** is a ruin set (the structure's `surface.shelter_from`: Create's ruins, Explorify's,
+  trail ruins, Nova's ruins, Goety's monastery) that may place within `shelter_chunks` (4; 6 for hubs), read from the
+  sets' spreads by the seed. Roads are laid after settlements, so a road crossing doesn't count; an old well isn't read
+  either. Spacing: hubs at least 2,500 apart, hamlets 600, steadings 250.
 - **Primitive and post-collapse.** Palisades of stakes and scrap, lean-tos against old walls, roofs patched with
   salvaged copper sheet, leaded glass only where it was pulled from a ruin. Steadings look nearly abandoned; hubs look
   lived in but still mended, never new.

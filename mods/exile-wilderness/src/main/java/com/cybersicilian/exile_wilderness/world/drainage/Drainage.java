@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.drainage;
 
 import com.cybersicilian.exile_core.world.RunningWater;
+import com.cybersicilian.exile_core.world.WaterPlan;
 import com.cybersicilian.exile_core.world.prep.WorldPrep;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.WaterBody;
@@ -97,6 +98,23 @@ public final class Drainage {
         NeoForge.EVENT_BUS.addListener(DrainageCommands::register);
         NeoForge.EVENT_BUS.addListener(DrainageBench::register);
         RunningWater.register(Drainage::running);
+        WaterPlan.register(Drainage::planned);
+    }
+
+    /**
+     * Core's level-free question (#2752, a settlement's site): the plan's water at an overworld column, read while
+     * structures are placed, before the plan is painted. No plan yet: unknown, and the asker reads the noise alone.
+     */
+    private static WaterPlan.Kind planned(int x, int z) {
+        Watercourses w = watercourses();
+        if (w == null) return WaterPlan.Kind.UNKNOWN;
+        Watercourses.Ref r = w.at(x, z, 0);
+        if (r == null) return WaterPlan.Kind.NONE;
+        return switch (r.kind()) {
+            case STREAM -> WaterPlan.Kind.STREAM;
+            case RIVER -> WaterPlan.Kind.RIVER;
+            default -> WaterPlan.Kind.LAKE;
+        };
     }
 
     /** How near a planned course a place must be to stand in it: a weir across a stream sits on its bank cells too. */

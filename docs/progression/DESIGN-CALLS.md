@@ -8414,3 +8414,21 @@ Defaults for the rest of the cavern site kind (`role/growth/CavernSite`); tune o
 4. **Tailor, cleric, dyer, glassblower and brewer wait for a station (agent default).** No Exile Core station trains
    tailoring, alchemy, dyeing, pottery or fermentation yet (the textile and apothecary workshops have no table block;
    kilns train nothing), so they keep the daily figure (#2755, with #2135 and #2134).
+
+## Surface site scoring (2026-12-08, agent defaults, docs/worldgen.md, #2752)
+
+1. **The surface reuses the cavern site's scorer, not a copy (agent default).** `role/growth/SurfaceSite` scores the
+   same five spots with `CavernSite`'s `Score`, `Pick`, needs and ruin check (`near`): a steading needs one need, a
+   hamlet two, a hub all three, the ruin always. The spot itself must be dry land (no water, beach, river or sea biome).
+2. **Water is a stream, river, lake or shore within 20 blocks (agent default).** Read from the noise's standing water
+   (named river, sea or lake by biome) and from the drainage plan through a new level-free Core hook, `WaterPlan`
+   (Exile Wilderness's `Drainage` answers it; no plan yet, the noise alone). The old well isn't read.
+3. **A crossing is a ford, river narrows or a pass (agent default).** A planned stream is fordable; a river is narrows
+   where dry ground comes back 40 blocks out; a pass is level ground (within 3) two ways through and ground 8 or more
+   higher on two sides, on a 20-block ring. Road crossings don't count: roads are laid after settlements. Sea straits
+   and lake narrows don't count.
+4. **Shelter is a ruin set that may place within 4 chunks, 6 for hubs (agent default).** Create's ruins, Explorify's
+   ruins, trail ruins, Nova's ruin town, wild, desert and jungle ruins, and Goety's ruined monastery; Blooming Nature's
+   swamp ruins are left out (spread 7, so nearly every site would read sheltered). Hubs read 6 chunks so a hub start
+   meets its ruin about half the time instead of about a third: a start that fails leaves its 90-chunk region with no
+   hub, so this is a balance call for the tour.
