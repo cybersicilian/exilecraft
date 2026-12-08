@@ -265,7 +265,8 @@ vanilla's expected pace), seed, read, replant, store, done; stopped rows say why
 Calls made by default (Ian may overrule; docs/progression/DESIGN-CALLS.md § "Greenhouse hub"):
 
 - **A pick is a pair of lines.** The Recipe band is one click per card, so each card is a pair already in the chests,
-  at most 16. Seeds kept in a seed packet are not offered (#2751).
+  at most 16. Lines kept in a seed packet in the chests are offered too, and the courier takes one seed of a line out
+  of its packet when no loose seed of it is there (#2751, `HubStores.takeOrUnpack`).
 - **The best line** is the most yield times growth, a tenth more for each hardiness, a true-bred line first on a tie
   (`GreenhouseBreeding.score`). Hybrid vigour counts, so a fresh hybrid usually wins.
 - **One seed of the best is replanted, in the first bed.** It grows on as a crop by hand; the hub does not keep

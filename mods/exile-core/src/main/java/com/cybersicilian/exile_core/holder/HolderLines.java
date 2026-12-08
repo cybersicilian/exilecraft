@@ -154,15 +154,21 @@ public record HolderLines(String kind, List<Line> lines, int selected, int cap) 
 
         /** Up to {@code max} items of the selected line, with all their components; the line goes when it runs out. */
         public ItemStack takeSelected(int max) {
-            if (lines.isEmpty() || max <= 0) return ItemStack.EMPTY;
-            Line l = lines.get(selected);
+            return take(selected, max);
+        }
+
+        /** Up to {@code max} items of line {@code index}; the line goes when it runs out, the selection stays on its line. */
+        public ItemStack take(int index, int max) {
+            if (index < 0 || index >= lines.size() || max <= 0) return ItemStack.EMPTY;
+            Line l = lines.get(index);
             int n = Math.min(max, l.count());
             ItemStack out = l.item().copyWithCount(n);
             if (n == l.count()) {
-                lines.remove(selected);
+                lines.remove(index);
+                if (index < selected) selected--;
                 if (selected >= lines.size()) selected = 0;
             } else {
-                lines.set(selected, new Line(l.item(), l.count() - n));
+                lines.set(index, new Line(l.item(), l.count() - n));
             }
             return out;
         }

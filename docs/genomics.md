@@ -87,6 +87,10 @@ stack, so a few harvests used to fill the inventory with one kind of seed.
   4 blocks from its selected line: a replanting harvester's crop takes the pinned genes, a broken crop is planted
   again from the packet.
 
+- **In a greenhouse's chests** (#2751), a packet's lines are offered on the breeding hub's Recipe band like loose
+  seed, and the courier takes one seed of a picked line out of the packet (loose seed first), leaving the packet in
+  its slot. What the hub sets back in a chest (a parent it could not plant, the harvest) goes in loose.
+
 The seed packet is the first holder: the same core gives the bee box (one bee species, read with the loupe), the
 creel, brew bandolier, critter jar, specimen tray and letter bundle, and hangs carried holders at the belt
 (docs/holders.md). Known limits: a recipe or a composter doesn't reach into a packet (take the seeds out first);

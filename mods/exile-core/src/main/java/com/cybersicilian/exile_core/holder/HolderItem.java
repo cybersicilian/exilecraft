@@ -98,6 +98,25 @@ public class HolderItem extends Item {
     }
 
     /**
+     * Takes up to {@code most} of the first line {@code which} accepts out of {@code holder}, as a hand in a screen
+     * would (an emptied holder is used up); empty when it is no holder or no line answers. A hub's courier unpacks a
+     * seed packet this way (#2751, {@code HubStores.takeOrUnpack}).
+     */
+    public static ItemStack take(Level level, ItemStack holder, java.util.function.Predicate<ItemStack> which, int most) {
+        Optional<HolderType> type = is(holder) ? type(level, holder) : Optional.empty();
+        if (type.isEmpty()) return ItemStack.EMPTY;
+        List<HolderLines.Line> lines = lines(holder).lines();
+        for (int i = 0; i < lines.size(); i++) {
+            if (!which.test(lines.get(i).item())) continue;
+            HolderLines.Mutable m = edit(type.get(), holder);
+            ItemStack out = m.take(i, most);
+            store(holder, m);
+            return out;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    /**
      * Runs {@code use} with one of the selected item in {@code hand}, then puts the holder back: the item is drawn
      * from the line if the use spent it, and whatever the use left behind (a bottle, a letter's reply) goes to the
      * inventory.

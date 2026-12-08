@@ -39,7 +39,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * The greenhouse's breeding hub (#2678, docs/process-command-centers.md): the formed greenhouse's plate runs crosses.
  * The Recipe band offers every pair of two lines of one crop in the house's chests (any container within
- * {@link #RADIUS} of the stove); a pick queues a cross. The courier ({@code process/hub/Courier}) carries a seed of each
+ * {@link #RADIUS} of the stove), loose or kept in seed packets (#2751); a pick queues a cross. The courier ({@code process/hub/Courier}) carries a seed of each
  * parent to two free beds side by side, with no other crop of the kind beside them, and plants them as a hand does
  * ({@link CropGenetics#planted}). The crops grow on their own clock: random ticks under the house's climate, their
  * growth gene, nothing from the hub. When both are ripe the hub harvests them through the loot tables, so each seed is
@@ -145,17 +145,14 @@ public final class GreenhouseBreeding implements GreenhouseHub {
 
     // --- picks --------------------------------------------------------------------------------------------------
 
-    /** Every pair of two lines of one crop in the house's chests, in scan order, at most {@link #MAX_PICKS}. */
+    /** Every pair of two lines of one crop in the house's chests, loose or in packets, in scan order, at most {@link #MAX_PICKS}. */
     public static List<Pick> picks(ServerLevel level, FormedMachine house) {
         List<Line> lines = new ArrayList<>();
-        for (HubStores.Bin bin : bins(level, house)) {
-            for (int i = 0; i < bin.items().getSlots(); i++) {
-                ItemStack s = bin.items().getStackInSlot(i);
-                Optional<Genome> g = CropGenetics.seedGenome(s);
-                if (g.isEmpty() || crop(g.get().species()) == null) continue;
-                if (lines.stream().noneMatch(l -> ItemStack.isSameItem(l.seed(), s) && l.genome().equals(g.get())))
-                    lines.add(new Line(s.copyWithCount(1), g.get()));
-            }
+        for (ItemStack s : HubStores.contents(bins(level, house))) {   // seed packets' lines too (#2751)
+            Optional<Genome> g = CropGenetics.seedGenome(s);
+            if (g.isEmpty() || crop(g.get().species()) == null) continue;
+            if (lines.stream().noneMatch(l -> ItemStack.isSameItem(l.seed(), s) && l.genome().equals(g.get())))
+                lines.add(new Line(s.copyWithCount(1), g.get()));
         }
         List<Pick> out = new ArrayList<>();
         for (int i = 0; i < lines.size() && out.size() < MAX_PICKS; i++)
@@ -215,7 +212,7 @@ public final class GreenhouseBreeding implements GreenhouseHub {
                 }
                 if (!first && (c.bedB == null || !free(level, c.bedB)) && !rebed(level, house, crosses, c)) { c.why = NO_BED; return null; }
                 ItemStack parent = first ? c.a : c.b;
-                Optional<HubStores.Taken> got = HubStores.take(bins, sameLine(parent), 1);
+                Optional<HubStores.Taken> got = HubStores.takeOrUnpack(level, bins, sameLine(parent), 1);   // loose first, else out of a packet
                 if (got.isEmpty()) { c.why = MISSING; return null; }
                 BlockPos bed = c.step == GreenhouseCross.Step.PLANT_A ? c.bedA : c.bedB;
                 return Carry.start(kind, got.get().stack(), got.get().from().at(), Objects.requireNonNull(bed));

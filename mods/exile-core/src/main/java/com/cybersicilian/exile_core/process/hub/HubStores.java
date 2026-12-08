@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.process.hub;
 
+import com.cybersicilian.exile_core.holder.HolderItem;
+import com.cybersicilian.exile_core.holder.HolderLines;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
 import java.util.ArrayList;
@@ -56,6 +58,41 @@ public final class HubStores {
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * Like {@link #take}, and when no loose stack answers, out of the first holder (a seed packet, docs/holders.md)
+     * with a line {@code which} accepts (#2751): the holder is lifted from its slot, unpacked and set back (an emptied
+     * one is used up; one its slot refuses goes to another bin).
+     */
+    public static Optional<Taken> takeOrUnpack(ServerLevel level, List<Bin> bins, Predicate<ItemStack> which, int most) {
+        Optional<Taken> loose = take(bins, which, most);
+        if (loose.isPresent()) return loose;
+        for (Bin b : bins) {
+            for (int i = 0; i < b.items().getSlots(); i++) {
+                ItemStack peek = b.items().getStackInSlot(i);
+                if (!HolderItem.is(peek) || HolderItem.lines(peek).lines().stream().noneMatch(l -> which.test(l.item()))) continue;
+                ItemStack holder = b.items().extractItem(i, 1, false);
+                ItemStack got = HolderItem.take(level, holder, which, most);
+                if (!holder.isEmpty()) store(level, bins, b.at(), b.items().insertItem(i, holder, false));
+                if (!got.isEmpty()) return Optional.of(new Taken(b, got));
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** What the bins hold, read only: each loose stack, and each holder opened into its lines (one stack per line). */
+    public static List<ItemStack> contents(List<Bin> bins) {
+        List<ItemStack> out = new ArrayList<>();
+        for (Bin b : bins) {
+            for (int i = 0; i < b.items().getSlots(); i++) {
+                ItemStack s = b.items().getStackInSlot(i);
+                if (s.isEmpty()) continue;
+                if (!HolderItem.is(s)) out.add(s);
+                else for (HolderLines.Line l : HolderItem.lines(s).lines()) out.add(l.item().copyWithCount(l.count()));
+            }
+        }
+        return out;
     }
 
     /** How many items {@code which} accepts the bins hold. */

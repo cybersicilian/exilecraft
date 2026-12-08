@@ -10,6 +10,9 @@ import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile.rules.multiblock.form.FormSpec;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.greenhouse.GreenhouseHub;
+import com.cybersicilian.exile_core.holder.HolderItem;
+import com.cybersicilian.exile_core.holder.HolderLines;
+import com.cybersicilian.exile_core.holder.HolderType;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormTable;
@@ -46,7 +49,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * make one card; picked, the courier plants them side by side, and the cross waits on the crops' own growth (the hub
  * never ages them: here the test stands in for the random ticks); ripe, they are harvested, the seed read through a
  * loupe in the chest, the best line (their hybrid) replanted and the rest stored; the board shows each step. The
- * machine is a stand-in for the master block entity, as in Core's GreenhouseGameTest.
+ * machine is a stand-in for the master block entity, as in Core's GreenhouseGameTest. Lines kept in a seed packet are
+ * offered and unpacked one seed at a time (#2751).
  */
 @GameTestHolder(ExileGenomics.MODID)
 @PrefixGameTestTemplate(false)
@@ -130,6 +134,57 @@ public final class GreenhouseBreedingGameTest {
             List<MachinePanel.Job> rows = panel.jobs(house);
             h.assertTrue(rows.size() == 1 && rows.get(0).chips().subList(0, 7).stream().allMatch(c -> c.status() == ProcessJob.Status.DONE),
                     "the board shows every step done: planted, grown, seeded, read, replanted, stored");
+            h.succeed();
+        } finally {
+            if (house != null) behaviour.unforming(house);
+            for (BlockPos p : BlockPos.betweenClosed(stove.offset(-2, -1, -5), stove.offset(3, 3, 3))) level.removeBlock(p, false);
+        }
+    }
+
+    /**
+     * #2751: two wheat lines kept in one seed packet in the chest make the card, and the courier takes one seed of each
+     * line out of the packet, which stays in its slot with the rest.
+     */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "greenhouse_breeding", timeoutTicks = 100)
+    public static void aPacketsLinesAreOfferedAndUnpackedOneSeedEach(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        CropGenomicsGameTest.set(h);
+        MultiblockPattern pattern = MultiblockTable.INSTANCE.get(SMALL).orElseThrow(() -> new AssertionError("no " + SMALL)).pattern();
+        FormSpec spec = FormTable.INSTANCE.get(SMALL).orElseThrow(() -> new AssertionError(SMALL + " has no form block"));
+        FormedBehaviour behaviour = FormBehaviours.of(SMALL).orElseThrow(() -> new AssertionError(SMALL + " has no behaviour"));
+        MachinePanelSource panel = (MachinePanelSource) behaviour;
+        BlockPos stove = h.absolutePos(STOVE);
+        StandIn house = null;
+        try {
+            build(level, pattern, stove);
+            house = new StandIn(SMALL, spec, 0, new FormLayout(pattern, 0, spec), level, stove, new CompoundTag());
+            behaviour.formed(house);
+            for (BlockPos p : GreenhouseHub.interior(house))
+                if (p.getY() == stove.getY() - 1) level.setBlockAndUpdate(p, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
+
+            Genome gold = CropGenomicsGameTest.line("minecraft:wheat", "bountiful", "steady", "tender");
+            Genome hardy = CropGenomicsGameTest.line("minecraft:wheat", "fair", "brisk", "frost_hardy");
+            HolderType type = HolderType.of(level.registryAccess(), ExileGenomics.SEED_PACKET.get())
+                    .orElseThrow(() -> new AssertionError("the seed packet has no holder type"));
+            ItemStack packet = HolderItem.of(ExileGenomics.SEED_PACKET.get(), type, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 2), gold));
+            HolderItem.fill(type, packet, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 2), hardy));
+            h.assertTrue(HolderItem.lines(packet).lines().size() == 2, "the packet holds two lines");
+            BlockPos chestAt = stove.offset(0, 0, 2);
+            level.setBlockAndUpdate(chestAt, Blocks.CHEST.defaultBlockState());
+            ChestBlockEntity chest = (ChestBlockEntity) level.getBlockEntity(chestAt);
+            chest.setItem(0, packet);
+
+            h.assertTrue(panel.recipe(house).queue().size() == 1, "a packet of two wheat lines makes one card");
+            h.assertTrue(GreenhouseBreeding.pick(level, house, 0, PICKER), "the card queues a cross");
+            GreenhouseCross cross = runUntil(level, house, GreenhouseCross.Step.GROW, 600);
+            h.assertTrue(CropGenetics.genomeAt(level, cross.bedA(), level.getBlockState(cross.bedA())).map(g -> g.genes().equals(gold.genes())).orElse(false),
+                    "the first bed carries the first line's genes, from the packet");
+            h.assertTrue(CropGenetics.genomeAt(level, cross.bedB(), level.getBlockState(cross.bedB())).map(g -> g.genes().equals(hardy.genes())).orElse(false),
+                    "the second bed carries the second line's genes, from the packet");
+            ItemStack left = chest.getItem(0);
+            HolderLines lines = HolderItem.lines(left);
+            h.assertTrue(left.is(ExileGenomics.SEED_PACKET.get()) && lines.lines().size() == 2
+                    && lines.lines().stream().allMatch(l -> l.count() == 1), "one seed of each line came out; the packet keeps the rest in its slot: " + lines);
             h.succeed();
         } finally {
             if (house != null) behaviour.unforming(house);

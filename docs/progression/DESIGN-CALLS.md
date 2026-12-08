@@ -8961,3 +8961,19 @@ Ian kept catchable sky critters by card (2026-12-07); these are the defaults tak
    elsewhere. Why: `Leases.someoneElses` is also true of another player's building, which must never be let; the
    player asked from inside a room, so a bunk somewhere else would be a surprise. A room a tenant or a sleeping
    townsperson holds stays unlettable through `Leases.free`, as before.
+
+## Greenhouse offer lines in packets (#2751)
+
+(2026-12-08, agent defaults; follows #2678's call 1)
+
+1. **A hub reads holders through Core, not Genomics.** `HubStores.contents` opens every holder in the bins into its
+   lines, and `HubStores.takeOrUnpack` takes from a holder's line when no loose stack answers (built on the new
+   `HolderItem.take` and `HolderLines.Mutable.take(index, max)`). Why: any hub (cellar, kiln yard, a bee house with a
+   bee box) can read and draw from a holder the same way; the greenhouse only swaps its two calls.
+2. **Loose seed first, then a packet.** The courier takes a loose seed of the line when there is one and opens a
+   packet only when there is not. Why: it leaves a breeder's packets as full as it can, and keeps the kiln yard's and
+   cellar's `HubStores.take` unchanged.
+3. **The packet stays in its slot; what comes back goes in loose.** The packet is lifted, one seed taken and the
+   packet set back in the same slot (an emptied packet is used up, as by hand). A parent the hub could not plant and
+   the stored harvest go into the chests loose (`HubStores.store`), not back into a packet. Why: putting things into
+   a holder in a chest is a second verb (folding), and the player's own pickup folds them when they take them.
