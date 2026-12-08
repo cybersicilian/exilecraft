@@ -4,8 +4,10 @@ import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.food.Cooking;
 import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.food.GrownWhere;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.Worker;
@@ -202,7 +204,9 @@ final class StumpWork {
             stump.changed();
             return true;
         }
-        stump.spend(layout, h, who::receive, false);
+        List<ItemStack> consumed = stump.spend(layout, h, who::receive, false).consumed();
+        GrownWhere.carry(out, consumed);   // tainted ingredients taint it, as at a player's craft (#2456, #2811)
+        LandContamination.carryFrom(out, consumed);   // hot ones load it (#2797, #2811)
         // a Cooking station's dish is stamped with its batch day (and, by a player, a grade)
         Skill trains = StationAssignments.INSTANCE.station(stump.station()).skill();
         if (trains == Skill.COOKING && FoodStacks.food(out) != null) {

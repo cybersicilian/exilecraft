@@ -165,6 +165,21 @@ public final class LandContamination {
     }
 
     /**
+     * Two stacks of a kind about to merge by a station's own move (a pot's meal into its output slot): both take their
+     * joint average load, so the load is kept whatever share of {@code a} moves (#2811).
+     */
+    public static void level(ItemStack a, ItemStack b) {
+        double la = load(a), lb = load(b);
+        int n = a.getCount() + b.getCount();
+        if (la == lb || n <= 0) return;
+        double each = (la * a.getCount() + lb * b.getCount()) / n;
+        for (ItemStack s : new ItemStack[] {a, b}) {
+            s.remove(ContaminationRegistry.LOAD.get());
+            carry(s, each * s.getCount());
+        }
+    }
+
+    /**
      * {@code stack} without its load, for a station's "same as my output?" check (a copy when it carries one): hot and
      * clean food of a kind still stack in a furnace or pot, which pools the load ({@link #carryBatch}) (#2797).
      */

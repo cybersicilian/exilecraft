@@ -9441,3 +9441,11 @@ The Geiger counter shows its reading on a needle (follow-up of #2524), so the fi
 4. **Not built or run.** `WorkshopGameTest.aGeneratedSmithyFoundedWithItsCratesUnloadedIsChalkedOnTheNextWorkPass`
    needs a GameTest run; it stands the site flagged with bare crates (as founding leaves it) and checks the work pass
    chalks it, since a GameTest cannot hold a chunk by its own structure unloaded.
+
+## Toxin load pools like the contamination load (#2811)
+
+- **Pooled, rounded up.** A tainted and a clean batch of one meal share an output slot (Farmer's Delight pot, Farm & Charm stove): the slot's whole toxin load is shared over its items (`Toxins.Load.pooled`), each metal rounded up, so cooking never washes metal out and the result is never worse than the old keep-the-worse rule. The pot's and stove's "same as my output?" checks ignore both loads (`GrownWhere.unloaded`), so neither stalls.
+- **Levelled on the pot's own moves.** When the pot moves its meal into the output slot, both stacks take their joint load first (`GrownWhere.level`, `LandContamination.level`), so whatever share moves, nothing is lost or split.
+- **Stockpot servings share the batch.** Kaleidoscope's stockpot stamps the settled result with its inputs' loads over its servings, botched (suspicious stew) or not; every bowl taken is a copy.
+- **Grill and stump workers.** The stove's grill keeps the raw item's loads on the cooked one; a townsperson's craft at the stump carries both loads as a player's does.
+- **Not yet:** Brewin' and Chewin' kegs (the drink is a fluid; the load must ride on the keg and stamp each pour) and the Twilight Forest drying rack stay open as follow-ups.

@@ -59,6 +59,17 @@ class ToxinsTest {
     }
 
     @org.junit.jupiter.api.Test
+    void aBatchPoolsIntoItsSlotRoundedUp() {
+        assertEquals(new Load(2, 1), Load.pooled(Load.NONE, 0, new Load(2, 1), 1), "the first batch carries its own");
+        assertEquals(new Load(2, 1), Load.pooled(new Load(4, 2), 1, Load.NONE, 1), "a clean batch halves a tainted meal");
+        assertEquals(new Load(1, 1), Load.pooled(Load.NONE, 9, new Load(1, 1), 1), "rounded up: metal never washes out");
+        Load a = new Load(6, 0), b = new Load(0, 3);
+        Load p = Load.pooled(a, 2, b, 1);
+        assertEquals(new Load(4, 1), p);
+        assertEquals(Load.worse(p, Load.worse(a, b)), Load.worse(a, b), "never worse than the worse of the two");
+    }
+
+    @org.junit.jupiter.api.Test
     void badSpecsAreClamped() {
         Spec odd = new Spec(3, -1, -1);
         assertEquals(1.0, odd.taintLine());

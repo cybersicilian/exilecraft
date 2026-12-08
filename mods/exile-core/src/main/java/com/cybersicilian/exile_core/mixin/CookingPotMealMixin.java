@@ -50,11 +50,23 @@ abstract class CookingPotMealMixin extends BlockEntity {
     @Unique
     private int exile$mealBefore;
 
-    /** Hot and clean meals of a kind still share the meal slot (the load pools, #2797) instead of stalling the pot. */
+    /**
+     * Hot and clean, tainted and clean meals of a kind still share the meal slot (both loads pool, #2797, #2811) instead
+     * of stalling the pot.
+     */
     @WrapOperation(method = {"canCook", "processCooking"}, require = 0, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;isSameItemSameComponents(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"))
     private boolean exile$sameButLoad(ItemStack a, ItemStack b, Operation<Boolean> same) {
-        return same.call(LandContamination.unloaded(a), LandContamination.unloaded(b));
+        return same.call(GrownWhere.unloaded(a), GrownWhere.unloaded(b));
+    }
+
+    /** The meal moving on into the output slot merges with what lies there whatever their loads; both are levelled first (#2811). */
+    @WrapOperation(method = {"moveMealToOutput", "useStoredContainersOnMeal"}, require = 0, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/item/ItemStack;isSameItemSameComponents(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"))
+    private boolean exile$mergesButLoad(ItemStack a, ItemStack b, Operation<Boolean> same) {
+        boolean merges = same.call(GrownWhere.unloaded(a), GrownWhere.unloaded(b));
+        if (merges && level != null && !level.isClientSide()) GrownWhere.level(a, b);
+        return merges;
     }
 
     @Inject(method = "processCooking", at = @At("HEAD"), require = 0)
@@ -81,8 +93,9 @@ abstract class CookingPotMealMixin extends BlockEntity {
             getMeal().shrink(meal.getCount());
             return;
         }
-        GrownWhere.carry(getMeal(), exile$taint, meal.getCount());   // tainted ingredients taint the meal (#2456)
-        LandContamination.carryBatch(getMeal(), exile$load, getMeal().getCount() - exile$mealBefore);   // hot ones load it (#2797)
+        int made = getMeal().getCount() - exile$mealBefore;
+        GrownWhere.carryBatch(getMeal(), exile$taint, made);   // tainted ingredients taint the meal, pooled (#2456, #2811)
+        LandContamination.carryBatch(getMeal(), exile$load, made);   // hot ones load it (#2797)
         Vessels.batchDone(this, meal);
         com.cybersicilian.exile_core.food.CookingPerks.bigPot(this, getMeal(), meal.getCount());   // Big Pot (#2421)
     }

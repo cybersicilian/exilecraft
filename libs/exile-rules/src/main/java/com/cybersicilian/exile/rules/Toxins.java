@@ -51,6 +51,18 @@ public final class Toxins {
         public static Load worse(Load a, Load b) {
             return new Load(Math.max(a.mercury, b.mercury), Math.max(a.arsenic, b.arsenic));
         }
+
+        /**
+         * A batch whose ingredients carried {@code batch} in all joins a stack of {@code kept} items at {@code each}
+         * (#2811, a cooking pot's or stove's output slot): the stack's whole load is shared over its
+         * {@code kept + made} items, rounded up, so hot and clean meals of a kind share a slot without the pot
+         * stalling. Never safer than the true average, never worse than {@link #worse}.
+         */
+        public static Load pooled(Load each, int kept, Load batch, int made) {
+            int n = Math.max(1, Math.max(0, kept) + Math.max(0, made));
+            int k = Math.max(0, kept);
+            return dish(java.util.List.of(new Load(each.mercury * k, each.arsenic * k), batch), n);
+        }
     }
 
     /**

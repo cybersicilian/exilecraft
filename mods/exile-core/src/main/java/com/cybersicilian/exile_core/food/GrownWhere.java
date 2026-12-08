@@ -130,6 +130,46 @@ public final class GrownWhere extends LootModifier {
         dish.set(ExileFood.TOXINS.get(), Toxins.Load.worse(load(dish), load));
     }
 
+    /**
+     * A batch of {@code made} items whose ingredients carried {@code total} has just joined {@code stack} (already grown
+     * by it): the stack's whole toxin load is pooled over its items ({@link Toxins.Load#pooled}), as the contamination
+     * load is ({@code LandContamination.carryBatch}), so a tainted and a clean batch of one meal share a slot (#2811).
+     */
+    public static void carryBatch(ItemStack stack, Toxins.Load total, int made) {
+        if (stack.isEmpty() || made <= 0 || FoodStacks.food(stack) == null) return;
+        Toxins.Load was = load(stack);
+        if (total.clean() && was.clean()) return;
+        stack.set(ExileFood.TOXINS.get(), Toxins.Load.pooled(was, stack.getCount() - made, total, made));
+    }
+
+    /**
+     * Two stacks of one food about to merge by a station's own move (a pot's meal into its output slot): both take their
+     * joint pooled toxin load ({@link Toxins.Load#pooled}) and contamination load
+     * ({@code LandContamination.level}), so whatever share moves, neither load is lost or split (#2811).
+     */
+    public static void level(ItemStack a, ItemStack b) {
+        com.cybersicilian.exile_core.contamination.LandContamination.level(a, b);
+        Toxins.Load la = load(a), lb = load(b);
+        if (la.equals(lb) || FoodStacks.food(a) == null) return;
+        int nb = Math.max(0, b.getCount());
+        Toxins.Load joint = Toxins.Load.pooled(la, a.getCount(), new Toxins.Load(lb.mercury() * nb, lb.arsenic() * nb), nb);
+        a.set(ExileFood.TOXINS.get(), joint);
+        b.set(ExileFood.TOXINS.get(), joint);
+    }
+
+    /**
+     * {@code stack} without either load, toxins or contamination ({@code LandContamination.unloaded}), for a station's
+     * "same as my output?" check (a copy when it carries one): loaded and clean food of a kind share an output slot and
+     * the loads pool ({@link #carryBatch}) instead of the station stalling (#2811).
+     */
+    public static ItemStack unloaded(ItemStack stack) {
+        ItemStack s = com.cybersicilian.exile_core.contamination.LandContamination.unloaded(stack);
+        if (!s.has(ExileFood.TOXINS.get())) return s;
+        ItemStack copy = s == stack ? stack.copy() : s;
+        copy.remove(ExileFood.TOXINS.get());
+        return copy;
+    }
+
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
         BlockState state = context.getParamOrNull(LootContextParams.BLOCK_STATE);
