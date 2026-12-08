@@ -144,6 +144,12 @@ The client gets only the creatures the player has studied by name; the rest of t
 - **Catching** a critter whole is one study too (#414): an item in `#exile_core:critter_catchers` (Supplementaries'
   jar and cage, the water bucket for fish, axolotls and tadpoles, Bok's butterfly nets) used on a creature that is
   then taken, not killed (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
+- **A fish on the line is one study** (#2709, `fishing/FishRecords`): any rod, Night Lines included, not a machine's fake
+  player. The fish's creature is read from Tide's fish file (`display_data.entity`, else the fish's own id;
+  `fishing/FishBook`) and folds to its species' page as a kill would. Tide's fish are creatures with models of their
+  own and spawn in rivers, seas and caves, so a sketch or a kill studies them too; the line is just where most are met.
+  The catch's length (`tide:fish_length`) is kept as the angler's best of that species (attachment
+  `exile_core:fish_records`, kept through death).
 - **The butterfly net catches every critter** (Ian, 2026-12-02; `critters/CritterNet`): an empty net in
   `#exile_core:critter_nets` swung at any creature whose page is `kind: critter` takes it whole. Bok's own
   butterflies still go into Bok's per-species nets (the net's own catch goes first); anything else becomes
@@ -271,6 +277,16 @@ lineage and notes are the Bestiary's (`StudyInk`, `PlateNotes`, `PlateInk`), and
 
 To add a plant, give it a row in `flora.csv` (and its genus in `genera.csv`), a row in `cabinet.csv` and three notes, then
 run `gen_systema.py` and `gen_cabinet.py`; to add a mineral, the same in `minerals.csv` with `gen_cabinet.py` alone.
+
+## The fish gallery
+
+The Nature chapter's Fish page (`ledger/FishingPage`, `ledger/client/FishGallery`; #350, #2709) is the line's own
+book beside the Bestiary, Herbarium and Lapidary: every species caught out of every fish in Tide's data, with a bar;
+search and water filters; each row the fish's icon, its best length and its bar to the next Bestiary stage; a "???" for
+each not yet caught. The fish picked stands on the right in the Bestiary's ink (its own creature's model,
+`BestiaryPlates`, side on; Stardew Fishing's fish, which have no creature, show their item), with its scientific name once
+its Bestiary page shows the taxon, its best length against Tide's record, the Tide Reader's hours, weather and moon, and a
+link that opens its Bestiary page. It is not a fourth Specimen book: the fish already have Bestiary pages.
 
 ## Checklist for a new mob
 

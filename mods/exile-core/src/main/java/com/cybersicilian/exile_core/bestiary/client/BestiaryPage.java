@@ -91,6 +91,8 @@ public final class BestiaryPage {
 
     public final ListSearch<Page> search = new ListSearch<>(BestiaryPage::words);
     private String selected;
+    /** Whether the selected creature's species is to be unfolded on the next draw ({@link #show}). */
+    private boolean reveal;
     private BestiaryView sorted;
     private List<Page> pages = List.of(), nested = List.of();
     private List<Group<Page>> groups = List.of();
@@ -119,6 +121,10 @@ public final class BestiaryPage {
         Page open = pages.stream().filter(p -> p.entity().equals(selected)).findFirst()
                 .orElse(kept.isEmpty() ? pages.get(0) : kept.get(0));
         list(g, font, kept, search.active() ? 0 : view.unstudied(), open, lx, y, bottom, hot);
+        if (reveal) {   // after the list, which has grouped what is kept: its species unfolds from the next frame
+            reveal = false;
+            if (open.entity().equals(selected)) select(open);
+        }
         page(g, font, view, open, lx + LIST + GUTTER, x1, top, bottom, hot, links);
     }
 
@@ -174,6 +180,13 @@ public final class BestiaryPage {
             hot.add(x, y - 1, end - x, ROW, () -> select(p), p.track().next().map(u -> unlockTip(p, u)).orElse(null));
         }
         search.scroll().arrows(g, font, x, bottom - 9, rows, hot);
+    }
+
+    /** Opens a creature's page from elsewhere in the Ledger (the fish gallery's link): the search cleared, its species unfolded. */
+    public void show(String entity) {
+        search.find("");
+        selected = entity;
+        reveal = true;
     }
 
     /** Opens a creature's page, and its species in the list. */

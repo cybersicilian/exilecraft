@@ -49,7 +49,7 @@ import org.lwjgl.glfw.GLFW;
  * screen pixels so the ink stays sharp, and each column is as wide as the screen allows up to {@link #MAX_COL}; pages
  * read that width from {@link #pageW()}. Everything a page draws is clipped to the paper. Tooltips are drawn afterwards
  * at the screen's own size. Each page lives in its own class ({@link DiaryPage}, {@link SelfPage}, {@link GrowthPage}, {@link SkillPages},
- * {@link MealsPage}, {@link HomePage}, {@link BodyPage}, {@link LogPages}, {@link BrewsPage}, {@link ChartSpread},
+ * {@link MealsPage}, {@link HomePage}, {@link BodyPage}, {@link PlacesPage}, {@link BrewsPage}, {@link ChartSpread},
  * {@link HistorySpread}, {@link TonguesSpread}, {@link MarksPage}, {@link LibraryPage}, {@link WorksPage}, {@link BestiaryPage}, {@link SpecimenPage}, {@link SettingsPages}).
  */
 public final class LedgerScreen extends Screen {
@@ -128,6 +128,8 @@ public final class LedgerScreen extends Screen {
     private final GrowthPage growthPage = new GrowthPage();
     private final SkillPages skillPages = new SkillPages();
     private final LogPages logPages = new LogPages();
+    private final PlacesPage placesPage = new PlacesPage();
+    private final FishGallery fishGallery = new FishGallery();
     private final LibraryPage libraryPage = new LibraryPage();
     private final BrewsPage brewsPage = new BrewsPage();
     private final ProcessesPage processesPage = new ProcessesPage();
@@ -311,8 +313,8 @@ public final class LedgerScreen extends Screen {
             case WORKS -> worksPage.draw(c);
             case BODY -> BodyPage.draw(c);
             case COMPANY -> CompanySpread.draw(c);
-            case PLACES -> logPages.places(c);
-            case FISHING -> logPages.fishing(c);
+            case PLACES -> placesPage.draw(c);
+            case FISHING -> fishGallery.draw(c, this::toBestiary);
             case CATALOGUE, RECIPES, PLAN -> things().draw(c);
             case BREWS -> brewsPage.draw(g, font, lx, rx, top, bottom, this::hot, this::send);
             case PROCESSES -> processesPage.draw(c);
@@ -430,6 +432,12 @@ public final class LedgerScreen extends Screen {
 
     // ---- Input -----------------------------------------------------------------------------------------------
 
+    /** Opens the Bestiary at a creature's page (the fish gallery's link, #2709). */
+    private void toBestiary(String entity) {
+        bestiaryPage.show(entity);
+        turnTo(Spread.BESTIARY, null);
+    }
+
     /** Opens a skill's page. */
     private void toSkill(Skill skill) { turnTo(Spread.SKILLS, skill); }
 
@@ -440,8 +448,8 @@ public final class LedgerScreen extends Screen {
             case BESTIARY -> bestiaryPage.search;
             case HERBARIUM -> herbarium.search;
             case LAPIDARY -> lapidary.search;
-            case PLACES -> logPages.places;
-            case FISHING -> logPages.fish;
+            case PLACES -> placesPage.search;
+            case FISHING -> fishGallery.search;
             case LIBRARY -> libraryPage.search;
             case CATALOGUE -> CataloguePage.search();
             case BREWS -> brewsPage.search;

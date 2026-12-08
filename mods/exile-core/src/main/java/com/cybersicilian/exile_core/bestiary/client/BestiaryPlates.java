@@ -28,12 +28,12 @@ import org.joml.Vector3f;
 /**
  * The bestiary's sketches: creatures stood on a page, each in its own frame, at a size and facing the page asks for, and
  * all of them inked at once ({@link PlateInk}), each over as much watercolour as the reader has studied it
- * ({@link #studied}, {@link PlateInk#wash}; you and the people fully painted). A creature that cannot be made or drawn
- * is left out from then on.
+ * ({@link #studied}, {@link PlateInk#wash}; you and the people fully painted); the fish gallery draws its fish with it
+ * too. A creature that cannot be made or drawn is left out from then on.
  */
-final class BestiaryPlates {
+public final class BestiaryPlates {
     /** Facing the reader, its side and its back (body yaw). */
-    static final float FRONT = 180f, SIDE = 90f, BACK = 0f;
+    public static final float FRONT = 180f, SIDE = 90f, BACK = 0f;
     private static final int MODELS = 12;
 
     /** You, beside a creature to show its size. */
@@ -66,7 +66,7 @@ final class BestiaryPlates {
     }
 
     /** The creature itself, made once; null when it cannot be. */
-    @Nullable LivingEntity model(String entity) {
+    public @Nullable LivingEntity model(String entity) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || unrenderable.contains(entity)) return null;
         LivingEntity kept = models.get(entity);
@@ -94,7 +94,7 @@ final class BestiaryPlates {
     }
 
     /** Stands the creature in the middle of a frame, as large as fits, turned to {@code yaw}. */
-    void stand(String id, LivingEntity who, int x, int y, int w, int h, float yaw) { figures.add(figure(id, who, x, y, w, h, yaw)); }
+    public void stand(String id, LivingEntity who, int x, int y, int w, int h, float yaw) { figures.add(figure(id, who, x, y, w, h, yaw)); }
 
     private Figure figure(String id, LivingEntity who, int x, int y, int w, int h, float yaw) {
         PlateInk.Box reach = reach(id, who, yaw);
@@ -133,7 +133,7 @@ final class BestiaryPlates {
     }
 
     /** Inks every creature stood since the last call, inside the page box {@code x, y, w, h}. */
-    void ink(GuiGraphics g, int x, int y, int w, int h) {
+    public void ink(GuiGraphics g, int x, int y, int w, int h) {
         if (figures.isEmpty()) return;
         Map<Float, List<Figure>> byWash = new TreeMap<>();   // one pass per depth of study on the page
         for (Figure f : figures) byWash.computeIfAbsent(wash(f.id), k -> new ArrayList<>()).add(f);

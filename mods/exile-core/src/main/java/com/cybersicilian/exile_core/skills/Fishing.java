@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.AreaExposure;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.fishing.FishRecords;
 import com.cybersicilian.exile_core.fishing.FlyCasting;
 import com.cybersicilian.exile_core.fishing.LegendSeeker;
 import com.cybersicilian.exile_core.fishing.NightLines;
@@ -54,7 +55,8 @@ import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
  * or the void before then works like a plain hook. At cast, the hook also takes the angler's Fishing bonuses as luck
  * ({@code fishing.power}) and lure speed ({@code fishing.bite_speed}, #353), and Fly Casting's aim and target
  * ({@code fishing/FlyCasting}, #1150); Tide hands back its hookless catch roller for Night Lines ({@code fishing/NightLines},
- * #1152). Only JDK and Minecraft types cross, so
+ * #1152). A fish on the line is also a study of its Bestiary page, and its length is kept ({@code fishing/FishRecords},
+ * #2709). Only JDK and Minecraft types cross, so
  * neither mod compiles against the other.
  */
 public final class Fishing {
@@ -77,6 +79,7 @@ public final class Fishing {
     public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(Fishing::onFished);
         FishRelease.init(modBus);
+        FishRecords.init(modBus);
         FishingPerks.init();
         Tackle.init(modBus);
         LegendSeeker.init(modBus);
@@ -107,7 +110,10 @@ public final class Fishing {
         for (ItemStack stack : event.getDrops()) {
             if (stack.isEmpty()) continue;
             FishingRules.Catch kind = kindOf(stack);
-            if (kind == FishingRules.Catch.FISH) ExileHints.fire(player, "exile_core:catch", stack);
+            if (kind == FishingRules.Catch.FISH) {
+                ExileHints.fire(player, "exile_core:catch", stack);
+                FishRecords.caught(player, stack);   // a study of its Bestiary page, and its length (#2709)
+            }
             double xp = FishingRules.xp(kind, waterOf(stack.getItemHolder()));
             if (FishingRules.isSpecies(kind)) {
                 ExileXp.awardFirst(player, Skill.FISHING, xp, "catch:" + BuiltInRegistries.ITEM.getKey(stack.getItem()));
