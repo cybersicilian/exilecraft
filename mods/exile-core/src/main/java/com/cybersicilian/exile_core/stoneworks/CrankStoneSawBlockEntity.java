@@ -363,7 +363,8 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
         if (tag.contains("items")) items.deserializeNBT(registries, tag.getCompound("items"));
         turns = tag.getInt("turns");
         grit = tag.getInt("grit");
-        water = tag.getInt("water_parts");
+        // saws saved before #2681 kept whole cuts under "water"
+        water = tag.contains("water_parts") ? tag.getInt("water_parts") : tag.getInt("water") * Stone.CUT_PARTS;
         cuts = tag.getInt("cuts");
         tiles = tag.getBoolean("tiles");
     }
