@@ -9,9 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChainBlock;
 import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
  * The Archive, the first hall under the Wake Hall: a vaulted crypt of the order's books. A nave runs north to the
@@ -203,7 +201,7 @@ final class FoundryArchive {
                 b.set(x - sx, f + 1, z + 1, Blocks.COBWEB);
             }
             case 3 -> { // a reader who never got up
-                b.set(x - sx, f + 1, z, FoundryBuilder.stair(Blocks.DARK_OAK_STAIRS, in, false)); // a stool
+                furnish.put(STYLE, "chair", x - sx, f + 1, z, in.getOpposite()); // his chair, turned to the desk
                 FoundryDecor.bones(b, x, f + 1, z, Direction.Axis.Z);
                 FoundryDecor.skull(b, x, f + 2, z);
                 b.set(x, f + 1, z + 1, Blocks.CANDLE.defaultBlockState());
@@ -244,22 +242,23 @@ final class FoundryArchive {
         FoundryDecor.chainDown(b, 0, f + H + 1, -4, 3, Blocks.LANTERN);
         FoundryDecor.chainDown(b, 0, f + H, 6, 2, null);
         furnish.put(STYLE, "chandelier", 0, f + H - 3, 6, Direction.NORTH);
-        // Two reading tables, desk-high, with stools and candles.
+        // Two long reading tables from the palette, joined up, with a chair at each end of the outer side and candles.
         for (int sx : new int[]{-1, 1}) {
             int x = sx * 4;
+            Direction toTable = sx > 0 ? Direction.WEST : Direction.EAST;
             for (int z = 6; z <= 9; z++) {
-                b.set(x, f + 1, z, Blocks.DARK_OAK_FENCE);
-                b.set(x, f + 2, z, Blocks.DARK_OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
+                furnish.put(STYLE, "table", x, f + 1, z, null);
                 if (z == 6 || z == 9) {
-                    b.set(x + sx, f + 1, z, FoundryBuilder.stair(Blocks.DARK_OAK_STAIRS,
-                            sx > 0 ? Direction.EAST : Direction.WEST, false));
+                    furnish.put(STYLE, "chair", x + sx, f + 1, z, toTable);
                 }
             }
-            FoundryDecor.candleCluster(b, x, f + 3, 7);
-            b.set(x, f + 3, 8, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING,
-                    sx > 0 ? Direction.EAST : Direction.WEST));
-            furnish.put(STYLE, "books", x, f + 3, 6, sx > 0 ? Direction.EAST : Direction.WEST);
-            furnish.put(STYLE, "papers", x, f + 3, 9, sx > 0 ? Direction.EAST : Direction.WEST);
+            for (int z = 6; z <= 9; z++) {
+                furnish.join(x, f + 1, z);
+            }
+            FoundryDecor.candleCluster(b, x, f + 2, 7);
+            b.set(x, f + 2, 8, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, toTable.getOpposite()));
+            furnish.put(STYLE, "books", x, f + 2, 6, toTable.getOpposite());
+            furnish.put(STYLE, "papers", x, f + 2, 9, toTable.getOpposite());
         }
     }
 

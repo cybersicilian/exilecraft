@@ -71,6 +71,12 @@ final class FoundryFurnish {
         return true;
     }
 
+    /** Joins a piece with what stands beside it (a run of tables or benches): the builder sets no neighbour updates. */
+    void join(int x, int y, int z) {
+        BlockPos at = new BlockPos(x, y, z);
+        b.set(x, y, z, net.minecraft.world.level.block.Block.updateFromNeighbourShapes(level.getBlockState(at), level, at));
+    }
+
     /** A bed, or a sarcophagus, along the wall it lies against. */
     private boolean bed(BlockState s, BlockPos foot, Direction facing) {
         if (facing == null || !s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {

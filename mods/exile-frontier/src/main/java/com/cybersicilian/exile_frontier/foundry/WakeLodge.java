@@ -5,18 +5,12 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.BarrelBlock;
-import net.minecraft.world.level.block.BedBlock;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.state.properties.BedPart;
-import net.minecraft.world.level.block.state.properties.Half;
 
 /**
  * The lodge: the Wake Hall's residential wing, a low side barrow against the hall's east flank, where the people you
  * rescue live until you give them a town (Ian, 2026-12-06; Exile Commons' {@code Lodgings}). A row of bunks under the
- * north wall, each with a chest-foot barrel and a lamp, a long table down the middle, and a door south onto the grass
+ * north wall, each with a nightstand and a lamp, a long table with dining benches down the middle, and a door south onto the grass
  * beside the library's bank. Its earth is banked like the barrow's, so from outside it reads as one mound.
  *
  * <p>Lodgers stand at {@link #spots}, one before each bunk, in turn. Only new worlds get the lodge; an older world's
@@ -31,12 +25,14 @@ public final class WakeLodge {
     static final int APRON = 3;                // worn ground in front of the door
     static final int BUNKS = 5;                // one every two blocks along the north wall
     private static final int HEIGHT = 4;       // the walls' height; the ceiling is two over it, under the roof
-    private static final Block[] BEDS = {Blocks.BROWN_BED, Blocks.GRAY_BED, Blocks.GREEN_BED, Blocks.BLUE_BED, Blocks.RED_BED};
+    private static final String[] SHEETS = {"brown", "gray", "green", "blue", "red"};
 
     private final FoundryBuilder b;
+    private final WakeFittings fit;
 
     WakeLodge(FoundryBuilder b) {
         this.b = b;
+        this.fit = new WakeFittings(b);
     }
 
     /** Where each lodger stands: the floor before each bunk, west to east. The floor is at {@code y}. */
@@ -134,30 +130,31 @@ public final class WakeLodge {
         }
     }
 
-    /** Bunks under the north wall, heads to it, each with a barrel at its foot side and a soul lamp over it. */
+    /**
+     * Bunks under the north wall, heads to it: a made bed in its own sheets, a nightstand at its head and a soul lamp
+     * over it. Real furniture from the Wake Hall's palette (Ian, 2026-12-07: no stair, slab or barrel stand-ins).
+     */
     private void bunks(int y) {
         for (int i = 0; i < BUNKS; i++) {
             int x = WEST + 1 + 2 * i;
-            Block bed = BEDS[i % BEDS.length];
-            b.set(x, y + 1, NORTH + 1, bed.defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH)
-                    .setValue(BedBlock.PART, BedPart.HEAD));
-            b.set(x, y + 1, NORTH + 2, bed.defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH)
-                    .setValue(BedBlock.PART, BedPart.FOOT));
+            fit.bed("lodge_bed", x, y + 1, NORTH + 1, Direction.NORTH, SHEETS[i % SHEETS.length]);
             if (x + 1 < EAST) {
-                b.set(x + 1, y + 1, NORTH + 1, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
+                fit.put("lodge_nightstand", x + 1, y + 1, NORTH + 1, Direction.SOUTH);
             }
             b.set(x, y + HEIGHT + 1, NORTH + 1, FoundryBuilder.hanging(Blocks.SOUL_LANTERN)); // from the ceiling
         }
     }
 
-    /** A long table down the middle (spruce boards on posts) with benches of stairs either side, and a lamp over it. */
+    /** A long table down the middle with a dining bench along each side, joined up, and a lamp over it. */
     private void table(int y) {
         int z = (NORTH + SOUTH) / 2 + 2;
         for (int x = WEST + 3; x <= EAST - 3; x++) {
-            b.set(x, y + 1, z, x == WEST + 3 || x == EAST - 3 ? Blocks.SPRUCE_FENCE.defaultBlockState()
-                    : Blocks.SPRUCE_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.HALF, Half.TOP));
-            b.set(x, y + 1, z - 1, FoundryBuilder.stair(Blocks.SPRUCE_STAIRS, Direction.NORTH, false));
-            b.set(x, y + 1, z + 1, FoundryBuilder.stair(Blocks.SPRUCE_STAIRS, Direction.SOUTH, false));
+            fit.put("lodge_table", x, y + 1, z);
+            fit.put("lodge_bench", x, y + 1, z - 1, Direction.SOUTH); // seated facing the table
+            fit.put("lodge_bench", x, y + 1, z + 1, Direction.NORTH);
+        }
+        for (int x = WEST + 3; x <= EAST - 3; x++) { // the builder sets no neighbour updates: join the run now
+            for (int dz = -1; dz <= 1; dz++) fit.join(x, y + 1, z + dz);
         }
         b.set((WEST + EAST) / 2, y + HEIGHT + 1, z, FoundryBuilder.hanging(Blocks.LANTERN));
     }

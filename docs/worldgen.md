@@ -492,6 +492,14 @@ one-for-one swaps by mod stay with #602.
   own blocks.
 - **Found decor is the player's.** Breaking a structure's table gives a Handcrafted table before the player could make
   one: Ian's #602 call, "Any kept decor can appear in any ring, and players can take it."
+- **Our own builders use real furniture too.** Ian, 2026-12-07, of the Wake Lodge's stair benches, trapdoor table and
+  barrel nightstands: "you're not properly using furniture in your structure." The motifs only rewrite templates, so a
+  structure built in code never gets them: it furnishes through its decor palette (`exile/decor_palettes/*.json`,
+  `WakeFittings`, `FoundryFurnish`, `pl.decor`), where a stair, slab, fence, trapdoor or barrel stands only as the
+  vanilla fallback for a run without the decor mods. A run of tables or benches is joined after it is placed
+  (`join`), since builders set blocks without neighbour updates. The lodge now has Handcrafted fancy beds,
+  nightstands, a joined table and dining benches; the Foundry archive's reader's stool and reading tables are
+  Handcrafted chairs and tables.
 
 ## Storytelling through the world
 
