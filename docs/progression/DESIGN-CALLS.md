@@ -8496,3 +8496,20 @@ Defaults for the Undergarden's towns; tune on the boot tour (#2697).
 6. **The world-map forecast keeps the hall.** `WorldMapPlaces` forecasts starts without assembling pieces, so the mouth
    (within a chamber's width of the hall, a pixel or two at the forecast's scale) is not known there; its settlement
    layer already names the cavern ids.
+
+## Cavern delve: inverted market, guide, bunks, Thanok's migrants (2026-12-08, agent defaults, docs/cavern-towns.md, #2663)
+
+1. **Cave goods are existing commodities.** Mushrooms and cave crops are `produce`, crystal is `gems`, lamp light is
+   `fuel`; no new commodities. Keep: one verb each, no new items to draw.
+2. **The lean is data.** A `site:cavern` appetites basket (grain 0.2, meat 0.1, timber 0.2, cloth 0.03, fuel 0.2 a
+   head, all needs) and a daily cave gather through `RegionalStaples` (its first use in game, for cavern towns only;
+   the surface gather stays #1459). Any `site:` feature is a folk trait.
+3. **The guide is a specialist, not a trade.** A route slip is a service, not a stockpile good, so the guide is the
+   Delve Guide specialist with a verb (like the Mender), arriving at cavern hamlets and hubs. Fee 40 copper.
+4. **The slip is paper with the way in it**, as Core's letters are written books: no new item or sprite. It marks the
+   map while carried and crumbles within 8 blocks of the way.
+5. **Ways down known today:** only seamed floors, straight under the town. Overworld cavern hamlets have none to sell
+   until burrows, poles and Thanok's lift register (#2764), as does hiring the guide to walk you.
+6. **Bunks:** any town building with a free bed, no tavern needed, 3 days for 12 copper, through the inns' lettings.
+7. **Freed Runehands** settle one by one into cavern towns with a free bedroom: Migration's pick, else the nearest.
+   Same dimension only. Thanok's uprising (#2267) calls `Resettle.freed`.

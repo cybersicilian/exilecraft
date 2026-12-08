@@ -1,5 +1,5 @@
 {
-  "_comment": "What townsfolk go through a day, by who they are (docs/economy.md § Appetites). Everyone's basket is each commodity's daily_use; a good is a need when it is food, a staple or listed under needs, else a want. Each basket below adds to the day of whoever carries its trait: trade:<profession>, specialist:<id>, species:<id>, tier:<tier>, climate:cold|hot, child. A need is bought at nearly any price and hurts when short; a want halves when its price doubles and pleases when met. Later files add to a trait's basket.",
+  "_comment": "What townsfolk go through a day, by who they are (docs/economy.md § Appetites). Everyone's basket is each commodity's daily_use; a good is a need when it is food, a staple or listed under needs, else a want. Each basket below adds to the day of whoever carries its trait: trade:<profession>, specialist:<id>, species:<id>, tier:<tier>, climate:cold|hot, site:<kind> (a town's site kind: site:cavern, #2663), child. A need is bought at nearly any price and hurts when short; a want halves when its price doubles and pleases when met. Later files add to a trait's basket.",
   "appetites": {
     "needs": ["tools"],
     "baskets": {
@@ -11,6 +11,8 @@
 
       "climate:cold": {"fuel": {"need": 0.2}, "hides": {"need": 0.03}, "cloth": {"need": 0.03}},
       "climate:hot": {"drink": {"want": 0.1}, "salt": {"need": 0.05}},
+
+      "site:cavern": {"grain": {"need": 0.2}, "meat": {"need": 0.1}, "timber": {"need": 0.2}, "cloth": {"need": 0.03}, "fuel": {"need": 0.2}},
 
       "trade:miner": {"drink": {"want": 0.1}, "meat": {"need": 0.1}},
       "trade:smith": {"drink": {"want": 0.05}},

@@ -132,6 +132,33 @@ Three things, each built from what towns already have:
    `docs/characters.md`, held for so many days), so a delver can set their spawn below. Its
    stockpile buys what you hauled up at the inverted prices, so a trip down pays for the next.
 
+### Delve as built (2026-12-08, #2663; not compiled)
+
+- **The site in Commons.** At founding a cavern town's settlement gets the feature `site:cavern` (`Settlement.CAVERN`)
+  and one `cavern:` feature per thing its site scored (`cavern:any`, `water`, `crossing`, `shelter`, `heat`;
+  `CommonsTowns.cavern`). Any `site:` feature is a trait of the town's folk (`TownWants.traits`).
+- **The inverted market.** Demand: the `site:cavern` basket in `appetites.json` (grain 0.2, meat 0.1, timber 0.2, cloth
+  0.03 and fuel for the lamps 0.2 a head a day, all needs) lifts those goods' targets, so the same stock costs more
+  below (timber about a third more). Supply: each day the cave gives its staples as `RegionalStaples` says land does
+  (1.5 days of the town's use of each; `compat/CavernStaples`): produce (mushrooms, cave crops) and ore from any
+  cavern, fish with water, gems (crystal) with heat or a ruin, stone at a crossing, best three. Their stock sits over
+  target and their price falls. No pricing code. A town the economy's database runs is left to it.
+- **The guide.** The Delve Guide (`data/exile_command/exile/townsfolk/delve_guide.json`) comes to cavern hamlets and
+  hubs (arrival kind `cavern_town`, `compat/DelveGuides`). Their button, *Route down* with the fee in coins (40 copper
+  before the price level and their mood; to the town), gives a route slip to the nearest way down they know
+  (`delve/WaysDown`), reckoned from the town's mouth. Known today: a seamed floor straight under the town (the
+  Undergarden's onto the Nether's roof, the hive's onto the Undergarden, the Nether's onto the Core); other ways join
+  by `WaysDown.register`. The slip (paper carrying the way, `delve/RouteSlip`) marks the spot on the map while carried
+  (`RouteSlipLayer` over Core's map layers) and crumbles once you stand within 8 blocks of it. Hiring the guide to walk
+  you there, and the overworld's ways (burrows, the poles, Thanok's lift): #2764.
+- **The bunkhouse.** In a cavern town any building of the town's with a free bed lets it without a tavern: *Rent a
+  bunk, 3 days* for 12 copper (before the usual factors), through the inns' `Lettings` and Core's `Leases`. Sleep in it
+  and it is your home and your spawn, as an inn room is. Towns founded before this, the spawn after a lease ends and
+  beds in the Undergarden: #2765.
+- **Thanok's migrants.** `Resettle.freed(level, from, "runehand", count, Resettle.CAVERN_TOWNS)` settles freed folk one
+  by one into cavern towns with a free bedroom: Migration's pick in reach, else the nearest. The uprising (#2267)
+  calls it when it is won.
+
 ## Living below
 
 - **The lamp-day.** There is no sun underground, so the town's day is the surface sun at its place on the globe

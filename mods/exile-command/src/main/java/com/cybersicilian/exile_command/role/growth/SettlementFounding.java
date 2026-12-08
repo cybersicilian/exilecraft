@@ -100,6 +100,7 @@ public final class SettlementFounding {
             town.sunScale = chamber.sunScale;
             town.lamps.addAll(lamps);
             CommonsTowns.people(level, id.get(), DeepPeoples.weights(chamber.marks, first.settlement));
+            CommonsTowns.cavern(level, id.get(), chamber.marks);   // the inverted market, bunks, migrants (#2663)
         }
         if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);
         if (town.size == null || first.settlement.ordinal() > town.size.ordinal()) town.size = first.settlement;   // the road tree (#2699)

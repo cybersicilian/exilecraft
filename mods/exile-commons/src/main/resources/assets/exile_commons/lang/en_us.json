@@ -625,5 +625,7 @@
   "exile_commons.watch.option.bankrupt": "\"I can't pay. I've nothing left.\"",
   "exile_commons.watch.bankrupt": "Nothing to take, then. Your slate's wiped, but we'll remember your face.",
   "exile_commons.errand.fetch_from": "from %s",
-  "command.exile_commons.info.below": "Below ground: %s blocks down. Way in at %s, %s."
+  "command.exile_commons.info.below": "Below ground: %s blocks down. Way in at %s, %s.",
+  "exile_commons.talk.bunk": "Rent a bunk, %s days",
+  "exile_commons.talk.bunk_more": "Keep my bunk %s more days"
 }

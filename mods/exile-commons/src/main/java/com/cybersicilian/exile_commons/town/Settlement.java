@@ -47,6 +47,12 @@ public final class Settlement {
     public final Set<String> biomes = new HashSet<>();
     /** Building features such as "mill" or "train_station", reported by the world glue. */
     public final Set<String> features = new HashSet<>();
+    /**
+     * The feature of a town whose site is a hollow underground (docs/cavern-towns.md, #2663): its folk carry the
+     * {@code site:cavern} trait (its appetites basket), it lets bunks and takes freed Runehands. Any {@code site:} feature
+     * is a trait of the town's folk ({@code TownWants.traits}); {@code cavern:} features say what its site scored.
+     */
+    public static final String CAVERN = "site:cavern";
     /** 0 to 100, from walls, light, guards, minus Dissonance, raids, deaths, pollution and garbage. */
     public double safety = 50;
     /** Safety each powered guard golem adds, and the most guards can add together. */

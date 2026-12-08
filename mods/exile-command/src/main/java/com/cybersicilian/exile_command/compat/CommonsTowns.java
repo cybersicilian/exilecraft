@@ -139,6 +139,20 @@ public final class CommonsTowns {
         });
     }
 
+    /**
+     * Marks a town's site as a cavern in Commons (#2663): {@code Settlement.CAVERN}, which its folk carry as the
+     * {@code site:cavern} trait (the inverted market's appetites) and which lets bunks and takes freed Runehands, and a
+     * {@code cavern:} feature for each thing its site scored ({@code SiteScore.Score#marks}), which picks its cave staples
+     * ({@link CavernStaples}).
+     */
+    public static void cavern(ServerLevel level, UUID town, int marks) {
+        SettlementData data = SettlementData.get(level.getServer());
+        data.town(town).ifPresent(t -> {
+            t.settlement.features.addAll(CavernStaples.features(marks));
+            data.setDirty();
+        });
+    }
+
     /** A settler of {@code profession} (null: none yet) dressed as {@code village}, joining the town nearest {@code at}. */
     public static void settle(ServerLevel level, BlockPos at, String profession, String village) {
         com.cybersicilian.exile_commons.world.VillagerConversion.settle(level.dimension(), at,
