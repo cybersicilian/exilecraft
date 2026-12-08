@@ -28,6 +28,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * ({@code VillageGrowth.weight}, JUnit {@code needsWeighCandidates}); the house is placed where growth places it
  * ({@link Sites#find}), wholly inside the painted quarter; the town's builders raise it from the barrels; the room ledger
  * then counts its bedroom free, and a newcomer takes it, as the daily step's arrivals do ({@code Settlement.settle}).
+ * A road is drawn north to south through the quarter's middle (#2748): the house goes on a lot beside it, off its cells,
+ * within {@link Sites#MARGIN} of it and with its front turned to it ({@link Sites#roadside}).
  * Runs in its own batch: the house stands past the field template.
  */
 @GameTestHolder(ExileCommand.MODID)
@@ -75,6 +77,13 @@ public final class ResidentialGameTest {
             h.fail("the residential quarter could not be painted");
             return;
         }
+        int roadX = h.absolutePos(new BlockPos(X0 + side / 2, 1, Z0)).getX();
+        Optional<Districts.District> road = town.districts.road(List.of(new int[] {roadX, a.getZ()}, new int[] {roadX, b.getZ()}),
+                Districts.NARROW, (x, z) -> true, hall.getX(), hall.getZ());
+        if (road.isEmpty()) {
+            h.fail("the road through the quarter could not be drawn");
+            return;
+        }
         CommonsTowns.View view = CommonsTowns.in(level).stream().filter(v -> v.id().equals(id)).findFirst().orElseThrow();
         if (view.needs().bedroomsShort() <= 0) {
             h.fail("a town with no free bedroom should read as short of one: " + view.needs());
@@ -103,6 +112,26 @@ public final class ResidentialGameTest {
                     return;
                 }
             }
+        }
+
+        // Beside the road, not on it, and facing it: east if the lot lies west of the road, else west.
+        Districts.District street = road.get();
+        boolean onRoad = false, beside = false;
+        for (int x = lot.x0() - Sites.MARGIN; x < lot.x1() + Sites.MARGIN; x++) {
+            for (int z = lot.z0() - Sites.MARGIN; z < lot.z1() + Sites.MARGIN; z++) {
+                if (!street.cells.contains(x, z)) continue;
+                if (x >= lot.x0() && x < lot.x1() && z >= lot.z0() && z < lot.z1()) onRoad = true;
+                else beside = true;
+            }
+        }
+        if (onRoad || !beside) {
+            h.fail("the house should stand beside the road, not on it or away from it: lot " + lot + ", road x " + roadX);
+            return;
+        }
+        int want = lot.x1() <= roadX ? 1 : 3, faces = Sites.faces(house.variant().orientation(), at.get().rotation());
+        if (faces != want) {
+            h.fail("the house should face the road (side " + want + "), not side " + faces);
+            return;
         }
 
         // The stores and the builders.

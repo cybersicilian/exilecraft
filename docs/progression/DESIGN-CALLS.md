@@ -9133,3 +9133,22 @@ Agent defaults, 2026-12-08 (follow-up of #2749 and #2754; `role/growth/Fittings`
 5. **The WorkshopGameTest kitchen cases take whichever kitchen is smallest**, now likely the Inuit house rather than the
    Seljuk kitchen; both assert the station takes its order (`CoreWork.takesOrder`: not a refusal), and the raised case
    still waits for real work (`workedToday`).
+
+## Houses on road lots (#2748)
+
+Districts D8, docs/plans/districts.md § 6: a quarter's houses line the roads the player draws. Built, not compiled
+(2026-12-08): Exile Command `role/growth/Sites.roadside`, tried first by `Sites.find`; `ResidentialGameTest` draws a
+road through the quarter and asserts the house stands beside it, facing it.
+
+1. **Roadside first, spiral as the fallback.** When the town has any drawn road (`DistrictKind.crosses()`), every road
+   cell with open ground on a side is a frontage; frontages are tried nearest the quarter's middle (else the hall), up
+   to the spiral's `TRIES`. With no road, or no roadside lot that fits, today's spiral runs unchanged. All blueprints go
+   through it, so workshops in a workshop quarter line its roads too (one placement rule, not one per kind).
+2. **One cell of doorstep.** The footprint stands `Sites.GAP` = 1 cell back from the road's edge, centred on the
+   frontage cell: inside `MARGIN` (2), so the widened lot touches the road as the issue asks, and the door does not open
+   straight onto the paving the masons lay.
+3. **Front to the road, no second choice.** The roadside lot takes the one turn that sets the plan's front (its
+   Millénaire orientation, as `facing` reads it) toward the road; the other turns are not tried there, because a house
+   turned away from its street is what the rule exists to stop. `Sites.faces` names the side a turned plan faces.
+4. **Same tests as any lot.** Clearance from other buildings and the hall (`MARGIN`, `HALL_CLEAR`), the quarter-only
+   ground (a road cell is never built on: `ground` refuses a cell another kind holds), and the level limit all apply.

@@ -6,6 +6,7 @@ import com.cybersicilian.exile_command.compat.CommonsTowns;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -21,7 +22,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * the hall, and turns the building to face back toward it. Uneven ground is taken (#2519): the site's level is the
  * footprint's median height, and the town's builders cut and fill to it before the first stage goes up
  * ({@code BuildWork.groundwork}, Kinniken's terrain levelling done by hand). Ground rising and falling more than
- * {@link #MAX_LEVEL} is passed over, which growth counts as a failed placement.
+ * {@link #MAX_LEVEL} is passed over, which growth counts as a failed placement. When the town has drawn a road, lots
+ * beside it come first (#2748, {@link #roadside}): {@link #GAP} back from its edge, turned to face it, so a quarter's
+ * houses line its streets; the spiral is the fallback when no roadside lot fits.
  */
 public final class Sites {
     /** Free ground kept round each building, and round the hall. */
@@ -30,6 +33,12 @@ public final class Sites {
     static final int MAX_LEVEL = 5;
     /** Search spacing and how many spots one search tries. */
     static final int STRIDE = 3, TRIES = 600;
+    /** Cells left between a roadside building and the road's edge: a doorstep, inside {@link #MARGIN}. */
+    static final int GAP = 1;
+    /** Millénaire's sides, 0 north, 1 east, 2 south, 3 west, as steps in x and z. */
+    private static final int[] DX = {0, 1, 0, -1}, DZ = {-1, 0, 1, 0};
+    /** Turns by count clockwise. */
+    private static final Rotation[] BY_TURNS = {Rotation.NONE, Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_180, Rotation.COUNTERCLOCKWISE_90};
 
     private Sites() {
     }
@@ -64,6 +73,8 @@ public final class Sites {
         DistrictKind kind = DistrictKind.of(bp.district()).orElse(DistrictKind.RESIDENTIAL);
         Optional<Districts.District> quarter = town.districts().largest(kind);
         int[] centre = quarter.map(d -> d.cells.middle()).orElse(new int[] {hall.getX(), hall.getZ()});
+        Optional<Placement> byRoad = roadside(level, town, first, v.orientation(), taken, kind, quarter.isPresent(), centre);
+        if (byRoad.isPresent()) return byRoad;
         int tries = 0;
         for (int ring = 0; ring * STRIDE <= com.cybersicilian.exile_commons.town.TownGround.RADIUS && tries < TRIES; ring++) {
             for (int[] at : ring(centre[0], centre[1], ring * STRIDE)) {
@@ -79,6 +90,53 @@ public final class Sites {
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * A lot beside one of the town's drawn roads ({@link DistrictKind#crosses()}), nearest {@code centre} first: for each
+     * road cell with open ground on a side, the footprint stands {@link #GAP} off that edge, centred on the cell, turned so
+     * the plan's front faces the road; held to the same ground, clearance and level as the spiral. Empty with no road.
+     */
+    static Optional<Placement> roadside(ServerLevel level, CommonsTowns.View town, Blueprint.Stage first, int orientation,
+                                        List<Rect> taken, DistrictKind kind, boolean quarter, int[] centre) {
+        List<Districts.District> roads = town.districts().all().stream().filter(d -> d.kind.crosses()).toList();
+        if (roads.isEmpty()) return Optional.empty();
+        List<int[]> edges = new ArrayList<>();   // {x, z, side}: a road cell and the side of it that is off the road
+        for (Districts.District d : roads) {
+            d.cells.forEach((x, z) -> {
+                for (int side = 0; side < 4; side++) {
+                    int nx = x + DX[side], nz = z + DZ[side];
+                    if (roads.stream().noneMatch(o -> o.cells.contains(nx, nz))) edges.add(new int[] {x, z, side});
+                }
+            });
+        }
+        edges.sort(Comparator.comparingLong(e -> (long) (e[0] - centre[0]) * (e[0] - centre[0]) + (long) (e[1] - centre[1]) * (e[1] - centre[1])));
+        for (int i = 0; i < Math.min(TRIES, edges.size()); i++) {
+            int[] e = edges.get(i);
+            Rotation r = BY_TURNS[Math.floorMod((e[2] + 2) % 4 - orientation, 4)];   // front back across, to the road
+            int[] fp = StageSteps.footprint(first.size(), r);
+            int x0 = switch (e[2]) {
+                case 1 -> e[0] + 1 + GAP;
+                case 3 -> e[0] - GAP - fp[0];
+                default -> e[0] - fp[0] / 2;
+            };
+            int z0 = switch (e[2]) {
+                case 2 -> e[1] + 1 + GAP;
+                case 0 -> e[1] - GAP - fp[1];
+                default -> e[1] - fp[1] / 2;
+            };
+            Rect rect = new Rect(x0, z0, x0 + fp[0], z0 + fp[1]);
+            if (taken.stream().anyMatch(t -> t.overlaps(rect, MARGIN))) continue;
+            if (!ground(town, rect, kind, quarter)) continue;
+            Optional<Integer> base = level(level, rect);
+            if (base.isPresent()) return Optional.of(new Placement(new BlockPos(x0, base.get() + first.ground(), z0), r));
+        }
+        return Optional.empty();
+    }
+
+    /** The side (0 north, 1 east, 2 south, 3 west) a plan's front faces once turned: its orientation plus the turns. */
+    static int faces(int orientation, Rotation r) {
+        return Math.floorMod(orientation + Arrays.asList(BY_TURNS).indexOf(r), 4);
     }
 
     /** The points on a square ring of half-width {@code r} round (x, z); the centre alone at 0. */
@@ -103,10 +161,9 @@ public final class Sites {
         int dx = hall.getX() - at[0], dz = hall.getZ() - at[1];
         int want = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? 1 : 3) : (dz > 0 ? 2 : 0);
         int turns = Math.floorMod(want - orientation, 4);
-        Rotation[] byTurns = {Rotation.NONE, Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_180, Rotation.COUNTERCLOCKWISE_90};
-        List<Rotation> out = new ArrayList<>(Arrays.asList(byTurns));
-        out.remove(byTurns[turns]);
-        out.add(0, byTurns[turns]);
+        List<Rotation> out = new ArrayList<>(Arrays.asList(BY_TURNS));
+        out.remove(BY_TURNS[turns]);
+        out.add(0, BY_TURNS[turns]);
         return out;
     }
 
