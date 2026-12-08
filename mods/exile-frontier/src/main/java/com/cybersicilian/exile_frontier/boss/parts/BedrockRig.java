@@ -232,7 +232,7 @@ public final class BedrockRig {
     }
 
     /** A JSON file of the mod's own assets, from its jar (or the dev resources), or null when it isn't there. */
-    private static @Nullable JsonObject read(String namespace, String... path) {
+    static @Nullable JsonObject read(String namespace, String... path) {
         String[] full = new String[path.length + 2];
         full[0] = "assets";
         full[1] = namespace;

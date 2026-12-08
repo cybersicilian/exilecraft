@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.vohr;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFx;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Gait;
 import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
@@ -96,8 +97,9 @@ final class VohrBody {
      * breath on a controller of their own, under everything she does.
      */
     static void register(VohrYmTeratEntity her, AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new WorldClockController<>(her, "move", 5,
-                state -> state.setAndContinue(state.isMoving() && !her.revealing() ? WALK : IDLE)));
+        // On one knee her arms brace and crutch on the scythe's butt (Kneel.base, Gait); on both she drags as before.
+        controllers.add(new WorldClockController<>(her, "move", 5, state -> state.setAndContinue(
+                Gait.base(her, "vohr_ym_terat", state, IDLE, her.revealing() ? IDLE : WALK))));
         AnimationController<VohrYmTeratEntity> action = new AnimationController<>(her, "action", 0, state -> PlayState.STOP);
         for (Act act : Act.values()) {
             action.triggerableAnim(act.clip, RawAnimation.begin().thenPlay("animation.vohr_ym_terat." + act.clip));

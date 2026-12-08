@@ -6,6 +6,7 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Gait;
 import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
@@ -15,6 +16,7 @@ import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -125,9 +127,11 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     public static final byte VAULT_CUE = 80;
     /** On its knees, tongs and torch arm hammered into the floor before it ({@link Kneel}, #2093). */
     public static final byte KNEEL_CUE = 81;
+    /** Fallen on its face (both shins gone, {@link Gait}): the tongs raised off the floor and brought down far ahead. */
+    public static final byte PRONE_CUE = 82;
     /** Each cue's clip ({@code animation.foundry_keeper.<clip>}), by cue id less {@link #CLAP_CUE}. */
     private static final String[] CLIPS = {"tong_clap", "pour", "cast_throw", "quenched", "blowout", "stamp", "summon",
-            "flame_arm", "whirligig", KeeperSlop.CLIP, KeeperVault.CLIP, Kneel.STRIKE};
+            "flame_arm", "whirligig", KeeperSlop.CLIP, KeeperVault.CLIP, Kneel.STRIKE, Gait.STRIKE};
     /** Ticks its phase turn holds it: the stamp clip's 1.5 s. */
     private static final int PHASE_REEL = 30;
     /** The summon clip's length in ticks (16 beats of B06 at 140 bpm); a shorter reveal plays the stamp. */
@@ -187,15 +191,19 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     /**
      * What its limbs make (Limbs): the left tongs dip and throw the casts; the right forearm burns the Mould Torch and
      * whips up the Whirligigs; the clap and the vault need one tong-arm left to swing or to plant. A shin broken at the
-     * knee brings it to its knees (Kneel, #2093): it can't vault, and its opener in reach is the kneel strike.
+     * knee brings it to its knees (Kneel, #2093): it can't vault, and its opener in reach is the kneel strike. Both
+     * lost, it topples onto its face and crawls on its arms (Gait), with only the tongs' strike from the floor left.
      */
     static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
             .held("left_tongs", "cast_throw", "tong_clap", KeeperVault.CLIP)
             .arm("right_forearm", "flame_arm", "whirligig", "tong_clap", KeeperVault.CLIP)
             .kneels(LEG_SLOW, "left_shin", "right_shin", KeeperVault.CLIP)
+            .falls()
             .build());
     /** Its blow from its knees: tongs and torch arm hammered into the floor before it. */
     private static final Kneel.Strike KNEEL_STRIKE = new Kneel.Strike(2.2, 2.0, 0.8F);
+    /** Its blow from the floor ({@link #strikeFromFloor}): the left tongs brought down far ahead of its fallen body. */
+    private static final Kneel.Strike PRONE_STRIKE = new Kneel.Strike(3.4, 2.0, 0.8F);
 
     @Override
     protected BossParts.Spec partSpec() {
@@ -295,7 +303,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     /** Staggered or planted, it doesn't reach for anyone. */
     @Override
     protected boolean canFinish() {
-        return !heat.stands();
+        return super.canFinish() && !heat.stands();
     }
 
     /**
@@ -305,7 +313,20 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     @Override
     public boolean doHurtTarget(Entity target) {
         if (!(target instanceof LivingEntity living) || ranged.burning() || !pourLine.isEmpty()) return false;
+        if (gait().prone()) return strikeFromFloor(living);
         return Kneel.kneeling(this) && KNEEL_STRIKE.reaches(this, living) ? kneelStrike(living) : combos.open(living);
+    }
+
+    /** Fallen, up on its arms: the left tongs (or their stump) brought down from the floor on whoever lies before it. */
+    private boolean strikeFromFloor(LivingEntity target) {
+        return !heat.stands() && strikeFromFloor(target, "left_tongs", PRONE_STRIKE, () -> cue(PRONE_CUE),
+                FX.get("mark"), FX.get("soot"));
+    }
+
+    /** Where its body will land, marked from the break: in its own mark, not stone dust. */
+    @Override
+    protected ParticleOptions fallTell() {
+        return FX.get("mark");
     }
 
     /**
@@ -392,16 +413,21 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     /** Server: plays a move's clip on every client, and on its part hitboxes. */
     void cue(byte cue) {
         level().broadcastEntityEvent(this, cue);
-        parts().play(CLIPS[cue - CLAP_CUE]);
+        if (shows(cue)) parts().play(CLIPS[cue - CLAP_CUE]);
+    }
+
+    /** Whether cue {@code cue}'s clip plays now: fallen, its body lies on the floor, so only its strike from there does. */
+    private boolean shows(byte cue) {
+        return !gait().prone() || cue == PRONE_CUE;
     }
 
     @Override
     public void handleEntityEvent(byte id) {
-        if (id >= CLAP_CUE && id <= KNEEL_CUE) {
-            triggerAnim("action", CLIPS[id - CLAP_CUE]);
+        if (id >= CLAP_CUE && id <= PRONE_CUE) {
+            if (shows(id)) triggerAnim("action", CLIPS[id - CLAP_CUE]);
             return;
         }
-        if (id == EntityEvent.DEATH) {
+        if (id == EntityEvent.DEATH && !gait().prone()) { // fallen, it dies where it lies (Gait.fall)
             triggerAnim("action", "death");
         }
         super.handleEntityEvent(id);
@@ -470,8 +496,11 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         // As the Regent's: the action controller has no blend, so each clip's frame t shows t after its cue, when the
         // server lands the blow, and the world clock keeps the idle and walk in step with the part hitboxes.
-        controllers.add(new WorldClockController<>(this, "move", 6,
-                state -> state.setAndContinue(state.isMoving() && !revealing() ? WALK : IDLE)));
+        // On a knee its arms brace and crutch, fallen they prop it up and haul it along (Gait.base).
+        controllers.add(new WorldClockController<>(this, "move", 6, state -> state.setAndContinue(
+                Gait.base(this, "foundry_keeper", state, IDLE, revealing() ? IDLE : WALK))));
+        // Its last shin gone, it topples, lies downed and pushes itself up, under whatever its arms do after.
+        controllers.add(Gait.fall(this, "foundry_keeper"));
         AnimationController<FoundryKeeperEntity> action = new AnimationController<>(this, "action", 0, state -> PlayState.STOP);
         for (String clip : CLIPS) {
             action.triggerableAnim(clip, RawAnimation.begin().thenPlay("animation.foundry_keeper." + clip));
@@ -480,6 +509,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         controllers.add(BossFx.on(action)); // smoke, slopped iron and foley: boss_drafts/foundry_keeper.effects.json
         // Last, so its legs win: on its knees once a shin is lost, whatever it does above them (Kneel, #2093).
         controllers.add(Kneel.controller(this, "foundry_keeper"));
+        controllers.add(Gait.legs(this, "foundry_keeper")); // fallen, its stumps lie out behind and drag
     }
 
     @Override
@@ -528,6 +558,17 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
             learn(level, target);
         }
 
+        if (gait().prone()) {
+            // Fallen: no pours, torch, rotors, strings or vault, only the tongs' strike from the floor once it is up on
+            // its arms. The hall still boils over (phase two).
+            pourLine.clear();
+            pourTimer = 0;
+            ranged.douse(level);
+            combos.stop();
+            if (gait().risen()) strikeFromFloor(target);
+            if (phase() >= 2) channel.tick(level);
+            return;
+        }
         if (!heat.canPour()) {
             pourLine.clear(); // brittle: the crucible is cold
             pourTimer = 0;

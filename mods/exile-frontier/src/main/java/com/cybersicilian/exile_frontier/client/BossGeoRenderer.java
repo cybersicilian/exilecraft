@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_frontier.client;
 
 import com.cybersicilian.exile_frontier.boss.parts.BodyTurn;
+import com.cybersicilian.exile_frontier.boss.parts.Fall;
+import com.cybersicilian.exile_frontier.boss.parts.Gait;
 import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.Parted;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -32,7 +34,7 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
  * one ({@link HeatSheet}: iron that heats, drawn over the skin, never cut from it). A {@link BodyTurn} is drawn turned
  * (a climber on a wall or ceiling). A move cut short on its "action" controller eases into the next pose instead of
  * jumping ({@link CutBlendClient}). A parted mob that has lost legs leans toward that side, and rocks back as a part
- * breaks ({@link Limbs}). Each boss brings only its {@link GeoModel} and shadow.
+ * breaks ({@link Limbs}); one fallen on its face is drawn lying as its hitboxes lie ({@link Gait}). Each boss brings only its {@link GeoModel} and shadow.
  */
 public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntityRenderer<T> {
     public BossGeoRenderer(EntityRendererProvider.Context context, GeoModel<T> model, float shadow) {
@@ -158,9 +160,12 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
      * and rocks back as a part breaks ({@code Cracks.flinch}).
      */
     private void applyWounds(Parted parted, PoseStack pose, float partial) {
+        Gait gait = parted.gait();
         float lean = 0.0F;
+        boolean fallen = gait != null && gait.prone();
+        if (fallen) fallen(gait, pose, partial); // lying, it leans on nothing
         for (Limbs.Loss loss : parted.limbs().losses()) {
-            if (loss.kind() != Limbs.Kind.LEG || !parted.parts().broken(loss.zone())) continue;
+            if (fallen || loss.kind() != Limbs.Kind.LEG || !parted.parts().broken(loss.zone())) continue;
             float side = getGeoModel().getBone(loss.zone()).map(GeoBone::getPivotX).orElse(0.0F);
             lean -= Math.signum(side) * Limbs.LEAN; // a turn about +z lifts GeckoLib's +x, so the lost side drops
         }
@@ -168,6 +173,18 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
         float flinch = parted.cracks().flinch(partial) * FLINCH;
         if (lean != 0) pose.mulPose(Axis.ZP.rotationDegrees(lean));
         if (flinch != 0) pose.mulPose(Axis.XP.rotationDegrees(flinch)); // the front is -z, so +x tips the top back
+    }
+
+    /**
+     * A biped fallen on its face ({@link Gait}), drawn as its hitboxes lie: pitched forward, raised so it rests on the
+     * floor and slid to stay centred, its clips posing its arms inside that; a part breaking still jolts it.
+     */
+    private void fallen(Gait gait, PoseStack pose, float partial) {
+        Fall shape = gait.shape();
+        if (shape == null || !shape.lies()) return;
+        float deg = gait.pitch(partial);
+        pose.translate(0.0F, shape.raise(deg, gait.drop(partial)) / 16.0F, shape.shift(deg) / 16.0F);
+        pose.mulPose(Axis.XP.rotationDegrees(-deg)); // the front is -z: a negative turn about +x tips the top forward
     }
 
     @Override

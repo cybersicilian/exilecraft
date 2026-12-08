@@ -336,13 +336,30 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
      (`BossGeoRenderer`).
    - a move is gone once every limb that makes it is lost. The boss asks `LIMBS.can(parts(), "tong_clap")` before it
      starts the move.
-   - a biped (`kneels`) that loses either shin goes down on its knees (Ian, 2026-12-04, #2093; `boss/parts/Kneel`). Its
-     `kneel` loop, or `drag` while it moves, plays on a controller of its own after the moves (`Kneel.controller`) and
-     keys only the legs and the root's height, so every move it still makes comes from the ground; the server poses its
-     hitboxes the same way. The moves only a standing body makes (its `standing` list: a leap, a vault, a pirouette)
-     are gone, and its close blow is the `kneel_strike`: arms up, then down into the floor before its knees 20 ticks
-     after the cue (`Kneel.TELL`), through a ring marked there. `tools/textures/kneel.py` writes the three clips for
-     each biped (`BIPEDS`) and keeps every spring, hang and steadied bone out of the two loops.
+   - **A lost leg changes how it moves** (#2735; Ian, 2026-12-07: "destroying the slag regent's feet ... should cause it to
+     fall over and crawl"; `boss/parts/Gait`, `Fall`). A biped's `Limbs.Stance` comes from its broken shins:
+     - **On a knee** (`kneels`, one shin; Ian, 2026-12-04, #2093; `Kneel`): down on that knee (`kneel_<side>`), it
+       hobbles (`hobble_<side>`): pushes off the good foot, the stump's knee dragging, the arm on the lost side planted
+       as a crutch (`crutch_<side>`, `brace_<side>` at rest, on the base controller via `Gait.base`). The good foot
+       never slides: the body comes forward only while it pushes, by exactly the clip's travel that tick (the gait
+       file's `hobble` table, on the world clock), and waits on its knee while the foot steps through. It turns at most
+       7° a tick and can't jump. A biped that doesn't fall (Vohr) goes onto both knees when both shins are lost
+       (`kneel`, `drag`). The moves only a standing body makes (its `standing` list) are gone, and its close blow is the
+       `kneel_strike` (20 ticks, `Kneel.TELL`).
+     - **Fallen** (`falls`, both shins): every blow it was winding is called off and anyone it held let go
+       (`dropBlows`); the strip it will land on is marked (`fallTell`, its own particle). The body is turned whole in
+       Java, not in a clip, so the server's hitboxes lie where the client draws them (`Gait.turn`, `BossGeoRenderer`):
+       it sways back on its stumps till tick 8, pitches over faster and faster, hits the floor at 24 (0.6× its attack
+       to anyone under it, shoved out sideways, `Gait.land`), rebounds till 32, lies `downed` till 92 and pushes up onto
+       its arms by 112 (`Fall`). Then it crawls: an arm reaches, plants and hauls, the other, the body lurching forward
+       by exactly the planted hand's slide (the `crawl` table); each lost arm is a haul lost. It turns 2.5° a tick, has
+       only the moves in its `falls(...)` list plus `prone_strike` (an arm raised off the floor and brought down far
+       ahead, 20 ticks, only within 35° of its facing, `PartedBoss.strikeFromFloor`), shoves and is shoved by no one,
+       steps up a block at most, seizes nobody, and its box is as low as it lies. Killed fallen, it sinks flat.
+     `tools/textures/kneel.py` writes the knee clips for each biped (`BIPEDS`) and `gait.py` the fallen ones for each
+     that falls (`FALLERS`), solving every planted hand and foot onto the floor from the model, and both write the
+     model's gait file (`assets/<ns>/gait/<model>.json`: the fall's lift and shift by degree, the strides' travel);
+     every spring, hang and steadied bone is kept out of those clips.
 
    What breaks today:
    - The Keeper's torch arm breaks at the elbow. Its flame arm, whirligig and tong clap end, and the torch goes out.
@@ -353,9 +370,11 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
      weaker, from the haft.
    - Vohr's blade leaves her the haft's reach; losing her spike, or the left forearm that throws it (#2095), ends
      Pierce.
-   - The Keeper's, the Regent's and Vohr's shins break at the knee and bring them to their knees (#2093). The Keeper
-     can't vault; the Regent can't leap, and its fists, not a stamp, start its waves; Vohr loses her long step,
-     pirouette, fouettés, arabesque and Turning, and chops from her knees every other turn.
+   - The Keeper's, the Regent's and Vohr's shins break at the knee: one brings them down on that knee, hobbling (#2093).
+     The Keeper can't vault; the Regent can't leap, and its fists, not a stamp, start its waves; Vohr loses her long
+     step, pirouette, fouettés, arabesque and Turning, and chops from her knees every other turn. Both shins topple the
+     Regent and the Keeper onto their faces to crawl, striking only from the floor (the Regent's waves start from its
+     maul's strike); Vohr goes onto both knees.
    - The bosses still in drafts have their limbs as zones with stumps (#2094): the Mossback's six legs and whistle
      stacks, the Cannon Walker's and the Concord's shins, the Abbot's and the Concord's forearms, the Iron Harrier's
      talons and tail. Their losses are declared when their fights are built.

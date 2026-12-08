@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Gait;
 import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
@@ -21,6 +22,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -116,6 +118,11 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     /** On its knees, both fists into the floor ({@link Kneel}): its slam, and the stamp that starts a wave. */
     public static final byte KNEEL_CUE = 81;
     /**
+     * Fallen on its face (both shins gone, {@link Gait}): the maul raised off the floor and brought down far ahead of it,
+     * its blow and the stamp that starts a wave.
+     */
+    public static final byte PRONE_CUE = 82;
+    /**
      * Ticks from a blow's cue to its landing, each its clip's impact frame (tools/textures/boss_drafts/
      * slag_regent.choreo.json): the maul strikes at 0.95 s, the ladle lets go at 0.6 s.
      */
@@ -130,7 +137,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final double SLAM_REACH = 2.9;
     /** Each cue's clip ({@code animation.slag_regent.<clip>}), by cue id less {@link #SLAM_CUE}. */
     private static final String[] CLIPS = {"maul_slam", "stamp", "ladle_fling", "stoke_call", "gutter", "shed",
-            "backdraft", "summon", RegentPummel.CLIP, RegentLeap.CLIP, RegentOrgan.CLIP, Kneel.STRIKE};
+            "backdraft", "summon", RegentPummel.CLIP, RegentLeap.CLIP, RegentOrgan.CLIP, Kneel.STRIKE, Gait.STRIKE};
     /** The summon clip's length in ticks (16 beats of B07 at 136 bpm); a shorter reveal plays the stoke call. */
     private static final int SUMMON_TICKS = 141;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.slag_regent.idle");
@@ -254,15 +261,19 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             Blocks.BLACKSTONE.defaultBlockState(), SoundEvents.STONE_BREAK, SoundEvents.DECORATED_POT_SHATTER);
     /**
      * What its limbs make (Limbs): the maul is the pummel's fist; the ladle flings; a shin broken at the knee brings it
-     * to its knees (Kneel, #2093), where it can't leap, and its slam and stamp become the kneel strike.
+     * to its knees (Kneel, #2093), where it can't leap, and its slam and stamp become the kneel strike; both lost, it
+     * topples onto its face and crawls on its arms (Gait), with only the strike from the floor left to it.
      */
     static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
             .held("maul", "pummel")
             .held("ladle", "ladle_fling")
             .kneels(LEG_SLOW, "left_shin", "right_shin", RegentLeap.CLIP)
+            .falls()
             .build());
     /** Its blow from its knees: both fists, maul and ladle, into the floor just before them. */
     private static final Kneel.Strike KNEEL_STRIKE = new Kneel.Strike(2.4, 2.2, 0.8F);
+    /** Its blow from the floor ({@link #strikeFromFloor}): the maul brought down far ahead of its fallen body. */
+    private static final Kneel.Strike PRONE_STRIKE = new Kneel.Strike(3.6, 2.2, 0.8F);
     /**
      * With its maul broken, the slam lands this share of the way out to where the maul would have, in a ring this much
      * smaller, and this much weaker.
@@ -342,17 +353,25 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     /** Server: plays a move's clip on every client, and on its part hitboxes. */
     void cue(byte cue) {
         level().broadcastEntityEvent(this, cue);
-        parts().play(CLIPS[cue - SLAM_CUE]);
+        if (shows(cue)) parts().play(CLIPS[cue - SLAM_CUE]);
+    }
+
+    /**
+     * Whether cue {@code cue}'s clip plays now: fallen, its body lies on the floor, so only its strike from there does
+     * (a gutter or shed still happens, and its effects, but its arms keep propping it up).
+     */
+    private boolean shows(byte cue) {
+        return !gait().prone() || cue == PRONE_CUE;
     }
 
     @Override
     public void handleEntityEvent(byte id) {
-        if (id >= SLAM_CUE && id <= KNEEL_CUE) {
-            triggerAnim("action", CLIPS[id - SLAM_CUE]);
+        if (id >= SLAM_CUE && id <= PRONE_CUE) {
+            if (shows(id)) triggerAnim("action", CLIPS[id - SLAM_CUE]);
             cueTicks[id - SLAM_CUE] = tickCount;
             return;
         }
-        if (id == EntityEvent.DEATH) {
+        if (id == EntityEvent.DEATH && !gait().prone()) { // fallen, it dies where it lies (Gait.fall)
             triggerAnim("action", "death");
         }
         super.handleEntityEvent(id);
@@ -455,8 +474,11 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         // none: each clip's frame t shows t after its cue, when the server lands the blow (docs/bosses/README.md).
         // The world clock keeps the idle and walk in step with the part hitboxes the server poses (boss/parts).
         // Carried through the air by a leap, it doesn't stride.
-        controllers.add(new WorldClockController<>(this, "move", 6, state -> state.setAndContinue(
-                state.isMoving() && !revealing() && sinceCue(LEAP_CUE) >= RegentLeap.LENGTH ? WALK : IDLE)));
+        // On a knee its arms brace and crutch, fallen they prop it up and haul it along (Gait.base).
+        controllers.add(new WorldClockController<>(this, "move", 6, state -> state.setAndContinue(Gait.base(this,
+                "slag_regent", state, IDLE, revealing() || sinceCue(LEAP_CUE) < RegentLeap.LENGTH ? IDLE : WALK))));
+        // Its last shin gone, it topples, lies downed and pushes itself up, under whatever its arms do after.
+        controllers.add(Gait.fall(this, "slag_regent"));
         AnimationController<SlagRegentEntity> action = new AnimationController<>(this, "action", 0, state -> PlayState.STOP);
         for (String clip : CLIPS) {
             action.triggerableAnim(clip, RawAnimation.begin().thenPlay("animation.slag_regent." + clip));
@@ -472,6 +494,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
                 .setAnimationSpeedHandler(regent -> 1.0 + regent.strain()));
         // Last, so its legs win: on its knees once a shin is lost, whatever it does above them (Kneel, #2093).
         controllers.add(Kneel.controller(this, "slag_regent"));
+        controllers.add(Gait.legs(this, "slag_regent")); // fallen, its stumps lie out behind and drag
     }
 
     @Override
@@ -495,6 +518,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
+        if (gait().prone()) return; // it drags itself, and the haul has its own sound (Gait)
         playSound(SoundEvents.IRON_GOLEM_STEP, 2.0F, 0.45F);
         playSound(SoundEvents.ANVIL_LAND, 0.35F, 0.4F);
     }
@@ -572,7 +596,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     /** Guttering, drawing breath or mid-leap, it doesn't reach for anyone. */
     @Override
     protected boolean canFinish() {
-        return !draught.stands() && !leap.busy(level().getGameTime());
+        return super.canFinish() && !draught.stands() && !leap.busy(level().getGameTime());
     }
 
     /**
@@ -585,6 +609,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         if (draught.stands() || windingUp()) {
             return false; // guttering or drawing breath, it swings at nobody
         }
+        if (gait().prone()) return strikeFromFloor(target);
         if (Kneel.kneeling(this)) {
             if (!KNEEL_STRIKE.reaches(this, target)) return false;
             Kneel.face(this, target);
@@ -603,6 +628,18 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         cue(SLAM_CUE);
         windup(SLAM_IMPACT, new GroundMark(at, radius, FX.get("slagfire")), () -> slamLands(at, radius));
         return true;
+    }
+
+    /** Fallen, up on its arms: the maul (or its stump) brought down from the floor on whoever lies before it. */
+    private boolean strikeFromFloor(Entity target) {
+        return !draught.stands() && strikeFromFloor(target, "maul", PRONE_STRIKE, () -> cue(PRONE_CUE),
+                FX.get("slagfire"), FX.get("clinker"));
+    }
+
+    /** Where its body will land, marked from the break: its own fire on the floor, not stone dust. */
+    @Override
+    protected ParticleOptions fallTell() {
+        return FX.get("slagfire");
     }
 
     /**
@@ -696,11 +733,18 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
         // The accordion fist answers anyone just past the slam, the jump smash anyone further off, and the organ lobs fire
         // at everyone in reach; while any of them plays, the waves and globs wait their turn.
-        pummel.tick(level, target);
-        leap.tick(level, target);
-        organ.tick(level, target);
+        // Fallen, it has only the strike from the floor (and the wave it starts) until it dies; down on its face before
+        // it has pushed itself up, nothing at all.
+        boolean prone = gait().prone();
+        if (prone && !gait().risen()) return;
+        if (prone) strikeFromFloor(target);
+        else {
+            pummel.tick(level, target);
+            leap.tick(level, target);
+            organ.tick(level, target);
+        }
         long now = level.getGameTime();
-        boolean busy = pummel.busy(now) || leap.busy(now) || organ.busy(now);
+        boolean busy = pummel.busy(now) || leap.busy(now) || organ.busy(now) || prone && windingUp();
         if (!busy) waveTimer++;
         int period = phase() == 1 ? WAVE_PERIOD : WAVE_PERIOD_SHED;
         if (!busy && waveTimer >= period - WAVE_TELEGRAPH && waves.isEmpty()) {
@@ -709,7 +753,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         }
         tickWaves(level);
 
-        if (phase() >= 2 && !busy && ++globTimer >= GLOB_PERIOD) {
+        if (phase() >= 2 && !busy && LIMBS.can(parts(), "ladle_fling") && ++globTimer >= GLOB_PERIOD) {
             globTimer = 0;
             fling(level, target);
         }
@@ -739,8 +783,11 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         if (!director.admit(null, now, WAVE_TELEGRAPH)) {
             return; // the tell cap is full: the next period brings the wave
         }
-        waves.add(newWave(home));
-        cue(Kneel.kneeling(this) ? KNEEL_CUE : STAMP_CUE); // on its knees, its fists start the wave (Kneel.TELL 20)
+        // Fallen, the wave rolls out from where its maul comes down, far ahead of it.
+        waves.add(newWave(gait().prone() ? floorStrikeAt("maul", PRONE_STRIKE) : home));
+        // On its knees its fists start the wave (Kneel.TELL 20), fallen its maul from the floor (Gait.STRIKE_TELL 20).
+        cue(gait().prone() ? PRONE_CUE : Kneel.kneeling(this) ? KNEEL_CUE : STAMP_CUE);
+        if (gait().prone()) holdOnFloor(); // the same strike as its blow from the floor: it lies still through it
         if (phase() >= 3 && director.admit(null, now, WAVE_TELEGRAPH)) {
             // A twin from behind the target, so they're caught between two rings.
             Vec3 dir = new Vec3(target.getX() - home.x, 0, target.getZ() - home.z);
@@ -945,7 +992,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         super.die(source);
         leap.touchDown(); // killed in the air, it falls
         if (level() instanceof ServerLevel server) {
-            parts().play("death");
+            if (!gait().prone()) parts().play("death"); // fallen, it dies where it lies
             putOutFires(server, true);
             draught.flues().crumble(server);
             FoundryData.get(server.getServer()).setFlag(FLAG);

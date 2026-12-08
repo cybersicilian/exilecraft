@@ -423,12 +423,7 @@ public final class BossParts {
                 && Mth.lengthSquared(boss.getX() - boss.xo, boss.getZ() - boss.zo) > 1.0E-4;
         player.tick();
         cuts.tick(player);
-        // On its knees (Kneel), a biped drags itself or kneels under its moves instead of walking or idling.
-        boolean kneeling = Limbs.of(spec.model()).kneeling(this);
-        loop("walk", walking && !kneeling);
-        loop("idle", !walking && !kneeling);
-        loop(Kneel.DRAG, walking && kneeling);
-        loop(Kneel.KNEEL, !walking && kneeling);
+        StancePose.pose(this, boss, player, cuts, walking);
         float yaw = boss.yBodyRot * Mth.DEG_TO_RAD;
         for (int i = 0; i < entities.length; i++) {
             if (gone(i) || host.partAway(spec.hitboxes().get(i).bone()) != null) {
@@ -446,22 +441,6 @@ public final class BossParts {
                 place(part, yaw);
             }
         }
-    }
-
-    /**
-     * Plays or stops a looping clip, held to the world clock (game time, modulo its length), the same point
-     * {@link WorldClockController} draws it at on every client, so a spinning ring's hitboxes stand where it is drawn.
-     */
-    private void loop(String clip, boolean on) {
-        AnimationDefinition def = player.getAnimation(clip);
-        if (def == null) return;
-        if (!on) {
-            player.stopAnimation(clip);
-            return;
-        }
-        player.playAnimation(clip); // a no-op while it plays
-        double length = Math.max(1.0, def.lengthInSeconds() * 20.0);
-        player.setAnimationTick(clip, (float) (boss.level().getGameTime() % length));
     }
 
     private final Map<String, float[]> sizes = new HashMap<>();
@@ -498,7 +477,7 @@ public final class BossParts {
             part.setPos(boss.getX(), boss.getY(), boss.getZ());
             return;
         }
-        Vec3 local = player.getAbsolutePartPosition(part.bone() + BedrockRig.CENTRE).scale(spec.scale());
+        Vec3 local = fallen(player.getAbsolutePartPosition(part.bone() + BedrockRig.CENTRE)).scale(spec.scale());
         Vec3 off = BodyTurn.apply(boss, new Vec3(-local.x, local.y, -local.z).yRot(-yaw), 1.0F); // on a wall: turned
         part.setPos(boss.getX() + off.x, boss.getY() + off.y - part.getBbHeight() / 2, boss.getZ() + off.z);
         part.setYRot(boss.getYRot());
@@ -521,10 +500,16 @@ public final class BossParts {
         probe.playAnimation(clip, 0.0F, true); // held: its tick stays where it is set
         probe.setAnimationTick(clip, tick);
         probe.tick(); // clears the last pose
-        Vec3 local = probe.getAbsolutePartPosition(bone + BedrockRig.CENTRE).scale(spec.scale());
+        Vec3 local = fallen(probe.getAbsolutePartPosition(bone + BedrockRig.CENTRE)).scale(spec.scale());
         probe.stopAnimation(clip);
         Vec3 off = BodyTurn.apply(boss, new Vec3(-local.x, local.y, -local.z).yRot(-boss.yBodyRot * Mth.DEG_TO_RAD), 1.0F); // as place()
         return boss.position().add(off);
+    }
+
+    /** A bone's place in the model (blocks, unscaled) as its fallen body lies, or as it is while it stands ({@link Gait}). */
+    private Vec3 fallen(Vec3 local) {
+        Gait gait = boss instanceof Parted p ? p.gait() : null;
+        return gait == null ? local : gait.turn(local, 1.0F);
     }
 
     /**

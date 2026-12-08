@@ -58,6 +58,11 @@ public final class CutBlend {
         fading.put(clip, 0);
     }
 
+    /** Server: whether a move plays on the hitboxes now (one started and not yet over or cut). */
+    boolean playing(AnimationPlayer player) {
+        return move != null && player.isPlaying(move);
+    }
+
     /** Server, every tick after the player's own: each cut clip fades on, and goes once it has settled. */
     void tick(AnimationPlayer player) {
         for (Iterator<Map.Entry<String, Integer>> it = fading.entrySet().iterator(); it.hasNext(); ) {

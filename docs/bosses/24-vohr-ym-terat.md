@@ -97,7 +97,9 @@ Part tree, model pixels, y up from the floor, front at -z, her left at +x. Bones
   it chips gold); the **spike** breaks at 4% and ends Pierce (the mask then hangs crooked off its empty clasp); the
   **blade** breaks at 6% and her sweeps lose their reach (the bare haft); the **left forearm**, the hand that throws
   and catches the spike, breaks at the elbow at 5% and also ends Pierce, leaving a stump in the cuff (#2095); each
-  **shin** (5%) breaks at the knee and brings her to her knees (#2093, `Kneel`): 40% slower a shin, no long step,
+  **shin** (5%) breaks at the knee and brings her to her knees (#2093, `Kneel`; one shin: down on that knee, hobbling
+  on her good foot with the scythe's butt as her crutch, 1.6 blocks/s; both: on both knees, dragging; she never falls,
+  [#2736](https://github.com/cybersicilian/exilecraft/issues/2736)): 40% slower a shin, no long step,
   pirouette, fouettés, arabesque or Turning, and every other turn, if you are within 5.6 blocks, she brings the scythe
   down over her head into the floor before her (`kneel_strike`, 20 ticks, a 2-block ring 3.6 out); the costume
   cracks with her health.

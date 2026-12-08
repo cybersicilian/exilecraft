@@ -141,6 +141,13 @@ UNCLIP_SKIP: dict[str, set[str]] = {}
 # Kaplan's fists are solved onto his axe each frame (geo_grip): turning an arm clear would pull a fist off the haft.
 UNCLIP_SKIP["kaplan"] = {"idle", "walk", "plant", "fell", "axe_stuck", "axe_wrench", "kneel", "rise", "low_left",
                          "low_right", "haul_left", "haul_right", "fall", "climb", "death"}
+# The wounded gaits (kneel.py, gait.py, #2735) solve every planted hand and foot onto the floor: a limb turned clear
+# would lift a crutch hand or slide a hauling one, so their clips stay as solved.
+for _model in ("slag_regent", "foundry_keeper", "vohr_ym_terat"):
+    UNCLIP_SKIP.setdefault(_model, set()).update(
+        f"{c}_{s}" for c in ("kneel", "hobble", "brace", "crutch") for s in ("left", "right"))
+for _model in ("slag_regent", "foundry_keeper"):
+    UNCLIP_SKIP[_model].update({"topple", "downed", "push_up", "prone", "crawl", "lie", "trail", "prone_strike"})
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.
 ONLY: list[str] = []
 # ``--model NAME``: write just these models (a boss's projectile), leaving the rest of their boss's outputs alone.

@@ -334,6 +334,15 @@ public abstract class FrontierBoss extends Monster {
         if (ticks > 0 && isAlive()) windup(ticks, () -> {});
     }
 
+    /**
+     * Every blow still winding up is called off: none lands and its mark goes (it has fallen mid-swing, {@code Gait}).
+     * Anyone it holds in a finisher is let go.
+     */
+    protected void dropBlows() {
+        windups.clear();
+        finisher.free();
+    }
+
     /** True while a blow winds up, or a finisher marks, holds or staggers it: it starts nothing new. */
     public boolean windingUp() {
         return !windups.isEmpty() || finisher.busy();
