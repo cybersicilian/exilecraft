@@ -1194,5 +1194,15 @@
     {"exile_core:item/dead_canopy_seed": ["ash", "wood"]},
     {"exile_core:item/canopy_brown_mushroom_seed": ["leather", "linen"]},
     {"exile_core:item/canopy_red_mushroom_seed": ["blood", "linen"]}
+  ]},
+  "sky_life": {"grid": [4, 2], "cells": [
+    {"exile_wilderness:item/cloudcotton_seeds": ["wraith_white", "rainleaf"]},
+    {"exile_wilderness:item/cloudcotton_boll": ["wraith_white", "sky_slime", "foliage"]},
+    {"exile_wilderness:item/cloudcloth": ["wraith_white", "sky_slime", "silver"]},
+    {"exile_wilderness:item/sunmelon_seeds": ["gold"]},
+    {"exile_wilderness:item/sunmelon_slice": ["ember", "banana", "foliage", "spice"]},
+    {"exile_wilderness:item/dried_sunmelon": ["honey", "linen"]},
+    {"exile_wilderness:item/starmoss": ["rainleaf_leaf", "foliage"]},
+    {"exile_core:item/herb/stormbloom_bloom": ["resonance", "steel", "foliage"]}
   ]}
 }
