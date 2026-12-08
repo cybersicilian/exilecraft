@@ -9225,3 +9225,21 @@ two crates beside it) on each trade's converted blueprints, so the follow-ups kn
    barrels, which the larder's courier already carries out (#2731); a keg is no `Workable` and fermentation has no verb
    yet (#1821). A keg `Workable` training fermentation (loads from the in crate, waits, takes the brew to the out crate)
    would make the fitting the keg itself, grain in. Room: 2 of 2 (Japanese sake brewery, Norman large orchard).
+
+## Room bays in the town's wants (#2791)
+
+2026-12-08, agent call, not compiled. A cavern town's cut rooms (#2784) now pay from the stores as a layout stage does.
+
+1. **The room is planned at once and waits to be begun.** Growth still picks the room the moment beds are short (a
+   derelict one first, else a new bay), so it is a known, persisted plan; its work stays un-`grounded` (the existing
+   `Work` flag, no new save field) and the builders hand over nothing, rock included, until the stores can dress it.
+   Rejected: choosing only when affordable (like `VillageGrowth`'s purse), because then nothing names what the room
+   needs and it never reaches `TownGrowth.wanted`; the plan is what the Asks hook reads.
+2. **Owed is what does not already stand.** A cut's cost is its steps' items from the cursor on, skipping any block
+   already standing there and the rock it cuts (air costs nothing), plus spots handed to menders. A reopened room owes
+   only the bed or door it lost, not the whole room's planks again. Layout stages keep paying their full cost.
+3. **The dressing is a claim.** `TownGrowth.claims` = the layout works' claims + the room's owing, so `wanted` shows it
+   and a layout stage's fall-back purse treats it as reserved. The room's own check counts the stores after the layout
+   works' claims only (`TownGrowth.workClaims`), so it never waits on itself.
+4. **A plan is not dropped.** If beds stop being short before the room is begun, it stays planned and wanted, as a
+   Millénaire pending project stays pending. A room begun before this rule (cursor past 0 or spots handed over) goes on.

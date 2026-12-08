@@ -2,8 +2,12 @@ package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile_command.ExileCommand;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.OptionalInt;
 import com.cybersicilian.exile.rules.HouseScan;
 import com.cybersicilian.exile.rules.Pos;
@@ -17,8 +21,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -35,7 +42,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * buildings (#2784): each floor room's bed is a settler's home and each ledge room's a bunk, a cut room is a room with a
  * door the bunkhouse can let, and a growing hub finds its next room bay on a free face of its hall, dressed for its lead
  * and laid cut first, bed head last. A seeded share of a hub's rooms is generated derelict (#2790): no one's home at
- * founding, laid bedless with rubble in the doorway, and the first room its growth reopens.
+ * founding, laid bedless with rubble in the doorway, and the first room its growth reopens. A planned room's dressing is
+ * the town's claim, so its wants, and its digging waits until the stores hold it; a reopened room asks only for what it
+ * lost (#2791).
  */
 @GameTestHolder(ExileCommand.MODID)
 @PrefixGameTestTemplate(false)
@@ -316,6 +325,40 @@ public final class CavernKitGameTest {
         h.assertFalse(CavernRooms.derelict(h.getLevel(), cut), "a reopened room still reads as derelict");
         h.assertTrue(CavernRooms.reopening(h.getLevel(), kit) < 0, "growth would reopen a room already whole");
         h.assertFalse(cut.whole().derelict(), "a reopened room is still recorded derelict");
+        h.succeed();
+    }
+
+    /** #2791: a planned room's dressing is one of the town's claims (so its wants), its digging waits on the stores, and a reopened room asks only for what it lost. */
+    @GameTest(template = "field", timeoutTicks = 40)
+    public static void aPlannedRoomsDressingIsWantedAndItsDiggingWaitsOnTheStores(GameTestHelper h) {
+        BlockPos o = h.absolutePos(BlockPos.ZERO);
+        for (int x = 2; x <= 10; x++) for (int y = 0; y <= 6; y++) for (int z = 1; z <= 8; z++) h.setBlock(x, y, z, Blocks.SPONGE);   // a rock no kit dresses with
+        CavernKitPlan.Bay bay = new CavernKitPlan.Bay(CavernKitPlan.Part.ROOMS, o.getX() + 6, o.getZ() + 8, Direction.NORTH, o.getY() + 2, false, false, 0);
+        CavernKitPiece.Cut cut = new CavernKitPiece.Cut(bay, DeepPeoples.GRAVEN, Blocks.STONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState());
+        List<StageSteps.Step> steps = cut.steps("minecraft:overworld");
+        TownBuilds.Town t = new TownBuilds.Town();
+        t.kit.add(cut);
+        t.cuttingAt = 0;
+        t.cutting = new TownBuilds.Work("kit", 0);
+        // A new bay in solid rock owes its whole dressing: planks, door, bed and lamp; the rock it cuts costs nothing.
+        Map<Item, Integer> owed = CavernRooms.owing(h.getLevel(), t);
+        h.assertTrue(owed.equals(StageSteps.owing(steps, 0)), "a new bay does not owe its whole dressing: " + owed);
+        Set<Item> fittings = steps.stream().filter(s -> s.state().is(net.minecraft.tags.BlockTags.BEDS) || s.state().is(net.minecraft.tags.BlockTags.DOORS))
+                .map(StageSteps.Step::cost).filter(c -> c != Items.AIR).collect(Collectors.toSet());
+        h.assertTrue(!fittings.isEmpty() && owed.keySet().containsAll(fittings), "a new bay's bed or door is not owed");
+        h.assertTrue(TownGrowth.claims(h.getLevel(), t).equals(owed), "the room's dressing is not among the town's claims, so not in its wants");
+        // Its digging waits until the stores hold the dressing, as a layout stage waits to be affordable.
+        h.assertTrue(CavernRooms.lacking(h.getLevel(), t, Map.of()).equals(owed), "empty stores do not lack the room's dressing");
+        h.assertFalse(CavernRooms.work(h.getLevel(), t), "a room was dug before the stores could dress it");
+        h.assertTrue(t.cutting.cursor == 0 && t.cutting.outstanding.isEmpty() && !t.cutting.grounded, "an unpaid room handed a step to the builders");
+        Map<ResourceLocation, Long> stock = new HashMap<>();
+        owed.forEach((item, n) -> stock.put(BuiltInRegistries.ITEM.getKey(item), (long) n));
+        h.assertTrue(CavernRooms.lacking(h.getLevel(), t, stock).isEmpty(), "stores holding the whole dressing still lack it");
+        // A derelict room laid in the same rock owes only the bed and door it lost, not its standing planks or lamp.
+        new CavernKitPiece(bay, DeepPeoples.GRAVEN, Blocks.STONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(), true)
+                .lay(h.getLevel(), bay.box().inflatedBy(2));
+        Map<Item, Integer> lost = CavernRooms.owing(h.getLevel(), t);
+        h.assertTrue(lost.keySet().equals(fittings), "a reopened room owes more or less than its bed and door: " + lost);
         h.succeed();
     }
 }

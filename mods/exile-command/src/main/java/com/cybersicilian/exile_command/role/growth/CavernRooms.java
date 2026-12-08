@@ -4,8 +4,10 @@ import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_core.house.OthersBeds;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
@@ -16,6 +18,8 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -28,7 +32,10 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  * its walls ({@link Walls}), in its lead people's dressing; either is laid by the town's builders as any stage is
  * ({@link BuildWork#advance}), the rock taken down into the stores. A face with water or lava behind it is passed over.
  * Generation lays a seeded share of the rooms derelict ({@link #ruins}, #2790): they are no one's home at founding, and
- * growth reopens them before it digs.
+ * growth reopens them before it digs. The room growth chooses is planned at once, and its dressing (what of it does not
+ * already stand: the planks, door, bed and lamp of a new bay, only the lost bed or door of a reopened one) is one of the
+ * town's claims ({@link #owing}) and so shows in {@link TownGrowth#wanted}; its builders begin only once the stores hold
+ * that dressing after what the layout's works owe ({@link #afford}, #2791), as a layout stage waits to be affordable.
  */
 final class CavernRooms {
     /** A town digs at most this many times its size's room bays ({@link CavernKitPlan#counts}). */
@@ -134,6 +141,7 @@ final class CavernRooms {
             t.cutting = null;
             return true;
         }
+        if (!w.grounded) return false;   // planned, waiting on the stores for its dressing (#2791)
         CavernKitPiece.Cut cut = t.kit.get(t.cuttingAt);
         if (!level.isLoaded(cut.bay().at(0, 0, 0))) return false;
         int before = w.cursor, out = w.outstanding.size();
@@ -155,11 +163,16 @@ final class CavernRooms {
         for (CavernKitPlan.Cell bed : cut.bay().beds()) OthersBeds.townMade(level, cut.bay().at(bed));
     }
 
-    /** One choice: while the town is short of beds and cuts nothing, reopen a derelict room, else dig a new bay. */
+    /**
+     * One choice: a planned room is begun once the stores can dress it; while the town is short of beds and plans
+     * nothing, it plans to reopen a derelict room, else to dig a new bay.
+     */
     static boolean grow(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town) {
-        if (t.walls == null || t.kit.isEmpty() || t.cutting != null || town.needs().bedroomsShort() <= 0) return false;
+        if (t.walls == null || t.kit.isEmpty()) return false;
+        if (t.cutting != null) return !t.cutting.grounded && afford(level, t, town);
+        if (town.needs().bedroomsShort() <= 0) return false;
         int reopen = reopening(level, t.kit);
-        if (reopen >= 0) return start(t, reopen);
+        if (reopen >= 0) return start(level, t, town, reopen);
         int rooms = (int) t.kit.stream().filter(c -> c.bay().part() == CavernKitPlan.Part.ROOMS).count();
         Settlements.Size size = t.size == null ? Settlements.Size.HAMLET : t.size;
         if (rooms >= GROW_TIMES * CavernKitPlan.counts(size)[0]) return false;
@@ -173,17 +186,55 @@ final class CavernRooms {
             if (!level.hasChunksAt(b.minX(), b.minZ(), b.maxX(), b.maxZ())) return false;   // tried again when it loads
             if (!wet(level, b)) {
                 t.kit.add(new CavernKitPiece.Cut(bay, lead.people(), lead.wall(), lead.paving()));
-                return start(t, t.kit.size() - 1);
+                return start(level, t, town, t.kit.size() - 1);
             }
             taken.add(bay.box());
         }
         return false;
     }
 
-    private static boolean start(TownBuilds.Town t, int at) {
+    /** Plans the room at {@code at}, begun at once if the stores can dress it. */
+    private static boolean start(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, int at) {
         t.cuttingAt = at;
         t.cutting = new TownBuilds.Work("kit", 0);
+        afford(level, t, town);
         return true;
+    }
+
+    /**
+     * Begins the planned room's digging (its work {@code grounded}) once the stores within reach of the hall hold its
+     * dressing after what the layout's works owe (#2791); true when it began. A room begun before this rule goes on.
+     */
+    static boolean afford(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town) {
+        TownBuilds.Work w = t.cutting;
+        if (w == null || w.grounded) return false;
+        if (w.cursor == 0 && w.outstanding.isEmpty() && !lacking(level, t, TownGrowth.stores(level, t, town.hall())).isEmpty()) return false;
+        w.grounded = true;
+        return true;
+    }
+
+    /** What {@code stock} lacks to dress the planned room after the layout's works' claims, by item; empty when it can. */
+    static Map<Item, Integer> lacking(ServerLevel level, TownBuilds.Town t, Map<net.minecraft.resources.ResourceLocation, Long> stock) {
+        return TownGrowth.lacking(owing(level, t), stock, TownGrowth.workClaims(level, t));
+    }
+
+    /**
+     * What the room planned or being cut still owes the stores, by item (#2791): its steps not yet handed on whose block
+     * does not already stand there (a reopened room pays only for what it lost; the rock it cuts costs nothing), and its
+     * spots handed to menders and not yet raised. Empty when no room is planned.
+     */
+    static Map<Item, Integer> owing(ServerLevel level, TownBuilds.Town t) {
+        TownBuilds.Work w = t.cutting;
+        if (w == null || t.cuttingAt < 0 || t.cuttingAt >= t.kit.size()) return new HashMap<>();
+        List<StageSteps.Step> steps = t.kit.get(t.cuttingAt).steps(level.dimension().location().toString());
+        Map<Item, Integer> unplanned = new HashMap<>();
+        for (int i = Math.max(0, w.cursor); i < steps.size(); i++) {
+            StageSteps.Step s = steps.get(i);
+            Item c = s.cost();
+            if (c == Items.AIR || level.isLoaded(s.rel()) && level.getBlockState(s.rel()).is(s.state().getBlock())) continue;
+            unplanned.merge(c, 1, Integer::sum);
+        }
+        return BuildWork.owing(level, w, unplanned);
     }
 
     /** The cut room growth reopens first: the first derelict one, by the world (a generated ruin or a fallen room); -1 for none. */

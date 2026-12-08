@@ -67,7 +67,10 @@ public final class TownBuilds extends SavedData {
         public final Set<Long> outstanding = new HashSet<>();
         /** Steps that could not be planned (the spot taken by something the builder may not move). */
         public int skipped;
-        /** Whether its site's ground is ready: cleared, and for a new site levelled ({@code BuildWork.groundwork}, #2519). */
+        /**
+         * Whether its site's ground is ready: cleared, and for a new site levelled ({@code BuildWork.groundwork}, #2519).
+         * For a cavern room ({@link CavernRooms#afford}, #2791): whether the stores could dress it, so its digging began.
+         */
         public boolean grounded;
 
         Work(String site, int stage) {

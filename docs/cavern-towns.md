@@ -294,6 +294,14 @@ Three things, each built from what towns already have:
   bunkhouse lets them and no player makes a home of them. The bunkhouse lets the room you stand in only when it is the
   town's (`Leases.townsOwn`: a bed the world or the town laid, or a lived-in building); standing in a bedded room that
   is a player's, anyone's, nothing is let. A room a tenant or a sleeping townsperson holds is not free, as before.
+  *Paid from the stores* (2026-12-08, [#2791](https://github.com/cybersicilian/exilecraft/issues/2791); not
+  compiled): the room growth chooses is planned at once, and its dressing is one of the town's claims
+  (`CavernRooms.owing`, inside `TownGrowth.claims`): every step not yet handed on whose block does not already stand
+  there, so a new bay owes its whole dressing (planks, frame, door, bed, lamp), a reopened one only the bed or door it lost, and
+  the rock it cuts nothing. So the dressing the stores don't hold shows in `TownGrowth.wanted` (the Asks hook), and a
+  layout stage's fall-back purse counts it as reserved. The builders begin the room (its work `grounded`) only once the
+  stores within reach of the hall hold the dressing after what the layout's works owe (`CavernRooms.afford`, checked
+  every 10 seconds), as a layout stage is chosen only when affordable; until then nothing is dug.
 - **Threats.** The deep's creatures raid by the existing raid and invasion rules; kobold bands where kobold
   standing is low. Nothing new.
 - **Growth.** Hubs grow as surface hubs do: derelict cut rooms the builder reopens, then new rooms dug from marked

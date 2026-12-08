@@ -224,7 +224,12 @@ final class BuildWork {
 
     /** What a work still owes the stores, by item: its steps not yet handed on, and its spots not yet raised. */
     static Map<Item, Integer> owing(ServerLevel level, TownBuilds.Work work, Job job) {
-        Map<Item, Integer> out = new HashMap<>(StageSteps.owing(job.steps(), work.cursor));
+        return owing(level, work, StageSteps.owing(job.steps(), work.cursor));
+    }
+
+    /** What a work of any steps still owes: {@code unplanned}, its steps not yet handed on, and its spots not yet raised (#2791). */
+    static Map<Item, Integer> owing(ServerLevel level, TownBuilds.Work work, Map<Item, Integer> unplanned) {
+        Map<Item, Integer> out = new HashMap<>(unplanned);
         PlanBook plans = PlanBook.get(level);
         for (long p : work.outstanding) {
             plans.at(BlockPos.of(p)).map(GapBook.Gap::cost).filter(c -> c != Items.AIR).ifPresent(c -> out.merge(c, 1, Integer::sum));

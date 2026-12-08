@@ -27,7 +27,8 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * stores within {@link #STORES} of the hall; the falling-back choice counts them after what the works under way still
  * owe (Millénaire's reservations). A town draws a layout suiting its hall's biome, and passes over any stage past its
  * act (its ring's first act, #2535). A cavern town also cuts rooms into its walls while it is short of beds
- * ({@link CavernRooms}, #2784). Nothing is shown by name: a building is known by what it is for.
+ * ({@link CavernRooms}, #2784); the room's dressing is one of the town's claims, and its digging waits until the stores
+ * hold it (#2791). Nothing is shown by name: a building is known by what it is for.
  */
 @EventBusSubscriber(modid = ExileCommand.MODID)
 public final class TownGrowth {
@@ -146,8 +147,18 @@ public final class TownGrowth {
         return out;
     }
 
-    /** What the works under way still owe the stores, by item (their reservations). */
+    /**
+     * What the works under way still owe the stores, by item (their reservations), the cavern room being cut or waiting
+     * on its dressing among them (#2791).
+     */
     static Map<Item, Integer> claims(ServerLevel level, TownBuilds.Town t) {
+        Map<Item, Integer> out = workClaims(level, t);
+        CavernRooms.owing(level, t).forEach((i, n) -> out.merge(i, n, Integer::sum));
+        return out;
+    }
+
+    /** What the layout's works under way still owe the stores, by item, without the cavern room. */
+    static Map<Item, Integer> workClaims(ServerLevel level, TownBuilds.Town t) {
         Map<Item, Integer> out = new HashMap<>();
         for (TownBuilds.Work w : t.works.values()) {
             TownBuilds.Site site = t.sites.get(w.site);
@@ -169,7 +180,13 @@ public final class TownGrowth {
             out.put(net.minecraft.world.item.Items.BARRIER, 1); // a stage with no structure is never affordable
             return out;
         }
-        steps.get().cost().forEach((item, n) -> {
+        return lacking(steps.get().cost(), stock, claims);
+    }
+
+    /** What the stores lack to pay {@code cost}, after {@code claims}, by item; empty when they can pay. */
+    static Map<Item, Integer> lacking(Map<Item, Integer> cost, Map<ResourceLocation, Long> stock, Map<Item, Integer> claims) {
+        Map<Item, Integer> out = new HashMap<>();
+        cost.forEach((item, n) -> {
             long have = stock.getOrDefault(BuiltInRegistries.ITEM.getKey(item), 0L) - claims.getOrDefault(item, 0);
             if (have < n) out.put(item, (int) (n - Math.max(0, have)));
         });
@@ -177,8 +194,8 @@ public final class TownGrowth {
     }
 
     /**
-     * What a town's growth waits on, by item: the pending project's lack plus what its works under way still owe and
-     * its stores don't hold. A hook for the errand lane (Asks, #2279) to ask for building goods; nothing here posts it.
+     * What a town's growth waits on, by item: the pending project's lack plus what its works under way (a cavern room's
+     * dressing among them, #2791) still owe and its stores don't hold. A hook for the errand lane (Asks, #2279) to ask for building goods; nothing here posts it.
      */
     public static Map<Item, Integer> wanted(ServerLevel level, UUID town, BlockPos hall) {
         Optional<TownBuilds.Town> t = TownBuilds.get(level).existing(town);
