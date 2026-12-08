@@ -25,15 +25,19 @@ import net.neoforged.neoforge.common.NeoForge;
  * (the town, or the town to fetch it from), and the days left, red on the last; a gilt "?" and a lit name when you hold
  * what they want, as over the giver's head. Ready ones first, then the soonest due; past {@link #MOST} the rest are
  * counted. The Plan's pinned list stands under it ({@link #bottom}).
+ * <p>Sneak and press the Ledger key (with no player in view) to turn it: the whole panel, then only the wanted things
+ * with their ready marks and days, then nothing, then whole again ({@link QuestTrackerConfig}, saved, and in the
+ * Ledger's settings). A page turns as it does.
  */
 @EventBusSubscriber(modid = ExileCore.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class QuestTracker {
     private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "quest_tracker");
-    static final int W = 140, ROW = 20, PAD = 6, MOST = 5, TOP = 4, RIGHT = 4, MORE_H = 10, ALPHA = 225;
+    static final int W = 140, W_ICONS = 46, ROW = 20, PAD = 6, MOST = 5, TOP = 4, RIGHT = 4, MORE_H = 10, ALPHA = 225;
 
     private static Tracker.Quests quests = Tracker.Quests.NONE;
 
     static {
+        QuestTrackerConfig.register();
         Tracker.onQuests = q -> quests = q;
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> quests = Tracker.Quests.NONE);
     }
@@ -43,6 +47,16 @@ public final class QuestTracker {
     @SubscribeEvent
     static void layers(RegisterGuiLayersEvent e) {
         e.registerAboveAll(LAYER, (g, delta) -> render(g));
+    }
+
+    /**
+     * Turns the tracker to its next view and saves it; a page turns, as in the Ledger. Called by the Ledger key while
+     * sneaking with no player in view.
+     */
+    public static void turn() {
+        QuestTrackerConfig.set(QuestTrackerConfig.view().next());
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null) mc.player.playSound(net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, 0.6f, 1.1f);
     }
 
     /** The panel's bottom edge while it shows, else 0: what stands under it in the corner starts below this. */
@@ -75,6 +89,7 @@ public final class QuestTracker {
 
     private static boolean shown(Minecraft mc) {
         return mc.player != null && mc.level != null && !mc.options.hideGui && !quests.held().isEmpty()
+                && QuestTrackerConfig.view() != QuestTrackerConfig.View.HIDDEN
                 && !mc.getDebugOverlay().showDebugScreen() && !(mc.screen instanceof LedgerScreen);
     }
 
@@ -83,18 +98,34 @@ public final class QuestTracker {
         if (!shown(mc)) return;
         Font font = mc.font;
         List<Asks.Held> held = quests.held();
-        int n = held.size(), x = g.guiWidth() - W - RIGHT, y = top(mc);
-        DuskArt.panel(g, x, y, W, height(n), ALPHA);
-        int ry = y + PAD, ix = x + PAD, tx = ix + 19, right = x + W - PAD;
-        for (int i = 0; i < Math.min(n, MOST); i++, ry += ROW) row(g, font, held.get(i), ix, tx, right, ry);
+        boolean icons = QuestTrackerConfig.view() == QuestTrackerConfig.View.ICONS;
+        int w = icons ? W_ICONS : W, n = held.size(), x = g.guiWidth() - w - RIGHT, y = top(mc);
+        DuskArt.panel(g, x, y, w, height(n), ALPHA);
+        int ry = y + PAD, ix = x + PAD, tx = ix + 19, right = x + w - PAD;
+        for (int i = 0; i < Math.min(n, MOST); i++, ry += ROW) {
+            if (icons) mark(g, font, held.get(i), ix, tx, ry);
+            else row(g, font, held.get(i), ix, tx, right, ry);
+        }
         if (n > MOST) g.drawString(font, "+" + (n - MOST), tx, ry, DuskArt.opaque(Dusk.MUTED), false);
     }
 
+    /** The folded row: the wanted thing, a gilt "?" when you hold it, the days left under it (red on the last). */
+    private static void mark(GuiGraphics g, Font font, Asks.Held h, int ix, int tx, int ry) {
+        icon(g, font, h, ix, ry);
+        if (h.ready()) g.drawString(font, "?", tx, ry + 1, DuskArt.opaque(Dusk.GILT_HI), false);
+        if (h.ask().due() == Long.MAX_VALUE) return;
+        long days = daysLeft(h.ask().due(), quests.today());
+        g.drawString(font, days + "d", tx, ry + 11, DuskArt.opaque(days <= 1 ? Dusk.HEALTH : Dusk.MUTED), false);
+    }
+
+    private static void icon(GuiGraphics g, Font font, Asks.Held h, int ix, int ry) {
+        if (h.icon().isEmpty()) return;
+        g.renderItem(h.icon(), ix, ry + 1);
+        g.renderItemDecorations(font, h.icon(), ix, ry + 1);
+    }
+
     private static void row(GuiGraphics g, Font font, Asks.Held h, int ix, int tx, int right, int ry) {
-        if (!h.icon().isEmpty()) {
-            g.renderItem(h.icon(), ix, ry + 1);
-            g.renderItemDecorations(font, h.icon(), ix, ry + 1);
-        }
+        icon(g, font, h, ix, ry);
         long days = daysLeft(h.ask().due(), quests.today());
         String left = h.ask().due() == Long.MAX_VALUE ? "" : days + "d";
         int leftW = font.width(left), markW = h.ready() ? font.width("?") + 2 : 0;

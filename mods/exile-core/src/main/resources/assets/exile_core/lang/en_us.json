@@ -6924,5 +6924,7 @@
   "exile_core.belt_drive.why.signal": "Signal at 0: the belt holds",
   "exile_core.belt_drive.why.power": "No power on the wire",
   "exile_core.belt_drive.why.running": "Running at %s RPM",
-  "exile_core.belt_drive.why.running_back": "Running back at %s RPM"
+  "exile_core.belt_drive.why.running_back": "Running back at %s RPM",
+  "exile_core.ledger.settings.config.exile_core-quest_tracker": "Quest tracker",
+  "exile_core.ledger.settings.config.exile_core-quest_tracker.view": "Quests shown"
 }

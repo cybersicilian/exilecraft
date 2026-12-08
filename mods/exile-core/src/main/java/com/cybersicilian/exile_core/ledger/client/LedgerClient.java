@@ -48,8 +48,11 @@ public final class LedgerClient {
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
             Minecraft mc = Minecraft.getInstance();
             // Sneaking at another player, the key reaches out to them instead (docs/companies.md): offer or accept.
+            // Sneaking with nobody in view, it turns the quest tracker's view (#2683).
             while (OPEN.consumeClick()) {
-                if (mc.player != null && mc.screen == null && !com.cybersicilian.exile_core.company.client.CompanyClient.reached(mc)) open();
+                if (mc.player == null || mc.screen != null || com.cybersicilian.exile_core.company.client.CompanyClient.reached(mc)) continue;
+                if (mc.player.isShiftKeyDown()) com.cybersicilian.exile_core.ask.client.QuestTracker.turn();
+                else open();
             }
         });
         LedgerButton.init();

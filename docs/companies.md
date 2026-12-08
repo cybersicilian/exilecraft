@@ -7,7 +7,7 @@ someone else, and a sleeping member stays in. A character is in at most one part
 ## Forming: the same gesture back (#262)
 
 Look at another player, **sneak and press the Ledger key** (J). That offers them a place; they do the same back within a
-minute to accept. No menu. A banner tells each side what happened.
+minute to accept. No menu. A banner tells each side what happened. (Sneaking with no player in view, the same key turns the quest tracker's view instead, #2683.)
 
 - **Party:** any member brings someone in. A party of two is made by the first acceptance; the one who offered leads.
 - **House:** hold up the house's banner (any banner, in either hand) as you reach out. Only officers and the leader bring
