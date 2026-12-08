@@ -49,6 +49,8 @@ public final class BossCallCommand {
     private record Hold(ResourceKey<Level> level, Call call) {}
 
     private static final Map<UUID, Hold> HELD = new LinkedHashMap<>();
+    /** Every boss called so, sky or none, so Clear sends them all away (#2706). */
+    private static final Map<UUID, ResourceKey<Level>> CALLED = new LinkedHashMap<>();
 
     private static final SuggestionProvider<CommandSourceStack> IDS = (c, b) ->
             SharedSuggestionProvider.suggest(BossCalls.all().stream().map(Call::id), b);
@@ -79,21 +81,27 @@ public final class BossCallCommand {
     }
 
     private static int call(CommandContext<CommandSourceStack> c, boolean trial) throws CommandSyntaxException {
-        ServerPlayer p = c.getSource().getPlayerOrException();
+        TrialActions.Said said = summon(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"), trial);
+        if (!said.ok()) return fail(c, said.text());
+        c.getSource().sendSuccess(() -> Component.literal(said.text()), true);
+        return 1;
+    }
+
+    /**
+     * Calls boss {@code id} where {@code p} stands, the sky brought and held (and, with {@code trial}, immortal and
+     * recording switched on first): the one path for the command and the trial screen's Bosses tab (#2706).
+     */
+    static TrialActions.Said summon(ServerPlayer p, String id, boolean trial) {
         ServerLevel level = p.serverLevel();
-        String id = StringArgumentType.getString(c, "id");
         Call call = BossCalls.get(id);
-        if (call == null) return fail(c, "No boss is called " + id + ". /exile boss lists them.");
+        if (call == null) return TrialActions.Said.no("No boss is called " + id + ". /exile boss lists them.");
         if (call.dimension() != null && level.dimension() != call.dimension()) {
-            return fail(c, call.name() + " is called in " + call.dimension().location().getPath().replace('_', ' ')
-                    + "; you are in " + level.dimension().location().getPath().replace('_', ' ') + ".");
+            return TrialActions.Said.no(call.name() + " is called in " + place(call.dimension()) + "; you are in " + place(level.dimension()) + ".");
         }
         BlockPos at = p.blockPosition();
-        if (call.needs(Need.OPEN_SKY) && !level.canSeeSky(at.above())) {
-            return fail(c, call.name() + " needs open sky over you.");
-        }
+        if (call.needs(Need.OPEN_SKY) && !level.canSeeSky(at.above())) return TrialActions.Said.no(call.name() + " needs open sky over you.");
         if (call.needs(Need.NIGHT) && !LocalSky.nightAt(level, at) && !LocalSky.bringNight(level, at)) {
-            return fail(c, "No night comes here within a day (a polar summer): call " + call.name() + " further from the pole.");
+            return TrialActions.Said.no("No night comes here within a day (a polar summer): call " + call.name() + " further from the pole.");
         }
         if (trial) {
             TrialActions.immortal(p, true);
@@ -103,39 +111,66 @@ public final class BossCallCommand {
         if (call.needs(Need.THUNDER) && !Sky.thunderingAt(level, at)) Sky.summonThunder(level, at);
         Called called = call.caller().call(level, p);
         LivingEntity boss = called.boss();
-        if (boss == null) return fail(c, called.why().isEmpty() ? call.name() + " could not be called here." : called.why());
+        if (boss == null) return TrialActions.Said.no(called.why().isEmpty() ? call.name() + " could not be called here." : called.why());
         if (call.needs(Need.THUNDER) && !Sky.thunderingAt(level, boss.blockPosition())) {
             Sky.summonThunder(level, boss.blockPosition());
         }
         if (call.needs(Need.NIGHT) || call.needs(Need.THUNDER)) HELD.put(boss.getUUID(), new Hold(level.dimension(), call));
+        if (boss.tickCount == 0) CALLED.put(boss.getUUID(), level.dimension());   // made by this call: Kaplan, woken in his keep, stays
         String held = held(call);
-        c.getSource().sendSuccess(() -> Component.literal("Called " + call.name() + "." + (held.isEmpty() ? "" : " Holding " + held
-                + " while it lives.") + (trial ? " Trial: immortal and recording." : "")), true);
-        return 1;
+        return TrialActions.Said.ok("Called " + call.name() + "." + (held.isEmpty() ? "" : " Holding " + held + " while it lives.")
+                + (trial ? " Trial: immortal and recording." : ""));
     }
 
     private static int clear(CommandContext<CommandSourceStack> c) {
-        MinecraftServer server = c.getSource().getServer();
+        TrialActions.Said said = clearAll(c.getSource().getServer());
+        c.getSource().sendSuccess(() -> Component.literal(said.text()), true);
+        return said.ok() ? 1 : 0;
+    }
+
+    /** Sends away every boss called so and lets their sky go: the command's {@code clear} and the Bosses tab's Clear. */
+    static TrialActions.Said clearAll(MinecraftServer server) {
         int gone = 0;
-        for (Map.Entry<UUID, Hold> e : new ArrayList<>(HELD.entrySet())) {
-            ServerLevel level = server.getLevel(e.getValue().level());
+        for (Map.Entry<UUID, ResourceKey<Level>> e : new ArrayList<>(CALLED.entrySet())) {
+            ServerLevel level = server.getLevel(e.getValue());
             Entity boss = level == null ? null : level.getEntity(e.getKey());
             if (boss != null && boss.isAlive()) {
-                let(level, boss.blockPosition(), e.getValue().call());
+                Hold hold = HELD.get(e.getKey());
+                if (hold != null) let(level, boss.blockPosition(), hold.call());
                 boss.discard();
                 gone++;
             }
         }
         HELD.clear();
+        CALLED.clear();
         int n = gone;
-        c.getSource().sendSuccess(() -> Component.literal(n == 0 ? "No called boss was held." : "Sent away " + n
-                + " called boss" + (n == 1 ? "" : "es") + "; the sky is let go."), true);
+        return n == 0 ? TrialActions.Said.no("No called boss is here to send away.")
+                : TrialActions.Said.ok("Sent away " + n + " called boss" + (n == 1 ? "" : "es") + "; the sky is let go.");
+    }
+
+    /** Called bosses still standing, for the Bosses tab's Clear. */
+    static int standing(MinecraftServer server) {
+        int n = 0;
+        for (Map.Entry<UUID, ResourceKey<Level>> e : CALLED.entrySet()) {
+            ServerLevel level = server.getLevel(e.getValue());
+            Entity boss = level == null ? null : level.getEntity(e.getKey());
+            if (boss != null && boss.isAlive()) n++;
+        }
         return n;
+    }
+
+    private static String place(ResourceKey<Level> dimension) {
+        return dimension.location().getPath().replace('_', ' ');
     }
 
     /** Every second: the night and the storm hold over each called boss; a fallen or vanished one lets them go. */
     static void tick(MinecraftServer server) {
-        if (HELD.isEmpty() || server.getTickCount() % 20 != 0) return;
+        if ((HELD.isEmpty() && CALLED.isEmpty()) || server.getTickCount() % 20 != 0) return;
+        CALLED.entrySet().removeIf(e -> {
+            ServerLevel l = server.getLevel(e.getValue());
+            Entity b = l == null ? null : l.getEntity(e.getKey());
+            return b == null || !b.isAlive();
+        });
         for (Iterator<Map.Entry<UUID, Hold>> it = HELD.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<UUID, Hold> e = it.next();
             Hold hold = e.getValue();
@@ -154,6 +189,7 @@ public final class BossCallCommand {
     /** The server stops: nothing is held into the next. */
     static void reset() {
         HELD.clear();
+        CALLED.clear();
     }
 
     /** Lets the sky go over a boss sent away: the storm brought for it is cleared. */
@@ -170,7 +206,7 @@ public final class BossCallCommand {
 
     private static String needs(Call call) {
         List<String> words = new ArrayList<>();
-        if (call.dimension() != null) words.add("in " + call.dimension().location().getPath().replace('_', ' '));
+        if (call.dimension() != null) words.add("in " + place(call.dimension()));
         if (call.needs(Need.NIGHT)) words.add("night (brought)");
         if (call.needs(Need.THUNDER)) words.add("thunderstorm (brought)");
         if (call.needs(Need.OPEN_SKY)) words.add("open sky");

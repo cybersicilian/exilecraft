@@ -27,6 +27,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -49,29 +51,29 @@ public final class BossCallTable {
     private static final double KAPLAN_REACH = 256.0;
 
     public static void register() {
-        add("tolling_ring", "the Tolling Ring", EnumSet.of(Need.NIGHT, Need.OPEN_SKY), null, TollingRingEntity.class,
+        add(FrontierRegistries.TOLLING_RING, "tolling_ring", "the Tolling Ring", EnumSet.of(Need.NIGHT, Need.OPEN_SKY), null, TollingRingEntity.class,
                 (level, p) -> found(CrackedTuningForkItem.call(level, p)));
-        add("ooze_regent", "the Ooze Regent", Set.of(), null, null, BossCallTable::ooze);
-        add("splinter_matriarch", "the Splinter Matriarch", Set.of(), null, SplinterMatriarchEntity.class,
+        add(FrontierRegistries.OOZE_REGENT, "ooze_regent", "the Ooze Regent", Set.of(), null, null, BossCallTable::ooze);
+        add(FrontierRegistries.SPLINTER_MATRIARCH, "splinter_matriarch", "the Splinter Matriarch", Set.of(), null, SplinterMatriarchEntity.class,
                 (level, p) -> found(ahead(level, p, FrontierRegistries.SPLINTER_MATRIARCH, 10.0, (m, at) -> {})));
-        add("thrummother", "the Thrummother", Set.of(), null, ThrummotherEntity.class,
+        add(FrontierRegistries.THRUMMOTHER, "thrummother", "the Thrummother", Set.of(), null, ThrummotherEntity.class,
                 (level, p) -> found(ahead(level, p, FrontierRegistries.THRUMMOTHER, 8.0, (q, at) -> {
                     q.setCentre(at);
                     q.setPersistenceRequired();
                 })));
-        add("mossback_engine", "the Mossback Engine", Set.of(), null, MossbackEngineEntity.class,
+        add(FrontierRegistries.MOSSBACK_ENGINE, "mossback_engine", "the Mossback Engine", Set.of(), null, MossbackEngineEntity.class,
                 (level, p) -> found(ahead(level, p, FrontierRegistries.MOSSBACK_ENGINE, 10.0, (e, at) -> e.setCentre(at))));
-        add("foundry_keeper", "the Foundry Keeper", EnumSet.of(Need.NIGHT), null, FoundryKeeperEntity.class,
+        add(FrontierRegistries.FOUNDRY_KEEPER, "foundry_keeper", "the Foundry Keeper", EnumSet.of(Need.NIGHT), null, FoundryKeeperEntity.class,
                 (level, p) -> found(ahead(level, p, FrontierRegistries.FOUNDRY_KEEPER, 8.0, (k, at) -> k.setArena(at))));
-        add("slag_regent", "the Slag Regent", Set.of(), Level.NETHER, SlagRegentEntity.class,
+        add(FrontierRegistries.SLAG_REGENT, "slag_regent", "the Slag Regent", Set.of(), Level.NETHER, SlagRegentEntity.class,
                 (level, p) -> found(KindledCrucibleItem.call(level, p)));
-        add("gale_orrery", "the Gale Orrery", EnumSet.of(Need.THUNDER), Level.OVERWORLD, GaleOrreryEntity.class,
+        add(FrontierRegistries.GALE_ORRERY, "gale_orrery", "the Gale Orrery", EnumSet.of(Need.THUNDER), Level.OVERWORLD, GaleOrreryEntity.class,
                 (level, p) -> found(orrery(level, p)));
-        add("vohr_ym_terat", "Vohr Ym Terat", EnumSet.of(Need.NIGHT, Need.OPEN_SKY), Level.OVERWORLD,
+        add(FrontierRegistries.VOHR_YM_TERAT, "vohr_ym_terat", "Vohr Ym Terat", EnumSet.of(Need.NIGHT, Need.OPEN_SKY), Level.OVERWORLD,
                 VohrYmTeratEntity.class, (level, p) -> found(CharonsObolItem.call(level, p)));
-        add("selenarch", "the Selenarch", EnumSet.of(Need.OPEN_SKY), null, SelenarchEntity.class,
+        add(FrontierRegistries.SELENARCH, "selenarch", "the Selenarch", EnumSet.of(Need.OPEN_SKY), null, SelenarchEntity.class,
                 (level, p) -> found(AirLureItem.call(level, p)));
-        add("kaplan", "Kaplan", Set.of(), null, null, BossCallTable::kaplan);
+        add(FrontierRegistries.KAPLAN, "kaplan", "Kaplan", Set.of(), null, null, BossCallTable::kaplan);
     }
 
     /** A boss's summon half: the boss, or why it would not come (#2695: the Ooze Regent and Kaplan name a place). */
@@ -86,17 +88,23 @@ public final class BossCallTable {
     }
 
     /**
-     * Registers one call. {@code alone}, when given, refuses the call while one of that class lives within
+     * Registers one call, its icon {@code type}'s spawn egg. {@code alone}, when given, refuses the call while one of that class lives within
      * {@link #ONE_NEAR} blocks.
      */
-    private static void add(String id, String name, Set<Need> needs, @Nullable ResourceKey<Level> dimension,
-                            @Nullable Class<? extends LivingEntity> alone, Summon summon) {
+    private static void add(Supplier<? extends EntityType<?>> type, String id, String name, Set<Need> needs,
+                            @Nullable ResourceKey<Level> dimension, @Nullable Class<? extends LivingEntity> alone, Summon summon) {
         BossCalls.register(new Call(id, name, needs, dimension, (level, p) -> {
             if (alone != null && !level.getEntitiesOfClass(alone, p.getBoundingBox().inflate(ONE_NEAR), LivingEntity::isAlive).isEmpty()) {
                 return Called.no(Character.toUpperCase(name.charAt(0)) + name.substring(1) + " is already here.");
             }
             return summon.summon(level, p);
-        }));
+        }, () -> egg(type)));
+    }
+
+    /** The boss's spawn egg, the Bosses tab's icon (#2706); empty when it has none. */
+    private static ItemStack egg(Supplier<? extends EntityType<?>> type) {
+        SpawnEggItem egg = SpawnEggItem.byId(type.get());
+        return egg == null ? ItemStack.EMPTY : new ItemStack(egg);
     }
 
     /** The Orrery over the lightning rod beside the caller, as the lens calls it; over the caller with no rod. */

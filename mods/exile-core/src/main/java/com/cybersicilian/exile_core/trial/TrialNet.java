@@ -38,7 +38,9 @@ public final class TrialNet {
         /** arg the attribute id, value the points. */ ATTRIBUTE,
         /** arg the loadout's name. */ SAVE, LOAD, DELETE,
         RESTORE,
-        /** Empty the inventory. */ CLEAR
+        /** Empty the inventory. */ CLEAR,
+        /** arg a boss's call id (#2706): call it here as {@code /exile boss <id> trial}. */ BOSS,
+        /** Send away every boss called so ({@code /exile boss clear}). */ BOSS_CLEAR
     }
 
     public record Act(Verb verb, String arg, int value) implements CustomPacketPayload {
@@ -108,6 +110,14 @@ public final class TrialNet {
             case DELETE -> TrialActions.delete(p, a.arg());
             case RESTORE -> TrialActions.restore(p);
             case CLEAR -> TrialActions.clear(p);
+            case BOSS -> shown(p, BossCallCommand.summon(p, a.arg(), true));
+            case BOSS_CLEAR -> shown(p, BossCallCommand.clearAll(p.server));
         };
+    }
+
+    /** A boss call's answer, on the action bar too: the screen closes on a call, so the fight starts at once. */
+    private static TrialActions.Said shown(ServerPlayer p, TrialActions.Said said) {
+        if (!said.text().isEmpty()) p.displayClientMessage(net.minecraft.network.chat.Component.literal(said.text()), true);
+        return said;
     }
 }

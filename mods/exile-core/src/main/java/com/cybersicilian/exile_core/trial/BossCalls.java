@@ -6,10 +6,12 @@ import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
@@ -53,11 +55,18 @@ public final class BossCalls {
 
     /**
      * One callable boss. {@code id} is the command's word ({@code gale_orrery}); {@code name} the plain name for chat;
-     * {@code dimension} where its summon works, or null for anywhere.
+     * {@code dimension} where its summon works, or null for anywhere; {@code icon} what the trial screen's Bosses tab
+     * shows on its row (its spawn egg, say; empty for none, #2706).
      */
-    public record Call(String id, String name, Set<Need> needs, @Nullable ResourceKey<Level> dimension, Caller caller) {
+    public record Call(String id, String name, Set<Need> needs, @Nullable ResourceKey<Level> dimension, Caller caller,
+                       Supplier<ItemStack> icon) {
         public Call {
             needs = needs.isEmpty() ? EnumSet.noneOf(Need.class) : EnumSet.copyOf(needs);
+        }
+
+        /** A call with no icon of its own. */
+        public Call(String id, String name, Set<Need> needs, @Nullable ResourceKey<Level> dimension, Caller caller) {
+            this(id, name, needs, dimension, caller, () -> ItemStack.EMPTY);
         }
 
         public boolean needs(Need need) {

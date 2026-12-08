@@ -15,12 +15,14 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * What the trial screen shows, sent whole after every change: the switches, every skill, perk and attribute pick, the
@@ -29,7 +31,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public record TrialView(boolean open, Switches switches, List<SkillRow> skills, List<PerkRow> perks, List<AttrRow> attributes,
                         List<String> loadouts, List<String> fights, List<String> live, String folder, String said,
-                        boolean failed) implements CustomPacketPayload {
+                        boolean failed, List<BossRow> bosses, int called) implements CustomPacketPayload {
     public static final Type<TrialView> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "trial_view"));
     public static final StreamCodec<FriendlyByteBuf, TrialView> CODEC = StreamCodec.of((b, v) -> v.write(b), TrialView::read);
 
@@ -43,6 +45,13 @@ public record TrialView(boolean open, Switches switches, List<SkillRow> skills, 
     public record PerkRow(String id, String skill, String name, String text, int level, boolean capstone, boolean taken) {}
 
     public record AttrRow(String id, int points) {}
+
+    /**
+     * A boss the Bosses tab can call (#2706, from {@link BossCalls}): its command word, plain name, icon's item id ("" for
+     * none) and what its call needs, as {@link BossCalls.Need} ids ({@code night}, {@code thunder}, {@code open_sky})
+     * and {@code in:<dimension id>}.
+     */
+    public record BossRow(String id, String name, String icon, List<String> needs) {}
 
     @Override
     public Type<TrialView> type() { return TYPE; }
@@ -65,7 +74,20 @@ public record TrialView(boolean open, Switches switches, List<SkillRow> skills, 
         List<String> live = FightLog.status(p).stream().map(Component::getString).map(String::strip).toList();
         Path dir = FightReport.dir(p.server).toAbsolutePath();
         return new TrialView(open, sw, skills, perks, attrs, Loadouts.names(p.server), fights(dir.resolve("fights").resolve("index.jsonl")),
-                live, dir.toString(), said.text(), !said.ok());
+                live, dir.toString(), said.text(), !said.ok(), bosses(), BossCallCommand.standing(p.server));
+    }
+
+    /** Every callable boss as a row of the Bosses tab, in the order registered. */
+    private static List<BossRow> bosses() {
+        List<BossRow> out = new ArrayList<>();
+        for (BossCalls.Call call : BossCalls.all()) {
+            List<String> needs = new ArrayList<>();
+            if (call.dimension() != null) needs.add("in:" + call.dimension().location());
+            for (BossCalls.Need n : BossCalls.Need.values()) if (call.needs(n)) needs.add(n.name().toLowerCase(java.util.Locale.ROOT));
+            ItemStack icon = call.icon().get();
+            out.add(new BossRow(call.id(), call.name(), icon.isEmpty() ? "" : BuiltInRegistries.ITEM.getKey(icon.getItem()).toString(), needs));
+        }
+        return out;
     }
 
     /** The newest fight lines of the index, read from its end so a long history costs one read. */
@@ -117,6 +139,13 @@ public record TrialView(boolean open, Switches switches, List<SkillRow> skills, 
         b.writeUtf(folder);
         b.writeUtf(said);
         b.writeBoolean(failed);
+        b.writeCollection(bosses, (o, r) -> {
+            o.writeUtf(r.id());
+            o.writeUtf(r.name());
+            o.writeUtf(r.icon());
+            o.writeCollection(r.needs(), FriendlyByteBuf::writeUtf);
+        });
+        b.writeVarInt(called);
     }
 
     private static TrialView read(FriendlyByteBuf b) {
@@ -129,6 +158,9 @@ public record TrialView(boolean open, Switches switches, List<SkillRow> skills, 
         List<String> loadouts = b.readList(FriendlyByteBuf::readUtf);
         List<String> fights = b.readList(i -> i.readUtf(LINE));
         List<String> live = b.readList(FriendlyByteBuf::readUtf);
-        return new TrialView(open, sw, skills, perks, attrs, loadouts, fights, live, b.readUtf(), b.readUtf(), b.readBoolean());
+        String folder = b.readUtf(), said = b.readUtf();
+        boolean failed = b.readBoolean();
+        List<BossRow> bosses = b.readList(i -> new BossRow(i.readUtf(), i.readUtf(), i.readUtf(), i.readList(FriendlyByteBuf::readUtf)));
+        return new TrialView(open, sw, skills, perks, attrs, loadouts, fights, live, folder, said, failed, bosses, b.readVarInt());
     }
 }

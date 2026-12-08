@@ -17,7 +17,7 @@ import org.lwjgl.glfw.GLFW;
 
 /**
  * The boss trial screen ({@code /exile trial}, operators): the switches and the character's skills, perks, gear and
- * loadouts as tables you click, and the recorded fights to read and copy for balancing. Every click is one
+ * loadouts as tables you click, the recorded fights to read and copy for balancing, and the bosses to call (#2706). Every click is one
  * {@link TrialNet.Act} or {@link TrialNet.Gear}; the server answers with a fresh {@link TrialView}. The game runs on
  * behind it.
  */
@@ -60,7 +60,7 @@ public final class TrialScreen extends Screen {
 
     private TrialScreen(TrialView v) {
         super(Component.literal("Boss trial"));
-        tabs = List.of(new SkillsTab(), new PerksTab(), new GearTab(this::note), new LoadoutsTab(), new FightsTab(this::copy));
+        tabs = List.of(new SkillsTab(), new PerksTab(), new GearTab(this::note), new LoadoutsTab(), new FightsTab(this::copy), new BossesTab());
         update(v);
     }
 
