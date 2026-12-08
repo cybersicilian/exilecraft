@@ -35,6 +35,9 @@ public final class ExileCompat {
             com.cybersicilian.exile.compat.monsterexpansion.OneDodge.install();
             com.cybersicilian.exile.compat.monsterexpansion.DodgePerks.install();   // Dance Partner, Taunt, Roll With It (#2421)
         }
+        if (net.neoforged.fml.ModList.get().isLoaded("monsterexpansion") && net.neoforged.fml.ModList.get().isLoaded("exile_core")) {
+            com.cybersicilian.exile.compat.monsterexpansion.HuntAsks.install();   // the hunt on the quest tracker (#2711)
+        }
         if (com.cybersicilian.exile.compat.plan.Plans.active()) com.cybersicilian.exile.compat.plan.Plans.install(modBus);  // #2376
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {  // its test names Commons types (#1129)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->

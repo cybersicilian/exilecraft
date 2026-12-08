@@ -10,7 +10,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.saksolm.monsterexpansion.config.ModConfig;
 import net.saksolm.monsterexpansion.network.PartyMemberInfo;
 import net.saksolm.monsterexpansion.network.QuestSyncPacket;
 import net.saksolm.monsterexpansion.quest.QuestStatus;
@@ -68,7 +67,8 @@ public class QuestHudOverlay implements LayeredDraw.Layer {
          if (ClientQuestState.hasActiveQuest()) {
             Font font = mc.font;
             int y = 10;
-            boolean mirrored = (Boolean)ModConfig.CLIENT.QUEST_HUD_ON_RIGHT.get();
+            // Exilecraft: always on the left; the top right is Exile Core's quest tracker, which lists the hunt (#2711)
+            boolean mirrored = false;
             int bannerX = mirrorX(10, 130, screenWidth, mirrored);
             g.blit(BANNER, bannerX, y, 0.0F, 0.0F, 130, 31, 130, 31);
             Component bannerText = Component.literal("Complete the quest").withStyle(s -> s.withFont(GUIDEBOOK_FONT));

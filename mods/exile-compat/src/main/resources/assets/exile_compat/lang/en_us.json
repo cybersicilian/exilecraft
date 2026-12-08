@@ -27,5 +27,6 @@
   "screen.exile_compat.plan_picker.copied": "Copied: paste it into a blueprint",
   "screen.exile_compat.plan_picker.none": "No plan matches",
   "item.exile_compat.multiblock_plan.turn": "Sneak and use to turn to the next multiblock",
-  "exile_compat.hint.process.snuffed": "Use flint and steel, a fire charge or a bow drill on it to light it again. It won't light where flames die out."
+  "exile_compat.hint.process.snuffed": "Use flint and steel, a fire charge or a bow drill on it to light it again. It won't light where flames die out.",
+  "exile_compat.tracker.hunt": "Hunt"
 }
