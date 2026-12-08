@@ -46,8 +46,10 @@ How each is had:
 - **Starmoss** is broken off from below (it drops itself) and hangs again under any sturdy block. It creeps to a
   neighbouring underside only where sky crops grow (the Welkin, or the overworld from y 150), so it spreads across an
   island's belly. It glints at night.
-- **Sunmelon** drops 2 to 4 slices when ripe; a slice gives a seed. A slice dried by a campfire (30 s) is dried
-  sunmelon.
+- **Sunmelon** drops 2 to 4 slices when ripe; a slice gives a seed. A slice dried by a campfire (30 s) or on a
+  drying rack (2 minutes) is dried sunmelon. In the food tables (#2705) a slice is raw fruit (90 calories) and the
+  dried one a preserved ration (150, cooked tier), which keeps for weeks; both are in `#c:foods/fruit`, so species
+  that relish or dislike fruit taste them so.
 - **Stormbloom** is picked like the other keystone herbs: use the open flower for its bloom, break the plant to move
   it. The coaxing draught opens it too, as it opens the rest.
 

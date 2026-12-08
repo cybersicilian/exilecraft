@@ -12,6 +12,14 @@
     {
       "id": "crabbersdelight:coconut",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:sunmelon_slice",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:dried_sunmelon",
+      "required": false
     }
   ]
 }
