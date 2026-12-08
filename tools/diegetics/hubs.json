@@ -32,9 +32,9 @@
       "issue": 2670
     },
     "apothecary": {
-      "host": "exile_core:alchemy_bench", "act": 0, "status": "partial",
-      "checks": { "manual": "yes", "pick": "yes", "moves": "part", "timing": "yes", "stages": "no" },
-      "gap": "Repeats take reagents off the shelves, but water, heat, the draught's bellows and bottling are by hand; no view of the room's cauldrons together.",
+      "host": "exile_core:alchemy_bench", "act": 0, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar in code (#2675, not compiled or played): the bench's rack repeats a remembered brew off the shelves; the courier fills empty cauldrons with water (a bucket off the shelves or a tank by the bench), bottles finished brews with glass or flask bodies off the shelves through the cauldron's own bottling, one vessel a trip, and shelves each vial; a turning Create fan pumps the bellows at the hand's fastest stroke. Every cauldron is a row on the Jobs band (water, heat, brew, bellows, bottle, out); a cold one stops at heat with its why-mark. Steering stays the hand's.",
       "issue": 2675
     },
     "textile": {

@@ -49,6 +49,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     private List<AlchemyStep> savedSteps = new ArrayList<>();
     private AlchemySkill.Brewer brewer = AlchemySkill.Brewer.of(1);
     private boolean brewerLocked;
+    /** Who steered or repeated this brew: the apothecary's courier bottles it for them (#2675). */
+    private java.util.UUID steersman;
     private boolean fromCard;
     private int vialsLeft = -1;
     private boolean xpPaid;
@@ -100,7 +102,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         mapId = entry.map().id();
         waterLevels = WATER_FULL;
         seed = level == null ? 0 : level.getRandom().nextLong();
-        see(player);
+        if (player != null) see(player);   // none for the apothecary's courier (#2675)
         changed();
         return true;
     }
@@ -110,6 +112,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         savedSteps = new ArrayList<>();
         cauldron = null;
         brewerLocked = false;
+        steersman = null;
         fromCard = false;
         vialsLeft = -1;
         xpPaid = false;
@@ -164,6 +167,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (!brewerLocked) {
             brewer = AlchemyPlayers.brewer(player);
             brewerLocked = true;
+            steersman = player.getUUID();
             cauldron = null;
         }
         see(player);
@@ -364,6 +368,27 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         return c != null && c.isEmpty() && !bottling();
     }
 
+    /** Who steered or repeated the brew; the apothecary's courier bottles for them (#2675). Null before a step. */
+    public java.util.UUID steersman() { return steersman; }
+
+    /** Repeated from a card or memory, so finished as it stands. */
+    public boolean fromCard() { return fromCard; }
+
+    /** The courier's bucket (#2675): an empty pot filled to the brim with water; false when it holds something. */
+    public boolean fillWater() {
+        AlchemyTables.MapEntry water = AlchemyTables.map("water");
+        return water != null && fill(water, null);
+    }
+
+    /** A fan's pump of the bellows (#2675): {@link #heat} on a brew someone steers, over a fire; null when it can't. */
+    public AlchemyCauldron.HeatResult pump() {
+        if (!brewerLocked || blocked() != null || level == null || !AlchemistCauldronBlock.heated(level, worldPosition)) return null;
+        if (cauldron() == null) return null;
+        AlchemyCauldron.HeatResult r = cauldron().heat();
+        changed();
+        return r;
+    }
+
     /**
      * Repeats a recipe by hand, from a card or from the player's memory (#1220): takes its ingredients and salts from
      * the inventory, then from the apothecary's shelves ({@link Apothecary}, #1184), and replays its steps. Null when
@@ -383,6 +408,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (!player.getAbilities().instabuild) Apothecary.take(player, needs, shelves);
         brewer = AlchemyPlayers.brewer(player);
         brewerLocked = true;
+        steersman = player.getUUID();
         see(player);
         AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
         cauldron = rc.repeat(map(entry), AlchemyEffects.CFG, brewer, AlchemyTables::ingredient);
@@ -436,6 +462,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         b.putBoolean("centre", brewer.wideCentre());
         b.putBoolean("locked", brewerLocked);
         tag.put("brewer", b);
+        if (steersman != null) tag.putUUID("steersman", steersman);
         tag.putBoolean("card", fromCard);
         tag.putInt("vials", vialsLeft);
         tag.putBoolean("paid", xpPaid);
@@ -470,6 +497,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
                 b.getDouble("catch"), b.getDouble("strength"),   // absent before #744: 0, no bonus
                 b.getBoolean("ward"), b.getBoolean("centre"));     // Curdle Ward, Dead Centre (#2421)
         brewerLocked = b.getBoolean("locked");
+        steersman = tag.hasUUID("steersman") ? tag.getUUID("steersman") : null;
         fromCard = tag.getBoolean("card");
         vialsLeft = tag.contains("vials") ? tag.getInt("vials") : -1;
         xpPaid = tag.getBoolean("paid");

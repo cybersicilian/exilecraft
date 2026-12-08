@@ -12,6 +12,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
@@ -20,13 +22,32 @@ import net.minecraft.world.phys.BlockHitResult;
  * bottled brew in the main hand and a finishing ingredient in the other, one vial takes the finish (vials have one
  * slot, two at Alchemy 45, three at 85); with no finisher in the off hand, the bench stands up a card per finish the
  * room can give it. With an empty hand it stands up the remembered brews its room's cauldrons can follow, or shows the
- * parts its room still wants. Any other held item is used as usual, so chests and racks go down against it.
+ * parts its room still wants. Any other held item is used as usual, so chests and racks go down against it. Its plate
+ * opens the apothecary's board, and its courier fills and bottles the room's cauldrons ({@link ApothecaryHub}, #2675).
  */
 public class AlchemyBenchBlock extends Block implements EntityBlock {
     public AlchemyBenchBlock(Properties props) { super(props); }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new AlchemyBenchBlockEntity(pos, state); }
+
+    /** The apothecary's courier and plate (#2675), on the server. */
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide() || type != AlchemyRegistry.BENCH_BE.get() ? null
+                : (BlockEntityTicker<T>) (BlockEntityTicker<AlchemyBenchBlockEntity>) AlchemyBenchBlockEntity::serverTick;
+    }
+
+    /** Broken mid-carry: what the courier carried is set down, not lost. */
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock()) && level instanceof net.minecraft.server.level.ServerLevel sl
+                && level.getBlockEntity(pos) instanceof AlchemyBenchBlockEntity be) {
+            ApothecaryHub.spill(sl, pos, new ApothecaryPanel(be).data());
+        }
+        super.onRemove(state, level, pos, newState, moved);
+    }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
