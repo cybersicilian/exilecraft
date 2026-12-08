@@ -72,6 +72,7 @@ public final class ExileFrontier {
         // Rescued residents lodge in the Wake Hall's lodge until the player gives them a town (#2483).
         com.cybersicilian.exile_commons.resident.Lodgings.setBeds(com.cybersicilian.exile_frontier.foundry.WakeLodge::beds);
         NeoForge.EVENT_BUS.register(NetherPortalLockout.class);
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.world.SealedGateLock.class); // End frames wait for the gate's guardian (#1543)
         NeoForge.EVENT_BUS.register(CutDrops.class);
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.delver.DelverCaptive.class);

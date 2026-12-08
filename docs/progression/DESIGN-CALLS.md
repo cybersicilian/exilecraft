@@ -10053,3 +10053,53 @@ they may dig; refusing costs only a lot (growth counts it as a failed placement 
 building later), and the town's cut rooms (`CavernRooms.grow`) still give it beds. Levelling on a cavern lot reads the chamber floor too, so a pit in the floor is filled from its
 bottom and nothing over the building's top is cut. A building raised before this, standing into the roof, keeps what
 its own steps cut.
+
+## The Sealed Gate's frames are locked per gate; the Wither holds the lock until a guardian exists (#1543)
+
+The End portal's frames had no lock at all: the ledger rows named Exile Frontier's hook ("frames take eyes only after
+the Wither"), but no code refused an eye, so a Sealed Gate opened the End at Act 4. `SealedGateLock` (Exile Frontier)
+now refuses an eye pressed into an empty frame, with the lock's "no" cue, while the gate is sealed. It is built to Ian's
+2026-11-29 call, "the guardian is the lock, not a world flag": a creature in the entity tag
+`#exile_frontier:sealed_gate_guardians` that dies inside a gate breaks that gate's seal only (a Commons world flag keyed
+by the gate's start chunk). The tag is empty because no guardian is built, and an empty lock would be a hole, so until a
+guardian is named every frame waits for the Act 7 boss (`killed/minecraft:wither`), the hook the ledger already named.
+Naming the guardian in the tag switches every gate to its own lock with no code change. Who the guardian is stays
+Ian's call: the 2026-12-05 roster (`docs/bosses/ages.md`) has one boss per age and no gate guardian.
+
+## Hot metal: a dropped piece quenches as its thrower's; tongs and burns wait for Ian (#300)
+
+A hot piece thrown into a quench bath (`ForgeTable.quenchAt`: water, a cauldron, forge oil) is quenched there
+(`forge/HotMetal`). If the one who threw it is still on the server, it is their quench (`ForgeEvents.quench`: temper
+by heat, Smithing's temper and crack rules, XP), so throwing is a way to quench, not a way round the skill; a piece
+nobody threw, or whose thrower has left, only cools and keeps its temper (soft until a smith quenches it). Hot metal
+also shows its heat: the anvil washes the metal's pixels in the smith's heat colours (dull red at 550 °C through cherry
+and orange to yellow-white), and a hot stack glows the same colour in its slot (`forge/client/HeatGlow`), icon before
+words. Burns from holding hot metal bare-handed and the tongs that prevent them are not built. The forge heats a piece
+in the hand at the fire, so burns without tongs would punish the main loop, and tongs are a new Act 0 tool. Whether to
+add them (one item, `#exile_tinkers:tongs`, worn in the off hand; burns above 550 °C without them) is Ian's call.
+
+## Hidden results craft nowhere (#615)
+
+Hook 7 of the decor family is in: `StationAssignments.allows` refuses any recipe whose result is in
+`#c:hidden_from_recipe_viewers` (`CutItems`: cut, hidden or merged rows), at every station and in your own grid, since
+the stump, the recipe rack, the Ledger's fill and vanilla's crafting menus all ask it. So Macaw's oak and stripped-oak
+recipes kept live as Every Compat's templates give nothing when their shape is laid blind, and the templates stay in
+the data for Every Compat to copy. A hidden item that must still craft goes in `#exile_core:crafts_while_hidden`
+(empty; no file until a row needs it). Machines that craft by their own code (Create's mechanical crafter, AE2's
+pattern providers) do not ask `allows` and are not covered.
+
+## The Keeper's Hall goes quiet when the Keeper falls (#2832)
+
+- **Silence, not a new cue.** Once `boss/foundry_keeper` is set, the Keeper's Hall's Place layer holds
+  `ExileMusic.SILENCE` instead of S05 (`FoundryMusic.Floor.COLD_HALL`). The issue allowed "a quiet/cold cue (or
+  silence)"; silence needs no new track, and S05 is written as "a great working hall waiting for its master", which is
+  wrong once its master is dead. A composed cold cue (an S05 variant) stays Ian's call; if he wants one, it replaces the
+  silence by giving `COLD_HALL` a track id.
+- **From the fall, not from `foundry/keepers_hall_cold`.** The cooling starts at the fall and its four steps are each
+  heard once (`KeepersHallCools.Step`); B06's hard cut lands in quiet and those sounds carry the minute. Waiting for the
+  cold flag would bring S05 back for that minute and then cut it.
+- **`SILENCE` is a general director track** (Exile Core `MusicDirector`): held like any track on its layer, it fades out
+  what plays under it, starts nothing, and keeps vanilla's music off while held; popping it leaves the layer's breath as
+  usual. Any place that should go quiet can push it.
+- **Bell-metal face for the cold works**: not done; the cold ladles and moulds keep the kit's `bronze`. Optional polish,
+  left to the sprite pass.

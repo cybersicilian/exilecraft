@@ -133,6 +133,9 @@ templates belong to the gear family, so this ledger has no rows for them.
      by a fight somewhere else.
    - Where: Exile Wilderness (the Sealed Gate landmark, #157) with the frame check in Exile Frontier.
    - Done when: an eye fails on a Sealed Gate frame while its guardian lives and fits once it is dead.
+   - State: the lock is built (#1543, `SealedGateLock` in Exile Frontier); a creature in
+     `#exile_frontier:sealed_gate_guardians` unseals the gate it dies in. The tag is empty until a guardian is built, so
+     for now every frame waits for the Wither (`killed/minecraft:wither`).
 5. **Elytra in End ships**
    - What: the elytra in End ships' item frames becomes the Exile Tinkers wing membrane.
    - Why: gear cuts the elytra, and this one sits in an item frame, not in loot.
