@@ -27,7 +27,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * stores, and tops up an in crate to a stack of its lid sample from them. The hauler is a farmer (farmers haul) with
  * no home, so the stores it uses are the ones round the town's centre. With a stockpile district painted (#2447) the
  * goods go to the yard first: into the containers at its middle, or a barrel the hauler takes from the stores and sets
- * down there. (Woodlot logs reach the yard the same way once D2's woodcutters fill out crates.)
+ * down there. (Woodlot logs reach the yard the same way once D2's woodcutters fill out crates.) An in crate against a
+ * station is stocked with what the station's next step is short of, every input of a multi-input order and one
+ * batch's worth only (#2809).
  */
 @GameTestHolder(ExileCommand.MODID)
 @PrefixGameTestTemplate(false)
@@ -107,6 +109,35 @@ public final class CrateHaulGameTest {
             BarrelBlockEntity pile = (BarrelBlockEntity) h.getBlockEntity(new BlockPos(9, 1, 1));
             h.assertTrue(count(pile, Items.OAK_LOG) == 8, "the set-down barrel should hold the logs, has " + count(pile, Items.OAK_LOG));
             h.assertTrue(count(stores, Items.BARREL) == 1, "one barrel should have come out of the stores");
+        });
+    }
+
+    /**
+     * A prep table ordered mushroom stew (brown and red mushroom and a bowl, #2809), its in crate unchalked: the hauler
+     * brings one of each from the stores, and no more while the batch waits to be laid in.
+     */
+    @GameTest(template = "field", timeoutTicks = 1200)
+    public static void aHaulerStocksAStationsInCrateWithEveryInputOfOneBatch(GameTestHelper h) {
+        BarrelBlockEntity stores = town(h, "Stewpot", new ItemStack(Items.BROWN_MUSHROOM, 4));
+        stores.setItem(1, new ItemStack(Items.RED_MUSHROOM, 4));
+        stores.setItem(2, new ItemStack(Items.BOWL, 4));
+        BlockPos station = CRATE.north(), out = station.east();
+        h.setBlock(station, com.cybersicilian.exile_core.crafting.CraftingRegistry.PREP_TABLE.get());
+        WorkCrateBlockEntity in = crate(h, WorkMark.IN);
+        h.setBlock(out, WorkRegistry.WORK_CRATE.get().defaultBlockState().setValue(WorkCrateBlock.MARK, WorkMark.OUT));
+        ItemStack stew = new ItemStack(Items.MUSHROOM_STEW);
+        WorkCrateBlock.setSample(h.getLevel(), h.absolutePos(out), stew);
+        com.cybersicilian.exile_command.compat.CoreWork.readyFor(h.getLevel(), h.absolutePos(station), stew, ItemStack.EMPTY);
+        long[] stocked = {-1};
+        Item[] batch = {Items.BROWN_MUSHROOM, Items.RED_MUSHROOM, Items.BOWL};
+        h.succeedWhen(() -> {
+            for (Item item : batch) {
+                h.assertTrue(count(in, item) == 1, "the in crate should hold one " + item + " (one batch), has " + count(in, item));
+                h.assertTrue(count(stores, item) == 3, "the stores should have given up one " + item + ", has " + count(stores, item));
+            }
+            long now = h.getTick();
+            if (stocked[0] < 0) stocked[0] = now;
+            h.assertTrue(now - stocked[0] >= 200, "the batch should stay one batch a while");
         });
     }
 

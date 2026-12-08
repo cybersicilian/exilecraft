@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.work;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -47,6 +49,33 @@ public final class StationWork {
         Optional<Workable> station = Workables.at(level, pos);
         if (station.isEmpty()) return new Result(Outcome.NOT_A_STATION, Optional.empty());
         return perform(level, pos, station.get(), station.get().next(level, pos), who, supply, output);
+    }
+
+    /**
+     * What the station at {@code pos} is short of for its next step (#2809): each {@link Step.Need} less what its in
+     * crates already hold toward it (a held stack counts toward one need only), so a hauler brings the rest of one
+     * batch and no more. Empty when nothing workable stands there or nothing is short.
+     */
+    public static List<Step.Need> shortOf(ServerLevel level, BlockPos pos) {
+        Optional<Workable> station = Workables.at(level, pos);
+        if (station.isEmpty()) return List.of();
+        List<Step.Need> needs = station.get().next(level, pos).needs();
+        if (needs.isEmpty()) return List.of();
+        IItemHandler supply = WorkCrates.supply(level, pos);
+        int[] left = new int[supply.getSlots()];
+        for (int i = 0; i < left.length; i++) left[i] = supply.getStackInSlot(i).getCount();
+        List<Step.Need> out = new ArrayList<>();
+        for (Step.Need need : needs) {
+            int have = 0;
+            for (int i = 0; i < left.length && have < need.count(); i++) {
+                if (left[i] <= 0 || !need.takes().test(supply.getStackInSlot(i))) continue;
+                int used = Math.min(left[i], need.count() - have);
+                left[i] -= used;
+                have += used;
+            }
+            if (have < need.count()) out.add(new Step.Need(need.takes(), need.ghost(), need.count() - have));
+        }
+        return out;
     }
 
     private static Result perform(ServerLevel level, BlockPos pos, Workable w, Step step, Worker who,

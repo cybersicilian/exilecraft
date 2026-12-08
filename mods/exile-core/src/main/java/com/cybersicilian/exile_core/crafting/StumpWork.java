@@ -146,11 +146,14 @@ final class StumpWork {
         List<Integer> missing = set.missing();
         if (missing.isEmpty()) return Step.Stroke.bareHanded();
         List<ItemStack> ghosts = new ArrayList<>();
+        List<Step.Need> batch = new ArrayList<>();   // each cell's ingredient on its own, for the hauler (#2809)
         for (int k : missing) {
             ItemStack[] any = set.ings.get(k).getItems();
-            if (any.length > 0) ghosts.add(any[0].copyWithCount(1));
+            ItemStack ghost = any.length > 0 ? any[0].copyWithCount(1) : ItemStack.EMPTY;
+            if (!ghost.isEmpty()) ghosts.add(ghost);
+            batch.add(new Step.Need(set.takes(k), ghost, 1));
         }
-        return new Step.Load("ingredient", s -> set.cellFor(s) >= 0, ghosts, Optional.empty());
+        return new Step.Load("ingredient", s -> set.cellFor(s) >= 0, ghosts, Optional.empty(), batch);
     }
 
     /** Lays one of {@code held} on the cell its ingredient goes on. */

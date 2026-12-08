@@ -23,7 +23,8 @@ import net.neoforged.fml.ModList;
 /**
  * Keeps the town's things where they belong, in this order: what lies loose about the town (a fight's drops, a
  * blast's rubble) goes home into the stores; what a station's out crate holds goes there too; and an in crate with a
- * lid sample gets topped up to a stack of it from the stores (docs/station-work.md, #691). A coin as the sample keeps
+ * lid sample gets topped up to a stack of it from the stores (docs/station-work.md, #691), after whatever its station's
+ * next step is short of: the rest of one batch, every input of a multi-input order (#2809). A coin as the sample keeps
  * a worker's wages stocked. A turret whose card says "fed" (#1924) has the container touching it kept in rounds, before
  * any crate. What doesn't fit is set down and marked, so no hauler picks it up again.
  */
@@ -84,8 +85,9 @@ public final class Hauler extends Work {
     }
 
     /**
-     * A fed turret's crate short of rounds the stores have, else an out crate holding something, else an in crate short
-     * of its sample that the stores can top up.
+     * A fed turret's crate short of rounds the stores have, else an out crate holding something, else an in crate whose
+     * station's next step is short of something the stores have (one batch's worth, #2809), else an in crate short of
+     * its sample that the stores can top up.
      */
     private boolean findCrate(ServerLevel level) {
         BlockPos drop = dropOff();
@@ -97,12 +99,23 @@ public final class Hauler extends Work {
             feedTurret = f.turret();
             return claim(Trip.FEED, f.crate(), f.wants(), f.missing());
         }
-        CoreWork.Crate stock = null;
+        CoreWork.Crate stock = null, wantAt = null;
+        CoreWork.Want want = null;
         for (CoreWork.Crate c : CoreWork.crates(level, mob.blockPosition(), RANGE)) {
             if (CLAIMED_CRATES.contains(c.pos()) || !inTown(level, c.pos())) continue;
             if (c.out() && c.holds()) return claim(Trip.EMPTY, c.pos(), s -> false, 0);
+            if (c.out()) continue;
+            if (want == null) {   // what the station's next step is short of comes before its lid sample (#2809)
+                for (CoreWork.Want w : CoreWork.wants(level, c.pos())) {
+                    if (CoreStores.locate(level, drop, STORES, w.takes()).isEmpty()) continue;
+                    want = w;
+                    wantAt = c;
+                    break;
+                }
+            }
             if (stock == null && c.missing() > 0 && CoreStores.count(level, drop, STORES, c.sample().getItem()) > 0) stock = c;
         }
+        if (want != null) return claim(Trip.STOCK, wantAt.pos(), want.takes(), want.count());
         if (stock == null) return false;
         ItemStack sample = stock.sample().copy();
         return claim(Trip.STOCK, stock.pos(), s -> ItemStack.isSameItem(s, sample), stock.missing());

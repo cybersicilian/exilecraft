@@ -9386,3 +9386,41 @@ The Geiger counter shows its reading on a needle (follow-up of #2524), so the fi
    ChatGPT-drafted dial per docs/sprite-style.md replaces them. The script fails if a refit moves the dial face.
 5. **Not built or run.** Type-checked with javac; `GeigerCounterGameTest` (rest at 0, ten at 10 units, rest again when
    put away; its own batch `geiger_dial`) needs a GameTest run.
+
+## Haulers stock a station's wants (#2809)
+
+1. **The question lives on the step.** `Step.needs()` in Exile Core says what a station's next step takes from its
+   supply, as `Step.Need`s (what takes it, a ghost, how many). A `Load` names its separate inputs as its `batch` when
+   the station knows them (the keg's brew and base, a crafting grid's cells); a station that doesn't gets one need of
+   anything its load takes, plus whatever its `orElse` fallback needs. A tool stroke needs its tool. No station had to
+   change to be stocked; the keg and the grids changed only so they are stocked in one round, not one item a step.
+2. **One batch, no hoarding.** `StationWork.shortOf` takes away what the in crates already hold (a held stack counts
+   toward one need only), so a hauler brings the rest of the current batch and stops. Nothing for the next batch or
+   the next step is brought ahead (the keg's tankards come when it asks to pour).
+3. **Wants before the lid sample.** A station waiting on an input is idle; a sample top-up is a stock-keeping chore.
+   The sample top-up stays as it was, after.
+4. **Only the station's first in crate is asked**, so two haulers never stock two crates of one station with the same
+   thing; the crate claim keeps two haulers off one crate.
+5. **Not built or run.** Type-checked with javac against stale build classes. `CrateHaulGameTest`'s prep-table case
+   and the strengthened brewery case in `WorkshopGameTest` (with Brewin' on the runtime the keg must turn out beer)
+   need a GameTest run.
+
+## Grazing dose and loaded stacks (#2798)
+
+1. **The body load comes toward the land's, never past it.** `GrazeDose` (attachment `exile_core:graze_dose` on an
+   `Animal`: a dose and the tick it was written) is built in `LandContamination.graze`, every 30 s for livestock on a
+   chunk at 1 unit or more. It comes halfway to that land's `foodLoad` in `GRAZE_HALF_DAYS` (half a day); an animal
+   hotter than its land clears toward it. Bounded by the hottest land it grazed, so a herd never outgrows its pasture.
+2. **Off hot land it clears lazily.** Halves every `CLEAR_HALF_DAYS` (4 days), clean under `FLOOR`, reckoned from the
+   stamp on `LandContamination.now` (the unattended clock), so nothing ticks the herd and an animal in an unloaded
+   chunk clears too. A graze after a gap clears the gap first and builds only over the graze step.
+3. **Meat takes the land's load or the body's, whichever is more** (`HotHarvest`). Killing on hot land behaves as in
+   #2767; a herd led off hot land stays hot for days, and a day's grazing is not cleaned by walking two steps.
+   Hide and wool stay clean as before.
+4. **Loaded food stacks with the load averaged by count**, clean food included (load 0), in `FoodStacks.merge`, through
+   `LandContamination.carryBatch`, the same pooling a furnace uses (#2797). Unlike the toxin load (worse wins, tainted
+   never joins clean), the contamination load is a quantity, so pooling conserves it (to the hundredth). A food that
+   never spoils (no stamp) merges by load alone.
+5. **Not built or run.** Type-checked with javac. `ContaminationTest.grazingBuildsABodyLoadThatClearsOffTheLand` needs
+   the exile-rules tests; `ContaminationGameTest.grazedMeatStaysHotOffTheLand` and `loadedFoodStacksAverage` need a
+   GameTest run.

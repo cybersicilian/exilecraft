@@ -121,11 +121,19 @@ public final class KegWork implements Workable {
         if (missing.isEmpty() && fill.isEmpty()) return Plan.of(new Step.Wait(SETTLING));
 
         List<ItemStack> ghosts = new ArrayList<>();
-        for (Ingredient i : missing) if (i.getItems().length > 0) ghosts.add(i.getItems()[0].copyWithCount(1));
-        fill.filter(b -> !b.ghost().isEmpty()).ifPresent(b -> ghosts.add(b.ghost().copy()));
+        List<Step.Need> batch = new ArrayList<>();   // each input and the base on its own, for the hauler (#2809)
+        for (Ingredient i : missing) {
+            ItemStack ghost = i.getItems().length > 0 ? i.getItems()[0].copyWithCount(1) : ItemStack.EMPTY;
+            if (!ghost.isEmpty()) ghosts.add(ghost);
+            batch.add(new Step.Need(i, ghost, 1));
+        }
+        fill.ifPresent(b -> {
+            if (!b.ghost().isEmpty()) ghosts.add(b.ghost().copy());
+            batch.add(new Step.Need(b::fills, b.ghost(), 1));
+        });
         List<Ingredient> lack = List.copyOf(missing);
         Predicate<ItemStack> takes = s -> lack.stream().anyMatch(i -> i.test(s)) || fill.filter(b -> b.fills(s)).isPresent();
-        return new Plan(new Step.Load("brew", takes, ghosts, Optional.empty()), lack, fill);
+        return new Plan(new Step.Load("brew", takes, ghosts, Optional.empty(), batch), lack, fill);
     }
 
     private static int index(List<Ingredient> list, ItemStack s) {

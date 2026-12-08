@@ -123,6 +123,24 @@ public final class CoreWork {
         }
     }
 
+    /**
+     * One thing a station is short of for its next step (#2809): what takes it, a ghost of it, and how many of it to
+     * bring (the rest of one batch).
+     */
+    public record Want(Predicate<ItemStack> takes, ItemStack ghost, int count) {
+    }
+
+    /**
+     * What the station an in crate stands against is short of for its next step, the inputs its batch still needs
+     * less what its in crates hold ({@link StationWork#shortOf}). Asked only of the station's first in crate, so two
+     * haulers never stock two crates of one station with the same thing; empty for any other crate.
+     */
+    public static List<Want> wants(ServerLevel level, BlockPos inCrate) {
+        Optional<BlockPos> station = WorkCrates.station(level, inCrate);
+        if (station.isEmpty() || !crate(level, station.get(), WorkMark.IN).filter(inCrate::equals).isPresent()) return List.of();
+        return StationWork.shortOf(level, station.get()).stream().map(n -> new Want(n.takes(), n.ghost(), n.count())).toList();
+    }
+
     /** The Work Crates within {@code range} of {@code center}, nearest first. */
     public static List<Crate> crates(ServerLevel level, BlockPos center, int range) {
         List<Crate> out = new java.util.ArrayList<>();

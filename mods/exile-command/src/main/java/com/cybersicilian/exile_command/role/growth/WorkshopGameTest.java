@@ -76,7 +76,9 @@ public final class WorkshopGameTest {
     /**
      * The brewery (#2806): the raised workshop gets Brewin' and Chewin's keg, a station training Fermentation, with its
      * in crate chalked for wheat and its out crate for beer, and the brewer does real work at it (lays the wheat in).
-     * Passes without Brewin' and Chewin', whose keg is the station.
+     * With beer's other inputs and tankards in the stores, the hauler brings each to the in crate as the keg asks for
+     * it, not only the chalked wheat (#2809), and the brewer pours beer. Passes without Brewin' and Chewin', whose keg
+     * is the station.
      */
     @GameTest(template = "field", timeoutTicks = 24000, batch = "growth_workshop")
     public static void aTownLackingABreweryRaisesOneFittedWithAKegAndABrewerWorksIt(GameTestHelper h) {
@@ -84,7 +86,19 @@ public final class WorkshopGameTest {
             h.succeed();
             return;
         }
-        raiseAndWork(h, BREWER, "fermentation", Items.WHEAT, BREWERY_SIDE);
+        List<ItemStack> beer = new ArrayList<>(List.of(new ItemStack(Items.WHEAT_SEEDS, 8), new ItemStack(Items.BROWN_MUSHROOM, 8),
+                new ItemStack(Items.WATER_BUCKET), new ItemStack(Items.WATER_BUCKET)));
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse("brewinandchewin:tankard"))
+                .ifPresent(t -> beer.add(new ItemStack(t, 16)));
+        raiseAndWork(h, BREWER, "fermentation", Items.WHEAT, BREWERY_SIDE, beer, true);
+    }
+
+    /** Whether the order lies in the out crate at {@code out} or in the stores round the town's centre. */
+    private static boolean madeAny(ServerLevel level, BlockPos out, BlockPos center, Item order) {
+        if (level.getBlockEntity(out) instanceof net.minecraft.world.Container crate) {
+            for (int i = 0; i < crate.getContainerSize(); i++) if (crate.getItem(i).is(order)) return true;
+        }
+        return com.cybersicilian.exile_command.compat.CoreStores.count(level, center, 48, order) > 0;
     }
 
     private static boolean brewin() {
@@ -97,6 +111,14 @@ public final class WorkshopGameTest {
      * tradesperson holds it and does real work there.
      */
     private static void raiseAndWork(GameTestHelper h, String trade, String skill, Item goods, int max) {
+        raiseAndWork(h, trade, skill, goods, max, List.of(), false);
+    }
+
+    /**
+     * As above, with {@code extra} in the stores too (an order's other inputs, #2809); when {@code made}, the station
+     * must also turn out its order, into its out crate or (carried off by the hauler) the stores.
+     */
+    private static void raiseAndWork(GameTestHelper h, String trade, String skill, Item goods, int max, List<ItemStack> extra, boolean made) {
         ServerLevel level = h.getLevel();
         Optional<Shop> found = shop(level, trade, max);
         if (found.isEmpty()) {
@@ -161,6 +183,7 @@ public final class WorkshopGameTest {
         List<ItemStack> stock = new ArrayList<>();
         shop.plan().steps().cost().forEach((item, n) -> RaiseGameTest.stacks(stock, item, n + 2));
         RaiseGameTest.stacks(stock, goods, 64);
+        extra.forEach(e -> stock.add(e.copy()));
         RaiseGameTest.barrels(h, stock);
         for (int i = 0; i < BUILDERS; i++) h.spawn(RoleGameTest.townsperson(), new BlockPos(8, 2, 1 + i)).setOutfit("builder");
         h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 8)).setOutfit("farmer");
@@ -179,6 +202,9 @@ public final class WorkshopGameTest {
             fit.order().ifPresent(o -> {
                 if (!WorkCrates.sample(level, out).is(o)) h.fail("the station's out crate should be chalked with its order, " + o);
                 if (!CoreWork.takesOrder(level, station)) h.fail("the station should take its order, " + o + ", not refuse it");
+                if (made && !madeAny(level, out, town.center, o)) {
+                    h.fail("the station should turn out its order, " + o + ", from every input the hauler brought");
+                }
             });
             if (worker[0] == null) {   // the tradesperson comes once the workshop stands, so their first look finds it
                 worker[0] = h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 6));
