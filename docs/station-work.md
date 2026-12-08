@@ -246,6 +246,12 @@ Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`tak
   bucket, the ladle) comes one a trip. The greenhouse stove's tell names its whole stoke (`Greenhouse.fuelToFill`).
   Tests: `CrateHaulGameTest.aHaulerBringsAMixedKindWantInOneTrip`,
   `CrateHaulGameTest.aHaulerBringsAKegsWholePourOfTankardsInOneTrip` (skips without `-PwithBrewin`).
+- **A one-kind batch stays one kind (#2827).** A station whose batch slot takes a single item (crank sawmill, stamp
+  mill, stone saw bed and sand, drawing bench, crucible) names it with `Step.Load.oneKind()`. Its want is held to the
+  kind its in crate already has (`StationWork.shortOf`); with none, the hauler tops the want up only with the kind it
+  first took, and the rest comes on a later trip. The fetch ghost over the station shows the whole load in turn, each
+  with its count (`CoreWork.showWants`, `Cue.showLoad`), and a hauler carrying several kinds turns them over in hand
+  on the way. Test: `CrateHaulGameTest.aHaulerKeepsASawmillsLoadToOneWood`.
 - An *out* crate is emptied a stack per trip, into the stores round home (else the town's centre). An *in* crate gets
   up to the stack it is short of, as much as the stores have, matched by item. A coin works as a sample like
   anything else, so a crate sampled with copper keeps a worker's wages stocked.

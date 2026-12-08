@@ -65,7 +65,8 @@ public final class StationWork {
         int[] left = new int[supply.getSlots()];
         for (int i = 0; i < left.length; i++) left[i] = supply.getStackInSlot(i).getCount();
         List<Step.Need> out = new ArrayList<>();
-        for (Step.Need need : needs) {
+        for (Step.Need asked : needs) {
+            Step.Need need = asked.oneKind() ? heldKind(supply, asked) : asked;   // the kind on hand, if any (#2827)
             int have = 0;
             for (int i = 0; i < left.length && have < need.count(); i++) {
                 if (left[i] <= 0 || !need.takes().test(supply.getStackInSlot(i))) continue;
@@ -73,9 +74,18 @@ public final class StationWork {
                 left[i] -= used;
                 have += used;
             }
-            if (have < need.count()) out.add(new Step.Need(need.takes(), need.ghost(), need.count() - have));
+            if (have < need.count()) out.add(new Step.Need(need.takes(), need.ghost(), need.count() - have, need.oneKind()));
         }
         return out;
+    }
+
+    /** A one-kind need held to the first kind the supply already has toward it; as asked when it has none (#2827). */
+    private static Step.Need heldKind(IItemHandler supply, Step.Need need) {
+        for (int i = 0; i < supply.getSlots(); i++) {
+            ItemStack s = supply.getStackInSlot(i);
+            if (!s.isEmpty() && need.takes().test(s)) return need.of(s, need.count());
+        }
+        return need;
     }
 
     private static Result perform(ServerLevel level, BlockPos pos, Workable w, Step step, Worker who,

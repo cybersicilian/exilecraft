@@ -189,9 +189,9 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
     public Step next() {
         Optional<ItemStack> out = trayStack();
         if (out.isPresent() && (!loaded() || !roomFor())) return new Step.Take(out.get());
-        if (!loaded()) return Step.Load.batchOf("stone", this::cuttable, Stone.CRANK_STONE_SAW.batch(), new ItemStack(Items.STONE));   // a bed-load a haul (#2818)
+        if (!loaded()) return Step.Load.batchOf("stone", this::cuttable, Stone.CRANK_STONE_SAW.batch(), new ItemStack(Items.STONE)).oneKind();   // a bed-load of one stone a haul (#2818, #2827)
         if (grit == 0 && items.getStackInSlot(SAND).isEmpty())
-            return Step.Load.batchOf("sand", s -> s.is(ItemTags.SAND), items.getSlotLimit(SAND), new ItemStack(Items.SAND));
+            return Step.Load.batchOf("sand", s -> s.is(ItemTags.SAND), items.getSlotLimit(SAND), new ItemStack(Items.SAND)).oneKind();   // one slot, one sand (#2827)
         if (water < Stone.CUT_PARTS) return Step.Load.of("water", s -> s.is(Items.WATER_BUCKET), new ItemStack(Items.WATER_BUCKET));
         return Step.Stroke.bareHanded();
     }

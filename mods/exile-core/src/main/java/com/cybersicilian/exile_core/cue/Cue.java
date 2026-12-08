@@ -220,6 +220,18 @@ public final class Cue {
         ToClient.send(player, new Show(SHOW, Vec3.atCenterOf(pos), 0, 0, List.of(what.copyWithCount(Math.max(1, count)))));
     }
 
+    /**
+     * Shows a load of ghosts in turn, each with its own count (#2827): every kind a hauler sets off to fetch for one
+     * station. Eight at most, as {@link #show(ServerPlayer, BlockPos, ItemStack...)}.
+     */
+    public static void showLoad(ServerPlayer player, BlockPos pos, List<ItemStack> load) {
+        List<ItemStack> items = new ArrayList<>();
+        for (ItemStack s : load) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(Math.max(1, s.getCount())));
+        if (items.isEmpty()) return;
+        player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.25f, 1.6f);
+        ToClient.send(player, new Show(SHOW, Vec3.atCenterOf(pos), 0, 0, items));
+    }
+
     /** Points at a spot without a sound (a puff of dust): the gap in a kiln's lining, the open side of a pit. */
     public static void mark(ServerPlayer player, BlockPos pos) {
         ToClient.send(player, new Show(MARK, Vec3.atCenterOf(pos), 0, 0, List.of()));

@@ -17,9 +17,23 @@ public sealed interface Step {
      * One thing a step takes from the station's supply (#2809): what takes it, a ghost of it, and how many one batch
      * uses. A hauler brings what the supply is short of ({@link StationWork#shortOf}), never more than that.
      */
-    record Need(Predicate<ItemStack> takes, ItemStack ghost, int count) {
+    record Need(Predicate<ItemStack> takes, ItemStack ghost, int count, boolean oneKind) {
         public Need {
             ghost = ghost.copy();
+        }
+
+        /** A need any mix of what {@code takes} accepts fills (bowls and pots for one kiln). */
+        public Need(Predicate<ItemStack> takes, ItemStack ghost, int count) {
+            this(takes, ghost, count, false);
+        }
+
+        /**
+         * This need held to {@code kind} alone (#2827): what takes it now takes only stacks of that item and
+         * components, shown as it, {@code count} of it. A one-kind batch is narrowed to the kind already on hand.
+         */
+        public Need of(ItemStack kind, int count) {
+            ItemStack k = kind.copyWithCount(1);
+            return new Need(s -> takes.test(s) && ItemStack.isSameItemSameComponents(s, k), k, count, oneKind);
         }
     }
 
@@ -69,6 +83,15 @@ public sealed interface Step {
 
         public Load orElse(Step next) {
             return new Load(what, takes, ghosts, Optional.of(next), batch);
+        }
+
+        /**
+         * A batch the station runs one kind at a time (#2827): one slot that takes a single item, so oak and birch
+         * logs never share a sawmill's carriage. A hauler brings one kind for it, topped up only with the same kind,
+         * and the kind its in crate already holds before any other ({@link StationWork#shortOf}).
+         */
+        public Load oneKind() {
+            return new Load(what, takes, ghosts, orElse, batch.stream().map(n -> new Need(n.takes(), n.ghost(), n.count(), true)).toList());
         }
 
         /** Its batch when it names one, else one of anything it takes; then what its fallback needs. */

@@ -94,7 +94,7 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
     public Step next() {
         Optional<ItemStack> out = trayStack();
         if (out.isPresent() && (!hasLogs() || !roomFor(items.getStackInSlot(0)))) return new Step.Take(out.get());
-        if (!hasLogs()) return Step.Load.batchOf("logs", Sawing::isLog, Lumber.CRANK_SAWMILL.batch(), new ItemStack(Blocks.OAK_LOG));   // a carriage-load a haul (#2818)
+        if (!hasLogs()) return Step.Load.batchOf("logs", Sawing::isLog, Lumber.CRANK_SAWMILL.batch(), new ItemStack(Blocks.OAK_LOG)).oneKind();   // a carriage-load of one wood a haul (#2818, #2827)
         return Step.Stroke.bareHanded();
     }
 

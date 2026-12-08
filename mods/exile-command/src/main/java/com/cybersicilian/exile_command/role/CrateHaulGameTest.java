@@ -173,6 +173,26 @@ public final class CrateHaulGameTest {
     }
 
     /**
+     * A one-kind batch stays one kind (#2827): the sawmill's carriage takes a single wood, so with four oak and a
+     * carriage-load of birch in the stores the hauler never brings both to its in crate, however many trips it makes.
+     */
+    @GameTest(template = "field", timeoutTicks = 1200)
+    public static void aHaulerKeepsASawmillsLoadToOneWood(GameTestHelper h) {
+        int load = com.cybersicilian.exile.rules.work.Lumber.CRANK_SAWMILL.batch();
+        BarrelBlockEntity stores = town(h, "Sawpit", new ItemStack(Items.OAK_LOG, 4));
+        stores.setItem(1, new ItemStack(Items.BIRCH_LOG, load));
+        h.setBlock(CRATE.north(), com.cybersicilian.exile_core.lumber.LumberRegistry.CRANK_SAWMILL.get());
+        WorkCrateBlockEntity in = crate(h, WorkMark.IN);
+        boolean[] mixed = {false};
+        h.onEachTick(() -> mixed[0] |= count(in, Items.OAK_LOG) > 0 && count(in, Items.BIRCH_LOG) > 0);
+        h.succeedWhen(() -> {
+            h.assertFalse(mixed[0], "the in crate held oak and birch together: a sawmill's load is one wood");
+            h.assertTrue(count(in, Items.OAK_LOG) + count(in, Items.BIRCH_LOG) > 0, "the hauler should bring logs");
+            h.assertTrue(h.getTick() > 900, "waiting out further trips");
+        });
+    }
+
+    /**
      * A pit kiln's want of mixed kinds (#2824): an empty pit wants four pieces, the stores hold two unfired bowls and two
      * unfired cooking pots, and the hauler brings all four in one trip, both kinds together.
      */

@@ -110,7 +110,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         int pieces = m != null ? room : first == null ? 1 : room / first.amount();
         return com.cybersicilian.exile_core.work.Step.Load.batchOf("charge",
                 s -> PotteryTables.melting(s) != null && (charge.isEmpty() || ItemStack.isSameItemSameComponents(charge, s)),
-                pieces, ghost);
+                pieces, ghost).oneKind();   // one metal a melt (#2827)
     }
 
     /** The sneak-look slip (layer 4): molten metal against room, and pieces still melting. */

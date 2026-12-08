@@ -96,7 +96,7 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
     public Step next() {
         Optional<ItemStack> out = trayStack();
         if (out.isPresent() && (!hasOre() || !roomFor(items.getStackInSlot(0)))) return new Step.Take(out.get());
-        if (!hasOre()) return Step.Load.batchOf("raw ore", OreDressing::isRaw, Dressing.CRANK_STAMP_MILL.batch(), new ItemStack(Items.RAW_IRON));   // a box-load a haul (#2818)
+        if (!hasOre()) return Step.Load.batchOf("raw ore", OreDressing::isRaw, Dressing.CRANK_STAMP_MILL.batch(), new ItemStack(Items.RAW_IRON)).oneKind();   // a box-load of one ore a haul (#2818, #2827)
         return Step.Stroke.bareHanded();
     }
 

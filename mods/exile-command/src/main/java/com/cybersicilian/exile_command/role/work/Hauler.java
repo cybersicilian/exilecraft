@@ -120,7 +120,7 @@ public final class Hauler extends Work {
             if (stock == null && c.missing() > 0 && CoreStores.count(level, drop, STORES, c.sample().getItem()) > 0) stock = c;
         }
         if (wantAt != null) {
-            CoreWork.showWant(level, wantAt.pos(), mob, wants.get(0));   // its ghost over the station (#2813)
+            CoreWork.showWants(level, wantAt.pos(), mob, wants);   // the whole load's ghosts over the station (#2813, #2827)
             return claim(Trip.STOCK, wantAt.pos(), wants);
         }
         if (stock == null) return false;
@@ -140,22 +140,31 @@ public final class Hauler extends Work {
     /**
      * Takes each want's whole count from the stores, of as many kinds as it takes when one kind runs short (bowls and
      * pots for one kiln, #2824), {@link #CARRY} stacks at most in all. A kind that doesn't stack (a bucket, the ladle)
-     * comes one a trip, by design.
+     * comes one a trip, by design. A one-kind want (a sawmill's carriage, #2827) is topped up with the kind first
+     * taken only: the rest of its count waits for the next trip rather than sit in the in crate the station can't use.
      */
     private static List<ItemStack> gather(ServerLevel level, BlockPos drop, List<CoreWork.Want> wants) {
         List<ItemStack> got = new ArrayList<>();
         for (CoreWork.Want w : wants) {
             int left = w.count();
+            Predicate<ItemStack> takes = w.takes();
             while (left > 0 && got.size() < CARRY) {
-                ItemStack s = CoreStores.take(level, drop, STORES, w.takes(), left);
+                ItemStack s = CoreStores.take(level, drop, STORES, takes, left);
                 if (s.isEmpty()) break;
                 got.add(s);
                 left -= s.getCount();
                 if (s.getMaxStackSize() == 1) break;
+                if (w.oneKind() && takes == w.takes()) {
+                    ItemStack kind = s.copyWithCount(1);
+                    takes = t -> w.takes().test(t) && ItemStack.isSameItemSameComponents(t, kind);
+                }
             }
         }
         return got;
     }
+
+    /** How long each kind of a mixed load shows in hand before the next (#2827), in ticks. */
+    static final int SHOW_EACH = 30;
 
     private static boolean inTown(ServerLevel level, BlockPos p) {
         return !ModList.get().isLoaded("exile_commons") || CommonsRoles.inTown(level, p);
@@ -211,9 +220,15 @@ public final class Hauler extends Work {
         return true;
     }
 
-    /** Carries what it holds to where this trip ends: the stores, or the in crate it is stocking. */
+    /**
+     * Carries what it holds to where this trip ends: the stores, or the in crate it is stocking. A mixed load shows in
+     * hand a kind at a time, turning over every {@link #SHOW_EACH} ticks on the way (#2827).
+     */
     private boolean deliver() {
         ServerLevel level = (ServerLevel) mob.level();
+        if (carried.size() > 1 && level.getGameTime() % SHOW_EACH == 0) {
+            hold(carried.get((int) (level.getGameTime() / SHOW_EACH % carried.size())).copyWithCount(1));
+        }
         if (trip == Trip.STOCK && crate != null) {
             if (!walk(crate, 2.0)) return true;
             for (ItemStack stack : carried) {
