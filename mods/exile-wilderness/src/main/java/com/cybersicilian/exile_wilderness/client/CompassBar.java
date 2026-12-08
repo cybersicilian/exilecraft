@@ -178,13 +178,14 @@ public final class CompassBar {
             }
         }
         // Navigation's own marks: the waymark, where you last died, your bed; and a place somebody pointed you to.
-        NavigationPerks.waymark().ifPresent(m -> own(g, player, x0, y0, facing, m.getX() + 0.5, m.getZ() + 0.5, "waymark"));
+        final float heading = facing; // the lambdas below need a final copy
+        NavigationPerks.waymark().ifPresent(m -> own(g, player, x0, y0, heading, m.getX() + 0.5, m.getZ() + 0.5, "waymark"));
         if (FightSync.clientHas(NavigationPerks.BACK_BEARING)) {
             player.getLastDeathLocation().filter(d -> d.dimension() == player.level().dimension())
-                    .ifPresent(d -> own(g, player, x0, y0, facing, d.pos().getX() + 0.5, d.pos().getZ() + 0.5, "grave"));
+                    .ifPresent(d -> own(g, player, x0, y0, heading, d.pos().getX() + 0.5, d.pos().getZ() + 0.5, "grave"));
         }
-        NavigationPerks.bed().ifPresent(b -> own(g, player, x0, y0, facing, b.getX() + 0.5, b.getZ() + 0.5, "bed"));
-        NavigationPerks.lead().ifPresent(l -> own(g, player, x0, y0, facing, l.getX() + 0.5, l.getZ() + 0.5, "lead"));
+        NavigationPerks.bed().ifPresent(b -> own(g, player, x0, y0, heading, b.getX() + 0.5, b.getZ() + 0.5, "bed"));
+        NavigationPerks.lead().ifPresent(l -> own(g, player, x0, y0, heading, l.getX() + 0.5, l.getZ() + 0.5, "lead"));
         lubber(g, x0, line);
     }
 
