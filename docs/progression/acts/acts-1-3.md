@@ -103,6 +103,9 @@ wire and the item vault became required. The resonance cell's node moved from Ac
 - **Act 2's Dissonance** (Discord Hearts, #13) is unbuilt; when its items register, a required `exists`-keyed node for
   the third heart goes before `matriarch`.
 - Everything here is compile-checked only; #1372 confirms the new criteria fire at #1251's boot.
+- **Mineshafts and LTAB ruins** need no new node (2026-12-08): Act 1's required `delve` keys on
+  `#bettermineshafts:better_mineshafts` and Landfall's hidden `ruins` on the fifteen `create_ltab` ruins, every id
+  checked against the jars (YUNG's Better Mineshafts 5.1.1 ships the tag; create_ltab 4.1.1 the fifteen structures).
 - **Act 1's crushing and concrete** are optional until crushing wheels can be built in Act 1: they take a mechanical
   crafter, whose electron tube needs polished rose quartz (ledger Acts 2 and 4), #1896.
 

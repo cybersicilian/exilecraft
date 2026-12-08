@@ -10028,3 +10028,18 @@ Agent default (rule 10), changeable in one table:
    names that band.
 3. **The world-map viewer (`tools/globe`) shows each region's band**: a Levels column in the Regions list and a
    Recommended row in the readout.
+
+## Mineshafts and ruins need no new Acts 0-1 node (#1372)
+
+#1372 asked for hidden optional nodes for YUNG's mineshafts and Create LTAB's ruins. Both are already found by
+`location` on ids checked against the jars: Act 1's required `delve` (any of `#bettermineshafts:better_mineshafts` or
+YUNG's four dungeons) and Landfall's hidden `ruins` (the fifteen `create_ltab` ruins). A second, hidden mineshaft node
+beside a required one would record the same step twice (rule 1), so none is added. The Discord Heart node still waits
+on #13: no Discord Heart block or item is registered yet.
+
+## A bare potion in loot becomes a water bottle (#1466)
+
+A loot entry naming `minecraft:potion`, `splash_potion` or `lingering_potion` with no `set_potion` gives an item with
+no contents, which reads "Uncraftable Potion": a hole. The structure-loot rules (`gen_loot.py`) now give it
+`set_potion` water, the one potion vanilla's rules let loot keep. Underground Bunkers' supply table was the case
+found; other tables pick it up at their next `structure_loot.py` rebuild.
