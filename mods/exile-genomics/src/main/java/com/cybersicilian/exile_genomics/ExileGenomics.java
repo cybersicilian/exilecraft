@@ -74,6 +74,7 @@ public final class ExileGenomics {
         HolderItem.LINE_NOTES.add(com.cybersicilian.exile_genomics.SeedLines::note);   // a holder's lines name their genes
         BeeGenes.registerKindKey();   // the bee box holds one species
         PinnedPackets.init();   // a packet pinned by a crop replants it
+        com.cybersicilian.exile_core.greenhouse.GreenhouseHub.install(new GreenhouseBreeding());   // the greenhouse breeds crosses (#2678)
         if (net.neoforged.fml.ModList.get().isLoaded("complicated_bees")) {   // the loupe reads bees (#804)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile_genomics.gametest.BeeLoupeGameTest.class));

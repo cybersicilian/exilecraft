@@ -84,13 +84,32 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
         if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), GreenhousePanel.CHECK_TICKS) == 0) GreenhousePanel.apply(m);
         if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), HydroponicLoop.FEED_TICKS) == 0) HydroponicLoop.tick(m);   // Act 9 trays (#2348)
         if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), GreenhouseParts.TICKS) == 0) GreenhouseParts.tick(m);   // cistern, stove smoke
+        if (m.level() instanceof ServerLevel level && MachineSettings.running(m)) GreenhouseHub.get().tick(m, level);   // the breeding hub (#2678)
     }
 
     @Override
-    public List<MachinePanel.Gauge> gauges(FormedMachine m) { return GreenhousePanel.gauges(m); }
+    public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        List<MachinePanel.Gauge> hub = GreenhouseHub.get().gauges(m);
+        if (hub.isEmpty()) return GreenhousePanel.gauges(m);
+        List<MachinePanel.Gauge> out = new java.util.ArrayList<>(GreenhousePanel.gauges(m));
+        out.addAll(hub);
+        return out;
+    }
+
+    /** The climate's state; while the climate is fine, a stopped breeding job says why first (#2678). */
+    @Override
+    public MachinePanel.State state(FormedMachine m) {
+        MachinePanel.State climate = GreenhousePanel.state(m);
+        if (!MachineSettings.running(m) || climate.kind() != MachinePanel.Kind.WORKING && climate.kind() != MachinePanel.Kind.IDLE) return climate;
+        MachinePanel.State stopped = GreenhouseHub.get().stopped(m);
+        return stopped == null ? climate : stopped;
+    }
 
     @Override
-    public MachinePanel.State state(FormedMachine m) { return GreenhousePanel.state(m); }
+    public MachinePanel.Recipe recipe(FormedMachine m) { return GreenhouseHub.get().recipe(m); }
+
+    @Override
+    public List<MachinePanel.Job> jobs(FormedMachine m) { return GreenhouseHub.get().jobs(m); }
 
     @Override
     public MachinePanel.Flow flow(FormedMachine m) { return GreenhousePanel.flow(m); }
@@ -100,7 +119,7 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
 
     @Override
     public boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
-        return GreenhousePanel.act(this, m, player, action);
+        return GreenhouseHub.get().act(m, player, action, arg, value) || GreenhousePanel.act(this, m, player, action);
     }
 
     @Override

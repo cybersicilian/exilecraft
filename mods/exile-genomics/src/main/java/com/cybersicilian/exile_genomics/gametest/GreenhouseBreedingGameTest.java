@@ -1,0 +1,179 @@
+package com.cybersicilian.exile_genomics.gametest;
+
+import com.cybersicilian.exile.rules.ProcessJob;
+import com.cybersicilian.exile.rules.genome.Gene;
+import com.cybersicilian.exile.rules.genome.GeneSet;
+import com.cybersicilian.exile.rules.genome.Genome;
+import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
+import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
+import com.cybersicilian.exile.rules.multiblock.form.FormSpec;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.greenhouse.GreenhouseHub;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormTable;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_genomics.CropGenetics;
+import com.cybersicilian.exile_genomics.ExileGenomics;
+import com.cybersicilian.exile_genomics.GreenhouseBreeding;
+import com.cybersicilian.exile_genomics.GreenhouseCross;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.FarmBlock;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * The greenhouse breeding hub's done criteria (#2678): two true-bred wheat lines in a chest by a formed 5x5 greenhouse
+ * make one card; picked, the courier plants them side by side, and the cross waits on the crops' own growth (the hub
+ * never ages them: here the test stands in for the random ticks); ripe, they are harvested, the seed read through a
+ * loupe in the chest, the best line (their hybrid) replanted and the rest stored; the board shows each step. The
+ * machine is a stand-in for the master block entity, as in Core's GreenhouseGameTest.
+ */
+@GameTestHolder(ExileGenomics.MODID)
+@PrefixGameTestTemplate(false)
+public final class GreenhouseBreedingGameTest {
+    private static final ResourceLocation SMALL = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "greenhouse_5x5");
+    private static final BlockPos STOVE = new BlockPos(2, 2, 5);
+    private static final UUID PICKER = UUID.fromString("5eed5eed-0000-4000-8000-000000002678");
+
+    private GreenhouseBreedingGameTest() {}
+
+    private record StandIn(ResourceLocation definition, FormSpec spec, int rotation, FormLayout layout, Level level,
+                           BlockPos controllerPos, CompoundTag data) implements FormedMachine {
+        @Override
+        public void changed() {}
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "greenhouse_breeding", timeoutTicks = 100)
+    public static void aCrossThroughTheGreenhouseTakesTheCropsOwnGrowth(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        GeneSet set = CropGenomicsGameTest.set(h);
+        MultiblockPattern pattern = MultiblockTable.INSTANCE.get(SMALL).orElseThrow(() -> new AssertionError("no " + SMALL)).pattern();
+        FormSpec spec = FormTable.INSTANCE.get(SMALL).orElseThrow(() -> new AssertionError(SMALL + " has no form block"));
+        FormedBehaviour behaviour = FormBehaviours.of(SMALL).orElseThrow(() -> new AssertionError(SMALL + " has no behaviour"));
+        h.assertTrue(GreenhouseHub.get() instanceof GreenhouseBreeding, "Genomics installs the greenhouse's breeding hub");
+        MachinePanelSource panel = (MachinePanelSource) behaviour;
+        BlockPos stove = h.absolutePos(STOVE);
+        StandIn house = null;
+        try {
+            build(level, pattern, stove);
+            house = new StandIn(SMALL, spec, 0, new FormLayout(pattern, 0, spec), level, stove, new CompoundTag());
+            behaviour.formed(house);
+            for (BlockPos p : GreenhouseHub.interior(house))
+                if (p.getY() == stove.getY() - 1) level.setBlockAndUpdate(p, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
+
+            Genome gold = CropGenomicsGameTest.line("minecraft:wheat", "bountiful", "steady", "tender");
+            Genome hardy = CropGenomicsGameTest.line("minecraft:wheat", "fair", "brisk", "frost_hardy");
+            BlockPos chestAt = stove.offset(0, 0, 2);
+            level.setBlockAndUpdate(chestAt, Blocks.CHEST.defaultBlockState());
+            ChestBlockEntity chest = (ChestBlockEntity) level.getBlockEntity(chestAt);
+            chest.setItem(0, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 2), gold));
+            chest.setItem(1, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 2), hardy));
+            chest.setItem(2, new ItemStack(ExileGenomics.BREEDERS_LOUPE.get()));
+
+            h.assertTrue(panel.recipe(house).queue().size() == 1, "two lines of wheat make one card");
+            h.assertTrue(GreenhouseBreeding.pick(level, house, 0, PICKER), "the card queues a cross");
+
+            GreenhouseCross cross = runUntil(level, house, GreenhouseCross.Step.GROW, 600);
+            BlockPos a = cross.bedA(), b = cross.bedB();
+            h.assertTrue(a != null && b != null && a.distManhattan(b) == 1, "the parents stand side by side");
+            CropBlock wheat = (CropBlock) Blocks.WHEAT;
+            h.assertTrue(level.getBlockState(a).is(wheat) && wheat.getAge(level.getBlockState(a)) == 0, "the first parent is planted young");
+            h.assertTrue(CropGenetics.genomeAt(level, a, level.getBlockState(a)).map(g -> g.genes().equals(gold.genes())).orElse(false),
+                    "the first bed carries the first line's genes");
+            h.assertTrue(CropGenetics.genomeAt(level, b, level.getBlockState(b)).map(g -> g.genes().equals(hardy.genes())).orElse(false),
+                    "the second bed carries the second line's genes");
+            h.assertTrue(chest.getItem(0).getCount() == 1 && chest.getItem(1).getCount() == 1, "one seed of each line was taken");
+            h.assertTrue(chip(panel, house, 0) == ProcessJob.Status.DONE && chip(panel, house, 1) == ProcessJob.Status.DONE,
+                    "the board shows both planted");
+            h.assertTrue(chip(panel, house, 2) == ProcessJob.Status.RUNNING, "the board shows the cross growing");
+
+            for (int i = 0; i < 3000; i++) GreenhouseHub.get().tick(house, level);
+            h.assertTrue(step(level, house) == GreenhouseCross.Step.GROW && wheat.getAge(level.getBlockState(a)) == 0,
+                    "the hub never grows the crops: three thousand ticks without a random tick leave them young");
+
+            level.setBlockAndUpdate(a, wheat.getStateForAge(wheat.getMaxAge()));   // the random ticks, standing in
+            level.setBlockAndUpdate(b, wheat.getStateForAge(3));
+            for (int i = 0; i < 60; i++) GreenhouseHub.get().tick(house, level);
+            h.assertTrue(step(level, house) == GreenhouseCross.Step.GROW, "one parent ripe is not enough: it waits for the slower");
+            level.setBlockAndUpdate(b, wheat.getStateForAge(wheat.getMaxAge()));
+
+            cross = runUntil(level, house, GreenhouseCross.Step.DONE, 1200);
+            BlockState replanted = level.getBlockState(cross.bedA());
+            h.assertTrue(replanted.is(wheat) && wheat.getAge(replanted) == 0, "the best line is replanted in the first bed");
+            Genome best = CropGenetics.genomeAt(level, cross.bedA(), replanted).orElseThrow(() -> new AssertionError("the replant has no genes"));
+            h.assertTrue(hybrid(set, best, gold, hardy), "the replant is the two lines' hybrid: " + best);
+            h.assertTrue(level.getBlockState(b).isAir(), "the second bed is cleared");
+            boolean storedHybrid = false;
+            for (int i = 0; i < chest.getContainerSize(); i++)
+                storedHybrid |= CropGenetics.seedGenome(chest.getItem(i)).map(g -> hybrid(set, g, gold, hardy)).orElse(false);
+            h.assertTrue(storedHybrid, "the rest of the hybrid seed is in the chest");
+            List<MachinePanel.Job> rows = panel.jobs(house);
+            h.assertTrue(rows.size() == 1 && rows.get(0).chips().subList(0, 7).stream().allMatch(c -> c.status() == ProcessJob.Status.DONE),
+                    "the board shows every step done: planted, grown, seeded, read, replanted, stored");
+            h.succeed();
+        } finally {
+            if (house != null) behaviour.unforming(house);
+            for (BlockPos p : BlockPos.betweenClosed(stove.offset(-2, -1, -5), stove.offset(3, 3, 3))) level.removeBlock(p, false);
+        }
+    }
+
+    /** Ticks the hub until the only cross reaches {@code want}, failing after {@code most} ticks. */
+    private static GreenhouseCross runUntil(ServerLevel level, FormedMachine house, GreenhouseCross.Step want, int most) {
+        for (int i = 0; i < most; i++) {
+            GreenhouseCross c = GreenhouseCross.all(house.data(), level.registryAccess()).get(0);
+            if (c.step() == want) return c;
+            GreenhouseHub.get().tick(house, level);
+        }
+        throw new AssertionError("the cross never reached " + want + "; it is at " + step(level, house)
+                + " (" + house.data().getList("crosses", 10).getCompound(0).getString("why") + ")");
+    }
+
+    private static GreenhouseCross.Step step(ServerLevel level, FormedMachine house) {
+        return GreenhouseCross.all(house.data(), level.registryAccess()).get(0).step();
+    }
+
+    private static ProcessJob.Status chip(MachinePanelSource panel, FormedMachine house, int i) {
+        return panel.jobs(house).get(0).chips().get(i).status();
+    }
+
+    /** Every gene holds one allele from each true-bred parent. */
+    private static boolean hybrid(GeneSet set, Genome g, Genome p, Genome q) {
+        for (Gene gene : set.genes()) {
+            String x = set.pair(p, gene).first(), y = set.pair(q, gene).first();
+            if (!set.pair(g, gene).has(x) || !set.pair(g, gene).has(y)) return false;
+        }
+        return true;
+    }
+
+    /** The frame from the file: each key's first exact block, air where the key takes air or anything. */
+    private static void build(ServerLevel level, MultiblockPattern pattern, BlockPos controller) {
+        level.setBlockAndUpdate(controller, first(pattern.keys().get(pattern.controller())));
+        for (MultiblockPattern.Cell c : pattern.cells(0))
+            level.setBlockAndUpdate(controller.offset(c.dx(), c.dy(), c.dz()), first(pattern.keys().get(c.key())));
+    }
+
+    private static BlockState first(List<BlockMatcher> keys) {
+        for (BlockMatcher m : keys) if (m.kind() == BlockMatcher.Kind.AIR || m.kind() == BlockMatcher.Kind.ANY) return Blocks.AIR.defaultBlockState();
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(keys.get(0).value())).defaultBlockState();
+    }
+}

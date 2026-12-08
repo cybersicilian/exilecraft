@@ -80,7 +80,7 @@ moving items with `Courier`. Batches saved before the core load at their work st
 | Smithy | Trip-hammer forge, formed | 7 | crucible, blast furnace, forge, assembly, salvage, vise | Meets it in code (not compiled; see below) | [#2674](https://github.com/cybersicilian/exilecraft/issues/2674) |
 | Apothecary | Alchemy bench | 0 | cauldron, apothecary | Meets it in code (not compiled; see below) | [#2675](https://github.com/cybersicilian/exilecraft/issues/2675) |
 | Textile | Loom table | 1 | tanning, textile | Meets it in code (not compiled; see below) | [#2676](https://github.com/cybersicilian/exilecraft/issues/2676) |
-| Greenhouse | Greenhouse, formed | 3 | genomics | No hub: cross, grow, read, replant | [#2678](https://github.com/cybersicilian/exilecraft/issues/2678) |
+| Greenhouse | Greenhouse, formed | 3 | genomics | Meets it in code (not compiled; see below) | [#2678](https://github.com/cybersicilian/exilecraft/issues/2678) |
 | Joinery | Carpenter's table, bench ladder | 0 | stump, recipe rack | Meets it (one-stage, from storage) | — |
 | Arcana | Arcana bench | 1 | arcana | Meets it (one-stage, from storage) | — |
 | Factory | Factory controller | 9 | factory | Stages partial (Works lists machines) | — |
@@ -241,6 +241,38 @@ Calls made by default (Ian may overrule):
 - **Curdled cauldrons are left for the hand** to tip out; the courier refills them after.
 - **Run/Hold only**, no courier modes: Hold stops the courier and the fans' pumping.
 - Lighting fires stays the hand's; the board shows each cauldron's heat and the plate counts the hot ones.
+
+### The greenhouse, as built (#2678)
+
+Written 2026-12-08, **not compiled or played**. Exile Core's greenhouse takes a hub through `greenhouse/GreenhouseHub`
+(installed by Exile Genomics; without it the house has no jobs), ticked by `GreenhouseBehaviour` while the house runs.
+Genomics: `GreenhouseBreeding` (picks, courier), `GreenhouseCross` (the saved cross), `CrossBoard` (the board). The
+stove's Recipe band offers a card for each pair of two lines of one crop among the seeds in the house's chests (any
+container within 6 blocks of the stove, 2 down, 3 up), named for both lines ("Bountiful × Frost-hardy"); a click
+queues a cross. The courier takes a seed of each parent from the chests and plants them, as a hand does
+(`CropGenetics.planted`), in two free beds side by side with no other crop of the kind beside either. The crops grow
+on their own random ticks under the house's climate and their growth gene: the hub never ages a crop. When both are
+ripe it harvests them through their loot tables (`Block.getDrops`, so `CropHarvest` makes each seed a child of the
+two), carries the seed to the plate and reads it there through a Breeder's Loupe kept in the chests, replants one seed
+of the best line in the first bed, and carries the rest to a chest. Each cross is a row on the Jobs band: plant,
+plant, grow (the slower parent's stage; time left from the pace the crops have kept since planting, at first
+vanilla's expected pace), seed, read, replant, store, done; stopped rows say why (`no_bed`, `missing`, `loupe`,
+`lost`, `chests_full`). The plate adds the jobs gauge while there are crosses. GameTest
+`GreenhouseBreedingGameTest.aCrossThroughTheGreenhouseTakesTheCropsOwnGrowth` (Genomics).
+
+Calls made by default (Ian may overrule; docs/progression/DESIGN-CALLS.md § "Greenhouse hub"):
+
+- **A pick is a pair of lines.** The Recipe band is one click per card, so each card is a pair already in the chests,
+  at most 16. Seeds kept in a seed packet are not offered (#2751).
+- **The best line** is the most yield times growth, a tenth more for each hardiness, a true-bred line first on a tie
+  (`GreenhouseBreeding.score`). Hybrid vigour counts, so a fresh hybrid usually wins.
+- **One seed of the best is replanted, in the first bed.** It grows on as a crop by hand; the hub does not keep
+  selfing it. The second bed is left free.
+- **The reader is the plate with a loupe in the chests.** Reading by hand is instant through the loupe, so the read
+  stage takes no time; with no loupe in the chests the cross waits (`loupe`).
+- **A parent taken by hand** sends the cross back to its start: two fresh seeds from the chests, two new beds.
+- **The harvest pays the picker's first true line**, as the hand's harvest does, when they are on line.
+- Hydroponic trays are not beds for crosses (farmland only).
 
 ## Order of work
 

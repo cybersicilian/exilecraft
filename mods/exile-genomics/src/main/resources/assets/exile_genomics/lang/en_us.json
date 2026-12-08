@@ -26,5 +26,6 @@
   "exile_genomics.unbred": "Unbred",
   "item.exile_genomics.bee_box": "Bee Box",
   "item.exile_genomics.bee_box.of": "Bee Box of %s",
-  "block.exile_genomics.pinned_packet": "Pinned Seed Packet"
+  "block.exile_genomics.pinned_packet": "Pinned Seed Packet",
+  "exile_genomics.greenhouse.cross": "%s × %s"
 }
