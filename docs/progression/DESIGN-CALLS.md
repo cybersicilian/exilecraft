@@ -8291,3 +8291,45 @@ stayed unlinked.
    townsperson on nobody's books and not hireable. Nothing later puts them on a town's books; that waits on a need.
 4. **Golems**: a wild iron golem follows the same rule; away from a town site it becomes a guard on the nearest town's
    books, keeping its post.
+
+## Textile hub: which vat dyes a pick (2026-12-08, agent defaults, docs/process-command-centers.md § The textile room, as built, #2740)
+
+1. **The pick names the colour; the vat follows.** For each colour a dye vat of the room holds, the loom's Recipe band
+   shows a dyed card of each good the dye can dye (one click, no colour menu). The courier uses the first vat of the
+   room holding that dye. A vat's colour counts as the nearest of the sixteen dyes, so a mixed vat offers its nearest.
+2. **What can be dyed is what a dye dyes on a crafting grid**, the vat's own rule: the room's rack products after their
+   drying, and dyeable goods on the shelves (`#minecraft:dyeable`, leather armour). Wool and other dyed blocks are left
+   out to keep the band short. No rack product has a dye recipe yet, so a dyed rug or dyed leather waits on a recipe.
+3. **Dyeing is the hand's use, done by the courier's hand.** The vat dyes through the game's own use of the item on it,
+   with no time of its own; only the carry to the vat adds time. The picker gets the hand's Tailoring through
+   `TextileRoom.dyed`, as the hand would, if on line.
+4. **A vat that changed its dye on the way**: the good goes back on the shelf and the row waits (`no_vat`) for a vat of
+   its colour. A vat of the colour that will not dye it: the good goes back as it was and the row ends.
+
+## Residential districts raise houses (2026-12-08, agent defaults, docs/plans/districts.md § 6, #2450)
+
+1. **"Newcomers take homes here first" needs no new code (agent default).** Commons hands out homes by bedroom, not
+   by place: the room ledger counts every bedroom in town ground, and a newcomer arrives when one is free. A house
+   raised in the quarter is the bedroom they take. Nobody is steered toward the quarter's houses over others.
+2. **A lot in the quarter, not yet next to a road (agent default; follow-up #2748).** Houses go anywhere free inside
+   the largest residential district, facing the hall. The plan's "next to a road" waits for #2748, since most towns
+   have no drawn road yet.
+3. **The GameTest raises the house the test picks (agent default).** Which building growth picks is random, weighted
+   by need; the JUnit `needsWeighCandidates` covers the weighting. The GameTest checks the rest: the town reads as
+   short, the house goes where growth would put it, builders raise it, its bedroom is counted free, and a newcomer
+   takes it.
+
+## Post keepers' day and their first town (2026-12-08, agent defaults, docs/worldgen.md § Settlements on the town layouts, #2746)
+
+1. **The post is their home for good** (`TownspersonEntity.keepPost`, saved; `Townsperson.post` on the books). The
+   day runs there: work sites and a bed searched within 24 blocks of it (`FolkDay.POST_REACH`, against 48 in town),
+   the market hour at home, and no Market Hall, haunt or yard errand in town. A player's day hire still takes them
+   along and a Command Post station still holds them; both are the player's doing.
+2. **They don't migrate.** A post keeper the town's mood would send elsewhere stays at the post.
+3. **The first town founded in a dimension takes on every post keeper held there** (`PostKeepers`, called from
+   `SettlementData.found`, so charters, settlements and commands all count). Later towns don't re-sort them to the
+   nearest; whichever town took them keeps them.
+4. **A post keeper never placed** (their chunk was not loaded) is placed at the post by the daily tick, not at the
+   town's centre, once the post's chunk is loaded.
+5. **Not changed**: the job market and the watch draft may still give them another trade or a guard's duty; a
+   guard post keeper walks the watch round the post. Revisit if they are drafted away from posts in play.

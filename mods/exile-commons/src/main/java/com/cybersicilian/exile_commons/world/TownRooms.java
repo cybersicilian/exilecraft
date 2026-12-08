@@ -19,11 +19,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
-/** Rebuilds the room ledger from doors in loaded town ground. */
-final class TownRooms {
+/** Rebuilds the room ledger from doors in loaded town ground; public for the growth lane's GameTests (#2450). */
+public final class TownRooms {
     private TownRooms() {}
 
-    static void refresh(ServerLevel level, SettlementData.Town town) {
+    public static void refresh(ServerLevel level, SettlementData.Town town) {
         int r = SettlementData.TOWN_RADIUS;
         int minX = town.center.getX() - r, maxX = town.center.getX() + r;
         int minZ = town.center.getZ() - r, maxZ = town.center.getZ() + r;

@@ -159,13 +159,13 @@ public final class RaiseGameTest {
         return Optional.ofNullable(best);
     }
 
-    private static void stacks(List<ItemStack> out, Item item, int n) {
+    static void stacks(List<ItemStack> out, Item item, int n) {
         int max = new ItemStack(item).getMaxStackSize();
         for (int left = n; left > 0; left -= max) out.add(new ItemStack(item, Math.min(max, left)));
     }
 
     /** Barrels along the field's east edge, filled in turn. */
-    private static void barrels(GameTestHelper h, List<ItemStack> stock) {
+    static void barrels(GameTestHelper h, List<ItemStack> stock) {
         int i = 0;
         for (int z = 0; i < stock.size(); z++) {
             BlockPos at = new BlockPos(11, 1, z);

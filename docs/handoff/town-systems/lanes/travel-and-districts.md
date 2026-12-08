@@ -43,7 +43,7 @@ rule). Left open:
 | Issue | What | Status and next step |
 |---|---|---|
 | #2441 | Tracking epic | Closes when D8 and D9 do |
-| #2450 | D8: residential districts raise houses as the town needs bedrooms | **Code in place** (checked 2026-12-07): `Sites.find` puts a blueprint in the largest painted district of its kind; `VillageGrowth.weight` favours stages meeting `Needs.bedroomsShort`. Left: the done-when GameTest (verify, Ian's build) |
+| #2450 | D8: residential districts raise houses as the town needs bedrooms | **Code in place** (checked 2026-12-07): `Sites.find` puts a blueprint in the largest painted district of its kind; `VillageGrowth.weight` favours stages meeting `Needs.bedroomsShort`. The done-when GameTest is written, uncompiled (2026-12-08): Command `role/growth/ResidentialGameTest`. Left: run it in Ian's build. A lot next to a road is #2748 |
 | #2451 | D9: the workshop quarter | Same code path, with `Needs.shortTrades`; left: its GameTest |
 | #1526 | A collier for fuel and a bookbinder for books | Waits on #1525 (check it); the trades need their rooms |
 
