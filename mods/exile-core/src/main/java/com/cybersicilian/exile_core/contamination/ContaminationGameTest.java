@@ -21,7 +21,12 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import com.cybersicilian.exile_core.food.FoodStacks;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.Item;
@@ -255,6 +260,89 @@ public final class ContaminationGameTest {
             helper.assertTrue(!meal.isEmpty(), "no meal yet");
             close(helper, LandContamination.load(meal), HOT / meal.getCount(), "the stew keeps the hot potato's load");
         });
+    }
+
+    /**
+     * #2798, done when: meat carries a load from time spent on hot land wherever the animal is killed. A cow grazing a
+     * day on land at 20 units comes three quarters of the way to the land's load; led off (the land cleared), its beef
+     * still carries that; four days later half; a cow that never grazed there drops clean beef.
+     */
+    @GameTest(template = "empty", batch = "contamination")
+    public static void grazedMeatStaysHotOffTheLand(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(AT);
+        long chunk = LandContamination.chunk(at);
+        ContaminationData data = ContaminationData.get(level);
+        try {
+            data.clear(chunk);
+            LandContamination.add(level, at, Kind.SPILL, 20);
+            double land = LandContamination.at(level, at);
+            Cow grazer = helper.spawn(EntityType.COW, AT);
+            Cow stranger = helper.spawn(EntityType.COW, AT.east());
+            long now = LandContamination.now(level);
+            GrazeDose.set(grazer, 0, now - DAY);
+            LandContamination.graze(level, chunk, land, (int) DAY);
+            double dose = GrazeDose.of(grazer, now);
+            close(helper, dose, Contamination.grazed(0, 0, 1, land), "a day's grazing");
+            helper.assertTrue(dose > 0 && dose < Contamination.foodLoad(land), "bounded by the land's own load");
+
+            data.clear(chunk);
+            GrazeDose.set(stranger, 0, now);   // never grazed hot land
+            helper.assertTrue(meatLoad(level, stranger) == 0, "a cow that never grazed there drops clean beef");
+            near(helper, meatLoad(level, grazer), dose, "off the land its beef still carries its load");
+            GrazeDose.set(grazer, dose, now - (long) (Contamination.CLEAR_HALF_DAYS * DAY));
+            near(helper, meatLoad(level, grazer), dose / 2, "four days off the land, half");
+        } finally {
+            data.clear(chunk);
+        }
+        helper.succeed();
+    }
+
+    /**
+     * #2798, done when: two stacks with different loads merge with the averaged load. Two beef at 0.6 and two at 0.2
+     * merge to four at 0.4; four clean beef join them, eight at 0.2.
+     */
+    @GameTest(template = "empty", batch = "contamination")
+    public static void loadedFoodStacksAverage(GameTestHelper helper) {
+        ServerPlayer holder = FakePlayerFactory.get(helper.getLevel(), STANDER);
+        Inventory inv = holder.getInventory();
+        inv.clearContent();
+        try {
+            inv.setItem(0, beef(2, 1.2));
+            inv.setItem(1, beef(2, 0.4));
+            FoodStacks.maintain(inv, helper.getLevel());
+            helper.assertTrue(inv.getItem(0).getCount() == 4 && inv.getItem(1).isEmpty(), "two loads merge: " + inv.getItem(0));
+            close(helper, LandContamination.load(inv.getItem(0)), 0.4, "the load averaged");
+            inv.setItem(1, beef(4, 0));
+            FoodStacks.maintain(inv, helper.getLevel());
+            helper.assertTrue(inv.getItem(0).getCount() == 8 && inv.getItem(1).isEmpty(), "clean joins loaded: " + inv.getItem(0));
+            close(helper, LandContamination.load(inv.getItem(0)), 0.2, "the load spread over the clean");
+        } finally {
+            inv.clearContent();
+        }
+        helper.succeed();
+    }
+
+    private static ItemStack beef(int count, double total) {
+        ItemStack s = new ItemStack(Items.BEEF, count);
+        if (total > 0) LandContamination.carry(s, total);
+        return s;
+    }
+
+    /** The load on the beef {@code cow}'s loot table drops, killed where it stands (global loot modifiers applied). */
+    private static double meatLoad(ServerLevel level, Cow cow) {
+        LootParams params = new LootParams.Builder(level)
+                .withParameter(LootContextParams.THIS_ENTITY, cow)
+                .withParameter(LootContextParams.ORIGIN, cow.position())
+                .withParameter(LootContextParams.DAMAGE_SOURCE, level.damageSources().generic())
+                .create(LootContextParamSets.ENTITY);
+        List<ItemStack> drops = level.getServer().reloadableRegistries().getLootTable(cow.getLootTable()).getRandomItems(params);
+        return loadOf(drops, Items.BEEF);
+    }
+
+    /** Within the item load's rounding to the hundredth. */
+    private static void near(GameTestHelper helper, double got, double want, String what) {
+        helper.assertTrue(Math.abs(got - want) <= 0.0051, what + ": want " + want + ", got " + got);
     }
 
     /** What the test potatoes carry: a load that survives the 0.01 rounding exactly when halved and pooled. */

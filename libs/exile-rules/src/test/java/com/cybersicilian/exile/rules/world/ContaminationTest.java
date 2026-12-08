@@ -63,4 +63,20 @@ class ContaminationTest {
         assertEquals(0.5, Contamination.barren(50), 1e-9);
         assertEquals(1, Contamination.barren(400), 1e-9);
     }
+
+    @Test
+    void grazingBuildsABodyLoadThatClearsOffTheLand() {
+        double land = Contamination.foodLoad(20);   // 1.0 an item
+        assertEquals(0.5, Contamination.grazed(0, 0, Contamination.GRAZE_HALF_DAYS, 20), 1e-9, "halfway in half a day");
+        assertEquals(0.75, Contamination.grazed(0, 0, 1, 20), 1e-9);
+        assertTrue(Contamination.grazed(0, 0, 1000, 20) <= land, "never past the land's own load");
+        assertEquals(land, Contamination.grazed(0, 0, 1000, 20), 1e-9);
+        assertEquals(0, Contamination.grazed(0, 0, 10, 0.5), "under the line, nothing builds");
+        assertEquals(0.5, Contamination.cleared(1, Contamination.CLEAR_HALF_DAYS), 1e-9, "off the land it halves");
+        assertEquals(0, Contamination.cleared(0.011, 100), "cleared to clean under the floor");
+        assertEquals(0.5, Contamination.grazed(1, Contamination.CLEAR_HALF_DAYS, 0, 20), 1e-9, "time away clears first");
+        assertEquals(0.75, Contamination.grazed(0.5, 0, Contamination.GRAZE_HALF_DAYS, 20), 1e-9, "then it builds again");
+        assertEquals(Contamination.foodLoad(5), Contamination.grazed(1, 0, 1000, 5), 1e-9, "a hotter animal on cooler land clears toward it");
+        assertEquals(1, Contamination.grazed(1, 0, 0.01, 5), 0.01, "but slowly");
+    }
 }

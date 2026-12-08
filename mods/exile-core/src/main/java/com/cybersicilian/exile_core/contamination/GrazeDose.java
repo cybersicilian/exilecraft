@@ -1,0 +1,60 @@
+package com.cybersicilian.exile_core.contamination;
+
+import com.cybersicilian.exile.rules.world.Contamination;
+import com.cybersicilian.exile_core.ExileCore;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.function.Supplier;
+import net.minecraft.world.entity.animal.Animal;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+/**
+ * The load an animal carries in its body from grazing hot land (#2798): {@code dose} as of {@code at} (ticks on
+ * {@link LandContamination#now}, the clock that runs on while nobody plays). Built in {@link LandContamination#graze},
+ * cleared lazily off hot land by {@link Contamination#cleared}, and read by {@link HotHarvest} for the meat wherever the
+ * animal dies. Draft numbers in exile-rules {@code world/Contamination}.
+ */
+public record GrazeDose(double dose, long at) {
+    public static final GrazeDose NONE = new GrazeDose(0, 0);
+
+    static final Codec<GrazeDose> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Codec.DOUBLE.fieldOf("dose").forGetter(GrazeDose::dose),
+            Codec.LONG.fieldOf("at").forGetter(GrazeDose::at)
+    ).apply(i, GrazeDose::new));
+
+    static final DeferredRegister<AttachmentType<?>> TYPES =
+            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
+
+    /** On an {@link Animal}: its grazing load, saved with it. */
+    public static final Supplier<AttachmentType<GrazeDose>> TYPE = TYPES.register("graze_dose",
+            () -> AttachmentType.builder(() -> NONE).serialize(CODEC).build());
+
+    /** {@code animal}'s body load at {@code now}, cleared for the time since it last grazed hot land. */
+    public static double of(Animal animal, long now) {
+        if (!animal.hasData(TYPE)) return 0;
+        GrazeDose d = animal.getData(TYPE);
+        return Contamination.cleared(d.dose, Math.max(0, now - d.at) / Contamination.TICKS_PER_DAY);
+    }
+
+    /**
+     * {@code animal} has grazed {@code ticks} on land at {@code level} up to {@code now}: the time before that since it
+     * last grazed clears, the time on the land builds toward its load ({@link Contamination#grazed}). A new animal
+     * starts clean.
+     */
+    static void graze(Animal animal, double level, long now, long ticks) {
+        GrazeDose d = animal.hasData(TYPE) ? animal.getData(TYPE) : new GrazeDose(0, now - ticks);
+        long gap = Math.max(0, now - d.at);
+        long on = Math.min(gap, ticks);
+        double next = Contamination.grazed(d.dose, (gap - on) / Contamination.TICKS_PER_DAY,
+                on / Contamination.TICKS_PER_DAY, level);
+        if (next <= 0 && !animal.hasData(TYPE)) return;
+        animal.setData(TYPE, new GrazeDose(next, now));
+    }
+
+    /** Sets {@code animal}'s load as of {@code at} (tests, and a future feed or cure). */
+    public static void set(Animal animal, double dose, long at) {
+        animal.setData(TYPE, new GrazeDose(dose, at));
+    }
+}

@@ -30,6 +30,10 @@ public final class Contamination {
     public static final double EATEN_DOSE = 0.1;
     /** The chunk level at which its livestock stop breeding altogether. */
     public static final double BARREN_LEVEL = 100;
+    /** In-game days a grazing animal takes to come halfway to its land's food load (#2798). */
+    public static final double GRAZE_HALF_DAYS = 0.5;
+    /** In-game days an animal off hot land takes to clear half its load (#2798). */
+    public static final double CLEAR_HALF_DAYS = 4;
 
     /** How long a kind of contamination lasts: short-lived fallout, or a meltdown's or a spill's long-lived isotopes. */
     public enum Kind {
@@ -111,5 +115,24 @@ public final class Contamination {
     public static double barren(double level) {
         if (level < FOOD_LINE) return 0;
         return Math.min(1, level / BARREN_LEVEL);
+    }
+
+    /** An animal's body load {@code dose} after {@code days} off hot land: it halves every {@link #CLEAR_HALF_DAYS}; clean under {@link #FLOOR}. */
+    public static double cleared(double dose, double days) {
+        double left = decayed(dose, days, CLEAR_HALF_DAYS);
+        return left < FLOOR ? 0 : left;
+    }
+
+    /**
+     * An animal's body load after grazing (#2798): {@code dose} as it was, {@code offDays} since then away from hot land
+     * ({@link #cleared}), then {@code onDays} on a chunk at {@code level}, where it comes toward that land's
+     * {@link #foodLoad} by {@link #GRAZE_HALF_DAYS} and never past it. Bounded: a load over the land's clears toward it.
+     */
+    public static double grazed(double dose, double offDays, double onDays, double level) {
+        double d = cleared(Math.max(0, dose), Math.max(0, offDays));
+        double ceiling = foodLoad(level);
+        if (onDays <= 0) return d;
+        if (d >= ceiling) return Math.max(ceiling, cleared(d, onDays));
+        return ceiling - (ceiling - d) * Math.pow(0.5, onDays / GRAZE_HALF_DAYS);
     }
 }

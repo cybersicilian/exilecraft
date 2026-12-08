@@ -28,7 +28,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * on each item a crop ({@link GrownWhere#TAINTABLE}, the crops air taint reaches too) drops there, and on each food item
  * an animal killed there drops. Every harvest rolls the crop's loot table, so breaking it, right-click harvest and
  * Create's harvester agree. A crop's own seed stays clean unless it is food (a potato); an animal's hide and wool stay
- * clean. Eating a load doses ({@link LandContamination#eat}).
+ * clean. An animal that grazed hot land carries its body load ({@link GrazeDose}, #2798) wherever it dies: its meat
+ * takes the land's load or its own, whichever is more. Eating a load doses ({@link LandContamination#eat}).
  */
 public final class HotHarvest extends LootModifier {
     public static final MapCodec<HotHarvest> CODEC = RecordCodecBuilder.mapCodec(i -> codecStart(i).apply(i, HotHarvest::new));
@@ -60,6 +61,7 @@ public final class HotHarvest extends LootModifier {
             return loot;
         }
         double each = Contamination.foodLoad(LandContamination.at(context.getLevel(), BlockPos.containing(origin)));
+        if (seed == null) each = Math.max(each, GrazeDose.of((Animal) dead, LandContamination.now(context.getLevel())));
         if (each <= 0) return loot;
         for (ItemStack stack : loot) {
             boolean food = FoodStacks.food(stack) != null;

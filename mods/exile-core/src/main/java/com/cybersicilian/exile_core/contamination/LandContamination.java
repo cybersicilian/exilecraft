@@ -177,7 +177,8 @@ public final class LandContamination {
 
     /**
      * The livestock of a loaded chunk at {@code contamination} sicken (#2767): slowed for {@code ticks} by
-     * {@link Contamination#livestockSlowness}. Returns how many it slowed.
+     * {@link Contamination#livestockSlowness}, and each builds a body load toward the land's ({@link GrazeDose}, #2798)
+     * that its meat carries wherever it dies. Returns how many it slowed.
      */
     static int graze(ServerLevel level, long chunk, double contamination, int ticks) {
         int amp = Contamination.livestockSlowness(contamination);
@@ -186,8 +187,10 @@ public final class LandContamination {
         AABB box = new AABB(cp.getMinBlockX(), level.getMinBuildHeight(), cp.getMinBlockZ(),
                 cp.getMaxBlockX() + 1, level.getMaxBuildHeight(), cp.getMaxBlockZ() + 1);
         int n = 0;
+        long now = now(level);
         for (Animal a : level.getEntitiesOfClass(Animal.class, box)) {
             a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, amp, true, true));
+            GrazeDose.graze(a, contamination, now, ticks);
             n++;
         }
         return n;

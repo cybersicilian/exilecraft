@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.Spoilage;
+import com.cybersicilian.exile_core.contamination.ContaminationRegistry;
+import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.world.PaceTable;
 import net.minecraft.core.NonNullList;
@@ -15,7 +17,9 @@ import net.minecraft.world.level.Level;
  * today's batch day the first time it reaches a player's inventory, or when a cook makes it. Rotten stacks become
  * rot. Stacks that differ only by batch day merge into one, keeping the older day: vanilla refuses to stack items
  * whose components differ, so the inventory pass does the merging instead. Two tainted stacks ({@link GrownWhere})
- * merge keeping the worse toxin load; a tainted stack never merges into a clean one.
+ * merge keeping the worse toxin load; a tainted stack never merges into a clean one. Stacks that differ by their
+ * contamination load ({@code LandContamination.load}, #2798), clean ones too, merge with the load averaged over the
+ * items (count-weighted), as a furnace pools it (#2797); a food that never spoils merges by load alone.
  */
 public final class FoodStacks {
     public static final long TICKS_PER_DAY = 24000L;
@@ -95,22 +99,28 @@ public final class FoodStacks {
         merge(items);
     }
 
-    /** Merges stacks of one food that differ only by stamp, keeping the older batch day. */
+    /** Merges stacks of one food that differ only by stamp or load, keeping the older batch day and averaging the load. */
     static void merge(NonNullList<ItemStack> items) {
         for (int i = 0; i < items.size(); i++) {
             ItemStack a = items.get(i);
+            if (a.isEmpty() || a.getCount() >= a.getMaxStackSize()) continue;
             FoodStamp sa = a.get(ExileFood.STAMP.get());
-            if (sa == null || a.getCount() >= a.getMaxStackSize()) continue;
+            if (sa == null && food(a) == null) continue;
             for (int j = i + 1; j < items.size() && a.getCount() < a.getMaxStackSize(); j++) {
                 ItemStack b = items.get(j);
+                if (b.isEmpty()) continue;
                 FoodStamp sb = b.get(ExileFood.STAMP.get());
-                if (sb == null || !sameButStamp(a, b)) continue;
+                if ((sa == null) != (sb == null) || !sameButStamp(a, b)) continue;
                 int move = Math.min(b.getCount(), a.getMaxStackSize() - a.getCount());
-                sa = FoodStamp.merge(sa, sb);
-                a.set(ExileFood.STAMP.get(), sa);
+                if (sa != null) {
+                    sa = FoodStamp.merge(sa, sb);
+                    a.set(ExileFood.STAMP.get(), sa);
+                }
                 if (a.has(ExileFood.TOXINS.get())) a.set(ExileFood.TOXINS.get(),
                         com.cybersicilian.exile.rules.Toxins.Load.worse(GrownWhere.load(a), GrownWhere.load(b)));
+                double load = LandContamination.load(b) * move;
                 a.grow(move);
+                LandContamination.carryBatch(a, load, move);
                 b.shrink(move);
                 if (b.isEmpty()) items.set(j, ItemStack.EMPTY);
             }
@@ -123,6 +133,8 @@ public final class FoodStacks {
         ItemStack cb = b.copyWithCount(1);
         ca.remove(ExileFood.STAMP.get());
         cb.remove(ExileFood.STAMP.get());
+        ca.remove(ContaminationRegistry.LOAD.get());   // loads pool, averaged (#2798)
+        cb.remove(ContaminationRegistry.LOAD.get());
         if (a.has(ExileFood.TOXINS.get()) && b.has(ExileFood.TOXINS.get())) {   // two tainted stacks merge; clean never takes taint
             ca.remove(ExileFood.TOXINS.get());
             cb.remove(ExileFood.TOXINS.get());

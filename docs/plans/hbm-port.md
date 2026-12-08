@@ -240,7 +240,11 @@ The fallout layer block is cosmetic and inside the scorch ring only, and rain wa
   smoker (any built on vanilla's), a campfire, a Farmer's Delight pot, the Cook's table, the crafting stump, board
   hand work and the pickling crock, the load pooled over the output stack so hot and clean food still share a slot. Eating doses radiation sickness at 0.1 per
   unit, cut by nothing. Livestock standing on hot land are slowed (amplifier 0 from 1 unit, 1 from 10, 2 from 100) and
-  a pairing fails by level/100. Numbers are drafts in exile-rules `world/Contamination`.
+  a pairing fails by level/100. Grazing builds a body load (#2798, `contamination/GrazeDose`, an attachment on the
+  animal): on hot land it comes halfway to the land's food load in half a day and never past it; off hot land it
+  halves every 4 days, reckoned lazily on the unattended clock. Its meat carries the land's load or its own, whichever
+  is more, wherever it dies. Loaded food stacks: stacks differing only by load (clean ones too) merge in the inventory
+  pass (`FoodStacks`) with the load averaged by count. Numbers are drafts in exile-rules `world/Contamination`.
 
 **Claims and multiplayer.** The pack is played multiplayer, so a nuke must not be a way to wipe a neighbour's work.
 - *Protected ground:* home claims (a bed-claimed house, [houses.md](../houses.md)), outpost deeds, town ground (NPC
