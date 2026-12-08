@@ -9662,3 +9662,42 @@ Agent defaults, 2026-12-08 (follow-up of #2798 and #2814; rules in exile-rules `
 3. **The hatch is marked only when it first opens from above.** `RisingWay.openedFromAbove()` (Exile Wilderness,
    `world/cannon`) is the call the Rising's crossing (#1576) makes; the slip leads onto the tompion's dais at the
    bore's foot (0, y −55, 9,876). Until the crossing exists, nothing calls it and no guide sells the hatch.
+
+## Depleted uranium's verb (#2763)
+
+Agent defaults, 2026-12-08 (closes the open row from HBM slice 1, call 9; `material-roles.md`, `ledger/nuclear.csv`).
+
+1. **Settled by the breeders, no new content.** Depleted uranium is U-238, and #2775/#2805 already gave it a job:
+   the U-238 breeder rod (4 steel, 2 depleted uranium) catches neutrons in an RBMK fuel column and comes out as a MOX
+   rod, and the crafted MOX rod is plutonium dust in a depleted-uranium matrix (1). PUREX hands a spent MOX rod's
+   depleted uranium back. Its verb is "fertile matrix for plutonium": the tails become and carry plutonium fuel. Real
+   chemistry: U-238 + n to U-239, beta-decaying through Np-239 to Pu-239.
+2. **Not a collision with thorium.** Both are fertile, but each breeds its own fuel: depleted uranium makes plutonium
+   (MOX) on neutrons of any speed; thorium makes U-233 (HEU-233, the runaway fuel) on slow neutrons only. The product
+   and the neutron demand differ, so the two rows name different verbs.
+3. **Plate, shielding and penetrators declined.** Shielding is lead's, casings are steel's, and penetrator rounds or
+   dense armour would add items for a byproduct that now has a sink. Rule 11 (every material its own role) is met
+   with what exists (lean).
+
+## Counted wants at every single-input station (#2818)
+
+Agent defaults, 2026-12-08 (follow-up of #2813).
+
+1. **Crank stations want what their bed holds.** The crank sawmill, stamp mill, stone saw and drawing bench name their
+   rung's `batch` (64) through `Step.Load.batchOf`; the stone saw's sand its slot (16). One haul fills the machine.
+2. **One-place hand stations want an armload.** The sawhorse, spalling stone, rocker box, bench vise and mason table
+   work one piece at a time (rung batch 1), but their in crate is stocked `Step.Load.ARMLOAD` (16, a quarter stack) a
+   haul, so a trip feeds a stretch of work. One constant, not a per-station figure, since the hand rungs differ only
+   by strokes.
+3. **Furnaces want their room.** The blast furnace's ore wants its charge room left; its fuel the fuel room over the
+   first blast fuel's energy. The crucible wants its room in pieces of what it melts (raw copper when empty). Kiln
+   fuel wants `FireRules.kilnLoad`: the kindling it lacks once its energy is met, else enough of the ghost fuel to meet
+   the firing's need.
+4. **Single-trip buckets stay single.** Water buckets (stone saw, salt pan) and the mould's molten ladle stay one a
+   trip: they don't stack, and the hauler takes one stack a trip.
+5. **The fetch ghost carries its count.** `Cue.show(player, pos, ghost, count)` keeps the count, and the ghost draws it
+   at its lower right as a slot does; the hauler's ghost shows what it brings, a stack at most. Other ghosts stay at
+   one and draw no number.
+6. **`StockpileService.take` already gathers a count across stacks.** One call takes from every matching stockpile
+   cell and container slot until the count or one max stack is met, of the first match's kind (same item and
+   components). No change; a mixed want (bowls and pots for one kiln) still comes a kind a trip.
