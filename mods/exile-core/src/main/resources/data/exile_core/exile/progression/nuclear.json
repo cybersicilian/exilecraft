@@ -99,6 +99,27 @@
       "change": "hide"
     },
     {
+      "id": "hbm:rbmk_fuel_heu233",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:rbmk_fuel_th232",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:rbmk_fuel_u238",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
       "id": "hbm:rbmk_gauge",
       "act": 8,
       "change": "keep",
