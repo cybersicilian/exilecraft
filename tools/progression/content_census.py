@@ -20,6 +20,7 @@ import yardstick  # noqa: E402
 
 ROOT, OUT, ACTS = yardstick.ROOT, yardstick.OUT, yardstick.ACTS
 PREFABS = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/data/exile_tinkers/exile_tinkers/prefab_plans")
+ROSTER = os.path.join(OUT, "roster.json")
 
 
 def bestiary():
@@ -40,7 +41,21 @@ def span(page):
     return range(first, last + 1) if first is not None else range(0)
 
 
+def planned(pages):
+    """Roster forms (roster.json, #2487) with no bestiary page yet, by act: designed, not met."""
+    by_act = collections.defaultdict(list)
+    if not os.path.exists(ROSTER):
+        return by_act
+    for fam in json.load(open(ROSTER, encoding="utf-8"))["families"]:
+        for form in fam["forms"]:
+            if f"exile_frontier:{form['id']}" not in pages:
+                for act in span(form):
+                    by_act[act].append(form)
+    return by_act
+
+
 def mobs(pages, targets):
+    plan = planned(pages)
     hostile, bosses, total = collections.defaultdict(list), collections.Counter(), 0
     for entity, page in sorted(pages.items()):
         if page.get("kind") in targets["hostile_kinds"]:
@@ -59,6 +74,7 @@ def mobs(pages, targets):
                      "spanning": sum(1 for p in here if len(span(p)) > 1), "bosses": bosses.get(act, 0),
                      "roles": dict(roles), "missing_roles": [r for r in targets["hostile_roles"] if r not in roles],
                      "native": sum(n for ns, n in sources.items() if ns.startswith("exile")),
+                     "planned": len(plan.get(act, [])), "planned_roles": sorted({f["role"] for f in plan.get(act, [])}),
                      "sources": dict(sources.most_common(5))})
     return rows, total
 
@@ -159,13 +175,14 @@ def table(data):
              f"{', '.join(tot['form_droughts_too_long']) or 'none'}.", "",
              f"## Hostile mobs met in each act (floor {t['hostile_presence_per_act']}, every role)", "",
              "A mob counts in every act it spans. Few pages carry a span yet (\"acts\": [first, last]); place-first levels",
-             "(#2474) will give most of them one.", "",
-             "| Act | Met here | Short | Spanning | Ours | Bosses | Roles missing | Biggest sources |",
-             "|---|---|---|---|---|---|---|---|"]
+             "(#2474) will give most of them one. Planned counts our roster forms not built yet ([roster.json](roster.json),",
+             "#2487); they are not met and do not cut Short.", "",
+             "| Act | Met here | Short | Spanning | Ours | Planned | Bosses | Roles missing | Biggest sources |",
+             "|---|---|---|---|---|---|---|---|---|"]
     for r in data["mobs"]:
         missing = ", ".join(r["missing_roles"]) if "unrecorded" not in r["roles"] else "not recorded yet"
         src = ", ".join(f"{k} {v}" for k, v in r["sources"].items()) or "none"
-        lines.append(f"| {r['act']} | {r['hostile']} | {r['short']} | {r['spanning']} | {r['native']} | {r['bosses']} | {missing} | {src} |")
+        lines.append(f"| {r['act']} | {r['hostile']} | {r['short']} | {r['spanning']} | {r['native']} | {r['planned']} | {r['bosses']} | {missing} | {src} |")
     want = t["artefacts_per_archetype_per_act"]
     lines += ["", f"## Weapons and armour (target: {t['weapon_materials_per_act']} new weapon and "
               f"{t['armour_materials_per_act']} new armour material an act on the road; {want} Artefacts per archetype)", "",
