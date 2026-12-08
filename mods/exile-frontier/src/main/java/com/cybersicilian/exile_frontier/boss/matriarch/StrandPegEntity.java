@@ -26,7 +26,8 @@ import org.joml.Vector3f;
  * crystal post of its own, holding one end of a strand. It takes {@link #SHARE} of her max health to snap (from anyone
  * but her: her own shards and the world's fire don't touch it), cracking in three stages on the way; snapped, its
  * strand falls with a twang, the strand's other peg comes out of the wall, and if she was on that strand she is Dropped.
- * The low peg of each strand draws it, from itself round the knot to the high peg.
+ * The low peg of each strand draws it, from itself round the knot to the high peg, and the web's silk on its side of
+ * the hub (client {@code WebSilk}).
  */
 public class StrandPegEntity extends Entity {
     /** Her own particles (boss_particles/splinter_matriarch.json). */
@@ -54,6 +55,8 @@ public class StrandPegEntity extends Entity {
             EntityDataSerializers.VECTOR3);
     private static final EntityDataAccessor<Vector3f> FAR = SynchedEntityData.defineId(StrandPegEntity.class,
             EntityDataSerializers.VECTOR3);
+    private static final EntityDataAccessor<Vector3f> HUB = SynchedEntityData.defineId(StrandPegEntity.class,
+            EntityDataSerializers.VECTOR3);
 
     private @Nullable UUID owner;
     private int strand = -1;
@@ -73,6 +76,7 @@ public class StrandPegEntity extends Entity {
         this.strand = strand;
         Vec3 centre = owner.web().centre();
         hollow = centre == null ? owner.position() : centre;
+        entityData.set(HUB, hollow.add(0, MatriarchWeb.KNOT_HEIGHT, 0).toVector3f());
         entityData.set(FACING, facing);
         entityData.set(POST, post);
         entityData.set(DRAWS, knot != null && far != null);
@@ -90,6 +94,7 @@ public class StrandPegEntity extends Entity {
         builder.define(DRAWS, false);
         builder.define(KNOT, new Vector3f());
         builder.define(FAR, new Vector3f());
+        builder.define(HUB, new Vector3f());
     }
 
     /** How cracked it is, 0 whole to {@link #STAGES} about to snap. */
@@ -119,6 +124,11 @@ public class StrandPegEntity extends Entity {
 
     public Vec3 far() {
         return new Vec3(entityData.get(FAR));
+    }
+
+    /** The middle of the web's hub ring, which every strand's knot point circles: the pegs of one web share it. */
+    public Vec3 hub() {
+        return new Vec3(entityData.get(HUB));
     }
 
     /** The middle of its box, where its strand is tied. */
@@ -219,7 +229,8 @@ public class StrandPegEntity extends Entity {
     public AABB getBoundingBoxForCulling() {
         AABB box = super.getBoundingBoxForCulling();
         if (!draws()) return box;
-        return box.minmax(new AABB(knot(), far()).inflate(0.2));
+        // Its silk runs out to the spiral between its arms and the next ones round, anywhere over the hollow.
+        return box.minmax(new AABB(knot(), far()).inflate(0.2)).minmax(new AABB(hub(), hub()).inflate(16.0, 8.0, 16.0));
     }
 
     @Override
@@ -234,6 +245,10 @@ public class StrandPegEntity extends Entity {
         entityData.set(DRAWS, tag.getBoolean("Draws"));
         entityData.set(KNOT, new Vector3f(tag.getFloat("KnotX"), tag.getFloat("KnotY"), tag.getFloat("KnotZ")));
         entityData.set(FAR, new Vector3f(tag.getFloat("FarX"), tag.getFloat("FarY"), tag.getFloat("FarZ")));
+        // A peg saved before the hub was kept takes the hollow's middle at the knot's height.
+        entityData.set(HUB, tag.contains("HubX")
+                ? new Vector3f(tag.getFloat("HubX"), tag.getFloat("HubY"), tag.getFloat("HubZ"))
+                : hollow.add(0, MatriarchWeb.KNOT_HEIGHT, 0).toVector3f());
     }
 
     @Override
@@ -255,5 +270,9 @@ public class StrandPegEntity extends Entity {
         tag.putFloat("FarX", far.x);
         tag.putFloat("FarY", far.y);
         tag.putFloat("FarZ", far.z);
+        Vector3f hub = entityData.get(HUB);
+        tag.putFloat("HubX", hub.x);
+        tag.putFloat("HubY", hub.y);
+        tag.putFloat("HubZ", hub.z);
     }
 }

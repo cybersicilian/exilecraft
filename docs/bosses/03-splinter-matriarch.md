@@ -25,7 +25,9 @@ the hum is loudest. Break enough hearts and the lines go slack, and she comes do
 - **The web.** Six strands, each a straight chord across the bowl from a low peg (wall above the +4 terrace, 2 to 3
   blocks up) to a high peg on the far wall (above the +8 terrace), 6 to 12 blocks above the floor. The strands pass
   around a hub ring 3 blocks across at the centre, 9 blocks up: the knot. Every peg is reachable in melee from a
-  terrace and by any ranged attack from the floor.
+  terrace and by any ranged attack from the floor. It is drawn as an orb web (Ian, 2026-12-07: "should look more like
+  a web"): the strands are its twelve spokes, with a hub of fine rings at the knot and a sagging capture spiral from
+  spoke to spoke out to near the pegs. A snapped strand takes its spokes and the spiral across them, so tears show.
 - **Arena rule.** Damage from a player more than 20 blocks from the hollow's centre does nothing (a dull clink and
   a grey spark, so the rule is learned at once). She moves only on her web graph (strands, walls, floor), so she
   can't be dragged, and the leash is the bowl itself.
@@ -110,7 +112,8 @@ side view, standing                        hanging from a strand
   health, three crack stages, drawn as an amethyst cluster chipping down to a small bud); the low peg draws the strand.
 - **Classes:** `boss/matriarch/` `SplinterMatriarchEntity` (modes ARRIVE, RIDE, DROP, FLOOR, DROPPED, CLIMB),
   `MatriarchRider` (crawl, knot, climb), `MatriarchAttacks`, `MatriarchWeb`, `StrandPegEntity`, `MatriarchShard`;
-  client `SplinterMatriarchGeoModel`, `StrandPegRenderer`. GameTests in `MatriarchGameTest`.
+  client `SplinterMatriarchGeoModel`, `StrandPegRenderer`, `WebSilk` (spokes, hub, spiral; each low peg draws its
+  share, in one leash strip). GameTests in `MatriarchGameTest`.
 
 Walls and strikes (2026-12-03, Ian's abilities: climbing, a jump, venom, web, eggs):
 
