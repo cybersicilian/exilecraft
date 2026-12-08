@@ -235,6 +235,7 @@ ran. Each change below is a leftover named on an issue, with the cost it was fil
 | Sable's physics block properties written once per data read, not once per level loaded | ~20 identical 0.3-0.5 s passes at world load (#2261 item 13) | Exile Compat `SABLE_BLOCK_PROPERTIES_ONCE` |
 | Client Curios lookups by a stateless predicate go through Curios' per-tick cache | every slot walked per call, several times a frame, from Goety, Botania, CelesTech (#2261 item 14, #1394) | Exile Compat `CURIOS_PREDICATE_KEY_CACHE`, `CuriosPredicateKeys` |
 | Wire bundles keep a `BlockCapabilityCache` per own face and per network end | two uncached capability lookups per transfer (#2261 item 4, first half) | exile-core `WireEnergy` |
+| Monster Expansion's 29 long sounds (boss themes and the like) streamed: `stream` moved from the event, where Minecraft ignores it, onto each sound entry | each loaded fully decoded into sound memory at resource load | `monsterexpansion/sounds.json` (its misplaced `attenuation_distance` is #2724) |
 
 The Incendium override changes one thing: an entity summoned by a mob's init is first checked on the next tick instead
 of later in the same tick. Diff Incendium's `clocks/main.mcfunction` against ours on every Incendium update.
