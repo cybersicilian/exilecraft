@@ -71,14 +71,15 @@ Generated per world by the Founding Record, within these fixed lines:
   the wood for him: Grove of Einhar** (`record_einhar_buried`, canon on a fixed day). His tally's last page leaves the
   near cant uncut, since "whoever comes out will want rods and fibre" ([../grove-of-einhar.md](../grove-of-einhar.md)).
 - **Winter of year 60: the last of the order go down into the Foundry and seal the doors behind them**
-  (`record_foundry_sealed`, the Record's last line).
+  (`record_foundry_sealed`, the Record's last line). The seal stands one season before the Wake; how the Foundry
+  sank and where the Descent goes are in [foundry.md](foundry.md) § Canon.
 
 What the world shows from these years without the Chronicle saying it (each revealed by its act):
 
 | When | What | Revealed |
 | --- | --- | --- |
 | Years 1 to 60 | The Dissonance: the ground goes sour where the Hollow Star pulls hardest | Act 2 |
-| Years 1 to 60 | The order's three answers: heat that isn't Resonance (the Foundry, cut down to the Nether); silence (the deep city goes deaf and sets the Warden); a seal on the sky (the End, with the Dragon to keep it) | Acts 5, 6, 8 (story proposal, [#533](https://github.com/cybersicilian/exilecraft/issues/533)) |
+| Years 1 to 60 | The order's three answers: heat that isn't Resonance (the Foundry, sunk and its furnaces cut down through the Undergarden to the Nether); silence (the deep city goes deaf and sets the Warden); a seal on the sky (the End, with the Dragon to keep it) | Acts 5, 6, 8 (story proposal, [#533](https://github.com/cybersicilian/exilecraft/issues/533)) |
 | Years 1 to 60 | The Hollowed: settlers who lived through the Starfall and the drought after it. Their creed says the stars were stolen and the Hollow Star is only taking them back. They keep Hearthwatch as **the Taking** | Acts 1 to 7 |
 | Years 1 to 60 | **The colliers go below.** Kaplan, Einhar's lieutenant and their master, takes them down after the heat, under the Nether to the Core ([../bosses/23-kaplan.md](../bosses/23-kaplan.md)) | Act 10 (Kaplan's Keep) |
 | Autumn of year 59 | **Einhar's grave is empty** (Ian, 2026-12-03). The woodward goes below after his colliers, and Kaplan serves him still. The burial line is what the order wrote | Act 10 (Kaplan's Keep) |

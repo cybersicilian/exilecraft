@@ -43,7 +43,7 @@ one side (DESIGN-CALLS bosses 12).
 The old crew built the Keeper to work the great floor when the furnaces were too hot for people: it carried the
 crucible, poured, cast and kept the ledgers square. It was cast itself, in one pour from its own pattern, and it
 still wears the marks: the parting line where the mould's halves met, the snapped sprue on its crown. It copies
-what it is shown, as a caster does. When the Foundry sank it kept working, because nobody told it to stop. It holds
+what it is shown, as a caster does. When the order sank the Foundry it kept working, because nobody told it to stop (canon: [../lore/foundry.md](../lore/foundry.md)). It holds
 the Archivist to his books and the stair to its seal. Cast iron does one thing badly: go from white heat to cold
 water all at once. The crew knew that, and they hung the sluices.
 

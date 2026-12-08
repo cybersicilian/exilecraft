@@ -73,7 +73,8 @@ the order's old coppice; Frontier builds Einhar's Oak and grave, his lodge, the 
 the Wake Road with the Foundry ([grove-of-einhar.md](grove-of-einhar.md)).
 Where you can't walk from that door to the land, Frontier builds a stair to the surface, up or down (`WakeStair`; Ian,
 2026-12-02).
-The Nether landing under the Foundry is built a few seconds after first start, once its chunks have generated under
+The Descent's landing under the Foundry, in the Undergarden (`foundry/Below`; the Foundry's lore is
+[lore/foundry.md](lore/foundry.md) § Canon), is built a few seconds after first start, once its chunks have generated under
 a ticket, never on the start-up tick (#424).
 
 **Biomes.** Terralith over Tectonic, plus Frontier's three, the redwood grove, and Wilderness's three Wake biomes
@@ -483,8 +484,8 @@ follow the same palette.
 Ian, 2026-12-02, of a tavern loft railed with open spruce trapdoors: "Motifs like this in all structures should use
 actual decorative blocks. Trapdoors, rails, etc. which are frequently used for alternate aesthetic purposes - should be
 reconfigured to the decorative blocks." Every structure piece, from any mod and from ours, is rewritten as it is placed:
-after its own processors, before its blocks are set (#1864; `StructureMotifsMixin` on `StructureTemplate.processBlockInfos`,
-Exile Wilderness `world/motif/`). No template is edited. This is #602's step 3 ("swap by processor") for the motifs; plain
+after its own processors, before its blocks are set (#1864; a stage of Exile Core's `PieceStages` on `StructureTemplate.processBlockInfos`
+since #1869, Exile Wilderness `world/motif/`). No template is edited. This is #602's step 3 ("swap by processor") for the motifs; plain
 one-for-one swaps by mod stay with #602.
 
 | Motif (`id`) | What the builder placed | What stands instead | Hits (2026-12-02 scan) |
@@ -505,9 +506,11 @@ one-for-one swaps by mod stay with #602.
   hidden. A modded wood uses Every Compat's copy (`everycomp:hc/{ns}/{wood}_table`, `mws` for Macaw's Stairs, `mcw`
   for Windows). A wood with no such piece (iron and copper trapdoors, a wood Every Compat skips) keeps its trapdoor:
   `WoodPieces` (Exile Core `world/decor/`) only answers with blocks the registry holds.
-- **How it reads a piece.** `PieceView` holds the piece's blocks in world facing and turns each rewrite back to
-  template facing, so a block that does not rotate itself (a balcony's sides, a table's shape) still stands right in a
-  rotated or mirrored piece. Motifs keep no state, so every chunk of a large piece gets the same answer. Only pieces
+- **How it reads a piece.** `PieceView` (Exile Core `world/structure/`) holds the piece's blocks in world facing and
+  turns each rewrite back to template facing, so a block that does not rotate itself (a balcony's sides, a table's
+  shape) still stands right in a rotated or mirrored piece. It is the one view of a piece: Exile Core's structure
+  rewrites and then the motifs run over it as stages (`PieceStages`, one mixin), and the piece is written once at the
+  end (#1869). Motifs keep no state, so every chunk of a large piece gets the same answer. Only pieces
   placed into a world are rewritten (world generation, `/place`, a structure block): a Create schematic or a Ponder
   scene keeps the player's own blocks.
 - **A motif can't crash world generation.** If one throws, the piece keeps its own mod's blocks and the error is
@@ -555,7 +558,7 @@ is the order the story is learned:
 | Along the pylon lines (Acts 0 to 1) | Pylons get less ruined as they near the centre; survey posts with charts that mark the line | The old order ran a network, and it all led to one place |
 | Tuning towers and the first craters (Act 1) | Broken bell frames; a fresh crater after the Tolling Ring falls, with a survey post that saw an old one | Why bells, why stars, what Resonance is |
 | Verdigris ruins and workshops (Acts 2 to 3) | Gearwork seized mid-task, tools laid down, a workshop log stopping mid-sentence | The order didn't fall in battle; their machines failed them |
-| The Sunken Foundry (Act 4) | The order's last great work, sunk on purpose, its furnaces cut into the Nether | What they were reaching for, and what they were hiding from |
+| The Sunken Foundry (Act 4) | The order's last great work, sunk on purpose, its furnaces cut down through the Undergarden into the Nether ([lore/foundry.md](lore/foundry.md)) | What they were reaching for, and what they were hiding from |
 | The deep and the Nether (Acts 5 to 7) | Sealed vaults with archive shelves; fortress altars | The Hollow Star, named for the first time |
 
 Environmental details follow the lore voice rule: nothing is mysterious for its own sake, and every detail could be

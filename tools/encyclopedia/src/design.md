@@ -226,7 +226,7 @@ What each act gives you. Level bands are Exile Core monster levels (and the item
 | 1 The Tolling Ring | Cracked Tuning Fork, at night | Create brass tier, the smeltery's first casts | Starfall craters | Iron, zinc, tin, Starglass | 5–12 |
 | 2 Splinter Matriarch | Three Discord Hearts broken | The Harmonizer (purifier), Shardglass parts | The Dissonance, purified | Shardglass, lead | 12–20 |
 | 3 Mossback Engine | The shrine's heart repaired with Create parts | First electricity (Crafts and Additions), first multiblocks | Verdigris Wilds shrines | Verdigris, bronze | 20–28 |
-| 4 Foundry Keeper | The bound Archivist, in the Sunken Foundry | Tinkers foundry and alloying, the forging step's quench | The Descent, the only way into the Nether; below the deep mine, the Undergarden (its portal of deepslate bricks lit with a steel Catalyst; its catacombs and the Forgotten Guardian, whose forgotten ingot is its core, are Act 5) | Nether metals | 28–36 |
+| 4 Foundry Keeper | The bound Archivist, in the Sunken Foundry | Tinkers foundry and alloying, the forging step's quench | The Descent, the way down to the Undergarden and the Nether under it; below the deep mine, the Undergarden (its portal of deepslate bricks lit with a steel Catalyst; its catacombs and the Forgotten Guardian, whose forgotten ingot is its core, are Act 5) | Nether metals | 28–36 |
 | 5 Overworld bosses | Their own structures | Mid-tier Tinkers materials from their cores | The reworked Nether | Cobalt, Nether alloys | 36–45 |
 | 6 The Warden | A Sculk Tuning Bell, in an Ancient City | Echo resonators: Apotheosis enchanting tiers, Ars Nouveau | The deep Deep Dark, and past the Warden the Otherside (Deeper and Darker: its portal in the Ancient City opens with the Heart of the Deep, the Warden's drop) | Echo-bearing ores | 45–55 |
 | 7 The Wither | The Nether fortress altar | AE2, Oritech power, the first infinite sources | Nether fortresses, wide open | Nether Star alloys | 55–65 |
@@ -390,7 +390,7 @@ Each removal has a replacement that fits the rest of the pack, so nothing leaves
 | Infinite water and lava sources | Finite fluids, wells and pumps | See "Finite world" below. |
 | Free automated farms | Farms that need soil, feed, space and upkeep | See "Finite world" below. |
 | A full inventory from the start | An inventory that grows with the acts | See "Inventory" below. |
-| Nether portals | The Descent under the Sunken Foundry | As the plan says. |
+| Nether portals | The Descent under the Sunken Foundry, through the Undergarden | As the plan says; the Descent lands in the Undergarden (`docs/globe.md`). |
 | Chunk loaders (Mekanism's anchor upgrade, FTB Chunks force-loading, any Create chunk-loading addon) | Towns and Outpost Deeds, paid for by the economy | The villages thread owns it. A town keeps its area loaded by tier; a Scribe's Outpost Deed binds a remote chunk for daily coin upkeep. Unlocks once a town reaches village tier with a Scribe (about Act 2). |
 
 ### Storage
