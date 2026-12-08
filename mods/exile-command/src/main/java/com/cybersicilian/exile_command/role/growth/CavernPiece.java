@@ -1,19 +1,16 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import java.util.List;
-import java.util.OptionalInt;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -24,7 +21,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  * The hollow of a cavern settlement (#2661, docs/cavern-towns.md § The site): the chamber its buildings stand in, and
  * its mouth, a spiral stair cut up from the chamber to the open ground over it (the path network ends there, so roads
  * and the map treat the mouth as the town's gate). The chamber takes a cave where the deepslate has one at a fitting
- * depth and widens it round the buildings; where there is none it cuts one. Water and lava at its walls are sealed with
+ * depth ({@link CavernSite} finds and scores it) and widens it round the buildings. Water and lava at its walls are sealed with
  * stone so nothing floods it. Both lay their share chunk by chunk, before the buildings.
  */
 public final class CavernPiece extends StructurePiece {
@@ -48,12 +45,15 @@ public final class CavernPiece extends StructurePiece {
     final Kind kind;
     /** The chamber's floor (the first open block), and for the mouth the first open block over the ground above. */
     final int floor, top;
+    /** The site's score ({@link CavernSite.Score#marks}). */
+    final int marks;
 
-    private CavernPiece(Kind kind, BoundingBox box, int floor, int top) {
+    CavernPiece(Kind kind, BoundingBox box, int floor, int top, int marks) {
         super(Settlements.CAVERN.get(), 0, box);
         this.kind = kind;
         this.floor = floor;
         this.top = top;
+        this.marks = marks;
     }
 
     public CavernPiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
@@ -67,6 +67,7 @@ public final class CavernPiece extends StructurePiece {
         this.kind = k;
         this.floor = tag.getInt("floor");
         this.top = tag.getInt("top");
+        this.marks = tag.getInt("marks");
     }
 
     @Override
@@ -74,26 +75,16 @@ public final class CavernPiece extends StructurePiece {
         tag.putString("kind", kind.name());
         tag.putInt("floor", floor);
         tag.putInt("top", top);
+        tag.putInt("marks", marks);
     }
 
     /**
-     * The floor a cavern town at this column stands on: the first cave floor going down through the deepslate band
-     * ({@link #HIGHEST} to {@link #LOWEST}, with {@link #ROOF} of rock over it), or, with no cave there, a depth the seed
-     * picks in the band. Empty where the band does not fit under the ground.
+     * The chamber round these buildings (their footprints, the margin, air over the tallest), widened to at least
+     * {@code span} across ({@link CavernSite#span}: a hamlet's ~40), and its mouth. {@code marks} is the site's score
+     * ({@link CavernSite.Score#marks}), kept on the chamber for the founding.
      */
-    static OptionalInt floor(ChunkGenerator gen, int x, int z, LevelHeightAccessor height, RandomState noise, int ground, long seed) {
-        int lo = Math.max(height.getMinBuildHeight() + 8, LOWEST), hi = Math.min(HIGHEST, ground - ROOF);
-        if (hi < lo) return OptionalInt.empty();
-        NoiseColumn column = gen.getBaseColumn(x, z, height, noise);
-        for (int y = hi; y >= lo; y--) {
-            BlockState at = column.getBlock(y), under = column.getBlock(y - 1);
-            if (at.isAir() && !under.isAir() && under.getFluidState().isEmpty()) return OptionalInt.of(y);
-        }
-        return OptionalInt.of(lo + (int) Math.floorMod(seed, (long) (hi - lo + 1)));
-    }
-
-    /** The chamber round these buildings (their footprints, the margin, air over the tallest), and its mouth. */
-    static List<CavernPiece> hollow(List<SettlementPiece> buildings, int floor, ChunkGenerator gen, LevelHeightAccessor height, RandomState noise) {
+    static List<CavernPiece> hollow(List<SettlementPiece> buildings, int floor, int span, int marks, ChunkGenerator gen,
+                                    LevelHeightAccessor height, RandomState noise) {
         int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE, tall = 0;
         for (SettlementPiece b : buildings) {
             BoundingBox box = b.getBoundingBox();
@@ -104,12 +95,25 @@ public final class CavernPiece extends StructurePiece {
             tall = Math.max(tall, b.size.getY());
         }
         // The chamber with its shell: a block of floor under it and a block of wall and roof round it.
-        BoundingBox chamber = new BoundingBox(minX - MARGIN - 1, floor - 1, minZ - MARGIN - 1,
-                maxX + MARGIN + 1, floor + tall + CLEAR + 1, maxZ + MARGIN + 1);
+        int[] wx = widen(minX - MARGIN - 1, maxX + MARGIN + 1, span), wz = widen(minZ - MARGIN - 1, maxZ + MARGIN + 1, span);
+        BoundingBox chamber = new BoundingBox(wx[0], floor - 1, wz[0], wx[1], floor + tall + CLEAR + 1, wz[1]);
         int cx = chamber.minX() - 1, cz = (chamber.minZ() + chamber.maxZ()) / 2;
         int top = gen.getFirstOccupiedHeight(cx, cz, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, height, noise) + 1;
         BoundingBox mouth = new BoundingBox(cx - 2, floor, cz - 2, cx + 2, Math.max(top, floor) + 1, cz + 2);
-        return List.of(new CavernPiece(Kind.CHAMBER, chamber, floor, top), new CavernPiece(Kind.MOUTH, mouth, floor, top));
+        return List.of(new CavernPiece(Kind.CHAMBER, chamber, floor, top, marks), new CavernPiece(Kind.MOUTH, mouth, floor, top, marks));
+    }
+
+    /** {@code lo}..{@code hi} grown evenly about its middle to at least {@code span} blocks. */
+    static int[] widen(int lo, int hi, int span) {
+        if (hi - lo + 1 >= span) return new int[] {lo, hi};
+        int from = (lo + hi) / 2 - span / 2;
+        return new int[] {from, from + span - 1};
+    }
+
+    /** Where the path network ends (#2661): the ground just outside the stair's shaft, so no path is laid into it. */
+    BlockPos gate() {
+        BoundingBox b = getBoundingBox();
+        return new BlockPos(b.minX() - 1, top, b.minZ() + 2);
     }
 
     @Override

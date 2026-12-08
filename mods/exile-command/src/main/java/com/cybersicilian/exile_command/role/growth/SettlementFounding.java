@@ -30,7 +30,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * finished site of its blueprint and the town's layout as the settlement's, so growth goes on from what stands
  * ({@link TownGrowth}), and settlers come for its beds: one per bed up to its size's cap, the first ones taking the
  * trades its buildings house, each starting at a bed (Commons places one it cannot set at the town's centre). Each
- * start is founded once ({@link TownBuilds#found}). Without Commons nothing is founded and the buildings stand empty.
+ * start is founded once ({@link TownBuilds#found}). A cavern start records its mouth and site score on the town, and is
+ * refused where its hall is inside another town's column (#2661). Without Commons nothing is founded and the buildings
+ * stand empty.
  */
 @EventBusSubscriber(modid = ExileCommand.MODID)
 public final class SettlementFounding {
@@ -74,12 +76,22 @@ public final class SettlementFounding {
         TownBuilds book = TownBuilds.get(level);
         if (!ModList.get().isLoaded("exile_commons") || !book.found(chunk)) return;
         List<SettlementPiece> pieces = new ArrayList<>();
-        for (StructurePiece p : start.getPieces()) if (p instanceof SettlementPiece sp) pieces.add(sp);
+        CavernPiece mouth = null;
+        for (StructurePiece p : start.getPieces()) {
+            if (p instanceof SettlementPiece sp) pieces.add(sp);
+            else if (p instanceof CavernPiece cp && cp.kind == CavernPiece.Kind.MOUTH) mouth = cp;
+        }
         if (pieces.isEmpty()) return;
         SettlementPiece first = pieces.get(0);
         BlockPos hall = first.middle();
-        UUID id = CommonsTowns.townFor(level, hall);
-        TownBuilds.Town town = book.town(id);
+        // A cavern holdout under another town's column is refused and stands empty (#2661, TownGround).
+        Optional<UUID> id = CommonsTowns.townFor(level, hall, mouth != null);
+        if (id.isEmpty()) return;
+        TownBuilds.Town town = book.town(id.get());
+        if (mouth != null) {
+            town.mouth = mouth.gate();
+            town.cavernSite = mouth.marks;
+        }
         if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);
         if (town.size == null || first.settlement.ordinal() > town.size.ordinal()) town.size = first.settlement;   // the road tree (#2699)
         book.setDirty();

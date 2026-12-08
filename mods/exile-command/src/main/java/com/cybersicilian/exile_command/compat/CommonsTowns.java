@@ -92,19 +92,26 @@ public final class CommonsTowns {
     }
 
     /**
-     * The town a settlement laid out at generation belongs to (#131): the town already standing within a town's reach
-     * of {@code hall} (a steading beside a hamlet joins it), else a new one founded there, named by the place
-     * ({@code PlaceNamer}, as converted villages are). Its id.
+     * The town a settlement laid out at generation belongs to (#131): the town whose column {@code hall} stands in
+     * ({@code TownGround}: the surface over a cavern town is its ground), else the one within a town's reach (a steading
+     * beside a hamlet joins it), else a new one founded there, named by the place ({@code PlaceNamer}, as converted
+     * villages are). A {@code cavern} settlement in another town's column is refused (empty; #2661), so two towns never
+     * claim one column.
      */
-    public static UUID townFor(ServerLevel level, BlockPos hall) {
+    public static java.util.Optional<UUID> townFor(ServerLevel level, BlockPos hall, boolean cavern) {
         SettlementData data = SettlementData.get(level.getServer());
-        return data.nearest(level, hall, SettlementData.TOWN_RADIUS).map(t -> t.settlement.id).orElseGet(() -> {
+        java.util.Optional<SettlementData.Town> column = data.townAt(level, hall);
+        if (cavern && column.isPresent()) {
+            LOG.info("Cavern settlement at {} refused: inside the column of {}", hall.toShortString(), column.get().settlement.name);
+            return java.util.Optional.empty();
+        }
+        return java.util.Optional.of(column.or(() -> data.nearest(level, hall, SettlementData.TOWN_RADIUS)).map(t -> t.settlement.id).orElseGet(() -> {
             List<String> taken = new ArrayList<>();
             data.towns().forEach(t -> taken.add(t.settlement.name));
             String name = com.cybersicilian.exile_commons.town.PlaceNamer.name(level, hall, taken);
             LOG.info("Settlement founded at {}: the town of {}", hall.toShortString(), name);
             return data.found(level, hall, name).settlement.id;
-        });
+        }));
     }
 
     /** A settler of {@code profession} (null: none yet) dressed as {@code village}, joining the town nearest {@code at}. */

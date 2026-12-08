@@ -80,6 +80,9 @@ public final class TownBuilds extends SavedData {
         @Nullable public ResourceLocation layout;
         /** The largest settlement founded into it at generation (#2699); null for a town that was never one. */
         @Nullable public Settlements.Size size;
+        /** A cavern town's mouth, where its paths end, and its site's score ({@link CavernSite.Score#marks}); #2661. */
+        @Nullable public BlockPos mouth;
+        public int cavernSite;
         public final VillageGrowth.State growth = new VillageGrowth.State();
         public final Map<String, Site> sites = new LinkedHashMap<>();
         public final Map<String, Work> works = new LinkedHashMap<>();
@@ -161,6 +164,8 @@ public final class TownBuilds extends SavedData {
             c.putUUID("id", id);
             if (t.layout != null) c.putString("layout", t.layout.toString());
             if (t.size != null) c.putString("size", t.size.getSerializedName());
+            if (t.mouth != null) c.putLong("mouth", t.mouth.asLong());
+            if (t.cavernSite != 0) c.putInt("cavern_site", t.cavernSite);
             c.putInt("next", t.nextId);
             c.put("growth", saveGrowth(t.growth));
             ListTag sites = new ListTag();
@@ -204,6 +209,8 @@ public final class TownBuilds extends SavedData {
             Town t = b.town(c.getUUID("id"));
             if (c.contains("layout")) t.layout = ResourceLocation.tryParse(c.getString("layout"));
             if (c.contains("size")) t.size = Settlements.Size.CODEC.byName(c.getString("size"), null);
+            if (c.contains("mouth")) t.mouth = BlockPos.of(c.getLong("mouth"));
+            t.cavernSite = c.getInt("cavern_site");
             t.nextId = c.getInt("next");
             loadGrowth(t.growth, c.getCompound("growth"));
             for (Tag st : c.getList("sites", Tag.TAG_COMPOUND)) {

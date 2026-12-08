@@ -26,7 +26,8 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  * nearest the Foundry (the map's centre), so each hamlet and steading feeds toward its hub and each hub toward the next
  * hub in. Commons opens a link along every feed whatever the distance; it stays a worn footpath until both ends could
  * lay a road (a hamlet grows to a village), and between hubs it is paved and charted. Towns that were never generated
- * settlements (converted villages, player towns) are left out, as are worlds or dimensions with no hub yet. Only
+ * settlements (converted villages, player towns) are left out, as are worlds or dimensions with no hub yet. A cavern
+ * town's roads end at its mouth ({@code RoadWorks.gate}, #2661). Only
  * called once {@code ModList} says Commons is loaded.
  */
 public final class SettlementHubs {
@@ -36,6 +37,12 @@ public final class SettlementHubs {
         TownLinks.hubs = data -> {
             MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
             return server == null ? List.of() : groups(server, data);
+        };
+        // A cavern town's paths end at its mouth, its gate on the ground (#2661).
+        com.cybersicilian.exile_commons.world.RoadWorks.gate = t -> {
+            MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+            TownBuilds book = server == null ? null : book(server, t.dimension);
+            return book == null ? t.center : book.existing(t.settlement.id).map(b -> b.mouth).orElse(t.center);
         };
     }
 

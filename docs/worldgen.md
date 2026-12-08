@@ -674,8 +674,11 @@ chamber is cut round them (3 blocks of open floor round the footprints, 3 of air
 floor, walls and roof sealed where water or lava would come in, lanterns round the edge), and a spiral stair round a
 polished deepslate post climbs from the chamber's west side to the ground, a lantern on top: the mouth. Cavern
 steadings stand from the Settling ring out on a 640-block grid, cavern hamlets from the Frontier out on 2,048; no
-overworld cavern hubs (the Undergarden's are #2662). Not yet: scoring water, a crossing and a delve-ruin for the site,
-and the deep peoples (both #2661).
+overworld cavern hubs (the Undergarden's are #2662). The site is scored (`CavernSite`, 2026-12-08): water, a crossing
+(three passages meeting or a spannable chasm) and shelter (a mineshaft, ancient city, trial chamber or cave ruin near),
+one for a steading, two for a hamlet, on the best of five cave floors round the placement point; a start within 6
+chunks of another settlement set is dropped, and at founding a cavern hall in a standing town's column is refused.
+Paths to a cavern town end at its mouth (`RoadWorks.gate`). The deep peoples by site are #2662.
 
 ### Settlement pattern
 
@@ -696,7 +699,8 @@ overworld's deep caves and towns and hubs in the Undergarden, peopled by the dee
 
 - **Sited for a reason.** A settlement scores candidate spots for water (river, lake, an old well), a crossing (ford
   or narrows) and shelter (a ruin to build into), and takes the best one near its placement point. Steadings need
-  one, hamlets two, hubs all three; a hub always sits on a ruin. Spacing: hubs at least 2,500 apart, hamlets 600,
+  one, hamlets two, hubs all three; a hub always sits on a ruin (built for cavern sites, `CavernSite`; the surface
+  scoring is #2752). Spacing: hubs at least 2,500 apart, hamlets 600,
   steadings 250.
 - **Primitive and post-collapse.** Palisades of stakes and scrap, lean-tos against old walls, roofs patched with
   salvaged copper sheet, leaded glass only where it was pulled from a ruin. Steadings look nearly abandoned; hubs look

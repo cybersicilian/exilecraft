@@ -2,7 +2,7 @@
 
 Ian, 2026-12-07: "let's also maybe have underground / cavern cities too?" Then, by card, the four calls below.
 
-Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts); the site scoring and deep peoples are still to do. Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
+Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts). Built, uncompiled (2026-12-08, #2661): the site scoring, the column refusal and the paths ending at the mouth (`role/growth/CavernSite`, § The site below). The deep peoples by site are #2662's; the map and Ledger marks at the mouth are [#2753](https://github.com/cybersicilian/exilecraft/issues/2753). Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
 overworld holdouts), [#2662](https://github.com/cybersicilian/exilecraft/issues/2662) (the Undergarden's towns),
 [#2663](https://github.com/cybersicilian/exilecraft/issues/2663) (the delve trade and the route-sellers).
 
@@ -45,9 +45,21 @@ all three). A cavern site scores the same three, read underground:
 - **Ground.** A town's ground is a 96-block column at any height (`TownGround`), so a cavern town's site is refused
   inside another town's column, and the surface above a cavern town is its own ground. That keeps the two from
   claiming one place, with no new rule.
+- **As built (2026-12-08, `CavernSite`).** Five spots are tried round the placement point (its middle and 32 blocks
+  each way), each on a real cave floor (two open blocks over rock, from the generator's noise: caves and aquifers, not
+  carvers), and the best is taken. *Water*: any water from 6 under to 10 over the floor at the spot, 6 blocks out each
+  way or on the ring. *Crossing*: a ring of 16 spokes 12 blocks out; three or more separate runs of walkable floor are
+  passages meeting, and a spoke that falls 8 or more with floor again 12 beyond it is a chasm to span. *Shelter*: a
+  mineshaft, ancient city, trial chamber or cave ruin placed within 4 chunks (the structure's `cavern.shelter_from`;
+  the Artificer delve-ruins join it when they exist). A steading needs one, a hamlet two, a hub all three with shelter
+  among them. A start within 6 chunks of another settlement set's placement (`cavern.clear_of`: surface steadings,
+  hamlets, hubs, vanilla villages; a cavern steading also clears cavern hamlets) gives up, and at founding a cavern
+  hall inside a standing town's column is refused and its buildings stand empty; a surface settlement whose hall is
+  in a cavern town's column joins it. The score is kept on the town (`TownBuilds.Town.cavernSite`) for the peoples
+  (#2662).
 - **The way in.** Every overworld cavern town has a **mouth** inside its column: a stair cut down from a cave
   opening, or, for a hub, a pithead with a chain lift. The path network ends at the mouth, so roads, merchants and
-  the map treat it as the town's gate. Undergarden towns are reached the way the Undergarden is (§ Going down in
+  the map treat it as the town's gate (built: `TownBuilds.Town.mouth`, Commons `RoadWorks.gate`). Undergarden towns are reached the way the Undergarden is (§ Going down in
   `docs/globe.md`); a hub keeps a lift to the nearest seam.
 
 ## Where they stand

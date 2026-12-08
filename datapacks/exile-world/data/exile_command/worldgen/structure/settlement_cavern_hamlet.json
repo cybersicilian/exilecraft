@@ -1,8 +1,23 @@
 {
-  "_comment": "A cavern hamlet (#2661, docs/cavern-towns.md): role/growth/SettlementStructure with site cavern; a chamber on a cave floor in the deepslate (y -48 to -8, 40 blocks of rock over it) and a stair up to the ground (CavernPiece).",
+  "_comment": "A cavern hamlet (#2661, docs/cavern-towns.md): role/growth/SettlementStructure with site cavern; a chamber on a cave floor in the deepslate (y -48 to -8, 40 blocks of rock over it) and a stair up to the ground (CavernPiece). cavern (CavernSite): refused within 6 chunks of another settlement set (a town's 96-block column); a mineshaft, ancient city, trial chamber or cave ruin within 4 chunks is its shelter (the delve-ruin; Artificer ruins join with #2662).",
   "type": "exile_command:settlement",
   "size": "hamlet",
   "site": "cavern",
+  "cavern": {
+    "clear_of": [
+      "exile_command:settlement_steadings",
+      "exile_command:settlement_hamlets",
+      "exile_command:settlement_hubs",
+      "minecraft:villages"
+    ],
+    "clear_chunks": 6,
+    "shelter_from": [
+      "minecraft:mineshafts",
+      "minecraft:ancient_cities",
+      "minecraft:trial_chambers",
+      "create_ltab:cave_ruins"
+    ]
+  },
   "min_radius": 3000,
   "biomes": "#minecraft:is_overworld",
   "step": "underground_structures",

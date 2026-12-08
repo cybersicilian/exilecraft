@@ -8334,6 +8334,32 @@ stayed unlinked.
 5. **Not changed**: the job market and the watch draft may still give them another trade or a guard's duty; a
    guard post keeper walks the watch round the post. Revisit if they are drafted away from posts in play.
 
+## Cavern site kind: scoring, column refusal and the mouth as gate (2026-12-08, agent defaults, docs/cavern-towns.md, #2661)
+
+Defaults for the rest of the cavern site kind (`role/growth/CavernSite`); tune on the boot tour (#2697).
+
+1. **A real cave or nothing.** A cavern settlement stands only on a real cave floor in its band (two open blocks over
+   rock in the generator's noise, so noise caves and aquifers count, carvers do not). The seeded depth cut into solid
+   rock is gone: steadings move into a cave, as the card says.
+2. **The best of five spots.** The placement point and four spots 32 blocks round it are scored; the most needs met
+   wins, ties to the middle. Steading one need, hamlet two, hub three with shelter (a hub always sits on a ruin).
+3. **What counts.** Water: any water 6 under to 10 over the floor at the spot, 6 out each way or on the ring. Crossing:
+   16 spokes at 12 blocks, three separate runs of walkable floor, or a spoke that falls 8 with floor again 12 beyond it
+   (a chasm a bridge spans). Shelter: a mineshaft, ancient city, trial chamber or `create_ltab` cave ruin placed within
+   4 chunks, until the Artificer delve-ruins exist (#2662 adds theirs to `cavern.shelter_from`).
+4. **Columns read from placements, conservatively.** At generation a cavern start is dropped within 6 chunks of a
+   potential surface steading, hamlet, hub or vanilla village (their spread and frequency by the seed, not their
+   ground checks), so it errs toward refusing; a cavern steading also keeps clear of cavern hamlets. At founding a
+   cavern hall inside a standing town's column is refused and its buildings stand empty, as a derelict holdout; a
+   surface settlement whose hall is in a town's column (a cavern town's included) joins that town.
+5. **Hamlets widen to 40.** A cavern hamlet's chamber is at least 40 blocks each way; a steading's is its buildings
+   plus the margin. The hub's density-function cavern is #2662's.
+6. **Paths end at the mouth.** A cavern town's roads and footpaths are planned to the ground just outside its stair
+   (`TownBuilds.Town.mouth`, Commons `RoadWorks.gate`); routes planned before this keep their old end.
+7. **Deep peoples moved to #2662.** The site's score is kept on the town (`TownBuilds.Town.cavernSite`: water,
+   crossing, shelter bits) for #2662 to weigh the deep species by; overworld holdouts are settled as surface ones are
+   until then.
+
 ## Workshop quarter: fitted smithies (2026-12-08, agent defaults, docs/plans/districts.md § 6 D9, #2451)
 
 1. **"Where the chain readout shows a gap" is growth's `Needs.shortTrades` (agent default).** A trade whose goods ran
@@ -8350,22 +8376,3 @@ stayed unlinked.
    the variant, so a later upgrade never builds over the station. A workshop with no room for a station and two crates
    by its work spot (the Japanese forge) gets none, and its trade keeps the daily figure (never leave a hole). Other
    trades' fittings: #2749. Generated settlements: #2750.
-
-## Greenhouse hub: picks, the best line and the reader (2026-12-08, agent defaults, docs/process-command-centers.md § The greenhouse, #2678)
-
-1. **A pick is a pair of lines (agent default).** The panel's Recipe band takes one click per card, so each card is a
-   pair of two lines of one crop already in the house's chests, at most 16, named for both. Seed packets are not read
-   yet (#2751).
-2. **The best line is the most yield times growth, a tenth more for each hardiness, true-bred first on a tie (agent
-   default).** Hybrid vigour counts, so a fresh hybrid usually wins. Revisit if players want a "breed true" mode that
-   prefers true-bred lines.
-3. **One seed of the best is replanted, in the first bed (agent default).** The hub runs one cross per pick and does
-   not keep selfing the replant; it grows on as a crop by hand. The rest of the harvest, produce included, goes to a
-   chest.
-4. **The gene reader is the plate with a Breeder's Loupe in the chests (agent default).** Reading by hand is instant
-   through the loupe, so the read stage takes no time; with no loupe the cross waits (`loupe`). No new block.
-5. **The crops' own clock (rule kept).** The hub never ages a crop: the grow stage ends when both parents are ripe from
-   random ticks. Its time left is an estimate from the pace the two have kept since planting (vanilla's expected pace
-   before they grow a stage), shown as a figure only.
-6. **A parent taken by hand restarts the cross (agent default)** with two fresh seeds and two new beds; the picker's
-   first true-line harvest pays Farming XP as by hand.

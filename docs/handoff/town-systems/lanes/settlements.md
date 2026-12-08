@@ -41,7 +41,7 @@ Nothing in this lane has been compiled or booted (no Gradle by default, AGENTS.m
 | Order | Issue | What | Size | Waits on | Kind |
 |---|---|---|---|---|---|
 | 1 | #2697 | Boot check: compile Command and Commons, run `SettlementGameTest`, `/locate structure exile_command:settlement_hamlet` (and `_steading`, `_hub` past 1,200, `_cavern_steading`, `_cavern_hamlet`) in a new world, see each founded, named and peopled. Tune spacing from what is seen | S-M | Ian's build | verify |
-| 2 | #2661 | Cavern site kind: built (chamber, mouth, placement). Left: score water, a crossing and a delve-ruin; deep peoples by site; refuse a site inside another town's column (today it joins the nearest town within `TOWN_RADIUS`) | M | #2697 for tuning | code |
+| 2 | #2661 | Cavern site kind: built, uncompiled (chamber, mouth, placement; 2026-12-08 site scoring `CavernSite`, column refusal, paths end at the mouth, `CavernSiteGameTest`). Left: boot it on a fresh world and tune counts (#2697); deep peoples by site moved to #2662 | S | #2697 | play |
 | 3 | #2699 | Paths. **Built (uncompiled)**: trails wear a one-block dirt footpath (`RoadWorks.wear`, `Link.worn`). Generated towns link like any town: realm roads inside a realm, reach only outside (Ian's card; a hamlet-tier town reaches 320 blocks by trail, so two hamlets 576 apart outside a realm stay unlinked until one grows to a village). Left: see it in #2697's boot | S | #2697 | verify |
 | 4 | #2698 | Vanilla villages off (`minecraft:villages` structure set emptied or biome-filtered) once #2697 shows generated settlements at density | S | #2697 | code |
 | 5 | #1322 | Same "vanilla villages out" item plus the Infinite Railways trial verdict; close it with #2698 | S | #2698 | code |

@@ -42,6 +42,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public final class RoadWorks {
     /** The road network; Via Romana's when it is loaded ({@code compat/ViaRomanaRoads}). */
     public static RoadNetwork network = RoadNetwork.NONE;
+    /** Where a town's roads end: its centre, or a cavern town's mouth (Exile Command's {@code SettlementHubs}, #2661). */
+    public static volatile java.util.function.Function<SettlementData.Town, BlockPos> gate = t -> t.center;
     /** How near a town's centre a charted road must start to count as reaching the town. */
     static final int REACH = 48;
     /** Route points paved per pass across the server, so a long road never stalls a tick. */
@@ -115,7 +117,8 @@ public final class RoadWorks {
                 }
             };
             long seed = level.getSeed() ^ key.hashCode();
-            int ax = a.center.getX(), az = a.center.getZ(), bx = b.center.getX(), bz = b.center.getZ();
+            BlockPos ga = gate.apply(a), gb = gate.apply(b);
+            int ax = ga.getX(), az = ga.getZ(), bx = gb.getX(), bz = gb.getZ();
             SurfaceMetric metric = ExileServices.surface(level.dimension().location().toString());
             Route known = link.route;
             PLANNING.put(key, java.util.concurrent.CompletableFuture.supplyAsync(() -> {
