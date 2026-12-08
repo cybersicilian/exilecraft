@@ -119,13 +119,15 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
         model.leftSleeve.visible = flat;
         model.rightPants.visible = flat;
         model.leftPants.visible = flat;
+        model.rightLeg.visible = true;   // the last person drawn may have stood on a tail (Legless hides the legs)
+        model.leftLeg.visible = true;
         drawing = null;
         Dressed look = dressed(entity);
         drawing = entity;
         drawingLook = look;
         try {
-            // the body mixin shapes the model to this build while it is drawn (SpeciesBody.drawing)
-            SpeciesBody.drawing(entity, look.build(), () -> super.render(entity, yaw, partialTicks, pose, buffers, light));
+            // the body mixin shapes the model to this build, and hides the legs under a tail, while it is drawn
+            SpeciesBody.drawing(entity, look.build(), look.shapes(), () -> super.render(entity, yaw, partialTicks, pose, buffers, light));
         } finally {
             drawing = null;
             drawingLook = null;

@@ -316,15 +316,20 @@ def tail_coil(S, s):
 
 
 def tail_mantle(S, s):
-    """A Mantlefolk's skirt of arms from the waist to the ground, the tips curled outward."""
+    """A Mantlefolk's skirt of arms from the waist to the ground, the tips curled outward. Walking, the arms step one
+    after another round the skirt (stride: a sixth of a step apart, so opposite arms are half a step apart) and each
+    bunches up as it lifts: a ripple that slurps along (Ian, 2026-12-07). A tip turns about its arm's pivot, so stays on."""
     from forms import ground
     g = ground("mantlefolk")
     first = tip = None
-    for i, (x, z, lean) in enumerate(((-3, -1, -9), (-1, -1.6, -3), (1, -1.6, 3), (3, -1, 9), (-2.2, 1.4, -6), (1.4, 1.4, 6))):
+    # (x, z, lean, place round the skirt): front right to front left, then the back pair, left to right
+    arms = ((-3, -1, -9, 3), (-1, -1.6, -3, 2), (1, -1.6, 3, 1), (3, -1, 9, 0), (-2.2, 1.4, -6, 4), (1.4, 1.4, 6, 5))
+    for x, z, lean, ring in arms:
+        step = round(ring / len(arms), 4)
         first = S.cube("body", (x - 1, 11, z - 1), (2, round(g - 12.5), 2), seed=s, like=first, pivot=(x, 11, z), turn=(0, 0, lean), sway=3,
-                       mat="tone", shades=(2, 3, 4), weights=(1, 4, 2))
+                       stride=step, mat="tone", shades=(2, 3, 4), weights=(1, 4, 2))
         out = -1 if x < 0 else 1
-        tip = S.cube("body", (x - 1 + out, g - 2, z - 1), (2, 2, 2), seed=s + 1, like=tip, sway=5,
+        tip = S.cube("body", (x - 1 + out, g - 2, z - 1), (2, 2, 2), seed=s + 1, like=tip, pivot=(x, 11, z), sway=3, stride=step,
                      mat="tone", shades=(2, 3, 4), weights=(1, 4, 2))
 
 

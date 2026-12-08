@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.vanity.client;
 import com.cybersicilian.exile.rules.look.Layers;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.client.Legless;
 import com.cybersicilian.exile_core.character.client.SleeperSkins;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.cybersicilian.exile_core.look.client.Shapes;
@@ -59,15 +60,22 @@ public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, Player
     }
 
     /** The shapes of the garments this player shows, for the look's parts to part round (FeatureLayer). */
-    public static List<String> shapes(AbstractClientPlayer p) {
+    public static List<String> shapes(AbstractClientPlayer p, List<LookKit.Worn> look) {
         List<ItemStack> out = new ArrayList<>();
         for (Place row : ROWS) out.add(shown(p, row));
-        return shapes(out);
+        return shapes(out, look);
     }
 
-    /** The shapes of the garments among these stacks. */
-    public static List<String> shapes(Collection<ItemStack> stacks) {
-        return stacks.stream().filter(s -> s.getItem() instanceof ClothesItem).map(s -> ((ClothesItem) s.getItem()).piece().shape()).toList();
+    /** The shapes of the garments among these stacks that are drawn on a body wearing {@code look}. */
+    public static List<String> shapes(Collection<ItemStack> stacks, List<LookKit.Worn> look) {
+        boolean legless = Legless.of(look);
+        return stacks.stream().filter(s -> s.getItem() instanceof ClothesItem c && !(legless && bare(c)))
+                .map(s -> ((ClothesItem) s.getItem()).piece().shape()).toList();
+    }
+
+    /** Whether a garment is one a body on a tail leaves off: trousers and footwear ({@link Legless#bare}). */
+    private static boolean bare(ClothesItem c) {
+        return Legless.bare(WornMesh.Fit.valueOf(c.piece().place().name()));
     }
 
     /** Draws a garment on a model as it is posed; nothing when the stack is not one. */
@@ -79,7 +87,7 @@ public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, Player
     /** The same, its boxes cut round the firmer parts of the look it is worn on: a brim parts round ears and horns. */
     public static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, ItemStack stack, boolean slim,
                             float age, float walk, int light, List<LookKit.Worn> on) {
-        if (!(stack.getItem() instanceof ClothesItem item)) return;
+        if (!(stack.getItem() instanceof ClothesItem item) || bare(item) && Legless.of(on)) return;
         Dressed d = DRESSED.computeIfAbsent(new Key(item, item.colour(stack), item.second(stack), slim), ClothesLayer::dress);
         Layers look = d.look();
         String shape = item.piece().shape();

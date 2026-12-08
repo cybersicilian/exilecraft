@@ -22,10 +22,10 @@ public abstract class SpeciesBodyMixin {
     private void exile$speciesBuild(LivingEntity entity, float swing, float amount, float age, float yaw, float pitch,
                                     CallbackInfo ci) {
         Build build = SpeciesBody.of(entity);
-        boolean human = build.equals(Build.HUMAN);
-        if (human && !exile$built) return;
+        boolean human = build.equals(Build.HUMAN), legless = Legless.of(entity);
+        if (human && !exile$built && !legless) return;
         SpeciesBody.apply((PlayerModel<?>) (Object) this, build);
-        if (Legless.of(entity)) Legless.hide((PlayerModel<?>) (Object) this);
+        if (legless) Legless.hide((PlayerModel<?>) (Object) this);
         exile$built = !human;
     }
 }

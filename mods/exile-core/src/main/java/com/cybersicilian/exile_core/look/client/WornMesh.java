@@ -32,6 +32,13 @@ public final class WornMesh {
     private static final float CROWN_Y = -7.5f;
     /** A box that passes less than this far into a firmer one is left whole; a parting runs out this far. */
     private static final float MIN_CUT = 0.1f, OUT = 64;
+    /**
+     * A box that strides (a Mantlefolk's arms: Ian, 2026-12-07, "a funny shlurping walking animation"): radians of its
+     * step a tick, degrees it reaches fore and aft at a full walk, and how much shorter it bunches as it lifts.
+     */
+    private static final float GAIT = 0.55f, REACH = 24, SLURP = 0.32f;
+    /** A box's stride when it takes no steps. */
+    public static final float STILL = Float.NaN;
 
     public enum Bone {
         HEAD(0, -4, 0, 4, 4, 4), BODY(0, 6, 0, 4, 6, 2), RIGHT_ARM(-1, 4, 0, 2, 6, 2), LEFT_ARM(1, 4, 0, 2, 6, 2),
@@ -65,9 +72,13 @@ public final class WornMesh {
         }
     }
 
-    /** A box on a bone: where, how big, its texture corner, grown by so much each way, and turned about a pivot. */
+    /**
+     * A box on a bone: where, how big, its texture corner, grown by so much each way, and turned about a pivot; how far
+     * it sways idly about the pivot, and, for a box that walks as a leg would, where in the step it is ({@code stride},
+     * in turns, 0 to 1; {@link #STILL} for none).
+     */
     public record Cube(Bone bone, Vector3f at, int w, int h, int d, int u, int v, Vector3f grow, Vector3f pivot,
-                       Vector3f turn, float sway) {}
+                       Vector3f turn, float sway, float stride) {}
 
     /**
      * Where a garment goes: how far its shell stands off the body, and the bones its shell and overlay cover. Each shell
@@ -113,7 +124,11 @@ public final class WornMesh {
     /** Scratch for {@link #draw}, on the render thread only: a corner and the face's normal as posed. */
     private static final Vector3f CORNER = new Vector3f(), NORMAL = new Vector3f();
 
-    private record Part(Bone bone, Vector3f pivot, float sway, boolean crown, List<Quad> quads) {}
+    private record Part(Bone bone, Vector3f pivot, float sway, float stride, boolean crown, List<Quad> quads) {
+        Part(Bone bone, List<Quad> quads) { this(bone, new Vector3f(), 0, STILL, false, quads); }
+
+        boolean moves() { return sway != 0 || !Float.isNaN(stride); }
+    }
 
     private final List<Part> parts = new ArrayList<>();
 
@@ -145,7 +160,7 @@ public final class WornMesh {
             List<Quad> quads = new ArrayList<>();
             if (fit.shell.contains(b)) box(Box.base(b, slim), off, image, quads);
             if (fit.over.contains(b)) thick(Box.overlay(b, slim), off, THICK, image, quads);
-            if (!quads.isEmpty()) m.parts.add(new Part(b, new Vector3f(), 0, false, quads));
+            if (!quads.isEmpty()) m.parts.add(new Part(b, quads));
         }
         return m;
     }
@@ -156,14 +171,15 @@ public final class WornMesh {
         for (Bone b : Bone.values()) {
             List<Quad> quads = new ArrayList<>();
             thick(Box.overlay(b, slim), b == Bone.LEFT_LEG ? 0.01f : 0, b == Bone.HEAD ? SKIN_HEAD : SKIN_BODY, skin, quads);
-            if (!quads.isEmpty()) m.parts.add(new Part(b, new Vector3f(), 0, false, quads));
+            if (!quads.isEmpty()) m.parts.add(new Part(b, quads));
         }
         return m;
     }
 
     /**
      * Draws it on {@code model} as it is posed. Boxes that sway do so by {@code age} (ticks) and more the faster the
-     * wearer walks ({@code walk}, 0 to 1); {@code hatted} leaves out the boxes that rise over the crown.
+     * wearer walks ({@code walk}, 0 to 1); boxes that stride step with the walk ({@link #stride}); {@code hatted} leaves
+     * out the boxes that rise over the crown.
      */
     public void draw(PoseStack pose, VertexConsumer out, HumanoidModel<?> model, float age, float walk, boolean hatted,
                      int light, int overlay) {
@@ -172,10 +188,10 @@ public final class WornMesh {
             if (!bone.visible || hatted && p.crown) continue;
             pose.pushPose();
             bone.translateAndRotate(pose);
-            if (p.sway != 0) {
-                float a = p.sway * (Mth.sin(age * 0.08f) + 1.5f * walk * Mth.sin(age * 0.35f));
+            if (p.moves()) {
                 pose.translate(p.pivot.x / 16, p.pivot.y / 16, p.pivot.z / 16);
-                pose.mulPose(Axis.ZP.rotationDegrees(a));
+                if (p.sway != 0) pose.mulPose(Axis.ZP.rotationDegrees(p.sway * (Mth.sin(age * 0.08f) + 1.5f * walk * Mth.sin(age * 0.35f))));
+                if (walk > 0 && !Float.isNaN(p.stride)) stride(pose, age, walk, p.stride);
                 pose.translate(-p.pivot.x / 16, -p.pivot.y / 16, -p.pivot.z / 16);
             }
             // as vanilla's ModelPart.Cube.compile: the normal once a face, each corner through one scratch vector, and the
@@ -194,6 +210,18 @@ public final class WornMesh {
         }
     }
 
+    /**
+     * A step about the pivot, {@code phase} turns into it: the box reaches fore and aft, at full length while it is
+     * planted and pushing back, and bunched up and fat as it is lifted and swung forward, so a skirt of arms out of step
+     * with each other ripples round and slurps along. Never longer than at rest, so the tips stay out of the ground.
+     */
+    private static void stride(PoseStack pose, float age, float walk, float phase) {
+        float t = age * GAIT + phase * Mth.TWO_PI;
+        pose.mulPose(Axis.XP.rotationDegrees(walk * REACH * Mth.sin(t)));
+        float tall = 1 - walk * SLURP * (1 - Mth.cos(t)) / 2, fat = 1 / Mth.sqrt(tall);
+        pose.scale(fat, tall, fat);
+    }
+
     private void add(Cube c) {
         Box box = new Box(c.u, c.v, c.w, c.h, c.d, c.at);
         List<Quad> quads = new ArrayList<>();
@@ -209,7 +237,7 @@ public final class WornMesh {
             quads.add(new Quad(at, uv, n.x, n.y, n.z));
         }
         boolean crown = c.bone == Bone.HEAD && c.at.y < CROWN_Y;
-        parts.add(new Part(c.bone, c.pivot, c.sway, crown, quads));
+        parts.add(new Part(c.bone, c.pivot, c.sway, c.stride, crown, quads));
     }
 
     private void add(Cube c, List<Cube> around) {
@@ -231,7 +259,7 @@ public final class WornMesh {
         Box box = new Box(c.u, c.v, c.w, c.h, c.d, c.at);
         List<Quad> quads = new ArrayList<>();
         for (float[] p : pieces) for (Face f : box.faces()) quads.add(piece(c, f, p));
-        parts.add(new Part(c.bone, c.pivot, c.sway, c.bone == Bone.HEAD && c.at.y < CROWN_Y, quads));
+        parts.add(new Part(c.bone, c.pivot, c.sway, c.stride, c.bone == Bone.HEAD && c.at.y < CROWN_Y, quads));
     }
 
     /** A box in its own frame, grown, before its turn: least corner, then greatest. */

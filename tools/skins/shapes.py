@@ -40,6 +40,7 @@ class Cube:
     pivot: tuple[float, float, float] = (0, 0, 0)
     turn: tuple[float, float, float] = (0, 0, 0)  # degrees about x, y, z
     sway: float = 0  # degrees it swings idly about the pivot
+    stride: float | None = None  # walks as a leg would, this far (turns, 0..1) into the step: WornMesh.stride
 
     def json(self) -> dict:
         out = {"bone": self.bone, "at": list(self.at), "size": list(self.size), "uv": list(self.uv)}
@@ -48,6 +49,8 @@ class Cube:
                 out[k] = list(getattr(self, k))
         if self.sway:
             out["sway"] = self.sway
+        if self.stride is not None:
+            out["stride"] = self.stride
         return out
 
 
@@ -94,7 +97,7 @@ class Shape:
                 paint(L, box)
         else:
             u, v = like.uv
-        c = Cube(bone, tuple(at), tuple(size), (u, v), **{k: tuple(x) if k != "sway" else x for k, x in kw.items()})
+        c = Cube(bone, tuple(at), tuple(size), (u, v), **{k: tuple(x) if k not in ("sway", "stride") else x for k, x in kw.items()})
         self.cubes.append(c)
         return c
 

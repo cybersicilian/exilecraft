@@ -25,7 +25,8 @@ import org.joml.Vector3f;
 
 /**
  * Reads every {@code assets/<ns>/exile_shapes/*.json}: boxes worn on the player model, by shape
- * ({@code "<path>": {"wide": [boxes], "slim": [boxes, when its arms differ]}}; written by tools/skins/build.py), and
+ * ({@code "<path>": {"wide": [boxes], "slim": [boxes, when its arms differ]}}, a box's {@code sway} and {@code stride} as
+ * {@link Cube}'s; written by tools/skins/build.py), and
  * keeps the meshes built from them. F3+T reloads it.
  */
 public final class Shapes extends SimplePreparableReloadListener<Map<ResourceLocation, Shapes.Shape>> {
@@ -109,7 +110,8 @@ public final class Shapes extends SimplePreparableReloadListener<Map<ResourceLoc
             JsonArray uv = o.getAsJsonArray("uv");
             out.add(new Cube(Bone.valueOf(o.get("bone").getAsString().toUpperCase(Locale.ROOT)), vec(o, "at"), (int) size.x,
                     (int) size.y, (int) size.z, uv.get(0).getAsInt(), uv.get(1).getAsInt(), vec(o, "grow"), vec(o, "pivot"),
-                    vec(o, "turn"), o.has("sway") ? o.get("sway").getAsFloat() : 0));
+                    vec(o, "turn"), o.has("sway") ? o.get("sway").getAsFloat() : 0,
+                    o.has("stride") ? o.get("stride").getAsFloat() : WornMesh.STILL));
         }
         return out;
     }

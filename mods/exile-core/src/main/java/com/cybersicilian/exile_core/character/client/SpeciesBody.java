@@ -1,11 +1,14 @@
 package com.cybersicilian.exile_core.character.client;
 
 import com.cybersicilian.exile.rules.look.Build;
+import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.character.Characters;
+import java.util.List;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Draws a body in its species' build (docs/characters.md, Species bodies): the posed player model's parts are scaled and
@@ -16,25 +19,38 @@ public final class SpeciesBody {
 
     private SpeciesBody() {}
 
-    /** Who is being drawn by a renderer that knows their build (townsfolk), and that build: render thread only. */
+    /**
+     * Who is being drawn by a renderer that knows their look (townsfolk), that build and the shapes the look wears:
+     * render thread only.
+     */
     private static LivingEntity drawing;
     private static Build drawn = Build.HUMAN;
+    private static List<LookKit.Worn> drawnShapes = List.of();
 
     /**
-     * Draws {@code e} in {@code build}: what another mod's renderer calls round its own drawing, so that the body mixin
-     * shapes the model as for a player (exile-commons' FolkRenderer: a townsperson's species and physique).
+     * Draws {@code e} in {@code build}, wearing {@code shapes}: what another mod's renderer calls round its own drawing,
+     * so that the body mixin shapes the model as for a player (exile-commons' FolkRenderer: a townsperson's species and
+     * physique), legs and all ({@link Legless}).
      */
-    public static void drawing(LivingEntity e, Build build, Runnable draw) {
+    public static void drawing(LivingEntity e, Build build, List<LookKit.Worn> shapes, Runnable draw) {
         LivingEntity was = drawing;
         Build wasBuild = drawn;
+        List<LookKit.Worn> wasShapes = drawnShapes;
         drawing = e;
         drawn = build;
+        drawnShapes = shapes;
         try {
             draw.run();
         } finally {
             drawing = was;
             drawn = wasBuild;
+            drawnShapes = wasShapes;
         }
+    }
+
+    /** The shapes {@code e} wears if a renderer is drawing it in a look ({@link #drawing}); null otherwise. */
+    static @Nullable List<LookKit.Worn> shapes(LivingEntity e) {
+        return e == drawing && e != null ? drawnShapes : null;
     }
 
     /** The build an entity is drawn in: a player's character's, one being drawn by {@link #drawing}, or a human's. */

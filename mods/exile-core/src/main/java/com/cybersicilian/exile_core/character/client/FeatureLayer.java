@@ -44,7 +44,7 @@ final class FeatureLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
         Hidden hidden = new Hidden(ClothesLayer.coversCrown(Vanity.shown(p, EquipmentSlot.HEAD, p.getItemBySlot(EquipmentSlot.HEAD))),
                 !Vanity.cape(p).isEmpty() || chest.is(Items.ELYTRA));
         draw(pose, buffer, getParentModel(), shapes, look.slender(), hidden, ageInTicks, Math.min(limbSwingAmount, 1), light,
-                LivingEntityRenderer.getOverlayCoords(p, 0), ClothesLayer.shapes(p));
+                LivingEntityRenderer.getOverlayCoords(p, 0), ClothesLayer.shapes(p, shapes));
     }
 
     static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, List<LookKit.Worn> shapes, boolean slim,

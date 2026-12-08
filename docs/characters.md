@@ -208,8 +208,15 @@ is told by its body, not only its colours:
 - **Tails for legs** (Ian, 4 Dec 2026: "Coilkin for example should have slitheries instead of feet, no?"): the Coilkin
   stands on a serpent's coil and the Mantlefolk on a skirt of arms, each a tail part drawn from the waist to the ground
   (`tail_coil`, `tail_mantle` in `tools/skins/body_parts.py`). A look wearing one draws no legs, and so nothing worn on
-  them (`Legless`, in the world and on the sheet's figure). `forms.py` holds the rule both ways: a legless species has
-  such a tail, and takes no leggings or boots.
+  them (`Legless`, in the world, on the sheet's figure and on townsfolk, whose renderer hands their look to
+  `SpeciesBody.drawing`). Trousers and footwear are left off such a body altogether (Ian, 7 Dec 2026: vanity must not
+  draw over the tentacles; `Legless.bare`), so nothing worn hangs among the arms. A worn shape's id carries its
+  namespace (`exile_core:tail/mantle`): `Legless` matches the path. `forms.py` holds the rule both ways: a legless
+  species has such a tail, and takes no leggings or boots.
+- **The Mantlefolk slurp** (Ian, 7 Dec 2026: "give them a funny shlurping walking animation"): each arm of the skirt has
+  a `stride`, a sixth of a step after the last round the skirt. Walking, an arm reaches fore and aft about its root, at
+  full length while it is planted and pushing, bunched short and fat as it lifts and swings forward, so a ripple runs
+  round the skirt (`WornMesh.stride`). Its curled tip turns with it.
 - **Armour a body refuses** (`bare_head` to `bare_feet`, `BareBody`) shows where it matters: the species list carries
   the refused places in quarters after the verb and price, the sheet lists each ("No boots fit"), and both inventories
   block those armour slots and strike their outline in red, saying why on hover (`BodySlots.bare`, `BlockedSlot.strike`).
@@ -259,7 +266,7 @@ model's bones, with a texture of their own, in the part's colours:
 - **Clothes'** (`vanity/client/ClothesLayer`): a garment's texture is a shell on the body, its overlay a layer half a
   pixel thick with walls round every edge, and its boxes brims, collars, skirts, pouches.
 
-`assets/<ns>/exile_shapes/*.json` holds them: `"<path>": {"wide": [{bone, at, size, uv, grow, pivot, turn, sway}],
+`assets/<ns>/exile_shapes/*.json` holds them: `"<path>": {"wide": [{bone, at, size, uv, grow, pivot, turn, sway, stride}],
 "slim": [...]}`, in the model's pixels. `look/client/Shapes` reads it, `look/client/WornMesh` builds one mesh per shape
 and draws it in the wearer's pose. The skin's own overlays are thick in the world by 3D Skin Layers (in the pack) and
 on the creation figure by `WornMesh.overlays`. `tools/skins/preview.py` draws the same mesh for review.
