@@ -7133,5 +7133,7 @@
   "exile_core.hub.why.loupe": "No Breeder's Loupe in the chests to read the seed",
   "exile_core.hub.why.lost": "A parent was taken from its bed: starting again",
   "exile_core.ledger.place_below": "%s blocks below the ground, marked at its way in",
-  "exile_core.contamination.load": "☢ %s"
+  "exile_core.contamination.load": "☢ %s",
+  "exile_core.house.lease_lapsed": "Your lease ran out: the rented bed is no longer where you wake.",
+  "dimension.exile_core.factory.in": "the Factory Halls"
 }

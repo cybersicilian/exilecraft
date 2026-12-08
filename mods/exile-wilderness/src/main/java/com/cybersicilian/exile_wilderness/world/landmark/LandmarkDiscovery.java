@@ -49,6 +49,7 @@ public final class LandmarkDiscovery {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 40 != 0) {
             return;
         }
+        RecordDims.place(player); // records from before #2760 get their dimension, once (#2766)
         ServerLevel level = player.serverLevel();
         BlockPos pos = player.blockPosition();
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);

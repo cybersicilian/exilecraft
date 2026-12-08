@@ -75,6 +75,18 @@ public final class LedgerPlacesGameTest {
         else helper.succeed();
     }
 
+    /** #2766: a dimension named inside a line is not a title: "Village in the Undergarden", never "in The Undergarden". */
+    @GameTest(template = "empty")
+    public static void aDimensionInALineIsLowered(GameTestHelper helper) {
+        for (String dim : List.of("undergarden:undergarden", "minecraft:the_nether", "exile_scp:the_quiet")) {
+            String in = com.cybersicilian.exile_core.geo.GeoText.dimensionInLine(dim).getString();
+            helper.assertFalse(in.isEmpty() || in.startsWith("The "), "a dimension reads as a title mid-line: " + dim + " -> " + in);
+        }
+        helper.assertTrue(com.cybersicilian.exile_core.geo.GeoText.dimensionInLine("exile_scp:the_quiet").getString().equals("the Quiet"),
+                "a dimension's path in words does not lower its \"The\"");
+        helper.succeed();
+    }
+
     /** The shape LandmarkDiscovery.record and PlaceDiscovery write. */
     private static void put(ServerPlayer player, String record, String key, String name, String kind, long day) {
         CompoundTag all = player.getPersistentData().getCompound(record);

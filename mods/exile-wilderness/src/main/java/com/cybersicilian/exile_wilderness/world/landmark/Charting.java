@@ -9,6 +9,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -87,7 +88,7 @@ public final class Charting {
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         List<Spot> spots = new ArrayList<>();
         for (Spot s : spots(player.serverLevel())) {
-            if (!known(all, s) && Math.hypot(s.chunk.getMiddleBlockX() - at.getX(), s.chunk.getMiddleBlockZ() - at.getZ()) > SAME) {
+            if (!known(all, s, player.level().dimension()) && Math.hypot(s.chunk.getMiddleBlockX() - at.getX(), s.chunk.getMiddleBlockZ() - at.getZ()) > SAME) {
                 spots.add(s);
             }
         }
@@ -115,12 +116,16 @@ public final class Charting {
         return sb.toString();
     }
 
-    private static boolean known(CompoundTag all, Spot s) {
+    /** Whether the player's record has the spot already: charted, or a place in this dimension near it (#2766). */
+    static boolean known(CompoundTag all, Spot s, ResourceKey<Level> dimension) {
         if (all.contains(PREFIX + s.chunk.toLong())) {
             return true;
         }
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
+            if (!LandmarkDiscovery.in(e, dimension)) {
+                continue; // another dimension's place, in its own x and z
+            }
             if (Math.abs(e.getInt("x") - s.chunk.getMiddleBlockX()) <= SAME && Math.abs(e.getInt("z") - s.chunk.getMiddleBlockZ()) <= SAME) {
                 return true;
             }

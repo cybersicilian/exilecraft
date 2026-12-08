@@ -86,9 +86,11 @@ public final class Houses {
         NeoForge.EVENT_BUS.addListener((BlockEvent.BreakEvent e) -> changed(e.getLevel(), e.getPos()));
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
             if (e.getServer().getTickCount() % 20 == 0) tick(e.getServer());
+            if (e.getServer().getTickCount() % 200 == 100) Leases.lapseAll(e.getServer());   // a lapsed bunk's spawn (#2765)
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
+                Leases.lapse(p);
                 HouseData.House h = HouseData.get(p.server).of(Characters.id(p));
                 setScore(p, h == null ? 0 : h.score);
                 if (h != null) h.rescanAtMs = System.currentTimeMillis();

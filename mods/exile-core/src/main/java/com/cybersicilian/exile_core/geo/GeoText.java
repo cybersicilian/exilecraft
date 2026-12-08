@@ -80,6 +80,20 @@ public final class GeoText {
         return id == null ? Component.literal(words(dimension)) : dimension(id);
     }
 
+    /**
+     * A dimension's name inside a line ("Village in the Undergarden", #2766): its {@code dimension.<namespace>.<path>.in}
+     * lang key where a language gives one, else its name with a leading "The " lowered, since dimension names are
+     * titles ("The Undergarden", "The Quiet").
+     */
+    public static Component dimensionInLine(String dimension) {
+        ResourceLocation id = ResourceLocation.tryParse(dimension);
+        String key = id == null ? null : id.toLanguageKey("dimension");
+        net.minecraft.locale.Language lang = net.minecraft.locale.Language.getInstance();
+        if (key != null && lang.has(key + ".in")) return Component.translatable(key + ".in");
+        String name = key != null && lang.has(key) ? lang.getOrDefault(key) : words(id == null ? dimension : id.getPath());
+        return Component.literal(name.startsWith("The ") ? "the " + name.substring(4) : name);
+    }
+
     private static String words(String path) {
         String last = path.substring(path.lastIndexOf('/') + 1);
         StringBuilder out = new StringBuilder();

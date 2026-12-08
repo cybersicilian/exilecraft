@@ -2,13 +2,16 @@ package com.cybersicilian.exile_command.delve;
 
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CavernStaples;
+import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.role.growth.SiteScore;
+import com.cybersicilian.exile_command.role.growth.TownBuilds;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.town.Migration;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.Resettle;
+import com.cybersicilian.exile_commons.world.SettlementData;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -106,6 +109,21 @@ public final class DelveGameTest {
         Settlement cave = town("Cave", 0);
         cave.features.add(Settlement.CAVERN);
         h.assertTrue(Resettle.CAVERN_TOWNS.test(cave) && !Resettle.CAVERN_TOWNS.test(town("Surface", 0)), "the cavern-town test is wrong");
+        h.succeed();
+    }
+
+    /** #2765: a cavern town founded before #2663 (a site score in its book, no features) gets them at start, once. */
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void anOldCavernTownIsBackfilledOnce(GameTestHelper h) {
+        SettlementData.Town old = SettlementData.get(h.getLevel().getServer())
+                .found(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1)), "Backfill " + UUID.randomUUID());
+        TownBuilds.Town book = TownBuilds.get(h.getLevel()).town(old.settlement.id);
+        book.cavernSite = SiteScore.Score.WATER;
+        h.assertFalse(old.settlement.features.contains(Settlement.CAVERN), "a fresh town is already a cavern town");
+        h.assertTrue(CavernStaples.backfill(h.getLevel().getServer()) >= 1, "the backfill changed no town");
+        h.assertTrue(old.settlement.features.containsAll(List.of(Settlement.CAVERN, CavernStaples.ANY, CavernStaples.WATER)),
+                "the old cavern town lacks its features: " + old.settlement.features);
+        h.assertFalse(CommonsTowns.cavern(h.getLevel(), old.settlement.id, book.cavernSite), "a second backfill changed the town again");
         h.succeed();
     }
 }

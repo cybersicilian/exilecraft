@@ -153,8 +153,13 @@ Three things, each built from what towns already have:
   you there, and the overworld's ways (burrows, the poles, Thanok's lift): #2764.
 - **The bunkhouse.** In a cavern town any building of the town's with a free bed lets it without a tavern: *Rent a
   bunk, 3 days* for 12 copper (before the usual factors), through the inns' `Lettings` and Core's `Leases`. Sleep in it
-  and it is your home and your spawn, as an inn room is. Towns founded before this, the spawn after a lease ends and
-  beds in the Undergarden: #2765.
+  and it is your home and your spawn, as an inn room is. *Loose ends (2026-12-08, #2765, uncompiled):* towns founded
+  before this get their `site:cavern` features at the next server start (`CavernStaples.backfill`: every town whose
+  book has a site score, a mouth or lamps; adds only what is missing). When a lease runs out, a spawn at that bed is
+  cleared and you are told (Core `Leases.lapse`, at login and every ten seconds online; renting another bed clears it
+  too), so you wake at the world's spawn until you sleep in a bed of your own. Beds work in the Undergarden: its
+  dimension type has `bed_works` true, `natural` true and a fixed midnight (`fixed_time` 18000), so a bunk there sets
+  your spawn and you can always sleep; no respawn-anchor rule is needed.
 - **Thanok's migrants.** `Resettle.freed(level, from, "runehand", count, Resettle.CAVERN_TOWNS)` settles freed folk one
   by one into cavern towns with a free bedroom: Migration's pick in reach, else the nearest. The uprising (#2267)
   calls it when it is won.
@@ -193,7 +198,13 @@ Three things, each built from what towns already have:
   geography a town takes the name its town took and is marked at its hall, through Core's `world/Towns` (answered by
   Commons' `SettlementData.townAt`), once it is founded. An Undergarden map letters only the Undergarden's finds; the
   Ledger lists it "in the Undergarden", with its way and beam only while you are there, and its sketch map draws the
-  dimension you stand in.
+  dimension you stand in. *Loose ends (2026-12-08, #2766, uncompiled):* the Undergarden's dimension type has a ceiling,
+  so vanilla drew its maps as dirt-and-stone noise; a held map under any ceiling now draws the floor of the highest
+  open space in the floor's colour with the usual relief, solid rock left blank (Wilderness `CaveFloor`, through
+  `MapInking`), as the world map reads it. Adopted structures found out of the overworld before #2760 (a Nether
+  fortress, a bastion) get their dimension once per player (`RecordDims`: the one dimension whose generator can place
+  the structure); villages, our own landmarks and charted spots were overworld finds and stay. Charting skips places
+  of other dimensions. A dimension inside a line is lowered ("in the Undergarden", Core `GeoText.dimensionInLine`).
 
 ## Phases
 

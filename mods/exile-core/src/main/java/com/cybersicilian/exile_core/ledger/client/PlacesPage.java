@@ -137,7 +137,7 @@ final class PlacesPage {
     @Nullable
     private static Component in(Place p) {
         if (!p.in().isEmpty()) return Component.literal(p.in());
-        return p.isIn(Level.OVERWORLD) ? null : GeoText.dimension(p.dim());
+        return p.isIn(Level.OVERWORLD) ? null : GeoText.dimensionInLine(p.dim());   // "in the Undergarden" (#2766)
     }
 
     private static List<Component> tip(Place p, boolean marked) {

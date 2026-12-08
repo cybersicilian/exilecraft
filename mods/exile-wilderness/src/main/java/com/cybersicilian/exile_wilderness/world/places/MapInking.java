@@ -21,7 +21,9 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
  * contours) at a map pixel and its west and north neighbours, and the region there, and asks {@link MapInk} for the
  * shade. Until the holder carries a compass and chain (the survey layers, {@link Survey#layers}) only the outline goes
  * down: coasts, water and your path, on plain land. Water and blank pixels keep vanilla's ink. Only loaded chunks are read; a neighbour that isn't loaded counts
- * as level with the pixel. Borders are drawn on overworld maps only, where the regions are.
+ * as level with the pixel. Borders are drawn on overworld maps only, where the regions are. Under a ceiling (the
+ * Undergarden, the Nether, the Core) the ground is the floor of the highest open space ({@link CaveFloor}, #2766), not
+ * vanilla's noise, and solid rock stays blank.
  */
 public final class MapInking {
     private static final int WATER = MapColor.WATER.id;
@@ -34,23 +36,39 @@ public final class MapInking {
     }
 
     public static byte ink(Level level, Entity viewer, MapItemSavedData data, int px, int pz, byte packed) {
-        int colour = (packed & 0xFF) >> 2;
-        if (colour == 0 || colour == WATER || !(level instanceof ServerLevel server)) {
+        if (!(level instanceof ServerLevel server)) {
             return packed;
         }
         int bpp = 1 << data.scale;
-        if (viewer instanceof ServerPlayer player && !layers(player).contains(Layer.TERRAIN)) {
-            return outline(player, data, px, pz, bpp);
-        }
         // Vanilla's own pixel-to-block sum (MapItem.update), so the samples line up with what it drew.
         int x = (data.centerX / bpp + px - 64) * bpp;
         int z = (data.centerZ / bpp + pz - 64) * bpp;
-        int here = height(server, x, z, Integer.MIN_VALUE);
+        boolean below = server.dimensionType().hasCeiling();
+        int here = Integer.MIN_VALUE;
+        if (below) {
+            // Under a ceiling vanilla draws dirt-and-stone noise: draw the floor instead, rock left blank (#2766).
+            CaveFloor.Floor floor = CaveFloor.at(server, x, z);
+            if (floor == null) {
+                return packed;
+            }
+            packed = floor.rock() ? 0 : (byte) (floor.colour().id << 2 | MapInk.Shade.NORMAL.ordinal());
+            here = floor.rock() ? Integer.MIN_VALUE : floor.y();
+        }
+        int colour = (packed & 0xFF) >> 2;
+        if (colour == 0 || colour == WATER) {
+            return packed;
+        }
+        if (viewer instanceof ServerPlayer player && !layers(player).contains(Layer.TERRAIN)) {
+            return outline(player, data, px, pz, bpp);
+        }
+        if (!below) {
+            here = height(server, x, z, Integer.MIN_VALUE);
+        }
         if (here == Integer.MIN_VALUE) {
             return packed;
         }
-        int west = height(server, x - bpp, z, here);
-        int north = height(server, x, z - bpp, here);
+        int west = below ? CaveFloor.height(server, x - bpp, z, here) : height(server, x - bpp, z, here);
+        int north = below ? CaveFloor.height(server, x, z - bpp, here) : height(server, x, z - bpp, here);
         int parity = (px + pz) & 1;
         boolean border = false;
         Geography g = Places.of(server);

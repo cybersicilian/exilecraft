@@ -8597,3 +8597,33 @@ Defaults for the first slice of the HBM's Nuclear Tech port (`mods/hbm-ntm`, mod
    only, plan § 3 point 4). Nothing in Core names HBM beyond that adapter.
 8. **Deferred:** contaminated crops and grazing (an item load on harvests from hot chunks), the hydroactive alkali
    metals rule, and the counter's dial face have their own issues (#2767, #2768, #2769).
+
+## Cavern towns backfill and bunks (2026-12-08, agent defaults, docs/cavern-towns.md, #2765)
+
+1. **Backfill at every server start, not a one-shot flag.** `CavernStaples.backfill` gives `site:cavern` and the
+   `cavern:` features to any town whose book has a site score, a mouth or lamps; it only adds what is missing, so
+   running it every start costs a pass over the books and changes nothing twice. No version flag to keep.
+2. **A lapsed lease ends its spawn.** When a bunk's or inn room's lease runs out, a spawn at that bed is cleared and
+   the player is told ("Your lease ran out: the rented bed is no longer where you wake."), at login and every ten
+   seconds online (`Leases.lapse`); renting a different bed clears the old one's spawn too. The lapsed lease is
+   dropped then, so lapsed leases are no longer pruned when someone else rents (an offline tenant's spawn is cleared
+   when they return). If the building has since become theirs, the spawn stays. Ian may prefer the spawn to linger
+   (it is a vanilla bed, after all): one line in `Leases.lapse`.
+3. **Beds work in the Undergarden as shipped.** Its dimension type (Undergarden 0.9.6) has `bed_works` true, `natural`
+   true and `fixed_time` 18000, so a bunk sets spawn and sleep is always allowed (the night never passes there). No
+   respawn-anchor rule. Checked from the jar, not in play.
+
+## Places below, loose ends (2026-12-08, agent defaults, docs/cavern-towns.md, #2766)
+
+1. **Maps under a ceiling draw the floor.** The Undergarden's dimension type has `has_ceiling` true, so vanilla's map
+   draws noise there. Every ceilinged level (Undergarden, Nether, Core) now inks a held map's pixel from the floor of
+   the column's highest open space below the roof (scanned from the top of the logical height), in the floor block's
+   map colour with the usual relief; solid rock is left blank. Same rule as the world map's sampler, so the two agree.
+   Floors are kept for 20 ticks per column so a pixel's neighbours are read once. The survey-outline mode is
+   unchanged (open floor is parchment, rock blank).
+2. **Old dimensionless records are migrated where it is certain.** Before #2760 only walking into an adopted
+   structure recorded a place out of the overworld; such a record (key `<structure>@<chunk>`) gets the one dimension
+   whose generator can place that structure, once per player. Anything ambiguous stays overworld.
+3. **`Charting.known` compares only places in the reading dimension.**
+4. **A dimension mid-line is lowered:** a `dimension.<ns>.<path>.in` lang key if present, else a leading "The " becomes
+   "the" ("in the Undergarden"); "Factory Halls" gets `.in` "the Factory Halls".
