@@ -43,8 +43,8 @@ rule). Left open:
 | Issue | What | Status and next step |
 |---|---|---|
 | #2441 | Tracking epic | Closes when D8 and D9 do |
-| #2450 | D8: residential districts raise houses as the town needs bedrooms | Was blocked on #1925. Millénaire growth (`TownGrowth`) now raises houses from the town's layout, so re-scope: growth places a layout's next house inside a residential district when the town has one. Settlements lane S-D |
-| #2451 | D9: the workshop quarter | Same re-scope for workshops (and #753's town page) |
+| #2450 | D8: residential districts raise houses as the town needs bedrooms | **Code in place** (checked 2026-12-07): `Sites.find` puts a blueprint in the largest painted district of its kind; `VillageGrowth.weight` favours stages meeting `Needs.bedroomsShort`. Left: the done-when GameTest (verify, Ian's build) |
+| #2451 | D9: the workshop quarter | Same code path, with `Needs.shortTrades`; left: its GameTest |
 | #1526 | A collier for fuel and a bookbinder for books | Waits on #1525 (check it); the trades need their rooms |
 
 **Shared with the defence lane:** `post/Zoning`, `client/LayerBar`, `role/work/*` (the defence lane's #1921 and #1911

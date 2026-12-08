@@ -26,7 +26,7 @@ and use run only as the offline fallback. So a new economy rule goes into Rust `
 | Order | Issue | What | Size | Waits on | Kind |
 |---|---|---|---|---|---|
 | 1 | #2208 | Mood from the sim (code landed in 41c9e5ec, uncompiled) | S | Ian's build | verify/close |
-| 2 | #1801 | Mood not moving shop prices (`TownShop.offer` vs `specialistShop`, plus `TownShopGameTest`) | S | none | code |
+| 2 | #1801 | Mood not moving shop prices. **Fixed in code** (checked 2026-12-07): `TownShop` applies mood or regard to every offer's markup (around line 124). Left: `TownShopGameTest` | S | Ian's build | verify |
 | 3 | #2124 | Wants in talk | S | none | code |
 | 4 | #2128 | Species baskets | S | `Townsperson.species` on main (check) | code |
 | 5 | #2123 | Market board | M | none | code |

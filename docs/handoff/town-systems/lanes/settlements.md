@@ -50,8 +50,8 @@ Nothing in this lane has been compiled or booted (no Gradle by default, AGENTS.m
 | 8 | #2662 | Undergarden towns: the cavern kind in the Undergarden (about 20 steadings, 8 hamlets, 3 hubs; a hub carves a ~120×40 cavern with `exile_wilderness:hollow`); light that follows local time | L | #2661 | code |
 | 9 | #2663 | Delve: inverted market, guides and route slips, bunks, Thanok's migrants (touches the economy and folk lanes) | L | #2662 | code |
 | 10 | #1685, #1686, #2264 | Capitals: seat from the lore ledger, the Settler and Starwatch capitals as living Commons towns, a terraced layout | L | #2697 | code |
-| 11 | #1925 | Command Post buildings as plans, rooms that report tier features. Millénaire growth now serves most of it: re-scope to the leftover (rooms reporting tier features) | M | none | code |
-| 12 | #2450, #2451 | Districts D8 (houses as the town needs bedrooms) and D9 (workshop quarter). Growth from layouts already raises houses and workshops; re-scope them to "growth places SECONDARY/EXTRA buildings inside the matching district" | M | #1925 re-scope | code |
+| 11 | #1925 | Command Post buildings as plans, rooms that report tier features. Millénaire growth serves the plans half; re-scope to rooms reporting tier features | M | none | code |
+| 12 | #2450, #2451 | Districts D8, D9: code in place (`Sites.find` places by district kind; `VillageGrowth` weighs bedrooms short and short trades). Left: their GameTests | S | Ian's build | verify |
 | 13 | #2508 | Millénaire adaptation umbrella: closes when its lanes are booted and a converted village grows with townsfolk working, trading and asking errands | — | Ian's build | verify |
 
 ## Sub-lanes that can run at once
