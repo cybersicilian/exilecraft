@@ -6,7 +6,10 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -22,12 +25,20 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 /**
- * Held up to a lightning rod on a mountain peak in a thunderstorm, it calls the Gale Orrery. One is used up per
- * summon. The rod can be the one you are looking at or one right beside you.
+ * Held up to a lightning rod on a mountain peak in a thunderstorm, it calls the Gale Orrery: in the overworld, or at a
+ * storm-watch in the Welkin under one of its thunderheads (#2044). One is used up per summon. The rod can be the one you are looking at or one right beside you.
  */
 public class StormLensItem extends Item {
     /** How high the peak has to be: well above the hills, where the Orrery drifts. */
     public static final int MIN_Y = 140;
+
+    /**
+     * The Welkin (exile-wilderness, #1608), whose storm-watches are the Orrery's posts (#2044). Named by id, since
+     * frontier doesn't depend on wilderness; its thunderheads answer {@link Sky#thunderingAt} there through
+     * {@code WelkinSky}, the level's own {@link Sky.Source}.
+     */
+    static final ResourceKey<Level> WELKIN =
+            ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("exile_wilderness", "welkin"));
 
     public StormLensItem(Properties properties) {
         super(properties);
@@ -39,7 +50,7 @@ public class StormLensItem extends Item {
         if (!(level instanceof ServerLevel server)) {
             return InteractionResultHolder.success(stack);
         }
-        if (server.dimension() != Level.OVERWORLD) {
+        if (!skyOf(server)) {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
@@ -90,6 +101,11 @@ public class StormLensItem extends Item {
         server.getServer().getPlayerList().broadcastSystemMessage(
                 Component.translatable("exile_frontier.boss.gale_orrery.summoned"), false);
         return orrery;
+    }
+
+    /** A sky the Orrery drifts in: the overworld's storms or the Welkin's thunderheads. */
+    static boolean skyOf(ServerLevel level) {
+        return level.dimension() == Level.OVERWORLD || level.dimension() == WELKIN;
     }
 
     /** The lightning rod the player is looking at, or failing that one within two blocks of them. */

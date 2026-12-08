@@ -67,8 +67,8 @@ public final class BossCallTable {
                 (level, p) -> found(ahead(level, p, FrontierRegistries.FOUNDRY_KEEPER, 8.0, (k, at) -> k.setArena(at))));
         add(FrontierRegistries.SLAG_REGENT, "slag_regent", "the Slag Regent", Set.of(), Level.NETHER, SlagRegentEntity.class,
                 (level, p) -> found(KindledCrucibleItem.call(level, p)));
-        add(FrontierRegistries.GALE_ORRERY, "gale_orrery", "the Gale Orrery", EnumSet.of(Need.THUNDER), Level.OVERWORLD, GaleOrreryEntity.class,
-                (level, p) -> found(orrery(level, p)));
+        add(FrontierRegistries.GALE_ORRERY, "gale_orrery", "the Gale Orrery", EnumSet.of(Need.THUNDER), null, GaleOrreryEntity.class,
+                BossCallTable::orrery);
         add(FrontierRegistries.VOHR_YM_TERAT, "vohr_ym_terat", "Vohr Ym Terat", EnumSet.of(Need.NIGHT, Need.OPEN_SKY), Level.OVERWORLD,
                 VohrYmTeratEntity.class, (level, p) -> found(CharonsObolItem.call(level, p)));
         add(FrontierRegistries.SELENARCH, "selenarch", "the Selenarch", EnumSet.of(Need.OPEN_SKY), null, SelenarchEntity.class,
@@ -107,10 +107,14 @@ public final class BossCallTable {
         return egg == null ? ItemStack.EMPTY : new ItemStack(egg);
     }
 
-    /** The Orrery over the lightning rod beside the caller, as the lens calls it; over the caller with no rod. */
-    private static @Nullable LivingEntity orrery(ServerLevel level, ServerPlayer p) {
+    /**
+     * The Orrery over the lightning rod beside the caller, as the lens calls it; over the caller with no rod. Its skies
+     * are two, the overworld's and the Welkin's (#2044), so the place is checked here rather than as one dimension.
+     */
+    private static Called orrery(ServerLevel level, ServerPlayer p) {
+        if (!StormLensItem.skyOf(level)) return Called.no("The Gale Orrery is called in the overworld or the Welkin.");
         BlockPos rod = StormLensItem.findRod(level, p);
-        return StormLensItem.call(level, p, rod != null ? rod : p.blockPosition());
+        return found(StormLensItem.call(level, p, rod != null ? rod : p.blockPosition()));
     }
 
     /** The Regent out of the nearest gel pool, as the weight raises it. */
