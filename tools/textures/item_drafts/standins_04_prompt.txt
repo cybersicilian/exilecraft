@@ -1,4 +1,4 @@
-Sent through Codex image_gen (codex exec -m gpt-6.1-sol), 2026-12-07, with docs/art/sprite-style-draft.png and standins_03_raw.png attached. A second drawing of the Highway to Hell tablet (#2572): in standins_03 its striped arrow filled the tablet and fitted to a red blob at 16 px.
+Sent through Composite's chatgpt_image_generation (account codex-tpd), 2026-12-08, with docs/art/sprite-style-draft.png and standins_03_raw.png attached. The second drawing of the Highway to Hell tablet (#2572). Its charred near-black stone voted into the ember ramp when fitted (a red tablet), so standins_05 replaces it.
 
 Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./standins_04.png in the current directory and stop. Do not write code to draw it.
 

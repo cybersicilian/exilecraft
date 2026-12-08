@@ -1195,6 +1195,20 @@
     {"exile_core:item/canopy_brown_mushroom_seed": ["leather", "linen"]},
     {"exile_core:item/canopy_red_mushroom_seed": ["blood", "linen"]}
   ]},
+  "standins_04": {"grid": [1, 1], "cells": [
+    {}
+  ]},
+  "standins_05": {"grid": [1, 1], "cells": [
+    {"exile_core:item/ritual_hell_highway": ["deepslate", "ember"]}
+  ]},
+  "holders_01": {"grid": [3, 2], "cells": [
+    {"exile_genomics:item/bee_box": ["wood", "iron", "brass"]},
+    {"exile_core:item/creel": ["sandstone", "leather", "brass"]},
+    {"exile_core:item/brew_bandolier": ["leather", "brass"]},
+    {"exile_core:item/critter_jar": ["glass", "wood", "rope"]},
+    {"exile_core:item/specimen_tray": ["wood", "foliage", "brass"]},
+    {"exile_core:item/letter_bundle": ["linen", "rope", "blood"]}
+  ]},
   "sky_life": {"grid": [4, 2], "cells": [
     {"exile_wilderness:item/cloudcotton_seeds": ["wraith_white", "rainleaf"]},
     {"exile_wilderness:item/cloudcotton_boll": ["wraith_white", "sky_slime", "foliage"]},
