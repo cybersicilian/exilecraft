@@ -172,7 +172,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     UpgradeStats upgrades() { return upgrades.stats(); }
 
     /** The last recipe picked here, or null. */
-    @Nullable ResourceLocation shown() { return shown; }
+    @Nullable ResourceLocation showing() { return shown; }
 
     /** The batch the table works itself (no Core appliance holds it), or null. */
     @Nullable Batch held() { return held; }

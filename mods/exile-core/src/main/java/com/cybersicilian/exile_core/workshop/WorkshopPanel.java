@@ -186,7 +186,7 @@ final class WorkshopPanel extends BlockEntityHost<WorkshopTableBlockEntity> {
     }
 
     private Optional<WorkshopRecipes.Recipe> last() {
-        return be.shown() == null ? Optional.empty() : Optional.ofNullable(WorkshopRecipes.WORKSHOPS.get(be.shown()));
+        return be.showing() == null ? Optional.empty() : Optional.ofNullable(WorkshopRecipes.WORKSHOPS.get(be.showing()));
     }
 
     /** What the room makes after the last recipe, for a worker of any grid, in the recipes' order. */
@@ -194,7 +194,7 @@ final class WorkshopPanel extends BlockEntityHost<WorkshopTableBlockEntity> {
         List<WorkshopRecipes.Recipe> out = new ArrayList<>(LISTED);
         for (WorkshopRecipes.Recipe r : be.makeable(room(), WorkshopTableBlockEntity.ANY_RING)) {
             if (out.size() >= LISTED) break;
-            if (!r.id().equals(be.shown())) out.add(r);
+            if (!r.id().equals(be.showing())) out.add(r);
         }
         return out;
     }
