@@ -60,9 +60,22 @@ public class StormLensItem extends Item {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
+        if (call(server, player, rod) == null) {
+            return InteractionResultHolder.fail(stack);
+        }
+        stack.consume(1, player);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    /**
+     * The Orrery sinks out of the storm over {@code rod} and the fight starts: the summon's own half, after the storm,
+     * the height and the rod are checked. The operators' {@code /exile boss gale_orrery} calls it too
+     * ({@link BossCallTable}), with the rod beside them or, failing one, where they stand.
+     */
+    public static GaleOrreryEntity call(ServerLevel server, Player player, BlockPos rod) {
         GaleOrreryEntity orrery = FrontierRegistries.GALE_ORRERY.get().create(server);
         if (orrery == null) {
-            return InteractionResultHolder.fail(stack);
+            return null;
         }
         orrery.moveTo(rod.getX() + 0.5, rod.getY() + 14.0, rod.getZ() + 0.5, 0.0F, 0.0F);
         orrery.setTarget(player);
@@ -76,12 +89,11 @@ public class StormLensItem extends Item {
                 80, 3.0, 1.0, 3.0, 0.05);
         server.getServer().getPlayerList().broadcastSystemMessage(
                 Component.translatable("exile_frontier.boss.gale_orrery.summoned"), false);
-        stack.consume(1, player);
-        return InteractionResultHolder.consume(stack);
+        return orrery;
     }
 
     /** The lightning rod the player is looking at, or failing that one within two blocks of them. */
-    private static BlockPos findRod(ServerLevel level, Player player) {
+    static BlockPos findRod(ServerLevel level, Player player) {
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
         if (hit.getType() == HitResult.Type.BLOCK && level.getBlockState(hit.getBlockPos()).is(Blocks.LIGHTNING_ROD)) {
             return hit.getBlockPos();

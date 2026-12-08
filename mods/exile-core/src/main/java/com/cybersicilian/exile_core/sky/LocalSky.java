@@ -293,6 +293,32 @@ public final class LocalSky {
         return d < 0 ? vanilla : d;
     }
 
+    // ---- night on demand ----
+
+    /** Night over this block: its own sun's darkness under a local sky, else vanilla's world-wide day. */
+    public static boolean nightAt(ServerLevel level, BlockPos pos) {
+        int darken = darkenAt(level, pos.getX(), pos.getZ());
+        return darken < 0 ? !level.isDay() : !Sky.isDay(darken);
+    }
+
+    /**
+     * Runs the world clock on to the deepest night over {@code pos} (its own sun under a local sky, else vanilla's
+     * midnight). False, and the clock untouched, where no night comes within a day (a polar summer). The clock only
+     * goes forward, as sleep moves it, so the year turns with it. For operators calling a night boss (#2695).
+     */
+    public static boolean bringNight(ServerLevel level, BlockPos pos) {
+        long now = level.getDayTime();
+        if (!local(level)) {
+            level.setDayTime(now + Math.floorMod(18000L - now, 24000L));
+            return true;
+        }
+        Geo.Position g = Geo.at(cache(level).frame, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        long wait = Sky.ticksToMidnight(CALIBRATION, now, dayOfYear(level), g.latitude(), g.longitude(), (long) DAY);
+        if (wait < 0) return false;
+        level.setDayTime(now + wait);
+        return true;
+    }
+
     // ---- sleep and phantoms ----
 
     /**

@@ -38,9 +38,21 @@ public class CrackedTuningForkItem extends Item {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
+        if (call(server, player) == null) {
+            return InteractionResultHolder.fail(stack);
+        }
+        stack.consume(1, player);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    /**
+     * The Ring comes down over {@code player} and the fight starts: the summon's own half, after its night and sky are
+     * checked. The operators' {@code /exile boss tolling_ring} calls it too ({@link BossCallTable}).
+     */
+    public static TollingRingEntity call(ServerLevel server, Player player) {
         TollingRingEntity ring = FrontierRegistries.TOLLING_RING.get().create(server);
         if (ring == null) {
-            return InteractionResultHolder.fail(stack);
+            return null;
         }
         ring.moveTo(player.getX(), player.getY() + 14.0, player.getZ(), 0.0F, 0.0F);
         ring.setTarget(player);
@@ -52,8 +64,7 @@ public class CrackedTuningForkItem extends Item {
         }
         server.getServer().getPlayerList().broadcastSystemMessage(
                 Component.translatable("exile_frontier.boss.tolling_ring.summoned"), false);
-        stack.consume(1, player);
-        return InteractionResultHolder.consume(stack);
+        return ring;
     }
 
     /** It won't wake here: it buzzes dead in your hands. When it is the place that's wrong, the lore line on the item says where. */

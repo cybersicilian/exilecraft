@@ -20,7 +20,7 @@ for scripts (below).
      potions). Click an item, then the slots it goes in (shift: a full stack); shift-click an item to put it straight
      in (armour on); click a filled slot to copy it; right-click a slot to empty it.
    - **Loadouts**: name the build and save it; click a saved one to load it; save over or delete (each asks twice).
-3. Summon or walk to the boss and fight it. The record opens on its reveal, or on the first blow traded with it
+3. Call the boss with `/exile boss <id>` (below), or summon or walk to it, and fight it. The record opens on its reveal, or on the first blow traded with it
    (`/exile trial watch <entity>` records anything, a Warden or a mini-boss, from now).
 4. When the boss dies (or you leave it for a minute, or press **Stop and write**) the fight is written and chat shows
    your numbers with **[Copy summary]** and **[Copy path]**. **Heal** makes you whole between attempts.
@@ -33,6 +33,35 @@ for scripts (below).
 The commands, for scripts or a client without the screen: `/exile trial status`, `on`, `off`, `immortal <bool>`,
 `record <bool>`, `heal`, `watch <entity>`, `stop`, `skill <skill|all> <level>`, `perk <id>`, `perks <skill|all>`,
 `attribute <vitality|stamina|focus> <points>`, `loadout [save|load <name>]`, `restore`.
+
+## Calling a boss by command (#2695)
+
+`/exile boss` (operators) lists every boss that can be called, each a click. `/exile boss <id>` calls it where you
+stand, the way its summon item does (its reveal, its target, its arena); `/exile boss <id> trial` turns Immortal and
+Record on first; `/exile boss clear` sends away every boss called so and clears the storms brought for them.
+
+The sky a summon checks is brought, then held every second while the boss lives: night is the caller's own local
+night (the clock runs forward to the sun's lowest over you), and a thunderstorm is summoned over the arena, so the
+Gale Orrery doesn't flee a drifting storm and the Tolling Ring doesn't fade at dawn. What the sky can't fix is checked
+and named instead:
+
+| id | Brought and held | Checked |
+| --- | --- | --- |
+| `tolling_ring` | night | open sky |
+| `ooze_regent` | | a slime island's gel pool within 24 blocks (12 blocks of island round it) |
+| `splinter_matriarch` | | set down 10 blocks ahead (no summon yet) |
+| `thrummother` | | set down 8 ahead, arena on you (no comb needed) |
+| `mossback_engine` | | set down 10 ahead, arena on you (no shrine needed) |
+| `foundry_keeper` | night | set down 8 ahead, arena on you |
+| `slag_regent` | | the Nether |
+| `gale_orrery` | thunderstorm | the overworld; the lightning rod beside you is its centre, else you |
+| `vohr_ym_terat` | night | the overworld, open sky |
+| `selenarch` | | open sky |
+| `kaplan` | | woken in his keep, within 256 blocks |
+
+One of a kind within 128 blocks and the call is refused, as the summon items refuse. The rod's height and summit test
+are not asked: the command is for testing the fight, not the climb. Bosses register through Exile Core's
+`trial/BossCalls` (mod-neutral); Frontier's are in `boss/BossCallTable.java`.
 
 Immortality changes only death: a hit that would kill you is cancelled, counted as a **death averted**, and you stand
 up whole (every part healed, fire and harmful effects gone; out of the world puts you back by the boss). Limb damage,

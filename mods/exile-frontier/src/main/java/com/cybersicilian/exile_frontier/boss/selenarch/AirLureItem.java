@@ -55,8 +55,19 @@ public class AirLureItem extends Item {
             }
             return InteractionResultHolder.fail(stack);
         }
+        if (call(server, player) == null) return InteractionResultHolder.fail(stack);
+        stack.consume(1, player);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    /**
+     * The ram comes up on the Shelf near {@code player} (or ahead of them, off it) and the fight starts: the summon's own
+     * half, after the sky is checked. The operators' {@code /exile boss selenarch} calls it too.
+     */
+    public static SelenarchEntity call(ServerLevel server, Player player) {
+        BlockPos at = player.blockPosition();
         SelenarchEntity ram = FrontierRegistries.SELENARCH.get().create(server);
-        if (ram == null) return InteractionResultHolder.fail(stack);
+        if (ram == null) return null;
         BlockPos tether = SelenarchShelf.tetherNear(server, at);
         BlockPos centre = tether != null ? tether : at;
         Vec3 facing = Vec3.directionFromRotation(0.0F, player.getYRot());
@@ -75,8 +86,7 @@ public class AirLureItem extends Item {
         server.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.5F, 0.6F);
         server.getServer().getPlayerList().broadcastSystemMessage(
                 Component.translatable("exile_frontier.boss.selenarch.summoned"), false);
-        stack.consume(1, player);
-        return InteractionResultHolder.consume(stack);
+        return ram;
     }
 
     @Override

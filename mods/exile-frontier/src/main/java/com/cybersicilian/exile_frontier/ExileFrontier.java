@@ -83,6 +83,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_core.world.structure.StructureVetoes.register(FoundryClearing::refuses);
         NeoForge.EVENT_BUS.register(Resonance.class);
         NeoForge.EVENT_BUS.register(Recurrence.class);
+        com.cybersicilian.exile_frontier.boss.BossCallTable.register(); // /exile boss <id>, sky and all (#2695)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.wake.BossLadder.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.AttackDirector.class);
         for (Class<?> zigguratEvents : com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.EVENTS) {

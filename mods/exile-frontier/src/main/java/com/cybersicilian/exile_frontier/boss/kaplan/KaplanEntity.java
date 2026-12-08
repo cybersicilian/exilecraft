@@ -271,9 +271,10 @@ public class KaplanEntity extends FrontierBoss implements GeoEntity, FxSwap {
 
     /**
      * The fight starts: a player stepped onto the Span, or struck him where he knelt. The first time, his reveal plays
-     * and he stays on his knee until {@link #onReveal} times his rise; after that he rises at once.
+     * and he stays on his knee until {@link #onReveal} times his rise; after that he rises at once. The operators'
+     * {@code /exile boss kaplan} calls it on the Kaplan in his keep.
      */
-    void wake() {
+    public void wake() {
         if (mode() != Mode.KNEEL || riseIn >= 0 || !(level() instanceof ServerLevel level)) return;
         idle = 0;
         riseIn = 0;

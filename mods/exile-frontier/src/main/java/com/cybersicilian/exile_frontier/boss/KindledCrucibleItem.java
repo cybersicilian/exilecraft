@@ -55,9 +55,22 @@ public class KindledCrucibleItem extends Item {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
+        if (call(server, player) == null) {
+            return InteractionResultHolder.fail(stack);
+        }
+        stack.consume(1, player);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    /**
+     * The Regent bursts up beside {@code player}, its flues with it, and the fight starts: the summon's own half, after
+     * the Nether and the axis are checked. The operators' {@code /exile boss slag_regent} calls it too
+     * ({@link BossCallTable}).
+     */
+    public static SlagRegentEntity call(ServerLevel server, Player player) {
         SlagRegentEntity regent = FrontierRegistries.SLAG_REGENT.get().create(server);
         if (regent == null) {
-            return InteractionResultHolder.fail(stack);
+            return null;
         }
         BlockPos at = findStand(server, player);
         float yaw = (float) (Mth.atan2(player.getZ() - (at.getZ() + 0.5), player.getX() - (at.getX() + 0.5))
@@ -80,8 +93,7 @@ public class KindledCrucibleItem extends Item {
         server.playSound(null, at, SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 4.0F, 0.4F);
         server.getServer().getPlayerList().broadcastSystemMessage(
                 Component.translatable("exile_frontier.boss.slag_regent.summoned"), false);
-        stack.consume(1, player);
-        return InteractionResultHolder.consume(stack);
+        return regent;
     }
 
     /**

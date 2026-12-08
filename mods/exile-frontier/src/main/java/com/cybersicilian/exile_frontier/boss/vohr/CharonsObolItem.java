@@ -56,8 +56,18 @@ public class CharonsObolItem extends Item {
             }
             return InteractionResultHolder.fail(stack);
         }
+        if (call(server, player) == null) return InteractionResultHolder.fail(stack);
+        stack.consume(1, player);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    /**
+     * She steps out of the dark {@link #AHEAD} blocks before {@code player} and the fight starts: the summon's own half,
+     * after the night and the sky are checked. The operators' {@code /exile boss vohr_ym_terat} calls it too.
+     */
+    public static VohrYmTeratEntity call(ServerLevel server, Player player) {
         VohrYmTeratEntity her = FrontierRegistries.VOHR_YM_TERAT.get().create(server);
-        if (her == null) return InteractionResultHolder.fail(stack);
+        if (her == null) return null;
         Vec3 ahead = player.position().add(Vec3.directionFromRotation(0.0F, player.getYRot()).scale(AHEAD));
         int y = server.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(ahead.x), (int) Math.floor(ahead.z));
         her.moveTo(ahead.x, y, ahead.z, player.getYRot(), 0.0F);
@@ -69,8 +79,7 @@ public class CharonsObolItem extends Item {
         server.sendParticles(VohrShadow.FX.get("ink"), ahead.x, y + 0.2, ahead.z, 60, 1.5, 0.1, 1.5, 0.02);
         server.getServer().getPlayerList().broadcastSystemMessage(
                 Component.translatable("exile_frontier.boss.vohr_ym_terat.summoned"), false);
-        stack.consume(1, player);
-        return InteractionResultHolder.consume(stack);
+        return her;
     }
 
     @Override

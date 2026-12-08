@@ -157,12 +157,14 @@ public final class Trials {
     public static void tick(ServerTickEvent.Post event) {
         FightLog.tick(event.getServer());
         MobTally.tick(event.getServer());
+        BossCallCommand.tick(event.getServer());
     }
 
     @SubscribeEvent
     public static void stopping(ServerStoppingEvent event) {
         FightLog.closeAll("server_stopped");
         MobTally.write(event.getServer());
+        BossCallCommand.reset();
     }
 
     /** The switches outlive a real death (a recording player who is not immortal). */
@@ -175,5 +177,6 @@ public final class Trials {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent event) {
         TrialCommands.register(event.getDispatcher());
+        BossCallCommand.register(event.getDispatcher());
     }
 }

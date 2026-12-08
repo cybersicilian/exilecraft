@@ -63,21 +63,46 @@ public class SoundingWeightItem extends Item {
         ServerPlayer player = context.getPlayer() instanceof ServerPlayer sp ? sp : null;
         BlockPos hit = context.getClickedPos();
         BlockPos start = gelOf(level.getFluidState(hit)) != null ? hit : hit.relative(context.getClickedFace());
+        if (raise(level, start) == null) return dry(player);
+        context.getItemInHand().consume(1, context.getPlayer());
+        return InteractionResult.CONSUME;
+    }
+
+    /**
+     * Sounds the pool whose slime is at {@code start}: the Regent rises out of it, its arena that pool's island. Null
+     * where it won't (no pool, too small an island, a Regent already here). The operators' {@code /exile boss
+     * ooze_regent} calls it too, on the nearest pool ({@link #nearestGel}).
+     */
+    public static @Nullable OozeRegentEntity raise(ServerLevel level, BlockPos start) {
         OozeRegentEntity.Variant gel = gelOf(level.getFluidState(start));
         Pool pool = gel == null ? null : Pool.find(level, start);
         if (pool == null || !level.getEntitiesOfClass(OozeRegentEntity.class,
                 new net.minecraft.world.phys.AABB(pool.centre).inflate(ONE_PER_ISLAND)).isEmpty()) {
-            return dry(player);
+            return null;
         }
         int island = islandRadius(level, pool);
-        if (island < ROOM) return dry(player);
+        if (island < ROOM) return null;
         OozeRegentEntity regent = FrontierRegistries.OOZE_REGENT.get().create(level);
-        if (regent == null) return InteractionResult.FAIL;
+        if (regent == null) return null;
         regent.moveTo(pool.centre.getX() + 0.5, pool.centre.getY(), pool.centre.getZ() + 0.5, 0.0F, 0.0F);
         regent.sound(pool.centre, island - 2.0, gel);
         level.addFreshEntity(regent);
-        context.getItemInHand().consume(1, context.getPlayer());
-        return InteractionResult.CONSUME;
+        return regent;
+    }
+
+    /** The nearest slime-island gel within {@code reach} blocks of {@code from} (8 up or down), or null. */
+    public static @Nullable BlockPos nearestGel(ServerLevel level, BlockPos from, int reach) {
+        BlockPos best = null;
+        double bestD = Double.MAX_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(from.offset(-reach, -8, -reach), from.offset(reach, 8, reach))) {
+            if (gelOf(level.getFluidState(p)) == null) continue;
+            double d = p.distSqr(from);
+            if (d < bestD) {
+                bestD = d;
+                best = p.immutable();
+            }
+        }
+        return best;
     }
 
     /** The weight comes back up dry: wrong place, too small an island, or a Regent already here. Not used up. */
