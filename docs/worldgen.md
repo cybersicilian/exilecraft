@@ -646,6 +646,10 @@ town itself (`role/growth/TownGrowth`). In Exile Command, `role/growth/`:
   site of its blueprint and the town's layout as the settlement's, so growth carries on from there. Settlers come for
   the beds (a steading 2, a hamlet 5, a hub 10 at most), the first taking the trades the buildings house
   (`VillagerConversion.settle`).
+- **Only settlements and villages found towns** (#2744). A settler founds its town where it stands, and a villager
+  inside a `#minecraft:village` structure or a faction capital founds one as before. A villager placed anywhere
+  else (a tavern's keeper, a camp's or a fort's captive) founds none: it goes on the nearest town's books as a
+  hireling or trader, takes no bedroom there and keeps to where it stood (`VillagerConversion.townSite`).
 
 Placement (`datapacks/exile-world/data/exile_command/worldgen/structure_set/settlement_*.json`, globe spread):
 steadings on a 320-block grid, hamlets on 576 (kept 10 chunks from a hub), hubs on 1,440 between the Wake and the

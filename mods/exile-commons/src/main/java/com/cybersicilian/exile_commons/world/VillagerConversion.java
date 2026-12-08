@@ -32,6 +32,10 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * the place's own name ({@link PlaceNamer}, else TownNames), with a bedroom for every bed nearby. Its villager trade maps to a Commons profession through
  * {@link Workplaces} ("villagers" lists); a village's own iron golem becomes its first guard. Vanilla trading goes
  * with them.
+ *
+ * <p>Only a settler or a villager standing in a village or a faction capital founds a town (#2744). One placed by a
+ * tavern, camp or fort keeps its post: it joins the nearest town's books as a hireling or trader without taking a
+ * bedroom there, and stays where it stood ({@link #townSite}).
  */
 public final class VillagerConversion {
     /** Off for tests or a pack that wants vanilla villagers. */
@@ -43,10 +47,11 @@ public final class VillagerConversion {
 
     /**
      * {@code profession} is a vanilla villager profession id, or {@code duty} is a Commons duty to take up;
-     * {@code village} is the villager's type ("desert", "snow"), or "" for a golem.
+     * {@code village} is the villager's type ("desert", "snow"), or "" for a golem; a {@code settler} may found its
+     * town wherever it stands.
      */
-    private record Pending(ResourceKey<Level> dimension, BlockPos pos, ResourceLocation profession, String duty, float yaw,
-                           String village) {
+    record Pending(ResourceKey<Level> dimension, BlockPos pos, ResourceLocation profession, String duty, float yaw,
+                   String village, boolean settler) {
     }
 
     private static final Deque<Pending> QUEUE = new ArrayDeque<>();
@@ -60,10 +65,10 @@ public final class VillagerConversion {
         if (event.getEntity() instanceof Villager v && v.getType() == EntityType.VILLAGER) {
             p = new Pending(event.getLevel().dimension(), v.blockPosition(),
                     BuiltInRegistries.VILLAGER_PROFESSION.getKey(v.getVillagerData().getProfession()), null, v.getYRot(),
-                    BuiltInRegistries.VILLAGER_TYPE.getKey(v.getVillagerData().getType()).getPath());
+                    BuiltInRegistries.VILLAGER_TYPE.getKey(v.getVillagerData().getType()).getPath(), false);
         } else if (event.getEntity() instanceof IronGolem g && !g.isPlayerCreated()) {
             // A village's golem was its watch: it becomes the town's first guard. Golems players build stay golems.
-            p = new Pending(event.getLevel().dimension(), g.blockPosition(), null, Duties.GUARD, g.getYRot(), "");
+            p = new Pending(event.getLevel().dimension(), g.blockPosition(), null, Duties.GUARD, g.getYRot(), "", false);
         } else {
             return;
         }
@@ -80,7 +85,7 @@ public final class VillagerConversion {
      */
     public static void settle(ResourceKey<Level> dimension, BlockPos pos, String profession, String village) {
         Pending p = new Pending(dimension, pos.immutable(), profession == null ? ResourceLocation.withDefaultNamespace("none") : null,
-                profession, 0F, village);
+                profession, 0F, village, true);
         synchronized (QUEUE) {
             QUEUE.add(p);
         }
@@ -98,29 +103,53 @@ public final class VillagerConversion {
         }
     }
 
-    private static void convert(ServerLevel level, Pending p) {
+    /**
+     * Makes {@code p} a townsperson and returns the town whose books they are on: the town within
+     * {@link SettlementData#TOWN_RADIUS}, else a new one when {@link #townSite} allows it, else (an outlier keeping
+     * its post) the nearest town in the dimension, or null when the dimension has none and they stand alone.
+     */
+    static SettlementData.Town convert(ServerLevel level, Pending p) {
         SettlementData data = SettlementData.get(level.getServer());
-        SettlementData.Town town = data.nearest(level, p.pos(), SettlementData.TOWN_RADIUS)
-                .orElseGet(() -> found(level, data, p.pos()));
+        java.util.Optional<SettlementData.Town> near = data.nearest(level, p.pos(), SettlementData.TOWN_RADIUS);
+        boolean outlier = near.isEmpty() && !p.settler() && !townSite(level, p.pos());
+        SettlementData.Town town = near.orElseGet(() -> outlier
+                ? data.nearest(level, p.pos(), Double.POSITIVE_INFINITY).orElse(null) : found(level, data, p.pos()));
         Townsperson person = new Townsperson(UUID.randomUUID(), null);
         person.profession = p.duty() != null ? p.duty()
                 : Workplaces.INSTANCE.fromVillager(p.profession()).orElse(null);
-        town.settlement.people.add(person);
-        if (town.village.isEmpty()) town.village = p.village(); // the first villager's type dresses the town (#453)
-        // They take a bedroom; a recount of the beds can only add (more of the village may have loaded since).
-        town.settlement.freeBedrooms = Math.max(0, Math.max(town.settlement.freeBedrooms - 1,
-                beds(level, town.center) - town.settlement.population()));
+        if (town != null) town.settlement.people.add(person);
+        if (outlier) {
+            person.ownsBedroom = false; // lodges at their post: no bedroom taken in town, none freed when they go
+            ExileCommons.LOG.info("A villager at {} keeps its post, on the books of {}", p.pos().toShortString(),
+                    town == null ? "no town" : town.settlement.name);
+        } else {
+            if (town.village.isEmpty()) town.village = p.village(); // the first villager's type dresses the town (#453)
+            // They take a bedroom; a recount of the beds can only add (more of the village may have loaded since).
+            town.settlement.freeBedrooms = Math.max(0, Math.max(town.settlement.freeBedrooms - 1,
+                    beds(level, town.center) - town.settlement.population()));
+        }
         TownspersonEntity e = CommonsRegistries.TOWNSPERSON.get().create(level);
         if (e != null) {
             e.setUUID(person.id);
-            e.setHome(town.center);
+            e.setHome(outlier ? p.pos() : town.center);
             e.setOutfit(person.profession);
-            e.setVillage(town.village);
-            e.setSpecies(TownFolk.species(level.getServer(), town, person));
+            e.setVillage(town == null || town.village.isEmpty() ? p.village() : town.village);
+            if (town != null) e.setSpecies(TownFolk.species(level.getServer(), town, person));
             e.moveTo(p.pos().getX() + 0.5, p.pos().getY(), p.pos().getZ() + 0.5, p.yaw(), 0F);
         }
-        if (e == null || !level.addFreshEntity(e)) person.spawnPending = true; // DailyTick places them at the centre
+        boolean placed = e != null && level.addFreshEntity(e);
+        if (!placed && town != null) person.spawnPending = true; // DailyTick places them at the centre
         data.setDirty();
+        return town;
+    }
+
+    /**
+     * Whether a villager here may found a town (#2744): it stands in a village ({@code #minecraft:village}, the
+     * generated settlements among them) or a faction capital ({@link #ONE_TOWN}). A tavern, camp or fort is neither.
+     */
+    static boolean townSite(ServerLevel level, BlockPos pos) {
+        return level.structureManager().getStructureWithPieceAt(pos, net.minecraft.tags.StructureTags.VILLAGE).isValid()
+                || oneTown(level, pos).isPresent();
     }
 
     private static SettlementData.Town found(ServerLevel level, SettlementData data, BlockPos near) {
