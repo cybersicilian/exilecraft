@@ -1763,6 +1763,12 @@
     "Crepusculales",
     "Thaumaxylaceae"
   ],
+  "Fossorimare": [
+    "Sidera",
+    "Astrozoa",
+    "Fossoriformes",
+    "Fossorimaridae"
+  ],
   "Fractor": [
     "Sculcata",
     "Auditoria",
@@ -2128,6 +2134,12 @@
     "Mammalia",
     "Artiodactyla",
     "Hippopotamidae"
+  ],
+  "Hirudovacuus": [
+    "Vacua",
+    "Enderia",
+    "Natantes",
+    "Hirudovacuidae"
   ],
   "Homarus": [
     "Animalia",
@@ -4019,6 +4031,12 @@
     "Salmoniformes",
     "Salmonidae"
   ],
+  "Saltiregolus": [
+    "Sidera",
+    "Astrozoa",
+    "Saltatoriformes",
+    "Saltiregolidae"
+  ],
   "Salvelinus": [
     "Animalia",
     "Actinopterygii",
@@ -4126,6 +4144,12 @@
     "Liliopsida",
     "Poales",
     "Poaceae"
+  ],
+  "Selenaries": [
+    "Sidera",
+    "Astrozoa",
+    "Arietiformes",
+    "Selenariidae"
   ],
   "Selenicereus": [
     "Plantae",

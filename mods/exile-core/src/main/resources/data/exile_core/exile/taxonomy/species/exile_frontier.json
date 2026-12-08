@@ -1,13 +1,20 @@
 {
+  "airleech": "Hirudovacuus spiritivorus",
   "caretaker": "Golemus aedituus",
+  "dustskipper": "Saltiregolus pulverulentus",
   "foundry_keeper": "Fusor custos",
   "gale_orrery": "Orrerium procellarum",
   "kaplan": "Homo carbonarius",
+  "mare_lurker": "Fossorimare insidians",
+  "moonram": "Selenaries vulgaris",
   "orrery_planet": "Planetula errans",
   "resident": "Homo sapiens",
+  "ringhorn": "Selenaries anulicornis",
+  "shardskipper": "Saltiregolus caecans",
   "slag_regent": "Fusor regens",
   "splinter_matriarch": "Vitraranea dissona",
   "splinterling": "Vitraranea minuta",
+  "tidewraith": "Hirudovacuus aestuans",
   "tolling_bell": "Campana fugitiva",
   "tolling_ring": "Campana coronata"
 }

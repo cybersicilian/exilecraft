@@ -7982,3 +7982,4 @@ Defaults settled while building the last hook rows; change any by editing the co
 - **Magnifying glass cut.** Create's goggles (worn, or set in a Tinkers helmet, #2503) already read what it reads.
 - **Anchor boots are a Tinkers modifier.** `exile_tinkers:anchor` on Tinkers boots does what copper anchor boots do; it costs two copper ingots and a titanium-alloy plate, and only exists with Rocketnautics loaded.
 - **Gem stand-ins.** Shardglass is real (Frontier registers it), so tinted glass left `c:gems/shardglass`. Resonium and Starglass keep their stand-ins until #948 adds the items.
+- **Moon rams carry moonhorn.** Moonrams (1 in 5, player kills) and Ringhorns (1-2, always) drop moonhorn, a second road to the Act 9 material besides the Selenarch (#2654). Skippers give coins only. Moon fauna spawn in any light: the Moon's beasts are abroad by day.

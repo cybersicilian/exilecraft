@@ -1,67 +1,6 @@
 {
-  "_note": "Our own mob families, designed before they are built (#2487). Each family is one silhouette whose forms each add one behaviour verb; a form is one hostile mob, met over its acts span in its places, in one role (swarm, common, skirmisher, bruiser). The census (tools/progression/content_census.py) lists these as planned, never as met: a form counts as met only once its entity and bestiary page exist. When a form is built: register it (a PartedMob on GeckoLib, docs/bosses/README.md), give it a bestiary page from this entry (docs/bestiary.md § Checklist), copy its genus to tools/bestiary/genera.csv and its taxon to species.csv, and the family's account to accounts.csv. Accounts follow docs/bestiary.md (a dry field naturalist; no drops, game words, 'you', or real places). Build issue: #2654.",
+  "_note": "Our own mob families, designed before they are built (#2487). Each family is one silhouette whose forms each add one behaviour verb; a form is one hostile mob, met over its acts span in its places, in one role (swarm, common, skirmisher, bruiser). The census (tools/progression/content_census.py) lists these as planned, never as met: a form counts as met only once its entity and bestiary page exist. When a form is built: register it (a PartedMob on GeckoLib, docs/bosses/README.md), give it a bestiary page from this entry (docs/bestiary.md § Checklist), copy its genus to tools/bestiary/genera.csv and its taxon to species.csv, and the family's account to accounts.csv. Accounts follow docs/bestiary.md (a dry field naturalist; no drops, game words, 'you', or real places). Build issue: #2654. Built and dropped from here: the regolith skippers, Moon rams, vacuum drifters and the Mare Lurker (exile_frontier.moon, #2654).",
   "families": [
-    {
-      "id": "regolith_skipper",
-      "name": "Regolith skippers",
-      "place": "the Moon",
-      "habitat": ["rocketnautics:moon"],
-      "genus": {"genus": "Saltiregolus", "kingdom": "Sidera", "class": "Astrozoa", "order": "Saltatoriformes", "family": "Saltiregolidae"},
-      "account": "A many-legged leaper of the grey plains, carried by its own spring a dozen lengths at a bound and in no hurry to come down. It hunts by the tremor of footsteps through the dust and arrives from a distance that observers call unfair. Its kind keeps no burrow; it simply waits wherever it last landed, which is usually somewhere inconvenient.",
-      "forms": [
-        {"id": "dustskipper", "name": "Dustskipper", "taxon": "Saltiregolus pulverulentus", "acts": [9, 10], "role": "swarm",
-         "verb": "Pounce from afar: crouches for 15 ticks, then leaps up to 12 blocks in the low gravity and lands on its mark.",
-         "behaviour": "Hunts in loose packs. It crouches before it leaps; step aside from where it is looking."},
-        {"id": "shardskipper", "name": "Shardskipper", "taxon": "Saltiregolus caecans", "acts": [9, 10], "role": "skirmisher",
-         "verb": "Kick up dust: its landing throws a cloud of regolith that blinds anyone inside it for 3 seconds.",
-         "behaviour": "Lands short of its prey and kicks up a blinding cloud, then leaps again from inside it."}
-      ]
-    },
-    {
-      "id": "moon_ram",
-      "name": "Moon rams",
-      "place": "the Moon",
-      "habitat": ["rocketnautics:moon"],
-      "genus": {"genus": "Selenaries", "kingdom": "Sidera", "class": "Astrozoa", "order": "Arietiformes", "family": "Selenariidae"},
-      "account": "Horned grazers of the crater walls, lesser kin of the great ram of the Moon, whose horn they share in miniature and whose temper they share in full. They browse a pale lichen that grows on the shaded side of every rim. A ram that has decided on a direction does not reconsider it, and on the Moon whatever it strikes travels a very long way before it lands.",
-      "forms": [
-        {"id": "moonram", "name": "Moonram", "taxon": "Selenaries vulgaris", "acts": [9, 10], "role": "common",
-         "verb": "Launch: its butt after a 20-tick lowered-head charge throws its target 3 times as far as a normal blow, in a slow arc.",
-         "behaviour": "Paws the dust and lowers its head before it charges in a straight line. A ledge behind its target is the danger."},
-        {"id": "ringhorn", "name": "Ringhorn", "taxon": "Selenaries anulicornis", "acts": [9, 10], "role": "bruiser",
-         "verb": "Stamp a lift: rears for 25 ticks and stamps a ring 6 blocks round that throws everyone in it up into a slow fall, unable to dodge.",
-         "behaviour": "The herd's old ram. It rears before it stamps; be outside the ring of cracked dust when it lands."}
-      ]
-    },
-    {
-      "id": "vacuum_drifter",
-      "name": "Vacuum drifters",
-      "place": "the End and the Moon",
-      "habitat": ["minecraft:the_end", "rocketnautics:moon"],
-      "genus": {"genus": "Hirudovacuus", "kingdom": "Vacua", "class": "Enderia", "order": "Natantes", "family": "Hirudovacuidae"},
-      "account": "A translucent drifter of the airless places, swimming in no medium at all with every sign of comfort. It has no lungs and an evident interest in those of others. Its spread from the End to the Moon is held by some to be a migration and by others to be an omen, and the two camps have stopped corresponding.",
-      "forms": [
-        {"id": "airleech", "name": "Airleech", "taxon": "Hirudovacuus spiritivorus", "acts": [8, 10], "role": "skirmisher",
-         "verb": "Drain air: latches on and drinks the air of its host's suit or bubble, a breath a second, until struck off.",
-         "behaviour": "Drifts close and latches on. It lets go when hit; a companion can strike it off."},
-        {"id": "tidewraith", "name": "Tidewraith", "taxon": "Hirudovacuus aestuans", "acts": [9, 10], "role": "common",
-         "verb": "Pull: its slow orbit drags anyone within 5 blocks toward it, and off any ledge between.",
-         "behaviour": "Circles slowly and pulls at those near it, its pull shown by drawn dust. Keep away from edges while it circles."}
-      ]
-    },
-    {
-      "id": "mare_lurker",
-      "name": "Mare lurkers",
-      "place": "the Moon's dark plains",
-      "habitat": ["rocketnautics:moon"],
-      "genus": {"genus": "Fossorimare", "kingdom": "Sidera", "class": "Astrozoa", "order": "Fossoriformes", "family": "Fossorimaridae"},
-      "account": "Lies beneath the dark plains with only its breathing pores above the dust, and these are easily mistaken for small craters by anyone in a hurry. Its whole body is a mouth with opinions. The plains it favours are noticeably quieter than those it does not.",
-      "forms": [
-        {"id": "mare_lurker", "name": "Mare Lurker", "taxon": "Fossorimare insidians", "acts": [9, 10], "role": "bruiser",
-         "verb": "Ambush from below: a ring of dust trembles round a still player for 20 ticks, then it bursts up through the ring.",
-         "behaviour": "Waits under the dust for anyone who stands still. The trembling ring is its warning; keep moving."}
-      ]
-    },
     {
       "id": "arc_hound",
       "name": "Arc hounds",

@@ -1105,6 +1105,12 @@
       "Hymenoptera",
       "Formicidae"
     ],
+    "Fossorimare": [
+      "Sidera",
+      "Astrozoa",
+      "Fossoriformes",
+      "Fossorimaridae"
+    ],
     "Fractor": [
       "Sculcata",
       "Auditoria",
@@ -1362,6 +1368,12 @@
       "Mammalia",
       "Artiodactyla",
       "Hippopotamidae"
+    ],
+    "Hirudovacuus": [
+      "Vacua",
+      "Enderia",
+      "Natantes",
+      "Hirudovacuidae"
     ],
     "Homarus": [
       "Animalia",
@@ -2449,6 +2461,12 @@
       "Salmoniformes",
       "Salmonidae"
     ],
+    "Saltiregolus": [
+      "Sidera",
+      "Astrozoa",
+      "Saltatoriformes",
+      "Saltiregolidae"
+    ],
     "Salvelinus": [
       "Animalia",
       "Actinopterygii",
@@ -2526,6 +2544,12 @@
       "Actinopterygii",
       "Scorpaeniformes",
       "Sebastidae"
+    ],
+    "Selenaries": [
+      "Sidera",
+      "Astrozoa",
+      "Arietiformes",
+      "Selenariidae"
     ],
     "Sepia": [
       "Animalia",
@@ -3603,15 +3627,22 @@
     "eternalnether:wither_skeleton_knight": "Ossarius eques niger",
     "eternalnether:wraither": "Ossarius obsessus",
     "exile_commons:townsperson": "Homo sapiens",
+    "exile_frontier:airleech": "Hirudovacuus spiritivorus",
     "exile_frontier:caretaker": "Golemus aedituus",
+    "exile_frontier:dustskipper": "Saltiregolus pulverulentus",
     "exile_frontier:foundry_keeper": "Fusor custos",
     "exile_frontier:gale_orrery": "Orrerium procellarum",
     "exile_frontier:kaplan": "Homo carbonarius",
+    "exile_frontier:mare_lurker": "Fossorimare insidians",
+    "exile_frontier:moonram": "Selenaries vulgaris",
     "exile_frontier:orrery_planet": "Planetula errans",
     "exile_frontier:resident": "Homo sapiens",
+    "exile_frontier:ringhorn": "Selenaries anulicornis",
+    "exile_frontier:shardskipper": "Saltiregolus caecans",
     "exile_frontier:slag_regent": "Fusor regens",
     "exile_frontier:splinter_matriarch": "Vitraranea dissona",
     "exile_frontier:splinterling": "Vitraranea minuta",
+    "exile_frontier:tidewraith": "Hirudovacuus aestuans",
     "exile_frontier:tolling_bell": "Campana fugitiva",
     "exile_frontier:tolling_ring": "Campana coronata",
     "exile_legends:peddler": "Homo sapiens",

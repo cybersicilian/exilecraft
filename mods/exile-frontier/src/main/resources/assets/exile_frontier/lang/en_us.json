@@ -1505,5 +1505,17 @@
   "subtitles.exile_frontier.boss.thrummother.wall_crack": "Comb cell cracks",
   "subtitles.exile_frontier.boss.thrummother.heat_ball_hit": "Heat ball is struck",
   "subtitles.exile_frontier.entity.guard_drone.buzz": "Guard drone buzzes",
-  "subtitles.exile_frontier.entity.guard_drone.dart_windup": "Guard drone rears back"
+  "subtitles.exile_frontier.entity.guard_drone.dart_windup": "Guard drone rears back",
+  "entity.exile_frontier.dustskipper": "Dustskipper",
+  "exile_frontier.bestiary.dustskipper.lore": "A many-legged leaper of the grey plains, carried by its own spring a dozen lengths at a bound and in no hurry to come down. It hunts by the tremor of footsteps through the dust and arrives from a distance that observers call unfair. It keeps no burrow, and waits wherever it last landed, which is usually somewhere inconvenient.",
+  "exile_frontier.bestiary.dustskipper.behaviour": "Hunts in loose packs. It crouches before it leaps; step aside from where it is looking.",
+  "entity.exile_frontier.shardskipper": "Shardskipper",
+  "exile_frontier.bestiary.shardskipper.lore": "The larger and more deliberate of the skippers, which lands a little short of what it wants and lets the dust do the rest. Its fall raises a cloud so fine that it hangs for some time in the thin air, and the animal is understood to see through it perfectly well. Naturalists who have stood in one report nothing further about it.",
+  "exile_frontier.bestiary.shardskipper.behaviour": "Lands short of its prey and kicks up a blinding cloud, then leaps again from inside it.",
+  "entity.exile_frontier.moonram": "Moonram",
+  "exile_frontier.bestiary.moonram.lore": "A horned grazer of the crater walls, lesser kin of the great ram of the Moon, whose horn it shares in miniature and whose temper it shares in full. It browses a pale lichen on the shaded side of every rim. A ram that has decided on a direction does not reconsider it, and on the Moon whatever it strikes travels a very long way before it lands.",
+  "exile_frontier.bestiary.moonram.behaviour": "Paws the dust and lowers its head before it charges in a straight line. A ledge behind its target is the danger.",
+  "entity.exile_frontier.ringhorn": "Ringhorn",
+  "exile_frontier.bestiary.ringhorn.lore": "The old ram of the herd, its horns grown round into a full ring and its patience worn to nothing. It rarely troubles to charge; it rises on its hind legs and brings its forefeet down, and the ground answers for a fair distance in every direction. The younger rams are observed to stand well back when it does.",
+  "exile_frontier.bestiary.ringhorn.behaviour": "The herd's old ram. It rears before it stamps; be outside the ring of cracked dust when it lands."
 }
