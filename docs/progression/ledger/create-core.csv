@@ -769,7 +769,7 @@ create_things_and_misc,create_things_and_misc:crushed_magma,,item,-,Not offered:
 create_things_and_misc,create_things_and_misc:chorus_sail,,item,8,Wood from a mod not in the pack,,,,hide,datapack,,
 create_things_and_misc,create_things_and_misc:jaboticaba_sail,,item,0,Wood from a mod not in the pack,,,,hide,datapack,,
 create_things_and_misc,create_things_and_misc:ramboutan_sail,,item,0,Wood from a mod not in the pack,,,,hide,datapack,,
-create_things_and_misc,create_things_and_misc:magnifying_glass,,item,3,Engineering 15; amethyst,exile:workbench,engineering,15,hook,core-hook,Tinkers helmet goggles modifier (gear family),An inspection tool like the goggles; Tracked: #2647.
+create_things_and_misc,create_things_and_misc:magnifying_glass,,item,3,Engineering 15; amethyst,exile:workbench,engineering,15,cut,core-hook,"create:goggles (worn, or set in a Tinkers helmet: exile_tinkers:goggles, #2503)",An inspection tool like the goggles; Cut: the goggles already read what it reads (#2647)
 create_things_and_misc,create_things_and_misc:*card*,,item,1,Engineering 5; keycards: a wiring trigger,exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,mechanic:things_recipe_format,,mechanic,0,Recipe removed: see replaced_by,,,,recipe,datapack,,"20 recipes rewritten to 1.21.1 results (id, not item); unverified in game"
 create_dragons_plus,create_dragons_plus:*,Dye fluids and buckets,item,0,Engineering 1; dye fluid from dye in a mixer,exile:workbench,engineering,1,keep,none,,Bulk colouring by fan

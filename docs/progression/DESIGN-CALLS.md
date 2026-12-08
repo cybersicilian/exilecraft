@@ -7970,3 +7970,15 @@ The guard and law code already have what these three need, so each became a lean
   - **The vents are found, not computed.** The vent cycle looks for copper grates on the ring at radius 16 (±2.5), so the shrine's rotation never matters. The plan doesn't say how much grows at a burst: the vines within 4 of a vent grow in at the stamp's share of tiles. Its first cycle comes 120 ticks into phase 2.
   - **Hollow's arch walls** are a new solid block, `mossback_vine_wall`, drawn in the grown cogvine texture until #2648. It goes up in each arch (3 wide, 4 high) once the Engine is awake in Hollow. It comes down when the fight is won, reset or unloaded, and goes up again when the Engine reloads.
   - **The Burn-off's approach** tunnels under everything to 2.5 blocks from the plinth, on the side it came from. Its lane is marked but hurts nobody and tears no vines.
+
+## Hook leftovers (#2647)
+
+Defaults settled while building the last hook rows; change any by editing the code or ledger row named.
+
+- **Chipped benches train Construction.** Every Chipped bench pays Construction (`crafting/ChippedWork`): 1 XP per 8 blocks turned, at most 8 a craft, and the first craft of each variant pays the first-time bonus. The per-bench skill split (masonry, carpentry and so on) is not used: one menu serves every bench.
+- **A placed backpack follows the chest rule.** A backpack set down as a block refuses placeable blocks, like any chest (`compat/pack/PlacedPacks`); a worn one still carries them.
+- **Edible blocks feed by the bite.** A block eaten in bites (Alex's Caves dinosaur chop: 4 bites) feeds a 1/bites share of its item's calories and nutrients from the food table each bite (`food/FoodBites`).
+- **Turrets: fixed damage.** Raiders are not scaled by level, so CreateGBD turret damage stays fixed; the advanced turret's ten targets is the late grade. Turret kills have no player behind them and train no skill.
+- **Magnifying glass cut.** Create's goggles (worn, or set in a Tinkers helmet, #2503) already read what it reads.
+- **Anchor boots are a Tinkers modifier.** `exile_tinkers:anchor` on Tinkers boots does what copper anchor boots do; it costs two copper ingots and a titanium-alloy plate, and only exists with Rocketnautics loaded.
+- **Gem stand-ins.** Shardglass is real (Frontier registers it), so tinted glass left `c:gems/shardglass`. Resonium and Starglass keep their stand-ins until #948 adds the items.

@@ -30,6 +30,8 @@
     "DryingRackTakeMixin",
     "DryingRackKeepsMixin",
     "DyeVatMixin",
+    "ChippedVariantXpMixin",
+    "DinosaurChopBiteMixin",
     "KegFermentingMixin",
     "StillwingAvoidMixin",
     "TreeStopGrowthMixin",

@@ -16,6 +16,8 @@
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
     "pack.TransferLockedRowsMixin",
+    "pack.PlacedBackpackMarkMixin",
+    "pack.PlacedBackpackItemsOnlyMixin",
     "quark.ExtractLockedRowsMixin",
     "pack.CraftingUpgradeStationMixin",
     "ae2.InscriberCleanRoomMixin",
