@@ -9366,3 +9366,23 @@ Agent defaults, 2026-12-08 (follow-up of #2755 item 5; `food/larder/KegWork`, `K
 5. **Not built or run.** Type-checked with javac against the sources; the GameTests `hotPotatoBakesHot` (the furnace
    step called directly, since the vanilla furnace never ticks) and `hotPotatoCooksHotInAPot` (needs
    -PwithFarmersDelight) need a GameTest run.
+
+## Geiger dial (#2769)
+
+The Geiger counter shows its reading on a needle (follow-up of #2524), so the figure shows at a glance, not in text.
+
+1. **The dial reads units of land contamination.** The server rounds the counter's whole dose (radiating blocks and the
+   land with the soil carried) to units, one unit being the dose one unit of a chunk's level gives by the data's land row
+   (`min_contamination` in `exile/exposure/nuclear.json`: 0.0001 a band, a band a unit). A fuel port reads on the same
+   scale as fallout ground. Clicks stay the clicks; the units only drive the needle. Capped at 999.
+2. **Four needle positions, at the rules' lines:** rest below 1; past the first mark from 1 (`Contamination.FOOD_LINE`,
+   food carries a load); up-right from 10 (livestock slow further); pinned from 100 (`BARREN_LEVEL`). Item model
+   overrides on `exile_core:reading` (`models/item/geiger_counter*.json`).
+3. **The reading rides on the held stack** as `exile_core:geiger_reading`, synced but never saved, absent at rest, set
+   every half second while held and cleared when the counter is put away (the needle falls back). The counter overrides
+   `shouldCauseReequipAnimation`, so a moving needle never bobs the hand.
+4. **Placeholder art.** `tools/textures/geiger_dial.py` redraws only the needle on the fitted `geiger_counter.png`, one
+   pixel wide in its own brown; the models' `_comment` names them placeholders, so `missing_art.py` lists them until a
+   ChatGPT-drafted dial per docs/sprite-style.md replaces them. The script fails if a refit moves the dial face.
+5. **Not built or run.** Type-checked with javac; `GeigerCounterGameTest` (rest at 0, ten at 10 units, rest again when
+   put away; its own batch `geiger_dial`) needs a GameTest run.

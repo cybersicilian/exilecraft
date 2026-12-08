@@ -48,6 +48,7 @@ public final class BodyInit {
         ExileBody.SETTINGS.register(container, modBus);
         ATTACHMENTS.register(modBus);
         ITEMS.register(modBus);
+        GeigerCounterItem.COMPONENTS.register(modBus);   // the dial's reading (#2769)
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(BodySync.TYPE, BodySync.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> BodyClientState.set(msg))));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
