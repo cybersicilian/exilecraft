@@ -485,5 +485,9 @@
   "block.exile_wilderness.updraft": "Updraft",
   "biome.exile_wilderness.gale_isle": "Gale Isle",
   "biome.exile_wilderness.bloom_isle": "Bloom Isle",
-  "biome.exile_wilderness.sky_fen": "Sky Fen"
+  "biome.exile_wilderness.sky_fen": "Sky Fen",
+  "screen.exile_wilderness.gazetteer.bans.grave": "blasting and poisons",
+  "screen.exile_wilderness.gazetteer.bans.vice": "strong drink",
+  "screen.exile_wilderness.gazetteer.bans.line": "Bans %s",
+  "screen.exile_wilderness.gazetteer.bans.line.fence": "Bans %s; its fence pays %s%%"
 }

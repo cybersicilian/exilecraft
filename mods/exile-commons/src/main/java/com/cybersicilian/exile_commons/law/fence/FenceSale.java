@@ -28,7 +28,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
  * The fence's window (docs/crime/stores.md): Core's shop window on the fence. Marked goods set on its counter are
- * quoted and sold to the fence alone ({@link ShopValues.Fence}); it buys nothing unmarked. It pays
+ * quoted and sold to the fence alone ({@link ShopValues.Fence}); unmarked, it buys only what its town bans
+ * ({@code law/contraband/Smuggling}, #2720). For marked goods it pays
  * {@link FenceRules#pays} of what an honest shop here would pay were the goods clean ({@link ShopValues#appraise}),
  * or for goods no market buys, of a price by rarity ({@link FenceRules#unlisted}). Each sale trains Fencing
  * ({@code exile_commons:fence_sale}) and counts as a trade with the fence.
@@ -75,16 +76,17 @@ public final class FenceSale implements ShopValues.Fence {
 
     @Override
     public Optional<ShopValues.Quote> quote(ServerPlayer player, ItemStack stack) {
-        long copper = price(player, stack);
+        long copper = Math.max(price(player, stack), banned(player, stack));
         return copper > 0 ? Optional.of(new ShopValues.Quote(copper, false)) : Optional.empty();
     }
 
     @Override
     public long sell(ServerPlayer player, ItemStack stack) {
-        long copper = price(player, stack);
+        long marked = price(player, stack), banned = banned(player, stack), copper = Math.max(marked, banned);
         if (copper <= 0) return 0;
         stack.setCount(0);
-        NicheActs.credit(player, SALE, null, FenceRules.saleLevel(copper));
+        if (marked >= banned) NicheActs.credit(player, SALE, null, FenceRules.saleLevel(copper));
+        else com.cybersicilian.exile_commons.law.contraband.Smuggling.sold(player, copper);   // banned goods train Smuggling (#2720)
         Session s = SESSIONS.get(player.getUUID());
         if (s != null) traded(player, s);
         return copper;
@@ -101,8 +103,16 @@ public final class FenceSale implements ShopValues.Fence {
                 ExileSkills.bonus(player, "pickpocketing.lifted_items_sell"));
     }
 
+    /** What this window's fence pays for goods its town bans (#2720); 0 outside a fence's window or for lawful goods. */
+    private static long banned(ServerPlayer player, ItemStack stack) {
+        Session s = SESSIONS.get(player.getUUID());
+        if (s == null || stack.isEmpty()) return 0;
+        return SettlementData.get(player.getServer()).town(s.town())
+                .map(t -> com.cybersicilian.exile_commons.law.contraband.Smuggling.fencePrice(player, t, stack)).orElse(0L);
+    }
+
     /** What an honest shop here would pay for the stack were it clean: the market's price, else a price by rarity. */
-    static long honest(ServerPlayer player, ItemStack stack) {
+    public static long honest(ServerPlayer player, ItemStack stack) {
         long market = ShopValues.appraise(player, stack);
         return market > 0 ? market : FenceRules.unlisted(stack.getRarity().ordinal()) * stack.getCount();
     }

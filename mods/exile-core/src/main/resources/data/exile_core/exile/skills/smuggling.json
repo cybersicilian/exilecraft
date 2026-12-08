@@ -69,16 +69,16 @@
           "name": "Dead Drop",
           "text": "leave contraband at a marked spot and the fence's runner pays you by morning",
           "level": 65,
-          "needs": "contraband",
-          "how": "Leave contraband at a marked spot and the fence's runner pays you by morning."
+          "needs": "a barrel and contraband",
+          "how": "Place a barrel in a town that has a fence and leave banned goods in it: at the turn of the day, while you're about, the fence's runner takes them and leaves coins."
         },
         {
           "id": "smuggler_s_cove",
           "name": "Smuggler's Cove",
           "text": "a cellar or sea cave you build counts as a market for contraband",
           "level": 90,
-          "needs": "a cellar or sea cave",
-          "how": "Build a cellar or sea cave and it counts as a market for contraband."
+          "needs": "a barrel in your home",
+          "how": "Place a barrel under cover in your own home: it works as a dead drop anywhere, paying the fence's premium for any banned good."
         }
       ]
     }

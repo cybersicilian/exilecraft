@@ -7946,6 +7946,15 @@ The guard and law code already have what these three need, so each became a lean
   - Hidden Compartment: the pack's last slot is never searched.
   - Rum Run: at night aboard a boat, a town's guards neither stop nor shadow you.
 
+## The smuggler's trade: fence prices, Dead Drop, Smuggler's Cove, Night Market, Smuggler's Road, the Contraband line (2026-12-07, agent defaults, #2720)
+
+- **A fence buys its town's banned goods** at 1.25 times their honest price (`ContrabandRules.FENCE_PAYS`). Before this, nobody paid a premium for contraband, so the smuggling perks had no market. A sale trains Smuggling, not Fencing. Honest shops still buy these goods at the plain price, and the fence still buys nothing else unmarked.
+- **Dead Drop (65):** the "marked spot" is a barrel the smuggler places in a town that has a fence, with the perk held. At each turn of the day the fence's runner empties it of the goods that town bans and leaves coins at the fence's price. The goods leave with the runner. The runner comes only while the owner is online and the barrel's chunk is loaded; otherwise the goods wait for the next day. Breaking the barrel forgets the drop. Not taken: a sign or a marker item, which is one more thing to carry.
+- **Smuggler's Cove (90):** the "cellar or sea cave" is a barrel placed under cover (no sky above) inside the smuggler's own home. It works as a dead drop with no town and no fence, paying the 1.25 premium on any good banned anywhere. Not taken: a new room type, which the house code doesn't have and which would be a second room system.
+- **Night Market (70):** each week a town's fence wants one of the goods its town bans, the same for every player (`ContrabandRules.wanted`, picked by the town and the week). After dark it pays double for that good to a Night Market smuggler, and the fence's talk button shows the good as an icon. Not taken: a separate night stall or waking the fence, which would mean new NPC schedules.
+- **Smuggler's Road (99):** a "route" is a town. Each paid pass at that town's toll posts while carrying its banned goods unfound counts a run. After 10 runs, neither the town's posts nor its guards' wanted-stop searches look at you. Runs are kept on the player through death.
+- **The Contraband line (20)** is a line under each town in the atlas gazetteer, in red ink. It says what the town bans (blasting and poisons, strong drink) and what its fence pays, as a percent of the honest price.
+
 ## Mossback Engine, slice 2: shrine, plinth, cog toss, Gyre (#2578, agent defaults, 2026-12-07)
 
 - **The crank is a held use.** The plan says "turn the frame with a Create hand crank for 3 seconds". Reading Create's

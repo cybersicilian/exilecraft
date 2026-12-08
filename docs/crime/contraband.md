@@ -35,12 +35,12 @@ searcher. A guard says what it found, or that you're clean. Banned goods the sea
 | Rum Run | 25 | at night aboard a boat, a town's guards don't stop or shadow you (`GuardWatch.look`) |
 | Mule | 40 | pack animals aren't searched |
 | Hidden Compartment (unlock) | 45 | the pack's last slot is never searched |
-| Dead Drop | 65 | waits: a marked spot and a fence's runner |
-| Smuggler's Cove | 90 | waits: a room type that trades contraband |
-| Contraband atlas line (unlock) | 20 | waits: the atlas page |
-| Night Market (unlock) | 70 | waits: fence stock |
-| Smuggler's Road (unlock) | 99 | waits: routes run with contraband |
+| Dead Drop | 65 | a barrel you place in a town with a fence: at the turn of the day its banned goods become coins at the fence's price |
+| Smuggler's Cove | 90 | a barrel under cover in your own home works as a dead drop anywhere |
+| Contraband atlas line (unlock) | 20 | the gazetteer lists under each town what it bans and what its fence pays |
+| Night Market (unlock) | 70 | after dark the fence pays double for the banned good it wants this week, shown on its button |
+| Smuggler's Road (unlock) | 99 | ten runs past a town's toll posts with its banned goods unfound, and its posts and guards stop searching you |
 
-The five that wait are [#2720](https://github.com/cybersicilian/exilecraft/issues/2720).
+A town's fence buys the goods its town bans at 1.25 times their honest price; a sale trains Smuggling ([#2720](https://github.com/cybersicilian/exilecraft/issues/2720), `law/contraband/Smuggling`, `DeadDrops`).
 
 Going round a toll post laden is [#1939](https://github.com/cybersicilian/exilecraft/issues/1939).

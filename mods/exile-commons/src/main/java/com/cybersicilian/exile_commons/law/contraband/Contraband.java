@@ -61,7 +61,7 @@ public final class Contraband {
     public static final String NOTHING_TO_SEE = "smuggling.nothing_to_see", RUM_RUN = "smuggling.rum_run",
             MULE = "smuggling.mule";
     public static final TagKey<Item> GRAVE = tag("contraband/grave"), VICE = tag("contraband/vice");
-    static final ResourceLocation SMUGGLE = ExileCommons.id("smuggle");
+    public static final ResourceLocation SMUGGLE = ExileCommons.id("smuggle");
     /** The pack's last slot: Hidden Compartment's. */
     static final int COMPARTMENT = 35;
     /** Chest slots of a pack animal are read through {@code getSlot(500 + i)}; no animal carries more than this. */
@@ -112,7 +112,7 @@ public final class Contraband {
     public static Result search(ServerPlayer p, SettlementData.Town town, BlockPos at, @Nullable Entity searcher) {
         ServerLevel level = p.serverLevel();
         Charter charter = Law.charter(level, town.settlement.id);
-        if (!charter.counts(CrimeKind.SMUGGLING)) return new Result(List.of(), 0);
+        if (!charter.counts(CrimeKind.SMUGGLING) || Smuggling.roadOwned(p, town.settlement.id)) return new Result(List.of(), 0);   // Smuggler's Road (#2720)
         boolean quick = ExileSkills.has(p, NOTHING_TO_SEE);
         List<ItemStack> found = new ArrayList<>();
         long missed = 0;
@@ -176,7 +176,7 @@ public final class Contraband {
         return out;
     }
 
-    static int level(ServerPlayer p) {
+    public static int level(ServerPlayer p) {
         return Skill.byId("smuggling").map(s -> ExileSkills.level(p, s)).orElse(0);
     }
 

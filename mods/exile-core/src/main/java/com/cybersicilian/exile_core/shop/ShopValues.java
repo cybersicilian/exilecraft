@@ -47,16 +47,16 @@ public final class ShopValues {
 
     /**
      * A merchant who buys marked goods: a fence (Exile Commons, docs/crime/stores.md). In its own window it alone
-     * quotes, and only for marked goods.
+     * quotes: marked goods, and anything else the fence chooses to take (its town's banned goods, #2720).
      */
     public interface Fence {
         /** Whether {@code menu} is this fence's window, open to {@code player}. */
         boolean keeps(ServerPlayer player, MerchantMenu menu);
 
-        /** What it would pay for this whole marked stack, without changing anything; empty when it won't buy it. */
+        /** What it would pay for this whole stack (marked, or one it takes unmarked), without changing anything; empty when it won't buy it. */
         Optional<Quote> quote(ServerPlayer player, ItemStack stack);
 
-        /** Buys the marked stack (shrinking it) and returns the copper paid; the caller puts it in the purse. */
+        /** Buys the stack (shrinking it) and returns the copper paid; the caller puts it in the purse. */
         long sell(ServerPlayer player, ItemStack stack);
     }
 
@@ -92,9 +92,10 @@ public final class ShopValues {
         if (coin > 0) return Optional.of(new Quote(coin * stack.getCount(), false));
         Optional<Fence> fence = fenceOf(player, m);
         if (fence.isPresent()) {
+            // marked goods, lifted ones paying more; anything else only if the fence takes it (its town's banned goods, #2720)
             return ShopPrice.marked(stack)
                     ? fence.get().quote(player, stack).map(q -> new Quote(lifted(player, q.copper()), q.market()))
-                    : Optional.empty();
+                    : fence.get().quote(player, stack);
         }
         if (ShopPrice.marked(stack)) return Optional.empty();
         long paid = 0;
@@ -150,7 +151,7 @@ public final class ShopValues {
         }
         Optional<Fence> fence = fenceOf(player, m);
         if (fence.isPresent()) {
-            long got = ShopPrice.marked(stack) ? lifted(player, fence.get().sell(player, stack)) : 0;
+            long got = ShopPrice.marked(stack) ? lifted(player, fence.get().sell(player, stack)) : fence.get().sell(player, stack);
             Purse.add(player, got);
             return got;
         }

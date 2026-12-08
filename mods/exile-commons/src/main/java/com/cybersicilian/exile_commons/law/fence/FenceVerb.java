@@ -4,7 +4,10 @@ import com.cybersicilian.exile.rules.crime.FenceRules;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.ShopLots;
+import com.cybersicilian.exile.rules.crime.ContrabandRules;
 import com.cybersicilian.exile_commons.law.Law;
+import com.cybersicilian.exile_commons.law.contraband.Contraband;
+import com.cybersicilian.exile_commons.law.contraband.Smuggling;
 import com.cybersicilian.exile_commons.resident.verbs.Verb;
 import com.cybersicilian.exile_commons.town.Mood;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -36,12 +39,24 @@ final class FenceVerb implements Verb {
     @Override
     public List<ItemStack> icons(Context c) {
         ItemStack held = washing(c);
-        return held.isEmpty() ? List.of() : Purse.asCoins(fee(c, held));
+        if (!held.isEmpty()) return Purse.asCoins(fee(c, held));
+        return nightMarket(c) ? List.of(Smuggling.wanted(c.level(), c.town())) : List.of();
+    }
+
+    /** Night Market (Smuggling 70, #2720): after dark the button shows the banned good the fence wants this week. */
+    private static boolean nightMarket(Context c) {
+        return c.level().isNight() && Contraband.level(c.player()) >= ContrabandRules.NIGHT_MARKET
+                && !Smuggling.wanted(c.level(), c.town()).isEmpty();
+    }
+
+    /** Goods this fence buys on you: marked ones, or ones its town bans (#2720). */
+    private static boolean goods(Context c) {
+        return c.player().getInventory().hasAnyMatching(Law::stolen) || Smuggling.carries(c.player(), c.town().settlement.id);
     }
 
     @Override
     public Marks.Mark mark(Context c) {
-        return c.player().getInventory().hasAnyMatching(Law::stolen) ? Marks.Mark.SHOP : Marks.Mark.NONE;
+        return goods(c) ? Marks.Mark.SHOP : Marks.Mark.NONE;
     }
 
     @Override
@@ -49,7 +64,7 @@ final class FenceVerb implements Verb {
     public Component press(Context c) {
         ItemStack held = washing(c);
         if (!held.isEmpty()) return wash(c, held);
-        if (!c.player().getInventory().hasAnyMatching(Law::stolen)) return line("nothing");
+        if (!goods(c)) return line("nothing");
         if (FenceSale.open(c.player(), c.entity(), c.town().settlement.id)) return null;
         return Component.translatable("exile_commons.talk.busy");
     }
