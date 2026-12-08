@@ -249,7 +249,7 @@
    "column": 1,
    "row": 5,
    "kind": "sticky",
-   "text": "32 new: Create foods: flour, dough, honey, chocolate, sweet roll, builder's tea, Skills (21), Body: calories, stomach, continence, sickness, adrenaline, Food: calories and spoilage, The Ledger, Hints, Backgrounds and starter kits, Climate, Vermin, seeps and h…"
+   "text": "33 new: Create foods: flour, dough, honey, chocolate, sweet roll, builder's tea, Skills (21), Body: calories, stomach, continence, sickness, adrenaline, Food: calories and spoilage, The Ledger, Hints, Backgrounds and starter kits, Climate, Vermin, seeps and h…"
   },
   {
    "key": "verb:settle:0",
@@ -263,7 +263,7 @@
    "column": 1,
    "row": 7,
    "kind": "sticky",
-   "text": "23 new: Hats and hat bags, Rooms and home score, Market and the four coins, Chronicle, memorials, the Founding Record, Crop genetics and the Breeder's Loupe, Mob-vote creatures and the copper golem, Roosts and the fishing net on contraptions, Wild crops, cabb…"
+   "text": "25 new: Hats and hat bags, Rooms and home score, Market and the four coins, Chronicle, memorials, the Founding Record, Crop genetics and the Breeder's Loupe, Mob-vote creatures and the copper golem, Roosts and the fishing net on contraptions, Wild crops, cabb…"
   },
   {
    "key": "verb:build:0",
@@ -417,7 +417,7 @@
    "column": 2,
    "row": 5,
    "kind": "sticky",
-   "text": "14 new: The keg, ferments and cheese, Honey and chocolate cakes, Milkshakes, World dishes: tacos, burritos, curries, rolls, toasts, muffins and the oven, Keg drinks: cola, ginger beer, spirits, cocktails, vinegar and pickles, The 1.20 finds' kitchen, The gril…"
+   "text": "15 new: The keg, ferments and cheese, Honey and chocolate cakes, Milkshakes, World dishes: tacos, burritos, curries, rolls, toasts, muffins and the oven, Keg drinks: cola, ginger beer, spirits, cocktails, vinegar and pickles, The 1.20 finds' kitchen, The gril…"
   },
   {
    "key": "verb:settle:1",
@@ -501,14 +501,14 @@
    "column": 2,
    "row": 17,
    "kind": "sticky",
-   "text": "3 new: Cards, card press and reader, tickets, portable whistle, Kobeko companion and Arborix mount, Charted roads, signpost fast travel and the road map"
+   "text": "3 new: Cards, card press and reader, tickets, portable whistle, Kobeko companion and Arborix mount, Charted roads, coach stops and the road map"
   },
   {
    "key": "verb:magic:1",
    "column": 2,
    "row": 18,
    "kind": "sticky",
-   "text": "◐ #736 Cast from your own body: write evocation and lightning onto scrolls at the scroll forge and cast them from the one mana bar, and cut a Starglass shard whole on the Arcana bench as the first wand's crystal (Spark wand, Gale staff)."
+   "text": "◐ #1528 Cast from your own body: write evocation and lightning onto scrolls at the scroll forge and cast them from the one mana bar, and cut a Starglass shard whole on the Arcana bench as the first wand's crystal (Spark wand, Gale staff)."
   },
   {
    "key": "parts:magic:1",
@@ -557,7 +557,7 @@
    "column": 3,
    "row": 1,
    "kind": "sticky",
-   "text": "The Splinter Matriarch (drafted (#13)): Unstring her: snap web pegs to choose her lanes, snap her strand to drop her · side: The Thrummother"
+   "text": "The Splinter Matriarch (slice 1 built (#2046; arena #13)): Unstring her: snap web pegs to choose her lanes, snap her strand to drop her · side: The Thrummother"
   },
   {
    "key": "opens:2",
@@ -585,7 +585,7 @@
    "column": 3,
    "row": 5,
    "kind": "sticky",
-   "text": "6 new: Complex dishes and feasts, Juicer, casks, jams, cheese and dishes, The wok, stockpot, steamer, teapot and rice bowls, The fermentation barrel, wine and its ageing, cellar furniture, Cave cuisine from Alex's Caves, Stir-fries, rice, broths and cured mea…"
+   "text": "7 new: Complex dishes and feasts, Juicer, casks, jams, cheese and dishes, The wok, stockpot, steamer, teapot and rice bowls, The fermentation barrel, wine and its ageing, cellar furniture, Cave cuisine from Alex's Caves, The long dish list, Stir-fries, rice,…"
   },
   {
    "key": "verb:settle:2",
@@ -620,7 +620,7 @@
    "column": 3,
    "row": 10,
    "kind": "sticky",
-   "text": "○ #1078 Refine a minor metal out of an ore: crushed galena heated over a bone-ash cupel gives up its silver, the pack's first refining step."
+   "text": "✓ #1078 Refine a minor metal out of an ore: crushed galena heated over a bone-ash cupel gives up its silver, the pack's first refining step."
   },
   {
    "key": "parts:make:2",
@@ -676,7 +676,7 @@
    "column": 3,
    "row": 18,
    "kind": "sticky",
-   "text": "◐ #736 Prepare spells: a Field tome keeps three pages to cast again and again, and ice, nature and holy open, each with a focus of purified Shardglass (Frost needle, Rainleaf staff, Starmoss wand, the first heal). Silver ward rings turn fire, frost and poison."
+   "text": "◐ #1528 Prepare spells: a Field tome keeps three pages to cast again and again, and ice, nature and holy open, each with a focus of purified Shardglass (Frost needle, Rainleaf staff, Starmoss wand, the first heal). Silver ward rings turn fire, frost and poiso…"
   },
   {
    "key": "parts:magic:2",
@@ -725,7 +725,7 @@
    "column": 4,
    "row": 1,
    "kind": "sticky",
-   "text": "The Mossback Engine (drafted (#13)): Lead its roll: mow the cogvines and break it on the piers"
+   "text": "The Mossback Engine (slice 1 built, uncompiled (#2297, #2578)): Lead its burrow: plough out the cogvines and break it on the piers' footings"
   },
   {
    "key": "opens:3",
@@ -823,7 +823,7 @@
    "column": 4,
    "row": 15,
    "kind": "sticky",
-   "text": "4 new: Item vaults, Shipping containers, Industrial containers, Drawers, controllers and upgrades"
+   "text": "5 new: Item vaults, Shipping containers, Industrial containers, The one belt's grades: drive pulley, beam pulley, Lumen Lens, Drawers, controllers and upgrades"
   },
   {
    "key": "verb:move:3",
@@ -858,7 +858,7 @@
    "column": 4,
    "row": 20,
    "kind": "sticky",
-   "text": "○ #1073 Burst the wound: the amethyst broadhead (amethyst bronze, tuned by its amethyst grit) leaves crystal shards in a foe that your next hit bursts. Bronze gear never corrodes in rain or acid, and verdigris alloy grows its durability back in sunlight."
+   "text": "✓ #1073 Burst the wound: the amethyst broadhead (amethyst bronze, tuned by its amethyst grit) leaves crystal shards in a foe that your next hit bursts. Bronze gear never corrodes in rain or acid, and verdigris alloy grows its durability back in sunlight."
   },
   {
    "key": "parts:fight:3",
@@ -1040,7 +1040,7 @@
    "column": 5,
    "row": 22,
    "kind": "sticky",
-   "text": "✓ Cross into other worlds: the Descent opens the Nether, a Scorchsteel ingot opens the Twilight Forest and a steel Catalyst opens the Undergarden, whose way home is cloggrum's Crumbling Catalyst."
+   "text": "✓ Cross into other worlds: the Descent opens the Undergarden, whose floor leads on to the Nether, and a Scorchsteel ingot opens the Twilight Forest."
   },
   {
    "key": "parts:explore:4",
@@ -1061,7 +1061,7 @@
    "column": 6,
    "row": 1,
    "kind": "sticky",
-   "text": "The Slag Regent (built): Choke its draught: crank the four flue dampers shut; The Gale Orrery (built): Find the lee: put something solid between you and the gust"
+   "text": "The Slag Regent (built): Choke its draught: crank the four flue dampers shut; The Gale Orrery (built): Find the lee: put something solid between you and the gust · side: Anu"
   },
   {
    "key": "opens:5",
@@ -1229,7 +1229,7 @@
    "column": 7,
    "row": 1,
    "kind": "sticky",
-   "text": "The Warden (new (vanilla rework)): Pass the noise: choose who is loud and who is silent"
+   "text": "The Warden (new (vanilla rework)): Pass the noise: choose who is loud and who is silent · side: The Dread Lich, The Dread Queen"
   },
   {
    "key": "opens:6",
@@ -1250,7 +1250,7 @@
    "column": 7,
    "row": 4,
    "kind": "sticky",
-   "text": "○ #1079 Keep your hearing: a long stay near sculk muffles sound and footsteps, and amethyst-tuned ear-cups restore it."
+   "text": "✓ #1079 Read the Otherside's floor: past the Ancient City's portal, sculk jaws bite from the ground, gloomy geysers erupt and tendrils grab, so you learn which ground is safe before you cross it."
   },
   {
    "key": "parts:survive:6",
@@ -1264,7 +1264,7 @@
    "column": 7,
    "row": 6,
    "kind": "sticky",
-   "text": "○ #1074 Bring the Delver home: freed from the Ancient City, the Act 6 resident moves into a town, maps the echo caverns and repairs sculk gadgets."
+   "text": "✓ #1074 Bring the Delver home: found bound in the first Ancient City you enter, freed once the Warden falls, he moves into a town, charts the next Ancient City for coin and sells sculk parts."
   },
   {
    "key": "parts:settle:6",
@@ -1320,7 +1320,7 @@
    "column": 7,
    "row": 14,
    "kind": "sticky",
-   "text": "○ #1589 Open: Store brings nothing new at the Warden's act. The advanced backpack upgrades this cell held were folded into the plain ones (Ian, #1369), which open at Acts 1-3."
+   "text": "✓ #1589 Find by ear: ask the listening shelf for an item, and every store within 32 blocks that holds it answers with a sculk vibration, a click and sculk souls. It points, never fetches."
   },
   {
    "key": "parts:store:6",
@@ -1334,7 +1334,7 @@
    "column": 7,
    "row": 16,
    "kind": "sticky",
-   "text": "◐ #933 Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps."
+   "text": "✓ #933 Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps."
   },
   {
    "key": "parts:move:6",
@@ -1362,7 +1362,7 @@
    "column": 7,
    "row": 20,
    "kind": "sticky",
-   "text": "○ #1073 Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite throws a foe skyward, and terrasteel and elementium come from the elven tier."
+   "text": "✓ #1073 Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite throws a foe skyward, and terrasteel and elementium come from the elven tier."
   },
   {
    "key": "parts:fight:6",
@@ -1495,7 +1495,7 @@
    "column": 8,
    "row": 15,
    "kind": "sticky",
-   "text": "4 new: Lane belts Mk1-3, splitters and mergers, The ME network: processors, cells, buses, terminals, autocrafting, Precise buses, the quartz blend and the extended machines, ME Requester and its terminals"
+   "text": "3 new: The ME network: processors, cells, buses, terminals, autocrafting, Precise buses, the quartz blend and the extended machines, ME Requester and its terminals"
   },
   {
    "key": "verb:move:7",
@@ -1530,7 +1530,7 @@
    "column": 8,
    "row": 20,
    "kind": "sticky",
-   "text": "○ #934 Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering."
+   "text": "✓ #934 Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering."
   },
   {
    "key": "parts:fight:7",
@@ -1586,7 +1586,7 @@
    "column": 9,
    "row": 4,
    "kind": "sticky",
-   "text": "◐ #938 Shield against radiation: a fission reactor's fuel ports dose you through walls, and lead lining and lead walls stop it."
+   "text": "✓ #938 Shield against radiation: a fission reactor's fuel ports dose you through walls, and lead lining and lead walls stop it."
   },
   {
    "key": "parts:survive:8",
@@ -1642,7 +1642,7 @@
    "column": 9,
    "row": 12,
    "kind": "sticky",
-   "text": "◐ #938 Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete."
+   "text": "✓ #938 Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete."
   },
   {
    "key": "parts:power:8",
@@ -1698,7 +1698,7 @@
    "column": 9,
    "row": 20,
    "kind": "sticky",
-   "text": "○ #1073 Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights."
+   "text": "✓ #1073 Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights."
   },
   {
    "key": "parts:fight:8",
@@ -1726,14 +1726,14 @@
    "column": 10,
    "row": 0,
    "kind": "sticky",
-   "text": "ACT 9 · Second wave · Orbital Age · skill 75–85"
+   "text": "ACT 9 · Second wave, then the Selenarch · Orbital Age · skill 75–85"
   },
   {
    "key": "boss:9",
    "column": 10,
    "row": 1,
    "kind": "sticky",
-   "text": "The Siege Loom (new): Edit its pattern: plug the punched card's holes before it is read; The Cannon Walker (new): Get under the guns: cover to cover into its dead zone; The Drill Abbot (new): Dig in: trench the spoil deck so its Undercut stalls in the floor ·…"
+   "text": "The Sapper Leviathan (new (2026-12-03, replaces the Siege Loom by Ian's card)): Make it overreach: its ring-plates part only at full stretch, so draw its strike to the end of its reach; The Crane Foreman (new (2026-12-03, replaces the Cannon Walker)): Knot it…"
   },
   {
    "key": "opens:9",
@@ -1768,7 +1768,7 @@
    "column": 10,
    "row": 6,
    "kind": "sticky",
-   "text": "○ #1075 Settle the Moon: an airlocked room the scanner judges sealed counts as a home, a greenhouse or a barn in vacuum."
+   "text": "◐ #1075 Settle the Moon: an airlocked room the scanner judges sealed counts as a home, a greenhouse or a barn in vacuum."
   },
   {
    "key": "parts:settle:9",
@@ -1908,7 +1908,7 @@
    "column": 11,
    "row": 2,
    "kind": "sticky",
-   "text": "Opens with: the Loom, Walker and Abbot Cores (the three war engines' drops)"
+   "text": "Opens with: the Lodestar (the Selenarch's drop, Act 9's own boss on the Moon; the three war engines' cores build the Stellar Cannon's frame, Ian 2026-12-05, [ages](../bosses/ages.md))"
   },
   {
    "key": "tiers:10",
