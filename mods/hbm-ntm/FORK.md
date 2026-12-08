@@ -68,6 +68,19 @@ nothing reads them without Exile Core. Not
 ported: the crane and autoloader (#2774), breeder rods (#2775), deep columns and rectangular grids (#2776), ReaSim
 and the RBMK steam tank.
 
+### Slice 4 (2026-12-08, #2526): the back of the fuel cycle
+
+| Here | Upstream reference | Change |
+| --- | --- | --- |
+| `cycle/Reprocessing`, `cycle/Purex` (`hbm:purex`) | `MachinePUREX`, `TileEntityMachinePUREX`, `PUREXRecipes` | one block on the FE grid, no GUI: use a spent RBMK rod (75% burnt, cold) and nitric acid on it, take the products with an empty hand or a hopper. Yields per kept rod (MEU, ThMEU, MOX); plutonium is the `#c:dusts/plutonium` member (Oritech's dust, else ChemLib's), uranium ChemLib's ingot |
+| `cycle/DrumRules`, `cycle/WasteDrum` (`hbm:waste_drum`), `hbm:nuclear_waste` | `WasteDrum`, `TileEntityWasteDrum` | upstream cooled drums by the water blocks around them; kept, as one water face per 4 units of decay heat (lazy half-life, 20 days). Dry for 5 minutes, or broken, it spills through `ContaminationSink` (SPILL). Waste never comes out. `StorageDrum` is not ported |
+| `cycle/PileRules`, `cycle/Pile` (`hbm:pile_channel`), `hbm:pile_control_rod`, `hbm:irradiated_uranium` | `pile/` (`BlockGraphiteDrilled`, `TileEntityPileFuel`, `TileEntityPileSource`), `MachineReactorBreeding` | one drilled-graphite channel block whose top shows what it holds (natural uranium, a Ra-226Be source rod, a control rod); deterministic rays along the six axes through graphite instead of upstream's random rays; control rods are in unless powered. NTM's breeding reactor merges in (plan keep row 7); the pile's lithium and detector rods are not ported (the outgasser makes tritium) |
+| `cycle/RtgDecay`, `cycle/Rtg` (`hbm:rtg`, `hbm:rtg_pellet`), `hbm:plutonium_238` | `MachineRTG`, `ItemRTGPellet` | a pellet carries its age (`hbm:pellet_made`, game time) and halves every 2 in-game years; FE out to every face. Pu-238 comes from neptunium in the RBMK outgasser (`rbmk/Outgassing`), the real route; upstream's other pellets (Po-210, Sr-90, Am-241 and the invented ones) are cut |
+| `rbmk/Outgassing` | `RBMKOutgasserRecipes` | a third recipe: neptunium to plutonium-238 |
+| `recipe/rbmk/fuel_mox.json` | | the MOX rod takes `#c:dusts/plutonium` (the merged plutonium) instead of ChemLib's hidden element item |
+
+**Not here, and where it is:** the radiation of drums, RTGs and carried waste is Exile Core data (`exile/exposure/fuel_cycle.json`, tags `exposure/fuel_cycle`, `exposure/fission_products`); the process cards are `exile/hints/hbm_cycle.json`; the pile's plutonium is parted out at the Chemist's lab with no power (`exile/workshop_recipes/lab/reprocessing.json`, the bismuth phosphate process). Breeder rods in the RBMK are #2775.
+
 ### Cut from upstream (plan § 2)
 
 Everything outside the 26 kept pieces, including NTM's own gas centrifuge (merged into a centrifuge the pack has),
@@ -91,6 +104,11 @@ The RBMK's (#2525) are placeholders of the same kind, redrawn under #2773: every
 notch faces), `textures/item/rbmk_fuel_*.png` and `textures/item/tritium_cell.png`; the panels use the vanilla
 `orientable` model.
 
+Slice 4's (#2526) are the same kind, redrawn under #2783: `textures/block/purex.png`, `purex_top.png`,
+`waste_drum_side.png`, `waste_drum_top.png`, `rtg.png`, `rtg_top.png`, `pile_channel_side.png`,
+`pile_channel_{empty,fuel,bred,source,control}.png`, and `textures/item/nuclear_waste.png`, `irradiated_uranium.png`,
+`plutonium_238.png`, `rtg_pellet.png`, `pile_control_rod.png`.
+
 ## Build and test
 
 One ModDevGradle project in the house pattern of `mods/clay-soldiers` (Java 21, NeoForge 21.1.267, Parchment
@@ -98,7 +116,7 @@ One ModDevGradle project in the house pattern of `mods/clay-soldiers` (Java 21, 
 jar to `dist/hbm.jar` for `pack/tools/export.sh`. Under the monolith rule (AGENTS.md) build through
 `tools/game-slot/build.py :hbm-ntm:build`, and only when Ian asks.
 
-GameTest: `EnrichmentGameTest` walks the centrifuge cascade from natural to weapons grade. Without Oritech it checks
+GameTests: `CycleGameTest` (slice 4) checks PUREX's yields, a drum's spill, pile breeding and RTG output. `EnrichmentGameTest` walks the centrifuge cascade from natural to weapons grade. Without Oritech it checks
 the grade ladder only; with `-PwithOritech=<path to mods/oritech/neoforge/build/libs/*.jar>` it walks the loaded
 recipes. Run tasks go through the game slot (`tools/game-slot/`).
 

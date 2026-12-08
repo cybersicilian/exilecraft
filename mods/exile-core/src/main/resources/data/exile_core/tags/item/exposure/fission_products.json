@@ -1,0 +1,22 @@
+{
+  "_comment": "Carried items of the back of the fuel cycle (#2526): nuclear waste, the pile's irradiated uranium, plutonium-238 and RTG pellets. Row in exile/exposure/fuel_cycle.json.",
+  "replace": false,
+  "values": [
+    {
+      "id": "hbm:nuclear_waste",
+      "required": false
+    },
+    {
+      "id": "hbm:irradiated_uranium",
+      "required": false
+    },
+    {
+      "id": "hbm:plutonium_238",
+      "required": false
+    },
+    {
+      "id": "hbm:rtg_pellet",
+      "required": false
+    }
+  ]
+}

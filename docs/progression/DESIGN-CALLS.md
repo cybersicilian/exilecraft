@@ -8770,3 +8770,49 @@ Defaults for the first slice of the HBM's Nuclear Tech port (`mods/hbm-ntm`, mod
 4. **Plain text, three steps, once.** "Lift to the seam. 1. Use the pulley once with an empty hand to hang the car.
    2. Step on through the gate; the controls on board pick the floor. 3. A landing's button calls the car." The ride
    time stays out (it is the Ledger line's job to give the drop).
+
+## HBM slice 4: PUREX, waste, pile, RTG (2026-12-08, agent defaults, docs/plans/hbm-port.md, #2526)
+
+Keep rows 5-7 and 11 of the port plan, in `mods/hbm-ntm/.../cycle/` (LGPL), unbuilt. Ian can overrule any of these.
+
+1. **PUREX is one block on the FE grid, worked by hand.** Use a spent rod and nitric acid (ChemLib's, the retort's
+   aqua fortis) on it; it draws 100 FE/t for 20 s (the alternator's grid, ladder Power 3); an empty hand or a hopper
+   takes the products. Not a formed multiblock: it has no footprint to upgrade, and one block per verb is leaner.
+2. **"Spent" is 75% burnt.** Upstream took only fully depleted rods; an RBMK rod takes most of a day to burn out, so
+   a rod with a quarter or less left is reprocessed. Fresh rods are refused (no shortcut from enrichment to plutonium).
+3. **Yields.** Spent MEU: 4 uranium (ChemLib's ingot, about natural grade, which the pile burns), 1 plutonium, 1
+   neptunium, 2 waste. ThMEU: 2 thorium, 2 uranium, 2 waste. MOX: 1 depleted uranium, 3 waste (its plutonium is
+   burnt, so no plutonium loop). Sources are refused.
+4. **Plutonium is the merged `#c:dusts/plutonium`** (Oritech's dust, the member Almost Unified keeps; ChemLib's dust
+   without Oritech). The MOX rod now takes the tag instead of ChemLib's hidden element item. ChemLib's `plutonium`
+   stays hidden.
+5. **Waste drums want a pond.** Upstream cooled drums by the water blocks around them; kept: one open water face per
+   4 units of decay heat, a fresh waste bringing 1, halving every 20 in-game days (so a full drum needs 4 faces for
+   about a month, then stands dry). Short of water it steams and hisses; dry 5 minutes, or broken, it spills 3
+   contamination (SPILL) a waste into its chunk. Waste never comes back out: no vitrification or reprocessing of
+   waste (lean). Drums and RTGs radiate at a third of a reactor port (`exposure/fuel_cycle.json`); waste, irradiated
+   uranium, Pu-238 and pellets dose their carrier at the weapons-grade rate.
+6. **The pile is channels, not a formed machine.** A drilled graphite channel (`hbm:pile_channel`) per slug, in a
+   lattice of the pack's graphite blocks; no controller and no GUI (plan: "stacked block by block"). Rays run along
+   the six axes, 5 blocks, must cross a graphite block, stop at the first fuel or an inserted control rod. A source
+   sends 10 a second each way; fuel sends on a quarter of what it took in each way, so a slug that sees four others is
+   critical and more runs away to a melt at 1,200 °C (debris, fire on top, 30 SPILL: Windscale). Deterministic, not
+   upstream's random rays, so a built pile behaves the same every time.
+7. **Control rods are in unless powered.** A redstone signal lifts a channel's rod; lose the power and it drops in
+   (CP-1's ZIP rod). No sneak or toggle mode.
+8. **Breeding: 3,000 flux turns a natural-uranium slug into irradiated uranium** (five minutes beside one source).
+   Its plutonium is parted at the Chemist's lab (bismuth phosphate, the Hanford process before PUREX): 4 irradiated
+   uranium, 2 nitric acid and a bismuth ingot give 1 plutonium, 3 uranium and a waste, Chemistry, no power. So the
+   pile is the no-power plutonium road and PUREX the grid's: two roads (rule 13). NTM's breeding reactor merges into
+   the pile; RBMK breeder rods stay #2775.
+9. **The pile's source is the RBMK's Ra-226Be rod** (no new source item). The pile's lithium and detector rods are
+   not ported: the outgasser makes tritium.
+10. **Pu-238 comes from neptunium in the outgasser** (the real route: Np-237 from PUREX, irradiated). Three and a lead
+    ingot make a pellet. Other RTG pellets (Po-210, Sr-90, Am-241, the invented ones) are cut.
+11. **An RTG pellet gives 10 FE/t, halving every 2 in-game years** (a year is 168 days), reckoned from the game time
+    it first met a world, whether or not it is in an RTG; it gives nothing after about six and a half years. An RTG
+    holds 6 (60 FE/t fresh: a far post's lamps and radio, not a base) and pushes FE into every wire or machine against
+    it. Game time, like land contamination's default clock; unattended catch-up is #2364's.
+12. **Material roles.** Thorium: breeding fuel; beryllium: neutron reflector; zirconium: cladding. None has a road
+    yet (thorium's ore was cut, beryllium isolates at Act 9, zirconium from zircon is unwritten): #2782, with the
+    thorium road Ian's call.

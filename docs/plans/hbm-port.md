@@ -109,6 +109,13 @@ stays "fission fuel". Thorium, beryllium and zirconium each need a role row in
 [material-roles.md](../progression/material-roles.md) before their slice lands: thorium for breeding fuel, beryllium
 for neutron reflectors, zirconium for cladding, which is what stands between fuel and water.
 
+**Slice 4 as landed (2026-12-08, #2526; unbuilt).** PUREX is one block on the FE grid (spent rod and nitric acid in,
+uranium, plutonium, neptunium and waste out); waste drums want a pond (one water face per 4 units of decay heat) and
+spill when dry or broken; the pile is drilled-graphite channels in a lattice, breeding natural uranium beside a
+Ra-226Be source, and its plutonium is parted at the Chemist's lab (bismuth phosphate) with no power; Pu-238 is bred
+from PUREX's neptunium in the outgasser, and an RTG pellet gives 10 FE/t halving every 2 in-game years. Calls:
+DESIGN-CALLS § "HBM slice 4"; element roads for thorium, beryllium and zirconium are #2782.
+
 ### Merged or cut, and why
 
 | Upstream | Call | Why (who does it) |

@@ -73,5 +73,19 @@
   "hbm.rbmk.panel.flow.condensate": "%d mB water back",
   "hbm.hint.process.rbmk_console": "RBMK: 1. Fuel rods into fuel column lids (a Ra-Be or Po-Be source in one). 2. Lever up draws manual rods out. 3. Boiler columns heat a Create tank above them. 4. AZ-5 drops every rod. A column over 1,500 °C melts the core down.",
   "hbm.hint.process.rbmk_lever": "Upper half: rods out 25%. Lower half: rods in 25%.",
-  "hbm.hint.process.rbmk_lid": "Use a rod or outgasser input on it to load the column below. Empty hand takes the rod out (hull under 200 °C) or the outgasser's output."
+  "hbm.hint.process.rbmk_lid": "Use a rod or outgasser input on it to load the column below. Empty hand takes the rod out (hull under 200 °C) or the outgasser's output.",
+  "block.hbm.purex": "PUREX Reprocessor",
+  "block.hbm.waste_drum": "Waste Drum",
+  "block.hbm.pile_channel": "Graphite Pile Channel",
+  "block.hbm.rtg": "Radioisotope Thermoelectric Generator",
+  "item.hbm.nuclear_waste": "Nuclear Waste",
+  "item.hbm.irradiated_uranium": "Irradiated Uranium",
+  "item.hbm.plutonium_238": "Plutonium-238",
+  "item.hbm.rtg_pellet": "Pu-238 RTG Pellet",
+  "item.hbm.pile_control_rod": "Pile Control Rod",
+  "item.hbm.rtg_pellet.power": "%s FE/t now (%s fresh); halves every 2 years",
+  "hbm.hint.process.purex": "PUREX: 1. Use a spent fuel rod on it (75% burnt, hull under 200 °C). 2. Use 2 nitric acid on it. 3. FE on its wire: 100 FE/t for 20 s. 4. Empty hand takes out uranium, plutonium, neptunium and waste.",
+  "hbm.hint.process.waste_drum": "Waste drum: use nuclear waste on it, 16 at most. Hot waste needs 1 water face per 4 waste (a pond). Dry for 5 minutes, or broken, it spills into the land.",
+  "hbm.hint.process.pile_channel": "Pile channel: load natural uranium, a Ra-226Be source rod or a control rod. Neutrons cross 1+ graphite to count, 5 blocks at most. A control rod is in unless powered. Bred uranium comes out under 200 °C.",
+  "hbm.hint.process.rtg": "RTG: use Pu-238 pellets on it, 6 at most. 10 FE/t per fresh pellet into any wire against it; halves every 2 years. Empty hand takes the oldest out."
 }

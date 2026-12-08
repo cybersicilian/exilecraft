@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "chemlib"
-    }
-  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
@@ -16,7 +10,7 @@
       "tag": "c:ingots/steel"
     },
     "P": {
-      "item": "chemlib:plutonium"
+      "tag": "c:dusts/plutonium"
     },
     "D": {
       "item": "hbm:depleted_uranium"

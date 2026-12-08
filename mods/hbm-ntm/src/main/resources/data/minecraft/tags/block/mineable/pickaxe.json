@@ -11,6 +11,10 @@
     "hbm:rbmk_az5",
     "hbm:rbmk_gauge",
     "hbm:rbmk_keypad",
-    "hbm:rbmk_lever"
+    "hbm:rbmk_lever",
+    "hbm:purex",
+    "hbm:waste_drum",
+    "hbm:rtg",
+    "hbm:pile_channel"
   ]
 }
