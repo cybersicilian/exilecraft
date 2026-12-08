@@ -185,7 +185,7 @@ final class OozeCycle {
      * within {@link #CAMP} blocks gapes; ties go to the face toward its target.
      */
     private @Nullable Vec3 pickFace(boolean two) {
-        List<Player> all = regent.players(OozeRegentEntity.PRESENT);
+        List<Player> all = regent.present();
         if (all.isEmpty()) return null;
         Player target = nearest();
         Vec3 at = regent.position(), best = null;
@@ -269,7 +269,7 @@ final class OozeCycle {
     }
 
     private void landSettle(ServerLevel level, Vec3 at) {
-        for (Player p : regent.players(OozeRegentEntity.PRESENT)) {
+        for (Player p : regent.present()) {
             Vec3 off = p.position().subtract(at);
             if (Math.abs(off.x) > SETTLE_FOOT || Math.abs(off.z) > SETTLE_FOOT || Math.abs(off.y) > 2.0) continue;
             // pushed to the footprint's edge, never more than a block outward
@@ -297,7 +297,7 @@ final class OozeCycle {
         GroundLane lane = new GroundLane(from, to, SURGE_HALF, OozeRig.SHADOW);
         Vec3 d = dir;
         regent.windUp(OozeRig.SURGE_LANDS, lane, () -> {
-            for (Player q : regent.players(OozeRegentEntity.PRESENT)) {
+            for (Player q : regent.present()) {
                 Vec3 off = q.position().subtract(from);
                 double along = off.x * d.x + off.z * d.z, side = Math.abs(off.x * d.z - off.z * d.x);
                 if (along < 0.0 || along > SURGE_LENGTH + OozeInside.HALF || side > SURGE_HALF) continue;
@@ -371,7 +371,7 @@ final class OozeCycle {
             regent.aimAt(slamAt);
             GroundMark locked = new GroundMark(slamAt, SLAM_HALF + 0.5, OozeRig.SHADOW);
             regent.windUp(OozeRig.SLAM_LANDS - OozeRig.SLAM_LOCKS, locked, () -> {
-                for (Player q : regent.players(OozeRegentEntity.PRESENT)) {
+                for (Player q : regent.present()) {
                     Vec3 off = q.position().subtract(slamAt);
                     if (Math.abs(off.x) <= SLAM_HALF && Math.abs(off.z) <= SLAM_HALF && Math.abs(off.y) < 2.0) {
                         regent.strike(q, SLAM, Vec3.ZERO, 0.0);
@@ -390,7 +390,7 @@ final class OozeCycle {
     // ---- who ----
 
     private @Nullable Player nearest() {
-        List<Player> all = regent.players(OozeRegentEntity.PRESENT);
+        List<Player> all = regent.present();
         return all.stream().filter(p -> !regent.inside().holds(p))
                 .min(Comparator.comparingDouble(p -> p.distanceToSqr(regent))).orElse(null);
     }

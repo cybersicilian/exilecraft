@@ -17,10 +17,11 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The Ooze Regent's slice 3, headless (#2650; docs/bosses/02-ooze-regent.md § GameTests 9-12): the Drink's pit and
+ * The Ooze Regent's slices 3 and 4, headless (#2650, #2655; docs/bosses/02-ooze-regent.md § GameTests 9-12): the Drink's pit and
  * crater go back as they were, after a save and load too; the Pulse hurts a player on film and spares one on clear
  * floor; a placed block cracks, melts and is owed back; a dug hole Seeps full of gel, which goes at the fight's end; and
- * a per-boss leash is saved, while a save without it keeps the default. Each test is a batch of its own, its floor's
+ * a per-boss leash is saved, while a save without it keeps the default; and a player at the far rim is in the fight,
+ * its curtain round the pool (#2655). Each test is a batch of its own, its floor's
  * chunks held while it runs ({@link OozeGameTest#standUp}).
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
@@ -160,6 +161,32 @@ public final class OozeGroundGameTest {
         old.putLong("Arena", floor(helper).asLong()); // a save from before #2650
         back.load(old);
         helper.assertTrue(back.leash() == 20.0, "an old save's leash came back as " + back.leash());
+        helper.succeed();
+    }
+
+    /**
+     * Targeting counts from the pool's centre, not the Regent (#2655): with the Regent at one side of its pool, a player
+     * at the far side is in the fight though farther than {@link OozeRegentEntity#PRESENT} from it, a player past the
+     * leash is not, and the Hollow curtain seals round the pool's centre, not round the Regent.
+     */
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "ooze_present")
+    public static void theFarRimIsInTheFight(GameTestHelper helper) {
+        OozeRegentEntity regent = OozeGameTest.standUp(helper, 24);
+        Vec3 centre = Vec3.atBottomCenterOf(floor(helper));
+        regent.moveTo(centre.x + 16.0, centre.y, centre.z, 0.0F, 0.0F);
+        TestPlayer far = TestPlayers.spawn(helper, centre.add(-20.0, 0.0, 0.0), "ooze_far_rim");
+        TestPlayer out = TestPlayers.spawn(helper, centre.add(0.0, 0.0, -30.0), "ooze_past_leash");
+        helper.assertTrue(far.distanceTo(regent) > OozeRegentEntity.PRESENT, "the far player stands too near to tell");
+        helper.assertTrue(regent.present().contains(far), "a player at the far rim is not in the fight");
+        helper.assertTrue(regent.inPlay(far), "the Regent cannot target a player at the far rim");
+        helper.assertFalse(regent.present().contains(out), "a player past the leash is in the fight");
+        regent.seal().open();
+        regent.seal().anchorAt(regent.centre());
+        regent.setTarget(far);
+        regent.seal().tick(regent, true);
+        Vec3 wall = regent.seal().centre();
+        helper.assertTrue(wall != null && wall.distanceTo(centre) < 0.01, "the curtain sealed round " + wall);
+        regent.seal().open();
         helper.succeed();
     }
 }

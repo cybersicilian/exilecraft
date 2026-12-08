@@ -92,12 +92,12 @@ final class OozeSpit {
     }
 
     private @Nullable Player farthest() {
-        return regent.players(OozeRegentEntity.PRESENT).stream().filter(p -> !regent.inside().holds(p))
+        return regent.present().stream().filter(p -> !regent.inside().holds(p))
                 .max(Comparator.comparingDouble(p -> p.distanceToSqr(regent))).orElse(null);
     }
 
     private @Nullable Player nearest() {
-        return regent.players(OozeRegentEntity.PRESENT).stream().filter(p -> !regent.inside().holds(p))
+        return regent.present().stream().filter(p -> !regent.inside().holds(p))
                 .min(Comparator.comparingDouble(p -> p.distanceToSqr(regent))).orElse(null);
     }
 }

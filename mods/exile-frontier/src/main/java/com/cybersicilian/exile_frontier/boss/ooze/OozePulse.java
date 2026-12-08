@@ -49,7 +49,7 @@ final class OozePulse {
 
     private void land(ServerLevel level) {
         if (!regent.isAlive() || regent.beneath()) return;
-        for (Player p : regent.players(OozeRegentEntity.PRESENT)) {
+        for (Player p : regent.present()) {
             if (regent.inside().holds(p) || !onFilm(level, p)) continue;
             regent.strike(p, PULSE, Vec3.ZERO, 0.0);
         }

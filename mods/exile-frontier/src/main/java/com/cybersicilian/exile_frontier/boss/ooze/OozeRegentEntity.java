@@ -121,7 +121,7 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 900.0)
                 .add(Attributes.ARMOR, 2.0)
-                .add(Attributes.FOLLOW_RANGE, 40.0)
+                .add(Attributes.FOLLOW_RANGE, 48.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.0)
                 .add(Attributes.ATTACK_DAMAGE, 5.0);
@@ -134,7 +134,7 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     protected void registerGoals() {
-        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, 10, false, false, this::inPlay));
     }
 
     @Override
@@ -147,37 +147,14 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
 
     // ---- what its parts ask ----
 
-    OozeInside inside() {
-        return inside;
-    }
-
-    OozeCycle cycle() {
-        return cycle;
-    }
-
-    GelFilm film() {
-        return film;
-    }
-
-    OozeCorks corks() {
-        return corks;
-    }
-
-    OozeTerrain terrain() {
-        return terrain;
-    }
-
-    OozeGround ground() {
-        return ground;
-    }
-
-    BossArena arena() {
-        return arena;
-    }
-
-    ArenaSeal seal() {
-        return seal;
-    }
+    OozeInside inside() { return inside; }
+    OozeCycle cycle() { return cycle; }
+    GelFilm film() { return film; }
+    OozeCorks corks() { return corks; }
+    OozeTerrain terrain() { return terrain; }
+    OozeGround ground() { return ground; }
+    BossArena arena() { return arena; }
+    ArenaSeal seal() { return seal; }
 
     /** Risen, awake and alive: its ground is a fight's (placed blocks soften). */
     boolean fighting() {
@@ -305,6 +282,20 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
         shadowRadius = radius;
     }
 
+    /** In the fight: a playing player within the leash of the pool's centre, not of the Regent (#2655). */
+    boolean inPlay(LivingEntity e) {
+        double r = Math.max(PRESENT, rim + LEASH_PAST);
+        return e instanceof Player p && p.isAlive() && !p.isSpectator() && !p.isCreative()
+                && p.position().subtract(centre()).horizontalDistanceSqr() <= r * r;
+    }
+
+    /** The players in the fight ({@link #inPlay}), so one at the far rim counts however far the Regent is. */
+    List<Player> present() {
+        Vec3 c = centre();
+        double r = Math.max(PRESENT, rim + LEASH_PAST);
+        return level().getEntitiesOfClass(Player.class, new AABB(c, c).inflate(r, 12.0, r), this::inPlay);
+    }
+
     List<Player> players(double radius) {
         return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(radius, 8.0, radius),
                 p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
@@ -368,13 +359,14 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level)) return;
         if (arena.centre().equals(BlockPos.ZERO)) arena.setCentre(blockPosition()); // where it rose
+        seal.anchorAt(centre()); // the Hollow curtain rings the pool, wherever it first takes a target (#2655)
         film.tick(level);
         if (sounding > 0) {
             tickSounding(level);
             return;
         }
         if (!woke) {
-            if (players(PRESENT).isEmpty()) {
+            if (present().isEmpty()) {
                 if (weighed && ++gone >= GONE) leaveWeight(level);
                 return;
             }

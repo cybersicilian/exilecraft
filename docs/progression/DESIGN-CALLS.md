@@ -8131,9 +8131,31 @@ and catchable critters; rim updrafts, more island biomes, wild patches with a se
 Ian, of a windmill bearing with wool glued on a stick: "ahem, actual windmills?" By card: **formed mill** (#2700;
 docs/windmills.md).
 
-1. **Wind is a formed tower mill.** Walls 3 by 3 and five high with a door, a timber cap, a ridge; Create's
-   windmill bearing is kept in the cap as the windshaft. Act 0 materials, any hammer forms it.
-2. **One verb: set the cloth to the wind.** Reefed 4 rpm, full 8, furled 0; rain x1.5, storm x2; a storm in full
-   cloth tears it back to reefed. Open sky and a clear sail disc are the conditions, shown on the panel.
-3. **Glued sails are cut.** A windmill bearing turns only in a formed mill and never assembles blocks as sails, so
-   rule 1 holds: one way to make wind power. Create's water wheels are untouched.
+1. **"Passive" means both stances.** What a boss does on its own at rest (its round, `Tend`) and in the fight (a wake,
+   a field, wading), with no wind-up; Kaplan's Ember Wake was the precedent. Every passive is shown, never hidden damage.
+2. **Scars stay after a kill, not after a wipe.** A wipe, reset or discard mends everything, so a second try meets the
+   same ground; a kill mends only the arena's built stone (`#exile_frontier:arena_built`), so the wild ground keeps
+   its craters. A block a player set in a scar since is left alone. Nothing broken drops.
+3. **Mob griefing is obeyed.** Off, bosses break and scorch nothing.
+4. **Destruction never takes the counterplay away.** The Regent's bonk breaks the wall that stops it, so a wall saves
+   you once; craters are stepped; the flue stacks are spared.
+5. **The Regent's grades:** slam and leap break to an iron block's hardness plus its own Forge stone; the bonk to
+   deepslate's, never the court's wall; wading anything softer than stone.
+6. **The roster is a proposal** for every other boss, folded into each plan as it is built (#2718).
+
+## Ooze Regent slice 4 defaults (2026-12-08, agent defaults, docs/bosses/02-ooze-regent.md, #2655)
+
+1. **The fight is counted from the pool, not the Regent.** A player is in it within the larger of 24 blocks and the
+   leash (rim + 4) of the pool's centre, so the far rim always counts; the target goal uses the same test, and its
+   follow range is 48 so a 20-block rim stays in reach across the pool.
+2. **The Hollow curtain rings the pool.** It still seals when the Regent first takes a target, but round the pool's
+   centre (`ArenaSeal.anchorAt`), not where the Regent stood.
+3. **A glob hits the legs, half to each.** With Exile Core's body in play the Spit (and Spray) blow is split over both
+   legs, so it lames rather than kills; it is a plain thrown hit when the body is off.
+4. **The weight is an engineering bench recipe** by naming it in the bench's station file; its copper is any copper
+   ingot (the doc's "cast in the first ingot cast" is flavour, not a gate).
+5. **Gems: one chipped gem** (Apotheosis's second purity, read as the doc's "uncommon"); **coins: 30-40 copper.** The
+   first-kill and repeat rates, per-player nucleus, the earth variant's slime, the slime binding and Gummed wait on a
+   follow-up, since the loot tables have no first-kill condition yet.
+6. **Corks go in a jar** through the critter table (Supplementaries' `jar_catchable`). The tag cannot tell a live
+   cork from a quiet one, so a cork can be jarred mid-fight too; the bestiary line points at a fallen Regent's pool.

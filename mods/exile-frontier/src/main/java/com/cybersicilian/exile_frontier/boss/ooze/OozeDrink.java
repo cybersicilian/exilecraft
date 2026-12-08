@@ -64,7 +64,7 @@ final class OozeDrink {
             int into = t - down;
             if (into % UPWELL_EVERY == 0 && into / UPWELL_EVERY < UPWELLS) {
                 wells.clear();
-                for (Player p : regent.players(OozeRegentEntity.PRESENT)) wells.add(p.position());
+                for (Player p : regent.present()) wells.add(p.position());
                 OozeRig.sound(level, regent.position(), "gurgle", 2.0F, 0.6F);
             }
             for (Vec3 w : wells) {
@@ -92,7 +92,7 @@ final class OozeDrink {
 
     private void geysers(ServerLevel level) {
         for (Vec3 w : wells) {
-            for (Player p : regent.players(OozeRegentEntity.PRESENT)) {
+            for (Player p : regent.present()) {
                 if (p.position().distanceTo(w) > UPWELL_RADIUS + 0.3) continue;
                 if (regent.strike(p, UPWELL, Vec3.ZERO, 0.0)) {
                     p.setDeltaMovement(p.getDeltaMovement().x, Math.sqrt(2.0 * 0.08 * UPWELL_RISE) + 0.1, p.getDeltaMovement().z);
@@ -110,7 +110,7 @@ final class OozeDrink {
         Vec3 at = regent.inArena(patch, 0.0);
         regent.setPos(at.x, at.y, at.z);
         regent.act(Act.ERUPT);
-        for (Player p : regent.players(OozeRegentEntity.PRESENT)) {
+        for (Player p : regent.present()) {
             Vec3 off = p.position().subtract(at);
             if (Math.abs(off.x) <= PATCH && Math.abs(off.z) <= PATCH && Math.abs(off.y) < 3.0) {
                 regent.strike(p, ERUPT, off, 0.5);
@@ -124,7 +124,7 @@ final class OozeDrink {
 
     /** The group's middle, or where it went down when nobody is near. */
     private Vec3 middle() {
-        List<Player> all = regent.players(OozeRegentEntity.PRESENT);
+        List<Player> all = regent.present();
         if (all.isEmpty()) return regent.position();
         Vec3 c = Vec3.ZERO;
         for (Player p : all) c = c.add(p.position());

@@ -1,11 +1,15 @@
 package com.cybersicilian.exile_frontier.boss.ooze;
 
+import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile.rules.body.HitLocator;
+import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -119,11 +123,22 @@ public class GelGlobProjectile extends BossShot {
         discard();
     }
 
-    /** Its share of the Regent's blow on {@code p}, once a volley, and never on a player inside the Regent. */
+    /**
+     * Its share of the Regent's blow on {@code p}, once a volley, and never on a player inside the Regent. A glob
+     * lands on the legs (#2655): with Exile Core's body in play the blow is split between the two legs, so a Spit
+     * slows rather than kills; without it, it is a plain thrown hit.
+     */
     private void hurt(Player p) {
         if (!(getOwner() instanceof OozeRegentEntity regent) || regent.inside().holds(p)) return;
         if (!volley.add(p.getUUID())) return;
-        p.hurt(damageSources().thrown(this, regent), regent.blow(weight));
+        float blow = regent.blow(weight);
+        if (p instanceof ServerPlayer sp && ExileBody.present()) {
+            ExileBody.hurt(sp, BodyPart.LEFT_LEG, blow / 2, HitLocator.Kind.DIRECTIONAL);
+            ExileBody.hurt(sp, BodyPart.RIGHT_LEG, blow / 2, HitLocator.Kind.DIRECTIONAL);
+            sp.setLastHurtByMob(regent);
+            return;
+        }
+        p.hurt(damageSources().thrown(this, regent), blow);
     }
 
     /** The floor under {@code at}, up to 12 blocks down, or null over a drop. */

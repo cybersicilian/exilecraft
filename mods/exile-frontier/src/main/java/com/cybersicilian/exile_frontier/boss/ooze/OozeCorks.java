@@ -40,7 +40,7 @@ final class OozeCorks {
 
     /** How many more may be alive now. */
     int room() {
-        int most = regent.players(OozeRegentEntity.PRESENT).size() >= BIG_GROUP ? MOST_BIG : MOST;
+        int most = regent.present().size() >= BIG_GROUP ? MOST_BIG : MOST;
         return Math.max(0, most - alive().size());
     }
 

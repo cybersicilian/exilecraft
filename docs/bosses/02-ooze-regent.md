@@ -16,8 +16,13 @@ untouchable; the 280-tick cycle; the Pulse, `OozePulse`; film lies 600 ticks); t
 placed blocks crack at 40 ticks and melt at 100, their items owed back at the fight's end; the Seep fills a dug hole
 with `regent_gel_fill` (climbable, honey-thick, no damage); the Hollow face pick; reset after 100 ticks with every
 player out of the ground (`OozeGround`); GameTests in `OozeGroundGameTest`. The curtain is drawn in the Regent's own
-particles over the shared seal, not built of blocks. Left: its own sounds, the film's and the Seep gel's own textures,
-and the issue's non-agent items (Spit to the legs, the weight's bench recipe, loot, jarring corks). Modelled and
+particles over the shared seal, not built of blocks. Slice 4 written, not compiled (2026-12-08, #2655): who is in the
+fight and whom it targets are measured from the pool's centre out to the leash (`present()`, `inPlay`), so the far rim
+counts, and the Hollow curtain seals round the pool (`ArenaSeal.anchorAt`); a Spit glob's blow goes to the legs, split
+between them (`ExileBody.hurt`), or is a plain hit without Exile Core's body; the weight is made at the engineering
+bench (its station file names the recipe); the loot adds a chipped Apotheosis gem and 30-40 copper; a fallen Regent's
+quiet corks go in a jar (`tools/guides/critters.json`); GameTest `theFarRimIsInTheFight`. Left: its own sounds, the
+film's and the Seep gel's own textures, and the first-kill and repeat drop rates (#2730). Modelled and
 animated on GeckoLib (2026-12-03).
 **Signature verb:** go inside. Its heart can only be struck from within its gel, so the group chooses who dives in
 through the opening, and gets them out again before it clenches.

@@ -33,6 +33,8 @@ public final class ArenaSeal {
 
     private double radius;
     private Vec3 centre;
+    /** Where the wall will stand when it seals, if the boss has an arena of its own (#2655); else where the boss is. */
+    private @Nullable Vec3 anchor;
     private final Set<UUID> sealedIn = new HashSet<>();
 
     public ArenaSeal(double radius) {
@@ -49,6 +51,14 @@ public final class ArenaSeal {
 
     public double radius() {
         return radius;
+    }
+
+    /**
+     * Stands the wall round {@code at} when it seals, not round where the boss happens to be when it first takes a
+     * target (the Ooze Regent's curtain rings its pool, #2655). Null goes back to the boss's position.
+     */
+    public void anchorAt(@Nullable Vec3 at) {
+        this.anchor = at;
     }
 
     /** Where the wall stands (its centre), or null while it is open. */
@@ -80,7 +90,7 @@ public final class ArenaSeal {
             if (!(boss.getTarget() instanceof Player)) {
                 return;
             }
-            centre = boss.position();
+            centre = anchor != null ? anchor : boss.position();
         }
         if (boss.tickCount % CHECK_EVERY != 0 || !(boss.level() instanceof ServerLevel level)) {
             return;

@@ -37,6 +37,29 @@
           "name": "exile_frontier:crystal_crown"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:entities/ooze_regent_gems"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "name": "exile_coins",
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 30,
+            "max": 40
+          }
+        }
+      ]
     }
   ]
 }
