@@ -12,7 +12,6 @@
     "FuelUpgradesMixin",
     "HeaterUpgradesMixin",
     "FurLinedFreezeMixin",
-    "AnvilIronDefaultMixin"
     "AnvilIronDefaultMixin",
     "AnchorBootsMixin"
   ],
