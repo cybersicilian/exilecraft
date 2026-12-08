@@ -30,7 +30,10 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -49,6 +52,10 @@ import org.joml.Matrix4f;
  */
 public final class HintCards {
     static final int WRAP = 150, PAD = 5, ROW = 10, TITLE_GAP = 4, FOOT_GAP = 3, KEY_PAD = 2;
+    /** The picture strip: each step's icon in a slot this wide, the strip's row this much taller than a text row. */
+    static final int STRIP_ICON = 12, STRIP_STEP = 15, STRIP_EXTRA = 5;
+    /** A step's icon in place of its number, at the head of its first line. */
+    static final int LEAD_ICON = 9;
     static final long FADE_MS = 300, GIVE_UP_MS = 120_000;
     /** Seen when the thing is within this angle of the view's centre and this many blocks. */
     static final double IN_VIEW_COS = Math.cos(Math.toRadians(38)), IN_VIEW_FAR = 20;
@@ -71,6 +78,11 @@ public final class HintCards {
         /** The process the card teaches, if it is one; and the step lit on its strip, 0 for none yet. */
         final Process process;
         int lit;
+        /** Each step's icon, from step 1 (EMPTY where a step has none); empty for a process without icons. */
+        final List<ItemStack> icons;
+        /** Row index to the step whose icon leads that row; the row the picture strip stands in, -1 for none. */
+        Map<Integer, Integer> rowStep = Map.of();
+        int stripAt = -1;
         final long readMs, born;
         long shownMs, doneAt = -1;
         Vec3 pos;
@@ -87,7 +99,9 @@ public final class HintCards {
             Optional<Process> process = Processes.forCard(tip.text(),
                     at.kind() == HintTip.Kind.BLOCK && level != null ? level.getBlockState(at.pos()) : null);
             this.process = process.orElse(null);
-            rows = process.map(p -> stepped(font, p, 0)).orElseGet(() -> font.split(line, WRAP));
+            icons = this.process == null ? List.of() : stepIcons(this.process);
+            if (this.process != null) lay(stepped(font, this.process, 0, icons));
+            else rows = font.split(line, WRAP);
             boolean bound = !HowToKey.KEY.isUnbound();
             key = bound ? HowToKey.KEY.getTranslatedKeyMessage().getVisualOrderText() : null;
             again = bound ? Component.translatable(HowToKey.canWatch(this.process)   // hold H plays its scene (#2544)
@@ -97,8 +111,15 @@ public final class HintCards {
             born = now;
         }
 
+        void lay(Layout l) {
+            rows = l.rows();
+            rowStep = l.rowStep();
+            stripAt = l.stripAt();
+        }
+
         int measure(Font font) {
             int widest = Math.max(title == null ? 0 : font.width(title), rows.stream().mapToInt(font::width).max().orElse(0));
+            if (stripAt >= 0) widest = Math.max(widest, process.steps() * STRIP_STEP);
             return key == null ? widest : Math.max(widest, footWidth(font));
         }
 
@@ -113,36 +134,43 @@ public final class HintCards {
             int n = told == null ? lit : process.litStep(told);
             if (n == lit) return;
             lit = n;
-            rows = stepped(font, process, n);
+            lay(stepped(font, process, n, icons));
             width = measure(font);
         }
 
         /**
-         * A process's card (docs/processes.md): its goal, then its steps numbered, so a player halfway through can see
-         * what comes next. The prose card it replaces stays in the Diary. With a step lit, the steps fold to a strip of
-         * their numbers, done ones dim and the current one gold, and only that step is in words.
+         * A process's card (docs/process-registry.md): its goal, then its steps, so a player halfway through can see what
+         * comes next. Each step is led by its icon where the registry gives one (icons before words), else by its
+         * number. With a step lit, the steps fold to a strip, done ones dim and the current one framed in gilt, and only
+         * that step is in words: a strip of the steps' icons when every step has one, else of their numbers.
          */
-        static List<FormattedCharSequence> stepped(Font font, Process p, int lit) {
+        static Layout stepped(Font font, Process p, int lit, List<ItemStack> icons) {
             List<FormattedCharSequence> out = new ArrayList<>(font.split(p.goal().copy().withStyle(ChatFormatting.ITALIC), WRAP));
+            Map<Integer, Integer> rowStep = new java.util.HashMap<>();
+            int stripAt = -1;
             if (lit > 0) {
-                out.add(strip(p.steps(), lit));
-                List<FormattedCharSequence> lines = font.split(p.step(lit), WRAP - font.width("   "));
-                FormattedCharSequence indent = Component.literal("   ").getVisualOrderText();
-                for (int i = 0; i < lines.size(); i++) {
-                    FormattedCharSequence lead = i == 0 ? Component.literal(lit + ". ").withStyle(ChatFormatting.GOLD).getVisualOrderText() : indent;
-                    out.add(FormattedCharSequence.composite(lead, lines.get(i)));
-                }
-                return out;
+                boolean pictured = icons.size() >= p.steps() && icons.stream().limit(p.steps()).noneMatch(ItemStack::isEmpty);
+                if (pictured) stripAt = out.size();
+                out.add(pictured ? FormattedCharSequence.EMPTY : strip(p.steps(), lit));
+                step(font, p, lit, icons, out, rowStep);
+                return new Layout(out, rowStep, stripAt);
             }
+            for (int n = 1; n <= p.steps(); n++) step(font, p, n, icons, out, rowStep);
+            return new Layout(out, rowStep, stripAt);
+        }
+
+        /** Step {@code n}'s lines, led by its icon (the row noted in {@code rowStep}) or its gold number. */
+        private static void step(Font font, Process p, int n, List<ItemStack> icons, List<FormattedCharSequence> out,
+                                 Map<Integer, Integer> rowStep) {
             FormattedCharSequence indent = Component.literal("   ").getVisualOrderText();
-            for (int n = 1; n <= p.steps(); n++) {
-                List<FormattedCharSequence> lines = font.split(p.step(n), WRAP - font.width("   "));
-                for (int i = 0; i < lines.size(); i++) {
-                    FormattedCharSequence lead = i == 0 ? Component.literal(n + ". ").withStyle(ChatFormatting.GOLD).getVisualOrderText() : indent;
-                    out.add(FormattedCharSequence.composite(lead, lines.get(i)));
-                }
+            boolean pictured = n <= icons.size() && !icons.get(n - 1).isEmpty();
+            List<FormattedCharSequence> lines = font.split(p.step(n), WRAP - font.width("   "));
+            for (int i = 0; i < lines.size(); i++) {
+                FormattedCharSequence lead = i > 0 || pictured ? indent
+                        : Component.literal(n + ". ").withStyle(ChatFormatting.GOLD).getVisualOrderText();
+                if (i == 0 && pictured) rowStep.put(out.size(), n);
+                out.add(FormattedCharSequence.composite(lead, lines.get(i)));
             }
-            return out;
         }
 
         /** The strip: each step's number, done ones dim, the current one gold and underlined, the rest plain. */
@@ -159,12 +187,29 @@ public final class HintCards {
 
         int footWidth(Font font) { return font.width(key) + KEY_PAD * 2 + 4 + font.width(again); }
 
-        int height() { return rows.size() * ROW + (title == null ? 0 : ROW + TITLE_GAP) + (key == null ? 0 : ROW + FOOT_GAP); }
+        int height() {
+            return rows.size() * ROW + (stripAt >= 0 ? STRIP_EXTRA : 0) + (title == null ? 0 : ROW + TITLE_GAP)
+                    + (key == null ? 0 : ROW + FOOT_GAP);
+        }
 
         float alpha(long now) {
             float in = Mth.clamp(shownMs / (float) FADE_MS, 0f, 1f);
             return doneAt < 0 ? in : in * Mth.clamp(1f - (now - doneAt) / (float) FADE_MS, 0f, 1f);
         }
+    }
+
+    /** A card's rows, the row each step icon leads, and the row its picture strip stands in (-1 for none). */
+    record Layout(List<FormattedCharSequence> rows, Map<Integer, Integer> rowStep, int stripAt) {}
+
+    /** A process's step icons, from step 1, EMPTY where a step names none or names nothing loaded. */
+    static List<ItemStack> stepIcons(Process p) {
+        if (p.icons().isEmpty()) return List.of();
+        List<ItemStack> out = new ArrayList<>();
+        for (int n = 1; n <= p.steps(); n++) {
+            String id = p.icon(n);
+            out.add(id.isEmpty() ? ItemStack.EMPTY : Processes.icon(id).orElse(ItemStack.EMPTY));
+        }
+        return out;
     }
 
     /** The cards per thing, the first showing and the rest waiting their turn. */
@@ -311,21 +356,56 @@ public final class HintCards {
             quad(back, m, left, foot - 2, capRight, foot + 9, DuskArt.argb(Dusk.GILT_DIM, (int) (fade * 255)));
             quad(back, m, left + 1, foot - 1, capRight - 1, foot + 8, DuskArt.argb(Dusk.SLOT, (int) (fade * 255)));
         }
+        float rowsTop = top + (c.title == null ? 0 : ROW + TITLE_GAP), stripY = rowsTop + c.stripAt * ROW;
+        if (c.stripAt >= 0) {
+            // a slot per step; the current one framed in gilt
+            for (int n = 1; n <= c.process.steps(); n++) {
+                float x = left + (n - 1) * STRIP_STEP;
+                if (n == c.lit) quad(back, m, x - 1, stripY - 1, x + STRIP_ICON + 3, stripY + STRIP_ICON + 3, gilt);
+                quad(back, m, x, stripY, x + STRIP_ICON + 2, stripY + STRIP_ICON + 2, DuskArt.argb(Dusk.SLOT, (int) (fade * 255)));
+            }
+        }
         buffers.endBatch(RenderType.textBackgroundSeeThrough());
         int alpha = Math.max(8, (int) (fade * 255));
         if (c.title != null) {
             text(font, buffers, m, c.title, -font.width(c.title) / 2f, y, DuskArt.argb(Dusk.HEADING, alpha));
             y += ROW + TITLE_GAP;
         }
-        for (FormattedCharSequence row : c.rows) {
-            text(font, buffers, m, row, left, y, DuskArt.argb(Dusk.TEXT, alpha));
-            y += ROW;
+        for (int i = 0; i < c.rows.size(); i++) {
+            text(font, buffers, m, c.rows.get(i), left, y, DuskArt.argb(Dusk.TEXT, alpha));
+            Integer lead = c.rowStep.get(i);
+            if (lead != null) icon(m, buffers, c.icons.get(lead - 1), left, y - 1, LEAD_ICON);
+            y += ROW + (i == c.stripAt ? STRIP_EXTRA : 0);
+        }
+        if (c.stripAt >= 0) {
+            for (int n = 1; n <= c.process.steps(); n++) icon(m, buffers, c.icons.get(n - 1), left + (n - 1) * STRIP_STEP + 1, stripY + 1, STRIP_ICON);
         }
         if (c.key != null) {
             text(font, buffers, m, c.key, left + KEY_PAD, foot, DuskArt.argb(Dusk.HEADING, alpha));
             text(font, buffers, m, c.again, capRight + 4, foot, DuskArt.argb(Dusk.MUTED, alpha));
         }
         buffers.endBatch();
+        if (c.stripAt >= 0 && c.lit > 1) {
+            // the steps already done, dimmed under a veil of the card's ground
+            VertexConsumer veil = buffers.getBuffer(RenderType.textBackgroundSeeThrough());
+            for (int n = 1; n < c.lit; n++) {
+                float x = left + (n - 1) * STRIP_STEP;
+                quad(veil, m, x, stripY, x + STRIP_ICON + 2, stripY + STRIP_ICON + 2, DuskArt.argb(Dusk.PANEL, (int) (fade * 0xA0)));
+            }
+            buffers.endBatch(RenderType.textBackgroundSeeThrough());
+        }
+    }
+
+    /** An item drawn flat on the card, {@code size} pixels square, its top-left at (x, y) in the card's pixels. */
+    private static void icon(Matrix4f m, MultiBufferSource buffers, ItemStack stack, float x, float y, float size) {
+        if (stack.isEmpty()) return;
+        Minecraft mc = Minecraft.getInstance();
+        PoseStack ps = new PoseStack();
+        ps.last().pose().set(m);
+        ps.translate(x + size / 2f, y + size / 2f, 0);
+        ps.scale(size, -size, size);   // the card's y runs down; an item's model runs up
+        mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.GUI, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
+                ps, buffers, mc.level, 0);
     }
 
     private static void text(Font font, MultiBufferSource buffers, Matrix4f m, FormattedCharSequence row, float x, float y, int argb) {

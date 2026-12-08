@@ -92,7 +92,8 @@ public final class Processes extends SimpleJsonResourceReloadListener {
                 for (Map.Entry<String, JsonElement> e : doc.getAsJsonObject("processes").entrySet()) {
                     JsonObject o = e.getValue().getAsJsonObject();
                     out.add(new Process(e.getKey(), family, o.get("act").getAsInt(), str(o, "skill"), list(o, "blocks"),
-                            str(o, "hint"), str(o, "kit"), list(o, "in"), list(o, "out"), list(o, "feeds"), o.get("steps").getAsInt(), lit(o)));
+                            str(o, "hint"), str(o, "kit"), list(o, "in"), list(o, "out"), list(o, "feeds"), o.get("steps").getAsInt(), lit(o),
+                            list(o, "icons")));
                 }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.warn("Bad process file {}: {}", file, ex.getMessage());   // one typo drops only its family

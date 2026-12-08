@@ -56,6 +56,12 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
 
     public ItemStack charge() { return charge; }
 
+    /** How far the piece melting now has gone, 0 to 1 (its renderer shrinks it into the melt). */
+    public float meltShare() {
+        PotteryTables.Melting m = charge.isEmpty() ? null : PotteryTables.melting(charge);
+        return m == null || m.ticks() <= 0 ? 0f : Math.min(1f, progress / (float) m.ticks());
+    }
+
     @Nullable public Molten molten() { return fluid == null || amount <= 0 ? null : new Molten(fluid, amount); }
 
     /** Puts as many of the held pieces in as the crucible has room for, once they melt. */

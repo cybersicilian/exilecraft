@@ -79,7 +79,7 @@ public final class PotteryRegistry {
     public static final DeferredBlock<Block> CHARCOAL_PILE = BLOCKS.registerSimpleBlock("charcoal_pile",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.6f).sound(SoundType.GRAVEL));
     public static final DeferredBlock<CrucibleBlock> CRUCIBLE = BLOCKS.registerBlock("crucible",
-            CrucibleBlock::new, fired());
+            CrucibleBlock::new, fired().dynamicShape());   // it sits down onto the fire under it (CrucibleBlock.seat)
     public static final DeferredBlock<PotteryStorageBlock> CROCK = BLOCKS.registerBlock("crock",
             p -> new PotteryStorageBlock(p, Spoilage.Container.CROCK, 4), fired());
     public static final DeferredBlock<PotteryStorageBlock> STORAGE_JAR = BLOCKS.registerBlock("storage_jar",

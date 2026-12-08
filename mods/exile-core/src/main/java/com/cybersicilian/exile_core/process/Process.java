@@ -17,16 +17,24 @@ import net.minecraft.world.level.block.state.BlockState;
  * thing. {@code hint} is the text key of its how-to card; {@code in} and {@code out} are item ids or {@code #tags}.
  * {@code lit} maps the key of the step a block says is next ({@code Tells.key}: {@code load:fuel}, {@code stroke},
  * {@code take}, {@code wait}, {@code blocked}) to the number of the step its card lights (docs/diegetic-tells.md, layer 3).
+ * {@code icons} is one item id or {@code #tag} per step, the thing that step is done with or to: the card draws them as
+ * its strip and beside each step in place of its number (icons before words); a step with none, or a process with no
+ * list, keeps its number.
  */
 public record Process(String id, String family, int act, String skill, List<String> blocks, String hint, String kit,
-                      List<String> in, List<String> out, List<String> feeds, int steps, Map<String, Integer> lit) {
+                      List<String> in, List<String> out, List<String> feeds, int steps, Map<String, Integer> lit,
+                      List<String> icons) {
     public Process {
         blocks = List.copyOf(blocks);
         in = List.copyOf(in);
         out = List.copyOf(out);
         feeds = List.copyOf(feeds);
         lit = Map.copyOf(lit);
+        icons = List.copyOf(icons);
     }
+
+    /** Step {@code n}'s icon id, counted from 1; empty when it has none. */
+    public String icon(int n) { return n >= 1 && n <= icons.size() ? icons.get(n - 1) : ""; }
 
     /**
      * The step to light for the block's next-step key, counted from 1; 0 when it lights none. A named stroke

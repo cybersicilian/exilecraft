@@ -233,6 +233,13 @@
         "take": 5,
         "wait": 5
       },
+      "icons": [
+        "minecraft:campfire",
+        "minecraft:raw_copper",
+        "exile_core:crucible",
+        "exile_core:pick_head_mould",
+        "minecraft:copper_ingot"
+      ],
       "tests": [
         "CrucibleGameTest",
         "CopperCastingGameTest"

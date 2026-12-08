@@ -33,6 +33,10 @@ metal, food, science, storage, land, power, town, looks). Any mod may add its ow
 - `lit` (optional): which step the card lights for the step a block says is next, by its key: `load:<what>` (`load:fuel`,
   `load:piece`), `stroke` (or a named one, `stroke:bellows`, which falls back to `stroke`), `take`, `wait`, `blocked`. `"lit": {"load:fuel": 2, "stroke": 3, "take": 4}`. Layer 3 of
   docs/diegetic-tells.md.
+- `icons` (optional): one item id or `#tag` per step, the thing that step is done with or to. The card draws each beside
+  its step in place of the number, and, with a step lit, folds the steps to a strip of these icons, the current one
+  framed in gilt and the done ones veiled (icons before words; Ian, 2026-12-07, of the crucible's card: "the diegetic
+  toolcards aren't helpful"). A step without one keeps its number. `"icons": ["minecraft:campfire", "minecraft:raw_copper", ...]`.
 - `kit`: the creative test kit in `tools/diegetics/pack`. `tests`: GameTest classes that cover it.
 - Processes that had no card got one in `data/exile_core/exile/hints/process_steps.json`: the card's text is the goal.
 
@@ -45,6 +49,7 @@ metal, food, science, storage, land, power, town, looks). Any mod may add its ow
 | Ledger, Craft chapter, Processes page | "Do I have them all? What are the steps and goals?" Every process by act, ticked when met; searchable, filtered by family or met; the picked one's goal, in → out, blocks, steps, what it feeds | `ledger/client/ProcessesPage` |
 | `tools/diegetics/audit.py` | "Is everything I want working?" Blocks registered, card, words, kit, GameTests, skill, feeds | writes `docs/process-audit.md`, `docs/process-checklist.md` |
 | Playtest checklist | "Does it work in game?" Kit by kit, each step to tick | `docs/process-checklist.md` |
+| Command centres | "Can a hub run it, to the Cooking for Blockheads bar?" Each process's hub (`"hub"`, or `"none"` with a `"standalone"` reason); each hub's manual, pick, moves, timing and stages checks | `tools/diegetics/hubs.json`, docs/process-command-centers.md |
 
 A process counts as met when its card's text key is in the Diary (the card has stood once, or H stood it).
 

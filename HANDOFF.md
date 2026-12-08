@@ -73,6 +73,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Recent passes** (6-7 Dec, newest first; each entry in full, with its issues and code paths, is in [docs/handoff/history-2026-12-06-07.md](docs/handoff/history-2026-12-06-07.md)):
 
+- 2026-12-07: Crucible and moulds, by Ian's report: the crucible is drawn by its renderer as a hollow pot that sits down onto its campfire or kiln (`CrucibleBlock.seat`), with the melt rising and the pieces melting in it; a mould fills over the pour like a Tinkers cast (`MouldBlockEntity.fill`, cooling starts when full); laid clay is outlined as its real shape (`ClayFormingBlockEntity.formShape`); process cards draw per-step icons and a picture strip (registry `icons`, crucible first, the rest [#2679](https://github.com/cybersicilian/exilecraft/issues/2679)); unbuilt, play check on [#2489](https://github.com/cybersicilian/exilecraft/issues/2489)
 - 2026-12-07: Cloud cover: the cloud layer's new texture (no horizon ripple), WS&T storm clouds at 200 under it, Better Clouds lowered to 152-216 and thinned; unbuilt; client check and Ian's keep-or-cut of Better Clouds on [#2668](https://github.com/cybersicilian/exilecraft/issues/2668) (docs/welkin.md § The cloud layer)
 - 2026-12-07: Issue sweep by code lanes
 - 2026-12-07: A test kit for every diegetic process

@@ -62,7 +62,7 @@ public final class CrucibleGameTest {
                     || held.has(PotteryRegistry.MOLTEN.get())) {
                 helper.fail("Pour did not produce a copper pick head and consume 180 mB: " + cast); return;
             }
-            helper.runAfterDelay(410, () -> {
+            helper.runAfterDelay(450, () -> {   // 30 ticks for 180 mB to run in, then 400 to cool
                 if (mould.hot()) { helper.fail("Casting did not cool"); return; }
                 mould.open(player);
                 boolean found = player.getInventory().items.stream().anyMatch(s -> ItemStack.isSameItemSameComponents(s, cast));

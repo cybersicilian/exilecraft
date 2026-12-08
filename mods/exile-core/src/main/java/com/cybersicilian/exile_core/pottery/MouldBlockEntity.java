@@ -28,8 +28,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * A clay mould on the ground: empty, full of cooling metal, or holding a cold casting. The casting (a Tinkers part,
- * or an ingot) is fixed when the metal goes in, so a reload can't change it. Freeing the casting breaks the mould.
+ * A clay mould on the ground: empty, filling, full of cooling metal, or holding a cold casting. The casting (a Tinkers
+ * part, or an ingot) is fixed when the metal goes in, so a reload can't change it. Freeing the casting breaks the mould.
+ *
+ * <p>A pour is not instant (Ian, 2026-12-07: "Molds should also show their fill progress like tinkers casts"): the
+ * metal runs in over {@link #fillTicks}, about a tick per 6 mB, rising in the cavity from its deepest part, and the
+ * mould starts cooling only once it is full. The fill is reckoned from the game time of the pour, so the client draws
+ * it smoothly without a packet a tick.
  */
 @KeepsState.Exempt("A one-use mould; breaking it returns the empty mould or the cooled cast.")
 public class MouldBlockEntity extends BlockEntity implements Tell {
@@ -40,6 +45,9 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
     private ItemStack cast = ItemStack.EMPTY;
     private int coolLeft;
     private int coolTotal;
+    /** Game time of the pour, and how long the metal takes to run in. */
+    private long pouredAt;
+    private int fillTicks;
     /** Set when the casting has been freed, so removing the block drops nothing more. */
     boolean broken;
 
@@ -55,19 +63,29 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
 
     public boolean hot() { return !cast.isEmpty() && coolLeft > 0; }
 
+    /** How full the cavity is while the metal runs in, 0 to 1; 1 once poured (or when nothing was). */
+    public float fill(float partialTick) {
+        if (level == null || fillTicks <= 0 || cast.isEmpty()) return 1f;
+        return Math.max(0f, Math.min(1f, (level.getGameTime() - pouredAt + partialTick) / fillTicks));
+    }
+
+    /** The metal is still running in. */
+    public boolean filling() { return fill(0f) < 1f; }
+
     /** 1 just poured, 0 cold. */
     public float heat() { return coolTotal <= 0 ? 0f : (float) coolLeft / coolTotal; }
 
     /** Read at rest while a player looks (cue/Tell, #2541): the cooling dial with the casting in its face. */
     @Override
     public @Nullable Tell.Dial dial() {
+        if (filling()) return Tell.Dial.of(Cue.Gauge.FILL, fill(0f), cast);
         return hot() ? Tell.Dial.of(Cue.Gauge.HEAT, heat(), cast) : null;
     }
 
     /** Empty: pour metal in from a crucible. Hot: wait for it to cool. Cold: break it open and take the casting. */
     @Override
     public @Nullable Step next() {
-        if (hot()) return new Step.Wait(coolLeft);
+        if (hot()) return new Step.Wait(coolLeft + (filling() && level != null ? (int) Math.max(0, pouredAt + fillTicks - level.getGameTime()) : 0));
         if (!empty()) return new Step.Take(cast.copy());
         if (PotteryTables.anyCasting(getBlockState().getBlock().asItem()) == null) return null;
         return Step.Load.of("metal", s -> s.has(PotteryRegistry.MOLTEN.get()),
@@ -112,6 +130,8 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         cast = result;
         coolTotal = Math.max(1, c.coolTicks());
         coolLeft = coolTotal;
+        fillTicks = Math.max(10, Math.min(60, spent / 6));
+        pouredAt = level == null ? 0 : level.getGameTime();
         CrucibleBlockEntity.pourXp(player, spent);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 0.8f, 1.2f);
         changed();
@@ -154,7 +174,7 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, MouldBlockEntity m) {
-        if (m.coolLeft <= 0) return;
+        if (m.coolLeft <= 0 || m.filling()) return;   // cooling starts once the metal has all run in
         m.coolLeft--;
         if (m.coolLeft == 0) {
             level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 1.6f);
@@ -176,6 +196,8 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         if (!cast.isEmpty()) tag.put("cast", cast.save(registries));
         tag.putInt("cool_left", coolLeft);
         tag.putInt("cool_total", coolTotal);
+        tag.putLong("poured_at", pouredAt);
+        tag.putInt("fill_ticks", fillTicks);
     }
 
     @Override
@@ -185,6 +207,8 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         cast = tag.contains("cast") ? ItemStack.parseOptional(registries, tag.getCompound("cast")) : ItemStack.EMPTY;
         coolLeft = tag.getInt("cool_left");
         coolTotal = tag.getInt("cool_total");
+        pouredAt = tag.getLong("poured_at");
+        fillTicks = tag.getInt("fill_ticks");
     }
 
     @Override

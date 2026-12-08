@@ -47,8 +47,8 @@ public class ClayFormingBlockEntity extends BlockEntity {
     private int count = 1;
     /** Set when the piece is finished, so removing the block hands back no clay. */
     boolean finished;
-    /** {@link #aimShape}, built when first asked for after a change. */
-    private VoxelShape aim;
+    /** {@link #aimShape} and {@link #formShape}, built when first asked for after a change. */
+    private VoxelShape aim, laid;
 
     public ClayFormingBlockEntity(BlockPos pos, BlockState state) {
         super(PotteryRegistry.CLAY_FORMING_BE.get(), pos, state);
@@ -66,8 +66,24 @@ public class ClayFormingBlockEntity extends BlockEntity {
      */
     public VoxelShape aimShape() {
         if (aim != null) return aim;
+        VoxelShape shape = voxels(true);
+        aim = shape.isEmpty() ? Block.box(0, 0, 0, 16, 1, 16) : shape;
+        return aim;
+    }
+
+    /**
+     * The clay actually laid, as one merged shape: the outline drawn round the work as it is pinched (ClayAim), so the
+     * line hugs what is left of the clay rather than a block or the ghost of the form. Empty when nothing is laid.
+     */
+    public VoxelShape formShape() {
+        if (laid == null) laid = voxels(false);
+        return laid;
+    }
+
+    /** Every laid voxel, and with {@code ghost} the working layer's cells still to fill, one box per run along x. */
+    private VoxelShape voxels(boolean ghost) {
         VoxelShape shape = Shapes.empty();
-        int working = pattern == null ? -1 : form.workingLayer(pattern);
+        int working = !ghost || pattern == null ? -1 : form.workingLayer(pattern);
         for (int y = 0; y < ClayPattern.MAX_LAYERS; y++) {
             long cells = form.layer(y) | (y == working ? form.missing(pattern, y) : 0L);
             for (int z = 0; z < ClayPattern.SIZE; z++) {
@@ -81,8 +97,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
                 }
             }
         }
-        aim = shape.isEmpty() ? Block.box(0, 0, 0, 16, 1, 16) : shape.optimize();
-        return aim;
+        return shape.isEmpty() ? shape : shape.optimize();
     }
 
     /** Picks the first form when the clay is first laid. */
@@ -180,6 +195,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
 
     private void changed() {
         aim = null;
+        laid = null;
         setChanged();
         if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }
@@ -211,6 +227,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
         result = tag.contains("result") ? ResourceLocation.tryParse(tag.getString("result")) : null;
         count = tag.contains("count") ? tag.getInt("count") : 1;
         aim = null;
+        laid = null;
     }
 
     @Override
