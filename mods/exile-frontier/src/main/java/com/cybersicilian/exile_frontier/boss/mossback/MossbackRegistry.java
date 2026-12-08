@@ -73,6 +73,7 @@ public final class MossbackRegistry {
         modBus.addListener(MossbackRegistry::tab);
         NeoForge.EVENT_BUS.addListener(MossbackGuard::onPlace);
         NeoForge.EVENT_BUS.addListener(MossbackGuard::onBreak);
+        NeoForge.EVENT_BUS.addListener(MossbackGuard::onDetonate);
     }
 
     private static void tab(BuildCreativeModeTabContentsEvent event) {

@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
 
 /**
  * The shrine's arena rules while the Engine is awake (docs/bosses/05-mossback-engine.md § Anti-cheese):
@@ -26,6 +27,10 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  *   to the arena): only blocks a player placed in the fight, and the vines, come away.</li>
  *   <li><b>Blocks placed mid-fight</b> are noted ({@link #placed}); they never stop a burrow, whose furrow heaves up and
  *   crushes them (removed, no drop, {@link MossbackBurrow}). Only the piers' footings and the wall stop it.</li>
+ *   <li><b>Explosions</b> spare the arena the same way ({@link #onDetonate}): a blast takes placed blocks and vines,
+ *   nothing of the shrine.</li>
+ *   <li><b>Digging in and pillaring</b>: vines sprout on whoever lingers below the floor or on a pier top
+ *   ({@link MossbackLinger}).</li>
  *   <li><b>Hollow</b> seals the four arches with grown cogvine walls ({@code mossback_vine_wall}) for the whole fight,
  *   taken down when it ends, resets or is unloaded.</li>
  * </ul>
@@ -39,6 +44,7 @@ final class MossbackGuard {
     private static final int ARCH_FROM = 20, ARCH_TO = 21, ARCH_HALF = 1, ARCH_HIGH = 4;
 
     private final MossbackEngineEntity engine;
+    private final MossbackLinger linger;
     private final Set<BlockPos> placed = new HashSet<>();
     private final FightBlocks.Laid walls = new FightBlocks.Laid((level, pos, early) -> {
         if (level.getBlockState(pos).is(MossbackRegistry.MOSSBACK_VINE_WALL.get())) {
@@ -49,6 +55,11 @@ final class MossbackGuard {
 
     MossbackGuard(MossbackEngineEntity engine) {
         this.engine = engine;
+        this.linger = new MossbackLinger(engine);
+    }
+
+    MossbackLinger linger() {
+        return linger;
     }
 
     /** Whether a player placed the block at {@code pos} in this fight. */
@@ -87,6 +98,7 @@ final class MossbackGuard {
     void tick(ServerLevel level) {
         walls.tick(level);
         if (!engine.shrine()) return;
+        linger.tick(level);
         if (engine.hollow() && !sealed) seal(level);
         else if (!engine.hollow() && sealed) open(level);
     }
@@ -119,6 +131,7 @@ final class MossbackGuard {
     void end(ServerLevel level) {
         open(level);
         placed.clear();
+        linger.clear();
     }
 
     /** Whether {@code pos} lies in this Engine's arena. */
@@ -154,6 +167,31 @@ final class MossbackGuard {
     static void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getEntity() instanceof Player)) return;
         for (MossbackEngineEntity e : awakeAt(event.getLevel(), event.getPos())) e.guard().notePlaced(event.getPos());
+    }
+
+    /**
+     * Strikes from a blast's list every block this shrine arena keeps: what a player placed in the fight, and the
+     * vines, still blow (a placed block is no longer noted); the rest stands. True if it spared any.
+     */
+    boolean spare(ServerLevel level, List<BlockPos> blown) {
+        if (!engine.shrine()) return false;
+        return blown.removeIf(pos -> {
+            if (!holds(pos)) return false;
+            if (placed.remove(pos)) return false;
+            return !(level.getBlockState(pos).getBlock() instanceof CogvineBlock);
+        });
+    }
+
+    /** An explosion in an awake shrine arena: the arena's own blocks stand (the Foundry stone rule, as for breaking). */
+    static void onDetonate(ExplosionEvent.Detonate event) {
+        List<BlockPos> blown = event.getAffectedBlocks();
+        if (blown.isEmpty() || !(event.getLevel() instanceof ServerLevel level)) return;
+        Vec3 at = event.getExplosion().center();
+        for (MossbackEngineEntity e : level.getEntitiesOfClass(MossbackEngineEntity.class,
+                new AABB(at, at).inflate(REACH + 16.0, 24.0, REACH + 16.0),
+                e -> e.isAlive() && e.stance() != MossbackEngineEntity.Stance.DORMANT)) {
+            e.guard().spare(level, blown);
+        }
     }
 
     /** A player breaks a block in an awake shrine arena: only what was placed in the fight, and vines, come away. */

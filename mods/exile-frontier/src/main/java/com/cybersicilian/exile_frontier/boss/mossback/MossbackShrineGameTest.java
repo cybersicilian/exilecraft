@@ -12,6 +12,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -26,7 +29,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * arena's centre; a tossed cog is its own projectile that bounces {@link MossbackCog#BOUNCES} times and stops at a wall;
  * the Gyre buries it for its laps and brings it up where it started; every new blow's tell is 20 ticks or more; a burrow
  * crushes a block placed in its lane and still reaches the pier; the Burn-off burrows to the plinth and docks beside it;
- * the vent cycle finds the shrine's eight grates.
+ * the vent cycle finds the shrine's eight grates; a blast in an awake shrine arena takes placed blocks but no shrine
+ * stone; vines sprout on whoever stands dug in or on a pier top too long (#2653).
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -178,6 +182,85 @@ public final class MossbackShrineGameTest {
         engine.attacks().vents().start(level);
         helper.assertTrue(engine.attacks().vents().running(), "the cycle never started");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40, batch = "mossback_blast")
+    public static void blastSparesTheShrine(GameTestHelper helper) {
+        Floor floor = Floor.lay(helper);
+        ServerLevel level = floor.level();
+        MossbackEngineEntity engine = floor.engine();
+        BlockPos stone = floor.centre().offset(6, 0, 0), placed = floor.centre().offset(6, 0, 2);
+        level.setBlock(stone, Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(placed, Blocks.COBBLESTONE.defaultBlockState(), Block.UPDATE_ALL);
+        engine.fromShrine(floor.centre());
+        engine.wakeForTest();
+        engine.guard().notePlaced(placed);
+        Vec3 at = Vec3.atCenterOf(floor.centre().offset(6, 0, 1));
+        level.explode(null, at.x, at.y, at.z, 3.0F, Level.ExplosionInteraction.TNT);
+        helper.assertTrue(level.getBlockState(stone).is(Blocks.STONE_BRICKS), "the blast broke shrine stone");
+        helper.assertTrue(level.getBlockState(floor.centre().offset(6, -1, 1)).is(Blocks.STONE), "the blast broke the floor");
+        helper.assertTrue(level.getBlockState(placed).isAir(), "the placed block outlived the blast");
+        helper.assertFalse(engine.guard().placed(placed), "the blown block is still noted as placed");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40, batch = "mossback_dug_in")
+    public static void vinesFindTheDugIn(GameTestHelper helper) {
+        Floor floor = Floor.lay(helper);
+        ServerLevel level = floor.level();
+        MossbackEngineEntity engine = floor.engine();
+        BlockPos hole = floor.centre().offset(6, -MossbackLinger.DEPTH, 0);
+        level.setBlock(hole.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(hole.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        TestEnd.then(helper, () -> level.setBlock(hole.below(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
+        engine.fromShrine(floor.centre());
+        engine.wakeForTest();
+        Player player = stand(helper, hole);
+        helper.assertTrue(lingers(level, engine, player, MossbackLinger.DUG_IN), "no vines in " + MossbackLinger.DUG_IN + " ticks dug in");
+        helper.assertTrue(sprout(level, hole), "no sprout at the bottom of the hole");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40, batch = "mossback_pier_top")
+    public static void vinesFindThePierTop(GameTestHelper helper) {
+        Floor floor = Floor.lay(helper);
+        ServerLevel level = floor.level();
+        MossbackEngineEntity engine = floor.engine();
+        BlockPos pier = floor.centre().offset(8, 0, 8);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                for (int y = 0; y < 3; y++) level.setBlock(pier.offset(dx, y, dz), Blocks.CHISELED_STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        engine.fromShrine(floor.centre());
+        engine.wakeForTest();
+        Player floorPlayer = stand(helper, floor.centre().offset(-6, 0, 0));
+        helper.assertFalse(lingers(level, engine, floorPlayer, MossbackLinger.PIER_TOP), "vines found a player on the floor");
+        BlockPos top = pier.above(3);
+        Player player = stand(helper, top);
+        helper.assertTrue(lingers(level, engine, player, MossbackLinger.PIER_TOP), "no vines in " + MossbackLinger.PIER_TOP + " ticks on the pier");
+        helper.assertTrue(sprout(level, top) && sprout(level, top.east()), "the pier top did not sprout under and round the player");
+        helper.succeed();
+    }
+
+    /** A survival player standing on the floor of {@code at}. */
+    private static Player stand(GameTestHelper helper, BlockPos at) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        return player;
+    }
+
+    /** Steps {@code player}'s standing {@code ticks} times: true only if vines sprouted on the last step, not before. */
+    private static boolean lingers(ServerLevel level, MossbackEngineEntity engine, Player player, int ticks) {
+        for (int i = 1; i < ticks; i++) {
+            if (engine.guard().linger().step(level, player)) return false;
+        }
+        return engine.guard().linger().step(level, player);
+    }
+
+    private static boolean sprout(ServerLevel level, BlockPos pos) {
+        var state = level.getBlockState(pos);
+        return state.getBlock() instanceof CogvineBlock && state.getValue(CogvineBlock.STAGE) == CogvineBlock.Stage.SPROUT;
     }
 
     /** A stone floor 21 blocks round the test's centre, its chunks held, an Engine (asleep) on it. */
