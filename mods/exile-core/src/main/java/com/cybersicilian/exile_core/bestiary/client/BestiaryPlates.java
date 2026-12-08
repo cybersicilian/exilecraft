@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.bestiary.client;
 
+import com.cybersicilian.exile.rules.bestiary.Ecology;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -9,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -24,12 +27,17 @@ import org.joml.Vector3f;
 
 /**
  * The bestiary's sketches: creatures stood on a page, each in its own frame, at a size and facing the page asks for, and
- * all of them inked at once ({@link PlateInk}). A creature that cannot be made or drawn is left out from then on.
+ * all of them inked at once ({@link PlateInk}), each over as much watercolour as the reader has studied it
+ * ({@link #studied}, {@link PlateInk#wash}; you and the people fully painted). A creature that cannot be made or drawn
+ * is left out from then on.
  */
 final class BestiaryPlates {
     /** Facing the reader, its side and its back (body yaw). */
     static final float FRONT = 180f, SIDE = 90f, BACK = 0f;
     private static final int MODELS = 12;
+
+    /** You, beside a creature to show its size. */
+    static final String YOU = "you";
 
     /** One creature in the frame {@code x, y, w, h}, its feet at ({@code cx}, {@code feet}), {@code perBlock} page units to a block. */
     private record Figure(String id, LivingEntity who, int x, int y, int w, int h, float cx, float feet, float perBlock, float yaw) {}
@@ -37,10 +45,25 @@ final class BestiaryPlates {
     private final List<Figure> figures = new ArrayList<>();
     private final Set<String> unrenderable = new HashSet<>();
     private final Map<String, PlateInk.Box> reaches = new HashMap<>();
+    private Map<String, Float> washes = Map.of();
+    private @Nullable BestiaryView studied;
     private final Map<String, LivingEntity> models = new LinkedHashMap<>(MODELS, 0.75f, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<String, LivingEntity> eldest) { return size() > MODELS; }
     };
+
+    /** Reads how far each creature has been studied from {@code view}, for the washes; cheap when the view is the last one. */
+    public void studied(BestiaryView view) {
+        if (view == studied) return;
+        studied = view;
+        Map<String, Float> out = new HashMap<>();
+        for (BestiaryView.Page p : view.pages()) out.put(p.entity(), PlateInk.wash(p.track()));
+        washes = out;
+    }
+
+    private float wash(String id) {
+        return id.equals(YOU) || id.equals(Ecology.PEOPLE) ? 1f : washes.getOrDefault(id, 0f);
+    }
 
     /** The creature itself, made once; null when it cannot be. */
     @Nullable LivingEntity model(String entity) {
@@ -112,9 +135,10 @@ final class BestiaryPlates {
     /** Inks every creature stood since the last call, inside the page box {@code x, y, w, h}. */
     void ink(GuiGraphics g, int x, int y, int w, int h) {
         if (figures.isEmpty()) return;
-        List<Figure> all = List.copyOf(figures);
+        Map<Float, List<Figure>> byWash = new TreeMap<>();   // one pass per depth of study on the page
+        for (Figure f : figures) byWash.computeIfAbsent(wash(f.id), k -> new ArrayList<>()).add(f);
         figures.clear();
-        PlateInk.draw(g, x, y, w, h, (page, at) -> all.forEach(f -> draw(page, at, f)));
+        byWash.forEach((wash, all) -> PlateInk.draw(g, x, y, w, h, wash, (page, at) -> all.forEach(f -> draw(page, at, f))));
     }
 
     private void draw(GuiGraphics page, PlateInk.Page at, Figure f) {

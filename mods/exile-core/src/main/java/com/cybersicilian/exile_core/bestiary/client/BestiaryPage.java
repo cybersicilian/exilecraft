@@ -195,6 +195,7 @@ public final class BestiaryPage {
 
     private void page(GuiGraphics g, Font font, BestiaryView view, Page p, int x, int x1, int top, int bottom, Hot hot, Links links) {
         int w = x1 - x;
+        plates.studied(view);   // each sketch washed in watercolour as far as its creature is studied
         title(g, font, p, x, x1, top, hot);
         STUDY.track(g, font, p.track(), x, top + 28, w, hot);
 
@@ -358,7 +359,7 @@ public final class BestiaryPage {
         }
         g.hLine(x0 - 4, x + w - 5, ground, FADED);
         float room = w - 14, used = (across + yourW + 0.6f) * s, left = x0 + 2 + Math.max(0, (room - used) / 2);
-        if (you != null) plates.add("you", you, x + 2, y + 2, w - 4, h - 4, left + yourW * s / 2, ground, s, BestiaryPlates.FRONT);
+        if (you != null) plates.add(BestiaryPlates.YOU, you, x + 2, y + 2, w - 4, h - 4, left + yourW * s / 2, ground, s, BestiaryPlates.FRONT);
         plates.add(p.entity(), model, x + 2, y + 2, w - 4, h - 4, left + (yourW + 0.6f + across / 2 - (drawn.x0() + drawn.x1()) / 2) * s, ground - under * s, s, BestiaryPlates.FRONT);
         Component caption = tr("bestiary.size", round(tall), round(wide));
         LedgerInk.text(g, font, caption, x + (w - font.width(caption)) / 2, y + h - 11, FADED);

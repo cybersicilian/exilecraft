@@ -32,6 +32,15 @@ but `MobCategory.MISC`) that have no page.
 The name and the sketches come from the entity: its translation key, and its own model, drawn in pencil
 (`bestiary/client/BestiaryPlates`). No page needs a picture file.
 
+**Watercolour by study (Ian, 2026-12-07).** The more a creature (or a plant, or a mineral) is studied, the more of its
+sketch is painted in watercolour of its own colours, under the pencil. The wash follows `StudyTrack.progress()`: 0 at the
+first unlock (a bare pencil sketch), rising with every study, 1 when the page is full. A light wash is a few pale,
+grey-leaning blotches; more study spreads them over the body, truer and deeper in colour, with the darker pooled rim and
+grain of a dried wash, while the hatching gives way to the paint. Each sketch on a page is washed as far as its own
+creature is studied (a predator in the ecology row by its own page, you and the people fully), in tenths
+(`PlateInk.wash`), one shader pass per depth. The paint is the `Wash` uniform of `exile_core:sketch` (`SketchFrame`);
+other pictures drawn with it (room sketches) stay in pencil.
+
 Three tables hold a page's words, and `python3 tools/bestiary/gen_accounts.py` writes them to
 `assets/exile_bestiary/lang/en_us.json`:
 
@@ -161,7 +170,7 @@ The client gets only the creatures the player has studied by name; the rest of t
 | --- | --- | --- |
 | Title | `name`, `taxon`, `level`, `health` | The name and Latin name, the kind, the level as skull pips against yours (grey below your band, white on it, yellow a band above, red two or more; the number on hover, #2475), and icons with figures for health, attack damage and armour |
 | Unlock track | | One segment per stage (`StudyTrack` in `libs/exile-rules`), the one being filled part full, with the studies it has and needs; on hover, what each stage reveals |
-| Sketch | `sketch`, `weaknesses`, `resistances` | The model in pencil, with a harm icon per weakness and per resistance called out from it (`tools/textures/stat_icons.py` draws `ledger/harm/<kind>`) |
+| Sketch | `sketch`, `weaknesses`, `resistances` | The model in pencil over a watercolour wash that deepens with study, with a harm icon per weakness and per resistance called out from it (`tools/textures/stat_icons.py` draws `ledger/harm/<kind>`) |
 | Size | `size` | The creature beside you, on one scale, against a ruler in blocks |
 | Lineage | `taxon` | The tree from kingdom to species, with its studied kin |
 | Anatomy | `poses` | Up to four notes beside the sketch, each joined by a line to the part it names (`BestiaryAnatomy`), and the creature from the front, side and back |
@@ -244,7 +253,7 @@ lineage and notes are the Bestiary's (`StudyInk`, `PlateNotes`, `PlateInk`), and
   hardness; its parts, its other forms and the notes on its sketch; its habit and uses; its account. `study_xp` pays as
   it does for a creature.
 - **The page**: the sketch (`SpecimenScene`: a young tree of its own log and leaves, a crop in full growth, a crystal on
-  its rock, an outcrop, else the item) with up to four notes; the lineage with its studied kin; the forms strip (a
+  its rock, an outcrop, else the item), washed in watercolour as far as it is studied (above), with up to four notes; the lineage with its studied kin; the forms strip (a
   crop's stages, its items, the cut gem, the plant in a pot); the Mohs scale, with what it scratches on hover; where it is
   found; its items, which a click opens in the Ledger's recipes; the habit, over icons for what it is good for (eaten, composted, burned,
   what it does set as a gem and how it is grown) and the skill it feeds; what else grows in the same places; the account.
