@@ -43,6 +43,7 @@ final class KaplanAxe {
     }
 
     void reset() {
+        if (stuck > 0) him.parts().stop(KaplanBody.Cue.STUCK.clip); // his hitboxes let the axe out of the deck
         swinging = false;
         stuck = 0;
         rest = REST;

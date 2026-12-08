@@ -74,9 +74,10 @@ public final class KaplanBody {
         controllers.add(BossFx.on(action));
     }
 
-    /** Server: plays {@code cue} on every client watching him. */
+    /** Server: plays {@code cue} on every client watching him, and on his part hitboxes so they follow it. */
     static void cue(KaplanEntity him, Cue cue) {
         him.level().broadcastEntityEvent(him, cue.event);
+        him.parts().play(cue.clip);
     }
 
     /** Client: plays the clip entity event {@code id} names. True when the event was one of his. */

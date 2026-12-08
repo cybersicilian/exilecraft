@@ -518,8 +518,14 @@ leg solved in two bones to where `KaplanStride` has its foot, the hips lowered f
 (a "move" controller by mode and an "action" controller cued by entity events 70 to 74 and his death). The stand-in
 renderer is gone. Not yet seen in a client. His smokes, coal, cinders and ash (2026-12-04): the vents breathe smoke
 on his out-breaths and steps, white in the clips and his phase's colour as it is thrown (`KaplanEntity.fxSwap`, through
-Exile Frontier's `FxSwap`); cinders stream off the edge as it comes down. Still to come: his parts (`KaplanParts`), the
-hand and clamp clips (events 75 to 96) and Flared's brown-black smoke.
+Exile Frontier's `FxSwap`); cinders stream off the edge as it comes down. His parts (2026-12-08, `KaplanParts`, compiled
+not yet; `KaplanEntity` is a `PartedBoss` at the rig's scale 2): the table above as hitboxes on his bones, each clamp
+layer half damage while its own hoop holds, a hoop's slab falling marked onto the deck (players under it set burning
+100 ticks, keys within 3 cut 50%), the layers and hoops shed quietly with phases 3 and 4, the fire banked (×0.5) until
+phase 4 and ×2 after, the mask over a ×2 face, the beard breaking, the axe head a clang; the server poses the hitboxes
+on each action cue. His feet's IK is client-only, so the leg hitboxes stand in the clip's pose, not the stride's.
+Still to come: the hand and clamp clips (events 75 to 96, #2202) and Flared's brown-black smoke; the Hand's hold, the
+Bearded Hook and the Last Fall's hands with their slices (#1942); the Bellwood billet and Kaplan's Beard drops.
 
 **The fight (Exile Frontier, `boss/kaplan/`, [#1942](https://github.com/cybersicilian/exilecraft/issues/1942)), split
 in small classes:**

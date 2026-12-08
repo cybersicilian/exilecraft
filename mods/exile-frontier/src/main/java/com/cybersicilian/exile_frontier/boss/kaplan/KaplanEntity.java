@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.kaplan;
 
-import com.cybersicilian.exile_frontier.boss.FrontierBoss;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.fx.FxSwap;
@@ -49,9 +50,9 @@ import java.util.Comparator;
  * <p>Slice 1 (#1942): the floor ({@link SpanBays}, {@link SpanKey}), his stride ({@link KaplanStride}), the lines, brought
  * low, the Fall and the Climb, and the Axe's Felling Stroke ({@link KaplanAxe}). The Hand, the Clamp, the trespasser,
  * the ash hoist, the adds and the scenes come in later slices. His look (#2067) is a GeckoLib model drawn at scale 2,
- * its clips cued by {@link KaplanBody}.
+ * its clips cued by {@link KaplanBody}, and his parts are {@link KaplanParts}.
  */
-public class KaplanEntity extends FrontierBoss implements GeoEntity, FxSwap {
+public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     public static final float WIDTH = 10.0F;
     public static final float HEIGHT = 38.0F;
     static final BossParticles.Set FX = BossParticles.of("kaplan");
@@ -127,6 +128,16 @@ public class KaplanEntity extends FrontierBoss implements GeoEntity, FxSwap {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.0)
                 .add(Attributes.ATTACK_DAMAGE, BAND);
+    }
+
+    @Override
+    protected BossParts.Spec partSpec() {
+        return KaplanParts.SPEC;
+    }
+
+    @Override
+    protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
+        KaplanParts.broken(this, zone, at);
     }
 
     @Override
@@ -408,6 +419,7 @@ public class KaplanEntity extends FrontierBoss implements GeoEntity, FxSwap {
                 return;
             }
             setPhase(phase() + 1);
+            KaplanParts.shed(parts(), phase());
         } else {
             cost(FALL_COST);
         }
@@ -464,7 +476,7 @@ public class KaplanEntity extends FrontierBoss implements GeoEntity, FxSwap {
             return false;
         }
         if (mode == Mode.FALLEN || mode == Mode.CLIMB) return false;
-        if (unbowed()) {
+        if (unbowed() || amount <= 0.0F) { // at his line, or on the axe head: a clang
             spark(level, source);
             return false;
         }

@@ -14,7 +14,7 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
  *
  * <p>The clamp on his back sheds by phase (docs/bosses/23-kaplan.md, Model): in phase 3 its cap and middle are gone and
  * the fire inside shows through, in phase 4 the rest of the earth. His face stays under the mask until the mask
- * breaks (his parts, still to come).
+ * breaks; broken hoops, mask and beard hide by {@link BossWear} ({@code KaplanParts}).
  *
  * <p>On his feet his clips key no legs: each foot stands where the server's stride has it ({@link KaplanEntity#feet()},
  * along the Span whichever way he faces). A leg is solved in two bones to its foot, splayed out to it sideways, and a
@@ -38,12 +38,13 @@ public class KaplanGeoModel extends DefaultedEntityGeoModel<KaplanEntity> {
     @Override
     public void setCustomAnimations(KaplanEntity him, long instanceId, AnimationState<KaplanEntity> state) {
         super.setCustomAnimations(him, instanceId, state);
+        BossWear.apply(this, him.parts()); // first: the phase's sheds below have the last word
         int phase = him.phase();
         hide("clamp_cap", phase >= 3);
         hide("clamp_mid", phase >= 3);
         hide("clamp_base", phase >= 4);
         hide("fire", phase < 3);
-        hide("face", true);
+        hide("face", !him.parts().broken("mask"));
         if (him.mode() == KaplanEntity.Mode.STAND && him.deathTime == 0) stride(him, state.getPartialTick());
     }
 

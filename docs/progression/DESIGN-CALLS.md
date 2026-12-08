@@ -9933,3 +9933,20 @@ wrong because of it, not ahead of time.
 **Ian's call, not changed:** `online.report = true` (CSC's default) uploads schematics it flags as cheating,
 unreadable or whitelist-filtered to the mod author's server (`reportEndpoint`). Cloud rule updates
 (`enableAutoUpdate`) are already off. Shipped as the default; set `report = false` here if uploads are unwanted.
+
+## Kaplan's parts: per-layer hoops, scripted sheds, a burning slab (#2067)
+
+The Parts table in docs/bosses/23-kaplan.md left four readings open; `boss/kaplan/KaplanParts` settles them as agent
+defaults (keep, verb named):
+
+- **"×0.5 while a hoop holds" is per layer.** Each clamp layer (base, middle, cap) has its own hoop; breaking that hoop
+  bares only the earth it banded to full damage. Verb: *unband* a slab. A whole-clamp reading would make two hoops
+  pointless once one is down.
+- **The phase sheds are quiet.** Phase 3 drops the cap and middle, phase 4 the base, and their hoops go with them
+  without a slab, sound or (later) billet: the Fall that ends the phase is the moment, and a free billet per shed
+  layer would reward nothing. A hoop only pays out when it is broken by blows.
+- **The slab burns players, it does not strike them.** The table gives the slab's key cut (50% within 3) and "burning
+  100 ticks" but no blow: players under the marked 5 x 5 are set alight for 100 ticks after a 1 s fall, with no
+  lingering patch. A lasting burning patch waits for the Cage Throw's coals, which can share it.
+- **The fire is banked at ×0.5 until phase 4**, like the earth it sits in, then ×2 as the table says; the axe head
+  takes no damage and clangs (the Unbowed spark).
