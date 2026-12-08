@@ -29174,6 +29174,10 @@
       "required": false
     },
     {
+      "id": "iceandfire:banner_pattern_weezer",
+      "required": false
+    },
+    {
       "id": "iceandfire:bestiary",
       "required": false
     },

@@ -423,8 +423,8 @@
     },
     {
       "id": "iceandfire:banner_pattern_weezer",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "iceandfire:bestiary",
