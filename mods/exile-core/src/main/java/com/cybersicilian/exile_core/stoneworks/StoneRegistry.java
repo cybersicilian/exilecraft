@@ -45,6 +45,8 @@ public final class StoneRegistry {
         MasonTable.init();
         modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
                 CRANK_STONE_SAW_BE.get(), (saw, side) -> saw.access()));
+        modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+                CRANK_STONE_SAW_BE.get(), (saw, side) -> saw.trough()));   // pipes fill the trough (#2681)
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(CRANK_STONE_SAW_ITEM);
         });

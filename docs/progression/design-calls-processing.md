@@ -111,7 +111,7 @@ are recorded under § Ian's answers.
       (chiseled); the block is set to the first it can take, and sneaking with the chisel turns it.
     - The crank stone saw is Act 1 (iron blade, smooth stone bed). Its sand is the feed, so sand is not also an
       output: the by-product is a gravel of offcuts every eighth block. Water comes by the bucket (a deployer can pour
-      one); a fluid handler for pipes is left for later.
+      one, and pipes fill it through its fluid handler, #2681).
 
 ## Issues
 

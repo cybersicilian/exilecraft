@@ -98,6 +98,11 @@ public final class StoneDressing {
         return best;
     }
 
+    /** Whether any stonecutting recipe takes {@code stone} (a cheap guess the client can make, #2681). */
+    public static boolean hasCuts(Level level, ItemStack stone) {
+        return !cuts(level, stone).isEmpty();
+    }
+
     /** The slabs one block of {@code stone} cuts into (two, by the stonecutting recipe), or empty when it has none. */
     public static ItemStack slabs(Level level, ItemStack stone) {
         ItemStack best = ItemStack.EMPTY;

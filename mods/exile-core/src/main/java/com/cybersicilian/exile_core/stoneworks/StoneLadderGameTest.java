@@ -17,7 +17,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -70,6 +73,9 @@ public final class StoneLadderGameTest {
         helper.assertTrue(count(got, Items.STONE_BRICKS) == 1, "one stone brick block, got " + count(got, Items.STONE_BRICKS));
         helper.assertTrue(chisel.getDamageValue() == 1, "the chisel wore by one");
         helper.assertTrue(!MasonTable.chisel(level, pos, chisel, who), "nothing left to dress");
+        helper.assertTrue(MasonTable.tellAt(level, pos) == null, "a bare table reads nothing at rest");
+        MasonTable.lay(level, pos, cobble, who);
+        helper.assertTrue(MasonTable.tellAt(level, pos) != null, "a laid block reads its dial at rest (#2681)");
         helper.succeed();
     }
 
@@ -126,6 +132,21 @@ public final class StoneLadderGameTest {
         helper.assertTrue(saw.tiles() && saw.product().is(Items.DEEPSLATE_TILES), "the fence set to tiles, got " + saw.product());
         for (int i = 0; i < Stone.CRANK_STONE_SAW.strokes(); i++) helper.assertTrue(saw.stroke(who, ItemStack.EMPTY), "tile turn " + i);
         helper.assertTrue(side.extractItem(CrankStoneSawBlockEntity.TRAY_FROM, 64, false).is(Items.DEEPSLATE_TILES), "a tile came out");
+        helper.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void pipesFillTheTrough(GameTestHelper helper) {
+        helper.setBlock(AT, StoneRegistry.CRANK_STONE_SAW.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+        IFluidHandler pipe = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(AT), Direction.UP);
+        if (pipe == null) throw new IllegalStateException("the saw has no fluid handler");
+        helper.assertTrue(pipe.fill(new FluidStack(Fluids.LAVA, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "no lava in the trough");
+        helper.assertTrue(pipe.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 1000, "a bucket by pipe");
+        int took = pipe.fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(took == 3000, "the trough holds four buckets, took " + took);
+        helper.assertTrue(pipe.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "nothing drains out");
+        CrankStoneSawBlockEntity saw = (CrankStoneSawBlockEntity) helper.getBlockEntity(AT);
+        helper.assertTrue(!saw.offer(worker(helper, new ArrayList<>()), new ItemStack(Items.WATER_BUCKET)), "a full trough takes no bucket");
         helper.succeed();
     }
 }

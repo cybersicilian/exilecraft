@@ -148,6 +148,10 @@ The parts of each built rung:
   itself is `StoneDressing`'s, shared with the Act 4 stoneworks yard (the stonecutting recipes and the yard's rubble
   map), so a new palette joins every rung at once. Rungs and feed in `exile.rules.work.Stone`.
 - **Chisels:** `#exile_core:tools/chisels`, empty until the Tinkers chisel (#2333) joins it.
+- **Water and tells (#2681):** pipes fill the saw's trough (4 buckets; water is kept in parts, so a piped bucket is
+  sixteen cuts as a poured one is). The mason table reads its dressing dial at rest through a tell registered by its
+  tag (`Tells.source(tag, …)`, for blocks other mods own). The client claims any block the stonecutter cuts when it
+  is used on the table's top, so a laid block never shows as a ghost; the server places one it won't lay.
 - **Masonry:** both rungs train it through the stonecutter's niche act (`cut_stone`), as the cutting menu does.
 - **Tests:** `stoneworks/StoneLadderGameTest` (cobblestone dresses to stone bricks in six strokes and the chisel wears;
   the face turns to carved and the strokes start over; the saw cuts eight stone into sixteen slabs and a gravel with

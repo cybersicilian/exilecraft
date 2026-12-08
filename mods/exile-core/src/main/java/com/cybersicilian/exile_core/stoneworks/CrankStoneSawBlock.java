@@ -45,7 +45,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *   <li>An empty hand on the tray takes what is in it.</li>
  * </ul>
  * Hoppers and Create's funnels load stone and sand and empty the tray through its item handler; a Create deployer
- * aimed at the crank turns it, and one holding a water bucket fills it; a townsperson works it as a station. Parts,
+ * aimed at the crank turns it, and one holding a water bucket fills it; pipes fill the trough through its fluid
+ * handler (#2681); a townsperson works it as a station. Parts,
  * not sneak modes (Ian, 2026-12-02).
  */
 public class CrankStoneSawBlock extends BaseEntityBlock implements Part.Parted {

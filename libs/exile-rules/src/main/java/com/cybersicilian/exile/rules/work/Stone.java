@@ -18,14 +18,29 @@ public final class Stone {
     public static final Rung CRANK_STONE_SAW = new Rung("crank_stone_saw", 3, 1, 1, 0, 64);
     /** Blocks one sand cuts (and the blocks a gravel of offcuts takes); blocks one bucket of water cuts. */
     public static final int GRIT_CUTS = 8, WATER_CUTS = 16;
-    /** The most sand and water the saw holds, in cuts. */
-    public static final int GRIT_MAX = 64, WATER_MAX = 64;
+    /** The most water the trough holds, in cuts. */
+    public static final int WATER_MAX = 64;
+
+    /** A bucket, in millibuckets. */
+    public static final int BUCKET_MB = 1000;
 
     private Stone() {}
 
-    /** Cuts left after adding one feed worth {@code per} cuts to {@code have}; {@code have} when it would pass {@code max}. */
-    public static int feed(int have, int per, int max) {
-        return have + per > max ? have : have + per;
+    /**
+     * The trough keeps its water in parts, so a pipe's millibuckets and a bucket's cuts both count exactly (#2681):
+     * a cut is {@link #BUCKET_MB} parts and a millibucket {@link #WATER_CUTS} parts, so a bucket is
+     * {@link #WATER_CUTS} cuts. {@code mb} millibuckets in parts.
+     */
+    public static int waterParts(int mb) {
+        return mb * WATER_CUTS;
+    }
+
+    /** Parts one cut spends; the most parts the trough holds ({@link #WATER_MAX} cuts). */
+    public static final int CUT_PARTS = BUCKET_MB, TROUGH_PARTS = WATER_MAX * BUCKET_MB;
+
+    /** Millibuckets the trough still takes, holding {@code parts}. */
+    public static int roomMb(int parts) {
+        return Math.max(0, (TROUGH_PARTS - parts) / WATER_CUTS);
     }
 
     /** Gravel the {@code cut}-th block cut leaves: one at every {@link #GRIT_CUTS}-th. */

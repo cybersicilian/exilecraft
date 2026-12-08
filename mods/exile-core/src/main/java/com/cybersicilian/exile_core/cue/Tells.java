@@ -177,6 +177,14 @@ public final class Tells {
     public static void source(Tell.Source source) { SOURCES.add(source); }
 
     /**
+     * A source for every block in {@code tag}: for a block another mod owns, which can't be a {@link Tell.Source}
+     * itself (the mason table's chisel work, #2681). Asked only where the block is in the tag.
+     */
+    public static void source(net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> tag, Tell.Source source) {
+        SOURCES.add((level, pos) -> level.getBlockState(pos).is(tag) ? source.tellAt(level, pos) : null);
+    }
+
+    /**
      * The tell at {@code pos}: its block entity when that is one, else its block when that is a {@link Tell.Source},
      * else the first registered source that answers; null for none.
      */

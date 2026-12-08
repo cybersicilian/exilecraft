@@ -19,10 +19,11 @@ class StoneTest {
     }
 
     @Test
-    void feedStopsAtTheBrim() {
-        assertEquals(8, Stone.feed(0, Stone.GRIT_CUTS, Stone.GRIT_MAX));
-        assertEquals(60, Stone.feed(60, Stone.GRIT_CUTS, Stone.GRIT_MAX), "no room for another sand");
-        assertEquals(64, Stone.feed(48, Stone.WATER_CUTS, Stone.WATER_MAX));
+    void aBucketByPipeIsABucketByHand() {
+        assertEquals(Stone.WATER_CUTS * Stone.CUT_PARTS, Stone.waterParts(Stone.BUCKET_MB), "a piped bucket is sixteen cuts");
+        assertEquals(4000, Stone.roomMb(0), "the trough holds four buckets");
+        assertEquals(0, Stone.roomMb(Stone.TROUGH_PARTS));
+        assertEquals(1000, Stone.roomMb(Stone.TROUGH_PARTS - Stone.waterParts(1000)));
     }
 
     @Test

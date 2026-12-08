@@ -36,8 +36,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -46,7 +49,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The crank stone saw's bed, grit box, trough and tray ({@link CrankStoneSawBlock}). Slot {@link #BED} holds the
  * blocks waiting, up to {@link Stone#CRANK_STONE_SAW}'s batch; slot {@link #SAND} the sand for the grit box; the rest
  * are the tray. Each {@link Stone#CRANK_STONE_SAW} turns cut one block into its slabs or a tile ({@link StoneDressing}),
- * spending a cut of grit (a sand gives {@link Stone#GRIT_CUTS}) and of water (a bucket gives {@link Stone#WATER_CUTS});
+ * spending a cut of grit (a sand gives {@link Stone#GRIT_CUTS}) and of water (a bucket gives {@link Stone#WATER_CUTS},
+ * by hand or by pipe through its fluid handler, #2681; kept in {@link Stone#waterParts parts});
  * every {@link Stone#GRIT_CUTS}-th block leaves a gravel of offcuts. A block is cut only when the tray has room for
  * all it gives. Turns in progress, the grit, the water and the cut are saved.
  */
@@ -55,7 +59,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
     static final int BED = 0, SAND = 1, TRAY_FROM = 2, TRAY_SLOTS = 4;
     /** Calories a block costs a player at the crank, as a log at the crank sawmill. */
     static final double CALORIES = 2;
-    private int turns, grit, water, cuts;
+    private int turns, grit, water, cuts;   // water in parts (Stone.waterParts)
     private boolean tiles;
     private final ItemStackHandler items = new ItemStackHandler(TRAY_FROM + TRAY_SLOTS) {
         @Override
@@ -101,6 +105,38 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
 
     public IItemHandler access() { return access; }
 
+    /** The trough, for pipes (#2681): water in, nothing out. */
+    private final IFluidHandler trough = new IFluidHandler() {
+        @Override public int getTanks() { return 1; }
+
+        @Override
+        public FluidStack getFluidInTank(int tank) {
+            int mb = water / Stone.WATER_CUTS;
+            return mb <= 0 ? FluidStack.EMPTY : new FluidStack(Fluids.WATER, mb);
+        }
+
+        @Override public int getTankCapacity(int tank) { return Stone.TROUGH_PARTS / Stone.WATER_CUTS; }
+
+        @Override public boolean isFluidValid(int tank, FluidStack stack) { return stack.is(Fluids.WATER); }
+
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            if (!resource.is(Fluids.WATER)) return 0;
+            int mb = Math.min(resource.getAmount(), Stone.roomMb(water));
+            if (mb > 0 && action.execute()) {
+                water += Stone.waterParts(mb);
+                setChanged();
+            }
+            return mb;
+        }
+
+        @Override public FluidStack drain(FluidStack resource, FluidAction action) { return FluidStack.EMPTY; }
+
+        @Override public FluidStack drain(int maxDrain, FluidAction action) { return FluidStack.EMPTY; }
+    };
+
+    public IFluidHandler trough() { return trough; }
+
     boolean loaded() { return !items.getStackInSlot(BED).isEmpty(); }
 
     /** Whether it takes {@code stack} by hand: a block it cuts, or sand. */
@@ -142,9 +178,8 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
 
     /** A bucket's worth into the trough; false when it is too full for another. */
     private boolean fill() {
-        int now = Stone.feed(water, Stone.WATER_CUTS, Stone.WATER_MAX);
-        if (now == water) return false;
-        water = now;
+        if (Stone.roomMb(water) < Stone.BUCKET_MB) return false;
+        water += Stone.waterParts(Stone.BUCKET_MB);
         setChanged();
         level.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8f, 1.0f);
         return true;
@@ -156,7 +191,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
         if (out.isPresent() && (!loaded() || !roomFor())) return new Step.Take(out.get());
         if (!loaded()) return Step.Load.of("stone", this::cuttable, new ItemStack(Items.STONE));
         if (grit == 0 && items.getStackInSlot(SAND).isEmpty()) return Step.Load.of("sand", s -> s.is(ItemTags.SAND), new ItemStack(Items.SAND));
-        if (water == 0) return Step.Load.of("water", s -> s.is(Items.WATER_BUCKET), new ItemStack(Items.WATER_BUCKET));
+        if (water < Stone.CUT_PARTS) return Step.Load.of("water", s -> s.is(Items.WATER_BUCKET), new ItemStack(Items.WATER_BUCKET));
         return Step.Stroke.bareHanded();
     }
 
@@ -186,7 +221,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
         if (!(level instanceof ServerLevel sl)) return false;
         ItemStack stone = items.getStackInSlot(BED);
         Why lacks = stone.isEmpty() ? Why.EMPTY : product().isEmpty() ? Why.CHOOSE : !hasGrit() ? Why.MISSING
-                : water == 0 ? Why.EMPTY : !roomFor() ? Why.FULL : null;
+                : water < Stone.CUT_PARTS ? Why.EMPTY : !roomFor() ? Why.FULL : null;
         if (lacks != null) {
             ItemStack wanted = lacks == Why.MISSING ? new ItemStack(Items.SAND) : stone.isEmpty() ? new ItemStack(Items.STONE)
                     : lacks == Why.EMPTY ? new ItemStack(Items.WATER_BUCKET) : ItemStack.EMPTY;
@@ -221,7 +256,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
             grit = Stone.GRIT_CUTS;
         }
         grit--;
-        water--;
+        water -= Stone.CUT_PARTS;
         cuts++;
         items.extractItem(BED, 1, false);
         for (ItemStack s : made(made, cuts)) intoTray(s);
@@ -317,7 +352,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
         tag.put("items", items.serializeNBT(registries));
         tag.putInt("turns", turns);
         tag.putInt("grit", grit);
-        tag.putInt("water", water);
+        tag.putInt("water_parts", water);
         tag.putInt("cuts", cuts);
         tag.putBoolean("tiles", tiles);
     }
@@ -328,7 +363,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
         if (tag.contains("items")) items.deserializeNBT(registries, tag.getCompound("items"));
         turns = tag.getInt("turns");
         grit = tag.getInt("grit");
-        water = tag.getInt("water");
+        water = tag.getInt("water_parts");
         cuts = tag.getInt("cuts");
         tiles = tag.getBoolean("tiles");
     }
@@ -342,7 +377,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
             out.add(new Tell.Figure(Tell.Figure.COUNT, stone.copyWithCount(1), Component.literal(turns + "/" + Stone.CRANK_STONE_SAW.strokes())));
         }
         out.add(Tell.Figure.of(Tell.Figure.FUEL, Items.SAND, String.valueOf(grit + Stone.GRIT_CUTS * items.getStackInSlot(SAND).getCount())));
-        out.add(Tell.Figure.of(Tell.Figure.FUEL, Items.WATER_BUCKET, water + "/" + Stone.WATER_MAX));
+        out.add(Tell.Figure.of(Tell.Figure.FUEL, Items.WATER_BUCKET, water / Stone.CUT_PARTS + "/" + Stone.WATER_MAX));
         return out;
     }
 

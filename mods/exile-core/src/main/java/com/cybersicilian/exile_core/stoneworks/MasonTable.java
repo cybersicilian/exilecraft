@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.stoneworks;
 import com.cybersicilian.exile.rules.work.Stone;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.cue.Tells;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -74,22 +76,37 @@ public final class MasonTable {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(MasonTable::onUse);
         Workables.register(TableSides.STONE.tables(), WORK);
+        Tells.source(TableSides.STONE.tables(), MasonTable::tellAt);
+    }
+
+    /**
+     * Read at rest while a player looks (#2681): with a block laid, the dressing dial and what it becomes, as each
+     * stroke's glance shows; the next step (chisel it, or lay a block) comes from the table's station.
+     */
+    static @Nullable Tell tellAt(ServerLevel level, BlockPos pos) {
+        ItemStack made = product(level, pos);
+        if (made.isEmpty()) return null;
+        int done = Worktop.worked(level, pos, STONE);
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, Stone.MASON_TABLE.progress(done), made));
     }
 
     private static void onUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHitVec().getDirection() != Direction.UP || !TableSides.STONE.hosts(e.getLevel().getBlockState(e.getPos()))) return;
         ItemStack held = e.getItemStack();
         boolean chisel = held.is(CHISELS);
-        boolean stone = !chisel && !e.getEntity().isShiftKeyDown() && held.getItem() instanceof BlockItem
-                && StoneDressing.face(e.getLevel(), held, null) != null;   // a block it can't dress places as a block
+        boolean block = !chisel && !e.getEntity().isShiftKeyDown() && held.getItem() instanceof BlockItem;
         if (!(e.getLevel() instanceof ServerLevel level)) {
-            // client: claim the stone and the chisel; an empty hand is the server's to judge (the worktop is server-side)
-            if (chisel || stone) {
+            // Client: claim the chisel, and any block the stonecutter cuts at all (the recipes are synced, the yard's
+            // rubble map may not be, #2681), so a laid block never shows as a ghost placed block. A stone block the
+            // server then won't lay is placed by the server and arrives a moment later. An empty hand is the
+            // server's to judge: the worktop is server-side.
+            if (chisel || block && StoneDressing.hasCuts(e.getLevel(), held)) {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
             }
             return;
         }
+        boolean stone = block && StoneDressing.face(level, held, null) != null;   // a block it can't dress places as a block
         boolean laid = !Worktop.get(level, e.getPos(), STONE).isEmpty();
         if (!chisel && !stone && !(held.isEmpty() && laid)) return;   // Chipped's carving surface, as before
         if (!(e.getEntity() instanceof ServerPlayer sp)) return;
