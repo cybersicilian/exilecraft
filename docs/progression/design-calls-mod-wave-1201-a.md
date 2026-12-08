@@ -45,15 +45,20 @@ works, with traps to read and doors on levers.
    already read as the old order's weathered works. Its processor scattered 5% black concrete over polished
    deepslate, a modern block; that output is now cracked deepslate tiles (processor list override; the rest of its
    weathering kept). It is adopted in `landmarks/adopted.json` as "The Sealed Vault of %s" / "%s Vault", label
-   "Buried Vault". Remaining odd blocks (white stained glass, cyan terracotta, quartz, player heads, a pair of leather
-   boots placed in the templates) are judged on the Lens tour (#1466).
+   "Buried Vault". Remaining odd blocks (white stained glass, cyan terracotta, quartz) are judged on the Lens tour
+   (#1466). The leather boots and player heads are not placed blocks: they are the spawner zombies' dress (leather or
+   iron armour, a skinned player head as a helmet, read from the 35 templates on 2026-12-08). A spawned mob sheds
+   vanilla armour as it joins the level (`TinkersBuilds.dress`, #2503), so no vanilla gear reaches a player.
 4. **Loot by place.** `structure_loot.json` tiers: `underground_bunkers:*` Act 3, the treasure table Act 4 (both
    inside the Frontier's 3-4). The rebuild removes all its vanilla gear (iron and diamond armour, enchanted swords),
    turns diamonds into the act's materials and emeralds into coins, and adds the act's coin pools. Cobweb is found-loot
    filler (`loot_filler.json`, #1451) and is gone from both tables that had it. Kept as it ships: bones, skeleton
    skulls, books, gunpowder (the TNT room's supply), coal and charcoal, flint, string, slime, spruce planks, iron and
-   gold ingots. A contents-less `minecraft:potion` in the supply table stays until the purpose pass flags it (#1466).
+   gold ingots. A contents-less `minecraft:potion` (it reads "Uncraftable Potion") is now a water bottle: the loot
+   rules give any bare potion `set_potion` water (`gen_loot.py`, #1466). Rerun on main 2026-12-08 with
+   `--only 'underground_bunkers:*'`: normal and treasure came out unchanged, supply only gained the water.
 5. **Spawners and TNT kept.** The spawner rooms and traps are the verb; whether the spawners' mobs suit the Frontier
    is a #1466 check.
 6. **Its manifest range** reads Minecraft `[1.21,1.21.1)`, like More Culling's and Ars Additions'. If NeoForge refuses
-   it on 1.21.1, it is cut or repackaged (#1466).
+   it on 1.21.1, it is cut or repackaged (#1466). It loads: the 1 Dec 2026 pack server (`pack-run/server-bc2027`)
+   found it valid, built its mod container and reached "Done" on 1.21.1; the 4 Dec client (`perf-1204-before`) loaded it too.
