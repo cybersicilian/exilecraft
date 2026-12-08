@@ -9822,3 +9822,18 @@ Agent defaults, 2026-12-08 (follow-up of #2816).
 - **Edge railings** become the balcony rail without seeing the neighbouring piece: a rail is an upright panel like the trapdoor, so it is never worse whatever the neighbour places. Panelling (two high, or a wall at its back) stays.
 - **Armless chairs**: a lone stair drawn up to a Handcrafted table (made by the `table` motif or placed) becomes a Handcrafted chair; any other armless stair is a step.
 - **Left as trapdoors**, with reasons in `docs/worldgen.md` "Left alone": wall panelling, square-swung shutters, ceiling/awning/lintel trapdoors, L-shaped and long stair couches, fence-gate counters, iron and copper railings.
+
+## Cistern water wheels (#1894)
+
+- **A Create small water wheel hangs on the wall beside a cistern fall, its axle into the stone through a Create shaft**
+  (`foundry/FoundryWheel`, called from `FoundryAccents` after each fall). The fall's column is falling water against
+  the wall, which Minecraft gives a straight-down flow; Create's small wheel reads its four rim neighbours across the
+  axle, so a wheel one cell along the wall from the column, axle into the wall, has that flow on one side and turns. A
+  wheel *under* the fall would need the water to land on it, which the drain design doesn't allow.
+- **One cistern room in three with a fall** (`FoundryWheel.ONE_IN`), one wheel a room, under the first fall that takes
+  one: "a few rooms", not every spout.
+- **Passable by construction**: it hangs at r.f + 2 against the wall, never in a kept column (ways in, stairs, shafts),
+  only where the cells above, below and beyond it are air (so nothing else on its rim fights the fall) and the stone
+  round the shaft's cell is whole on every side but the room's.
+- **Decor only, no network**: nothing reads its stress; the shaft ends in stone. Placed by id like the Foundry's other
+  mods' blocks, skipped when Create is absent; not through a decor-palette role, since it is one fixed block pair.

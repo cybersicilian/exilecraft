@@ -29,7 +29,10 @@ final class FoundryAccents {
         PRISON(0, 0, null, null, false, 0),
         /** The pouring floor: ember vents along every wall, molten runnels under grates, a bell mould in each room. */
         POURING(4, 0, null, null, true, 0),
-        /** The cistern: water pouring from bronze spouts into drains (the Keeper's sluices' feed), moss, sparser vents. */
+        /**
+         * The cistern: water pouring from bronze spouts into drains (the Keeper's sluices' feed), a Create water wheel
+         * turning beside a fall in some rooms ({@link FoundryWheel}), moss, sparser vents.
+         */
         CISTERN(8, 14, FoundrySuite.Palette.FORGE, "damp", false, 2),
         /** The deep: one Resonance vent a room, where it was let in, and the deep's growth on the floor. */
         DEEP(-1, 10, FoundrySuite.Palette.DEEP, "growth", false, 0);
@@ -79,8 +82,12 @@ final class FoundryAccents {
         if (layer.ventEvery != 0) {
             vents(r, style, layer);
         }
+        boolean wheel = layer == Layer.CISTERN && b.chance(r.cx, r.f + 66, r.cz, FoundryWheel.ONE_IN);
         for (int i = 0; i < layer.falls; i++) {
-            fall(r, i, clear);
+            BlockPos spout = fall(r, i, clear);
+            if (wheel && spout != null && FoundryWheel.place(b, this, spout, fallSide(r, i), clear)) {
+                wheel = false; // one wheel a room, under its first fall that takes one (#1894)
+            }
         }
         if (layer.growth > 0) {
             grow(r, layer, clear);
@@ -128,12 +135,16 @@ final class FoundryAccents {
 
     // ---- water ----------------------------------------------------------------------------------------------
 
-    /** Water pouring from a bronze spout high in a wall into a drain in the floor below it, where the wall is whole round it. */
-    private void fall(Room r, int i, Set<Long> clear) {
-        Direction out = SIDES[b.roll(r.cx + i, r.f + 62, r.cz, 4)];
+    /**
+     * Water pouring from a bronze spout high in a wall into a drain in the floor below it, where the wall is whole round
+     * it; the spout, or null where none was set. The spout is in the wall on side {@link #fallSide}.
+     */
+    @Nullable
+    private BlockPos fall(Room r, int i, Set<Long> clear) {
+        Direction out = fallSide(r, i);
         int half = along(r, out);
         if (half < 2) {
-            return;
+            return null;
         }
         int t = b.roll(r.cx, r.f + 63 + i, r.cz, 2 * half - 1) - half + 1;
         int y = r.f + 3;
@@ -141,24 +152,30 @@ final class FoundryAccents {
         BlockPos drain = spout.relative(out.getOpposite()).atY(r.f);
         if (clear.contains(BlockPos.asLong(drain.getX(), 0, drain.getZ())) || !solid(spout) || !solid(drain)
                 || !solid(drain.below())) {
-            return;
+            return null;
         }
         for (int dy = 1; dy <= 3; dy++) {
             if (!air(drain.above(dy))) {
-                return;
+                return null;
             }
         }
         for (Direction d : Direction.values()) {
             if (d != Direction.UP && !solid(drain.relative(d))) {
-                return; // the drain holds its water
+                return null; // the drain holds its water
             }
             if (d != out.getOpposite() && !solid(spout.relative(d))) {
-                return; // the slot spills only into the room
+                return null; // the slot spills only into the room
             }
         }
         b.set(drain.getX(), drain.getY(), drain.getZ(), Blocks.WATER);
         b.set(spout.getX(), spout.getY(), spout.getZ(), FrontierRegistries.BELL_SPOUT.get().defaultBlockState()
                 .setValue(FoundryWorks.BellSpout.FACING, out.getOpposite()).setValue(FoundryWorks.BellSpout.WATERLOGGED, true));
+        return spout;
+    }
+
+    /** The wall the room's i-th fall tries. */
+    private Direction fallSide(Room r, int i) {
+        return SIDES[b.roll(r.cx + i, r.f + 62, r.cz, 4)];
     }
 
     // ---- growth and tallow ----------------------------------------------------------------------------------
@@ -227,12 +244,12 @@ final class FoundryAccents {
                 : new BlockPos(r.cx + out.getStepX() * (r.hx + 1), y, r.cz + t);
     }
 
-    private boolean air(BlockPos pos) {
+    boolean air(BlockPos pos) {
         return level.getBlockState(pos).isAir();
     }
 
     /** Whole stone: a full, opaque block with no fluid in it. */
-    private boolean solid(BlockPos pos) {
+    boolean solid(BlockPos pos) {
         BlockState s = level.getBlockState(pos);
         return !s.isAir() && s.getFluidState().isEmpty() && s.isSolidRender(level, pos);
     }
