@@ -116,12 +116,12 @@ public final class ApothecaryHubGameTest {
         return i;
     }
 
-    private static MachinePanel.Job row(List<MachinePanel.Job> rows, BlockPos at) {
+    static MachinePanel.Job row(List<MachinePanel.Job> rows, BlockPos at) {
         return rows.stream().filter(j -> at.equals(j.at())).findFirst().orElseThrow(() -> new IllegalStateException("no row at " + at));
     }
 
     /** A chip's why, as its key's last part ({@code cold}); empty with none. */
-    private static String why(MachinePanel.Chip chip) {
+    static String why(MachinePanel.Chip chip) {
         Component w = chip.why();
         return w.getContents() instanceof TranslatableContents t ? t.getKey().substring(t.getKey().lastIndexOf('.') + 1) : "";
     }

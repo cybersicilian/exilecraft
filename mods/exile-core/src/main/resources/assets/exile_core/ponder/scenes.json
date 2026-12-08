@@ -258,7 +258,8 @@
         {"show": [{"id": "exile_core:alchemy_bench", "at": [2, 1, 2]}, {"id": "minecraft:campfire[lit=true]", "at": [3, 1, 2]}, {"id": "exile_core:cauldron", "at": [3, 2, 2]}, {"id": "minecraft:chest[facing=south]", "at": [1, 1, 2]}], "smoke": true, "focus": [2, 1, 2]},
         {"focus": [2, 1, 2]},
         {"focus": [2, 1, 2]},
-        {"item": "minecraft:potion", "focus": [2, 1, 2]}
+        {"item": "minecraft:potion", "focus": [2, 1, 2]},
+        {"item": "minecraft:glass_bottle", "focus": [3, 2, 2]}
       ]
     },
     "arcana": {

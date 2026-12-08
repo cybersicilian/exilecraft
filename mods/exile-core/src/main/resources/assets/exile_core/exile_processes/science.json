@@ -105,16 +105,19 @@
       ],
       "hint": "exile_core.hint.process.alchemy_bench",
       "kit": "apothecary",
-      "steps": 4,
+      "steps": 5,
       "icons": [
         "exile_core:cauldron",
         "exile_core:alchemy_bench",
         "exile_core:recipe_card",
-        "minecraft:potion"
+        "minecraft:potion",
+        "minecraft:glass_bottle"
       ],
       "tests": [
         "ApothecaryGameTest",
-        "RememberedBrewsGameTest"
+        "RememberedBrewsGameTest",
+        "ApothecaryHubGameTest",
+        "ApothecaryFanGameTest"
       ],
       "hub": "apothecary"
     },

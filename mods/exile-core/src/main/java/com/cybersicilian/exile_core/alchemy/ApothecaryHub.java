@@ -265,9 +265,12 @@ final class ApothecaryHub {
         }
     }
 
-    /** A fan's pump at {@code at} when its pot wants the bellows; true when it pumped. */
+    /**
+     * A fan's pump at {@code at} when its pot wants the bellows; true when it pumped. The fan is read again here, so
+     * one stopped since the last survey pumps no more (#2741).
+     */
     private static boolean fanPump(ServerLevel level, BlockPos at) {
-        if (!(level.getBlockEntity(at) instanceof AlchemistCauldronBlockEntity pot) || !wantsBellows(pot)) return false;
+        if (!(level.getBlockEntity(at) instanceof AlchemistCauldronBlockEntity pot) || !wantsBellows(pot) || !CreateFan.blows(level, at)) return false;
         AlchemyCauldron.HeatResult r = pot.pump();
         if (r == null) return false;
         level.playSound(null, at, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.2f, 1.5f);
@@ -365,17 +368,21 @@ final class ApothecaryHub {
         return new HubBoard.Lookups<>(Pot::product, Pot::at, ApothecaryHub::icon);
     }
 
-    /** Create's side, loaded only with Create: a turning fan whose air reaches the pot, as the electric heater reads one. */
+    /**
+     * Create's side, loaded only with Create: a turning fan whose air reaches the pot, as the electric heater reads one.
+     * The air stops at the pot's solid wall, short of its centre, so it reaches the pot when it enters the pot's block
+     * (#2741); a box beside the air's row only touches it, which is no entry.
+     */
     private static final class CreateFan {
         static boolean blows(ServerLevel level, BlockPos pot) {
-            net.minecraft.world.phys.Vec3 at = net.minecraft.world.phys.Vec3.atCenterOf(pot);
+            net.minecraft.world.phys.AABB at = new net.minecraft.world.phys.AABB(pot);
             for (Direction d : Direction.values()) {
                 for (int i = 1; i <= com.cybersicilian.exile.rules.units.ElectricHeat.FAN_REACH; i++) {
                     BlockPos p = pot.relative(d, i);
                     if (!level.isLoaded(p)) break;
                     if (level.getBlockEntity(p) instanceof com.simibubi.create.content.kinetics.fan.IAirCurrentSource fan) {
                         com.simibubi.create.content.kinetics.fan.AirCurrent air = fan.getAirCurrent();
-                        if (fan.getSpeed() != 0 && air != null && air.bounds.contains(at)) return true;
+                        if (fan.getSpeed() != 0 && air != null && air.bounds.intersects(at)) return true;
                         break;
                     }
                 }
