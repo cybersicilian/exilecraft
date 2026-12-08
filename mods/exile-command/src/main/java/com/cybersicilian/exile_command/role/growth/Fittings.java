@@ -39,7 +39,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  *
  * <p>A settlement laid out at generation gets the same fittings (#2750): {@code SettlementPiece} sets the plan's
  * {@link Plan#raised} steps straight after its template, and {@code SettlementFounding} chalks the crates when it founds
- * the town (a lid sample is an item display, which needs the loaded world).
+ * the town (a lid sample is an item display, which needs the loaded world). A site whose crates were in chunks not
+ * loaded then is marked {@link TownBuilds.Site#unchalked} and chalked again on the town's work passes (#2796).
  */
 public final class Fittings {
     /** One fitting in plan coordinates: the station, its in and out crates, the in crate's sample, and the out crate's order (#2749). */
@@ -158,29 +159,47 @@ public final class Fittings {
      * After a stage stands: chalks the sample on each fitting's in crate that has none, so haulers stock it, and its
      * order on the out crate when it names one (#2749), so the station knows what to make, and readies the station for
      * that order (#2800: a grid station gets the cells its recipe needs). A crate the builders could not raise is passed over.
+     * False when a spot's chunk was not loaded, so the site is chalked again later ({@link #chalk(ServerLevel, TownBuilds.Site)}).
      */
-    static void chalk(ServerLevel level, TownBuilds.Site site, BuildWork.Job job) {
-        chalk(level, job.blueprint(), job.variant(), job.stage(), site.origin, site.rotation);
+    static boolean chalk(ServerLevel level, TownBuilds.Site site, BuildWork.Job job) {
+        return chalk(level, job.blueprint(), job.variant(), job.stage(), site.origin, site.rotation);
+    }
+
+    /**
+     * Chalks a standing site's first-stage fittings again (#2796): a site whose crates were in chunks not loaded when its
+     * stage stood or its town was founded ({@link TownBuilds.Site#unchalked}). True when nothing is left to chalk.
+     */
+    static boolean chalk(ServerLevel level, TownBuilds.Site s) {
+        Optional<Blueprint> bp = Blueprints.INSTANCE.get(s.blueprint);
+        Optional<Blueprint.Variant> v = bp.flatMap(b -> b.variant(s.variant));
+        Optional<Blueprint.Stage> st = v.flatMap(x -> x.stage(0));
+        return st.isEmpty() || chalk(level, bp.get(), v.get(), st.get(), s.origin, s.rotation);
     }
 
     /**
      * Chalks the fittings of {@code st} standing at {@code origin} turned by {@code rotation}: a raised stage's, or a
-     * settlement building's when its town is founded (#2750). Crates in chunks not loaded are passed over.
+     * settlement building's when its town is founded (#2750). Spots in chunks not loaded are passed over, and then it
+     * answers false (#2796); a crate already chalked keeps its sample, so chalking again is harmless.
      */
-    static void chalk(ServerLevel level, Blueprint bp, Blueprint.Variant v, Blueprint.Stage st, BlockPos origin, Rotation rotation) {
+    static boolean chalk(ServerLevel level, Blueprint bp, Blueprint.Variant v, Blueprint.Stage st, BlockPos origin, Rotation rotation) {
         Optional<Plan> p = plan(level, bp, v, st);
         Optional<Blueprint.Stage> first = v.stage(0);
-        if (p.isEmpty() || first.isEmpty()) return;
+        if (p.isEmpty() || first.isEmpty()) return true;
+        boolean all = true;
         for (Fit f : p.get().fits()) {
             BlockPos in = StageSteps.place(origin, rotation, first.get().size(), f.in());
             if (level.isLoaded(in)) CoreWork.chalk(level, in, new ItemStack(f.sample()));
+            else all = false;
             if (f.order().isEmpty()) continue;
             BlockPos out = StageSteps.place(origin, rotation, first.get().size(), f.out());
             if (level.isLoaded(out)) CoreWork.chalk(level, out, new ItemStack(f.order().get()));
+            else all = false;
             // the station comes ready for its order (#2800): a prep table gets the cell bread's row of three needs
             BlockPos station = StageSteps.place(origin, rotation, first.get().size(), f.station());
             if (level.isLoaded(station)) CoreWork.readyFor(level, station, new ItemStack(f.order().get()), new ItemStack(f.sample()));
+            else all = false;
         }
+        return all;
     }
 
     /** What every stage of a variant sets, as fittings read it: blocks by spot, the footprint, and the first open level. */

@@ -42,6 +42,8 @@ public final class TownBuilds extends SavedData {
         public final Rotation rotation;
         public int stage;
         public boolean complete;
+        /** Its fittings' crates were in chunks not loaded when chalked; the town's work passes chalk them again (#2796). */
+        public boolean unchalked;
         public final Set<String> tags = new HashSet<>();
 
         Site(String id, ResourceLocation blueprint, String variant, BlockPos origin, Rotation rotation, int stage, boolean complete) {
@@ -214,6 +216,7 @@ public final class TownBuilds extends SavedData {
                 st.putString("rotation", s.rotation.name());
                 st.putInt("stage", s.stage);
                 st.putBoolean("complete", s.complete);
+                if (s.unchalked) st.putBoolean("unchalked", true);
                 st.put("tags", strings(s.tags));
                 sites.add(st);
             }
@@ -257,6 +260,7 @@ public final class TownBuilds extends SavedData {
                 }
                 Site site = new Site(s.getString("id"), bp, s.getString("variant"), BlockPos.of(s.getLong("origin")), r,
                         s.getInt("stage"), s.getBoolean("complete"));
+                site.unchalked = s.getBoolean("unchalked");
                 for (Tag x : s.getList("tags", Tag.TAG_STRING)) site.tags.add(x.getAsString());
                 t.sites.put(site.id, site);
             }

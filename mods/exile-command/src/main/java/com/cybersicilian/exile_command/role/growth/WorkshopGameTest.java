@@ -246,8 +246,25 @@ public final class WorkshopGameTest {
         generated(h, BREWER, "fermentation", Items.WHEAT, BREWERY_SIDE);
     }
 
-    /** A generated workshop for {@code trade}: its {@code skill} station and both crates set, the in crate chalked for {@code sample}. */
+    /**
+     * A generated smithy whose crates' chunk was not loaded when its town was founded (#2796): its site is marked
+     * unchalked with its crates standing bare, as founding leaves it, and the town's next work pass chalks the in crate
+     * for iron and clears the mark.
+     */
+    @GameTest(template = "field", timeoutTicks = 100, batch = "growth_workshop")
+    public static void aGeneratedSmithyFoundedWithItsCratesUnloadedIsChalkedOnTheNextWorkPass(GameTestHelper h) {
+        generated(h, SMITH, "smithing", Items.IRON_INGOT, 12, true);
+    }
+
     private static void generated(GameTestHelper h, String trade, String skill, Item sample, int max) {
+        generated(h, trade, skill, sample, max, false);
+    }
+
+    /**
+     * A generated workshop for {@code trade}: its {@code skill} station and both crates set, the in crate chalked for
+     * {@code sample}; when {@code late}, by the town's work pass over an unchalked site rather than at founding.
+     */
+    private static void generated(GameTestHelper h, String trade, String skill, Item sample, int max, boolean late) {
         ServerLevel level = h.getLevel();
         Optional<Shop> found = shop(level, trade, max);
         if (found.isEmpty()) {
@@ -267,12 +284,21 @@ public final class WorkshopGameTest {
         SettlementPiece piece = new SettlementPiece(lot, false, ExileCommand.id("test/layout"), Settlements.Size.HAMLET, false);
         piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.random,
                 piece.getBoundingBox(), new ChunkPos(origin), origin);
-        Fittings.chalk(level, shop.blueprint(), shop.variant(), shop.stage(), origin, Rotation.CLOCKWISE_90);
-
         Fittings.Fit fit = shop.plan().fits().get(0);
         BlockPos station = StageSteps.place(origin, Rotation.CLOCKWISE_90, shop.stage().size(), fit.station());
         BlockPos in = StageSteps.place(origin, Rotation.CLOCKWISE_90, shop.stage().size(), fit.in());
         BlockPos out = StageSteps.place(origin, Rotation.CLOCKWISE_90, shop.stage().size(), fit.out());
+        if (late) {   // founded while the crates' chunk was unloaded: the site stands marked, its crates bare
+            TownBuilds.Town town = new TownBuilds.Town();
+            TownBuilds.Site site = town.add(shop.blueprint().id(), shop.variant().name(), origin, Rotation.CLOCKWISE_90);
+            site.complete = true;
+            site.unchalked = true;
+            h.assertTrue(WorkCrates.sample(level, in).isEmpty(), "the in crate should stand bare before the work pass");
+            TownGrowth.work(level, town);
+            h.assertFalse(site.unchalked, "the work pass should clear the site's unchalked mark once its crates are loaded");
+        } else {
+            Fittings.chalk(level, shop.blueprint(), shop.variant(), shop.stage(), origin, Rotation.CLOCKWISE_90);
+        }
         h.assertTrue(CoreWork.stationSkill(level, station).filter(skill::equals).isPresent(),
                 "the generated " + trade + "'s workshop should have its " + skill + " station by its work spot at " + station);
         h.assertTrue(CoreWork.isInCrate(level, in), "the generated workshop should have an in Work Crate at " + in);

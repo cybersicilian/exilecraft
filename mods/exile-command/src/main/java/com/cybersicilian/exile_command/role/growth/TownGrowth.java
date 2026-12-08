@@ -57,9 +57,18 @@ public final class TownGrowth {
         }
     }
 
-    /** One pass over a town's works; true when anything changed. */
+    /**
+     * One pass over a town's works, and the fittings of its standing sites whose crates were in chunks not loaded when
+     * they were chalked (#2796), chalked now where they are; true when anything changed.
+     */
     static boolean work(ServerLevel level, TownBuilds.Town t) {
         boolean changed = false;
+        for (TownBuilds.Site s : t.sites.values()) {
+            if (s.unchalked && Fittings.chalk(level, s)) {
+                s.unchalked = false;
+                changed = true;
+            }
+        }
         for (Iterator<TownBuilds.Work> it = t.works.values().iterator(); it.hasNext(); ) {
             TownBuilds.Work w = it.next();
             TownBuilds.Site site = t.sites.get(w.site);
@@ -79,7 +88,7 @@ public final class TownGrowth {
             }
             if (BuildWork.advance(level, site, w, job.get())) {
                 BuildWork.finish(site, w, job.get());
-                Fittings.chalk(level, site, job.get()); // a workshop's in crates take their samples (#2451)
+                site.unchalked = !Fittings.chalk(level, site, job.get()); // a workshop's in crates take their samples (#2451, #2796)
                 it.remove();
                 t.growth.finished();
                 changed = true;

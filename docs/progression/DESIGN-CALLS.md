@@ -9424,3 +9424,20 @@ The Geiger counter shows its reading on a needle (follow-up of #2524), so the fi
 5. **Not built or run.** Type-checked with javac. `ContaminationTest.grazingBuildsABodyLoadThatClearsOffTheLand` needs
    the exile-rules tests; `ContaminationGameTest.grazedMeatStaysHotOffTheLand` and `loadedFoodStacksAverage` need a
    GameTest run.
+
+## Generated workshops chalked late (#2796)
+
+1. **A site remembers it still needs chalking.** `Fittings.chalk` now answers false when any crate or station spot
+   sat in a chunk not loaded; founding (`SettlementFounding`) and a finished stage (`TownGrowth.work`) set
+   `TownBuilds.Site.unchalked` from it, saved with the site. No new store: the flag lives on the site that already
+   names the blueprint, variant, origin and turn.
+2. **Retried on the town's work pass, not on chunk load.** Each work pass (every second, while the hall is loaded)
+   chalks the flagged sites again and clears the flag once every spot was loaded. Only flagged sites are touched, the
+   plan is cached, and chalking is idempotent (a lid already chalked keeps its sample, a player's own chalk included),
+   so the retry costs nothing once done. A chunk-load hook was passed over: it would need a position index of crates
+   per chunk for a case that only arises at a settlement's edge.
+3. **Raised stages get the same fix**: a stage whose crates straddle into an unloaded chunk when it stands is flagged
+   and chalked later the same way.
+4. **Not built or run.** `WorkshopGameTest.aGeneratedSmithyFoundedWithItsCratesUnloadedIsChalkedOnTheNextWorkPass`
+   needs a GameTest run; it stands the site flagged with bare crates (as founding leaves it) and checks the work pass
+   chalks it, since a GameTest cannot hold a chunk by its own structure unloaded.

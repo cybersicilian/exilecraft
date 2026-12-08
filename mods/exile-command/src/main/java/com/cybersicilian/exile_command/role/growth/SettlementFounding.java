@@ -134,8 +134,9 @@ public final class SettlementFounding {
             Optional<Blueprint> bp = Blueprints.INSTANCE.get(p.blueprint);
             Optional<Blueprint.Variant> v = bp.flatMap(b -> b.variant(p.variant));
             if (v.isEmpty()) continue;
-            book.standing(town, bp.get(), v.get(), p.origin, p.rotation);
-            v.get().stage(0).ifPresent(st -> Fittings.chalk(level, bp.get(), v.get(), st, p.origin, p.rotation));   // its workshop's crates (#2750)
+            TownBuilds.Site site = book.standing(town, bp.get(), v.get(), p.origin, p.rotation);
+            // its workshop's crates (#2750); one in a chunk not loaded yet is chalked on a later work pass (#2796)
+            site.unchalked = !Fittings.chalk(level, site);
             trades.addAll(bp.get().trades());
             v.get().stage(0).ifPresent(st -> {
                 for (Blueprint.Point pt : st.points()) {
