@@ -1500,9 +1500,9 @@
    "material": "Depleted uranium",
    "act": 8,
    "acts": "8",
-   "role": "Open (#2763): the enrichment cascade's tails (#2523). Dense; plate, shielding or penetrators are candidates for a later slice",
-   "where": "-",
-   "status": "open: needs its verb"
+   "role": "Fertile matrix for plutonium: the enrichment cascade's tails (#2523) are U-238, which becomes and carries plutonium fuel. The RBMK's U-238 breeder rod (2 depleted uranium) catches neutrons of any speed and comes out as a MOX rod; the MOX rod itself is plutonium in a depleted-uranium matrix; PUREX gives a spent MOX rod's depleted uranium back (#2775, #2805, #2763). Thorium breeds the other product (U-233, slow neutrons only); shielding stays lead's and casing steel's",
+   "where": "machine",
+   "status": "ok"
   },
   {
    "material": "Thorium",
