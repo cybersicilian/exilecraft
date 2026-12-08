@@ -186,8 +186,21 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
         return side;
     }
 
-    /** Whether a recipe crafts at this station ({@link #HAND} for your own grid). */
+    /**
+     * Results that craft although the progression hides them ({@code #c:hidden_from_recipe_viewers}); empty unless a
+     * pack file fills it.
+     */
+    public static final TagKey<Item> CRAFTS_WHILE_HIDDEN =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "crafts_while_hidden"));
+
+    /**
+     * Whether a recipe crafts at this station ({@link #HAND} for your own grid). A hidden result (a cut, hidden or merged
+     * row, {@link com.cybersicilian.exile_core.progress.CutItems}) crafts nowhere, so a recipe kept live only as another
+     * mod's template (Macaw's oak looks, copied by Every Compat, #615) gives nothing when its shape is laid blind.
+     */
     public boolean allows(ResourceLocation station, RecipeHolder<?> holder, HolderLookup.Provider registries) {
+        ItemStack out = holder.value().getResultItem(registries);
+        if (com.cybersicilian.exile_core.progress.CutItems.cut(out) && !out.is(CRAFTS_WHILE_HIDDEN)) return false;
         Assignment a = assign(holder, registries);
         if (a.station().equals(station) || a.station().equals(HAND)) return true;
         if (also.getOrDefault(station, Set.of()).contains(a.station())) return true;
