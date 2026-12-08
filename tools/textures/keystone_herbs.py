@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The seven keystone herbs (#1310): each plant in bud and in bloom (block/herb/<herb>_bud, _bloom, on vanilla's
+"""The eight keystone herbs (#1310; stormbloom, sky life #2701): each plant in bud and in bloom (block/herb/<herb>_bud, _bloom, on vanilla's
 cross model) and its picked bloom (item/herb/<herb>_bloom, a cut sprig), drawn by pixel_style's rules on palette.json
 ramps. The plant's own item shows it in bud, as vanilla's flower items show their block.
 
@@ -11,6 +11,9 @@ Each herb is told apart by its habit, not by colour alone:
 - frostspine: a spiny stalk, its spines frost-tipped, under a violet thistle head.
 - gravebell: an arched stem hung with dusky violet bells.
 - cinderbloom: a charred stem with few blade leaves under flame-shaped red-orange petals.
+- stormbloom: a slate stalk bent by the wind, forked blade leaves, under a jagged forked burst of electric blue.
+
+A picked bloom that item_drafts.py fits from a ChatGPT draft is that script's, so it is skipped here.
 
     python3 tools/textures/keystone_herbs.py                 # write textures and models
     python3 tools/textures/keystone_herbs.py --sheet <png>   # also a review sheet at 8x
@@ -31,6 +34,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 from pixel_style import N, Canvas  # noqa: E402
 from designs_wild import stem  # noqa: E402
+from item_drafts import drawn  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "mods/exile-core/src/main/resources/assets/exile_core"
@@ -61,6 +65,8 @@ HEADS: dict[str, dict[str, Art]] = {  # herb -> {"bud", "open"}
                   "open": [".2.", "EFD", "DFC", "D.C"]},
     "cinderbloom": {"bud": [".D.", "CDC", ".x."],
                     "open": ["E.F.E", "DEFED", "CDEDC", ".CxC."]},
+    "stormbloom": {"bud": [".z.", "BCB", ".3."],
+                   "open": ["E.F.E", ".DzD.", "CEDEC", "B.C.B", "..3.."]},
 }
 
 
@@ -92,6 +98,9 @@ HERBS: dict[str, Herb] = {
                       [(3, 11, "l", "leaf"), (6, 13, "r", "leaf")], hang=True),
     "cinderbloom": Herb("cinderite", "cinderbloom", "ember", [(8, 7, 5), (6, 4, 8), (10, 12, 8)],
                         [(4, 11, "l", "blade"), (10, 11, "r", "blade"), (7, 13, "l", "blade")], accent_shades=(2, 3, 4)),
+    "stormbloom": Herb("steel", "resonance", "wraith_white", [(7, 9, 5), (9, 12, 8)],
+                       [(6, 12, "l", "blade"), (10, 10, "r", "blade"), (8, 9, "l", "blade"), (11, 13, "r", "blade")],
+                       accent_shades=(4, 5, 6)),
 }
 KINDS = {"leaf": LEAF, "blade": BLADE, "cup": CUP, "root": ROOT_, "spine": SPINE}
 
@@ -157,12 +166,16 @@ def sprig(name: str) -> Canvas:
     return c
 
 
+DRAFTED = drawn()
+
+
 def textures() -> dict[str, Image.Image]:
     out = {}
     for name in HERBS:
         out[f"block/herb/{name}_bud"] = plant(name, "bud").render(RAMPS)
         out[f"block/herb/{name}_bloom"] = plant(name, "open").render(RAMPS)
-        out[f"item/herb/{name}_bloom"] = sprig(name).render(RAMPS)
+        if f"exile_core:item/herb/{name}_bloom" not in DRAFTED:
+            out[f"item/herb/{name}_bloom"] = sprig(name).render(RAMPS)
     return out
 
 
@@ -197,6 +210,8 @@ def sheet(path: Path) -> None:
     out = Image.new("RGBA", (3 * 136 + 8, len(HERBS) * 136 + 8), (52, 58, 44, 255))
     for j, name in enumerate(HERBS):
         for i, k in enumerate((f"block/herb/{name}_bud", f"block/herb/{name}_bloom", f"item/herb/{name}_bloom")):
+            if k not in imgs:
+                continue
             im = imgs[k].resize((128, 128), Image.NEAREST)
             out.paste(im, (8 + i * 136, 8 + j * 136), im)
     out.save(path)

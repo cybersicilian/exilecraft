@@ -2,6 +2,6 @@
   "parent": "minecraft:block/crop",
   "render_type": "minecraft:cutout",
   "textures": {
-    "crop": "minecraft:block/wheat_stage0"
+    "crop": "exile_wilderness:block/cloudcotton_stage0"
   }
 }

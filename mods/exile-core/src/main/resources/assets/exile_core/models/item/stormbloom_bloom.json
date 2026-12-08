@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "exile_core:item/herb/rainleaf_bloom"
+    "layer0": "exile_core:item/herb/stormbloom_bloom"
   }
 }

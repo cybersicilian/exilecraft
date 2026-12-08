@@ -122,10 +122,13 @@ Expansion the roost is still built, empty.
 
 ## Art
 
-Every new block and item draws a stand-in vanilla texture until its sprite is made by the sprite style guide
-([sprite-style.md](sprite-style.md)): cloudcotton the wheat stages, sunmelon the potato stages, starmoss hanging
-roots, stormbloom rainleaf's (`block/herb/rainleaf_*`). The art
-pass is #2701.
+Drawn in #2701. The plants on their blocks are drawn in code by pixel_style's rules, like the keystone herbs and the dye
+plants: `tools/textures/sky_crops.py` draws cloudcotton's and sunmelon's eight stages and starmoss, and
+`keystone_herbs.py` draws stormbloom's bud and bloom (its eighth herb). Cloudcotton stands as three stalks whose
+bolls close green, split, then open as white puffs with a sky-blue underside. Sunmelon is a low vine that flowers,
+then sets a fruit that ripens to a round gold melon. The item icons (both seeds, the boll, cloudcloth, the slice,
+dried sunmelon, starmoss and the picked stormbloom) are one ChatGPT sheet, `tools/textures/item_drafts/sky_life_*`,
+fitted by `item_drafts.py`.
 
 The skyjelly and the sky moth are drawn by a **placeholder** renderer (Exile Wilderness `client/SkyCritterRenderer`,
 flat-fill skins `textures/entity/sky/`). Their briefs are rows in `tools/textures/creature_drafts/briefs.py`; the
@@ -133,9 +136,6 @@ drafts and their `Remodel.ALL` rows are #2785.
 
 ## Open work
 
-- #2701 art: sprites for cloudcotton (8 stages, seeds, boll, cloudcloth), sunmelon (8 stages, seeds, slice, dried),
-  starmoss, stormbloom (bud, bloom, bloom item).
-- #2702 Gale-riders: the mob, its model and its two spawn rules.
 - #2785 the sky critters' models: remodel drafts in place of the placeholder look. Play-check #2703 on #2489.
 - Look in a client: wild patches, starmoss density, updraft lift and height in Paragliders, the three new biomes,
   the roost and its Skrythe, crows and hummingbirds on minor islands — on #1635.

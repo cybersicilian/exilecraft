@@ -129,6 +129,10 @@
   "wax": ["a49c9a", "cbc4c1", "e9e4e0", "faf8f5"]
  },
  "elsewhere": [
+  {"glob": "mods/exile-wilderness/*/textures/block/cloudcotton_stage*.png", "by": "tools/textures/sky_crops.py (sky crops, #2701)"},
+  {"glob": "mods/exile-wilderness/*/textures/block/sunmelon_stage*.png", "by": "tools/textures/sky_crops.py (sky crops, #2701)"},
+  {"glob": "mods/exile-wilderness/*/textures/block/starmoss.png", "by": "tools/textures/sky_crops.py (sky crops, #2701)"},
+  {"glob": "mods/exile-core/*/textures/block/herb/stormbloom_*.png", "by": "tools/textures/keystone_herbs.py (stormbloom, #2701)"},
   {"glob": "mods/exile-commons/*/textures/block/*_pile_*.png", "by": "tools/textures/coins.py (coin piles, #225)"},
   {"glob": "mods/exile-wilderness/*/textures/block/log_strap.png", "by": "hand art, the log strap (ac4918c5, #1451)"},
   {"glob": "mods/exile-core/*/textures/block/head_mug_*.png", "by": "hand art, the head mugs (43c5a9cc)"},

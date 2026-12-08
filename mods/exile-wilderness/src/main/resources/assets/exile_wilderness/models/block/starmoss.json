@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "minecraft:block/hanging_roots"
+    "cross": "exile_wilderness:block/starmoss"
   }
 }
