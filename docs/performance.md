@@ -185,3 +185,26 @@ already off the render thread (`COSMONAUTICS_STAR_PLASMA`). Follow-ups are filed
 pooling, not a static buffer, because every star twinkles (#1362); Quark's per-event wrappers (#1394); Weather2 particle
 counts (Ian's call, #1397); Incendium's every-tick entity selectors; `jfr_hot.py` should skip wrapper frames; and the
 smaller own-code items. Measure the pass with #1332.
+
+## Chunk generation
+
+**7 Dec 2026, chunk generation pass (compiled: no; Ian: "improve and optimize chunk generation speed and loading").**
+Read from `pack-run/perf-1204-before.jfr`, the `Worker-Main-*` threads (9,789 samples; 6,070 once Streams Reflowing's
+samples are taken out, since that mod is cut). The globe's noise on the ball (`SphereNoise.compute`) was 47% of worker
+time without Streams. Much of it re-read flat (2D) fields for a column it had just read: the aquifer's surface probe
+(`NoiseChunk.computePreliminarySurfaceLevel`, 16%) steps down a column eight blocks at a time past the chunk's flat
+cache and re-ran every 2D field at each step, and the climate sampler reads temperature and humidity at every biome
+height. Structure starts' `getBaseHeight` was 15%: each ask builds a one-column noise chunk and scans it.
+
+| Change | Cost it removes | Where |
+|---|---|---|
+| Flat globe reads memoised per thread and column (exact: an entry answers only its own function instance and column) | the 2D fields and their warp re-run at every height of a column outside a chunk's caches | exile-wilderness `FlatMemo`, `SphereNoise`, `SphereShift` |
+| `getBaseHeight` answers kept per world noise, dropped when the globe replaces the router; `-Dexile.baseHeightCache=false` turns it off | a noise chunk and a column scan per repeated ask (jigsaw targets per candidate and turn, start corners, landmark floors) | exile-core `BaseHeights`, `BaseHeightCacheMixin` |
+| Play server writes regions with LZ4 | deflate on every chunk load and save | `pack/tools/play-server.sh` |
+
+What a flat read is: no vertical scale and a warp built only from flat shifts, constants and vanilla's pass-through
+wrappers (`FlatMemo.flat`). A chunk's copy of a function (mapAll) takes a new memo id, because its warp sits behind
+the chunk's flat cache, which snaps to quart corners. Not done: features still run one chunk at a time through
+vanilla's worldgen mailbox (#1317, road 1), and the other large shares were other mods' (Goety's wind shrine planner
+about 7%, Blueprint's and Lithostitched's biome-source layers about 7%).
+Measure it with #2691.

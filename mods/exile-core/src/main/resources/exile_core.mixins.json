@@ -129,6 +129,7 @@
     "world.ServerLevelUpdateMixin",
     "world.PrepareLevelsMixin",
     "world.WorldgenErrorMixin",
+    "world.BaseHeightCacheMixin",
     "world.StructureRewriteMixin",
     "world.StructureVetoMixin",
     "world.StructureVetoCheckMixin",
