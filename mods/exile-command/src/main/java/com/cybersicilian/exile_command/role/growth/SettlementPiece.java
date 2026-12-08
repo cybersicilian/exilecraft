@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -27,7 +29,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * One building of a settlement laid out at generation ({@link TownPlan.Lot}): its blueprint's first stage, set on
  * ground its piece levels first (earth cut down to the floor over the footprint, hollows under it filled with dirt, as
  * the town's builders would; {@code BuildWork.groundwork}). The hall's piece also carries what the town is founded from
- * (its layout and size), and sets the Town Ledger on the hall's first sign point. Every chunk lays its own share.
+ * (its layout and size, and its street's line, #2804), and sets the Town Ledger on the hall's first sign point. Every chunk lays its own share.
  */
 public final class SettlementPiece extends StructurePiece {
     /** Earth over the floor cut away up to this far above the building's top. */
@@ -49,8 +51,15 @@ public final class SettlementPiece extends StructurePiece {
     final Settlements.Size settlement;
     /** In a cavern settlement its chamber has levelled and floored the ground already ({@link CavernPiece}). */
     final boolean cavern;
+    /** The street's line as {x, z} pairs flattened, on the first piece only ({@link TownPlan.Plan#street}); empty without one. */
+    final int[] street;
 
     SettlementPiece(TownPlan.Lot lot, boolean first, ResourceLocation layout, Settlements.Size settlement, boolean cavern) {
+        this(lot, first, layout, settlement, cavern, List.of());
+    }
+
+    SettlementPiece(TownPlan.Lot lot, boolean first, ResourceLocation layout, Settlements.Size settlement, boolean cavern,
+                    List<int[]> street) {
         super(Settlements.PIECE.get(), 0, box(lot.origin(), lot.rotation(), lot.stage().size(), lot.stage().ground()));
         this.blueprint = lot.blueprint();
         this.variant = lot.variant();
@@ -63,6 +72,11 @@ public final class SettlementPiece extends StructurePiece {
         this.layout = first ? layout.toString() : "";
         this.settlement = settlement;
         this.cavern = cavern;
+        this.street = new int[first ? street.size() * 2 : 0];
+        for (int i = 0; i < this.street.length / 2; i++) {
+            this.street[2 * i] = street.get(i)[0];
+            this.street[2 * i + 1] = street.get(i)[1];
+        }
     }
 
     public SettlementPiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
@@ -84,6 +98,7 @@ public final class SettlementPiece extends StructurePiece {
         this.layout = tag.getString("layout");
         this.settlement = Settlements.Size.CODEC.byName(tag.getString("settlement"), Settlements.Size.HAMLET);
         this.cavern = tag.getBoolean("cavern");
+        this.street = tag.getIntArray("street");
     }
 
     @Override
@@ -99,6 +114,7 @@ public final class SettlementPiece extends StructurePiece {
         tag.putString("layout", layout);
         tag.putString("settlement", settlement.getSerializedName());
         tag.putBoolean("cavern", cavern);
+        if (street.length > 0) tag.putIntArray("street", street);
     }
 
     /** The footprint, from the fill under the floor to the headroom over the top. */
@@ -167,6 +183,13 @@ public final class SettlementPiece extends StructurePiece {
                 .map(pt -> StageSteps.place(origin, rotation, size, pt.pos()))
                 .filter(chunkBox::isInside)
                 .ifPresent(at -> level.setBlock(at, block.get().defaultBlockState(), 2));
+    }
+
+    /** The street's line as {x, z} points; empty on every piece but the first, and on a settlement without one. */
+    List<int[]> street() {
+        List<int[]> out = new ArrayList<>();
+        for (int i = 0; i + 1 < street.length; i += 2) out.add(new int[] {street[i], street[i + 1]});
+        return out;
     }
 
     /** The middle of the footprint, on the floor: where the town's hall stands when this is its hall. */

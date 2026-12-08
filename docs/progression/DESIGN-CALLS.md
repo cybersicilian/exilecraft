@@ -9269,3 +9269,41 @@ declined; the templates and `tools/multiblocks/rbmk.py` stay as they are.
 3. **The reactor itself is shape-blind.** `RbmkReactor` already opens over any cell set (width by depth from the
    cells' bounds, gaps as nulls) and the chambers limit reads the longer side, so a variable-size matcher, if Core
    gains one, needs no change on the port's side.
+
+## Generated towns face their roads (#2804)
+
+2026-12-08, agent call, not compiled. A grown town's houses take a lot beside a drawn road, front to it (#2748); a
+settlement laid out at world generation (`TownPlan`) still ringed its hall, every building turned to face it.
+
+1. **One street from the hall's door.** A hamlet or hub lays a single narrow road (3 wide, `Districts.NARROW`)
+   straight out from the hall's front, a doorstep (`Sites.GAP`) clear of it, up to 56 blocks. The hall's turn is still
+   drawn by the seed, so the street's heading is too. The other first buildings take lots on its two flanks, nearest
+   the hall first, so houses pair off across it outward. Rejected: a crossroads or a grid (more road than a hamlet's
+   two or three houses use; a hub that outgrows one street spills into the old spiral, and growth lines whatever
+   roads the town draws later), and a street that bends with the ground (the lots already pass over steep or wet
+   ground; a straight lane reads as planned and is what the road gang paves).
+2. **The same lot rule as growth.** `Sites.edges` (a road cell's open sides, nearest a point first) and
+   `Sites.beside` (the footprint a doorstep back, centred on the cell, front turned to it) are shared by growth's
+   `Sites.roadside` and `TownPlan`, so a generated house and a grown one stand the same way. The street's cells come
+   from `Districts.road`, the drawn road's own rasteriser, so planning and the founded road agree cell for cell.
+3. **Cut back, then drawn as the town's road.** The street ends at its last house's door (at least 8 blocks), and
+   `SettlementFounding` draws it as a road district on the founded town. Masons pave it like any drawn road (Via
+   Romana chart once paved), and growth's next houses line it. Nothing is placed in the world at generation: the
+   lane shows once paved. A cavern town keeps the layout but draws no road, because paving follows the heightmap,
+   which in a cavern is the surface above.
+4. **The spiral stays as the fallback**, facing the hall, now also kept off the street. A steading (one homestead, no
+   hall) has no street.
+
+## RBMK forming GameTest (#2778)
+
+Agent defaults (rule 10), 2026-12-08, for `compat/hbm/HbmRbmkGameTest` (body in `HbmRbmkChecks`):
+
+1. **Core's brass speed upgrade, not Oritech's addon.** The test must run wherever hbm runs, and Oritech is not
+   always on the GameTest classpath. Brass (`exile_core:brass_speed_upgrade`, Act 1) sits under the RBMK's Act 8
+   cap and goes through the same `MachineUpgrades.read` → `HbmReactorUpgrades` path, so it proves the wiring; the
+   figure (+15 %) only needs to beat the bare drive.
+2. **The Engineering 55 gate is not in this test.** The strike goes straight to `FormService.strike`, as every other
+   forming GameTest does; the gate is a `RightClickBlock` listener (`HbmReactorCrew.gateForming`) and stays a play
+   check.
+3. **`hbm:rbmk_3` only.** Every size comes from one generator (`tools/multiblocks/rbmk.py`), so the smallest frame
+   stands for them all; larger frames would only lengthen the run.

@@ -118,11 +118,12 @@ public final class SettlementStructure extends Structure {
                         < gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise);
             }
         };
-        List<TownPlan.Lot> lots = TownPlan.plan(layout.get(), size, x, z, act, seed, Blueprints.INSTANCE::get, ground);
+        TownPlan.Plan plan = TownPlan.layout(layout.get(), size, x, z, act, seed, Blueprints.INSTANCE::get, ground);
+        List<TownPlan.Lot> lots = plan.lots();
         if (lots.isEmpty()) return Optional.empty();
         Blueprints.Layout chosen = layout.get();
         List<SettlementPiece> buildings = new ArrayList<>();
-        for (int i = 0; i < lots.size(); i++) buildings.add(new SettlementPiece(lots.get(i), i == 0, chosen.id(), size, cavern));
+        for (int i = 0; i < lots.size(); i++) buildings.add(new SettlementPiece(lots.get(i), i == 0, chosen.id(), size, cavern, plan.street()));
         // The hollow is cut before the buildings stand in it: pieces lay out in the order they were added.
         List<CavernPiece> hollow = cavern ? CavernPiece.hollow(buildings, x, z, floor, CavernSite.span(size),
                 size == Settlements.Size.HUB, pick.get().score().marks(), this.cavern, gen, height, noise) : List.of();

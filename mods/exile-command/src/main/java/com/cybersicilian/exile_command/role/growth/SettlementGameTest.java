@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import com.cybersicilian.exile.rules.district.Cells;
+import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile.rules.growth.VillageGrowth;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.google.gson.JsonParser;
@@ -16,7 +18,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Settlements laid out at generation (#131): a hub stands its hall first with every first building round it and none
- * overlapping; a steading is one homestead with beds; nothing is laid out on water. The blueprints and layout are the
+ * overlapping; a hamlet's and a hub's houses line the street from the hall's door, fronts to it (#2804); a steading is
+ * one homestead with beds; nothing is laid out on water. The blueprints and layout are the
  * test's own and the ground is a function, so it needs neither the converted data nor a generated world.
  */
 @GameTestHolder(ExileCommand.MODID)
@@ -83,6 +86,49 @@ public final class SettlementGameTest {
             if (lots.get(i).middle().distManhattan(lots.get(0).middle()) > 2 * TownPlan.REACH + 30) h.fail("a first building strays from the hall");
         }
         h.succeed();
+    }
+
+    /**
+     * #2804: a hamlet's and a hub's houses stand beside the street from the hall's door, off it, fronts to it: the cell
+     * {@link Sites#GAP} past each front's middle is a road cell. The street starts at the hall's door and is drawn as
+     * the founded road will be.
+     */
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aHamletsHousesLineItsStreetFacingIt(GameTestHelper h) {
+        for (Settlements.Size size : List.of(Settlements.Size.HAMLET, Settlements.Size.HUB)) {
+            for (long seed = 0; seed < 16; seed++) {
+                TownPlan.Plan plan = TownPlan.layout(layout(), size, 0, 0, 1, seed, LOOKUP, flat(64, false));
+                String at = size + " seed " + seed + ": ";
+                if (plan.lots().size() < 2 || plan.street().size() < 2) {
+                    h.fail(at + "a settlement with a hall and houses lays a street, got " + plan.lots().size() + " lots, " + plan.street().size() + " points");
+                    return;
+                }
+                Cells road = new Districts().road(plan.street(), Districts.NARROW, (x, z) -> true, 0, 0).orElseThrow().cells;
+                TownPlan.Lot hall = plan.lots().get(0);
+                if (!road.contains(door(hall)[0], door(hall)[1])) {
+                    h.fail(at + "the street should start at the hall's door");
+                    return;
+                }
+                for (TownPlan.Lot lot : plan.lots()) {
+                    if (Sites.onRoad(lot.rect(), List.of(road))) {
+                        h.fail(at + lot.blueprint() + " stands on the street");
+                        return;
+                    }
+                    int[] d = door(lot);
+                    if (!road.contains(d[0], d[1])) {
+                        h.fail(at + lot.blueprint() + " does not face the street: " + lot.rect() + " " + lot.rotation());
+                        return;
+                    }
+                }
+            }
+        }
+        h.succeed();
+    }
+
+    /** The cell {@link Sites#GAP} past the middle of a lot's front: on the road when it faces one. */
+    static int[] door(TownPlan.Lot lot) {
+        int front = Sites.faces(LOOKUP.apply(lot.blueprint().toString()).orElseThrow().variant(lot.variant()).orElseThrow().orientation(), lot.rotation());
+        return Sites.ahead(lot.rect(), front, 1 + Sites.GAP);
     }
 
     @GameTest(template = "field", timeoutTicks = 20)

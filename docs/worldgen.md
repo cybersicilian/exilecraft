@@ -635,8 +635,12 @@ town itself (`role/growth/TownGrowth`). In Exile Command, `role/growth/`:
   settler; `min_radius`/`max_radius`; `act`, default 1). At the chunk's middle it draws a layout for the culture that
   suits the biome (`Blueprints.layoutFor`) and gives up over ocean, river or beach.
 - **`TownPlan`** lays out the first buildings from ground heights alone: the layout's `centre` (its hall) at the
-  middle, then the `start` buildings, spiralling out from the hall with seeded gaps and facing it, never overlapping, on
-  ground that rises and falls no more than 5 and is dry; a building that finds no ground is left for growth. A
+  middle, then a street (#2804): a narrow road from the hall's door straight out (up to 56 blocks), and the `start`
+  buildings on lots beside it, nearest the hall first, fronts to the street, as growth places houses by a road
+  (`Sites.edges`, `Sites.beside`). A building with no lot by the street spirals out from the hall with seeded gaps,
+  facing it. None overlap or stand on the street, all on ground that rises and falls no more than 5 and is dry; a
+  building that finds no ground is left for growth. The street is cut back to its last house, and `SettlementFounding`
+  draws it as the town's road district for the road gang to pave (not in a cavern town, whose lane stays bare). A
   steading is one homestead (a start building with beds), a hamlet is the hall and two start buildings, a hub is the
   hall, every start building and three core ones. No hall ground, no settlement.
 - **`SettlementPiece`**, one per building: cuts the earth over the floor, fills hollows under it, sets the first

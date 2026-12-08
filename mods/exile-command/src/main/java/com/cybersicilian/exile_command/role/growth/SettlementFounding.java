@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.compat.CommonsDistricts;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -34,7 +36,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * refused where its hall is inside another town's column (#2661). A cavern town also keeps its lamps for the lamp-day
  * and is peopled from the deep species by its site's score ({@link DeepPeoples}, #2662); an Undergarden town has no
  * mouth, its chamber carries the score. A cavern town keeps its kit's cuts, and each floor room of its wall rooms
- * brings a settler to its bed ({@link CavernRooms}, #2784). Without Commons nothing is founded and the buildings stand empty.
+ * brings a settler to its bed ({@link CavernRooms}, #2784). The street its houses were laid out along ({@link TownPlan},
+ * #2804) is drawn as the town's road, for its road gang to pave and growth to line ({@link Sites#roadside}). Without
+ * Commons nothing is founded and the buildings stand empty.
  */
 @EventBusSubscriber(modid = ExileCommand.MODID)
 public final class SettlementFounding {
@@ -123,6 +127,7 @@ public final class SettlementFounding {
         if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);
         if (town.size == null || first.settlement.ordinal() > town.size.ordinal()) town.size = first.settlement;   // the road tree (#2699)
         book.setDirty();
+        street(level, first, hall);
         List<String> trades = new ArrayList<>();
         List<BlockPos> beds = new ArrayList<>();
         for (SettlementPiece p : pieces) {
@@ -150,5 +155,17 @@ public final class SettlementFounding {
             int n = settlers + i;
             CommonsTowns.settle(level, homes.get(i).above(), n < trades.size() ? trades.get(n) : null, village);
         }
+    }
+
+    /**
+     * Draws the first piece's street as a road district of the town at the hall, once with the founding. A cavern
+     * town's lane stays undrawn: the road gang paves to the heightmap, which in a cavern is the surface above it.
+     */
+    static void street(ServerLevel level, SettlementPiece first, BlockPos hall) {
+        List<int[]> line = first.street();
+        if (first.cavern || line.size() < 2) return;
+        CommonsDistricts.of(level, hall).ifPresent(b -> b.districts()
+                .road(line, Districts.NARROW, (x, z) -> true, hall.getX(), hall.getZ())
+                .ifPresent(d -> CommonsDistricts.changed(level)));
     }
 }

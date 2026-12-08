@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import com.cybersicilian.exile.rules.district.Cells;
+import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile.rules.growth.VillageGrowth;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -15,17 +17,24 @@ import net.minecraft.world.level.block.Rotation;
  * Where a settlement's first buildings stand (#131 on the Millénaire layouts, #2508): Kinniken's village start, the
  * hall at the middle and the layout's first buildings round it, worked out before a block is laid, from the ground's
  * heights alone, so a structure start can plan it at generation. The hall (the layout's {@code centre} slot) stands at
- * the origin when the settlement has one; a steading starts from its first homestead instead. Each other building
- * spirals out from the hall over {@link Sites#ring} with a seeded stride, turned to face the hall ({@link Sites#facing}),
- * kept {@link Sites#MARGIN} clear of the others, on ground that rises and falls no more than {@link Sites#MAX_LEVEL}
- * and is not under water; its level is the footprint's median height, as town growth levels it ({@link Sites#level}).
- * A building that finds no ground is left out: growth raises it later, where the town has room.
+ * the origin when the settlement has one; a steading starts from its first homestead instead. A settlement with a hall
+ * lays a street (#2804): a {@link Districts#NARROW} road from the hall's door straight out, up to {@link #STREET} long,
+ * and each other building takes a lot beside it, nearest the hall first, front to the street, as town growth does
+ * ({@link Sites#edges}, {@link Sites#beside}); the street is cut back to its last house and drawn as the town's road
+ * when it is founded ({@link SettlementFounding}), for its road gang to pave. A building with no lot by the street
+ * spirals out from the hall over {@link Sites#ring} with a seeded stride, turned to face the hall ({@link Sites#facing}).
+ * Every building is kept {@link Sites#MARGIN} clear of the others and off the street, on ground that rises and falls no
+ * more than {@link Sites#MAX_LEVEL} and is not under water; its level is the footprint's median height, as town growth
+ * levels it ({@link Sites#level}). A building that finds no ground is left out: growth raises it later, where the town
+ * has room.
  */
 public final class TownPlan {
     /** How far from the hall a first building may stand, and how many spots one building tries. */
     static final int REACH = 72, TRIES = 260;
     /** Ground samples across a footprint, each way: the corners, the middle and the edges' midpoints. */
     static final int SAMPLES = 3;
+    /** How far a street runs from the hall's door at most, and at least once a building stands on it. */
+    static final int STREET = 56, MIN_STREET = 8;
 
     private TownPlan() {
     }
@@ -67,33 +76,102 @@ public final class TownPlan {
         }
     }
 
-    /**
-     * The lots of a settlement of {@code size} laid out from {@code layout} round ({@code x}, {@code z}), keeping to
-     * stages of {@code act} or earlier; empty when its first building (the hall, or a steading's homestead) finds no
-     * ground, so the start gives up there.
-     */
+    /** A settlement laid out: its lots, the hall first, and its street's line ({x, z} points; empty with none). */
+    public record Plan(List<Lot> lots, List<int[]> street) {
+        static final Plan NONE = new Plan(List.of(), List.of());
+    }
+
+    /** The lots of {@link #layout}. */
     public static List<Lot> plan(Blueprints.Layout layout, Settlements.Size size, int x, int z, int act, long seed,
                                  Function<String, Optional<Blueprint>> lookup, Ground ground) {
+        return layout(layout, size, x, z, act, seed, lookup, ground).lots();
+    }
+
+    /**
+     * A settlement of {@code size} laid out from {@code layout} round ({@code x}, {@code z}), keeping to stages of
+     * {@code act} or earlier; no lots when its first building (the hall, or a steading's homestead) finds no ground, so
+     * the start gives up there.
+     */
+    public static Plan layout(Blueprints.Layout layout, Settlements.Size size, int x, int z, int act, long seed,
+                              Function<String, Optional<Blueprint>> lookup, Ground ground) {
         SplittableRandom rng = new SplittableRandom(seed);
         List<VillageGrowth.Slot> chosen = choose(layout.growth(), size, rng, lookup);
-        if (chosen.isEmpty()) return List.of();
+        if (chosen.isEmpty()) return Plan.NONE;
         List<Lot> lots = new ArrayList<>();
         int[] hall = {x, z};
+        Street street = null;
         for (VillageGrowth.Slot slot : chosen) {
             Optional<Blueprint> bp = lookup.apply(slot.blueprint());
             if (bp.isEmpty()) continue;
-            Optional<Lot> lot = lots.isEmpty()
-                    ? first(bp.get(), slot.tier(), x, z, act, rng, ground)
-                    : around(bp.get(), slot.tier(), hall, lots, act, rng, ground);
-            if (lot.isEmpty() && lots.isEmpty()) return List.of(); // nowhere for the hall: no settlement here
-            if (lot.isEmpty()) continue;
-            lots.add(lot.get());
-            if (lots.size() == 1) {
+            if (lots.isEmpty()) {
+                Optional<Lot> lot = first(bp.get(), slot.tier(), x, z, act, rng, ground);
+                if (lot.isEmpty()) return Plan.NONE; // nowhere for the hall: no settlement here
+                lots.add(lot.get());
                 BlockPos m = lot.get().middle();
                 hall = new int[] {m.getX(), m.getZ()};
+                if (size.hall) street = bp.get().variant(lot.get().variant()).map(hv -> new Street(lot.get(), hv.orientation())).orElse(null);
+                continue;
             }
+            Optional<Blueprint.Variant> v = variant(bp.get(), act, rng);
+            if (v.isEmpty()) continue;
+            List<Sites.Rect> taken = new ArrayList<>();
+            for (Lot l : lots) taken.add(l.rect());
+            Optional<Lot> lot = street == null ? Optional.empty() : street.lot(bp.get(), v.get(), slot.tier(), taken, ground);
+            if (lot.isEmpty()) lot = around(bp.get(), v.get(), slot.tier(), hall, taken, street == null ? List.of() : List.of(street.cells), rng, ground);
+            lot.ifPresent(lots::add);
         }
-        return List.copyOf(lots);
+        return new Plan(List.copyOf(lots), street == null ? List.of() : street.line());
+    }
+
+    /**
+     * A generated settlement's street: a {@link Districts#NARROW} road from the hall's door ({@link Sites#ahead}, a
+     * {@link Sites#GAP} doorstep out) straight on for {@link #STREET}, rasterised as a drawn road is, so the lots beside
+     * it are the ones the founded road has. Its lots are its two flanks' {@link Sites#edges}, nearest the hall first.
+     */
+    static final class Street {
+        final int side;
+        final int[] start;
+        final Cells cells;
+        final List<int[]> flanks;
+        /** How far along the street its last house stands, once one does. */
+        int reach;
+        boolean used;
+
+        Street(Lot hall, int orientation) {
+            side = Sites.faces(orientation, hall.rotation());
+            start = Sites.ahead(hall.rect(), side, 1 + Sites.GAP + Districts.NARROW / 2);
+            int[] end = {start[0] + Sites.DX[side] * STREET, start[1] + Sites.DZ[side] * STREET};
+            cells = new Districts().road(List.of(start, end), Districts.NARROW, (x, z) -> true, start[0], start[1]).orElseThrow().cells;
+            BlockPos m = hall.middle();
+            flanks = Sites.edges(List.of(cells), new int[] {m.getX(), m.getZ()}).stream()
+                    .filter(e -> e[2] != side && e[2] != (side + 2) % 4).toList();
+        }
+
+        /** A lot beside the street for the variant, front to it, clear of {@code taken} and level enough; empty when none. */
+        Optional<Lot> lot(Blueprint bp, Blueprint.Variant v, VillageGrowth.Tier tier, List<Sites.Rect> taken, Ground ground) {
+            Blueprint.Stage st = v.stage(0).orElseThrow();
+            for (int[] e : flanks) {
+                Sites.Beside b = Sites.beside(e, v.orientation(), st.size());
+                if (taken.stream().anyMatch(t -> t.overlaps(b.rect(), Sites.MARGIN + 1)) || Sites.onRoad(b.rect(), List.of(cells))) continue;
+                Optional<Integer> y = level(b.rect(), ground);
+                if (y.isEmpty()) continue;
+                reach = used ? Math.max(reach, along(e)) : along(e);
+                used = true;
+                return Optional.of(new Lot(bp.id(), v.name(), st, new BlockPos(b.rect().x0(), y.get() + st.ground(), b.rect().z0()), b.rotation(), tier));
+            }
+            return Optional.empty();
+        }
+
+        int along(int[] cell) {
+            return (cell[0] - start[0]) * Sites.DX[side] + (cell[1] - start[1]) * Sites.DZ[side];
+        }
+
+        /** The street's line cut back to its last house (at least {@link #MIN_STREET}); empty when no house stands on it. */
+        List<int[]> line() {
+            if (!used) return List.of();
+            int len = Math.max(MIN_STREET, Math.min(STREET, reach));
+            return List.of(start, new int[] {start[0] + Sites.DX[side] * len, start[1] + Sites.DZ[side] * len});
+        }
     }
 
     /**
@@ -152,14 +230,10 @@ public final class TownPlan {
         return Optional.empty();
     }
 
-    /** A further building: spiralling out from the hall with a seeded start angle, facing it, clear of the others. */
-    static Optional<Lot> around(Blueprint bp, VillageGrowth.Tier tier, int[] hall, List<Lot> placed, int act, SplittableRandom rng,
-                                Ground ground) {
-        Optional<Blueprint.Variant> v = variant(bp, act, rng);
-        if (v.isEmpty()) return Optional.empty();
-        Blueprint.Stage st = v.get().stage(0).orElseThrow();
-        List<Sites.Rect> taken = new ArrayList<>();
-        for (Lot l : placed) taken.add(l.rect());
+    /** A further building: spiralling out from the hall with a seeded start angle, facing it, clear of the others and the street. */
+    static Optional<Lot> around(Blueprint bp, Blueprint.Variant v, VillageGrowth.Tier tier, int[] hall, List<Sites.Rect> taken,
+                                List<Cells> roads, SplittableRandom rng, Ground ground) {
+        Blueprint.Stage st = v.stage(0).orElseThrow();
         int tries = 0;
         int startRing = 2 + rng.nextInt(3); // irregular gaps: not every building hugs the one before
         for (int ring = startRing; ring * Sites.STRIDE <= REACH && tries < TRIES; ring++) {
@@ -168,12 +242,12 @@ public final class TownPlan {
             for (int i = 0; i < spots.size() && tries < TRIES; i++, tries++) {
                 int[] at = spots.get((i + turn) % spots.size());
                 BlockPos hallPos = new BlockPos(hall[0], 0, hall[1]);
-                for (Rotation r : Sites.facing(at, hallPos, v.get().orientation())) {
+                for (Rotation r : Sites.facing(at, hallPos, v.orientation())) {
                     int[] fp = StageSteps.footprint(st.size(), r);
                     Sites.Rect rect = new Sites.Rect(at[0], at[1], at[0] + fp[0], at[1] + fp[1]);
-                    if (taken.stream().anyMatch(t -> t.overlaps(rect, Sites.MARGIN + 1))) continue;
+                    if (taken.stream().anyMatch(t -> t.overlaps(rect, Sites.MARGIN + 1)) || Sites.onRoad(rect, roads)) continue;
                     Optional<Integer> y = level(rect, ground);
-                    if (y.isPresent()) return Optional.of(new Lot(bp.id(), v.get().name(), st, new BlockPos(at[0], y.get() + st.ground(), at[1]), r, tier));
+                    if (y.isPresent()) return Optional.of(new Lot(bp.id(), v.name(), st, new BlockPos(at[0], y.get() + st.ground(), at[1]), r, tier));
                     break; // the ground here suits no turn better than the first: move on
                 }
             }

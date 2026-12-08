@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import com.cybersicilian.exile.rules.district.Cells;
 import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
@@ -24,7 +25,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * ({@code BuildWork.groundwork}, Kinniken's terrain levelling done by hand). Ground rising and falling more than
  * {@link #MAX_LEVEL} is passed over, which growth counts as a failed placement. When the town has drawn a road, lots
  * beside it come first (#2748, {@link #roadside}): {@link #GAP} back from its edge, turned to face it, so a quarter's
- * houses line its streets; the spiral is the fallback when no roadside lot fits.
+ * houses line its streets; the spiral is the fallback when no roadside lot fits. A settlement laid out at generation
+ * lines its street the same way ({@link TownPlan}, #2804).
  */
 public final class Sites {
     /** Free ground kept round each building, and round the hall. */
@@ -36,7 +38,7 @@ public final class Sites {
     /** Cells left between a roadside building and the road's edge: a doorstep, inside {@link #MARGIN}. */
     static final int GAP = 1;
     /** Millénaire's sides, 0 north, 1 east, 2 south, 3 west, as steps in x and z. */
-    private static final int[] DX = {0, 1, 0, -1}, DZ = {-1, 0, 1, 0};
+    static final int[] DX = {0, 1, 0, -1}, DZ = {-1, 0, 1, 0};
     /** Turns by count clockwise. */
     private static final Rotation[] BY_TURNS = {Rotation.NONE, Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_180, Rotation.COUNTERCLOCKWISE_90};
 
@@ -94,44 +96,88 @@ public final class Sites {
 
     /**
      * A lot beside one of the town's drawn roads ({@link DistrictKind#crosses()}), nearest {@code centre} first: for each
-     * road cell with open ground on a side, the footprint stands {@link #GAP} off that edge, centred on the cell, turned so
-     * the plan's front faces the road; held to the same ground, clearance and level as the spiral. Empty with no road.
+     * road cell with open ground on a side ({@link #edges}), the footprint stands where {@link #beside} puts it; held to
+     * the same ground, clearance and level as the spiral. Empty with no road.
      */
     static Optional<Placement> roadside(ServerLevel level, CommonsTowns.View town, Blueprint.Stage first, int orientation,
                                         List<Rect> taken, DistrictKind kind, boolean quarter, int[] centre) {
-        List<Districts.District> roads = town.districts().all().stream().filter(d -> d.kind.crosses()).toList();
+        List<Cells> roads = town.districts().all().stream().filter(d -> d.kind.crosses()).map(d -> d.cells).toList();
         if (roads.isEmpty()) return Optional.empty();
-        List<int[]> edges = new ArrayList<>();   // {x, z, side}: a road cell and the side of it that is off the road
-        for (Districts.District d : roads) {
-            d.cells.forEach((x, z) -> {
+        List<int[]> edges = edges(roads, centre);
+        for (int i = 0; i < Math.min(TRIES, edges.size()); i++) {
+            Beside b = beside(edges.get(i), orientation, first.size());
+            if (taken.stream().anyMatch(t -> t.overlaps(b.rect(), MARGIN))) continue;
+            if (!ground(town, b.rect(), kind, quarter)) continue;
+            Optional<Integer> base = level(level, b.rect());
+            if (base.isPresent()) return Optional.of(new Placement(new BlockPos(b.rect().x0(), base.get() + first.ground(), b.rect().z0()), b.rotation()));
+        }
+        return Optional.empty();
+    }
+
+    /** A lot beside a road: its footprint and the turn that sets its front to the road. */
+    record Beside(Rect rect, Rotation rotation) {
+    }
+
+    /**
+     * Every road cell's open side as {x, z, side}: the cell and the side of it (0 north, 1 east, 2 south, 3 west) that
+     * no road covers, nearest {@code centre} first. Shared by growth ({@link #roadside}) and generation ({@link TownPlan}).
+     */
+    static List<int[]> edges(Collection<Cells> roads, int[] centre) {
+        List<int[]> edges = new ArrayList<>();
+        for (Cells c : roads) {
+            c.forEach((x, z) -> {
                 for (int side = 0; side < 4; side++) {
                     int nx = x + DX[side], nz = z + DZ[side];
-                    if (roads.stream().noneMatch(o -> o.cells.contains(nx, nz))) edges.add(new int[] {x, z, side});
+                    if (roads.stream().noneMatch(o -> o.contains(nx, nz))) edges.add(new int[] {x, z, side});
                 }
             });
         }
         edges.sort(Comparator.comparingLong(e -> (long) (e[0] - centre[0]) * (e[0] - centre[0]) + (long) (e[1] - centre[1]) * (e[1] - centre[1])));
-        for (int i = 0; i < Math.min(TRIES, edges.size()); i++) {
-            int[] e = edges.get(i);
-            Rotation r = BY_TURNS[Math.floorMod((e[2] + 2) % 4 - orientation, 4)];   // front back across, to the road
-            int[] fp = StageSteps.footprint(first.size(), r);
-            int x0 = switch (e[2]) {
-                case 1 -> e[0] + 1 + GAP;
-                case 3 -> e[0] - GAP - fp[0];
-                default -> e[0] - fp[0] / 2;
-            };
-            int z0 = switch (e[2]) {
-                case 2 -> e[1] + 1 + GAP;
-                case 0 -> e[1] - GAP - fp[1];
-                default -> e[1] - fp[1] / 2;
-            };
-            Rect rect = new Rect(x0, z0, x0 + fp[0], z0 + fp[1]);
-            if (taken.stream().anyMatch(t -> t.overlaps(rect, MARGIN))) continue;
-            if (!ground(town, rect, kind, quarter)) continue;
-            Optional<Integer> base = level(level, rect);
-            if (base.isPresent()) return Optional.of(new Placement(new BlockPos(x0, base.get() + first.ground(), z0), r));
+        return edges;
+    }
+
+    /**
+     * The lot beside one road edge ({@link #edges}) for a plan of {@code size} whose front is {@code orientation}: the
+     * footprint stands {@link #GAP} off that side, centred on the cell, turned so the front faces back across to the road.
+     */
+    static Beside beside(int[] e, int orientation, BlockPos size) {
+        Rotation r = BY_TURNS[Math.floorMod((e[2] + 2) % 4 - orientation, 4)];   // front back across, to the road
+        int[] fp = StageSteps.footprint(size, r);
+        int x0 = switch (e[2]) {
+            case 1 -> e[0] + 1 + GAP;
+            case 3 -> e[0] - GAP - fp[0];
+            default -> e[0] - fp[0] / 2;
+        };
+        int z0 = switch (e[2]) {
+            case 2 -> e[1] + 1 + GAP;
+            case 0 -> e[1] - GAP - fp[1];
+            default -> e[1] - fp[1] / 2;
+        };
+        return new Beside(new Rect(x0, z0, x0 + fp[0], z0 + fp[1]), r);
+    }
+
+    /**
+     * The cell {@code out} cells past the middle of the footprint's {@code side} (0 north, 1 east, 2 south, 3 west): 1 is
+     * the first cell outside it, {@code 1 + GAP} the road's near edge for a building facing it.
+     */
+    static int[] ahead(Rect r, int side, int out) {
+        int mx = (r.x0() + r.x1()) / 2, mz = (r.z0() + r.z1()) / 2;
+        return switch (side) {
+            case 0 -> new int[] {mx, r.z0() - out};
+            case 1 -> new int[] {r.x1() - 1 + out, mz};
+            case 2 -> new int[] {mx, r.z1() - 1 + out};
+            default -> new int[] {r.x0() - out, mz};
+        };
+    }
+
+    /** Whether any cell of the footprint lies on one of the roads. */
+    static boolean onRoad(Rect r, Collection<Cells> roads) {
+        for (int x = r.x0(); x < r.x1(); x++) {
+            for (int z = r.z0(); z < r.z1(); z++) {
+                for (Cells c : roads) if (c.contains(x, z)) return true;
+            }
         }
-        return Optional.empty();
+        return false;
     }
 
     /** The side (0 north, 1 east, 2 south, 3 west) a plan's front faces once turned: its orientation plus the turns. */
