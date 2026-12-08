@@ -10121,3 +10121,21 @@ pattern providers) do not ask `allows` and are not covered.
 - **The YUNG's jars stay until the tour.** Better Witch Huts and Better Desert Temples are switched off by data, but
   their ledger rows hold the jars until the Hedge House and Reliquary pass the look tour, so they are kept as the
   fallback until then.
+
+## Keep-state: settings ride the mod's own copy tool (#207)
+
+- **Contents that spill are not lost, so the spilling block is exempt.** A third-party block whose breaking spills
+  every stack it holds (AE2's drives, interfaces and pattern providers; Create's depots, basins and vaults; Tinkers'
+  casting tables, melter and alloyer) is listed as exempt in `exile/keeps_state/pack.json`, the same reading the
+  Apotheosis tables and Iron's scroll forge got. Copying the whole save onto the item as well would dupe those stacks.
+- **Configuration travels by the mod's own copy verb.** AE2's filters, priority and modes go with the Memory Card, and
+  Create's scroll values and filters with the Clipboard; both are kept in the pack. That is one verb each mod already
+  teaches, so no item-borne settings are added on top. Custom names already ride AE2's drops.
+- **Creative only where the mod already keeps state in survival.** Create's toolbox and clipboard and Tinkers' tanks
+  and seared lantern are listed with `drops_itself`, so creative breaking drops them too; a Tinkers tank leaves its
+  link to a smeltery behind (`masterOffset`, `masterBlock`). Sophisticated Backpacks is exempt: the placed backpack is
+  its own stack, its loot and sneak pick-up already return it whole, and the table's creative copy would be a bare
+  item.
+- **Two real losses stay open** as their own follow-ups: the Tinkers smeltery and foundry controllers lose their
+  molten tank and melting slots, and Create's fluid tanks lose their fluid. Each needs code (a structure-free load, a
+  per-block share of a connected tank), not a table row.
