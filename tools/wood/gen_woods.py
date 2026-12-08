@@ -31,7 +31,9 @@ NS = "exile_wilderness"
 TEMPLATE = "redwood"
 # wood -> its English name. Order is the boat enum's order (append only: a saved boat stores its type by name).
 WOODS = {"redwood": "Redwood", "pear": "Pear", "peach": "Peach", "hawthorn": "Hawthorn", "lychee": "Lychee",
-         "mango": "Mango", "mangosteen": "Mangosteen", "durian": "Durian", "bayberry": "Bayberry", "fig": "Fig"}
+         "mango": "Mango", "mangosteen": "Mangosteen", "durian": "Durian", "bayberry": "Bayberry", "fig": "Fig",
+         # HarvestCraft 2's fruit trees' woods (#2521; harvestcraft_table.NEW_WOODS)
+         "olive": "Olive", "pawpaw": "Pawpaw", "guava": "Guava", "starfruit": "Star Fruit"}
 NOT_FAMILY = ("heartwood", "leaves", "sapling")   # the redwood's own, not a wood family's members
 MEMBER = re.compile(rf"^(stripped_)?{TEMPLATE}_[a-z_]+$|^{TEMPLATE}_logs$")
 SHARED_TAGS = ("data/minecraft/tags/block", "data/minecraft/tags/item")   # not worldgen: the grove is no family member

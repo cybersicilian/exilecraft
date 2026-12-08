@@ -54,6 +54,7 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.TruffleHunters::onTick);
         com.cybersicilian.exile_wilderness.block.reef.ReefBlocks.bootstrap(); // the barrier reef (#1782)
         com.cybersicilian.exile_wilderness.block.garden.WildGardens.bootstrap(); // wild gardens to forage (#2494)
+        com.cybersicilian.exile_wilderness.block.orchard.OrchardBlocks.bootstrap(); // HC2 trees' own leaves, trellis vines (#2521)
         WildOres.bootstrap();
         com.cybersicilian.exile_wilderness.block.SeamBlocks.bootstrap(); // the globe's layer seams (#1574)
         WildBlocks.BLOCKS.register(modBus);

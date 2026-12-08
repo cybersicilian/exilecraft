@@ -12,11 +12,12 @@ final class PackWoodStumps {
     private PackWoodStumps() {}
 
     static final List<String> IDS = List.of(
-            "aether_skyroot", "pewen", "thornwood", "arolla_pine", "palm", "aspen",
-            "baobab", "chestnut", "cypress", "ebony", "fan_palm", "fir",
-            "larch", "swamp_cypress", "swamp_oak", "dreamwood", "livingwood", "echo",
-            "cinnamon", "nut", "sepia", "chorus", "corrupt_chorus", "haunted",
-            "marsh", "goety_rotten", "windswept", "meadow_pine", "ancient",
-            "azalea", "blossom", "date", "spawn_rotten", "bloodshroom", "enderbark",
-            "greenheart", "tconstruct_skyroot");
+            "aether_skyroot", "pewen", "thornwood", "arolla_pine", "maple", "palm",
+            "aspen", "baobab", "chestnut", "cypress", "ebony", "fan_palm",
+            "fir", "larch", "swamp_cypress", "swamp_oak", "dreamwood", "livingwood",
+            "echo", "cinnamon", "coconut", "nut", "sepia", "chorus",
+            "corrupt_chorus", "haunted", "marsh", "goety_rotten", "windswept", "cottonwood",
+            "willow", "charred", "meadow_pine", "ancient", "azalea", "blossom",
+            "date", "spawn_rotten", "bloodshroom", "enderbark", "greenheart", "tconstruct_skyroot",
+            "crystal_wood", "grongle", "smogstem", "wigglewood");
 }

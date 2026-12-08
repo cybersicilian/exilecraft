@@ -85,9 +85,6 @@
             {
               "condition": "minecraft:random_chance",
               "chance": 0.25
-            },
-            {
-              "condition": "dynamictrees:seasonal_seed_drop_chance"
             }
           ],
           "functions": [

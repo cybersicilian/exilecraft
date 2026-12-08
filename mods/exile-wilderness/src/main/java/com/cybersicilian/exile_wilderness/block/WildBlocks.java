@@ -48,6 +48,12 @@ public final class WildBlocks {
     public static final WoodSet DURIAN = wood("durian", "jungle", MapColor.TERRACOTTA_RED, MapColor.TERRACOTTA_PINK, () -> WildBoats.DURIAN.getValue());
     public static final WoodSet BAYBERRY = wood("bayberry", "birch", MapColor.COLOR_LIGHT_GRAY, MapColor.SAND, () -> WildBoats.BAYBERRY.getValue());
     public static final WoodSet FIG = wood("fig", "birch", MapColor.COLOR_LIGHT_GRAY, MapColor.WOOL, () -> WildBoats.FIG.getValue());
+    // HarvestCraft 2's fruit trees whose kin the pack had no wood of (#2521): the olive; the pawpaw (Annonaceae, with the
+    // soursop and the nutmeg on it); the guava; the star fruit.
+    public static final WoodSet OLIVE = wood("olive", "birch", MapColor.COLOR_LIGHT_GRAY, MapColor.SAND, () -> WildBoats.OLIVE.getValue());
+    public static final WoodSet PAWPAW = wood("pawpaw", "jungle", MapColor.COLOR_GRAY, MapColor.TERRACOTTA_WHITE, () -> WildBoats.PAWPAW.getValue());
+    public static final WoodSet GUAVA = wood("guava", "jungle", MapColor.TERRACOTTA_ORANGE, MapColor.TERRACOTTA_PINK, () -> WildBoats.GUAVA.getValue());
+    public static final WoodSet STARFRUIT = wood("starfruit", "jungle", MapColor.COLOR_BROWN, MapColor.TERRACOTTA_YELLOW, () -> WildBoats.STARFRUIT.getValue());
 
     public static final DeferredBlock<LeavesBlock> REDWOOD_LEAVES = block("redwood_leaves",
             () -> new LeavesBlock(copy(Blocks.SPRUCE_LEAVES)));

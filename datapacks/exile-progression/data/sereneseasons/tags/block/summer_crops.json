@@ -368,6 +368,18 @@
     {
       "id": "pamhc2crops:pamyuccacrop",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:passion_fruit_vine",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:pepper_vine",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:vanilla_vine",
+      "required": false
     }
   ]
 }

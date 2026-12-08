@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "exile_wilderness:block/stripped_starfruit_wood_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "exile_wilderness:block/stripped_starfruit_wood"
+    },
+    "axis=z": {
+      "model": "exile_wilderness:block/stripped_starfruit_wood_horizontal",
+      "x": 90
+    }
+  }
+}

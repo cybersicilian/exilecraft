@@ -10,6 +10,10 @@
     "exile_wilderness:mangosteen_door",
     "exile_wilderness:durian_door",
     "exile_wilderness:bayberry_door",
-    "exile_wilderness:fig_door"
+    "exile_wilderness:fig_door",
+    "exile_wilderness:olive_door",
+    "exile_wilderness:pawpaw_door",
+    "exile_wilderness:guava_door",
+    "exile_wilderness:starfruit_door"
   ]
 }

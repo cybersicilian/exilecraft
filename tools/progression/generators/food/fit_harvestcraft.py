@@ -17,9 +17,12 @@ Safe to re-run. Writes:
   - the wild garden's loot tables (exile_wilderness/loot_table/gameplay/wild_garden/<kind>.json) and world generation;
   - the Dynamic Trees species of HC2's own fruit trees (tools/progression/generators/nature/dt_woods/pamhc2trees.json)
     and their wild placement in Exile Core's trees/exile_core/world_gen/default.json;
+  - the orchard (#2521, harvestcraft_orchard.py): each tree's own leaves block, its graft recipe (pamhc2trees:graft/*)
+    and recipe skill, picking XP, and the trellis vines' models and loot, under Exile Wilderness, Exile Core and the
+    datapack; --check also fails when the orchard is not whole (a tree without leaves, graft or stock);
   - fit_harvestcraft.json beside this file: every file written, for staging by path.
 """
-import csv, io, json, os, re, sys
+import csv, glob, io, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "../../../.."))
@@ -28,6 +31,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
 import build  # noqa: E402
 import ledger_rows as lr  # noqa: E402
 import gen_alex_foods as af  # noqa: E402
+import harvestcraft_orchard as orchard  # noqa: E402  (the HC2 fruit trees' leaves, grafts, vines and cactus: #2521)
 from harvestcraft_table import *  # noqa: E402,F401,F403
 
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -38,6 +42,8 @@ DT_GEN = os.path.join(ROOT, "mods/exile-core/src/main/resources/trees/exile_core
 LEDGER = os.path.join(ROOT, "docs/progression/ledger")
 REPORT = os.path.join(HERE, "fit_harvestcraft.json")
 DT_SPECIES = os.path.join(os.path.dirname(os.path.dirname(DT_GEN)), "species")
+WILD_RES = os.path.join(ROOT, "mods/exile-wilderness/src/main/resources")
+ORCHARD_JAVA = os.path.join(ROOT, "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/orchard/OrchardBlocks.java")
 IDS = json.load(open(os.path.join(HERE, "harvestcraft_ids.json"), encoding="utf-8"))["mods"]
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 LEVEL = {0: 1, 1: 5, 2: 10, 3: 15}
@@ -138,7 +144,8 @@ def grown(stem):
 
 
 def all_grown():
-    return all(grown(stem) for stem in TREE_KEEP)
+    """Every kept HC2 tree and the dragon fruit made a Dynamic Trees species (the vines are trellis crops, not trees)."""
+    return all(grown(stem) for stem in TREE_KEEP if HABIT.get(stem) != "vine")
 
 
 def row(mod, item, name, kind, act, gate, station="", skill="", level="", change="keep", mech="none", rb="", notes=""):
@@ -190,23 +197,7 @@ def ledger_rows(pack, dishes):
                                 change="merge", mech="datapack", rb=to,
                                 notes=f"One {stem} (rule 1, settled per fruit, #2494): its tree's world generation goes off with HC2's "
                                       "own trees, once the kept ones are Dynamic Trees species (harvestcraft_off.json, #2522)"))
-    for stem, (stock, season, act, _) in sorted(TREE_KEEP.items()):
-        sp = f"exile_core:{stem}_seed"
-        rows.append(row(TREES, hc2(TREES, f"{stem}item"), T["items"][f"{stem}item"], "item", act,
-                        f"Picked from a wild {stem} tree ({stock.replace('_', ' ')} stock), fruits in {season}",
-                        skill="farming", level=LEVEL[act], notes="verb: eat and cook: a fruit the pack lacked"))
-        for path in (f"{stem}_sapling", f"pam{stem}"):
-            if path in T["blocks"] and grown(stem):
-                rows.append(row(TREES, hc2(TREES, path), T["blocks"][path], "block", act,
-                                f"Dynamic Trees species exile_core:{stem}", change="hide", rb=sp,
-                                notes="The tree grows as a Dynamic Trees species hanging this fruit (#812); its seed is "
-                                      f"{sp}"))
-            elif path in T["blocks"]:
-                rows.append(row(TREES, hc2(TREES, path), T["blocks"][path], "block", act,
-                                f"HC2's own tree until the Dynamic Trees species exile_core:{stem} is made (#2522)",
-                                skill="farming", level=LEVEL[act],
-                                notes="Kept so the fruit has a tree meanwhile (rule 9, never leave a hole); hidden for "
-                                      f"{sp} once fit_harvestcraft.py runs after dt_species.py"))
+    rows += orchard_rows(T)
     for stem, (to, why) in sorted(TREE_CUT.items()):
         for path in (f"{stem}_sapling", f"pam{stem}"):
             if path in T["blocks"]:
@@ -224,6 +215,61 @@ def ledger_rows(pack, dishes):
     for rid, (name, rb, why) in sorted(RECIPES_OFF.items()):
         rows.append(row(rid.split(":")[0], f"recipe:{rid}", name, "recipe", "-", "Not offered: see replaced_by",
                         change="cut", mech="datapack", rb=rb, notes=why))
+    return rows
+
+
+def orchard_rows(T):
+    """HC2's kept fruit, their trees' leaves, grafts, vines and cactus (#2521)."""
+    rows = []
+    for stem, (stock, season, act, _) in sorted(TREE_KEEP.items()):
+        name, habit = orchard.nice(stem, T["items"]), HABIT.get(stem, "tree")
+        sp = f"exile_core:{stem}_seed"
+        where = {"tree": f"a {name.lower()} tree, wild or grafted", "vine": f"a {name.lower()} vine on a trellis",
+                 "cactus": "a dragon fruit cactus"}[habit]
+        rows.append(row(TREES, hc2(TREES, f"{stem}item"), T["items"][f"{stem}item"], "item", act,
+                        f"Picked from {where}, fruits in {season}", skill="farming", level=LEVEL[act],
+                        notes="verb: eat and cook: a fruit the pack lacked"))
+        if habit == "vine":
+            rb = orchard.cutting(stem)
+            rows.append(row(TREES, rb, name + " Cutting", "item", act,
+                            "Rich tropical wild gardens (Frontier and out); a cut vine", skill="farming", level=LEVEL[act],
+                            notes="verb: grow: planted on farmland beside a fence, wall or rope, the vine climbs it and "
+                                  "fruits again after each picking (TrellisCropBlock, #2521)"))
+            rows.append(row(TREES, orchard.vine_block(stem), name + " Vine", "block", act, f"Planted from {rb}",
+                            skill="farming", level=LEVEL[act], notes=f"Trellis crop; fruits in {season} (Serene Seasons)"))
+        elif habit == "tree":
+            stock_seed = orchard.stock_seed(stock)
+            ga = max(act, orchard.GRAFT_ACT)
+            rows.append(row(TREES, orchard.leaves_block(stem), name + " Leaves", "block", act,
+                            f"Wild {name.lower()} trees; shears or Silk Touch take a leaf as a scion", skill="farming",
+                            level=LEVEL[act], notes="verb: graft: the tree's own leaves, its scion (#2521)"))
+            rows.append(row(TREES, sp, name + " Graft", "item", ga,
+                            f"Grafted: {name.lower()} leaves on a {stock_seed} with straw; Farming {orchard.GRAFT_LEVEL}",
+                            "exile:workbench", "farming", orchard.GRAFT_LEVEL, "recipe", "datapack",
+                            notes=f"Its tree grows on the {orchard.STOCK[stock]} wood and drops {stock_seed}, not its own "
+                                  "seed: grafting is the way to an orchard, as Fruits Delight's (#2521)"))
+        else:
+            rows.append(row(TREES, sp, "Dragon Fruit Cutting", "item", act,
+                            "Ripe dragon fruit (one in four) and wild dragon fruit cacti in savannas", skill="farming",
+                            level=LEVEL[act], notes="verb: grow: comes true from its own cutting, a Dynamic Trees Plus cactus (#2521)"))
+        for path in (f"{stem}_sapling", f"pam{stem}"):
+            if path not in T["blocks"]:
+                continue
+            if habit == "vine":
+                rows.append(row(TREES, hc2(TREES, path), T["blocks"][path], "block", act, f"Replaced by {orchard.cutting(stem)}",
+                                change="hide", rb=orchard.cutting(stem),
+                                notes="A vine, not a tree: a trellis crop (#2521); HC2's tree goes with its world generation"))
+            elif grown(stem):
+                rows.append(row(TREES, hc2(TREES, path), T["blocks"][path], "block", act,
+                                f"Dynamic Trees species exile_core:{stem}", change="hide", rb=sp,
+                                notes="The tree grows as a Dynamic Trees species hanging this fruit (#812, #2521); its seed is "
+                                      f"{sp}"))
+            else:
+                rows.append(row(TREES, hc2(TREES, path), T["blocks"][path], "block", act,
+                                f"HC2's own tree until the Dynamic Trees species exile_core:{stem} is made (#2522)",
+                                skill="farming", level=LEVEL[act],
+                                notes="Kept so the fruit has a tree meanwhile (rule 9, never leave a hole); hidden for "
+                                      f"{sp} once fit_harvestcraft.py runs after dt_species.py"))
     return rows
 
 
@@ -251,6 +297,8 @@ def write_tags(pack):
     # Create Cafe's teas whose fruit tag was empty come back with HC2's fruit (fit_fruits_delight's CAFE, extended)
     for stem in TREE_KEEP:
         merge_tag(os.path.join(tags, f"fruits/{stem}.json"), [hc2(TREES, f"{stem}item")])
+    vines = [orchard.vine_block(s) for s in sorted(VINE_ID)]   # the trellis vines fruit in their season (#2521)
+    merge_tag(os.path.join(DP, "sereneseasons/tags/block/summer_crops.json"), vines)
     blocks = [hc2(CROPS, f"pam{s}crop") for s in sorted(CROP_KEEP)]
     merge_tag(os.path.join(DP, "minecraft/tags/block/crops.json"), blocks)
     for season in ("spring", "summer", "autumn", "winter"):
@@ -273,6 +321,8 @@ def write_compost():
         data["values"][hc2(CROPS, f"{stem}seeditem")] = {"chance": 0.3}
     for stem in TREE_KEEP:
         data["values"][hc2(TREES, f"{stem}item")] = {"chance": 0.65}
+    for stem in VINE_ID:
+        data["values"][orchard.cutting(stem)] = {"chance": 0.3}
     write(path, data)
 
 
@@ -348,12 +398,16 @@ def kept_crop(stem):
     if stem in CROP_MERGE:
         kept, seed = CROP_MERGE[stem]
         return kept, seed or kept
+    if stem in VINE_ID:   # a trellis vine: its fruit, and the cutting it is planted from (#2521)
+        return hc2(TREES, f"{stem}item"), orchard.cutting(stem)
     return hc2(CROPS, f"{stem}item"), hc2(CROPS, f"{stem}seeditem")
 
 
 def crop_act(stem, acts):
     if stem in CROP_KEEP:
         return CROP_KEEP[stem][0]
+    if stem in VINE_ID:
+        return TREE_KEEP[stem][2]
     a = acts.get(CROP_MERGE[stem][0], "0")
     return int(a) if str(a).isdigit() else 0
 
@@ -407,47 +461,57 @@ def write_gardens():
               {"replace": False, "values": [{"id": b, "required": False} for b in biomes]})
 
 
-NICE = {"vanillabean": "Vanilla", "dragonfruit": "Dragon Fruit", "passionfruit": "Passion Fruit", "starfruit": "Star Fruit",
-        "peppercorn": "Pepper"}
-
-
 # ---- trees --------------------------------------------------------------------------------------------------------
 def write_trees():
-    names = IDS[TREES]["items"]
-    species, fruits = {}, {}
-    for stem, (stock, season, _, climate) in sorted(TREE_KEEP.items()):
-        family, leaves, _ = STOCK[stock]
-        name = NICE.get(stem) or names[f"{stem}item"].strip()
-        fruits[stem] = {"item": hc2(TREES, f"{stem}item"), "mod": TREES}
-        species[stem] = {"family": family, "mod": TREES, "leaves": leaves, "sapling": hc2(TREES, f"{stem}_sapling"),
-                         "name": name + " Tree", "seed_name": name + " Seed", "fruit": stem, "season": season,
-                         "extra": {"tapering": 0.4, "signal_energy": 10.0, "up_probability": 1,
-                                   "lowest_branch_height": 3, "growth_rate": 0.7, "preferred_climate": climate,
-                                   "climate_tolerance": 0.4}}
-    write(DT_WOODS, {"_comment": "HarvestCraft 2's own fruit trees as Dynamic Trees species (#2494; Ian, 30 Nov 2026: "
-                                 "all dynamic, orchards too). Written by tools/progression/generators/food/"
-                                 "fit_harvestcraft.py from harvestcraft_table.TREE_KEEP: each grows on its stock's "
-                                 "family and leaves and hangs HC2's fruit; its own seed comes true (it has no leaves of "
-                                 "its own to take a scion from; #2521 owns woods, leaves and grafting of their own).",
-                     "species": species, "fruits": fruits})
+    write(DT_WOODS, orchard.dt_woods(IDS[TREES]["items"]))
     mark = "HarvestCraft 2's fruit trees"
     text = "\n".join(l for l in open(DT_GEN, encoding="utf-8").read().rstrip().split("\n") if mark not in l)
     body = text.rstrip().removesuffix("]").rstrip().removesuffix(",")
     by_tag = {}
-    grown = os.path.join(os.path.dirname(os.path.dirname(DT_GEN)), "species")
-    for stem, (stock, *_rest) in sorted(TREE_KEEP.items()):
+    for tag, stems in orchard.wild_placement().items():
         # Placed wild only once dt_species.py has made the species (it reads the HC2 jar: #2522); a world_gen
         # entry naming a species Dynamic Trees lacks would fail its whole biome's selection.
-        if os.path.exists(os.path.join(grown, f"{stem}.json")):
-            by_tag.setdefault(STOCK[stock][2], []).append(stem)
-    lines = [json.dumps({"_comment": f"{mark} (#2494), wild where their stock grows; rates as the Fruits Delight trees'; "
-                                     "tune in playtest (rule 10).",
+        made = [s for s in stems if grown(s)]
+        if made:
+            by_tag[tag] = made
+    lines = [json.dumps({"_comment": f"{mark} (#2494, #2521), wild in their climate's biomes; rates as the Fruits Delight "
+                                     "trees'; tune in playtest (rule 10).",
                          "select": {"tag": tag}, "apply": {"species": {"method": "splice_before", "random": {
                              **{f"exile_core:{s}": 1 for s in stems}, "...": 120 * len(stems)}}}})
              for tag, stems in sorted(by_tag.items())]
     tail = "".join(",\n  " + l for l in lines)
     json.loads(body + tail + "\n]")   # still one JSON list
     write(DT_GEN, body + tail + "\n]\n")
+
+
+def write_orchard():
+    """The orchard's own files (#2521): leaves and vine blocks' data, grafts, recipe skill, picking XP, tags."""
+    recipes = orchard.grafts()
+    for rid, r in recipes.items():
+        ns, p = rid.split(":")
+        write(os.path.join(DP, ns, "recipe", p + ".json"), r)
+    write(os.path.join(CORE_DATA, "recipe_skills", TREES + ".json"), orchard.recipe_skills())
+    write(os.path.join(CORE_DATA, "skill_xp", TREES + ".json"), orchard.skill_xp())
+    for path, obj in orchard.wild_files().items():
+        write(os.path.join(WILD_RES, path), obj)
+    for path, ids in orchard.wild_tags().items():
+        merge_tag(os.path.join(WILD_RES, "data", path), ids)
+    write(os.path.join(WILD, "tags/block/trellises.json"), orchard.TRELLISES)
+    return recipes
+
+
+def orchard_problems(recipes):
+    woods = {}
+    for path in sorted(glob.glob(os.path.join(os.path.dirname(DT_WOODS), "*.json"))):
+        if path == DT_WOODS:
+            continue
+        for section, entries in json.load(open(path)).items():
+            if not section.startswith("_"):
+                woods.setdefault(section, {}).update(entries)
+    sys.path.insert(0, os.path.join(ROOT, "tools/wood"))
+    import gen_woods  # noqa: E402
+    java = open(ORCHARD_JAVA).read() if os.path.exists(ORCHARD_JAVA) else ""
+    return orchard.problems(orchard.dt_woods(IDS[TREES]["items"]), woods, java, gen_woods.WOODS, recipes)
 
 
 # ---- main ---------------------------------------------------------------------------------------------------------
@@ -491,14 +555,18 @@ def main(argv):
     write_swaps(dishes)
     write_gardens()
     write_trees()
+    recipes = write_orchard()
+    bad = orchard_problems(recipes)
+    for p in bad:
+        print("orchard: " + p)
     kept_crops, merged_crops = len(CROP_KEEP), len(CROP_MERGE)
     print(f"crops: {kept_crops} kept, {merged_crops} merged; trees: {len(TREE_KEEP)} kept, {len(TREE_MERGE)} merged, "
           f"{len(TREE_CUT)} cut; dishes: {len(dishes)} cut into kept ones; {foods} food rows; {len(rows)} ledger rows")
     if CHECK:
         print("stale: " + ", ".join(STALE) if STALE else "all outputs match")
-        return 1 if STALE else 0
+        return 1 if STALE or bad else 0
     json.dump({"written": sorted(set(WRITTEN))}, open(REPORT, "w"), indent=1)
-    return 0
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

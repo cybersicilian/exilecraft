@@ -1,403 +1,471 @@
 {
-  "_comment": "HarvestCraft 2's own fruit trees as Dynamic Trees species (#2494; Ian, 30 Nov 2026: all dynamic, orchards too). Written by tools/progression/generators/food/fit_harvestcraft.py from harvestcraft_table.TREE_KEEP: each grows on its stock's family and leaves and hangs HC2's fruit; its own seed comes true (it has no leaves of its own to take a scion from; #2521 owns woods, leaves and grafting of their own).",
+  "_comment": "HarvestCraft 2's own fruit plants as Dynamic Trees (#2494, #2521; Ian, 30 Nov 2026: all dynamic, orchards too). Written by tools/progression/generators/food/fit_harvestcraft.py from harvestcraft_table.TREE_KEEP through harvestcraft_orchard.py: each tree has its own leaves (Exile Wilderness's <stem>_leaves, its scion), grows on its stock's wood, hangs HC2's fruit and drops its stock's seed; it is grafted at the workbench (pamhc2trees:graft/*). The dragon fruit is a Dynamic Trees Plus cactus with its fruit on top; the vines are trellis crops, not trees.",
+  "leaves": {
+    "apricot": {
+      "primitive": "exile_wilderness:apricot_leaves",
+      "model": "exile_wilderness:block/apricot_leaves",
+      "mod": "exile_wilderness"
+    },
+    "breadfruit": {
+      "primitive": "exile_wilderness:breadfruit_leaves",
+      "model": "exile_wilderness:block/breadfruit_leaves",
+      "mod": "exile_wilderness"
+    },
+    "candlenut": {
+      "primitive": "exile_wilderness:candlenut_leaves",
+      "model": "exile_wilderness:block/candlenut_leaves",
+      "mod": "exile_wilderness"
+    },
+    "gooseberry": {
+      "primitive": "exile_wilderness:gooseberry_leaves",
+      "model": "exile_wilderness:block/gooseberry_leaves",
+      "mod": "exile_wilderness"
+    },
+    "grapefruit": {
+      "primitive": "exile_wilderness:grapefruit_leaves",
+      "model": "exile_wilderness:block/grapefruit_leaves",
+      "mod": "exile_wilderness"
+    },
+    "guava": {
+      "primitive": "exile_wilderness:guava_leaves",
+      "model": "exile_wilderness:block/guava_leaves",
+      "mod": "exile_wilderness"
+    },
+    "jackfruit": {
+      "primitive": "exile_wilderness:jackfruit_leaves",
+      "model": "exile_wilderness:block/jackfruit_leaves",
+      "mod": "exile_wilderness"
+    },
+    "lime": {
+      "primitive": "exile_wilderness:lime_leaves",
+      "model": "exile_wilderness:block/lime_leaves",
+      "mod": "exile_wilderness"
+    },
+    "nutmeg": {
+      "primitive": "exile_wilderness:nutmeg_leaves",
+      "model": "exile_wilderness:block/nutmeg_leaves",
+      "mod": "exile_wilderness"
+    },
+    "olive": {
+      "primitive": "exile_wilderness:olive_leaves",
+      "model": "exile_wilderness:block/olive_leaves",
+      "mod": "exile_wilderness"
+    },
+    "papaya": {
+      "primitive": "exile_wilderness:papaya_leaves",
+      "model": "exile_wilderness:block/papaya_leaves",
+      "mod": "exile_wilderness"
+    },
+    "pawpaw": {
+      "primitive": "exile_wilderness:pawpaw_leaves",
+      "model": "exile_wilderness:block/pawpaw_leaves",
+      "mod": "exile_wilderness"
+    },
+    "plum": {
+      "primitive": "exile_wilderness:plum_leaves",
+      "model": "exile_wilderness:block/plum_leaves",
+      "mod": "exile_wilderness"
+    },
+    "rambutan": {
+      "primitive": "exile_wilderness:rambutan_leaves",
+      "model": "exile_wilderness:block/rambutan_leaves",
+      "mod": "exile_wilderness"
+    },
+    "soursop": {
+      "primitive": "exile_wilderness:soursop_leaves",
+      "model": "exile_wilderness:block/soursop_leaves",
+      "mod": "exile_wilderness"
+    },
+    "starfruit": {
+      "primitive": "exile_wilderness:starfruit_leaves",
+      "model": "exile_wilderness:block/starfruit_leaves",
+      "mod": "exile_wilderness"
+    },
+    "tamarind": {
+      "primitive": "exile_wilderness:tamarind_leaves",
+      "model": "exile_wilderness:block/tamarind_leaves",
+      "mod": "exile_wilderness"
+    }
+  },
   "species": {
     "apricot": {
       "family": "peach",
       "mod": "pamhc2trees",
-      "leaves": "peach",
+      "leaves": "apricot",
       "sapling": "pamhc2trees:apricot_sapling",
       "name": "Apricot Tree",
-      "seed_name": "Apricot Seed",
+      "seed_name": "Apricot Graft",
       "fruit": "apricot",
       "season": "spring",
+      "seed_drop": "exile_core:wild_peach_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "temperate",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "temperate"
       }
     },
     "breadfruit": {
       "family": "fig",
       "mod": "pamhc2trees",
-      "leaves": "fig",
+      "leaves": "breadfruit",
       "sapling": "pamhc2trees:breadfruit_sapling",
       "name": "Breadfruit Tree",
-      "seed_name": "Breadfruit Seed",
+      "seed_name": "Breadfruit Graft",
       "fruit": "breadfruit",
       "season": "summer",
+      "seed_drop": "exile_core:wild_fig_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "tropical"
       }
     },
     "candlenut": {
       "family": "rubber",
       "mod": "pamhc2trees",
-      "leaves": "rubber",
+      "leaves": "candlenut",
       "sapling": "pamhc2trees:candlenut_sapling",
       "name": "Candlenut Tree",
-      "seed_name": "Candlenut Seed",
+      "seed_name": "Candlenut Graft",
       "fruit": "candlenut",
       "season": "autumn",
+      "seed_drop": "exile_core:rubber_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
-      }
-    },
-    "dragonfruit": {
-      "family": "mango",
-      "mod": "pamhc2trees",
-      "leaves": "mango",
-      "sapling": "pamhc2trees:dragonfruit_sapling",
-      "name": "Dragon Fruit Tree",
-      "seed_name": "Dragon Fruit Seed",
-      "fruit": "dragonfruit",
-      "season": "summer",
-      "extra": {
-        "tapering": 0.4,
-        "signal_energy": 10.0,
-        "up_probability": 1,
-        "lowest_branch_height": 3,
-        "growth_rate": 0.7,
-        "preferred_climate": "arid",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "tropical"
       }
     },
     "gooseberry": {
       "family": "hawthorn",
       "mod": "pamhc2trees",
-      "leaves": "hawberry",
+      "leaves": "gooseberry",
       "sapling": "pamhc2trees:gooseberry_sapling",
       "name": "Gooseberry Tree",
-      "seed_name": "Gooseberry Seed",
+      "seed_name": "Gooseberry Graft",
       "fruit": "gooseberry",
       "season": "summer",
+      "seed_drop": "exile_core:wild_hawthorn_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "temperate",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "temperate"
       }
     },
     "grapefruit": {
       "family": "lemon",
       "mod": "pamhc2trees",
-      "leaves": "lemon",
+      "leaves": "grapefruit",
       "sapling": "pamhc2trees:grapefruit_sapling",
       "name": "Grapefruit Tree",
-      "seed_name": "Grapefruit Seed",
+      "seed_name": "Grapefruit Graft",
       "fruit": "grapefruit",
       "season": "winter",
+      "seed_drop": "exile_core:lemon_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "arid",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "arid"
       }
     },
     "guava": {
-      "family": "mango",
+      "family": "guava",
       "mod": "pamhc2trees",
-      "leaves": "mango",
+      "leaves": "guava",
       "sapling": "pamhc2trees:guava_sapling",
       "name": "Guava Tree",
-      "seed_name": "Guava Seed",
+      "seed_name": "Guava Graft",
       "fruit": "guava",
       "season": "summer",
+      "seed_drop": "exile_core:wild_guava_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "tropical"
       }
     },
     "jackfruit": {
       "family": "fig",
       "mod": "pamhc2trees",
-      "leaves": "fig",
+      "leaves": "jackfruit",
       "sapling": "pamhc2trees:jackfruit_sapling",
       "name": "Jackfruit Tree",
-      "seed_name": "Jackfruit Seed",
+      "seed_name": "Jackfruit Graft",
       "fruit": "jackfruit",
       "season": "summer",
+      "seed_drop": "exile_core:wild_fig_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "tropical"
       }
     },
     "lime": {
       "family": "lemon",
       "mod": "pamhc2trees",
-      "leaves": "lemon",
+      "leaves": "lime",
       "sapling": "pamhc2trees:lime_sapling",
       "name": "Lime Tree",
-      "seed_name": "Lime Seed",
+      "seed_name": "Lime Graft",
       "fruit": "lime",
       "season": "summer",
+      "seed_drop": "exile_core:lemon_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "tropical"
       }
     },
     "nutmeg": {
-      "family": "durian",
+      "family": "pawpaw",
       "mod": "pamhc2trees",
-      "leaves": "durian",
+      "leaves": "nutmeg",
       "sapling": "pamhc2trees:nutmeg_sapling",
       "name": "Nutmeg Tree",
-      "seed_name": "Nutmeg Seed",
+      "seed_name": "Nutmeg Graft",
       "fruit": "nutmeg",
       "season": "summer",
+      "seed_drop": "exile_core:wild_pawpaw_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "tropical"
       }
     },
     "olive": {
-      "family": "fig",
+      "family": "olive",
       "mod": "pamhc2trees",
-      "leaves": "fig",
+      "leaves": "olive",
       "sapling": "pamhc2trees:olive_sapling",
       "name": "Olive Tree",
-      "seed_name": "Olive Seed",
+      "seed_name": "Olive Graft",
       "fruit": "olive",
       "season": "autumn",
+      "seed_drop": "exile_core:wild_olive_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "arid",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "arid"
       }
     },
     "papaya": {
       "family": "mango",
       "mod": "pamhc2trees",
-      "leaves": "mango",
+      "leaves": "papaya",
       "sapling": "pamhc2trees:papaya_sapling",
       "name": "Papaya Tree",
-      "seed_name": "Papaya Seed",
+      "seed_name": "Papaya Graft",
       "fruit": "papaya",
       "season": "summer",
+      "seed_drop": "exile_core:wild_mango_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
-      }
-    },
-    "passionfruit": {
-      "family": "mango",
-      "mod": "pamhc2trees",
-      "leaves": "mango",
-      "sapling": "pamhc2trees:passionfruit_sapling",
-      "name": "Passion Fruit Tree",
-      "seed_name": "Passion Fruit Seed",
-      "fruit": "passionfruit",
-      "season": "summer",
-      "extra": {
-        "tapering": 0.4,
-        "signal_energy": 10.0,
-        "up_probability": 1,
-        "lowest_branch_height": 3,
-        "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "tropical"
       }
     },
     "pawpaw": {
-      "family": "ebony",
+      "family": "pawpaw",
       "mod": "pamhc2trees",
-      "leaves": "ebony",
+      "leaves": "pawpaw",
       "sapling": "pamhc2trees:pawpaw_sapling",
       "name": "Pawpaw Tree",
-      "seed_name": "Pawpaw Seed",
+      "seed_name": "Pawpaw Graft",
       "fruit": "pawpaw",
       "season": "autumn",
+      "seed_drop": "exile_core:wild_pawpaw_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "temperate",
-        "climate_tolerance": 0.4
-      }
-    },
-    "peppercorn": {
-      "family": "mango",
-      "mod": "pamhc2trees",
-      "leaves": "mango",
-      "sapling": "pamhc2trees:peppercorn_sapling",
-      "name": "Pepper Tree",
-      "seed_name": "Pepper Seed",
-      "fruit": "peppercorn",
-      "season": "summer",
-      "extra": {
-        "tapering": 0.4,
-        "signal_energy": 10.0,
-        "up_probability": 1,
-        "lowest_branch_height": 3,
-        "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "temperate"
       }
     },
     "plum": {
       "family": "peach",
       "mod": "pamhc2trees",
-      "leaves": "peach",
+      "leaves": "plum",
       "sapling": "pamhc2trees:plum_sapling",
       "name": "Plum Tree",
-      "seed_name": "Plum Seed",
+      "seed_name": "Plum Graft",
       "fruit": "plum",
       "season": "spring",
+      "seed_drop": "exile_core:wild_peach_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "temperate",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "temperate"
       }
     },
     "rambutan": {
       "family": "lychee",
       "mod": "pamhc2trees",
-      "leaves": "lychee",
+      "leaves": "rambutan",
       "sapling": "pamhc2trees:rambutan_sapling",
       "name": "Rambutan Tree",
-      "seed_name": "Rambutan Seed",
+      "seed_name": "Rambutan Graft",
       "fruit": "rambutan",
       "season": "summer",
+      "seed_drop": "exile_core:wild_lychee_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "tropical"
       }
     },
     "soursop": {
-      "family": "mango",
+      "family": "pawpaw",
       "mod": "pamhc2trees",
-      "leaves": "mango",
+      "leaves": "soursop",
       "sapling": "pamhc2trees:soursop_sapling",
       "name": "Soursop Tree",
-      "seed_name": "Soursop Seed",
+      "seed_name": "Soursop Graft",
       "fruit": "soursop",
       "season": "summer",
+      "seed_drop": "exile_core:wild_pawpaw_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "tropical"
       }
     },
     "starfruit": {
-      "family": "mango",
+      "family": "starfruit",
       "mod": "pamhc2trees",
-      "leaves": "mango",
+      "leaves": "starfruit",
       "sapling": "pamhc2trees:starfruit_sapling",
       "name": "Star Fruit Tree",
-      "seed_name": "Star Fruit Seed",
+      "seed_name": "Star Fruit Graft",
       "fruit": "starfruit",
       "season": "summer",
+      "seed_drop": "exile_core:wild_starfruit_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "tropical"
       }
     },
     "tamarind": {
-      "family": "baobab",
+      "family": "dynamictrees:acacia",
       "mod": "pamhc2trees",
-      "leaves": "baobab",
+      "leaves": "tamarind",
       "sapling": "pamhc2trees:tamarind_sapling",
       "name": "Tamarind Tree",
-      "seed_name": "Tamarind Seed",
+      "seed_name": "Tamarind Graft",
       "fruit": "tamarind",
       "season": "winter",
+      "seed_drop": "dynamictrees:acacia_seed",
       "extra": {
         "tapering": 0.4,
         "signal_energy": 10.0,
         "up_probability": 1,
         "lowest_branch_height": 3,
         "growth_rate": 0.7,
-        "preferred_climate": "arid",
-        "climate_tolerance": 0.4
+        "climate_tolerance": 0.4,
+        "preferred_climate": "arid"
       }
     },
-    "vanillabean": {
-      "family": "mango",
+    "dragonfruit": {
+      "family": "dynamictreesplus:cactus",
+      "log": "minecraft:cactus",
       "mod": "pamhc2trees",
-      "leaves": "mango",
-      "sapling": "pamhc2trees:vanillabean_sapling",
-      "name": "Vanilla Tree",
-      "seed_name": "Vanilla Seed",
-      "fruit": "vanillabean",
-      "season": "summer",
+      "leaves": "dynamictrees:bare",
+      "sapling": "pamhc2trees:dragonfruit_sapling",
+      "name": "Dragon Fruit Cactus",
+      "seed_name": "Dragon Fruit Cutting",
+      "fruit": "dragonfruit",
+      "fruit_feature": "dynamictreesplus:cactus_fruit",
+      "jo_codes": "dynamictreesplus:pillar_cactus",
+      "sapling_model": "dynamictreesplus:block/smart_model/pillar_cactus",
+      "sapling_textures": {
+        "bottom": "minecraft:block/cactus_bottom",
+        "side": "minecraft:block/cactus_side",
+        "top": "minecraft:block/cactus_top"
+      },
       "extra": {
-        "tapering": 0.4,
-        "signal_energy": 10.0,
-        "up_probability": 1,
-        "lowest_branch_height": 3,
-        "growth_rate": 0.7,
-        "preferred_climate": "tropical",
-        "climate_tolerance": 0.4
+        "type": "dynamictreesplus:cactus",
+        "always_show_on_waila": true,
+        "sapling_shape": "dynamictreesplus:tall_cactus",
+        "signal_energy": 8,
+        "growth_rate": 1,
+        "soil_longevity": 1,
+        "preferred_climate": "arid",
+        "climate_tolerance": 0.4,
+        "cactus_thickness_logic": "dynamictreesplus:pillar",
+        "acceptable_soils": [
+          "sand_like",
+          "dirt_like"
+        ],
+        "seasonal_offsets": {
+          "fruiting": {
+            "arid": 0.0,
+            "temperate": 0.0,
+            "cold": 0.0
+          }
+        }
       }
     }
   },
@@ -412,10 +480,6 @@
     },
     "candlenut": {
       "item": "pamhc2trees:candlenutitem",
-      "mod": "pamhc2trees"
-    },
-    "dragonfruit": {
-      "item": "pamhc2trees:dragonfruititem",
       "mod": "pamhc2trees"
     },
     "gooseberry": {
@@ -450,16 +514,8 @@
       "item": "pamhc2trees:papayaitem",
       "mod": "pamhc2trees"
     },
-    "passionfruit": {
-      "item": "pamhc2trees:passionfruititem",
-      "mod": "pamhc2trees"
-    },
     "pawpaw": {
       "item": "pamhc2trees:pawpawitem",
-      "mod": "pamhc2trees"
-    },
-    "peppercorn": {
-      "item": "pamhc2trees:peppercornitem",
       "mod": "pamhc2trees"
     },
     "plum": {
@@ -482,9 +538,437 @@
       "item": "pamhc2trees:tamarinditem",
       "mod": "pamhc2trees"
     },
-    "vanillabean": {
-      "item": "pamhc2trees:vanillabeanitem",
-      "mod": "pamhc2trees"
+    "dragonfruit": {
+      "item": "pamhc2trees:dragonfruititem",
+      "mod": "pamhc2trees",
+      "sprite": "exile_wilderness:block/dragonfruit_fruit",
+      "extra": {
+        "type": "dynamictreesplus:cactus_fruit",
+        "block_shapes": [
+          {
+            "function": "fruit",
+            "parameters": {
+              "width": 8,
+              "height": 3,
+              "stem_length": 13
+            }
+          },
+          {
+            "function": "fruit",
+            "parameters": {
+              "width": 8,
+              "height": 4,
+              "stem_length": 12
+            }
+          },
+          {
+            "function": "fruit",
+            "parameters": {
+              "width": 9,
+              "height": 6,
+              "stem_length": 10
+            }
+          },
+          {
+            "function": "fruit",
+            "parameters": {
+              "width": 10,
+              "height": 7,
+              "stem_length": 9
+            }
+          }
+        ]
+      }
+    }
+  },
+  "files": {
+    "assets/exile_core/blockstates/dragonfruit_fruit.json": {
+      "_comment": "PLACEHOLDER art (#2521): drawn by tools/textures/orchard_placeholders.py until the HC2 orchard's own art lands (#2770)",
+      "multipart": [
+        {
+          "when": {
+            "age": 0,
+            "is_offset": false
+          },
+          "apply": [
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age0"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age0",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age0",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age0",
+              "y": 270
+            }
+          ]
+        },
+        {
+          "when": {
+            "age": 1,
+            "is_offset": false
+          },
+          "apply": [
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age1"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age1",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age1",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age1",
+              "y": 270
+            }
+          ]
+        },
+        {
+          "when": {
+            "age": 2,
+            "is_offset": false
+          },
+          "apply": [
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age2"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age2",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age2",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age2",
+              "y": 270
+            }
+          ]
+        },
+        {
+          "when": {
+            "age": 3,
+            "is_offset": false
+          },
+          "apply": [
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_a"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_a",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_a",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_a",
+              "y": 270
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_b"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_b",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_b",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_b",
+              "y": 270
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_c"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_c",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_c",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_age3_c",
+              "y": 270
+            }
+          ]
+        },
+        {
+          "when": {
+            "age": 0,
+            "is_offset": true
+          },
+          "apply": [
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age0"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age0",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age0",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age0",
+              "y": 270
+            }
+          ]
+        },
+        {
+          "when": {
+            "age": 1,
+            "is_offset": true
+          },
+          "apply": [
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age1"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age1",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age1",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age1",
+              "y": 270
+            }
+          ]
+        },
+        {
+          "when": {
+            "age": 2,
+            "is_offset": true
+          },
+          "apply": [
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age2"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age2",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age2",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age2",
+              "y": 270
+            }
+          ]
+        },
+        {
+          "when": {
+            "age": 3,
+            "is_offset": true
+          },
+          "apply": [
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_a"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_a",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_a",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_a",
+              "y": 270
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_b"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_b",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_b",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_b",
+              "y": 270
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_c"
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_c",
+              "y": 90
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_c",
+              "y": 180
+            },
+            {
+              "model": "exile_core:block/fruit/dragonfruit_offset_age3_c",
+              "y": 270
+            }
+          ]
+        }
+      ]
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_age0.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_age0",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_age1.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_age1",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_age2.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_age2",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_age3_a.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_age3_a",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_age3_b.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_age3_b",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_age3_c.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_age3_c",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_offset_age0.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_offset_age0",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_offset_age1.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_offset_age1",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_offset_age2.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_offset_age2",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_offset_age3_a.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_offset_age3_a",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_offset_age3_b.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_offset_age3_b",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "assets/exile_core/models/block/fruit/dragonfruit_offset_age3_c.json": {
+      "parent": "dynamictreesplus:block/fruit/saguaro_offset_age3_c",
+      "textures": {
+        "fruit": "exile_wilderness:block/dragonfruit_fruit",
+        "particle": "exile_wilderness:block/dragonfruit_fruit"
+      }
+    },
+    "data/exile_core/loot_table/blocks/dragonfruit_fruit.json": {
+      "type": "minecraft:block",
+      "random_sequence": "exile_core:blocks/dragonfruit_fruit",
+      "pools": [
+        {
+          "rolls": 1.0,
+          "bonus_rolls": 0.0,
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "pamhc2trees:dragonfruititem",
+              "functions": [
+                {
+                  "function": "minecraft:explosion_decay"
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "exile_core:dragonfruit_fruit",
+              "properties": {
+                "age": "3"
+              }
+            }
+          ]
+        },
+        {
+          "rolls": 1.0,
+          "bonus_rolls": 0.0,
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "exile_core:dragonfruit_seed",
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.25
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "exile_core:dragonfruit_fruit",
+              "properties": {
+                "age": "3"
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }

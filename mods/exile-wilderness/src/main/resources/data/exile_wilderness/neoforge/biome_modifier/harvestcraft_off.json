@@ -2,6 +2,7 @@
   "_comment": "HC2's own world generation out (#2494): its gardens are the pack's wild garden, and its fruit trees follow once fit_harvestcraft.py finds them made Dynamic Trees species (#2522). RemoveNamespaceFeatures drops every placed feature of these mods.",
   "type": "exile_wilderness:remove_namespace_features",
   "namespaces": [
-    "pamhc2crops"
+    "pamhc2crops",
+    "pamhc2trees"
   ]
 }

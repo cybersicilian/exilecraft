@@ -402,6 +402,15 @@
     },
     "pamhc2crops:sorghumseeditem": {
       "chance": 0.3
+    },
+    "exile_wilderness:passion_fruit_cutting": {
+      "chance": 0.3
+    },
+    "exile_wilderness:pepper_cutting": {
+      "chance": 0.3
+    },
+    "exile_wilderness:vanilla_cutting": {
+      "chance": 0.3
     }
   }
 }

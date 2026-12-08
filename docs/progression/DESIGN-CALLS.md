@@ -7682,6 +7682,20 @@ Agent defaults made while merging systems; each can be overturned.
    Mossback plans were the ones that quoted four-player figures, and now lead with solo. Default taken; Ian can still
    rule the other way.
 
+## HarvestCraft 2, deduplicated (2026-12-07, #2494; Ian: "take them all, deduplicate, and make it cohesive and coherent with all of the systems. But I also want a wild-garden foraging block, yeah.")
+
+Agent defaults made fitting Pam's HarvestCraft 2; each can be overturned. Data: `tools/progression/generators/food/harvestcraft_table.py`; the fit: `fit_harvestcraft.py` (`--check` to verify; rerun with `--index` once a content index holds the HC2 jars, #2522).
+
+1. **Four modules in, Fantasy out.** Crops, Trees, Food Core and Food Extended have NeoForge 1.21.1 builds and are in as packwiz metadata entries. Fantasy has only a 1.21.0 build: left out (#2520). ARR, modpack use with credit: credited in `pack/ROSTER.md`, never in game; no art reused or renamed.
+2. **One crop each (rule 1).** 42 HC2 crops the pack lacked are kept (amaranth to zucchini, `CROP_KEEP`). 36 are merged into the crop the pack already had (`CROP_MERGE`: Farmer's Delight, Farm & Charm, Delights, Vinery, Fruits Delight, Create Cafe, Herbal Brews, Garnished). HC2's recipes still work: they read `c:crops/<stem>` and `c:seeds/<stem>`, which now hold the kept item. Cotton, jute, kenaf and sisal merge into flax, the pack's one fibre crop.
+3. **Fruit trees settled per fruit (reopens "fruit trees and grafting").** 26 HC2 trees merge into a fruit the pack has (Fruits Delight's orchard, Garnished's nuts, Alex's Mobs' banana, Vinery's cherry, Autumnity's syrup for maple; durian into Fruits Delight's durian flesh). 21 are kept (`TREE_KEEP`, apricot to vanilla) as Dynamic Trees species on a stock wood that fruit in one season. They have no leaves of their own to take a scion from, so for now they come true from seed rather than by grafting; their own woods, leaves and grafting are #2521. Spiderweb and paperbark trees are cut (string and paper have their roads).
+4. **No hole while the species wait.** The Dynamic Trees species need `dt_species.py` run against the HC2 jar (#2522). Until then HC2's own saplings stay visible and its tree worldgen stays on; the fit hides the saplings and switches HC2 tree worldgen off by itself once the species files exist.
+5. **Dishes: the Delight's dish wins.** 96 HC2 dishes and pantry items that duplicate one the pack has are cut into it (`DISH`, `FORMS`), and every recipe that took them takes the kept one (`ingredient_swaps/harvestcraft.json`). The rest are kept at the prep table: Food Core at Act 1, Cooking 5; Food Extended at Act 2, Cooking 10. Nutrition, tiers and groups come from Exile Core's food data (`foods/pamhc2*.json`).
+6. **Nine HC2 utensils kept as grid tools** (bakeware, cutting board, juicer, grinder, mixing bowl, pot, roller, saucepan, skillet). They are tools that stay in the grid while a prep-table recipe is made. They do not make a second kitchen beside Farmer's Delight's, so they don't break rule 1. Three HC2 shortcut recipes are off: bread from grain, string from fibre crops, and flour from any plant.
+7. **Twilight Forest's raspberry and blackberry merge into HC2's** (`twilight.csv`), so there is one of each berry; the Twilight bushes drop the kept berry.
+8. **The wild garden is ours (the leaner way).** `exile_wilderness:wild_garden` is one block whose `kind` (windy, shaded, soggy, frost, arid, tropical) follows the biome tags. It ripens in its kind's local seasons (`LocalSeasons`). You forage it with an empty hand when it is ripe. It rolls that garden's loot table (`gameplay/wild_garden/<kind>`: seeds, a few crops), gives Farming XP (`skill_xp/exile_wilderness.json`), and ripens again later. Gardens placed from the Frontier out are `rich` and roll a second pool of the rarer crops (soft gate, no lock). HC2's six gardens are break-only blocks on fixed climate categories, so they are hidden (merge rows) and HC2 crop worldgen is off through a new reusable biome modifier, `exile_wilderness:remove_namespace_features`. Building ours is leaner than adopting theirs plus a skill hook and a season hook: it's one block instead of six, it reads its data and seasons, and it is one verb: forage a wild garden. The six garden textures are vanilla berry-bush placeholders until they are drawn (#2522).
+9. **No Mystical Agriculture seeds for HC2 crops.** The pack's MA crops are material crops only, so food crops get none.
+
 ## Settlements on the town layouts (2026-12-07, Ian's ask and agent defaults, #131, #2508)
 
 Ian: "I'm not finding any settlements or anything?", then "Let's start building out all of this content on top of the Millenaire work". His world had 18 towns, all converted vanilla villages roughly 700 blocks apart; the 480 blocks to the nearest one was enough that he found none.
@@ -7701,20 +7715,6 @@ Ian: "I'm not finding any settlements or anything?", then "Let's start building 
 5. **Builders level and clear by hand (agent default, #2519).** Options: (a) skip uneven sites, as before; (b) port his terrain planner; (c) the town's builders cut and fill. Applied: (c). `Sites` takes ground rising and falling up to 5 blocks, at the footprint's median height; before a stage goes up, `BuildWork.groundwork` plans every block in the way (and, for a first stage, earth above the level) as a plan for air in the `PlanBook`, which a mender walks to and takes down into the stores, and fills hollows with dirt from the stores. Nothing is set or taken free. The growth purse does not count the dirt a fill needs; menders wait for it like any block.
 6. **Plan points wired three ways (agent default, #2519).** `SitePoints` turns a standing stage's points into the world. Store points (his main and locked chests): their container counts among the town's stores wherever the building stands. Work and furnace points: the town's station search (`TradeStations`) also looks beside them, so stations far from the centre are worked. Stall points: in a town with no Market Hall, a shopkeeper whose trade the building houses stands at its stall at the market hour (`MarketHalls.stalls`, set by Exile Command); a hall still wins. Bed, door, sign, soil and the rest are read but not yet wired.
 7. **His orientation codes are 0 north, 1 east, 2 south, 3 west (checked, #2519).** The door points (his path starts) of the converted plans lie on the side each code names (`test_convert.py` `Orientation`).
-
-## HarvestCraft 2, deduplicated (2026-12-07, #2494; Ian: "take them all, deduplicate, and make it cohesive and coherent with all of the systems. But I also want a wild-garden foraging block, yeah.")
-
-Agent defaults made fitting Pam's HarvestCraft 2; each can be overturned. Data: `tools/progression/generators/food/harvestcraft_table.py`; the fit: `fit_harvestcraft.py` (`--check` to verify; rerun with `--index` once a content index holds the HC2 jars, #2522).
-
-1. **Four modules in, Fantasy out.** Crops, Trees, Food Core and Food Extended have NeoForge 1.21.1 builds and are in as packwiz metadata entries. Fantasy has only a 1.21.0 build: left out (#2520). ARR, modpack use with credit: credited in `pack/ROSTER.md`, never in game; no art reused or renamed.
-2. **One crop each (rule 1).** 42 HC2 crops the pack lacked are kept (amaranth to zucchini, `CROP_KEEP`). 36 are merged into the crop the pack already had (`CROP_MERGE`: Farmer's Delight, Farm & Charm, Delights, Vinery, Fruits Delight, Create Cafe, Herbal Brews, Garnished). HC2's recipes still work: they read `c:crops/<stem>` and `c:seeds/<stem>`, which now hold the kept item. Cotton, jute, kenaf and sisal merge into flax, the pack's one fibre crop.
-3. **Fruit trees settled per fruit (reopens "fruit trees and grafting").** 26 HC2 trees merge into a fruit the pack has (Fruits Delight's orchard, Garnished's nuts, Alex's Mobs' banana, Vinery's cherry, Autumnity's syrup for maple; durian into Fruits Delight's durian flesh). 21 are kept (`TREE_KEEP`, apricot to vanilla) as Dynamic Trees species on a stock wood that fruit in one season. They have no leaves of their own to take a scion from, so for now they come true from seed rather than by grafting; their own woods, leaves and grafting are #2521. Spiderweb and paperbark trees are cut (string and paper have their roads).
-4. **No hole while the species wait.** The Dynamic Trees species need `dt_species.py` run against the HC2 jar (#2522). Until then HC2's own saplings stay visible and its tree worldgen stays on; the fit hides the saplings and switches HC2 tree worldgen off by itself once the species files exist.
-5. **Dishes: the Delight's dish wins.** 96 HC2 dishes and pantry items that duplicate one the pack has are cut into it (`DISH`, `FORMS`), and every recipe that took them takes the kept one (`ingredient_swaps/harvestcraft.json`). The rest are kept at the prep table: Food Core at Act 1, Cooking 5; Food Extended at Act 2, Cooking 10. Nutrition, tiers and groups come from Exile Core's food data (`foods/pamhc2*.json`).
-6. **Nine HC2 utensils kept as grid tools** (bakeware, cutting board, juicer, grinder, mixing bowl, pot, roller, saucepan, skillet). They are tools that stay in the grid while a prep-table recipe is made. They do not make a second kitchen beside Farmer's Delight's, so they don't break rule 1. Three HC2 shortcut recipes are off: bread from grain, string from fibre crops, and flour from any plant.
-7. **Twilight Forest's raspberry and blackberry merge into HC2's** (`twilight.csv`), so there is one of each berry; the Twilight bushes drop the kept berry.
-8. **The wild garden is ours (the leaner way).** `exile_wilderness:wild_garden` is one block whose `kind` (windy, shaded, soggy, frost, arid, tropical) follows the biome tags. It ripens in its kind's local seasons (`LocalSeasons`). You forage it with an empty hand when it is ripe. It rolls that garden's loot table (`gameplay/wild_garden/<kind>`: seeds, a few crops), gives Farming XP (`skill_xp/exile_wilderness.json`), and ripens again later. Gardens placed from the Frontier out are `rich` and roll a second pool of the rarer crops (soft gate, no lock). HC2's six gardens are break-only blocks on fixed climate categories, so they are hidden (merge rows) and HC2 crop worldgen is off through a new reusable biome modifier, `exile_wilderness:remove_namespace_features`. Building ours is leaner than adopting theirs plus a skill hook and a season hook: it's one block instead of six, it reads its data and seasons, and it is one verb: forage a wild garden. The six garden textures are vanilla berry-bush placeholders until they are drawn (#2522).
-9. **No Mystical Agriculture seeds for HC2 crops.** The pack's MA crops are material crops only, so food crops get none.
 
 ## Perk design calls (2026-12-06, Ian's cards, #2421)
 
@@ -8627,3 +8627,23 @@ Defaults for the first slice of the HBM's Nuclear Tech port (`mods/hbm-ntm`, mod
 3. **`Charting.known` compares only places in the reading dimension.**
 4. **A dimension mid-line is lowered:** a `dimension.<ns>.<path>.in` lang key if present, else a leading "The " becomes
    "the" ("in the Undergarden"); "Factory Halls" gets `.in` "the Factory Halls".
+
+## HC2 fruit trees (2026-12-08, agent defaults, Ian may overturn, #2521)
+
+1. **Kin is the order.** A grafted HC2 tree goes on a stock of the pack's that shares at least its order; with none, it
+   gets a wood of its own (as fruit_woods.json does). That makes four new woods in Exile Wilderness, each with a wild
+   stock species: **olive** (Lamiales), **pawpaw** (Magnoliales; nutmeg and soursop graft on it too), **guava**
+   (Myrtales) and **star fruit** (Oxalidales; rather than going on rubber). Tamarind moves to acacia (Fabales).
+   Gooseberry stays on hawthorn and papaya on mango: neither has timber worth a wood, the kiwi-on-maple precedent.
+2. **Every kept tree has its own leaves**, the primitive of its Dynamic Trees leaves, so a sheared leaf is its scion.
+   Graft = scion leaves + the stock's seed + straw at the workbench, Farming 10 (Fruits Delight's pattern, Act 2). A
+   grafted tree drops its stock's seed (`seed_drop`), never its own.
+3. **Wild trees by climate:** the grafted species' wild stands follow harvestcraft_table.CLIMATE_BIOMES, and HC2's own
+   worldgen goes off once every species exists.
+4. **Pepper, vanilla and passion fruit are trellis crops**, not trees: planted from a cutting, they climb a fence, wall
+   or rope (`exile_wilderness:trellises`), and a ripe vine is picked by hand and fruits again. Cuttings come only from
+   the tropical wild gardens (Act 3) and a broken ripe vine.
+5. **Dragon fruit is a cactus**, a Dynamic Trees Plus pillar cactus on savanna sand; its fruit gives a cutting one time
+   in four.
+6. **Art is placeholder** (tools/textures/orchard_placeholders.py; the new woods copy fig, durian, mango and lychee)
+   until #2770.

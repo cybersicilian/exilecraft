@@ -10,6 +10,10 @@
       "required": false
     },
     {
+      "id": "exile_core:apricot_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:arolla_pine_sapling",
       "required": false
     },
@@ -35,6 +39,14 @@
     },
     {
       "id": "exile_core:blue_archwood_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:breadfruit_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:candlenut_sapling",
       "required": false
     },
     {
@@ -71,6 +83,10 @@
     },
     {
       "id": "exile_core:date_palm_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:dragonfruit_sapling",
       "required": false
     },
     {
@@ -118,6 +134,14 @@
       "required": false
     },
     {
+      "id": "exile_core:gooseberry_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:grapefruit_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:green_archwood_sapling",
       "required": false
     },
@@ -134,6 +158,10 @@
       "required": false
     },
     {
+      "id": "exile_core:guava_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:hawberry_sapling",
       "required": false
     },
@@ -143,6 +171,10 @@
     },
     {
       "id": "exile_core:ichorshroom_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:jackfruit_sapling",
       "required": false
     },
     {
@@ -159,6 +191,10 @@
     },
     {
       "id": "exile_core:lemon_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:lime_sapling",
       "required": false
     },
     {
@@ -194,6 +230,14 @@
       "required": false
     },
     {
+      "id": "exile_core:nutmeg_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:olive_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:orange_maple_sapling",
       "required": false
     },
@@ -203,6 +247,14 @@
     },
     {
       "id": "exile_core:palm_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:papaya_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:pawpaw_sapling",
       "required": false
     },
     {
@@ -230,11 +282,19 @@
       "required": false
     },
     {
+      "id": "exile_core:plum_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:purple_archwood_sapling",
       "required": false
     },
     {
       "id": "exile_core:rainbow_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:rambutan_sapling",
       "required": false
     },
     {
@@ -274,11 +334,23 @@
       "required": false
     },
     {
+      "id": "exile_core:soursop_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:starfruit_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:swamp_cypress_sapling",
       "required": false
     },
     {
       "id": "exile_core:swamp_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:tamarind_sapling",
       "required": false
     },
     {
@@ -318,6 +390,10 @@
       "required": false
     },
     {
+      "id": "exile_core:wild_guava_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:wild_hawthorn_sapling",
       "required": false
     },
@@ -334,11 +410,23 @@
       "required": false
     },
     {
+      "id": "exile_core:wild_olive_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_pawpaw_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:wild_peach_sapling",
       "required": false
     },
     {
       "id": "exile_core:wild_pear_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_starfruit_sapling",
       "required": false
     },
     {

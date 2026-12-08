@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "autumnity:maple_log",
+      "required": false
+    },
+    {
+      "id": "autumnity:maple_wood",
+      "required": false
+    },
+    {
+      "id": "autumnity:stripped_maple_log",
+      "required": false
+    },
+    {
+      "id": "autumnity:stripped_maple_wood",
+      "required": false
+    }
+  ]
+}

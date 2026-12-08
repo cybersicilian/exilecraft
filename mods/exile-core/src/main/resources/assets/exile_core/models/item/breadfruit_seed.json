@@ -1,0 +1,6 @@
+{
+  "parent": "dynamictrees:item/standard_seed",
+  "textures": {
+    "layer0": "pamhc2trees:block/breadfruit_sapling"
+  }
+}

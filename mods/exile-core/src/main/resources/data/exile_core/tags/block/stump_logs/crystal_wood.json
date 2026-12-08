@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "trailandtales_delight:crystal_wood_log",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:stripped_crystal_wood_log",
+      "required": false
+    }
+  ]
+}

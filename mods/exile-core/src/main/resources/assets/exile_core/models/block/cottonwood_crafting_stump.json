@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "hexalia:block/cottonwood_log",
+    "end": "hexalia:block/cottonwood_log_top"
+  }
+}

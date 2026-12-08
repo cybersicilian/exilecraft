@@ -37,7 +37,9 @@ dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynami
                  fruit? (a fruits entry the species hangs from its leaves), season? (spring, summer, autumn or winter:
                  when the fruit sets, as a Serene Seasons offset), seed_drop? (an item id its leaves and voluntary
                  drops give instead of its own seed, or false for none: a grafted tree doesn't come true from seed),
-                 sapling_model? (parent, default dynamictrees:block/smartmodel/sapling), jo_codes? (a species whose
+                 sapling_model? (parent, default dynamictrees:block/smartmodel/sapling), sapling_textures? (its
+                 textures, default leaves and log: a cactus's are bottom, side and top), fruit_feature? (the feature
+                 that sets its fruit, default fruit; a cactus's is dynamictreesplus:cactus_fruit), jo_codes? (a species whose
                  JoCodes, read from the pack run's jars, this one grows from in world generation, or a list of
                  "radius:code" lines; Dynamic Trees generates nothing for a species without codes, so a species
                  without the field takes its shape's default donor (default_jo_codes, #1370); roots codes, lines
@@ -469,7 +471,8 @@ def build(woods, jars):
         sp.update(s.get("extra", {}))
         if s.get("fruit"):
             sp["fruits"] = [f"{NS}:{s['fruit']}"]
-            sp["features"] = sp.get("features", []) + [{"name": "fruit", "properties": {"fruit": f"{NS}:{s['fruit']}"}}]
+            sp["features"] = sp.get("features", []) + [{"name": s.get("fruit_feature", "fruit"),
+                                                         "properties": {"fruit": f"{NS}:{s['fruit']}"}}]
         if s.get("season"):
             sp["seasonal_offsets"] = {"fruiting": {"temperate": SEASON[s["season"]], "cold": SEASON[s["season"]]}}
         put(f"trees/{NS}/species/{sid}.json", sp)
@@ -488,7 +491,8 @@ def build(woods, jars):
         if cap:   # a mushroom's sapling is a small cap on a stem, as Dynamic Trees+'s
             textures, parent = {"cap": cap_faces.get(cap, (bark,))[0], "stem": bark}, "dynamictrees:block/smartmodel/mushroom_round"
         else:
-            textures = {"leaves": leaf_models[s["leaves"]][1] if s["leaves"] in leaf_models else bark, "log": bark}
+            textures = s.get("sapling_textures") or {
+                "leaves": leaf_models[s["leaves"]][1] if s["leaves"] in leaf_models else bark, "log": bark}
             parent = "dynamictrees:block/smartmodel/sapling"
         put(f"assets/{NS}/blockstates/{sid}_sapling.json", {"variants": {"": {"model": f"{NS}:block/saplings/{sid}"}}})
         put(f"assets/{NS}/models/block/saplings/{sid}.json", {"parent": s.get("sapling_model", parent),

@@ -107,7 +107,8 @@ GARDEN_CROPS = {
     "frost": "broccoli cabbage cauliflower celery cloudberry huckleberry juniperberry kohlrabi oats peas quinoa raspberry rutabaga rye spinach",
     "shaded": "bean blackberry garlic leek nettles radish rhubarb scallion spiceleaf sweetpotato tealeaf tomato turnip whitemushroom zucchini",
     "soggy": "asparagus blueberry brusselsprout candleberry cattail cranberry greengrape jicama kale lotus millet mulberry okra rice tomatillo waterchestnut",
-    "tropical": "aloe arrowroot bokchoy calabash cantaloupe coffeebean eggplant ginger grape guarana kiwi pineapple sesameseeds sorghum soybean taro",
+    "tropical": "aloe arrowroot bokchoy calabash cantaloupe coffeebean eggplant ginger grape guarana kiwi pineapple sesameseeds sorghum soybean taro"
+                " passionfruit peppercorn vanillabean",   # the trellis vines' cuttings, rich gardens only (Act 3, #2521)
     "windy": "alfalfa amaranth artichoke barley bellpepper canola chilipepper corn cucumber elderberry lettuce mustardseeds onion parsnip peanut strawberry sunchoke wintersquash",
 }
 # Truffle stays out of every garden: it is found by pigs and boars (#1776), not foraged.
@@ -131,32 +132,47 @@ TREE_MERGE = {
 }
 ROASTED_NUT = {f"roasted{n}item": f"garnished:{n}" for n in
                ("almond", "cashew", "chestnut", "hazelnut", "pecan", "pistachio", "walnut")}
-# HC2 trees the pack has no fruit for: stem -> (rootstock: a Dynamic Trees species whose family and leaves it grows
-# on, season it sets fruit in, act, preferred climate). Each is a Dynamic Trees species (Ian, 30 Nov 2026: all
-# dynamic, orchards too) hanging its fruit from its stock's leaves. Stock is the nearest kin the pack grows (citrus on
-# lemon, stone fruit on peach, Moraceae on fig, Sapindaceae on lychee, Euphorbiaceae on rubber), else the wood of its
-# climate (#1458 owns woods of their own).
+# HC2 trees the pack has no fruit for: stem -> (rootstock: the Dynamic Trees species whose family (wood) it grows on
+# and whose seed it is grafted on, season it sets fruit in, act, preferred climate). Each is a Dynamic Trees species
+# (Ian, 30 Nov 2026: all dynamic, orchards too) with its own leaves (exile_wilderness:<stem>_leaves), grafted at the
+# workbench like Fruits Delight's trees and dropping its stock's seed (#2521; harvestcraft_orchard.py). The stock is
+# the nearest kin the pack grows, in the same order at least (citrus on lemon, stone fruit on peach, Moraceae on fig,
+# Sapindaceae on lychee, Euphorbiaceae on rubber, Fabaceae on acacia, Magnoliales on the pawpaw); where the pack grows
+# none, a wood of its own (NEW_WOODS, as #1458's fruit woods). A plant with no timber (gooseberry, a shrub; papaya, a
+# soft-stemmed giant herb) stays on the wood of its climate, as Fruits Delight's kiwi on maple. HABIT names the ones
+# that are no tree: the vines are trellis crops, the dragon fruit a Dynamic Trees Plus cactus; their stock is unused.
 TREE_KEEP = {
     "apricot": ("wild_peach", "spring", 1, "temperate"), "plum": ("wild_peach", "spring", 0, "temperate"),
     "grapefruit": ("lemon", "winter", 3, "arid"), "lime": ("lemon", "summer", 3, "tropical"),
     "rambutan": ("wild_lychee", "summer", 3, "tropical"), "gooseberry": ("wild_hawthorn", "summer", 0, "temperate"),
-    "candlenut": ("rubber", "autumn", 3, "tropical"), "nutmeg": ("wild_durian", "summer", 3, "tropical"),
-    "olive": ("wild_fig", "autumn", 1, "arid"), "pawpaw": ("ebony", "autumn", 1, "temperate"),
-    "soursop": ("wild_mango", "summer", 3, "tropical"), "guava": ("wild_mango", "summer", 3, "tropical"),
-    "papaya": ("wild_mango", "summer", 3, "tropical"), "starfruit": ("wild_mango", "summer", 3, "tropical"),
-    "tamarind": ("baobab", "winter", 3, "arid"), "jackfruit": ("wild_fig", "summer", 3, "tropical"),
-    "breadfruit": ("wild_fig", "summer", 3, "tropical"), "dragonfruit": ("wild_mango", "summer", 3, "arid"),
-    "passionfruit": ("wild_mango", "summer", 3, "tropical"), "peppercorn": ("wild_mango", "summer", 3, "tropical"),
-    "vanillabean": ("wild_mango", "summer", 3, "tropical"),
+    "candlenut": ("rubber", "autumn", 3, "tropical"), "nutmeg": ("wild_pawpaw", "summer", 3, "tropical"),
+    "olive": ("wild_olive", "autumn", 1, "arid"), "pawpaw": ("wild_pawpaw", "autumn", 1, "temperate"),
+    "soursop": ("wild_pawpaw", "summer", 3, "tropical"), "guava": ("wild_guava", "summer", 3, "tropical"),
+    "papaya": ("wild_mango", "summer", 3, "tropical"), "starfruit": ("wild_starfruit", "summer", 3, "tropical"),
+    "tamarind": ("acacia", "winter", 3, "arid"), "jackfruit": ("wild_fig", "summer", 3, "tropical"),
+    "breadfruit": ("wild_fig", "summer", 3, "tropical"), "dragonfruit": (None, "summer", 3, "arid"),
+    "passionfruit": (None, "summer", 3, "tropical"), "peppercorn": (None, "summer", 3, "tropical"),
+    "vanillabean": (None, "summer", 3, "tropical"),
 }
-# Dynamic Trees species -> its family and leaves (dt_woods/*.json), and the biome tag its wild trees grow in.
+# The kept HC2 plants that are no tree (#2521): a vine is a trellis crop (exile_wilderness:<id>_vine, planted from a
+# <id>_cutting foraged in the tropical wild garden), the dragon fruit a cactus of Dynamic Trees Plus's cactus family.
+HABIT = {"passionfruit": "vine", "peppercorn": "vine", "vanillabean": "vine", "dragonfruit": "cactus"}
+VINE_ID = {"passionfruit": "passion_fruit", "peppercorn": "pepper", "vanillabean": "vanilla"}   # stem -> block id stem
+GRAFTED = tuple(s for s in TREE_KEEP if s not in HABIT)
+# Rootstock species -> its Dynamic Trees family (ours in dt_woods/*.json, or another pack's). Its seed is
+# exile_core:<species>_seed (ours) or <ns>:<path>_seed (another pack's species).
 STOCK = {
-    "wild_peach": ("peach", "peach", "#minecraft:is_forest"), "lemon": ("lemon", "lemon", "#c:is_savanna"),
-    "wild_lychee": ("lychee", "lychee", "#minecraft:is_jungle"), "wild_hawthorn": ("hawthorn", "hawberry", "#minecraft:is_forest"),
-    "rubber": ("rubber", "rubber", "#minecraft:is_jungle"), "wild_durian": ("durian", "durian", "#minecraft:is_jungle"),
-    "wild_fig": ("fig", "fig", "#c:is_savanna"), "ebony": ("ebony", "ebony", "#minecraft:is_forest"),
-    "wild_mango": ("mango", "mango", "#minecraft:is_jungle"), "baobab": ("baobab", "baobab", "#c:is_savanna"),
+    "wild_peach": "peach", "lemon": "lemon", "wild_lychee": "lychee", "wild_hawthorn": "hawthorn", "rubber": "rubber",
+    "wild_fig": "fig", "wild_mango": "mango", "acacia": "dynamictrees:acacia",
+    "wild_olive": "olive", "wild_pawpaw": "pawpaw", "wild_guava": "guava", "wild_starfruit": "starfruit",
 }
+STOCK_SPECIES = {"acacia": "dynamictrees:acacia"}   # stocks that are another pack's species
+# Exile Wilderness woods of their own (#2521, as #1458's): wood -> (English name, the wood whose art stands in until
+# its own is drawn). Each family grows its wild stock under the fruit's own leaves (dt_woods/fruit_woods.json).
+NEW_WOODS = {"olive": ("Olive", "fig"), "pawpaw": ("Pawpaw", "durian"), "guava": ("Guava", "mango"),
+             "starfruit": ("Star Fruit", "lychee")}
+# Where the wild trees grow, by preferred climate (the Fruits Delight trees' bands).
+CLIMATE_BIOMES = {"temperate": "#minecraft:is_forest", "tropical": "#minecraft:is_jungle", "arid": "#c:is_savanna"}
 TREE_CUT = {"spiderweb": ("minecraft:string", "a tree that drops cobweb: string is the spiders' and flax's (rule 1)"),
             "paperbark": ("minecraft:paper", "a tree that drops paper: paper is milled from cane and pulp (rule 1)")}
 
