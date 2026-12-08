@@ -15202,6 +15202,10 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:magnifying_glass",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:mending_rune",
       "required": false
     },
@@ -52411,6 +52415,10 @@
     },
     {
       "id": "ribbits:ribbit_sorcerer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "rocketnautics:copper_anchor_boots",
       "required": false
     },
     {

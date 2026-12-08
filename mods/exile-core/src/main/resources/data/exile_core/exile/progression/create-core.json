@@ -8254,7 +8254,7 @@
     {
       "id": "create_things_and_misc:magnifying_glass",
       "act": 3,
-      "change": "hook",
+      "change": "cut",
       "skill": "engineering",
       "level": 15,
       "station": "exile:workbench"

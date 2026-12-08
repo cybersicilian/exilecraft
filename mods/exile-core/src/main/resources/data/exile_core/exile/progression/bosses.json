@@ -525,6 +525,12 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:uncapping_knife",
+      "act": 2,
+      "change": "recipe",
+      "station": "exile:crafting_stump"
+    },
+    {
       "id": "exile_frontier:ziggurat_seal",
       "act": 3,
       "change": "hide"

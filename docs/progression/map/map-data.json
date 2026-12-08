@@ -32738,25 +32738,25 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25169,
+   "rows": 25170,
    "byChange": {
-    "keep": 11842,
+    "keep": 11848,
     "loot": 529,
-    "cut": 5829,
+    "cut": 5831,
     "hide": 2378,
     "merge": 1192,
     "retag": 50,
-    "recipe": 1731,
+    "recipe": 1732,
     "config": 86,
     "gate": 855,
-    "hook": 511,
+    "hook": 503,
     "worldgen": 166
    },
    "byActChange": {
     "1": {
-     "keep": 2418,
+     "keep": 2419,
      "merge": 243,
-     "hook": 54,
+     "hook": 53,
      "hide": 410,
      "recipe": 420,
      "loot": 54,
@@ -32769,9 +32769,9 @@
     "2": {
      "loot": 67,
      "merge": 98,
-     "keep": 1220,
-     "hook": 38,
-     "recipe": 117,
+     "keep": 1221,
+     "hook": 37,
+     "recipe": 118,
      "hide": 44,
      "worldgen": 19,
      "config": 13,
@@ -32794,14 +32794,14 @@
     },
     "5": {
      "loot": 81,
-     "keep": 731,
+     "keep": 732,
      "hide": 172,
      "retag": 3,
      "recipe": 88,
      "config": 13,
      "merge": 47,
      "gate": 84,
-     "hook": 36,
+     "hook": 35,
      "worldgen": 21
     },
     "8": {
@@ -32822,10 +32822,10 @@
     },
     "0": {
      "hide": 1104,
-     "keep": 3846,
+     "keep": 3847,
      "merge": 453,
      "loot": 52,
-     "hook": 42,
+     "hook": 41,
      "config": 24,
      "recipe": 486,
      "cut": 16,
@@ -32834,16 +32834,16 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1178,
+     "keep": 1179,
      "merge": 64,
      "recipe": 152,
      "gate": 111,
      "hide": 213,
      "loot": 43,
      "worldgen": 20,
-     "hook": 34,
+     "hook": 32,
+     "cut": 3,
      "config": 10,
-     "cut": 2,
      "retag": 10
     },
     "6": {
@@ -32859,12 +32859,12 @@
      "config": 1
     },
     "7": {
-     "keep": 428,
+     "keep": 429,
      "loot": 35,
      "hide": 137,
      "recipe": 96,
      "worldgen": 4,
-     "hook": 26,
+     "hook": 25,
      "gate": 48,
      "config": 1,
      "cut": 2,
@@ -32872,13 +32872,14 @@
      "retag": 4
     },
     "9": {
-     "hook": 80,
+     "hook": 79,
      "keep": 177,
      "recipe": 45,
      "retag": 1,
      "hide": 42,
      "gate": 143,
-     "merge": 22
+     "merge": 22,
+     "cut": 1
     },
     "10": {
      "hook": 75,
@@ -32935,7 +32936,7 @@
      "1": 105,
      "6": 14,
      "4": 51,
-     "2": 70,
+     "2": 71,
      "8": 35,
      "7": 22,
      "9": 14,
