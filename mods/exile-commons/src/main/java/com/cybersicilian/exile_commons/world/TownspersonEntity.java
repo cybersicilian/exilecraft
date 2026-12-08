@@ -86,6 +86,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Nullable private BlockPos bed;
     @Nullable private UUID migrationTown;
     private boolean bound;
+    /** Keeps a post away from town (#2746): home is the post, and the day never takes them into town. */
+    private boolean keepsPost;
     private final FolkDay day = new FolkDay(this);
     private Showing showing;
     /** The watch's eye when they are a guard (law/watch); made in {@link #registerGoals}, which runs before field init. */
@@ -175,6 +177,14 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     /** Their showing of a player's home, {@link Showing#on} or not. */
     public Showing showing() { return showing; }
+
+    /** Makes {@code post} their home for good: the day keeps them within {@link FolkDay#POST_REACH} of it. */
+    public void keepPost(BlockPos post) {
+        keepsPost = true;
+        setHome(post);
+    }
+
+    public boolean keepsPost() { return keepsPost; }
 
     public void setHome(BlockPos pos) {
         home = pos.immutable();
@@ -509,6 +519,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         if (!entityData.get(SPECIES).isEmpty()) tag.putString("Species", entityData.get(SPECIES));
         if (isBaby()) tag.putBoolean("Child", true);
         if (home != null) tag.putLong("Home", home.asLong());
+        if (keepsPost) tag.putBoolean("KeepsPost", true);
         if (bed != null) tag.putLong("Bed", bed.asLong());
         if (migrationTown != null) tag.putUUID("MigrationTown", migrationTown);
     }
@@ -523,6 +534,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         residentId().map(ResidentDefinitions::get).ifPresent(this::build); // theirs to say, so never saved
         entityData.set(CHILD, tag.getBoolean("Child"));
         if (tag.contains("Home")) setHome(BlockPos.of(tag.getLong("Home")));
+        keepsPost = tag.getBoolean("KeepsPost");
         if (tag.contains("Bed")) bed = BlockPos.of(tag.getLong("Bed"));
         if (tag.hasUUID("MigrationTown")) migrateTo(tag.getUUID("MigrationTown"));
     }

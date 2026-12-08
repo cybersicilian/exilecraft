@@ -210,6 +210,7 @@ public final class SettlementData extends SavedData {
         towns.put(s.id, t);
         setDirty();
         TrophyWard.mountHanging(level, t); // trophies already hanging ward the new town (#367)
+        PostKeepers.claim(level, t); // the dimension's first town takes on the post keepers who had none (#2746)
         return t;
     }
 
@@ -534,6 +535,7 @@ public final class SettlementData extends SavedData {
         if (p.purse > 0) pt.putLong("purse", p.purse);
         if (p.grownOn > 0) pt.putLong("grownOn", p.grownOn);
         if (!p.ownsBedroom) pt.putBoolean("sharesRoom", true);
+        if (p.post != null) pt.putLong("post", p.post);
         pt.putDouble("food", p.needs.food);
         pt.putDouble("home", p.needs.home);
         pt.putDouble("work", p.needs.work);
@@ -561,6 +563,7 @@ public final class SettlementData extends SavedData {
         p.purse = pt.getLong("purse");
         p.grownOn = pt.getLong("grownOn");
         p.ownsBedroom = !pt.getBoolean("sharesRoom");
+        p.post = pt.contains("post") ? pt.getLong("post") : null;
         p.needs.food = pt.getDouble("food");
         p.needs.home = pt.getDouble("home");
         p.needs.work = pt.getDouble("work");

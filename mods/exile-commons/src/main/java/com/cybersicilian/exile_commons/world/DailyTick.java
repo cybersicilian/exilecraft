@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -170,6 +171,8 @@ public final class DailyTick {
                 }
                 continue;
             }
+            BlockPos at = person.post == null ? town.center : BlockPos.of(person.post); // a post keeper stands at it (#2746)
+            if (person.post != null && !level.hasChunkAt(at)) continue;
             TownspersonEntity entity = CommonsRegistries.TOWNSPERSON.get().create(level);
             if (entity == null) continue;
             entity.setVillage(town.village);
@@ -180,13 +183,14 @@ public final class DailyTick {
                 entity.become(id, def, town.center);
                 person.profession = def.profession().orElse(null);
             } else {
-                entity.setHome(town.center);
+                if (person.post != null) entity.keepPost(at);
+                else entity.setHome(town.center);
                 entity.setOutfit(person.profession);
                 entity.setChild(person.isChild(town.settlement.day));
                 entity.setSpecies(TownFolk.species(level.getServer(), town, person));
             }
             entity.setUUID(person.id);
-            entity.moveTo(town.center.getX() + 0.5, town.center.getY(), town.center.getZ() + 0.5, 0, 0);
+            entity.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
             if (level.addFreshEntity(entity)) {
                 person.spawnPending = false;
                 data.setDirty();
@@ -207,7 +211,7 @@ public final class DailyTick {
     }
 
     private static void migrate(ServerLevel level, SettlementData data, SettlementData.Town from, UUID id) {
-        if (!(level.getEntity(id) instanceof TownspersonEntity entity)) return;
+        if (!(level.getEntity(id) instanceof TownspersonEntity entity) || entity.keepsPost()) return; // a post is kept
         List<Migration.Place> places = new ArrayList<>();
         for (SettlementData.Town town : data.towns()) {
             if (town.dimension.equals(from.dimension)) places.add(place(town));

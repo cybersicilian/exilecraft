@@ -649,7 +649,10 @@ town itself (`role/growth/TownGrowth`). In Exile Command, `role/growth/`:
 - **Only settlements and villages found towns** (#2744). A settler founds its town where it stands, and a villager
   inside a `#minecraft:village` structure or a faction capital founds one as before. A villager placed anywhere
   else (a tavern's keeper, a camp's or a fort's captive) founds none: it goes on the nearest town's books as a
-  hireling or trader, takes no bedroom there and keeps to where it stood (`VillagerConversion.townSite`).
+  hireling or trader, takes no bedroom there and keeps to where it stood (`VillagerConversion.townSite`). Its day
+  is kept at the post (#2746): work sites and beds within 24 blocks of it, the market hour at home, no hall, haunt,
+  yard errand or migration (`FolkDay.POST_REACH`, `TownspersonEntity.keepsPost`). In a dimension with no town yet it
+  is held by `PostKeepers` and goes on the books of the first town founded there.
 
 Placement (`datapacks/exile-world/data/exile_command/worldgen/structure_set/settlement_*.json`, globe spread):
 steadings on a 320-block grid, hamlets on 576 (kept 10 chunks from a hub), hubs on 1,440 between the Wake and the

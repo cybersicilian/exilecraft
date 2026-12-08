@@ -106,7 +106,8 @@ public final class VillagerConversion {
     /**
      * Makes {@code p} a townsperson and returns the town whose books they are on: the town within
      * {@link SettlementData#TOWN_RADIUS}, else a new one when {@link #townSite} allows it, else (an outlier keeping
-     * its post) the nearest town in the dimension, or null when the dimension has none and they stand alone.
+     * its post) the nearest town in the dimension, or null when the dimension has none: then {@link PostKeepers} holds
+     * them for its first town.
      */
     static SettlementData.Town convert(ServerLevel level, Pending p) {
         SettlementData data = SettlementData.get(level.getServer());
@@ -117,9 +118,9 @@ public final class VillagerConversion {
         Townsperson person = new Townsperson(UUID.randomUUID(), null);
         person.profession = p.duty() != null ? p.duty()
                 : Workplaces.INSTANCE.fromVillager(p.profession()).orElse(null);
-        if (town != null) town.settlement.people.add(person);
         if (outlier) {
             person.ownsBedroom = false; // lodges at their post: no bedroom taken in town, none freed when they go
+            person.post = p.pos().asLong();
             ExileCommons.LOG.info("A villager at {} keeps its post, on the books of {}", p.pos().toShortString(),
                     town == null ? "no town" : town.settlement.name);
         } else {
@@ -131,14 +132,17 @@ public final class VillagerConversion {
         TownspersonEntity e = CommonsRegistries.TOWNSPERSON.get().create(level);
         if (e != null) {
             e.setUUID(person.id);
-            e.setHome(outlier ? p.pos() : town.center);
+            if (outlier) e.keepPost(p.pos());
+            else e.setHome(town.center);
             e.setOutfit(person.profession);
             e.setVillage(town == null || town.village.isEmpty() ? p.village() : town.village);
             if (town != null) e.setSpecies(TownFolk.species(level.getServer(), town, person));
             e.moveTo(p.pos().getX() + 0.5, p.pos().getY(), p.pos().getZ() + 0.5, p.yaw(), 0F);
         }
         boolean placed = e != null && level.addFreshEntity(e);
-        if (!placed && town != null) person.spawnPending = true; // DailyTick places them at the centre
+        if (!placed) person.spawnPending = true; // DailyTick places them at the centre, or a post keeper at their post
+        if (town != null) town.settlement.people.add(person);
+        else PostKeepers.hold(level, person); // on the books of the dimension's first town when it is founded (#2746)
         data.setDirty();
         return town;
     }

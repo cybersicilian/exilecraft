@@ -39,6 +39,11 @@ public final class Townsperson {
     public long grownOn;
     /** False while they share someone else's bedroom (a child at home); leaving or dying frees no room then. */
     public boolean ownsBedroom = true;
+    /**
+     * Where they keep their post away from town (a packed block position), or null for townsfolk who live in town: a
+     * tavern's keeper or a camp's villager on the books of the nearest town (#2744, #2746).
+     */
+    public Long post;
     /** The station they were hired to work from a Command Post, or null. */
     public Employment employment;
 
