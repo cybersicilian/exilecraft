@@ -54,7 +54,8 @@ public class WorkpieceRenderer implements BlockEntityRenderer<WorkpieceBlockEnti
         if (piece.isEmpty() || level == null) {
             return;
         }
-        int lit = Heat.of(piece, level.getGameTime()) >= WorkpieceBlock.GLOW_AT ? LightTexture.FULL_BRIGHT : light;
+        double temp = Heat.of(piece, level.getGameTime());
+        int lit = temp >= WorkpieceBlock.GLOW_AT ? LightTexture.FULL_BRIGHT : light;
         Work work = piece.get(Forge.WORK.get());
         ItemStack shown = entity.shown();
         ItemRenderer items = Minecraft.getInstance().getItemRenderer();
@@ -85,6 +86,7 @@ public class WorkpieceRenderer implements BlockEntityRenderer<WorkpieceBlockEnti
         items.renderStatic(piece.copyWithCount(1), ItemDisplayContext.FIXED, lit, overlay, pose, buffers, level, 0);
         pose.popPose();
 
+        HeatGlow.anvil(facing, draw.metal(), temp, TOP + 0.001F, pose, buffers);   // the heat's colour (#300)
         burrs(facing, draw, model.getParticleIcon(), pose, buffers, lit, overlay);
         VertexConsumer lines = buffers.getBuffer(RenderType.lines());
         PixelCells.outline(facing, draw.piece(), TOP, pose, lines);

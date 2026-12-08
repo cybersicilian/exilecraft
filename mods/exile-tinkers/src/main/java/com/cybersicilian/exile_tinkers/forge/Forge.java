@@ -89,6 +89,7 @@ public final class Forge {
         NeoForge.EVENT_BUS.addListener(Forge::addReloadListener);
         NeoForge.EVENT_BUS.register(ForgeEvents.class);
         NeoForge.EVENT_BUS.register(HammerHits.class);
+        NeoForge.EVENT_BUS.register(HotMetal.class);   // hot metal dropped in a bath quenches (#300)
         NeoForge.EVENT_BUS.register(ForgedTools.class);
     }
 
