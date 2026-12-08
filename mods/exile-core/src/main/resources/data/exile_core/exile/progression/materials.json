@@ -3141,11 +3141,6 @@
       "change": "hide"
     },
     {
-      "id": "chemlib:neptunium",
-      "act": 0,
-      "change": "hide"
-    },
-    {
       "id": "chemlib:nickel",
       "act": 7,
       "change": "hide"

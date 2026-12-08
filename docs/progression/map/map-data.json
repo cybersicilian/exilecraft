@@ -1505,6 +1505,30 @@
    "status": "open: needs its verb"
   },
   {
+   "material": "Thorium",
+   "act": 8,
+   "acts": "8",
+   "role": "Breeding fuel: thorium-232 bred to uranium-233 beside uranium in a rod (the RBMK's ThMEU rod, its safer plateau; PUREX gives the thorium back, #2526). Not fission fuel itself, which is uranium's",
+   "where": "machine",
+   "status": "open: no thorium road (New Age's ore was cut); Ian's call, #2782"
+  },
+  {
+   "material": "Beryllium",
+   "act": 8,
+   "acts": "8-9",
+   "role": "Neutron reflector: it sends neutrons back into a core (the RBMK's reflector columns) and is the (alpha, n) target of the Ra-Be and Po-Be source rods that start a cold core or a pile (#2525, #2526). Its isolation from beryl is Act 9 (materials.csv)",
+   "where": "machine",
+   "status": "open: the reflector and sources need it at Act 8, before beryl is isolated; #2782"
+  },
+  {
+   "material": "Zirconium",
+   "act": 8,
+   "acts": "8",
+   "role": "Cladding: the tube that stands between fuel and water, transparent to neutrons (fuel rods). Not lead's shielding or steel's casing",
+   "where": "machine",
+   "status": "designed: no recipe takes it and no road makes it from zircon yet; #2782"
+  },
+  {
    "material": "Duratium",
    "act": 8,
    "acts": "8",
@@ -32764,9 +32788,9 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25341,
+   "rows": 25352,
    "byChange": {
-    "keep": 11953,
+    "keep": 11964,
     "loot": 532,
     "cut": 5833,
     "hide": 2421,
@@ -32832,7 +32856,7 @@
     },
     "8": {
      "loot": 26,
-     "keep": 493,
+     "keep": 504,
      "recipe": 54,
      "gate": 156,
      "hide": 150,
@@ -33215,7 +33239,7 @@
      "5": 4
     },
     "nuclear": {
-     "8": 25
+     "8": 36
     },
     "pastimes": {
      "0": 18,

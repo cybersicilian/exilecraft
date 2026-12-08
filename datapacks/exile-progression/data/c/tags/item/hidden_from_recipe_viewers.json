@@ -11030,10 +11030,6 @@
       "required": false
     },
     {
-      "id": "chemlib:neptunium",
-      "required": false
-    },
-    {
       "id": "chemlib:nickel",
       "required": false
     },
