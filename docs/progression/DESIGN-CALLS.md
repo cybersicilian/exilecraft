@@ -9192,3 +9192,36 @@ Agent defaults, 2026-12-08 (follow-up of #2525 and #2526; `mods/hbm-ntm` `rbmk/s
    bred, and goes back in to finish.
 5. **PUREX:** breeders are not reprocessed (they come out as fuel); a spent HEU-233 rod gives 2 uranium and 2 waste.
    HEU-233 stats are after upstream (reactivity 27.5, heat 1.25, melts 2,865 °C), not checked line by line.
+
+## Fittings for the waiting trades (#2755)
+
+Agent defaults, 2026-12-08 (follow-up of #2749; `role/growth/Fittings`, `role/work/TradeStations`, `work_goals/*.json`).
+A fitting only helps when the station it raises is a Core `Workable` that trains the skill its goal's `place` names
+(`TradeStations.scan` matches `CoreWork.stationSkill`); a station that trains nothing, or another skill, stands idle while
+the trade keeps its daily figure. The Workables today train smithing (vise, drawing bench, blast furnace), cooking (prep
+table, cook's table), construction and engineering (grid benches), arcana, chemistry (Chemist's bench, which needs a
+lab room), logging, mining and archery; kilns and the stone saw train nothing. So none of the five gets a fitting yet,
+and no `work_goals` file is added. Room was checked against `Fittings.place`'s rule (a station beside the work spot and
+two crates beside it) on each trade's converted blueprints, so the follow-ups know where a station would go:
+
+1. **Tailor (tailoring): no fitting, waits for #2135's hand loom.** The textile room's hub is Chipped's loom table,
+   which the textile hub's courier works (#2676, #2740, #2747); it is no `Workable`, and a fitting needs one block a
+   tradesperson strokes from crates. The hand loom (#2135, tier 1) is that block: when it lands as a `Workable` training
+   tailoring, the fitting is the loom, wool in, cloth or a banner ordered. Room: 3 of 6 (Byzantine dressmaker, Norman
+   and Seljuk weavers); the Byzantine silk farm and Indian weaver house are boxed in, the Inuit tannery has no work spot.
+2. **Dyer (dyeing): no fitting, shares the tailor's room.** Dyeing has no verb yet (#1821); dye at a vat pays
+   Tailoring, and the textile hub's dye road (#2740, #2747) is the real work, a room's process, not a one-block station.
+   The dyer's POI is the tailor's, so when #2135 lands the dyer's goal should name the loom or the dye-vat tier with
+   place `tailoring`, not a station of its own. Room: 1 of 1 (Indian painter house).
+3. **Cleric (alchemy): no fitting, waits for #2134.** The Alchemy bench's apothecary is a room (cauldrons, racks,
+   shelves) and the bench is no `Workable`; the Arcana bench is magic's grid, not a cleric's flasks, so it is not used as
+   a stand-in. Room: 1 of 18 (the Norman abbey); 16 cleric buildings mark no work spot and the Byzantine presbytery is
+   boxed in, so the apothecary follow-up also needs work spots marked in `tools/millenaire/trades.json` `work_spots`.
+4. **Glassblower (pottery): no fitting, no station planned.** Kilns fire and train nothing, a pit or built kiln is a
+   multiblock that cannot stand as one fitting, and no ladder in docs/crafting-stations.md makes glass. Its POI is
+   Chipped's glassblower table, a menu bench kept by rule 4. It keeps the figure until a glass station exists (an
+   issue to open). Room: 1 of 1 (Norman glassblower).
+5. **Brewer (fermentation): no fitting, no station planned.** The real work is the cellar's Brewin' kegs and Vinery
+   barrels, which the larder's courier already carries out (#2731); a keg is no `Workable` and fermentation has no verb
+   yet (#1821). A keg `Workable` training fermentation (loads from the in crate, waits, takes the brew to the out crate)
+   would make the fitting the keg itself, grain in. Room: 2 of 2 (Japanese sake brewery, Norman large orchard).
