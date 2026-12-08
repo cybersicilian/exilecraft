@@ -1,0 +1,9 @@
+{
+  "_comment": "A hamlet on a town layout (#131 on the Millénaire layouts, #2508): role/growth/SettlementStructure; docs/worldgen.md § Settlements on the town layouts.",
+  "type": "exile_command:settlement",
+  "size": "hamlet",
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

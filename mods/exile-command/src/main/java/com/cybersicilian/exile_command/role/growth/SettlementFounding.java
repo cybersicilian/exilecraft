@@ -1,0 +1,105 @@
+package com.cybersicilian.exile_command.role.growth;
+
+import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.compat.CommonsTowns;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.npc.VillagerType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/**
+ * A settlement laid out at generation becomes a town the first time its start chunk loads (#131): Commons founds the
+ * town at the hall (or joins the town already within reach), {@link TownBuilds} records each first building as a
+ * finished site of its blueprint and the town's layout as the settlement's, so growth goes on from what stands
+ * ({@link TownGrowth}), and settlers come for its beds: one per bed up to its size's cap, the first ones taking the
+ * trades its buildings house, each starting at a bed (Commons places one it cannot set at the town's centre). Each
+ * start is founded once ({@link TownBuilds#found}). Without Commons nothing is founded and the buildings stand empty.
+ */
+@EventBusSubscriber(modid = ExileCommand.MODID)
+public final class SettlementFounding {
+    /** Starts found in loaded chunks, waiting for the server thread. */
+    private record Waiting(ResourceKey<Level> dimension, long chunk, StructureStart start) {
+    }
+
+    private static final Deque<Waiting> QUEUE = new ArrayDeque<>();
+    /** Starts founded per server tick, at most. */
+    static final int PER_TICK = 2;
+
+    private SettlementFounding() {
+    }
+
+    @SubscribeEvent
+    public static void onChunkLoad(ChunkEvent.Load e) {
+        if (e.getLevel().isClientSide() || !(e.getChunk() instanceof LevelChunk chunk) || !(e.getLevel() instanceof ServerLevel level)) return;
+        for (StructureStart start : chunk.getAllStarts().values()) {
+            if (!start.isValid() || start.getStructure().type() != Settlements.STRUCTURE.get()) continue;
+            synchronized (QUEUE) {
+                QUEUE.add(new Waiting(level.dimension(), chunk.getPos().toLong(), start));
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(ServerTickEvent.Post e) {
+        for (int i = 0; i < PER_TICK; i++) {
+            Waiting w;
+            synchronized (QUEUE) {
+                w = QUEUE.poll();
+            }
+            if (w == null) return;
+            ServerLevel level = e.getServer().getLevel(w.dimension());
+            if (level != null) found(level, w.chunk(), w.start());
+        }
+    }
+
+    /** Founds one settlement start as a town, once. */
+    static void found(ServerLevel level, long chunk, StructureStart start) {
+        TownBuilds book = TownBuilds.get(level);
+        if (!ModList.get().isLoaded("exile_commons") || !book.found(chunk)) return;
+        List<SettlementPiece> pieces = new ArrayList<>();
+        for (StructurePiece p : start.getPieces()) if (p instanceof SettlementPiece sp) pieces.add(sp);
+        if (pieces.isEmpty()) return;
+        SettlementPiece first = pieces.get(0);
+        BlockPos hall = first.middle();
+        UUID id = CommonsTowns.townFor(level, hall);
+        TownBuilds.Town town = book.town(id);
+        if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);
+        List<String> trades = new ArrayList<>();
+        List<BlockPos> beds = new ArrayList<>();
+        for (SettlementPiece p : pieces) {
+            Optional<Blueprint> bp = Blueprints.INSTANCE.get(p.blueprint);
+            Optional<Blueprint.Variant> v = bp.flatMap(b -> b.variant(p.variant));
+            if (v.isEmpty()) continue;
+            book.standing(town, bp.get(), v.get(), p.origin, p.rotation);
+            trades.addAll(bp.get().trades());
+            v.get().stage(0).ifPresent(st -> {
+                for (Blueprint.Point pt : st.points()) {
+                    if (pt.kind().equals("bed")) beds.add(StageSteps.place(p.origin, p.rotation, p.size, pt.pos()).above());
+                }
+            });
+        }
+        String village = BuiltInRegistries.VILLAGER_TYPE.getKey(VillagerType.byBiome(level.getBiome(hall))).getPath();
+        int settlers = Math.max(1, Math.min(first.settlement.settlers, Math.max(beds.size(), 1)));
+        for (int i = 0; i < settlers; i++) {
+            BlockPos at = beds.isEmpty() ? hall.above() : beds.get(i % beds.size());
+            CommonsTowns.settle(level, at, i < trades.size() ? trades.get(i) : null, village);
+        }
+    }
+}

@@ -2,7 +2,7 @@
 
 Ian, 2026-12-07: "let's also maybe have underground / cavern cities too?" Then, by card, the four calls below.
 
-Status: designed 2026-12-07; nothing built. Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
+Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts); the site scoring and deep peoples are still to do. Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
 overworld holdouts), [#2662](https://github.com/cybersicilian/exilecraft/issues/2662) (the Undergarden's towns),
 [#2663](https://github.com/cybersicilian/exilecraft/issues/2663) (the delve trade and the route-sellers).
 

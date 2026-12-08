@@ -73,6 +73,19 @@ public final class VillagerConversion {
         event.setCanceled(true);
     }
 
+    /**
+     * A settler for a settlement laid out at generation (#131): a townsperson of {@code profession} (a Commons
+     * profession id, or null for none yet) dressed as {@code village} ("plains", "desert", "snow"...), joining the town
+     * nearest {@code pos} next tick, as a converted villager does; one that cannot be set there starts at the centre.
+     */
+    public static void settle(ResourceKey<Level> dimension, BlockPos pos, String profession, String village) {
+        Pending p = new Pending(dimension, pos.immutable(), profession == null ? ResourceLocation.withDefaultNamespace("none") : null,
+                profession, 0F, village);
+        synchronized (QUEUE) {
+            QUEUE.add(p);
+        }
+    }
+
     public static void onServerTick(ServerTickEvent.Post event) {
         for (int i = 0; i < PER_TICK; i++) {
             Pending p;

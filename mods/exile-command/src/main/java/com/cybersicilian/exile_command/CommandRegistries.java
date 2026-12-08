@@ -78,5 +78,6 @@ public final class CommandRegistries {
         ITEMS.register(modBus);
         SOUNDS.register(modBus);
         ATTACHMENTS.register(modBus);
+        com.cybersicilian.exile_command.role.growth.Settlements.register(modBus); // settlements laid out at generation (#131)
     }
 }

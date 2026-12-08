@@ -29,6 +29,8 @@ import net.minecraft.server.level.ServerLevel;
  * {@code ModList} says Commons is loaded. Read-only: growth writes nothing into Commons.
  */
 public final class CommonsTowns {
+    private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
+
     private CommonsTowns() {}
 
     /**
@@ -87,6 +89,28 @@ public final class CommonsTowns {
         return SettlementData.get(level.getServer()).townAt(level, at)
                 .map(t -> SitePoints.of(level, t.settlement.id, SitePoints.WORK).stream().map(SitePoints.At::pos).toList())
                 .orElse(List.of());
+    }
+
+    /**
+     * The town a settlement laid out at generation belongs to (#131): the town already standing within a town's reach
+     * of {@code hall} (a steading beside a hamlet joins it), else a new one founded there, named by the place
+     * ({@code PlaceNamer}, as converted villages are). Its id.
+     */
+    public static UUID townFor(ServerLevel level, BlockPos hall) {
+        SettlementData data = SettlementData.get(level.getServer());
+        return data.nearest(level, hall, SettlementData.TOWN_RADIUS).map(t -> t.settlement.id).orElseGet(() -> {
+            List<String> taken = new ArrayList<>();
+            data.towns().forEach(t -> taken.add(t.settlement.name));
+            String name = com.cybersicilian.exile_commons.town.PlaceNamer.name(level, hall, taken);
+            LOG.info("Settlement founded at {}: the town of {}", hall.toShortString(), name);
+            return data.found(level, hall, name).settlement.id;
+        });
+    }
+
+    /** A settler of {@code profession} (null: none yet) dressed as {@code village}, joining the town nearest {@code at}. */
+    public static void settle(ServerLevel level, BlockPos at, String profession, String village) {
+        com.cybersicilian.exile_commons.world.VillagerConversion.settle(level.dimension(), at,
+                profession != null && DailyTick.professions.containsKey(profession) ? profession : null, village);
     }
 
     static VillageGrowth.Needs needs(Settlement s) {

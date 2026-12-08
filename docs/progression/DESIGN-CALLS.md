@@ -7682,6 +7682,16 @@ Agent defaults made while merging systems; each can be overturned.
    Mossback plans were the ones that quoted four-player figures, and now lead with solo. Default taken; Ian can still
    rule the other way.
 
+## Settlements on the town layouts (2026-12-07, Ian's ask and agent defaults, #131, #2508)
+
+Ian: "I'm not finding any settlements or anything?", then "Let's start building out all of this content on top of the Millenaire work". His world had 18 towns, all converted vanilla villages roughly 700 blocks apart; the 480 blocks to the nearest one was enough that he found none.
+
+1. **One builder, the Millénaire one (Ian).** Settlements are town layouts started at generation as Kinniken's villages start (hall, then first buildings), then grown by the town. #131's own house kit and climate sets are not built: the converted plans already give each climate its look (layouts are drawn by biome, #2535).
+2. **Sizes (agent default).** Options: (a) #131's steading/hamlet/hub as distinct builders; (b) one builder with a size. Applied: (b). A steading is one homestead (a start building with beds) and no hall; a hamlet is the hall and two start buildings; a hub is the hall, every start building and three core ones. Settlers at most 2, 5 and 10, never more than the beds.
+3. **Density (agent default).** #131's per-ring counts (Wake 8/2/0 and so on) predate the globe and would give about one settlement per 1,500 blocks, sparser than today. Applied: globe spreads of 320 blocks (steadings), 576 (hamlets, 10 chunks from a hub) and 1,440 (hubs, between 1,200 and 7,800 from the Foundry); a candidate is kept only on dry, fairly level land. Change the three `settlement_*` structure sets to retune.
+4. **Vanilla villages stay until ours are seen (agent default).** The code is unbuilt; switching vanilla villages off first could leave a world with no towns. #2698 switches them off after the boot check (#2697).
+5. **Ledger on the sign point (agent default).** Commons' Town Ledger stands on the hall's first Millénaire sign point; a hall with no sign point has none (Commons founds the town anyway).
+
 ## Millénaire towns: pack data, pack blocks, Peoples cultures (2026-12-07, Ian's calls and an agent default, #2508)
 
 1. **Converted plans are pack data (Ian).** `tools/millenaire/convert.py` writes into `datapacks/exile-world/data/exile_command/` by default (287 blueprints, 1,245 stages, 32 layouts; about 4.5 MB), where `role/growth/Blueprints` loads them; the data pack rides in the dev jar. His files are never committed, and neither is the name engine's text drawn from his namelists (it goes to `build/millenaire/`). Credit is in `pack/ROSTER.md` only.

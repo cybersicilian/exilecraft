@@ -97,6 +97,8 @@ public final class TownBuilds extends SavedData {
     }
 
     private final Map<UUID, Town> towns = new HashMap<>();
+    /** The settlement starts already founded as towns (their start chunks, {@code SettlementFounding}). */
+    private final Set<Long> founded = new HashSet<>();
 
     public static TownBuilds get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(TownBuilds::new, TownBuilds::load, null), NAME);
@@ -116,6 +118,30 @@ public final class TownBuilds extends SavedData {
         t.works.put(s.id, new Work(s.id, 0));
         setDirty();
         return s;
+    }
+
+    /**
+     * A building that stands already (a settlement's first buildings, laid at generation): a finished site at stage 0,
+     * tagged as {@code BuildWork.finish} tags a stage it raised.
+     */
+    public Site standing(Town t, Blueprint bp, Blueprint.Variant v, BlockPos origin, Rotation rotation) {
+        Site s = t.add(bp.id(), v.name(), origin, rotation);
+        s.complete = true;
+        s.tags.addAll(bp.tags());
+        s.tags.addAll(v.tags());
+        v.stage(0).ifPresent(st -> {
+            s.tags.addAll(st.tags());
+            s.tags.removeAll(st.clearTags());
+        });
+        setDirty();
+        return s;
+    }
+
+    /** Marks a settlement start founded; false when it was already. */
+    public boolean found(long start) {
+        boolean fresh = founded.add(start);
+        if (fresh) setDirty();
+        return fresh;
     }
 
     /** Starts the next stage of a finished site. */
@@ -163,11 +189,13 @@ public final class TownBuilds extends SavedData {
             list.add(c);
         });
         tag.put("towns", list);
+        tag.put("founded", new LongArrayTag(founded.stream().mapToLong(Long::longValue).toArray()));
         return tag;
     }
 
     private static TownBuilds load(CompoundTag tag, HolderLookup.Provider registries) {
         TownBuilds b = new TownBuilds();
+        for (long f : tag.getLongArray("founded")) b.founded.add(f);
         for (Tag tt : tag.getList("towns", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) tt;
             Town t = b.town(c.getUUID("id"));

@@ -1,0 +1,11 @@
+{
+  "_comment": "A cavern steading (#2661, docs/cavern-towns.md): role/growth/SettlementStructure with site cavern; a chamber on a cave floor in the deepslate (y -48 to -8, 40 blocks of rock over it) and a stair up to the ground (CavernPiece).",
+  "type": "exile_command:settlement",
+  "size": "steading",
+  "site": "cavern",
+  "min_radius": 1200,
+  "biomes": "#minecraft:is_overworld",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

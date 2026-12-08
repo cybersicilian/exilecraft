@@ -588,6 +588,45 @@ variety, generated names and discovery record as landmarks:
 **How we build pieces.** In code, from one kit of parts per climate set (`LandmarkKind` builders), so a style change
 is one edit. Each house type ships with a room-scanner game test.
 
+### Settlements on the town layouts
+
+**2026-12-07 (Ian: "start building out all of this content on top of the Millénaire work"; #131 on #2508).** The
+settlement builder is the Millénaire adaptation's, not a separate kit: a settlement is a town layout
+(`data/exile_command/command_town_layouts/`, 32 converted) started the way Kinniken's villages start, then grown by the
+town itself (`role/growth/TownGrowth`). In Exile Command, `role/growth/`:
+
+- **`SettlementStructure`** (`exile_command:settlement`, field `size`: steading, hamlet or hub; `culture`, default
+  settler; `min_radius`/`max_radius`; `act`, default 1). At the chunk's middle it draws a layout for the culture that
+  suits the biome (`Blueprints.layoutFor`) and gives up over ocean, river or beach.
+- **`TownPlan`** lays out the first buildings from ground heights alone: the layout's `centre` (its hall) at the
+  middle, then the `start` buildings, spiralling out from the hall with seeded gaps and facing it, never overlapping, on
+  ground that rises and falls no more than 5 and is dry; a building that finds no ground is left for growth. A
+  steading is one homestead (a start building with beds), a hamlet is the hall and two start buildings, a hub is the
+  hall, every start building and three core ones. No hall ground, no settlement.
+- **`SettlementPiece`**, one per building: cuts the earth over the floor, fills hollows under it, sets the first
+  stage's plan, and on the hall puts Commons' Town Ledger on Millénaire's first sign point.
+- **`SettlementFounding`**: when a start's chunk first loads, Commons founds the town at the hall, named by the place
+  (`PlaceNamer`), or the start joins a town already within reach. `TownBuilds` records each building as a finished
+  site of its blueprint and the town's layout as the settlement's, so growth carries on from there. Settlers come for
+  the beds (a steading 2, a hamlet 5, a hub 10 at most), the first taking the trades the buildings house
+  (`VillagerConversion.settle`).
+
+Placement (`datapacks/exile-world/data/exile_command/worldgen/structure_set/settlement_*.json`, globe spread):
+steadings on a 320-block grid, hamlets on 576 (kept 10 chunks from a hub), hubs on 1,440 between the Wake and the
+Outlands (1,200 to 7,800). Each candidate is kept only where it lands on dry, fairly level land, so the land is
+denser than the grid's empty cells suggest. Vanilla villages still generate and still become towns; they are switched
+off once these are seen in a world (#2698). The boot check is #2697; paths between settlements come next (#2699).
+
+**Cavern settlements (#2661, docs/cavern-towns.md).** The same structure with `"site": "cavern"` stands on a cave
+floor in the deepslate (`CavernPiece`): the first cave floor going down from y -8 to -48 with 40 blocks of rock over
+it, or, with no cave there, a depth the seed picks. Its buildings are planned on level ground at that floor; a
+chamber is cut round them (3 blocks of open floor round the footprints, 3 of air over the tallest, a cobbled deepslate
+floor, walls and roof sealed where water or lava would come in, lanterns round the edge), and a spiral stair round a
+polished deepslate post climbs from the chamber's west side to the ground, a lantern on top: the mouth. Cavern
+steadings stand from the Settling ring out on a 640-block grid, cavern hamlets from the Frontier out on 2,048; no
+overworld cavern hubs (the Undergarden's are #2662). Not yet: scoring water, a crossing and a delve-ruin for the site,
+and the deep peoples (both #2661).
+
 ### Settlement pattern
 
 Ian (2026-11-29): "primitive, almost-post-apocalyptic settlement patterns; though I'd like a few larger than others

@@ -1,0 +1,222 @@
+package com.cybersicilian.exile_command.role.growth;
+
+import com.cybersicilian.exile.rules.growth.VillageGrowth;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import java.util.SplittableRandom;
+import java.util.function.Function;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Rotation;
+
+/**
+ * Where a settlement's first buildings stand (#131 on the Millénaire layouts, #2508): Kinniken's village start, the
+ * hall at the middle and the layout's first buildings round it, worked out before a block is laid, from the ground's
+ * heights alone, so a structure start can plan it at generation. The hall (the layout's {@code centre} slot) stands at
+ * the origin when the settlement has one; a steading starts from its first homestead instead. Each other building
+ * spirals out from the hall over {@link Sites#ring} with a seeded stride, turned to face the hall ({@link Sites#facing}),
+ * kept {@link Sites#MARGIN} clear of the others, on ground that rises and falls no more than {@link Sites#MAX_LEVEL}
+ * and is not under water; its level is the footprint's median height, as town growth levels it ({@link Sites#level}).
+ * A building that finds no ground is left out: growth raises it later, where the town has room.
+ */
+public final class TownPlan {
+    /** How far from the hall a first building may stand, and how many spots one building tries. */
+    static final int REACH = 72, TRIES = 260;
+    /** Ground samples across a footprint, each way: the corners, the middle and the edges' midpoints. */
+    static final int SAMPLES = 3;
+
+    private TownPlan() {
+    }
+
+    /** The ground at generation: the first open block over the land, and whether water stands there. */
+    public interface Ground {
+        int surface(int x, int z);
+
+        boolean wet(int x, int z);
+    }
+
+    /** Level, dry ground whose first open block is at {@code y} everywhere: a cavern's floor, or a test's field. */
+    public static Ground flat(int y) {
+        return new Ground() {
+            @Override
+            public int surface(int x, int z) {
+                return y;
+            }
+
+            @Override
+            public boolean wet(int x, int z) {
+                return false;
+            }
+        };
+    }
+
+    /** One building laid out: its blueprint, variant, first stage, where its footprint starts and its turn. */
+    public record Lot(ResourceLocation blueprint, String variant, Blueprint.Stage stage, BlockPos origin, Rotation rotation,
+                      VillageGrowth.Tier tier) {
+        /** The middle of its footprint, on its floor. */
+        public BlockPos middle() {
+            int[] fp = StageSteps.footprint(stage.size(), rotation);
+            return new BlockPos(origin.getX() + fp[0] / 2, origin.getY() - stage.ground(), origin.getZ() + fp[1] / 2);
+        }
+
+        Sites.Rect rect() {
+            int[] fp = StageSteps.footprint(stage.size(), rotation);
+            return new Sites.Rect(origin.getX(), origin.getZ(), origin.getX() + fp[0], origin.getZ() + fp[1]);
+        }
+    }
+
+    /**
+     * The lots of a settlement of {@code size} laid out from {@code layout} round ({@code x}, {@code z}), keeping to
+     * stages of {@code act} or earlier; empty when its first building (the hall, or a steading's homestead) finds no
+     * ground, so the start gives up there.
+     */
+    public static List<Lot> plan(Blueprints.Layout layout, Settlements.Size size, int x, int z, int act, long seed,
+                                 Function<String, Optional<Blueprint>> lookup, Ground ground) {
+        SplittableRandom rng = new SplittableRandom(seed);
+        List<VillageGrowth.Slot> chosen = choose(layout.growth(), size, rng, lookup);
+        if (chosen.isEmpty()) return List.of();
+        List<Lot> lots = new ArrayList<>();
+        int[] hall = {x, z};
+        for (VillageGrowth.Slot slot : chosen) {
+            Optional<Blueprint> bp = lookup.apply(slot.blueprint());
+            if (bp.isEmpty()) continue;
+            Optional<Lot> lot = lots.isEmpty()
+                    ? first(bp.get(), slot.tier(), x, z, act, rng, ground)
+                    : around(bp.get(), slot.tier(), hall, lots, act, rng, ground);
+            if (lot.isEmpty() && lots.isEmpty()) return List.of(); // nowhere for the hall: no settlement here
+            if (lot.isEmpty()) continue;
+            lots.add(lot.get());
+            if (lots.size() == 1) {
+                BlockPos m = lot.get().middle();
+                hall = new int[] {m.getX(), m.getZ()};
+            }
+        }
+        return List.copyOf(lots);
+    }
+
+    /**
+     * The slots a settlement of {@code size} starts with, in order: the hall first when it has one, then that many of
+     * the layout's {@code start} buildings and of its {@code core} ones, drawn without repeats. A steading takes one
+     * homestead, a start building with beds before one without, so somebody lives there.
+     */
+    static List<VillageGrowth.Slot> choose(VillageGrowth.Layout layout, Settlements.Size size, SplittableRandom rng,
+                                           Function<String, Optional<Blueprint>> lookup) {
+        List<VillageGrowth.Slot> out = new ArrayList<>();
+        List<VillageGrowth.Slot> starts = new ArrayList<>(), cores = new ArrayList<>();
+        for (VillageGrowth.Slot s : layout.slots()) {
+            if (layout.never().contains(s.blueprint())) continue;
+            switch (s.tier()) {
+                case CENTRE -> {
+                    if (size.hall && out.isEmpty()) out.add(s);
+                }
+                case START -> starts.add(s);
+                case CORE -> cores.add(s);
+                default -> {
+                }
+            }
+        }
+        if (size.hall && out.isEmpty()) return List.of(); // a layout with no hall cannot start a hamlet or hub
+        shuffle(starts, rng);
+        shuffle(cores, rng);
+        if (!size.hall) {
+            starts.sort((a, b) -> Boolean.compare(beds(b, lookup) > 0, beds(a, lookup) > 0)); // stable: the shuffle holds within each
+            if (!starts.isEmpty()) out.add(starts.get(0));
+            return out;
+        }
+        out.addAll(starts.subList(0, Math.min(size.starts, starts.size())));
+        out.addAll(cores.subList(0, Math.min(size.cores, cores.size())));
+        return out;
+    }
+
+    static int beds(VillageGrowth.Slot s, Function<String, Optional<Blueprint>> lookup) {
+        return lookup.apply(s.blueprint()).flatMap(b -> b.variants().stream().findFirst()).flatMap(v -> v.stage(0))
+                .map(Blueprint.Stage::beds).orElse(0);
+    }
+
+    /** The first building: centred on (x, z) as near as its ground allows, in any turn its draw gives it. */
+    static Optional<Lot> first(Blueprint bp, VillageGrowth.Tier tier, int x, int z, int act, SplittableRandom rng, Ground ground) {
+        Optional<Blueprint.Variant> v = variant(bp, act, rng);
+        if (v.isEmpty()) return Optional.empty();
+        Blueprint.Stage st = v.get().stage(0).orElseThrow();
+        Rotation r = Rotation.values()[rng.nextInt(4)];
+        int[] fp = StageSteps.footprint(st.size(), r);
+        for (int ring = 0; ring <= 4; ring++) {
+            for (int[] at : Sites.ring(x - fp[0] / 2, z - fp[1] / 2, ring * Sites.STRIDE * 2)) {
+                Sites.Rect rect = new Sites.Rect(at[0], at[1], at[0] + fp[0], at[1] + fp[1]);
+                Optional<Integer> y = level(rect, ground);
+                if (y.isPresent()) return Optional.of(new Lot(bp.id(), v.get().name(), st, new BlockPos(at[0], y.get() + st.ground(), at[1]), r, tier));
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** A further building: spiralling out from the hall with a seeded start angle, facing it, clear of the others. */
+    static Optional<Lot> around(Blueprint bp, VillageGrowth.Tier tier, int[] hall, List<Lot> placed, int act, SplittableRandom rng,
+                                Ground ground) {
+        Optional<Blueprint.Variant> v = variant(bp, act, rng);
+        if (v.isEmpty()) return Optional.empty();
+        Blueprint.Stage st = v.get().stage(0).orElseThrow();
+        List<Sites.Rect> taken = new ArrayList<>();
+        for (Lot l : placed) taken.add(l.rect());
+        int tries = 0;
+        int startRing = 2 + rng.nextInt(3); // irregular gaps: not every building hugs the one before
+        for (int ring = startRing; ring * Sites.STRIDE <= REACH && tries < TRIES; ring++) {
+            List<int[]> spots = Sites.ring(hall[0], hall[1], ring * Sites.STRIDE);
+            int turn = rng.nextInt(Math.max(1, spots.size()));
+            for (int i = 0; i < spots.size() && tries < TRIES; i++, tries++) {
+                int[] at = spots.get((i + turn) % spots.size());
+                BlockPos hallPos = new BlockPos(hall[0], 0, hall[1]);
+                for (Rotation r : Sites.facing(at, hallPos, v.get().orientation())) {
+                    int[] fp = StageSteps.footprint(st.size(), r);
+                    Sites.Rect rect = new Sites.Rect(at[0], at[1], at[0] + fp[0], at[1] + fp[1]);
+                    if (taken.stream().anyMatch(t -> t.overlaps(rect, Sites.MARGIN + 1))) continue;
+                    Optional<Integer> y = level(rect, ground);
+                    if (y.isPresent()) return Optional.of(new Lot(bp.id(), v.get().name(), st, new BlockPos(at[0], y.get() + st.ground(), at[1]), r, tier));
+                    break; // the ground here suits no turn better than the first: move on
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** One of the blueprint's variants whose first stage is of {@code act} or earlier, drawn by the seed. */
+    static Optional<Blueprint.Variant> variant(Blueprint bp, int act, SplittableRandom rng) {
+        List<Blueprint.Variant> ok = new ArrayList<>();
+        for (Blueprint.Variant v : bp.variants()) if (v.stage(0).filter(s -> s.act() <= act).isPresent()) ok.add(v);
+        return ok.isEmpty() ? Optional.empty() : Optional.of(ok.get(rng.nextInt(ok.size())));
+    }
+
+    /**
+     * The level a footprint is built at from {@link #SAMPLES} x {@link #SAMPLES} samples of the ground: their median,
+     * or empty when they rise and fall more than {@link Sites#MAX_LEVEL} or any stands in water.
+     */
+    static Optional<Integer> level(Sites.Rect r, Ground ground) {
+        int[] heights = new int[SAMPLES * SAMPLES];
+        int n = 0, lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+        for (int i = 0; i < SAMPLES; i++) {
+            int x = r.x0() + (r.x1() - 1 - r.x0()) * i / (SAMPLES - 1);
+            for (int j = 0; j < SAMPLES; j++) {
+                int z = r.z0() + (r.z1() - 1 - r.z0()) * j / (SAMPLES - 1);
+                if (ground.wet(x, z)) return Optional.empty();
+                int y = ground.surface(x, z);
+                lo = Math.min(lo, y);
+                hi = Math.max(hi, y);
+                if (hi - lo > Sites.MAX_LEVEL) return Optional.empty();
+                heights[n++] = y;
+            }
+        }
+        Arrays.sort(heights, 0, n);
+        return Optional.of(heights[n / 2]);
+    }
+
+    static <T> void shuffle(List<T> list, SplittableRandom rng) {
+        for (int i = list.size() - 1; i > 0; i--) {
+            int j = rng.nextInt(i + 1);
+            T t = list.get(i);
+            list.set(i, list.get(j));
+            list.set(j, t);
+        }
+    }
+}
