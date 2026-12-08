@@ -63,7 +63,7 @@ This is the detailed roster behind the spine's ladder; the spine diagram stays t
 | 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart (Deeper and Darker's Heart of the Deep, renamed; it also lights the Otherside portal) | Echo resonators: enchanting and Ars tier; the Otherside, the Warden's realm (#328) |
 | 7 | The Wither, reworked | Nether fortress altar | Nether Star | AE2 and Oritech power |
 | 8 | The Ender Dragon, reworked | The End | Seal Shard | Hardmode: the Second Starfall begins |
-| 9 | Second wave (later): three war engines of the old artificer order: the Siege Loom, the Cannon Walker and the Drill Abbot | Woken by the Second Starfall, each called at its buried hangar | One core each: Loom Core, Walker Core, Abbot Core | Late tech, the CelesTech space tier |
+| 9 | Second wave (later): three war engines of the old artificer order: the Sapper Leviathan, the Crane Foreman and the Iron Harrier | Woken by the Second Starfall, each called at its buried hangar | One core each: Leviathan Core, Foreman Core, Harrier Core | Late tech, the CelesTech space tier |
 | 10 | The Hollow Star | In the Dark Realm, opened by the four Reach keys | None: the end of the pack | The ending |
 | 11 | Afterlight (optional): three Echoes of the fallen stars, then the Archon, the artificer who sealed the pods | Echoes in the emptied Dark Realm; the Archon in the twelfth cryopod, sealed under the Wake Hall floor until the Hollow Star falls | Echo Cores; the Archon's Key | The Starforge (top Tinkers tier) and the Recurrence |
 | 12 | The Recurrence (boss rush) | The Wake Hall's pods, set with the Archon's Key: every boss in ladder order, back to back | None: a trophy | Recall: step back into your cryopod at will |
