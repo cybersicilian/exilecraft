@@ -144,9 +144,9 @@ final class CavernRooms {
         if (!w.grounded) return false;   // planned, waiting on the stores for its dressing (#2791)
         CavernKitPiece.Cut cut = t.kit.get(t.cuttingAt);
         if (!level.isLoaded(cut.bay().at(0, 0, 0))) return false;
+        townsBeds(level, cut);   // from the first pass, before any bed is laid: never a home while it is dug (#2794)
         int before = w.cursor, out = w.outstanding.size();
         if (BuildWork.advance(level, w, cut.steps(level.dimension().location().toString()))) {
-            townsBeds(level, cut);
             t.kit.set(t.cuttingAt, cut.whole());
             t.cutting = null;
             t.cuttingAt = -1;
@@ -156,8 +156,9 @@ final class CavernRooms {
     }
 
     /**
-     * Marks a finished room's beds as the town's (#2789), as the beds it was generated with are: lettable as bunks and
-     * never a player's home ({@link OthersBeds#townMade}).
+     * Marks a room's beds as the town's (#2789), as the beds it was generated with are: lettable as bunks and never a
+     * player's home ({@link OthersBeds#townMade}). The mark is by place, so it is set on every pass of the digging from
+     * its first (#2794), before the bed stands; it is kept once set, so a later pass costs a map lookup.
      */
     static void townsBeds(ServerLevel level, CavernKitPiece.Cut cut) {
         for (CavernKitPlan.Cell bed : cut.bay().beds()) OthersBeds.townMade(level, cut.bay().at(bed));

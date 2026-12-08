@@ -289,8 +289,8 @@ Three things, each built from what towns already have:
   doorways choked with rubble, the chamber's paving. The founding settles no one in it (`CavernRooms.homes` skips it),
   and growth reopens it before it digs (`CavernRooms.reopening`); the builders take the rubble down and lay the room
   whole, and the town's record of it is marked whole (`Cut.whole`).
-  A room growth dug or reopened is the town's once it is finished, as a generated one is ([#2789](https://github.com/cybersicilian/exilecraft/issues/2789);
-  not compiled): its beds are marked as the town's (`CavernRooms.townsBeds`, Core `OthersBeds.townMade`), so the
+  A room growth dug or reopened is the town's from the first pass of its digging, as a generated one is ([#2789](https://github.com/cybersicilian/exilecraft/issues/2789),
+  [#2794](https://github.com/cybersicilian/exilecraft/issues/2794); not compiled): its bed places are marked as the town's (`CavernRooms.townsBeds`, Core `OthersBeds.townMade`), so the
   bunkhouse lets them and no player makes a home of them. The bunkhouse lets the room you stand in only when it is the
   town's (`Leases.townsOwn`: a bed the world or the town laid, or a lived-in building); standing in a bedded room that
   is a player's, anyone's, nothing is let. A room a tenant or a sleeping townsperson holds is not free, as before.

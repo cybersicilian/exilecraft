@@ -258,6 +258,38 @@ public final class CavernKitGameTest {
         }
     }
 
+    /** #2794: a bay being dug is the town's from its first pass, so a bed laid in it before the cut ends is never a home. */
+    @GameTest(template = "field", timeoutTicks = 40)
+    public static void aBedInARoomStillBeingDugIsNeverAHome(GameTestHelper h) {
+        BlockPos o = h.absolutePos(BlockPos.ZERO);
+        for (int x = 2; x <= 10; x++) for (int y = 0; y <= 6; y++) for (int z = 1; z <= 8; z++) h.setBlock(x, y, z, Blocks.STONE);
+        CavernKitPlan.Bay bay = new CavernKitPlan.Bay(CavernKitPlan.Part.ROOMS, o.getX() + 6, o.getZ() + 8, Direction.NORTH, o.getY() + 2, false, false, 0);
+        CavernKitPiece piece = new CavernKitPiece(bay, DeepPeoples.GRAVEN, Blocks.STONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState());
+        TownBuilds.Town t = new TownBuilds.Town();
+        t.kit.add(piece.cut());
+        t.cuttingAt = 0;
+        t.cutting = new TownBuilds.Work("kit", 0);
+        t.cutting.grounded = true;   // the stores could dress it (#2791)
+        CavernRooms.work(h.getLevel(), t);
+        BoundingBox around = bay.box().inflatedBy(2);
+        List<BlockPos> spots = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(around.minX(), around.minY(), around.minZ(), around.maxX(), around.maxY(), around.maxZ())) spots.add(p.immutable());
+        piece.lay(h.getLevel(), around);   // the builders have got as far as the bed; the cut is not done
+        BlockPos in = bay.at(0, -3, 0), bed = bay.at(bay.beds().get(0));
+        HouseScan.House house = HouseScan.scan(new LevelBlockGrid(h.getLevel()), new Pos(in.getX(), in.getY(), in.getZ()), RoomScan.DEFAULT_MAX_VOLUME);
+        ServerPlayer delver = MockPlayers.join(h, "delver");
+        try {
+            h.assertTrue(t.cutting != null, "the room's digging finished in one pass");
+            h.assertTrue(house.valid(), "the half-dug room is not a room");
+            h.assertTrue(Leases.townsOwn(h.getLevel(), bed, house), "a bed in a room still being dug is not the town's");
+            h.assertTrue(Leases.someoneElses(delver, h.getLevel(), bed, house), "a player could make a home of a room still being dug");
+            h.succeed();
+        } finally {
+            com.cybersicilian.exile_command.role.PlanBook.get(h.getLevel()).unplan(spots);   // the pass's plans, left for no builder
+            MockPlayers.leave(delver);
+        }
+    }
+
     @GameTest(template = "field", timeoutTicks = 20)
     public static void aGrowingHubDigsItsNextRoomBayIntoAFreeFaceOfItsHall(GameTestHelper h) {
         HubHollow hall = new HubHollow(0, 40, 0, 12345L);
