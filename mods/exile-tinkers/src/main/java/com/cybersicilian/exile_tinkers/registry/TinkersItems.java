@@ -13,6 +13,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import slimeknights.tconstruct.library.tools.definition.ToolDefinition;
 import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
+import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.item.ModifiableItem;
 
 /**
@@ -62,7 +63,7 @@ public final class TinkersItems {
     public static final DeferredItem<ModifiableItem> SCREWDRIVER = tool("screwdriver");
     public static final DeferredItem<ModifiableItem> SOFT_MALLET = tool("soft_mallet");
 
-    public static final List<DeferredItem<? extends ModifiableItem>> TOOLS = List.of(SPEAR, WARHAMMER, SLING, QUARTERSTAFF,
+    public static final List<DeferredItem<? extends IModifiable>> TOOLS = List.<DeferredItem<? extends IModifiable>>of(SPEAR, WARHAMMER, SLING, QUARTERSTAFF,
             MACE, THROWING_KNIFE, CHAKRAM, WHIP, BRASS_HORN, LUTE, SAW, FILE, WIRE_CUTTERS, CHISEL, SCREWDRIVER, SOFT_MALLET,
             FLAIL, REPEATER);
 

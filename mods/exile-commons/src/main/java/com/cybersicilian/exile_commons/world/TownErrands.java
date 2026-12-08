@@ -63,7 +63,7 @@ final class TownErrands {
             @Override
             public boolean canHandIn(ServerPlayer player, Ask ask) {
                 return switch (ask.kind()) {
-                    case DELIVERY, ERRAND -> held(player, ask.want()) >= ask.remaining();
+                    case DELIVERY, ERRAND -> TownErrands.held(player, ask.want()) >= ask.remaining();
                     case HUNT, CLEAR -> Errands.get(player.server).progress(Characters.id(player), ask.id()) >= ask.amount();
                     default -> false;
                 };
@@ -159,12 +159,12 @@ final class TownErrands {
                         p.purse, today, tags, regard, stars);
             }
             if (out.isEmpty() || book.met(who, out.get().ask().id())) continue;
-            Errand e = out.get();
-            if (e.stars() >= Errand.LEAD_STARS) {
-                e = e.withLead(Places.lead(player.server, s.id, town.get().dimension, town.get().center).orElse(null));
+            Errand job = out.get();
+            if (job.stars() >= Errand.LEAD_STARS) {
+                job = job.withLead(Places.lead(player.server, s.id, town.get().dimension, town.get().center).orElse(null));
             }
-            int done = book.progress(who, e.ask().id());   // a hunt's heads or a clear so far
-            return Optional.of(done == 0 ? e : e.withDone(done));
+            int done = book.progress(who, job.ask().id());   // a hunt's heads or a clear so far
+            return Optional.of(done == 0 ? job : job.withDone(done));
         }
         return Optional.empty();
     }
