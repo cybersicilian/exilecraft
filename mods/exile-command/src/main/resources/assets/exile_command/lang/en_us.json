@@ -270,5 +270,7 @@
   "exile_command.walk.yes": "Follow me. %s, %s blocks. The slip has it too.",
   "exile_command.walk.busy": "I'm walking someone else down.",
   "exile_command.walk.stopped": "Right. I'll head home.",
-  "exile_command.walk.none": "I'm not walking you anywhere."
+  "exile_command.walk.none": "I'm not walking you anywhere.",
+  "exile_command.way.hub_lift": "Down the hub's lift to the seam",
+  "exile_command.ledger.lift": "Lift to the seam: %s blocks down. Board at %s, %s; use its pulley once to hang the car."
 }

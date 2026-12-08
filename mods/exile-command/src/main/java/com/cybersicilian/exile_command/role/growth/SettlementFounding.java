@@ -77,13 +77,14 @@ public final class SettlementFounding {
         TownBuilds book = TownBuilds.get(level);
         if (!ModList.get().isLoaded("exile_commons") || !book.found(chunk)) return;
         List<SettlementPiece> pieces = new ArrayList<>();
-        CavernPiece mouth = null, chamber = null;
+        CavernPiece mouth = null, chamber = null, lift = null;
         List<BlockPos> lamps = new ArrayList<>();
         for (StructurePiece p : start.getPieces()) {
             if (p instanceof SettlementPiece sp) pieces.add(sp);
             else if (p instanceof CavernPiece cp) {
                 if (cp.kind == CavernPiece.Kind.MOUTH) mouth = cp;
                 else if (cp.kind == CavernPiece.Kind.CHAMBER) chamber = cp;
+                else if (cp.kind == CavernPiece.Kind.LIFT) lift = cp;
                 lamps.addAll(cp.lamps());
             }
         }
@@ -95,6 +96,11 @@ public final class SettlementFounding {
         if (id.isEmpty()) return;
         TownBuilds.Town town = book.town(id.get());
         if (mouth != null) town.mouth = mouth.gate();
+        if (lift != null) {   // a hub's lift to the seam (#2757): where you board it, and how far it drops
+            int[] at = lift.lift().landing();
+            town.lift = new BlockPos(at[0], at[1], at[2]);
+            town.liftDrop = lift.lift().drop();
+        }
         if (chamber != null) {
             town.cavernSite = chamber.marks;
             town.sunScale = chamber.sunScale;

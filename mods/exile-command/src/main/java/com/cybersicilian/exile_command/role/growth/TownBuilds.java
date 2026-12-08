@@ -86,6 +86,9 @@ public final class TownBuilds extends SavedData {
         /** A cavern town's lamps (their light blocks) and how many surface blocks one here stands under; #2662, {@link LampDay}. */
         public final List<BlockPos> lamps = new ArrayList<>();
         public int sunScale = 1;
+        /** A hub's lift to the seam (#2757, {@link HubLift}): the spot outside its gate at the hall, and its drop; null without. */
+        @Nullable public BlockPos lift;
+        public int liftDrop;
         public final VillageGrowth.State growth = new VillageGrowth.State();
         public final Map<String, Site> sites = new LinkedHashMap<>();
         public final Map<String, Work> works = new LinkedHashMap<>();
@@ -169,6 +172,10 @@ public final class TownBuilds extends SavedData {
             if (t.size != null) c.putString("size", t.size.getSerializedName());
             if (t.mouth != null) c.putLong("mouth", t.mouth.asLong());
             if (t.cavernSite != 0) c.putInt("cavern_site", t.cavernSite);
+            if (t.lift != null) {
+                c.putLong("lift", t.lift.asLong());
+                c.putInt("lift_drop", t.liftDrop);
+            }
             if (!t.lamps.isEmpty()) {
                 c.put("lamps", new LongArrayTag(t.lamps.stream().mapToLong(BlockPos::asLong).toArray()));
                 c.putInt("sun_scale", t.sunScale);
@@ -219,6 +226,8 @@ public final class TownBuilds extends SavedData {
             for (Settlements.Size sz : Settlements.Size.values()) if (sz.getSerializedName().equals(c.getString("size"))) t.size = sz;
             if (c.contains("mouth")) t.mouth = BlockPos.of(c.getLong("mouth"));
             t.cavernSite = c.getInt("cavern_site");
+            if (c.contains("lift")) t.lift = BlockPos.of(c.getLong("lift"));
+            t.liftDrop = c.getInt("lift_drop");
             for (long l : c.getLongArray("lamps")) t.lamps.add(BlockPos.of(l));
             t.sunScale = Math.max(1, c.getInt("sun_scale"));
             t.nextId = c.getInt("next");

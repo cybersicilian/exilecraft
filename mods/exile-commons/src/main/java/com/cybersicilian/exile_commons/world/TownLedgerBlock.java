@@ -29,6 +29,12 @@ import net.minecraft.world.phys.BlockHitResult;
 public final class TownLedgerBlock extends FacingEntityBlock implements Part.Parted {
     public static final com.mojang.serialization.MapCodec<TownLedgerBlock> CODEC = simpleCodec(TownLedgerBlock::new);
     public static final int DRAWER = 0, PAGE = 1;
+    /**
+     * More lines for the town's page from other mods, each for a town it knows something of (a hub's lift to the seam,
+     * Exile Command, #2757), added after the town's own lines.
+     */
+    public static final List<java.util.function.BiFunction<ServerLevel, SettlementData.Town, java.util.Optional<Component>>> LINES =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
     private static final List<Part> PARTS = List.of(Part.of("drawer", 3, 3, 0.5, 13, 8, 3));
 
     public TownLedgerBlock(Properties properties) {
@@ -77,6 +83,7 @@ public final class TownLedgerBlock extends FacingEntityBlock implements Part.Par
                 int below = town.below();
                 if (below > 0) page.add(Component.translatable("command.exile_commons.info.below", below,
                         town.gate().getX(), town.gate().getZ()));
+                for (var line : LINES) line.apply(serverLevel, town).ifPresent(page::add);
                 if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.read(sp, page);
             }, () -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos, Why.PLACE); });
         }

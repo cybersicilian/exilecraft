@@ -55,6 +55,7 @@ public final class ExileCommand {
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
             com.cybersicilian.exile_command.compat.CavernStaples.install();
             com.cybersicilian.exile_command.compat.DelveGuides.install();
+            com.cybersicilian.exile_command.compat.HubLifts.install();   // a hub's lift to the seam (#2757)
         }
         // A worker's current work goal on its look-at card (#2517), through Core's LookLines.
         if (net.neoforged.fml.ModList.get().isLoaded("exile_core")) com.cybersicilian.exile_command.compat.CoreLook.register();

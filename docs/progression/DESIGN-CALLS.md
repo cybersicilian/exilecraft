@@ -8706,3 +8706,23 @@ Defaults for the first slice of the HBM's Nuclear Tech port (`mods/hbm-ntm`, mod
    unskilled cue). Refuelling pays 4 Engineering XP, a control 1; building pays per Core's machine XP table.
 10. **Recipes are plain crafting** with common tags (steel, lead, boron, graphite, beryllium, thorium, radium,
     polonium); MOX needs ChemLib's plutonium (`mod_loaded`). Draft, rule 10.
+
+## Cavern hub chain lift (2026-12-08, agent defaults, docs/cavern-towns.md, #2757)
+
+1. **Create's elevator, not a block of ours.** The issue asked to reuse a lift mechanism. The hub's lift is Create's
+   own elevator pulley, cabin (glued with Create's super glue), redstone contacts (one column, two floors) and
+   contraption controls, placed by worldgen from block ids (`role/growth/HubLift`, `HubLiftBlocks`). The verb is the
+   car itself: use the pulley once to hang the car, pick the floor on board, press a landing's button to call it.
+2. **To the floor seam.** The Undergarden's roof stays bedrock (the hive's floor is one-way), so the nearest seam is
+   the floor's. The bottom landing's floor is the row over the seam band; the car stands on the top seam row.
+3. **Power is a spring and a water wheel.** A source falls past a small water wheel into a drain, geared up twice by
+   cogwheels to 32 rpm (about 2.5 blocks a second; half a minute to a minute for a hub's drop). No creative motor,
+   no hand crank (you would be cranking from the wrong end of the shaft).
+4. **Call buttons run on a cell.** Redstone runs on electricity, so each landing's button sits by a charged cell that
+   decays like any other; once it is flat the car is called by riding it. Ian's call if the landing should call the car
+   some lasting way.
+5. **Without Create** the shaft keeps a ladder down its east wall and no car; the town still has its way down.
+6. **Placement.** Beside the buildings' chamber (east, west, south, north in that order) on open hall floor, 2 blocks
+   clear of it; no lift where nothing fits or the drop is under 8 blocks.
+7. **Marks.** The Town Ledger desk says the drop and where to board (Commons `TownLedgerBlock.LINES`, a hook other mods
+   add lines through); the delve guides know it as a way down (`WaysDown.register`, kind `hub_lift`).

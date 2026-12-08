@@ -34,6 +34,9 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  * Undergarden) no mouth is cut. The walls and floor are the layer's own rock ({@code wall}, {@code paving}). Its lights
  * are lamps the town turns up and down by the local sun ({@link LampDay}): a post at the chamber's edge or a chain from
  * the hall's roof, holding a light block whose level is set ({@link #lamps}).
+ *
+ * <p>#2757: a hub under a layer's own roof also keeps a {@link Kind#LIFT}, Create's elevator from the hall's floor down
+ * a shaft to a landing just over the seam rock at the layer's bottom ({@link HubLift}, laid by {@link HubLiftBlocks}).
  */
 public final class CavernPiece extends StructurePiece {
     /** The deepest a cavern town stands: above the lava that lies under y -54 in the deepslate. */
@@ -53,10 +56,13 @@ public final class CavernPiece extends StructurePiece {
     /** The first step is on the ring's east side, open to the chamber. */
     static final int START = 3;
 
-    enum Kind { CHAMBER, MOUTH, HALL }
+    enum Kind { CHAMBER, MOUTH, HALL, LIFT }
 
     final Kind kind;
-    /** The chamber's floor (the first open block), and for the mouth the first open block over the ground above. */
+    /**
+     * The chamber's floor (the first open block), and for the mouth the first open block over the ground above; for the
+     * lift (#2757) the hall's floor and its bottom landing's floor, just over the seam rock.
+     */
     final int floor, top;
     /** The site's score ({@link SiteScore.Score#marks}). */
     final int marks;
@@ -139,6 +145,16 @@ public final class CavernPiece extends StructurePiece {
         int top = site.ceiling() ? floor
                 : gen.getFirstOccupiedHeight(cx, cz, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, height, noise) + 1;
         out.add(new CavernPiece(Kind.CHAMBER, chamber, floor, top, marks, site.sunScale(), site.wall(), site.paving()));
+        // A hub under a layer's own roof keeps a lift from its hall to the seam at the layer's bottom (#2757).
+        if (hall && site.ceiling()) {
+            HubHollow shape = new HubHollow(x, floor, z, BlockPos.asLong(x, floor, z) * 0x9E3779B97F4A7C15L);
+            HubLift.site(shape, chamber.minX(), chamber.maxX(), chamber.minZ(), chamber.maxZ(), HubLift.bottomOver(height.getMinBuildHeight()))
+                    .ifPresent(l -> {
+                        int[] b = l.box();
+                        out.add(new CavernPiece(Kind.LIFT, new BoundingBox(b[0], b[1], b[2], b[3], b[4], b[5]), l.floor(), l.bottom(), marks,
+                                site.sunScale(), site.wall(), site.paving()));
+                    });
+        }
         if (!site.ceiling()) {
             BoundingBox mouth = new BoundingBox(cx - 2, floor, cz - 2, cx + 2, Math.max(top, floor) + 1, cz + 2);
             out.add(new CavernPiece(Kind.MOUTH, mouth, floor, top, marks, site.sunScale(), site.wall(), site.paving()));
@@ -173,6 +189,12 @@ public final class CavernPiece extends StructurePiece {
         return out;
     }
 
+    /** The lift's geometry, for a {@link Kind#LIFT}: centred in its box, from {@code floor} down to {@code top}. */
+    HubLift lift() {
+        BoundingBox b = getBoundingBox();
+        return new HubLift((b.minX() + b.maxX()) / 2, (b.minZ() + b.maxZ()) / 2, floor, top);
+    }
+
     /** {@code lo}..{@code hi} grown evenly about its middle to at least {@code span} blocks. */
     static int[] widen(int lo, int hi, int span) {
         if (hi - lo + 1 >= span) return new int[] {lo, hi};
@@ -193,6 +215,7 @@ public final class CavernPiece extends StructurePiece {
             case CHAMBER -> chamber(level, chunkBox);
             case MOUTH -> mouth(level, chunkBox);
             case HALL -> hall(level, chunkBox);
+            case LIFT -> HubLiftBlocks.lay(level, lift(), wall, paving, chunkBox);
         }
     }
 

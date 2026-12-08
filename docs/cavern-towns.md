@@ -2,7 +2,7 @@
 
 Ian, 2026-12-07: "let's also maybe have underground / cavern cities too?" Then, by card, the four calls below.
 
-Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts). Built, uncompiled (2026-12-08, #2661): the site scoring, the column refusal and the paths ending at the mouth (`role/growth/CavernSite`, § The site below). Built, uncompiled (2026-12-08, #2662): the Undergarden's towns, the hub's hall, the deep peoples by site and the lamp-day's lamps (§ Undergarden towns as built below). Left: the hub's chain lift [#2757](https://github.com/cybersicilian/exilecraft/issues/2757), the lamplighter and schedules on the lamp-day [#2758](https://github.com/cybersicilian/exilecraft/issues/2758), the cavern kit [#2759](https://github.com/cybersicilian/exilecraft/issues/2759), the Artificer delve-ruins ([#43](https://github.com/cybersicilian/exilecraft/issues/43)); the map and Ledger marks at the mouth are built, uncompiled (2026-12-08, [#2753](https://github.com/cybersicilian/exilecraft/issues/2753), § Ties). Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
+Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts). Built, uncompiled (2026-12-08, #2661): the site scoring, the column refusal and the paths ending at the mouth (`role/growth/CavernSite`, § The site below). Built, uncompiled (2026-12-08, #2662): the Undergarden's towns, the hub's hall, the deep peoples by site and the lamp-day's lamps (§ Undergarden towns as built below). Built, uncompiled (2026-12-08, [#2757](https://github.com/cybersicilian/exilecraft/issues/2757)): the hub's chain lift to the seam (§ The hub's lift as built below). Left: the lamplighter and schedules on the lamp-day [#2758](https://github.com/cybersicilian/exilecraft/issues/2758), the cavern kit [#2759](https://github.com/cybersicilian/exilecraft/issues/2759), the Artificer delve-ruins ([#43](https://github.com/cybersicilian/exilecraft/issues/43)); the map and Ledger marks at the mouth are built, uncompiled (2026-12-08, [#2753](https://github.com/cybersicilian/exilecraft/issues/2753), § Ties). Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
 overworld holdouts), [#2662](https://github.com/cybersicilian/exilecraft/issues/2662) (the Undergarden's towns),
 [#2663](https://github.com/cybersicilian/exilecraft/issues/2663) (the delve trade and the route-sellers).
 
@@ -60,7 +60,7 @@ all three). A cavern site scores the same three, read underground:
 - **The way in.** Every overworld cavern town has a **mouth** inside its column: a stair cut down from a cave
   opening, or, for a hub, a pithead with a chain lift. The path network ends at the mouth, so roads, merchants and
   the map treat it as the town's gate (built: `TownBuilds.Town.mouth`, Commons `RoadWorks.gate`). Undergarden towns are reached the way the Undergarden is (§ Going down in
-  `docs/globe.md`); a hub keeps a lift to the nearest seam.
+  `docs/globe.md`); a hub keeps a lift to the nearest seam (§ The hub's lift as built).
 
 ## Where they stand
 
@@ -99,6 +99,33 @@ first guess, tuned like the surface ones.
   `LampDay` sets it from 5 at night to 15 at noon on vanilla's daylight curve over the local surface sun (`LocalSky`;
   `sun_scale` 4 in the Undergarden, so a town at (x, z) has the sun over (4x, 4z)). A lamp a player took or built over
   is left alone.
+
+### The hub's lift as built (2026-12-08, #2757; not compiled)
+
+- **Where.** An Undergarden hub (a hall under a layer's own roof) keeps a lift from its hall's floor straight down to a
+  landing whose floor is the row over the layer's seam band (y -57 in the Undergarden; the car stands on the top seam
+  row, so the seam is the next block you dig). The Undergarden's roof stays bedrock (the hive's floor opens one way), so
+  the floor is the nearest seam. `HubLift.site` stands it beside the buildings' chamber, east, west, south or north in
+  that order, where its 9 by 9 footprint is open hall at the floor and 9 up and keeps 2 blocks from the chamber; none
+  where nothing fits or the drop is under 8. It is the hub's `CavernPiece.Kind.LIFT`, laid after the hall
+  (`HubLiftBlocks`).
+- **What.** Create's own elevator, nothing of ours: a 3 by 3 shaft lined with the layer's rock down to a 7 by 7 pocket;
+  the car resting at the hall (spruce deck flush with the floor, fence posts, slab roof) with a redstone contact and
+  contraption controls on it and one super glue over it; a contact in the shaft's east wall at each landing (one
+  column, so both become elevator contacts); the elevator pulley over the car on a timber headframe; a rail round the
+  shaft with a gate on the south. The pulley is turned by a water wheel under a spring that falls past it into a drain,
+  geared up twice by cogwheels (8, 16, 32 rpm: about 2.5 blocks a second, half a minute to a minute for the drop).
+- **Riding it.** Use the pulley once (empty hand) and Create assembles the car; from then on the controls on board pick
+  the floor, and the button on each landing's contact calls the car. The buttons are backed by a charged cell (redstone
+  runs on electricity), which decays like any cell. Without Create the shaft keeps a ladder down its east wall instead.
+- **Marked.** The town keeps the lift (`TownBuilds.Town.lift`, the spot outside its gate, and `liftDrop`). The Town
+  Ledger desk adds "Lift to the seam: N blocks down" with where to board (Commons `TownLedgerBlock.LINES`, through
+  `compat/HubLifts`), and the delve guides know it as a way down (`WaysDown.register`, kind `hub_lift`). A guide in the hub itself still
+  sells the bare seam straight under the hall, which is nearer across the ground
+  ([#2779](https://github.com/cybersicilian/exilecraft/issues/2779)); a how-to card at the pulley is
+  [#2780](https://github.com/cybersicilian/exilecraft/issues/2780).
+- **Tests.** `HubLiftGameTest`: the site and its fittings, the laid shaft, pocket, car, contacts, drive and glue (a ladder
+  without Create), and with Create loaded the ride down to the pocket and back.
 
 ## The deep peoples
 
