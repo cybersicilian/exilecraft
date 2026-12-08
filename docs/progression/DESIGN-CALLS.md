@@ -8183,3 +8183,32 @@ docs/windmills.md).
 3. **"1, then 10%" for Gummed counts Dissonant kills**: the first Dissonant kill drops it (its own flag,
    `boss/ooze_regent/dissonant`), every later Dissonant kill 10%, other modes never.
 4. **Art is stand-in** (vanilla lead and slime ball) until a sprite pass.
+
+## Lost legs change how bosses move (2026-12-08, agent defaults, boss/parts/Gait, #2735)
+
+1. **Speeds come from the clips, not attributes.** The hobble and the crawl move the body by exactly the planted foot's
+   or hand's travel each tick, so nothing slides. Regent: hobble 1.2 blocks/s, crawl 0.8. Keeper: 1.4 and 0.9. Vohr:
+   hobble 1.6. Turning is capped at 7°/tick on a knee and 2.5°/tick fallen, halved for each arm lost. `LEG_SLOW` no
+   longer does anything for these three (#2738).
+2. **The fall is a tell and a punish window, not a free stun.** Every pending blow is called off and anyone held is
+   let go. The landing strip is marked for 24 ticks, and whoever is still under it takes 0.6× the boss's attack and is
+   shoved aside. It lies starting nothing for 112 ticks (5.6 s) in all: the window for the weak spots now at chest
+   height.
+3. **Fallen, one blow**: `prone_strike`, the striker arm raised off the floor and brought down 3-4 blocks ahead. It has
+   a 20-tick tell, a 2.2-block ring (Regent) or 2.0 (Keeper), 0.8× attack, and reaches only targets within 35° of its
+   facing. It then lies still for 40 ticks and rests 20. With the striker lost, the stump lands short (0.55 of the way,
+   0.6 of the ring, 0.6× damage), as the Regent's standing slam does.
+4. **What a fallen boss keeps**: the Regent its waves (each started by the same strike, rolling from where the maul
+   lands) and its draught lever. The Keeper keeps its heat meter, blowouts and phase-two channel. Pummel, leap, organ,
+   globs, pours, torch, rotors, casts, strings, vault and finishers all stop.
+5. **Vohr doesn't fall** until her scythe-hook crawl is designed (#2736). Many-legged bosses sagging and rolling is
+   #2737.
+
+## Kegs and barrels on the cellar (2026-12-08, agent defaults, docs/process-command-centers.md, #2731)
+
+1. **The courier never starts a ferment.** As with crocks, what a keg or barrel makes is the player's pick; the
+   courier only carries out what is finished, so the cupboards' fruit and grain are not brewed unasked. Filling is a
+   follow-up if wanted.
+2. **Kegs and barrels run in every Cellar mode but By hand**; the setting keeps its four options.
+3. **The clock is read, never driven**: each mod's own fermenting time; a vessel whose clock can't be read shows no
+   row until it is ready. A keg's fluid ferment (poured into mugs) stays by hand.

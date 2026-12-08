@@ -75,7 +75,7 @@ moving items with `Courier`. Batches saved before the core load at their work st
 | --- | --- | --- | --- | --- | --- |
 | Lab | Chemist's bench | 0 | lab, flame test | Meets it (GameTests pass; client look on #2489) | [#2670](https://github.com/cybersicilian/exilecraft/issues/2670) (proof of the core) |
 | Kitchen | Cook's Table | 1 | prep table, cooking pot, stove, tea kettle, cook's table | Moves, timing, stages: cook at the real appliances, several dishes | [#2671](https://github.com/cybersicilian/exilecraft/issues/2671) |
-| Cellar | Larder | 1 | keg, fermentation barrel, pickling, larder | Hooks and crocks meet it in code (not compiled; see below); kegs and barrels #2731 | [#2672](https://github.com/cybersicilian/exilecraft/issues/2672) |
+| Cellar | Larder | 1 | keg, fermentation barrel, pickling, larder | Hooks, crocks, kegs and barrels meet it in code (not compiled; see below; kegs and barrels #2731) | [#2672](https://github.com/cybersicilian/exilecraft/issues/2672) |
 | Kiln yard | Built kiln, formed | 1 | clay forming, pit kiln, charcoal pit, kiln | Meets it in code (not compiled; see below) | [#2673](https://github.com/cybersicilian/exilecraft/issues/2673) |
 | Smithy | Trip-hammer forge, formed | 7 | crucible, blast furnace, forge, assembly, salvage, vise | Meets it in code (not compiled; see below) | [#2674](https://github.com/cybersicilian/exilecraft/issues/2674) |
 | Apothecary | Alchemy bench | 0 | cauldron, apothecary | Water, heat, draught, bottling by hand; no board | [#2675](https://github.com/cybersicilian/exilecraft/issues/2675) |
@@ -165,7 +165,12 @@ Calls made by default (Ian may overrule):
   piece is the pick; there is no rack card.
 - **The Cellar setting: Cure and pickle (default), Cure only, Pickle only, By hand.**
 - **Only salted cuts are hung; cheese wheels age by hand**, as how long a wheel ages is the player's call.
-- **Kegs and fermentation barrels** are other mods' blocks and wait for an adapter: [#2731](https://github.com/cybersicilian/exilecraft/issues/2731).
+- **Kegs and fermentation barrels** ([#2731](https://github.com/cybersicilian/exilecraft/issues/2731), written
+  2026-12-08, not compiled): one adapter per mod (`Ferment`, `BrewinKeg`, `VineryBarrel`), each live only with its mod
+  loaded. A keg or barrel in reach is a row while it ferments (time left, read from the vessel's own clock by name or
+  its screen data) and lit when ready; the courier carries what its bottom face gives to the cupboards, in every mode
+  but By hand. Ferments are started by hand and take the mod's own time; a keg's fluid ferment is poured by hand.
+  The keg's row shows its recipe's result through `KegFermentingMixin` (`LastFerment`). `FermentGameTest`.
 
 ## Order of work
 

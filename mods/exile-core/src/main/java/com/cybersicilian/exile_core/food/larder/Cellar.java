@@ -34,7 +34,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * carries cured cuts and finished pickles to the cupboards. It works through the vessels' own calls, so a cure and a
  * pickle take their full days ({@link Curing#CURE_DAYS}, {@link Pickling#DAYS}) and the cool-room rule is unchanged.
  * A crock's kind is picked by putting its first produce in by hand; the courier never starts a crock on its own, so the
- * produce in the cupboards is not pickled unasked. Cheese wheels age by hand.
+ * produce in the cupboards is not pickled unasked. Cheese wheels age by hand. Other mods' kegs and barrels
+ * ({@link Ferment}, #2731) are vessels too, in every mode but by hand: their ferments are started by hand and take
+ * their own time, and the courier carries what they have finished to the cupboards.
  *
  * <p>Every vessel at work is a row on the Jobs band: filled, curing or pickling with days left, ready (lit); carries are
  * rows of their own. State lives in the larder's panel data under {@link #TAG}; server side.
@@ -65,25 +67,27 @@ final class Cellar {
     /** A vessel's row on the board: what is in it, what comes out, and where it is. */
     record Vessel(ItemStack shown, ItemStack product, BlockPos at) {}
 
-    /** The vessels in reach: crocks and larders (the hub's own among them). */
-    record Vessels(List<PicklingCrockBlockEntity> crocks, List<LarderBlockEntity> larders) {}
+    /** The vessels in reach: crocks, larders (the hub's own among them) and other mods' ferments. */
+    record Vessels(List<PicklingCrockBlockEntity> crocks, List<LarderBlockEntity> larders, List<BlockEntity> ferments) {}
 
     static Mode mode(int option) { return Mode.values()[Math.floorMod(option, Mode.values().length)]; }
 
     static Vessels vessels(ServerLevel level, BlockPos centre) {
         List<PicklingCrockBlockEntity> crocks = new ArrayList<>();
         List<LarderBlockEntity> larders = new ArrayList<>();
+        List<BlockEntity> ferments = new ArrayList<>();
         for (BlockPos p : BlockPos.betweenClosed(centre.offset(-RADIUS, -BELOW, -RADIUS), centre.offset(RADIUS, ABOVE, RADIUS))) {
             BlockEntity be = level.getBlockEntity(p);
             if (be instanceof PicklingCrockBlockEntity c) crocks.add(c);
             else if (be instanceof LarderBlockEntity l) larders.add(l);
+            else if (be != null && Ferment.any(be)) ferments.add(be);
         }
-        return new Vessels(crocks, larders);
+        return new Vessels(crocks, larders, ferments);
     }
 
     static List<HubStores.Bin> cupboards(ServerLevel level, BlockPos centre) {
         return HubStores.around(level, centre, RADIUS, BELOW, ABOVE,
-                be -> be instanceof PicklingCrockBlockEntity || be instanceof LarderBlockEntity);
+                be -> be instanceof PicklingCrockBlockEntity || be instanceof LarderBlockEntity || Ferment.any(be));
     }
 
     // --- the courier --------------------------------------------------------------------------------------------
@@ -126,6 +130,14 @@ final class Cellar {
         }
         cellar.put(KINDS, kinds);
         String why = "";
+        for (BlockEntity be : v.ferments()) {   // a finished ferment out, in the mod's own time
+            Optional<Ferment> f = Ferment.of(be);
+            ItemStack done = f.isPresent() ? f.get().ready(level, be.getBlockPos()) : ItemStack.EMPTY;
+            if (done.isEmpty()) continue;
+            Optional<HubStores.Bin> to = HubStores.roomFor(bins, done);
+            if (to.isEmpty()) return CHESTS_FULL;
+            return go(level, cellar, OUT, f.get().takeReady(level, be.getBlockPos()), be.getBlockPos(), to.get().at());
+        }
         for (PicklingCrockBlockEntity c : mode.pickles() ? v.crocks() : List.<PicklingCrockBlockEntity>of()) {
             if (c.food().isEmpty() || !c.ready()) continue;
             Optional<HubStores.Bin> to = HubStores.roomFor(bins, c.food());
@@ -233,12 +245,28 @@ final class Cellar {
                 else out.add(job(key, "cure", whole, 1, days((long) Math.ceil(Curing.CURE_DAYS - m.days())), cool ? null : WARM));
             }
         }
+        for (BlockEntity be : v.ferments()) ferment(level, be, mode, why).ifPresent(out::add);
         Carry.read(cellar, CARRY, level.registryAccess()).ifPresent(c -> {
             Vessel key = new Vessel(c.item(), c.item(), c.to());
             List<ProcessJob.Stage> stages = List.of(new ProcessJob.Stage(ProcessJob.Kind.CARRY, c.kind(), c.total()), ProcessJob.Stage.collect());
             if (!POUR.equals(c.kind())) out.add(new StageBoard.Entry<>(key, ProcessJob.restore(stages, 0, c.left(), null)));
         });
         return out;
+    }
+
+    /** A keg's or barrel's row: fermenting with its time left, or ready (lit); none while it is idle or unread. */
+    private static Optional<StageBoard.Entry<Vessel>> ferment(ServerLevel level, BlockEntity be, Mode mode, String why) {
+        Optional<Ferment> f = Ferment.of(be);
+        if (f.isEmpty()) return Optional.empty();
+        ItemStack done = f.get().ready(level, be.getBlockPos());
+        Ferment.Clock clock = f.get().clock(be);
+        if (done.isEmpty() && clock == null) return Optional.empty();
+        ItemStack brewing = done.isEmpty() ? f.get().brewing(level, be) : done.copy();
+        if (brewing.isEmpty()) brewing = new ItemStack(be.getBlockState().getBlock().asItem());
+        Vessel key = new Vessel(brewing, brewing, be.getBlockPos());
+        int whole = clock != null ? clock.whole() : ProcessJob.MIN_CARRY_TICKS;
+        return Optional.of(done.isEmpty() ? job(key, "ferment", whole, 1, clock.left(), null)
+                : job(key, "ferment", whole, 2, 0, CHESTS_FULL.equals(why) && mode != Mode.HAND ? why : null));
     }
 
     private static int days(long days) { return (int) Math.max(1, days) * HubBoard.DAY_TICKS; }
