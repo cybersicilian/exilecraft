@@ -5,11 +5,15 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.content.kinetics.belt.BeltBlock;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
 import com.simibubi.create.content.kinetics.belt.BeltPart;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -48,6 +52,9 @@ import org.jetbrains.annotations.Nullable;
  *       it can go. One a belt.</li>
  *   <li><b>Direction:</b> the wrench alone on the fitted pulley flips which way it runs. Sneaking with the wrench and an
  *       empty off hand takes it back off; breaking the belt drops it ({@code BeltDriveDropMixin}).</li>
+ *   <li><b>Plate and panel (#2680):</b> a plate on its motor drum reads speed, buffer and signal; an empty hand on it
+ *       opens the panel, with Run/Hold and the direction ({@link BeltDrivePanel}). The drum and its turning fan are drawn
+ *       on Create's belt renderer ({@code client/DrivePulleyRenderer}).</li>
  *   <li><b>Power:</b> wires feed it on any side ({@link DrivePulley#face()}); it draws what the electric motor would for
  *       that speed, without the motor's loss, only while it runs. Short of power the belt stops and holds its items.</li>
  *   <li><b>Speed:</b> a signal 0-15 beside the pulley sets the belt from stopped to its body's cap; with no signal source
@@ -56,8 +63,9 @@ import org.jetbrains.annotations.Nullable;
  *       {@code getSpeed}) and puts nothing into the shaft network, so it never turns a shaft out of the belt.</li>
  * </ul>
  *
- * <p>Loaded only with Create ({@code CreateCompat}). A belt handed to the factory engine while driven freezes at the
- * speed it ran at, as a shaft drive (follow-up: the engine's {@code wire} drive with its draw).
+ * <p>Loaded only with Create ({@code CreateCompat}). A driven belt handed to the factory engine goes as the engine's
+ * {@code wire} drive ({@link #unattended}, Exile Compat's {@code ManifoldBelts}, #2680): its setpoint, and the draw at
+ * full speed from the line's energy store at the pulley.
  */
 public final class BeltDrives {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
@@ -66,6 +74,9 @@ public final class BeltDrives {
     public static final String FITTED = "exile_core:drive_pulley";
     /** How often, in ticks, every segment's drive is checked against the pulley's (a lengthened belt's new segments). */
     private static final int RESYNC = 40;
+
+    /** A driven belt as the factory engine runs it unattended: where its pulley is, and its setpoint (0-15 of 256 RPM). */
+    public record Unattended(BlockPos pulley, int setpoint) {}
 
     private BeltDrives() {}
 
@@ -77,6 +88,7 @@ public final class BeltDrives {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(DRIVE_PULLEY);
         });
         game.addListener(BeltDrives::onUse);
+        MachinePanels.addHost(BeltDrivePanel::at);
     }
 
     /** The pulley's wire face, on the segment it is fitted to; never on the null side (a beam is not a wire). */
@@ -92,13 +104,33 @@ public final class BeltDrives {
         if (level == null) return;
         long now = level.getGameTime();
         if (now % BeltDrive.LOOK_EVERY == 0 || Float.isNaN(pulley.running)) pulley.look(level, be.getBlockPos());
-        int want = BeltDrive.rpm(BeltBodies.of(be), pulley.controlled, pulley.signal);
+        BeltBlockEntity controller = be.getControllerBE();
+        boolean still = BeltDrivePanel.held(be) || controller != null && BeltHolds.held(controller);
+        int want = still ? 0 : BeltDrive.rpm(BeltBodies.of(be), pulley.controlled, pulley.signal);
         int draw = BeltDrive.drawAt(want, now);
         int run = want > 0 && pulley.stored >= draw ? want : 0;
         if (run > 0) pulley.stored -= draw;
-        float signed = pulley.reversed ? -run : run;
+        float signed = BeltDrivePanel.reversed(be) ? -run : run;
         if (signed != pulley.running || now % RESYNC == 0) set(be, true, signed);
         pulley.running = signed;
+        if (Math.floorMod(now + be.getBlockPos().asLong(), MachinePlates.REFRESH_TICKS) == 0) BeltDrivePanel.of(be).ifPresent(BeltDrivePanel::refreshPlate);
+    }
+
+    /**
+     * The drive of {@code any}'s belt as the factory engine takes it (#2680): its pulley's cell and the setpoint for the
+     * speed it is set to (held: 0), whether or not the wire powers it now. Empty for a belt no pulley drives.
+     */
+    public static Optional<Unattended> unattended(BeltBlockEntity any) {
+        BeltBlockEntity controller = any.getControllerBE();
+        if (controller == null) return Optional.empty();
+        for (int i = 0; i < controller.beltLength; i++) {
+            BeltBlockEntity seg = BeltHelper.getBeltAtSegment(controller, i);
+            if (!(seg instanceof BeltDriveHolder h) || h.exile$pulley() == null) continue;
+            DrivePulley p = h.exile$pulley();
+            int rpm = BeltDrivePanel.held(seg) ? 0 : BeltDrive.rpm(BeltBodies.of(seg), p.controlled, p.signal);
+            return Optional.of(new Unattended(seg.getBlockPos().immutable(), BeltDrive.setpoint(rpm)));
+        }
+        return Optional.empty();
     }
 
     /** Sets every segment of {@code any}'s belt driven at {@code rpm}, or not driven; sends only the segments that change. */
@@ -138,6 +170,7 @@ public final class BeltDrives {
         h.exile$setPulley(null);
         set(seg, false, 0f);
         h.exile$setDrive(false, 0f);
+        BlockPlates.refresh(seg, Optional.empty());
         seg.setChanged();
         seg.sendData();
         level.invalidateCapabilities(seg.getBlockPos());
@@ -166,9 +199,9 @@ public final class BeltDrives {
                 level.playSound(null, pos, SoundEvents.COPPER_BREAK, SoundSource.BLOCKS, 0.8f, 0.9f);
                 return;
             }
-            fitted.reversed = !fitted.reversed;
+            BeltDrivePanel.flip(seg);
             Vec3 at = Vec3.atCenterOf(pos).add(0, 0.4, 0);
-            Cue.burst(level, at, SoundEvents.COPPER_BULB_TURN_ON, 0.6f, fitted.reversed ? 0.8f : 1.2f, ParticleTypes.ELECTRIC_SPARK, 6);
+            Cue.burst(level, at, SoundEvents.COPPER_BULB_TURN_ON, 0.6f, BeltDrivePanel.reversed(seg) ? 0.8f : 1.2f, ParticleTypes.ELECTRIC_SPARK, 6);
             return;
         }
         if (!isPulley(level.getBlockState(pos))) {
@@ -179,7 +212,10 @@ public final class BeltDrives {
             Cue.no(p, pos, Why.DONE);
             return;
         }
-        h.exile$setPulley(new DrivePulley());
+        DrivePulley fresh = new DrivePulley();
+        h.exile$setPulley(fresh);
+        fresh.look(level, pos);
+        BeltDrivePanel.of(seg).ifPresent(BeltDrivePanel::refreshPlate);
         seg.setChanged();
         seg.sendData();
         level.invalidateCapabilities(pos);

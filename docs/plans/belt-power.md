@@ -53,7 +53,7 @@ The plain belt keeps working at every act. Re-powering it by the electric motor 
 - **Cost:** it draws what the electric motor would draw for the same RPM, without the motor's 15% loss (B2 in the power-tiers calls), and only while it runs.
 - **Parts:** a copper coil (copper carries power) and brass (precision) in Create's pulley casing.
 - **Not its job:** it never drives a shaft out of the belt. The motor stays the one way to turn electricity into rotation.
-- **Built (#2383, unplayed):** Exile Core `compat/belt/BeltDrives` with `BeltDriveMixin`; rules in exile-rules `belt.BeltDrive`. With no signal source beside it the pulley runs at the cap. A driven belt handed to the factory engine still freezes as a shaft drive at the speed it ran; the engine's `wire` drive with its draw is a follow-up.
+- **Built (#2383, #2680, unplayed):** Exile Core `compat/belt/BeltDrives` with `BeltDriveMixin`; rules in exile-rules `belt.BeltDrive`. With no signal source beside it the pulley runs at the cap. Brass motor drums sit on the axle's ends with a copper fan that turns at the drive speed (`client/DrivePulleyRenderer`); a small plate on the near drum reads speed, FE held and signal, and opens the panel with Run/Hold and the direction (`BeltDrivePanel`), the same direction the wrench flips. A driven belt handed to the factory engine goes as its `wire` drive: setpoint `round(15 x rpm / 256)`, 81.6 FE/t at full speed, from the line's energy store at the pulley; with no store there it stays as it stood.
 
 ## Mk2: the beam pulley (Act 7)
 

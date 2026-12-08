@@ -137,7 +137,8 @@
     "iris.CelestialUniformsSkyMixin",
     "iris.ShadowMatricesSkyMixin",
     "sereneseasons.client.SeasonColorHandlersMixin",
-    "sereneseasons.client.ModClientMixin"
+    "sereneseasons.client.ModClientMixin",
+    "create.BeltDriveRenderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -89,6 +89,7 @@ public final class ExileClient {
         if (net.neoforged.fml.ModList.get().isLoaded("create")) {
             com.cybersicilian.exile_core.compat.client.ClipboardLists.init();
             com.cybersicilian.exile_core.part.client.CoreWorks.heater(modBus);
+            com.cybersicilian.exile_core.compat.belt.client.DrivePulleyRenderer.register(modBus);   // the drive pulley's drums (#2680)
         }
         if (net.neoforged.fml.ModList.get().isLoaded("ponder")) {
             com.cybersicilian.exile_core.compat.ponder.ExilePonderPlugin.init();   // the processes' scenes, hold W (#2544)

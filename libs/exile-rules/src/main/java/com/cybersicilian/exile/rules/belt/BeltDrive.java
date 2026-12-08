@@ -54,6 +54,21 @@ public final class BeltDrive {
         return (int) (Math.floor(d * (tick + 1)) - Math.floor(d * tick));
     }
 
+    /**
+     * The factory engine's setpoint for a belt run at {@code rpm} (#2680): the engine's {@code Drive::Wire} runs a belt at
+     * {@code 256 x setpoint / 15} RPM, held to the body's cap ({@code factory_belt.rs}), so the setpoint is the share of
+     * 256 RPM, rounded, and at least 1 for a belt that moves at all.
+     */
+    public static int setpoint(int rpm) {
+        if (rpm <= 0) return 0;
+        return Math.max(1, Math.min(SIGNAL_MAX, Math.round(SIGNAL_MAX * rpm / (float) MOTOR_MAX_RPM)));
+    }
+
+    /** The draw at full speed (256 RPM), FE/t: what the engine's {@code Drive::Wire} scales by its setpoint. */
+    public static double fullDraw() {
+        return drawPerTick(MOTOR_MAX_RPM);
+    }
+
     /** How much of {@code offered} FE the buffer takes when it holds {@code stored}. */
     public static int accept(int stored, int offered) {
         return Math.max(0, Math.min(offered, BUFFER_FE - stored));

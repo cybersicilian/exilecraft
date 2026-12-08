@@ -29,6 +29,16 @@ class BeltDriveTest {
     }
 
     @Test
+    void engineSetpointIsTheShareOf256() {
+        assertEquals(0, BeltDrive.setpoint(0));
+        assertEquals(15, BeltDrive.setpoint(256));
+        assertEquals(8, BeltDrive.setpoint(128)); // 7.5 rounds up
+        assertEquals(4, BeltDrive.setpoint(64));
+        assertEquals(1, BeltDrive.setpoint(4));
+        assertEquals(81.6, BeltDrive.fullDraw(), 1e-9);
+    }
+
+    @Test
     void bufferTakesOnlyItsRoom() {
         assertEquals(200, BeltDrive.accept(0, 10_000));
         assertEquals(50, BeltDrive.accept(150, 80));

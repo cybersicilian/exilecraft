@@ -8,14 +8,14 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 /**
- * One fitted drive pulley's state (#2383): its direction (set with the wrench), its FE buffer, and the signal it last
- * read. It lives on the belt segment it was fitted to ({@link BeltDriveHolder#exile$pulley()}), which offers its
- * {@link #face() wire face} on every side; {@link BeltDrives#tick} runs it.
+ * One fitted drive pulley's state (#2383): its FE buffer and the signal it last read. It lives on the belt segment it
+ * was fitted to ({@link BeltDriveHolder#exile$pulley()}), which offers its {@link #face() wire face} on every side;
+ * {@link BeltDrives#tick} runs it. Its direction and Run/Hold are panel settings ({@link BeltDrivePanel}, #2680), kept in
+ * the segment's panel data, so the wrench and the panel set the same thing.
  */
 public final class DrivePulley {
-    private static final String REVERSED = "Reversed", STORED = "Stored";
+    private static final String STORED = "Stored";
 
-    boolean reversed;
     int stored;
     /** Whether anything beside it can give a signal; if not, it runs at the body's cap. */
     boolean controlled;
@@ -24,7 +24,16 @@ public final class DrivePulley {
     float running = Float.NaN;
     private final IEnergyStorage face = new Face();
 
-    public boolean reversed() { return reversed; }
+    /** FE in the buffer. */
+    public int stored() { return stored; }
+
+    /** Whether a signal source stands beside it, and the signal it last read. */
+    public boolean controlled() { return controlled; }
+
+    public int signal() { return signal; }
+
+    /** The signed RPM it last set the belt to; 0 before its first tick. */
+    public float running() { return Float.isNaN(running) ? 0f : running; }
 
     /** The wire face: takes FE up to the buffer's room, gives none back. */
     public IEnergyStorage face() { return face; }
@@ -45,14 +54,12 @@ public final class DrivePulley {
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        if (reversed) tag.putBoolean(REVERSED, true);
         if (stored > 0) tag.putInt(STORED, stored);
         return tag;
     }
 
     public static DrivePulley load(CompoundTag tag) {
         DrivePulley p = new DrivePulley();
-        p.reversed = tag.getBoolean(REVERSED);
         p.stored = Math.max(0, Math.min(BeltDrive.BUFFER_FE, tag.getInt(STORED)));
         return p;
     }

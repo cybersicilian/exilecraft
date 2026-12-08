@@ -1,7 +1,9 @@
 package com.cybersicilian.exile.compat.manifold;
 
 import com.cybersicilian.exile.rules.belt.BeltBody;
+import com.cybersicilian.exile.rules.belt.BeltDrive;
 import com.cybersicilian.exile_core.compat.belt.BeltBodies;
+import com.cybersicilian.exile_core.compat.belt.BeltDrives;
 import com.cybersicilian.exile_core.compat.belt.BeltHolds;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
@@ -46,8 +48,11 @@ import java.util.function.Predicate;
  * its length, body (#2392), its shaft's RPM (the engine does not run the stress network), which way it runs, and what
  * it carries. A belt goes with a line when both its ends touch the line (its head a store the line gives the good out
  * of, its tail one that takes it in) and it carries one good; otherwise it stays here as it stood, and nothing on it is
- * lost or doubled. Its id names its controller and its direction, so a take-back after a restart still finds it. The
- * drive pulley (#2383), the beam pulley (#2386) and the Lumen add their drives here when their blocks land.
+ * lost or doubled. Its id names its controller and its direction, so a take-back after a restart still finds it. A
+ * belt run by a drive pulley (#2383) goes as the engine's {@code wire} drive (#2680): its setpoint, the pulley's draw at
+ * full speed, and the line's energy store at the pulley (a wire's network touching it), from which it draws unattended;
+ * with no energy store there it stays here, held as it stood. The beam pulley (#2386) and the Lumen add theirs here
+ * when their blocks land.
  *
  * <p>#2626: every belt seen (loaded or frozen) is a {@link LineBelts.Link} between the places at its two ends, so the
  * lines a belt joins are one line and it goes with them; an empty belt goes with its head store's good; a handed belt
@@ -55,9 +60,15 @@ import java.util.function.Predicate;
  * world ({@link ManifoldBeltsData}), so a restart still hands and takes back what it froze.
  */
 public final class ManifoldBelts implements LineBelts.Gauge {
-    /** A belt as its chunk left it: stacks as {count, blocks from the head}, nearest the tail first. */
+    /**
+     * A belt as its chunk left it: stacks as {count, blocks from the head}, nearest the tail first; {@code wire} its drive
+     * pulley, when one runs it (#2680).
+     */
     record Frozen(GlobalPos controller, int length, BeltBody body, double rpm, boolean forward, BlockPos head, BlockPos tail,
-                  @Nullable Item good, boolean mixed, List<FactoryBelt.Parcel> carried) {}
+                  @Nullable Item good, boolean mixed, List<FactoryBelt.Parcel> carried, @Nullable Wire wire) {}
+
+    /** A drive pulley as its belt froze: its cell and its setpoint (0-15 of 256 RPM, the engine's {@code Drive::Wire}). */
+    record Wire(BlockPos pulley, int setpoint) {}
 
     private static final String PREFIX = "belt:";
     private static boolean installed;
@@ -125,8 +136,9 @@ public final class ManifoldBelts implements LineBelts.Gauge {
             double at = forward ? t.beltPosition : length - t.beltPosition;
             carried.add(new FactoryBelt.Parcel(t.stack.getCount(), Math.clamp(at, 0, length)));
         }
+        Wire wire = BeltDrives.unattended(b).map(u -> new Wire(u.pulley(), u.setpoint())).orElse(null);
         d.frozen.put(controller, new Frozen(controller, length, BeltBodies.of(b), Math.abs(b.getSpeed()), forward, head, tail, good, mixed,
-                spaced(carried, length)));
+                spaced(carried, length), wire));
         d.ends.put(controller, new ManifoldBeltsData.Ends(head, tail));
         d.setDirty();
     }
@@ -162,7 +174,9 @@ public final class ManifoldBelts implements LineBelts.Gauge {
             Integer from = touching(dim, f.head(), p -> stores.from(p, good));
             Integer to = touching(dim, f.tail(), p -> stores.to(p, good));
             if (from == null || to == null || from.equals(to)) continue;
-            FactoryBelt belt = new FactoryBelt(id(f), f.length(), f.body().id(), FactoryBelt.Drive.shaft(f.rpm()));
+            FactoryBelt.Drive drive = drive(f, dim, stores);
+            if (drive == null) continue; // a pulley with no energy store at it: it stays as it stood
+            FactoryBelt belt = new FactoryBelt(id(f), f.length(), f.body().id(), drive);
             int stack = new ItemStack(BuiltInRegistries.ITEM.get(good)).getMaxStackSize();
             FactoryBelt.Lane lane = new FactoryBelt.Lane(from, to, f.body().takes(stack));
             lane.carried.addAll(f.carried());
@@ -219,6 +233,18 @@ public final class ManifoldBelts implements LineBelts.Gauge {
             if (s != null) return s;
         }
         return null;
+    }
+
+    /**
+     * A frozen belt's drive for the engine: its shaft's RPM, or its drive pulley's setpoint and full-speed draw on the
+     * line's energy store at the pulley (#2680). Null for a pulley no store of the line powers.
+     */
+    @Nullable
+    private static FactoryBelt.Drive drive(Frozen f, ResourceKey<Level> dim, LineBelts.Stores stores) {
+        if (f.wire() == null) return FactoryBelt.Drive.shaft(f.rpm());
+        Integer power = stores.energy(GlobalPos.of(dim, f.wire().pulley()));
+        if (power == null) power = touching(dim, f.wire().pulley(), stores::energy);
+        return power == null ? null : FactoryBelt.Drive.pulley(false, power, BeltDrive.fullDraw(), f.wire().setpoint());
     }
 
     private static String id(Frozen f) {

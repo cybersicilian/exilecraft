@@ -6911,5 +6911,18 @@
   "exile_core.hint.process.bench_vise": "Use an ingot or a plate on it to clamp it at the draw plate, then use the draw plate on its side with an empty hand to pull it through, five pulls: an ingot gives rods, a plate gives wire. Clamp a metal rod and use a file on it, four strokes, for screws. Use the jaws with an empty hand to take the piece back.",
   "exile_core.hint.process.drawing_bench": "Use ingots or plates on it to load a stack. Use the crank with an empty hand, three turns a piece: ingots roll into plates, plates draw into wire. Use the tray at the front with an empty hand to take them.",
   "exile_core.lumber_factory.panel.plan.4": "Beams",
-  "exile_core.lumber_factory.panel.plan.beams": "beams"
+  "exile_core.lumber_factory.panel.plan.beams": "beams",
+  "exile_core.belt_drive.setting.direction": "Direction",
+  "exile_core.belt_drive.setting.direction.0": "Forward",
+  "exile_core.belt_drive.setting.direction.1": "Reversed",
+  "exile_core.belt_drive.unit.rpm": "RPM",
+  "exile_core.belt_drive.unit.fe": "FE",
+  "exile_core.belt_drive.gauge.speed": "Belt speed",
+  "exile_core.belt_drive.gauge.buffer": "Power held",
+  "exile_core.belt_drive.gauge.signal": "Signal",
+  "exile_core.belt_drive.gauge.unsignalled": "No signal: full speed",
+  "exile_core.belt_drive.why.signal": "Signal at 0: the belt holds",
+  "exile_core.belt_drive.why.power": "No power on the wire",
+  "exile_core.belt_drive.why.running": "Running at %s RPM",
+  "exile_core.belt_drive.why.running_back": "Running back at %s RPM"
 }
