@@ -1,3 +1,5 @@
 {
-  "gpuIncompatibleMessageEnabled": false
+  "gpuIncompatibleMessageEnabled": false,
+  "yOffset": -40.0,
+  "sparsity": 0.2
 }

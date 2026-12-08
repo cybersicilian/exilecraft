@@ -73,6 +73,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Recent passes** (6-7 Dec, newest first; each entry in full, with its issues and code paths, is in [docs/handoff/history-2026-12-06-07.md](docs/handoff/history-2026-12-06-07.md)):
 
+- 2026-12-07: Cloud cover: the cloud layer's new texture (no horizon ripple), WS&T storm clouds at 200 under it, Better Clouds lowered to 152-216 and thinned; unbuilt; client check and Ian's keep-or-cut of Better Clouds on [#2668](https://github.com/cybersicilian/exilecraft/issues/2668) (docs/welkin.md § The cloud layer)
 - 2026-12-07: Issue sweep by code lanes
 - 2026-12-07: A test kit for every diegetic process
 - 2026-12-07: Fewer menus, a how-to card on every hand-worked block

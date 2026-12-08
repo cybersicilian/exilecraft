@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/Weather2/Misc.toml"
-hash = "77050defce166a13edd0cbd6dd7a24d71708f61bb76d952c105f2c075dc0e21e"
+hash = "65d11feb50651d48d1aeb4f4c519ed1f2ec3ed190b632a9afea7a6bbf2bb3562"
 
 [[files]]
 file = "config/Weather2/Particle.toml"
@@ -294,7 +294,7 @@ hash = "86999b4a0bebc591bc8a307bd9530b90124db66de56a301b3dbdc7fa8483fbec"
 
 [[files]]
 file = "config/defaultoptions/extra/config/betterclouds-v1.json"
-hash = "11138c2993ee68d3e3538fd55da87731d40714780678331340b37e5835d2c054"
+hash = "1d306e3510d6e714eb85235eab749c7f603e5f66533c5789a6c8c7cbfc1dd89c"
 
 [[files]]
 file = "config/defaultoptions/extra/config/dynamic_fps.json"

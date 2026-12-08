@@ -20,6 +20,9 @@ disasters: **wildfire, flash flood, tornado, and blizzard and sandstorm**.
 Without WS&T (Core's dev run, tests) `Sky` falls back to vanilla weather: rain everywhere at once, thunder as one
 world-wide storm (a snowstorm over cold biomes), no wind. Every rule still runs.
 
+**Heights.** WS&T's storm clouds sit at 200, under the Welkin's cloud layer at 256 (`docs/welkin.md` § The cloud
+layer), so a storm hangs below the overcast and none of its sprites cut into it.
+
 **Levels with weather of their own.** WS&T runs in the overworld only. A level may install its own `Sky.Source`
 (`Sky.install(level, source)`), which answers there in place of the engine: the Welkin's thunderheads over the cloud
 sea (#1608, `docs/welkin.md`, rules `weather/CloudSea`), dry thunder cells that build over summits, so the Storm Lens,

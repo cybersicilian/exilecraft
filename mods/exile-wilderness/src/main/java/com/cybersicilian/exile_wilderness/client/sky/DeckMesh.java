@@ -15,7 +15,7 @@ final class DeckMesh {
     /** The light of a flash inside the cloud. */
     private static final float GLOW_R = 0.97f, GLOW_G = 0.97f, GLOW_B = 1f;
     /** The underside's shade where the cloud is thick, and where it thins out. */
-    private static final float THICK = 0.64f, THIN = 0.9f;
+    private static final float THICK = 0.72f, THIN = 0.92f;
     /** Blocks the underside rises where the cloud thins out, so the layer's edges curl up into it. */
     private static final float CURL = 6f;
     /** The shader discards fragments fainter than this: a cell this faint all round is left out. */

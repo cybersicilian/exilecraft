@@ -40,8 +40,11 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 @EventBusSubscriber(modid = ExileWilderness.MODID, value = Dist.CLIENT)
 public final class CloudDeck {
     static final ResourceLocation TEXTURE = ExileWilderness.id("textures/environment/cloud_deck.png");
-    /** Blocks of cloud per repeat of the texture. */
-    static final float TILE = 96f;
+    /**
+     * Blocks of cloud per repeat of the texture: its billows are 50 to 200 blocks wide, nothing finer, so the layer
+     * doesn't alias into a lattice toward the horizon (tools/textures/cloud_deck.py; the 96-block streaky tile did).
+     */
+    static final float TILE = 768f;
     /** Blocks the cloud texture and the layer's breaks drift east each tick. */
     static final double DRIFT = 0.03;
     /** Ticks between rebuilds for the drift: 0.12 blocks a step, five a second. */
@@ -149,6 +152,8 @@ public final class CloudDeck {
         RenderSystem.setShaderFogEnd(end);
         RenderSystem.setShaderFogShape(FogShape.CYLINDER);
         RenderSystem.setShader(GameRenderer::getRendertypeCloudsShader);
+        // Linear, so the billows blend between texels rather than show them (a resource reload makes the texture anew).
+        mc.getTextureManager().getTexture(TEXTURE).setFilter(true, false);
         RenderSystem.setShaderTexture(0, TEXTURE);
         FogRenderer.levelFogColor();
         RenderSystem.enableDepthTest();
