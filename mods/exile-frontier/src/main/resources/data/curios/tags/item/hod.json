@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_frontier:chipped/foundry_stone",
+    "#exile_frontier:chipped/forge_stone",
+    "exile_frontier:cobbled_foundry_stone",
+    "exile_frontier:cobbled_forge_stone",
+    "exile_frontier:mossy_foundry_bricks",
+    "exile_frontier:mossy_forge_bricks"
+  ]
+}

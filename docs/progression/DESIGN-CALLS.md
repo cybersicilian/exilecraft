@@ -9540,3 +9540,35 @@ Agent defaults, 2026-12-08 (follow-up of #2798).
 3. **The ghost shows as the hauler sets off.** `CoreWork.showWant` shows the want's ghost over the station (no knock,
    `Cue.show`) to players near the hauler when it claims the want, once a trip. Not repeated every tick and not shown
    as a refusal, since nothing was refused.
+
+## Single-kind slots: hod tag, quick-move, legacy skill tables (#2803)
+
+1. **The hod takes Chipped's looks of what it already takes, by group tag.** `#chipped:<group>` for every Chipped 4.0.2
+   group of a stone, brick, earth, plank, log, wool, terracotta, concrete or glass block, plus the pack's own
+   `#chipped:exile/stone/*`, paths, pavings and concrete groups, all `required: false`. Doors, trapdoors, panes,
+   carpets, furniture, metal and ore-like blocks stay out: fittings, not bulk building stock. A static list rather
+   than a generator: the groups change rarely, and a new stone group adds one line.
+2. **Each pack mod adds its own stones to the hod** in its own `data/curios/tags/item/hod.json` (exile_frontier:
+   Foundry and forge stone groups plus cobbled and mossy; exile_wilderness: chalk and petrified wood groups plus
+   flinty chalk, cobbled and mossy), so Exile Core names no other mod's blocks.
+3. **Quick-move needed no new code.** `ExileInventoryMenu.equip` already moves a shift-clicked stack into any
+   accessory slot that takes it before the bag's other rows, and Curios' tag validator keeps the kind slots to their
+   kind; a GameTest (`shiftClickMovesBetweenTheBagAndAKindSlot`) now holds it. The Sophisticated pack menu goes through
+   Sophisticated's own quick-move over the same slots, unchecked.
+4. **`gen_skills_30.py` is retired, not fed.** It no longer ran (it carries 'Cold Frames', cut in #2421), and the live
+   core tables hold the seven-perk ladder, perk rulings and grants that neither `legacy21/` nor perk-trees-30.md
+   carry; folding the two `kind_slot.*` grants into `legacy21/` would not have made a rerun safe. The 30 core skill
+   tables are edited by hand; `main()` refuses to write, and the helpers stay for `gen_skills_niche.py` and
+   `passives.py`.
+
+## Cavern bunk offer test, dug bays the town's from the start (#2794)
+
+1. **A bay is marked the town's on every pass of its digging, from the first.** `CavernRooms.work` calls
+   `townsBeds` before `BuildWork.advance` rather than once at the finish. The mark is by place
+   (`OthersBeds.townMade`), so it holds before the bed stands, and a set mark makes later passes a map lookup. Marking
+   at plan time (`CavernRooms.start`) was passed over: a planned room waits on the stores (#2791) and may never be dug;
+   marking on the work pass also covers rooms already begun in old saves.
+2. **The bunk offer is tested through `Lettings.option`**, the package-private entry the talk menu uses, in a new
+   `LettingsGameTest` (exile-commons, beside `ShowingGameTest`): a cavern town, a room another player claimed (no
+   option) and a room whose bed the town laid (an option). The test builds plain stone rooms rather than Exile
+   Command's kit, since Commons does not depend on Command.

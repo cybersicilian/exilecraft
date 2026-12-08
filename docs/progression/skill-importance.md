@@ -37,9 +37,9 @@ Artisan and Industrialist hold the pillars; Collector holds only pastimes.
 
 ## Adding a skill
 
-Give it a rank in `tools/skills/importance.json`; `gen_skills_30.py` and `gen_skills_niche.py` write it into the file
-(`importance.py`), and their `--check` fails on a levelled skill with none. A hand-kept file (a superskill's) takes an
-`"importance"` directly. A file without one counts as rank 3, and a rank outside 1 to 5 is a bad skill file
+Give it a rank in `tools/skills/importance.json`; `gen_skills_niche.py` writes it into the file (`importance.py`), and
+its `--check` fails on a levelled skill with none. A hand-kept file (a superskill's, and since #2803 the 30 core
+skills', `gen_skills_30.py` being retired) takes an `"importance"` directly. A file without one counts as rank 3, and a rank outside 1 to 5 is a bad skill file
 (logged; the skill doesn't load). Rank by what the skill does for the character's progression, not by how much fun it
 is: a comic skill can be a delight and still be rank 5.
 

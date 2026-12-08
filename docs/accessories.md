@@ -25,6 +25,11 @@ to players by `entities/kind_slots.json`, and takes only its `#curios:<slot>` ta
 already holding the same item, as the ammo slots do; an empty one never fills itself. A new kind is its slot file, tag,
 lang line and grants, plus its name in `SingleKind.SLOTS` (the only-these list below). Code: Exile Core
 `inventory/KindSlots`, `compat/curios/CuriosKindSlots`.
+The hod's tag (#2803) also takes Chipped's looks of every building block it takes (`#chipped:<group>`), the pack's
+own Chipped groups (`#chipped:exile/stone/*`, paths, pavings, concrete), and the pack mods' stones, which each mod adds
+in its own `data/curios/tags/item/hod.json` (exile_frontier's Foundry and forge stone, exile_wilderness's chalk and
+petrified wood). A new stone group adds its line there. Shift-click from the bag puts a stack in an open kind slot
+that takes it, before the bag's other rows, and back out again (`ExileInventoryMenu.equip`).
 
 Coins are not a slot: they live in the purse beside the slots.
 

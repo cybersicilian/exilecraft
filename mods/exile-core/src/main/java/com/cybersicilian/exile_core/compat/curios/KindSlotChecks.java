@@ -4,11 +4,15 @@ import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.SingleKind;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.inventory.AccessorySlots;
+import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
 import com.cybersicilian.exile_core.inventory.KindSlots;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -24,6 +28,9 @@ final class KindSlotChecks {
     /** The perks that open them (DESIGN-CALLS "Single-kind perk slots (#265)"); how many each opens is data. */
     static final String CORE_SAMPLES = "exploration.core_samples", RUBBLE_FILL = "construction.rubble_fill",
             DRY_STONE = "construction.dry_stone";
+    /** Building blocks from the pack's own mods and Chipped the hod must take (#2803); one per tag source. */
+    private static final String[] PACK_BLOCKS = {"chipped:cobbled_stone", "exile_frontier:cobbled_foundry_stone",
+            "exile_frontier:foundry_bricks", "exile_wilderness:chalk", "exile_wilderness:petrified_wood_bricks"};
     private static final GameProfile CARRIER =
             new GameProfile(UUID.fromString("a3307000-0000-4000-8000-000000000265"), "kind_slot_test");
 
@@ -118,6 +125,13 @@ final class KindSlotChecks {
             helper.fail("The hod took raw iron or a sword");
             return;
         }
+        for (String id : PACK_BLOCKS) {   // #2803: the pack's own stones and Chipped looks, each if its mod is in
+            ItemStack block = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(id)).map(ItemStack::new).orElse(ItemStack.EMPTY);
+            if (!block.isEmpty() && !takes(p, HOD, block)) {
+                helper.fail("The hod refused " + id);
+                return;
+            }
+        }
         helper.succeed();
     }
 
@@ -133,6 +147,43 @@ final class KindSlotChecks {
         p.getInventory().add(new ItemStack(Items.COBBLESTONE, 4));   // the hod is empty: an empty slot never fills itself
         if (!handler(p, HOD).getStacks().getStackInSlot(0).isEmpty() || p.getInventory().countItem(Items.COBBLESTONE) != 4) {
             helper.fail("Cobblestone went into the empty hod instead of the bag");
+            return;
+        }
+        helper.succeed();
+    }
+
+    /**
+     * #2803: shift-clicking a stack from the bag (the hotbar here) in the inventory puts it in an open kind slot that
+     * takes it, and shift-clicking it there sends it back to the bag; an item the slot refuses stays out of it.
+     */
+    static void shiftClickMovesBetweenTheBagAndAKindSlot(GameTestHelper helper) {
+        ServerPlayer p = carrier(helper, RUBBLE_FILL);
+        p.getInventory().setItem(0, new ItemStack(Items.COBBLESTONE, 16));
+        ExileInventoryMenu menu = new ExileInventoryMenu(0, p.getInventory(), AccessorySlots.column(p));
+        menu.quickMoveStack(p, ExileInventoryMenu.HOTBAR);
+        ItemStack inHod = handler(p, HOD).getStacks().getStackInSlot(0);
+        if (!inHod.is(Items.COBBLESTONE) || inHod.getCount() != 16 || !p.getInventory().getItem(0).isEmpty()) {
+            helper.fail("Shift-clicking 16 cobblestone from the hotbar left the hod at " + inHod);
+            return;
+        }
+        int hodAt = -1;
+        for (int i = ExileInventoryMenu.ACCESSORIES; i < menu.slots.size() && hodAt < 0; i++) {
+            if (menu.slots.get(i).getItem() == inHod) hodAt = i;
+        }
+        if (hodAt < 0) {
+            helper.fail("The hod slot is not in the inventory's accessory column");
+            return;
+        }
+        menu.quickMoveStack(p, hodAt);
+        if (!handler(p, HOD).getStacks().getStackInSlot(0).isEmpty() || p.getInventory().countItem(Items.COBBLESTONE) != 16) {
+            helper.fail("Shift-clicking the hod left " + handler(p, HOD).getStacks().getStackInSlot(0) + " in it");
+            return;
+        }
+        p.getInventory().clearContent();
+        p.getInventory().setItem(0, new ItemStack(Items.RAW_IRON, 4));   // no ore bag open, and the hod refuses it
+        menu.quickMoveStack(p, ExileInventoryMenu.HOTBAR);
+        if (!handler(p, HOD).getStacks().getStackInSlot(0).isEmpty()) {
+            helper.fail("Shift-clicking raw iron put it in the hod");
             return;
         }
         helper.succeed();
