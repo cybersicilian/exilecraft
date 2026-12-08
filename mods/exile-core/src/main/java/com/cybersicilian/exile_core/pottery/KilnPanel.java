@@ -28,7 +28,7 @@ import net.minecraft.world.item.Items;
  */
 final class KilnPanel {
     static final String KEY = "exile_core.kiln.panel.";
-    static final List<MachineSettings.Def> SETTINGS = List.of(MachineSettings.RUN, MachineSettings.REDSTONE);
+    static final List<MachineSettings.Def> SETTINGS = List.of(MachineSettings.RUN, MachineSettings.REDSTONE, KilnYard.SETTING);
 
     private KilnPanel() {}
 

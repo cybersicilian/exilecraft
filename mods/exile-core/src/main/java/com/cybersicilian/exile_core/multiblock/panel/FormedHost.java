@@ -55,6 +55,9 @@ public record FormedHost(FormedMachine machine) implements MachineHost {
     public MachinePanel.Recipe recipe() { return source().map(s -> s.recipe(machine)).orElse(MachinePanel.Recipe.NONE); }
 
     @Override
+    public List<MachinePanel.Job> jobs() { return source().map(s -> s.jobs(machine)).orElse(List.of()); }
+
+    @Override
     public List<MachineSettings.Def> settings() { return source().map(MachinePanelSource::settings).orElse(List.of()); }
 
     @Override

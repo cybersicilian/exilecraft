@@ -238,17 +238,25 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             status(who);
             return false;
         }
-        int ticks = 0;
-        for (ItemStack p : pieces) {
-            PotteryTables.Firing f = KilnRecipes.firing(level, p, true);
-            if (f != null) ticks = Math.max(ticks, f.ticks());
-        }
-        burnTotal = upgrades().ticks(KilnRules.ticks(ticks > 0 ? ticks : PitKilnBlockEntity.DEFAULT_TICKS));
+        burnTotal = firingTicks(pieces);
         burnLeft = burnTotal;
         setLit(true);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
         say(who, "exile_core.pottery.kiln.lit");
         return true;
+    }
+
+    /**
+     * The ticks this kiln fires {@code load} for: its slowest piece's pit time, scaled by the kiln and its upgrades. The
+     * one firing time, read by lighting and by the kiln yard's board (#2673), so a yard load fires as long as by hand.
+     */
+    int firingTicks(List<ItemStack> load) {
+        int ticks = 0;
+        for (ItemStack p : load) {
+            PotteryTables.Firing f = KilnRecipes.firing(level, p, true);
+            if (f != null) ticks = Math.max(ticks, f.ticks());
+        }
+        return upgrades().ticks(KilnRules.ticks(ticks > 0 ? ticks : PitKilnBlockEntity.DEFAULT_TICKS));
     }
 
     /** Lights it with {@code igniter}, which is worn or spent if it caught (a torch is neither). */

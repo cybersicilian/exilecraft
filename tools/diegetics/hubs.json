@@ -14,9 +14,9 @@
       "issue": 2672
     },
     "kiln_yard": {
-      "host": "exile_core:kiln (formed, #2305)", "act": 1, "status": "planned",
-      "checks": { "manual": "yes", "pick": "no", "moves": "no", "timing": "yes", "stages": "no" },
-      "gap": "Pieces, fuel and kindling are carried by hand from forming to kiln to chest; nothing shows which piece is where.",
+      "host": "exile_core:kiln (formed, #2305)", "act": 1, "status": "built",
+      "checks": { "manual": "yes", "pick": "n/a", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar in code (#2673, not compiled or played): the courier carries unfired pieces from the yard's containers, then fuel, kindling and an igniter, lights it through the hand's calls (the hand's firing time), and carries the fired pieces back to a chest; each piece is a row on the Jobs band (in, firing, out, done). No pick: the kiln fires whatever it is loaded with. Coke stays the coke oven's (#2729 tracks a yard for it).",
       "issue": 2673
     },
     "smithy": {

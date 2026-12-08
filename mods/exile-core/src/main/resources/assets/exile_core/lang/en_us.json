@@ -7060,5 +7060,16 @@
   "exile_core.bestiary.goety.royal_guard_servant.behaviour": "An illager royal guard raised to serve a necromancer. It keeps to its master's side and fights what its master fights.",
   "exile_core.latex_works.panel.gauge.charge": "Press charge",
   "exile_core.latex_works.panel.unit.fe": "FE",
-  "exile_core.latex_works.panel.why.power": "The press needs power: feed FE to the copper block behind it"
+  "exile_core.latex_works.panel.why.power": "The press needs power: feed FE to the copper block behind it",
+  "exile_core.kiln.panel.setting.yard": "Yard",
+  "exile_core.kiln.panel.setting.yard.0": "Full loads",
+  "exile_core.kiln.panel.setting.yard.1": "Fire now",
+  "exile_core.kiln.panel.setting.yard.2": "By hand",
+  "exile_core.hub.why.full_load": "Waits for a full load: Fire now fires what is in",
+  "exile_core.hub.why.fuel": "No fuel in the yard's chests",
+  "exile_core.hub.why.kindling": "No kindling in the yard's chests",
+  "exile_core.hub.why.igniter": "No igniter in the yard's chests",
+  "exile_core.hub.why.chests_full": "The yard's chests are full",
+  "exile_core.hub.why.held": "Held: the damper is shut",
+  "exile_core.hub.why.by_hand": "By hand: the yard doesn't carry"
 }

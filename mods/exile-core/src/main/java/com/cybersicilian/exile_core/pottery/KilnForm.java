@@ -13,8 +13,11 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile.rules.StageBoard;
+import com.cybersicilian.exile_core.process.hub.HubBoard;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -35,6 +38,10 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * <p>Panel (#2582): the wall over the hatch (a 1x1 kiln's firebox) carries the plate, with pieces, fuel and the
  * firing on it ({@link KilnPanel}). Hold, or the redstone rule, shuts the damper: the firing waits and funnels stop.
  * The Record counts the pieces each firing brings out.
+ *
+ * <p>Kiln yard (#2673, {@link KilnYard}): the plate is the yard's hub. Its courier carries unfired pieces from the
+ * yard's containers, then fuel, kindling and an igniter, lights it as a hand would and carries the fired pieces back
+ * out; the Jobs band shows every piece's stage. The Yard setting picks full loads, fire now, or by hand.
  */
 @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class KilnForm implements FormedBehaviour, MachinePanelSource {
@@ -81,6 +88,14 @@ public final class KilnForm implements FormedBehaviour, MachinePanelSource {
 
     @Override
     public void serverTick(FormedMachine machine) {
+        if (machine.level() instanceof ServerLevel sl && MachineSettings.running(machine)) {
+            // The kiln yard (#2673): the courier carries every tick; a told firing goes back to full loads once lit.
+            KilnPanel.hatch(machine).ifPresent(kiln -> {
+                KilnYard.Mode mode = yardMode(machine);
+                if (KilnYard.tick(sl, kiln, machine.data(), mode)) machine.changed();
+                if (mode == KilnYard.Mode.NOW && kiln.lit()) MachineSettings.set(machine, KilnYard.SETTING, KilnYard.Mode.FULL.ordinal());
+            });
+        }
         if (Math.floorMod(machine.level().getGameTime() + machine.controllerPos().asLong(), CHECK_TICKS) != 0) return;
         KilnPanel.hatch(machine).ifPresent(kiln -> {
             kiln.damp(!MachineSettings.running(machine));
@@ -102,8 +117,26 @@ public final class KilnForm implements FormedBehaviour, MachinePanelSource {
     @Override
     public List<MachinePanel.Gauge> gauges(FormedMachine machine) { return KilnPanel.gauges(machine); }
 
+    /** A piece the yard can't move on (no fuel, chests full, waiting for a full load) says so first (#2673). */
     @Override
-    public MachinePanel.State state(FormedMachine machine) { return KilnPanel.state(machine); }
+    public MachinePanel.State state(FormedMachine machine) {
+        if (machine.level() instanceof ServerLevel sl && MachineSettings.running(machine) && yardMode(machine) != KilnYard.Mode.HAND) {
+            StageBoard.Row<KilnYard.Piece> stopped = KilnPanel.hatch(machine)
+                    .map(k -> KilnYard.firstStopped(sl, k, machine.data(), yardMode(machine))).orElse(null);
+            if (stopped != null) return MachinePanel.State.of(MachinePanel.Kind.STARVED, HubBoard.why(stopped))
+                    .pointing(stopped.key().at(), ItemStack.EMPTY);
+        }
+        return KilnPanel.state(machine);
+    }
+
+    /** The kiln yard's Jobs band: a row per piece, carried in, fired, carried out, done (#2673). */
+    @Override
+    public List<MachinePanel.Job> jobs(FormedMachine machine) {
+        if (!(machine.level() instanceof ServerLevel sl)) return List.of();
+        return KilnPanel.hatch(machine).map(k -> KilnYard.jobs(sl, k, machine.data(), yardMode(machine))).orElse(List.of());
+    }
+
+    static KilnYard.Mode yardMode(FormedMachine machine) { return KilnYard.mode(MachineSettings.get(machine, KilnYard.SETTING)); }
 
     @Override
     public MachinePanel.Flow flow(FormedMachine machine) { return KilnPanel.flow(machine); }

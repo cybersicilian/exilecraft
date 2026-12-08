@@ -76,7 +76,7 @@ moving items with `Courier`. Batches saved before the core load at their work st
 | Lab | Chemist's bench | 0 | lab, flame test | Meets it (GameTests pass; client look on #2489) | [#2670](https://github.com/cybersicilian/exilecraft/issues/2670) (proof of the core) |
 | Kitchen | Cook's Table | 1 | prep table, cooking pot, stove, tea kettle, cook's table | Moves, timing, stages: cook at the real appliances, several dishes | [#2671](https://github.com/cybersicilian/exilecraft/issues/2671) |
 | Cellar | Larder | 1 | keg, fermentation barrel, pickling, larder | No hub: pick, fill, list days left | [#2672](https://github.com/cybersicilian/exilecraft/issues/2672) |
-| Kiln yard | Built kiln, formed | 1 | clay forming, pit kiln, charcoal pit, kiln | No hub: carry drying to firing to chests | [#2673](https://github.com/cybersicilian/exilecraft/issues/2673) |
+| Kiln yard | Built kiln, formed | 1 | clay forming, pit kiln, charcoal pit, kiln | Meets it in code (not compiled; see below) | [#2673](https://github.com/cybersicilian/exilecraft/issues/2673) |
 | Smithy | Trip-hammer forge, formed | 7 | crucible, blast furnace, forge, assembly, salvage, vise | No carrying between bloomery, hearth, arm, quench, bench | [#2674](https://github.com/cybersicilian/exilecraft/issues/2674) |
 | Apothecary | Alchemy bench | 0 | cauldron, apothecary | Water, heat, draught, bottling by hand; no board | [#2675](https://github.com/cybersicilian/exilecraft/issues/2675) |
 | Textile | Loom table | 1 | tanning, textile | Racks outside the room; no drying rate | [#2676](https://github.com/cybersicilian/exilecraft/issues/2676) |
@@ -87,6 +87,29 @@ moving items with `Courier`. Batches saved before the core load at their work st
 
 Where a hub is a formed machine (kiln, trip-hammer forge, greenhouse), the hand road is the act before it: the pit
 kiln and Act 0 crucible stay finite early (rule 5), and the hub is the multiblock version the same process grows into.
+
+### The kiln yard, as built (#2673)
+
+Written 2026-12-08, **not compiled or played**. `pottery/KilnYard`, ticked by `KilnForm` while the formed kiln runs.
+The yard is every container within 6 blocks of the hatch (3 down, 2 up), never the kiln's own cells. One courier
+carries one load at a time: unfired pieces in, then fuel and kindling, then an igniter, through the hatch's own
+`offer` and `ignite`, so the firing time is the hand's (`KilnHatchBlockEntity.firingTicks`, shared with lighting).
+Fired pieces go back to the first container with room. The Jobs band has a row per piece stack: carried in, firing
+(time left), carried out, done (in a chest); stopped rows say why (`full_load`, `fuel`, `kindling`, `igniter`,
+`chests_full`, `held`, `by_hand`). GameTest `KilnYardGameTest.aYardLoadFiresInTheHandsTimeAndEveryPieceShowsItsStage`.
+
+Calls made by default (Ian may overrule):
+
+- **Only `#exile_core:pottery/firable` is carried in.** Sand and clay balls kept near the kiln stay put; the kiln still
+  fires them by hand.
+- **The Yard setting: Full loads (default), Fire now, By hand.** A firing costs the same fuel for one piece as for a full
+  chamber, so the default waits for a full kiln. Fire now fires what is in (one click, "told to fire") and returns to
+  Full loads once lit. By hand stops the courier.
+- **No drying or cooling stage.** Neither exists by hand (a formed piece fires at once; fired pieces come out at once),
+  and the hub never adds time to a stage, so "formed" is a piece waiting in a container at its carry in, and the
+  carry out stands in for cooling. A drying mechanic would be its own issue.
+- **Coke stays the coke oven's** (one mod per job): [#2729](https://github.com/cybersicilian/exilecraft/issues/2729).
+- The pit kiln stays Act 0's hand road; forming stays by hand.
 
 ## Order of work
 
