@@ -7112,5 +7112,16 @@
   "exile_core.apothecary.panel.gauge.hot": "Cauldrons over a fire, of all",
   "exile_core.apothecary.panel.gauge.vessels": "Empty vessels on the shelves",
   "exile_core.apothecary.panel.why.empty": "No cauldrons in the room",
-  "exile_core.apothecary.panel.why.working": "%s cauldrons at work"
+  "exile_core.apothecary.panel.why.working": "%s cauldrons at work",
+  "exile_core.ledger.fishing.sky.clear": "Clear",
+  "exile_core.ledger.fishing.sky.rain": "Rain",
+  "exile_core.ledger.fishing.sky.storm": "Storm",
+  "exile_core.ledger.fishing.phase.0": "Full moon",
+  "exile_core.ledger.fishing.phase.1": "Waning gibbous",
+  "exile_core.ledger.fishing.phase.2": "Last quarter",
+  "exile_core.ledger.fishing.phase.3": "Waning crescent",
+  "exile_core.ledger.fishing.phase.4": "New moon",
+  "exile_core.ledger.fishing.phase.5": "Waxing crescent",
+  "exile_core.ledger.fishing.phase.6": "First quarter",
+  "exile_core.ledger.fishing.phase.7": "Waxing gibbous"
 }

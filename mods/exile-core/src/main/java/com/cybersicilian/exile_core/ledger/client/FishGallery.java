@@ -116,8 +116,8 @@ final class FishGallery {
             y += 18;
         }
         if (!f.hours().isEmpty()) y = c.wrap(tr("fishing.hours", f.hours()), x, y, INK);
-        if (!f.weather().isEmpty()) y = c.wrap(tr("fishing.weather", f.weather().replace(",", ", ")), x, y, INK);
-        if (!f.moon().isEmpty()) y = c.wrap(tr("fishing.moon", f.moon().replace(",", ", ")), x, y, INK);
+        if (!f.weather().isEmpty()) y = c.wrap(tr("fishing.weather", named(f.weather(), "fishing.sky.")), x, y, INK);
+        if (!f.moon().isEmpty()) y = c.wrap(tr("fishing.moon", named(f.moon(), "fishing.phase.")), x, y, INK);
         if (!f.page().isEmpty()) {
             y += 4;
             Component link = tr("fishing.to_bestiary", f.stage(), f.stages());
@@ -166,7 +166,16 @@ final class FishGallery {
 
     /** What a fish is found by: its name, its water, its scientific name once learned, and when it bites. */
     private static String words(Caught f) {
-        return name(f).getString() + " " + tr("fishing.water." + f.water()).getString() + " " + latin(f) + " " + f.hours() + " " + f.weather() + " " + f.moon();
+        return name(f).getString() + " " + tr("fishing.water." + f.water()).getString() + " " + latin(f) + " " + f.hours() + " "
+                + named(f.weather(), "fishing.sky.") + " " + named(f.moon(), "fishing.phase.");
+    }
+
+    /** Tide's weather ids (clear, rain, storm) or moon phase numbers (0 full to 7), as words: "Full moon, New moon". */
+    private static String named(String csv, String prefix) {
+        if (csv.isEmpty()) return "";
+        List<String> words = new ArrayList<>();
+        for (String id : csv.split(",")) words.add(tr(prefix + id).getString());
+        return String.join(", ", words);
     }
 
     private static String latin(Caught f) {
