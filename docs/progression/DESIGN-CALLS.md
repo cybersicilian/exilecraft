@@ -9152,3 +9152,18 @@ road through the quarter and asserts the house stands beside it, facing it.
    turned away from its street is what the rule exists to stop. `Sites.faces` names the side a turned plan faces.
 4. **Same tests as any lot.** Clearance from other buildings and the hall (`MARGIN`, `HALL_CLEAR`), the quarter-only
    ground (a road cell is never built on: `ground` refuses a cell another kind holds), and the level limit all apply.
+
+## Derelict cavern rooms (#2790)
+
+Agent defaults, 2026-12-08 (follow-up of #2784; `role/growth/CavernRooms.ruins`, `CavernKitPiece`; not compiled).
+
+1. **Share: one room bay in four, at least one where a kit has three or more, never the first room bay.** A hamlet's
+   three rooms give one ruin, a hub's six to eight give one or two. The first room bay stays whole so every cavern town
+   founds with a home; kits with fewer than three rooms lay none. Drawn from the start's seed (salted, so it does not
+   follow the lead people's draw). Farms and bridges are never ruined: the issue is about rooms to reopen.
+2. **Derelict means bedless with rubble in the doorway, nothing more.** Every bed of the bay (floor room and ledge
+   bunk) is left out and every door cell is filled with the chamber's paving (cobble by default) as rubble. These are
+   exactly the two marks `CavernRooms.derelict` already reads, so growth needs no new rule to find them; no fallen
+   ceiling or cracked trim (lean, and the builders' steps relay the whole room anyway).
+3. **The ruin is recorded on the cut** (`Cut.derelict`, saved as `derelict`), so the founding counts it as no one's
+   home; growth still finds rooms to reopen by the world, and marks the cut whole once the builders finish it.

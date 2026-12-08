@@ -34,7 +34,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * laid in rock has its soil, crop, cistern and frame, with water at its back sealed off. Its wall rooms are town
  * buildings (#2784): each floor room's bed is a settler's home and each ledge room's a bunk, a cut room is a room with a
  * door the bunkhouse can let, and a growing hub finds its next room bay on a free face of its hall, dressed for its lead
- * and laid cut first, bed head last.
+ * and laid cut first, bed head last. A seeded share of a hub's rooms is generated derelict (#2790): no one's home at
+ * founding, laid bedless with rubble in the doorway, and the first room its growth reopens.
  */
 @GameTestHolder(ExileCommand.MODID)
 @PrefixGameTestTemplate(false)
@@ -276,6 +277,45 @@ public final class CavernKitGameTest {
             else head = i;
         }
         h.assertTrue(foot >= 0 && head > foot, "a bed's head is laid before its foot");
+        h.succeed();
+    }
+
+    /** #2790: a hub generates some derelict rooms, no one's home, and growth reopens one before it digs a new bay. */
+    @GameTest(template = "field", timeoutTicks = 40)
+    public static void aHubGeneratesDerelictRoomsThatGrowthReopensFirst(GameTestHelper h) {
+        HubHollow hall = new HubHollow(0, 40, 0, 12345L);
+        List<CavernKitPlan.Bay> bays = CavernKitPlan.hall(hall, Settlements.Size.HUB, List.of(new BoundingBox(-20, 39, -20, 20, 52, 20)), SOLID);
+        int firstRoom = -1;
+        for (int i = 0; i < bays.size() && firstRoom < 0; i++) if (bays.get(i).part() == CavernKitPlan.Part.ROOMS) firstRoom = i;
+        for (long seed = 0; seed < 20; seed++) {
+            java.util.Set<Integer> ruins = CavernRooms.ruins(bays, seed);
+            h.assertFalse(ruins.isEmpty(), "a hub generated no derelict rooms with seed " + seed);
+            h.assertTrue(ruins.equals(CavernRooms.ruins(bays, seed)), "the same seed ruined other rooms");
+            h.assertFalse(ruins.contains(firstRoom), "the first room was ruined: the town keeps a home");
+            List<CavernKitPiece.Cut> kit = new ArrayList<>();
+            for (int i = 0; i < bays.size(); i++) {
+                kit.add(new CavernKitPiece.Cut(bays.get(i), DeepPeoples.RUNEHAND, Blocks.STONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(), ruins.contains(i)));
+            }
+            int rooms = count(bays, CavernKitPlan.Part.ROOMS);
+            h.assertTrue(CavernRooms.homes(kit).size() == rooms - ruins.size(), "a derelict room was counted a home at founding");
+        }
+        // Laid: bedless, rubble in the doorway, read as derelict and reopened before anything is dug.
+        BlockPos o = h.absolutePos(BlockPos.ZERO);
+        for (int x = 2; x <= 10; x++) for (int y = 0; y <= 6; y++) for (int z = 1; z <= 8; z++) h.setBlock(x, y, z, Blocks.STONE);
+        CavernKitPlan.Bay bay = new CavernKitPlan.Bay(CavernKitPlan.Part.ROOMS, o.getX() + 6, o.getZ() + 8, Direction.NORTH, o.getY() + 2, false, false, 0);
+        CavernKitPiece piece = new CavernKitPiece(bay, DeepPeoples.GRAVEN, Blocks.STONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(), true);
+        piece.lay(h.getLevel(), bay.box().inflatedBy(2));
+        for (CavernKitPlan.Cell bed : bay.beds()) h.assertTrue(h.getLevel().getBlockState(bay.at(bed)).isAir(), "a derelict room was laid with its bed");
+        h.assertTrue(h.getLevel().getBlockState(bay.at(0, 0, 0)).is(Blocks.COBBLESTONE), "no rubble in a derelict room's doorway");
+        CavernKitPiece.Cut cut = piece.cut();
+        h.assertTrue(cut.equals(CavernKitPiece.Cut.load(cut.save(), h.getLevel().registryAccess().lookupOrThrow(Registries.BLOCK))),
+                "a derelict room does not survive a save");
+        List<CavernKitPiece.Cut> kit = new ArrayList<>(List.of(cut));
+        h.assertTrue(CavernRooms.reopening(h.getLevel(), kit) == 0, "growth does not reopen the derelict room first");
+        for (StageSteps.Step s : cut.steps("minecraft:overworld")) h.getLevel().setBlock(s.rel(), s.state(), 2);   // the builders' work
+        h.assertFalse(CavernRooms.derelict(h.getLevel(), cut), "a reopened room still reads as derelict");
+        h.assertTrue(CavernRooms.reopening(h.getLevel(), kit) < 0, "growth would reopen a room already whole");
+        h.assertFalse(cut.whole().derelict(), "a reopened room is still recorded derelict");
         h.succeed();
     }
 }

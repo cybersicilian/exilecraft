@@ -128,7 +128,7 @@ public final class SettlementStructure extends Structure {
                 size == Settlements.Size.HUB, pick.get().score().marks(), this.cavern, gen, height, noise) : List.of();
         // The kit (#2759): wall rooms, ledges, shelf farms and bridges, dressed for the people drawn to lead the town.
         List<CavernKitPiece> kit = cavern ? CavernKitPiece.plan(hollow, buildings, size,
-                DeepPeoples.lead(pick.get().score().marks(), size, seed), rock) : List.of();
+                DeepPeoples.lead(pick.get().score().marks(), size, seed), rock, seed) : List.of();
         return Optional.of(new GenerationStub(lots.get(0).middle(), builder -> {
             hollow.forEach(builder::addPiece);
             kit.forEach(builder::addPiece);

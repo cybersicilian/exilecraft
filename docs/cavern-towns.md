@@ -268,7 +268,9 @@ Three things, each built from what towns already have:
   in a low chamber); a hub's kit on its hall's walls; a chasm bridged and no other way; the lead never a kobold; two
   peoples' trims differ and every Chipped pick is in its group; a farm laid in rock, its back's water sealed; a floor
   room per bay a home and each ledge room a bunk; a cut room a closed room with a bed, derelict once its bed is gone;
-  a hub's next room bay on a free hall face in its lead's trim, laid cut first and bed head last.
+  a hub's next room bay on a free hall face in its lead's trim, laid cut first and bed head last; a hub generates some
+  derelict rooms (seeded, never the first), no one's home, laid bedless with rubble in the doorway, saved with that
+  mark, and reopened by growth first (#2790).
 - **Rooms as buildings** (2026-12-08, [#2784](https://github.com/cybersicilian/exilecraft/issues/2784); not compiled).
   Each room hangs a door in the kit's dressing (`door`, a vanilla door matching its planks), so a cut room is a room
   to the room scan. The founding keeps the kit's cuts on the town (`TownBuilds.Town.kit`, with the walls they were
@@ -280,7 +282,13 @@ Three things, each built from what towns already have:
   along each face, a chamber's walls block by block), dressed for its lead people, up to twice its size's room bays.
   The town's builders lay it as any stage (`BuildWork.advance`): the rock taken down into the stores first, then the
   floor and frame, the fittings, a bed's head and the door's top last. A face with water or lava in its box is passed
-  over. Generation still lays every room whole; derelict rooms come from what happens to them.
+  over. Derelict rooms come from what happens to them, and from generation:
+  *Derelict at generation* (2026-12-08, [#2790](https://github.com/cybersicilian/exilecraft/issues/2790); not
+  compiled): one room bay in four of a kit with three or more is laid half-collapsed, at least one, drawn from the
+  start's seed and never the first room bay (`CavernRooms.ruins`, `CavernKitPiece.derelict`): its beds left out and its
+  doorways choked with rubble, the chamber's paving. The founding settles no one in it (`CavernRooms.homes` skips it),
+  and growth reopens it before it digs (`CavernRooms.reopening`); the builders take the rubble down and lay the room
+  whole, and the town's record of it is marked whole (`Cut.whole`).
   A room growth dug or reopened is the town's once it is finished, as a generated one is ([#2789](https://github.com/cybersicilian/exilecraft/issues/2789);
   not compiled): its beds are marked as the town's (`CavernRooms.townsBeds`, Core `OthersBeds.townMade`), so the
   bunkhouse lets them and no player makes a home of them. The bunkhouse lets the room you stand in only when it is the

@@ -35,20 +35,28 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  * laid after the hollow and before the buildings, in the dressing of the people who lead the town ({@link CavernKit},
  * drawn at generation by {@link DeepPeoples#lead}; the founding gives the town that lead, so the folk match the stone).
  * It is cut in the layer's own rock ({@code wall}, {@code paving}), and water or lava at the edge of what it opens is
- * sealed with that rock, as the chamber's is. Bedrock is never cut.
+ * sealed with that rock, as the chamber's is. Bedrock is never cut. A seeded share of a town's rooms is laid derelict
+ * (#2790, {@link CavernRooms#ruins}): its beds gone and rubble in its doorways, for the town's growth to reopen.
  */
 public final class CavernKitPiece extends StructurePiece {
     final CavernKitPlan.Bay bay;
     /** The lead people whose kit dresses it. */
     final String people;
     final BlockState wall, paving;
+    /** Laid half-collapsed (#2790): no beds, rubble in the doorways. */
+    final boolean derelict;
 
     CavernKitPiece(CavernKitPlan.Bay bay, String people, BlockState wall, BlockState paving) {
+        this(bay, people, wall, paving, false);
+    }
+
+    CavernKitPiece(CavernKitPlan.Bay bay, String people, BlockState wall, BlockState paving, boolean derelict) {
         super(Settlements.CAVERN_KIT.get(), 0, bay.box().inflatedBy(1));
         this.bay = bay;
         this.people = people;
         this.wall = wall;
         this.paving = paving;
+        this.derelict = derelict;
     }
 
     public CavernKitPiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
@@ -58,6 +66,7 @@ public final class CavernKitPiece extends StructurePiece {
         this.people = cut.people();
         this.wall = cut.wall();
         this.paving = cut.paving();
+        this.derelict = cut.derelict();
     }
 
     @Override
@@ -67,11 +76,23 @@ public final class CavernKitPiece extends StructurePiece {
 
     /** What it cuts, without the piece: a town keeps its kit's cuts as its cut rooms ({@link CavernRooms}, #2784). */
     Cut cut() {
-        return new Cut(bay, people, wall, paving);
+        return new Cut(bay, people, wall, paving, derelict);
     }
 
-    /** One part of the kit, where and for whom, in which rock: a piece's data, and a town's record of a cut room. */
-    record Cut(CavernKitPlan.Bay bay, String people, BlockState wall, BlockState paving) {
+    /**
+     * One part of the kit, where and for whom, in which rock, and whether generation laid it derelict (#2790): a piece's
+     * data, and a town's record of a cut room.
+     */
+    record Cut(CavernKitPlan.Bay bay, String people, BlockState wall, BlockState paving, boolean derelict) {
+        Cut(CavernKitPlan.Bay bay, String people, BlockState wall, BlockState paving) {
+            this(bay, people, wall, paving, false);
+        }
+
+        /** The same cut once reopened. */
+        Cut whole() {
+            return derelict ? new Cut(bay, people, wall, paving, false) : this;
+        }
+
         CompoundTag save() {
             CompoundTag tag = new CompoundTag();
             tag.putString("part", bay.part().name());
@@ -85,6 +106,7 @@ public final class CavernKitPiece extends StructurePiece {
             tag.putString("people", people);
             tag.put("wall", NbtUtils.writeBlockState(wall));
             tag.put("paving", NbtUtils.writeBlockState(paving));
+            if (derelict) tag.putBoolean("derelict", true);
             return tag;
         }
 
@@ -100,7 +122,7 @@ public final class CavernKitPiece extends StructurePiece {
                     tag.getBoolean("porch"), tag.getInt("length"));
             BlockState wall = tag.contains("wall") ? NbtUtils.readBlockState(blocks, tag.getCompound("wall")) : CavernSite.DEFAULT_WALL;
             BlockState paving = tag.contains("paving") ? NbtUtils.readBlockState(blocks, tag.getCompound("paving")) : CavernSite.DEFAULT_PAVING;
-            return new Cut(bay, tag.getString("people"), wall, paving);
+            return new Cut(bay, tag.getString("people"), wall, paving, tag.getBoolean("derelict"));
         }
 
         /** Its blocks in the world ({@link CavernKitPiece#steps}). */
@@ -111,18 +133,22 @@ public final class CavernKitPiece extends StructurePiece {
 
     /**
      * The kit round a planned hollow: on the hub's hall walls when it has a {@link CavernPiece.Kind#HALL}, else on the
-     * chamber's, clear of the buildings, the mouth and the lift. Empty where the hollow has no chamber.
+     * chamber's, clear of the buildings, the mouth and the lift; a seeded share of its rooms derelict ({@link
+     * CavernRooms#ruins}). Empty where the hollow has no chamber.
      */
     static List<CavernKitPiece> plan(List<CavernPiece> hollow, List<SettlementPiece> buildings, Settlements.Size size, String people,
-                                     CavernSite.Rock rock) {
+                                     CavernSite.Rock rock, long seed) {
         Optional<CavernRooms.Walls> walls = CavernRooms.Walls.of(hollow, buildings);
         Optional<CavernPiece> chamber = hollow.stream().filter(p -> p.kind == CavernPiece.Kind.CHAMBER).findFirst();
         if (walls.isEmpty() || chamber.isEmpty()) return List.of();
         CavernRooms.Walls w = walls.get();
         List<CavernKitPlan.Bay> bays = w.hall().map(h -> CavernKitPlan.hall(h, size, w.keep(), rock))
                 .orElseGet(() -> CavernKitPlan.chamber(w.chamber(), w.floor(), size, w.keep(), rock));
+        Set<Integer> ruins = CavernRooms.ruins(bays, seed);
         List<CavernKitPiece> out = new ArrayList<>();
-        for (CavernKitPlan.Bay b : bays) out.add(new CavernKitPiece(b, people, chamber.get().wall, chamber.get().paving));
+        for (int i = 0; i < bays.size(); i++) {
+            out.add(new CavernKitPiece(bays.get(i), people, chamber.get().wall, chamber.get().paving, ruins.contains(i)));
+        }
         return out;
     }
 
@@ -132,11 +158,28 @@ public final class CavernKitPiece extends StructurePiece {
         lay(level, chunkBox);
     }
 
-    /** Lays its share inside {@code chunkBox}: the cells, the rails and ropes joined along their runs, then the seals. */
+    /**
+     * Lays its share inside {@code chunkBox}: the cells, the rails and ropes joined along their runs, then the seals. A
+     * derelict room is laid without its beds and with its doorways choked with rubble, the layer's paving.
+     */
     void lay(WorldGenLevel level, BoundingBox chunkBox) {
+        Set<Long> beds = new HashSet<>(), doors = new HashSet<>();
+        if (derelict) {
+            for (CavernKitPlan.Cell c : bay.cells()) {
+                switch (c.role()) {
+                    case BED_FOOT, BED_HEAD -> beds.add(bay.at(c).asLong());
+                    case DOOR_LOW, DOOR_HIGH -> doors.add(bay.at(c).asLong());
+                    default -> {
+                    }
+                }
+            }
+        }
         for (StageSteps.Step step : cut().steps(level.getLevel().dimension().location().toString())) {
             BlockPos p = step.rel();
-            if (chunkBox.isInside(p) && !level.getBlockState(p).is(Blocks.BEDROCK)) level.setBlock(p, step.state(), 2);
+            if (!chunkBox.isInside(p) || level.getBlockState(p).is(Blocks.BEDROCK)) continue;
+            long at = p.asLong();
+            BlockState s = beds.contains(at) ? Blocks.AIR.defaultBlockState() : doors.contains(at) ? paving : step.state();
+            level.setBlock(p, s, 2);
         }
         // Seal what it opened: water or lava next to a cell of its own, outside it, becomes the layer's rock.
         List<CavernKitPlan.Cell> cells = bay.cells();

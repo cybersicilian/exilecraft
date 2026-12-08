@@ -3,8 +3,12 @@ package com.cybersicilian.exile_command.role.growth;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_core.house.OthersBeds;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
@@ -23,12 +27,18 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  * growth reopens a derelict cut room (its bed gone or its door blocked) or digs a new room bay from the next free face of
  * its walls ({@link Walls}), in its lead people's dressing; either is laid by the town's builders as any stage is
  * ({@link BuildWork#advance}), the rock taken down into the stores. A face with water or lava behind it is passed over.
+ * Generation lays a seeded share of the rooms derelict ({@link #ruins}, #2790): they are no one's home at founding, and
+ * growth reopens them before it digs.
  */
 final class CavernRooms {
     /** A town digs at most this many times its size's room bays ({@link CavernKitPlan#counts}). */
     static final int GROW_TIMES = 2;
     /** Wet faces passed over in one choice before it waits for the next. */
     static final int TRIES = 8;
+    /** One room bay in this many is generated derelict, at least one where a kit has {@link #RUIN_FROM} (#2790). */
+    static final int RUIN_SHARE = 4;
+    static final int RUIN_FROM = 3;
+    private static final long RUIN_SALT = 0x2790_D3E1_1C7AL;
 
     private CavernRooms() {
     }
@@ -92,11 +102,25 @@ final class CavernRooms {
         }
     }
 
-    /** The beds settlers start at: each room bay's floor room, not its ledge room, which is the bunk. */
+    /**
+     * Which of a fresh kit's bays generation lays derelict (#2790), by index: one room bay in {@link #RUIN_SHARE}, at
+     * least one where there are {@link #RUIN_FROM}, drawn from the seed, never the first room bay (a town keeps a home).
+     */
+    static Set<Integer> ruins(List<CavernKitPlan.Bay> bays, long seed) {
+        List<Integer> rooms = new ArrayList<>();
+        for (int i = 0; i < bays.size(); i++) if (bays.get(i).part() == CavernKitPlan.Part.ROOMS) rooms.add(i);
+        if (rooms.size() < RUIN_FROM) return Set.of();
+        int n = Math.max(1, rooms.size() / RUIN_SHARE);
+        List<Integer> pick = new ArrayList<>(rooms.subList(1, rooms.size()));
+        Collections.shuffle(pick, new Random(seed ^ RUIN_SALT));
+        return new HashSet<>(pick.subList(0, n));
+    }
+
+    /** The beds settlers start at: each whole room bay's floor room, not its ledge room, which is the bunk. */
     static List<BlockPos> homes(List<CavernKitPiece.Cut> kit) {
         List<BlockPos> out = new ArrayList<>();
         for (CavernKitPiece.Cut c : kit) {
-            if (c.bay().part() != CavernKitPlan.Part.ROOMS) continue;
+            if (c.bay().part() != CavernKitPlan.Part.ROOMS || c.derelict()) continue;
             for (CavernKitPlan.Cell bed : c.bay().beds()) if (bed.y() < CavernKitPlan.LEDGE) out.add(c.bay().at(bed));
         }
         return out;
@@ -115,6 +139,7 @@ final class CavernRooms {
         int before = w.cursor, out = w.outstanding.size();
         if (BuildWork.advance(level, w, cut.steps(level.dimension().location().toString()))) {
             townsBeds(level, cut);
+            t.kit.set(t.cuttingAt, cut.whole());
             t.cutting = null;
             t.cuttingAt = -1;
             return true;
@@ -133,13 +158,9 @@ final class CavernRooms {
     /** One choice: while the town is short of beds and cuts nothing, reopen a derelict room, else dig a new bay. */
     static boolean grow(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town) {
         if (t.walls == null || t.kit.isEmpty() || t.cutting != null || town.needs().bedroomsShort() <= 0) return false;
-        int rooms = 0;
-        for (int i = 0; i < t.kit.size(); i++) {
-            CavernKitPiece.Cut c = t.kit.get(i);
-            if (c.bay().part() != CavernKitPlan.Part.ROOMS) continue;
-            rooms++;
-            if (derelict(level, c)) return start(t, i);
-        }
+        int reopen = reopening(level, t.kit);
+        if (reopen >= 0) return start(t, reopen);
+        int rooms = (int) t.kit.stream().filter(c -> c.bay().part() == CavernKitPlan.Part.ROOMS).count();
         Settlements.Size size = t.size == null ? Settlements.Size.HAMLET : t.size;
         if (rooms >= GROW_TIMES * CavernKitPlan.counts(size)[0]) return false;
         List<BoundingBox> taken = new ArrayList<>();
@@ -163,6 +184,15 @@ final class CavernRooms {
         t.cuttingAt = at;
         t.cutting = new TownBuilds.Work("kit", 0);
         return true;
+    }
+
+    /** The cut room growth reopens first: the first derelict one, by the world (a generated ruin or a fallen room); -1 for none. */
+    static int reopening(ServerLevel level, List<CavernKitPiece.Cut> kit) {
+        for (int i = 0; i < kit.size(); i++) {
+            CavernKitPiece.Cut c = kit.get(i);
+            if (c.bay().part() == CavernKitPlan.Part.ROOMS && derelict(level, c)) return i;
+        }
+        return -1;
     }
 
     /** Whether a cut room has fallen derelict: a bed of its gone, or its door's foot blocked; false while not loaded. */
