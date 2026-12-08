@@ -7298,5 +7298,9 @@
   "item.exile_core.dyed_leather": "%s Leather",
   "curios.identifier.ore_bag": "Ore bag",
   "curios.identifier.hod": "Hod",
-  "exile_core.hint.process.mortar": "Hold the mortar in one hand and an alchemy ingredient in the other, then use it: each use grinds the ingredient finer, up to 100%, and a finer grind carries its path further on the cauldron's chart. The ingredient's tooltip shows how ground it is."
+  "exile_core.hint.process.mortar": "Hold the mortar in one hand and an alchemy ingredient in the other, then use it: each use grinds the ingredient finer, up to 100%, and a finer grind carries its path further on the cauldron's chart. The ingredient's tooltip shows how ground it is.",
+  "exile_core.ledger.tab.forms": "Forms",
+  "exile_core.ledger.forms.none": "You carry no form now. Its tree comes back with it.",
+  "exile_core.ledger.forms.choose": "Click: show its perks",
+  "exile_core.ledger.forms.open": "Click: open its page"
 }

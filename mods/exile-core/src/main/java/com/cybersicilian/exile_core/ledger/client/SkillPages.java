@@ -113,7 +113,7 @@ final class SkillPages {
     void list(LedgerCtx c, Consumer<Skill> open) {
         int x = c.lx(), y = c.top() + 20;
         c.header(tr("tab.skills"), x);
-        List<LedgerView.SkillPage> nested = c.view().skills().stream().filter(p -> !p.skill().isSuper()).toList();
+        List<LedgerView.SkillPage> nested = c.view().skills().stream().filter(p -> !p.skill().isSuper() && !p.form()).toList();
         if (nested.isEmpty()) {
             c.wrap(tr("skills.none_yet"), x, y + 4, FADED);
             return;
@@ -125,6 +125,39 @@ final class SkillPages {
         if (!supers.contains(chosen)) chosen = supers.iterator().next();
         supers(c, new ArrayList<>(supers), x, y + 2);
         nested(c, open);
+    }
+
+    // ---- The Forms spread: the trees of the forms the player is in (#1110) ---------------------------------------
+
+    /** The form whose perks the right page shows; null for the first. */
+    @Nullable
+    private Skill form;
+
+    /**
+     * The Forms spread, shown only while the player is in a form (the view carries a form's skill only then): each form
+     * down the left page with its level, how it trains and its bonuses; the right page the chosen one's perks. A click
+     * chooses a form, a second opens its full page.
+     */
+    void forms(LedgerCtx c, Consumer<Skill> open) {
+        int x = c.lx(), y = c.top() + 20;
+        c.header(tr("tab.forms"), x);
+        List<LedgerView.SkillPage> held = c.view().skills().stream().filter(LedgerView.SkillPage::form).toList();
+        if (held.isEmpty()) {
+            c.wrap(tr("forms.none"), x, y + 4, FADED);
+            return;
+        }
+        LedgerView.SkillPage chosenForm = held.stream().filter(p -> p.skill() == form).findFirst().orElse(held.get(0));
+        for (LedgerView.SkillPage p : held) {
+            if (y > c.bottom() - ROW) break;
+            boolean picked = p == chosenForm;
+            if (picked) c.g().fill(x - 2, y - 2, x + w(), y + ROW - 2, PAPER_SHADE);
+            row(c, p.skill(), p, x, y, 16, picked ? GOLD : INK);
+            List<Component> tip = about(p);
+            tip.add(tr(picked ? "forms.open" : "forms.choose").copy().withStyle(ChatFormatting.GRAY));
+            c.hot().add(x - 2, y - 2, w() + 2, ROW, picked ? () -> open.accept(p.skill()) : () -> form = p.skill(), tip);
+            y = summary(c, p, x, y + ROW) + 6;
+        }
+        perks(c, chosenForm);
     }
 
     /** The superskills down the left page; a click shows one's skills. */

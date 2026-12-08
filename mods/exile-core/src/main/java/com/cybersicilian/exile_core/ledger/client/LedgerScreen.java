@@ -89,7 +89,7 @@ public final class LedgerScreen extends Screen {
         DIARY(Chapter.DIARY), TREE(Chapter.DIARY),
         SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF),
         HOME(Chapter.HOME), MEALS(Chapter.HOME), WORKS(Chapter.HOME),
-        SKILLS(Chapter.SKILLS),
+        SKILLS(Chapter.SKILLS), FORMS(Chapter.SKILLS),
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
         BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE),
         PROCESSES(Chapter.CRAFT), CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT), MARKS(Chapter.CRAFT),
@@ -307,6 +307,10 @@ public final class LedgerScreen extends Screen {
                 if (open != null) skillPages.skill(c, open, () -> turnTo(Spread.SKILLS, null));
                 else skillPages.list(c, this::toSkill);
             }
+            case FORMS -> {   // a form's trees on their own spread, only while in the form (#1110)
+                if (open != null) skillPages.skill(c, open, () -> turnTo(Spread.FORMS, null));
+                else skillPages.forms(c, this::toSkill);
+            }
             case MEALS -> MealsPage.draw(c);
             case HOME -> HomePage.draw(c);
             case WORKS -> worksPage.draw(c);
@@ -389,7 +393,8 @@ public final class LedgerScreen extends Screen {
         if (s.things()) return s != Spread.RECIPES || RecipesPage.any();
         if (view == null) return s.chapter.ordinal() <= Chapter.HOME.ordinal();
         return switch (s) {
-            case SKILLS -> !view.skills().isEmpty();
+            case SKILLS -> view.skills().stream().anyMatch(p -> !p.form());
+            case FORMS -> view.skills().stream().anyMatch(LedgerView.SkillPage::form);
             case PLACES -> !view.places().isEmpty();
             // the Bestiary, Herbarium and Lapidary always show: empty, they say how to fill them
             case FISHING -> !FishingPage.latest.caught().isEmpty();
@@ -438,12 +443,16 @@ public final class LedgerScreen extends Screen {
     }
 
     /** Opens a skill's page. */
-    private void toSkill(Skill skill) { turnTo(Spread.SKILLS, skill); }
+    private void toSkill(Skill skill) {
+        LedgerView.SkillPage p = view == null ? null : view.skill(skill);
+        turnTo(p != null && p.form() ? Spread.FORMS : Spread.SKILLS, skill);
+    }
 
     /** The open page's search line; null on a page that is not a list. */
     private ListSearch<?> search() {
         return switch (spread) {
             case SKILLS -> open == null ? skillPages.search : null;
+            case FORMS -> null;
             case BESTIARY -> bestiaryPage.search;
             case HERBARIUM -> herbarium.search;
             case LAPIDARY -> lapidary.search;

@@ -9950,3 +9950,29 @@ defaults (keep, verb named):
   lingering patch. A lasting burning patch waits for the Cage Throw's coals, which can share it.
 - **The fire is banked at ×0.5 until phase 4**, like the earth it sits in, then ×2 as the table says; the axe head
   takes no damage and clangs (the Unbowed spark).
+
+## Forms get their own spread; the beast is a great wolf for now (#1110)
+
+- **A Forms spread in the Skills chapter**, after Skills, shown only while the player is in a form (the view carries a
+  form's skill only then, `Forms.visible`). Form skills leave the Skills list. Left page: each held form with level,
+  how it trains and its bonuses; right page: the chosen form's perks. One click chooses, a second opens the full page.
+  No `Skill.Area.FORMS`: a filter on `FormTable.ofSkill` (the `form` flag on `LedgerView.SkillPage`) does it without
+  touching every switch over the areas.
+- **The beast shape is drawn as vanilla's wolf, angry, at 1.6x**, in place of the player model, for everyone who can
+  see them (`BeastSync` sends who is in beast shape; `forms/client/BeastLook`). It's a stand-in until the beast gets
+  its own drawn GeckoLib model (creature remodels), which needs art. The vampire's pale-skin layer waits for the same.
+
+## Small holes settled (#1368)
+
+- **The enchanting table's place in other mods' recipes is the Arcana bench** (Apotheosis's augmenting and reforging
+  tables, the Library, the Blaze Enchanter); chipped and damaged anvils are the Anvil; the IE hammer in the survey
+  tools is any forming hammer (`ingredient_swaps/holes.json`).
+- **The arcane kitchen's dishes that asked for Iron's cut elixirs take an Exile draught (Evasion Latte) or flask
+  (Cleric's Heart, pumpkin juice and soup)**, any of them, as Goety's brew already does. Iron's cauldron and Create
+  spout recipes that pour or bottle the cut elixirs are removed.
+- **Mana tea is switched off**: mana berries have no source (Botania is in, but createcafe's mana-infusion recipe for
+  them fails at boot). Lili's floating debris pool no longer rolls diamond horse armour (the pool never spawns anyway).
+- **The bee staff stays**: it fires a pheromone bolt that sets nearby bees on what it hits. That is bee-herding, a verb
+  no Tinkers build has, so rule 6 doesn't cut it. If Ian wants it as a prefab instead, that's the gear family's call.
+- **A named ledger row under a cut or hidden wildcard is a deliberate exception** (the named row wins). The groups the
+  issue listed (fan-dyeing catalysts, copycats, flagstone paths, knives) are already settled.

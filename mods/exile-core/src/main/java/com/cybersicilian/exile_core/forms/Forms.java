@@ -59,6 +59,7 @@ public final class Forms {
         NeoForge.EVENT_BUS.addListener(Forms::onKill);
         NeoForge.EVENT_BUS.addListener(Forms::onHurt);
         Werewolf.init();
+        BeastSync.init(modBus);   // the beast shape shows to everyone near (#1110)
         Vampire.init();
         Lich.init();
     }

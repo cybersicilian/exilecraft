@@ -92,12 +92,12 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     /**
      * over and group: the superskill it nests under (null for none, or a superskill itself) and its group's name there.
      * unlocks: all of them in level order, reached or not, the recipe ones among them. nextUnlock: the level of the
-     * next plain one, or 0 when none is left.
+     * next plain one, or 0 when none is left. form: a transformation's skill, listed on the Forms spread, not Skills.
      */
     public record SkillPage(Skill skill, @Nullable Skill over, String group, int level, long xp, long from, long to,
                             int legendary, boolean canLegendary,
                             String trainedBy, String stations, List<Bonus> bonuses, List<Unlock> unlocks,
-                            int nextUnlock, List<PerkLine> perks) {
+                            int nextUnlock, List<PerkLine> perks, boolean form) {
         public int taken() { return (int) perks.stream().filter(PerkLine::taken).count(); }
 
         public float fraction() { return to <= from ? 1f : (float) (xp - from) / (to - from); }
@@ -216,6 +216,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             k.putString("area", s.area().id());   // a data skill registers on the client from this
             k.putInt("importance", s.importance());   // its weight on the character level, shown as pips (#2106)
             k.putBoolean("levelled", s.levelled());
+            k.putBoolean("form", com.cybersicilian.exile_core.forms.FormTable.ofSkill(s).isPresent());   // on the Forms spread (#1110)
             tree.over(s).ifPresent(over -> k.putString("over", over.id()));
             tree.group(s).ifPresent(g -> k.putString("group", g.name()));
             k.putInt("level", lvl);
@@ -486,7 +487,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             }
             skills.add(new SkillPage(s, over, k.getString("group"), k.getInt("level"), k.getLong("xp"), k.getLong("from"), k.getLong("to"),
                     k.getInt("legendary"), k.getBoolean("can_legendary"), k.getString("trained_by"),
-                    k.getString("stations"), bonuses, unlocks, k.getInt("next_unlock"), perks));
+                    k.getString("stations"), bonuses, unlocks, k.getInt("next_unlock"), perks, k.getBoolean("form")));
         }
 
         List<Card> offer = new ArrayList<>();
