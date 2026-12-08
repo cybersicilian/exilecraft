@@ -367,8 +367,8 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         super.customServerAiStep();
         ServerLevel level = (ServerLevel) level();
 
-        if (level.isDay()) {
-            // It fades with the dawn: rises and is gone, and has to be called again another night.
+        if (!com.cybersicilian.exile_core.sky.LocalSky.nightAt(level, blockPosition())) {
+            // It fades with its own dawn (the local sun, #2695): rises and is gone, and has to be called again another night.
             setDeltaMovement(getDeltaMovement().scale(0.9).add(0, 0.06, 0));
             if (++fadeTicks > 100) {
                 level.sendParticles(FX.get("peal"), getX(), getY(), getZ(), 60, 2, 1, 2, 0.05);

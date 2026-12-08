@@ -99,6 +99,8 @@ public final class BossCallCommand {
             TrialActions.immortal(p, true);
             TrialActions.record(p, true);
         }
+        // the storm first, so a boss that checks its sky on its first tick (the Orrery) arrives into it
+        if (call.needs(Need.THUNDER) && !Sky.thunderingAt(level, at)) Sky.summonThunder(level, at);
         Called called = call.caller().call(level, p);
         LivingEntity boss = called.boss();
         if (boss == null) return fail(c, called.why().isEmpty() ? call.name() + " could not be called here." : called.why());

@@ -26,7 +26,7 @@ public class CrackedTuningForkItem extends Item {
         if (!(level instanceof ServerLevel server)) {
             return InteractionResultHolder.success(stack);
         }
-        if (!server.isNight()) {
+        if (!com.cybersicilian.exile_core.sky.LocalSky.nightAt(server, player.blockPosition())) {   // the local sun's night (#2695)
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }

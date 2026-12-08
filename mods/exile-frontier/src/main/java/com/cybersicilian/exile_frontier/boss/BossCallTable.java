@@ -50,34 +50,39 @@ public final class BossCallTable {
 
     public static void register() {
         add("tolling_ring", "the Tolling Ring", EnumSet.of(Need.NIGHT, Need.OPEN_SKY), null, TollingRingEntity.class,
-                (level, p) -> CrackedTuningForkItem.call(level, p));
+                (level, p) -> found(CrackedTuningForkItem.call(level, p)));
         add("ooze_regent", "the Ooze Regent", Set.of(), null, null, BossCallTable::ooze);
         add("splinter_matriarch", "the Splinter Matriarch", Set.of(), null, SplinterMatriarchEntity.class,
-                (level, p) -> ahead(level, p, FrontierRegistries.SPLINTER_MATRIARCH, 10.0, (m, at) -> {}));
+                (level, p) -> found(ahead(level, p, FrontierRegistries.SPLINTER_MATRIARCH, 10.0, (m, at) -> {})));
         add("thrummother", "the Thrummother", Set.of(), null, ThrummotherEntity.class,
-                (level, p) -> ahead(level, p, FrontierRegistries.THRUMMOTHER, 8.0, (q, at) -> {
+                (level, p) -> found(ahead(level, p, FrontierRegistries.THRUMMOTHER, 8.0, (q, at) -> {
                     q.setCentre(at);
                     q.setPersistenceRequired();
-                }));
+                })));
         add("mossback_engine", "the Mossback Engine", Set.of(), null, MossbackEngineEntity.class,
-                (level, p) -> ahead(level, p, FrontierRegistries.MOSSBACK_ENGINE, 10.0, (e, at) -> e.setCentre(at)));
+                (level, p) -> found(ahead(level, p, FrontierRegistries.MOSSBACK_ENGINE, 10.0, (e, at) -> e.setCentre(at))));
         add("foundry_keeper", "the Foundry Keeper", EnumSet.of(Need.NIGHT), null, FoundryKeeperEntity.class,
-                (level, p) -> ahead(level, p, FrontierRegistries.FOUNDRY_KEEPER, 8.0, (k, at) -> k.setArena(at)));
+                (level, p) -> found(ahead(level, p, FrontierRegistries.FOUNDRY_KEEPER, 8.0, (k, at) -> k.setArena(at))));
         add("slag_regent", "the Slag Regent", Set.of(), Level.NETHER, SlagRegentEntity.class,
-                (level, p) -> KindledCrucibleItem.call(level, p));
+                (level, p) -> found(KindledCrucibleItem.call(level, p)));
         add("gale_orrery", "the Gale Orrery", EnumSet.of(Need.THUNDER), Level.OVERWORLD, GaleOrreryEntity.class,
-                BossCallTable::orrery);
+                (level, p) -> found(orrery(level, p)));
         add("vohr_ym_terat", "Vohr Ym Terat", EnumSet.of(Need.NIGHT, Need.OPEN_SKY), Level.OVERWORLD,
-                VohrYmTeratEntity.class, (level, p) -> CharonsObolItem.call(level, p));
+                VohrYmTeratEntity.class, (level, p) -> found(CharonsObolItem.call(level, p)));
         add("selenarch", "the Selenarch", EnumSet.of(Need.OPEN_SKY), null, SelenarchEntity.class,
-                (level, p) -> AirLureItem.call(level, p));
+                (level, p) -> found(AirLureItem.call(level, p)));
         add("kaplan", "Kaplan", Set.of(), null, null, BossCallTable::kaplan);
     }
 
-    /** A boss's summon half: the boss, or null where it would not come. */
+    /** A boss's summon half: the boss, or why it would not come (#2695: the Ooze Regent and Kaplan name a place). */
     @FunctionalInterface
     private interface Summon {
-        @Nullable LivingEntity summon(ServerLevel level, ServerPlayer player);
+        Called summon(ServerLevel level, ServerPlayer player);
+    }
+
+    /** A summon item's half that answers only with the boss or null: null is "could not be called here". */
+    private static Called found(@Nullable LivingEntity boss) {
+        return boss != null ? Called.of(boss) : Called.no("");
     }
 
     /**
@@ -90,8 +95,7 @@ public final class BossCallTable {
             if (alone != null && !level.getEntitiesOfClass(alone, p.getBoundingBox().inflate(ONE_NEAR), LivingEntity::isAlive).isEmpty()) {
                 return Called.no(Character.toUpperCase(name.charAt(0)) + name.substring(1) + " is already here.");
             }
-            LivingEntity boss = summon.summon(level, p);
-            return boss != null ? Called.of(boss) : Called.no("");
+            return summon.summon(level, p);
         }));
     }
 
