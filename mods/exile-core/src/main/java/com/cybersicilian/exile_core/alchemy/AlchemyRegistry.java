@@ -150,5 +150,8 @@ public final class AlchemyRegistry {
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
+        // the bench's shelf (#1863) is a container like any other
+        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) ->
+                com.cybersicilian.exile_core.storage.TableShelf.lend(e, BENCH_BE.get()));
     }
 }

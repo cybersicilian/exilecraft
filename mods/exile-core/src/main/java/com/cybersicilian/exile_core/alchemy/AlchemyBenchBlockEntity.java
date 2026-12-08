@@ -4,6 +4,17 @@ import com.cybersicilian.exile_core.crafting.RackHost;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.part.Shows;
+import com.cybersicilian.exile_core.storage.Shelf;
+import com.cybersicilian.exile_core.storage.TableShelf;
+import java.util.List;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.level.block.Block;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -17,14 +28,63 @@ import net.minecraft.world.level.block.state.BlockState;
  * The Alchemy bench's block entity: it holds nothing itself, and is here so the bench can stand up the recipe-card rack
  * ({@link RackHost}) as the apothecary's hub (Ian, 2026-12-03). Picks go to {@link ApothecaryBench#pick}. Its plate opens
  * the apothecary's panel ({@link ApothecaryPanel}), and while it runs its courier fills and bottles the room's
- * cauldrons ({@link ApothecaryHub}, #2675); that state lives in the panel's attachment.
+ * cauldrons ({@link ApothecaryHub}, #2675); that state lives in the panel's attachment. Under the top it keeps a
+ * {@link Shelf} (#1863), drawn where its things stand and lent to the room as any container.
  */
-@KeepsState.Exempt("keeps nothing of its own: the rack, and the apothecary's courier in its panel attachment")
-public final class AlchemyBenchBlockEntity extends BlockEntity implements RackHost, MachineHost.Hosted {
+@KeepsState.Exempt("keeps nothing on its item: the rack, the apothecary's courier in its panel attachment, and a shelf that "
+        + "spills when it is broken")
+public final class AlchemyBenchBlockEntity extends BlockEntity implements RackHost, MachineHost.Hosted, Shows, TableShelf.Host {
     /** How often the plate is read again while nothing is clicked. */
     private static final long PLATE_TICKS = 100;
 
+    /** The shelf under the top (#1863): saved, sent to clients and spilled when the bench is broken. */
+    private final Shelf shelf = new Shelf(TableShelf.ROUND, this::shelfChanged);
+
     public AlchemyBenchBlockEntity(BlockPos pos, BlockState state) { super(AlchemyRegistry.BENCH_BE.get(), pos, state); }
+
+    // ---- The shelf (#1863) ------------------------------------------------------------------------------------
+
+    @Override
+    public Shelf shelf() { return shelf; }
+
+    @Override
+    public List<Shown> shown() { return shelf.shown(); }
+
+    /** Saved and sent: clients draw what stands on the shelf. */
+    private void shelfChanged() {
+        setChanged();
+        if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        shelf.save(tag, registries);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        shelf.load(tag, registries);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        shelf.save(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) { shelf.load(tag, registries); }
+
+    @Override
+    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider registries) {
+        shelf.load(pkt.getTag(), registries);
+    }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AlchemyBenchBlockEntity be) {
         if (!(level instanceof ServerLevel sl)) return;

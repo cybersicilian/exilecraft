@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
+import com.cybersicilian.exile_core.part.Part;
+import com.cybersicilian.exile_core.storage.TableShelf;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -24,9 +27,16 @@ import net.minecraft.world.phys.BlockHitResult;
  * room can give it. With an empty hand it stands up the remembered brews its room's cauldrons can follow, or shows the
  * parts its room still wants. Any other held item is used as usual, so chests and racks go down against it. Its plate
  * opens the apothecary's board, and its courier fills and bottles the room's cauldrons ({@link ApothecaryHub}, #2675).
+ * Under the top, from any side, is its shelf ({@link TableShelf#ROUND}, #1863): what the hand holds goes there (a brew
+ * too), an empty hand takes it back.
  */
-public class AlchemyBenchBlock extends Block implements EntityBlock {
+public class AlchemyBenchBlock extends Block implements EntityBlock, Part.Parted {
+    private static final List<Part> PARTS = List.of(TableShelf.ROUND.part());
+
     public AlchemyBenchBlock(Properties props) { super(props); }
+
+    @Override
+    public List<Part> parts(BlockState state) { return PARTS; }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new AlchemyBenchBlockEntity(pos, state); }
@@ -45,6 +55,7 @@ public class AlchemyBenchBlock extends Block implements EntityBlock {
         if (!state.is(newState.getBlock()) && level instanceof net.minecraft.server.level.ServerLevel sl
                 && level.getBlockEntity(pos) instanceof AlchemyBenchBlockEntity be) {
             ApothecaryHub.spill(sl, pos, new ApothecaryPanel(be).data());
+            TableShelf.spill(level, pos, be.shelf());   // and what stood on its shelf (#1863)
         }
         super.onRemove(state, level, pos, newState, moved);
     }
@@ -53,6 +64,14 @@ public class AlchemyBenchBlock extends Block implements EntityBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND || stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (Part.is(TableShelf.ROUND.part().name(), state, pos, hit.getLocation())) {
+            // under the top: the shelf takes what the hand holds (#1863)
+            if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+            if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof AlchemyBenchBlockEntity be) {
+                TableShelf.use(sp, state, pos, hit.getLocation(), be.shelf());
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
         if (!(stack.getItem() instanceof BrewItem)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
         ServerPlayer sp = (ServerPlayer) player;
@@ -68,7 +87,11 @@ public class AlchemyBenchBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (player instanceof ServerPlayer sp) ApothecaryBench.use(sp, pos);
+        if (!(player instanceof ServerPlayer sp)) return InteractionResult.CONSUME;
+        if (level.getBlockEntity(pos) instanceof AlchemyBenchBlockEntity be && TableShelf.use(sp, state, pos, hit.getLocation(), be.shelf())) {
+            return InteractionResult.CONSUME;
+        }
+        ApothecaryBench.use(sp, pos);
         return InteractionResult.CONSUME;
     }
 }

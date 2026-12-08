@@ -84,6 +84,9 @@
     "exile_core:workbench",
     "exile_core:engineering_bench",
     "exile_core:grand_assembly_table",
-    "exile_core:arcana_bench"
+    "exile_core:arcana_bench",
+    "exile_core:cooks_table",
+    "exile_core:chemists_bench",
+    "exile_core:alchemy_bench"
   ]
 }

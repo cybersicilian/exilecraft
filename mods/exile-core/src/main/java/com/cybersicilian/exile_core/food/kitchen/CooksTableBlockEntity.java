@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.food.kitchen;
 
 import com.cybersicilian.exile_core.part.Shows;
+import com.cybersicilian.exile_core.storage.Shelf;
+import com.cybersicilian.exile_core.storage.TableShelf;
 import com.cybersicilian.exile_core.part.PartState;
 import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile.rules.Skill;
@@ -61,10 +63,11 @@ import com.cybersicilian.exile_core.workshop.WorkshopRack;
  * inventory, the <i>in</i> crates touching the table and the kitchen's cupboards, spends calories, and when done pops
  * the dish out on top, stamped with the cook's grade, and trains Cooking. A townsperson works it as a station (#1233),
  * like a workshop table: the lid sample of an <i>out</i> crate touching it names the dish, a stroke starts it, and the
- * dish waits on the table, stamped with the grade of the worker's Cooking level, until the worker takes it.
+ * dish waits on the table, stamped with the grade of the worker's Cooking level, until the worker takes it. Under the
+ * top it keeps a {@link Shelf} (#1863), drawn where its things stand and lent to the room as any container.
  */
 public final class CooksTableBlockEntity extends BlockEntity implements KeepsState, RackHost, Workable.Station, Moves, Shows,
-        MachineHost.Hosted, Tell {
+        MachineHost.Hosted, Tell, TableShelf.Host {
     public static final int KNIFE = 0;
     @Nullable private ResourceLocation shown;
     @Nullable private ResourceLocation cooking;
@@ -85,6 +88,8 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     private final PartState parts = new PartState(1);
     /** What lies on the board, as clients know it: the dish cooking or waiting. */
     private ItemStack onBoard = ItemStack.EMPTY;
+    /** The shelf under the top (#1863): saved, sent to clients and spilled when the table is broken. */
+    private final Shelf shelf = new Shelf(TableShelf.FRONT, this::shelfChanged);
 
     public CooksTableBlockEntity(BlockPos pos, BlockState state) { super(ExileFood.COOKS_TABLE_BE.get(), pos, state); }
 
@@ -98,7 +103,23 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     public float want(int part) { return onBoard.isEmpty() || !ready.isEmpty() ? 0 : 1; }
 
     @Override
-    public List<Shown> shown() { return List.of(new Shown(onBoard, 9.5f, 15.3f, 7.5f, 90, 0, 0, 0.45f)); }
+    public List<Shown> shown() {
+        List<Shown> out = new ArrayList<>(shelf.shown());
+        out.add(new Shown(onBoard, 9.5f, 15.3f, 7.5f, 90, 0, 0, 0.45f));
+        return out;
+    }
+
+    @Override
+    public Shelf shelf() { return shelf; }
+
+    @Override
+    public java.util.Set<String> spilledKeys() { return java.util.Set.of(Shelf.KEY); }
+
+    /** Saved and sent: clients draw what stands on the shelf. */
+    private void shelfChanged() {
+        super.setChanged();
+        if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
 
     /** The dish on the board now: a waiting one, or the one cooking. */
     private ItemStack board() {
@@ -126,6 +147,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         ItemStack dish = board();
         if (!dish.isEmpty()) tag.put("board", dish.save(registries));
         if (!ready.isEmpty()) tag.putBoolean("waiting", true);
+        shelf.save(tag, registries);
         return tag;
     }
 
@@ -146,6 +168,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     private void readBoard(CompoundTag tag, HolderLookup.Provider registries) {
         onBoard = tag.contains("board") ? ItemStack.parseOptional(registries, tag.getCompound("board")) : ItemStack.EMPTY;
         ready = tag.getBoolean("waiting") ? onBoard : ItemStack.EMPTY;
+        shelf.load(tag, registries);
     }
 
     // ---- The kitchen's panel (#2556) ------------------------------------------------------------------------
@@ -418,6 +441,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
             if (hot > 0) tag.putDouble("load", hot);
         }
         if (!ready.isEmpty()) tag.put("ready", ready.save(provider));
+        shelf.save(tag, provider);
     }
 
     @Override
@@ -434,5 +458,6 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         taint = new com.cybersicilian.exile.rules.Toxins.Load(tag.getInt("hg"), tag.getInt("as"));
         hot = tag.getDouble("load");
         ready = tag.contains("ready") ? ItemStack.parseOptional(provider, tag.getCompound("ready")) : ItemStack.EMPTY;
+        shelf.load(tag, provider);
     }
 }

@@ -122,6 +122,9 @@ public final class ExileFood {
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
+        // the cook's table's shelf (#1863) is a container like any other
+        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) ->
+                com.cybersicilian.exile_core.storage.TableShelf.lend(e, COOKS_TABLE_BE.get()));
         LOOT_FUNCTIONS.register(modBus);
         GrownWhere.LOOT_MODIFIERS.register(modBus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GrownWhere::onFished);   // fish carry the water's load (#2456)

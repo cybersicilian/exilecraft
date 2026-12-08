@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.workshop;
 
 import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeWatch;
+import com.cybersicilian.exile_core.part.Shows;
+import com.cybersicilian.exile_core.storage.Shelf;
+import com.cybersicilian.exile_core.storage.TableShelf;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.SkillRules;
@@ -56,11 +59,13 @@ import net.neoforged.neoforge.items.IItemHandler;
  * (#1157); sneak-right-click with an empty hand makes the last recipe again. The world speeds a batch through the
  * workshop's boosts (#1159), never slows it. A townsperson works it as a station (#1160): the lid sample of an
  * <i>out</i> crate touching the table names what to make. Upgrades standing against the table (it alone: the room
- * grows) shorten a batch and cut its smoke ({@link MachineUpgradeHost}, #2406).
+ * grows) shorten a batch and cut its smoke ({@link MachineUpgradeHost}, #2406). Under the top it keeps a {@link Shelf}
+ * (#1863), drawn where its things stand and lent to the room as any container.
  */
 @KeepsState.Exempt("A worksite: the recipe it last showed and a batch it holds belong to its room and appliances; its "
-        + "panel's Run/Hold lives in the block entity's panel attachment.")
-public final class WorkshopTableBlockEntity extends BlockEntity implements RackHost, Workable.Station, MachineHost.Hosted, MachineUpgradeHost {
+        + "panel's Run/Hold lives in the block entity's panel attachment; its shelf spills when it is broken.")
+public final class WorkshopTableBlockEntity extends BlockEntity implements RackHost, Workable.Station, MachineHost.Hosted, MachineUpgradeHost,
+        Shows, TableShelf.Host {
     /** A worker's ring cap when no worker is known yet (a townsperson's next step); {@link #start} checks the real one. */
     static final int ANY_RING = 6;
     /** How often the bench's plate is read again (#2589): it scans the room, so slower than a machine's. */
@@ -69,8 +74,46 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     @Nullable private ResourceLocation shown;
     @Nullable private Batch held;
     private final UpgradeWatch upgrades = new UpgradeWatch();
+    /** The shelf under the top (#1863): saved, sent to clients and spilled when the table is broken. */
+    private final Shelf shelf = new Shelf(TableShelf.ROUND, this::shelfChanged);
 
     public WorkshopTableBlockEntity(BlockPos pos, BlockState state) { super(Workshops.TABLE_BE.get(), pos, state); }
+
+    // ---- The shelf (#1863) ------------------------------------------------------------------------------------
+
+    @Override
+    public Shelf shelf() { return shelf; }
+
+    @Override
+    public List<Shown> shown() { return shelf.shown(); }
+
+    /** Saved and sent: clients draw what stands on the shelf. */
+    private void shelfChanged() {
+        setChanged();
+        if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    /** Clients know only the shelf: the rest is the room's. */
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        shelf.save(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) { shelf.load(tag, registries); }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection net, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket pkt,
+                             HolderLookup.Provider registries) {
+        shelf.load(pkt.getTag(), registries);
+    }
 
     WorkshopDomains.Domain domain() {
         String id = getBlockState().getBlock() instanceof WorkshopTableBlock t ? t.domain() : "workshop";
@@ -299,6 +342,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         super.saveAdditional(tag, provider);
         if (shown != null) tag.putString("shown", shown.toString());
         if (held != null) tag.put("held", held.save());
+        shelf.save(tag, provider);
     }
 
     @Override
@@ -306,5 +350,6 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         super.loadAdditional(tag, provider);
         shown = tag.contains("shown") ? ResourceLocation.tryParse(tag.getString("shown")) : null;
         held = tag.contains("held") ? Batch.load(tag.getCompound("held")) : null;
+        shelf.load(tag, provider);
     }
 }

@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -80,15 +79,8 @@ public final class CraftingEvents {
         // the bench's slate: an empty hand opens its machine panel (#2556), when it stands on a ladder
         if (held.isEmpty() && com.cybersicilian.exile_core.part.Part.is(CraftingStumpBlock.PLATE, state, pos, hit.getLocation())
                 && com.cybersicilian.exile_core.multiblock.panel.MachinePanels.open(sp, pos)) return;
-        if (stump.shelf() != null && CraftingStumpBlock.onShelf(state, pos, hit.getLocation())) {
-            // under a bench's top: what you hold goes on the shelf, an empty hand takes the stack nearest where you point
-            net.minecraft.world.phys.Vec3 at = com.cybersicilian.exile_core.part.Turned.toNorth(
-                    hit.getLocation().subtract(net.minecraft.world.phys.Vec3.atLowerCornerOf(pos)), state.getValue(CraftingStumpBlock.FACING)).scale(16);
-            boolean putting = !held.isEmpty();
-            if (stump.shelf().use(sp, held, at)) stump.sound(putting ? SoundEvents.BUNDLE_INSERT : SoundEvents.BUNDLE_REMOVE_ONE, 0.6f, 1.0f);
-            else Cue.no(sp, pos, Why.FULL);
-            return;
-        }
+        // under a bench's top: what you hold goes on the shelf, an empty hand takes the stack nearest where you point
+        if (com.cybersicilian.exile_core.storage.TableShelf.use(sp, state, pos, hit.getLocation(), stump.shelf())) return;
         if (StumpWork.gather(sp, stump)) return;   // a worker's finished craft, waiting for its out crate
         stump.refreshTier();
         if (!stump.result().isEmpty()) stump.craft(sp, sneak);

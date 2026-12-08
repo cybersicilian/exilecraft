@@ -78,9 +78,9 @@ def trade_post() -> Works:
 def cooks_table() -> Works:
     legs = corners([box(1, 0, 1, 3, 11, 3, "post"), box(0.75, 9, 0.75, 3.25, 10, 3.25, "bar")])
     return Works(
-        still=[*legs, box(1, 3, 1, 15, 4, 15, "timber"), box(0, 11, 0, 16, 14, 16, "board"),
-               box(3, 4, 8, 7, 8, 12, "bar"), box(4, 8, 9, 6, 9, 11, "bar"), box(9, 4, 9, 13, 7, 13, "copper"),
-               box(10, 7, 10, 12, 8, 12, "copper"), box(8, 4, 3, 12, 6, 7, "ceramic"),
+        # the shelf under the top (#1863): the bottom board and a step behind it, as the grid benches' (StationKind
+        # BENCH_SHELF); what is kept there is drawn where it stands, so no pots are baked onto it
+        still=[*legs, box(1, 3, 1, 15, 4, 15, "timber"), box(2, 4, 8, 14, 6, 14, "timber"), box(0, 11, 0, 16, 14, 16, "board"),
                box(5, 14, 3, 14, 15, 12, "timber"),
                box(0, 6, 7, 0.5, 11, 8, "bar"), box(-0.5, 4, 6.5, 1, 6, 8.5, "plate")],
         parts={"knife": [box(1, 14, 3, 1.5, 16, 8, "plate"), box(0.75, 15, 8, 1.75, 16, 12, "post")]})

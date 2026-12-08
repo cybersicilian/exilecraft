@@ -121,6 +121,9 @@ public final class CoreWorks {
         PartRenderer.register(modBus, WorkRegistry.WORK_CRATE_BE, WORK_CRATE);
         PartRenderer.register(modBus, StorehouseRegistry.CONTROLLER_BE, STOREHOUSE);
         PartRenderer.register(modBus, ExileFood.COOKS_TABLE_BE, COOKS_TABLE);
+        // the tables that keep a shelf under the top and have no moving parts (#1863): what stands there
+        PartRenderer.register(modBus, com.cybersicilian.exile_core.workshop.Workshops.TABLE_BE, List.of());
+        PartRenderer.register(modBus, com.cybersicilian.exile_core.alchemy.AlchemyRegistry.BENCH_BE, List.of());
         PartRenderer.register(modBus, DefenseRegistry.DRUM_BE, LISTENING_DRUM);
         List<Moving> turrets = new ArrayList<>(ARROW_TURRET);
         turrets.addAll(COIN_TURRET);

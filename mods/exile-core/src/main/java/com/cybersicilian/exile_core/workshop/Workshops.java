@@ -130,6 +130,7 @@ public final class Workshops {
         modBus.addListener((RegisterCapabilitiesEvent e) -> {
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, APPLIANCE_BE.get(), (be, side) -> be.output());
             e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, APPLIANCE_BE.get(), ApplianceBlockEntity::energyFace);
+            com.cybersicilian.exile_core.storage.TableShelf.lend(e, TABLE_BE.get());   // a table's shelf (#1863)
         });
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.workshop.client.WorkshopClient.init(modBus);
     }

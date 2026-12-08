@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile_core.part.Part;
+import com.cybersicilian.exile_core.storage.TableShelf;
 import com.mojang.serialization.Codec;
+import java.util.List;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import javax.annotation.Nullable;
@@ -24,13 +27,15 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A workshop's table (docs/workshops.md), the hub every appliance joins: the Chemist's bench is the lab's. One block
  * class for every workshop; the domain names which. Right-click to open its recipe rack (#1157: lit cards can be made
  * now, dimmed ones are one ingredient short; a pick starts the batch); sneak-right-click with an empty hand to make the
- * last recipe again.
+ * last recipe again. Under the top, from any side, is its shelf ({@link TableShelf#ROUND}, #1863): what the hand holds
+ * goes there, an empty hand takes it back.
  */
-public final class WorkshopTableBlock extends BaseEntityBlock {
+public final class WorkshopTableBlock extends BaseEntityBlock implements Part.Parted {
     public static final MapCodec<WorkshopTableBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.STRING.fieldOf("domain").forGetter(WorkshopTableBlock::domain),
             propertiesCodec()).apply(i, WorkshopTableBlock::new));
     private static final VoxelShape SHAPE = box(0, 0, 0, 16, 14, 16);
+    private static final List<Part> PARTS = List.of(TableShelf.ROUND.part());
 
     private final String domain;
 
@@ -40,6 +45,18 @@ public final class WorkshopTableBlock extends BaseEntityBlock {
     }
 
     public String domain() { return domain; }
+
+    @Override
+    public List<Part> parts(BlockState state) { return PARTS; }
+
+    /** Broken: what stood on its shelf drops (#1863). */
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof WorkshopTableBlockEntity table) {
+            TableShelf.spill(level, pos, table.shelf());
+        }
+        super.onRemove(state, level, pos, newState, moved);
+    }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
@@ -63,6 +80,7 @@ public final class WorkshopTableBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof WorkshopTableBlockEntity table) {
+            if (TableShelf.use(sp, state, pos, hit.getLocation(), table.shelf())) return InteractionResult.CONSUME;
             if (sp.isShiftKeyDown() && sp.getMainHandItem().isEmpty()) table.make(sp);
             else table.openRack(sp);
         }
