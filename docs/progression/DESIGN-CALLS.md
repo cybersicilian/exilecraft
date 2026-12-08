@@ -8899,3 +8899,65 @@ Ian kept catchable sky critters by card (2026-12-07); these are the defaults tak
    its walls (a hub's hall every 8 blocks along each face). Paid as builders pay any stage: the rock dug into the
    stores, the dressing taken from them; it does not go through the layout's purse or the Asks hook. A face with water
    or lava in its box is passed over (a room is dug only into dry rock). Generation still lays every room whole.
+
+## Gale-riders (#2702)
+
+(2026-12-08, agent defaults, docs/sky-life.md "Sky mobs", docs/invasions-and-defense.md Storm Night)
+
+1. **Verb: dive, answered by cover.** The rider circles 12 blocks over its target, stalls for a 20-tick tell (wings
+   thrown up, a shriek, cloud off its wings), fixes the spot the target stands on at the tell's end, and stoops at it
+   in a straight line. Why: a told, committed line is the fair dive (epic-fair rules); a step aside in the stoop's
+   half-second dodges it. A missed stoop leaves it floundering on the ground 2 seconds, the archers' window.
+2. **Roofs and canopies answer it by sight.** It targets only people who can see the sky (`Level.canSeeSky` at the
+   eye), won't stoop at someone who took cover during the tell or whose line a block cuts, and lets go of a target
+   that stays under cover for 10 seconds. "Above the treeline" falls out of this: leaves cut the sky. The storm lens
+   answer is the turret's existing fliers-first priority (`TurretBlockEntity.flier`: it paths through the air); no new
+   fitting.
+3. **Drop: plain feathers and coins, no new material.** Why: the Act 5 plan says "the riders' drops; no new material",
+   and a gale feather would be a feather with numbers (rule 11, material-roles.md). Feathers' job is fletching
+   (`#c:feathers`), so Storm Night pays for the arrows that answer it. Paraglider feathers were weighed and declined:
+   the glider is Act 0 wool and leather, and the sky's lift verb is already the soaring draught's (#2704).
+4. **Parts: body and wings.** Broken wings keep it 4 blocks up instead of 12 and halve its stoop and throw (it can no
+   longer climb high or stoop hard), the stump the fight answers. Lightning passes through it.
+5. **Spawn rule 1 is code, not a biome modifier.** Every 10 seconds a player under a thunderstorm (`Sky.thunderingAt`)
+   near floating ground may draw 1-2 riders 28 blocks off and 16 up, at most 3 near them. Near floating ground: the
+   Welkin anywhere (WelkinSky is its Sky source), or the overworld from the sky crops' height
+   (`SkyGround.skyward`, y 150) or under a minor island (`exile_wilderness:minor_sky_island` looked for over the
+   player's column and 32 blocks round it). The issue's `AloftGround.floats` does not exist; `SkyGround.skyward` is
+   the aloft test the pack has. These riders are wild: they climb away when the storm passes. The general
+   `weather` key on spawn entries (terraria/enemies.md thin spot 8) stays Core's own work.
+6. **`when: thunder` brings its storm.** An invasion heralded for a thunder night summons a thunderstorm over the town
+   as it begins (`Sky.summonThunder`). Why: under local weather a storm over one given town on one given night is too
+   rare to wait for, and Storm Night is "the Orrery's weather". Three waves of 3, 5 and 7 riders, every one a flier;
+   no leader (lean; a named rider leader is a follow-up if wanted).
+7. **Art is a placeholder.** A hand-made box model (body, head, beak, two-piece wings, tail, talons, wing stumps)
+   and flat-shaded skin; vanilla cloud particles for the tell. The boss pipeline pass (ChatGPT draft, rig, materials,
+   choreography, its own particles) is a follow-up.
+
+## Dyed leather into clothes (#2787)
+
+(2026-12-08, agent defaults; follows #2747's call 4)
+
+1. **One general recipe type, not per-recipe code.** `exile_core:shaped_colour` (`crafting/ColourShapedRecipe`) is
+   `exile_core:shaped`'s JSON whose result takes the `base_color` of what it is made from. Belt, shoes and gloves use
+   it (`tools/skins/clothes.py` writes it for any piece keyed on leather); any recipe whose result reads `base_color`
+   can. Why: the clothes already keep their colour as `base_color` (`ClothesItem`, as the dye recipe sets it), so
+   copying the component needs no new data and no new drawing.
+2. **The first dyed piece in grid order gives the colour** (left to right, top to bottom), as the clothes' dye recipe
+   reads its dyes. Mixed leather is allowed; plain leather beside red still makes a red piece. Why: refusing the craft
+   would hide the recipe, and a rule by count or blend is more than the verb needs.
+3. **The belt carries the colour but does not show it yet.** Its table row has no cloth layer (`cloth: false`, trim
+   only), so `base_color` sits on the stack (tooltip, re-crafts) while the leather strap draws in its own trim colour.
+   Showing it needs the belt's strap redrawn as a cloth layer (tools/skins/clothes.py art), a follow-up.
+
+## Dug rooms are the town's (#2789)
+
+1. **A dug room's beds are marked the town's when the cut finishes**, with the same mark a generated bed has
+   (`BedRights.ALWAYS`, Core `OthersBeds.townMade`), not when the dig starts. Why: the beds are laid last, and one
+   mark means letting, homes and townsfolk's nights read a dug room exactly as a generated one; a night already kept
+   on the bed's block moves above it, where generated beds keep theirs.
+2. **The cavern fallback lets only the town's room.** Standing in a bedded room that is not the town's (`Leases.townsOwn`:
+   no bed the world or the town laid, not a lived-in building), the bunkhouse offers nothing rather than a bunk
+   elsewhere. Why: `Leases.someoneElses` is also true of another player's building, which must never be let; the
+   player asked from inside a room, so a bunk somewhere else would be a surprise. A room a tenant or a sleeping
+   townsperson holds stays unlettable through `Leases.free`, as before.

@@ -34,6 +34,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 
 /**
  * The textile room (#1188): the room joins by tag around the loom (storage through a block touching it); dyeing at a
@@ -241,6 +243,33 @@ public final class TextileRoomGameTest {
         h.assertTrue(red.is(Items.LEATHER) && red.get(DataComponents.BASE_COLOR) == DyeColor.RED, "red dye makes red leather: " + red);
         ItemStack blue = TextileDye.dyed(h.getLevel(), red, DyeColor.BLUE);
         h.assertTrue(blue.get(DataComponents.BASE_COLOR) == DyeColor.BLUE, "dyed leather takes another dye: " + blue);
+        h.succeed();
+    }
+
+    /**
+     * Clothes cut from dyed leather keep its colour (#2787, {@code exile_core:shaped_colour}): a belt, shoes and gloves of
+     * red leather are red; of plain leather, their own colour (no {@code base_color}).
+     */
+    @GameTest(template = "empty")
+    public static void clothesCutFromDyedLeatherKeepItsColour(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        ItemStack red = TextileDye.dyed(level, new ItemStack(Items.LEATHER), DyeColor.RED), cord = new ItemStack(Items.STRING);
+        for (ItemStack leather : List.of(red, new ItemStack(Items.LEATHER))) {
+            DyeColor want = leather.get(DataComponents.BASE_COLOR);
+            ItemStack e = ItemStack.EMPTY;
+            record Cut(String id, CraftingInput in) {}
+            for (Cut cut : List.of(new Cut("belt", CraftingInput.of(3, 1, List.of(leather, cord, leather))),
+                    new Cut("shoes", CraftingInput.of(3, 2, List.of(leather, cord, leather, leather, e, leather))),
+                    new Cut("gloves", CraftingInput.of(3, 2, List.of(leather, e, leather, cord, e, cord))))) {
+                CraftingInput in = cut.in();
+                ItemStack out = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, in, level)
+                        .map(r -> r.value().assemble(in, level.registryAccess())).orElse(ItemStack.EMPTY);
+                h.assertTrue(BuiltInRegistries.ITEM.getKey(out.getItem()).equals(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "clothes/" + cut.id())),
+                        "the grid cuts " + cut.id() + " from leather: " + out);
+                h.assertTrue(out.get(DataComponents.BASE_COLOR) == want, cut.id() + " of " + (want == null ? "plain" : want.getName())
+                        + " leather is " + (want == null ? "its own colour" : want.getName()) + ": " + out.get(DataComponents.BASE_COLOR));
+            }
+        }
         h.succeed();
     }
 

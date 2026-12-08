@@ -175,7 +175,9 @@ def clothes() -> dict[Path, bytes]:
                              ("shoes", ["LCL", "L L"], {"L": leather, "C": cord}),
                              ("blindfold", ["CWC"], {"W": wool, "C": cord}), ("neckerchief", ["W W", " C "], {"W": wool, "C": cord}),
                              ("gloves", ["L L", "C C"], {"L": leather, "C": cord}), ("belt", ["LCL"], {"L": leather, "C": cord})):
-        js(recipes / f"{ident}.json", {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": rows, "key": key,
+        # leather pieces take the dyed leather's colour (exile_core:shaped_colour, #2787)
+        kind = "exile_core:shaped_colour" if leather in key.values() else "minecraft:crafting_shaped"
+        js(recipes / f"{ident}.json", {"type": kind, "category": "equipment", "pattern": rows, "key": key,
                                        "result": {"id": f"exile_core:clothes/{ident}", "count": 1}})
     js(recipes / "restyle.json", {
         "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "chipped"}], "type": "chipped:workbench",

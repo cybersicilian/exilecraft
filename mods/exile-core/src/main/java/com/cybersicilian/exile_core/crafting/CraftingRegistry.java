@@ -119,8 +119,11 @@ public final class CraftingRegistry {
 
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, ExileCore.MODID);
     /** {@code exile_core:shaped}: shaped recipes up to 6x6 ({@link GridShapedRecipe}). */
-    public static final DeferredHolder<RecipeSerializer<?>, GridShapedRecipe.Serializer> GRID_SHAPED =
-            SERIALIZERS.register("shaped", GridShapedRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeSerializer<?>, GridShapedRecipe.Serializer<GridShapedRecipe>> GRID_SHAPED =
+            SERIALIZERS.register("shaped", () -> new GridShapedRecipe.Serializer<>(GridShapedRecipe::new));
+    /** {@code exile_core:shaped_colour}: a shaped recipe whose result takes the {@code base_color} of what it is made from ({@link ColourShapedRecipe}, #2787). */
+    public static final DeferredHolder<RecipeSerializer<?>, GridShapedRecipe.Serializer<ColourShapedRecipe>> COLOUR_SHAPED =
+            SERIALIZERS.register("shaped_colour", () -> new GridShapedRecipe.Serializer<>(ColourShapedRecipe::new));
     /** {@code exile_core:tool_shapeless}: a shapeless recipe that hands its craft tools back worn ({@link ToolShapelessRecipe}, #2334). */
     public static final DeferredHolder<RecipeSerializer<?>, ToolShapelessRecipe.Serializer> TOOL_SHAPELESS =
             SERIALIZERS.register("tool_shapeless", ToolShapelessRecipe.Serializer::new);

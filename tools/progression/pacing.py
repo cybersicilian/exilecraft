@@ -56,7 +56,7 @@ ACT_BANDS = [(1, 50), (50, 120), (120, 200), (200, 280), (280, 360), (360, 450),
 ACTS = range(11)
 HIDDEN = {"cut", "hide", "merge"}
 COSMETIC_FAMILIES = {"decor", "weathering"}
-GRID = ("minecraft:crafting_shaped", "minecraft:crafting_shapeless", "exile_core:shaped")
+GRID = ("minecraft:crafting_shaped", "minecraft:crafting_shapeless", "exile_core:shaped", "exile_core:shaped_colour")
 
 
 def act_levels():
