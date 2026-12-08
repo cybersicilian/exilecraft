@@ -7302,5 +7302,10 @@
   "exile_core.ledger.tab.forms": "Forms",
   "exile_core.ledger.forms.none": "You carry no form now. Its tree comes back with it.",
   "exile_core.ledger.forms.choose": "Click: show its perks",
-  "exile_core.ledger.forms.open": "Click: open its page"
+  "exile_core.ledger.forms.open": "Click: open its page",
+  "exile_core.creation.tags": "Tags in talk",
+  "exile_core.creation.tag_from": "From %s",
+  "exile_core.creation.tag_text": "Some replies in talk open only to those who carry it.",
+  "exile_core.ledger.self.tag_from": "From %s",
+  "exile_core.ledger.self.tag_text": "Some replies in talk open only to those who carry it."
 }

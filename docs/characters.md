@@ -292,7 +292,8 @@ cuts nothing.
 Ian, 2 Dec 2026: "more cosmetic options please which the player starts with in their vanity slots". The page picks what
 the sleeper wakes wearing in its vanity places (docs/dyes.md, `mods/exile-core/README.md` § Vanity): head (32), face
 (15), neck (14), chest (31), hands (12), waist (13), legs (21), feet (19) and a cloak, 157 clothes in all, each in its
-own colour or any of the 16 dyes, the cloak with any of the loom's designs that need no pattern item. Ian, 3 Dec 2026:
+own colour or any of the 16 dyes, the cloak in any of its five cuts (cape, short, long, mantle, wide; shears recut it
+in play, #2151) with any of the loom's designs that need no pattern item. Ian, 3 Dec 2026:
 "comprehensive and extensive vanity options". Most backgrounds wake with an accessory of their trade too (the jeweller's
 monocle and rings, the field engineer's goggles and tool belt). It starts on the background's clothes (`exile/characters/clothes.json`) and follows
 the background until something is picked; **Roll clothes** draws some at random.
@@ -694,8 +695,10 @@ they pick in character creation that can be keyed off of in conversations (a la 
 
 A character carries a handful of tags (four to seven) from its sheet: its species', its class's (the background's group),
 its background's, and a few shared ones. Conversations test them to offer a line or a reply only to some, and a reply a
-tag opened is labelled with it, as in Baldur's Gate 3: **[Soldier] Who drills the watch here?** Nothing on the sheet
-shows them yet (#2116). Ticket: #2114.
+tag opened is labelled with it, as in Baldur's Gate 3: **[Soldier] Who drills the watch here?** The creation sheet's
+character sheet shows the draft's tags as a row of pictures (each the picture of the pick that gives it, the tag's name
+and that pick on hover), changing as the species and background do, and the Ledger's Self page shows the awake
+character's under the portrait (#2116; `CreationView.tags`, `Draft.tags`, `CharacterTags.shown`). Ticket: #2114.
 
 The table is `exile/characters/dialogue_tags.json`: each tag has an id, a name (its label) and the picks that give it,
 any one being enough: `species`, `group`, `background`, `boon`, `flaw`. A shared tag lets talk key off an idea, not a list.

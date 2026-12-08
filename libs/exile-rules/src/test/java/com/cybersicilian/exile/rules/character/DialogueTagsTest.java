@@ -39,6 +39,15 @@ class DialogueTagsTest {
     }
 
     @Test
+    void eachTagSaysWhichPickGaveIt() {
+        Map<String, DialogueTags.Given> given = TABLE.given(new DialogueTags.Who("kobold", "fisher", "adventurer", List.of("polyglot"), List.of()));
+        assertEquals(List.of("kobold", "stranger", "seafolk", "linguist"), List.copyOf(given.keySet()));
+        assertEquals(new DialogueTags.Given(DialogueTags.Source.SPECIES, "kobold"), given.get("stranger"));
+        assertEquals(new DialogueTags.Given(DialogueTags.Source.BACKGROUND, "fisher"), given.get("seafolk"));
+        assertEquals(new DialogueTags.Given(DialogueTags.Source.BOON, "polyglot"), given.get("linguist"));
+    }
+
+    @Test
     void aFlawBoughtOffOrAMissingPickGivesNothing() {
         assertEquals(Set.of("human"), TABLE.of(new DialogueTags.Who("human", null, null, null, null)));
     }

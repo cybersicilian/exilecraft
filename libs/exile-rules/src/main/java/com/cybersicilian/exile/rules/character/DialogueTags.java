@@ -8,6 +8,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -41,14 +42,25 @@ public final class DialogueTags {
 
         public Set<String> from(Source source) { return from.getOrDefault(source, Set.of()); }
 
-        boolean givenTo(Who who) {
-            return from(Source.SPECIES).contains(who.species()) || from(Source.GROUP).contains(who.group())
-                    || from(Source.BACKGROUND).contains(who.background())
-                    || from(Source.ORIGIN).contains(who.origin())
-                    || who.boons().stream().anyMatch(from(Source.BOON)::contains)
-                    || who.flaws().stream().anyMatch(from(Source.FLAW)::contains);
+        boolean givenTo(Who who) { return givenBy(who).isPresent(); }
+
+        /**
+         * The pick that gives this tag to {@code who}, looked for in sheet order (species, group, background, origin, a
+         * boon, a flaw), for a sheet to draw the tag with that pick's picture; empty when it isn't given.
+         */
+        public Optional<Given> givenBy(Who who) {
+            if (from(Source.SPECIES).contains(who.species())) return Optional.of(new Given(Source.SPECIES, who.species()));
+            if (from(Source.GROUP).contains(who.group())) return Optional.of(new Given(Source.GROUP, who.group()));
+            if (from(Source.BACKGROUND).contains(who.background())) return Optional.of(new Given(Source.BACKGROUND, who.background()));
+            if (from(Source.ORIGIN).contains(who.origin())) return Optional.of(new Given(Source.ORIGIN, who.origin()));
+            for (String b : who.boons()) if (from(Source.BOON).contains(b)) return Optional.of(new Given(Source.BOON, b));
+            for (String f : who.flaws()) if (from(Source.FLAW).contains(f)) return Optional.of(new Given(Source.FLAW, f));
+            return Optional.empty();
         }
     }
+
+    /** What gave a character a tag: where on the sheet, and the pick's id there. */
+    public record Given(Source source, String id) {}
 
     /**
      * What a character picked, as tags read it: its species, background, the background's group and its origin (ids,
@@ -89,6 +101,13 @@ public final class DialogueTags {
         Set<String> out = new LinkedHashSet<>();
         for (Tag t : tags.values()) if (t.givenTo(who)) out.add(t.id());
         return java.util.Collections.unmodifiableSet(out);
+    }
+
+    /** The tags a character carries, in the table's order, each with the pick that gave it ({@link Tag#givenBy}). */
+    public Map<String, Given> given(Who who) {
+        Map<String, Given> out = new LinkedHashMap<>();
+        for (Tag t : tags.values()) t.givenBy(who).ifPresent(g -> out.put(t.id(), g));
+        return java.util.Collections.unmodifiableMap(out);
     }
 
     /**

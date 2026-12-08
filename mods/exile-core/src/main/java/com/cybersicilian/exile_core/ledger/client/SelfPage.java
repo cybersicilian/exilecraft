@@ -12,6 +12,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.num;
 
 import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.character.CharacterTags;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.cybersicilian.exile_core.ledger.Ledger;
@@ -41,7 +42,7 @@ import org.joml.Vector3f;
  */
 final class SelfPage {
     private static final int RES_H = 16, PURSE_H = 18, PHOTO_W = 84, PHOTO_H = 112, ROW = 14, TRAIT = 18, SKILL = 18;
-    private static final int GREEN = 0xFF3E6A2A;
+    private static final int GREEN = 0xFF3E6A2A, TAG = 16;
     private int resSeen = -1, resDelta;
     private long resUntil;
 
@@ -73,7 +74,7 @@ final class SelfPage {
             LedgerInk.text(c.g(), c.font(), go, tx + 5, ty + 4, GOLD);
             c.hot().add(tx, ty, tw, 16, toDraft, List.of(tr("to_draft")));
         }
-        y += PHOTO_H + 8;
+        y = tags(c, s.tags(), x, y + PHOTO_H + 8);
         if (s.background() == null) backgrounds(c, x, y);
         else traits(c, s.traits(), x, y);
     }
@@ -87,6 +88,23 @@ final class SelfPage {
         c.g().fill(x, y + 10, x + width, y + 11, PAPER_EDGE);
         c.hot().add(x, y - 1, width, ROW - 2, null, tip);
         return y + ROW;
+    }
+
+    /**
+     * The dialogue tags you carry (#2116), as a row of pictures (each the picture of the pick that gave it): the tag's
+     * name and that pick on hover. Returns the y under them.
+     */
+    private static int tags(LedgerCtx c, List<CharacterTags.Shown> tags, int x, int y) {
+        if (tags.isEmpty()) return y;
+        int per = Math.max(1, (w() + 2) / (TAG + 2));
+        for (int i = 0; i < tags.size(); i++) {
+            CharacterTags.Shown t = tags.get(i);
+            int ix = x + i % per * (TAG + 2), iy = y + i / per * (TAG + 2);
+            LedgerInk.trait(c.g(), t.icon(), ix, iy);
+            c.hot().add(ix, iy, TAG, TAG, null, List.of(Component.literal("[" + t.name() + "]").withStyle(ChatFormatting.GOLD),
+                    tr("self.tag_from", t.from()), tr("self.tag_text").copy().withStyle(ChatFormatting.GRAY)));
+        }
+        return y + (tags.size() + per - 1) / per * (TAG + 2) + 4;
     }
 
     /** The way to the next character level; returns the y under it. */

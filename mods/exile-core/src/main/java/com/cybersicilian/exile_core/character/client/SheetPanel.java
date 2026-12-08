@@ -7,10 +7,12 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_SHADE;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 
+import com.cybersicilian.exile.rules.character.DialogueTags;
 import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.Line;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -19,8 +21,8 @@ import net.minecraft.util.FormattedCharSequence;
 
 /**
  * The character sheet at the right of the creation sheet: who this sleeper is so far, filled in as each page is
- * chosen: the species with its racial verb and price, the home once one is known, the class and background, and the
- * traits: the trait points as coins, then every boon and flaw the sleeper will have (the background's marked with it),
+ * chosen: the species with its racial verb and price, the home once one is known, the class and background, the
+ * dialogue tags those give (a row of pictures, each tag's name on hover, #2116), and the traits: the trait points as coins, then every boon and flaw the sleeper will have (the background's marked with it),
  * and a dotted slot for each still free. Each is only its icon and name; hovering one writes it out (head start, kit,
  * keepsake, what a trait does) in a tooltip. Clicking a
  * boon or flaw taken drops it, and clicking a free slot turns to the Traits page. Scrolls when it runs long.
@@ -40,8 +42,12 @@ final class SheetPanel {
         void draw(GuiGraphics g, Font font, int x, int y, int w);
     }
 
+    /** One picture in a row of them (the dialogue tags), where it was drawn at the last render and what hovering it writes out. */
+    private record Chip(int x, int y, String focus) {}
+
     private final Draft draft;
     private final Runnable openTraits;
+    private final List<Chip> chips = new ArrayList<>();
     private int x, y, w, h, scroll, total;
     private List<Row> shown = List.of();
     /** What the row under the mouse writes out at the last render, or null. */
@@ -64,6 +70,7 @@ final class SheetPanel {
         total = shown.stream().mapToInt(Row::tall).sum();
         scroll = Math.max(0, Math.min(scroll, total - h));
         hovered = null;
+        chips.clear();
         boolean inside = mx >= x && mx < x + w && my >= y && my < y + h;
         g.enableScissor(x - 2, y, x + w, y + h);
         int yy = y - scroll;
@@ -81,6 +88,9 @@ final class SheetPanel {
             yy += tall;
         }
         g.disableScissor();
+        if (inside && hovered == null) {
+            for (Chip c : chips) if (mx >= c.x() && mx < c.x() + Icon.SIZE && my >= c.y() && my < c.y() + Icon.SIZE) hovered = c.focus();
+        }
         if (total > h) {   // a thin rule shows where on the sheet the page is
             int barH = Math.max(6, h * h / total), barY = y + (h - barH) * scroll / Math.max(1, total - h);
             g.fill(x + w + 2, barY, x + w + 4, barY + barH, PAPER_EDGE);
@@ -159,8 +169,44 @@ final class SheetPanel {
             named(out, font, o.name(), GOLD, Icon.origin(o.id()), "origin:" + o.id(), null);
             gap(out);
         }
+        tags(out, font);
         traits(out, font);
         return out;
+    }
+
+    /**
+     * The dialogue tags the picks give, as a row of pictures (each the picture of the pick that gives it), wrapping;
+     * hovering one names the tag. Worked out from the draft, so they change as the species and background do.
+     */
+    private void tags(List<Row> out, Font font) {
+        List<Map.Entry<String, DialogueTags.Given>> all = List.copyOf(draft.tags().entrySet());
+        if (all.isEmpty()) return;
+        caption(out, font, "tags");
+        int per = Math.max(1, (w + 2) / (Icon.SIZE + 2));
+        for (int i = 0; i < all.size(); i += per) {
+            List<Map.Entry<String, DialogueTags.Given>> line = all.subList(i, Math.min(all.size(), i + per));
+            Icon strip = (g, ix, iy) -> {
+                for (int k = 0; k < line.size(); k++) {
+                    int cx = ix + k * (Icon.SIZE + 2);
+                    icon(line.get(k).getValue()).draw(g, cx, iy);
+                    chips.add(new Chip(cx, iy, "tag:" + line.get(k).getKey()));
+                }
+            };
+            out.add(new Row(null, 0, strip, null, null, null));
+        }
+        gap(out);
+    }
+
+    /** A tag's picture: that of the pick that gives it (a class group's is the background's). */
+    private Icon icon(DialogueTags.Given given) {
+        return switch (given.source()) {
+            case SPECIES -> Icon.species(given.id());
+            case GROUP -> draft.background == null ? Icon.SLOT : Icon.background(draft.background.id());
+            case BACKGROUND -> Icon.background(given.id());
+            case ORIGIN -> Icon.origin(given.id());
+            case BOON -> Icon.boon(given.id());
+            case FLAW -> Icon.flaw(given.id());
+        };
     }
 
     /** The trait points, then the boons and flaws: the background's, those taken, and a slot for each still free. */

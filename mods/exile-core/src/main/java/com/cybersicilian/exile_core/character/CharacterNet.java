@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile.rules.character.Creation;
+import com.cybersicilian.exile.rules.character.DialogueTags;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
 import com.cybersicilian.exile.rules.character.Folk;
@@ -19,9 +20,11 @@ import com.cybersicilian.exile_core.skills.SkillTable;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -80,12 +83,13 @@ public final class CharacterNet {
     public record HomeLine(String species, String key, String name, int distance, String bearing, List<Folk.Share> folk) {}
 
     /**
-     * What creation chooses from; {@code first} when this is the account's first character (no way back out), and
-     * {@code homes} the homes offered to each species.
+     * What creation chooses from; {@code first} when this is the account's first character (no way back out),
+     * {@code homes} the homes offered to each species and {@code tags} the dialogue tags table, for the sheet to show
+     * which tags the picks give (#2116).
      */
     public record CreationView(boolean first, List<SpeciesLine> species, List<BackgroundLine> backgrounds, List<Line> feats,
                                List<Line> flaws, int maxBoons, int maxFlaws, List<HomeLine> homes,
-                               List<OriginLine> origins) implements CustomPacketPayload {
+                               List<OriginLine> origins, List<DialogueTags.Tag> tags) implements CustomPacketPayload {
         public static final Type<CreationView> TYPE = payloadType("creation_view");
         public static final StreamCodec<FriendlyByteBuf, CreationView> CODEC = StreamCodec.of((b, v) -> {
             b.writeBoolean(v.first);
@@ -107,6 +111,7 @@ public final class CharacterNet {
                 list(o, h.folk, (f, share) -> f.writeUtf(share.species()).writeVarInt(share.percent()));
             });
             list(b, v.origins, (o, l) -> strings(o, l.id, l.name, l.text, l.headStart, l.keepsake));
+            list(b, v.tags, CharacterNet::writeTag);
         }, b -> new CreationView(b.readBoolean(),
                 list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt(), i.readFloat(),
                         list(i, CharacterNet::s), list(i, CharacterNet::s), list(i, CharacterNet::s))),
@@ -115,7 +120,8 @@ public final class CharacterNet {
                 list(b, i -> new Line(s(i), s(i), s(i), s(i))),
                 b.readVarInt(), b.readVarInt(),
                 list(b, CharacterNet::home),
-                list(b, i -> new OriginLine(s(i), s(i), s(i), s(i), s(i)))));
+                list(b, i -> new OriginLine(s(i), s(i), s(i), s(i), s(i))),
+                list(b, CharacterNet::readTag)));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -383,7 +389,7 @@ public final class CharacterNet {
         for (Origin o : CharacterTable.origins().values()) origins.add(new OriginLine(o.id(), o.name(), o.text(),
                 skills(o.headStart()), o.keepsakeText()));
         ToClient.send(p, new CreationView(first, species, backgrounds, feats, flaws, Creation.MAX_BOONS, Creation.MAX_FLAWS,
-                Homes.lines(p), origins));
+                Homes.lines(p), origins, List.copyOf(CharacterTable.dialogueTags().all().values())));
     }
 
     private static Line trait(String id, String name, String text) {
@@ -444,6 +450,23 @@ public final class CharacterNet {
 
     private static String s(FriendlyByteBuf b) { return b.readUtf(); }
 
+    /** A dialogue tag on the wire: its id, name, and the picks that give it, by source. */
+    private static void writeTag(FriendlyByteBuf b, DialogueTags.Tag t) {
+        strings(b, t.id(), t.name());
+        list(b, List.copyOf(t.from().entrySet()), (o, e) -> {
+            o.writeUtf(e.getKey().id());
+            list(o, List.copyOf(e.getValue()), FriendlyByteBuf::writeUtf);
+        });
+    }
+
+    private static DialogueTags.Tag readTag(FriendlyByteBuf b) {
+        String id = s(b), name = s(b);
+        Map<DialogueTags.Source, Set<String>> from = new EnumMap<>(DialogueTags.Source.class);
+        int n = b.readVarInt();
+        for (int i = 0; i < n; i++) from.put(DialogueTags.Source.byId(s(b)), Set.copyOf(list(b, CharacterNet::s)));
+        return new DialogueTags.Tag(id, name, from);
+    }
+
     private static HomeLine home(FriendlyByteBuf b) {
         String species = s(b), key = s(b), name = s(b), bearing = s(b);
         int distance = b.readVarInt();
@@ -456,12 +479,12 @@ public final class CharacterNet {
     }
 
     private static void clothes(FriendlyByteBuf b, Map<String, Garment> clothes) {
-        b.writeMap(clothes, FriendlyByteBuf::writeUtf, (o, g) -> strings(o, g.item(), g.colour(), g.design(), g.second()));
+        b.writeMap(clothes, FriendlyByteBuf::writeUtf, (o, g) -> strings(o, g.item(), g.colour(), g.design(), g.second(), g.cut()));
     }
 
     private static Map<String, Garment> clothes(FriendlyByteBuf b) {
         return b.readMap(FriendlyByteBuf.limitValue(HashMap::new, Garment.PLACES.size()), CharacterNet::s,
-                i -> new Garment(s(i), s(i), s(i), s(i)));
+                i -> new Garment(s(i), s(i), s(i), s(i), s(i)));
     }
 
     private static <T> void list(FriendlyByteBuf b, List<T> items, BiConsumer<FriendlyByteBuf, T> write) {

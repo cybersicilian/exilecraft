@@ -15,6 +15,7 @@ import com.cybersicilian.exile_core.character.CharacterNet.Line;
 import com.cybersicilian.exile_core.client.perf.CoversWorld;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -358,6 +359,11 @@ final class CreationScreen extends Screen implements CoversWorld {
             case "price" -> draft.view.species().stream().filter(s -> s.id().equals(id)).findFirst()
                     .ifPresent(s -> head(lines, s.price(), s.priceText(), TIP_RED));
             case "boon" -> draft.feat(id).ifPresent(l -> trait(l, true, lines));
+            case "tag" -> Optional.ofNullable(draft.tags().get(id)).ifPresent(given -> {
+                lines.add(Component.literal("[" + draft.tagName(id) + "]").withStyle(st -> st.withColor(TIP_GOLD)));
+                lines.add(Component.translatable("exile_core.creation.tag_from", draft.pickName(given)));
+                lines.add(Component.translatable("exile_core.creation.tag_text").withStyle(st -> st.withColor(TIP_FADED)));
+            });
             default -> draft.flaw(id).ifPresentOrElse(l -> trait(l, false, lines), () -> {
                 if (draft.background != null && draft.background.flaw().equals(id)) lines.add(Component.literal(draft.background.flawText()));
             });

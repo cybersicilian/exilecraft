@@ -10176,3 +10176,45 @@ out because a despawn would strand them. Defaults taken:
   (`world/DrowningLights`). The Deep is water, so this is the Deep's rule too; a sealed room at depth (the diving
   bell road) keeps a flame lit, since building the air pocket is that road's point. `exile_core:wet_lights` (sea
   lantern, glowstone, shroomlight, ambrosium torches) names the answers and is never drowned. No biome torches.
+
+## Mushroom kin by depth, weather-keyed spawns, roosts that wake (#2184)
+
+- **The Foxfire Hollows split by the spore air.** The mushroom kin moved from the retired mushroom fields (and the
+  sporeling from swamps) to `#c:is_mushroom`, held by height with Exile Core spawn rules
+  (`exile_wilderness/exile/spawn_rules/foxfire_hollows.json`): the sporeling and the mushroom-fields enderman in the
+  upper hollows from y -24 up (Act 2), the bunfungus, mungus and flukeshroom in the spore air below it (Act 3), so the
+  harder kin sit where the respirator is needed. The flukeshroom was not in the issue; the new check found it.
+- **Spawn rules** (`data/<ns>/exile/spawn_rules/`, `world/SpawnRules`) hold a mob's natural spawns inside named biomes
+  to a height band and a weather (clear, rain, thunder, sandstorm, snowstorm, by `Sky`); outside those biomes the mod's
+  own spawns are untouched, and eggs, spawners and commands are never held.
+- **Gusters come out only in a desert sandstorm.** The first weather key. "Drowned ashore in rain" is not built:
+  vanilla's drowned spawn only with water under them, so it needs a land spawn of its own; Gale-riders and the
+  sand-swimmer take the key when they are built.
+- **Roosts are every cave biome.** `#exile_core:roosts` is `#c:is_cave` plus the Guano Caves (optional until #1669),
+  so the lesson reaches Acts 1-3 caves now. A block broken or a light set within 6 blocks of a hanging bat wakes every
+  bat within 10 for a minute: they swoop at the nearest player and bite for half a heart at most once a second
+  (`world/Roosts`). Outside the roost biomes bats stay harmless; nothing bites on Peaceful.
+
+## Dialogue tags on the sheet and the Self page (#2116)
+
+- **A tag is drawn as the picture of the pick that gave it** (the species' head, the background's or origin's icon, the
+  boon's or flaw's), in a row; its name and that pick show on hover (icons before words). No new art: a tag sprite can
+  come later. Sheet order decides which pick a shared tag shows (species, then class group, background, origin, boon,
+  flaw), so Stranger on a Kobold shows the Kobold's head (`DialogueTags.Tag.givenBy`).
+- **The table travels with the creation view** (`CreationView.tags`), so the sheet works the draft's tags out as it
+  changes, on a dedicated server too; the Self page gets the awake character's from the server (`CharacterTags.shown`).
+
+## Cloak cut on the creation sheet (#2151)
+
+- **The cut is a fifth field of `Garment`** ("" or `cape` for the plain cape), so a background's `clothes.json` can
+  start one in a cut too; `Wardrobe.stack` sets `exile_core:cloak_cut`, so the figure and the sleeper wear it alike.
+  The cut row draws each cut as the shape its cloth hangs in, in the cloak's colour. **Roll clothes** rolls a cut too.
+
+## Precision on the other screens (#2142)
+
+- **The trial screen stays exact.** `/exile trial` is the balance bench, read against the fight JSON it copies for an
+  assistant; rounding it would make the two disagree.
+- **The Bestiary rounds a creature's health, armour and blow as well as its drop chances**, as the look-at panel rounds
+  health and armour: one rule for a creature's figures wherever they show. Its size caption stays as written.
+- **Pictures stay pictures.** Hearts, armour icons and progress bars on the look-at panel are drawn, not written; a Jade
+  progress bar's own label stays as Jade writes it (its figure isn't reachable through Jade's API).

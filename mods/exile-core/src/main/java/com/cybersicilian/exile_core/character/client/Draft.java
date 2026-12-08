@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.character.client;
 
 import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.character.Appearance;
+import com.cybersicilian.exile.rules.character.DialogueTags;
 import com.cybersicilian.exile.rules.character.Garment;
 import com.cybersicilian.exile.rules.character.Sheet;
 import com.cybersicilian.exile.rules.look.LookKit;
@@ -13,6 +14,7 @@ import com.cybersicilian.exile_core.character.CharacterNet.OriginLine;
 import com.cybersicilian.exile_core.character.CharacterNet.SpeciesLine;
 import com.cybersicilian.exile_core.character.Wardrobe;
 import com.cybersicilian.exile_core.naming.PeopleNames;
+import com.cybersicilian.exile_core.vanity.CloakItem;
 import com.cybersicilian.exile_core.vanity.ClothesItem;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import java.util.ArrayList;
@@ -59,9 +61,12 @@ final class Draft {
     String home = "";
     /** The last rolled name: while the sheet still holds it, a new species or body rolls one to match. */
     private String lastRoll = "";
+    /** The dialogue tags table the view carries. */
+    private final DialogueTags tagTable;
 
     Draft(CharacterNet.CreationView view) {
         this.view = view;
+        tagTable = new DialogueTags(view.tags());
         species = view.species().isEmpty() ? null : view.species().get(0);
         background = view.backgrounds().isEmpty() ? null : view.backgrounds().get(0);
         origin = view.origins().isEmpty() ? null : view.origins().get(0);
@@ -73,7 +78,7 @@ final class Draft {
 
     Draft(CharacterNet.LookView view) {
         this(new CharacterNet.CreationView(false, List.of(new SpeciesLine(view.species(), "", "", "", "", "", "", "", 0,
-                view.scale(), List.of(), List.of(), List.of())), List.of(), List.of(), List.of(), 0, 0, List.of(), List.of()));
+                view.scale(), List.of(), List.of(), List.of())), List.of(), List.of(), List.of(), 0, 0, List.of(), List.of(), List.of()));
         look = view.look();
     }
 
@@ -181,7 +186,7 @@ final class Draft {
         };
     }
 
-    /** Clothes at random, in any colour: something on most places, a cloak on some. */
+    /** Clothes at random, in any colour: something on most places, a cloak (in any cut) on some. */
     void rollClothes() {
         dressed = true;
         Map<String, Garment> next = new HashMap<>();
@@ -193,7 +198,8 @@ final class Draft {
             String second = item instanceof ClothesItem c && c.piece().second() && rng.nextBoolean() ? DyeColor.byId(rng.nextInt(16)).getName() : "";
             var designs = place == Place.CAPE ? Wardrobe.designs(registries()) : List.<Holder<BannerPattern>>of();
             String design = designs.isEmpty() ? "" : designs.get(rng.nextInt(designs.size())).getRegisteredName();
-            next.put(Wardrobe.id(place), new Garment(BuiltInRegistries.ITEM.getKey(item).toString(), colour, design, second));
+            String cut = item instanceof CloakItem ? CloakItem.Cut.values()[rng.nextInt(CloakItem.Cut.values().length)].getSerializedName() : "";
+            next.put(Wardrobe.id(place), new Garment(BuiltInRegistries.ITEM.getKey(item).toString(), colour, design, second, cut));
         }
         clothes(next);
     }
@@ -280,6 +286,37 @@ final class Draft {
     Sheet sheet() {
         return new Sheet(name, species.id(), background.id(), origin == null ? "" : origin.id(), List.copyOf(boons),
                 List.copyOf(flaws), look, clothes);
+    }
+
+    /**
+     * The dialogue tags this sleeper will carry (docs/characters.md § Dialogue tags), each with the pick that gives it,
+     * read as {@code CharacterTags.of} reads a woken one: the background's boon and flaw count with those taken.
+     */
+    Map<String, DialogueTags.Given> tags() {
+        List<String> withBoons = new ArrayList<>(boons), withFlaws = new ArrayList<>(flaws);
+        if (background != null && !background.boon().isEmpty()) withBoons.add(background.boon());
+        if (background != null && !background.flaw().isEmpty()) withFlaws.add(background.flaw());
+        return tagTable.given(new DialogueTags.Who(speciesId(), background == null ? "" : background.id(),
+                background == null ? "" : background.group(), origin == null ? "" : origin.id(), withBoons, withFlaws));
+    }
+
+    /** A dialogue tag's name as a reply's label shows it; its id when the table has none. */
+    String tagName(String id) {
+        DialogueTags.Tag t = tagTable.all().get(id);
+        return t == null ? id : t.name();
+    }
+
+    /** The name of the pick that gave a tag ({@link #tags}): a class group's is the background's. */
+    String pickName(DialogueTags.Given given) {
+        String id = given.id();
+        return switch (given.source()) {
+            case SPECIES -> speciesName(id);
+            case GROUP, BACKGROUND -> background == null ? id : background.name();
+            case ORIGIN -> origin == null ? id : origin.name();
+            case BOON -> feat(id).map(Line::name).orElse(id);
+            case FLAW -> flaw(id).map(Line::name).orElse(background != null && background.flaw().equals(id)
+                    ? background.flawText().split("\\.")[0] : id);
+        };
     }
 
     Optional<Line> feat(String id) { return find(view.feats(), id); }

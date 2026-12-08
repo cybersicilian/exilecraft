@@ -19,6 +19,7 @@ import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.cybersicilian.exile_core.bestiary.SpecimenView;
 import com.cybersicilian.exile_core.bestiary.Specimens;
+import com.cybersicilian.exile_core.character.CharacterTags;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.crafting.RecipeSkills;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -52,7 +53,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
 
     public record Self(int level, double xp, double from, double to, int drafts, int[] attributes, int limbBonus,
                             int stamina, int carry, int mana,
-                            String species, String speciesText, String background, String kit, List<Trait> traits) {}
+                            String species, String speciesText, String background, String kit, List<Trait> traits,
+                            List<CharacterTags.Shown> tags) {}
 
     /** stat is {@code <skill>.<stat>}, its icon's name. */
     public record Bonus(String stat, String text, String value) {}
@@ -185,6 +187,16 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             c.putString("species_text", species.text());
         }
         c.put("traits", Trait.write(player, p, bg));
+        ListTag tags = new ListTag();
+        for (CharacterTags.Shown s : CharacterTags.shown(player)) {
+            CompoundTag st = new CompoundTag();
+            st.putString("id", s.id());
+            st.putString("name", s.name());
+            st.putString("from", s.from());
+            st.putString("icon", s.icon());
+            tags.add(st);
+        }
+        c.put("tags", tags);
         t.put("character", c);
 
         ListTag offer = new ListTag();
@@ -444,7 +456,9 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         Self ch = new Self(c.getInt("level"), c.getDouble("xp"), c.getDouble("from"), c.getDouble("to"),
                 c.getInt("drafts"), attrs, c.getInt("limb"), c.getInt("stamina"), c.getInt("carry"), c.getInt("mana"),
                 c.getString("species"), c.getString("species_text"), c.contains("bg") ? c.getString("bg") : null,
-                c.getString("kit"), Trait.read(c.getList("traits", Tag.TAG_COMPOUND)));
+                c.getString("kit"), Trait.read(c.getList("traits", Tag.TAG_COMPOUND)),
+                c.getList("tags", Tag.TAG_COMPOUND).stream().map(e -> (CompoundTag) e).map(e -> new CharacterTags.Shown(
+                        e.getString("id"), e.getString("name"), e.getString("from"), e.getString("icon"))).toList());
 
         List<SkillPage> skills = new ArrayList<>();
         ListTag sl = t.getList("skills", Tag.TAG_COMPOUND);

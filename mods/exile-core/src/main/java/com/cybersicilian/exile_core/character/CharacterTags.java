@@ -1,8 +1,12 @@
 package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile.rules.Background;
+import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.character.DialogueTags;
+import com.cybersicilian.exile.rules.character.Flaw;
+import com.cybersicilian.exile.rules.character.Origin;
+import com.cybersicilian.exile.rules.character.Species;
 import com.cybersicilian.exile.rules.character.TagGate;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -36,17 +40,53 @@ public final class CharacterTags {
     private CharacterTags() {}
 
     /** The tags the player's character carries, in the table's order; none before the character is made. */
-    public static Set<String> of(ServerPlayer p) {
-        if (!Characters.created(p)) return Set.of();
+    public static Set<String> of(ServerPlayer p) { return given(p).keySet(); }
+
+    /** {@link #of}, each tag with the pick that gave it. */
+    public static Map<String, DialogueTags.Given> given(ServerPlayer p) {
+        if (!Characters.created(p)) return Map.of();
         CharacterData d = p.getData(Characters.DATA);
+        Background bg = background(p);
         Progress progress = ExileXp.of(p).progress();
-        Background bg = progress.background() == null ? null : SkillTable.backgrounds().get(progress.background());
         List<String> flaws = new ArrayList<>(d.flaws());
         if (bg != null && !progress.flawBoughtOff()) flaws.add(bg.flaw());
         List<String> boons = new ArrayList<>(progress.boons());
         boons.addAll(progress.feats());
-        return CharacterTable.dialogueTags().of(new DialogueTags.Who(d.species(), bg == null ? "" : bg.id(),
+        return CharacterTable.dialogueTags().given(new DialogueTags.Who(d.species(), bg == null ? "" : bg.id(),
                 bg == null ? "" : bg.group().id(), d.origin(), boons, flaws));
+    }
+
+    /**
+     * A tag as a sheet shows it (#2116): its name, the name of the pick that gave it, and that pick's picture (a GUI
+     * sprite under exile_core; a species' is its verb's, a class group's the background's).
+     */
+    public record Shown(String id, String name, String from, String icon) {}
+
+    /** The tags the player's character carries as the Ledger's Self page shows them, in the table's order. */
+    public static List<Shown> shown(ServerPlayer p) {
+        Background bg = background(p);
+        List<Shown> out = new ArrayList<>();
+        given(p).forEach((tag, g) -> {
+            DialogueTags.Tag t = CharacterTable.dialogueTags().all().get(tag);
+            String id = g.id(), name = t == null ? tag : t.name();
+            out.add(switch (g.source()) {
+                case SPECIES -> new Shown(tag, name, Optional.ofNullable(CharacterTable.species().get(id)).map(Species::name).orElse(id),
+                        "species/" + id + "/verb");
+                case GROUP, BACKGROUND -> new Shown(tag, name, bg == null ? id : bg.name(), bg == null ? "" : "background/" + bg.id());
+                case ORIGIN -> new Shown(tag, name, Optional.ofNullable(CharacterTable.origins().get(id)).map(Origin::name).orElse(id),
+                        "origin/" + id);
+                case BOON -> new Shown(tag, name, Optional.ofNullable(SkillTable.feats().get(id)).map(Feats.Feat::name).orElse(id),
+                        "perk/" + id);
+                case FLAW -> new Shown(tag, name, Optional.ofNullable(CharacterTable.flaws().get(id)).map(Flaw::name).orElse(id),
+                        "flaw/" + id);
+            });
+        });
+        return List.copyOf(out);
+    }
+
+    private static Background background(ServerPlayer p) {
+        Progress progress = ExileXp.of(p).progress();
+        return progress.background() == null ? null : SkillTable.backgrounds().get(progress.background());
     }
 
     /** Whether the player carries {@code tag}. */
