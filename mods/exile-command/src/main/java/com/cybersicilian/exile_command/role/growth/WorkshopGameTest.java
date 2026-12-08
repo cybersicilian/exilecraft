@@ -93,9 +93,10 @@ public final class WorkshopGameTest {
      * in crate chalked for wheat and its out crate for beer, and the brewer does real work at it (lays the wheat in).
      * With beer's other inputs and tankards in the stores, the hauler brings each to the in crate as the keg asks for
      * it, not only the chalked wheat (#2809), and the brewer pours beer. Passes without Brewin' and Chewin', whose keg
-     * is the station.
+     * is the station. The budget is the raise (the kitchens' 16000) plus the keg's own ferment, which no test hook
+     * shortens (KegWorkGameTest allows it 30000 alone, #2824).
      */
-    @GameTest(template = "field", timeoutTicks = 24000, batch = "growth_workshop")
+    @GameTest(template = "field", timeoutTicks = 48000, batch = "growth_workshop")
     public static void aTownLackingABreweryRaisesOneFittedWithAKegAndABrewerWorksIt(GameTestHelper h) {
         if (!brewin()) {
             h.succeed();

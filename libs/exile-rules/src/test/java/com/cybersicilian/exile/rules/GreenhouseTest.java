@@ -49,4 +49,14 @@ class GreenhouseTest {
         assertEquals(100 + Greenhouse.MAX_BURN_TICKS, Greenhouse.stoke(100, 0, Long.MAX_VALUE / 4));
         assertEquals(150, Greenhouse.stoke(100, 120, 30));
     }
+
+    @Test
+    void theStovesFuelLoadFillsItInOneGo() {
+        long coal = Greenhouse.burnTicks(1600, 9);
+        int load = Greenhouse.fuelToFill(0, coal);
+        assertTrue(load > 1, "a cold stove wants more than one coal");
+        assertTrue(load * coal >= Greenhouse.MAX_BURN_TICKS && (load - 1) * coal < Greenhouse.MAX_BURN_TICKS);
+        assertEquals(1, Greenhouse.fuelToFill(Greenhouse.MAX_BURN_TICKS - 1, coal));
+        assertEquals(0, Greenhouse.fuelToFill(Greenhouse.MAX_BURN_TICKS, coal));
+    }
 }

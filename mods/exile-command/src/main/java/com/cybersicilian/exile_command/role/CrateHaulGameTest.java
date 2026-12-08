@@ -171,4 +171,67 @@ public final class CrateHaulGameTest {
             h.assertTrue(count(stores, Items.OAK_LOG) == 0, "every log should have left the stores");
         });
     }
+
+    /**
+     * A pit kiln's want of mixed kinds (#2824): an empty pit wants four pieces, the stores hold two unfired bowls and two
+     * unfired cooking pots, and the hauler brings all four in one trip, both kinds together.
+     */
+    @GameTest(template = "field", timeoutTicks = 1200)
+    public static void aHaulerBringsAMixedKindWantInOneTrip(GameTestHelper h) {
+        Item bowl = com.cybersicilian.exile_core.pottery.PotteryRegistry.UNFIRED_BOWL.get();
+        Item pot = com.cybersicilian.exile_core.pottery.PotteryRegistry.UNFIRED_COOKING_POT.get();
+        BarrelBlockEntity stores = town(h, "Kilnby", new ItemStack(bowl, 2));
+        stores.setItem(1, new ItemStack(pot, 2));
+        h.setBlock(CRATE.north(), com.cybersicilian.exile_core.pottery.PotteryRegistry.PIT_KILN.get());
+        WorkCrateBlockEntity in = crate(h, WorkMark.IN);
+        int load = com.cybersicilian.exile_core.pottery.PitKilnBlockEntity.SLOTS;
+        boolean[] part = {false};
+        h.onEachTick(() -> {
+            int n = count(in, bowl) + count(in, pot);
+            part[0] |= n > 0 && n < load;
+        });
+        h.succeedWhen(() -> {
+            h.assertFalse(part[0], "the in crate held part of the load: the kinds came in more than one trip");
+            h.assertTrue(count(in, bowl) == 2 && count(in, pot) == 2,
+                    "the in crate should hold both bowls and both pots, has " + count(in, bowl) + " and " + count(in, pot));
+            h.assertTrue(count(stores, bowl) + count(stores, pot) == 0, "every piece should have left the stores");
+        });
+    }
+
+    /**
+     * A keg with finished beer in its tank names a tankard a serving (#2813, #2824): the hauler brings every tankard
+     * of the pour in one trip, from two stacks in the stores, and the in crate never holds a part of it. Passes
+     * (skips) without Brewin' and Chewin' ({@code -PwithBrewin} puts it on the GameTest runtime).
+     */
+    @GameTest(template = "field", timeoutTicks = 1200)
+    public static void aHaulerBringsAKegsWholePourOfTankardsInOneTrip(GameTestHelper h) {
+        net.minecraft.world.level.block.Block keg = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("brewinandchewin:keg"));
+        java.util.Optional<com.cybersicilian.exile_core.food.Beverages.Resolved> beer = com.cybersicilian.exile_core.food.Beverages.INSTANCE
+                .rows().stream().filter(r -> r.drink().equals(ResourceLocation.parse("brewinandchewin:beer")))
+                .flatMap(r -> r.resolve().stream()).findFirst();
+        if (keg == Blocks.AIR || beer.isEmpty()) {
+            h.succeed();
+            return;
+        }
+        Item tankard = beer.get().container();
+        BarrelBlockEntity stores = town(h, "Alehollow", new ItemStack(tankard, 8));
+        stores.setItem(1, new ItemStack(tankard, 8));
+        BlockPos at = CRATE.north();
+        h.setBlock(at, keg);
+        net.neoforged.neoforge.fluids.capability.IFluidHandler tank = h.getLevel().getCapability(
+                net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, h.absolutePos(at), net.minecraft.core.Direction.UP);
+        h.assertTrue(tank != null, "the keg has no tank to fill");
+        tank.fill(new net.neoforged.neoforge.fluids.FluidStack(beer.get().fluid(), beer.get().mb() * 4),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        int servings = tank.getFluidInTank(0).getAmount() / beer.get().mb();
+        h.assertTrue(servings > 1, "the keg should hold more than one serving of beer, holds " + servings);
+        WorkCrateBlockEntity in = crate(h, WorkMark.IN);
+        boolean[] part = {false};
+        h.onEachTick(() -> part[0] |= count(in, tankard) > 0 && count(in, tankard) < servings);
+        h.succeedWhen(() -> {
+            h.assertFalse(part[0], "the in crate held part of the pour: the tankards came in more than one trip");
+            h.assertTrue(count(in, tankard) == servings, "the in crate should hold " + servings + " tankards, has " + count(in, tankard));
+            h.assertTrue(count(stores, tankard) == 16 - servings, "the stores should have given up " + servings + " tankards");
+        });
+    }
 }

@@ -52,8 +52,9 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
         long left = Math.max(0, m.data().getLong(BURNS_UNTIL) - m.level().getGameTime());
         ItemStack charcoal = new ItemStack(net.minecraft.world.item.Items.CHARCOAL);
         Tell.Dial dial = Tell.Dial.of(Cue.Gauge.FUEL, left / (double) Greenhouse.MAX_BURN_TICKS, charcoal);
+        int load = Greenhouse.fuelToFill(left, Greenhouse.burnTicks(FuelTable.energy(charcoal), beds(m)));   // the whole stoke (#2824)
         return left >= Greenhouse.MAX_BURN_TICKS ? Tell.Reading.of(dial)
-                : Tell.Reading.of(dial, com.cybersicilian.exile_core.work.Step.Load.of("fuel", FuelTable::burnable, charcoal));
+                : Tell.Reading.of(dial, com.cybersicilian.exile_core.work.Step.Load.batchOf("fuel", FuelTable::burnable, load, charcoal));
     }
 
     @Override

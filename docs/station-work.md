@@ -240,6 +240,12 @@ Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`tak
   (`Step.Load.ARMLOAD`, 16); the blast furnace, crucible and kilns their room or fuel deficit (`FireRules.kilnLoad`).
   The fetch ghost shows the count it brings. Tests: `KilnWorkGameTest.anEmptyPitKilnWantsEveryFreePlaceAtOnce`,
   `CrateHaulGameTest.aHaulerBringsASawmillsWholeLoadInOneTrip`.
+- **One trip for a station's every want, of mixed kinds (#2824).** The hauler carries a stack a kind, up to
+  `Hauler.CARRY` (9) stacks: every want of the station whose in crate it stocks, and each want of as many kinds as
+  it takes when one runs short (two unfired bowls and two pots for one pit kiln). A kind that doesn't stack (a
+  bucket, the ladle) comes one a trip. The greenhouse stove's tell names its whole stoke (`Greenhouse.fuelToFill`).
+  Tests: `CrateHaulGameTest.aHaulerBringsAMixedKindWantInOneTrip`,
+  `CrateHaulGameTest.aHaulerBringsAKegsWholePourOfTankardsInOneTrip` (skips without `-PwithBrewin`).
 - An *out* crate is emptied a stack per trip, into the stores round home (else the town's centre). An *in* crate gets
   up to the stack it is short of, as much as the stores have, matched by item. A coin works as a sample like
   anything else, so a crate sampled with copper keeps a worker's wages stocked.

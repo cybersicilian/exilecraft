@@ -6,8 +6,10 @@ import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.compat.CoreTurrets;
 import com.cybersicilian.exile_command.compat.CoreWork;
 import com.cybersicilian.exile_command.role.Task;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -25,7 +27,8 @@ import net.neoforged.fml.ModList;
  * blast's rubble) goes home into the stores; what a station's out crate holds goes there too; and an in crate with a
  * lid sample gets topped up to a stack of it from the stores (docs/station-work.md, #691), after whatever its station's
  * next step is short of: the rest of one batch, every input of a multi-input order (#2809), each want's whole count in
- * one trip with its ghost shown over the station as the hauler sets off (#2813). A coin as the sample keeps
+ * one trip with its ghost shown over the station as the hauler sets off (#2813), and every want of one station in
+ * the same trip, of as many kinds as each takes (bowls and pots for one kiln, #2824). A coin as the sample keeps
  * a worker's wages stocked. A turret whose card says "fed" (#1924) has the container touching it kept in rounds, before
  * any crate. What doesn't fit is set down and marked, so no hauler picks it up again.
  */
@@ -45,6 +48,8 @@ public final class Hauler extends Work {
      */
     private static final java.util.Map<BlockPos, Long> SELF_FED = new java.util.HashMap<>();
     static final int SELF_FED_WAIT = 1200;
+    /** The most stacks one trip carries (#2824): a station's every want, of mixed kinds, comes together up to this. */
+    static final int CARRY = 9;
 
     /** What this trip is for: a loose item, an out crate to empty, an in crate to stock, or a fed turret's crate. */
     private enum Trip { LOOSE, EMPTY, STOCK, FEED }
@@ -52,11 +57,11 @@ public final class Hauler extends Work {
     private Trip trip = Trip.LOOSE;
     @Nullable private ItemEntity target;
     @Nullable private BlockPos crate;
-    /** What a stocking trip takes from the stores (the sample, or any round a fed turret takes). */
-    private Predicate<ItemStack> wanted = s -> false;
-    private int wantCount;
+    /** What a stocking trip takes from the stores: its station's wants, the sample, or any round a fed turret takes. */
+    private List<CoreWork.Want> wanted = List.of();
     @Nullable private BlockPos feedTurret;
-    private ItemStack carried = ItemStack.EMPTY;
+    /** What the hauler carries, a stack a kind (#2824); empty between trips. */
+    private final List<ItemStack> carried = new ArrayList<>();
 
     public Hauler(PathfinderMob mob) {
         super(mob);
@@ -98,40 +103,58 @@ public final class Hauler extends Work {
             if (CLAIMED_CRATES.contains(f.crate()) || SELF_FED.containsKey(f.crate()) || !inTown(level, f.crate())) continue;
             if (CoreStores.locate(level, drop, STORES, f.wants()).isEmpty()) continue;
             feedTurret = f.turret();
-            return claim(Trip.FEED, f.crate(), f.wants(), f.missing());
+            return claim(Trip.FEED, f.crate(), List.of(new CoreWork.Want(f.wants(), ItemStack.EMPTY, f.missing())));
         }
         CoreWork.Crate stock = null, wantAt = null;
-        CoreWork.Want want = null;
+        List<CoreWork.Want> wants = new ArrayList<>();
         for (CoreWork.Crate c : CoreWork.crates(level, mob.blockPosition(), RANGE)) {
             if (CLAIMED_CRATES.contains(c.pos()) || !inTown(level, c.pos())) continue;
-            if (c.out() && c.holds()) return claim(Trip.EMPTY, c.pos(), s -> false, 0);
+            if (c.out() && c.holds()) return claim(Trip.EMPTY, c.pos(), List.of());
             if (c.out()) continue;
-            if (want == null) {   // what the station's next step is short of comes before its lid sample (#2809)
-                for (CoreWork.Want w : CoreWork.wants(level, c.pos())) {
-                    if (CoreStores.locate(level, drop, STORES, w.takes()).isEmpty()) continue;
-                    want = w;
-                    wantAt = c;
-                    break;
+            if (wantAt == null) {   // what the station's next step is short of comes before its lid sample (#2809)
+                for (CoreWork.Want w : CoreWork.wants(level, c.pos())) {   // all of them in one trip (#2824)
+                    if (CoreStores.locate(level, drop, STORES, w.takes()).isPresent()) wants.add(w);
                 }
+                if (!wants.isEmpty()) wantAt = c;
             }
             if (stock == null && c.missing() > 0 && CoreStores.count(level, drop, STORES, c.sample().getItem()) > 0) stock = c;
         }
-        if (want != null) {
-            CoreWork.showWant(level, wantAt.pos(), mob, want);   // its ghost over the station (#2813)
-            return claim(Trip.STOCK, wantAt.pos(), want.takes(), want.count());
+        if (wantAt != null) {
+            CoreWork.showWant(level, wantAt.pos(), mob, wants.get(0));   // its ghost over the station (#2813)
+            return claim(Trip.STOCK, wantAt.pos(), wants);
         }
         if (stock == null) return false;
         ItemStack sample = stock.sample().copy();
-        return claim(Trip.STOCK, stock.pos(), s -> ItemStack.isSameItem(s, sample), stock.missing());
+        Predicate<ItemStack> same = s -> ItemStack.isSameItem(s, sample);
+        return claim(Trip.STOCK, stock.pos(), List.of(new CoreWork.Want(same, sample, stock.missing())));
     }
 
-    private boolean claim(Trip t, BlockPos at, Predicate<ItemStack> what, int count) {
+    private boolean claim(Trip t, BlockPos at, List<CoreWork.Want> what) {
         trip = t;
         crate = at;
-        wanted = what;
-        wantCount = count;
+        wanted = List.copyOf(what);
         CLAIMED_CRATES.add(at);
         return true;
+    }
+
+    /**
+     * Takes each want's whole count from the stores, of as many kinds as it takes when one kind runs short (bowls and
+     * pots for one kiln, #2824), {@link #CARRY} stacks at most in all. A kind that doesn't stack (a bucket, the ladle)
+     * comes one a trip, by design.
+     */
+    private static List<ItemStack> gather(ServerLevel level, BlockPos drop, List<CoreWork.Want> wants) {
+        List<ItemStack> got = new ArrayList<>();
+        for (CoreWork.Want w : wants) {
+            int left = w.count();
+            while (left > 0 && got.size() < CARRY) {
+                ItemStack s = CoreStores.take(level, drop, STORES, w.takes(), left);
+                if (s.isEmpty()) break;
+                got.add(s);
+                left -= s.getCount();
+                if (s.getMaxStackSize() == 1) break;
+            }
+        }
+        return got;
     }
 
     private static boolean inTown(ServerLevel level, BlockPos p) {
@@ -150,7 +173,7 @@ public final class Hauler extends Work {
             case LOOSE -> {
                 if (target == null || !target.isAlive()) return false;
                 if (!walk(target.blockPosition(), 1.6)) return true;
-                carried = target.getItem().copy();
+                carried.add(target.getItem().copy());
                 CLAIMED.remove(target.getUUID());
                 target.discard();
                 target = null;
@@ -158,30 +181,33 @@ public final class Hauler extends Work {
             case EMPTY -> {
                 if (crate == null) return false;
                 if (!walk(crate, 2.0)) return true;
-                carried = CoreWork.takeOut(level, crate);
+                ItemStack out = CoreWork.takeOut(level, crate);
+                if (!out.isEmpty()) carried.add(out);
             }
             case STOCK -> {
                 BlockPos drop = dropOff();
                 if (!walk(drop, 2.5)) return true;
-                carried = CoreStores.take(level, drop, STORES, wanted, wantCount);
+                carried.addAll(gather(level, drop, wanted));
             }
             case FEED -> {
                 BlockPos drop = dropOff();
                 if (!walk(drop, 2.5)) return true;
                 int before = feedTurret == null ? -1 : CoreTurrets.gun(level, feedTurret).rounds();
-                carried = CoreStores.take(level, drop, STORES, wanted, wantCount);
+                CoreWork.Want rounds = wanted.isEmpty() ? new CoreWork.Want(s -> false, ItemStack.EMPTY, 0) : wanted.get(0);
+                ItemStack got = CoreStores.take(level, drop, STORES, rounds.takes(), rounds.count());
                 int after = feedTurret == null ? -1 : CoreTurrets.gun(level, feedTurret).rounds();
-                if (crate != null && !carried.isEmpty() && before - after >= carried.getCount()) {
+                if (crate != null && !got.isEmpty() && before - after >= got.getCount()) {
                     // Every round came out of the crate it was meant for: put them back and leave that crate a while.
-                    ItemStack rest = CoreStores.feed(level, crate, carried);
+                    ItemStack rest = CoreStores.feed(level, crate, got);
                     if (!rest.isEmpty()) setDown(rest);
-                    carried = ItemStack.EMPTY;
+                    got = ItemStack.EMPTY;
                     SELF_FED.put(crate, level.getGameTime() + SELF_FED_WAIT);
                 }
+                if (!got.isEmpty()) carried.add(got);
             }
         }
         if (carried.isEmpty()) return false;
-        hold(carried.copyWithCount(1));
+        hold(carried.get(0).copyWithCount(1));
         return true;
     }
 
@@ -190,25 +216,31 @@ public final class Hauler extends Work {
         ServerLevel level = (ServerLevel) mob.level();
         if (trip == Trip.STOCK && crate != null) {
             if (!walk(crate, 2.0)) return true;
-            ItemStack rest = CoreWork.fill(level, crate, carried);
-            if (!rest.isEmpty()) setDown(rest);
+            for (ItemStack stack : carried) {
+                ItemStack rest = CoreWork.fill(level, crate, stack);
+                if (!rest.isEmpty()) setDown(rest);
+            }
         } else if (trip == Trip.FEED && crate != null) {
             if (!walk(crate, 2.0)) return true;
-            ItemStack rest = CoreStores.feed(level, crate, carried);
-            if (!rest.isEmpty()) rest = CoreStores.put(level, crate, STORES, rest);
-            if (!rest.isEmpty()) setDown(rest);
+            for (ItemStack stack : carried) {
+                ItemStack rest = CoreStores.feed(level, crate, stack);
+                if (!rest.isEmpty()) rest = CoreStores.put(level, crate, STORES, rest);
+                if (!rest.isEmpty()) setDown(rest);
+            }
         } else {
             BlockPos home = dropOff();
             Optional<Yards.Yard> yard = Yards.of(level, home);   // a stockpile district takes it first (#2447)
             BlockPos drop = yard.map(Yards.Yard::at).orElse(home);
             if (!walk(drop, 2.5)) return true;
-            ItemStack rest = yard.isPresent() ? Yards.store(level, yard.get(), home, carried) : carried;
-            // Fill the stores at the drop-off before more distant ones.
-            if (!rest.isEmpty()) rest = CoreStores.put(level, drop, NEAR_STORES, rest);
-            if (!rest.isEmpty()) rest = CoreStores.put(level, home, STORES, rest);
-            if (!rest.isEmpty()) setDown(rest);
+            for (ItemStack stack : carried) {
+                ItemStack rest = yard.isPresent() ? Yards.store(level, yard.get(), home, stack) : stack;
+                // Fill the stores at the drop-off before more distant ones.
+                if (!rest.isEmpty()) rest = CoreStores.put(level, drop, NEAR_STORES, rest);
+                if (!rest.isEmpty()) rest = CoreStores.put(level, home, STORES, rest);
+                if (!rest.isEmpty()) setDown(rest);
+            }
         }
-        carried = ItemStack.EMPTY;
+        carried.clear();
         hold(ItemStack.EMPTY);
         release();
         return false;
@@ -234,8 +266,7 @@ public final class Hauler extends Work {
         if (crate != null) CLAIMED_CRATES.remove(crate);
         target = null;
         crate = null;
-        wanted = s -> false;
-        wantCount = 0;
+        wanted = List.of();
         feedTurret = null;
     }
 
@@ -243,8 +274,8 @@ public final class Hauler extends Work {
     public void stop() {
         super.stop();
         release();
-        if (!carried.isEmpty()) setDown(carried);
-        carried = ItemStack.EMPTY;
+        carried.forEach(this::setDown);
+        carried.clear();
     }
 
     @Override

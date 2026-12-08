@@ -43,6 +43,16 @@ public final class Greenhouse {
         return (long) energy * TICKS_PER_UNIT * REF_BEDS / Math.max(REF_BEDS, beds);
     }
 
+    /**
+     * How many pieces of a fuel worth {@code perFuel} burn ticks stoke a stove with {@code left} ticks of burn to full
+     * (#2824): the stove's fuel load, so a hauler or a player brings it in one go. At least one while it has room.
+     */
+    public static int fuelToFill(long left, long perFuel) {
+        long room = MAX_BURN_TICKS - Math.max(0, left);
+        if (room <= 0) return 0;
+        return (int) Math.max(1, Math.min(Integer.MAX_VALUE, (room + Math.max(1, perFuel) - 1) / Math.max(1, perFuel)));
+    }
+
     /** Where the stove's burn ends after stoking: added to what is left, capped at {@link #MAX_BURN_TICKS} from now. */
     public static long stoke(long now, long burnsUntil, long ticks) {
         return Math.min(now + MAX_BURN_TICKS, Math.max(now, burnsUntil) + ticks);
