@@ -113,7 +113,6 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
             case PAD -> pad(shape, lake, kind, hs, rnd);
             case SHORE -> shore(shape, lake, kind, hs, rnd);
             case LAKE_BED -> bed(shape, lake, kind, hs);
-            case RIM -> rim(shape, kind, hs, rnd);
         };
     }
 
@@ -193,22 +192,6 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
             }
         }
         return new Hut(lake.cx(), lake.cz(), Direction.SOUTH, hs.loot(), kind);
-    }
-
-    /** Just outside the rim at a random bearing, facing in. */
-    private static Hut rim(IslandShape shape, IslandBuilding kind, IslandSpec.HutSpec hs, RandomSource rnd) {
-        for (int i = 0; i < 6; i++) {
-            double a = rnd.nextDouble() * Math.PI * 2;
-            double d = shape.rim(a) + 1;
-            int bx = (int) Math.round(Math.cos(a) * d);
-            int bz = (int) Math.round(Math.sin(a) * d);
-            int ix = (int) Math.round(Math.cos(a) * (d - 3));
-            int iz = (int) Math.round(Math.sin(a) * (d - 3));
-            if (!shape.inside(bx, bz) && shape.inside(ix, iz) && shape.water(ix, iz) == 0) {
-                return new Hut(bx, bz, Direction.fromYRot(Math.toDegrees(a + Math.PI) - 90), hs.loot(), kind);
-            }
-        }
-        return null;
     }
 
     /** Whether a pad of this half and the ground blending into it lie inside the rim and clear of water. */
@@ -297,11 +280,11 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
             bed = NbtUtils.readBlockState(blocks, t.getCompound("bed"));
         }
         Hut hut = null;
-        if (t.contains("hut", Tag.TAG_INT_ARRAY)) {
+        IslandBuilding kind = IslandBuilding.byId(t.getString("building"));
+        if (t.contains("hut", Tag.TAG_INT_ARRAY) && kind != null) {
             int[] h = t.getIntArray("hut");
             hut = new Hut(h[0], h[1], Direction.from2DDataValue(h[2]),
-                    ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(t.getString("loot"))),
-                    IslandBuilding.byId(t.getString("building")));
+                    ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(t.getString("loot"))), kind);
         }
         List<Islet> islets = new ArrayList<>();
         for (Tag e : t.getList("islets", Tag.TAG_COMPOUND)) {

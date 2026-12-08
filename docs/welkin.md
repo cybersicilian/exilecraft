@@ -50,6 +50,16 @@ crossing. The cloud hides only where each world stops.
 - **From above** (Welkin): the layer's top is a sea of cloud at **296**, closed to the horizon. Rising out of the
   cloud the sea fades in over the first 6 blocks above it, and the fog clears by 320.
 
+**Three heights of cloud, one sky** (Ian, 2026-12-07: "we do need to improve the cloud cover"; his screenshot showed
+the three cloud renderers tangled). Each has its own height and job: Better Clouds' cumulus from 152 to 216
+(`yOffset` -40 in `pack/config/defaultoptions/extra/config/betterclouds-v1.json`), WS&T's storm clouds at 200
+(`Cloud_Layer0_Height` in `pack/config/Weather2/Misc.toml`; the default, 264, put its sprites through the underside,
+which cut them into hard-edged rectangles), and this layer's underside at 256 over them all. The underside's texture is
+a soft field of billows 50 to 200 blocks wide, linear filtered, one repeat per 768 blocks
+(`tools/textures/cloud_deck.py`); the old streaky 64 px tile, repeated every 96 blocks, aliased into a ripple toward
+the horizon. Better Clouds also thins its cubes by a fifth (`sparsity` 0.2) so a full sky reads as clouds, not a grid.
+On a Mac (OpenGL 4.1) Better Clouds runs on its fallbacks, and the cubes at a cloud's edge can show as squares.
+
 The layer is broken from below and closed from above. Each side sees only its own face, so nobody sees the two
 disagree; from above, a break would look down on the Welkin's empty floor.
 
@@ -114,7 +124,7 @@ differ only in numbers (`worldgen/structure/minor_sky_island.json`, `major_sky_i
 | Height | Level 150 to 226: at least 24 blocks clear of the ground, never into the fog at 240 | Level 350 to 620 (sky lakes 340), underside never below 304 (the cloud sea is at 296), 16 clear of any peak |
 | Size | Radius 5 to 12 | Radius 20 to 36 (sky lakes 18 to 30), with up to three islets round it |
 | Made of | The land below it: grass and dirt over banded stone, andesite and tuff, overgrown; sand over sandstone in deserts and on beaches; red sand over banded terracotta in badlands. The biome's own plants, trees and ores dress it | Grass and dirt over banded stone, andesite and tuff, overgrown, in a biome of its own, the **Sky Isle** (temperate, no rain, the Welkin's sky): birch and oak, meadow flowers, grass |
-| On it | Three in ten: a **climbers' scaffold** from the ground to the rim, with a cache at its top | **A building** with the sky chest on every one, one of six (below); a pond on 2 in 5. **Sky lakes**: a lake about half the island across, 4 to 6 deep on clay, with a **boathouse** or a **drowned dome** holding the sky chest |
+| On it | Nothing built: the bare island and its own plants and ores (the climbers' scaffold was cut, Ian 2026-12-07: "hideous") | **A building** with the sky chest on every one, one of six (below); a pond on 2 in 5. **Sky lakes**: a lake about half the island across, 4 to 6 deep on clay, with a **boathouse** or a **drowned dome** holding the sky chest |
 | Water | None: overworld water belongs to the drainage plan | Every lake sits in a basin and spills over the rim by a stream that meanders down a valley; the waterfall drops 48 blocks and ends in mist |
 | How often | A try every 24 chunks (about 384 blocks); water and mountains rule some out | A try every 16 chunks (256 blocks) |
 
@@ -132,7 +142,6 @@ the others are tried in turn. Every kind holds the island's chest and has a verb
 | Aether gate | Major, pad (2) | A glowstone frame on a pale dais with two or three blocks fallen out, a full cauldron; the sky chest's glowstone mends it | mend |
 | Boathouse | Sky lake, shore (1) | On stilts over the water, a slip open to the lake, a jetty to the bank, Tide tackle (`sky_boathouse`) | fish |
 | Drowned dome | Sky lake, bed (1) | A copper-ribbed glass dome on the bed at the middle, dry inside round a sea lantern | dive |
-| Climbers' scaffold | Minor, rim (3 in 10) | Scaffolding from the ground below to the rim, a lantern and the climbers' cache at its head | climb |
 
 Half the islets of major islands and sky lakes that float level enough (a rise of at most one in two) are joined to
 the island by a **plank bridge** three wide, sagging a little, in half-block steps (`IsletBridge`; `bridges` in the
@@ -353,4 +362,4 @@ Floating islands: `world/island/` (`SkyIslandStructure`, `SkyIslandPiece`, `Isla
 `*sky_island*`, `sky_lake`, `worldgen/biome/sky_isle.json` (its birches and oaks are Dynamic Trees', from Exile Core's
 `trees/exile_core/world_gen/default.json`),
 `tags/worldgen/biome/has_structure/*_sky_island.json`, `loot_table/chests/sky_aerie.json`, `sky_glasshouse.json`,
-`airship_salvage.json`, `sky_boathouse.json`, `climbers_cache.json`. Unit test: `IslandShapeTest`.
+`airship_salvage.json`, `sky_boathouse.json`. Unit test: `IslandShapeTest`.

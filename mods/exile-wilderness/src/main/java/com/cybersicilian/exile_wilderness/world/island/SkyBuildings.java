@@ -15,20 +15,18 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
-import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.ScaffoldingBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
- * The padded buildings of the Welkin's islands besides the aerie (the mews, the glasshouse, the Aether gate) and the
- * minor islands' scaffold (docs/welkin.md, "What stands on the islands"). Local frame: y 0 is the floor (the pad's
- * top), the front faces south (+z).
+ * The padded buildings of the Welkin's islands besides the aerie (the mews, the glasshouse, the Aether gate)
+ * (docs/welkin.md, "What stands on the islands"). Local frame: y 0 is the floor (the pad's top), the front faces
+ * south (+z).
  */
 final class SkyBuildings {
     /** The glasshouse's seed store: seeds, saplings and bulbs of the pack's plants. */
@@ -224,38 +222,6 @@ final class SkyBuildings {
         }
         pl.set(-2, 1, -2, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
         pl.loot(1, 1, -2, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, pl.turn(Direction.SOUTH)), site.loot(), rnd);
-    }
-
-    /**
-     * A builder's scaffold left standing from the ground up to a minor island's rim, a plank or two across to the
-     * grass, and at its head a lantern on a post and the climbers' cache. Verb: climb.
-     */
-    static void scaffold(Placer pl, RandomSource rnd, IslandBuilding.Site site) {
-        int in = 1;
-        while (in < 4 && !site.inside(0, in)) {
-            in++;
-        }
-        if (!site.inside(0, in)) {
-            return;
-        }
-        int top = site.top(0, in);
-        int ground = pl.groundY(0, 0) - pl.world(0, 0, 0).getY();
-        BlockState stage = Blocks.SCAFFOLDING.defaultBlockState().setValue(ScaffoldingBlock.DISTANCE, 0)
-                .setValue(ScaffoldingBlock.BOTTOM, false);
-        for (int y = ground; y <= top; y++) {
-            pl.set(0, y, 0, stage);
-        }
-        for (int z = 1; z < in; z++) {
-            pl.set(0, top, z, Blocks.SPRUCE_PLANKS.defaultBlockState());
-        }
-        if (site.inside(-1, in)) {
-            pl.set(-1, site.top(-1, in) + 1, in, Blocks.SPRUCE_FENCE.defaultBlockState());
-            pl.set(-1, site.top(-1, in) + 2, in, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, false));
-        }
-        if (site.inside(1, in)) {
-            pl.loot(1, site.top(1, in) + 1, in, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP),
-                    site.loot(), rnd);
-        }
     }
 
     /** Air over a building's site, its half-width across and its depth front to back. */

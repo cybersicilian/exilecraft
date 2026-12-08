@@ -81,15 +81,5 @@
         "Name": "minecraft:sandstone"
       }
     }
-  ],
-  "hut": {
-    "chance": 0.3,
-    "loot": "exile_wilderness:chests/climbers_cache",
-    "buildings": [
-      {
-        "kind": "climbers_scaffold",
-        "weight": 1
-      }
-    ]
-  }
+  ]
 }

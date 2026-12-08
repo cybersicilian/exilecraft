@@ -14,8 +14,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 /**
  * What stands on a floating island (docs/welkin.md, "What stands on the islands"). Each island's JSON lists the kinds
  * it may get with weights ({@code hut.buildings}); one is drawn per island. Every kind holds the island's chest (the
- * sky chest on the Welkin's), and each has one verb of its own. A kind is sited one of four ways: on a level pad, on
- * a lake's shore, on a lake's bed, or at the rim (reaching down to the ground below).
+ * sky chest on the Welkin's), and each has one verb of its own. A kind is sited one of three ways: on a level pad, on
+ * a lake's shore, or on a lake's bed.
  */
 public enum IslandBuilding implements StringRepresentable {
     /** The artificer order's lookout: a hall and a tower climbed to a railed deck. Verb: keep watch. */
@@ -33,9 +33,7 @@ public enum IslandBuilding implements StringRepresentable {
     /** A boathouse on stilts in a sky lake with a jetty to the shore and a fisher's tackle. Verb: fish. */
     BOATHOUSE("boathouse", Siting.SHORE, 3, 7, LakeBuildings::boathouse),
     /** A glass dome sunk on a sky lake's bed, dry inside. Verb: dive. */
-    DROWNED_DOME("drowned_dome", Siting.LAKE_BED, 3, 1, LakeBuildings::dome),
-    /** A builder's scaffold left standing from the ground to a minor island's rim, a cache at its top. Verb: climb. */
-    CLIMBERS_SCAFFOLD("climbers_scaffold", Siting.RIM, 2, 3, SkyBuildings::scaffold);
+    DROWNED_DOME("drowned_dome", Siting.LAKE_BED, 3, 1, LakeBuildings::dome);
 
     public static final Codec<IslandBuilding> CODEC = StringRepresentable.fromEnum(IslandBuilding::values);
 
@@ -46,9 +44,7 @@ public enum IslandBuilding implements StringRepresentable {
         /** Over a lake's water near its shore, facing the shore, away from the stream. */
         SHORE,
         /** On a lake's bed at its middle; needs a lake 4 deep. */
-        LAKE_BED,
-        /** Just outside the rim, facing in; reaches down to whatever lies below. */
-        RIM
+        LAKE_BED
     }
 
     /** Lays a building's blocks; called once per chunk the island touches, deterministic in its random source. */
@@ -86,13 +82,17 @@ public enum IslandBuilding implements StringRepresentable {
         return h;
     }
 
+    /** The kind saved under this id, or null for a cut kind (the climbers' scaffold), whose island then stands bare. */
     static IslandBuilding byId(String id) {
+        if (id.isEmpty()) {
+            return LOOKOUT_AERIE; // saves from before the kinds were drawn hold the aerie
+        }
         for (IslandBuilding b : values()) {
             if (b.id.equals(id)) {
                 return b;
             }
         }
-        return LOOKOUT_AERIE; // saves from before the kinds were drawn hold the aerie
+        return null;
     }
 
     /** Lays the island's building for the chunk being generated. */
@@ -102,7 +102,7 @@ public enum IslandBuilding implements StringRepresentable {
         IslandBuilding kind = hut.kind();
         int base = switch (kind.siting) {
             case PAD -> shape.padTop();
-            case SHORE, RIM -> 0;
+            case SHORE -> 0;
             case LAKE_BED -> -shape.water(hut.dx(), hut.dz()) + 1; // on the bed, under the water
         };
         BlockPos origin = plan.origin().offset(hut.dx(), base, hut.dz());
