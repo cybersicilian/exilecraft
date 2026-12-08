@@ -9,11 +9,15 @@ import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.ChestBoat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,7 +28,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Toll posts (#1914): a laden traveller pays the share and the boom lifts; an empty-handed one passes free; a short
- * purse leaves it down; a shut road never lifts; a paid pass isn't charged twice. The law is fixed by hand, since a
+ * purse leaves it down; a shut road never lifts; a paid pass isn't charged twice; goods in a pack or a ridden chest
+ * boat pay as loose goods do (#1940). The law is fixed by hand, since a
  * GameTest world has no history. Walking up is the same {@link TollGate#pass} the post's scan calls; going round is
  * {@link TollPost#atBoom} (JUnit). Written, not run (Ian paused GameTests).
  */
@@ -60,9 +65,12 @@ public final class TollGameTest {
     }
 
     private static long due(ServerPlayer p, int permille) {
+        return due(p.getInventory().countItem(Items.WHEAT), permille);
+    }
+
+    private static long due(int wheat, int permille) {
         long base = EconomyData.commodityFor(new ItemStack(Items.WHEAT)).orElseThrow().baseValue();
-        int units = p.getInventory().countItem(Items.WHEAT);
-        return TollPost.due(List.of(new TollPost.Line(units, base)), permille);
+        return TollPost.due(List.of(new TollPost.Line(wheat, base)), permille);
     }
 
     private static boolean boomUp(GameTestHelper h, TollPostEntity post) {
@@ -115,6 +123,38 @@ public final class TollGameTest {
         post.pay(p, post.getBlockState(), true);
         h.assertFalse(boomUp(h, post), "no coin lifts a boom the law has shut");
         h.assertValueEqual(p.getData(Purse.COPPER), 1000L, "and none is taken");
+        h.succeed();
+    }
+
+    /** Twenty wheat in a shulker box pay what twenty loose wheat pay (#1940). */
+    @GameTest(template = "empty")
+    public static void goodsInAPackPayAsLooseGoodsDo(GameTestHelper h) {
+        TollPostEntity post = post(h, 120, false);
+        ServerPlayer p = traveller(h, 1000, 0);
+        ItemStack box = new ItemStack(Items.SHULKER_BOX);
+        box.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.WHEAT, 20))));
+        p.getInventory().add(box);
+        long owed = due(20, 120);
+        h.assertTrue(owed > 0, "twenty wheat owe a toll");
+        post.pay(p, post.getBlockState(), true);
+        h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "the packed wheat pays the loose wheat's toll");
+        h.succeed();
+    }
+
+    /** Twenty wheat in the chest of a boat the traveller rides pay what twenty loose wheat pay (#1940). */
+    @GameTest(template = "empty")
+    public static void goodsInARiddenChestBoatPayAsLooseGoodsDo(GameTestHelper h) {
+        TollPostEntity post = post(h, 120, false);
+        ServerPlayer p = traveller(h, 1000, 0);
+        ChestBoat boat = EntityType.CHEST_BOAT.create(h.getLevel());
+        h.assertTrue(boat != null, "a chest boat is made");
+        boat.moveTo(p.getX(), p.getY(), p.getZ());
+        h.getLevel().addFreshEntity(boat);
+        boat.setItem(0, new ItemStack(Items.WHEAT, 20));
+        p.startRiding(boat, true);
+        long owed = due(20, 120);
+        post.pay(p, post.getBlockState(), true);
+        h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "the boat's wheat pays the loose wheat's toll");
         h.succeed();
     }
 

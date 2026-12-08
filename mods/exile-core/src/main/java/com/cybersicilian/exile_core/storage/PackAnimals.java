@@ -2,7 +2,11 @@ package com.cybersicilian.exile_core.storage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
+import com.cybersicilian.exile_core.vehicle.Vehicles;
+import net.minecraft.world.entity.Leashable;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.Entity;
@@ -86,5 +90,40 @@ public final class PackAnimals {
             for (Source source : SOURCES) source.collect(level, box, out);
         }
         return out;
+    }
+
+    /** Blocks out a led beast or boat is looked for: a lead snaps past ten. */
+    public static final double LEAD_REACH = 10;
+
+    /**
+     * The storage that travels with {@code p} (#1940): what they ride and what that rides (a chested mount, a chest
+     * boat or minecart, a contraption's seat), what they lead on a lead, and the carts they or any of those draw.
+     */
+    public static List<MobileStorage> hauled(Player p) {
+        List<Entity> with = new ArrayList<>();
+        for (Entity v = p.getVehicle(); v != null; v = v.getVehicle()) with.add(v);
+        with.addAll(p.level().getEntities(p, p.getBoundingBox().inflate(LEAD_REACH),
+                e -> e instanceof Leashable led && led.getLeashHolder() == p && !with.contains(e)));
+        List<Entity> drawers = new ArrayList<>(with);
+        drawers.add(p);
+        for (Entity drawer : drawers) Vehicles.drawing(drawer).filter(c -> !with.contains(c)).ifPresent(with::add);
+        List<MobileStorage> out = new ArrayList<>();
+        for (Entity e : with) storage(e).ifPresent(out::add);
+        return out;
+    }
+
+    /**
+     * One entity's moving storage: a pack animal's packs, any container entity (chest boats, chest minecarts, carts),
+     * or what an {@link #addSource} kind reads for it (a contraption's stores); empty for the rest.
+     */
+    public static Optional<MobileStorage> storage(Entity e) {
+        if (e instanceof AbstractChestedHorse animal) {
+            return carries(animal) ? Optional.of(new MobileStorage(animal, packs(animal))) : Optional.empty();
+        }
+        if (e instanceof Container inventory) return Optional.of(new MobileStorage(e, new InvWrapper(inventory)));
+        if (e.level().isClientSide()) return Optional.empty();
+        List<MobileStorage> found = new ArrayList<>();
+        for (Source source : SOURCES) source.collect(e.level(), e.getBoundingBox(), found);
+        return found.stream().filter(m -> m.entity() == e).findFirst();
     }
 }

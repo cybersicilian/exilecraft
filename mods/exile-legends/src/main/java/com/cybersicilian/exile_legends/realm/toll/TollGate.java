@@ -14,6 +14,7 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.storage.Carried;
 import com.cybersicilian.exile_legends.realm.RealmBorders;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,14 +26,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
  * Paying at a toll post (#1914; Ian's card, 2026-12-02: players' carts and packs pay at the same share as the towns'
- * trade). The goods a player carries (Commons' market goods, {@link EconomyData#commodityFor}) owe the post's share of
+ * trade). The goods a player brings through (Commons' market goods, {@link EconomyData#commodityFor}; packs, boxes,
+ * mounts, boats, carts and a ridden contraption count as the inventory does, #1940) owe the post's share of
  * what they sell for in the town the toll is kept by, the nearest town of the realm entered; the coin goes from the
  * purse to that town's treasury, as the towns' own trade pays it. A pass lasts long enough to bring a cart through and
  * come back. Short of coin, the post knocks and shows a coin; going round is the other way. Tax Evasion's Small Change
@@ -117,13 +118,14 @@ final class TollGate {
         return RealmBorders.townIn(level.getServer(), new LandId(land), post.getBlockPos());
     }
 
-    /** What a player carries that a market buys, each line priced where the toll is kept (else at its base value). */
+    /**
+     * What a player brings through that a market buys, each line priced where the toll is kept (else at its base value):
+     * their inventory, the packs and boxes in it, and what they ride, lead or draw, contraption included (#1940,
+     * {@link Carried}). One rule for all of it: the same share of the same price.
+     */
     static List<TollPost.Line> load(ServerPlayer p, Optional<SettlementData.Town> keeper) {
         List<TollPost.Line> out = new ArrayList<>();
-        Inventory inv = p.getInventory();
-        for (int i = 0; i < inv.getContainerSize(); i++) {
-            ItemStack s = inv.getItem(i);
-            if (s.isEmpty()) continue;
+        for (ItemStack s : Carried.goods(p)) {
             EconomyData.commodityFor(s).ifPresent(c -> out.add(new TollPost.Line(s.getCount(), price(c, keeper))));
         }
         return out;

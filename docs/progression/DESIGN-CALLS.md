@@ -10245,3 +10245,24 @@ out because a despawn would strand them. Defaults taken:
   threaded with milky seams and flecks of play of colour (`tools/textures/specimens.py`, block-texture rules, not the
   item sprite guide, since a specimen is a placed lump). It is decor, sits on the specimen tray and in storage, and is
   the Lapidary opal page's find.
+
+## Toll posts count packs, mounts and carts (#1940)
+
+- **One rule for every load.** A toll post prices what a player brings through the same way wherever it is carried:
+  loose in the inventory, one level into a backpack, shulker-like box or bundle (an item handler, else its container
+  or bundle contents), and in what they ride, lead or draw: a chested mount, a chest boat or minecart, an Astikor cart,
+  the stores of a contraption they ride. Same share, same price. Read by Exile Core `storage/Carried` and
+  `PackAnimals.hauled`, so other systems can count "what someone has with them" the same way.
+- **One level deep, not recursive.** A box inside a backpack is counted as a box; its contents are not opened. Deeper
+  nesting is rare and costly to walk every few ticks at every post.
+
+## Price slips are paper, copied at the stall (#2125)
+
+- **A slip is a sheet of vanilla paper with Core's `exile_core:price_slip` component**, named for its town, so no new
+  item or sprite. The component lives in Core so the Ledger can read it; Commons fills it.
+- **Copied with a book and quill used on a market stall**, which takes one plain paper from the pack: paper alone
+  can't be the trigger, since paper is a commodity the stall buys. The market board (#2123) will call the same
+  `economy/PriceSlips.copy` when it stands.
+- **The Plan page reads only slips carried on the person** (and one level into packs), not those in a cart: the page
+  draws on the client, which sees only the player's own inventory. A town's newest slip stands for it; goods are
+  ordered by the widest gap between the dearest and the cheapest town.

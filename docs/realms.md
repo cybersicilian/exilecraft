@@ -175,7 +175,10 @@ crossing (Legends `realm/toll/RealmTollPosts`): a post beside the road with a re
 blocks long. Its board shows, on each face, the arms of the realm you enter going that way, a coin and the toll's
 share ("12%"); the arms are drawn from the house's banner seed by `libs/exile-rules` `realm/calc/Arms`. Walk up to
 the boom carrying goods and the toll is taken from your purse: the share, of what your commodities sell for at the
-market of the nearest town in the realm ahead, which keeps it. The boom lifts; using the post pays from beside it.
+market of the nearest town in the realm ahead, which keeps it. Goods count wherever you have them (#1940): loose in
+your pack, one level into a backpack, box or bundle you carry, and in what you ride, lead or draw (a chested mount, a
+chest boat or minecart, a cart, the stores of a contraption you ride), all at the same share of the same price
+(Exile Core `storage/Carried`). The boom lifts; using the post pays from beside it.
 With no goods you pass free, and a paid pass lasts 30 seconds. Short of coin, the post asks for a coin and the boom
 stays down. You may go round (smuggling is a road); being caught is the crime work's (#1939). A road shut by war or
 embargo shows as a chained boom with crossed planks, and the board's coin struck through; it never lifts, and
