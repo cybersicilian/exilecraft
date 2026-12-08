@@ -18,7 +18,8 @@
       "tests": [
         "CropGenomicsGameTest",
         "BeeLoupeGameTest"
-      ]
+      ],
+      "hub": "greenhouse"
     },
     "critter_net": {
       "act": 0,
@@ -34,7 +35,9 @@
         "CritterNetGameTest",
         "CritterCatchGameTest",
         "GildingGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "A catch in the field, not a staged job."
     },
     "coppice": {
       "act": 0,
@@ -47,7 +50,9 @@
       "steps": 3,
       "tests": [
         "SapTappingGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "A stool that regrows: one cut, no stages."
     }
   }
 }

@@ -32,7 +32,8 @@
       "tests": [
         "KilnGameTest",
         "KilnWorkGameTest"
-      ]
+      ],
+      "hub": "kiln_yard"
     },
     "blast_furnace": {
       "act": 1,
@@ -62,7 +63,8 @@
       },
       "tests": [
         "SmeltingGameTest"
-      ]
+      ],
+      "hub": "smithy"
     },
     "forge": {
       "act": 0,
@@ -88,7 +90,8 @@
       "tests": [
         "ForgeGameTest",
         "ForgeHeatGameTest"
-      ]
+      ],
+      "hub": "smithy"
     },
     "assembly": {
       "act": 0,
@@ -106,7 +109,8 @@
       "tests": [
         "AssemblyGameTest",
         "GunAssemblyGameTest"
-      ]
+      ],
+      "hub": "smithy"
     },
     "salvage": {
       "act": 1,
@@ -123,7 +127,8 @@
       "steps": 3,
       "tests": [
         "AssemblyGameTest"
-      ]
+      ],
+      "hub": "smithy"
     },
     "vise": {
       "act": 1,
@@ -139,7 +144,8 @@
         "GemSettingGameTest",
         "WorktableWorkGameTest",
         "StationWorkGameTest"
-      ]
+      ],
+      "hub": "smithy"
     }
   }
 }

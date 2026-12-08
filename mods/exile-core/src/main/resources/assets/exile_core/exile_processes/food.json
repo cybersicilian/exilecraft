@@ -23,7 +23,8 @@
       "steps": 3,
       "tests": [
         "PrepTableGameTest"
-      ]
+      ],
+      "hub": "kitchen"
     },
     "cooking_pot": {
       "act": 1,
@@ -37,7 +38,8 @@
       "tests": [
         "CookingPotHandGameTest",
         "CookingPotXpGameTest"
-      ]
+      ],
+      "hub": "kitchen"
     },
     "keg": {
       "act": 1,
@@ -50,7 +52,8 @@
       "steps": 4,
       "tests": [
         "HandFedGameTest"
-      ]
+      ],
+      "hub": "cellar"
     },
     "fermentation_barrel": {
       "act": 1,
@@ -63,7 +66,8 @@
       "steps": 4,
       "tests": [
         "HandFedGameTest"
-      ]
+      ],
+      "hub": "cellar"
     },
     "tea_kettle": {
       "act": 1,
@@ -77,7 +81,8 @@
       "steps": 4,
       "tests": [
         "HandFedGameTest"
-      ]
+      ],
+      "hub": "kitchen"
     },
     "stove": {
       "act": 1,
@@ -90,7 +95,8 @@
       "steps": 4,
       "tests": [
         "HandFedGameTest"
-      ]
+      ],
+      "hub": "kitchen"
     },
     "cooks_table": {
       "act": 1,
@@ -110,7 +116,8 @@
       },
       "tests": [
         "CooksTableWorkGameTest"
-      ]
+      ],
+      "hub": "kitchen"
     },
     "pickling": {
       "act": 1,
@@ -127,7 +134,8 @@
       "steps": 4,
       "tests": [
         "PicklingGameTest"
-      ]
+      ],
+      "hub": "cellar"
     },
     "larder": {
       "act": 1,
@@ -140,7 +148,8 @@
       "steps": 4,
       "tests": [
         "CuringChamberGameTest"
-      ]
+      ],
+      "hub": "cellar"
     }
   }
 }

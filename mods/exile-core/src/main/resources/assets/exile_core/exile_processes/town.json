@@ -17,7 +17,9 @@
       "tests": [
         "MarketSquareGameTest",
         "MarketHourGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "A trade, not a staged job."
     },
     "town_ledger": {
       "act": 0,
@@ -32,7 +34,9 @@
       "steps": 3,
       "tests": [
         "TownLedgerGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "An account, not a staged job."
     },
     "trade_post": {
       "act": 3,
@@ -48,7 +52,9 @@
       "steps": 3,
       "tests": [
         "TradePostGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "A trade, not a staged job."
     },
     "toll_post": {
       "act": 2,
@@ -62,7 +68,9 @@
       "steps": 3,
       "tests": [
         "TollGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "A toll, not a staged job."
     },
     "memorial": {
       "act": 0,
@@ -79,7 +87,9 @@
       "steps": 3,
       "tests": [
         "MemorialGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "One carving, no stages."
     }
   }
 }

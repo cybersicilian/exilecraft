@@ -19,7 +19,9 @@
         "WireGameTest",
         "BreakerGameTest",
         "PowerGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "Infrastructure, not a staged job."
     },
     "factory": {
       "act": 9,
@@ -36,7 +38,8 @@
       "steps": 3,
       "tests": [
         "FactoryGameTest"
-      ]
+      ],
+      "hub": "factory"
     },
     "pollution": {
       "act": 3,
@@ -52,7 +55,9 @@
       "tests": [
         "PollutionGameTest",
         "GarbageGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "Infrastructure, not a staged job."
     },
     "explosives": {
       "act": 1,
@@ -63,7 +68,9 @@
       "steps": 3,
       "tests": [
         "ExplosivesGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "Thrown or placed: no stages."
     },
     "defence": {
       "act": 0,
@@ -82,7 +89,9 @@
         "TurretGameTest",
         "AlarmGameTest",
         "ListeningDrumGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "Placed and works alone: no stages."
     }
   }
 }

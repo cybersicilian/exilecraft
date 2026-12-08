@@ -21,7 +21,9 @@
       "tests": [
         "KnapStrikeGameTest",
         "KnapTagsGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "Hand-only by design: the hand on the piece is the work (docs/multiblocks.md). Its parts come in bulk from later stations."
     },
     "carving": {
       "act": 0,
@@ -46,7 +48,9 @@
         "WhittleGameTest",
         "WorktableWorkGameTest",
         "PartBuilderByHandGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "Hand-only by design: the hand on the piece is the work (docs/multiblocks.md). Its parts come in bulk from later stations."
     },
     "stump": {
       "act": 0,
@@ -78,7 +82,8 @@
         "StumpCutGameTest",
         "StumpWorkGameTest",
         "StumpWoodsGameTest"
-      ]
+      ],
+      "hub": "joinery"
     },
     "bow_drill": {
       "act": 0,
@@ -103,7 +108,9 @@
       "steps": 3,
       "tests": [
         "BowDrillGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "One verb, lighting a fire; hubs that need heat light their own."
     },
     "tanning": {
       "act": 0,
@@ -126,7 +133,8 @@
       "steps": 4,
       "tests": [
         "PeltGameTest"
-      ]
+      ],
+      "hub": "textile"
     },
     "clay_forming": {
       "act": 0,
@@ -150,7 +158,8 @@
       "steps": 4,
       "tests": [
         "ClayFormingGameTest"
-      ]
+      ],
+      "hub": "kiln_yard"
     },
     "pit_kiln": {
       "act": 0,
@@ -180,7 +189,8 @@
       },
       "tests": [
         "KilnGameTest"
-      ]
+      ],
+      "hub": "kiln_yard"
     },
     "charcoal_pit": {
       "act": 0,
@@ -204,7 +214,8 @@
       "steps": 4,
       "tests": [
         "CharcoalPitGameTest"
-      ]
+      ],
+      "hub": "kiln_yard"
     },
     "crucible": {
       "act": 0,
@@ -243,7 +254,8 @@
       "tests": [
         "CrucibleGameTest",
         "CopperCastingGameTest"
-      ]
+      ],
+      "hub": "smithy"
     },
     "salt_pan": {
       "act": 0,
@@ -270,7 +282,9 @@
       },
       "tests": [
         "SaltPanGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "One stage, a wait; its multiblock is the evaporation tower (#2341)."
     },
     "salt_line": {
       "act": 0,
@@ -286,7 +300,9 @@
       "steps": 3,
       "tests": [
         "SaltLineGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "Placed, not worked: no stages."
     }
   }
 }

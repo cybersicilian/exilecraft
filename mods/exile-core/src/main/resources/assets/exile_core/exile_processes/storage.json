@@ -22,7 +22,9 @@
       "steps": 4,
       "tests": [
         "StockpileGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "Storage that hubs draw from, not a process with stages."
     },
     "recipe_rack": {
       "act": 0,
@@ -38,7 +40,8 @@
       "steps": 4,
       "tests": [
         "RecipeRackGameTest"
-      ]
+      ],
+      "hub": "joinery"
     },
     "gear_racks": {
       "act": 0,
@@ -52,7 +55,9 @@
       "tests": [
         "GearRackGameTest",
         "BenchShelfGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "Storage that hubs draw from, not a process with stages."
     },
     "ammo_stores": {
       "act": 0,
@@ -70,7 +75,9 @@
       "tests": [
         "AmmoStoreGameTest",
         "TurretFeedGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "Storage that hubs draw from, not a process with stages."
     },
     "work_crates": {
       "act": 1,
@@ -84,7 +91,9 @@
       "tests": [
         "WorkCrateGameTest",
         "CrateHaulGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "The in and out crates hubs and townsfolk use, not a process with stages."
     },
     "storehouse": {
       "act": 2,
@@ -98,7 +107,9 @@
       "steps": 3,
       "tests": [
         "StorehouseGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "Storage that hubs draw from, not a process with stages."
     },
     "rod_holder": {
       "act": 0,
@@ -111,7 +122,9 @@
       "steps": 3,
       "tests": [
         "NightLinesGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "One stage overnight; its multiblock is the fish weir (#2354)."
     }
   }
 }

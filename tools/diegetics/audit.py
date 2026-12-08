@@ -11,6 +11,8 @@ each process against the code and data:
   kit      the diegetics kit it names exists (tools/diegetics/pack)
   tests    every GameTest it names exists in some mod
   feeds    every process it feeds is in the registry
+  hub      it names its command centre (tools/diegetics/hubs.json, docs/process-command-centers.md), or says
+           why it stands alone; each hub's Cooking for Blockheads checks are tabled
 
 Writes docs/process-audit.md (the matrix) and docs/process-checklist.md (what to do in game, kit by kit, and what
 you should see). Exit code 1 when a process has a hard fault (unknown block of ours, missing words, unknown kit,
@@ -32,6 +34,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 OURS = ("exile_core", "exile_tinkers", "exile_commons", "exile_legends", "exile_genomics", "exile_wilderness",
         "exile_command", "exile_frontier", "exile_compat")
 KITS = ROOT / "tools/diegetics/pack/data/diegetics/function"
+HUBS = ROOT / "tools/diegetics/hubs.json"
+CHECKS = ("manual", "pick", "moves", "timing", "stages")
 ACT_NAMES = {0: "Act 0", 1: "Act 1", 2: "Act 2", 3: "Act 3", 9: "Act 9"}
 
 
@@ -47,6 +51,8 @@ class Process:
     feeds: list[str]
     steps: int
     tests: list[str]
+    hub: str | None = None
+    standalone: str | None = None
     faults: list[str] = field(default_factory=list)
     gaps: list[str] = field(default_factory=list)
     marks: dict[str, str] = field(default_factory=dict)
@@ -58,8 +64,19 @@ def load_registry() -> list[Process]:
         doc = json.loads(f.read_text())
         for pid, e in doc["processes"].items():
             out.append(Process(pid, doc["family"], e["act"], e.get("skill", ""), e.get("blocks", []), e.get("hint"),
-                               e.get("kit"), e.get("feeds", []), e["steps"], e.get("tests", [])))
+                               e.get("kit"), e.get("feeds", []), e["steps"], e.get("tests", []), e.get("hub"),
+                               e.get("standalone")))
     return out
+
+
+def load_hubs() -> dict[str, dict]:
+    return json.loads(HUBS.read_text())["hubs"] if HUBS.exists() else {}
+
+
+def hub_short(h: dict) -> str:
+    """A hub's checks in one cell: the ones it fails or half meets, or 'meets the bar'."""
+    short = [f"{c} {h['checks'][c]}" for c in CHECKS if h["checks"].get(c) in ("no", "part")]
+    return ", ".join(short) or "meets the bar"
 
 
 def load_lang() -> dict[str, str]:
@@ -105,6 +122,7 @@ def block_ok(pattern: str, blocks: set[str]) -> bool:
 
 def audit(procs: list[Process]) -> None:
     lang, blocks, hints, tests, skills = load_lang(), load_blocks(), load_hint_texts(), load_tests(), load_skills()
+    hubs = load_hubs()
     kits = {p.stem for p in KITS.glob("*.mcfunction")}
     ids = {p.id for p in procs}
     for p in procs:
@@ -133,6 +151,19 @@ def audit(procs: list[Process]) -> None:
         p.marks["tests"] = str(len(p.tests) - len(unknown)) if p.tests else "—"
         loose = [f for f in p.feeds if f not in ids]
         if loose: p.faults.append("feeds unknown " + ", ".join(loose))
+        if not p.hub:
+            p.gaps.append("no command centre named")
+            p.marks["hub"] = "—"
+        elif p.hub == "none":
+            if not p.standalone: p.faults.append("hub none without a standalone reason")
+            p.marks["hub"] = "stands alone"
+        elif p.hub not in hubs:
+            p.faults.append(f"unknown hub {p.hub}")
+            p.marks["hub"] = "no"
+        else:
+            h = hubs[p.hub]
+            p.marks["hub"] = p.hub + (f" (#{h['issue']})" if h.get("issue") else "")
+            if hub_short(h) != "meets the bar": p.gaps.append("hub short: " + hub_short(h))
 
 
 def matrix(procs: list[Process]) -> str:
@@ -143,12 +174,24 @@ def matrix(procs: list[Process]) -> str:
             f"{sum(1 for p in procs if p.marks['card'] == '—')} without a how-to card; "
             f"{sum(1 for p in procs if not p.tests)} without a GameTest; "
             f"{sum(1 for p in procs if not p.kit)} without a test kit.", "",
-            "| Process | Family | Act | Skill | Blocks | Card | Steps | Kit | GameTests | Faults and gaps |",
-            "|---|---|---|---|---|---|---|---|---|---|"]
+            "| Process | Family | Act | Skill | Blocks | Card | Steps | Kit | GameTests | Hub | Faults and gaps |",
+            "|---|---|---|---|---|---|---|---|---|---|---|"]
     for p in procs:
         notes = "; ".join(["**" + f + "**" for f in p.faults] + p.gaps)
         rows.append(f"| {p.id} | {p.family} | {p.act} | {p.skill or '—'} | {p.marks['blocks']} | {p.marks['card']} | "
-                    f"{p.marks['steps']} | {p.marks['kit']} | {p.marks['tests']} | {notes} |")
+                    f"{p.marks['steps']} | {p.marks['kit']} | {p.marks['tests']} | {p.marks['hub']} | {notes} |")
+    hubs = load_hubs()
+    if hubs:
+        rows += ["", "## Command centres", "",
+                 "Each hub against the Cooking for Blockheads bar (docs/process-command-centers.md): manual, pick, "
+                 "moves, timing, stages. From `tools/diegetics/hubs.json`.", "",
+                 "| Hub | Host | Act | Status | " + " | ".join(c.capitalize() for c in CHECKS) + " | Processes | Issue |",
+                 "|---|---|---|---|" + "---|" * len(CHECKS) + "---|---|"]
+        for hid, h in hubs.items():
+            served = ", ".join(p.id for p in procs if p.hub == hid)
+            issue = f"#{h['issue']}" if h.get("issue") else "—"
+            rows.append(f"| {hid} | {h['host']} | {h['act']} | {h['status']} | " +
+                        " | ".join(h["checks"].get(c, "?") for c in CHECKS) + f" | {served} | {issue} |")
     return "\n".join(rows) + "\n"
 
 
@@ -182,7 +225,9 @@ def main() -> int:
     audit(procs)
     for p in procs:
         if p.faults: print(f"FAULT {p.id}: " + "; ".join(p.faults))
-    gaps = {g: sum(1 for p in procs if g in p.gaps) for g in ("no how-to card", "no GameTest", "no test kit")}
+    gaps = {g: sum(1 for p in procs if g in p.gaps) for g in ("no how-to card", "no GameTest", "no test kit",
+                                                             "no command centre named")}
+    gaps["hub short of the bar"] = sum(1 for p in procs if any(g.startswith("hub short") for g in p.gaps))
     print(f"{len(procs)} processes; faults in {sum(1 for p in procs if p.faults)}; " +
           ", ".join(f"{n} {g}" for g, n in gaps.items()))
     if "--check" not in sys.argv:

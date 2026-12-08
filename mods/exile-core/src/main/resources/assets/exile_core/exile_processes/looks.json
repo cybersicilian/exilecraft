@@ -15,7 +15,8 @@
       "tests": [
         "TextileRoomGameTest",
         "LoomXpGameTest"
-      ]
+      ],
+      "hub": "textile"
     },
     "paint": {
       "act": 2,
@@ -26,7 +27,9 @@
       "steps": 3,
       "tests": [
         "PaintGameTest"
-      ]
+      ],
+      "hub": "none",
+      "standalone": "A tool used on blocks: no stages."
     }
   }
 }

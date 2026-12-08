@@ -440,11 +440,11 @@ Goal: Chars a sealed log pile into charcoal.
 
 Goal: Melts copper and ore, pours tool heads and ingots.
 
-- [ ] 1. Set the crucible on a lit campfire or a burning pit kiln.
-- [ ] 2. Use metal on it; it takes the stack. Native copper melts small.
-- [ ] 3. With both hands empty, sneak-use it to lift it.
-- [ ] 4. Use it on a fired mould.
-- [ ] 5. When the mould stops smoking, use it with an empty hand; it breaks to free the casting.
+- [ ] 1. Set the crucible on a lit campfire or a burning pit kiln. It sits down into the fire.
+- [ ] 2. Use copper or ore on it. It takes the stack and melts it one piece at a time; the metal rises inside.
+- [ ] 3. When no pieces are left in it, sneak-use it with both hands empty. You pick it up, metal and all.
+- [ ] 4. Holding it, use it on a fired mould. A head or blade takes 180 mB (two raw copper), an ingot 90.
+- [ ] 5. The metal runs in and cools. When the mould stops glowing, use it with an empty hand to break out the casting.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## storage

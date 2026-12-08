@@ -1,0 +1,71 @@
+{
+  "_note": "Process hubs (docs/process-command-centers.md): the multiblock command centre each staged process is run from, held to the Cooking for Blockheads bar. Checks: manual (every stage works alone by hand), pick (one pick from the hub's rack, lit/dim from storage), moves (the hub carries items between stages), timing (every stage keeps its station's own clock; the hub never shortens it), stages (a board shows every job's stage at once). Values: yes, part, no, n/a. Read by tools/diegetics/audit.py; to move into game data with #2669.",
+  "hubs": {
+    "kitchen": {
+      "host": "exile_core:cooks_table", "act": 1, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "no", "timing": "no", "stages": "no" },
+      "gap": "The table cooks the dish itself on its own clock (Kitchen.cookSeconds, faster with more kinds); the appliances are only checked as present; one dish at a time.",
+      "issue": 2671
+    },
+    "cellar": {
+      "host": "exile_core:larder", "act": 1, "status": "planned",
+      "checks": { "manual": "yes", "pick": "no", "moves": "no", "timing": "yes", "stages": "no" },
+      "gap": "No hub: every keg, barrel, crock and hook is filled, read and emptied by hand, one by one.",
+      "issue": 2672
+    },
+    "kiln_yard": {
+      "host": "exile_core:kiln (formed, #2305)", "act": 1, "status": "planned",
+      "checks": { "manual": "yes", "pick": "no", "moves": "no", "timing": "yes", "stages": "no" },
+      "gap": "Pieces, fuel and kindling are carried by hand from forming to kiln to chest; nothing shows which piece is where.",
+      "issue": 2673
+    },
+    "smithy": {
+      "host": "trip-hammer forge (formed, #2299)", "act": 7, "status": "partial",
+      "checks": { "manual": "yes", "pick": "no", "moves": "no", "timing": "yes", "stages": "part" },
+      "gap": "SmithyPanel reads one anvil's piece; nothing carries charge, bloom, hot piece or part between bloomery, hearth, arm, quench and assembly bench.",
+      "issue": 2674
+    },
+    "lab": {
+      "host": "exile_core:chemists_bench", "act": 0, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "part" },
+      "gap": "Nearest the bar. The panel shows one batch and a count of busy appliances, not a row per batch.",
+      "issue": 2670
+    },
+    "apothecary": {
+      "host": "exile_core:alchemy_bench", "act": 0, "status": "partial",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "part", "timing": "yes", "stages": "no" },
+      "gap": "Repeats take reagents off the shelves, but water, heat, the draught's bellows and bottling are by hand; no view of the room's cauldrons together.",
+      "issue": 2675
+    },
+    "textile": {
+      "host": "chipped:loom_table", "act": 1, "status": "partial",
+      "checks": { "manual": "yes", "pick": "part", "moves": "no", "timing": "yes", "stages": "no" },
+      "gap": "Drying racks are outside the room; hides are carried by hand from rack to loom; drying speed is never shown.",
+      "issue": 2676
+    },
+    "greenhouse": {
+      "host": "greenhouse (formed, #2381)", "act": 3, "status": "planned",
+      "checks": { "manual": "yes", "pick": "no", "moves": "no", "timing": "yes", "stages": "no" },
+      "gap": "Crosses are planted, grown and read plant by plant; the greenhouse holds a climate but runs no jobs.",
+      "issue": 2678
+    },
+    "joinery": {
+      "host": "chipped:carpenters_table, the workbench ladder", "act": 0, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "n/a", "timing": "n/a", "stages": "n/a" },
+      "gap": "Meets the bar: grid crafts are instant, laid out from storage within 4 blocks (the recipe rack), which is the Cooking for Blockheads table itself.",
+      "issue": null
+    },
+    "arcana": {
+      "host": "exile_core:arcana_bench", "act": 1, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "n/a", "timing": "n/a", "stages": "n/a" },
+      "gap": "Meets the bar: the study's grid recipes are one-stage crafts picked from the rack.",
+      "issue": null
+    },
+    "factory": {
+      "host": "exile_core:factory_controller", "act": 9, "status": "built",
+      "checks": { "manual": "n/a", "pick": "n/a", "moves": "yes", "timing": "yes", "stages": "part" },
+      "gap": "Act 9's own command centre over machines; Works (#2553) lists the machines. Not a hand process, so no manual road.",
+      "issue": null
+    }
+  }
+}

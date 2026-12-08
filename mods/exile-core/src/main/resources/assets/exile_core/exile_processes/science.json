@@ -32,7 +32,8 @@
       "tests": [
         "LabGameTest",
         "ChemistryReagentsGameTest"
-      ]
+      ],
+      "hub": "lab"
     },
     "flame_test": {
       "act": 0,
@@ -48,7 +49,8 @@
       "steps": 3,
       "tests": [
         "ElementChartGameTest"
-      ]
+      ],
+      "hub": "lab"
     },
     "cauldron": {
       "act": 0,
@@ -74,7 +76,8 @@
         "AlchemyVerbsGameTest",
         "AlchemyDepthGameTest",
         "AlchemyBaseFillGameTest"
-      ]
+      ],
+      "hub": "apothecary"
     },
     "apothecary": {
       "act": 0,
@@ -88,7 +91,8 @@
       "tests": [
         "ApothecaryGameTest",
         "RememberedBrewsGameTest"
-      ]
+      ],
+      "hub": "apothecary"
     },
     "arcana": {
       "act": 1,
@@ -102,7 +106,8 @@
       "tests": [
         "ArcanaStudyGameTest",
         "LogicCardWritingGameTest"
-      ]
+      ],
+      "hub": "arcana"
     }
   }
 }
