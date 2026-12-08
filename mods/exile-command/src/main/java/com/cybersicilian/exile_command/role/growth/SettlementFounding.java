@@ -81,6 +81,8 @@ public final class SettlementFounding {
         UUID id = CommonsTowns.townFor(level, hall);
         TownBuilds.Town town = book.town(id);
         if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);
+        if (town.size == null || first.settlement.ordinal() > town.size.ordinal()) town.size = first.settlement;   // the road tree (#2699)
+        book.setDirty();
         List<String> trades = new ArrayList<>();
         List<BlockPos> beds = new ArrayList<>();
         for (SettlementPiece p : pieces) {

@@ -78,6 +78,8 @@ public final class TownBuilds extends SavedData {
     /** One town's builds. */
     public static final class Town {
         @Nullable public ResourceLocation layout;
+        /** The largest settlement founded into it at generation (#2699); null for a town that was never one. */
+        @Nullable public Settlements.Size size;
         public final VillageGrowth.State growth = new VillageGrowth.State();
         public final Map<String, Site> sites = new LinkedHashMap<>();
         public final Map<String, Work> works = new LinkedHashMap<>();
@@ -158,6 +160,7 @@ public final class TownBuilds extends SavedData {
             CompoundTag c = new CompoundTag();
             c.putUUID("id", id);
             if (t.layout != null) c.putString("layout", t.layout.toString());
+            if (t.size != null) c.putString("size", t.size.getSerializedName());
             c.putInt("next", t.nextId);
             c.put("growth", saveGrowth(t.growth));
             ListTag sites = new ListTag();
@@ -200,6 +203,7 @@ public final class TownBuilds extends SavedData {
             CompoundTag c = (CompoundTag) tt;
             Town t = b.town(c.getUUID("id"));
             if (c.contains("layout")) t.layout = ResourceLocation.tryParse(c.getString("layout"));
+            if (c.contains("size")) t.size = Settlements.Size.CODEC.byName(c.getString("size"), null);
             t.nextId = c.getInt("next");
             loadGrowth(t.growth, c.getCompound("growth"));
             for (Tag st : c.getList("sites", Tag.TAG_COMPOUND)) {

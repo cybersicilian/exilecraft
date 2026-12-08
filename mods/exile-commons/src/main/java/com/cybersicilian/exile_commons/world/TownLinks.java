@@ -9,9 +9,11 @@ import com.cybersicilian.exile.rules.world.FeederTree;
 import com.cybersicilian.exile_core.api.ExileServices;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -22,12 +24,20 @@ import net.minecraft.nbt.Tag;
  * best kind they could have, then planned and built every day by {@link Transport}, and saved with the settlements.
  * Towns of one realm are joined whatever the distance (Ian, 2026-12-03): each feeds the town its realm's
  * {@link FeederTree} names, nearer the capital, by a realm road the nearer town builds ({@link Transport.Link#trunk}).
- * Between realms, and for towns in no realm, links open only by reach (Ian's card, 2026-12-05: "By reach only").
+ * Between realms, and for towns in no realm, links open only by reach (Ian's card, 2026-12-05: "By reach only"), except
+ * along the generated settlements' tree of {@link #hubs} (#2699): a hamlet or steading feeds its nearest hub and a hub
+ * the next hub toward the Foundry, as realm roads do, whatever the distance.
  * Other mods read them through {@link SettlementData#links()} (Legends' roads send travelers along the ones in range).
  */
 public final class TownLinks {
     /** The realms over the towns; Legends' while a world with a history is open ({@code realm/RealmRoads}). */
     public static TownRealms realms = TownRealms.NONE;
+    /**
+     * The generated settlements' tree (#2699, docs/worldgen.md § Paths): each hub's group of the hamlets and steadings
+     * nearest it, under the hub nearest the Foundry; Exile Command's {@code compat/SettlementHubs}. Read after the realms:
+     * a town a realm holds keeps the realm's roads and lays none of these.
+     */
+    public static TownRealms hubs = TownRealms.NONE;
     /** The act that gates trains; Commons has no act source yet, so links stop at roads and rivers. */
     static final int ACT = 0;
     /** The profession whose people lay roads. */
@@ -94,19 +104,33 @@ public final class TownLinks {
     }
 
     /**
-     * The realm roads wanted today: for each feed of every realm's tree, the pair's key and the town nearer the
-     * capital. Feeds between dimensions are left out (realms hold the overworld).
+     * The realm roads wanted today, then the settlement tree's ({@link #hubs}): for each feed, the pair's key and the
+     * town nearer the capital. Feeds between dimensions are left out (realms hold the overworld), and so are the tree's
+     * feeds from a town a realm holds.
      */
     static Map<String, UUID> trunks(SettlementData data) {
         Map<String, UUID> out = new HashMap<>();
         List<FeederTree.Group<UUID>> groups = realms.realms(data);
-        if (groups.isEmpty()) return out;
+        Set<UUID> held = new HashSet<>();
+        groups.forEach(g -> members(g, held));
+        feeds(data, groups, Set.of(), out);
+        feeds(data, hubs.realms(data), held, out);
+        return out;
+    }
+
+    private static void feeds(SettlementData data, List<FeederTree.Group<UUID>> groups, Set<UUID> skip, Map<String, UUID> out) {
+        if (groups.isEmpty()) return;
         for (FeederTree.Feed<UUID> f : FeederTree.feeds(groups, (x, y) -> distance(data.town(x), data.town(y)))) {
             Optional<SettlementData.Town> from = data.town(f.from()), to = data.town(f.to());
-            if (from.isEmpty() || to.isEmpty() || !from.get().dimension.equals(to.get().dimension)) continue;
-            out.put(key(f.from(), f.to()), f.to());
+            if (skip.contains(f.from()) || from.isEmpty() || to.isEmpty() || !from.get().dimension.equals(to.get().dimension)) continue;
+            out.putIfAbsent(key(f.from(), f.to()), f.to());
         }
-        return out;
+    }
+
+    /** Every town of a group and the groups under it. */
+    private static void members(FeederTree.Group<UUID> g, Set<UUID> into) {
+        into.addAll(g.members());
+        g.parts().forEach(p -> members(p, into));
     }
 
     private static double distance(Optional<SettlementData.Town> a, Optional<SettlementData.Town> b) {

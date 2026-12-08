@@ -48,6 +48,8 @@ public final class ExileCommand {
         com.cybersicilian.exile_command.squad.SquadsInit.init(modBus, NeoForge.EVENT_BUS);
         // Stall points of the buildings towns raise from blueprints, for shopkeepers in towns with no Market Hall (#2519).
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.CommonsTowns.installStalls();
+        // The generated settlements' road tree: hamlets and steadings to their hub, hubs toward the Foundry (#2699).
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.SettlementHubs.install();
         // A worker's current work goal on its look-at card (#2517), through Core's LookLines.
         if (net.neoforged.fml.ModList.get().isLoaded("exile_core")) com.cybersicilian.exile_command.compat.CoreLook.register();
         // A machine panel's Crew band assigns and releases townsfolk through the post's WORK path (#2583).

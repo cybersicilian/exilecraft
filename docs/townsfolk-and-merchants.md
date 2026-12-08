@@ -175,6 +175,10 @@ travel. Merchants, refugees and pilgrims walk the route.
 - **Road gangs** (Ian's card, 2026-12-05: "Gang scales with size"). A town lays its road with its builders, or with
   one hand per 8 townsfolk when that is more (`TownLinks.builders`), so a fresh village with no builder still paves its
   roads. Stone comes from its market (masons, a core trade, make it).
+- **The settlements' tree** (#2699, docs/worldgen.md § Paths). Towns founded from generated settlements and in no
+  realm join by a tree as realm roads do, whatever the distance: each hamlet and steading feeds toward the hub nearest
+  it, each hub toward the next hub in to the Foundry (`TownLinks.hubs`, Exile Command `compat/SettlementHubs`). A
+  hamlet's or steading's link is a worn footpath until both ends are villages; hub to hub it is a road from the start.
 - **Charted end by end** (2026-12-05). Each end's signpost goes up when that town is loaded, and each point's height is
   kept from paving, so a finished road is charted without both towns being loaded at once (they never were: they are a
   road's length apart). Charting draws the road on Via Romana's map; it no longer warps anyone.

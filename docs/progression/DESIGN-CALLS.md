@@ -8252,3 +8252,42 @@ founds a Commons town through `VillagerConversion`. Off sets are in `SWITCHED_OF
 6. **Not here: villagers in taverns, camps, forts and other mods' mob pieces** (Trek, Moog's, Aquamirae, Goety,
    Iron's evoker fort, Dungeons and Taverns, Friends and Foes' illusioner shack). Cutting those would cut good
    content; a lone villager founding a town is a `VillagerConversion` rule, fixed there (#2744).
+
+## Paths between the generated settlements (2026-12-08, agent defaults, docs/townsfolk-and-merchants.md § Roads between towns, #2699)
+
+Generated settlements are ordinary Commons towns. Outside a realm they linked by reach only: a hamlet-sized town reaches
+320 blocks by trail, and a road needs two villages within 640. With hamlets on a 576 grid and hubs on 1,440, most
+stayed unlinked.
+
+1. **A tree, as #131's plan drew it (agent default; Ian's call).** Towns founded from generated settlements and in no
+   realm feed toward the hub nearest them, and each hub feeds the next hub in toward the Foundry (`TownLinks.hubs`,
+   Exile Command `compat/SettlementHubs`, on the realm roads' `FeederTree`). These links open whatever the distance.
+   This is an exception to the 2026-12-05 card "By reach only", which predates the settlements. The other choice is
+   to keep reach only and leave most hamlets with no path.
+2. **Hamlet and steading links stay footpaths until both ends are villages (agent default; Ian's call).** The worn
+   dirt path from 762b4938 marks the way at once. Hub to hub is a road from the start: paved, charted, with coach
+   stops. #2699's "paved roads between a hub and its hamlets within a few days" is not met. Meeting it would mean the
+   hub paving roads to hamlets, an exception to "a road wants a village at both ends".
+3. **Steadings get a footpath, no signpost (agent default, the ticket's).** A steading within 96 blocks of a town
+   joins that town. Otherwise it feeds the cheapest neighbour on the way to its hub: usually the nearest town toward
+   the hub, not always the nearest town.
+4. **Speed is not tuned (rule: don't block on balance).** A fresh hub's gang is 2 hands at 24 blocks a day, so a road
+   to the next hub (about 1,700 blocks) takes weeks and stops when the market runs out of stone. Raise `GANG_PER`,
+   `Kind.ROAD.blocksPerBuilderDay` or the hub's starting stone if Ian wants roads within days.
+5. **Wake settlements walk far.** The Wake has no hubs, so its hamlets and steadings wear footpaths of a thousand
+   blocks or more out to the nearest Settling hub.
+
+## A lone villager founds no town (2026-12-08, agent defaults, docs/worldgen.md § Settlements on the town layouts, #2744)
+
+1. **Who may found a town**: a settlement's settler (`VillagerConversion.settle`), and a villager standing inside a
+   `#minecraft:village` structure (the generated settlements are in it) or an `#exile_commons:one_town` faction
+   capital. Anyone else within a town's ground joins it as before. A meeting bell alone does not make a town site:
+   player towns come from charters and deeds.
+2. **Everyone else keeps their post**: a villager from a tavern, camp, fort, mob piece, cure or spawn egg away from
+   any town goes on the nearest town's books in its dimension (any distance) as a hireling or trader, with no
+   bedroom taken (`ownsBedroom` false), and their home is where they stood, so they stay at the tavern or camp.
+   Being on the books is what makes them hireable (`Payroll`, `HireTalk`) and paid.
+3. **With no town in the dimension** (a Nether villager house before any Nether town) they stand alone: a
+   townsperson on nobody's books and not hireable. Nothing later puts them on a town's books; that waits on a need.
+4. **Golems**: a wild iron golem follows the same rule; away from a town site it becomes a guard on the nearest town's
+   books, keeping its post.
