@@ -10,8 +10,8 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /**
  * Puts each {@link Remodel}'s renderer in place of its mod's own. Registered at the lowest priority, so it runs after
- * every mod's own registration of the same entity and wins (the renderer map keeps the last). Loaded only with
- * GeckoLib present.
+ * every mod's own registration of the same entity and wins (the renderer map keeps the last). A row whose model is not
+ * in the jar yet (its draft not built) is skipped, so the mob keeps its own look. Loaded only with GeckoLib present.
  */
 public final class RemodelClient {
     private RemodelClient() {}
@@ -19,6 +19,7 @@ public final class RemodelClient {
     public static void init(IEventBus modBus) {
         modBus.addListener(EventPriority.LOWEST, (EntityRenderersEvent.RegisterRenderers e) -> {
             for (Remodel remodel : Remodel.ALL) {
+                if (RemodelClient.class.getResource("/assets/exile_core/geo/entity/remodel/" + remodel.model() + ".geo.json") == null) continue;
                 BuiltInRegistries.ENTITY_TYPE.getOptional(remodel.entity()).ifPresent(type -> register(e, type, remodel));
             }
         });

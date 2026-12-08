@@ -3,6 +3,10 @@
 Ian, 2026-12-07: "Mobs like rats need new models as well, chatgpt that sucker". Another mod's mob whose look falls
 short keeps its behaviour, sounds and drops, and is drawn with a GeckoLib model of ours in place of its own. The rat
 (Naturalist) is the first; the rest are listed in [#2710](https://github.com/cybersicilian/exilecraft/issues/2710).
+Ian chose the order by card on 2026-12-07: **critters first** (the small animals you catch, keep and look at up
+close: Naturalist's butterfly, caterpillar, firefly, clam, starfish, ant, mole, hedgehog and lizard with its dropped
+tail), then the animals two or three mods each add (crab, turkey, deer and others: one canonical look, the doubles
+hidden), then large fauna.
 
 ## The look
 
@@ -13,19 +17,26 @@ the mob it replaces: a tail in four segments, ears, nose and paws that move on t
 
 ## Pipeline
 
-1. **Concept** (ChatGPT image generation through `codex exec`): `tools/textures/creature_drafts/<model>_prompt.txt`
-   draws `<model>_raw.png`, a sheet of side, front, three-quarter back and one characteristic pose, on magenta.
+0. **Briefs**: one row per creature in `tools/textures/creature_drafts/briefs.py` (look, size, hook bones, clips,
+   variants, extra rules), `python3 briefs.py write` turns it into the two prompts below. The rat's were written by
+   hand first and are the worked example the others are told to read.
+1. **Concept** (ChatGPT image generation through `codex exec`): `<model>_prompt.txt` draws `<model>_raw.png`, a sheet
+   of side, front, three-quarter back and one characteristic pose, on magenta (the butterflies also draw a sheet of
+   their seven species' wings).
 2. **Model and clips** (the same Codex run carries on with `<model>_model_prompt.txt`): `<model>.geo.json` (shape
-   only, UVs repacked later), `<model>.materials.json` (a ramp per bone), `<model>.animation.json` (looping clips
-   named for the states below) and `<model>_build.py`, the generator it wrote, with checks (mirrored twins, feet on the
-   ground in every frame of the grounded clips).
-   Run from the drafts folder with the command sandbox off:
-   `codex exec -m gpt-6.1-sol -c service_tier=default -s workspace-write "$(cat <model>_prompt.txt)"`.
-3. **Write**: `python3 tools/textures/creatures.py` paints a skin per variant (`VARIANTS`: ramps swapped on the same
-   UVs), stands flush faces apart, unclips the clips and writes `geo/`, `animations/` and `textures/entity/remodel/`
-   under Exile Core. `--check` exits 1 when anything on disk is stale. The geo viewer
-   (`tools/textures/geo_viewer/`) plays the files.
-4. **Wire**: one row in `remodel/Remodel.ALL` (entity id, model, shadow, fallback variant, clips in precedence).
+   only, UVs repacked later), `<model>.materials.json` (a ramp per bone), `<model>.ramps.json` (ramps sampled from its
+   own sheet), `<model>.variants.json` (ramp swaps and decals per variant), `<model>.animation.json` (clips named for
+   the states below) and `<model>_build.py`, the generator it wrote, with checks (mirrored twins, feet on the ground
+   in every frame of the grounded clips). `creature_drafts/draft.sh NAME ...` runs a few at a time; run it with the
+   command sandbox off (inside it Codex can't reach chatgpt.com).
+3. **Write**: `python3 tools/textures/creatures.py` merges the drafts' ramps into `palette.json`, paints a skin per
+   variant (ramps swapped on the same UVs, decals pasted: a drawn picture fitted onto a bone's face, its background
+   cut out so a flat wing takes its outline), a `_glowmask` where a bone glows, stands flush faces apart, thins and
+   unclips the clips and writes `geo/`, `animations/` and `textures/entity/remodel/` under Exile Core. `--check`
+   exits 1 when anything on disk is stale. The geo viewer (`tools/textures/geo_viewer/`) plays the files.
+4. **Wire**: one row in `remodel/Remodel.ALL` (`Remodel.of(id, shadow, fallback, clips...)` and `.once`, `.hold`,
+   `.show`, `.glow`). A row whose model is not in the jar is skipped, so a mob keeps its own look until its draft is
+   built.
 
 ## In game (`exile_core/remodel/`)
 
@@ -38,6 +49,13 @@ the mob it replaces: a tail in four segments, ears, nose and paws that move on t
 - The skin is `<model>_<variant>.png` for the mob's variant (vanilla `VariantHolder`, or Naturalist's
   `getVariantString()`), falling back to the row's fallback for a variant we drew no skin for.
 - The head turns to where the mob looks, over the clip (not asleep); babies are drawn at half size.
+- A `once` clip (the clam opening, the mole digging down) plays and gives way when its length has run since its state
+  started; a `hold` clip (the hedgehog curling up) keeps its last frame while its state lasts. Ours advances the
+  states' clocks, as the mod's own renderer did.
+- Bones by name: `dye...` bones show only while the mob is dyed and take the dye's colour (Naturalist's hats);
+  `only_<variant>...` bones only on that variant (the bearded dragon's beard); a row's `.show(bone, flag)` shows a
+  bone while the mob's boolean method holds (the lizard's tail, `hasTail`; the clam's pearl, `hasTreasure`).
+- `.glow(flag)` lights the `_glowmask` while the flag holds (the firefly's lantern, `isGlowing`).
 
 The rat's clips are Naturalist's states: `idle`, `walk`, `run`, `swim`, `standing` (rears up to beg when you hold its
 food), `sit` (tamed and told to sit), `sleep`.
