@@ -6866,5 +6866,6 @@
   "block.exile_core.crank_stamp_mill": "Crank Stamp Mill",
   "exile_core.hint.process.spalling_stone": "Use a raw ore on it to lay it down. Strike it with a hammer four times to break it into crushed ore and gravel. Use it with an empty hand to lift the ore back off.",
   "exile_core.hint.process.rocker_box": "Set it beside water. Use a crushed ore on it to tip it in. Rock it with an empty hand six times to wash the rock out and keep the metal.",
-  "exile_core.hint.process.crank_stamp_mill": "Use raw ore on it to load a stack. Use the crank with an empty hand to stamp, three turns an ore. Use the tray at the front with an empty hand to take the crushed ore and gravel."
+  "exile_core.hint.process.crank_stamp_mill": "Use raw ore on it to load a stack. Use the crank with an empty hand to stamp, three turns an ore. Use the tray at the front with an empty hand to take the crushed ore and gravel.",
+  "item.exile_core.drive_pulley": "Drive Pulley"
 }

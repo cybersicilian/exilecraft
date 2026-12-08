@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile_core.compat.belt.BeltBodies;
 import com.cybersicilian.exile_core.compat.belt.BeltBodyGameTest;
+import com.cybersicilian.exile_core.compat.belt.BeltDrives;
 import com.cybersicilian.exile_core.body.SicknessSources;
 import com.cybersicilian.exile_core.boost.MachineBoosts;
 import com.cybersicilian.exile_core.pollution.PollutionTable;
@@ -44,6 +45,7 @@ final class CreateCompat {
         GogglesItem.addIsWearingPredicate(GoggleSight::sees);   // other gear that sees as goggles (#2503)
         MachineWrench.init(game);
         BeltBodies.init(game);   // belt bodies (#2392)
+        BeltDrives.init(modBus, game);   // the drive pulley, Belt Mk1 (#2383)
         // Drive shards and echo cores (#1116): any kinetic block that draws stress is a machine; it is rushed by extra
         // ticks (Create has no speed multiplier), its stress is scaled in KineticStressMixin.
         MachineBoosts.addAdapter(new MachineBoosts.Adapter() {

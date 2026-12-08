@@ -468,6 +468,25 @@
         }
       ]
     },
+    "drive_pulley": {
+      "pillar": "make",
+      "parent": "wiring",
+      "required": false,
+      "exists": [
+        "exile_core:drive_pulley"
+      ],
+      "icon": "exile_core:drive_pulley",
+      "title": "Drive Pulley",
+      "description": "Brass sheets, copper spools and an andesite casing make it. Wrench it onto a belt's end with it in your off hand; a wire runs the belt, a signal of 0-15 sets its speed.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:drive_pulley",
+          "say": "Fit a drive pulley to a belt"
+        }
+      ]
+    },
     "mossback": {
       "pillar": "fight",
       "after": [

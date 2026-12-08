@@ -13,10 +13,10 @@ import net.minecraft.world.phys.Vec3;
  * A heat ball's body (docs/bosses/04-thrummother.md § Resonance modes, #2651): the swarm balled round a player, a
  * {@value #RADIUS}-block reach round their middle. It doesn't block anyone; it takes hits, melee or arrows, from any
  * player (the victim too, who stands inside it), and {@link ThrumHeat} breaks it at four. Never saved: a queen loaded
- * again has no ball. Every client draws it as a knot of orange bees.
+ * again has no ball. Every client draws it as a pulsing orange shell ({@code client/ThrumHeatBallRenderer}) in a knot of bees.
  */
 public class ThrumHeatBallEntity extends Entity {
-    static final float RADIUS = 1.2F;
+    public static final float RADIUS = 1.2F;
     private int hits;
 
     public ThrumHeatBallEntity(EntityType<? extends ThrumHeatBallEntity> type, Level level) {

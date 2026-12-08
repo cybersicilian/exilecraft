@@ -26,3 +26,5 @@ These are the calls for [docs/plans/belt-power.md](../plans/belt-power.md): how 
 | Reversing | A wiring signal into the lens reverses the flow. | One-way only |
 | Where the code lives | Exile Core blocks. The beam reaches them through the Oritech fork's `BeamSinks`, as AE2's beam charge does, so the fork stays small. | In the Oritech fork |
 | Satiscraftory's lane belts | Cut and replaced by the three grades (the ledger plan is in #2369) | |
+| A drive pulley with nothing to signal it (#2383) | It runs at its body's cap: a signal 0-15 sets the speed only when a signal source stands beside it, so a pulley on a bare wire just runs | 0 with no signal: stopped until wired to a lever |
+| How the drive pulley is fitted and set (#2383) | Wrench in the main hand, the pulley in the off hand, on a belt's end (or any pulley along it), one a belt; the wrench alone flips it; sneak-wrench takes it off; breaking the belt drops it | A block placed beside the belt |
