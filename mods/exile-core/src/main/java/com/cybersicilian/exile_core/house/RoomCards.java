@@ -28,7 +28,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Works out each player's {@link RoomCard} once a second and tells their client when it changes. The room is the
- * closed room round their feet (the one room scanner, rules typing, never the judge); its owner is whoever rents it,
+ * room round their feet (the one room scanner, bounded by walls and the sky so a doorway with no door still makes a
+ * room, rules typing, never the judge); its owner is whoever rents it,
  * else the building's owner ({@link Buildings}); its facts come from {@link RoomFacts}.
  *
  * <p>Like {@link Buildings}, a scan is made only under a roof with something on every side, never loads a chunk, and is
@@ -87,9 +88,9 @@ public final class RoomCards {
         LoadedBlockGrid grid = new LoadedBlockGrid(level);
         Pos seed = pos(feet);
         if (!Buildings.open(grid, seed)) seed = seed.offset(0, 1, 0);   // standing on a slab or a carpet
-        if (!Buildings.open(grid, seed) || !BuildingRules.closedIn(grid, seed, Buildings.REACH)) return null;
-        RoomScan.Room room = RoomScan.scan(grid, seed, RoomScan.DEFAULT_MAX_VOLUME);
-        if (!room.enclosed() || room.interior().isEmpty()) return null;
+        if (!Buildings.open(grid, seed) || !BuildingRules.closedIn(grid, seed, Buildings.REACH, Buildings.roofed(level))) return null;
+        RoomScan.Room room = RoomScan.scan(grid, seed, Buildings.ROOM_VOLUME, Buildings.roofed(level));
+        if (!room.enclosed() || room.interior().isEmpty() || !Buildings.built(grid, room)) return null;
         RoomSummary summary = RoomSummaries.of(level, room);
         String dim = level.dimension().location().toString();
         // As though it had just changed: the rules answer and the judge is left out of it.

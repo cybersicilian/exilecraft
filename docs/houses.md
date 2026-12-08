@@ -126,7 +126,7 @@ Wilderness's `PlaceDiscovery`; Ian, 2026-12-02).
 ## The room you stand in (room panel)
 
 Ian, 2026-12-06: "that 'interior room' display that tells you what room you're in, what capabilities it has, who owns it".
-Inside any closed room a Dusk card stands top left: the room's type, whose it is, and one line per thing the room does
+Inside any room of a building a Dusk card stands top left: the room's type, whose it is, and one line per thing the room does
 or lacks, each with an item icon. It opens in full when you walk in or the room changes, and after seven seconds folds
 to the name and a row of icons with their figures (icon + figure first, words when it opens). Hidden with the HUD,
 behind a screen and under F3.
@@ -134,6 +134,12 @@ behind a screen and under F3.
 - **Server**: `house/RoomCards` looks once a second per player, with the same guards as `Buildings` (a roof overhead,
   closed in, never loads a chunk, rules typing only), keeps the answer while you stay in the room, and sends
   `house/RoomCard` only when it changes.
+- **Which room** (Ian, 2026-12-07: the card showed in sealed purpose rooms but "not every building that's placed"): the
+  card and `Buildings` fill the room bounded by the sky as well as its walls (`RoomScan.scan` and `HouseScan.scan` with a
+  bound, `Buildings.roofed`), so a doorway with no door, an arch or an empty window is an opening, listed with the doors,
+  not a leak into the world. A room that opens on the sky counts only when most of its walls were worked
+  (`Buildings.built`), so a cave mouth or a tree's shade has no card; a sealed one counts as before. Halls up to 8192
+  cells (`Buildings.ROOM_VOLUME`). The judge and every other scan keep the sealed rule.
 - **Owner**: whoever rents the room (`HouseData` leases; yours says the days left), else the building's owner line from
   `Buildings` (home, lock holder, a `Landlord` such as a Commons town), else nobody.
 - **Facts**: `house/RoomFacts` is the extension point; any mod registers a `Source` that reads the scanned

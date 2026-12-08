@@ -22,6 +22,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -52,6 +53,8 @@ public final class Buildings {
     private static final int NOWHERE_REACH = 3;
     /** How far walls and a ceiling may stand from the player. */
     static final int REACH = 48;
+    /** The most cells one room holds here: a hall bigger than the judge's sealed-room limit is still a room to be in. */
+    static final int ROOM_VOLUME = 2 * RoomScan.DEFAULT_MAX_VOLUME;
 
     /** @param key which building, never 0; what and owner are the lines shown */
     public record Building(long key, Component what, Component owner) {}
@@ -138,8 +141,8 @@ public final class Buildings {
         for (House h : kept) if (h.holds(feet)) return h;
         Pos seed = pos(feet);
         if (!open(grid, seed)) seed = seed.offset(0, 1, 0);   // standing on a slab or a carpet
-        if (!open(grid, seed) || !BuildingRules.closedIn(grid, seed, REACH)) return null;
-        HouseScan.House scan = HouseScan.scan(grid, seed, RoomScan.DEFAULT_MAX_VOLUME);
+        if (!open(grid, seed) || !BuildingRules.closedIn(grid, seed, REACH, roofed(level))) return null;
+        HouseScan.House scan = HouseScan.scan(grid, seed, ROOM_VOLUME, roofed(level));
         if (!scan.valid()) return null;
         Set<Pos> interior = scan.interior();
         if (home(p, level, interior) == null && !BuildingRules.built(scan)) return null;
@@ -158,6 +161,24 @@ public final class Buildings {
     }
 
     static boolean open(BlockGrid grid, Pos p) { return grid.kind(p.x(), p.y(), p.z()) == BlockGrid.Kind.OPEN; }
+
+    /**
+     * Where a room you stand in ends besides its walls: the sky. A doorway with no door, an arch or an empty window opens
+     * on it, so the fill stops there and the building is still one (Ian, 2026-12-07: the room card showed only in
+     * sealed rooms, "not every building that's placed"). An unloaded column has no roof, as the grid has no walls there.
+     */
+    static Predicate<Pos> roofed(ServerLevel level) {
+        return c -> c.y() < level.getHeight(Heightmap.Types.MOTION_BLOCKING, c.x(), c.z());
+    }
+
+    /**
+     * Whether a room is a building's: a sealed one always (a cellar cut in rock too); one that opens on the sky only when
+     * most of its walls were worked, so a cave mouth or the shade under a tree is no room.
+     */
+    static boolean built(BlockGrid grid, RoomScan.Room room) {
+        boolean opens = room.doors().stream().anyMatch(d -> grid.kind(d.x(), d.y(), d.z()) != BlockGrid.Kind.DOOR);
+        return !opens || room.unworked() * 2 <= room.walls();
+    }
 
     private static Building describe(ServerPlayer p, ServerLevel level, House h) {
         HouseData.House home = home(p, level, h.interior);
