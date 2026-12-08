@@ -587,6 +587,10 @@ to act as naturally growing hubs." People live scattered in small holdouts, and 
 settlement needs comes together have grown into hubs. Size is a parameter of the one settlement builder, not three
 builders.
 
+**Cavern towns** (Ian, 2026-12-07, by card) are the same builder with a second site kind, `cavern`: holdouts in the
+overworld's deep caves and towns and hubs in the Undergarden, peopled by the deep species and built for going down
+([cavern-towns.md](cavern-towns.md), #2661-#2663).
+
 | Size | People at start | Look | Per ring (10,000-block world; tune on the tour) |
 |---|---|---|---|
 | Steading | 1 to 2 | One patched house or a squat in a ruin, a garden plot, a fence of scrap and stakes | Wake 8, Settling 12, Frontier 12, Hardlands 8, Outlands 4 |

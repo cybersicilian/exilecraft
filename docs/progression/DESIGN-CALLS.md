@@ -7983,3 +7983,14 @@ Defaults settled while building the last hook rows; change any by editing the co
 - **Anchor boots are a Tinkers modifier.** `exile_tinkers:anchor` on Tinkers boots does what copper anchor boots do; it costs two copper ingots and a titanium-alloy plate, and only exists with Rocketnautics loaded.
 - **Gem stand-ins.** Shardglass is real (Frontier registers it), so tinted glass left `c:gems/shardglass`. Resonium and Starglass keep their stand-ins until #948 adds the items.
 - **Moon rams carry moonhorn.** Moonrams (1 in 5, player kills) and Ringhorns (1-2, always) drop moonhorn, a second road to the Act 9 material besides the Selenarch (#2654). Skippers give coins only. Moon fauna spawn in any light: the Moon's beasts are abroad by day.
+
+## Cavern towns (2026-12-07, Ian's cards plus agent defaults, #2661-#2663)
+
+Ian: "let's also maybe have underground / cavern cities too?" Design in `docs/cavern-towns.md`.
+
+- **Ian's cards:** both layers (overworld deep-cave holdouts, Undergarden towns and hubs); the deep peoples by site (Runehands, Formici, Myconi, Kobolds, Skritchi, Lithari; no new species); the verb is *delve* (base camps for going down); the same three sizes, Thanok stays the one great city below.
+- **A site kind, not a system.** `cavern` beside `surface` on the one settlement builder (#131): water, crossing and shelter are scored underground (lake or aquifer; passages meeting or a chasm; an Artificer delve-ruin).
+- **No overworld hubs.** The overworld gets steadings and hamlets; the three hubs are in the Undergarden. Counts are a first guess (about 20, 8 and 3 there).
+- **The town's day is the local surface sun** (the lamp-day): the lamplighter raises and dims the lamps.
+- **The inverted market is data only:** production and needs in the site data; prices from stock do the rest.
+- **The bunk is the existing bed claim, for a fee**, not a new inn system.

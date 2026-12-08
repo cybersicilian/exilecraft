@@ -1,0 +1,132 @@
+# Cavern towns
+
+Ian, 2026-12-07: "let's also maybe have underground / cavern cities too?" Then, by card, the four calls below.
+
+Status: designed 2026-12-07; nothing built. Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
+overworld holdouts), [#2662](https://github.com/cybersicilian/exilecraft/issues/2662) (the Undergarden's towns),
+[#2663](https://github.com/cybersicilian/exilecraft/issues/2663) (the delve trade and the route-sellers).
+
+## Ian's calls (2026-12-07, by card)
+
+| Question | Call |
+|---|---|
+| Where | **Both layers.** Small holdouts in the overworld's deep caves, and proper towns and hubs in the Undergarden, so the mantle has people too |
+| Who | **The deep peoples, by site.** Each town draws from the species that fit the deep, mixed by place; names from Peoples as every town's are |
+| What for | **Delve.** They are the base camps for going down: an inverted market, the routes down for sale, and the rest stop on the way |
+| How big | **The same three sizes.** Steadings, hamlets and hubs from the one settlement builder; the Mines of Thanok stays the one great city below |
+
+## What it is
+
+A cavern town is a settlement whose site is a hollow underground instead of a spot on the surface. It is not a new
+system. It is a **site kind** (`surface` or `cavern`) on the one settlement builder ([#131](https://github.com/cybersicilian/exilecraft/issues/131),
+`docs/worldgen.md` § Settlement pattern), whatever runtime that builder ends up on (the Millenaire adaptation,
+[#2508](https://github.com/cybersicilian/exilecraft/issues/2508)). Everything a surface town has, a cavern town has
+the same way: the Town Ledger, townsfolk, needs and mood, the stockpile, prices from stock, migration, ties, raids,
+realm holdings. Only the site, the kit, the people and the market's lean differ.
+
+**Its verb: *delve*.** A surface town is where you settle; a cavern town is where you stop on the way down. Nothing
+on the surface does that job: Thanok is a forge you pay for, the burrows are doors, and the arrival hollows of
+`docs/globe.md` are a lantern in a 3x3 hole.
+
+## The site
+
+The builder already scores a surface spot for water, a crossing and shelter (steadings need one, hamlets two, hubs
+all three). A cavern site scores the same three, read underground:
+
+| Need | On the surface | Underground |
+|---|---|---|
+| Water | River, lake, an old well | An underground lake, an aquifer, a dripping pool |
+| Crossing | A ford or narrows | Where three or more cave passages meet, or a chasm narrow enough to span |
+| Shelter | A ruin to build into | An Artificer delve-ruin (cut halls, a collapsed lift); a hub always sits on one |
+
+- **The hollow.** A steading moves into a natural cave as it is. A hamlet widens one to a chamber about 40 blocks
+  across. A hub carves a cavern about 120 across and 40 high with a density function in the manner of Thanok's
+  (`exile_wilderness:hollow`, at a tenth of its size), so it reads as a cave that was always there, opened up.
+- **Ground.** A town's ground is a 96-block column at any height (`TownGround`), so a cavern town's site is refused
+  inside another town's column, and the surface above a cavern town is its own ground. That keeps the two from
+  claiming one place, with no new rule.
+- **The way in.** Every overworld cavern town has a **mouth** inside its column: a stair cut down from a cave
+  opening, or, for a hub, a pithead with a chain lift. The path network ends at the mouth, so roads, merchants and
+  the map treat it as the town's gate. Undergarden towns are reached the way the Undergarden is (§ Going down in
+  `docs/globe.md`); a hub keeps a lift to the nearest seam.
+
+## Where they stand
+
+| Layer | Depth | Steadings | Hamlets | Hubs | Spacing |
+|---|---|---|---|---|---|
+| Overworld | Deepslate, y below 0; under mountains where the stone is thick | A few per ring from the Settling out | 1 to 2 per ring from the Frontier out | none | As the surface sizes |
+| Undergarden (1:4, Act 4) | Anywhere with stone above and floor below | about 20 | about 8 | 3 | A quarter of the surface spacing, as the layer's scale is |
+
+The overworld gets holdouts only: the deep is for passing through there, and the hubs are below. The counts are a
+first guess, tuned like the surface ones.
+
+## The deep peoples
+
+Each town's people are weighted by what stands round its site, then named by Peoples as any town's are
+(`docs/naming.md`, [[names-many-generators]]). Species already on the creation sheet, no new ones:
+
+| People | Species id | Drawn to |
+|---|---|---|
+| Brokkar (Runehands) | `runehand` | Ore, heat, magma; free Runehands of Thanok's rising settle here |
+| Formici | `myrmid` | Long tunnel systems, packed earth, dripstone |
+| Myconi | `sporeling` | Fungal and damp caves, underground water (they dry out) |
+| Kobolds | `kobold` | Ore and shiny things; their faction's standing applies |
+| Skritchi | `gnawling` | Anywhere crowded; they fill the gaps |
+| Lithari | `graven` | Old cut stone, the Artificer delve-ruins |
+
+A Runehand, Formici or Myconi character is at home in them: no stranger's suspicion (the prejudice of #1681 runs the
+other way, toward surface folk who come down unled).
+
+## Delve: what a cavern town is for
+
+Three things, each built from what towns already have:
+
+1. **The inverted market.** Prices already come from stock. A cavern town grows mushrooms and cave crops, mines and
+   fishes, and has no timber, grain or daylight, so with the right production and needs in its site data its market
+   pays well for food, wood, cloth and light and sells ore, crystal and deep goods cheap. No pricing code; only the
+   town's data. That makes it a natural trade partner for the surface (realms R3: ore down the tunnel, grain up).
+2. **The way down, for sale.** Each hub and hamlet has a **guide** (a townsfolk profession) who sells a route slip to
+   the nearest way down they know: a seam to dig, a burrow, Thanok's lift, the Nether's roof. The slip marks the spot
+   on the map and fades when used. Hire the guide and they walk you there, as a hired hand does.
+3. **The rest stop.** A cavern town keeps a bunkhouse whose beds a visitor claims for a fee (the bed claim of
+   `docs/characters.md`, held for so many days), so a delver can set their spawn below. Its
+   stockpile buys what you hauled up at the inverted prices, so a trip down pays for the next.
+
+## Living below
+
+- **The lamp-day.** There is no sun underground, so the town's day is the surface sun at its place on the globe
+  (`docs/sky.md`). The lamplighter turns the great lamps up at local sunrise and down at sunset; schedules, shops and
+  the raid clock follow that. Seen in the world: the cavern brightens and dims.
+- **The kit.** Rooms cut into the walls, stairs and ledges in tiers, rope and plank bridges over the chasm, a chain
+  lift, shelf farms of mushrooms and cave crops under glow lamps, cisterns. Block art follows the vanilla rules
+  ([[block-art-from-vanilla]]); each people varies it through Chipped groups, never with a new block family.
+- **Threats.** The deep's creatures raid by the existing raid and invasion rules; kobold bands where kobold
+  standing is low. Nothing new.
+- **Growth.** Hubs grow as surface hubs do: derelict cut rooms the builder reopens, then new rooms dug from marked
+  walls instead of open plots.
+
+## Ties
+
+- **Thanok.** After the rising, freed Runehands migrate to the nearest cavern towns with free bunks (`Migration`
+  already moves people to happier towns), so the uprising visibly fills the deep.
+- **Realms.** A cavern town is a holding like any other; a hub can be a barony seat.
+- **The map and the Ledger.** Cavern towns show on the map at their mouth, marked as below ground with their depth.
+
+## Phases
+
+1. **Site kind and holdouts** ([#2661](https://github.com/cybersicilian/exilecraft/issues/2661)): the `cavern` site kind on the
+   settlement builder, the underground scoring, the hollow, the mouth, overworld steadings and hamlets. Done when a
+   fresh world's map shows cavern steadings and hamlets with a walkable way in, each registered as a town.
+   Depends on #131.
+2. **Undergarden towns** ([#2662](https://github.com/cybersicilian/exilecraft/issues/2662)): placement in the
+   Undergarden, the three hubs and their lifts, the peoples by site, the lamp-day. Done when the Undergarden has its
+   hubs, hamlets and steadings, peopled and lit by local time.
+3. **Delve** ([#2663](https://github.com/cybersicilian/exilecraft/issues/2663)): the inverted market from site data, the guide
+   and route slips, bunks, Thanok's migrants. Done when a cavern town's prices lean the other way, a guide's slip
+   leads to a real way down, and a rented bunk sets the spawn.
+
+## Not taken
+
+- A great cavern city besides Thanok (Ian's card: the same three sizes).
+- A new species or culture for the deep (Ian's card: the existing deep peoples).
+- Cavern towns in the hive, the Nether or the Core.
