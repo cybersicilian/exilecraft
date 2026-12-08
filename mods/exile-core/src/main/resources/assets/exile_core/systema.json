@@ -49,6 +49,12 @@
       "Carnivora",
       "Canidae"
     ],
+    "Aerobiston": [
+      "Animalia",
+      "Insecta",
+      "Lepidoptera",
+      "Geometridae"
+    ],
     "Aglais": [
       "Animalia",
       "Insecta",
@@ -1969,6 +1975,12 @@
       "Ambulatores",
       "Necrosidae"
     ],
+    "Nephelomedusa": [
+      "Animalia",
+      "Scyphozoa",
+      "Semaeostomeae",
+      "Nephelomedusidae"
+    ],
     "Nidivermis": [
       "Animalia",
       "Agminata",
@@ -3771,6 +3783,8 @@
     "exile_wilderness:mantis": "Mantis religiosa",
     "exile_wilderness:newt": "Triturus cristatus",
     "exile_wilderness:quail": "Coturnix coturnix",
+    "exile_wilderness:sky_moth": "Aerobiston lucipeta",
+    "exile_wilderness:skyjelly": "Nephelomedusa diurna",
     "exile_wilderness:thrush": "Turdus philomelos",
     "exile_wilderness:tree_frog": "Hyla arborea",
     "exile_wilderness:woodpecker": "Dendrocopos major",

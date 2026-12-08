@@ -95,6 +95,12 @@
     "Carnivora",
     "Canidae"
   ],
+  "Aerobiston": [
+    "Animalia",
+    "Insecta",
+    "Lepidoptera",
+    "Geometridae"
+  ],
   "Agaricus": [
     "Fungi",
     "Agaricomycetes",
@@ -3130,6 +3136,12 @@
     "Magnoliopsida",
     "Sapindales",
     "Sapindaceae"
+  ],
+  "Nephelomedusa": [
+    "Animalia",
+    "Scyphozoa",
+    "Semaeostomeae",
+    "Nephelomedusidae"
   ],
   "Nidivermis": [
     "Animalia",
