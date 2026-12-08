@@ -122,6 +122,15 @@ final class KegBrews {
         return exact.map(fl -> new Base(f -> f.isSame(fl), mb, bucket(fl)));
     }
 
+    /** The recipe's {@code temperature} (1 freezing to 5 hot), else 3, room, when it names none or can't be read. */
+    static int temperature(ServerLevel level, Recipe<?> recipe) {
+        try {
+            return GsonHelper.getAsInt(encode(level, recipe).getAsJsonObject(), "temperature", 3);
+        } catch (RuntimeException e) {
+            return 3;
+        }
+    }
+
     private static ItemStack bucket(Fluid f) {
         Item b = f.getBucket();
         return b == Items.AIR ? ItemStack.EMPTY : new ItemStack(b);

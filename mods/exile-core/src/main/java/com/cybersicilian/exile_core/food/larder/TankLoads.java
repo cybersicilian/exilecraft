@@ -76,6 +76,25 @@ public final class TankLoads {
         contamination = (contamination * kept + inC * count) / (kept + count);
     }
 
+    /**
+     * Fluid moved through the tank's capability outside a pour or a ferment (a pipe, a bucket by {@code FluidUtil},
+     * #2820): the tank held {@code before} mB and now holds {@code tank}. Fluid carries no load we know, so what came in
+     * pools with the servings as clean ones; what went out took its servings' share and leaves the rest as they were. A
+     * tank run dry, or now holding another fluid, forgets its loads.
+     */
+    public void piped(FluidStack tank, int before) {
+        if (fluid == null) return;
+        if (!holds(tank)) {
+            reset();
+            return;
+        }
+        int added = tank.getAmount() - before;
+        if (added <= 0) return;
+        int kept = before > 0 ? Math.max(1, before / servingMb) : 0, in = Math.max(1, added / servingMb);
+        toxins = Toxins.Load.pooled(toxins, kept, Toxins.Load.NONE, in);
+        contamination = contamination * kept / (kept + in);
+    }
+
     /** The tank ran dry: nothing waits in it. */
     public void reset() {
         fluid = null;

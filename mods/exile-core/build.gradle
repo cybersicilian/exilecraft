@@ -59,6 +59,7 @@ neoForge {
                 withIntegratedFarming: ['create', 'create_dragons_plus', 'create_integrated_farming'],
                 withIncubation: ['incubation', 'blueprint'],
                 withBrewin: ['brewinandchewin', 'farmersdelight', 'greenhouseconfig', 'greenhouseconfig_toml'],
+                withKaleidoscope: ['kaleidoscopecookery'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
@@ -205,6 +206,9 @@ dependencies {
         localRuntime 'maven.modrinth:hIu9KJTT:MbcR48Ou'
         localRuntime 'maven.modrinth:R2OftAxM:XTVZDOol'
     }
+    // Pack-pinned Kaleidoscope Cookery 1.7.0 (Modrinth v17FatAc, version COtTVhOl), as pack/mods/kaleidoscope-cookery.pw.toml:
+    // in the dev run only with -PwithKaleidoscope (runs StationLoadsGameTest's stockpot case, #2820). Reached by name.
+    if (project.hasProperty('withKaleidoscope')) localRuntime 'maven.modrinth:v17FatAc:COtTVhOl'
     // Other pack mods this one integrates with go here, e.g. compileOnly for an API, localRuntime to test with it.
     // The nuclear port (mods/hbm-ntm, LGPL-3.0-only): Core answers its ContaminationSink (#2524). Soft: only compat/hbm
     // names its classes, behind ModList.isLoaded("hbm"); the dependency runs Core -> port only (plan § 3, point 4).

@@ -9709,3 +9709,10 @@ Agent defaults, 2026-12-08 (follow-up of #2813).
 - **Neutron sources stay out of the burnup tag**: they sit at the fission-products rate already.
 - **A state nobody registered weighs nothing**, so the row sleeps without the port.
 - **BREED_DOSE (5e7) stays** until play shows bred fuel flooding Act 8; the 2(4-k)/k ratio is the yardstick to retune by.
+
+## Keg loads on the item and through pipes (#2820)
+
+- **A broken keg keeps its drink's loads on its item.** `KegLoadsMixin` adds the tank's `exile_tank_loads` to `writeDrink`, the one tag Brewin' and Chewin's `copy_drink` loot function (block entity data) and the picked block (custom data) both write; the placed keg reads it back through the `loadAdditional` hook it already had. No new item component: the drink's loads ride with the drink.
+- **Fluid moved through the tank capability is clean fluid.** A pipe or `FluidUtil` fill outside a pour or a ferment pools with the servings as clean ones (`TankLoads.piped`, rounded up per metal as every pool is), so watering beer down dilutes it and never launders it to zero; a drain leaves each remaining serving's share as it was; a tank run dry, or now holding another fluid, forgets its loads. Seen through the tank's own change callback (the `Runnable` the keg hands `createKegTank`, wrapped to run before the mod's auto-pour), with the keg's own ferment and pour counted out by a busy depth so they keep their own accounting.
+- **Fluid piped out leaves its loads behind** (open: a follow-up). FluidStacks carry no load, so beer piped into another tank arrives clean. Closing it means loads on the FluidStack itself; out of scope here.
+- **Station GameTests read optional mods by name.** `KegLoadsGameTest` (keg, `-PwithBrewin`) and `StationLoadsGameTest` (furnace and campfire always; drying rack `-PwithTwilight`; stockpot `-PwithKaleidoscope`, a new flag, by reflection as the Farmer's Delight pot case does) pass with a log when their mod is absent. The item-ferment case picks the first fermenting recipe at room temperature (3) with a food result, read through the recipe's own codec (`KegBrews.temperature`), so it follows the pack's recipes.

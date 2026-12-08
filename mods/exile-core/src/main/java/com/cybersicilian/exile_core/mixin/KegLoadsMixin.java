@@ -35,7 +35,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * servings ({@link TankLoads}, saved with the keg), and every drink {@code fluidExtract} pours (by hand, at the tap,
  * or a worker's cup, {@code KegWork}) is stamped with one serving's loads before the keg compares it with its output
  * slot. Drinks poured back in pool with the tank. Only vanilla and NeoForge types are named; Pseudo and
- * {@code require = 0}: skipped without the mod.
+ * {@code require = 0}: skipped without the mod. A keg broken while it holds a drink keeps the loads on its item
+ * ({@code writeDrink}, which the mod's {@code copy_drink} loot function and the picked block both write, and which the
+ * placed keg reads back through {@code loadAdditional}); fluid a pipe or {@code FluidUtil} moves through the keg's tank
+ * capability outside a pour or a ferment pools as clean servings or, run dry, resets the loads
+ * ({@link TankLoads#piped}, the tank's change callback, #2820).
  */
 @Pseudo
 @Mixin(targets = "umpaz.brewinandchewin.common.block.entity.KegBlockEntity")
@@ -51,6 +55,12 @@ abstract class KegLoadsMixin extends BlockEntity {
     private int exile$outBefore = -1;
     @Unique
     private boolean exile$brewedFluid;
+    /** Depth of the keg's own moves (a ferment, a pour), whose tank changes they account for themselves. */
+    @Unique
+    private int exile$busy;
+    /** The tank's mB as last seen, to tell what a pipe moved (#2820). */
+    @Unique
+    private int exile$lastMb;
 
     private KegLoadsMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
 
@@ -60,6 +70,7 @@ abstract class KegLoadsMixin extends BlockEntity {
 
     @Inject(method = "processFermenting", at = @At("HEAD"), require = 0)
     private void exile$batchStarts(CallbackInfoReturnable<Boolean> cir) {
+        exile$busy++;
         exile$taint = Toxins.Load.NONE;
         exile$load = 0;
         exile$outBefore = -1;
@@ -95,7 +106,10 @@ abstract class KegLoadsMixin extends BlockEntity {
 
     @Inject(method = "processFermenting", at = @At("RETURN"), require = 0)
     private void exile$batchDone(CallbackInfoReturnable<Boolean> cir) {
-        if (!cir.getReturnValueZ() || level == null || level.isClientSide()) return;
+        exile$busy = Math.max(0, exile$busy - 1);
+        if (level == null || level.isClientSide()) return;
+        exile$lastMb = TankLoads.tank(level, worldPosition).getAmount();
+        if (!cir.getReturnValueZ()) return;
         if (exile$outBefore >= 0) {
             ItemStack out = getDroppableInventory().get(5);
             int made = out.getCount() - exile$outBefore;
@@ -111,6 +125,7 @@ abstract class KegLoadsMixin extends BlockEntity {
     private void exile$beforePour(ItemStack slotIn, int max, boolean inGui, boolean creative,
                                   CallbackInfoReturnable<List<ItemStack>> cir,
                                   @Share("tank") LocalRef<FluidStack> tank, @Share("in") LocalRef<ItemStack> in) {
+        exile$busy++;
         if (level == null || level.isClientSide()) return;
         tank.set(TankLoads.tank(level, worldPosition).copy());
         in.set(slotIn.copy());
@@ -129,8 +144,10 @@ abstract class KegLoadsMixin extends BlockEntity {
     private void exile$afterPour(ItemStack slotIn, int max, boolean inGui, boolean creative,
                                  CallbackInfoReturnable<List<ItemStack>> cir,
                                  @Share("tank") LocalRef<FluidStack> tank, @Share("in") LocalRef<ItemStack> in) {
+        exile$busy = Math.max(0, exile$busy - 1);
         if (level == null || level.isClientSide() || tank.get() == null || in.get() == null) return;
         FluidStack now = TankLoads.tank(level, worldPosition);
+        exile$lastMb = now.getAmount();
         if (now.isEmpty()) {
             exile$tank.reset();
             return;
@@ -148,5 +165,33 @@ abstract class KegLoadsMixin extends BlockEntity {
     @Inject(method = "loadAdditional", at = @At("RETURN"), require = 0)
     private void exile$loadLoads(CompoundTag tag, HolderLookup.Provider provider, CallbackInfo ci) {
         exile$tank.load(tag);
+        // the tank as NeoForge's FluidTank saved it, under the keg's "FluidTank" (no level yet while a chunk loads)
+        exile$lastMb = FluidStack.parseOptional(provider, tag.getCompound("FluidTank").getCompound("Fluid")).getAmount();
+    }
+
+    /** The drink a broken (or picked) keg keeps on its item carries its servings' loads (#2820). */
+    @Inject(method = "writeDrink", at = @At("RETURN"), require = 0)
+    private void exile$drinkKeepsLoads(CompoundTag tag, HolderLookup.Provider provider,
+                                       CallbackInfoReturnable<CompoundTag> cir) {
+        exile$tank.save(cir.getReturnValue());
+    }
+
+    /** The tank's change callback runs {@link #exile$tankChanged} first, then the mod's own (its auto-pour). */
+    @ModifyArg(method = "createFluidTank", index = 1, require = 0, at = @At(value = "INVOKE",
+            target = "Lumpaz/brewinandchewin/platform/BnCPlatformHelper;createKegTank(JLjava/lang/Runnable;)Lumpaz/brewinandchewin/common/container/AbstractedFluidTank;"))
+    private Runnable exile$watchTank(Runnable onChanged) {
+        return () -> {
+            exile$tankChanged();
+            onChanged.run();
+        };
+    }
+
+    /** Fluid moved through the capability, not by a pour or a ferment: pool it as clean servings or reset (#2820). */
+    @Unique
+    private void exile$tankChanged() {
+        if (exile$busy > 0 || level == null || level.isClientSide()) return;
+        FluidStack now = TankLoads.tank(level, worldPosition);
+        exile$tank.piped(now, exile$lastMb);
+        exile$lastMb = now.getAmount();
     }
 }
