@@ -62,6 +62,8 @@ face different ways. `FactoryLayout` has no Minecraft types.
 
 Boot tests are paused (#632); #712 is the check-list for that boot: the
 doorway's turn, ports with Create, Oritech and AE2, the storage bus on the controller, venting, nesting, rebuild.
+The Lens tour `portals` (`mods/exile-lens/tours/portals.json`) ends with `factory-*` stops: a south-facing hall
+built at x=400, shot into its doorway, and the room (plot 0) shot from inside, looking back out through its door.
 
 ## Design calls
 
