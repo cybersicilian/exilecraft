@@ -298,6 +298,7 @@ final class WorksPage {
                 LedgerPlaces.Place best = null;
                 long bestD = (long) PLACE_NEAR * PLACE_NEAR;
                 for (LedgerPlaces.Place p : known) {
+                    if (!p.isIn(Level.OVERWORLD)) continue;   // another dimension's x and z (#2760)
                     long dx = p.x() - x, dz = p.z() - z, d = dx * dx + dz * dz;
                     if (d <= bestD) {
                         bestD = d;

@@ -14,6 +14,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,6 +23,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -30,11 +32,15 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Walking into a landmark (ours, or another mod's structure on the adopted list) for the first time rings a low
  * bell, and records it on the player
- * (persistent data "exile_wilderness:landmarks": origin -> {name, kind, x, y, z, below?}), which is what the map and the
- * Ledger read to mark discovered places.
+ * (persistent data "exile_wilderness:landmarks": origin -> {name, kind, x, y, z, below?, dim?}), which is what the map and the
+ * Ledger read to mark discovered places. {@value #DIM} is the dimension a place lies in, written only out of the
+ * overworld (#2760): its x, y and z are that dimension's own (the Undergarden's at 1:4 under the globe), so a reader
+ * compares a record only with places in the same dimension ({@link #in}).
  */
 public final class LandmarkDiscovery {
     public static final String KEY = "exile_wilderness:landmarks";
+    /** A record's dimension id; absent in the overworld (#2760). */
+    public static final String DIM = "dim";
 
     private LandmarkDiscovery() {
     }
@@ -132,6 +138,9 @@ public final class LandmarkDiscovery {
             entry.putInt("below", below);
         }
         entry.putLong("day", player.level().getDayTime() / 24000L);
+        if (player.level().dimension() != Level.OVERWORLD) {
+            entry.putString(DIM, player.level().dimension().location().toString());
+        }
         all.put(key, entry);
         player.getPersistentData().put(KEY, all);
     }
@@ -166,6 +175,20 @@ public final class LandmarkDiscovery {
                 .or(() -> g.regionNow(at.getX(), at.getZ()).map(Region::title)).orElse(null);
     }
 
+    /** Whether a record (of places or landmarks) lies in this dimension: one with no {@value #DIM} lies in the overworld. */
+    public static boolean in(CompoundTag entry, ResourceKey<Level> level) {
+        return entry.contains(DIM) ? entry.getString(DIM).equals(level.location().toString()) : level == Level.OVERWORLD;
+    }
+
+    /**
+     * A village's key in the record and the server's firsts: {@code village@<chunk>} in the overworld, as it always was,
+     * and {@code village@<dimension>@<chunk>} elsewhere, so an Undergarden town never takes the key of an overworld
+     * village in the same chunk of its own map (#2760).
+     */
+    public static String villageKey(ResourceKey<Level> level, ChunkPos start) {
+        return level == Level.OVERWORLD ? "village@" + start.toLong() : "village@" + level.location() + "@" + start.toLong();
+    }
+
     /** The key of the found landmark or village the player stands in, innermost first, or null. */
     public static String keyHere(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
@@ -189,7 +212,7 @@ public final class LandmarkDiscovery {
             }
         }
         StructureStart village = level.structureManager().getStructureWithPieceAt(pos, StructureTags.VILLAGE);
-        String key = village.isValid() ? "village@" + village.getChunkPos().toLong() : null;
+        String key = village.isValid() ? villageKey(level.dimension(), village.getChunkPos()) : null;
         return key != null && all.contains(key) ? key : null;
     }
 

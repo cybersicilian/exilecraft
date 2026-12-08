@@ -186,8 +186,14 @@ Three things, each built from what towns already have:
   draw a cave mouth for it, lead its line with the depth figure and say "54 blocks below the ground" on hover; its
   beam stands at the mouth. The Town Ledger desk adds "Below ground: 54 blocks down. Way in at x, z" (Commons
   `SettlementData.Town.gate()` and `below()`, through `RoadWorks.gate`). Undergarden towns have no mouth: they are
-  marked at their hall with no depth figure (the whole layer is below ground), and joining the overworld-only Places
-  and map is a follow-up.
+  marked at their hall with no depth figure (the whole layer is below ground). *As built (2026-12-08, #2760,
+  uncompiled):* the Undergarden settlements are in `#minecraft:village`, and discovery, the map's lettering, the
+  compass marks and the Ledger's Places work per dimension: a record out of the overworld carries `dim` (absent means
+  the overworld) and its own x and z, a village's key there is `village@<dim>@<chunk>`. Where the level has no
+  geography a town takes the name its town took and is marked at its hall, through Core's `world/Towns` (answered by
+  Commons' `SettlementData.townAt`), once it is founded. An Undergarden map letters only the Undergarden's finds; the
+  Ledger lists it "in the Undergarden", with its way and beam only while you are there, and its sketch map draws the
+  dimension you stand in.
 
 ## Phases
 

@@ -8,13 +8,15 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The Places page reads Exile Wilderness' landmark and land records by their keys alone (#348): buildings and land
- * together, newest first, the same through the page packet, and each new discovery noted once (none for the places already known when the Ledger first looks).
+ * together, newest first, the same through the page packet, and each new discovery noted once (none for the places already known when the Ledger first looks);
+ * each keeps the dimension it lies in (#2760).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -54,7 +56,22 @@ public final class LedgerPlacesGameTest {
             helper.fail("A newly discovered place should be noted in the Ledger");
             return;
         }
-        if (LedgerPlaces.watch(player)) helper.fail("A place should be noted only once");
+        if (LedgerPlaces.watch(player)) {
+            helper.fail("A place should be noted only once");
+            return;
+        }
+        // A place below keeps its dimension (#2760): the record's "dim", through the page packet; none means the overworld.
+        put(player, LedgerPlaces.KEY, "village@undergarden:undergarden@1", "Deephollow", "village", 12);
+        player.getPersistentData().getCompound(LedgerPlaces.KEY).getCompound("village@undergarden:undergarden@1")
+                .putString(LedgerPlaces.DIM, "undergarden:undergarden");
+        List<LedgerPlaces.Place> now = LedgerPlaces.of(player);
+        LedgerPlaces.Place below = now.get(0);
+        if (!below.name().equals("Deephollow") || below.isIn(Level.OVERWORLD)
+                || !below.level().location().toString().equals("undergarden:undergarden") || !now.get(1).isIn(Level.OVERWORLD)) {
+            helper.fail("A place should keep its dimension, the overworld when it names none, got " + now);
+            return;
+        }
+        if (!LedgerPlaces.read(LedgerPlaces.write(player)).equals(now)) helper.fail("The page packet should carry each place's dimension");
         else helper.succeed();
     }
 

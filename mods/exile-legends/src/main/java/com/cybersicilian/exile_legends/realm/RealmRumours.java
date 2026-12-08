@@ -82,6 +82,9 @@ public final class RealmRumours {
         pin.putInt("y", e.y());
         pin.putInt("z", e.z());
         pin.putLong("day", player.level().getDayTime() / 24_000L);
+        if (player.level().dimension() != net.minecraft.world.level.Level.OVERWORLD) { // heard in this dimension, its x and z (#2760)
+            pin.putString(LedgerPlaces.DIM, player.level().dimension().location().toString());
+        }
         places.put(key(e), pin);
         player.getPersistentData().put(LedgerPlaces.KEY, places);
     }

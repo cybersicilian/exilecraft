@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.places;
 
 import com.cybersicilian.exile_core.house.Buildings;
 import com.cybersicilian.exile_core.scene.Scenes;
+import com.cybersicilian.exile_core.world.Towns;
 import com.cybersicilian.exile_core.world.structure.WayIn;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
@@ -28,6 +29,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.StructureTags;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -42,7 +44,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * bell (#518); the compass bar's location tag (a {@link PlaceSync} sent whenever the place or the nearby marks change)
  * always says where you are, the building and its owner first ({@link Buildings}), then a landmark or village, then a landform, then the region, or
  * the privileged place that stands for it ({@link PrivilegedPlaces}: the Grove of Einhar). A village is named from
- * the place it stands and recorded with the landmarks, so the map marks villages too.
+ * the place it stands and recorded with the landmarks, so the map marks villages too. Out of the overworld (no
+ * geography) villages, landmarks and the compass marks still work, per dimension (#2760): a town there (the
+ * Undergarden's) takes the name its town took and is marked at its hall ({@link Towns}).
  */
 public final class PlaceDiscovery {
     public static final String KEY = "exile_wilderness:places";
@@ -75,8 +79,15 @@ public final class PlaceDiscovery {
         Geography g = Places.of(player.serverLevel());
         Here was = HERE.getOrDefault(player.getUUID(), new Here(null, null, 0, null, null, null, PlaceSync.EMPTY));
         if (g == null) {
-            PlaceSync.Building building = building(player); // out of the overworld the rest of the tag and the marks go
-            PlaceSync sync = building.none() ? PlaceSync.EMPTY : new PlaceSync(building, "", "", "", "", List.of());
+            // Out of the overworld: no regions, waters or lands, but its villages and landmarks, and their marks (#2760).
+            village(player, null, player.blockPosition());
+            String innerKey = LandmarkDiscovery.keyHere(player);
+            String inner = LandmarkDiscovery.nameHere(player, innerKey);
+            String by = innerKey == null ? null : Discoveries.firstBy(player.server, innerKey);
+            PlaceSync.Building building = building(player);
+            List<PlaceSync.Mark> marks = marks(player, player.blockPosition());
+            PlaceSync sync = building.none() && inner == null && marks.isEmpty() ? PlaceSync.EMPTY
+                    : new PlaceSync(building, inner == null ? "" : inner, "", "", by == null ? "" : by, marks);
             if (!sync.equals(was.sent())) {
                 PacketDistributor.sendToPlayer(player, sync);
                 HERE.put(player.getUUID(), new Here(null, null, 0, null, null, null, sync));
@@ -236,7 +247,7 @@ public final class PlaceDiscovery {
         return g.regionNow(site.x(), site.z()).map(r -> g.siteName(site.kind(), site.x(), site.z(), r)).orElse(null);
     }
 
-    /** The compass bar's marks: discovered villages and landmarks within range, nearest first, and the Foundry. */
+    /** The compass bar's marks: discovered villages and landmarks in this dimension within range, nearest first, and in the overworld the Foundry. */
     private static List<PlaceSync.Mark> marks(ServerPlayer player, BlockPos pos) {
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         List<PlaceSync.Mark> out = new ArrayList<>();
@@ -244,6 +255,9 @@ public final class PlaceDiscovery {
         double range = MARK_RANGE * (1 + com.cybersicilian.exile_core.skills.ExileSkills.bonus(player, "navigation.distance_found_places"));
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
+            if (!LandmarkDiscovery.in(e, player.level().dimension())) {
+                continue; // another dimension's place, in that dimension's own x and z (#2760)
+            }
             int x = e.getInt("x");
             int z = e.getInt("z");
             if (Math.abs(x - pos.getX()) <= range && Math.abs(z - pos.getZ()) <= range) {
@@ -253,7 +267,9 @@ public final class PlaceDiscovery {
         out.sort(Comparator.comparingLong(m -> (long) (m.x() - pos.getX()) * (m.x() - pos.getX())
                 + (long) (m.z() - pos.getZ()) * (m.z() - pos.getZ())));
         List<PlaceSync.Mark> marks = new ArrayList<>(out.subList(0, Math.min(MARK_MAX, out.size())));
-        marks.add(new PlaceSync.Mark("foundry", 0, 0)); // the Sunken Foundry, which everything points toward
+        if (player.level().dimension() == Level.OVERWORLD) {
+            marks.add(new PlaceSync.Mark("foundry", 0, 0)); // the Sunken Foundry, which everything points toward
+        }
         return List.copyOf(marks);
     }
 
@@ -293,26 +309,39 @@ public final class PlaceDiscovery {
         return slash < 0 ? kind : kind.substring(0, slash);
     }
 
-    /** A vanilla village: named once from its site, off the server thread, then announced like a landmark. */
+    /**
+     * A village ({@code #minecraft:village}, in any dimension): named once, then announced like a landmark. Where the
+     * level has a geography (the overworld), from its site, off the server thread; where it has none (the
+     * Undergarden), by the name its town took, marked at the town's hall ({@link Towns}, #2760), and not until the town
+     * is founded (a settlement refused as a town stands empty and unrecorded).
+     */
     private static void village(ServerPlayer player, Geography g, BlockPos pos) {
         ServerLevel level = player.serverLevel();
         StructureStart start = level.structureManager().getStructureWithPieceAt(pos, StructureTags.VILLAGE);
         if (!start.isValid()) {
             return;
         }
-        String key = "village@" + start.getChunkPos().toLong();
+        String key = LandmarkDiscovery.villageKey(level.dimension(), start.getChunkPos());
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         if (all.contains(key)) {
             return;
         }
         BlockPos at = start.getChunkPos().getMiddleBlockPosition(pos.getY());
-        // The same names a town founded here takes (Places.settlementNames), worked out once off the server thread.
-        List<String> names = g.settlementNamesNow(at.getX(), at.getZ());
-        String name = names.isEmpty() ? null : names.get(0);
-        if (name == null) {
-            return; // still working it out; the next check announces it
+        String name;
+        if (g != null) {
+            // The same names a town founded here takes (Places.settlementNames), worked out once off the server thread.
+            List<String> names = g.settlementNamesNow(at.getX(), at.getZ());
+            name = names.isEmpty() ? null : names.get(0);
+        } else {
+            Optional<Towns.Town> town = Towns.at(level, at).or(() -> Towns.at(level, pos));
+            name = town.map(Towns.Town::name).orElse(null);
+            at = town.map(Towns.Town::hall).orElse(at);
         }
-        // A town below the ground is marked at its way in, with how far down it lies (#2753, Core's WayIn).
+        if (name == null) {
+            return; // still working it out (or not founded yet); the next check announces it
+        }
+        // A town below the ground is marked at its way in, with how far down it lies (#2753, Core's WayIn); one with no
+        // way in (an Undergarden town, under the layer's own roof) where it stands, with no depth.
         Optional<WayIn.Entry> way = WayIn.of(start);
         BlockPos mark = way.map(WayIn.Entry::gate).orElse(at);
         LandmarkDiscovery.record(player, all, key, name, "village", mark, way.map(WayIn.Entry::below).orElse(0));

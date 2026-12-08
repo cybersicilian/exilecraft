@@ -22,6 +22,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
@@ -31,7 +32,10 @@ import net.minecraft.world.level.Level;
  * around a red cross where you stand, with a compass and a scale; on the right the gazetteer, newest first on ruled
  * paper, each place's mark in the margin, its name and which way it lies, then its kind, region and the day it was
  * found. The search and filters narrow both. Hovering a place on either page rings it on the map; clicking it stands
- * the Works beam on it (#2553), a gilt column for you alone, and clicking again puts it out.
+ * the Works beam on it (#2553), a gilt column for you alone, and clicking again puts it out. Places lie in their own
+ * dimensions (#2760): one out of the overworld says which ("in the Undergarden") where no region holds it, its way and
+ * beam show only while you are in it, and the sketch map draws the places of the dimension you stand in (the
+ * overworld's when none lies there), each in that dimension's own x and z.
  */
 final class PlacesPage {
     private static final int LINE = 10, PLACE = 2 * LINE, MARGIN = 13, MAP_PAD = 10, LEAST_RANGE = 48, MAP_SPOT = 7;
@@ -87,7 +91,8 @@ final class PlacesPage {
                 new Filter<>("kind", "building", Items.BRICKS, tr("places.building"), p -> !land(p.kind()))), c.hot());
         List<Place> kept = search.kept();
         Place lit = gazetteer(c, kept);
-        map(c, kept, lit, c.lx(), y + 4, w(), c.bottom() - y - 4);
+        ResourceKey<Level> shown = shown(kept);
+        map(c, kept.stream().filter(p -> p.isIn(shown)).toList(), shown, lit, c.lx(), y + 4, w(), c.bottom() - y - 4);
     }
 
     // ---- The gazetteer -------------------------------------------------------------------------------------------
@@ -116,7 +121,8 @@ final class PlacesPage {
             c.right(way, x + w(), y + 1, FADED);
             String name = c.font().plainSubstrByWidth(p.name(), w() - MARGIN - wayW - 4);
             c.text(Component.literal(name), x + MARGIN, y + 1, over ? RED_INK : INK);
-            String line = depth(p) + (p.in().isEmpty() ? tr("place_line", kind(p.kind()), found(p)) : tr("place_line_in", kind(p.kind()), p.in(), found(p))).getString();
+            Component in = in(p);
+            String line = depth(p) + (in == null ? tr("place_line", kind(p.kind()), found(p)) : tr("place_line_in", kind(p.kind()), in, found(p))).getString();
             c.text(Component.literal(c.font().plainSubstrByWidth(line, w() - MARGIN - 4)), x + MARGIN + 4, y + LINE + 1, FADED);
             c.hot().add(x, y, w(), PLACE - 1, () -> WorksBeam.toggle(at(p)), tip(p, marked));
             y += PLACE;
@@ -127,11 +133,19 @@ final class PlacesPage {
     /** The day a place was found, "3rd of Thaw". */
     private static Component found(Place p) { return DiaryPage.date(CalendarSync.clientDated(p.day())); }
 
+    /** What a place lies in: its region, else (out of the overworld) its dimension ("the Undergarden"); null for neither. */
+    @Nullable
+    private static Component in(Place p) {
+        if (!p.in().isEmpty()) return Component.literal(p.in());
+        return p.isIn(Level.OVERWORLD) ? null : GeoText.dimension(p.dim());
+    }
+
     private static List<Component> tip(Place p, boolean marked) {
         List<Component> tip = new ArrayList<>(List.of(Component.literal(p.name()), kind(p.kind()).copy().withStyle(ChatFormatting.GRAY)));
-        if (!p.in().isEmpty()) tip.add(tr("place_in", p.in()).copy().withStyle(ChatFormatting.GRAY));
+        Component in = in(p);
+        if (in != null) tip.add(tr("place_in", in).copy().withStyle(ChatFormatting.GRAY));
         if (p.below() > 0) tip.add(tr("place_below", num(p.below())).copy().withStyle(ChatFormatting.GRAY));
-        tip.add(tr("place_at", GeoText.clientPlace(Level.OVERWORLD.location(), p.x(), p.y(), p.z())).copy().withStyle(ChatFormatting.GRAY));
+        tip.add(tr("place_at", GeoText.clientPlace(p.dim(), p.x(), p.y(), p.z())).copy().withStyle(ChatFormatting.GRAY));
         tip.add(tr(marked ? "places.unmark" : "places.mark"));
         return tip;
     }
@@ -139,21 +153,30 @@ final class PlacesPage {
     /** A place below the ground leads its line with its depth, a figure under a down arrow ("↓54 "); "" on the ground. */
     private static String depth(Place p) { return p.below() > 0 ? "\u2193" + p.below() + " " : ""; }
 
-    /** Where a place's beam stands (a place below the ground: its way in): places are in the overworld. */
-    private static GlobalPos at(Place p) { return GlobalPos.of(Level.OVERWORLD, new BlockPos(p.x(), p.y(), p.z())); }
+    /** Where a place's beam stands (a place below the ground: its way in), in the place's own dimension. */
+    private static GlobalPos at(Place p) { return GlobalPos.of(p.level(), new BlockPos(p.x(), p.y(), p.z())); }
 
     // ---- The sketch map ------------------------------------------------------------------------------------------
 
+    /** The dimension the sketch map draws: the one you stand in when a kept place lies there, else the overworld. */
+    private static ResourceKey<Level> shown(List<Place> kept) {
+        var player = Minecraft.getInstance().player;
+        if (player == null) return Level.OVERWORLD;
+        ResourceKey<Level> here = player.level().dimension();
+        return kept.stream().anyMatch(p -> p.isIn(here)) ? here : Level.OVERWORLD;
+    }
+
     /**
-     * The places sketched in a pen frame, centred where you stand (on the places themselves when you are out of the
-     * overworld), at the scale that fits the farthest of them; north is up. Names are lettered where they find room,
+     * The places of one dimension sketched in a pen frame, centred where you stand (on the places themselves when you
+     * are not in that dimension), at the scale that fits the farthest of them; north is up. Names are lettered where they find room,
      * newest first; the place lit on the gazetteer is ringed in red and always named.
      */
-    private void map(LedgerCtx c, List<Place> kept, @Nullable Place lit, int x, int y, int w, int h) {
+    private void map(LedgerCtx c, List<Place> kept, ResourceKey<Level> shown, @Nullable Place lit, int x, int y, int w, int h) {
         if (h < 40) return;
         LedgerInk.outline(c.g(), x, y, w, h, FADED);
         var player = Minecraft.getInstance().player;
-        boolean here = player != null && player.level().dimension() == Level.OVERWORLD;
+        boolean here = player != null && player.level().dimension() == shown;
+        if (lit != null && !lit.isIn(shown)) lit = null;   // lit on the gazetteer, but drawn on another dimension's map
         double cx, cz;
         if (here) {
             cx = player.getX();
@@ -249,10 +272,10 @@ final class PlacesPage {
         return Component.translatableWithFallback("exile_core.ledger.place_kind." + path, plain);
     }
 
-    /** Which way and how far a place lies from the reader, or "here"; places are in the overworld. */
+    /** Which way and how far a place lies from the reader, or "here"; "another dimension" while the reader is not in its own. */
     private static Component where(Place p) {
         var player = Minecraft.getInstance().player;
-        if (player == null || player.level().dimension() != Level.OVERWORLD) return tr("place_far");
+        if (player == null || !p.isIn(player.level().dimension())) return tr("place_far");
         return way(p.x() - player.getX(), p.z() - player.getZ());
     }
 

@@ -8547,3 +8547,24 @@ Defaults for the first slice of the HBM's Nuclear Tech port (`mods/hbm-ntm`, mod
 6. **Bunks:** any town building with a free bed, no tavern needed, 3 days for 12 copper, through the inns' lettings.
 7. **Freed Runehands** settle one by one into cavern towns with a free bedroom: Migration's pick, else the nearest.
    Same dimension only. Thanok's uprising (#2267) calls `Resettle.freed`.
+
+## Places below: Undergarden towns found and marked (2026-12-08, agent defaults, docs/cavern-towns.md § Ties, #2760)
+
+1. **Per dimension, not an Undergarden special case.** A place record (Wilderness's landmarks and places, Core's
+   homes, Legends' rumour pins) out of the overworld carries `dim`, the dimension id, and that dimension's own x and z;
+   no `dim` means the overworld, so every old record reads as before. Readers compare a record only with places in the
+   same dimension: the compass marks, a map's lettering, the Ledger's way and beam, the gazetteer's towns. Nothing is
+   converted between layers (the Undergarden's 1:4 is its own disc, `docs/globe.md`).
+2. **Undergarden towns are villages.** The three `settlement_undergarden_*` structures join `#minecraft:village`, so
+   the one village discovery finds them. A village's key out of the overworld is `village@<dim>@<chunk>`, so it never
+   takes an overworld village's key in the same chunk; overworld keys are unchanged.
+3. **Named by their town, marked at the hall.** Where the level has no geography to name a settlement, it takes the
+   name its town really took, at the town's hall, through Core's `world/Towns` (Commons answers from
+   `SettlementData.townAt`). It is recorded once the town is founded; a settlement refused as a town stands empty and
+   unrecorded. No depth figure (the #2753 default: the whole layer is below ground). Overworld naming is unchanged.
+4. **Discovery runs out of the overworld too.** Villages and landmarks there are found, the location tag names the
+   one you stand in, and the compass bar marks that dimension's finds (the Foundry mark stays an overworld one).
+5. **The Ledger.** A place out of the overworld with no region reads "in the Undergarden" (its dimension's name); its
+   direction reads "another dimension" and its beam stands only while you are in it. The sketch map draws the places of
+   the dimension you stand in, or the overworld's when none of them lie there.
+6. **Maps.** A map of any dimension letters the finds made in that dimension; only overworld maps get the geography.

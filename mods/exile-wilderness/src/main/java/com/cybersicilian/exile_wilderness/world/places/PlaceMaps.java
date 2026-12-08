@@ -20,6 +20,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,7 +42,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * lands, peaks, rivers and lakes, and privileged places such as the Grove of Einhar) and the villages and landmarks
  * you have found on it. A name goes on only once the map has been drawn where it stands, so a map is lettered as it
  * fills in. The labels are map decorations (drawn by
- * {@code client.MapLabels}); vanilla doesn't save those, so they are put back whenever the map is held again.
+ * {@code client.MapLabels}); vanilla doesn't save those, so they are put back whenever the map is held again. A map of
+ * another dimension (the Undergarden's) has no geography to letter, only the finds made in that dimension, in its own
+ * x and z (#2760): an Undergarden town at its hall.
  */
 public final class PlaceMaps {
     public static final DeferredRegister<MapDecorationType> TYPES = DeferredRegister.create(Registries.MAP_DECORATION_TYPE, ExileWilderness.MODID);
@@ -92,16 +95,12 @@ public final class PlaceMaps {
         if (player.tickCount % 40 != 25) {
             return;
         }
-        Geography g = Places.of(player.server.overworld());
-        if (g == null) {
-            return;
-        }
         for (InteractionHand hand : InteractionHand.values()) {
             ItemStack stack = player.getItemInHand(hand);
             MapId id = stack.is(Items.FILLED_MAP) ? stack.get(DataComponents.MAP_ID) : null;
             MapItemSavedData data = id == null ? null : MapItem.getSavedData(id, player.level());
-            if (data != null && data.dimension.equals(Level.OVERWORLD)) {
-                letter(player, g, id, data);
+            if (data != null) {
+                letter(player, id, data);
             }
         }
     }
@@ -136,22 +135,19 @@ public final class PlaceMaps {
         return Math.abs(player.getX() - data.centerX) <= reach && Math.abs(player.getZ() - data.centerZ) <= reach;
     }
 
-    /** Letters one map (the atlas's maps come here too): its geography once worked out, and the holder's finds. */
+    /**
+     * Letters one map (the atlas's maps come here too): an overworld map's geography once worked out, and the holder's
+     * finds in the map's own dimension (#2760).
+     */
     public static void letter(ServerPlayer player, MapId id, MapItemSavedData data) {
-        Geography g = Places.of(player.server.overworld());
-        if (g != null && data.dimension.equals(Level.OVERWORLD)) {
-            letter(player, g, id, data);
-        }
-    }
-
-    private static void letter(ServerPlayer player, Geography g, MapId id, MapItemSavedData data) {
+        Geography g = data.dimension.equals(Level.OVERWORLD) ? Places.of(player.server.overworld()) : null;
         int size = 128 << data.scale;
         int cx = data.centerX;
         int cz = data.centerZ;
         if (GEOGRAPHY.size() > 512) {
             GEOGRAPHY.clear();
         }
-        List<Placed> geo = GEOGRAPHY.computeIfAbsent(id.id() + "@" + cx + "," + cz + "," + data.scale,
+        List<Placed> geo = g == null ? List.of() : GEOGRAPHY.computeIfAbsent(id.id() + "@" + cx + "," + cz + "," + data.scale,
                 k -> CompletableFuture.supplyAsync(() -> geography(g, cx, cz, size), Places.work())
                         .exceptionally(t -> {
                             ExileWilderness.LOGGER.warn("Places: couldn't letter map {}", id.id(), t);
@@ -162,7 +158,7 @@ public final class PlaceMaps {
         }
         List<Placed> all = new ArrayList<>(geo);
         if (Survey.layers(player).contains(Layer.STRUCTURES)) { // the sites wait for the sextant
-            all.addAll(found(player, cx, cz, size));
+            all.addAll(found(player, data.dimension, cx, cz, size));
         }
         ServerLevel level = player.serverLevel();
         for (Placed p : all) {
@@ -234,12 +230,15 @@ public final class PlaceMaps {
         return out;
     }
 
-    /** The villages, landmarks and named landforms this player has found on the map. */
-    private static List<Placed> found(ServerPlayer player, int cx, int cz, int size) {
+    /** The villages, landmarks and named landforms this player has found on the map, in the map's dimension. */
+    static List<Placed> found(ServerPlayer player, ResourceKey<Level> dimension, int cx, int cz, int size) {
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         List<Placed> out = new ArrayList<>();
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
+            if (!LandmarkDiscovery.in(e, dimension)) {
+                continue;
+            }
             Label l = !"village".equals(e.getString("kind")) ? Label.LANDMARK : e.getInt("below") > 0 ? Label.CAVERN : Label.VILLAGE;
             add(out, key, l, e, cx, cz, size);
         }
@@ -247,7 +246,7 @@ public final class PlaceMaps {
         CompoundTag land = player.getPersistentData().getCompound(PlaceDiscovery.KEY);
         for (String key : land.getAllKeys()) {
             CompoundTag e = land.getCompound(key);
-            if (e.getString("kind").startsWith("site/")) {
+            if (e.getString("kind").startsWith("site/") && LandmarkDiscovery.in(e, dimension)) {
                 add(out, key, Label.SITE, e, cx, cz, size);
             }
         }

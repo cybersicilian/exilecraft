@@ -129,6 +129,8 @@ public final class Homes {
         entry.putInt("y", p.serverLevel().getSeaLevel());
         entry.putInt("z", place.z());
         entry.putLong("day", p.level().getDayTime() / 24000L);
+        // The record's dimension, absent in the overworld (#2760): a home below is drawn on that dimension's maps.
+        if (!place.dimension().equals(Level.OVERWORLD.location().toString())) entry.putString("dim", place.dimension());
         all.put(MARK, entry);
         p.getPersistentData().put(RECORD, all);
     }
