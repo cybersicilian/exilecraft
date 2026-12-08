@@ -1,0 +1,127 @@
+package com.cybersicilian.exile_core.contamination;
+
+import com.cybersicilian.exile.rules.world.Contamination;
+import com.cybersicilian.exile.rules.world.Contamination.Kind;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.world.weather.Sky;
+import java.util.function.ToLongFunction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/**
+ * The live land contamination (#2524, docs/plans/hbm-port.md § 2.2): reads and writes {@link ContaminationData} on
+ * the clock, and the decontaminate verbs. Whatever contaminates (a meltdown, a spilled drum, fallout) calls
+ * {@link #add}; {@code body/AreaExposure} reads {@link #at} as it reads pollution, and the Geiger counter hears it.
+ *
+ * <p>Decontaminate: <b>scrape</b> (break a column's topsoil, {@link #TOPSOIL}: each column once takes
+ * {@link Contamination#scrapeShare} of the chunk's level, carried off in the dropped block as
+ * {@link ContaminationRegistry#LOAD}; bury it below Y 0 or keep it in a container, since placed above Y 0 it
+ * contaminates that chunk again), <b>wash</b> (rain
+ * on the chunk, or a sprinkler in it, {@link #WASHERS}: two in-game days of it halve the level) or <b>wait</b> (the
+ * half-life of its {@link Kind}).
+ */
+public final class LandContamination {
+    private LandContamination() {}
+
+    /** Blocks whose top layer carries a chunk's contamination off when dug ({@code #exile_core:contamination/topsoil}). */
+    public static final TagKey<Block> TOPSOIL = tag("contamination/topsoil");
+    /** Block entities that wash the chunk they stand in, as rain does ({@code #exile_core:contamination/washers}). */
+    public static final TagKey<Block> WASHERS = tag("contamination/washers");
+    /** How far under the column's top a topsoil block may lie and still count as its top layer. */
+    static final int TOP_LAYER = 2;
+
+    /** Ticks for {@link #now}; the game clock until the sim core's unattended clock installs itself (#2364). */
+    private static volatile ToLongFunction<ServerLevel> clock = ServerLevel::getGameTime;
+
+    /** Replaces the clock decay is reckoned on (a clock that runs on while the server is off, #2364). */
+    public static void installClock(ToLongFunction<ServerLevel> next) {
+        clock = next == null ? ServerLevel::getGameTime : next;
+    }
+
+    public static long now(ServerLevel level) { return clock.applyAsLong(level); }
+
+    public static long chunk(BlockPos pos) { return ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4); }
+
+    /** The contamination of the chunk holding {@code pos} now. */
+    public static double at(ServerLevel level, BlockPos pos) {
+        return ContaminationData.get(level).level(chunk(pos), now(level));
+    }
+
+    /** Contaminates the chunk holding {@code pos} with {@code amount} of {@code kind}. */
+    public static void add(ServerLevel level, BlockPos pos, Kind kind, double amount) {
+        ContaminationData.get(level).add(chunk(pos), kind, amount, now(level));
+    }
+
+    /**
+     * Scrapes the topsoil at {@code pos} ({@code state} is what stood there): when it is a {@link #TOPSOIL} block in
+     * its column's top layer and that column of a contaminated chunk is not yet scraped, takes
+     * {@link Contamination#scrapeShare} of the chunk's level and returns it (what the dug block carries off); else 0.
+     */
+    public static double scrape(ServerLevel level, BlockPos pos, BlockState state) {
+        if (!state.is(TOPSOIL)) return 0;
+        ContaminationData data = ContaminationData.get(level);
+        long chunk = chunk(pos);
+        long now = now(level);
+        if (data.level(chunk, now) <= 0) return 0;
+        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ()) - 1;
+        if (pos.getY() < top - TOP_LAYER) return 0;
+        if (!data.scrape(chunk, pos.getX(), pos.getZ())) return 0;
+        return data.scale(chunk, 1 - Contamination.scrapeShare(), now);
+    }
+
+    /** Washes {@code chunk} for {@code seconds} of rain or sprinkling; returns what washed off. */
+    public static double wash(ServerLevel level, long chunk, double seconds) {
+        return ContaminationData.get(level).scale(chunk, Contamination.washFactor(seconds), now(level));
+    }
+
+    /** Whether the loaded {@code chunk} is being washed now: rain on its middle column, or a sprinkler in it. */
+    static boolean wet(ServerLevel level, LevelChunk chunk) {
+        ChunkPos cp = chunk.getPos();
+        BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, cp.getMiddleBlockPosition(0));
+        if (Sky.wetFromSky(level, top)) return true;
+        for (BlockEntity be : chunk.getBlockEntities().values()) {
+            if (be.getBlockState().is(WASHERS)) return true;
+        }
+        return false;
+    }
+
+    /** What one item of {@code stack} carries ({@link ContaminationRegistry#LOAD}), 0 for clean. */
+    public static double load(ItemStack stack) {
+        Double v = stack.get(ContaminationRegistry.LOAD.get());
+        return v == null ? 0 : v;
+    }
+
+    /** All the contamination {@code player} carries in scraped soil (every slot, by count). */
+    public static double carried(Player player) {
+        Inventory inv = player.getInventory();
+        double sum = 0;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (!s.isEmpty()) sum += load(s) * s.getCount();
+        }
+        return sum;
+    }
+
+    /** Puts {@code total} on {@code stack}, shared by its count; under {@link Contamination#FLOOR} an item stays clean. */
+    static void carry(ItemStack stack, double total) {
+        if (stack.isEmpty()) return;
+        double each = Math.round(total / stack.getCount() * 100) / 100.0;
+        if (each >= Contamination.FLOOR) stack.set(ContaminationRegistry.LOAD.get(), load(stack) + each);
+    }
+
+    private static TagKey<Block> tag(String path) {
+        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path));
+    }
+}

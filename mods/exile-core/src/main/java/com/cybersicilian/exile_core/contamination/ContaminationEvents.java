@@ -1,0 +1,74 @@
+package com.cybersicilian.exile_core.contamination;
+
+import com.cybersicilian.exile.rules.world.Contamination;
+import com.cybersicilian.exile.rules.world.Contamination.Kind;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
+/**
+ * Game-bus side of land contamination (#2524): a player digging a contaminated chunk's topsoil scrapes it (the drop
+ * carries the level off), placing that soil above Y 0 spreads it into the chunk it lands in (below Y 0 it is buried),
+ * rain and sprinklers wash loaded chunks, and a scraped item's tooltip shows its load.
+ */
+public final class ContaminationEvents {
+    /** Ticks between washes (30 s). */
+    static final int WASH_TICKS = 600;
+
+    @SubscribeEvent
+    public void onDrops(BlockDropsEvent e) {
+        if (!(e.getBreaker() instanceof Player p) || p.isCreative() || e.getDrops().isEmpty()) return;
+        ServerLevel level = e.getLevel();
+        double taken = LandContamination.scrape(level, e.getPos(), e.getState());
+        if (taken <= 0) return;
+        List<ItemEntity> drops = e.getDrops();
+        LandContamination.carry(drops.get(0).getItem(), taken);
+    }
+
+    /** Scraped soil set down again: buried below Y 0 it is gone; above, its load is the new chunk's. */
+    @SubscribeEvent
+    public void onPlace(BlockEvent.EntityPlaceEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof Player p)) return;
+        if (e.getPos().getY() < 0) return;
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack held = p.getItemInHand(hand);
+            if (!(held.getItem() instanceof BlockItem bi) || bi.getBlock() != e.getPlacedBlock().getBlock()) continue;
+            double load = LandContamination.load(held);
+            if (load > 0) LandContamination.add(level, e.getPos(), Kind.SPILL, load);
+            return;
+        }
+    }
+
+    @SubscribeEvent
+    public void onLevelTick(LevelTickEvent.Post e) {
+        if (!(e.getLevel() instanceof ServerLevel level) || level.getGameTime() % WASH_TICKS != 0) return;
+        ContaminationData data = ContaminationData.get(level);
+        for (long chunk : data.chunks()) {
+            LevelChunk c = level.getChunkSource().getChunkNow(ChunkPos.getX(chunk), ChunkPos.getZ(chunk));
+            if (c != null && LandContamination.wet(level, c)) LandContamination.wash(level, chunk, WASH_TICKS / 20.0);
+        }
+    }
+
+    /** Icon and figure: the trefoil and the load each item carries. */
+    @SubscribeEvent
+    public void onTooltip(ItemTooltipEvent e) {
+        double load = LandContamination.load(e.getItemStack());
+        if (load < Contamination.FLOOR) return;
+        e.getToolTip().add(Component.translatable("exile_core.contamination.load",
+                String.format(Locale.ROOT, "%.2f", load)).withStyle(ChatFormatting.YELLOW));
+    }
+}

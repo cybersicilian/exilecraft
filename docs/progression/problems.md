@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-21 problems, 93 roads: 41 built, 19 wired, 33 designed, 0 hole. 0 errors, 0 notes against the principle.
+22 problems, 99 roads: 43 built, 23 wired, 33 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -25,6 +25,7 @@ not the answers: anything that meets a problem's test solves it.
 | 8 | dissonance-front | alchemy, build, husbandry, tech (4/3) | 0 of 4 |  |
 | 8 | dragon | fight, magic, summon, tech (4/3) | 3 of 4 |  |
 | 8 | end-void | alchemy, build, gear, magic, move (5/3) | 4 of 5 |  |
+| 8 | land-contamination | alchemy, build, gear, knowledge, tech (5/3) | 2 of 6 |  |
 | 8 | radiation | alchemy, build, gear, knowledge (4/3) | 2 of 4 |  |
 | 9 | moon | magic, move, tech (3/3) | 3 of 3 |  |
 | 9 | second-starfall | build, people, summon, tech (4/3) | 0 of 4 |  |
@@ -240,6 +241,21 @@ Cross the End's void between its broken islands.
 | alchemy | leap in low gravity | Moonstep draught: lower gravity, longer jumps. | `exile_core:alchemy` | ● built |
 | gear | lunge across | An Enderite lunge ends behind its target, across a gap. | `tconstruct:tools` | ○ designed #1073 |
 | build | bridge it | Bridge it. | `minecraft:end` | ● built |
+
+## Act 8: land-contamination
+
+Live and work on land a meltdown, a spilled drum or fallout has contaminated.
+
+**Test:** the chunk's land contamination (exposure trigger area, min_contamination)
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| knowledge | map the hot ground | A Geiger counter clicks on hot ground, so you work where it is quiet. | `exile_core:body` | ◐ wired #2524 |
+| build | scrape and bury the topsoil | Dig each column's topsoil and bury it below Y 0 or keep it in a container: the chunk loses most of its level. | `exile_core:body` | ◐ wired #2524 |
+| build | seal a room | A sealed room keeps the land's dose off. | `exile_core:home` | ◐ wired #2524 |
+| tech | wash it | A sprinkler in the chunk washes it as rain does: two in-game days halve it. | `create_things_and_misc:sprinkler` | ◐ wired #2524 |
+| gear | wear lead | Lead-lined armour lands the dose at a tenth. | `exile_tinkers:modifiers` | ● built |
+| alchemy | purge the dose | Iodine draught purges the dose you carry. | `exile_core:alchemy` | ● built |
 
 ## Act 8: radiation
 

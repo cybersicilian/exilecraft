@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level;
  * The Geiger counter (#1033): held in either hand, it clicks at the rate the dose where you stand gives
  * ({@link RadiationDose}, {@link Radiation#clicksPerSecond}), so a reactor's fuel ports chatter in the open and fall
  * quiet behind walls, quieter still behind lead or concrete. It hears the dose before worn shielding: what lead lining
- * keeps off you, the counter still counts.
+ * keeps off you, the counter still counts. Contaminated land and scraped soil click too (#2524).
  */
 public final class GeigerCounterItem extends Item {
     /** Ticks between readings: the dose scan walks block entities, so it reads twice a second and clicks every tick. */
@@ -40,6 +40,16 @@ public final class GeigerCounterItem extends Item {
         return Radiation.clicksPerSecond(dose);
     }
 
+    /**
+     * The full reading where {@code player} stands: every radiating source, and the land's contamination with the soil
+     * they carry (#2524, {@link AreaExposure#contaminationDose}), so fallout ground clicks as a fuel port does.
+     */
+    public static double clicksPerSecond(ServerPlayer player) {
+        double dose = AreaExposure.contaminationDose(player);
+        for (Source s : ExposureTable.INSTANCE.sources(Trigger.RADIATING)) dose += RadiationDose.at(player, s);
+        return Radiation.clicksPerSecond(dose);
+    }
+
     /** The holder's last reading (0 when it has read nothing). */
     public static double reading(ServerPlayer player) {
         return RATE.getOrDefault(player, 0.0);
@@ -50,7 +60,7 @@ public final class GeigerCounterItem extends Item {
         if (!(entity instanceof ServerPlayer player)) return;
         if (player.getMainHandItem() != stack && player.getOffhandItem() != stack) return;
         if (player.tickCount % READ_TICKS == 0) {
-            RATE.put(player, clicksPerSecond(player, ExposureTable.INSTANCE.sources(Trigger.RADIATING)));
+            RATE.put(player, clicksPerSecond(player));
         }
         double perTick = reading(player) / 20;
         if (perTick > 0 && level.random.nextDouble() < perTick) {

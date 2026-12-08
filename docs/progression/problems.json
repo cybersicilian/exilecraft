@@ -125,6 +125,20 @@
       ]
     },
     {
+      "id": "land-contamination",
+      "act": 8,
+      "problem": "Live and work on land a meltdown, a spilled drum or fallout has contaminated.",
+      "test": "the chunk's land contamination (exposure trigger area, min_contamination)",
+      "roads": [
+        {"lens": "knowledge", "how": "A Geiger counter clicks on hot ground, so you work where it is quiet.", "verb": "map the hot ground", "by": ["exile_core:body"], "status": "wired", "issue": "#2524"},
+        {"lens": "build", "how": "Dig each column's topsoil and bury it below Y 0 or keep it in a container: the chunk loses most of its level.", "verb": "scrape and bury the topsoil", "by": ["exile_core:body"], "status": "wired", "issue": "#2524"},
+        {"lens": "build", "how": "A sealed room keeps the land's dose off.", "verb": "seal a room", "by": ["exile_core:home"], "status": "wired", "issue": "#2524"},
+        {"lens": "tech", "how": "A sprinkler in the chunk washes it as rain does: two in-game days halve it.", "verb": "wash it", "by": ["create_things_and_misc:sprinkler"], "status": "wired", "issue": "#2524"},
+        {"lens": "gear", "how": "Lead-lined armour lands the dose at a tenth.", "verb": "wear lead", "by": ["exile_tinkers:modifiers"], "status": "built"},
+        {"lens": "alchemy", "how": "Iodine draught purges the dose you carry.", "verb": "purge the dose", "by": ["exile_core:alchemy"], "status": "built"}
+      ]
+    },
+    {
       "id": "vacuum",
       "act": 9,
       "problem": "Breathe on the Moon and in orbit.",

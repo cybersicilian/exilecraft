@@ -49,6 +49,7 @@ public final class PollutionRegistry {
         container.registerConfig(ModConfig.Type.COMMON, PollutionConfig.SPEC, "exile_core-pollution.toml");
         GarbageRegistry.init(modBus);
         AirMap.init(modBus); // air and charted nests for the atlas (#2105)
+        com.cybersicilian.exile_core.contamination.ContaminationRegistry.init(modBus); // land contamination (#2524)
 
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SCRUBBER_ITEM);

@@ -198,6 +198,9 @@ dependencies {
         localRuntime 'maven.modrinth:lhGA9TYQ:xGfBrBzj'
     }
     // Other pack mods this one integrates with go here, e.g. compileOnly for an API, localRuntime to test with it.
+    // The nuclear port (mods/hbm-ntm, LGPL-3.0-only): Core answers its ContaminationSink (#2524). Soft: only compat/hbm
+    // names its classes, behind ModList.isLoaded("hbm"); the dependency runs Core -> port only (plan § 3, point 4).
+    compileOnly project(':hbm-ntm')
     // Jade 15.10.6 (project nvQzSEkH, version eYz2YBGT; CC BY-NC-SA 4.0): the Systema's Latin line on the look-at panel.
     // Soft: only compat/jade names its classes, and Jade alone loads its @WailaPlugin. Same version as pack/mods/jade.pw.toml.
     compileOnly 'maven.modrinth:nvQzSEkH:eYz2YBGT'

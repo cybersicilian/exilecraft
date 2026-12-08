@@ -8568,3 +8568,32 @@ Defaults for the first slice of the HBM's Nuclear Tech port (`mods/hbm-ntm`, mod
    direction reads "another dimension" and its beam stands only while you are in it. The sketch map draws the places of
    the dimension you stand in, or the overworld's when none of them lie there.
 6. **Maps.** A map of any dimension letters the finds made in that dimension; only overworld maps get the geography.
+
+## HBM slice 2: land contamination (2026-12-08, agent defaults, docs/plans/hbm-port.md, #2524)
+
+1. **One field, two kinds.** `exile_core/contamination/ContaminationData` sits beside `PollutionData` (a SavedData per
+   dimension): per chunk a level and the tick of its last write, kept apart for fallout (halves every 8 in-game days)
+   and spills and meltdowns (every 40), so a chunk hit by both decays right. Decay is lazy, worked out on read
+   (rules `world/Contamination`). The clock is the game clock until the sim core's unattended clock installs itself
+   (`LandContamination.installClock`, #2364).
+2. **Units a Geiger counter reads.** One unit is one exposure band: the land row in `exile/exposure/nuclear.json`
+   (`"min_contamination": 1`, 0.0001 a band, to 500 bands) sets radiation sickness in after about 2.8 hours at 1,
+   17 minutes at 10 and under 2 at 100. The counter clicks for it as for a fuel port (1 unit is a click every 15 s,
+   300 is the top rate). Draft numbers (rule 10).
+3. **Scrape: each column once.** Digging a column's top layer of topsoil (`#exile_core:contamination/topsoil`, the top
+   three blocks) takes a share of the chunk's level, sized so every one of the 256 columns takes 80% in all. A
+   column counts once until fresh contamination lands. The share rides off on the dropped block as a data component
+   (tooltip: the trefoil and the figure). Carried, it doses you. Placed at Y 0 or above, it contaminates that chunk
+   again (as a spill). Below Y 0 it is buried and gone; in any container it is drummed.
+4. **Wash: rain or a sprinkler.** Every 30 s each loaded contaminated chunk with rain on its middle column or a
+   sprinkler block entity in it (`#exile_core:contamination/washers`: Create Things and Misc's running sprinkler,
+   Farm & Charm's water sprinkler) loses a share: two in-game days of it halve the level. Snow counts as rain.
+5. **A sealed room keeps the land off, not your pockets.** The land row has `"room": true`: inside an enclosed room
+   the chunk's share is zero (the vault door's shelter, row 17), while scraped soil you carry still doses.
+6. **No client sync.** The counter is server-side clicks and the soil's load is an item component (synced with the
+   item), so the field never leaves the server. A dial face for the counter is a follow-up.
+7. **The seam.** The port declares `com.hbm.ntm.api.ContaminationSink` (fallout or spill, plus a read); Exile Core's
+   `compat/hbm/HbmContamination` answers it when `hbm` is loaded (`compileOnly project(':hbm-ntm')`, Core to port
+   only, plan § 3 point 4). Nothing in Core names HBM beyond that adapter.
+8. **Deferred:** contaminated crops and grazing (an item load on harvests from hot chunks), the hydroactive alkali
+   metals rule, and the counter's dial face have their own issues (#2767, #2768, #2769).

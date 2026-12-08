@@ -1,0 +1,8 @@
+{
+  "_comment": "Block entities that wash the chunk they stand in as rain does, halving its land contamination every two in-game days (#2524): the pack's sprinklers.",
+  "replace": false,
+  "values": [
+    {"id": "create_things_and_misc:sprinkleron", "required": false},
+    {"id": "farm_and_charm:water_sprinkler", "required": false}
+  ]
+}
