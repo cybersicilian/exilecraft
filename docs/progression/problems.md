@@ -5,12 +5,13 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-22 problems, 99 roads: 43 built, 23 wired, 33 designed, 0 hole. 0 errors, 0 notes against the principle.
+23 problems, 100 roads: 43 built, 24 wired, 33 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
 | Act | Problem | Lenses (have/aim) | Built roads | Gap |
 | --- | --- | --- | --- | --- |
+| 0 | hydroactive-metals | build (1/1) | 0 of 1 |  |
 | 2 | thin-air | alchemy, build, gear, tech (4/1) | 0 of 4 |  |
 | 4 | keeper-quench | build, fight, magic, tech (4/2) | 4 of 4 |  |
 | 4 | nether-heat | alchemy, build, gear, move (4/2) | 4 of 4 |  |
@@ -50,6 +51,18 @@ not the answers: anything that meets a problem's test solves it.
 | husbandry | animals, crops, bees |
 | people | towns, trade, residents |
 | knowledge | scouting, instruments, maps |
+
+## Act 0: hydroactive-metals
+
+Handle the alkali metals, which burn or burst when wet.
+
+**Test:** a hydroactive item (#exile_core:hydroactive/*, exile/hydroactive) wet: a dropped stack in water or rained on goes off, a carried one burns its carrier in water
+
+_No act gate: the rule holds from Act 0 whenever a metal exists. Per element (exile/progression/materials.json): potassium Act 1, sodium Act 3, lithium Act 3 (dust and ingot kept from Act 5, the first a player can make). Lithium only burns; sodium and potassium burst, harder with the stack (rules chemistry/Hydroactive)._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | keep it dry | Keep it in a chest or under a roof and carry it over water by boat or bridge: rain never reaches a pocket, and dry metal is safe in any amount. | `exile_core:chemistry` | ◐ wired #2768 |
 
 ## Act 2: thin-air
 

@@ -9052,3 +9052,30 @@ Agent defaults, 2026-12-08 (follow-up of #2749; `role/growth/Fittings`, `tools/m
 3. **The Inuit food prep house stays without a work spot.** Its 5 by 4 room holds two fire pits, four straw beds and a
    bed point; a prep table and two crates would stand on the bed point or block a fire pit. Its cook keeps the daily
    figure; the Seljuk kitchen is the fitted cook's workshop.
+
+## Hydroactive alkali metals (#2768)
+
+Agent defaults, 2026-12-08 (follow-up of #2524; docs/plans/hbm-port.md keep row 14; rules `chemistry/Hydroactive`,
+Core `chemistry/HydroactiveMetals`, data `exile/hydroactive/alkali.json`).
+
+1. **Vigour, the place down the alkali column, is the one number.** Lithium 1, sodium 2, potassium 3 (rubidium 4 and
+   caesium 5 would join by a row). In water a dropped stack goes off with chance 0.5·vigour a second (sodium down:
+   at once), in rain 0.05·vigour² (sodium about 5 s, lithium about 20 s). Lithium only burns; from sodium down the
+   stack bursts with power 0.5·(vigour − 1)·√count, to TNT's 4 (one sodium ingot 0.5, sixteen 2). Why: real chemistry
+   ranks them the same way, and one number keeps the data a row per metal.
+2. **The whole dropped stack goes at once; bursts break no blocks.** It burns in its element's flame-test colour (the
+   Chart's, so sodium yellow, potassium lilac; lithium plain), lights living things within 1 + 0.5·vigour blocks and,
+   on dry ground, its own block. Why: sodium in a pond is a flash and a bang, not a crater; fire is the lasting harm.
+3. **A pocket is wet only in water, never in rain.** Each second in water every hydroactive stack burns its carrier
+   (0.5·vigour·√count, fire damage, at most 6 a second from all of them) and a quarter of it (at least one) is spent.
+   Why: the issue's "swimming with them"; rain on a coat is not immersion, and a stack that burns away ends the harm.
+4. **Tags and a data row, not item ids in Java.** `#exile_core:hydroactive/lithium|sodium|potassium` list ChemLib's
+   metal in every form (element, ingot, nugget, dust, plate, block; `required: false`); salts, hydroxides and
+   carbonates stay out, being already reacted. Any other hydroactive item joins by tag or by its own row.
+5. **No act gate; the per-element act is the material's.** The rule holds from Act 0 whenever a metal exists.
+   Per `exile/progression/materials.json`: potassium Act 1, sodium Act 3, lithium Act 3 (its dust and ingot kept from
+   Act 5, the only forms a player can make today: Create's superheated brine mix and CelesTech spodumene). Metallic
+   sodium and potassium are hidden with no recipe yet, so in play today the hazard is lithium's; problems.json row
+   `hydroactive-metals` sits at Act 0 to say the rule is ungated.
+6. **Not done here:** storing the metal under oil (a jar of kerosene that keeps it safe even in water), and a GameTest
+   of the rain case (rain is a weather call in a shared GameTest level; the rule's rain chance is unit-tested).
