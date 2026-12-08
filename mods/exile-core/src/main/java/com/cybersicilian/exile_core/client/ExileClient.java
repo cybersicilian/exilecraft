@@ -66,6 +66,9 @@ public final class ExileClient {
         if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.client.IronsSpellbooksCompat.init();
         }
+        if (net.neoforged.fml.ModList.get().isLoaded("ars_nouveau")) {
+            com.cybersicilian.exile_core.compat.client.ArsManaCompat.init();   // Ars' bar joins the plate
+        }
         com.cybersicilian.exile_core.fire.client.FuelTooltip.init();
         com.cybersicilian.exile_core.measure.client.MeasureClient.init(modBus);   // part-full buckets' bar and figure
         com.cybersicilian.exile_core.house.client.FurnitureTooltip.init();
