@@ -14,6 +14,12 @@
         "exile_commons:garnet_bead"
       ],
       "steps": 4,
+      "icons": [
+        "exile_commons:market_stall",
+        "exile_commons:garnet_bead",
+        "exile_commons:market_stall",
+        "minecraft:wheat"
+      ],
       "tests": [
         "MarketSquareGameTest",
         "MarketHourGameTest"
@@ -32,6 +38,11 @@
         "exile_commons:garnet_bead"
       ],
       "steps": 3,
+      "icons": [
+        "exile_commons:town_ledger",
+        "exile_commons:garnet_bead",
+        "exile_commons:garnet_bead"
+      ],
       "tests": [
         "TownLedgerGameTest"
       ],
@@ -50,6 +61,11 @@
         "exile_commons:garnet_bead"
       ],
       "steps": 3,
+      "icons": [
+        "minecraft:chest",
+        "exile_commons:trade_post",
+        "exile_commons:garnet_bead"
+      ],
       "tests": [
         "TradePostGameTest"
       ],
@@ -66,6 +82,11 @@
       "hint": "exile_legends.hint.process.toll_post",
       "kit": "market",
       "steps": 3,
+      "icons": [
+        "exile_commons:garnet_bead",
+        "exile_legends:toll_post",
+        "minecraft:dirt_path"
+      ],
       "tests": [
         "TollGameTest"
       ],
@@ -85,6 +106,11 @@
         "exile_legends:carving_chisel"
       ],
       "steps": 3,
+      "icons": [
+        "exile_legends:memorial_stone",
+        "exile_legends:carving_chisel",
+        "exile_legends:memorial_plaque"
+      ],
       "tests": [
         "MemorialGameTest"
       ],

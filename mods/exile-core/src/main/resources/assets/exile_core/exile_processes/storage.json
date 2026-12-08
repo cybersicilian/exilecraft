@@ -20,6 +20,12 @@
         "recipe_rack"
       ],
       "steps": 4,
+      "icons": [
+        "minecraft:stick",
+        "exile_tinkers:cordage",
+        "minecraft:cobblestone",
+        "exile_core:stockpile_stake"
+      ],
       "tests": [
         "StockpileGameTest"
       ],
@@ -38,6 +44,12 @@
       "hint": "exile_core.hint.process.board_rack",
       "kit": "stump",
       "steps": 4,
+      "icons": [
+        "exile_core:workbench",
+        "exile_core:recipe_card",
+        "exile_core:recipe_card",
+        "exile_core:workbench"
+      ],
       "tests": [
         "RecipeRackGameTest"
       ],
@@ -52,6 +64,10 @@
       "hint": "exile_core.process.gear_racks.goal",
       "kit": "storage",
       "steps": 2,
+      "icons": [
+        "exile_core:weapon_rack",
+        "exile_core:armour_rack"
+      ],
       "tests": [
         "GearRackGameTest",
         "BenchShelfGameTest"
@@ -72,6 +88,11 @@
         "defence"
       ],
       "steps": 3,
+      "icons": [
+        "tconstruct:arrow",
+        "exile_core:arrow_rack",
+        "exile_core:arrow_turret"
+      ],
       "tests": [
         "AmmoStoreGameTest",
         "TurretFeedGameTest"
@@ -88,6 +109,12 @@
       "hint": "exile_core.hint.first_work_crate",
       "kit": "storage",
       "steps": 4,
+      "icons": [
+        "exile_core:work_crate",
+        "exile_core:work_crate",
+        "minecraft:iron_ingot",
+        "exile_command:command_post"
+      ],
       "tests": [
         "WorkCrateGameTest",
         "CrateHaulGameTest"
@@ -105,6 +132,11 @@
       "hint": "exile_core.process.storehouse.goal",
       "kit": "storage",
       "steps": 3,
+      "icons": [
+        "exile_core:storehouse_rack",
+        "minecraft:chest",
+        "exile_core:storehouse_controller"
+      ],
       "tests": [
         "StorehouseGameTest"
       ],
@@ -120,6 +152,11 @@
       "hint": "exile_core.process.rod_holder.goal",
       "kit": "storage",
       "steps": 3,
+      "icons": [
+        "exile_core:rod_holder",
+        "minecraft:fishing_rod",
+        "minecraft:cod"
+      ],
       "tests": [
         "NightLinesGameTest"
       ],

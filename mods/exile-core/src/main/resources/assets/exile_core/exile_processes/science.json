@@ -29,6 +29,12 @@
         "stroke": 3,
         "take": 4
       },
+      "icons": [
+        "exile_core:retort",
+        "exile_core:chemists_bench",
+        "exile_core:paddle",
+        "chemlib:potassium_nitrate_dust"
+      ],
       "tests": [
         "LabGameTest",
         "ChemistryReagentsGameTest"
@@ -47,6 +53,11 @@
         "cauldron"
       ],
       "steps": 3,
+      "icons": [
+        "minecraft:campfire",
+        "chemlib:copper_dust",
+        "exile_core:cupel_hearth"
+      ],
       "tests": [
         "ElementChartGameTest"
       ],
@@ -72,6 +83,13 @@
         "stroke:bellows": 4,
         "take": 5
       },
+      "icons": [
+        "minecraft:water_bucket",
+        "minecraft:nether_wart",
+        "exile_core:paddle",
+        "exile_core:bellows",
+        "minecraft:glass_bottle"
+      ],
       "tests": [
         "AlchemyVerbsGameTest",
         "AlchemyDepthGameTest",
@@ -88,6 +106,12 @@
       "hint": "exile_core.hint.process.alchemy_bench",
       "kit": "apothecary",
       "steps": 4,
+      "icons": [
+        "exile_core:cauldron",
+        "exile_core:alchemy_bench",
+        "exile_core:recipe_card",
+        "minecraft:potion"
+      ],
       "tests": [
         "ApothecaryGameTest",
         "RememberedBrewsGameTest"
@@ -103,6 +127,11 @@
       "hint": "exile_core.hint.process.bench",
       "kit": "lab",
       "steps": 3,
+      "icons": [
+        "minecraft:candle",
+        "exile_core:recipe_card",
+        "exile_core:arcana_bench"
+      ],
       "tests": [
         "ArcanaStudyGameTest",
         "LogicCardWritingGameTest"

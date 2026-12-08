@@ -37,6 +37,8 @@ metal, food, science, storage, land, power, town, looks). Any mod may add its ow
   its step in place of the number, and, with a step lit, folds the steps to a strip of these icons, the current one
   framed in gilt and the done ones veiled (icons before words; Ian, 2026-12-07, of the crucible's card: "the diegetic
   toolcards aren't helpful"). A step without one keeps its number. `"icons": ["minecraft:campfire", "minecraft:raw_copper", ...]`.
+  Every process fills it (#2679); `tools/diegetics/audit.py` faults a list whose length differs from `steps` and
+  counts a process without one as a gap.
 - `kit`: the creative test kit in `tools/diegetics/pack`. `tests`: GameTest classes that cover it.
 - Processes that had no card got one in `data/exile_core/exile/hints/process_steps.json`: the card's text is the goal.
 

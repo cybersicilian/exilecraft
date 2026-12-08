@@ -21,6 +21,11 @@
         "cauldron"
       ],
       "steps": 3,
+      "icons": [
+        "minecraft:wheat",
+        "exile_core:mortar_and_pestle",
+        "exile_core:recipe_card"
+      ],
       "tests": [
         "PrepTableGameTest"
       ],
@@ -35,6 +40,12 @@
       "hint": "exile_core.process.cooking_pot.goal",
       "kit": "kitchen",
       "steps": 4,
+      "icons": [
+        "minecraft:campfire",
+        "minecraft:carrot",
+        "exile_core:ladle",
+        "minecraft:bowl"
+      ],
       "tests": [
         "CookingPotHandGameTest",
         "CookingPotXpGameTest"
@@ -50,6 +61,12 @@
       "hint": "exile_core.process.keg.goal",
       "kit": "kitchen",
       "steps": 4,
+      "icons": [
+        "minecraft:water_bucket",
+        "minecraft:wheat",
+        "brewinandchewin:keg",
+        "brewinandchewin:tankard"
+      ],
       "tests": [
         "HandFedGameTest"
       ],
@@ -64,6 +81,12 @@
       "hint": "exile_core.process.fermentation_barrel.goal",
       "kit": "kitchen",
       "steps": 4,
+      "icons": [
+        "vinery:red_grapejuice",
+        "minecraft:sugar",
+        "vinery:wine_bottle",
+        "vinery:red_wine"
+      ],
       "tests": [
         "HandFedGameTest"
       ],
@@ -79,6 +102,12 @@
       "hint": "exile_core.process.tea_kettle.goal",
       "kit": "kitchen",
       "steps": 4,
+      "icons": [
+        "minecraft:campfire",
+        "minecraft:water_bucket",
+        "herbalbrews:green_tea_leaf",
+        "herbalbrews:green_tea"
+      ],
       "tests": [
         "HandFedGameTest"
       ],
@@ -93,6 +122,12 @@
       "hint": "exile_core.process.stove.goal",
       "kit": "kitchen",
       "steps": 4,
+      "icons": [
+        "#exile_core:pottery/igniters",
+        "minecraft:wheat",
+        "farm_and_charm:stove",
+        "minecraft:bread"
+      ],
       "tests": [
         "HandFedGameTest"
       ],
@@ -114,6 +149,12 @@
         "wait": 3,
         "take": 4
       },
+      "icons": [
+        "farm_and_charm:stove",
+        "exile_core:cooks_table",
+        "exile_core:recipe_card",
+        "farmersdelight:cutting_board"
+      ],
       "tests": [
         "CooksTableWorkGameTest"
       ],
@@ -132,6 +173,12 @@
         "minecraft:potion"
       ],
       "steps": 4,
+      "icons": [
+        "#exile_core:vinegar",
+        "minecraft:carrot",
+        "exile_core:crock",
+        "brewinandchewin:pickled_pickles"
+      ],
       "tests": [
         "PicklingGameTest"
       ],
@@ -146,6 +193,12 @@
       "hint": "exile_core.hint.process.larder",
       "kit": "kitchen",
       "steps": 4,
+      "icons": [
+        "exile_core:sea_salt",
+        "exile_core:larder",
+        "minecraft:snowball",
+        "wok_and_bowl:cured_meat"
+      ],
       "tests": [
         "CuringChamberGameTest"
       ],

@@ -29,6 +29,12 @@
         "wait": 3,
         "take": 4
       },
+      "icons": [
+        "minecraft:bricks",
+        "exile_core:unfired_bricks",
+        "#exile_core:pottery/igniters",
+        "minecraft:brick"
+      ],
       "tests": [
         "KilnGameTest",
         "KilnWorkGameTest"
@@ -61,6 +67,12 @@
         "wait": 3,
         "take": 4
       },
+      "icons": [
+        "exile_core:blast_furnace",
+        "tfmg:coal_coke",
+        "exile_core:bellows",
+        "minecraft:iron_ingot"
+      ],
       "tests": [
         "SmeltingGameTest"
       ],
@@ -87,6 +99,12 @@
         "stroke:heat": 2,
         "stroke": 3
       },
+      "icons": [
+        "minecraft:iron_ingot",
+        "minecraft:campfire",
+        "#exile_core:forming_hammers",
+        "minecraft:water_bucket"
+      ],
       "tests": [
         "ForgeGameTest",
         "ForgeHeatGameTest"
@@ -106,6 +124,13 @@
         "vise"
       ],
       "steps": 5,
+      "icons": [
+        "tconstruct:pick_head",
+        "tconstruct:tool_handle",
+        "tconstruct:pickaxe",
+        "#exile_core:forming_hammers",
+        "#exile_core:forming_hammers"
+      ],
       "tests": [
         "AssemblyGameTest",
         "GunAssemblyGameTest"
@@ -125,6 +150,11 @@
         "assembly"
       ],
       "steps": 3,
+      "icons": [
+        "tconstruct:pickaxe",
+        "#exile_core:forming_hammers",
+        "tconstruct:pick_head"
+      ],
       "tests": [
         "AssemblyGameTest"
       ],
@@ -139,6 +169,12 @@
       "hint": "exile_core.hint.process.vise",
       "kit": "guns",
       "steps": 4,
+      "icons": [
+        "exile_tinkers:gunsmith_vise",
+        "minecraft:emerald",
+        "#exile_core:forming_hammers",
+        "minecraft:wet_sponge"
+      ],
       "tests": [
         "ViseGameTest",
         "GemSettingGameTest",

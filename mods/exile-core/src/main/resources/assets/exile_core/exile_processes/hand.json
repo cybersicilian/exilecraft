@@ -18,6 +18,12 @@
         "stump"
       ],
       "steps": 4,
+      "icons": [
+        "minecraft:flint",
+        "tconstruct:small_axe_head",
+        "#exile_tinkers:hammerstones",
+        "tconstruct:pick_head"
+      ],
       "tests": [
         "KnapStrikeGameTest",
         "KnapTagsGameTest"
@@ -44,6 +50,11 @@
         "assembly"
       ],
       "steps": 3,
+      "icons": [
+        "minecraft:stick",
+        "#exile_tinkers:carving_knives",
+        "tconstruct:tool_handle"
+      ],
       "tests": [
         "WhittleGameTest",
         "WorktableWorkGameTest",
@@ -78,6 +89,12 @@
         "stroke": 3,
         "take": 3
       },
+      "icons": [
+        "#exile_tinkers:carving_knives",
+        "exile_core:recipe_card",
+        "minecraft:oak_planks",
+        "exile_commons:garnet_bead"
+      ],
       "tests": [
         "StumpCutGameTest",
         "StumpWorkGameTest",
@@ -106,6 +123,11 @@
         "cauldron"
       ],
       "steps": 3,
+      "icons": [
+        "minecraft:stick",
+        "exile_core:bow_drill",
+        "minecraft:oak_log"
+      ],
       "tests": [
         "BowDrillGameTest"
       ],
@@ -131,6 +153,12 @@
         "textile"
       ],
       "steps": 4,
+      "icons": [
+        "exile_tinkers:bark_strip",
+        "exile_core:barked_hide",
+        "twilightforest:oak_drying_rack",
+        "minecraft:leather"
+      ],
       "tests": [
         "PeltGameTest"
       ],
@@ -156,6 +184,12 @@
         "kiln"
       ],
       "steps": 4,
+      "icons": [
+        "minecraft:clay_ball",
+        "exile_core:unfired_ingot_mould",
+        "minecraft:clay_ball",
+        "exile_core:unfired_crucible"
+      ],
       "tests": [
         "ClayFormingGameTest"
       ],
@@ -187,6 +221,13 @@
         "wait": 4,
         "take": 5
       },
+      "icons": [
+        "minecraft:dirt",
+        "exile_core:unfired_crucible",
+        "minecraft:charcoal",
+        "#exile_core:pottery/igniters",
+        "exile_core:crucible"
+      ],
       "tests": [
         "KilnGameTest"
       ],
@@ -212,6 +253,12 @@
         "kiln"
       ],
       "steps": 4,
+      "icons": [
+        "minecraft:oak_log",
+        "minecraft:dirt",
+        "#exile_core:pottery/igniters",
+        "minecraft:charcoal"
+      ],
       "tests": [
         "CharcoalPitGameTest"
       ],
@@ -280,6 +327,11 @@
       "lit": {
         "load:water": 1
       },
+      "icons": [
+        "minecraft:water_bucket",
+        "minecraft:campfire",
+        "exile_core:sea_salt"
+      ],
       "tests": [
         "SaltPanGameTest"
       ],
@@ -298,6 +350,11 @@
         "exile_core:sea_salt"
       ],
       "steps": 3,
+      "icons": [
+        "exile_core:sea_salt",
+        "exile_core:sea_salt",
+        "minecraft:water_bucket"
+      ],
       "tests": [
         "SaltLineGameTest"
       ],

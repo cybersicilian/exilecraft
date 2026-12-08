@@ -12,6 +12,11 @@
       "hint": "exile_core.hint.process.workshop_table",
       "kit": "textile",
       "steps": 3,
+      "icons": [
+        "chipped:loom_table",
+        "exile_core:recipe_card",
+        "minecraft:blue_dye"
+      ],
       "tests": [
         "TextileRoomGameTest",
         "LoomXpGameTest"
@@ -25,6 +30,11 @@
       "hint": "exile_core.process.paint.goal",
       "kit": "paint",
       "steps": 3,
+      "icons": [
+        "minecraft:red_dye",
+        "exile_core:paint",
+        "supplementaries:soap"
+      ],
       "tests": [
         "PaintGameTest"
       ],

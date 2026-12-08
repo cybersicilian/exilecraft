@@ -15,6 +15,12 @@
         "prep_table"
       ],
       "steps": 4,
+      "icons": [
+        "minecraft:wheat_seeds",
+        "minecraft:wheat",
+        "exile_genomics:breeders_loupe",
+        "minecraft:name_tag"
+      ],
       "tests": [
         "CropGenomicsGameTest",
         "BeeLoupeGameTest"
@@ -31,6 +37,11 @@
         "exile_core:netted_critter"
       ],
       "steps": 3,
+      "icons": [
+        "#exile_core:critter_nets",
+        "exile_core:netted_critter",
+        "exile_core:gilt"
+      ],
       "tests": [
         "CritterNetGameTest",
         "CritterCatchGameTest",
@@ -48,6 +59,11 @@
       "hint": "exile_core.process.coppice.goal",
       "kit": "coppice",
       "steps": 3,
+      "icons": [
+        "minecraft:oak_sapling",
+        "exile_wilderness:coppice_stool",
+        "exile_wilderness:rubber_log"
+      ],
       "tests": [
         "SapTappingGameTest"
       ],

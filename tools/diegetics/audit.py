@@ -8,6 +8,7 @@ each process against the code and data:
   blocks   every block id it names is registered (a blockstate file, or another mod's id taken on trust)
   card     its how-to card exists: a hint whose text key matches, with English for it
   steps    its name, goal and every step have English (exile_core.process.<id>, .goal, .step.<n>)
+  icons    its icons list names one icon per step (a length that differs from steps is a fault; none is a gap)
   kit      the diegetics kit it names exists (tools/diegetics/pack)
   tests    every GameTest it names exists in some mod
   feeds    every process it feeds is in the registry
@@ -53,6 +54,7 @@ class Process:
     tests: list[str]
     hub: str | None = None
     standalone: str | None = None
+    icons: list[str] | None = None
     faults: list[str] = field(default_factory=list)
     gaps: list[str] = field(default_factory=list)
     marks: dict[str, str] = field(default_factory=dict)
@@ -65,7 +67,7 @@ def load_registry() -> list[Process]:
         for pid, e in doc["processes"].items():
             out.append(Process(pid, doc["family"], e["act"], e.get("skill", ""), e.get("blocks", []), e.get("hint"),
                                e.get("kit"), e.get("feeds", []), e["steps"], e.get("tests", []), e.get("hub"),
-                               e.get("standalone")))
+                               e.get("standalone"), e.get("icons")))
     return out
 
 
@@ -142,6 +144,10 @@ def audit(procs: list[Process]) -> None:
         missing = [k for k in [key, key + ".goal"] + [f"{key}.step.{i}" for i in range(1, p.steps + 1)] if k not in lang]
         if missing: p.faults.append("no English for " + ", ".join(missing))
         p.marks["steps"] = "no" if missing else str(p.steps)
+        if p.icons is None:
+            p.gaps.append("no step icons")
+        elif len(p.icons) != p.steps:
+            p.faults.append(f"{len(p.icons)} icons for {p.steps} steps")
         if p.kit and p.kit not in kits: p.faults.append(f"unknown kit {p.kit}")
         p.marks["kit"] = p.kit or "—"
         if not p.kit: p.gaps.append("no test kit")
@@ -226,7 +232,7 @@ def main() -> int:
     for p in procs:
         if p.faults: print(f"FAULT {p.id}: " + "; ".join(p.faults))
     gaps = {g: sum(1 for p in procs if g in p.gaps) for g in ("no how-to card", "no GameTest", "no test kit",
-                                                             "no command centre named")}
+                                                             "no command centre named", "no step icons")}
     gaps["hub short of the bar"] = sum(1 for p in procs if any(g.startswith("hub short") for g in p.gaps))
     print(f"{len(procs)} processes; faults in {sum(1 for p in procs if p.faults)}; " +
           ", ".join(f"{n} {g}" for g, n in gaps.items()))

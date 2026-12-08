@@ -15,6 +15,12 @@
         "factory"
       ],
       "steps": 4,
+      "icons": [
+        "exile_core:red_wire",
+        "create:wrench",
+        "exile_core:conduit_facade",
+        "exile_core:breaker"
+      ],
       "tests": [
         "WireGameTest",
         "BreakerGameTest",
@@ -36,6 +42,11 @@
         "trade_post"
       ],
       "steps": 3,
+      "icons": [
+        "exile_core:factory_controller",
+        "exile_core:factory_port",
+        "exile_core:factory_wall"
+      ],
       "tests": [
         "FactoryGameTest"
       ],
@@ -52,6 +63,10 @@
       "hint": "exile_core.process.pollution.goal",
       "kit": "pollution",
       "steps": 2,
+      "icons": [
+        "exile_core:scrubber",
+        "exile_core:landfill"
+      ],
       "tests": [
         "PollutionGameTest",
         "GarbageGameTest"
@@ -66,6 +81,11 @@
       "hint": "exile_core.process.explosives.goal",
       "kit": "explosives",
       "steps": 3,
+      "icons": [
+        "exile_core:dynamite",
+        "exile_core:clay_grenade",
+        "exile_core:bore_charge"
+      ],
       "tests": [
         "ExplosivesGameTest"
       ],
@@ -85,6 +105,11 @@
       "hint": "exile_core.hint.process.listening_drum",
       "kit": "defence",
       "steps": 3,
+      "icons": [
+        "exile_core:arrow_turret",
+        "exile_core:barbed_coping",
+        "exile_core:listening_drum"
+      ],
       "tests": [
         "TurretGameTest",
         "AlarmGameTest",
