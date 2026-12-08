@@ -1,17 +1,22 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.commission.Commissions;
+import com.cybersicilian.exile_commons.economy.ShortWord;
+import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.resident.verbs.Verbs;
 import com.cybersicilian.exile_commons.town.Affinities;
 import com.cybersicilian.exile_commons.town.Mood;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.cue.Talk;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -46,11 +51,42 @@ final class TownTalk {
             say(player, e, kind.get());
             return;
         }
+        Optional<Component> lack = shortOf(player, e);   // what the town is short of, once a day (#2124)
+        if (lack.isPresent()) {
+            say(player, e, lack.get());
+            return;
+        }
         ResidentDefinition def = e.residentId().map(ResidentDefinitions::get).orElse(null);
         List<String> lines = def == null ? List.of() : def.dialogue().greet();
         String key = lines.isEmpty() ? "exile_commons.talk.greet." + (1 + e.getRandom().nextInt(GREETINGS))
                 : lines.get(e.getRandom().nextInt(lines.size()));
         say(player, e, Component.translatable(key));
+    }
+
+    /** Who has told whom what the town lacks today, as "person/player"; cleared when the day turns. */
+    private static final Set<String> TOLD_SHORT = new HashSet<>();
+    private static long toldDay = Long.MIN_VALUE;
+
+    /**
+     * Their town's worst shortage among the goods they use, said once a day to each player (#2124): "No fuel in town
+     * for 2 days." Empty when nothing they use went short, or they said it already today.
+     */
+    private static Optional<Component> shortOf(ServerPlayer player, TownspersonEntity e) {
+        ServerLevel level = player.serverLevel();
+        Optional<SettlementData.Town> town = e.talkTown(level);
+        Optional<Townsperson> person = e.talkPerson(level);
+        if (town.isEmpty() || person.isEmpty()) return Optional.empty();
+        Optional<ShortWord.Line> line = TownWants.shortWord(town.get().settlement, person.get(), DailyTick.goods);
+        if (line.isEmpty()) return Optional.empty();
+        long today = WorldCalendar.today(player.server);
+        if (today != toldDay) {
+            TOLD_SHORT.clear();
+            toldDay = today;
+        }
+        if (!TOLD_SHORT.add(e.getUUID() + "/" + player.getUUID())) return Optional.empty();
+        String good = line.get().good();
+        Component name = Component.translatableWithFallback("exile_commons.good." + good, good.replace('_', ' '));
+        return Optional.of(Component.translatable(line.get().key(), name, line.get().days()));
     }
 
     /** Shows {@code line} in the box, with the buttons that fit now: only the holder's while one holds it. */

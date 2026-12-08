@@ -64,6 +64,7 @@ public final class TownWants {
         Map<UUID, Long> wages = Map.of();
         long spent, alms;
         Provisioning.Day last = new Provisioning.Day(Map.of(), Map.of());
+        Map<String, Integer> shortDays = Map.of();
     }
 
     private TownWants() {
@@ -153,6 +154,17 @@ public final class TownWants {
         return state(s).last;
     }
 
+    /** Days in a row each good has gone short ({@link ShortWord#BELOW}) up to the last day; not kept over a restart. */
+    public static Map<String, Integer> shortDays(Settlement s) {
+        return state(s).shortDays;
+    }
+
+    /** What this person would say their town is short of, from the last day (#2124); empty when nothing they use is. */
+    public static java.util.Optional<ShortWord.Line> shortWord(Settlement s, Townsperson p, CommodityRegistry goods) {
+        State st = state(s);
+        return ShortWord.of(appetite(s, p, goods), st.last, st.shortDays);
+    }
+
     /**
      * What the town ran short of on its last day, worst first (#2279): each good met below {@code below}, with its
      * daily use and today's price. Townsfolk's errands are asked from these ({@code Errand}), so what they ask for is
@@ -233,6 +245,11 @@ public final class TownWants {
         }, good -> goods.get(good).filter(c -> !c.food() && c.minTier().ordinal() <= s.tier.ordinal()).isPresent());
         buyers.forEach((id, b) -> who.get(id).purse = b.purse());
         remember(st, r.content());
+        Map<String, Integer> streak = new TreeMap<>();
+        r.day().met().forEach((good, met) -> {
+            if (met < ShortWord.BELOW) streak.put(good, st.shortDays.getOrDefault(good, 0) + 1);
+        });
+        st.shortDays = Map.copyOf(streak);
         st.last = r.day();
         st.spent = r.spent();
         st.alms = r.alms();
