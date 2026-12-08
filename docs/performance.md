@@ -204,10 +204,25 @@ height. Structure starts' `getBaseHeight` was 15%: each ask builds a one-column 
 
 What a flat read is: no vertical scale and a warp built only from flat shifts, constants and vanilla's pass-through
 wrappers (`FlatMemo.flat`). A chunk's copy of a function (mapAll) takes a new memo id, because its warp sits behind
-the chunk's flat cache, which snaps to quart corners. Not done: features still run one chunk at a time through
-vanilla's worldgen mailbox (#1317, road 1), and the other large shares were other mods' (Goety's wind shrine planner
+the chunk's flat cache, which snaps to quart corners. Features ran one chunk at a time through vanilla's worldgen queue
+(#1317: the next entry), and the other large shares were other mods' (Goety's wind shrine planner
 about 7%, Blueprint's and Lithostitched's biome-source layers about 7%).
 Measure it with #2691.
+
+**7 Dec 2026, chunk steps in parallel (#1317, road 1 done in our own code; compiled: no).** Vanilla 1.21.1 sends every
+generation step through `ChunkMap`'s one "worldgen" queue. Noise and biomes hand back futures that run on the worker
+pool, but structure starts, surface, carvers and features did their work in place, one chunk at a time, on whichever
+worker held the queue: in the Dec 4 run those four were about 47% of worker samples, and jstack during Chunky showed
+1 of 17 workers busy. Exile Core now runs them on the pool (`ParallelSteps`, `ParallelStepsMixin`): the step hands
+back an unfinished future, which frees the queue, and the chunk's task carries on when it completes, as it does after
+noise. Each step holds the chunks it writes while it runs (`WriteAreas`): its own chunk, and for features the 3x3 round
+it (Mojang's `blockStateWriteRadius`), so no two steps write one chunk at once; steps queue first come, first served
+per chunk, and nothing blocks a worker. Which steps run in parallel is `config/exile_core-worldgen.toml`'s
+`parallel_steps` (default all four; empty is vanilla). Loading saved chunks is untouched. The risk is another mod's
+worldgen code that kept state assuming one queue; what was checked: our own static worldgen state is concurrent or
+synchronized, Dynamic Trees' disc cache is a concurrent map with a synchronized generator, and Goety's wind shrine
+planner already runs on the noise workers. If new chunks crash or come out wrong, drop `features`, then
+`structure_starts`, from the list.
 
 **7 Dec 2026, fifth pass: resources and leftovers (not compiled, not measured).** Ian: "a resource and performance
 optimization passthrough". The machine sat at load ~290 (other tools' processes, not the game), so no build or tour

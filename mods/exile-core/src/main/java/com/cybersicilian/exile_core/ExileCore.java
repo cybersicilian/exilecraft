@@ -133,6 +133,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.budget.DfuCacheTrim.init();
         com.cybersicilian.exile_core.budget.TemplateExpiry.init();
         com.cybersicilian.exile_core.budget.SpawnPregen.init();
+        com.cybersicilian.exile_core.world.gen.ParallelSteps.init(container);   // chunk steps on all workers (#1317)
         com.cybersicilian.exile_core.world.prep.PrepLifecycle.init();   // world making as stages, for the loading screen
         if (FMLEnvironment.dist == Dist.CLIENT) {
             try {

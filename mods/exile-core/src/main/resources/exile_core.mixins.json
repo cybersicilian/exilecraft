@@ -130,6 +130,7 @@
     "world.PrepareLevelsMixin",
     "world.WorldgenErrorMixin",
     "world.BaseHeightCacheMixin",
+    "world.ParallelStepsMixin",
     "world.StructureRewriteMixin",
     "world.StructureVetoMixin",
     "world.StructureVetoCheckMixin",
