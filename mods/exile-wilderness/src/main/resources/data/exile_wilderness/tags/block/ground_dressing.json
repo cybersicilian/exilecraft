@@ -1,0 +1,19 @@
+{
+  "_comment": "Loose things lying on the ground, not part of it: stream carving (drainage/Carve.growth) looks past them to the ground and clears them with the cut. Without this a loose rock or a moss layer read as a built block and its whole column stood as a pillar in the stream.",
+  "replace": false,
+  "values": [
+    "minecraft:moss_carpet",
+    {"id": "immersive_weathering:moss", "required": false},
+    {"id": "exile_tinkers:loose_stone", "required": false},
+    {"id": "exile_tinkers:loose_andesite", "required": false},
+    {"id": "exile_tinkers:loose_granite", "required": false},
+    {"id": "exile_tinkers:loose_diorite", "required": false},
+    {"id": "exile_tinkers:loose_tuff", "required": false},
+    {"id": "exile_tinkers:loose_deepslate", "required": false},
+    {"id": "exile_tinkers:loose_basalt", "required": false},
+    {"id": "exile_tinkers:loose_sandstone", "required": false},
+    {"id": "exile_tinkers:loose_limestone", "required": false},
+    {"id": "exile_tinkers:loose_calcite", "required": false},
+    {"id": "exile_tinkers:fallen_sticks", "required": false}
+  ]
+}

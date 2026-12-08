@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.drainage;
 
+import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Seeded;
 import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
@@ -13,10 +14,13 @@ import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -227,12 +231,18 @@ final class Carve {
     }
 
     /**
-     * What grows on the ground, not part of it: logs, leaves, wild plants, and every block of Dynamic Trees and its
-     * add-ons (branches, thick trunks, roots, their leaves) but the rooty soil a tree stands in. Branches carry no log
-     * tag, so a tree read as a structure and its whole column stood uncut.
+     * Loose things lying on the ground ({@code #exile_wilderness:ground_dressing}): loose rocks, fallen sticks, moss
+     * carpets and layers. Read as built, each left its whole column standing as a pillar in the stream.
+     */
+    static final TagKey<Block> DRESSING = TagKey.create(Registries.BLOCK, ExileWilderness.id("ground_dressing"));
+
+    /**
+     * What grows or lies on the ground, not part of it: logs, leaves, wild plants, loose dressing, and every block of
+     * Dynamic Trees and its add-ons (branches, thick trunks, roots, their leaves) but the rooty soil a tree stands in.
+     * Branches carry no log tag, so a tree read as a structure and its whole column stood uncut.
      */
     static boolean growth(BlockState s) {
-        return s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || plant(s) || treeMod(s) && !rooty(s);
+        return s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || plant(s) || s.is(DRESSING) || treeMod(s) && !rooty(s);
     }
 
     /** A tree's trunk or branch (a log, or Dynamic Trees' wood): never its leaves or its rooty soil. */
