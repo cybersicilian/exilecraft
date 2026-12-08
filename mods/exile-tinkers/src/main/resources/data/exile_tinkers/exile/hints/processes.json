@@ -17,5 +17,15 @@
     "match": "formed:exile_core:trip_hammer_forge",
     "text": "exile_tinkers.hint.process.trip_hammer_forge",
     "tooltip": true
+  },
+  "quench": {
+    "trigger": "exile_tinkers:quench",
+    "text": "exile_tinkers.hint.process.quench",
+    "tooltip": true
+  },
+  "socket": {
+    "trigger": "exile_tinkers:socket",
+    "text": "exile_tinkers.hint.process.socket",
+    "tooltip": true
   }
 }

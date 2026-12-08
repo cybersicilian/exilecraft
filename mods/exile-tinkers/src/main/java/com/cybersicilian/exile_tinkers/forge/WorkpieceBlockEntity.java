@@ -293,6 +293,9 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         if (heat != null) {
             made.set(Forge.HEAT.get(), heat);
         }
+        if (temper.isPresent()) {   // steel comes off soft: its quench card, the first time (#1885)
+            com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_tinkers:quench", made);
+        }
         ItemStack rest = piece.copyWithCount(piece.getCount() - Smith.ingots(player, part));
         rest.remove(Forge.WORK.get());
         piece = ItemStack.EMPTY;

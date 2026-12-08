@@ -9771,3 +9771,15 @@ Agent defaults, 2026-12-08 (follow-up of #2816).
 - **The 14-farm count is settled by the arithmetic.** Farms are 9 by 9 with 3 clear between (`MARGIN + 1`), so lots on one flank of a 56-long street fall 12 apart from about 5 along: at most 5 a flank, 10 on the street. The 4 or more left over open the cross street (past the last farm's doorstep, about 60 along, within the 80 allowed) and its far side alone holds 4 or more; so at least 2 front it on every seed. Not run here.
 - **StreetGrowth's case calls it directly.** `StreetGrowthGameTest.aFullTownOpensANewStreetWithItsFirstHouse` builds a town whose road's flanks and ends are fields but for a 5-wide gap and calls `StreetGrowth.open`; `aCavernTownLinesItsStreetOnItsFloor` runs `Sites.find` under a stone roof and checks the house stands on the floor beside the drawn street. Each in its own batch (their ground runs past the template). Not run here.
 - **Open (follow-ups):** `BuildWork.earthworks` still fills hollows only up from the heightmap, so a cavern lot on an uneven floor is cut but not filled; and a building's headroom under a low chamber roof is not checked.
+
+## Last process cards: quench, mortar, gem setting (#1885)
+
+- **Quench card fires when a steel part comes off the anvil** (`exile_tinkers:quench`, from `WorkpieceBlockEntity.finish`
+  when the metal's treatment is quench), not on looking at water: water is everywhere, and the part is the thing that
+  needs quenching. The card stands before the smith. Other metals have no temper, so they never see it.
+- **Mortar card fires on its first use, with or without an ingredient** (`exile_core:mortar`, from `MortarItem.use`),
+  not on craft or pickup: the Landfall background starts with one, so neither of those catches every player.
+- **Gem setting card answers what comes after** (`exile_tinkers:socket`, already fired after a gem is set): adding a
+  socket and taking gems out. Setting itself is on the vise's card.
+- `first_copper` and `first_tool_head` now say the lift-and-pour and the bench assembly in their own words, since a
+  pickup card is often read before the crucible's or the bench's own card.

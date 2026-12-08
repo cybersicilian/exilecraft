@@ -883,7 +883,7 @@
   "exile_core.hint.first_knap_stone": "Hard stone. Sneak-use it on top of a block to lay it flat. Sneak-use it again to pick the head; the knife blade is the fourth. Then use another stone on each chip outside the outline to strike it off. Three strikes inside the outline break the stone. Held bare, a knife blade is your first knife.",
   "exile_core.hint.first_tool": "Your first tool. Repair it when it wears. Knives cut more fibre from grass, and axes peel bark strips off logs.",
   "exile_core.hint.first_clay": "Clay. Sneak-use it on top of a block to start a piece. Use with both hands empty to pick the form (sneak to go back). Use clay on the outline to add, and hit a lump to pinch it off; the piece is done when it matches the outline. More in the Survivalist's Guide.",
-  "exile_core.hint.first_copper": "Copper. Melt it in a fired crucible over a fire, then pour it into a fired clay mould. Two raw copper fill a tool head mould; native copper melts small, so a head takes many pieces. The crucible's dial shows how full it is.",
+  "exile_core.hint.first_copper": "Copper. Set a fired crucible on a lit campfire or burning pit kiln and use the copper on it. With both hands empty, sneak-use the crucible to lift it, then use it on a fired clay mould to pour. Two raw copper fill a tool head mould; native copper melts to a ninth as much.",
   "block.exile_core.stockpile_stake": "Old Stockpile Stake",
   "block.exile_core.basket": "Basket",
   "block.exile_core.oak_crate": "Oak Crate",
@@ -1186,7 +1186,7 @@
   "block.exile_core.grand_assembly_table": "Grand Assembly Table",
   "block.exile_core.grand_assembly_table.tip": "6x6 grid for the largest recipes.",
   "block.exile_core.grid_bench.shelf": "Shelf underneath holds %s stacks of items.",
-  "exile_core.hint.first_tool_head": "A tool head needs a handle and (except a knife blade) a binding: two cordage, string, vines, bark strips or rawhide strips. For a handle, sneak-use a stick on top of a block to lay it, then hold use with a knife and sweep along it. Two patterns over two planks make a Tinker Station, where parts are joined.",
+  "exile_core.hint.first_tool_head": "A tool head needs a handle and (except a knife blade) a binding: two cordage, string, vines, bark strips or rawhide strips. For a handle, sneak-use a stick on top of a block to lay it, then hold use with a knife and sweep along it. To join them, sneak-use the head on top of a crafting stump or Tinker Station, use the handle and binding on it, then hit it with a hammer or hammerstone while the head hangs straight.",
   "exile_core.keeps_state.tip": "Keeps what was worked into it.",
   "block.exile_core.hide_sack": "Hide Sack",
   "tag.item.exile_core.cordage": "Cordage",
@@ -7297,5 +7297,6 @@
   "species.exile_core.wild_starfruit": "Wild Star Fruit",
   "item.exile_core.dyed_leather": "%s Leather",
   "curios.identifier.ore_bag": "Ore bag",
-  "curios.identifier.hod": "Hod"
+  "curios.identifier.hod": "Hod",
+  "exile_core.hint.process.mortar": "Hold the mortar in one hand and an alchemy ingredient in the other, then use it: each use grinds the ingredient finer, up to 100%, and a finer grind carries its path further on the cauldron's chart. The ingredient's tooltip shows how ground it is."
 }

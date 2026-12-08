@@ -30,6 +30,10 @@ public class MortarItem extends Item {
         ItemStack mortar = player.getItemInHand(hand);
         InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
         ItemStack ing = player.getItemInHand(other);
+        // its how-to card, the first time it is used at all (an empty other hand included): #1885
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_core:mortar", mortar);
+        }
         if (ing.isEmpty()) return InteractionResultHolder.pass(mortar);
         if (!level.isClientSide()) {
             if (AlchemyTables.ingredientFor(ing) == null) {

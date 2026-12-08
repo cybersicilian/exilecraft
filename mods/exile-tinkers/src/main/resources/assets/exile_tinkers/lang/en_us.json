@@ -1742,5 +1742,7 @@
   "modifier.exile_tinkers.gummed.description": "Hits coat the target in gel. The fifth hit within 4 seconds roots a mob for 1 second (a boss is slowed 30% for 2 seconds). Once per target every 10 seconds.",
   "modifier.exile_tinkers.cured_binding": "Cured Binding",
   "modifier.exile_tinkers.cured_binding.flavor": "Cured in a sounding pool",
-  "modifier.exile_tinkers.cured_binding.description": "One more upgrade slot."
+  "modifier.exile_tinkers.cured_binding.description": "One more upgrade slot.",
+  "exile_tinkers.hint.process.quench": "Steel comes off the anvil soft until it is quenched. While it is hot, use it on water or brine (a water cauldron too; scorchsteel only in lava). Quenched near its working heat it comes out hard, cooler it comes out tough, and below 727 °C it stays soft. If it has cooled, hold use toward a fire to heat it again.",
+  "exile_tinkers.hint.process.socket": "The gem is set. A Sigil of Socketing laid on the vise and struck adds a socket, up to 2. A Sigil of Withdrawal laid and struck takes every gem out whole; with both hands empty, sneak-use the vise to pry out only the last, which comes out as dust below Gemcutting 20."
 }
