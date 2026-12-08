@@ -10003,3 +10003,12 @@ defaults (keep, verb named):
   sender, a turret's owner) stays the account's, because they compare it later.
 - **A grave's skull shows the face, not the look's boxes** (horns, ears): written off as a skull's limit for now;
   drawing the boxes needs a renderer of its own (follow-up issue if wanted).
+
+## Tooltip lines at most 150 characters; bestiary behaviour is the tell and the answer (#1807)
+
+Ian, 2026-12-02: "Tooltips are too verbose". A modifier's or item's description, a tooltip line and a bestiary
+behaviour (whose whole text is the hover on the Ledger's three-line Habits box) are at most 150 characters, checked by
+`tools/lang/tip_length.py` for every pack mod's lang and by `artefacts.py --check` for born traits. Agent default: a
+boss's behaviour keeps only its tell and its answer (what warns, what to do, how it opens up); the full fight stays in
+`docs/bosses/` and is learnt by fighting. Lore lines are not tooltips and keep their length. Lines already long elsewhere
+(33 bestiary behaviours in Exile Core and Exile Legends) are listed in `tip_length_known.json` until shortened.

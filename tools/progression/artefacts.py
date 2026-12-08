@@ -28,6 +28,7 @@ TINKERS = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources")
 SOURCES = ("craft", "find", "buy")
 ARCHETYPES = ("melee", "ranged", "magic", "summoning")
 PER = 3
+TIP = 150  # a born trait's line is a tooltip: the longest it may be (#1807, docs/feedback.md)
 BORN_BY = 10  # the last act whose Artefacts must have their born trait (#2585 Acts 0-3, #2586 Acts 4-7, #2587 Acts 8-10)
 VERB_JAVA = os.path.join(ROOT, "mods/exile-tinkers/src/main/java/com/cybersicilian/exile_tinkers/artefact/verb")
 
@@ -179,6 +180,8 @@ def validate_born(src, es):
             continue
         if not t[0].replace("_", "").isalnum() or t[0] != t[0].lower():
             errs.append(f"born: {k}: modifier {t[0]} must be lower_snake")
+        if len(t[3]) > TIP:
+            errs.append(f"born: {k}: description over {TIP} characters (#1807)")
         if f'"{t[0]}"' not in java:
             errs.append(f"born: {k}: modifier {t[0]} isn't registered in artefact/verb")
     return errs

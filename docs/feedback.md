@@ -79,7 +79,9 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
 - **A card at rest has no sentences** (`CardFold`; Ian, 2026-12-02: "Tooltips are too verbose"): name, figures and icons
   show, and any line of prose, whichever mod wrote it, waits for Alt (`Prose` in exile-rules tells them apart; Shift and
   Control keep it too). Write the line for Alt short: one thing it does, its number, no list of cases. Keys and controls
-  are a hover, not a printed line.
+  are a hover, not a printed line. A description, tooltip line or bestiary behaviour is at most 150 characters
+  (`tools/lang/tip_length.py`; lines long before it came in are listed in `tip_length_known.json` until shortened;
+  an Artefact's born line is held to it in `artefacts.py --check`).
 - **Cards in cards** (`CardStack`): holding Alt shows a card's icons as words and keeps the card still; pointing at an
   underlined word opens its own card, and so on. A word joins by having a description line beside its name in its
   language file (`Glossary`), so a new modifier, effect, enchantment, attribute or spell gets one by being described.
