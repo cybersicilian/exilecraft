@@ -43,7 +43,8 @@ import net.neoforged.neoforge.items.wrapper.PlayerInvWrapper;
  * {@link Heat} reads as hot) also counts as kind {@value #HEAT}, so a recipe can ask for a fire in the room.
  *
  * <p>The world around an appliance adds conditions (docs/workshops-in-the-world.md, #1159), kinds starting with
- * {@code @} that only boosts read: {@value #WATER} when it touches water or a filled water cauldron, and
+ * {@code @} that only boosts read: {@value #WATER} when it touches water, a filled water cauldron or a block in
+ * {@code exile_core:water_sources} (Macaw's kitchen sinks, as Terraria's sink counts as water, #2187), and
  * {@code @heat/<rung>} for a burning one, at its {@link HeatLevel} ({@code @heat/fire} for a plain lit fire).
  *
  * <p>Appliances in the table's room join too, wherever they stand in it ({@link #sameRoom}), with whatever touches
@@ -61,6 +62,9 @@ public final class WorkshopScanner {
     public static final String WATER = Workshop.CONDITION + "water";
     /** The biggest room (in open cells) whose appliances all join: a kitchen, a lab, a hall of one, not a cathedral. */
     public static final int ROOM_MAX_VOLUME = 1024;
+    /** Blocks that count as water beside an appliance: the kept sinks (#2187). */
+    public static final TagKey<Block> WATER_SOURCES =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "water_sources"));
 
     private static final Map<String, TagKey<Block>> APPLIANCES = new ConcurrentHashMap<>();
 
@@ -140,13 +144,14 @@ public final class WorkshopScanner {
         return k.isEmpty() ? Set.of(COUNTER) : k;
     }
 
-    /** Touching water: a water source or flowing water on a face, or a filled water cauldron. */
+    /** Touching water: a water source or flowing water on a face, a filled water cauldron, or a sink. */
     static boolean wet(Level level, BlockPos pos) {
         for (Direction d : Direction.values()) {
             BlockPos n = pos.relative(d);
             if (level.getFluidState(n).is(FluidTags.WATER)) return true;
             BlockState s = level.getBlockState(n);
             if (s.is(Blocks.WATER_CAULDRON) && s.getValue(LayeredCauldronBlock.LEVEL) > 0) return true;
+            if (s.is(WATER_SOURCES)) return true;
         }
         return false;
     }

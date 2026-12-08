@@ -34,8 +34,9 @@ appliances (docs/workshops-in-the-world.md).
 - **Strokes speed it** (#1158). Using an appliance with a batch in takes `stroke` of its whole time off (twice that
   with an item in `exile_core:workshop/<domain>/tools`). A batch left alone still finishes in its full time.
 - **The world speeds it** (#1159). The scanner adds condition kinds that start with `@`: `@water` on an appliance
-  touching water or a filled water cauldron, `@heat/<rung>` on a burning one. A domain's `boosts` turn conditions (and
-  kinds such as `vent`, a chimney or hood) into time or smoke factors of at most 1. Conditions don't count as kinds
+  touching water, a filled water cauldron or a sink (`exile_core:water_sources`: Macaw's kitchen sinks, #2187),
+  `@heat/<rung>` on a burning one. A domain's `boosts` turn conditions (and kinds such as `vent`, a chimney or hood)
+  into time or smoke factors of at most 1. Conditions don't count as kinds
   for `speed_per_kind`.
 - **Townsfolk work it** (#1160). The table is a `work/Workable` station: the lid sample of an *out* crate touching it
   names the order, *in* crates touching it lend ingredients, a stroke starts or speeds a batch, and finished products
