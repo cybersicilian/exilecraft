@@ -180,6 +180,7 @@ Defaults stand until he answers. None blocks P1.
 
 Newest first. One line per landed piece: date, commit, what, issues. Agents add here and in their lane brief.
 
+- 2026-12-07 — trails wear a one-block dirt footpath along their planned route (Commons `RoadWorks.wear`, `Transport.Link.worn`), so steadings and hamlets in reach of a town have a visible path (#2699, uncompiled).
 - 2026-12-07 — this plan, the lane briefs and the inventory tool (`tools/handoff/town_systems.py`) written; 171 open issues sorted into nine lanes and four workstreams.
 - 2026-12-07 — 7914b780 — Settlements on the Millénaire layouts (steadings, hamlets, hubs; founding; growth carries on) and cavern settlements (chamber and spiral-stair mouth), uncompiled. `tools/git/land.py`. Issues: #131 (commented), #2661 (commented), opened #2697, #2698, #2699.
 

@@ -645,7 +645,14 @@ Placement (`datapacks/exile-world/data/exile_command/worldgen/structure_set/sett
 steadings on a 320-block grid, hamlets on 576 (kept 10 chunks from a hub), hubs on 1,440 between the Wake and the
 Outlands (1,200 to 7,800). Each candidate is kept only where it lands on dry, fairly level land, so the land is
 denser than the grid's empty cells suggest. Vanilla villages still generate and still become towns; they are switched
-off once these are seen in a world (#2698). The boot check is #2697; paths between settlements come next (#2699).
+off once these are seen in a world (#2698). The boot check is #2697.
+
+**Paths (#2699).** A generated settlement is an ordinary Commons town, so `TownLinks` joins it as any town:
+inside a realm, by the realm's roads to its capital whatever the distance (Legends `realm/RealmRoads` reads the town's
+land); outside one, by reach only (Ian's card, 2026-12-05), a trail within 320 blocks for a hamlet-sized town and a
+road within 640 once both ends are villages. Every trail now wears a dirt footpath one block wide along its planned
+route (Commons `world/RoadWorks.wear`, `Transport.Link.worn`), so a steading near a town has a path you can see
+before anyone builds a road; a road later paves over it.
 
 **Cavern settlements (#2661, docs/cavern-towns.md).** The same structure with `"site": "cavern"` stands on a cave
 floor in the deepslate (`CavernPiece`): the first cave floor going down from y -8 to -48 with 40 blocks of rock over

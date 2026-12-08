@@ -150,6 +150,7 @@ public final class TownLinks {
             c.putDouble("laid", l.laid);
             if (l.route != null) c.putIntArray("route", l.route.flat());
             if (!l.paved.isEmpty()) c.putLongArray("paved", l.paved.toLongArray());
+            if (!l.worn.isEmpty()) c.putLongArray("worn", l.worn.toLongArray());
             if (l.charted) c.putBoolean("charted", true);
             if (l.heights != null) c.putIntArray("heights", l.heights);
             if (l.signA != Transport.Link.NO_SIGN) c.putLong("signA", l.signA);
@@ -174,6 +175,7 @@ public final class TownLinks {
             l.route = Route.fromFlat(c.getIntArray("route"));
             if (l.route != null) {
                 l.paved.or(java.util.BitSet.valueOf(c.getLongArray("paved")));
+                l.worn.or(java.util.BitSet.valueOf(c.getLongArray("worn")));
                 l.charted = c.getBoolean("charted");
                 int[] h = c.getIntArray("heights");
                 if (h.length == l.route.size()) l.heights = h;

@@ -73,6 +73,8 @@ public final class Transport {
         public Route route;
         /** Route points whose road blocks are in the world (the glue lays only in loaded chunks, so gaps fill later). */
         public final java.util.BitSet paved = new java.util.BitSet();
+        /** Route points a trail has worn to a footpath (#2699): one block of dirt path, before any road is laid. */
+        public final java.util.BitSet worn = new java.util.BitSet();
         /** The finished road is charted as a Via Romana road, with a signpost at each town. */
         public boolean charted;
         /**

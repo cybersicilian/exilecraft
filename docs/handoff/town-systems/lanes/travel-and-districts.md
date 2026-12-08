@@ -49,3 +49,7 @@ rule). Left open:
 
 **Shared with the defence lane:** `post/Zoning`, `client/LayerBar`, `role/work/*` (the defence lane's #1921 and #1911
 touch `Mender`/`Repairs`). One session at a time in those files.
+
+### Progress
+
+- 2026-12-07 — trails wear a dirt footpath one block wide (`RoadWorks.wear`, `Transport.Link.worn`, saved as `worn`), #2699; uncompiled.

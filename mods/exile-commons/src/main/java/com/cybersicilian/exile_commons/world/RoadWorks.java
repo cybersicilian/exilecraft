@@ -33,7 +33,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * as {@link Transport} lays a road, this paves the route three blocks wide in the chunks that are loaded (gaps fill
  * when their chunks next load), with plank bridges over water; a finished road is charted on the {@link #network}
  * with a signpost at each town; and a road a player charted between two towns makes their link a road at once, with
- * our signpost (a coach stop) put up at each town end as it loads. Each
+ * our signpost (a coach stop) put up at each town end as it loads. A trail, before any road, wears a footpath one
+ * block wide along its route (#2699): so a steading or hamlet in reach of a town has a way to it you can see. Each
  * route is read for open sea as it is planned ({@link RoutePlanner#crossesSea}, #1950): a link across the sea is a sea
  * lane, which boats carry and nobody paves.
  * Runs from {@link DailyTick} once a minute and after each day.
@@ -81,6 +82,7 @@ public final class RoadWorks {
             network.chartedBetween(level, a.center, b.center, REACH).ifPresent(r -> Transport.charted(link, r));
         }
         int paved = pave(level, link, budget);
+        paved += wear(level, link, budget - paved);
         if (!link.charted && link.built == Transport.Kind.ROAD && link.paved.cardinality() >= link.route.size()) {
             chart(level, link, a, b);
         } else if (link.charted && (link.signA == Transport.Link.NO_SIGN || link.signB == Transport.Link.NO_SIGN)) {
@@ -153,6 +155,40 @@ public final class RoadWorks {
             done++;
         }
         return done;
+    }
+
+    /**
+     * Wears the trail's footpath (#2699): on a link that is still a trail, each route point whose chunks are loaded gets
+     * a dirt path one block wide to the next point, over grass and soil only (no paths on sand, stone or water). A
+     * road paved later lays its own surface over it.
+     */
+    private static int wear(ServerLevel level, Transport.Link link, int budget) {
+        if (link.sea || link.built != Transport.Kind.TRAIL || link.route == null) return 0;
+        int done = 0;
+        for (int i = link.worn.nextClearBit(0); i < link.route.size() && done < budget; i = link.worn.nextClearBit(i + 1)) {
+            int nx = i + 1 < link.route.size() ? i + 1 : i;
+            if (!loaded(level, link.route.x(i), link.route.z(i)) || !loaded(level, link.route.x(nx), link.route.z(nx))) continue;
+            wearSegment(level, link.route.x(i), link.route.z(i), link.route.x(nx), link.route.z(nx));
+            link.worn.set(i);
+            done++;
+        }
+        return done;
+    }
+
+    private static void wearSegment(ServerLevel level, int ax, int az, int bx, int bz) {
+        int steps = Math.max(1, Math.max(Math.abs(bx - ax), Math.abs(bz - az)));
+        for (int s = 0; s <= steps; s++) {
+            int x = ax + Math.round((float) (bx - ax) * s / steps), z = az + Math.round((float) (bz - az) * s / steps);
+            BlockPos ground = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
+            BlockState top = level.getBlockState(ground);
+            if (!top.is(BlockTags.DIRT) || top.is(Blocks.DIRT_PATH) || top.is(Blocks.MUD)) continue;
+            BlockPos above = ground.above();
+            BlockState over = level.getBlockState(above);
+            if (!over.isAir() && !over.canBeReplaced()) continue;
+            WorldUpdates.settle(level.getChunkAt(ground)); // worn by feet, so a world update never regenerates it (#1563)
+            if (!over.isAir()) level.setBlock(above, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            level.setBlock(ground, Blocks.DIRT_PATH.defaultBlockState(), Block.UPDATE_ALL);
+        }
     }
 
     /** Three blocks wide from one route point to the next: paving over soil, sand and gravel, a deck over water. */
