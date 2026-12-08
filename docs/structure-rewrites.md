@@ -116,7 +116,13 @@ jars: every NBT payload byte-identical). `tools/structures/station_rework.py` wr
 the Incendium blacksmith and the Neo Vitae armoury each fold into one bloomery (hearth, brick shaft) with the smithy's
 anvil and tinker station; the Trek mushroom house into one kitchen counter and a crafting stump; the pillager mansion's
 kitchen run and two tool racks and the dark manor's weaving room and kitchen into one counter, set or loom table each,
-their other stations left to the runtime stamp. The other smithy and mixed-house sets in the census are next. The full
+their other stations left to the runtime stamp. Round 2 (2026-12-07) adds the rest of the census list the same way:
+bloomeries in MVS's tall house (both versions), the D&T illager mansion's room 22, Trek's desert ranch and Terralith's
+villager outpost; a hearth without a formed shaft where a toolbox or a low roof is in the way (Create LTAB's
+not-Juno's house, the nether villager house); stove and workshop rows in Trek's plains cottage and explorer cabin;
+the cryostasis chamber's floor inlay of smithing tables back to chiseled blackstone; and one counter per kitchen set
+(TLC's lost castle top middle and middle left, Nova's two donjon rooms, Create LTAB's birch house 3), the rest of each
+run crates. Twenty templates in all; `station_rework.py --check` passes on every one. The full
 report, definitions and tables: [structures/station-census.md](structures/station-census.md); the scripts in
 `tools/structures/station_census/` rebuild it (`collect.py` then `stations_census.py`).
 

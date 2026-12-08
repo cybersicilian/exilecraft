@@ -46,6 +46,18 @@ def shaft(hearth: tuple[int, int, int], wall: str, tall: int = 3) -> list[tuple]
     return ops
 
 
+def crates(cells: list[tuple[int, int, int]], facing: str) -> list[tuple]:
+    """Crates (closed barrels) where spare stations stood: the room's stores."""
+    return [("set", c, f"minecraft:barrel[facing={facing},open=false]") for c in cells]
+
+
+def counter(cells: list[tuple[int, int, int]], facing: str) -> list[tuple]:
+    """A kitchen counter along ``cells`` (two or three touching): stove, cook's table, then the prep table."""
+    parts = ["farmersdelight:stove[facing={f},lit=false]", "exile_core:cooks_table[facing={f}]",
+             "exile_core:prep_table[facing={f}]"]
+    return [("set", c, parts[i].format(f=facing)) for i, c in enumerate(cells)]
+
+
 REWORKS: list[dict] = [
     {
         # A lava forge in a Nether castle: two blast furnaces flank a lava fall, a hood of stairs over them, two anvils
@@ -143,6 +155,191 @@ REWORKS: list[dict] = [
             ("set", (20, 5, 11), "minecraft:cyan_wool"),
             ("set", (26, 5, 14), "farmersdelight:stove[facing=south,lit=false]"),
             ("set", (27, 5, 14), "exile_core:cooks_table[facing=south]"),
+        ],
+    },
+
+    # ---- round 2 (the rest of the census list) ----
+    {
+        # Incendium's cryostasis chamber: eight smithing tables are a floor inlay round its centre, and one is the
+        # plinth under a brewing stand. All are its chiseled blackstone; no workplace (the brewing stand and the
+        # enchanting table stay the runtime's).
+        "id": "incendium:castle/rooms/1x1/cryostasis_chamber",
+        "jar": "Incendium_",
+        "ops": [("set", c, "minecraft:chiseled_polished_blackstone") for c in
+                ((5, 0, 6), (5, 0, 8), (6, 0, 5), (6, 0, 9), (8, 0, 5), (8, 0, 9), (9, 0, 6), (9, 0, 8), (1, 0, 13))],
+    },
+    *[{
+        # MVS's tall house: a forge face of seven furnaces in the back wall becomes one bloomery (the middle bottom
+        # hearth, its shaft up the face in stone bricks, the back of the ring deepslate bricks); the smithy upstairs
+        # keeps its anvil and tinker station, its blast furnace a crate; the crafting table a dark oak stump.
+        "id": f"mvs:{v}/houses/tall_house",
+        "jar": "MoogsVoyagerStructures-",
+        "ops": [
+            ("set", (9, 2, 4), "exile_core:blast_furnace[facing=south]"),
+            *shaft((9, 2, 4), "minecraft:stone_bricks"),
+            *[("set", (9, y, 3), "minecraft:deepslate_bricks") for y in (3, 4, 5)],
+            ("set", (8, 2, 4), "minecraft:stone_bricks"),
+            ("set", (10, 2, 4), "minecraft:stone_bricks"),
+            ("set", (12, 6, 3), "tconstruct:tinkers_anvil"),
+            ("set", (14, 6, 3), "tconstruct:tinker_station"),
+            *crates([(14, 6, 5)], "west"),
+            ("set", (13, 2, 8), "exile_core:dark_oak_crafting_stump"),
+        ],
+    } for v in ("1_21_0", "1_21_4")],
+    {
+        # Create LTAB's not-Juno's house: a chimney stack of furnace, two blast furnaces and a smoker. The bottom is
+        # the bloomery's hearth, the stack above it brick; a toolbox stands where the shaft's ring would, so it is not
+        # a formed shaft. The anvil on its smithing-table stand stays the smithy's anvil on tuff; a spruce stump.
+        "id": "create_ltab:not__junos_house",
+        "jar": "create_ltab-",
+        "ops": [
+            ("set", (4, 1, 8), "exile_core:blast_furnace[facing=north]"),
+            *[("set", (4, y, 8), "minecraft:bricks") for y in (2, 3, 4)],
+            ("set", (4, 2, 4), "tconstruct:tinkers_anvil"),
+            ("set", (4, 1, 4), "minecraft:polished_cut_tuff"),
+            ("set", (8, 1, 8), "exile_core:spruce_crafting_stump"),
+        ],
+    },
+    {
+        # Trek's desert ranch: a smith's corner. One bloomery on the north blast furnace (brick shaft, through the
+        # ceiling plank); the other is its cheek. The scrap anvil is the smithy's anvil (the grindstone off its top),
+        # the north bench a tinker station and a spruce stump, the smoker and stonecutter crates.
+        "id": "trek:overworld/medium/desert_ranch",
+        "jar": "trek-",
+        "ops": [
+            ("set", (6, 1, 7), "exile_core:blast_furnace[facing=east]"),
+            *shaft((6, 1, 7), "minecraft:bricks"),
+            ("set", (6, 1, 8), "minecraft:bricks"),
+            ("set", (6, 1, 10), "tconstruct:tinkers_anvil"),
+            ("set", (6, 2, 10), "minecraft:air"),
+            *crates([(6, 1, 9), (3, 1, 4)], "east"),
+            ("set", (4, 1, 4), "tconstruct:tinker_station"),
+            ("set", (5, 1, 4), "exile_core:spruce_crafting_stump"),
+        ],
+    },
+    {
+        # Trek's plains cottage: its stove and smoker become a stove and cook's table, its workshop row (crafting
+        # table, smithing table, anvil) a spruce stump, tinker station and anvil. The shelf-top looms, stonecutters
+        # and brewing stands, and the attic grindstone, stay the runtime's (decor).
+        "id": "trek:overworld/medium/plains_cottage",
+        "jar": "trek-",
+        "ops": [
+            *counter([(19, 2, 21), (18, 2, 21)], "north"),
+            ("set", (22, 3, 17), "exile_core:spruce_crafting_stump"),
+            ("set", (22, 3, 18), "tconstruct:tinker_station"),
+            ("set", (22, 3, 19), "tconstruct:tinkers_anvil"),
+        ],
+    },
+    {
+        # Dungeons and Taverns' illager mansion smithy (room 22): one bloomery on the north blast furnace, its shaft
+        # in the stone-brick wall; the other its cheek. The chipped anvil is the smithy's anvil, one smithing table its
+        # tinker station, the other a crate.
+        "id": "minecraft:illager_mansion/mansion_large_room22",
+        "jar": "dungeons-and-taverns-",
+        "ops": [
+            ("set", (10, 2, 2), "exile_core:blast_furnace[facing=west]"),
+            *shaft((10, 2, 2), "minecraft:stone_bricks"),
+            ("set", (10, 2, 4), "minecraft:stone_bricks"),
+            ("set", (8, 2, 9), "tconstruct:tinkers_anvil"),
+            ("set", (6, 2, 4), "tconstruct:tinker_station"),
+            *crates([(6, 2, 7)], "west"),
+        ],
+    },
+    {
+        # Terralith's villager outpost has one of each, spread out. Its smithy corner folds: an open-air bloomery on
+        # the blast furnace (stone-brick shaft), the grindstone a tinker station, the chipped anvil the anvil, its
+        # smithing table a crate. The lone loom, map table, fletching table, stonecutter, smoker and brewing stand stay
+        # the runtime's.
+        "id": "terralith:unsorted/villager_outpost",
+        "jar": "Terralith_",
+        "ops": [
+            ("set", (18, 1, 22), "exile_core:blast_furnace[facing=west]"),
+            *shaft((18, 1, 22), "minecraft:stone_bricks"),
+            ("set", (17, 1, 20), "tconstruct:tinker_station"),
+            ("set", (11, 1, 23), "tconstruct:tinkers_anvil"),
+            *crates([(10, 1, 23)], "east"),
+        ],
+    },
+    {
+        # Trek's explorer cabin: the stone hearth's smoker and furnace become a stove and cook's table; of the two
+        # crafting tables by the cauldron one is a spruce stump, the other a crate. The study's crafting table among
+        # chests, the anvil and the brewing stands stay the runtime's.
+        "id": "trek:overworld/medium/explorer_cabin",
+        "jar": "trek-",
+        "ops": [
+            *counter([(5, 3, 14), (5, 3, 13)], "east"),
+            ("set", (8, 3, 16), "exile_core:spruce_crafting_stump"),
+            *crates([(10, 3, 16)], "north"),
+        ],
+    },
+    {
+        # Additional Structures' nether villager house: a one-room smith. Its furnace is the bloomery's hearth (the
+        # house is too low for a shaft), its chipped anvil the anvil, its crafting table a crimson stump. The map
+        # table stays the runtime's.
+        "id": "additionalstructures:nether_villager_house_1",
+        "jar": "AdditionalStructures-",
+        "ops": [
+            ("set", (4, 1, 5), "exile_core:blast_furnace[facing=north]"),
+            ("set", (5, 1, 5), "tconstruct:tinkers_anvil"),
+            ("set", (2, 1, 5), "exile_core:crimson_crafting_stump"),
+        ],
+    },
+    # ---- the kitchen sets: one counter each, the rest of the run crates ----
+    {
+        # TLC's lost castle, top middle: eleven smokers. The west island is the kitchen (stove and cook's table on
+        # its north face, the prep table on its south), the east island and the upstairs row stores. The fireplace
+        # corners and the furnace wall stay the runtime's.
+        "id": "tlc:lost_castle/castle_tm",
+        "jar": "tlc-",
+        "ops": [
+            *counter([(33, 2, 21), (34, 2, 21)], "north"),
+            ("set", (33, 2, 23), "exile_core:prep_table[facing=south]"),
+            *crates([(34, 2, 23), (43, 2, 23), (44, 2, 23)], "south"),
+            *crates([(43, 2, 21), (44, 2, 21)], "north"),
+            *crates([(43, 8, 17), (44, 8, 17), (45, 8, 17)], "south"),
+        ],
+    },
+    {
+        # TLC's lost castle, middle left: the row of three smokers is the kitchen counter; the six stacked smokers
+        # by the fences are crates. The blast-furnace cross, fletching tables and stonecutter stay the runtime's.
+        "id": "tlc:lost_castle/castle_ml",
+        "jar": "tlc-",
+        "ops": [
+            *counter([(10, 8, 3), (11, 8, 3), (9, 8, 3)], "north"),
+            *crates([(40, y, z) for y in (5, 6) for z in (7, 9, 11)], "east"),
+        ],
+    },
+    {
+        # Nova's donjon kitchen (2x1x2 room 1): smokers in wall niches. Two niches and the brick between become one
+        # counter (stove, cook's table, prep table); the other niches hold crates. The crafting table under its pot
+        # stays the runtime's.
+        "id": "nova_structures:donjon/room/donjon_room_2x1x2_1",
+        "jar": "dungeons-and-taverns-",
+        "ops": [
+            *counter([(3, 1, 9), (3, 1, 10), (3, 1, 11)], "east"),
+            *crates([(3, 1, 3), (3, 1, 5)], "east"),
+            *crates([(9, 1, 3), (9, 1, 5), (9, 1, 9), (9, 1, 11)], "west"),
+        ],
+    },
+    {
+        # Nova's donjon room 2x1x1 4: four pairs of furnaces along the south wall. One pair is the counter (stove and
+        # cook's table), the other three crates. The two hopper-fed furnaces are a mechanism and stay the runtime's.
+        "id": "nova_structures:donjon/room/donjon_room_2x1x1_4",
+        "jar": "dungeons-and-taverns-",
+        "ops": [
+            *counter([(12, 1, 13), (13, 1, 13)], "north"),
+            *crates([(9, 1, 13), (10, 1, 13), (16, 1, 13), (17, 1, 13), (19, 1, 13), (20, 1, 13)], "north"),
+        ],
+    },
+    {
+        # Create LTAB's birch house 3: two facing runs of four smokers and furnaces. The west run is the counter
+        # (prep table, stove, cook's table) and a crate; the east run crates.
+        "id": "create_ltab:birch/birch_house_3",
+        "jar": "create_ltab-",
+        "ops": [
+            *counter([(2, 1, 4), (2, 1, 5), (2, 1, 3)], "east"),
+            *crates([(2, 1, 2)], "east"),
+            *crates([(5, 1, z) for z in (2, 3, 4, 5)], "west"),
         ],
     },
 ]
