@@ -22,7 +22,8 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * <p>Twilight Forest's drying racks join too ({@value #RACK}, #2676), and the loom table is the room's process hub
  * ({@link TextilePanel}, {@link TextileHub}): a pick of leather, rawhide or a rug sends a courier to hang the hide on a
- * rack near the loom, take it when the rack has dried it in its own time, and set it on the shelf by the loom.
+ * rack near the loom, take it when the rack has dried it in its own time, and set it on the shelf by the loom. A dyed
+ * pick (#2740, {@link TextileDye}) is carried to a vat holding its dye and dyed there through the vat's own use first.
  */
 public final class TextileRoom {
     public static final String DOMAIN = "textile";
@@ -44,7 +45,7 @@ public final class TextileRoom {
      * the {@link #DYE} act. Returns whether it paid.
      */
     public static boolean dyed(ServerPlayer p, Level level, BlockPos vat, BlockState state) {
-        if (!state.is(VATS) || !room(level, vat).has(LOOM)) return false;
+        if (TextileDye.courier(p) || !state.is(VATS) || !room(level, vat).has(LOOM)) return false;   // the hub pays its picker itself (#2740)
         return ActXpTable.award(p, DYE, null, 0) > 0;
     }
 }

@@ -194,8 +194,16 @@ Calls made by default (Ian may overrule):
   the room: racks dry best in the sun, outside. Racks touching the room also join it by tag.
 - **The barking is done at the loom, at once.** It is a crafting-grid recipe with no time of its own; the carry to the
   loom is its stage. Barking at a stump stays the hand's road.
-- **Dry goods go to the shelf nearest the loom**, not into the dye vat: dyeing stays by hand at the vat (it pays
-  Tailoring there): [#2740](https://github.com/cybersicilian/exilecraft/issues/2740).
+- **Dry goods go to the shelf nearest the loom**, unless the pick was a dyed one: then by a dye vat first (below).
+- **Dyed picks (#2740, `workshop/TextileDye`, not compiled or played).** For each colour a vat of the room holds, the
+  Recipe band adds a dyed card of each rack product and each dyeable good on the shelves (leather armour) that a dye
+  dyes. The courier carries the good (after its drying, for a rack product) to a vat holding that dye; the vat dyes it
+  through the game's own use of an item on a block, held by the courier's hand (a fake player), so the result is the
+  vat's; the picker is paid by `TextileRoom.dyed`, the hand's hook, which never pays the courier's hand. Then the
+  dyed good goes to the shelf by the loom. The row's "dye" chip is the dye of its colour; a row with no vat of its
+  colour stops with `no_vat`. No rack product has a dye recipe yet, so today the road dyes shelf goods. Which vat:
+  docs/progression/DESIGN-CALLS.md § "Textile hub: which vat dyes a pick". GameTest
+  `TextileRoomGameTest.aDyedPickIsDyedAtTheVatAsByHandAndShelved`.
 - **Racks still work by hand.** A hide hung by hand shows as a row (drying, ready to take) but the courier never takes
   it down.
 - **Leather the hub takes down pays its picker Tailoring**, as the hand's take does, if the picker is on line.

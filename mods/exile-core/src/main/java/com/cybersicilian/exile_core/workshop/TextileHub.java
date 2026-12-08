@@ -47,7 +47,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * for leather is barked first, at the loom, by the hand's own crafting recipe ({@link #BARKING}: a hide and two bark
  * strips, made at once as a grid makes it). When the rack has dried it the courier takes it down and sets it on the
  * shelf nearest the loom; leather pays the picker Tailoring as a hand's take does ({@link DryingRackTakes#tanned}).
- * One courier, one carry at a time.
+ * A dyed pick goes by a dye vat of the room before the shelf ({@link TextileDye}, #2740). One courier, one carry at a time.
  *
  * <p>Every job is a row on the Jobs band (barked, hung, drying with time left and rate, carried to the loom, done), and
  * every hide hung by hand on a rack in reach is a row too (drying, ready to take). Racks still work by hand: the courier
@@ -68,7 +68,9 @@ final class TextileHub {
     /** What the loom picks: rack products that are the room's work. */
     static final TagKey<Item> GOODS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "textile/rack_goods"));
     private static final ResourceLocation BARK_STRIP = ResourceLocation.fromNamespaceAndPath("exile_tinkers", "bark_strip");
-    private static final String QUEUED = "queued", BARKED = "barked", DRYING = "drying", DONE = "done";
+    static final String QUEUED = "queued";
+    static final String DONE = "done";
+    private static final String BARKED = "barked", DRYING = "drying", TAKEN = "collect";
     private static final String JOBS = "jobs", CARRY = "carry", IDLE = "idle", NEXT = "next";
 
     private TextileHub() {}
@@ -76,20 +78,29 @@ final class TextileHub {
     /** A shelf of the room. */
     record Store(BlockPos at, IItemHandler items) {}
 
-    /** What the loom offers: a product, its drying recipe, and how many the shelves can start now. */
-    record Pick(ItemStack product, ResourceLocation recipe, int can) {}
+    /**
+     * What the loom offers: a product, its drying recipe, and how many the shelves can start now; a dyed card also its
+     * dye (a colour's name, else "") and, for a good dyed off the shelf ({@link TextileDye#SHELF}), that good.
+     */
+    record Pick(ItemStack product, ResourceLocation recipe, int can, String dye, ItemStack from) {}
 
-    /** A row on the board: what it makes, what hangs, and where it is now. */
-    record Hide(ItemStack product, ItemStack input, BlockPos at) {}
+    /** A row on the board: what it makes, what hangs, where it is now, and its dye ("" for none). */
+    record Hide(ItemStack product, ItemStack input, BlockPos at, String dye) {}
 
-    /** A picked job, as saved. {@code input} is what is carried or hangs; {@code at} where it is now. */
+    /** A picked job, as saved. {@code input} is what is carried or hangs; {@code at} where it is now; {@code dye} its colour or "". */
     record Job(int id, ResourceLocation recipe, ItemStack product, ItemStack input, String stage, boolean barks, BlockPos at,
-               @Nullable UUID picker, String why) {
-        Job moved(String stage, ItemStack input, BlockPos at) { return new Job(id, recipe, product, input, stage, barks, at, picker, ""); }
+               @Nullable UUID picker, String why, String dye) {
+        Job moved(String stage, ItemStack input, BlockPos at) { return new Job(id, recipe, product, input, stage, barks, at, picker, "", dye); }
 
-        Job waiting(String why) { return new Job(id, recipe, product, input, stage, barks, at, picker, why); }
+        Job waiting(String why) { return new Job(id, recipe, product, input, stage, barks, at, picker, why, dye); }
 
-        Job barked() { return new Job(id, recipe, product, input, stage, true, at, picker, why); }
+        Job barked() { return new Job(id, recipe, product, input, stage, true, at, picker, why, dye); }
+
+        /** Whether the job ends at a dye vat (#2740). */
+        boolean dyes() { return !dye.isEmpty(); }
+
+        /** Whether it is a good dyed off the shelf, with no rack in its road. */
+        boolean shelf() { return recipe.equals(TextileDye.SHELF); }
 
         CompoundTag save(HolderLookup.Provider reg) {
             CompoundTag c = new CompoundTag();
@@ -102,13 +113,14 @@ final class TextileHub {
             c.putLong("at", at.asLong());
             if (picker != null) c.putUUID("picker", picker);
             c.putString("why", why);
+            c.putString("dye", dye);
             return c;
         }
 
         static Job load(CompoundTag c, HolderLookup.Provider reg) {
             return new Job(c.getInt("id"), ResourceLocation.parse(c.getString("recipe")), ItemStack.parseOptional(reg, c.getCompound("product")),
                     ItemStack.parseOptional(reg, c.getCompound("input")), c.getString("stage"), c.getBoolean("barks"), BlockPos.of(c.getLong("at")),
-                    c.hasUUID("picker") ? c.getUUID("picker") : null, c.getString("why"));
+                    c.hasUUID("picker") ? c.getUUID("picker") : null, c.getString("why"), c.getString("dye"));
         }
     }
 
@@ -174,9 +186,9 @@ final class TextileHub {
             if (!result.is(GOODS) || out.containsKey(result.getItem()) || r.value().getIngredients().isEmpty()) continue;
             Ingredient in = r.value().getIngredients().get(0);
             int can = count(stores, List.of(in)) + (barks(level, bark, in) ? count(stores, bark.get().value().getIngredients()) : 0);
-            if (can > 0) out.put(result.getItem(), new Pick(result.copyWithCount(Math.min(64, can)), r.id(), can));
+            if (can > 0) out.put(result.getItem(), new Pick(result.copyWithCount(Math.min(64, can)), r.id(), can, "", ItemStack.EMPTY));
         }
-        return List.copyOf(out.values());
+        return TextileDye.picks(level, loom, List.copyOf(out.values()), stores);
     }
 
     /** Queues the {@code index}th of {@link #picks} for {@code picker}; false when it is gone or the queue is full. */
@@ -187,10 +199,11 @@ final class TextileHub {
         List<Job> jobs = new ArrayList<>(jobs(hub, reg).stream().filter(j -> !DONE.equals(j.stage())).toList());   // the last picks' done rows go
         if (jobs.size() >= StageBoard.MAX_ROWS) return false;
         Pick p = picks.get(index);
-        ItemStack input = level.getRecipeManager().byKey(p.recipe()).map(h -> first(h.value().getIngredients().get(0))).orElse(ItemStack.EMPTY);
+        ItemStack input = !p.from().isEmpty() ? p.from().copyWithCount(1)
+                : level.getRecipeManager().byKey(p.recipe()).map(h -> first(h.value().getIngredients().get(0))).orElse(ItemStack.EMPTY);
         int id = hub.getInt(NEXT) + 1;
         hub.putInt(NEXT, id);
-        jobs.add(new Job(id, p.recipe(), p.product().copyWithCount(1), input, QUEUED, false, loom.immutable(), picker, ""));
+        jobs.add(new Job(id, p.recipe(), p.product().copyWithCount(1), input, QUEUED, false, loom.immutable(), picker, "", p.dye()));
         put(hub, jobs, reg);
         hub.putInt(IDLE, 0);
         return true;
@@ -246,14 +259,19 @@ final class TextileHub {
                 Job j = jobs.get(i);
                 Optional<DryingRacks.Rack> r = DRYING.equals(j.stage()) ? rackAt(racks, j.at()) : Optional.empty();
                 if (r.isEmpty() || !DryingRacks.done(level, r.get())) continue;
+                Optional<BlockPos> to = j.dyes() ? TextileDye.vat(level, loom, j.dye()).map(TextileDye.Vat::at) : Optional.of(shelf(stores, loom));
+                if (to.isEmpty()) {   // dry, and no vat holds its dye: it stays on the rack
+                    jobs.set(i, j.waiting(TextileDye.NO_VAT));
+                    continue;
+                }
                 ItemStack got = r.get().slot().extractItem(0, 1, false);
                 if (got.isEmpty()) continue;
                 credit(level, j, got);
-                BlockPos shelf = shelf(stores, loom);
-                jobs.set(i, j.moved(OUT, got, shelf));
-                Carry.start(j.id(), OUT, got, r.get().at(), shelf).write(hub, reg);
+                jobs.set(i, j.moved(OUT, got, to.get()));
+                Carry.start(j.id(), j.dyes() ? TextileDye.DYE : OUT, got, r.get().at(), to.get()).write(hub, reg);
                 return;
             }
+            if (TextileDye.plan(level, loom, hub, jobs, stores)) return;
             Optional<DryingRacks.Rack> free = racks.stream().filter(r -> r.empty() && !r.wet()).findFirst();
             for (int i = 0; i < jobs.size(); i++) {
                 Job j = jobs.get(i);
@@ -269,7 +287,7 @@ final class TextileHub {
             Optional<RecipeHolder<?>> bark = level.getRecipeManager().byKey(BARKING);
             for (int i = 0; i < jobs.size(); i++) {
                 Job j = jobs.get(i);
-                if (!QUEUED.equals(j.stage())) continue;
+                if (!QUEUED.equals(j.stage()) || j.shelf()) continue;
                 if (free.isEmpty()) {
                     jobs.set(i, j.waiting(NO_RACK));
                     continue;
@@ -325,6 +343,7 @@ final class TextileHub {
                         .map(h -> h.value().getResultItem(reg).copyWithCount(1)).orElse(c.item());
                 jobs.set(i, j.moved(BARKED, barked, loom));
             }
+            case TextileDye.DYE -> jobs.set(i, TextileDye.arrive(level, loom, stores, j, c));
             case HANG -> {
                 DryingRacks.Rack r = DryingRacks.read(level, c.to());
                 ItemStack rest = r != null && r.empty() && !r.wet() ? r.slot().insertItem(0, c.item().copy(), false) : c.item();
@@ -359,12 +378,13 @@ final class TextileHub {
         List<BlockPos> claimed = new ArrayList<>();
         for (Job j : jobs(hub, reg)) {
             int dry = level.getRecipeManager().byKey(j.recipe()).map(h -> DryingRacks.ticks(level, h.value())).orElse(DryingRacks.DEFAULT_TICKS);
-            int off = j.barks() ? 1 : 0, index, left;
+            List<String> names = names(j);
+            int index, left;
             String why = j.why().isEmpty() ? null : j.why();
             int carryTicks = ProcessJob.MIN_CARRY_TICKS;
             Optional<Carry> mine = carry.filter(c -> c.job() == j.id());
             if (mine.isPresent()) {
-                index = mine.get().kind().equals(BARK) ? 0 : mine.get().kind().equals(HANG) ? off : off + 2;
+                index = Math.max(0, names.indexOf(mine.get().kind()));
                 left = mine.get().left();
                 carryTicks = mine.get().total();
                 why = null;
@@ -372,19 +392,19 @@ final class TextileHub {
                 Optional<DryingRacks.Rack> r = rackAt(racks, j.at());
                 claimed.add(j.at());
                 boolean done = r.isPresent() && DryingRacks.done(level, r.get());
-                index = done ? off + 2 : off + 1;
+                index = names.indexOf(DRY) + (done ? 1 : 0);
                 left = done ? ProcessJob.MIN_CARRY_TICKS : r.map(DryingRacks.Rack::ticksLeft).orElse(dry);
                 if (r.isPresent() && r.get().total() > 0) dry = (int) Math.ceil(r.get().total() / Math.max(0.1, r.get().rate()));
-                why = r.isPresent() && r.get().wet() && !done ? WET : null;
+                why = r.isPresent() && r.get().wet() && !done ? WET : done ? why : null;
             } else if (DONE.equals(j.stage())) {
-                index = off + 3;
+                index = names.size() - 1;
                 left = 0;
             } else {
-                index = BARKED.equals(j.stage()) ? off : 0;
+                index = TextileDye.DYED.equals(j.stage()) ? names.indexOf(OUT) : BARKED.equals(j.stage()) ? names.indexOf(HANG) : 0;
                 left = ProcessJob.MIN_CARRY_TICKS;
             }
-            List<ProcessJob.Stage> stages = stages(j.barks(), index, carryTicks, dry);
-            out.add(new StageBoard.Entry<>(new Hide(j.product(), j.input(), j.at()),
+            List<ProcessJob.Stage> stages = stages(names, index, carryTicks, dry);
+            out.add(new StageBoard.Entry<>(new Hide(j.product(), j.input(), j.at(), j.dye()),
                     ProcessJob.restore(stages, index, Math.min(left, stages.get(index).ticks()), why)));
         }
         for (DryingRacks.Rack r : racks) {   // hides hung by hand: drying, then ready to take
@@ -394,29 +414,42 @@ final class TextileHub {
                     .map(h -> h.value().getResultItem(reg).copy()).orElse(r.hung().copy());
             int dry = Math.max(1, (int) Math.ceil(Math.max(1, r.total()) / Math.max(0.1, r.rate())));
             List<ProcessJob.Stage> stages = List.of(ProcessJob.Stage.work(DRY, dry), ProcessJob.Stage.collect());
-            out.add(new StageBoard.Entry<>(new Hide(product, r.hung().copy(), r.at()),
+            out.add(new StageBoard.Entry<>(new Hide(product, r.hung().copy(), r.at(), ""),
                     ProcessJob.restore(stages, done ? 1 : 0, done ? 0 : Math.min(dry, r.ticksLeft()), r.wet() && !done ? WET : null)));
         }
         return out;
     }
 
-    /** A job's stages; the carry at {@code index} (if one) as long as its walk. */
-    private static List<ProcessJob.Stage> stages(boolean barks, int index, int carryTicks, int dry) {
-        List<ProcessJob.Stage> s = new ArrayList<>(5);
-        if (barks) s.add(new ProcessJob.Stage(ProcessJob.Kind.CARRY, BARK, ProcessJob.MIN_CARRY_TICKS));
-        s.add(new ProcessJob.Stage(ProcessJob.Kind.CARRY, HANG, ProcessJob.MIN_CARRY_TICKS));
-        s.add(ProcessJob.Stage.work(DRY, dry));
-        s.add(new ProcessJob.Stage(ProcessJob.Kind.CARRY, OUT, ProcessJob.MIN_CARRY_TICKS));
-        s.add(ProcessJob.Stage.collect());
+    /** A job's stage names: (bark,) hang, dry, (dye,) out, collect; a good dyed off the shelf only dye, out, collect. */
+    private static List<String> names(Job j) {
+        List<String> n = new ArrayList<>(6);
+        if (!j.shelf()) {
+            if (j.barks()) n.add(BARK);
+            n.add(HANG);
+            n.add(DRY);
+        }
+        if (j.dyes()) n.add(TextileDye.DYE);
+        n.add(OUT);
+        n.add(TAKEN);
+        return n;
+    }
+
+    /** A job's stages by {@link #names}; the carry at {@code index} (if one) as long as its walk. */
+    private static List<ProcessJob.Stage> stages(List<String> names, int index, int carryTicks, int dry) {
+        List<ProcessJob.Stage> s = new ArrayList<>(names.size());
+        for (String n : names)
+            s.add(DRY.equals(n) ? ProcessJob.Stage.work(DRY, dry) : TAKEN.equals(n) ? ProcessJob.Stage.collect()
+                    : new ProcessJob.Stage(ProcessJob.Kind.CARRY, n, ProcessJob.MIN_CARRY_TICKS));
         if (index < s.size() && s.get(index).kind() == ProcessJob.Kind.CARRY)
             s.set(index, new ProcessJob.Stage(ProcessJob.Kind.CARRY, s.get(index).what(), Math.max(ProcessJob.MIN_CARRY_TICKS, carryTicks)));
         return s;
     }
 
-    /** A carry shows what it carries, the bark the strips, drying the rack, the carry out the product, done a chest. */
+    /** A carry shows what it carries, the bark the strips, the dye its dye, drying the rack, the carry out the product, done a chest. */
     private static final HubBoard.Lookups<Hide> LOOKUPS = new HubBoard.Lookups<>(Hide::product, Hide::at, (h, chip) ->
             switch (chip.kind()) {
-                case CARRY -> BARK.equals(chip.what()) ? barkStrip(h) : HANG.equals(chip.what()) ? h.input() : h.product();
+                case CARRY -> BARK.equals(chip.what()) ? barkStrip(h) : HANG.equals(chip.what()) ? h.input()
+                        : TextileDye.DYE.equals(chip.what()) ? TextileDye.icon(h.dye()) : h.product();
                 case WORK -> DryingRacks.icon();
                 case COLLECT -> new ItemStack(Items.CHEST);
             });
@@ -467,7 +500,7 @@ final class TextileHub {
     }
 
     /** The shelf nearest the loom; the loom itself (set down there) when the room has none. */
-    private static BlockPos shelf(List<Store> stores, BlockPos loom) {
+    static BlockPos shelf(List<Store> stores, BlockPos loom) {
         BlockPos best = loom;
         double d = Double.MAX_VALUE;
         for (Store s : stores) {
@@ -480,7 +513,7 @@ final class TextileHub {
     }
 
     /** Puts {@code stack} in the shelf at {@code first}, else any shelf, else sets it down there. */
-    private static void store(ServerLevel level, List<Store> stores, BlockPos first, ItemStack stack) {
+    static void store(ServerLevel level, List<Store> stores, BlockPos first, ItemStack stack) {
         if (stack.isEmpty()) return;
         ItemStack rest = stack.copy();
         for (Store s : stores) if (s.at().equals(first)) rest = ItemHandlerHelper.insertItem(s.items(), rest, false);

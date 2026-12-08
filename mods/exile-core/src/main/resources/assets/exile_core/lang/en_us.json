@@ -7127,5 +7127,6 @@
   "exile_core.alchemy.effect.soaring_draught": "Soaring draught",
   "exile_core.alchemy.effect.soaring_draught.desc": "Under open sky an updraft rises under your paraglider",
   "exile_core.process.apothecary.step.5": "Use the bench's plate for the board of every cauldron's step; the bench fills empty cauldrons with water and bottles finished brews into the chests.",
-  "exile_core.ponder.apothecary.text_5": "Use the bench's plate for the board of every cauldron's step; the bench fills empty cauldrons with water and bottles finished brews into the chests."
+  "exile_core.ponder.apothecary.text_5": "Use the bench's plate for the board of every cauldron's step; the bench fills empty cauldrons with water and bottles finished brews into the chests.",
+  "exile_core.hub.why.no_vat": "No vat holds this dye"
 }

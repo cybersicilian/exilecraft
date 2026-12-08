@@ -31,6 +31,9 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
 
 /**
  * The textile room (#1188): the room joins by tag around the loom (storage through a block touching it); dyeing at a
@@ -42,6 +45,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * drying yard; the rack takes the same time as one hung by hand, the board's drying chip and the rack's look-at both
  * give its rate, and once dry the courier sets the leather on the shelf by the loom. Needs Chipped and Twilight Forest
  * ({@code -PwithChipped -PwithTwilight}); without them it logs and passes.
+ *
+ * <p>A dyed pick (#2740): a red leather cap picked at the loom is carried off the shelf to the room's red vat, dyed
+ * there through the vat's own use (the same red as a cap dipped by hand), set on the shelf by the loom, and pays its
+ * picker the hand's Tailoring; its row shows a red-dye chip. Needs Chipped and Amendments ({@code -PwithAmendments}).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -166,6 +173,76 @@ public final class TextileRoomGameTest {
         be.loadWithComponents(tag, level.registryAccess());
         h.onEachTick(() -> TextileHub.tick(level, loom, hub));
         h.succeedWhen(() -> h.assertTrue(count(barrel, Items.LEATHER) == 1, "the leather is on the shelf by the loom"));
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void aDyedPickIsDyedAtTheVatAsByHandAndShelved(GameTestHelper h) {
+        Block vat = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("amendments", "dye_cauldron"));
+        if (noLoomTable(h)) return;
+        if (vat == Blocks.AIR) {
+            ExileCore.LOGGER.info("TextileRoomGameTest: no dye vat without Amendments; run with -PwithAmendments");
+            h.succeed();
+            return;
+        }
+        ServerLevel level = h.getLevel();
+        h.setBlock(LOOM, loomTable());
+        h.setBlock(LOOM.east(), Blocks.BARREL);
+        h.setBlock(LOOM.west(), Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
+        BlockPos loom = h.absolutePos(LOOM), shelf = h.absolutePos(LOOM.east()), at = h.absolutePos(LOOM.west());
+        IItemHandler barrel = level.getCapability(Capabilities.ItemHandler.BLOCK, shelf, null);
+        h.assertTrue(barrel != null, "the barrel has no item handler");
+        ServerPlayer picker = MockPlayers.join(h, "exile_dye_picker"), hand = MockPlayers.join(h, "exile_dye_hand"),
+                ref = MockPlayers.join(h, "exile_dye_ref");
+        try {
+            use(level, hand, at, new ItemStack(Items.RED_DYE));   // the hand's way to a vat: red dye into the water
+            h.assertTrue(TextileDye.colour(level, at).orElse(null) == DyeColor.RED, "the water became a red vat: " + level.getBlockState(at));
+            long refBefore = ExileXp.of(ref).xp(Skill.TAILORING);
+            TextileRoom.dyed(ref, level, at, level.getBlockState(at));
+            long handPays = ExileXp.of(ref).xp(Skill.TAILORING) - refBefore;
+
+            hand.getInventory().clearContent();
+            use(level, hand, at, new ItemStack(Items.LEATHER_HELMET));   // a cap dipped by hand
+            ItemStack byHand = ItemStack.EMPTY;
+            for (int i = 0; i < hand.getInventory().getContainerSize(); i++)
+                if (hand.getInventory().getItem(i).has(DataComponents.DYED_COLOR)) byHand = hand.getInventory().getItem(i);
+            h.assertTrue(!byHand.isEmpty(), "the hand dyed a cap at the vat");
+
+            barrel.insertItem(0, new ItemStack(Items.LEATHER_HELMET), false);
+            List<TextileHub.Pick> picks = TextileHub.picks(level, loom);
+            int red = -1;
+            for (int i = 0; i < picks.size(); i++) if (picks.get(i).product().is(Items.LEATHER_HELMET) && "red".equals(picks.get(i).dye())) red = i;
+            h.assertTrue(red >= 0, "the loom offers a red cap from the shelf and the red vat: " + picks);
+            CompoundTag hub = new CompoundTag();
+            long before = ExileXp.of(picker).xp(Skill.TAILORING);
+            h.assertTrue(TextileHub.pick(level, loom, hub, red, picker.getUUID()), "the pick queues a job");
+            h.assertTrue(TextileHub.jobs(level, loom, hub).get(0).chips().stream()
+                    .anyMatch(c -> c.kind() == ProcessJob.Kind.CARRY && c.icon().is(Items.RED_DYE)), "the row shows a dye chip in its colour");
+
+            for (int i = 0; i < 400 && dyed(barrel).isEmpty(); i++) TextileHub.tick(level, loom, hub);
+            ItemStack shelved = dyed(barrel);
+            h.assertTrue(!shelved.isEmpty(), "the dyed cap is on the shelf by the loom");
+            h.assertTrue(count(barrel, Items.LEATHER_HELMET) == 1, "one cap went out and one came back");
+            h.assertTrue(java.util.Objects.equals(shelved.get(DataComponents.DYED_COLOR), byHand.get(DataComponents.DYED_COLOR)),
+                    "the vat dyed it as it dyes by hand: " + shelved.get(DataComponents.DYED_COLOR) + " vs " + byHand.get(DataComponents.DYED_COLOR));
+            long gained = ExileXp.of(picker).xp(Skill.TAILORING) - before;
+            h.assertTrue(gained > 0 && gained == handPays, "the picker is paid the hand's Tailoring: " + gained + ", by hand " + handPays);
+            h.succeed();
+        } finally {
+            MockPlayers.leave(picker);
+            MockPlayers.leave(hand);
+            MockPlayers.leave(ref);
+        }
+    }
+
+    /** {@code p} uses {@code stack} on {@code at} as a click does: the use event, then the block's own use. */
+    private static void use(ServerLevel level, ServerPlayer p, BlockPos at, ItemStack stack) {
+        p.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        p.gameMode.useItemOn(p, level, stack, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+    }
+
+    private static ItemStack dyed(IItemHandler items) {
+        for (int i = 0; i < items.getSlots(); i++) if (items.getStackInSlot(i).has(DataComponents.DYED_COLOR)) return items.getStackInSlot(i);
+        return ItemStack.EMPTY;
     }
 
     private static int count(IItemHandler items, net.minecraft.world.item.Item item) {
