@@ -28,7 +28,9 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  * in a chamber with a stair up to the ground ({@link CavernPiece}, #2661), on a spot scored for water, a crossing and
  * shelter and clear of other settlements' columns ({@link CavernSite}, its {@code cavern} settings). Where it stands is
  * the structure set's placement. A surface start stands on the best dry spot near the chunk's middle scored for water,
- * a crossing and a ruin ({@link SurfaceSite}, its {@code surface} settings, #2752).
+ * a crossing and a ruin ({@link SurfaceSite}, its {@code surface} settings, #2752). A cavern start also cuts its kit
+ * into the hollow's walls (wall rooms and ledges, shelf farms, bridges) for the people drawn to lead it
+ * ({@link CavernKitPiece}, #2759).
  */
 public final class SettlementStructure extends Structure {
     public static final MapCodec<SettlementStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -79,12 +81,13 @@ public final class SettlementStructure extends Structure {
         boolean cavern = site == Settlements.Site.CAVERN;
         // A cavern site: clear of every other settlement's column, on the best-scoring cave floor near the chunk's middle.
         Optional<SiteScore.Pick> pick = Optional.empty();
+        CavernSite.Rock rock = cavern ? CavernSite.noise(gen, height, noise) : null;
         if (cavern) {
             if (SiteScore.near(ctx, this.cavern.clearOf(), this.cavern.clearChunks())) return Optional.empty();
             // A hub that carves its own ruin hall is sheltered by it (#2662); under a layer's own roof the band is read as it is.
             boolean shelter = (size == Settlements.Size.HUB && this.cavern.ruinHall())
                     || SiteScore.near(ctx, this.cavern.shelterFrom(), SiteScore.SHELTER_CHUNKS);
-            pick = CavernSite.choose(CavernSite.noise(gen, height, noise), mx, mz, Math.max(height.getMinBuildHeight() + 8, this.cavern.minFloor()),
+            pick = CavernSite.choose(rock, mx, mz, Math.max(height.getMinBuildHeight() + 8, this.cavern.minFloor()),
                     (gx, gz) -> this.cavern.ceiling() ? Math.min(this.cavern.maxFloor(), height.getMaxBuildHeight() - 8)
                             : Math.min(this.cavern.maxFloor(), gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise) - CavernPiece.ROOF),
                     size, shelter);
@@ -123,8 +126,12 @@ public final class SettlementStructure extends Structure {
         // The hollow is cut before the buildings stand in it: pieces lay out in the order they were added.
         List<CavernPiece> hollow = cavern ? CavernPiece.hollow(buildings, x, z, floor, CavernSite.span(size),
                 size == Settlements.Size.HUB, pick.get().score().marks(), this.cavern, gen, height, noise) : List.of();
+        // The kit (#2759): wall rooms, ledges, shelf farms and bridges, dressed for the people drawn to lead the town.
+        List<CavernKitPiece> kit = cavern ? CavernKitPiece.plan(hollow, buildings, size,
+                DeepPeoples.lead(pick.get().score().marks(), size, seed), rock) : List.of();
         return Optional.of(new GenerationStub(lots.get(0).middle(), builder -> {
             hollow.forEach(builder::addPiece);
+            kit.forEach(builder::addPiece);
             buildings.forEach(builder::addPiece);
         }));
     }

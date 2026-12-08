@@ -45,4 +45,23 @@ public final class DeepPeoples {
         w.put(GRAVEN, 1 + (shelter ? DRAW : 0));
         return w;
     }
+
+    /**
+     * The people who lead a cavern town of these marks, drawn by {@link #weights} at generation (#2759), so its kit is
+     * cut in their style before anyone arrives; the founding then draws the rest of the mix round them
+     * ({@code CommonsTowns.people} with a lead). Kobolds are kin to a faction and never lead. Same seed, same lead.
+     */
+    public static String lead(int marks, Settlements.Size size, long seed) {
+        Map<String, Integer> w = weights(marks, size);
+        w.remove(KOBOLD);
+        int sum = 0;
+        for (int v : w.values()) sum += Math.max(0, v);
+        if (sum <= 0) return GNAWLING;
+        int r = new java.util.SplittableRandom(seed ^ 0x2759L).nextInt(sum);
+        for (Map.Entry<String, Integer> e : w.entrySet()) {
+            r -= Math.max(0, e.getValue());
+            if (r < 0) return e.getKey();
+        }
+        return GNAWLING;
+    }
 }

@@ -28,6 +28,9 @@ public final class Settlements {
     /** A cavern settlement's chamber and mouth (#2661). */
     public static final DeferredHolder<StructurePieceType, StructurePieceType> CAVERN =
             PIECES.register("settlement_cavern", () -> CavernPiece::new);
+    /** A cavern town's kit: wall rooms and ledges, shelf farms, bridges (#2759). */
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> CAVERN_KIT =
+            PIECES.register("settlement_cavern_kit", () -> CavernKitPiece::new);
 
     private Settlements() {
     }

@@ -2,7 +2,7 @@
 
 Ian, 2026-12-07: "let's also maybe have underground / cavern cities too?" Then, by card, the four calls below.
 
-Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts). Built, uncompiled (2026-12-08, #2661): the site scoring, the column refusal and the paths ending at the mouth (`role/growth/CavernSite`, § The site below). Built, uncompiled (2026-12-08, #2662): the Undergarden's towns, the hub's hall, the deep peoples by site and the lamp-day's lamps (§ Undergarden towns as built below). Built, uncompiled (2026-12-08, [#2758](https://github.com/cybersicilian/exilecraft/issues/2758)): the town clock and the lamplighter (§ Living below). Built, uncompiled (2026-12-08, [#2757](https://github.com/cybersicilian/exilecraft/issues/2757)): the hub's chain lift to the seam (§ The hub's lift as built below). Left: the cavern kit [#2759](https://github.com/cybersicilian/exilecraft/issues/2759), the Artificer delve-ruins ([#43](https://github.com/cybersicilian/exilecraft/issues/43)); the map and Ledger marks at the mouth are built, uncompiled (2026-12-08, [#2753](https://github.com/cybersicilian/exilecraft/issues/2753), § Ties). Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
+Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts). Built, uncompiled (2026-12-08, #2661): the site scoring, the column refusal and the paths ending at the mouth (`role/growth/CavernSite`, § The site below). Built, uncompiled (2026-12-08, #2662): the Undergarden's towns, the hub's hall, the deep peoples by site and the lamp-day's lamps (§ Undergarden towns as built below). Built, uncompiled (2026-12-08, [#2758](https://github.com/cybersicilian/exilecraft/issues/2758)): the town clock and the lamplighter (§ Living below). Built, uncompiled (2026-12-08, [#2757](https://github.com/cybersicilian/exilecraft/issues/2757)): the hub's chain lift to the seam (§ The hub's lift as built below). Built, uncompiled (2026-12-08, [#2759](https://github.com/cybersicilian/exilecraft/issues/2759)): the cavern kit (§ The kit as built). Left: the Artificer delve-ruins ([#43](https://github.com/cybersicilian/exilecraft/issues/43)); the map and Ledger marks at the mouth are built, uncompiled (2026-12-08, [#2753](https://github.com/cybersicilian/exilecraft/issues/2753), § Ties). Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
 overworld holdouts), [#2662](https://github.com/cybersicilian/exilecraft/issues/2662) (the Undergarden's towns),
 [#2663](https://github.com/cybersicilian/exilecraft/issues/2663) (the delve trade and the route-sellers).
 
@@ -229,6 +229,46 @@ Three things, each built from what towns already have:
 - **The kit.** Rooms cut into the walls, stairs and ledges in tiers, rope and plank bridges over the chasm, a chain
   lift, shelf farms of mushrooms and cave crops under glow lamps, cisterns. Block art follows the vanilla rules
   ([[block-art-from-vanilla]]); each people varies it through Chipped groups, never with a new block family.
+
+### The kit as built (2026-12-08, #2759; not compiled)
+
+- **Who it is cut for.** At generation the town's lead people is drawn from its site's weights (`DeepPeoples.lead`,
+  never kobolds, who are kin to a faction), and the kit is dressed for them. The founding gives the town that lead
+  (`CommonsTowns.people` with a lead, exile-rules `Folk.weighted(seed, weights, lead)`), so the folk match the stone.
+- **The parts** (`role/growth/CavernKitPlan`, laid by `CavernKitPiece` after the hollow, before the buildings, in the
+  layer's own rock, water and lava at their edges sealed, bedrock never cut):
+  - *Wall rooms with a ledge.* A room cut behind a framed door at the floor (5 by 5, a bed, a store, a hung lamp);
+    where the cave is 8 high, a railed ledge 5 up cut into the face over it, lamps under its lip, a stair cut along
+    the face to it, and a second room behind the ledge.
+  - *Shelf farms.* An open alcove 9 wide with a framed front, a cistern trough of water along its front and three
+    terraces of soil and cave crop stepping up to the back, glowing plants hung from its roof (glow berries; the
+    Undergarden's droopvine). Overworld holdouts grow Farmer's Delight mushroom colonies on rich soil (podzol and
+    mushrooms without it); Undergarden towns grow underbeans, blisterberries and its mushrooms.
+  - *Bridges.* From a wall's middle, where generation's rock has a chasm (a fall of 8 or more, 3 to 20 across) within
+    28 blocks past at most 8 of rock: a plank deck 5 wide with rope sides (Farmer's Delight's rope fence) and lamps
+    on every sixth post, tunnelled through the rock between.
+- **How many.** A steading one room bay and one farm, a hamlet four and two, a hub eight and four; at most one, two
+  or three bridges, only over a real chasm. A hamlet's or steading's parts stand on its chamber's walls, clear of the
+  mouth and of the edge lamps; a hub's on its hall's walls where a ray from the middle meets rock, a porch opened in
+  front of each, clear of the buildings' chamber and the lift. A part that finds no room is left out.
+- **Each people's look** (`data/exile_command/command_cavern_kits/<people>.json`, `default.json` for any other): one
+  block per role (trim, floor, planks, lamp, rail, rope, steps, bed, store), each Chipped pick a variant of an existing
+  Chipped group named beside it, the group's base block laid without Chipped; farms by dimension.
+
+| People | Trim | Floor | Planks | Lamp |
+|---|---|---|---|---|
+| Brokkar (runehand) | runic carved deepslate | tiled deepslate | pegged dark oak | burning coal lantern |
+| Formici (myrmid) | layed dripstone bricks | hard packed mud | wickered spruce | wooden cage lantern |
+| Myconi (sporeling) | old mushroom stem | mossy cobblestone mini tiles | natural mangrove | green paper lantern |
+| Skritchi (gnawling) | cracked disordered cobblestone bricks | flat cobblestone tiles | crated spruce | iron bowl lantern |
+| Lithari (graven) | inscribed tuff | tiled bordered tuff | polished dark oak | wrought iron lantern |
+| others (default) | edged deepslate bricks | checkered deepslate tiles | hewn spruce | checkered iron lantern |
+
+- **Tests.** `CavernKitGameTest`: a hamlet's rooms, ledge and farm on its walls clear of the mouth and lamps (no ledge
+  in a low chamber); a hub's kit on its hall's walls; a chasm bridged and no other way; the lead never a kobold; two
+  peoples' trims differ and every Chipped pick is in its group; a farm laid in rock, its back's water sealed.
+- **Not yet.** The kit's rooms are not town buildings: growth does not reopen or add them and settlers do not count
+  their beds ([#2784](https://github.com/cybersicilian/exilecraft/issues/2784)).
 - **Threats.** The deep's creatures raid by the existing raid and invasion rules; kobold bands where kobold
   standing is low. Nothing new.
 - **Growth.** Hubs grow as surface hubs do: derelict cut rooms the builder reopens, then new rooms dug from marked

@@ -8816,3 +8816,26 @@ Keep rows 5-7 and 11 of the port plan, in `mods/hbm-ntm/.../cycle/` (LGPL), unbu
 12. **Material roles.** Thorium: breeding fuel; beryllium: neutron reflector; zirconium: cladding. None has a road
     yet (thorium's ore was cut, beryllium isolates at Act 9, zirconium from zircon is unwritten): #2782, with the
     thorium road Ian's call.
+
+## Cavern kit (2026-12-08, agent defaults, docs/cavern-towns.md, #2759)
+
+1. **The lead is drawn at generation, and the founding follows it.** The kit has to be cut before anyone arrives, so
+   `DeepPeoples.lead` draws the lead from the site's weights with the structure's seed (never kobolds), and the
+   founding's mix is drawn round that lead (`Folk.weighted(seed, weights, lead)`). The rest of the mix is unchanged.
+2. **People vary the dressing, the layer keeps its rock.** Rooms are cut in the layer's own rock (deepslate above,
+   depthrock below); each people's kit only dresses them: door frames, floors, shelves and decks, lamps, rails, beds.
+   Depthrock has no Chipped group, so varying the cut rock itself would have needed a new block family.
+3. **A Chipped pick names its group; the group's base stands in.** Each kit block is a named variant (not "the n-th of
+   the tag"), with the Chipped group beside it, so a GameTest checks it is in the group and the pack works without
+   Chipped (the base block, `chipped:deepslate` is `minecraft:deepslate`). No variant picked is hidden or cut.
+4. **Farms are keyed by dimension, not by people alone.** Overworld holdouts grow overworld cave crops (Farmer's
+   Delight mushroom colonies on rich soil, glow berries); Undergarden crops (Act 4) never appear in an overworld town.
+5. **Bridges only over a real chasm.** The site's crossing does not record where its chasm lay, and a chasm inside the
+   chamber is floored over by the chamber itself, so a bridge is planned outward from each wall's middle and laid only
+   where generation's rock shows a fall of 8 or more, 3 to 20 across, within 28 blocks. No chasm, no bridge.
+6. **Counts by size, shapes shared.** Steading 1 room bay and 1 farm, hamlet 4 and 2, hub 8 and 4; a room bay is a
+   room, and where the cave is 8 high a railed ledge with a second room over it. A part that finds no room is dropped,
+   never forced into the buildings, the mouth, the lift or an edge lamp.
+7. **Lanterns are Chipped variants placed by worldgen.** Chipped lanterns are gated to Act 1 at the bench; a town's
+   few hung lanterns are found, finite loot, as the mouth's vanilla lantern already is.
+8. **The kit's rooms are not town buildings yet.** Settlers, bunks and growth ignore them for now (#2784).

@@ -92,12 +92,22 @@ public final class Folk {
      * species has weight; one with weight leads it alone. The same seed and weights always give the same mix.
      */
     public static List<Share> weighted(long seed, Map<Species, Integer> weights) {
+        return weighted(seed, weights, null);
+    }
+
+    /**
+     * As {@link #weighted(long, Map)}, with the lead already chosen (a cavern town's kit is cut for its lead people at
+     * generation, #2759): {@code leader} leads when it has weight and no kin faction, else the lead is drawn as usual.
+     * The draws are taken the same either way, so the others and the shares match the unled mix's stream.
+     */
+    public static List<Share> weighted(long seed, Map<Species, Integer> weights, String leader) {
         List<Species> pool = new ArrayList<>(weights.keySet().stream().filter(s -> weights.get(s) > 0).toList());
         if (pool.isEmpty()) return List.of();
         pool.sort(Comparator.comparing(Species::id));
         SplittableRandom rng = new SplittableRandom(seed);
         List<Species> leaders = pool.stream().filter(s -> !s.hasKin()).toList();
-        Species lead = draw(rng, leaders.isEmpty() ? pool : leaders, weights);
+        Species drawn = draw(rng, leaders.isEmpty() ? pool : leaders, weights);
+        Species lead = leaders.stream().filter(s -> s.id().equals(leader)).findFirst().orElse(drawn);
         pool.remove(lead);
         int leadShare = 50 + 5 * rng.nextInt(5);
         int roll = rng.nextInt(6), others = Math.min(pool.size(), roll < 3 ? 1 : roll < 5 ? 2 : 3);

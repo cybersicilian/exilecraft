@@ -79,8 +79,10 @@ public final class SettlementFounding {
         List<SettlementPiece> pieces = new ArrayList<>();
         CavernPiece mouth = null, chamber = null, lift = null;
         List<BlockPos> lamps = new ArrayList<>();
+        String lead = null;   // the people the kit was cut for (#2759)
         for (StructurePiece p : start.getPieces()) {
             if (p instanceof SettlementPiece sp) pieces.add(sp);
+            else if (p instanceof CavernKitPiece kp) lead = kp.people;
             else if (p instanceof CavernPiece cp) {
                 if (cp.kind == CavernPiece.Kind.MOUTH) mouth = cp;
                 else if (cp.kind == CavernPiece.Kind.CHAMBER) chamber = cp;
@@ -105,7 +107,7 @@ public final class SettlementFounding {
             town.cavernSite = chamber.marks;
             town.sunScale = chamber.sunScale;
             town.lamps.addAll(lamps);
-            CommonsTowns.people(level, id.get(), DeepPeoples.weights(chamber.marks, first.settlement));
+            CommonsTowns.people(level, id.get(), DeepPeoples.weights(chamber.marks, first.settlement), lead);
             CommonsTowns.cavern(level, id.get(), chamber.marks);   // the inverted market, bunks, migrants (#2663)
         }
         if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);

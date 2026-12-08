@@ -99,4 +99,19 @@ class FolkTest {
         assertTrue(Folk.weighted(1, Map.of()).isEmpty());
         assertEquals(List.of(new Folk.Share("human", 100)), Folk.weighted(1, Map.of(ROSTER.get(0), 3)));
     }
+
+    @Test
+    void aChosenLeadLeadsUnlessItIsKinOrWeightless() {
+        Map<Species, Integer> w = new java.util.LinkedHashMap<>();
+        w.put(ROSTER.get(5), 9);   // graven
+        w.put(ROSTER.get(0), 1);   // human
+        w.put(ROSTER.get(9), 30);  // kobold: kin
+        for (long seed = 0; seed < 50; seed++) {
+            List<Folk.Share> led = Folk.weighted(seed, w, "human");
+            assertEquals("human", led.get(0).species(), "the chosen lead did not lead: " + led);
+            assertEquals(100, led.stream().mapToInt(Folk.Share::percent).sum());
+            assertEquals(Folk.weighted(seed, w), Folk.weighted(seed, w, "kobold"), "a kin lead was taken");
+            assertEquals(Folk.weighted(seed, w), Folk.weighted(seed, w, "mosskin"), "a weightless lead was taken");
+        }
+    }
 }

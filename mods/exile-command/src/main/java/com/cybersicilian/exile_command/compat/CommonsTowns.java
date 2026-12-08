@@ -121,6 +121,14 @@ public final class CommonsTowns {
      * same folk.
      */
     public static void people(ServerLevel level, UUID town, java.util.Map<String, Integer> weights) {
+        people(level, town, weights, null);
+    }
+
+    /**
+     * As {@link #people(ServerLevel, UUID, java.util.Map)}, led by {@code lead} where it can lead (#2759): a cavern
+     * town's kit is cut at generation for the people chosen then ({@code CavernKitPiece#people}), so its folk follow.
+     */
+    public static void people(ServerLevel level, UUID town, java.util.Map<String, Integer> weights, String lead) {
         SettlementData data = SettlementData.get(level.getServer());
         data.town(town).ifPresent(t -> {
             if (!t.settlement.folk.isEmpty()) return;
@@ -131,7 +139,7 @@ public final class CommonsTowns {
             });
             long seed = com.cybersicilian.exile.rules.character.Folk.seed(level.getServer().overworld().getSeed(),
                     town.getMostSignificantBits() ^ town.getLeastSignificantBits());
-            List<com.cybersicilian.exile.rules.character.Folk.Share> mix = com.cybersicilian.exile.rules.character.Folk.weighted(seed, known);
+            List<com.cybersicilian.exile.rules.character.Folk.Share> mix = com.cybersicilian.exile.rules.character.Folk.weighted(seed, known, lead);
             if (mix.isEmpty()) return;
             t.settlement.folk.addAll(mix);
             data.setDirty();
