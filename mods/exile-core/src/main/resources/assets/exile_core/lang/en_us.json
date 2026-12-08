@@ -7123,5 +7123,7 @@
   "exile_core.ledger.fishing.phase.4": "New moon",
   "exile_core.ledger.fishing.phase.5": "Waxing crescent",
   "exile_core.ledger.fishing.phase.6": "First quarter",
-  "exile_core.ledger.fishing.phase.7": "Waxing gibbous"
+  "exile_core.ledger.fishing.phase.7": "Waxing gibbous",
+  "exile_core.alchemy.effect.soaring_draught": "Soaring draught",
+  "exile_core.alchemy.effect.soaring_draught.desc": "Under open sky an updraft rises under your paraglider"
 }

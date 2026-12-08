@@ -202,6 +202,21 @@
         ]
       ]
     },
+    "stormbloom": {
+      "items": [
+        "exile_core:stormbloom_bloom"
+      ],
+      "path": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          0.5
+        ]
+      ]
+    },
     "yarrow": {
       "items": [
         "minecraft:oxeye_daisy"
@@ -1593,21 +1608,6 @@
         [
           1,
           1
-        ]
-      ]
-    },
-    "stormbloom": {
-      "items": [
-        "exile_core:stormbloom_bloom"
-      ],
-      "path": [
-        [
-          0,
-          4
-        ],
-        [
-          2,
-          0.5
         ]
       ]
     }

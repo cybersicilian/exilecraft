@@ -877,6 +877,17 @@
         "gold_dust"
       ]
     },
+    "soaring_draught": {
+      "kind": "draught",
+      "seconds": 180,
+      "custom": true,
+      "act": 4,
+      "ingredients": [
+        "stormbloom",
+        "sugar",
+        "gold_dust"
+      ]
+    },
     "shrinking_draught": {
       "kind": "draught",
       "seconds": 180,

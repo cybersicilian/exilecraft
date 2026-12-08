@@ -47,6 +47,7 @@ ING = {
     "frostspine": (["exile_core:frostspine_bloom"], [(0, 3), (0.7, -0.5), (0.3, -1)], None, "Frostspine"),
     "gravebell": (["exile_core:gravebell_bloom"], [(0, -2.5), (-2, 0)], None, "Gravebell"),
     "cinderbloom": (["exile_core:cinderbloom_bloom"], [(-3, 0)], None, "Cinderbloom"),
+    "stormbloom": (["exile_core:stormbloom_bloom"], [(0, 4), (2, 0.5)], None, "Stormbloom"),  # the eighth, a sky herb (sky-life.md)
     "yarrow": (["minecraft:oxeye_daisy"], [(0, 2), (0.3, 0.5)], None, "Yarrow"),
     "meadowsweet": (["minecraft:lily_of_the_valley"], [(0, 1.5), (-0.8, 0.3)], None, "Meadowsweet"),
     # movement and the body
@@ -59,7 +60,7 @@ ING = {
     # senses and light
     "glow_berries": (["minecraft:glow_berries"], [(1, 1)], None, "Glow berries"),
     "glow_ink": (["minecraft:glow_ink_sac"], [(1.5, -1)], None, "Glow ink"),
-    "starmoss": (["minecraft:moss_carpet"], [(0.5, 2), (0.5, 0)], None, "Starmoss"),
+    "starmoss": (["exile_wilderness:starmoss"], [(0.5, 2), (0.5, 0)], None, "Starmoss"),
     "blind_cave_fish_eye": (["minecraft:tropical_fish"], [(2, -1)], None, "Blind cave fish eye"),
     # water and air
     "kelp": (["minecraft:kelp", "minecraft:dried_kelp"], [(-1, 2)], None, "Kelp"),

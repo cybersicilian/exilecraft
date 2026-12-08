@@ -36,7 +36,7 @@ A high mountain field at y 150 or more grows cloudcotton too; that's fair, it's 
 | **Cloudcotton** | Farmland in the Welkin, or the overworld from y 150 | loft | Bolls spin into **cloudcloth**, the lift cloth: 2 cloudcloth and 2 rods make 8 airship envelopes (Create Aeronautics), the farmed road beside wool's 4 | 0 | Wild on minor and major islands; the glasshouse seed store |
 | **Starmoss** | Hangs under the islands' rock, spreading slowly where sky crops grow | scrape | The real species for alchemy's starmoss (it was moss carpet): the weatherglass draught (Act 1) and the moonstep draught (Act 4) | 1 | In clumps under every island's hanging rock |
 | **Sunmelon** | Farmland in the Welkin only | bask | Slices to eat; dried by a campfire, the climbers' ration for the summits and the thin air | 4 | Wild on major islands, thickest on Bloom Isles; the seed store |
-| **Stormbloom** | The eighth keystone herb, where cloudcotton grows | catch | Opens only under a thunderstorm: an overworld storm over a minor island, or a Welkin thunderhead. Its bloom is an alchemy ingredient (a long stride north, a turn east); its brew is open (§ Open work) | 4 | Wild on major islands, most on Gale Isles; one or two in the seed store |
+| **Stormbloom** | The eighth keystone herb, where cloudcotton grows | catch | Opens only under a thunderstorm: an overworld storm over a minor island, or a Welkin thunderhead. Its bloom is an alchemy ingredient (a long stride north, a turn east); its brew is the **soaring draught** (#2704: stormbloom, sugar and gold dust; 3 minutes under open sky an updraft rises under your paraglider) | 4 | Wild on major islands, most on Gale Isles; one or two in the seed store |
 
 How each is had:
 
@@ -116,12 +116,8 @@ pass is #2701.
   starmoss, stormbloom (bud, bloom, bloom item).
 - #2702 Gale-riders: the mob, its model and its two spawn rules.
 - #2703 skyjellies and sky moths: critters to catch for the terrarium.
-- #2704 stormbloom's brew: a draught keyed on the bloom (proposed: a soaring draught that makes an updraft under the
-  drinker's glider), placed on the map with the alchemy generator.
 - Look in a client: wild patches, starmoss density, updraft lift and height in Paragliders, the three new biomes,
   the roost and its Skrythe, crows and hummingbirds on minor islands — on #1635.
-- #2705 food data: sunmelon slice and dried sunmelon in Exile Core's foods, tastes and spoilage tables (the dried
-  ration should keep), and drying on the drying rack.
 
 ## Where the code is
 

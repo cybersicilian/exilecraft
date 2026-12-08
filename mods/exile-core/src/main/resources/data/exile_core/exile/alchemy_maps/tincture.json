@@ -765,6 +765,15 @@
       "xp": 18
     },
     {
+      "id": "soaring_draught",
+      "kind": "draught",
+      "x": 5.56,
+      "y": 5.4,
+      "z": -5.0,
+      "radius": 1.5,
+      "xp": 18
+    },
+    {
       "id": "shrinking_draught",
       "kind": "draught",
       "x": -2.5,

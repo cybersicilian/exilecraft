@@ -8212,3 +8212,14 @@ docs/windmills.md).
 2. **Kegs and barrels run in every Cellar mode but By hand**; the setting keeps its four options.
 3. **The clock is read, never driven**: each mod's own fermenting time; a vessel whose clock can't be read shows no
    row until it is ready. A keg's fluid ferment (poured into mugs) stays by hand.
+
+## Stormbloom's soaring draught (2026-12-08, agent defaults, docs/sky-life.md, #2704)
+
+1. **Keys: stormbloom and sugar** (the generator adds gold dust as its reagent). Of the core ten, sugar is the one
+   whose node moves no shipped node; feather, egg and rabbit foot each nudged neighbours.
+2. **The lift is a push, not a wind source**: every half second a glider under open sky is given a climb of 0.45
+   blocks a tick (`GliderGusts.SOAR_LIFT`), about a rim updraft's. Nothing above it but sky is the only test; there is
+   no height cap, so a long glide can climb toward the cloud layer. Tune after a client look.
+3. **Three minutes, Act 4**, like the moonstep draught beside it.
+4. **The generator is the source again**: starmoss's item (`exile_wilderness:starmoss`) and stormbloom's path were
+   hand-edited into the ingredient roster; both are now in `gen_alchemy.py`, so a rerun keeps them.
