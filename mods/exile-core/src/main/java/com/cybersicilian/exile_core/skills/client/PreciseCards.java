@@ -53,8 +53,11 @@ public final class PreciseCards {
         }
     }
 
-    /** The text with its figures rounded, each run keeping its own style; the text itself when nothing changed. */
-    static FormattedText read(FormattedText text, int level) {
+    /**
+     * The text with its figures rounded, each run keeping its own style; the text itself when nothing changed. Other
+     * screens that draw a card's or panel's text read it here too (the look-at panel, #2142).
+     */
+    public static FormattedText read(FormattedText text, int level) {
         MutableComponent out = Component.empty();
         boolean[] changed = {false};
         text.visit((style, run) -> {

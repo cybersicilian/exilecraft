@@ -26,6 +26,8 @@ import net.minecraft.world.item.Items;
 /**
  * The recorded fights, newest first (their {@code index.jsonl} summaries): pick one to see its blows (how often each
  * landed, hit and killed), and copy its summary, its file's path, or every fight shown as JSON lines for an assistant.
+ * Its figures stay exact at every Precision (#2142): this is the balance bench (/exile trial), read against the copied
+ * JSON, not a screen of the character's.
  */
 final class FightsTab implements TrialScreen.Tab {
     private static final DateTimeFormatter WHEN = DateTimeFormatter.ofPattern("MM-dd HH:mm").withZone(ZoneId.systemDefault());

@@ -7,6 +7,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 import com.cybersicilian.exile.rules.Aesthetics;
 import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile.rules.RoomScore;
+import com.cybersicilian.exile.rules.sense.Figures;
 import com.cybersicilian.exile_core.house.HouseData;
 import com.cybersicilian.exile_core.house.RoomReading;
 import com.cybersicilian.exile_core.ledger.Ledger;
@@ -14,7 +15,6 @@ import com.cybersicilian.exile_core.ledger.LedgerView;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -253,10 +253,9 @@ final class HomeRoomPage {
         c.hot().add(x, y, width - 2, 16, null, List.of(name.copy().withStyle(ChatFormatting.GOLD), why));
     }
 
-    /** Two decimals, trailing zeros off. */
+    /** Two decimals, trailing zeros off, at your Precision (#2142): exact from Dead On, "ish" below. */
     static String figure(double v) {
-        String s = String.format(Locale.ROOT, "%.2f", v);
-        return s.contains(".") ? s.replaceAll("0+$", "").replaceAll("\\.$", "") : s;
+        return Figures.read(v, 2, false, com.cybersicilian.exile_core.skills.Senses.precision());
     }
 
     static Component kind(String category) {

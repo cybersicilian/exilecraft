@@ -25,8 +25,12 @@ flat bonus. The Ledger's skill pages read their XP figures through `Figures.read
 - A name's number stays as written at every level: "Tier 3", "Act 2", "Level 45", "Mk2", ordinals, clocks and ids.
   So do stack counts on slots and what an instrument reads (the instrument roll and the compass bar have their own
   precision, Readings and Navigation). A figure on a card is only ever read rounded: what you pay or are paid is exact.
-- Only item cards and the Ledger's skill figures round for now; other screens' figures read as written until they are
-  routed through `Figures` (#2142).
+- Item cards, the Ledger's skill figures, the look-at panel (health and armour written as figures, growth, breeding
+  and progress text: `compat/jade/LookAtFigures`, after Observation's mask), the Bestiary's drop chances and a
+  creature's health, armour and blow, the Home pages' scores, and a part-full bucket's mB gauge all read through
+  `Figures` (#2142). Hearts, armour icons and bars are pictures and stay as drawn, and a Jade progress bar's own label
+  stays as Jade writes it. The trial screen (`/exile trial`) stays exact: it is the balance bench, read against the
+  fight JSON it copies, not a screen of the character's.
 - Study XP needs the item in your inventory, once per kind of item per in-game day, so leafing through a recipe viewer
   or the creative tab teaches nothing.
 - The branch perks below are drawn now and wait for their verbs, as Social's (#2101) do (#2141).

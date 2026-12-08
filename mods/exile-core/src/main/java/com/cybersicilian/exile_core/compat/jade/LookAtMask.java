@@ -33,6 +33,7 @@ import snownee.jade.api.ui.IElementHelper;
  * The client's half of the look-at panel's reads ({@link LookAtJade}): it runs after every other provider, finds each
  * line by the id of the provider that wrote it (Jade tags every element so), and swaps a line the looker does not read
  * for the line's icon, a muted ?, and on the right the icon of the skill that would read it. Creative-only lines go.
+ * The figures on the lines read are then read at the looker's Precision ({@link LookAtFigures}).
  * Creative and Spectator see the panel as Jade draws it.
  */
 public final class LookAtMask {
@@ -95,6 +96,7 @@ public final class LookAtMask {
                 case SKILL -> tooltip.replace(tag, old -> unread(line));
             }
         }
+        LookAtFigures.read(tooltip, accessor);   // what is read, read at the looker's Precision (#2142)
     }
 
     /** Every provider id on the panel, top to bottom, ours left out. */

@@ -13,6 +13,7 @@ import com.cybersicilian.exile.rules.bestiary.Drops.Drop;
 import com.cybersicilian.exile.rules.bestiary.StudyTrack.Unlock;
 import com.cybersicilian.exile.rules.bestiary.Taxon;
 import com.cybersicilian.exile.rules.bestiary.Variants;
+import com.cybersicilian.exile.rules.sense.Figures;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.cybersicilian.exile_core.bestiary.BestiaryView.Page;
@@ -27,6 +28,7 @@ import com.cybersicilian.exile_core.ledger.client.ListSearch;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
+import com.cybersicilian.exile_core.skills.Senses;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -275,7 +277,7 @@ public final class BestiaryPage {
             fx = number(g, font, p.damage(), fx, top + 12);
             TextureAtlasSprite blow = Minecraft.getInstance().getMobEffectTextures().get(MobEffects.DAMAGE_BOOST);
             g.blit(fx - 11, top + 11, 0, 10, 10, blow);
-            hot.add(fx - 11, top + 11, 24, 10, null, List.of(tr("bestiary.damage", p.damage())));
+            hot.add(fx - 11, top + 11, 24, 10, null, List.of(tr("bestiary.damage", read(p.damage()))));
             fx -= 17;
         }
         if (p.health() > 0) figure(g, font, p.health(), fx, top + 12, "hud/heart/full", hot, "bestiary.health");
@@ -306,12 +308,12 @@ public final class BestiaryPage {
         int x = number(g, font, n, x1, y) - 11;
         if (sprite.startsWith("hud/heart")) g.blitSprite(ResourceLocation.withDefaultNamespace("hud/heart/container"), x, y - 1, 9, 9);
         g.blitSprite(ResourceLocation.withDefaultNamespace(sprite), x, y - 1, 9, 9);
-        hot.add(x, y - 1, x1 - x, 10, null, List.of(tr(tip, n)));
+        hot.add(x, y - 1, x1 - x, 10, null, List.of(tr(tip, read(n))));
         return x - 6;
     }
 
     private static int number(GuiGraphics g, Font font, int n, int x1, int y) {
-        String s = Integer.toString(n);
+        String s = read(n);
         LedgerInk.right(g, font, s, x1, y, INK);
         return x1 - font.width(s);
     }
@@ -455,9 +457,13 @@ public final class BestiaryPage {
         }
     }
 
+    /** A drop's chance as a share, at your Precision (#2142): a tenth of a percent below 10%, whole above. */
     private static String percent(double chance) {
-        return (chance < 0.0995 ? round((float) (chance * 100)) : Long.toString(Math.round(chance * 100))) + "%";
+        return Figures.read(chance * 100, chance < 0.0995 ? 1 : 0, false, Senses.precision()) + "%";
     }
+
+    /** A creature's health, armour or blow as you read it, at your Precision (#2142). */
+    private static String read(int n) { return Figures.read(n, 0, false, Senses.precision()); }
 
     private static List<Component> habits(Page p) {
         return p.shows(Field.BEHAVIOUR) ? List.of(Component.translatable(p.behaviour())) : List.of();

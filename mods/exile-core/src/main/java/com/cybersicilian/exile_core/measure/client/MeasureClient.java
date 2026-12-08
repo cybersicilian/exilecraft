@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.measure.client;
 
+import com.cybersicilian.exile.rules.sense.Figures;
 import com.cybersicilian.exile_core.measure.BucketKinds;
 import com.cybersicilian.exile_core.measure.Measure;
+import com.cybersicilian.exile_core.skills.Senses;
 import com.cybersicilian.exile_core.ui.client.IconLine;
 import com.cybersicilian.exile_core.ui.client.IconLine.Piece;
 import java.util.List;
@@ -28,8 +30,9 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
  * How a part-full bucket shows its measure ({@link Measure}): a bar in the fluid's colour where a tool's wear bar
- * sits, and on the tooltip a little gauge with the figure in mB (docs/feedback.md, Icons before words); Alt gives the
- * words. A whole bucket shows neither: it looks as it always has.
+ * sits, and on the tooltip a little gauge with the figure in mB (docs/feedback.md, Icons before words), read at your
+ * Precision as a card's figures are (#2142: the gauge's figure is a drawn piece, which the card's rounding does not
+ * reach); Alt gives the words. A whole bucket shows neither: it looks as it always has.
  */
 public final class MeasureClient {
     private static final int GRAY = 0xFFAAAAAA;
@@ -69,7 +72,7 @@ public final class MeasureClient {
         if (in.isEmpty()) return;
         IconLine.swap(e.getTooltipElements(), words(in), List.of(
                 new Gauge(colour(in), in.getAmount() / (float) Measure.FULL), Piece.gap(2),
-                Piece.text(in.getAmount() + " mB", GRAY)));
+                Piece.text(Figures.read(in.getAmount(), 0, false, Senses.precision()) + " mB", GRAY)));
     }
 
     /** A part-full bucket's contents; empty for anything else. */

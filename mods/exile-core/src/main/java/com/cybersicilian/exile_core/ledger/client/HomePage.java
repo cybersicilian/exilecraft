@@ -4,6 +4,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
+import com.cybersicilian.exile.rules.sense.Figures;
 import com.cybersicilian.exile_core.house.HouseData;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import java.util.ArrayList;
@@ -46,7 +47,11 @@ final class HomePage {
                 type.isEmpty() ? "?" : Character.toUpperCase(type.charAt(0)) + type.substring(1).replace('_', ' '));
     }
 
-    static String figure(double v) { return String.format(Locale.ROOT, "%.1f", v); }
+    /** A home's or room's score to a tenth, at your Precision (#2142): exact from Dead On, "ish" below. */
+    static String figure(double v) {
+        int level = com.cybersicilian.exile_core.skills.Senses.precision();
+        return Figures.exact(level) ? String.format(Locale.ROOT, "%.1f", v) : Figures.read(v, 1, false, level);
+    }
 
     static void draw(LedgerCtx c) {
         LedgerView.Home h = c.view().home();
