@@ -683,8 +683,10 @@ town itself (`role/growth/TownGrowth`). In Exile Command, `role/growth/`:
 Placement (`datapacks/exile-world/data/exile_command/worldgen/structure_set/settlement_*.json`, globe spread):
 steadings on a 320-block grid, hamlets on 576 (kept 10 chunks from a hub), hubs on 1,440 between the Wake and the
 Outlands (1,200 to 7,800). Each candidate is kept only where it lands on dry, fairly level land, so the land is
-denser than the grid's empty cells suggest. Vanilla villages still generate and still become towns; they are switched
-off once these are seen in a world (#2698). The boot check is #2697.
+denser than the grid's empty cells suggest. Vanilla, Terralith, Nova and Trek villages no longer generate (#2698, 94a5d038;
+Ian, 2026-12-08: "let's also get rid of vanilla villages as well"); the settlements carry the `#minecraft:village` tag
+instead. A vanilla villager met anywhere else (a Trek castle, an outpost cage) founds no town: it joins the nearest
+town's books (#2744). The boot check is #2697.
 
 **Paths (#2699).** A generated settlement is an ordinary Commons town, so `TownLinks` joins it as any town:
 inside a realm, by the realm's roads to its capital whatever the distance (Legends `realm/RealmRoads` reads the town's

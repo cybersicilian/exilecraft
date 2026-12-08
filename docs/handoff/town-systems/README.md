@@ -51,7 +51,7 @@ So the first wave is a build and boot window (§ Critical path, P0).
 
 | Lane | One line |
 |---|---|
-| Settlements | **New today (7914b780, uncompiled)**: steadings, hamlets and hubs laid out at generation from the converted Millénaire layouts, founded as Commons towns on first load, growth carrying on from what stands; cavern steadings and hamlets in the deepslate with a spiral-stair mouth (#2661). Boot check #2697. Vanilla villages still generate until #2698 |
+| Settlements | **New today (7914b780, uncompiled)**: steadings, hamlets and hubs laid out at generation from the converted Millénaire layouts, founded as Commons towns on first load, growth carrying on from what stands; cavern steadings and hamlets in the deepslate with a spiral-stair mouth (#2661). Boot check #2697. Vanilla villages are off (#2698, 94a5d038) |
 | Defence | Invasions, nightly bands, raider roles, the Command Post, orders, squads and turrets are written and mostly compiled; most GameTests never run (#1938 first). Aftermath, killing grounds, plan pieces, bombards and on-screen sieges are design only |
 | Realms | The turn is compiled and golden-tested in Java and Rust. Orders from play (#2310) and siege results back into the sim are unwired. Spacetime 4g/4h will move or delete the Java realm and story packages |
 | Crime | Rules tested; base law GameTested; perks and contraband uncompiled; toll and smuggling next (#1939, #1940) |
@@ -90,7 +90,6 @@ flowchart LR
   P0 --> R1[#2309 companies boot]
   P0 --> L1[#1995 Legends GameTests]
   L1 --> C1[#1947 law GameTests]
-  S1 --> S2[#2698 vanilla villages off]
   S1 --> S3[#2699 paths]
   S1 --> S4[#2662 Undergarden towns]
   F1[#2277 tongues] --> F2[#2278 voices]
@@ -108,7 +107,7 @@ flowchart LR
 |---|---|---|---|
 | **P0 Build and boot** | One build of Command, Commons, Legends, Core (`tools/game-slot/build.py`), then GameTests and a boot, through the game slot: #2697 (settlements, caverns), #1938 (raider roles), #1995 (Legends GameTests), #2309 (companies), #1947 (law), #2364 and #2208 (uncompiled sim/economy fixes), #1763 (coin turret), #2450/#2451 (district growth), #1801 (shop prices) | **Ian's word to build** (no builds by default) | One session, whichever Ian asks |
 | **P1 Foundations (code, in parallel)** | W1: #2661 rest, #2699. W2: #1912, #1909, #1921. W3: #2277, #1542, #2123. W4: #2319, #2320, #2321 | none | Four sessions |
-| **P2 Building on them** | W1: #2698, #2662, capitals. W2: #1946, #1911, #556, #557. W3: #2278, #2123/#2125, #1900-#1905. W4: #2322, #2323, #2310, #2312-#2317, Spacetime 4b/4d | P0 results; P1 | Four sessions |
+| **P2 Building on them** | W1: #2662, capitals. W2: #1946, #1911, #556, #557. W3: #2278, #2123/#2125, #1900-#1905. W4: #2322, #2323, #2310, #2312-#2317, Spacetime 4b/4d | P0 results; P1 | Four sessions |
 | **P3 Joins between lanes** | Sieges on screen (#1910, needs R's `SiegeRaised` hand-over), barter and shops (#2280, #2281), requests (#2279, needs #1660), town day in the database (#2324, #2325), Spacetime 4c-4h | P2 | Coordinated per issue |
 | **P4 Close the epics** | #131, #2508, #2282, #2441, #1418, #1756, #1442 | everything above, and client checks | Ian's client tour |
 
@@ -180,6 +179,7 @@ Defaults stand until he answers. None blocks P1.
 
 Newest first. One line per landed piece: date, commit, what, issues. Agents add here and in their lane brief.
 
+- 2026-12-08 — 94a5d038 (another session) — vanilla and Terralith villages off, Nova's and Trek's cut, settlements tagged `#minecraft:village` (#2698 closed). Docs brought in line.
 - 2026-12-07 — checked, not new code: districts D8/D9 (#2450, #2451) and shop prices by mood (#1801) are already in the code, so all three are now verify items for the P0 window.
 - 2026-12-07 — trails wear a one-block dirt footpath along their planned route (Commons `RoadWorks.wear`, `Transport.Link.worn`), so steadings and hamlets in reach of a town have a visible path (#2699, uncompiled).
 - 2026-12-07 — this plan, the lane briefs and the inventory tool (`tools/handoff/town_systems.py`) written; 171 open issues sorted into nine lanes and four workstreams.
