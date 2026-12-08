@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-07 21:37 MST, by local-agent-mode-eng-journal: Holders (c5cf4889, after c9e7c77a): a holder keeps one kind of thing, forms by itself from two stacks, keeps every item whole line by line, and its use is the selected item's own use. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-07 21:59 MST, by local-agent-mode-eng-journal: Ledger's Diary, History and Places pages now read as a journal (d34477fd, uncompiled). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -220,6 +220,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-07 21:59 MST** · local-agent-mode-eng-journal · `h-4ec332` — Ledger's Diary, History and Places pages now read as a journal (d34477fd, uncompiled). **Next:** Ian: build exile-core and look at Diary, History and Places in game (not compiled). **Issues:** opened #2716; closed #2716.
 - **2026-12-07 21:37 MST** · local-agent-mode-eng-journal · `h-7464cd` — Holders (c5cf4889, after c9e7c77a): a holder keeps one kind of thing, forms by itself from two stacks, keeps every item whole line by line, and its use is the selected item's own use. **Next:** #2712 compile and check every holder in game (fold, pickup, planting keeps the genome, drinking from the bandolier, letters open, belt visible to another player, the pin replants). **Issues:** opened #2712, #2713, #2714, #2715; closed #2687.
 - **2026-12-07 21:21 MST** · local-agent-mode-eng-journal · `h-88e820` — Fifth perf pass (3fe241ca, uncompiled): Incendium's 1-tick clock folded from ~11 whole-entity scans to 4 via a datapacks/exile-world override; Exile Compat LUNAR_SPAWN_MULTIPLIER_MEMO, SABLE_BLOCK_PROPERTIES_ONCE, CURIOS_PREDICATE_KEY_CACHE; WireEnergy BlockC… **Next:** Compile Exile Compat and Core with the next build Ian asks for; measure with #1332 (perf tour + JFR, Incendium share under 0.5% server).
 - **2026-12-07 20:36 MST** · local-agent-mode-eng-journal · `h-434d1f` — Sky life on the floating islands, landed unbuilt. **Next:** The first build of Core and Wilderness compiles block/sky/, SkyGround and WyvernRoost. **Issues:** opened #2701, #2702, #2703, #2704, #2705.
@@ -229,7 +230,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-06 14:32 MST** · local-agent-mode-eng-journal · `h-059ed3` — 899e03b0: starsteel is an Exile Tinkers material (#934, Act 7 fight cell built). **Next:** Act 9's ladder cells (#943, #1080, #1075, #942, #558, #563); a build plus ResonantGameTest, BasinBrewsGameTest, ListeningShelfGameTest, DelverGameTest; a ChatGPT-fitted starsteel ingot sprite; verdig…
 - **2026-12-06 14:21 MST** · local-agent-mode-eng-journal · `h-cdace8` — 93305639: the Delver (#1074, Act 6 settle). **Next:** Compile exile-commons, exile-frontier and exile-core; run DelverGameTest, ListeningShelfGameTest and BasinBrewsGameTest (-PwithMagic).
 - **2026-12-06 14:13 MST** · local-agent-mode-eng-journal · `h-61e124` — Closed the Act 6 store ladder cell (#1589) in cc740c6b: the listening shelf. **Next:** Compile exile-core and run ListeningShelfGameTest and BasinBrewsGameTest (-PwithMagic).
-- **2026-12-06 13:53 MST** · local-agent-mode-eng-journal · `h-7619fe` — Closed the Act 3 magic ladder cell (#1082): a recipe card in a heated Create basin brews by itself (alchemy/BasinBrews, BasinBrewMixin on the basin's lazy tick, BasinBrewsGameTest). **Next:** Compile exile-core and run BasinBrewsGameTest with -PwithMagic (Create loaded); then close #1082.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
