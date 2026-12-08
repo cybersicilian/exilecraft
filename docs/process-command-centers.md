@@ -54,7 +54,7 @@ item; a stage board draws it. Every hub below is a consumer of it, not its own s
 
 ## The core, as built (#2669)
 
-Written 2026-12-07, **not compiled or played** (no Gradle build by default). The pure rules pass their unit tests.
+Written and built 2026-12-07: Core compiles, the rules' unit tests pass, and the Core GameTests with ChemLib pass for the lab and workshop (`LabGameTest`, `WorkshopWorldGameTest`). Not yet seen in a client: the Jobs band and the courier's arc are a line on the play checklist (#2489).
 
 | Piece | Code |
 | --- | --- |
@@ -73,7 +73,7 @@ moving items with `Courier`. Batches saved before the core load at their work st
 
 | Hub | Host | Act | Processes | Short of the bar | Issue |
 | --- | --- | --- | --- | --- | --- |
-| Lab | Chemist's bench | 0 | lab, flame test | Meets it in code (not yet compiled) | [#2670](https://github.com/cybersicilian/exilecraft/issues/2670) (proof of the core) |
+| Lab | Chemist's bench | 0 | lab, flame test | Meets it (GameTests pass; client look on #2489) | [#2670](https://github.com/cybersicilian/exilecraft/issues/2670) (proof of the core) |
 | Kitchen | Cook's Table | 1 | prep table, cooking pot, stove, tea kettle, cook's table | Moves, timing, stages: cook at the real appliances, several dishes | [#2671](https://github.com/cybersicilian/exilecraft/issues/2671) |
 | Cellar | Larder | 1 | keg, fermentation barrel, pickling, larder | No hub: pick, fill, list days left | [#2672](https://github.com/cybersicilian/exilecraft/issues/2672) |
 | Kiln yard | Built kiln, formed | 1 | clay forming, pit kiln, charcoal pit, kiln | No hub: carry drying to firing to chests | [#2673](https://github.com/cybersicilian/exilecraft/issues/2673) |

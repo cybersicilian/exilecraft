@@ -28,7 +28,7 @@
     "lab": {
       "host": "exile_core:chemists_bench", "act": 0, "status": "built",
       "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "yes" },
-      "gap": "Meets the bar in code, not yet compiled or played (#2669, #2670): each batch is carried over by the courier, worked in full, and shown as a row on the panel's Jobs band; the plate's first gauge counts jobs running and stopped.",
+      "gap": "Meets the bar (#2669, #2670; GameTests pass 2026-12-07, panel not yet seen in a client): each batch is carried over by the courier, worked in full, and shown as a row on the panel's Jobs band; the plate's first gauge counts jobs running and stopped.",
       "issue": 2670
     },
     "apothecary": {

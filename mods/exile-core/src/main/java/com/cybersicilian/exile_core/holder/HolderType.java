@@ -33,7 +33,7 @@ public record HolderType(TagKey<Item> takes, String key, int capacityStacks, int
             ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath("exile_core", "holder"));
 
     public static final Codec<HolderType> CODEC = RecordCodecBuilder.create(i -> i.group(
-            TagKey.codec(Registries.ITEM).fieldOf("takes").forGetter(HolderType::takes),
+            TagKey.hashedCodec(Registries.ITEM).fieldOf("takes").forGetter(HolderType::takes),
             Codec.STRING.optionalFieldOf("key", "item").forGetter(HolderType::key),
             Codec.intRange(1, 64).optionalFieldOf("capacity_stacks", 4).forGetter(HolderType::capacityStacks),
             Codec.intRange(0, 4096).optionalFieldOf("capacity", 0).forGetter(HolderType::capacity),
