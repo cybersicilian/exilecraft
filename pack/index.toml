@@ -293,10 +293,6 @@ file = "config/deeperdarker-common.toml"
 hash = "86999b4a0bebc591bc8a307bd9530b90124db66de56a301b3dbdc7fa8483fbec"
 
 [[files]]
-file = "config/defaultoptions/extra/config/betterclouds-v1.json"
-hash = "1d306e3510d6e714eb85235eab749c7f603e5f66533c5789a6c8c7cbfc1dd89c"
-
-[[files]]
 file = "config/defaultoptions/extra/config/dynamic_fps.json"
 hash = "49e94733630cb04c29a5f543870c8a83138ac338e6c6aa9f3d7f15841c030731"
 
@@ -946,11 +942,6 @@ metafile = true
 [[files]]
 file = "mods/better-beds.pw.toml"
 hash = "8071f5bd344fcf5c1ecfd4dbf8830fcab70052931fdf17f372356df2e5bbb7b5"
-metafile = true
-
-[[files]]
-file = "mods/better-clouds.pw.toml"
-hash = "ff68a3c161324e02415d4f2b6806a3b3ebef9ea1c8fff6925ce65e6b8b9d1417"
 metafile = true
 
 [[files]]

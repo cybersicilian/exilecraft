@@ -138,7 +138,7 @@ Serene Seasons) gives a `LocalSeason`: `month`, `season`, `dayOfYear`, `hemisphe
   light until the sun stands about 16° up, where the biome is humid and the air cool; rain in the last twenty minutes
   makes drier country misty too. Vanilla's fog closes round an eye in it; Exile Lantern draws it per pixel under its top,
   so from a hill it lies in the valley (uniform `exileMist`: thickness, top). It is only ever nearer than the fog already
-  there. Better Clouds and the cloud deck draw above it.
+  there. The cloud layer and WS&T's storm clouds draw above it.
 - **A rainbow** stands 42° round the point opposite the local sun for about four and a half minutes after rain stops over
   you, while the sun is up and under 42°. The server tells a client when rain starts and stops (`RainSync`), because
   storms are local.

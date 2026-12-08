@@ -19,7 +19,8 @@
     "ServerLevelLightningInvoker"
   ],
   "client": [
-    "FallMistMixin"
+    "FallMistMixin",
+    "OwnCloudsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

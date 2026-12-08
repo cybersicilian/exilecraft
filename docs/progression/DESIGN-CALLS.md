@@ -2269,7 +2269,7 @@ suite) and the mods already pinned are left as they are.
    body layer before #22's implants).
 2. **In (small mods):** Chalk (Act 0, marks on any face from soft chalk), Fairy Lighting (festival decor), Snow Under
    Trees (server only, with Serene Seasons), Banner Flags (the hunt banners fly), Fast Item Frames (cut 2026-11-30: see call 10 below; museum labels and
-   shop counters), Mouse Tweaks, Create: Train Perspective and Better Clouds (client feel, each inside the fps budget,
+   shop counters), Mouse Tweaks, Create: Train Perspective and Better Clouds (cut 2026-12-07, call 3 below) (client feel, each inside the fps budget,
    #36), Simple Backups (the server's world backups).
 3. **Try:** Mannequins (a release candidate; armour on show and a training dummy that gives no XP) and Nyf's Spiders
    (behaviour only; spiders climb).
@@ -2665,7 +2665,7 @@ hand-kept now; edit them in the ledger). One call per mod; each names the mod's 
 2. **Create: Train Perspective (#883): keep.** Verb: the camera leans with the train you ride. Client only, no
    content. Budget: one camera transform per frame while seated on a train, so no row of the #36 budget moves
    (`BOOT-TEST.md` fps table); measured with the rest in #344.
-3. **Better Clouds (#884): keep, in place of Simple Clouds.** Verb: clouds with volume, the weather you can see
+3. **Better Clouds (#884): cut 2026-12-07** (Ian, #2668: its band sat under the Welkin's cloud layer and its cubes showed on a Mac; the layer's underside and WS&T's storm fronts are the sky's clouds, vanilla's are off in the overworld). Was: **keep, in place of Simple Clouds.** Verb: clouds with volume, the weather you can see
    coming. Simple Clouds was never pinned, so nothing leaves. Client only. Budget: it replaces vanilla's cloud pass
    rather than adding one, and its distance follows view distance, so the 12-chunk budget holds (`BOOT-TEST.md` fps
    table). Under the pack shader it keeps drawing (Iris support on by default); its Complementary Reimagined preset is

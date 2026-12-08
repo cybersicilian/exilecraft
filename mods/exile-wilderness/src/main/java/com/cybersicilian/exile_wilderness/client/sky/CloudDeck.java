@@ -181,6 +181,14 @@ public final class CloudDeck {
     }
 
     /**
+     * Whether the layer's underside stands in for vanilla's clouds in this level ({@code OwnCloudsMixin}): the
+     * overworld only. In the Welkin vanilla's clouds are the cloud sea's tops ({@link WelkinEffects}).
+     */
+    public static boolean ownsClouds(Level level) {
+        return level != null && level.dimension() == Level.OVERWORLD;
+    }
+
+    /**
      * The overworld's cover: the broken layer, closed round the mountains that reach it. A grid point lies within a
      * cell of any point it shades, so the closed cloud reaches a cell further than {@link CloudCover#reach}.
      */

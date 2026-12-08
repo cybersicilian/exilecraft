@@ -50,15 +50,14 @@ crossing. The cloud hides only where each world stops.
 - **From above** (Welkin): the layer's top is a sea of cloud at **296**, closed to the horizon. Rising out of the
   cloud the sea fades in over the first 6 blocks above it, and the fog clears by 320.
 
-**Three heights of cloud, one sky** (Ian, 2026-12-07: "we do need to improve the cloud cover"; his screenshot showed
-the three cloud renderers tangled). Each has its own height and job: Better Clouds' cumulus from 152 to 216
-(`yOffset` -40 in `pack/config/defaultoptions/extra/config/betterclouds-v1.json`), WS&T's storm clouds at 200
+**Two heights of cloud, one sky** (Ian, 2026-12-07: "we do need to improve the cloud cover"; his screenshot showed
+three cloud renderers tangled; then "Cut Better Clouds", #2668). WS&T's storm clouds hang at 200
 (`Cloud_Layer0_Height` in `pack/config/Weather2/Misc.toml`; the default, 264, put its sprites through the underside,
-which cut them into hard-edged rectangles), and this layer's underside at 256 over them all. The underside's texture is
-a soft field of billows 50 to 200 blocks wide, linear filtered, one repeat per 768 blocks
+which cut them into hard-edged rectangles), and this layer's underside stands at 256 over them. Vanilla's clouds don't
+draw in the overworld (`mixin/OwnCloudsMixin`); in the Welkin they are the cloud sea's tops. The underside's texture
+is a soft field of billows 50 to 200 blocks wide, linear filtered, one repeat per 768 blocks
 (`tools/textures/cloud_deck.py`); the old streaky 64 px tile, repeated every 96 blocks, aliased into a ripple toward
-the horizon. Better Clouds also thins its cubes by a fifth (`sparsity` 0.2) so a full sky reads as clouds, not a grid.
-On a Mac (OpenGL 4.1) Better Clouds runs on its fallbacks, and the cubes at a cloud's edge can show as squares.
+the horizon.
 
 The layer is broken from below and closed from above. Each side sees only its own face, so nobody sees the two
 disagree; from above, a break would look down on the Welkin's empty floor.
