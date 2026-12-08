@@ -635,16 +635,19 @@ town itself (`role/growth/TownGrowth`). In Exile Command, `role/growth/`:
   settler; `min_radius`/`max_radius`; `act`, default 1). At the chunk's middle it draws a layout for the culture that
   suits the biome (`Blueprints.layoutFor`) and gives up over ocean, river or beach.
 - **`TownPlan`** lays out the first buildings from ground heights alone: the layout's `centre` (its hall) at the
-  middle, then a street (#2804): a narrow road from the hall's door straight out (up to 56 blocks), and the `start`
+  middle, then a street (#2804): a narrow road from the hall's door out (up to 56 blocks), bending round rises with a
+  knot every 8 blocks as a walked road does (`StreetLine`, #2816), and the `start`
   buildings on lots beside it, nearest the hall first, fronts to the street, as growth places houses by a road
   (`Sites.edges`, `Sites.beside`). A hub whose street is full opens a cross street (#2808): square across it past
   its last house, up to 28 blocks each way, the street running on to meet it, and its later buildings line that. A
   building with no lot by a street spirals out from the hall with seeded gaps,
   facing it. None overlap or stand on a street, all on ground that rises and falls no more than 5 and is dry; a
   building that finds no ground is left for growth. Each street is cut back to its last house, worn into the ground
-  as a dirt path as its chunks generate (`StreetPiece`, grass and soil only, as a trail wears, #2808), and
-  `SettlementFounding` draws it as the town's road district for the road gang to pave (not in a cavern town, whose
-  lane stays bare). A
+  as a dirt path as its chunks generate (`StreetPiece`, grass and soil only, by the trail rule Commons shares,
+  `Trodden`, #2808, #2816), and `SettlementFounding` draws it as the town's road district for the road gang to pave.
+  A cavern town's street wears into its chamber's floor instead, its rock smooth to the polished form (#2816), and
+  stays undrawn. Once every drawn road of a town is lined, growth opens the next street off one, drawn with its first
+  house (`StreetGrowth`, #2816). A
   steading is one homestead (a start building with beds), a hamlet is the hall and two start buildings, a hub is the
   hall, every start building and three core ones. No hall ground, no settlement.
 - **`SettlementPiece`**, one per building: cuts the earth over the floor, fills hollows under it, sets the first

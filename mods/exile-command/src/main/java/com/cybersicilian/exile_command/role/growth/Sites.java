@@ -25,8 +25,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * ({@code BuildWork.groundwork}, Kinniken's terrain levelling done by hand). Ground rising and falling more than
  * {@link #MAX_LEVEL} is passed over, which growth counts as a failed placement. When the town has drawn a road, lots
  * beside it come first (#2748, {@link #roadside}): {@link #GAP} back from its edge, turned to face it, so a quarter's
- * houses line its streets; the spiral is the fallback when no roadside lot fits. A settlement laid out at generation
- * lines its street the same way ({@link TownPlan}, #2804).
+ * houses line its streets. When every road is lined, the town opens its next street off one, drawn with the house
+ * that first lines it ({@link StreetGrowth}, #2816); the spiral is the fallback when no lot by a road, old or new, fits.
+ * A settlement laid out at generation lines its street the same way ({@link TownPlan}, #2804).
  */
 public final class Sites {
     /** Free ground kept round each building, and round the hall. */
@@ -77,6 +78,9 @@ public final class Sites {
         int[] centre = quarter.map(d -> d.cells.middle()).orElse(new int[] {hall.getX(), hall.getZ()});
         Optional<Placement> byRoad = roadside(level, town, first, v.orientation(), taken, kind, quarter.isPresent(), centre);
         if (byRoad.isPresent()) return byRoad;
+        // Every road lined: a full town opens its next street, drawn with its first house (#2816).
+        Optional<Placement> byNewStreet = StreetGrowth.open(level, town, first, v.orientation(), taken, kind, quarter.isPresent(), centre);
+        if (byNewStreet.isPresent()) return byNewStreet;
         int tries = 0;
         for (int ring = 0; ring * STRIDE <= com.cybersicilian.exile_commons.town.TownGround.RADIUS && tries < TRIES; ring++) {
             for (int[] at : ring(centre[0], centre[1], ring * STRIDE)) {

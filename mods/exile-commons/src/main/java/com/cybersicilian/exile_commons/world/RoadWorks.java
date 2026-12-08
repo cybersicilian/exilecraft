@@ -183,14 +183,10 @@ public final class RoadWorks {
         for (int s = 0; s <= steps; s++) {
             int x = ax + Math.round((float) (bx - ax) * s / steps), z = az + Math.round((float) (bz - az) * s / steps);
             BlockPos ground = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
-            BlockState top = level.getBlockState(ground);
-            if (!top.is(BlockTags.DIRT) || top.is(Blocks.DIRT_PATH) || top.is(Blocks.MUD)) continue;
-            BlockPos above = ground.above();
-            BlockState over = level.getBlockState(above);
-            if (!over.isAir() && !over.canBeReplaced()) continue;
-            WorldUpdates.settle(level.getChunkAt(ground)); // worn by feet, so a world update never regenerates it (#1563)
-            if (!over.isAir()) level.setBlock(above, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-            level.setBlock(ground, Blocks.DIRT_PATH.defaultBlockState(), Block.UPDATE_ALL);
+            // The trail rule a generated street shares (Exile Core's Trodden, #2816): soil only, never under water.
+            if (com.cybersicilian.exile_core.world.Trodden.wear(level, ground, false, Block.UPDATE_ALL)) {
+                WorldUpdates.settle(level.getChunkAt(ground)); // worn by feet, so a world update never regenerates it (#1563)
+            }
         }
     }
 

@@ -18,8 +18,8 @@ import net.minecraft.world.level.block.Rotation;
  * hall at the middle and the layout's first buildings round it, worked out before a block is laid, from the ground's
  * heights alone, so a structure start can plan it at generation. The hall (the layout's {@code centre} slot) stands at
  * the origin when the settlement has one; a steading starts from its first homestead instead. A settlement with a hall
- * lays a street (#2804): a {@link Districts#NARROW} road from the hall's door straight out, up to {@link #STREET} long,
- * and each other building takes a lot beside it, nearest the hall first, front to the street, as town growth does
+ * lays a street (#2804): a {@link Districts#NARROW} road from the hall's door out, up to {@link #STREET} long, bending
+ * with the ground as a walked road does ({@link StreetLine}, #2816), and each other building takes a lot beside it, nearest the hall first, front to the street, as town growth does
  * ({@link Sites#edges}, {@link Sites#beside}); the street is cut back to its last house, worn into the ground as a dirt
  * path at generation ({@link StreetPiece}, #2808) and drawn as the town's road when it is founded
  * ({@link SettlementFounding}), for its road gang to pave. A hub whose street is full opens a cross street (#2808): a
@@ -128,7 +128,7 @@ public final class TownPlan {
                 BlockPos m = lot.get().middle();
                 hall = new int[] {m.getX(), m.getZ()};
                 if (size.hall) street = bp.get().variant(lot.get().variant())
-                        .map(hv -> new Street(lot.get(), hv.orientation(), size == Settlements.Size.HUB)).orElse(null);
+                        .map(hv -> new Street(lot.get(), hv.orientation(), size == Settlements.Size.HUB, ground, seed)).orElse(null);
                 continue;
             }
             Optional<Blueprint.Variant> v = variant(bp.get(), act, rng);
@@ -144,14 +144,16 @@ public final class TownPlan {
 
     /**
      * A generated settlement's street: a {@link Districts#NARROW} road from the hall's door ({@link Sites#ahead}, a
-     * {@link Sites#GAP} doorstep out) straight on for {@link #STREET}, rasterised as a drawn road is, so the lots beside
-     * it are the ones the founded road has. Its lots are its two flanks' {@link Sites#edges}, nearest the hall first.
+     * {@link Sites#GAP} doorstep out) on for {@link #STREET}, bending round the ground's rises ({@link StreetLine}, #2816),
+     * rasterised as a drawn road is, so the lots beside it are the ones the founded road has. Its lots are its two flanks' {@link Sites#edges}, nearest the hall first.
      * A hub's street, once no lot is left on its flanks, opens a cross street ({@link #open}, #2808) and lines that.
      */
     static final class Street {
         final int side;
         final int[] start;
         final int[] hall;
+        /** The street's bends, planned out past {@link #STREET} to where a cross street may meet it (#2816). */
+        final StreetLine line;
         /** Whether a full street opens a cross street (a hub's). */
         final boolean crosses;
         Cells cells;
@@ -166,11 +168,12 @@ public final class TownPlan {
         /** How far each way across from the junction the cross street's last houses stand (lo &le; 0 &le; hi). */
         int lo, hi;
 
-        Street(Lot hall, int orientation, boolean crosses) {
+        Street(Lot hall, int orientation, boolean crosses, Ground ground, long seed) {
             side = Sites.faces(orientation, hall.rotation());
             start = Sites.ahead(hall.rect(), side, 1 + Sites.GAP + Districts.NARROW / 2);
             this.crosses = crosses;
-            cells = TownPlan.cells(List.of(start, point(STREET)));
+            line = StreetLine.plan(start, side, STREET + CROSS_PAST, ground, seed ^ 0x5DEECE66DL);
+            cells = TownPlan.cells(line.line(STREET));
             BlockPos m = hall.middle();
             this.hall = new int[] {m.getX(), m.getZ()};
             flanks = Sites.edges(List.of(cells), this.hall).stream()
@@ -226,7 +229,7 @@ public final class TownPlan {
                         t.x1() + Sites.GAP, t.z1() + Sites.GAP), List.of(c)))) continue;
                 junction = at;
                 cross = c;
-                if (at > STREET) cells = TownPlan.cells(List.of(start, j));
+                if (at > STREET) cells = TownPlan.cells(line.line(at));
                 Cells main = cells;
                 crossFlanks = Sites.edges(List.of(main, c), hall).stream()
                         .filter(e -> !main.contains(e[0], e[1]) && (e[2] == side || e[2] == (side + 2) % 4)).toList();
@@ -246,9 +249,9 @@ public final class TownPlan {
             return (cell[0] - j[0]) * Sites.DX[perp] + (cell[1] - j[1]) * Sites.DZ[perp];
         }
 
-        /** The point {@code n} along the street from its start. */
+        /** The point {@code n} along the street from its start, on its bends. */
         int[] point(int n) {
-            return new int[] {start[0] + Sites.DX[side] * n, start[1] + Sites.DZ[side] * n};
+            return line.point(n);
         }
 
         /** The point {@code n} across from {@code j}, positive a quarter turn clockwise of the street. */
@@ -267,7 +270,7 @@ public final class TownPlan {
             if (!used && !crossed) return List.of();
             int len = crossed ? junction : Math.max(MIN_STREET, Math.min(STREET, reach));
             List<List<int[]>> out = new ArrayList<>();
-            out.add(List.of(start, point(len)));
+            out.add(line.line(len));
             if (crossed) {
                 int[] j = point(junction);
                 out.add(List.of(off(j, lo < 0 ? Math.min(lo, -MIN_STREET) : 0), off(j, hi > 0 ? Math.max(hi, MIN_STREET) : 0)));

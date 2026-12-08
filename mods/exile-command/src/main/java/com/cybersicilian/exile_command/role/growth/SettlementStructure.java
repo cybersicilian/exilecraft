@@ -124,9 +124,10 @@ public final class SettlementStructure extends Structure {
         Blueprints.Layout chosen = layout.get();
         List<SettlementPiece> buildings = new ArrayList<>();
         for (int i = 0; i < lots.size(); i++) buildings.add(new SettlementPiece(lots.get(i), i == 0, chosen.id(), size, cavern));
-        // The streets wear to a path as they generate and are drawn as the town's roads at founding (#2808); not in a cavern.
-        Optional<StreetPiece> streets = cavern || plan.streets().isEmpty() ? Optional.empty()
-                : Optional.of(new StreetPiece(plan.streets(), lots.get(0).middle().getY()));
+        // The streets wear to a path as they generate and are drawn as the town's roads at founding (#2808); a cavern's
+        // wear into its chamber's floor after the hollow is cut (#2816), and stay undrawn.
+        Optional<StreetPiece> streets = plan.streets().isEmpty() ? Optional.empty()
+                : Optional.of(new StreetPiece(plan.streets(), cavern ? floor : lots.get(0).middle().getY(), cavern));
         // The hollow is cut before the buildings stand in it: pieces lay out in the order they were added.
         List<CavernPiece> hollow = cavern ? CavernPiece.hollow(buildings, x, z, floor, CavernSite.span(size),
                 size == Settlements.Size.HUB, pick.get().score().marks(), this.cavern, gen, height, noise) : List.of();

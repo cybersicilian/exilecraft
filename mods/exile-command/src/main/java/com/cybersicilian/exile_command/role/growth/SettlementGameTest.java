@@ -21,7 +21,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Settlements laid out at generation (#131): a hub stands its hall first with every first building round it and none
  * overlapping; a hamlet's and a hub's houses line the street from the hall's door, fronts to it (#2804), a hub's
- * later ones a cross street, and the street is worn to a path (#2808); a steading is
+ * later ones a cross street, and the street is worn to a path (#2808), bends round a rise and wears a cavern's floor
+ * smooth (#2816); a steading is
  * one homestead with beds; nothing is laid out on water. The blueprints and layout are the
  * test's own and the ground is a function, so it needs neither the converted data nor a generated world.
  */
@@ -148,7 +149,7 @@ public final class SettlementGameTest {
                 return;
             }
             Cells main = TownPlan.cells(plan.streets().get(0)), cross = TownPlan.cells(plan.streets().get(1));
-            int[] end = plan.streets().get(0).get(1);
+            int[] end = plan.streets().get(0).get(plan.streets().get(0).size() - 1);   // the street bends (#2816): its last point
             if (!cross.contains(end[0], end[1])) h.fail(at + "the street should run on to meet its cross street");
             int onCross = 0;
             for (TownPlan.Lot lot : plan.lots()) {
@@ -191,6 +192,66 @@ public final class SettlementGameTest {
         h.assertBlockPresent(Blocks.SAND, new BlockPos(2, 1, 6));
         h.assertBlockPresent(Blocks.GRASS_BLOCK, new BlockPos(0, 1, 5));
         h.assertBlockPresent(Blocks.GRASS_BLOCK, new BlockPos(4, 1, 5));
+        h.succeed();
+    }
+
+    /**
+     * #2816: a cavern town's street wears into its chamber's floor: the cobbled deepslate under it goes to polished
+     * deepslate where the floor is open over it, stays where rock still stands on it, and the floor beside it is left.
+     */
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aCavernStreetWearsItsFloorSmooth(GameTestHelper h) {
+        for (int x = 0; x <= 4; x++) {
+            for (int z = 0; z <= 10; z++) {
+                h.setBlock(x, 1, z, Blocks.COBBLED_DEEPSLATE);
+                for (int y = 2; y <= 8; y++) h.setBlock(x, y, z, Blocks.AIR);
+            }
+        }
+        h.setBlock(2, 2, 7, Blocks.DEEPSLATE);   // a wall the street runs under: no feet there
+        BlockPos a = h.absolutePos(new BlockPos(2, 1, 1)), b = h.absolutePos(new BlockPos(2, 1, 9));
+        StreetPiece piece = new StreetPiece(List.of(List.of(new int[] {a.getX(), a.getZ()}, new int[] {b.getX(), b.getZ()})), a.getY() + 1, true);
+        piece.layFloor(h.getLevel(), piece.getBoundingBox());
+        h.assertBlockPresent(Blocks.POLISHED_DEEPSLATE, new BlockPos(2, 1, 4));
+        h.assertBlockPresent(Blocks.POLISHED_DEEPSLATE, new BlockPos(1, 1, 5));
+        h.assertBlockPresent(Blocks.COBBLED_DEEPSLATE, new BlockPos(2, 1, 7));
+        h.assertBlockPresent(Blocks.COBBLED_DEEPSLATE, new BlockPos(0, 1, 5));
+        h.succeed();
+    }
+
+    /**
+     * #2816: a street bends round a rise rather than climbing it, and on flat ground it wanders only a little: each knot
+     * swings at most {@link StreetLine#SWING} from the last and never past {@link StreetLine#MEANDER}.
+     */
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aStreetBendsRoundARise(GameTestHelper h) {
+        TownPlan.Ground ridge = new TownPlan.Ground() {
+            @Override
+            public int surface(int x, int z) {
+                return Math.abs(x) <= 1 && z >= 12 ? 70 : 64;
+            }
+
+            @Override
+            public boolean wet(int x, int z) {
+                return false;
+            }
+        };
+        StreetLine line = StreetLine.plan(new int[] {0, 0}, 2, 48, ridge, 1L);
+        for (int n = 16; n <= 48; n++) {
+            int[] p = line.point(n);
+            if (ridge.surface(p[0], p[1]) != 64) {
+                h.fail("the street climbs the rise at " + n + " along: " + p[0] + ", " + p[1]);
+                return;
+            }
+        }
+        for (long seed = 0; seed < 16; seed++) {
+            StreetLine flat = StreetLine.plan(new int[] {0, 0}, 1, 80, flat(64, false), seed);
+            for (int k = 1; k < flat.swing.length; k++) {
+                if (Math.abs(flat.swing[k]) > StreetLine.MEANDER || Math.abs(flat.swing[k] - flat.swing[k - 1]) > StreetLine.SWING) {
+                    h.fail("seed " + seed + ": the street strays too far or swings too hard at knot " + k);
+                    return;
+                }
+            }
+        }
         h.succeed();
     }
 
