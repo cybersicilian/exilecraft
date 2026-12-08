@@ -8,9 +8,13 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -48,6 +52,13 @@ public final class WorkshopTableBlock extends BaseEntityBlock implements Part.Pa
 
     @Override
     public List<Part> parts(BlockState state) { return PARTS; }
+
+    /** The shelf's line, as the benches show it (#2831). */
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
+        TableShelf.tip(lines, TableShelf.ROUND);
+    }
 
     /** Broken: what stood on its shelf drops (#1863). */
     @Override

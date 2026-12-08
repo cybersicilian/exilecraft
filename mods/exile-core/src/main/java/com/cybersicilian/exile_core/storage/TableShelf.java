@@ -5,8 +5,11 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.part.Part;
 import com.cybersicilian.exile_core.part.Turned;
+import java.util.List;
 import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -70,6 +73,11 @@ public final class TableShelf {
      */
     public static <T extends BlockEntity & Host> void lend(RegisterCapabilitiesEvent event, BlockEntityType<T> type) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> new InvWrapper(be.shelf()));
+    }
+
+    /** The shelf's tooltip line, the grid benches' own (#2831): how many stacks it holds. */
+    public static void tip(List<Component> lines, Shelf.Layout layout) {
+        lines.add(Component.translatable("block.exile_core.grid_bench.shelf", layout.size()).withStyle(ChatFormatting.GRAY));
     }
 
     /** A table broken: what stood on its shelf drops where it stood. */

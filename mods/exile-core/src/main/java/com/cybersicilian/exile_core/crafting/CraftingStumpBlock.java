@@ -67,11 +67,6 @@ public final class CraftingStumpBlock extends BaseEntityBlock implements Part.Pa
     @Override
     public List<Part> parts(BlockState state) { return parts; }
 
-    /** Whether a hit on this block lands on its shelf. */
-    public static boolean onShelf(BlockState state, BlockPos pos, Vec3 hit) {
-        return kind(state).shelf() != null && Part.is("shelf", state, pos, hit);
-    }
-
     public StationKind kind() { return kind; }
 
     /** Which station file this block works by: its skill, reach, cell costs and the recipes it owns. */
@@ -146,7 +141,7 @@ public final class CraftingStumpBlock extends BaseEntityBlock implements Part.Pa
         }
         lines.add(Component.translatable("block." + kind.id().getNamespace() + "." + kind.id().getPath() + ".tip").withStyle(ChatFormatting.GRAY));
         if (kind.shelf() != null) {
-            lines.add(Component.translatable("block.exile_core.grid_bench.shelf", kind.shelf().size()).withStyle(ChatFormatting.GRAY));
+            com.cybersicilian.exile_core.storage.TableShelf.tip(lines, kind.shelf());
         }
     }
 }

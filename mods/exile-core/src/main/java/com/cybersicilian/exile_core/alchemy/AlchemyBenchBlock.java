@@ -5,12 +5,15 @@ import com.cybersicilian.exile_core.part.Part;
 import com.cybersicilian.exile_core.storage.TableShelf;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -37,6 +40,13 @@ public class AlchemyBenchBlock extends Block implements EntityBlock, Part.Parted
 
     @Override
     public List<Part> parts(BlockState state) { return PARTS; }
+
+    /** The shelf's line, as the benches show it (#2831). */
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
+        TableShelf.tip(lines, TableShelf.ROUND);
+    }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new AlchemyBenchBlockEntity(pos, state); }
