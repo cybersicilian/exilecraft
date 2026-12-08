@@ -10,10 +10,13 @@ import com.cybersicilian.exile_core.food.FoodPoisoningEvent;
 import com.cybersicilian.exile_core.food.StarvingEvent;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+import java.util.function.ToDoubleFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -22,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -112,23 +116,53 @@ public final class SicknessSources {
             topped.add(s.sickness());
         }
         for (Source s : ExposureTable.INSTANCE.sources(Trigger.CARRIED)) {
-            int n = carried(player, s.items());
-            if (n == 0) continue;
+            double n = carried(player, s);
+            if (n <= 0) continue;
             expose(player, s, s.amount() * n);
             topped.add(s.sickness());
         }
         ExileBody.data(player).sicknesses.airOut(1, ExileBody.cfg(), topped);
     }
 
-    /** How many items of {@code tag} the player carries (inventory, armour and offhand), counted to a stack (#2523). */
-    static int carried(ServerPlayer player, TagKey<Item> tag) {
+    /**
+     * How many items of a {@code carried} source's tag the player carries (inventory, armour and offhand), counted to a
+     * stack (#2523), each weighed by the source's {@code state} when it names one (#2821).
+     */
+    static double carried(ServerPlayer player, Source s) {
+        ToDoubleFunction<ItemStack> weigh = s.state() == null ? null : STATES.get(s.state());
+        if (s.state() != null && weigh == null) return 0;
         var inv = player.getInventory();
-        int n = 0;
-        for (int i = 0; i < inv.getContainerSize() && n < 64; i++) {
-            var stack = inv.getItem(i);
-            if (stack.is(tag)) n += stack.getCount();
+        double n = 0;
+        int counted = 0;
+        for (int i = 0; i < inv.getContainerSize() && counted < 64; i++) {
+            ItemStack stack = inv.getItem(i);
+            if (!stack.is(s.items())) continue;
+            int take = Math.min(stack.getCount(), 64 - counted);
+            counted += take;
+            n += weigh == null ? take : take * Math.max(0, Math.min(1, weigh.applyAsDouble(stack)));
         }
-        return Math.min(n, 64);
+        return n;
+    }
+
+    /**
+     * The carried dose of {@code sickness} a second, before worn protection: every {@code carried} source's amount times
+     * what the player carries of it (public for the RBMK spent-rod GameTest, #2821).
+     */
+    public static double carriedDose(ServerPlayer player, Sickness sickness) {
+        double dose = 0;
+        for (Source s : ExposureTable.INSTANCE.sources(Trigger.CARRIED))
+            if (s.sickness() == sickness) dose += s.amount() * carried(player, s);
+        return dose;
+    }
+
+    private static final Map<ResourceLocation, ToDoubleFunction<ItemStack>> STATES = new ConcurrentHashMap<>();
+
+    /**
+     * Registers a {@code carried} source's {@code state} (#2821): a measure of a stack's own state, 0 to 1 (clamped),
+     * by which each of its items counts, such as how far an RBMK rod has burnt. A mod's compat registers its own.
+     */
+    public static void carriedState(ResourceLocation id, ToDoubleFunction<ItemStack> share) {
+        STATES.put(id, share);
     }
 
     /** The {@code near} sources with a matching block entity in reach (each counts once a second, however many). */

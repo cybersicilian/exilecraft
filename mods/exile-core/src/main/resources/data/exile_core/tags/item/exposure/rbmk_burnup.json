@@ -1,0 +1,30 @@
+{
+  "_comment": "RBMK fuel and breeder rods that dose by how far they have burnt or bred, on top of their kind's rate (#2821; row in exile/exposure/fuel_cycle.json, state exile_core:rbmk_burnup, weighed by compat/hbm/HbmRodDose). Neutron sources stay out: they sit at the fission-products rate already.",
+  "replace": false,
+  "values": [
+    {
+      "id": "hbm:rbmk_fuel_meu",
+      "required": false
+    },
+    {
+      "id": "hbm:rbmk_fuel_thmeu",
+      "required": false
+    },
+    {
+      "id": "hbm:rbmk_fuel_mox",
+      "required": false
+    },
+    {
+      "id": "hbm:rbmk_fuel_heu233",
+      "required": false
+    },
+    {
+      "id": "hbm:rbmk_fuel_u238",
+      "required": false
+    },
+    {
+      "id": "hbm:rbmk_fuel_th232",
+      "required": false
+    }
+  ]
+}

@@ -193,6 +193,32 @@ public final class RbmkGameTest {
     }
 
     /**
+     * #2821: {@link RbmkReactor#breeding()} reports one entry per breeder kind loaded, in {@link RodSpec} order, with its
+     * count and the mean share bred its rods report; a core with no breeders reports none.
+     */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void breedingReportsEachBreederKind(GameTestHelper h) {
+        List<BlockPos> cells = breederRow(h, RodSpec.BREED_DOSE);
+        RbmkReactor r = open(h, cells);
+        for (int t = 0; t < 200; t++) r.tick();
+        List<RbmkReactor.Breeding> bred = r.breeding();
+        h.assertTrue(bred.size() == 2, "a row of one U-238 and one Th-232 breeder reported " + bred.size() + " kinds");
+        h.assertTrue(bred.get(0).spec() == RodSpec.U238 && bred.get(1).spec() == RodSpec.TH232, "breeding() out of RodSpec order: " + bred);
+        for (int i = 0; i < 2; i++) {
+            RbmkReactor.Breeding b = bred.get(i);
+            double rod = r.rodAt(cells.get(1 + 2 * i)).bredShare();
+            h.assertTrue(b.rods() == 1, b.spec() + " counted " + b.rods() + " rods, not 1");
+            h.assertTrue(b.bred() > 0 && b.bred() < 1, b.spec() + " read " + b.bred() + " bred after 200 ticks between sources");
+            h.assertTrue(Math.abs(b.bred() - rod) <= 1e-9, b.spec() + " read " + b.bred() + ", its rod " + rod);
+        }
+        RbmkReactors.close(h.getLevel(), r.console());
+        column(h, 1, 0).takeRod();
+        column(h, 3, 0).takeRod();
+        h.assertTrue(open(h, cells).breeding().isEmpty(), "a core of sources alone reported breeding");
+        h.succeed();
+    }
+
+    /**
      * #2776: the templates are square, and a rectangular core is a square padded with blank columns. A stream that
      * crosses a blank reaches no rod, so the padded strip burns exactly the flux of the bare one.
      */

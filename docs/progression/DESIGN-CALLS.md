@@ -9701,3 +9701,11 @@ Agent defaults, 2026-12-08 (follow-up of #2813).
 6. **`StockpileService.take` already gathers a count across stacks.** One call takes from every matching stockpile
    cell and container slot until the count or one max stack is met, of the first match's kind (same item and
    components). No change; a mixed want (bowls and pots for one kiln) still comes a kind a trip.
+
+## RBMK rods carry their burnup (#2821)
+
+- **A spent rod doses by burnup, on top of its kind.** A carried `exile/exposure` source may name a `"state"`, an id a compat registers with `SicknessSources.carriedState` (a typed `ToDoubleFunction<ItemStack>` reading the stack's own state, clamped 0 to 1); each item counts by that weight. No parallel dose system: the kind rows of #2805 stay, and one new row in `fuel_cycle.json` (tag `exposure/rbmk_burnup`, state `exile_core:rbmk_burnup`, `compat/hbm/HbmRodDose`) adds the fission-products rate times `1 - enrichment` read off the rod's `RodData`. Fresh MEU stays at the enriched rate; a spent one is six times it.
+- **A share, not a yes/no predicate.** A rod is pulled part-burnt as often as spent; a threshold would make one second in a core jump the dose sixfold. The same measure covers breeders: a half-bred U-238 rod carries half the waste rate (its plutonium), a fresh one nothing, matching depleted uranium.
+- **Neutron sources stay out of the burnup tag**: they sit at the fission-products rate already.
+- **A state nobody registered weighs nothing**, so the row sleeps without the port.
+- **BREED_DOSE (5e7) stays** until play shows bred fuel flooding Act 8; the 2(4-k)/k ratio is the yardstick to retune by.

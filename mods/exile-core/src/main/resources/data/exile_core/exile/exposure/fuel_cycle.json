@@ -19,6 +19,16 @@
       "amount": 0.001,
       "protected_by": "#exile_core:radiation_shielding",
       "protection": 0.9
+    },
+    {
+      "_comment": "RBMK fuel and breeder rods carry their burnup (#2821): each rod adds the fission-products rate times the share of it burnt or bred (state exile_core:rbmk_burnup, read off the rod), on top of its kind's own row. A fresh MEU rod is the enriched rate; a spent one six times that; a half-bred U-238 breeder half the waste rate.",
+      "sickness": "radiation_sickness",
+      "trigger": "carried",
+      "items": "#exile_core:exposure/rbmk_burnup",
+      "state": "exile_core:rbmk_burnup",
+      "amount": 0.001,
+      "protected_by": "#exile_core:radiation_shielding",
+      "protection": 0.9
     }
   ]
 }

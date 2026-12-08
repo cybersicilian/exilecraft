@@ -147,8 +147,11 @@ public final class HbmRbmk implements FormedBehaviour, MachinePanelSource {
     @Override
     public MachinePanel.Flow flow(FormedMachine m) {
         Optional<RbmkReactor> found = reactor(m);
-        if (found.isEmpty()) return MachinePanel.Flow.NONE;
-        RbmkReactor r = found.get();
+        return found.isEmpty() ? MachinePanel.Flow.NONE : flow(found.get());
+    }
+
+    /** The panel's flow for reactor {@code r}: fuel in, condensate and each breeder kind out (the breeding GameTest's, #2821). */
+    static MachinePanel.Flow flow(RbmkReactor r) {
         double[] fuel = r.fuel();
         ItemStack rod = new ItemStack(RbmkRegistry.ROD_ITEMS.get(RodSpec.MEU).get(), Math.max(1, (int) fuel[0]));
         MachinePanel.Buffer in = new MachinePanel.Buffer(rod, (float) fuel[1], Cue.Gauge.FUEL.tint, false,
