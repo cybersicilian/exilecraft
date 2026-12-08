@@ -152,6 +152,22 @@ public final class CommonsTowns {
         return added;
     }
 
+    /** Tells a town's books how many lamps it keeps (#2758): its lamplighters are drafted for them. Not saved. */
+    public static void lamps(ServerLevel level, UUID town, int lamps) {
+        SettlementData.get(level.getServer()).town(town).ifPresent(t -> t.settlement.lamps = lamps);
+    }
+
+    /**
+     * Whether a lamplighter of the town is on its books and alive in this level (#2758): then its lamps are walked by
+     * hand ({@code LampRound}) rather than turned by {@code LampDay}.
+     */
+    public static boolean lamplighterIn(ServerLevel level, UUID town) {
+        return SettlementData.get(level.getServer()).town(town).map(t -> t.settlement.people.stream()
+                .anyMatch(p -> com.cybersicilian.exile_commons.town.Duties.LAMPLIGHTER.equals(p.profession)
+                        && level.getEntity(p.id) instanceof com.cybersicilian.exile_commons.world.TownspersonEntity e && e.isAlive()))
+                .orElse(false);
+    }
+
     /** A settler of {@code profession} (null: none yet) dressed as {@code village}, joining the town nearest {@code at}. */
     public static void settle(ServerLevel level, BlockPos at, String profession, String village) {
         com.cybersicilian.exile_commons.world.VillagerConversion.settle(level.dimension(), at,

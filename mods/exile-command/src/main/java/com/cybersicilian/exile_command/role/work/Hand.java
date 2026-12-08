@@ -35,7 +35,8 @@ import net.neoforged.fml.ModList;
  * <p>Unhired, the choice follows Millénaire's goal engine (#2508) over the {@link WorkGoals} data: of the goals their
  * trade may take, those allowed at this time of day, past their reoccur delay, under the town's stock limits and caps,
  * are tried in order (order step first, then priority with its random part) until one starts; with nothing to work,
- * a leisure goal ({@link Visit}). Work interrupts leisure when it turns up, a goal ends when its hours do, and a goal
+ * a leisure goal ({@link Visit}). A lamplighter's goal walks the town's lamps ({@link LampRound}, #2758). Goal hours are the
+ * town's own clock ({@code TownClock}). Work interrupts leisure when it turns up, a goal ends when its hours do, and a goal
  * whose walk keeps failing (stuck after a fresh path and a hop) rests a while.
  */
 public final class Hand extends Work {
@@ -50,6 +51,7 @@ public final class Hand extends Work {
     private final DistrictHand district;
     private final StationHand station;
     private final Visit visit;
+    private final LampRound lamps;
     private Work active;
     @Nullable private WorkGoal current;
     private Task idle = Task.IDLE;
@@ -62,6 +64,7 @@ public final class Hand extends Work {
         district = new DistrictHand(mob);
         station = new StationHand(mob);
         visit = new Visit(mob);
+        lamps = new LampRound(mob);
         active = station;
     }
 
@@ -71,6 +74,7 @@ public final class Hand extends Work {
         district.duty(duty);
         station.duty(duty);
         visit.duty(duty);
+        lamps.duty(duty);
     }
 
     @Override
@@ -125,6 +129,10 @@ public final class Hand extends Work {
     }
 
     private Work worker(WorkGoal g) {
+        if (g.handler().equals(WorkGoal.LAMPS)) {
+            lamps.use(g);
+            return lamps;
+        }
         if (g.handler().equals(WorkGoal.VISIT)) {
             visit.use(g);
             return visit;
@@ -141,7 +149,7 @@ public final class Hand extends Work {
         long now = level.getGameTime();
         String town = townKey(level, mob);
         AtomicReference<Map<ResourceLocation, Long>> stock = new AtomicReference<>();   // counted once, if a goal has a limit
-        return new GoalPick.Situation((int) (level.getDayTime() % 24000), now, notBefore, key -> count(stock.updateAndGet(
+        return new GoalPick.Situation(CommonsRoles.tickOfDay(level, mob), now, notBefore, key -> count(stock.updateAndGet(
                 m -> m != null ? m : CommonsRoles.townCenter(level, mob.blockPosition())
                         .map(c -> CoreStores.contents(level, c, STOCK_RADIUS)).orElse(Map.of())), key),
                 id -> GoalClaims.inTown(mob.getUUID(), id, town, now), ThreadLocalRandom.current());
@@ -168,7 +176,7 @@ public final class Hand extends Work {
     public boolean tick() {
         ServerLevel level = (ServerLevel) mob.level();
         boolean going = active.tick();
-        if (going && current != null && !current.hours().allows((int) (level.getDayTime() % 24000))) going = false;
+        if (going && current != null && !current.hours().allows(CommonsRoles.tickOfDay(level, mob))) going = false;
         if (going && current != null && current.leisure() && ++recheck >= LEISURE_RECHECK) {
             recheck = 0;            // work turned up: leave the leisure for it, as Millénaire's scheduler does
             Work was = active;

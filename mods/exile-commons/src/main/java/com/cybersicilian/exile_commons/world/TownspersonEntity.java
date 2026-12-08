@@ -230,7 +230,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Nullable public BlockPos home() { return home; }
 
     /** On a duty that fights: the town watch. */
-    public boolean isGuard() { return !bound && !isBaby() && Duties.is(outfit()); }
+    public boolean isGuard() { return !bound && !isBaby() && Duties.watches(outfit()); }
 
     /**
      * Stands and fights rather than fleeing: a guard, or a hand serving a day-hire contract (#2516), guard or companion.

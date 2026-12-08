@@ -61,6 +61,11 @@ public final class CommonsPosts {
         });
     }
 
+    /** Whether it is night in the town by its own clock ({@code TownClock}: a cavern town's lamp-day, #2758). */
+    public static boolean night(ServerLevel level, java.util.UUID town) {
+        return com.cybersicilian.exile_commons.world.TownClock.night(level, SettlementData.get(level.getServer()).town(town).orElse(null));
+    }
+
     /** The town's safety as its people feel it (0 to 100, guards and posts counted), -1 for no such town. */
     public static int safety(ServerLevel level, java.util.UUID town) {
         return SettlementData.get(level.getServer()).town(town).map(t -> (int) Math.round(t.settlement.safetyWithGuards())).orElse(-1);

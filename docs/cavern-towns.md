@@ -2,7 +2,7 @@
 
 Ian, 2026-12-07: "let's also maybe have underground / cavern cities too?" Then, by card, the four calls below.
 
-Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts). Built, uncompiled (2026-12-08, #2661): the site scoring, the column refusal and the paths ending at the mouth (`role/growth/CavernSite`, § The site below). Built, uncompiled (2026-12-08, #2662): the Undergarden's towns, the hub's hall, the deep peoples by site and the lamp-day's lamps (§ Undergarden towns as built below). Built, uncompiled (2026-12-08, [#2757](https://github.com/cybersicilian/exilecraft/issues/2757)): the hub's chain lift to the seam (§ The hub's lift as built below). Left: the lamplighter and schedules on the lamp-day [#2758](https://github.com/cybersicilian/exilecraft/issues/2758), the cavern kit [#2759](https://github.com/cybersicilian/exilecraft/issues/2759), the Artificer delve-ruins ([#43](https://github.com/cybersicilian/exilecraft/issues/43)); the map and Ledger marks at the mouth are built, uncompiled (2026-12-08, [#2753](https://github.com/cybersicilian/exilecraft/issues/2753), § Ties). Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
+Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts). Built, uncompiled (2026-12-08, #2661): the site scoring, the column refusal and the paths ending at the mouth (`role/growth/CavernSite`, § The site below). Built, uncompiled (2026-12-08, #2662): the Undergarden's towns, the hub's hall, the deep peoples by site and the lamp-day's lamps (§ Undergarden towns as built below). Built, uncompiled (2026-12-08, [#2758](https://github.com/cybersicilian/exilecraft/issues/2758)): the town clock and the lamplighter (§ Living below). Built, uncompiled (2026-12-08, [#2757](https://github.com/cybersicilian/exilecraft/issues/2757)): the hub's chain lift to the seam (§ The hub's lift as built below). Left: the cavern kit [#2759](https://github.com/cybersicilian/exilecraft/issues/2759), the Artificer delve-ruins ([#43](https://github.com/cybersicilian/exilecraft/issues/43)); the map and Ledger marks at the mouth are built, uncompiled (2026-12-08, [#2753](https://github.com/cybersicilian/exilecraft/issues/2753), § Ties). Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
 overworld holdouts), [#2662](https://github.com/cybersicilian/exilecraft/issues/2662) (the Undergarden's towns),
 [#2663](https://github.com/cybersicilian/exilecraft/issues/2663) (the delve trade and the route-sellers).
 
@@ -210,6 +210,12 @@ Three things, each built from what towns already have:
 - **The lamp-day.** There is no sun underground, so the town's day is the surface sun at its place on the globe
   (`docs/sky.md`). The lamplighter turns the great lamps up at local sunrise and down at sunset; schedules, shops and
   the raid clock follow that. Seen in the world: the cavern brightens and dims.
+  *As built (#2758):* Commons' `TownClock` gives any town a clock of its own; Exile Command's `CavernClock` sets a
+  town with lamps on its lamp-day, which FolkDay's day plan, shop hours, work-goal hours, the alarm's first light and
+  the raid and invasion night all read. The lamplighter is a duty (`Duties.LAMPLIGHTER`, one per 24 lamps from four
+  people up), with the `lamps` work goal (`LampRound`): lantern in hand they walk the lamps and turn each full up at
+  local sunrise and down at sunset, called out of bed while a round is due. Without one the lamps turn on their own
+  (`LampDay`). Calls in `docs/progression/DESIGN-CALLS.md` § Lamplighter and the town clock.
 - **The kit.** Rooms cut into the walls, stairs and ledges in tiers, rope and plank bridges over the chasm, a chain
   lift, shelf farms of mushrooms and cave crops under glow lamps, cisterns. Block art follows the vanilla rules
   ([[block-art-from-vanilla]]); each people varies it through Chipped groups, never with a new block family.

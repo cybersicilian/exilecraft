@@ -25,6 +25,7 @@
     "preserver": "worker",
     "woodcutter": "district",
     "shepherd": "district",
-    "mason": "district"
+    "mason": "district",
+    "lamplighter": "worker"
   }
 }

@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_commons.world.TownClock;
 import com.cybersicilian.exile_legends.factions.FactionHooks;
 import com.cybersicilian.exile_legends.pace.TownPace;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
@@ -89,7 +90,7 @@ public final class RaidManager {
         ServerLevel overworld = server.overworld();
         if (data.active != null) {
             check(server, data, day);
-        } else if (overworld.isNight() && data.lastRollDay != day) {
+        } else if (data.lastRollDay != day && (overworld.isNight() || nightInATown(server))) {
             data.lastRollDay = day;
             data.setDirty();
             roll(server, data, day);
@@ -101,13 +102,22 @@ public final class RaidManager {
         List<ThreatPressure.TownThreat> watched = new ArrayList<>();
         for (SettlementData.Town t : SettlementData.get(server).towns()) {
             ServerLevel level = level(server, t.dimension);
-            if (level == null || !watched(level, t.center)) continue;
+            if (level == null || !TownClock.night(level, t) || !watched(level, t.center)) continue; // the town's night (#2758)
             watched.add(threat(level, t));
         }
         boolean busy = data.active != null || InvasionData.get(server).busy(); // never beside an invasion
         RaidDirector.choose(watched, TownPace.PACE, TownPace.get(server)::tension, busy, RNG)
                 .flatMap(id -> SettlementData.get(server).town(id))
                 .ifPresent(t -> start(server, data, t, day));
+    }
+
+    /** Whether some town on a clock of its own ({@link TownClock}: a cavern town's lamp-day, #2758) has night now. */
+    private static boolean nightInATown(MinecraftServer server) {
+        for (SettlementData.Town t : SettlementData.get(server).towns()) {
+            ServerLevel level = level(server, t.dimension);
+            if (level != null && !Double.isNaN(TownClock.own(level, t)) && TownClock.night(level, t)) return true;
+        }
+        return false;
     }
 
     /** Whether a player is near enough to a town for a raid on it to be seen. */
@@ -352,7 +362,7 @@ public final class RaidManager {
         if (chief instanceof Mob c && c.isAlive() && c.getTarget() == null && c.getNavigation().isDone()) {
             c.getNavigation().moveTo(goal.getX() + 0.5, goal.getY(), goal.getZ() + 0.5, 0.9);
         }
-        boolean dawn = !server.overworld().isNight() || day > raid.startDay + 1;
+        boolean dawn = !TownClock.night(level, SettlementData.get(server).town(raid.town).orElse(null)) || day > raid.startDay + 1;
         RaidDirector.End end = RaidDirector.check(leaderAlive, chief != null && chief.isAlive(),
                 Math.max(0, raid.bandTotal - raid.bandDead), raid.bandTotal, dawn);
         if (end == RaidDirector.End.NONE && chief == null && loadedAlive == 0 && Eruptions.pending(raid.id) == 0) {

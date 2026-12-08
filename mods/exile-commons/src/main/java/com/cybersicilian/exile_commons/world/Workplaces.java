@@ -73,7 +73,7 @@ public final class Workplaces extends SimpleJsonResourceReloadListener {
         next.forEach((id, w) -> {
             if (w.duty()) duties.add(id);
         });
-        Duties.ids = duties.isEmpty() ? Set.of(Duties.GUARD) : Set.copyOf(duties);
+        Duties.ids = duties.isEmpty() ? Set.of(Duties.GUARD, Duties.LAMPLIGHTER) : Set.copyOf(duties);
     }
 
     private static boolean flag(JsonObject o, String key) {

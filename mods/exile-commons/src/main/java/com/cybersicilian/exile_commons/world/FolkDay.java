@@ -25,7 +25,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * after ({@link TownVehicles}). At the market hour a shopkeeper stands in the town's Market Hall, if it has one; someone with a {@link TownspersonEntity#haunt} (a drinker's tavern, #1720) spends their waking hours there. Guards keep the watch instead: armed all day, walking the town all night.
  * Someone who keeps a post away from town ({@link TownspersonEntity#keepsPost}, #2746) has the day at the post: work
  * sites and beds within {@link #POST_REACH} of it, the market hour at home, and no hall, haunt or yard errand in town.
- * Checked every two seconds.
+ * The hours are the town's own ({@link TownClock}: a cavern town's lamp-day, #2758), and a duty may call someone out of
+ * bed ({@link TownClock#CALLED_OUT}). Checked every two seconds.
  */
 final class FolkDay {
     /** How far from home a person looks for a work site or a bed. */
@@ -55,8 +56,9 @@ final class FolkDay {
             accustomed = true;
         }
         if ((person.tickCount + offset) % CHECK_TICKS != 0 || person.home() == null) return;
-        DayPlan.Phase now = DayPlan.at(level.getDayTime(), offset);
-        if (now != DayPlan.Phase.SLEEP && person.isSleeping()) wake();
+        DayPlan.Phase now = DayPlan.at(TownClock.dayTime(level, person.home()), offset); // the town's clock (#2758)
+        boolean called = TownClock.CALLED_OUT.test(level, person);
+        if ((now != DayPlan.Phase.SLEEP || called) && person.isSleeping()) wake();
         if (busy()) return;
         phase = now;
         boolean watch = person.isGuard(), post = person.keepsPost();
@@ -86,7 +88,7 @@ final class FolkDay {
             person.getNavigation().moveTo(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5, 0.6);
         }
         holdTools(watch ? DayPlan.Phase.WORK : now);
-        if (now == DayPlan.Phase.SLEEP && !watch) trySleep(level);
+        if (now == DayPlan.Phase.SLEEP && !watch && !called) trySleep(level);
     }
 
     /** How far the market hour's crowd wanders round the commercial district's middle; 0 with no district. */

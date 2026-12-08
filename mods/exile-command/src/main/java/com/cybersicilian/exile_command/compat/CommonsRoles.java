@@ -56,10 +56,20 @@ public final class CommonsRoles {
         return person(level, mob).map(p -> p.level(skill)).orElse(1);
     }
 
-    /** True in their day plan's work phase; anyone without a day plan (no home yet) works whenever. */
+    /** True in their day plan's work phase, on their town's clock; anyone without a day plan (no home yet) works whenever. */
     public static boolean workPhase(ServerLevel level, PathfinderMob mob) {
         if (!(mob instanceof TownspersonEntity t) || t.home() == null) return true;
-        return DayPlan.at(level.getDayTime(), DayPlan.offset(t.getUUID())) == DayPlan.Phase.WORK;
+        return DayPlan.at(com.cybersicilian.exile_commons.world.TownClock.dayTime(level, t.home()), DayPlan.offset(t.getUUID()))
+                == DayPlan.Phase.WORK;
+    }
+
+    /**
+     * The time of day (ticks, 0 sunrise) a unit's work goals keep: its town's own clock ({@code TownClock}, #2758: a
+     * cavern town's lamp-day), read at its home, else where it stands.
+     */
+    public static int tickOfDay(ServerLevel level, PathfinderMob mob) {
+        BlockPos at = mob instanceof TownspersonEntity t && t.home() != null ? t.home() : mob.blockPosition();
+        return com.cybersicilian.exile_commons.world.TownClock.tickOfDay(level, at);
     }
 
     /** Trains a skill for them: station work earns profession XP, as a day's trade does. */

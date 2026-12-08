@@ -91,7 +91,7 @@ public final class InvasionManager {
                 data.herald = null;
                 data.setDirty();
                 town.ifPresent(t -> alarm(server, t.dimension, l -> CommandDefence.herald(l, h.town(), false)));
-            } else if (InvasionPlan.begins(h.day(), day, night)) {
+            } else if (InvasionPlan.begins(h.day(), day, townNight(server, town.get()))) { // the town's night (#2758)
                 begin(server, data, def.get(), town.get(), day, h.angle(), h.roles());
             } else if (night && def.get().landers()) {
                 // The Wreckers' herald (#1295): lights over the shore where they will land, the night before.
@@ -103,6 +103,12 @@ public final class InvasionManager {
             data.setDirty();
             roll(server, data, day);
         }
+    }
+
+    /** Night in a town by its own clock ({@code TownClock}, #2758: a cavern town's lamp-day), else the overworld's. */
+    private static boolean townNight(MinecraftServer server, SettlementData.Town town) {
+        ServerLevel level = RaidManager.level(server, town.dimension);
+        return level == null ? server.overworld().isNight() : com.cybersicilian.exile_commons.world.TownClock.night(level, town);
     }
 
     /** Whether its unlock flag is set: Frontier's {@code boss/} or Commons' {@code killed/} (none: always). */
@@ -258,7 +264,7 @@ public final class InvasionManager {
         }
         // A summoned night climbs till dawn at most (#1171), and a dark-only one (Smog Night's biters) comes only in the
         // dark: the wave on the field at first light is its last.
-        if (def.get().stopsAtDawn() && a.stopAt < 0 && !level.isNight()) a.stopAt = a.wavesSent;
+        if (def.get().stopsAtDawn() && a.stopAt < 0 && !com.cybersicilian.exile_commons.world.TownClock.night(level, town.get())) a.stopAt = a.wavesSent;
         long now = level.getGameTime();
         int last = InvasionPlan.lastWave(def.get().waveCount(), a.stopAt);
         InvasionPlan.Step step = InvasionPlan.step(a.wavesSent, last, a.fieldPoints(),

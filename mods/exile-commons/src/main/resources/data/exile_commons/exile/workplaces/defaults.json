@@ -287,6 +287,17 @@
     "villagers": [],
     "duty": true
   },
+  "lamplighter": {
+    "poi": [
+      "minecraft:meeting"
+    ],
+    "held": "minecraft:lantern",
+    "villagers": [],
+    "duty": true,
+    "likes": [
+      "#c:is_underground"
+    ]
+  },
   "woodcutter": {
     "poi": [
       "exile_commons:woodcutter"

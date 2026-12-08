@@ -284,7 +284,7 @@ public final class Breaks {
     /** Guards in town, leaving out those in it themselves. */
     static int watch(Settlement s, UUID... but) {
         List<UUID> out = List.of(but);
-        return (int) s.people.stream().filter(p -> Duties.is(p.profession) && !out.contains(p.id)).count();
+        return (int) s.people.stream().filter(p -> Duties.watches(p.profession) && !out.contains(p.id)).count();
     }
 
     // --- blows ---

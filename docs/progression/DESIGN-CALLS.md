@@ -8726,3 +8726,24 @@ Defaults for the first slice of the HBM's Nuclear Tech port (`mods/hbm-ntm`, mod
    clear of it; no lift where nothing fits or the drop is under 8 blocks.
 7. **Marks.** The Town Ledger desk says the drop and where to board (Commons `TownLedgerBlock.LINES`, a hook other mods
    add lines through); the delve guides know it as a way down (`WaysDown.register`, kind `hub_lift`).
+
+## Lamplighter and the town clock (2026-12-08, agent defaults, docs/cavern-towns.md, #2758)
+
+1. **A town clock, not an Undergarden case.** Commons' `world/TownClock` is the hours a town keeps: a content mod
+   installs a `Source` that may give a town its own time of day; a town no source answers keeps the world clock, as
+   every town did. FolkDay's day plan, shop hours (the market phase), work-goal hours (`Hand`), `CommonsRoles.workPhase`,
+   the folk breaks' hours, the alarm's first light and the raid and invasion night all read it. Days are still counted
+   on the world clock, so pay, stock and the daily step don't move.
+2. **Cavern towns' source.** Exile Command's `CavernClock`: a town with lamps lives by `LampDay.timeOfDay` (the surface
+   sun over its first lamp at its `sun_scale`), so the lamps and the folk keep one clock. Surface towns stay on the
+   world clock for now (moving them to their local sun is its own change, filed as a follow-up).
+3. **The lamplighter is a duty, like the guard.** Kept by the town's books, not chosen on the job market: one per 24
+   lamps, none below four people (a steading's lamps turn on their own), never more than one in three people. Drafted
+   as guards are (the jobless first). A lamplighter is not a guard (`Duties.watches`).
+4. **Real work.** The `lamps` work goal (`light_lamps.json`, `LampRound`): lantern in hand, the lamplighter walks the
+   lamps nearest first and stands a beat under each to turn it: full up past the daylight curve's middle (local
+   sunrise), down below it (sunset). A lamp the walk cannot reach is turned from below with the pole.
+5. **Called out of bed.** While their lamps are due the lamplighter is woken and kept up (`TownClock.CALLED_OUT`), so
+   the dusk and dawn rounds happen even though they fall on the edges of the sleep hours.
+6. **Never a hole.** With a lamplighter on the books and in the world, `LampDay` leaves the lamps to them; with none
+   (unloaded, dead, a steading, no Commons) the lamps follow the daylight curve on their own as before.

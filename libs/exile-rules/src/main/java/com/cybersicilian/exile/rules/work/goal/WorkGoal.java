@@ -14,7 +14,8 @@ import java.util.Set;
  * stuck delay after which the walker tries to recover. What the goal does is its {@link #handler}: a district kind's
  * verb ({@code fell}, {@code sow}, {@code dig}, {@code raise}, {@code pave}), {@code station} (work a station that trains
  * the skill in {@link #place}, or the worker's own trade skill when it says {@code trade}) or {@code visit} (walk to
- * {@link #place} and linger, a leisure goal).
+ * {@link #place} and linger, a leisure goal) or {@code lamps} (walk the town's lamps, a lamplighter's round; a duty, so
+ * in the first step with district work).
  *
  * @param trades        professions that may choose it; empty means anyone
  * @param actionTicks   base ticks between strokes at level 1 (scaled by level); 0 keeps the hand's own pace
@@ -31,6 +32,8 @@ public record WorkGoal(String id, String handler, String place, Set<String> trad
                        Map<String, Integer> townLimits, int maxPerPlace, int maxInTown, boolean leisure,
                        Optional<String> tool, int lingerTicks) {
     public static final String STATION = "station", VISIT = "visit", TRADE = "trade";
+    /** Walk the town's lamps and turn each to the hour (a lamplighter's round, #2758): no place, the town's own lamps. */
+    public static final String LAMPS = "lamps";
     /** Millénaire's defaults: ten seconds stuck before a recovery, three blocks of reach. */
     public static final int STUCK_TICKS = 200;
     public static final double RANGE = 3.0;
@@ -49,7 +52,7 @@ public record WorkGoal(String id, String handler, String place, Set<String> trad
     /** The order step it belongs to when nobody hired them: own district first, then own station, then leisure. */
     public int step() {
         if (leisure || handler.equals(VISIT)) return 2;
-        return districtKind().isPresent() ? 0 : 1;
+        return districtKind().isPresent() || handler.equals(LAMPS) ? 0 : 1;
     }
 
     /** Whether {@code profession} may choose it. */
@@ -60,7 +63,9 @@ public record WorkGoal(String id, String handler, String place, Set<String> trad
     /** What is wrong with it, for the loader's log; empty when it is sound. */
     public List<String> problems() {
         List<String> out = new ArrayList<>();
-        if (!handler.equals(STATION) && !handler.equals(VISIT) && districtKind().isEmpty()) out.add("unknown handler " + handler);
+        if (!handler.equals(STATION) && !handler.equals(VISIT) && !handler.equals(LAMPS) && districtKind().isEmpty()) {
+            out.add("unknown handler " + handler);
+        }
         if ((handler.equals(STATION) || handler.equals(VISIT)) && place.isBlank()) out.add(handler + " needs a place");
         if (priority < 0 || priorityRandom < 0) out.add("negative priority");
         if (actionTicks < 0 || reoccurTicks < 0 || stuckTicks <= 0 || lingerTicks < 0) out.add("negative or zero timing");

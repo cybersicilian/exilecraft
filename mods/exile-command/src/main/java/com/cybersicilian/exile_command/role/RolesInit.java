@@ -22,8 +22,12 @@ public final class RolesInit {
             e.register(RoadGameTest.class);
             e.register(PegGameTest.class);
             e.register(com.cybersicilian.exile_command.role.work.RealWorkGameTest.class);
+            e.register(com.cybersicilian.exile_command.role.work.LampRoundGameTest.class);
         });
-        if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.role.work.RealWork.install();
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
+            com.cybersicilian.exile_command.role.work.RealWork.install();
+            com.cybersicilian.exile_command.compat.CavernClock.install(); // cavern towns live by their lamp-day (#2758)
+        }
         game.addListener((AddReloadListenerEvent e) -> e.addListener(RoleDefaults.INSTANCE));
         game.addListener(RoleGoal::onJoin);
         game.addListener(com.cybersicilian.exile_command.role.work.DistrictYields::onLevelTick);

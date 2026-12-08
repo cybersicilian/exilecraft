@@ -632,5 +632,6 @@
   "exile_commons.escort.wait": "I'll wait. %s is %s blocks on.",
   "exile_commons.escort.there": "Here it is: %s.",
   "exile_commons.escort.stopped": "No way through here. %s is %s blocks on.",
-  "exile_commons.escort.home": "I'm heading home."
+  "exile_commons.escort.home": "I'm heading home.",
+  "exile_commons.trade.lamplighter": "Lamplighter"
 }

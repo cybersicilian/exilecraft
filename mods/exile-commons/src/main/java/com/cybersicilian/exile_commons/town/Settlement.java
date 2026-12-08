@@ -63,6 +63,8 @@ public final class Settlement {
     public static final double SAFETY_PER_POST = 3;
     /** Guard posts a commander set from a Command Post, and how many have a guard on them, reported by Exile Command. */
     public int posts, postsManned;
+    /** A cavern town's lamps, reported by Exile Command ({@code LampDay}, #2758): the lamplighters it keeps. Not saved. */
+    public int lamps;
     /** The season where the town stands, set by the world glue each day; null: the even year (docs/seasons.md). */
     public LocalSeason season;
     /** 0 to 100, from a market square, bell, taverns, shrines, festivals. */
@@ -200,6 +202,7 @@ public final class Settlement {
         updateNeeds(goods, fed, (int) food[1], food[2]);
         chooseJobs(goods, professions);
         keepWatch();
+        keepLamps();
         drift();
         comeOfAge();
         Optional<UUID> newcomer = grow(goods, ids, specialistArrival);
@@ -426,10 +429,6 @@ public final class Settlement {
     }
 
     /**
-     * Keeps {@link Duties#guardsWanted} guards: drafts the jobless first, then the lowest-skilled workers; stands the
-     * newest guards down when there are too many.
-     */
-    /**
      * Feelings fade a point a day ({@link Relationship.Event#DAILY_DRIFT}) back toward the first impression (neutral,
      * or a prejudice), except where a bond keeps them; a feeling back at its first impression is forgotten.
      */
@@ -447,11 +446,24 @@ public final class Settlement {
         }
     }
 
+    /** Keeps {@link Duties#guardsWanted} guards ({@link #keepDuty}). */
     public void keepWatch() {
-        int wanted = Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0), posts);
-        List<Townsperson> guards = people.stream().filter(p -> Duties.GUARD.equals(p.profession)).toList();
-        int have = guards.size();
-        for (int i = guards.size() - 1; i >= 0 && have > wanted; i--, have--) guards.get(i).profession = null;
+        keepDuty(Duties.GUARD, Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0), posts));
+    }
+
+    /** Keeps {@link Duties#lamplightersWanted} lamplighters for the town's {@link #lamps} (#2758), as the watch is kept. */
+    public void keepLamps() {
+        keepDuty(Duties.LAMPLIGHTER, Duties.lamplightersWanted(lamps, population()));
+    }
+
+    /**
+     * Keeps {@code wanted} people on a duty: drafts the jobless first, then the lowest-skilled workers (never anyone on
+     * another duty); stands the newest down when there are too many.
+     */
+    private void keepDuty(String duty, int wanted) {
+        List<Townsperson> on = people.stream().filter(p -> duty.equals(p.profession)).toList();
+        int have = on.size();
+        for (int i = on.size() - 1; i >= 0 && have > wanted; i--, have--) on.get(i).profession = null;
         if (have >= wanted) return;
         List<Townsperson> pool = people.stream().filter(p -> !p.keepsRole() && !p.employed() && !Duties.is(p.profession) && !p.isChild(day))
                 .sorted(Comparator.comparing((Townsperson p) -> p.profession != null)
@@ -459,7 +471,7 @@ public final class Settlement {
                 .toList();
         for (Townsperson p : pool) {
             if (have >= wanted) break;
-            p.profession = Duties.GUARD;
+            p.profession = duty;
             have++;
         }
     }

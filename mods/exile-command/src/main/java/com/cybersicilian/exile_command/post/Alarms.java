@@ -53,6 +53,7 @@ public final class Alarms {
 
     private static final Map<GlobalPos, Long> RUNG = new HashMap<>();
     private static final Map<ResourceKey<Level>, Boolean> NIGHT = new HashMap<>();
+    private static final Map<UUID, Boolean> TOWN_NIGHT = new HashMap<>();
 
     private Alarms() {
     }
@@ -215,17 +216,29 @@ public final class Alarms {
         long now = level.getGameTime();
         RUNG.values().removeIf(t -> now - t > BELL_COOLDOWN);
         AlarmBook book = AlarmBook.get(level);
-        if (book.quiet() && !dawn) return;
+        // With Commons each town has first light by its own clock (a cavern town's lamp-day, #2758).
+        java.util.Set<UUID> dawns = commons() ? townDawns(level, book.towns().keySet()) : null;
+        if (book.quiet() && (dawns == null ? !dawn : dawns.isEmpty())) return;
         for (Map.Entry<UUID, AlarmBook.Entry> en : List.copyOf(book.towns().entrySet())) {
             UUID town = en.getKey();
             AlarmBook.Entry e = en.getValue();
-            if (dawn) {
+            if (dawns == null ? dawn : dawns.contains(town)) {
                 cause(level, town, Alarm.Cause.DAWN);
             } else if (e.state == Alarm.State.BATTLE) {
                 if (hostileIn(level, town, e)) e.lastHostile = now;
                 else if (now - e.lastHostile >= Alarm.CALM_TICKS) cause(level, town, Alarm.Cause.CALM);
             }
         }
+    }
+
+    /** Towns whose night has just ended by their own clock ({@code TownClock}, #2758); remembers each town's night. */
+    private static java.util.Set<UUID> townDawns(ServerLevel level, java.util.Set<UUID> towns) {
+        java.util.Set<UUID> out = new java.util.HashSet<>();
+        for (UUID town : towns) {
+            boolean night = CommonsPosts.night(level, town);
+            if (Boolean.TRUE.equals(TOWN_NIGHT.put(town, night)) && !night) out.add(town);
+        }
+        return out;
     }
 
     /** Whether a hostile or an invader is inside the town (its hall's radius, else round its muster point). */
