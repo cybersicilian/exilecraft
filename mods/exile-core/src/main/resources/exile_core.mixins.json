@@ -160,6 +160,8 @@
     "motion.PathStraighteningMixin",
     "motion.StrollHerdMixin",
     "motion.PanicFlightMixin",
+    "motion.TargetingNoticeMixin",
+    "motion.TargetLosingMixin",
     "RespawnHoldMixin",
     "measure.BucketPartMixin",
     "measure.IngredientPartMixin"

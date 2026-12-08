@@ -22,7 +22,13 @@ not leashed animals, not monsters.
 Opt-outs: `#exile_core:own_gait` keeps vanilla's motion for a mob whose movement is choreographed. It holds
 `#c:bosses` (every Frontier boss). A mob carrying a rider is left alone too.
 
-Not done yet, for Ian to decide: hostiles noticing players through the stealth senses (`Notice`: light, cover,
-sound) instead of vanilla's line of sight. That changes how sneaking plays everywhere.
+Hostiles notice players through the stealth senses (Ian, 2026-12-07: "Yes, use stealth"). Vanilla hunts anyone in
+a clear line of sight within follow range. Now a hostile (`Enemy`) hunts a player only once it has spotted them by
+what `Sight` notices (light, view cone, cover, crouching, footsteps): plainly seen is spotted at once, a faint notice
+(a dim figure, steps in the dark) builds alertness over a few seconds, during which it turns to look. It gives up a
+player it has not noticed for 5 seconds. A hostile the player struck still turns on them, and
+`#exile_core:own_senses` (`#c:bosses`, the warden) keeps its own senses. Goals and brain sensors both come through
+`TargetingNoticeMixin`; losing a quarry is `TargetLosingMixin`; the figures are `stealth/Alert` (tested by
+`AlertTest`), the per-mob readings `motion/Wariness`, read at most every 5 ticks.
 
-Tuning: the constants are in `Gait` and `Herd`, with what each does beside it. `GaitTest` pins the figures above.
+Tuning: the constants are in `Gait`, `Herd` and `Alert`, with what each does beside it. `GaitTest` pins the figures above.
