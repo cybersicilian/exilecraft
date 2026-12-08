@@ -22,6 +22,15 @@ public final class Contamination {
     /** The most bands an exposure source counts: past it, the dose stops rising. */
     public static final int MAX_BANDS = 500;
 
+    /** A chunk level at or past which what grows or grazes there carries a load and its livestock sicken (#2767). */
+    public static final double FOOD_LINE = 1.0;
+    /** The share of its chunk's level each food item harvested or butchered there carries. */
+    public static final double FOOD_SHARE = 0.05;
+    /** Radiation exposure for each unit of load eaten (an exposure of 1 sets the sickness in). */
+    public static final double EATEN_DOSE = 0.1;
+    /** The chunk level at which its livestock stop breeding altogether. */
+    public static final double BARREN_LEVEL = 100;
+
     /** How long a kind of contamination lasts: short-lived fallout, or a meltdown's or a spill's long-lived isotopes. */
     public enum Kind {
         FALLOUT("fallout", 8),
@@ -79,5 +88,28 @@ public final class Contamination {
     public static int bands(double level, double perBand) {
         if (perBand <= 0 || level < perBand) return 0;
         return (int) Math.min(MAX_BANDS, Math.floor(level / perBand));
+    }
+
+    /** What one food item grown or grazed on a chunk at {@code level} carries: {@link #FOOD_SHARE} of it, to the hundredth; 0 under {@link #FOOD_LINE}. */
+    public static double foodLoad(double level) {
+        if (level < FOOD_LINE) return 0;
+        return Math.round(level * FOOD_SHARE * 100) / 100.0;
+    }
+
+    /** The radiation exposure from eating one item carrying {@code load}; nothing worn cuts it. */
+    public static double eatenDose(double load) {
+        return load <= 0 ? 0 : load * EATEN_DOSE;
+    }
+
+    /** The slowness amplifier for livestock on a chunk at {@code level}: -1 (none) under the line, 0 from 1, 1 from 10, 2 from 100. */
+    public static int livestockSlowness(double level) {
+        if (level < FOOD_LINE) return -1;
+        return (int) Math.min(2, Math.floor(Math.log10(level)));
+    }
+
+    /** The chance a pairing of livestock on a chunk at {@code level} fails: 0 under the line, rising to 1 at {@link #BARREN_LEVEL}. */
+    public static double barren(double level) {
+        if (level < FOOD_LINE) return 0;
+        return Math.min(1, level / BARREN_LEVEL);
     }
 }

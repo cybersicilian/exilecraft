@@ -1,15 +1,21 @@
 package com.cybersicilian.exile_core.contamination;
 
+import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.world.Contamination;
 import com.cybersicilian.exile.rules.world.Contamination.Kind;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.function.ToLongFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -19,6 +25,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 
 /**
  * The live land contamination (#2524, docs/plans/hbm-port.md § 2.2): reads and writes {@link ContaminationData} on
@@ -119,6 +126,38 @@ public final class LandContamination {
         if (stack.isEmpty()) return;
         double each = Math.round(total / stack.getCount() * 100) / 100.0;
         if (each >= Contamination.FLOOR) stack.set(ContaminationRegistry.LOAD.get(), load(stack) + each);
+    }
+
+    /** Eating one item of {@code eaten} doses its load as radiation exposure (#2767); nothing worn cuts it, it is inside you. */
+    public static void eat(ServerPlayer player, ItemStack eaten) {
+        double dose = Contamination.eatenDose(load(eaten));
+        if (dose > 0) ExileBody.expose(player, Sickness.RADIATION_SICKNESS, dose);
+    }
+
+    /** Puts what {@code ingredients} carried (one item each) on {@code made}, shared by its count: bread from hot wheat. */
+    static void carryFrom(ItemStack made, Iterable<ItemStack> ingredients) {
+        if (made.isEmpty() || load(made) > 0) return;
+        double total = 0;
+        for (ItemStack in : ingredients) total += load(in);
+        if (total > 0) carry(made, total);
+    }
+
+    /**
+     * The livestock of a loaded chunk at {@code contamination} sicken (#2767): slowed for {@code ticks} by
+     * {@link Contamination#livestockSlowness}. Returns how many it slowed.
+     */
+    static int graze(ServerLevel level, long chunk, double contamination, int ticks) {
+        int amp = Contamination.livestockSlowness(contamination);
+        if (amp < 0) return 0;
+        ChunkPos cp = new ChunkPos(chunk);
+        AABB box = new AABB(cp.getMinBlockX(), level.getMinBuildHeight(), cp.getMinBlockZ(),
+                cp.getMaxBlockX() + 1, level.getMaxBuildHeight(), cp.getMaxBlockZ() + 1);
+        int n = 0;
+        for (Animal a : level.getEntitiesOfClass(Animal.class, box)) {
+            a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, amp, true, true));
+            n++;
+        }
+        return n;
     }
 
     private static TagKey<Block> tag(String path) {

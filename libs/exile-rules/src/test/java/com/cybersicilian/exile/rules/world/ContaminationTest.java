@@ -42,4 +42,25 @@ class ContaminationTest {
         assertEquals(Kind.FALLOUT, Kind.byId("fallout"));
         assertEquals(Kind.SPILL, Kind.byId("meltdown"));
     }
+
+    @Test
+    void foodFromHotLandCarriesAShareAndDosesWhenEaten() {
+        assertEquals(0, Contamination.foodLoad(0.99), "under the line, clean");
+        assertEquals(0.05, Contamination.foodLoad(1), 1e-9);
+        assertEquals(1.0, Contamination.foodLoad(20), 1e-9);
+        assertEquals(0.1, Contamination.eatenDose(1), 1e-9);
+        assertEquals(0, Contamination.eatenDose(0));
+        assertEquals(1, Contamination.eatenDose(Contamination.foodLoad(200)), 1e-9, "a hot field's food: one item sets it in");
+    }
+
+    @Test
+    void livestockSlowAndStopBreedingAsItRises() {
+        assertEquals(-1, Contamination.livestockSlowness(0.5));
+        assertEquals(0, Contamination.livestockSlowness(1));
+        assertEquals(1, Contamination.livestockSlowness(10));
+        assertEquals(2, Contamination.livestockSlowness(5000));
+        assertEquals(0, Contamination.barren(0.5));
+        assertEquals(0.5, Contamination.barren(50), 1e-9);
+        assertEquals(1, Contamination.barren(400), 1e-9);
+    }
 }

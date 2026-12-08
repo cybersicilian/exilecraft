@@ -1,0 +1,5 @@
+{
+  "_note": "Land contamination in food (#2767, docs/plans/hbm-port.md § 2.2): a crop in #exile_core:crops/taintable harvested, or an animal killed, on a chunk at 1 unit or more puts a twentieth of the chunk's level on each item it drops (contamination/HotHarvest; numbers in exile-rules world/Contamination). The crop's own seed stays clean unless it is food; an animal's hide and wool stay clean. Eating it doses radiation sickness.",
+  "type": "exile_core:hot_harvest",
+  "conditions": []
+}

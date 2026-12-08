@@ -24,12 +24,13 @@ public final class ContaminationRegistry {
     private static final DeferredRegister.DataComponents COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ExileCore.MODID);
 
-    /** What one item of scraped soil carries off a contaminated chunk, in contamination units. */
+    /** What one item carries off a contaminated chunk, in contamination units: scraped soil, or food grown or grazed there (#2767). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Double>> LOAD =
             COMPONENTS.registerComponentType("contamination", b -> b.persistent(Codec.DOUBLE).networkSynchronized(ByteBufCodecs.DOUBLE));
 
     public static void init(IEventBus modBus) {
         COMPONENTS.register(modBus);
+        HotHarvest.LOOT_MODIFIERS.register(modBus);
         NeoForge.EVENT_BUS.register(new ContaminationEvents());
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(ContaminationGameTest.class));
         if (ModList.get().isLoaded("hbm")) com.cybersicilian.exile_core.compat.hbm.HbmContamination.install();

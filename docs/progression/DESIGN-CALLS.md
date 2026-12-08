@@ -8991,3 +8991,29 @@ Ian kept catchable sky critters by card (2026-12-07); these are the defaults tak
    stage makes, for every building it records. Why: no block-entity or entity writing in a world-generation region, and no
    second chalking path. A crate whose chunk is not loaded at founding is passed over, as a raised stage's is; it is
    chalked by hand like any crate.
+
+## Contaminated crops and grazing (#2767)
+
+Agent defaults, 2026-12-08 (docs/plans/hbm-port.md § 2.2; numbers are drafts in exile-rules `world/Contamination`, rule 10).
+
+1. **A loot modifier, not a drops event.** `exile_core:hot_harvest` (`contamination/HotHarvest`) stamps the load where the
+   crop's loot table rolls, as `grown_where` does for air toxins, so breaking a crop, right-click harvest, Exile Core's
+   green-thumb harvest and Create's harvester all agree. Why: `BlockDropsEvent` misses the harvesters that call
+   `Block.getDrops` themselves. The crop set is `#exile_core:crops/taintable` (the crop list air taint already uses), not
+   a second tag.
+2. **One load, the scraped soil's.** Food carries `ContaminationRegistry.LOAD` (a double per item, the tooltip's figure),
+   not a new exposure row on food. Why: one component, one tooltip; a loaded item is a loaded item whether dug or grown.
+3. **Each food item carries a twentieth of the chunk's level, from 1 unit up.** The line is the land's own dose line
+   (`min_contamination` 1). A harvest does not lower the chunk: crops are not a decontaminate verb (scrape, wash, wait
+   stay the three).
+4. **The seed stays clean unless it is food.** Wheat carries it, wheat seeds do not; a potato does. An animal's food
+   drops carry it, its hide and wool do not. Why: replanting should not be a hazard, and the dose is in what you eat.
+5. **Eating doses 0.1 radiation exposure per unit, cut by nothing.** Lead lining and sealed rooms do not help; it is
+   inside you. A field at 200 units gives food that sets radiation sickness in with one bite; at 10 units, about twenty.
+6. **Crafting carries the load on** (the ingredients' loads summed, shared over the result): hot wheat makes hot bread,
+   and a hay bale of hot wheat set down contaminates where it lands, as scraped soil does. Cooking stations
+   (Cooking pot, furnace, smoker) do not carry it yet: a follow-up.
+7. **Livestock sicken by slowness and poor breeding, not by their own dose record.** Animals on a chunk at 1 unit or more
+   are slowed (amplifier 0, 1 from 10 units, 2 from 100), renewed every 30 s with the wash pass; a pairing there fails
+   with chance level/100 (vanilla's failed-breeding cooldown). Meat takes its load at death from where the animal dies,
+   not from where it grazed. Why: no per-mob saved state; an animal led off hot land before slaughter gives clean meat (a follow-up could keep a grazing record).

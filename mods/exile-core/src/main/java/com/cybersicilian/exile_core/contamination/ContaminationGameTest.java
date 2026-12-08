@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.contamination;
 
+import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.world.Contamination;
 import com.cybersicilian.exile.rules.world.Contamination.Kind;
 import com.cybersicilian.exile_core.ExileCore;
@@ -9,18 +10,28 @@ import com.cybersicilian.exile_core.body.ExposureTable;
 import com.cybersicilian.exile_core.body.ExposureTable.Source;
 import com.cybersicilian.exile_core.body.SicknessSources;
 import com.mojang.authlib.GameProfile;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -118,6 +129,59 @@ public final class ContaminationGameTest {
             data.clear(chunk);
         }
         helper.succeed();
+    }
+
+    /**
+     * #2767, done when: wheat harvested on a contaminated chunk carries a load (its seed none), bread baked from it
+     * keeps it, and eating either raises radiation exposure; a clean chunk's wheat carries none. Livestock there slow.
+     */
+    @GameTest(template = "empty", batch = "contamination")
+    public static void hotWheatCarriesALoadAndEatingItDoses(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(AT);
+        BlockState ripe = ((CropBlock) Blocks.WHEAT).getStateForAge(7);
+        long chunk = LandContamination.chunk(at);
+        ContaminationData data = ContaminationData.get(level);
+        ServerPlayer eater = FakePlayerFactory.get(level, STANDER);
+        try {
+            data.clear(chunk);
+            helper.assertTrue(loadOf(Block.getDrops(ripe, level, at, null), Items.WHEAT) == 0, "a clean chunk's wheat carries none");
+
+            LandContamination.add(level, at, Kind.SPILL, 20);
+            List<ItemStack> drops = Block.getDrops(ripe, level, at, null);
+            double each = Contamination.foodLoad(LandContamination.at(level, at));
+            close(helper, loadOf(drops, Items.WHEAT), each, "hot wheat carries a twentieth of the chunk");
+            helper.assertTrue(loadOf(drops, Items.WHEAT_SEEDS) == 0, "its seed stays clean");
+
+            ItemStack wheat = new ItemStack(Items.WHEAT);
+            LandContamination.carry(wheat, each);
+            double before = exposure(eater);
+            LandContamination.eat(eater, wheat);
+            close(helper, exposure(eater) - before, Contamination.eatenDose(each), "eating hot wheat doses");
+
+            ItemStack bread = new ItemStack(Items.BREAD);
+            LandContamination.carryFrom(bread, List.of(wheat, wheat, wheat));
+            close(helper, LandContamination.load(bread), 3 * each, "bread keeps its wheat's load");
+            before = exposure(eater);
+            NeoForge.EVENT_BUS.post(new LivingEntityUseItemEvent.Finish(eater, bread, 0, ItemStack.EMPTY));
+            close(helper, exposure(eater) - before, Contamination.eatenDose(3 * each), "eating the bread doses through the event");
+
+            Cow cow = helper.spawn(EntityType.COW, AT);
+            LandContamination.graze(level, chunk, LandContamination.at(level, at), 100);
+            helper.assertTrue(cow.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "a cow on hot land sickens");
+        } finally {
+            data.clear(chunk);
+        }
+        helper.succeed();
+    }
+
+    private static double loadOf(List<ItemStack> drops, Item item) {
+        for (ItemStack s : drops) if (s.is(item)) return LandContamination.load(s);
+        return 0;
+    }
+
+    private static double exposure(ServerPlayer p) {
+        return ExileBody.data(p).sicknesses().exposure(Sickness.RADIATION_SICKNESS);
     }
 
     /** The top block of the column through {@code pos}. */

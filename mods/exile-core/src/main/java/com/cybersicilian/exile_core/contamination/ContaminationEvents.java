@@ -2,11 +2,13 @@ package com.cybersicilian.exile_core.contamination;
 
 import com.cybersicilian.exile.rules.world.Contamination;
 import com.cybersicilian.exile.rules.world.Contamination.Kind;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -15,7 +17,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -23,7 +28,9 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 /**
  * Game-bus side of land contamination (#2524): a player digging a contaminated chunk's topsoil scrapes it (the drop
  * carries the level off), placing that soil above Y 0 spreads it into the chunk it lands in (below Y 0 it is buried),
- * rain and sprinklers wash loaded chunks, and a scraped item's tooltip shows its load.
+ * rain and sprinklers wash loaded chunks, and a scraped item's tooltip shows its load. What grows or grazes there
+ * carries it ({@link HotHarvest}), into what is crafted from it, and doses whoever eats it; livestock on it slow and
+ * breed poorly (#2767).
  */
 public final class ContaminationEvents {
     /** Ticks between washes (30 s). */
@@ -57,10 +64,39 @@ public final class ContaminationEvents {
     public void onLevelTick(LevelTickEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel level) || level.getGameTime() % WASH_TICKS != 0) return;
         ContaminationData data = ContaminationData.get(level);
+        long now = LandContamination.now(level);
         for (long chunk : data.chunks()) {
             LevelChunk c = level.getChunkSource().getChunkNow(ChunkPos.getX(chunk), ChunkPos.getZ(chunk));
-            if (c != null && LandContamination.wet(level, c)) LandContamination.wash(level, chunk, WASH_TICKS / 20.0);
+            if (c == null) continue;
+            LandContamination.graze(level, chunk, data.level(chunk, now), WASH_TICKS + 40);
+            if (LandContamination.wet(level, c)) LandContamination.wash(level, chunk, WASH_TICKS / 20.0);
         }
+    }
+
+    /** Eating something grown or butchered on hot land doses its load (#2767). */
+    @SubscribeEvent
+    public void onEat(LivingEntityUseItemEvent.Finish e) {
+        if (e.getEntity() instanceof ServerPlayer p) LandContamination.eat(p, e.getItem());
+    }
+
+    /** What is crafted from loaded things carries their load (hot wheat into bread, scraped soil into coarse dirt). */
+    @SubscribeEvent
+    public void onCrafted(PlayerEvent.ItemCraftedEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer)) return;
+        List<ItemStack> in = new ArrayList<>();
+        for (int i = 0; i < e.getInventory().getContainerSize(); i++) {
+            ItemStack s = e.getInventory().getItem(i);
+            if (!s.isEmpty()) in.add(s);
+        }
+        LandContamination.carryFrom(e.getCrafting(), in);
+    }
+
+    /** Livestock on hot land breed poorly: a pairing there fails by {@link Contamination#barren} (#2767). */
+    @SubscribeEvent
+    public void onBreed(BabyEntitySpawnEvent e) {
+        if (!(e.getParentA().level() instanceof ServerLevel level)) return;
+        double chance = Contamination.barren(LandContamination.at(level, e.getParentA().blockPosition()));
+        if (chance > 0 && level.getRandom().nextDouble() < chance) e.setCanceled(true);
     }
 
     /** Icon and figure: the trefoil and the load each item carries. */

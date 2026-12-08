@@ -220,7 +220,12 @@ The fallout layer block is cosmetic and inside the scorch ring only, and rain wa
 - *Decontaminate* (the verb): scrape the topsoil (the top layer of a chunk's soil, dug and buried below Y 0 or sealed
   in drums, takes most of the level), wash it (water from a sprinkler or rain over time), or wait.
 - *Sources:* nukes, the nuclear warhead, RBMK meltdowns, spilled waste drums, the test range.
-- Crops grown on contaminated soil carry dose (an exposure row on food), and livestock grazing there sicken.
+- *Food* (#2767, built): a crop harvested or an animal killed on a chunk at 1 unit or more drops items carrying a
+  twentieth of the chunk's level each (loot modifier `exile_core:hot_harvest`, `contamination/HotHarvest`; the crop's
+  seed stays clean unless it is food; hide and wool stay clean). The load is the item component the scraped soil uses,
+  shown in the tooltip, and crafting carries it on (hot wheat into bread). Eating doses radiation sickness at 0.1 per
+  unit, cut by nothing. Livestock standing on hot land are slowed (amplifier 0 from 1 unit, 1 from 10, 2 from 100) and
+  a pairing fails by level/100. Numbers are drafts in exile-rules `world/Contamination`.
 
 **Claims and multiplayer.** The pack is played multiplayer, so a nuke must not be a way to wipe a neighbour's work.
 - *Protected ground:* home claims (a bed-claimed house, [houses.md](../houses.md)), outpost deeds, town ground (NPC
