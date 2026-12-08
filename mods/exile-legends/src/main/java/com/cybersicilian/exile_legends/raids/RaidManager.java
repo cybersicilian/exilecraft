@@ -12,6 +12,8 @@ import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownClock;
 import com.cybersicilian.exile_legends.factions.FactionHooks;
+import com.cybersicilian.exile_legends.folk.FolkData;
+import com.cybersicilian.exile_legends.folk.FolkRules;
 import com.cybersicilian.exile_legends.pace.TownPace;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
 import com.cybersicilian.exile_legends.raids.defence.BandMuster;
@@ -400,6 +402,9 @@ public final class RaidManager {
         data.active = null;
         data.setDirty();
         BandMuster.gone(level, raid.town); // the town's posts stand down
+        MinecraftServer server = level.getServer(); // the whole town remembers the night, and says so in talk (#1905)
+        FolkRules.raided(FolkData.get(server).ofTown(raid.town), ChronicleData.day(server));
+        FolkData.get(server).setDirty();
     }
 
     private static void vanish(ServerLevel level, Entity e) {

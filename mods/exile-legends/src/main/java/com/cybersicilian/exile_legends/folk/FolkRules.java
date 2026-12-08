@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile.rules.economy.Provisioning;
 import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.room.RoomType;
@@ -377,6 +378,24 @@ public final class FolkRules {
         if (before.isPresent() && before.get().day() == day) return false;
         f.remember(new Memory("gift", 5, day, 7, player, what), day);
         return true;
+    }
+
+    // --- the market and raids ---
+
+    /** Below this share of their wants met at the day's market, a person who wanted things was turned away there. */
+    public static final double REFUSED_BELOW = 1.0 / 3;
+
+    /**
+     * A day at the market (Commons {@code TownWants}): someone who wanted things and got under a third of them, priced
+     * out or the stalls empty, remembers being turned away (#1905). Needs never count: the town covers those.
+     */
+    public static void marketDay(Folk f, Provisioning.Content c, long day) {
+        if (c != null && c.hasWants() && c.wants() < REFUSED_BELOW) f.remember(new Memory("refused_market", -4, day, 4), day);
+    }
+
+    /** A raid on their town has ended: everyone in it remembers the night (#1905). */
+    public static void raided(Collection<Folk> town, long day) {
+        for (Folk f : town) f.remember(new Memory("raid", -6, day, 10), day);
     }
 
     // --- the dead ---

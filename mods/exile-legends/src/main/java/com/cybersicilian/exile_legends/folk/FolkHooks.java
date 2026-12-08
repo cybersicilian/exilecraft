@@ -189,6 +189,10 @@ public final class FolkHooks implements TownEvents.Listener {
         Random r = new Random(s.id.getLeastSignificantBits() ^ day * 31);
         FolkRules.DayResult result = FolkRules.day(s, data.folk, FolkTraits.book(), DailyTick.professions, day, r,
                 report.fedFraction(), BreakHooks.around(server, s));
+        for (Townsperson p : s.people) { // turned away at the market today (#1905)
+            Folk f = data.folk.get(p.id);
+            if (f != null) FolkRules.marketDay(f, com.cybersicilian.exile_commons.economy.TownWants.content(s, p), day);
+        }
         WordHooks.spread(server, s, data, day);   // word of players' deeds to kin and friends (§ Word gets around)
         data.letters.removeIf(l -> l.town().equals(s.id) && !l.posted(day));
         data.setDirty();
