@@ -23,8 +23,9 @@ over them at the same data path (datapacks/*/data, mods/*/src/*/resources/data),
   5. thins every other overworld minecraft:random_spread set on the ball (#1617): the same spread as
      exile_wilderness:globe_spread, which keeps each candidate with probability k = sin(r/R)/(r/R), so it stands as
      thick per area of ball from the Wake to the Outlands. Sets on a mod's own placement type are kept as they are.
-  6. switches off the sets in SWITCHED_OFF (vanilla and Terralith villages, #2698: the generated settlements stand
-     instead): each written as its own random spread at frequency 0, so it stays valid and places nothing.
+  6. switches off the sets in SWITCHED_OFF (vanilla and Terralith villages, #2698, and other sets whose houses hold
+     villagers, #2743: the generated settlements stand instead): each written as its own random spread at frequency
+     0, so it stays valid and places nothing.
 
 Skipped and listed in the report: strongholds (being removed), other concentric_rings sets, switched-off sets (no
 biomes, frequency 0), our exile_* sets, Twilight Forest's, sets spanning two dimensions or in one with no disc, and
@@ -114,7 +115,9 @@ KEPT_FIELDS = ("frequency_reduction_method", "frequency", "exclusion_zone", "loc
 REMOVED_SETS = {"minecraft:strongholds", "betterstrongholds:stronghold"}  # an exclusion zone against these is dropped
 # set -> why nothing of it generates: written as its own random spread at frequency 0, so it stays valid (#2698)
 SETTLED = "the generated settlements (exile_command:settlement_*) stand instead (#131, #2698)"
-SWITCHED_OFF = {"minecraft:villages": SETTLED, "terralith:rare_village": SETTLED}
+STRAY = "its houses hold vanilla villagers, each of whom would found a stray Commons town; towns are the settlements (#2743)"
+SWITCHED_OFF = {"minecraft:villages": SETTLED, "terralith:rare_village": SETTLED,
+                "additionalstructures:villager_structures": STRAY, "explorify:dark_forest_settlements": STRAY}
 SPREAD_FIELDS = {"type", "salt", "spacing", "separation", "spread_type", "config", "min_distance_from_world_origin",
                  *KEPT_FIELDS}
 

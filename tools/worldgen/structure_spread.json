@@ -54,9 +54,9 @@
   "minecraft:overworld": {
    "convert": 4,
    "keep": 93,
-   "off": 2,
+   "off": 3,
    "skip": 103,
-   "thin": 177
+   "thin": 176
   },
   "minecraft:the_end": {
    "keep": 41,
@@ -68,7 +68,8 @@
    "skip": 2
   },
   "mixed": {
-   "skip": 13
+   "off": 1,
+   "skip": 12
   },
   "twilightforest:twilight_forest": {
    "skip": 19
@@ -106,6 +107,7 @@
   "datapacks/exile-world/data/additionalstructures/worldgen/structure_set/totems.json",
   "datapacks/exile-world/data/additionalstructures/worldgen/structure_set/underground_bases.json",
   "datapacks/exile-world/data/additionalstructures/worldgen/structure_set/underground_structures.json",
+  "datapacks/exile-world/data/additionalstructures/worldgen/structure_set/villager_structures.json",
   "datapacks/exile-world/data/alexscaves/worldgen/structure_set/abyssal_ruins.json",
   "datapacks/exile-world/data/alexscaves/worldgen/structure_set/acid_pit.json",
   "datapacks/exile-world/data/alexscaves/worldgen/structure_set/cake_cave.json",
@@ -366,7 +368,7 @@
   {"set": "additionalstructures:trees", "source": "datapacks/exile-progression/data/additionalstructures/worldgen/structure_set/trees.json", "placement": "minecraft:random_spread", "spacing": 10, "separation": 5, "frequency": 0.0, "dimension": "mixed", "dimensions": ["minecraft:overworld", "minecraft:the_nether"], "annulus_by_dimension": {"minecraft:overworld": [724, 10019], "minecraft:the_nether": [48, 1252]}, "attempts_by_dimension": {"minecraft:overworld": 0.0, "minecraft:the_nether": 0.0}, "decision": "skip", "reason": "switched off (frequency 0)"},
   {"set": "additionalstructures:underground_bases", "source": "jar:AdditionalStructures-1.21-(v.6.3.2-NEO).jar", "placement": "minecraft:random_spread", "spacing": 20, "separation": 5, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [1200, 10019], "attempts": 1204.47, "decision": "thin", "reason": "1,204.5 attempts on the ball at spacing 20: thinned to stand evenly on it (globe_spread keeps a candidate with probability k)", "file": "datapacks/exile-world/data/additionalstructures/worldgen/structure_set/underground_bases.json"},
   {"set": "additionalstructures:underground_structures", "source": "jar:AdditionalStructures-1.21-(v.6.3.2-NEO).jar", "placement": "minecraft:random_spread", "spacing": 20, "separation": 10, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": 1232.11, "decision": "thin", "reason": "1,232.1 attempts on the ball at spacing 20: thinned to stand evenly on it (globe_spread keeps a candidate with probability k)", "file": "datapacks/exile-world/data/additionalstructures/worldgen/structure_set/underground_structures.json"},
-  {"set": "additionalstructures:villager_structures", "source": "jar:AdditionalStructures-1.21-(v.6.3.2-NEO).jar", "placement": "minecraft:random_spread", "spacing": 30, "separation": 10, "frequency": 1.0, "dimension": "mixed", "dimensions": ["minecraft:overworld", "minecraft:the_nether"], "annulus_by_dimension": {"minecraft:overworld": [724, 10019], "minecraft:the_nether": [48, 1252]}, "attempts_by_dimension": {"minecraft:overworld": 547.61, "minecraft:the_nether": 21.34}, "decision": "skip", "reason": "spans minecraft:overworld and minecraft:the_nether"},
+  {"set": "additionalstructures:villager_structures", "source": "jar:AdditionalStructures-1.21-(v.6.3.2-NEO).jar", "placement": "minecraft:random_spread", "spacing": 30, "separation": 10, "frequency": 1.0, "dimension": "mixed", "dimensions": ["minecraft:overworld", "minecraft:the_nether"], "annulus_by_dimension": {"minecraft:overworld": [724, 10019], "minecraft:the_nether": [48, 1252]}, "attempts_by_dimension": {"minecraft:overworld": 547.61, "minecraft:the_nether": 21.34}, "decision": "off", "reason": "switched off: its houses hold vanilla villagers, each of whom would found a stray Commons town; towns are the settlements (#2743)", "file": "datapacks/exile-world/data/additionalstructures/worldgen/structure_set/villager_structures.json"},
   {"set": "additionalstructures:wall_ruins", "source": "jar:AdditionalStructures-1.21-(v.6.3.2-NEO).jar", "placement": "minecraft:random_spread", "spacing": 20, "separation": 5, "frequency": 1.0, "dimension": "mixed", "dimensions": ["minecraft:overworld", "minecraft:the_end", "minecraft:the_nether"], "annulus_by_dimension": {"minecraft:overworld": [724, 10019], "minecraft:the_nether": [48, 1252], "minecraft:the_end": [1024, 4008]}, "attempts_by_dimension": {"minecraft:overworld": 1232.11, "minecraft:the_nether": 48.02, "minecraft:the_end": 460.67}, "decision": "skip", "reason": "spans minecraft:overworld and minecraft:the_nether and minecraft:the_end"},
   {"set": "additionalstructures:wells", "source": "datapacks/exile-progression/data/additionalstructures/worldgen/structure_set/wells.json", "placement": "minecraft:random_spread", "spacing": 20, "separation": 5, "frequency": 0.0, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": 0.0, "decision": "skip", "reason": "switched off (frequency 0)"},
   {"set": "ae2:meteorite", "source": "jar:appliedenergistics2-19.2.20.jar", "placement": "minecraft:random_spread", "spacing": 32, "separation": 8, "frequency": 1.0, "dimension": null, "decision": "skip", "reason": "switched off: no biome in its structures' data (or a mod fills them in from code or config)"},
@@ -472,7 +474,7 @@
   {"set": "explorify:badlands_pyramids", "source": "datapacks/exile-progression/data/explorify/worldgen/structure_set/badlands_pyramids.json", "placement": "minecraft:random_spread", "spacing": 32, "separation": 12, "frequency": 0.0, "dimension": "minecraft:overworld", "annulus": [3000, 10019], "attempts": 0.0, "written_by": "tools/progression/generators/bosses/structures/gen_structs.py", "decision": "skip", "reason": "switched off (frequency 0)"},
   {"set": "explorify:black_spirals", "source": "jar:Explorify v1.6.6.mod.jar", "placement": "minecraft:random_spread", "spacing": 40, "separation": 18, "frequency": 1.0, "dimension": "minecraft:the_nether", "annulus": [48, 1252], "attempts": 12.0, "decision": "keep", "reason": "12.0 attempts expected in its area"},
   {"set": "explorify:campsites", "source": "datapacks/exile-progression/data/explorify/worldgen/structure_set/campsites.json", "placement": "minecraft:random_spread", "spacing": 32, "separation": 16, "frequency": 0.0, "dimension": "minecraft:overworld", "annulus": [1200, 10019], "attempts": 0.0, "written_by": "tools/progression/generators/bosses/structures/gen_structs.py", "decision": "skip", "reason": "switched off (frequency 0)"},
-  {"set": "explorify:dark_forest_settlements", "source": "jar:Explorify v1.6.6.mod.jar", "placement": "minecraft:random_spread", "spacing": 32, "separation": 16, "frequency": 0.8, "dimension": "minecraft:overworld", "annulus": [1200, 10019], "attempts": 376.4, "decision": "thin", "reason": "376.4 attempts on the ball at spacing 32: thinned to stand evenly on it (globe_spread keeps a candidate with probability k)", "file": "datapacks/exile-world/data/explorify/worldgen/structure_set/dark_forest_settlements.json"},
+  {"set": "explorify:dark_forest_settlements", "source": "jar:Explorify v1.6.6.mod.jar", "placement": "minecraft:random_spread", "spacing": 32, "separation": 16, "frequency": 0.8, "dimension": "minecraft:overworld", "annulus": [1200, 10019], "attempts": 376.4, "decision": "off", "reason": "switched off: its houses hold vanilla villagers, each of whom would found a stray Commons town; towns are the settlements (#2743)", "file": "datapacks/exile-world/data/explorify/worldgen/structure_set/dark_forest_settlements.json"},
   {"set": "explorify:desert_shrines", "source": "jar:Explorify v1.6.6.mod.jar", "placement": "minecraft:random_spread", "spacing": 24, "separation": 8, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [3000, 10019], "attempts": 688.74, "decision": "thin", "reason": "688.7 attempts on the ball at spacing 24: thinned to stand evenly on it (globe_spread keeps a candidate with probability k)", "file": "datapacks/exile-world/data/explorify/worldgen/structure_set/desert_shrines.json"},
   {"set": "explorify:end_shipwrecks", "source": "datapacks/exile-progression/data/explorify/worldgen/structure_set/end_shipwrecks.json", "placement": "minecraft:random_spread", "spacing": 24, "separation": 6, "frequency": 0.0, "dimension": "minecraft:the_end", "annulus": [1024, 4008], "attempts": 0.0, "written_by": "tools/progression/generators/bosses/structures/gen_structs.py", "decision": "skip", "reason": "switched off (frequency 0)"},
   {"set": "explorify:farmsteads", "source": "jar:Explorify v1.6.6.mod.jar", "placement": "minecraft:random_spread", "spacing": 38, "separation": 28, "frequency": 0.8, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": 273.04, "decision": "thin", "reason": "273.0 attempts on the ball at spacing 38: thinned to stand evenly on it (globe_spread keeps a candidate with probability k)", "file": "datapacks/exile-world/data/explorify/worldgen/structure_set/farmsteads.json"},

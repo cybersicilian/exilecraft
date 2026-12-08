@@ -602,7 +602,8 @@ variety, generated names and discovery record as landmarks:
 - **Placement.** `LandmarkPlacement` with copies per ring by size (see "Settlement pattern"). Nothing generates past
   the world border. Vanilla's `minecraft:villages` set and Terralith's `rare_village` are switched off (#2698):
   `tools/worldgen/structure_spread.py` writes them at frequency 0 from its `SWITCHED_OFF` table (Nova's village sets
-  were already cut). The settlement structures join `#minecraft:village`
+  were already cut). So are Additional Structures' villager houses and Explorify's dark forest settlements (#2743):
+  their houses hold vanilla villagers, each of whom would found a stray Commons town. The settlement structures join `#minecraft:village`
   (`datapacks/exile-world/data/minecraft/tags/worldgen/structure/village.json`), so discovery names them, the map
   lays them on its settlement layer and a founded town takes the same name. To bring vanilla villages back, drop
   the sets from `SWITCHED_OFF` and rerun the script.

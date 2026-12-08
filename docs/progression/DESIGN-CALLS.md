@@ -8234,3 +8234,21 @@ docs/windmills.md).
 3. **Settlements are villages to the game's tag** (`#minecraft:village`), so discovery, the map's settlement layer
    and the town's name work as they did for vanilla villages. Anything else that reads the tag (a mod avoiding
    villages, a village loot or advancement check) now sees settlements as well.
+
+## Villager-bearing structures after the villages went off (2026-12-08, agent defaults, docs/worldgen.md § Villages, #2743)
+
+Read from the structures' own NBT: a set goes off only when its houses hold vanilla villagers, since each villager
+founds a Commons town through `VillagerConversion`. Off sets are in `SWITCHED_OFF`, `tools/worldgen/structure_spread.py`.
+
+1. **Off: `additionalstructures:villager_structures`.** Four villager houses (three with villagers, one with a
+   zombie villager), a Nether villager house and two farms, overworld and Nether. Lone houses are towns of one.
+2. **Off: `explorify:dark_forest_settlements`.** A small village with a bell and job blocks; nine of its 13 houses
+   hold villagers. It was Act 2 Settling content in the master list; the settlements cover that role.
+3. **Kept: `ribbits:ribbit_village`.** Ribbits are their own frog folk with their own trades; no vanilla villager in
+   its 29 pieces, so no stray town.
+4. **Kept: `alexscaves:gingerbread_town`.** Candy cavity's joke, peopled by gingerbread men; no villagers.
+5. **Kept: `nova_structures:ruin_town`, `mvs:villager_statue`, `paraglider:tarrey_town_goddess_statue`.** A ruin and
+   two statues: no villagers and no town to found.
+6. **Not here: villagers in taverns, camps, forts and other mods' mob pieces** (Trek, Moog's, Aquamirae, Goety,
+   Iron's evoker fort, Dungeons and Taverns, Friends and Foes' illusioner shack). Cutting those would cut good
+   content; a lone villager founding a town is a `VillagerConversion` rule, fixed there (#2744).
