@@ -68,13 +68,17 @@ public final class OthersBeds {
         return s.is(BlockTags.BEDS) && (!s.hasProperty(BedBlock.PART) || s.getValue(BedBlock.PART) == BedPart.HEAD);
     }
 
-    /** A townsperson lies down in this bed for the night: it is theirs for a while. */
+    /**
+     * A townsperson lies down in this bed for the night: it is theirs for a while. A bed the world was made with keeps
+     * that mark, and the night is kept on the block over it, in its room (#2784; {@link BedRights#slept}).
+     */
     public static void sleptIn(ServerLevel level, BlockPos bed) {
         LevelChunk chunk = level.getChunkAt(bed);
         Long2LongOpenHashMap beds = chunk.getData(ExileAttachments.OTHERS_BEDS);
         long until = today(level) + BedRights.SLEPT_DAYS;
-        if (beds.get(bed.asLong()) >= until) return;
-        beds.put(bed.asLong(), until);
+        long at = beds.get(bed.asLong()) == BedRights.ALWAYS ? bed.above().asLong() : bed.asLong();
+        if (beds.get(at) >= until) return;
+        beds.put(at, until);
         chunk.setUnsaved(true);
     }
 

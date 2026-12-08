@@ -32,7 +32,8 @@ import net.minecraft.server.level.ServerPlayer;
  *
  * <p>A cavern town's bunkhouse (docs/cavern-towns.md § Delve, #2663): there, any building of the town's with a free bed
  * lets it without a tavern, as a bunk for {@link #BUNK_DAYS} days at {@link #BUNK_FEE}, so a delver can rent a bed below
- * and sleep in it to set their spawn there (the lease makes it their home, as an inn room does).
+ * and sleep in it to set their spawn there (the lease makes it their home, as an inn room does). A cavern town's cut
+ * rooms (Exile Command's kit, #2784) stand apart off the cave: there the room you stand in is let by whoever you ask.
  */
 final class Lettings {
     static final String RENT = "rent";
@@ -76,9 +77,19 @@ final class Lettings {
         ServerLevel level = player.serverLevel();
         Townsperson person = e.talkPerson(level).orElse(null);
         if (person == null) return Optional.empty();
+        boolean cavern = e.talkTown(level).filter(t -> t.settlement.features.contains(
+                com.cybersicilian.exile_commons.town.Settlement.CAVERN)).isPresent();
         BlockPos at = e.blockPosition();
-        HouseScan.House house = HouseScan.scan(new LevelBlockGrid(level), new Pos(at.getX(), at.getY(), at.getZ()),
-                RoomScan.DEFAULT_MAX_VOLUME);
+        HouseScan.House house = scan(level, at);
+        // A cavern town's cut rooms are cells off the cave, each its own house (#2784): ask anyone of the town from
+        // inside the room you want, and that room is the one let.
+        if (cavern) {
+            HouseScan.House here = scan(level, player.blockPosition());
+            if (here.rooms().stream().anyMatch(r -> bed(r).isPresent())) {
+                house = here;
+                at = player.blockPosition();
+            }
+        }
         if (house.rooms().stream().noneMatch(r -> bed(r).isPresent())) return Optional.empty();
         if (!Leases.someoneElses(player, level, at, house)) return Optional.empty();
         double tavern = -1;
@@ -100,14 +111,17 @@ final class Lettings {
                 free = Optional.of(bed);
             }
         }
-        boolean bunk = tavern < 0 && e.talkTown(level).filter(t -> t.settlement.features.contains(
-                com.cybersicilian.exile_commons.town.Settlement.CAVERN)).isPresent();
+        boolean bunk = tavern < 0 && cavern;
         if (tavern < 0 && !bunk) return Optional.empty();
         long base = Math.round((bunk ? BUNK_FEE : Math.max(LEAST, PER_POINT * tavern))
                 * (1 - ExileSkills.bonus(player, "freeloading.inn_tavern_prices")));
         long fee = ShopLots.warePrice(base, Market.priceLevel(), Mood.priceFactor(person.needs.mood()));
         boolean renewal = mine.isPresent();
         return (renewal ? mine : free).map(b -> new Offer(b, fee, renewal, bunk));
+    }
+
+    private static HouseScan.House scan(ServerLevel level, BlockPos at) {
+        return HouseScan.scan(new LevelBlockGrid(level), new Pos(at.getX(), at.getY(), at.getZ()), RoomScan.DEFAULT_MAX_VOLUME);
     }
 
     private static Optional<BlockPos> bed(RoomScan.Room room) {

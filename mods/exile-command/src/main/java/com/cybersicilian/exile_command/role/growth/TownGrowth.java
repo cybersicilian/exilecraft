@@ -26,7 +26,8 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * next stages of what it has, weighed by what it needs, and paid for from its stores. Affording a stage counts the
  * stores within {@link #STORES} of the hall; the falling-back choice counts them after what the works under way still
  * owe (Millénaire's reservations). A town draws a layout suiting its hall's biome, and passes over any stage past its
- * act (its ring's first act, #2535). Nothing is shown by name: a building is known by what it is for.
+ * act (its ring's first act, #2535). A cavern town also cuts rooms into its walls while it is short of beds
+ * ({@link CavernRooms}, #2784). Nothing is shown by name: a building is known by what it is for.
  */
 @EventBusSubscriber(modid = ExileCommand.MODID)
 public final class TownGrowth {
@@ -49,6 +50,9 @@ public final class TownGrowth {
             TownBuilds.Town t = book.town(town.id());
             if (work(level, t)) book.setDirty();
             if (now % GROW_EVERY == 0 && grow(level, book, t, town, now)) book.setDirty();
+            // A cavern town's cut rooms (#2784): the room being cut goes forward, and while beds are short another is begun.
+            if (CavernRooms.work(level, t)) book.setDirty();
+            if (now % GROW_EVERY == 0 && CavernRooms.grow(level, t, town)) book.setDirty();
         }
     }
 

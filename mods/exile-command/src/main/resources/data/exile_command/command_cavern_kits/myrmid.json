@@ -19,6 +19,9 @@
   "rail": {
     "block": "minecraft:spruce_fence"
   },
+  "door": {
+    "block": "minecraft:spruce_door"
+  },
   "steps": {
     "block": "minecraft:mud_brick_stairs"
   },

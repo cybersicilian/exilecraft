@@ -51,9 +51,13 @@ final class BuildWork {
 
     /** One pass over a work. True when its stage now stands. */
     static boolean advance(ServerLevel level, TownBuilds.Site site, TownBuilds.Work work, Job job) {
+        return advance(level, work, job.steps());
+    }
+
+    /** One pass over a work of any steps (a blueprint's stage, or a cavern town's cut room, #2784). True when they all stand. */
+    static boolean advance(ServerLevel level, TownBuilds.Work work, List<StageSteps.Step> steps) {
         PlanBook plans = PlanBook.get(level);
         work.outstanding.removeIf(p -> plans.at(BlockPos.of(p)).isEmpty());
-        List<StageSteps.Step> steps = job.steps();
         int looked = 0;
         while (work.cursor < steps.size() && looked++ < PER_PASS && work.outstanding.size() < WINDOW) {
             StageSteps.Step step = steps.get(work.cursor);

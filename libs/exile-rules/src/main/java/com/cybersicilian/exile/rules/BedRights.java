@@ -25,9 +25,13 @@ public final class BedRights {
         return others.entrySet().stream().anyMatch(e -> e.getValue() == ALWAYS && (near(e.getKey(), bed) || touches(inside, e.getKey())));
     }
 
-    /** Whether a townsperson has slept, lately, in the bed or its room ({@code room}'s open cells; none outdoors). */
+    /**
+     * Whether a townsperson has slept, lately, in the bed or its room ({@code room}'s open cells; none outdoors). A bed
+     * the world was made with ({@link #ALWAYS}) is not slept in for that: an inn's or a bunkhouse's free bed stays free
+     * to let (#2784); the nights slept in one are kept beside it ({@code OthersBeds.sleptIn}).
+     */
     public static boolean slept(Set<Pos> room, Pos bed, Map<Pos, Long> others, long today) {
-        return others.entrySet().stream().anyMatch(e -> e.getValue() >= today && inRoom(room, bed, e.getKey()));
+        return others.entrySet().stream().anyMatch(e -> e.getValue() != ALWAYS && e.getValue() >= today && inRoom(room, bed, e.getKey()));
     }
 
     /** Whether {@code p} is that bed or in its room, where a lease on either holds for both. */

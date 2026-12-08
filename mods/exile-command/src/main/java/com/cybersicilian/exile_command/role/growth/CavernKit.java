@@ -92,10 +92,10 @@ public final class CavernKit {
      * The dressing: {@code trim} frames doors and lines the farm's cistern, {@code floor} paves rooms and ledges,
      * {@code planks} deck bridges and hold shelves, {@code lamp} hangs in rooms, on ledges and at a bridge's posts,
      * {@code rail} guards ledges (a fence), {@code rope} a bridge's sides, {@code steps} climb to the ledge (stairs), {@code bed} and
-     * {@code store} furnish a room; {@code farms} by dimension.
+     * {@code store} furnish a room, {@code door} hangs in its doorway (#2784); {@code farms} by dimension.
      */
     public record Kit(Pick trim, Pick floor, Pick planks, Pick lamp, Pick rail, Pick rope, Pick steps, Pick bed, Pick store,
-                      Map<String, Farm> farms) {
+                      Pick door, Map<String, Farm> farms) {
         public static final Codec<Kit> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Pick.CODEC.fieldOf("trim").forGetter(Kit::trim),
                 Pick.CODEC.fieldOf("floor").forGetter(Kit::floor),
@@ -106,6 +106,7 @@ public final class CavernKit {
                 Pick.CODEC.fieldOf("steps").forGetter(Kit::steps),
                 Pick.CODEC.optionalFieldOf("bed", Pick.of("minecraft:brown_bed")).forGetter(Kit::bed),
                 Pick.CODEC.optionalFieldOf("store", Pick.of("minecraft:barrel")).forGetter(Kit::store),
+                Pick.CODEC.optionalFieldOf("door", DOOR).forGetter(Kit::door),
                 Codec.unboundedMap(Codec.STRING, Farm.CODEC).optionalFieldOf("farms", Map.of()).forGetter(Kit::farms)
         ).apply(i, Kit::new));
 
@@ -116,7 +117,7 @@ public final class CavernKit {
 
         /** Every pick it names, for the checks that each is a real variant of its group. */
         public List<Pick> picks() {
-            List<Pick> out = new java.util.ArrayList<>(List.of(trim, floor, planks, lamp, rail, rope, steps, bed, store));
+            List<Pick> out = new java.util.ArrayList<>(List.of(trim, floor, planks, lamp, rail, rope, steps, bed, store, door));
             farms.values().forEach(f -> {
                 f.rows().forEach(r -> {
                     out.add(r.soil());
@@ -132,10 +133,13 @@ public final class CavernKit {
     static final Pick ROPE = new Pick(ResourceLocation.parse("farmersdelight:rope_fence"), Optional.empty(),
             Optional.of(ResourceLocation.parse("minecraft:spruce_fence")));
 
+    /** A room's door where the kit names none. */
+    static final Pick DOOR = Pick.of("minecraft:spruce_door");
+
     /** The plain kit when no data is loaded at all: the layer's look in vanilla deepslate and spruce. */
     static final Kit PLAIN = new Kit(Pick.of("minecraft:deepslate_bricks"), Pick.of("minecraft:deepslate_tiles"),
             Pick.of("minecraft:spruce_planks"), Pick.of("minecraft:lantern"), Pick.of("minecraft:spruce_fence"), ROPE,
-            Pick.of("minecraft:cobbled_deepslate_stairs"), Pick.of("minecraft:brown_bed"), Pick.of("minecraft:barrel"),
+            Pick.of("minecraft:cobbled_deepslate_stairs"), Pick.of("minecraft:brown_bed"), Pick.of("minecraft:barrel"), DOOR,
             Map.of(DEFAULT, new Farm(List.of(new Row(Pick.of("minecraft:podzol"), Pick.of("minecraft:brown_mushroom"))), Optional.empty())));
 
     private static volatile Map<String, Kit> kits = Map.of();

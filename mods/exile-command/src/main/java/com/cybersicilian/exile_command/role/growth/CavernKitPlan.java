@@ -22,7 +22,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  * <ul>
  * <li>{@link Part#ROOMS}: a room cut behind a framed door at the floor; where the cave is tall enough, a ledge over it (a
  * railed gallery cut into the face, lamps under its lip) reached by a stair cut along the face, and a second room behind
- * the ledge. Each room has a bed, a store and a hung lamp.</li>
+ * the ledge. Each room has a hung door, a bed, a store and a hung lamp.</li>
  * <li>{@link Part#FARM}: an open alcove with a framed front, a cistern trough along its front and three terraces of soil
  * and cave crop stepping up to the back, glowing plants hung from its roof.</li>
  * <li>{@link Part#BRIDGE}: a railed plank deck from the face across a chasm the site's crossing found, tunnelled through
@@ -41,7 +41,11 @@ public final class CavernKitPlan {
 
     enum Part { ROOMS, FARM, BRIDGE }
 
-    enum Role { AIR, PAVING, FLOOR, TRIM, PLANKS, RAIL, STEP, LAMP_HUNG, LAMP_STOOD, ROPE, BED_FOOT, BED_HEAD, STORE, WATER, SOIL, CROP, GLOW }
+    enum Role {
+        AIR, PAVING, FLOOR, TRIM, PLANKS, RAIL, STEP, LAMP_HUNG, LAMP_STOOD, ROPE, BED_FOOT, BED_HEAD, STORE, WATER, SOIL, CROP, GLOW,
+        /** A room's door, its two halves: a hung door makes the cut room a room to the room scan, so it can be let (#2784). */
+        DOOR_LOW, DOOR_HIGH
+    }
 
     /** One block of a part in the bay's frame; {@code row} is a farm terrace's index for its soil and crop. */
     record Cell(int lat, int d, int y, Role role, int row) {
@@ -70,6 +74,11 @@ public final class CavernKitPlan {
                 case FARM -> new int[] {porch ? -6 : -5, porch ? 6 : 5, -5, front, -2, 6};
                 case BRIDGE -> new int[] {-2, 2, -length, Math.min(front, 2), -1, porch ? 6 : 2};
             };
+        }
+
+        /** The beds' heads of a room bay's rooms: the floor room's at y 0, the ledge room's at {@link #LEDGE}. */
+        List<Cell> beds() {
+            return cells().stream().filter(c -> c.role() == Role.BED_HEAD).toList();
         }
 
         BoundingBox box() {
@@ -135,8 +144,8 @@ public final class CavernKitPlan {
                 s.put(-1, d, y + h, Role.TRIM);
                 s.put(1, d, y + h, Role.TRIM);
             }
-            s.put(0, d, y, Role.AIR);
-            s.put(0, d, y + 1, Role.AIR);
+            s.put(0, d, y, Role.DOOR_LOW);
+            s.put(0, d, y + 1, Role.DOOR_HIGH);
             s.put(0, d, y + 2, Role.TRIM);
         }
 
@@ -261,7 +270,7 @@ public final class CavernKitPlan {
      * its door and stair foot clear of the chamber's edge lamps. Rooms get their ledge where the chamber is 8 high.
      */
     static List<Bay> chamber(BoundingBox b, int floor, Settlements.Size size, List<BoundingBox> keepOut, CavernSite.Rock rock) {
-        boolean tiers = b.maxY() - 1 - floor >= LEDGE + 2;
+        boolean tiers = tiers(b, floor);
         List<Bay> out = new ArrayList<>();
         List<BoundingBox> taken = new ArrayList<>(keepOut);
         int bridges = counts(size)[2];
@@ -280,23 +289,36 @@ public final class CavernKitPlan {
             }
         }
         for (Part want : wants(size)) {
-            Bay placed = null;
-            for (Direction into : FACES) {
-                int[] w = wall(b, into);
-                for (int c = w[1]; c <= w[2] && placed == null; c++) {
-                    Bay bay = new Bay(want, faceX(b, into, c), faceZ(b, into, c), into, floor, tiers, false, 0);
-                    BoundingBox bb = bay.box();
-                    boolean onX = into.getAxis() == Direction.Axis.Z;   // the wall runs along x
-                    int lo = onX ? bb.minX() : bb.minZ(), hi = onX ? bb.maxX() : bb.maxZ();
-                    if (lo > w[1] && hi < w[2] && fits(bay, taken) && clearOfLamps(bay, b)) placed = bay;
-                }
-                if (placed != null) break;
-            }
+            Bay placed = onChamber(b, floor, want, taken);
             if (placed == null) continue;
             out.add(placed);
             taken.add(placed.box());
         }
         return out;
+    }
+
+    /** Whether a chamber is tall enough for its rooms' ledges. */
+    static boolean tiers(BoundingBox chamber, int floor) {
+        return chamber.maxY() - 1 - floor >= LEDGE + 2;
+    }
+
+    /**
+     * The first free face of a chamber's walls for one part, clear of {@code taken} and of the edge lamps; null when
+     * none is left. Generation fills the walls with it, and a growing town digs its next room bay with it (#2784).
+     */
+    static Bay onChamber(BoundingBox b, int floor, Part want, List<BoundingBox> taken) {
+        boolean tiers = tiers(b, floor);
+        for (Direction into : FACES) {
+            int[] w = wall(b, into);
+            for (int c = w[1]; c <= w[2]; c++) {
+                Bay bay = new Bay(want, faceX(b, into, c), faceZ(b, into, c), into, floor, tiers, false, 0);
+                BoundingBox bb = bay.box();
+                boolean onX = into.getAxis() == Direction.Axis.Z;   // the wall runs along x
+                int lo = onX ? bb.minX() : bb.minZ(), hi = onX ? bb.maxX() : bb.maxZ();
+                if (lo > w[1] && hi < w[2] && fits(bay, taken) && clearOfLamps(bay, b)) return bay;
+            }
+        }
+        return null;
     }
 
     /**
@@ -323,26 +345,29 @@ public final class CavernKitPlan {
                 }
             }
         }
-        int[] lats = {0, -20, 20, -40, 40};
         for (Part want : wants(size)) {
-            Bay placed = null;
-            for (int lat : lats) {
-                for (Direction into : FACES) {
-                    int[] f = face(shape, into, lat);
-                    if (f == null) continue;
-                    Bay bay = new Bay(want, f[0], f[1], into, shape.floor(), true, true, 0);
-                    if (fits(bay, taken)) {
-                        placed = bay;
-                        break;
-                    }
-                }
-                if (placed != null) break;
-            }
+            Bay placed = onHall(shape, want, taken, LATS);
             if (placed == null) continue;
             out.add(placed);
             taken.add(placed.box());
         }
         return out;
+    }
+
+    /** Where along a hall's faces generation tries a part, and the finer run a growing hub tries for a new room bay (#2784). */
+    static final int[] LATS = {0, -20, 20, -40, 40}, GROW_LATS = {0, -8, 8, -16, 16, -24, 24, -32, 32, -40, 40, -48, 48};
+
+    /** The first free face of a hub's hall for one part, trying {@code lats} in order, each on every face; null when none is free. */
+    static Bay onHall(HubHollow shape, Part want, List<BoundingBox> taken, int[] lats) {
+        for (int lat : lats) {
+            for (Direction into : FACES) {
+                int[] f = face(shape, into, lat);
+                if (f == null) continue;
+                Bay bay = new Bay(want, f[0], f[1], into, shape.floor(), true, true, 0);
+                if (fits(bay, taken)) return bay;
+            }
+        }
+        return null;
     }
 
     /** The faces in the order parts try them. */

@@ -19,6 +19,9 @@
   "rail": {
     "block": "minecraft:mangrove_fence"
   },
+  "door": {
+    "block": "minecraft:mangrove_door"
+  },
   "steps": {
     "block": "minecraft:mossy_cobblestone_stairs"
   },

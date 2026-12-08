@@ -266,9 +266,21 @@ Three things, each built from what towns already have:
 
 - **Tests.** `CavernKitGameTest`: a hamlet's rooms, ledge and farm on its walls clear of the mouth and lamps (no ledge
   in a low chamber); a hub's kit on its hall's walls; a chasm bridged and no other way; the lead never a kobold; two
-  peoples' trims differ and every Chipped pick is in its group; a farm laid in rock, its back's water sealed.
-- **Not yet.** The kit's rooms are not town buildings: growth does not reopen or add them and settlers do not count
-  their beds ([#2784](https://github.com/cybersicilian/exilecraft/issues/2784)).
+  peoples' trims differ and every Chipped pick is in its group; a farm laid in rock, its back's water sealed; a floor
+  room per bay a home and each ledge room a bunk; a cut room a closed room with a bed, derelict once its bed is gone;
+  a hub's next room bay on a free hall face in its lead's trim, laid cut first and bed head last.
+- **Rooms as buildings** (2026-12-08, [#2784](https://github.com/cybersicilian/exilecraft/issues/2784); not compiled).
+  Each room hangs a door in the kit's dressing (`door`, a vanilla door matching its planks), so a cut room is a room
+  to the room scan. The founding keeps the kit's cuts on the town (`TownBuilds.Town.kit`, with the walls they were
+  planned on, `role/growth/CavernRooms.Walls`) and settles one townsperson at the bed of each bay's floor room, besides
+  the buildings' settlers (the size's cap still holds for those); each ledge room is left a bunk. In a cavern town
+  the bunkhouse lets the room you stand in: ask anyone of the town from inside it (Commons `Lettings`). While the town
+  is short of bedrooms and cuts nothing, every 10 seconds its growth reopens a derelict cut room (its bed gone, or its
+  door's foot blocked) or digs a new room bay at the next free face of its walls (a hub's hall tried every 8 blocks
+  along each face, a chamber's walls block by block), dressed for its lead people, up to twice its size's room bays.
+  The town's builders lay it as any stage (`BuildWork.advance`): the rock taken down into the stores first, then the
+  floor and frame, the fittings, a bed's head and the door's top last. A face with water or lava in its box is passed
+  over. Generation still lays every room whole; derelict rooms come from what happens to them.
 - **Threats.** The deep's creatures raid by the existing raid and invasion rules; kobold bands where kobold
   standing is low. Nothing new.
 - **Growth.** Hubs grow as surface hubs do: derelict cut rooms the builder reopens, then new rooms dug from marked

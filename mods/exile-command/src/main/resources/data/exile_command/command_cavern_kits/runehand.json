@@ -19,6 +19,9 @@
   "rail": {
     "block": "minecraft:dark_oak_fence"
   },
+  "door": {
+    "block": "minecraft:dark_oak_door"
+  },
   "steps": {
     "block": "minecraft:deepslate_tile_stairs"
   },

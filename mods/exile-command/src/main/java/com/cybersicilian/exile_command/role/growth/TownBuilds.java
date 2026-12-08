@@ -13,6 +13,7 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.LongArrayTag;
@@ -89,6 +90,14 @@ public final class TownBuilds extends SavedData {
         /** A hub's lift to the seam (#2757, {@link HubLift}): the spot outside its gate at the hall, and its drop; null without. */
         @Nullable public BlockPos lift;
         public int liftDrop;
+        /**
+         * A cavern town's kit as cut (#2759, #2784; {@link CavernRooms}): its wall rooms, farms and bridges, the walls new
+         * rooms are dug from (null for a town without a kit), and the room its builders are cutting or reopening, by index.
+         */
+        final List<CavernKitPiece.Cut> kit = new ArrayList<>();
+        @Nullable CavernRooms.Walls walls;
+        @Nullable Work cutting;
+        int cuttingAt = -1;
         public final VillageGrowth.State growth = new VillageGrowth.State();
         public final Map<String, Site> sites = new LinkedHashMap<>();
         public final Map<String, Work> works = new LinkedHashMap<>();
@@ -180,6 +189,16 @@ public final class TownBuilds extends SavedData {
                 c.put("lamps", new LongArrayTag(t.lamps.stream().mapToLong(BlockPos::asLong).toArray()));
                 c.putInt("sun_scale", t.sunScale);
             }
+            if (!t.kit.isEmpty()) {
+                ListTag kit = new ListTag();
+                for (CavernKitPiece.Cut k : t.kit) kit.add(k.save());
+                c.put("kit", kit);
+            }
+            if (t.walls != null) c.put("walls", t.walls.save());
+            if (t.cutting != null) {
+                c.put("cutting", saveWork(t.cutting));
+                c.putInt("cutting_at", t.cuttingAt);
+            }
             c.putInt("next", t.nextId);
             c.put("growth", saveGrowth(t.growth));
             ListTag sites = new ListTag();
@@ -197,16 +216,7 @@ public final class TownBuilds extends SavedData {
             }
             c.put("sites", sites);
             ListTag works = new ListTag();
-            for (Work w : t.works.values()) {
-                CompoundTag wt = new CompoundTag();
-                wt.putString("site", w.site);
-                wt.putInt("stage", w.stage);
-                wt.putInt("cursor", w.cursor);
-                wt.putInt("skipped", w.skipped);
-                wt.putBoolean("grounded", w.grounded);
-                wt.put("outstanding", new LongArrayTag(w.outstanding.stream().mapToLong(Long::longValue).toArray()));
-                works.add(wt);
-            }
+            for (Work w : t.works.values()) works.add(saveWork(w));
             c.put("works", works);
             list.add(c);
         });
@@ -248,17 +258,39 @@ public final class TownBuilds extends SavedData {
                 t.sites.put(site.id, site);
             }
             for (Tag wt : c.getList("works", Tag.TAG_COMPOUND)) {
-                CompoundTag w = (CompoundTag) wt;
-                Work work = new Work(w.getString("site"), w.getInt("stage"));
-                work.cursor = w.getInt("cursor");
-                work.skipped = w.getInt("skipped");
-                // A work saved before ground work (#2519) that had begun its steps stands on its ground already.
-                work.grounded = w.contains("grounded") ? w.getBoolean("grounded") : work.cursor > 0;
-                for (long p : w.getLongArray("outstanding")) work.outstanding.add(p);
+                Work work = loadWork((CompoundTag) wt);
                 if (t.sites.containsKey(work.site)) t.works.put(work.site, work);
+            }
+            var blocks = registries.lookupOrThrow(Registries.BLOCK);
+            for (Tag k : c.getList("kit", Tag.TAG_COMPOUND)) t.kit.add(CavernKitPiece.Cut.load((CompoundTag) k, blocks));
+            if (c.contains("walls")) t.walls = CavernRooms.Walls.load(c.getCompound("walls"));
+            if (c.contains("cutting")) {
+                t.cutting = loadWork(c.getCompound("cutting"));
+                t.cuttingAt = c.getInt("cutting_at");
             }
         }
         return b;
+    }
+
+    private static CompoundTag saveWork(Work w) {
+        CompoundTag wt = new CompoundTag();
+        wt.putString("site", w.site);
+        wt.putInt("stage", w.stage);
+        wt.putInt("cursor", w.cursor);
+        wt.putInt("skipped", w.skipped);
+        wt.putBoolean("grounded", w.grounded);
+        wt.put("outstanding", new LongArrayTag(w.outstanding.stream().mapToLong(Long::longValue).toArray()));
+        return wt;
+    }
+
+    private static Work loadWork(CompoundTag w) {
+        Work work = new Work(w.getString("site"), w.getInt("stage"));
+        work.cursor = w.getInt("cursor");
+        work.skipped = w.getInt("skipped");
+        // A work saved before ground work (#2519) that had begun its steps stands on its ground already.
+        work.grounded = w.contains("grounded") ? w.getBoolean("grounded") : work.cursor > 0;
+        for (long p : w.getLongArray("outstanding")) work.outstanding.add(p);
+        return work;
     }
 
     private static CompoundTag saveGrowth(VillageGrowth.State g) {

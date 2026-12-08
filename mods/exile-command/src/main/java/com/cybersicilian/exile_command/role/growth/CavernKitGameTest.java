@@ -1,8 +1,14 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile_command.ExileCommand;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.OptionalInt;
+import com.cybersicilian.exile.rules.HouseScan;
+import com.cybersicilian.exile.rules.Pos;
+import com.cybersicilian.exile.rules.RoomScan;
+import com.cybersicilian.exile_core.world.LevelBlockGrid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,7 +28,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * The cavern kit (#2759): a hamlet's chamber cuts rooms into its walls with a ledge over them and a shelf farm, clear of
  * its mouth and lamps; a hub cuts its kit into the hall's walls; a chasm beyond a wall is bridged and nothing else is;
  * the kit is cut for a people who can lead; two peoples differ only by Chipped variants of the same groups; and a farm
- * laid in rock has its soil, crop, cistern and frame, with water at its back sealed off.
+ * laid in rock has its soil, crop, cistern and frame, with water at its back sealed off. Its wall rooms are town
+ * buildings (#2784): each floor room's bed is a settler's home and each ledge room's a bunk, a cut room is a room with a
+ * door the bunkhouse can let, and a growing hub finds its next room bay on a free face of its hall, dressed for its lead
+ * and laid cut first, bed head last.
  */
 @GameTestHolder(ExileCommand.MODID)
 @PrefixGameTestTemplate(false)
@@ -175,6 +184,71 @@ public final class CavernKitGameTest {
             }
         }
         h.assertTrue(h.getLevel().getBlockState(h.absolutePos(new BlockPos(6, 3, 2))).is(Blocks.STONE), "the water behind the farm was not sealed");
+        h.succeed();
+    }
+
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aKitsFloorRoomsAreHomesAndItsLedgeRoomsBunks(GameTestHelper h) {
+        BoundingBox chamber = new BoundingBox(0, 39, 0, 41, 50, 41);
+        List<CavernKitPlan.Bay> bays = CavernKitPlan.chamber(chamber, 40, Settlements.Size.HAMLET, List.of(), SOLID);
+        List<CavernKitPiece.Cut> kit = new ArrayList<>();
+        for (CavernKitPlan.Bay b : bays) kit.add(new CavernKitPiece.Cut(b, DeepPeoples.RUNEHAND, Blocks.STONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState()));
+        int rooms = count(bays, CavernKitPlan.Part.ROOMS);
+        h.assertTrue(CavernRooms.homes(kit).size() == rooms, "not one settler's home per room bay: " + CavernRooms.homes(kit).size() + " of " + rooms);
+        for (CavernKitPlan.Bay b : bays) {
+            if (b.part() != CavernKitPlan.Part.ROOMS) continue;
+            h.assertTrue(b.beds().size() == 2 && b.beds().stream().anyMatch(c -> c.y() == CavernKitPlan.LEDGE), "a tiered bay lacks its ledge bunk");
+            h.assertTrue(b.cells().stream().filter(c -> c.role() == CavernKitPlan.Role.DOOR_LOW).count() == 2, "a room hangs no door");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "field", timeoutTicks = 40)
+    public static void aCutRoomIsARoomWithABedToLet(GameTestHelper h) {
+        BlockPos o = h.absolutePos(BlockPos.ZERO);
+        for (int x = 2; x <= 10; x++) for (int y = 0; y <= 6; y++) for (int z = 1; z <= 8; z++) h.setBlock(x, y, z, Blocks.STONE);
+        CavernKitPlan.Bay bay = new CavernKitPlan.Bay(CavernKitPlan.Part.ROOMS, o.getX() + 6, o.getZ() + 8, Direction.NORTH, o.getY() + 2, false, false, 0);
+        CavernKitPiece piece = new CavernKitPiece(bay, DeepPeoples.GRAVEN, Blocks.STONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState());
+        piece.lay(h.getLevel(), bay.box().inflatedBy(2));
+        BlockPos in = bay.at(0, -3, 0);
+        HouseScan.House house = HouseScan.scan(new LevelBlockGrid(h.getLevel()), new Pos(in.getX(), in.getY(), in.getZ()), RoomScan.DEFAULT_MAX_VOLUME);
+        h.assertTrue(house.valid(), "the cut room is not a room: its door does not close it off");
+        h.assertTrue(house.rooms().get(0).furniture().stream().anyMatch(f -> f.spec().category().equals("bed")), "the cut room has no bed to let");
+        h.assertTrue(h.getLevel().getBlockState(bay.at(0, 0, 0)).is(net.minecraft.tags.BlockTags.DOORS), "no door hangs in the doorway");
+        h.assertFalse(CavernRooms.derelict(h.getLevel(), piece.cut()), "a fresh room reads as derelict");
+        h.getLevel().setBlock(bay.at(bay.beds().get(0)), Blocks.AIR.defaultBlockState(), 3);
+        h.assertTrue(CavernRooms.derelict(h.getLevel(), piece.cut()), "a room with its bed gone is not derelict");
+        h.succeed();
+    }
+
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aGrowingHubDigsItsNextRoomBayIntoAFreeFaceOfItsHall(GameTestHelper h) {
+        HubHollow hall = new HubHollow(0, 40, 0, 12345L);
+        BoundingBox chamber = new BoundingBox(-20, 39, -20, 20, 52, 20);
+        CavernRooms.Walls walls = new CavernRooms.Walls(chamber, 40, Optional.of(hall), List.of(chamber));
+        List<BoundingBox> taken = new ArrayList<>();
+        for (CavernKitPlan.Bay b : CavernKitPlan.hall(hall, Settlements.Size.HUB, walls.keep(), SOLID)) taken.add(b.box());
+        CavernKitPlan.Bay next = walls.next(taken);
+        h.assertTrue(next != null && next.part() == CavernKitPlan.Part.ROOMS, "a hub found no free face for a new room bay");
+        h.assertTrue(next.tiers() && next.porch(), "a hall room bay lacks its ledge or porch");
+        h.assertFalse(next.box().intersects(chamber), "the new bay cuts into the buildings' chamber");
+        for (BoundingBox t : taken) h.assertFalse(next.box().inflatedBy(1).intersects(t), "the new bay cuts into the kit already there");
+        h.assertFalse(hall.open(next.x(), 40, next.z()), "the new bay's face is not the hall's rock");
+        h.assertTrue(walls.equals(CavernRooms.Walls.load(walls.save())), "the town's walls do not survive a save");
+        List<StageSteps.Step> steps = new CavernKitPiece.Cut(next, DeepPeoples.RUNEHAND, Blocks.STONE.defaultBlockState(),
+                Blocks.COBBLESTONE.defaultBlockState()).steps("minecraft:overworld");
+        Block trim = CavernKit.of(DeepPeoples.RUNEHAND).trim().state().getBlock();
+        h.assertTrue(steps.stream().anyMatch(s -> s.state().is(trim)), "the new bay is not framed in its lead people's trim");
+        h.assertTrue(steps.get(0).phase() == StageSteps.Phase.CLEAR, "the builders do not cut the rock first");
+        for (int i = 1; i < steps.size(); i++) h.assertTrue(steps.get(i - 1).phase().compareTo(steps.get(i).phase()) <= 0, "the steps are out of order");
+        int foot = -1, head = -1;
+        for (int i = 0; i < steps.size(); i++) {
+            BlockState s = steps.get(i).state();
+            if (!s.hasProperty(net.minecraft.world.level.block.BedBlock.PART)) continue;
+            if (s.getValue(net.minecraft.world.level.block.BedBlock.PART) == net.minecraft.world.level.block.state.properties.BedPart.FOOT) foot = i;
+            else head = i;
+        }
+        h.assertTrue(foot >= 0 && head > foot, "a bed's head is laid before its foot");
         h.succeed();
     }
 }
