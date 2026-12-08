@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "_comment": "An Undergarden cavern hamlet (#2662, docs/cavern-towns.md § Where they stand): role/growth/SettlementStructure with site cavern, about 8: two needs met; its chamber widened to 40 across. cavern: the layer has its own roof (ceiling), so the floor is read from y 110 down (the layer runs y -64 to 127, sea level 32) and no stair is cut; the town is reached as the Undergarden is. sun_scale 4: its lamp-day follows the sun over the surface block it stands under (LampDay). Kept clear only of the Undergarden's own settlement sets (clear_of is read by the seed, not the dimension). Shelter: the Undergarden's catacombs and depleted mines (its vestiges stand every few chunks, too thick to mean anything) until the Artificer delve-ruins exist. Peopled by its site from the deep species (DeepPeoples).",
+  "type": "exile_command:settlement",
+  "size": "hamlet",
+  "site": "cavern",
+  "cavern": {
+    "min_floor": -48,
+    "max_floor": 110,
+    "ceiling": true,
+    "sun_scale": 4,
+    "clear_of": [
+      "exile_command:settlement_undergarden_hubs"
+    ],
+    "clear_chunks": 6,
+    "shelter_from": [
+      "undergarden:catacombs",
+      "undergarden:depleted_mine"
+    ],
+    "wall": {
+      "Name": "undergarden:depthrock"
+    },
+    "paving": {
+      "Name": "undergarden:polished_depthrock"
+    }
+  },
+  "biomes": "#undergarden:is_undergarden",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

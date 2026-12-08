@@ -114,6 +114,31 @@ public final class CommonsTowns {
         }));
     }
 
+    /**
+     * Gives a town its folk drawn by these species weights (a cavern town's deep peoples by its site, #2662,
+     * {@code DeepPeoples}), if it has none yet: a town that already has a mix keeps it. Species not on the creation sheet
+     * are passed over. Seeded from the world and the town's id, as {@code TownFolk.mix} is, so the same town draws the
+     * same folk.
+     */
+    public static void people(ServerLevel level, UUID town, java.util.Map<String, Integer> weights) {
+        SettlementData data = SettlementData.get(level.getServer());
+        data.town(town).ifPresent(t -> {
+            if (!t.settlement.folk.isEmpty()) return;
+            java.util.Map<com.cybersicilian.exile.rules.character.Species, Integer> known = new java.util.LinkedHashMap<>();
+            weights.forEach((id, w) -> {
+                var sp = com.cybersicilian.exile_core.character.CharacterTable.species().get(id);
+                if (sp != null) known.put(sp, w);
+            });
+            long seed = com.cybersicilian.exile.rules.character.Folk.seed(level.getServer().overworld().getSeed(),
+                    town.getMostSignificantBits() ^ town.getLeastSignificantBits());
+            List<com.cybersicilian.exile.rules.character.Folk.Share> mix = com.cybersicilian.exile.rules.character.Folk.weighted(seed, known);
+            if (mix.isEmpty()) return;
+            t.settlement.folk.addAll(mix);
+            data.setDirty();
+            LOG.info("Cavern town {} peopled by its site: {}", t.settlement.name, mix);
+        });
+    }
+
     /** A settler of {@code profession} (null: none yet) dressed as {@code village}, joining the town nearest {@code at}. */
     public static void settle(ServerLevel level, BlockPos at, String profession, String village) {
         com.cybersicilian.exile_commons.world.VillagerConversion.settle(level.dimension(), at,

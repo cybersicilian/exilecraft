@@ -81,9 +81,12 @@ public final class SettlementStructure extends Structure {
         Optional<CavernSite.Pick> pick = Optional.empty();
         if (cavern) {
             if (CavernSite.near(ctx, this.cavern.clearOf(), this.cavern.clearChunks())) return Optional.empty();
-            boolean shelter = CavernSite.near(ctx, this.cavern.shelterFrom(), CavernSite.SHELTER_CHUNKS);
+            // A hub that carves its own ruin hall is sheltered by it (#2662); under a layer's own roof the band is read as it is.
+            boolean shelter = (size == Settlements.Size.HUB && this.cavern.ruinHall())
+                    || CavernSite.near(ctx, this.cavern.shelterFrom(), CavernSite.SHELTER_CHUNKS);
             pick = CavernSite.choose(CavernSite.noise(gen, height, noise), mx, mz, Math.max(height.getMinBuildHeight() + 8, this.cavern.minFloor()),
-                    (gx, gz) -> Math.min(this.cavern.maxFloor(), gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise) - CavernPiece.ROOF),
+                    (gx, gz) -> this.cavern.ceiling() ? Math.min(this.cavern.maxFloor(), height.getMaxBuildHeight() - 8)
+                            : Math.min(this.cavern.maxFloor(), gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise) - CavernPiece.ROOF),
                     size, shelter);
             if (pick.isEmpty()) return Optional.empty();
         } else {
@@ -118,8 +121,8 @@ public final class SettlementStructure extends Structure {
         List<SettlementPiece> buildings = new ArrayList<>();
         for (int i = 0; i < lots.size(); i++) buildings.add(new SettlementPiece(lots.get(i), i == 0, chosen.id(), size, cavern));
         // The hollow is cut before the buildings stand in it: pieces lay out in the order they were added.
-        List<CavernPiece> hollow = cavern ? CavernPiece.hollow(buildings, floor, CavernSite.span(size),
-                pick.get().score().marks(), gen, height, noise) : List.of();
+        List<CavernPiece> hollow = cavern ? CavernPiece.hollow(buildings, x, z, floor, CavernSite.span(size),
+                size == Settlements.Size.HUB, pick.get().score().marks(), this.cavern, gen, height, noise) : List.of();
         return Optional.of(new GenerationStub(lots.get(0).middle(), builder -> {
             hollow.forEach(builder::addPiece);
             buildings.forEach(builder::addPiece);

@@ -75,4 +75,28 @@ class FolkTest {
         assertEquals(List.of("b", "a"), Folk.offer(few, "kobold", 1, 3).stream().map(Folk.Place::key).toList());
         assertTrue(Folk.offer(few, "graven", 1, 3).isEmpty());
     }
+
+    @Test
+    void aWeightedMixFollowsItsWeightsAndNoKinLeads() {
+        Map<Species, Integer> w = new java.util.LinkedHashMap<>();
+        for (Species s : ROSTER) w.put(s, 0);
+        w.put(ROSTER.get(5), 9);   // graven, drawn hard
+        w.put(ROSTER.get(0), 1);
+        w.put(ROSTER.get(9), 30);  // kobold: kin, never leads however heavy
+        w.put(ROSTER.get(1), 1);
+        int gravenLeads = 0;
+        for (long seed = 0; seed < 400; seed++) {
+            List<Folk.Share> mix = Folk.weighted(seed, w);
+            assertEquals(100, mix.stream().mapToInt(Folk.Share::percent).sum(), mix.toString());
+            assertEquals(mix, Folk.weighted(seed, w), "the same seed draws the same mix");
+            assertTrue(mix.stream().allMatch(s -> w.keySet().stream().anyMatch(sp -> sp.id().equals(s.species()) && w.get(sp) > 0)),
+                    "a weightless species was drawn: " + mix);
+            assertTrue(mix.stream().allMatch(s -> s.percent() >= 5), mix.toString());
+            assertFalse(mix.get(0).species().equals("kobold") && mix.get(0).percent() >= 50, "a kin species led: " + mix);
+            if (mix.get(0).species().equals("graven")) gravenLeads++;
+        }
+        assertTrue(gravenLeads > 250, "the heaviest leader led only " + gravenLeads + " of 400");
+        assertTrue(Folk.weighted(1, Map.of()).isEmpty());
+        assertEquals(List.of(new Folk.Share("human", 100)), Folk.weighted(1, Map.of(ROSTER.get(0), 3)));
+    }
 }

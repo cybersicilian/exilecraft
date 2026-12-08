@@ -31,8 +31,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * ({@link TownGrowth}), and settlers come for its beds: one per bed up to its size's cap, the first ones taking the
  * trades its buildings house, each starting at a bed (Commons places one it cannot set at the town's centre). Each
  * start is founded once ({@link TownBuilds#found}). A cavern start records its mouth and site score on the town, and is
- * refused where its hall is inside another town's column (#2661). Without Commons nothing is founded and the buildings
- * stand empty.
+ * refused where its hall is inside another town's column (#2661). A cavern town also keeps its lamps for the lamp-day
+ * and is peopled from the deep species by its site's score ({@link DeepPeoples}, #2662); an Undergarden town has no
+ * mouth, its chamber carries the score. Without Commons nothing is founded and the buildings stand empty.
  */
 @EventBusSubscriber(modid = ExileCommand.MODID)
 public final class SettlementFounding {
@@ -76,21 +77,29 @@ public final class SettlementFounding {
         TownBuilds book = TownBuilds.get(level);
         if (!ModList.get().isLoaded("exile_commons") || !book.found(chunk)) return;
         List<SettlementPiece> pieces = new ArrayList<>();
-        CavernPiece mouth = null;
+        CavernPiece mouth = null, chamber = null;
+        List<BlockPos> lamps = new ArrayList<>();
         for (StructurePiece p : start.getPieces()) {
             if (p instanceof SettlementPiece sp) pieces.add(sp);
-            else if (p instanceof CavernPiece cp && cp.kind == CavernPiece.Kind.MOUTH) mouth = cp;
+            else if (p instanceof CavernPiece cp) {
+                if (cp.kind == CavernPiece.Kind.MOUTH) mouth = cp;
+                else if (cp.kind == CavernPiece.Kind.CHAMBER) chamber = cp;
+                lamps.addAll(cp.lamps());
+            }
         }
         if (pieces.isEmpty()) return;
         SettlementPiece first = pieces.get(0);
         BlockPos hall = first.middle();
         // A cavern holdout under another town's column is refused and stands empty (#2661, TownGround).
-        Optional<UUID> id = CommonsTowns.townFor(level, hall, mouth != null);
+        Optional<UUID> id = CommonsTowns.townFor(level, hall, chamber != null);
         if (id.isEmpty()) return;
         TownBuilds.Town town = book.town(id.get());
-        if (mouth != null) {
-            town.mouth = mouth.gate();
-            town.cavernSite = mouth.marks;
+        if (mouth != null) town.mouth = mouth.gate();
+        if (chamber != null) {
+            town.cavernSite = chamber.marks;
+            town.sunScale = chamber.sunScale;
+            town.lamps.addAll(lamps);
+            CommonsTowns.people(level, id.get(), DeepPeoples.weights(chamber.marks, first.settlement));
         }
         if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);
         if (town.size == null || first.settlement.ordinal() > town.size.ordinal()) town.size = first.settlement;   // the road tree (#2699)

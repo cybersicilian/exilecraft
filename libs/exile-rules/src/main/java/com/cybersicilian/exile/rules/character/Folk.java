@@ -85,6 +85,55 @@ public final class Folk {
         return List.copyOf(out);
     }
 
+    /**
+     * The folk of a place drawn to it by what stands there (a cavern town's deep peoples by its site, #2662): each
+     * species weighted (0 or less: never), a lead drawn by weight among those with no kin faction holding 50 to 70
+     * percent, and one to three others drawn by weight without repeats sharing the rest, each at least 5. Empty when no
+     * species has weight; one with weight leads it alone. The same seed and weights always give the same mix.
+     */
+    public static List<Share> weighted(long seed, Map<Species, Integer> weights) {
+        List<Species> pool = new ArrayList<>(weights.keySet().stream().filter(s -> weights.get(s) > 0).toList());
+        if (pool.isEmpty()) return List.of();
+        pool.sort(Comparator.comparing(Species::id));
+        SplittableRandom rng = new SplittableRandom(seed);
+        List<Species> leaders = pool.stream().filter(s -> !s.hasKin()).toList();
+        Species lead = draw(rng, leaders.isEmpty() ? pool : leaders, weights);
+        pool.remove(lead);
+        int leadShare = 50 + 5 * rng.nextInt(5);
+        int roll = rng.nextInt(6), others = Math.min(pool.size(), roll < 3 ? 1 : roll < 5 ? 2 : 3);
+        List<Share> out = new ArrayList<>();
+        out.add(new Share(lead.id(), others == 0 ? 100 : leadShare));
+        int rest = 100 - leadShare, left = rest, total = 0;
+        List<Species> picked = new ArrayList<>();
+        for (int i = 0; i < others; i++) {
+            Species s = draw(rng, pool, weights);
+            pool.remove(s);
+            picked.add(s);
+            total += weights.get(s);
+        }
+        for (int i = 0; i < others; i++) {
+            Species s = picked.get(i);
+            int after = others - 1 - i;
+            int share = after == 0 ? left : Math.max(5, Math.round(rest * weights.get(s) / (float) total / 5f) * 5);
+            share = Math.min(share, left - 5 * after);
+            out.add(new Share(s.id(), share));
+            left -= share;
+        }
+        out.sort(Comparator.comparingInt(Share::percent).reversed());
+        return List.copyOf(out);
+    }
+
+    private static Species draw(SplittableRandom rng, List<Species> from, Map<Species, Integer> weights) {
+        int sum = 0;
+        for (Species s : from) sum += weights.get(s);
+        int r = rng.nextInt(sum);
+        for (Species s : from) {
+            r -= weights.get(s);
+            if (r < 0) return s;
+        }
+        return from.get(from.size() - 1);
+    }
+
     /** The share of {@code species} in a mix, in percent; 0 when it has none. */
     public static int share(List<Share> mix, String species) {
         for (Share s : mix) if (s.species().equals(species)) return s.percent();

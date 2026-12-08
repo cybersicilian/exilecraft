@@ -8432,3 +8432,31 @@ Defaults for the rest of the cavern site kind (`role/growth/CavernSite`); tune o
    swamp ruins are left out (spread 7, so nearly every site would read sheltered). Hubs read 6 chunks so a hub start
    meets its ruin about half the time instead of about a third: a start that fails leaves its 90-chunk region with no
    hub, so this is a balance call for the tour.
+
+## Undergarden cavern towns: placement, the hub's hall, peoples by site and the lamp-day (2026-12-08, agent defaults, docs/cavern-towns.md, #2662)
+
+Defaults for the Undergarden's towns; tune on the boot tour (#2697).
+
+1. **The card's counts win over "a quarter of the surface spacing".** About 20 steadings, 8 hamlets and 3 hubs on the
+   layer; a quarter of the surface grids would put thousands on its 77,000 chunks. Grids of 44, 56 and 90 chunks give
+   about 40, 25 and 10 tries, which the site's needs thin to about the counts.
+2. **The layer's roof is its own.** `cavern.ceiling`: the floor is read from y 110 down (the Undergarden runs y -64 to
+   127), not 40 under the world's surface, which there is the roof; no stair is cut, and bedrock is never cut. Walls
+   and floors are depthrock and polished depthrock.
+3. **Shelter below is the catacombs and depleted mines**, not the forgotten vestiges (every few chunks, so every site
+   would read sheltered). A hub carves its own ruin hall and counts as sheltered (`ruin_hall`) until the Artificer
+   delve-ruins exist (#43); then the hall sits on one and `ruin_hall` goes.
+4. **The hall is Thanok's shape at a tenth.** Superellipsoid, squareness 3, radius 72, 8 blocks of straight wall and a
+   36-block dome, edge 6 with a crag noise of 0.6: open 116 to 122 across and 36 to 40 high over a flat floor across
+   seeds. Restated in Exile Command (`HubHollow`), since Command does not depend on Wilderness; a third user moves
+   `HollowShape` to a shared library.
+5. **Heat is a draw, not a need.** Lava by the floor marks the site (`Score.HEAT`) for the Runehands and kobolds and
+   sites nothing on its own.
+6. **Weights: 1 each, +4 for a people's draw.** Runehands heat, Formici a crossing, Myconi water, Lithari a ruin;
+   kobolds +2 with heat and never lead (a faction's race, as `Folk.mix` already rules); Skritchi 2, +1 a hamlet, +3 a
+   hub; Myconi 0 where it is hot and dry. The mix is drawn once at founding (`Folk.weighted`), so overworld holdouts are
+   peopled the same way.
+7. **Lamps are light blocks the town turns.** Level 5 at night to 15 at noon on vanilla's daylight curve over the local
+   surface sun, every 5 seconds in loaded chunks; on a deepslate post at the chamber's edge, on a chain under a hub's
+   roof every 16 blocks. A visible lamp fixture, a lamplighter acting it out and schedules on the lamp-day are #2758.
+8. **Split out:** the hub's chain lift (#2757), the cavern kit (#2759).

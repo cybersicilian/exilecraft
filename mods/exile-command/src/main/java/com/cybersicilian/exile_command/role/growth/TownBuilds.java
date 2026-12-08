@@ -83,6 +83,9 @@ public final class TownBuilds extends SavedData {
         /** A cavern town's mouth, where its paths end, and its site's score ({@link CavernSite.Score#marks}); #2661. */
         @Nullable public BlockPos mouth;
         public int cavernSite;
+        /** A cavern town's lamps (their light blocks) and how many surface blocks one here stands under; #2662, {@link LampDay}. */
+        public final List<BlockPos> lamps = new ArrayList<>();
+        public int sunScale = 1;
         public final VillageGrowth.State growth = new VillageGrowth.State();
         public final Map<String, Site> sites = new LinkedHashMap<>();
         public final Map<String, Work> works = new LinkedHashMap<>();
@@ -166,6 +169,10 @@ public final class TownBuilds extends SavedData {
             if (t.size != null) c.putString("size", t.size.getSerializedName());
             if (t.mouth != null) c.putLong("mouth", t.mouth.asLong());
             if (t.cavernSite != 0) c.putInt("cavern_site", t.cavernSite);
+            if (!t.lamps.isEmpty()) {
+                c.put("lamps", new LongArrayTag(t.lamps.stream().mapToLong(BlockPos::asLong).toArray()));
+                c.putInt("sun_scale", t.sunScale);
+            }
             c.putInt("next", t.nextId);
             c.put("growth", saveGrowth(t.growth));
             ListTag sites = new ListTag();
@@ -208,9 +215,12 @@ public final class TownBuilds extends SavedData {
             CompoundTag c = (CompoundTag) tt;
             Town t = b.town(c.getUUID("id"));
             if (c.contains("layout")) t.layout = ResourceLocation.tryParse(c.getString("layout"));
-            if (c.contains("size")) t.size = Settlements.Size.CODEC.byName(c.getString("size"), null);
+            // Codec<Size> has no byName (it is typed as a plain Codec): match the serialized name (fixes #2699's load line).
+            for (Settlements.Size sz : Settlements.Size.values()) if (sz.getSerializedName().equals(c.getString("size"))) t.size = sz;
             if (c.contains("mouth")) t.mouth = BlockPos.of(c.getLong("mouth"));
             t.cavernSite = c.getInt("cavern_site");
+            for (long l : c.getLongArray("lamps")) t.lamps.add(BlockPos.of(l));
+            t.sunScale = Math.max(1, c.getInt("sun_scale"));
             t.nextId = c.getInt("next");
             loadGrowth(t.growth, c.getCompound("growth"));
             for (Tag st : c.getList("sites", Tag.TAG_COMPOUND)) {

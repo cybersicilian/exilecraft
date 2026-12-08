@@ -678,7 +678,10 @@ overworld cavern hubs (the Undergarden's are #2662). The site is scored (`Cavern
 (three passages meeting or a spannable chasm) and shelter (a mineshaft, ancient city, trial chamber or cave ruin near),
 one for a steading, two for a hamlet, on the best of five cave floors round the placement point; a start within 6
 chunks of another settlement set is dropped, and at founding a cavern hall in a standing town's column is refused.
-Paths to a cavern town end at its mouth (`RoadWorks.gate`). The deep peoples by site are #2662.
+Paths to a cavern town end at its mouth (`RoadWorks.gate`). The Undergarden's towns (#2662, 2026-12-08): steadings,
+hamlets and hubs on their own sets under the layer's roof (`cavern.ceiling`, no stair), a hub carving a ~120-block
+hall (`HubHollow`), each peopled from the deep species by its site (`DeepPeoples`) and lit by lamps the local sun
+turns up and down (`LampDay`); docs/cavern-towns.md § Undergarden towns as built.
 
 ### Settlement pattern
 

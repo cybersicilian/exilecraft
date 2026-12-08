@@ -2,7 +2,7 @@
 
 Ian, 2026-12-07: "let's also maybe have underground / cavern cities too?" Then, by card, the four calls below.
 
-Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts). Built, uncompiled (2026-12-08, #2661): the site scoring, the column refusal and the paths ending at the mouth (`role/growth/CavernSite`, § The site below). The deep peoples by site are #2662's; the map and Ledger marks at the mouth are [#2753](https://github.com/cybersicilian/exilecraft/issues/2753). Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
+Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts). Built, uncompiled (2026-12-08, #2661): the site scoring, the column refusal and the paths ending at the mouth (`role/growth/CavernSite`, § The site below). Built, uncompiled (2026-12-08, #2662): the Undergarden's towns, the hub's hall, the deep peoples by site and the lamp-day's lamps (§ Undergarden towns as built below). Left: the hub's chain lift [#2757](https://github.com/cybersicilian/exilecraft/issues/2757), the lamplighter and schedules on the lamp-day [#2758](https://github.com/cybersicilian/exilecraft/issues/2758), the cavern kit [#2759](https://github.com/cybersicilian/exilecraft/issues/2759), the Artificer delve-ruins ([#43](https://github.com/cybersicilian/exilecraft/issues/43)); the map and Ledger marks at the mouth are [#2753](https://github.com/cybersicilian/exilecraft/issues/2753). Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
 overworld holdouts), [#2662](https://github.com/cybersicilian/exilecraft/issues/2662) (the Undergarden's towns),
 [#2663](https://github.com/cybersicilian/exilecraft/issues/2663) (the delve trade and the route-sellers).
 
@@ -71,6 +71,34 @@ all three). A cavern site scores the same three, read underground:
 
 The overworld gets holdouts only: the deep is for passing through there, and the hubs are below. The counts are a
 first guess, tuned like the surface ones.
+
+### Undergarden towns as built (2026-12-08, #2662)
+
+- **Placement.** `settlement_undergarden_{steading,hamlet,hub}` on `exile_wilderness:globe_spread` sets for
+  `undergarden:undergarden` (grids of 44, 56 and 90 chunks: about 40, 25 and 10 tries on the layer's 77,000 chunks,
+  which the site's needs bring to about 20, 8 and 3). The card's counts win over "a quarter of the surface spacing",
+  which would put thousands below. Each keeps clear only of the Undergarden's own settlement sets.
+- **Under a roof of its own.** The `cavern` block's `ceiling` reads the floor from `max_floor` (110; the layer runs y
+  -64 to 127) down, not 40 under the world's surface, which there is the layer's roof; no stair is cut, the town is
+  reached as the Undergarden is. Walls and floor are depthrock and polished depthrock (`wall`, `paving`). Bedrock is
+  never cut, so the roof stays whole.
+- **Shelter.** The Undergarden's catacombs and depleted mines (its forgotten vestiges stand every few chunks, too thick
+  to mean anything). A hub carves its own ruin hall (`ruin_hall`), so it counts as sheltered until the Artificer
+  delve-ruins exist (#43).
+- **The hub's hall.** `HubHollow`: Thanok's `exile_wilderness:hollow` shape at a tenth of its size, a superellipsoid
+  (squareness 3) with 8 blocks of straight wall, open about 120 across and 36 to 40 high over a flat floor, its walls
+  broken by a crag noise; the buildings' chamber stands inside it. Its great lamps hang on chains from the roof every
+  16 blocks.
+- **The deep peoples.** The site's score now also marks **heat** (lava from 6 under to 2 over the floor, at the spot or
+  on the ring; a draw, not a need). `DeepPeoples.weights` gives each of the six species 1, plus 4 for its draw
+  (Runehands heat, Formici a crossing, Myconi water, Lithari a ruin), kobolds +2 with heat, Skritchi 2 plus 1 for a
+  hamlet and 3 for a hub, Myconi none where it is hot and dry. The town's mix is drawn from those weights
+  (`Folk.weighted`: a lead without a faction of 50 to 70%, one to three others), at founding, before its settlers
+  come; overworld holdouts are peopled the same way.
+- **The lamp-day.** Every lamp is a light block (on a post at the chamber's edge, on a chain under the hall's roof);
+  `LampDay` sets it from 5 at night to 15 at noon on vanilla's daylight curve over the local surface sun (`LocalSky`;
+  `sun_scale` 4 in the Undergarden, so a town at (x, z) has the sun over (4x, 4z)). A lamp a player took or built over
+  is left alone.
 
 ## The deep peoples
 

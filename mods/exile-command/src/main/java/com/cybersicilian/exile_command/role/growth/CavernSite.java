@@ -14,6 +14,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -54,22 +55,44 @@ public final class CavernSite {
 
     /**
      * A cavern structure's site settings: the floor band, the settlement sets it keeps clear of and how far, and the
-     * delve-ruin sets that shelter it. Defaults are the overworld's deepslate band (#2662 sets the Undergarden's).
+     * delve-ruin sets that shelter it. Defaults are the overworld's deepslate band. A layer with a roof of its own (the
+     * Undergarden, #2662) sets {@code ceiling}: the floor is read down from {@code max_floor} as it stands, not
+     * {@link CavernPiece#ROOF} under the world's surface (which there is the layer's roof), and no stair is cut up to it;
+     * the town is reached the way the layer is. {@code sun_scale} is how many surface blocks one block here stands under
+     * (the Undergarden 4), for the lamp-day's local sun ({@link LampDay}). {@code ruin_hall}: a hub carves its own
+     * delve-ruin hall ({@link CavernPiece.Kind#HALL}), so it counts as sheltered where no ruin set is placed yet.
+     * {@code wall} and {@code paving} are the layer's own rock for the sealed walls and the floor.
      */
-    public record Settings(int minFloor, int maxFloor, List<ResourceLocation> clearOf, int clearChunks, List<ResourceLocation> shelterFrom) {
-        public static final Settings DEFAULT = new Settings(CavernPiece.LOWEST, CavernPiece.HIGHEST, List.of(), 6, List.of());
+    public record Settings(int minFloor, int maxFloor, List<ResourceLocation> clearOf, int clearChunks, List<ResourceLocation> shelterFrom,
+                           boolean ceiling, int sunScale, boolean ruinHall, BlockState wall, BlockState paving) {
+        public static final Settings DEFAULT = new Settings(CavernPiece.LOWEST, CavernPiece.HIGHEST, List.of(), 6, List.of(),
+                false, 1, false, DEFAULT_WALL, DEFAULT_PAVING);
         public static final Codec<Settings> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.INT.optionalFieldOf("min_floor", CavernPiece.LOWEST).forGetter(Settings::minFloor),
                 Codec.INT.optionalFieldOf("max_floor", CavernPiece.HIGHEST).forGetter(Settings::maxFloor),
                 ResourceLocation.CODEC.listOf().optionalFieldOf("clear_of", List.of()).forGetter(Settings::clearOf),
                 Codec.INT.optionalFieldOf("clear_chunks", 6).forGetter(Settings::clearChunks),
-                ResourceLocation.CODEC.listOf().optionalFieldOf("shelter_from", List.of()).forGetter(Settings::shelterFrom)
+                ResourceLocation.CODEC.listOf().optionalFieldOf("shelter_from", List.of()).forGetter(Settings::shelterFrom),
+                Codec.BOOL.optionalFieldOf("ceiling", false).forGetter(Settings::ceiling),
+                Codec.intRange(1, 16).optionalFieldOf("sun_scale", 1).forGetter(Settings::sunScale),
+                Codec.BOOL.optionalFieldOf("ruin_hall", false).forGetter(Settings::ruinHall),
+                BlockState.CODEC.optionalFieldOf("wall", DEFAULT_WALL).forGetter(Settings::wall),
+                BlockState.CODEC.optionalFieldOf("paving", DEFAULT_PAVING).forGetter(Settings::paving)
         ).apply(i, Settings::new));
     }
 
-    /** Which needs a site meets. {@link #marks} packs them for the town's book (#2662 weighs the deep peoples by them). */
-    public record Score(boolean water, boolean crossing, boolean shelter) {
-        public static final int WATER = 1, CROSSING = 2, SHELTER = 4;
+    static final BlockState DEFAULT_WALL = Blocks.DEEPSLATE.defaultBlockState(), DEFAULT_PAVING = Blocks.COBBLED_DEEPSLATE.defaultBlockState();
+
+    /**
+     * Which needs a site meets, and whether lava or magma lies near its floor ({@code heat}: not a need, a draw for the
+     * Runehands and kobolds, #2662). {@link #marks} packs them for the town's book; {@link DeepPeoples} weighs by them.
+     */
+    public record Score(boolean water, boolean crossing, boolean shelter, boolean heat) {
+        public static final int WATER = 1, CROSSING = 2, SHELTER = 4, HEAT = 8;
+
+        public Score(boolean water, boolean crossing, boolean shelter) {
+            this(water, crossing, shelter, false);
+        }
 
         int count() {
             return (water ? 1 : 0) + (crossing ? 1 : 0) + (shelter ? 1 : 0);
@@ -80,7 +103,7 @@ public final class CavernSite {
         }
 
         public int marks() {
-            return (water ? WATER : 0) | (crossing ? CROSSING : 0) | (shelter ? SHELTER : 0);
+            return (water ? WATER : 0) | (crossing ? CROSSING : 0) | (shelter ? SHELTER : 0) | (heat ? HEAT : 0);
         }
     }
 
@@ -99,7 +122,10 @@ public final class CavernSite {
         };
     }
 
-    /** The chamber a size widens its cave to at least, across (0: the cave as the buildings need it). Hubs are #2662's. */
+    /**
+     * The chamber a size widens its cave to at least, across (0: the cave as the buildings need it). A hub's is no box:
+     * it carves its hall by {@link HubHollow} (#2662), about {@link HubHollow#ACROSS} across.
+     */
     static int span(Settlements.Size size) {
         return size == Settlements.Size.HAMLET ? 40 : 0;
     }
@@ -132,18 +158,20 @@ public final class CavernSite {
         int[] spokes = new int[SPOKES];
         boolean water = wet(rock, x, floor, z) || wet(rock, x + RING / 2, floor, z) || wet(rock, x - RING / 2, floor, z)
                 || wet(rock, x, floor, z + RING / 2) || wet(rock, x, floor, z - RING / 2);
+        boolean heat = hot(rock, x, floor, z);
         boolean chasm = false;
         for (int i = 0; i < SPOKES; i++) {
             double a = 2 * Math.PI * i / SPOKES, cos = Math.cos(a), sin = Math.sin(a);
             int px = x + (int) Math.round(cos * RING), pz = z + (int) Math.round(sin * RING);
             spokes[i] = spoke(rock, px, floor, pz);
             water |= wet(rock, px, floor, pz);
+            heat |= hot(rock, px, floor, pz);
             if (spokes[i] == DROP) {
                 int fx = x + (int) Math.round(cos * RING * 2), fz = z + (int) Math.round(sin * RING * 2);
                 chasm |= spoke(rock, fx, floor, fz) == 1;
             }
         }
-        return new Score(water, chasm || passages(spokes) >= PASSAGES, shelter);
+        return new Score(water, chasm || passages(spokes) >= PASSAGES, shelter, heat);
     }
 
     /** What a spoke finds near the floor's height: 1, a floor to walk on; {@link #DROP}, a fall; 0, rock. */
@@ -170,6 +198,12 @@ public final class CavernSite {
 
     static boolean wet(Rock rock, int x, int floor, int z) {
         for (int y = floor - WATER_BELOW; y <= floor + WATER_ABOVE; y++) if (rock.at(x, y, z) == Cell.WATER) return true;
+        return false;
+    }
+
+    /** Lava from {@link #WATER_BELOW} under to the floor's height at a spot: the heat the Runehands settle by (#2662). */
+    static boolean hot(Rock rock, int x, int floor, int z) {
+        for (int y = floor - WATER_BELOW; y <= floor + 2; y++) if (rock.at(x, y, z) == Cell.LAVA) return true;
         return false;
     }
 
