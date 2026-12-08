@@ -189,6 +189,32 @@ class Map(unittest.TestCase):
         self.assertEqual((None, {}, None), bm.convert("millenaire:mock_marker", {"type": "preserve_ground"}))
 
 
+class WorkSpots(unittest.TestCase):
+    """trades.json `work_spots` re-marks a boxed-in work spot (#2754), and the converted plans carry it."""
+
+    def test_moves_the_first_work_point_or_adds_one(self):
+        pts = [{"kind": "door", "pos": [0, 1, 0]}, {"kind": "work", "pos": [5, 1, 5]}, {"kind": "work", "pos": [6, 1, 6]}]
+        got = plans.work_spot(pts, [2, 1, 3])
+        self.assertEqual([[0, 1, 0], [2, 1, 3], [6, 1, 6]], [p["pos"] for p in got])
+        self.assertEqual([5, 1, 5], pts[1]["pos"])  # the input is left as it was
+        self.assertEqual({"kind": "work", "pos": [1, 1, 1]}, plans.work_spot(pts[:1], [1, 1, 1])[0])
+        self.assertIs(pts, plans.work_spot(pts, None))
+
+    def test_converted_plans_carry_the_table(self):
+        root = HERE.parent.parent / "datapacks/exile-world/data/exile_command/command_blueprints"
+        for key, pos in json.loads((HERE / "trades.json").read_text())["work_spots"].items():
+            if key.startswith("_"):
+                continue
+            style, building, vs = key.split("/")
+            variant, stage = vs.rsplit("_", 1)
+            f = root / style / f"{building}.json"
+            if not f.exists():
+                continue
+            v = next(v for v in json.loads(f.read_text())["variants"] if v["variant"] == variant)
+            st = next(s for s in v["stages"] if s["stage"] == int(stage))
+            self.assertEqual(pos, next(p["pos"] for p in st["points"] if p["kind"] == "work"), key)
+
+
 class Orientation(unittest.TestCase):
     """His orientation codes read as 0 north, 1 east, 2 south, 3 west (role/growth/Sites.facing; #2519): in the
     converted plans, the door point (his path start) lies most often on the side each code names."""

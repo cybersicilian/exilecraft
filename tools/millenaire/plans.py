@@ -146,6 +146,20 @@ def whole_beds(placed: list) -> list:
     return out
 
 
+def work_spot(points: list[dict], pos: list[int] | None) -> list[dict]:
+    """A stage's points with its work spot re-marked at `pos` (trades.json `work_spots`, #2754): the first `work` point
+    moves there, or one is put first when the stage has none. A spot his marker boxes in leaves no room for the trade's
+    fitting (role/growth/Fittings: a station and two crates by the spot), so we mark one on open floor."""
+    if pos is None:
+        return points
+    out = [dict(p) for p in points]
+    for p in out:
+        if p["kind"] == "work":
+            p["pos"] = list(pos)
+            return out
+    return [{"kind": "work", "pos": list(pos)}] + out
+
+
 def stage_act(placed: list, acts, report: Report) -> int:
     """The act a stage's blocks need: the latest ledger act among them (an id no row covers counts as Act 0 and is
     reported, as is one the ledger cuts, hides or merges)."""
@@ -191,6 +205,7 @@ def convert_building(path: Path, style: str, ns: str, out: Path, blocks: BlockMa
                 report.missing_stages.append(f"{style}/{building}/{name}_{n}")
                 break  # a stage past a missing one could never be reached
             size, placed, points, beds = convert_stage(nbt, blocks, report)
+            points = work_spot(points, trades.get("work_spots", {}).get(f"{style}/{building}/{name}_{n}"))
             rel = f"blueprints/{style}/{building}/{name}_{n}"
             nbt_write.write_template(out / "data" / ns / "structure" / f"{rel}.nbt", size, placed)
             stage = {"stage": n}

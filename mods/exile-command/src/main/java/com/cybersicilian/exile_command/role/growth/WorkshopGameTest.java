@@ -19,6 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -36,7 +37,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * where growth places it ({@link Sites#find}), wholly inside the painted quarter; the town's builders raise it, fittings
  * and all, from the barrels; the in crate is chalked with iron; a hauler stocks it from the stores; and a smith takes the
  * vise as their own trade's station and does real work there ({@code TradeStations}). Runs in its own batch: the smithy
- * stands past the field template.
+ * stands past the field template. The cook's kitchen (#2754) goes the same way: its prep table is chalked for wheat in
+ * and bread out, and the cook works it.
  */
 @GameTestHolder(ExileCommand.MODID)
 @PrefixGameTestTemplate(false)
@@ -44,25 +46,44 @@ public final class WorkshopGameTest {
     /** The quarter's corner, east of the hall's clearing. */
     private static final int X0 = 14, Z0 = 0;
     private static final int BUILDERS = 6;
-    private static final String SMITH = "smith";
+    private static final String SMITH = "smith", COOK = "cook";
 
     private WorkshopGameTest() {
     }
 
-    /** A workshop blueprint's variant housing the smith whose first stage takes a fitting, and its plan. */
-    private record Smithy(Blueprint blueprint, Blueprint.Variant variant, Blueprint.Stage stage, Fittings.Plan plan) {
+    /** A workshop blueprint's variant housing a trade whose first stage takes a fitting, and its plan. */
+    private record Shop(Blueprint blueprint, Blueprint.Variant variant, Blueprint.Stage stage, Fittings.Plan plan) {
     }
 
     @GameTest(template = "field", timeoutTicks = 14000, batch = "growth_workshop")
     public static void aTownLackingASmithyRaisesOneInItsWorkshopQuarterAndASmithWorksIt(GameTestHelper h) {
+        raiseAndWork(h, SMITH, "smithing", Items.IRON_INGOT, 12);
+    }
+
+    /**
+     * The cook's kitchen (#2754): the converted kitchen whose work spot has room (the Seljuk kitchen, re-marked on open
+     * floor) is raised with its prep table and both crates, the in crate chalked for wheat and the out crate for bread
+     * (#2749), and the cook does real work at the prep table.
+     */
+    @GameTest(template = "field", timeoutTicks = 16000, batch = "growth_workshop")
+    public static void aTownLackingAKitchenRaisesOneFittedWithAPrepTableAndACookWorksIt(GameTestHelper h) {
+        raiseAndWork(h, COOK, "cooking", Items.WHEAT, 16);
+    }
+
+    /**
+     * A town lacking a workshop for {@code trade} raises the smallest one (at most {@code max} a side) that takes a fitting,
+     * with {@code goods} in its stores; the station of {@code skill} stands by the work spot, its crates are chalked, and a
+     * tradesperson holds it and does real work there.
+     */
+    private static void raiseAndWork(GameTestHelper h, String trade, String skill, Item goods, int max) {
         ServerLevel level = h.getLevel();
-        Optional<Smithy> found = smithy(level);
+        Optional<Shop> found = shop(level, trade, max);
         if (found.isEmpty()) {
-            h.fail("no converted workshop housing the smith whose first stage loads and takes a fitting");
+            h.fail("no converted workshop housing the " + trade + " whose first stage loads and takes a fitting");
             return;
         }
-        Smithy smithy = found.get();
-        int side = 2 * Math.max(smithy.stage().size().getX(), smithy.stage().size().getZ()) + 4;
+        Shop shop = found.get();
+        int side = 2 * Math.max(shop.stage().size().getX(), shop.stage().size().getZ()) + 4;
 
         // Flat ground: dirt over stone, open at y 2, from the hall to past the quarter.
         for (int x = 0; x <= X0 + side + 2; x++) {
@@ -72,7 +93,7 @@ public final class WorkshopGameTest {
             }
         }
 
-        // The town: no smithy yet; a workshop quarter painted east of the hall.
+        // The town: no such workshop yet; a workshop quarter painted east of the hall.
         BlockPos hall = h.absolutePos(new BlockPos(6, 1, 6));
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, hall, "Anvilford");
         UUID id = town.settlement.id;
@@ -85,61 +106,65 @@ public final class WorkshopGameTest {
         }
         TownBuilds book = TownBuilds.get(level);
         TownBuilds.Town t = book.town(id);
-        boolean hasSmithy = t.sites.values().stream().anyMatch(s -> Blueprints.INSTANCE.get(s.blueprint)
-                .filter(bp -> bp.trades().contains(SMITH)).isPresent());
-        if (hasSmithy) {
-            h.fail("a fresh town should have no smithy");
+        boolean hasShop = t.sites.values().stream().anyMatch(s -> Blueprints.INSTANCE.get(s.blueprint)
+                .filter(bp -> bp.trades().contains(trade)).isPresent());
+        if (hasShop) {
+            h.fail("a fresh town should have no workshop for the " + trade);
             return;
         }
-        if (!smithy.blueprint().growth(smithy.variant(), smithy.stage()).trades().contains(SMITH)) {
-            h.fail("the smithy's stage should house the smith, so a town short of smith's goods weighs it up");
+        if (!shop.blueprint().growth(shop.variant(), shop.stage()).trades().contains(trade)) {
+            h.fail("the workshop's stage should house the " + trade + ", so a town short of their goods weighs it up");
             return;
         }
 
         // Placed as growth places it: wholly inside the quarter.
         CommonsTowns.View view = CommonsTowns.in(level).stream().filter(v -> v.id().equals(id)).findFirst().orElseThrow();
-        t.growth.noProjectsUntil = Long.MAX_VALUE;   // the test starts the smithy; growth chooses nothing else
-        Optional<Sites.Placement> at = Sites.find(level, view, smithy.blueprint(), smithy.variant(), t.sites.values());
+        t.growth.noProjectsUntil = Long.MAX_VALUE;   // the test starts the workshop; growth chooses nothing else
+        Optional<Sites.Placement> at = Sites.find(level, view, shop.blueprint(), shop.variant(), t.sites.values());
         if (at.isEmpty()) {
-            h.fail("no lot for the smithy in the workshop quarter");
+            h.fail("no lot for the workshop in the workshop quarter");
             return;
         }
-        TownBuilds.Site site = book.start(t, smithy.blueprint().id(), smithy.variant().name(), at.get().origin(), at.get().rotation());
+        TownBuilds.Site site = book.start(t, shop.blueprint().id(), shop.variant().name(), at.get().origin(), at.get().rotation());
         Sites.Rect lot = Sites.rect(site).orElseThrow();
         for (int x = lot.x0(); x < lot.x1(); x++) {
             for (int z = lot.z0(); z < lot.z1(); z++) {
                 if (town.districts.at(x, z).stream().noneMatch(d -> d.kind == DistrictKind.WORKSHOP)) {
-                    h.fail("the smithy stands outside the workshop quarter at " + x + ", " + z);
+                    h.fail("the workshop stands outside the workshop quarter at " + x + ", " + z);
                     return;
                 }
             }
         }
 
-        // The stores (the smithy, its fittings, and iron), the builders, and a hauler to stock the smith's in crate.
+        // The stores (the workshop, its fittings, and the trade's goods), the builders, and a hauler to stock the in crate.
         List<ItemStack> stock = new ArrayList<>();
-        smithy.plan().steps().cost().forEach((item, n) -> RaiseGameTest.stacks(stock, item, n + 2));
-        RaiseGameTest.stacks(stock, Items.IRON_INGOT, 64);
+        shop.plan().steps().cost().forEach((item, n) -> RaiseGameTest.stacks(stock, item, n + 2));
+        RaiseGameTest.stacks(stock, goods, 64);
         RaiseGameTest.barrels(h, stock);
         for (int i = 0; i < BUILDERS; i++) h.spawn(RoleGameTest.townsperson(), new BlockPos(8, 2, 1 + i)).setOutfit("builder");
         h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 8)).setOutfit("farmer");
 
-        Fittings.Fit fit = smithy.plan().fits().get(0);
-        TownspersonEntity[] smith = {null};
+        Fittings.Fit fit = shop.plan().fits().get(0);
+        TownspersonEntity[] worker = {null};
         h.succeedWhen(() -> {
-            if (t.works.containsKey(site.id) || !site.complete) h.fail("the smithy is still going up");
-            BlockPos station = StageSteps.place(site.origin, site.rotation, smithy.stage().size(), fit.station());
-            BlockPos in = StageSteps.place(site.origin, site.rotation, smithy.stage().size(), fit.in());
-            if (!CoreWork.stationSkill(level, station).filter("smithing"::equals).isPresent()) {
-                h.fail("the smithy should be fitted with a smithing station by its work spot at " + station);
+            if (t.works.containsKey(site.id) || !site.complete) h.fail("the workshop is still going up");
+            BlockPos station = StageSteps.place(site.origin, site.rotation, shop.stage().size(), fit.station());
+            BlockPos in = StageSteps.place(site.origin, site.rotation, shop.stage().size(), fit.in());
+            BlockPos out = StageSteps.place(site.origin, site.rotation, shop.stage().size(), fit.out());
+            if (!CoreWork.stationSkill(level, station).filter(skill::equals).isPresent()) {
+                h.fail("the workshop should be fitted with a " + skill + " station by its work spot at " + station);
             }
-            if (!WorkCrates.sample(level, in).is(fit.sample())) h.fail("the station's in crate should be chalked for " + fit.sample());
-            if (smith[0] == null) {   // the smith comes once the smithy stands, so their first look finds it
-                smith[0] = h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 6));
-                smith[0].setOutfit(SMITH);
+            if (!WorkCrates.sample(level, in).is(goods)) h.fail("the station's in crate should be chalked for " + goods);
+            fit.order().ifPresent(o -> {
+                if (!WorkCrates.sample(level, out).is(o)) h.fail("the station's out crate should be chalked with its order, " + o);
+            });
+            if (worker[0] == null) {   // the tradesperson comes once the workshop stands, so their first look finds it
+                worker[0] = h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 6));
+                worker[0].setOutfit(trade);
             }
-            if (!TradeStations.workedToday(level, town.center, SMITH)) h.fail("the smith should do real work at the smithy");
-            if (!TradeStations.holder(level, station).filter(smith[0].getUUID()::equals).isPresent()) {
-                h.fail("the smith should hold the smithy's station");
+            if (!TradeStations.workedToday(level, town.center, trade)) h.fail("the " + trade + " should do real work at the station");
+            if (!TradeStations.holder(level, station).filter(worker[0].getUUID()::equals).isPresent()) {
+                h.fail("the " + trade + " should hold the workshop's station");
             }
         });
     }
@@ -151,51 +176,67 @@ public final class WorkshopGameTest {
      */
     @GameTest(template = "field", timeoutTicks = 100, batch = "growth_workshop")
     public static void aGeneratedSmithyHasItsViseAndBothCratesAndItsInCrateChalkedForIron(GameTestHelper h) {
+        generated(h, SMITH, "smithing", Items.IRON_INGOT, 12);
+    }
+
+    /** A generated kitchen (#2754): its prep table and both crates stand by the work spot, chalked wheat in and bread out. */
+    @GameTest(template = "field", timeoutTicks = 100, batch = "growth_workshop")
+    public static void aGeneratedKitchenHasItsPrepTableAndBothCratesChalkedWheatInAndBreadOut(GameTestHelper h) {
+        generated(h, COOK, "cooking", Items.WHEAT, 16);
+    }
+
+    /** A generated workshop for {@code trade}: its {@code skill} station and both crates set, the in crate chalked for {@code sample}. */
+    private static void generated(GameTestHelper h, String trade, String skill, Item sample, int max) {
         ServerLevel level = h.getLevel();
-        Optional<Smithy> found = smithy(level);
+        Optional<Shop> found = shop(level, trade, max);
         if (found.isEmpty()) {
-            h.fail("no converted workshop housing the smith whose first stage loads and takes a fitting");
+            h.fail("no converted workshop housing the " + trade + " whose first stage loads and takes a fitting");
             return;
         }
-        Smithy smithy = found.get();
-        int side = Math.max(smithy.stage().size().getX(), smithy.stage().size().getZ()) + 2;
+        Shop shop = found.get();
+        int side = Math.max(shop.stage().size().getX(), shop.stage().size().getZ()) + 2;
         for (int x = X0 - 1; x <= X0 + side; x++) {   // flat ground open at y 2, as TownPlan lays a lot on it
             for (int z = Z0 - 1; z <= Z0 + side; z++) {
                 for (int y = -2; y <= 16; y++) h.setBlock(x, y, z, y <= 1 ? (y == 1 ? Blocks.DIRT : Blocks.STONE) : Blocks.AIR);
             }
         }
-        BlockPos origin = h.absolutePos(new BlockPos(X0, 2 + smithy.stage().ground(), Z0));
-        TownPlan.Lot lot = new TownPlan.Lot(smithy.blueprint().id(), smithy.variant().name(), smithy.stage(), origin,
+        BlockPos origin = h.absolutePos(new BlockPos(X0, 2 + shop.stage().ground(), Z0));
+        TownPlan.Lot lot = new TownPlan.Lot(shop.blueprint().id(), shop.variant().name(), shop.stage(), origin,
                 Rotation.CLOCKWISE_90, VillageGrowth.Tier.CORE);
         SettlementPiece piece = new SettlementPiece(lot, false, ExileCommand.id("test/layout"), Settlements.Size.HAMLET, false);
         piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.random,
                 piece.getBoundingBox(), new ChunkPos(origin), origin);
-        Fittings.chalk(level, smithy.blueprint(), smithy.variant(), smithy.stage(), origin, Rotation.CLOCKWISE_90);
+        Fittings.chalk(level, shop.blueprint(), shop.variant(), shop.stage(), origin, Rotation.CLOCKWISE_90);
 
-        Fittings.Fit fit = smithy.plan().fits().get(0);
-        BlockPos station = StageSteps.place(origin, Rotation.CLOCKWISE_90, smithy.stage().size(), fit.station());
-        BlockPos in = StageSteps.place(origin, Rotation.CLOCKWISE_90, smithy.stage().size(), fit.in());
-        BlockPos out = StageSteps.place(origin, Rotation.CLOCKWISE_90, smithy.stage().size(), fit.out());
-        h.assertTrue(CoreWork.stationSkill(level, station).filter("smithing"::equals).isPresent(),
-                "the generated smithy should have its smithing station (the bench vise) by its work spot at " + station);
-        h.assertTrue(CoreWork.isInCrate(level, in), "the generated smithy should have an in Work Crate at " + in);
-        h.assertTrue(CoreWork.isOutCrate(level, out), "the generated smithy should have an out Work Crate at " + out);
-        h.assertTrue(WorkCrates.sample(level, in).is(Items.IRON_INGOT), "the generated smithy's in crate should be chalked for iron");
+        Fittings.Fit fit = shop.plan().fits().get(0);
+        BlockPos station = StageSteps.place(origin, Rotation.CLOCKWISE_90, shop.stage().size(), fit.station());
+        BlockPos in = StageSteps.place(origin, Rotation.CLOCKWISE_90, shop.stage().size(), fit.in());
+        BlockPos out = StageSteps.place(origin, Rotation.CLOCKWISE_90, shop.stage().size(), fit.out());
+        h.assertTrue(CoreWork.stationSkill(level, station).filter(skill::equals).isPresent(),
+                "the generated " + trade + "'s workshop should have its " + skill + " station by its work spot at " + station);
+        h.assertTrue(CoreWork.isInCrate(level, in), "the generated workshop should have an in Work Crate at " + in);
+        h.assertTrue(CoreWork.isOutCrate(level, out), "the generated workshop should have an out Work Crate at " + out);
+        h.assertTrue(WorkCrates.sample(level, in).is(sample), "the generated workshop's in crate should be chalked for " + sample);
+        fit.order().ifPresent(o -> h.assertTrue(WorkCrates.sample(level, out).is(o),
+                "the generated workshop's out crate should be chalked with its order, " + o));
         h.succeed();
     }
 
-    /** The smallest workshop (fewest blocks in its first stage) housing the smith whose first stage takes a fitting. */
-    private static Optional<Smithy> smithy(ServerLevel level) {
-        Smithy best = null;
+    /**
+     * The smallest workshop (fewest blocks in its first stage, at most {@code max} a side) housing {@code trade} whose
+     * first stage takes a fitting.
+     */
+    private static Optional<Shop> shop(ServerLevel level, String trade, int max) {
+        Shop best = null;
         for (Blueprint bp : Blueprints.INSTANCE.all()) {
-            if (DistrictKind.of(bp.district()).orElse(DistrictKind.RESIDENTIAL) != DistrictKind.WORKSHOP || !bp.trades().contains(SMITH)) continue;
+            if (DistrictKind.of(bp.district()).orElse(DistrictKind.RESIDENTIAL) != DistrictKind.WORKSHOP || !bp.trades().contains(trade)) continue;
             for (Blueprint.Variant v : bp.variants()) {
                 Optional<Blueprint.Stage> st = v.stage(0);
-                if (st.isEmpty() || st.get().size().getX() > 12 || st.get().size().getZ() > 12) continue;
+                if (st.isEmpty() || st.get().size().getX() > max || st.get().size().getZ() > max) continue;
                 Optional<Fittings.Plan> plan = Fittings.plan(level, bp, v, st.get());
                 if (plan.isEmpty() || plan.get().fits().isEmpty()) continue;
                 if (best == null || plan.get().steps().steps().size() < best.plan().steps().steps().size()) {
-                    best = new Smithy(bp, v, st.get(), plan.get());
+                    best = new Shop(bp, v, st.get(), plan.get());
                 }
             }
         }

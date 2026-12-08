@@ -9034,3 +9034,21 @@ Agent defaults, 2026-12-08 (follow-up of #2751; docs/genomics.md § Seed packets
    bandolier is shelved; not done until asked).
 3. **The STORE step's room check stays loose.** The hub still waits with "chests full" when no bin has loose room for
    the harvest, even if a packet could take it: harvest seeds are mostly new child lines, which never fold.
+
+## Cook's prep-table spot (#2754)
+
+Agent defaults, 2026-12-08 (follow-up of #2749; `role/growth/Fittings`, `tools/millenaire/trades.json` `work_spots`).
+
+1. **The Seljuk kitchen's work spot moves to open floor, (10, 1, 13) in plan coordinates.** His marker (13, 1, 12) sits in
+   the one-block aisle between the hearth's campfires and the mud-brick counter, with room for no station and two
+   crates. At the new spot the cook stands in the kitchen's south room, west of the stall; `Fittings.place` sets the
+   prep table north of them at (10, 1, 12), the in crate at (10, 1, 11) and the out crate at (9, 1, 12), in the wide
+   arch to the west room. Kept clear: the stall (11, 1, 11), the stage-2 leisure spot (9, 1, 11), the doorway at z 8 and
+   the hearth aisle. Spots by the hearth itself were tried and refused: any fit there seals the aisle off.
+2. **The re-mark lives in the converter's table, not only in the blueprint.** `trades.json` `work_spots`
+   (`style/building/variant_stage`) is applied by `plans.work_spot` on every conversion, so a rerun of `convert.py` keeps
+   it; `test_convert.py` checks the table against the converted plans. The kitchen's blueprint JSON is edited to match
+   (the conversion needs his jar, which is never committed).
+3. **The Inuit food prep house stays without a work spot.** Its 5 by 4 room holds two fire pits, four straw beds and a
+   bed point; a prep table and two crates would stand on the bed point or block a fire pit. Its cook keeps the daily
+   figure; the Seljuk kitchen is the fitted cook's workshop.
