@@ -7977,5 +7977,19 @@
   "item.exile_core.letter_bundle.of": "Bundle: %s",
   "block.exile_core.stormbloom": "Stormbloom",
   "item.exile_core.stormbloom_bloom": "Stormbloom Bloom",
-  "exile_core.alchemy.ingredient.stormbloom": "Stormbloom"
+  "exile_core.alchemy.ingredient.stormbloom": "Stormbloom",
+  "exile_core.multiblock.evaporation_tower_4": "Evaporation Tower",
+  "exile_core.multiblock.evaporation_tower_6": "Evaporation Tower",
+  "exile_core.multiblock.evaporation_tower_8": "Evaporation Tower",
+  "exile_core.evaporation_tower.panel.gauge.brine": "Brine",
+  "exile_core.evaporation_tower.panel.gauge.heat": "Boiled off a cycle",
+  "exile_core.evaporation_tower.panel.gauge.outlet": "Outlet",
+  "exile_core.evaporation_tower.panel.unit.mb": "mB",
+  "exile_core.evaporation_tower.panel.unit.mb_cycle": "mB a cycle",
+  "exile_core.evaporation_tower.panel.why.brine": "No brine: pipe or pour it in at the inlet",
+  "exile_core.evaporation_tower.panel.why.cold": "The hearth is cold: a burner or heater under the tower",
+  "exile_core.evaporation_tower.panel.why.full": "The outlet is full",
+  "exile_core.evaporation_tower.panel.why.boiling": "Boiling %s mB a cycle up %s stages",
+  "exile_core.evaporation_tower.panel.flow.brine": "%s of %s mB of brine",
+  "exile_core.evaporation_tower.panel.flow.outlet": "%s %s"
 }

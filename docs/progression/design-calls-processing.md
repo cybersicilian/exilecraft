@@ -128,6 +128,36 @@ are recorded under § Ian's answers.
       fifth of one alternator, and even four times that rate from upgrades fits in one. 40 kJ a log buys 1.5 times
       the grid's yield and the planned products. Its 800 FE/t intake is only a cap and its 16,000 FE buffer is 40 logs.
       Kept. The cut timing stays a default until it is played.
+22. **The evaporation tower boils brine to its salt and lithium, by height and hearth heat**
+    ([#2341](https://github.com/cybersicilian/exilecraft/issues/2341), defaults applied).
+    - The products are the pack's own: a salt (`#c:dusts/salt`) for every bucket boiled off, the salt the brine mixer
+      put in, and a lithium dust (`#c:dusts/lithium`, ChemLib's) every four buckets, the mixer route's one in four
+      made certain. No new fluid: the outlet valve gives the crystals, and funnels take them. The tower takes nothing
+      but brine and heat.
+    - Pace: 25 mB a cycle (a second) for each glass stage and each heat rung at the hearth: a fire or passive heater
+      1, Create's heated 2, superheated 3, starfire 4. A 4-high tower over a kindled blaze burner boils a bucket in
+      ten seconds; an 8-high over a seething one, a bucket in under three.
+    - The hearth is kept (the real burner, heater, campfire or magma), read by Exile's heat ladder and Create's
+      burner heat, whichever is hotter. No FE of its own: the electric heater is the electric road to heat.
+    - The superheated mixer's recipe (`chemlib:mixing/lithium_from_brine`, #946) is left in. Ian's card says the
+      tower takes it over, but design call 21 in DESIGN-CALLS.md records his choice of that route, so cutting it waits
+      for his word.
+    - Brine left in the tower when it is unformed boils away.
+
+23. **The three craft tools each get one verb in a system we already have**
+    ([#2690](https://github.com/cybersicilian/exilecraft/issues/2690), defaults applied).
+    - Wire cutters: aimed at a strand of an Exile Core wire tile, they cut it out and give the wire back whole; the
+      last strand takes the tile with it, and a facade must come off first (`wiring/WireCutters`). This was the
+      wrench's sneak-click, so the wrench now only turns modes and lifts facades, and no tool keeps a sneak mode for
+      strands. Not taken: stripping insulation or cutting wire to lengths at the vise, which no product needs yet.
+    - Screwdriver: used on a machine with an upgrade slot, it unscrews the plate and gives back the drive shards or
+      the echo core (`boost/MachineBoosts.unscrew`). This replaces sneak-use with an empty hand. Shards come in at
+      Act 3, the screwdriver's act. Not taken: opening casings or the multiblock upgrade sockets, which can join the
+      same tag when they are built.
+    - Soft mallet: on the assembly bench, between seating the head and the first drive, a tap moves it one step back
+      toward straight, without driving it and without wobble (`Fitting.tap`). Once it is driven only the hammer moves
+      it. This makes a poor seat recoverable at the cost of taps. Not taken: a single tap that straightens at once, or
+      setting gears.
 
 ## Issues
 
