@@ -47,7 +47,8 @@ final class PinnedList {
         int shown = Math.min(lacking.size(), MOST), more = lacking.size() - shown;
         int cols = Math.max(goals.size(), 1), w = Math.max(cols * CELL, CELL + NUMBER) + 2 * PAD;
         int h = PAD * 2 + CELL + 3 + Math.max(1, shown) * CELL + (more > 0 ? 10 : 0);
-        int x = g.guiWidth() - w - 4, y = TOP;
+        // under the quest tracker when it shows (#2683): taken quests hold the corner
+        int x = g.guiWidth() - w - 4, y = Math.max(TOP, com.cybersicilian.exile_core.ask.client.QuestTracker.bottom() + 4);
         LedgerInk.slip(g, x, y, w, h, false);
         for (int i = 0; i < goals.size(); i++) {
             goals.get(i).draw(g, x + PAD + i * CELL, y + PAD);

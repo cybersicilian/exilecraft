@@ -8,8 +8,10 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Every quest giver's asks in one place (#2490 M4, {@link Ask}). Each system that asks things of players (Legends'
@@ -35,6 +37,21 @@ public final class Asks {
         /** {@code player} takes {@code ask} on: a promise its source may hold them to. */
         default void take(ServerPlayer player, Entity giver, Ask ask) {
         }
+
+        /**
+         * The asks {@code player} has taken on and not yet met, still standing, wherever the givers are: what the quest
+         * tracker shows (#2683). A source whose asks are never taken on returns none.
+         */
+        default Collection<Held> held(ServerPlayer player) {
+            return List.of();
+        }
+    }
+
+    /**
+     * An ask a player has taken on, as the quest tracker shows it (#2683): who asked, where to go (a town's name, or
+     * empty), the thing wanted as an icon with how many, and whether the player could hand it in now.
+     */
+    public record Held(Ask ask, Component giver, Component where, ItemStack icon, boolean ready) {
     }
 
     private static final List<Source> SOURCES = new CopyOnWriteArrayList<>();
@@ -55,6 +72,14 @@ public final class Asks {
         List<Ask> out = new ArrayList<>();
         for (Source s : SOURCES) out.addAll(s.of(player, giver));
         out.sort(Comparator.comparing(Ask::kind));
+        return out;
+    }
+
+    /** Every ask {@code player} has taken on, from every source: those ready to hand in first, then soonest due. */
+    public static List<Held> held(ServerPlayer player) {
+        List<Held> out = new ArrayList<>();
+        for (Source s : SOURCES) out.addAll(s.held(player));
+        out.sort(Comparator.comparing((Held h) -> !h.ready()).thenComparingLong(h -> h.ask().due()));
         return out;
     }
 

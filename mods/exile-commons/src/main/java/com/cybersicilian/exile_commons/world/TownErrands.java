@@ -68,10 +68,41 @@ final class TownErrands {
 
             @Override
             public void take(ServerPlayer player, Entity giver, Ask ask) {
-                errand(player, giver).filter(e -> e.ask().id().equals(ask.id()))
-                        .ifPresent(e -> Errands.get(player.server).promise(Characters.id(player), e));
+                errand(player, giver).filter(e -> e.ask().id().equals(ask.id())).ifPresent(e ->
+                        Errands.get(player.server).promise(Characters.id(player), e, giver.getName().getString()));
+            }
+
+            @Override
+            public Collection<Asks.Held> held(ServerPlayer player) {
+                return TownErrands.held(player);
             }
         });
+    }
+
+    /** The errands {@code player} promised that still stand, as the quest tracker shows them (#2683). */
+    static List<Asks.Held> held(ServerPlayer player) {
+        long today = WorldCalendar.today(player.server);
+        List<Asks.Held> out = new ArrayList<>();
+        for (Errands.Promise p : Errands.get(player.server).promises(Characters.id(player)).values()) {
+            Ask a = p.ask();
+            if (a.want().isEmpty() || a.due() < today) continue;   // saved before the tracker, or lapsed and not yet charged
+            ItemStack icon = TownShop.goods(a.want())
+                    .map(i -> new ItemStack(i, Math.max(1, Math.min(a.remaining(), i.getDefaultMaxStackSize()))))
+                    .orElse(ItemStack.EMPTY);
+            out.add(new Asks.Held(a, Component.literal(p.name()), where(player, a.town(), p.from()), icon,
+                    held(player, a.want()) >= a.remaining()));
+        }
+        return out;
+    }
+
+    /** Where an errand sends you: the town to fetch from (ERRAND), else the giver's own town; empty when unnamed. */
+    private static Component where(ServerPlayer player, UUID town, UUID from) {
+        UUID at = from != null ? from : town;
+        if (at == null) return Component.empty();
+        Optional<String> name = SettlementData.get(player.server).town(at).map(t -> t.settlement.name);
+        if (name.isEmpty() || name.get() == null) return Component.empty();
+        return from != null ? Component.translatableWithFallback("exile_commons.errand.fetch_from", "from %s", name.get())
+                : Component.literal(name.get());
     }
 
     /** The errand {@code giver} asks of {@code player} now; lapsed promises are charged first. */

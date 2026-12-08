@@ -112,12 +112,14 @@ public final class Cue {
             Words.register(r);
             Talk.register(r);
             Marks.init(r);
+            com.cybersicilian.exile_core.ask.Tracker.register(r);   // the quest tracker (#2683)
             Made.register(r);
             Tells.register(r);
         });
         Why.init(modBus);
         CueCommand.init();
         Marks.listen();
+        com.cybersicilian.exile_core.ask.Tracker.listen();
         Tells.listen();
         Dialogues.init();
     }

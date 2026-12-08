@@ -33,8 +33,19 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class Errands extends SavedData {
     static final String NAME = "exile_core_errands";
 
-    /** A promised errand: whose regard it is, the day it lapses and what lapsing costs. */
-    public record Promise(UUID giver, long due, int penalty, List<String> onFailed) {
+    /**
+     * A promised errand: the ask itself (whose regard it is, what is wanted, the day it lapses), the town it is fetched
+     * from (null when brought from anywhere), the giver's name as the player met them, and what lapsing costs. The
+     * quest tracker shows promises from this alone (#2683), so the giver need not be loaded.
+     */
+    public record Promise(Ask ask, UUID from, String name, int penalty, List<String> onFailed) {
+        public UUID giver() {
+            return ask.giver();
+        }
+
+        public long due() {
+            return ask.due();
+        }
     }
 
     private final Map<UUID, Set<String>> tags = new HashMap<>();
@@ -59,10 +70,15 @@ public final class Errands extends SavedData {
         return promised.getOrDefault(who, Map.of()).containsKey(askId);
     }
 
-    /** The player takes an errand on: it now costs regard if it lapses. */
-    public void promise(UUID who, Errand e) {
+    /** The errands {@code who} has promised and not yet met or let lapse, by ask id (some may be past due). */
+    public Map<String, Promise> promises(UUID who) {
+        return Map.copyOf(promised.getOrDefault(who, Map.of()));
+    }
+
+    /** The player takes an errand on from {@code giverName}: it now costs regard if it lapses. */
+    public void promise(UUID who, Errand e, String giverName) {
         promised.computeIfAbsent(who, k -> new HashMap<>()).put(e.ask().id(),
-                new Promise(e.ask().giver(), e.ask().due(), e.penalty(), e.onFailed()));
+                new Promise(e.ask(), e.from(), giverName, e.penalty(), e.onFailed()));
         setDirty();
     }
 
@@ -162,7 +178,12 @@ public final class Errands extends SavedData {
                 CompoundTag q = p.getCompound(id);
                 List<String> failed = new ArrayList<>();
                 for (Tag s : q.getList("failed", Tag.TAG_STRING)) failed.add(s.getAsString());
-                pm.put(id, new Promise(q.getUUID("giver"), q.getLong("due"), q.getInt("penalty"), failed));
+                // promises saved before #2683 hold only giver, due, penalty and failed: they lapse as before, untracked
+                Ask ask = new Ask(kind(q.getString("kind")), id, q.getUUID("giver"),
+                        q.hasUUID("town") ? q.getUUID("town") : null, q.getString("want"), q.getInt("amount"), 0,
+                        q.getLong("due"));
+                pm.put(id, new Promise(ask, q.hasUUID("from") ? q.getUUID("from") : null, q.getString("name"),
+                        q.getInt("penalty"), failed));
             }
             if (!pm.isEmpty()) e.promised.put(who, pm);
         }
@@ -187,12 +208,23 @@ public final class Errands extends SavedData {
                 t.putLong("due", q.due());
                 t.putInt("penalty", q.penalty());
                 t.put("failed", strings(q.onFailed()));
+                t.putString("kind", q.ask().kind().name());
+                if (q.ask().town() != null) t.putUUID("town", q.ask().town());
+                t.putString("want", q.ask().want());
+                t.putInt("amount", q.ask().amount());
+                if (q.from() != null) t.putUUID("from", q.from());
+                t.putString("name", q.name());
                 p.put(id, t);
             });
             c.put("promised", p);
             tag.put(who.toString(), c);
         }
         return tag;
+    }
+
+    private static Ask.Kind kind(String name) {
+        for (Ask.Kind k : Ask.Kind.values()) if (k.name().equals(name)) return k;
+        return Ask.Kind.DELIVERY;
     }
 
     private static ListTag strings(java.util.Collection<String> values) {
