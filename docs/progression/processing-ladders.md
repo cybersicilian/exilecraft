@@ -140,14 +140,40 @@ more of the old.
 
 | Rung | Act | Power | Setup | Verb | State |
 | --- | --- | --- | --- | --- | --- |
-| Spalling | 0 | Hand, hammer | Raw ore on a stone anvil, struck into crushed ore and gangue | Spall | [#2336](https://github.com/cybersicilian/exilecraft/issues/2336) |
-| Rocker box | 0 | Hand | Crushed ore rocked with water in a cradle at a stream; the heavy fraction stays | Wash | [#2336](https://github.com/cybersicilian/exilecraft/issues/2336) |
-| Crank stamp mill | 1 | Crank | Stamps lifted by a cam; a stack of raw ore crushed, with gravel | Crank | [#2336](https://github.com/cybersicilian/exilecraft/issues/2336) |
+| **Spalling** | 0 | Hand, hammer | Raw ore on a stone anvil, struck into crushed ore and gangue | Spall | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
+| **Rocker box** | 0 | Hand | Crushed ore rocked with water in a cradle at a stream; the heavy fraction stays | Wash | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
+| **Crank stamp mill** | 1 | Crank | Stamps lifted by a cam; a stack of raw ore crushed, with gravel | Crank | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
 | Crushing wheels, fan washing | 1-3 | Rotation | Create's own | Feed | Create |
 | Gas-wash plant | 6 (acid grade 7) | Electricity | One formed plant after Mekanism's design (no jar): ore washed with oxygen gives ×3; its Act 7 grade takes hydrochloric acid for ×4 (#2490 M10) | Wash with gas | [#2340](https://github.com/cybersicilian/exilecraft/issues/2340) (the multiblocks session builds the form step) |
 | Oritech's chain | 7 | Electricity | Oritech's pulverizer and its own chain | Feed | Oritech |
 | Dissolving plant | 9 | Electricity | Moon ores (wolframite, bauxite) dissolved and recrystallised into tungsten powder and aluminium: new metals, ×1, no multiplier. Sintering tungsten into carbide is the materials ladder's (#1080) | Dissolve | [#2343](https://github.com/cybersicilian/exilecraft/issues/2343) |
 | Flotation and electrolysis | 3-7 | Electricity | The lab's purity line, toward Act 7's purity signature (the clean room) | Refine | The materials and lab sessions' |
+
+The parts of the built dressing rungs (`exile_core` `dressing/`, #2336):
+
+- **Spalling stone** (`exile_core:spalling_stone`): five cobblestone and a flint, at the stump.
+  - A raw ore (`#c:raw_materials`) lies on the face as a `Worktop` item. Each use of any hammer
+    (`#exile_core:forming_hammers`) is one blow, and four blows break it into crushed ore and a gravel of gangue.
+    The hammer wears by one.
+  - Each ore costs 3 calories and gives 1.5 Mining XP. A townsperson works it through `SpallingStoneBlock.WORK`.
+- **Rocker box** (`exile_core:rocker_box`): five planks, a cordage and two sticks.
+  - It works only with water beside it, on any side or under it.
+  - A crushed ore (`#create:crushed_raw_materials`) is tipped into the hopper. Six bare-handed rocks leave the heavy
+    fraction behind.
+  - No tool. Each ore costs 2 calories and gives 1 Mining XP.
+- **Crank stamp mill** (`exile_core:crank_stamp_mill`): two logs, a stick, two copper ingots, a cordage and three
+  cobblestone.
+  - It is the crank sawmill's pattern: a crank, a tray, and a mortar box that takes a stack. Three turns an ore give
+    crushed ore and a gravel.
+  - Funnels feed it and empty it, and a deployer or a townsperson can turn the crank.
+- **Yields** come from Create's own recipes, read by type id (`dressing/OreDressing`), so any ore Create or an addon
+  crushes and washes dresses here too. Breaking gives the `create:crushing` recipe's guaranteed first result for
+  the raw ore; washing gives the `create:splashing` recipe's guaranteed first result. Create's chance extras stay
+  with the rotation rung.
+  - The rungs are `rules/work/Dressing`: SPALLING, ROCKER_BOX and CRANK_STAMP_MILL, all at a yield of 1/1. They differ
+    by setup.
+  - Without Create nothing dresses.
+- **Tests:** `dressing/DressingGameTest` (it skips without Create) and `DressingTest` (the rungs).
 
 ### Metal stock: plates, rods, wire, screws (the GregTech parts)
 

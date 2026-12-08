@@ -35,6 +35,7 @@
       "id": "exile_core:electric_heater",
       "required": false
     },
-    "exile_core:barbed_coping"
+    "exile_core:barbed_coping",
+    "exile_core:spalling_stone"
   ]
 }

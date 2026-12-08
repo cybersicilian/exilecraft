@@ -10656,6 +10656,21 @@
       "id": "tconstruct:zombified_piglin_wall_head",
       "act": 4,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:crank_stamp_mill",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rocker_box",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:spalling_stone",
+      "act": 0,
+      "change": "keep"
     }
   ]
 }

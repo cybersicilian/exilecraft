@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_core:block/spalling_stone"
+    },
+    "facing=east": {
+      "model": "exile_core:block/spalling_stone",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exile_core:block/spalling_stone",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exile_core:block/spalling_stone",
+      "y": 270
+    }
+  }
+}

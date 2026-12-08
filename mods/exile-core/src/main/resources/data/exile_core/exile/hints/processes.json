@@ -252,5 +252,23 @@
     "match": "formed:exile_core:greenhouse_*",
     "text": "exile_core.hint.process.greenhouse",
     "tooltip": true
+  },
+  "spalling_stone": {
+    "trigger": "look",
+    "match": "exile_core:spalling_stone",
+    "text": "exile_core.hint.process.spalling_stone",
+    "tooltip": true
+  },
+  "rocker_box": {
+    "trigger": "look",
+    "match": "exile_core:rocker_box",
+    "text": "exile_core.hint.process.rocker_box",
+    "tooltip": true
+  },
+  "crank_stamp_mill": {
+    "trigger": "look",
+    "match": "exile_core:crank_stamp_mill",
+    "text": "exile_core.hint.process.crank_stamp_mill",
+    "tooltip": true
   }
 }
