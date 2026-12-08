@@ -208,3 +208,23 @@ the chunk's flat cache, which snaps to quart corners. Not done: features still r
 vanilla's worldgen mailbox (#1317, road 1), and the other large shares were other mods' (Goety's wind shrine planner
 about 7%, Blueprint's and Lithostitched's biome-source layers about 7%).
 Measure it with #2691.
+
+**7 Dec 2026, fifth pass: resources and leftovers (not compiled, not measured).** Ian: "a resource and performance
+optimization passthrough". The machine sat at load ~290 (other tools' processes, not the game), so no build or tour
+ran. Each change below is a leftover named on an issue, with the cost it was filed against.
+
+| Change | Cost it removes | Where |
+|---|---|---|
+| Incendium's 1-tick clock folded from ~11 whole-entity scans to 4 (same work per entity, moved into helper functions) | 3.3% server thread (#2257) | `datapacks/exile-world` `incendium:clocks/main` override, `exile_world:incendium/*` |
+| Each lunar event keeps one spawn multiplier per mob category | 2.7% server: an Optional, a map lookup and a boxed Double per spawn check (#2261 item 12) | Exile Compat `LUNAR_SPAWN_MULTIPLIER_MEMO` |
+| Sable's physics block properties written once per data read, not once per level loaded | ~20 identical 0.3-0.5 s passes at world load (#2261 item 13) | Exile Compat `SABLE_BLOCK_PROPERTIES_ONCE` |
+| Client Curios lookups by a stateless predicate go through Curios' per-tick cache | every slot walked per call, several times a frame, from Goety, Botania, CelesTech (#2261 item 14, #1394) | Exile Compat `CURIOS_PREDICATE_KEY_CACHE`, `CuriosPredicateKeys` |
+| Wire bundles keep a `BlockCapabilityCache` per own face and per network end | two uncached capability lookups per transfer (#2261 item 4, first half) | exile-core `WireEnergy` |
+
+The Incendium override changes one thing: an entity summoned by a mob's init is first checked on the next tick instead
+of later in the same tick. Diff Incendium's `clocks/main.mcfunction` against ours on every Incendium update.
+
+Left, with reasons on their issues: the Quark/Zeta wrapper memo (#1394: each handler has its own wrapper function, so a
+per-function memo saves nothing; sharing wrappers across handlers needs every wrapper class checked first), Curios
+mirrors (#2261 item 1, dupe-sensitive), per-network wire versions (#2261
+item 4, second half) and the EntityTick dispatcher (#2261 item 7). Measure the pass with #1332.

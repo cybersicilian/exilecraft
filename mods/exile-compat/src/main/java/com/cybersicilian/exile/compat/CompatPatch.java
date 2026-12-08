@@ -15,6 +15,12 @@ public enum CompatPatch {
     /** Sable's physics step skipped in a dimension with nothing to simulate: the idle tick lag of #203. */
     SABLE_IDLE_PHYSICS("SableIdlePhysicsMixin", null, Mods.SABLE),
     /**
+     * Sable's physics block properties are written into the block states once per data read instead of once per level
+     * loaded, ~20 identical passes in a world of ~20 dimensions ({@code sable.BlockPropertiesOnceMixin}; fifth pass,
+     * #2261 item 13).
+     */
+    SABLE_BLOCK_PROPERTIES_ONCE("BlockPropertiesOnceMixin", null, Mods.SABLE),
+    /**
      * Create: Numismatics' machines on the pack's four coins (#507): denominations in copper, payments from the Core
      * purse, bank accounts on the Town Ledger, and none of its own coins ever made ({@code numismatics.NumismaticsBridge}).
      */
@@ -140,6 +146,11 @@ public enum CompatPatch {
      */
     LUNAR_EVENT_MEMO("LunarEventMemoMixin", null, Mods.ENHANCED_CELESTIALS),
     /**
+     * Each lunar event keeps its spawn multiplier per mob category instead of rebuilding an Optional, a map lookup and a
+     * boxed Double on every spawn check ({@code enhancedcelestials.SpawnMultiplierMemoMixin}; fifth pass, #2261 item 12).
+     */
+    LUNAR_SPAWN_MULTIPLIER_MEMO("SpawnMultiplierMemoMixin", null, Mods.ENHANCED_CELESTIALS),
+    /**
      * Wither Reincarnated's flee-the-wither goal on every pathfinding mob searches only while the level holds a wither,
      * looked for once a second ({@code witherreincarnated.AvoidWitherGateMixin}; tick pass of 4 Dec).
      */
@@ -149,6 +160,12 @@ public enum CompatPatch {
      * instead of on every call ({@code curios.ItemKeyCacheMixin}; FPS pass of 4 Dec, #1394).
      */
     CURIOS_ITEM_KEY_CACHE("ItemKeyCacheMixin", null, Mods.CURIOS),
+    /**
+     * On the client, Curios lookups by a stateless predicate (Goety, Botania, CelesTech) go through Curios' own per-tick
+     * cache under a key per predicate class instead of walking every slot per call ({@code curios.PredicateKeyCacheMixin};
+     * fifth pass, #2261 item 14).
+     */
+    CURIOS_PREDICATE_KEY_CACHE("PredicateKeyCacheMixin", null, Mods.CURIOS),
     /**
      * Steam 'n' Rails' and Brewin' and Chewin' data fixers skip structure templates, which never carry their version
      * stamps and took two extra full fixer passes each on load during worldgen ({@code datafix.*TemplateFixSkipMixin},
