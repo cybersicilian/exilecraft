@@ -57,6 +57,7 @@ public final class ChartDeep implements Verb {
         MapItemSavedData.addTargetDecoration(map, city, "+", MapDecorationTypes.RED_X);
         map.set(DataComponents.ITEM_NAME, Component.translatable("exile_frontier.verb.chart.map"));
         if (!c.player().getInventory().add(map)) c.player().drop(map, false);
+        com.cybersicilian.exile_core.hints.ExileHints.fire(c.player(), "exile_frontier:charted", "delver");   // the Act 6 tab's settle node (#2666)
         return Component.translatable("exile_frontier.verb.chart.done");
     }
 

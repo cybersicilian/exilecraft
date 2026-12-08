@@ -1527,5 +1527,15 @@
   "exile_frontier.bestiary.tidewraith.behaviour": "Circles slowly and pulls at those near it, its pull shown by drawn dust. Keep away from edges while it circles.",
   "entity.exile_frontier.mare_lurker": "Mare Lurker",
   "exile_frontier.bestiary.mare_lurker.lore": "Lies beneath the dark plains with only its breathing pores above the dust, and these are easily mistaken for small craters by anyone in a hurry. Its whole body is a mouth with opinions, and it attends to whatever stands still above it for long enough. The plains it favours are noticeably quieter than those it does not.",
-  "exile_frontier.bestiary.mare_lurker.behaviour": "Waits under the dust for anyone who stands still. The trembling ring is its warning; keep moving."
+  "exile_frontier.bestiary.mare_lurker.behaviour": "Waits under the dust for anyone who stands still. The trembling ring is its warning; keep moving.",
+  "exile_frontier.adv.warden.rich_ground": "How much is down there",
+  "exile_frontier.adv.warden.rich_ground.desc": "Until now the scanner only told me what lay under each chunk. With a miner's eye behind it, it shows how much, and where the deposit sits.",
+  "betteradvancements.criterion.exile_frontier:warden/rich_ground.c0": "Hold resource scanner",
+  "betteradvancements.criterion.exile_frontier:warden/rich_ground.c1": "Mining level 45",
+  "exile_frontier.adv.warden.delver_home": "The Delver's charts",
+  "exile_frontier.adv.warden.delver_home.desc": "The man they kept bound in the city walked out once the Warden fell. He has a room in a town now, and for coin he draws me the way to the next city.",
+  "betteradvancements.criterion.exile_frontier:warden/delver_home.c0": "Buy a chart from the Delver",
+  "exile_frontier.adv.warden.listening_shelf": "A shelf that listens",
+  "exile_frontier.adv.warden.listening_shelf.desc": "Echo shards remember sound. Set in a shelf, they hear which chest within thirty-two blocks holds what I ask for, and each one clicks back.",
+  "betteradvancements.criterion.exile_frontier:warden/listening_shelf.c0": "Hold listening shelf"
 }

@@ -318,6 +318,35 @@
         "core_sample"
       ]
     },
+    "delver_home": {
+      "pillar": "settle",
+      "parent": "warden_falls",
+      "required": false,
+      "icon": "minecraft:filled_map",
+      "title": "The Delver's charts",
+      "description": "The man they kept bound in the city walked out once the Warden fell. He has a room in a town now, and for coin he draws me the way to the next city.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:charted",
+          "say": "Buy a chart from the Delver"
+        }
+      ]
+    },
+    "listening_shelf": {
+      "pillar": "store",
+      "parent": "echo_shards",
+      "required": false,
+      "icon": "exile_core:listening_shelf",
+      "title": "A shelf that listens",
+      "description": "Echo shards remember sound. Set in a shelf, they hear which chest within thirty-two blocks holds what I ask for, and each one clicks back.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:listening_shelf"
+        }
+      ]
+    },
     "warden_falls": {
       "pillar": "fight",
       "parent": "deep_dark",
