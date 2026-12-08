@@ -1,7 +1,6 @@
 {
-  "_comment": "Placeholder (#2360): the stick until the swab is drawn (docs/sprite-style.md).",
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/stick"
+    "layer0": "exile_core:item/gene_swab"
   }
 }

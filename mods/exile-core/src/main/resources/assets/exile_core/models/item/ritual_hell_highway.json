@@ -1,4 +1,5 @@
 {
+  "_comment": "Stand-in (#2572): Ars' disintegration tablet until its own sprite is fitted (standins_04 draft).",
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "ars_nouveau:item/ritual_disintegration"

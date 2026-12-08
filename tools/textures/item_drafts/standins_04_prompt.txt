@@ -1,0 +1,8 @@
+Sent through Codex image_gen (codex exec -m gpt-6.1-sol), 2026-12-07, with docs/art/sprite-style-draft.png and standins_03_raw.png attached. A second drawing of the Highway to Hell tablet (#2572): in standins_03 its striped arrow filled the tablet and fitted to a red blob at 16 px.
+
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./standins_04.png in the current directory and stop. Do not write code to draw it.
+
+Two images are attached. The FIRST is the style guide: follow its drawing style. The SECOND is a sheet of item icons; its third icon (top row) is a ritual tablet of dark grey stone with a rounded top and one glowing crack.
+Draw ONE Minecraft-style pixel-art ITEM ICON, as if it were a 16x16 item drawn by Mojang and enlarged with hard square pixels, centred, filling about 85% of the image. Flat pure magenta #FF00FF background everywhere, no grid lines, labels, text or shadows.
+The icon: "Highway to Hell", a ritual tablet of EXACTLY the same shape, size and outline as that third icon, but its stone charred near-black. Carved on its face, one narrow glowing orange line that runs straight down the middle from near the top and ends in a small downward arrowhead near the bottom: the line two sprite pixels wide, the arrowhead five sprite pixels wide. Flat solid orange, no stripes and no dark bands inside it. Most of the tablet's face stays plain dark stone.
+A one-pixel near-black outline, light from the top left, 4 or 5 clear shades of the stone in clean clusters, no gradients, no dithering, no noise. No magenta, pink or purple in the icon.

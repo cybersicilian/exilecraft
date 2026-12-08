@@ -1181,5 +1181,18 @@
     {"exile_frontier:item/splinter_core": ["shardglass", "violet_chitin", "resonance"]},
     {"exile_frontier:item/shardglass": ["shardglass"]},
     {"exile_frontier:item/splinter_fang": ["violet_chitin", "shardglass"]}
+  ]},
+  "standins_03": {"grid": [4, 3], "cells": [
+    {"exile_genomics:item/seed_packet": ["sandstone", "linen"]},
+    {"exile_core:item/gene_swab": ["plastic", "linen", "glass"]},
+    {"exile_core:item/ritual_edge_breach": ["deepslate", "ember"]},
+    {},
+    {},
+    {"exile_frontier:item/queens_pipe": ["beeswax", "bee_chitin", "honey"]},
+    {"exile_core:item/redwood_seed": ["leather", "wood"]},
+    {"exile_core:item/mature_redwood_seed": ["leather", "wood", "foliage"]},
+    {"exile_core:item/dead_canopy_seed": ["ash", "wood"]},
+    {"exile_core:item/canopy_brown_mushroom_seed": ["leather", "linen"]},
+    {"exile_core:item/canopy_red_mushroom_seed": ["blood", "linen"]}
   ]}
 }
