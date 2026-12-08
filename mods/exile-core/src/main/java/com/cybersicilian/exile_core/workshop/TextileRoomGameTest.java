@@ -13,6 +13,22 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import com.cybersicilian.exile.rules.ProcessJob;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import java.util.List;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -21,6 +37,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * dye vat in the room pays Tailoring XP, and a vat out of the room, or a plain water cauldron in it, pays nothing. The
  * vat case needs Amendments ({@code -PwithAmendments}); without it, it logs and passes. It calls the hook
  * {@code mixin/DyeVatMixin} reaches; the mixin itself is seen working only in the pack.
+ *
+ * <p>The room as a hub (#2676): a leather pick sends the courier to hang a barked hide from the shelf on a rack in the
+ * drying yard; the rack takes the same time as one hung by hand, the board's drying chip and the rack's look-at both
+ * give its rate, and once dry the courier sets the leather on the shelf by the loom. Needs Chipped and Twilight Forest
+ * ({@code -PwithChipped -PwithTwilight}); without them it logs and passes.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -82,5 +103,74 @@ public final class TextileRoomGameTest {
         } finally {
             MockPlayers.leave(p);
         }
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void aHideTheLoomHangsDriesInTheRacksOwnTimeAndShowsItsRate(GameTestHelper h) {
+        Block rack = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("twilightforest", "oak_drying_rack"));
+        if (noLoomTable(h)) return;
+        if (rack == Blocks.AIR) {
+            ExileCore.LOGGER.info("TextileRoomGameTest: no drying rack without Twilight Forest; run with -PwithTwilight");
+            h.succeed();
+            return;
+        }
+        ServerLevel level = h.getLevel();
+        h.setBlock(LOOM, loomTable());
+        h.setBlock(LOOM.east(), Blocks.BARREL);   // the shelf by the loom
+        h.setBlock(LOOM.west(3), rack);           // the drying yard: in reach, touching nothing of the room
+        BlockPos loom = h.absolutePos(LOOM), yard = h.absolutePos(LOOM.west(3)), shelf = h.absolutePos(LOOM.east());
+        IItemHandler barrel = level.getCapability(Capabilities.ItemHandler.BLOCK, shelf, null);
+        h.assertTrue(barrel != null, "the barrel has no item handler");
+        barrel.insertItem(0, new ItemStack(CampfireRegistry.BARKED_HIDE.get()), false);
+
+        List<TextileHub.Pick> picks = TextileHub.picks(level, loom);
+        int leather = -1;
+        for (int i = 0; i < picks.size(); i++) if (picks.get(i).product().is(Items.LEATHER)) leather = i;
+        h.assertTrue(leather >= 0, "the loom offers leather from a barked hide on the shelf: " + picks);
+        CompoundTag hub = new CompoundTag();
+        h.assertTrue(TextileHub.pick(level, loom, hub, leather, null), "the pick queues a job");
+        for (int i = 0; i < 400 && DryingRacks.read(level, yard).empty(); i++) TextileHub.tick(level, loom, hub);
+        DryingRacks.Rack hung = DryingRacks.read(level, yard);
+        h.assertTrue(hung.hung().is(CampfireRegistry.BARKED_HIDE.get()), "the courier hung the hide: " + hung.hung());
+        h.assertTrue(count(barrel, CampfireRegistry.BARKED_HIDE.get()) == 0, "the hide came off the shelf");
+
+        // The same hide hung by hand on a second rack: the rack's time is the same, the recipe's own.
+        h.setBlock(LOOM.west(3).north(2), rack);
+        BlockPos byHand = h.absolutePos(LOOM.west(3).north(2));
+        ServerPlayer p = MockPlayers.join(h, "exile_tanner");
+        try {
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(CampfireRegistry.BARKED_HIDE.get()));
+            level.getBlockState(byHand).useItemOn(p.getMainHandItem(), level, p, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(byHand), Direction.UP, byHand, false));
+        } finally {
+            MockPlayers.leave(p);
+        }
+        DryingRacks.Rack hand = DryingRacks.read(level, byHand);
+        h.assertTrue(!hand.empty() && hand.total() == hung.total() && hung.total() > 0,
+                "the hub's hide takes the rack's own time: " + hung.total() + " ticks, by hand " + hand.total());
+
+        // The board's drying chip and the rack's look-at both give the rate.
+        List<MachinePanel.Job> jobs = TextileHub.jobs(level, loom, hub);
+        h.assertTrue(jobs.size() == 2, "the hub's hide and the hand's are two rows: " + jobs.size());
+        MachinePanel.Job row = jobs.stream().filter(j -> yard.equals(j.at())).findFirst().orElse(null);
+        h.assertTrue(row != null && row.chips().stream().anyMatch(c -> c.kind() == ProcessJob.Kind.WORK
+                && c.status() == ProcessJob.Status.RUNNING && c.figure().contains("×")), "the drying chip shows time left and rate");
+        Tell tell = DryingRacks.tell(level, yard);
+        h.assertTrue(tell != null && tell.figures().stream().anyMatch(f -> f.line().equals(DryingRacks.RATE_LINE)),
+                "the rack's look-at gives its rate");
+
+        // Dried (its clock run to the end), the courier takes the leather to the shelf by the loom.
+        BlockEntity be = level.getBlockEntity(yard);
+        CompoundTag tag = be.saveWithoutMetadata(level.registryAccess());
+        tag.putInt("dry_time", tag.getInt("total_dry_time"));
+        be.loadWithComponents(tag, level.registryAccess());
+        h.onEachTick(() -> TextileHub.tick(level, loom, hub));
+        h.succeedWhen(() -> h.assertTrue(count(barrel, Items.LEATHER) == 1, "the leather is on the shelf by the loom"));
+    }
+
+    private static int count(IItemHandler items, net.minecraft.world.item.Item item) {
+        int n = 0;
+        for (int i = 0; i < items.getSlots(); i++) if (items.getStackInSlot(i).is(item)) n += items.getStackInSlot(i).getCount();
+        return n;
     }
 }

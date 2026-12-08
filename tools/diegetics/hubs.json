@@ -38,9 +38,9 @@
       "issue": 2675
     },
     "textile": {
-      "host": "chipped:loom_table", "act": 1, "status": "partial",
-      "checks": { "manual": "yes", "pick": "part", "moves": "no", "timing": "yes", "stages": "no" },
-      "gap": "Drying racks are outside the room; hides are carried by hand from rack to loom; drying speed is never shown.",
+      "host": "chipped:loom_table", "act": 1, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar in code (#2676, not compiled or played): the loom table picks leather, rawhide or a rug from the room's shelves; the courier barks a raw hide at the loom by the hand's recipe, hangs it on a drying rack within 6 blocks through the rack's own handler (the rack's own time and rate), takes it down dry and sets it on the shelf by the loom; every hide, the hub's and the hand's, is a row on the Jobs band with time left and drying rate, and the rack's look-at shows the rate.",
       "issue": 2676
     },
     "greenhouse": {

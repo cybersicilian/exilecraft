@@ -78,8 +78,8 @@ moving items with `Courier`. Batches saved before the core load at their work st
 | Cellar | Larder | 1 | keg, fermentation barrel, pickling, larder | Hooks, crocks, kegs and barrels meet it in code (not compiled; see below; kegs and barrels #2731) | [#2672](https://github.com/cybersicilian/exilecraft/issues/2672) |
 | Kiln yard | Built kiln, formed | 1 | clay forming, pit kiln, charcoal pit, kiln | Meets it in code (not compiled; see below) | [#2673](https://github.com/cybersicilian/exilecraft/issues/2673) |
 | Smithy | Trip-hammer forge, formed | 7 | crucible, blast furnace, forge, assembly, salvage, vise | Meets it in code (not compiled; see below) | [#2674](https://github.com/cybersicilian/exilecraft/issues/2674) |
-| Apothecary | Alchemy bench | 0 | cauldron, apothecary | Water, heat, draught, bottling by hand; no board | [#2675](https://github.com/cybersicilian/exilecraft/issues/2675) |
-| Textile | Loom table | 1 | tanning, textile | Racks outside the room; no drying rate | [#2676](https://github.com/cybersicilian/exilecraft/issues/2676) |
+| Apothecary | Alchemy bench | 0 | cauldron, apothecary | Meets it in code (not compiled; see below) | [#2675](https://github.com/cybersicilian/exilecraft/issues/2675) |
+| Textile | Loom table | 1 | tanning, textile | Meets it in code (not compiled; see below) | [#2676](https://github.com/cybersicilian/exilecraft/issues/2676) |
 | Greenhouse | Greenhouse, formed | 3 | genomics | No hub: cross, grow, read, replant | [#2678](https://github.com/cybersicilian/exilecraft/issues/2678) |
 | Joinery | Carpenter's table, bench ladder | 0 | stump, recipe rack | Meets it (one-stage, from storage) | — |
 | Arcana | Arcana bench | 1 | arcana | Meets it (one-stage, from storage) | — |
@@ -171,6 +171,68 @@ Calls made by default (Ian may overrule):
   its screen data) and lit when ready; the courier carries what its bottom face gives to the cupboards, in every mode
   but By hand. Ferments are started by hand and take the mod's own time; a keg's fluid ferment is poured by hand.
   The keg's row shows its recipe's result through `KegFermentingMixin` (`LastFerment`). `FermentGameTest`.
+
+### The textile room, as built (#2676)
+
+Written 2026-12-08, **not compiled or played**. `workshop/TextileHub` (picks, courier, board), `TextilePanel` (the
+loom table's panel and plate, a `CellHost` like the carpenter's table, and the ticker), `DryingRacks` (Twilight Forest's
+rack read by its item handler and saved tag, and its look-at). Drying racks join the room by the tag
+`exile_core:workshop/textile/rack`. The loom's Recipe band lists what the shelves can be hung into (leather, rawhide
+strips, a rug: `#exile_core:textile/rack_goods`); a click queues one hide. The courier takes the hide off a shelf and
+hangs it on a free rack through the rack's own handler, one item as a hand hangs it, so the rack dries it on its own
+clock; for leather from a raw hide it first carries the hide and two bark strips to the loom and barks it there by the
+hand's recipe (`exile_core:barked_hide`). Dry, the hide comes down to the shelf nearest the loom. The drying rate is one
+rule, `DryingRacks.rate` (`CampRules.dryingRate`), called by the rack's weather mixin and by the board, so the time left
+the board shows is the rack's. Each hide is a row on the Jobs band (barked, hung, drying with time left and rate
+"1:40 ×1.5", carried to the loom, done); stopped rows say why (`missing`, `no_rack`, `wet`). The plate shows racks in
+use, the best rate and the jobs. A rack's look-at shows its dial, and on a sneak-look the time left and the rate.
+GameTest `TextileRoomGameTest.aHideTheLoomHangsDriesInTheRacksOwnTimeAndShowsItsRate`.
+
+Calls made by default (Ian may overrule):
+
+- **The racks the hub serves are every rack within 6 blocks of the loom (3 down, 2 up)**, not only the ones touching
+  the room: racks dry best in the sun, outside. Racks touching the room also join it by tag.
+- **The barking is done at the loom, at once.** It is a crafting-grid recipe with no time of its own; the carry to the
+  loom is its stage. Barking at a stump stays the hand's road.
+- **Dry goods go to the shelf nearest the loom**, not into the dye vat: dyeing stays by hand at the vat (it pays
+  Tailoring there): [#2740](https://github.com/cybersicilian/exilecraft/issues/2740).
+- **Racks still work by hand.** A hide hung by hand shows as a row (drying, ready to take) but the courier never takes
+  it down.
+- **Leather the hub takes down pays its picker Tailoring**, as the hand's take does, if the picker is on line.
+- **At most 8 jobs queue**; a new pick clears the last picks' done rows.
+
+### The apothecary, as built (#2675)
+
+Written 2026-12-08, **not compiled or played**. `alchemy/ApothecaryHub` (courier and board) and `ApothecaryPanel`
+(the bench's panel, plate on its first open side), ticked by `AlchemyBenchBlockEntity` while the bench runs. The room
+is the one the bench already has (`Apothecary.room`): its cauldrons, and its storage as the shelves. One courier
+carries one load at a time: a vessel to a finished brew first (a glass bottle, or a flask body for a flask), bottled
+there through the cauldron's own `bottle`, and the filled vial carried back to a shelf, one vessel a trip; then water
+to an empty cauldron (a water bucket off the shelves, the empty bucket put back; or a bucket's worth from a tank or
+barrel touching the bench or a cauldron), poured in as a bucket fills it. A turning Create fan whose air reaches a
+cauldron pumps its bellows through the cauldron's own heat, one pump every four ticks, the hand's fastest held use
+(`ApothecaryHub.PUMP_TICKS`), so a fan is never faster than a hand. Heat is only read. The Jobs band has a row per
+cauldron: water, heat, brew, bellows (the pumps left, in the hand's time), bottle, out; stopped rows say why (`cold`,
+`pick`, `steer`, `bellows`, `first_vial`, `away`, `vessels`, `water`, `curdled`, `chests_full`, `by_hand`). A cold
+cauldron stops at its heat chip, before the bellows. The cauldron saves who steered or repeated its brew
+(`steersman`). GameTest `ApothecaryHubGameTest.twoCauldronsShowTheirStepsAndAColdOneStopsBeforeTheBellows`.
+
+Calls made by default (Ian may overrule):
+
+- **Steering stays the hand's.** A cauldron is brewed by steering it or by a remembered brew picked at the bench; the
+  courier never picks a brew on its own, so a fresh cauldron stops with `pick`.
+- **The courier bottles only a finished brew**: one repeated from a card or memory, one already being bottled, or one
+  holding all the effects it can. A hand-steered brew with room for another effect waits for its first vial by hand
+  (`first_vial`), so the courier never bottles a brew still being worked.
+- **Bottling is for the brewer.** The vials, the brew's Alchemy XP and its Ledger lines are the steersman's, as by
+  hand; while they are off line the cauldron waits (`away`).
+- **Water only.** The courier fills with water, refilling a cauldron emptied by bottling and filling a new one; one
+  tipped out by hand is left for its base until something is poured in. Other bases are poured by hand.
+- **A fan pumps a first effect, or one a pump has begun.** It never starts a later effect on its own, so a weak field
+  under the marker is not brewed in unasked.
+- **Curdled cauldrons are left for the hand** to tip out; the courier refills them after.
+- **Run/Hold only**, no courier modes: Hold stops the courier and the fans' pumping.
+- Lighting fires stays the hand's; the board shows each cauldron's heat and the plate counts the hot ones.
 
 ## Order of work
 

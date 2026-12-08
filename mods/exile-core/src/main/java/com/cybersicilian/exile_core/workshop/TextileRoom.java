@@ -19,10 +19,14 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code exile_core:workshop/textile/*}: Amendments' dye cauldron ({@value #VAT}), Let's Do's sewing kit, and storage. The room's one help: an item
  * dyed by hand at a dye vat in a room with a loom pays Tailoring XP ({@code mixin/DyeVatMixin}, the act
  * {@code exile_core:dye_vat}). Mixing dye into the water pays nothing; only dyeing a thing does.
+ *
+ * <p>Twilight Forest's drying racks join too ({@value #RACK}, #2676), and the loom table is the room's process hub
+ * ({@link TextilePanel}, {@link TextileHub}): a pick of leather, rawhide or a rug sends a courier to hang the hide on a
+ * rack near the loom, take it when the rack has dried it in its own time, and set it on the shelf by the loom.
  */
 public final class TextileRoom {
     public static final String DOMAIN = "textile";
-    public static final String LOOM = "loom", VAT = "vat";
+    public static final String LOOM = "loom", VAT = "vat", RACK = "rack";
     public static final TagKey<Block> VATS =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "workshop/textile/" + VAT));
     /** The act_xp row a dyeing in the room pays. */

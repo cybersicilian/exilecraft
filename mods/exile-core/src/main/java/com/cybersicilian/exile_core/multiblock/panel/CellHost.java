@@ -8,6 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.chunk.LevelChunk;
 
 /**
@@ -28,6 +30,19 @@ public abstract class CellHost implements MachineHost {
         this.level = level;
         this.pos = pos.immutable();
     }
+
+    /**
+     * Whether {@code state} is the main half of a block that may be two wide: Chipped's tables name their halves by a
+     * {@code model} property, and the panel and plate stand on the {@code main} one; a block without it is whole.
+     */
+    public static boolean mainHalf(BlockState state) {
+        for (Property<?> p : state.getProperties()) {
+            if (p.getName().equals("model")) return valueName(state, p).equals("main");
+        }
+        return true;
+    }
+
+    private static <T extends Comparable<T>> String valueName(BlockState state, Property<T> p) { return p.getName(state.getValue(p)); }
 
     /** Where this host's plate stands, as an offset from its cell; none by default. */
     protected Optional<BlockPlates.Placing> plateAt() { return Optional.empty(); }

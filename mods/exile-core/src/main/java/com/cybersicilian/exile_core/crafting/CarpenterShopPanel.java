@@ -32,7 +32,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -71,19 +70,9 @@ public final class CarpenterShopPanel extends CellHost {
     /** The finder: a carpenter's table (its main half, for Chipped's two-block one) at {@code pos}. */
     static Optional<MachineHost> at(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        if (!state.is(HUB) || !mainHalf(state)) return Optional.empty();
+        if (!state.is(HUB) || !CellHost.mainHalf(state)) return Optional.empty();
         return Optional.of(new CarpenterShopPanel(level, pos));
     }
-
-    /** A two-block table names its halves by a {@code model} property; the plate stands on the {@code main} one. */
-    private static boolean mainHalf(BlockState state) {
-        for (Property<?> p : state.getProperties()) {
-            if (p.getName().equals("model")) return valueName(state, p).equals("main");
-        }
-        return true;
-    }
-
-    private static <T extends Comparable<T>> String valueName(BlockState state, Property<T> p) { return p.getName(state.getValue(p)); }
 
     /** A table broken takes its cell's panel away, for both halves (the other half goes with it). */
     private static void broken(BlockEvent.BreakEvent e) {

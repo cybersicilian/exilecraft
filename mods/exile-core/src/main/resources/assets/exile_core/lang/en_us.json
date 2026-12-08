@@ -7090,5 +7090,13 @@
   "exile_core.cellar.panel.setting.cellar.2": "Pickle only",
   "exile_core.cellar.panel.setting.cellar.3": "By hand",
   "exile_core.hub.why.vinegar": "No vinegar in the cupboards",
-  "exile_core.hub.why.warm": "Too warm to cure: hang it somewhere cool"
+  "exile_core.hub.why.warm": "Too warm to cure: hang it somewhere cool",
+  "exile_core.textile.panel.name": "Textile Room",
+  "exile_core.textile.panel.gauge.racks": "Drying racks in use",
+  "exile_core.textile.panel.gauge.rate": "Best drying rate",
+  "exile_core.textile.panel.why.no_rack": "No drying rack within 6 blocks of the loom.",
+  "exile_core.textile.panel.why.drying": "%s hides under way.",
+  "exile_core.textile.panel.why.idle": "Pick a hide to hang.",
+  "exile_core.hub.why.no_rack": "No free drying rack",
+  "exile_core.hub.why.wet": "Rack is waterlogged"
 }
