@@ -10676,6 +10676,16 @@
       "id": "exile_core:crank_stone_saw",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:bench_vise",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:drawing_bench",
+      "act": 1,
+      "change": "keep"
     }
   ]
 }

@@ -282,5 +282,17 @@
     "match": "chipped:mason_table",
     "text": "exile_core.hint.process.mason_table_chisel",
     "tooltip": true
+  },
+  "bench_vise": {
+    "trigger": "look",
+    "match": "exile_core:bench_vise",
+    "text": "exile_core.hint.process.bench_vise",
+    "tooltip": true
+  },
+  "drawing_bench": {
+    "trigger": "look",
+    "match": "exile_core:drawing_bench",
+    "text": "exile_core.hint.process.drawing_bench",
+    "tooltip": true
   }
 }

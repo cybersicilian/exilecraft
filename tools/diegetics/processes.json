@@ -552,6 +552,21 @@
     "items": ["minecraft:oak_log 4"],
     "note": "load logs, turn the crank bare-handed (four turns a log), take planks from the front tray"
   },
+  "exile_core:bench_vise": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:bench_vise[facing=toward]"}
+    ],
+    "items": ["minecraft:iron_ingot 2", "createaddition:iron_rod 2"],
+    "note": "use an ingot on the vise, then the draw plate on its side bare-handed (five pulls) for rods; clamp a rod and file it (four strokes) for screws",
+    "gap": "no file yet: files come with #2333, until then filing can't be tried"
+  },
+  "exile_core:drawing_bench": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:drawing_bench[facing=toward]"}
+    ],
+    "items": ["minecraft:iron_ingot 4", "create:iron_sheet 2"],
+    "note": "load ingots (or sheets), turn the crank bare-handed (three turns a piece), take plates (or wire) from the front tray"
+  },
   "exile_core:sawhorse": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_core:sawhorse[facing=toward]"}

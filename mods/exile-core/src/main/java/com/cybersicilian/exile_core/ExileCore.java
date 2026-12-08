@@ -50,6 +50,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.work.WorkRegistry.init(modBus);
         com.cybersicilian.exile_core.lumber.LumberRegistry.init(modBus);
         com.cybersicilian.exile_core.dressing.DressingRegistry.init(modBus);   // the ore ladder's hand and crank rungs (#2336)
+        com.cybersicilian.exile_core.stock.StockRegistry.init(modBus);   // the metal stock ladder's hand and crank rungs (#2337)
         com.cybersicilian.exile_core.rockhound.Specimens.init(modBus);
         com.cybersicilian.exile_core.skills.ChestFinds.init(modBus);
         com.cybersicilian.exile_core.skills.SkillLevels.init(modBus);   // bonus skill levels from gear, past 99

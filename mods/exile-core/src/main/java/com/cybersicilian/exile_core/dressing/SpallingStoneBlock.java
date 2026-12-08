@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
+import com.cybersicilian.exile_core.stock.Beating;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
@@ -39,6 +40,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.Tags;
 import org.joml.Vector3f;
 
 /**
@@ -47,7 +49,8 @@ import org.joml.Vector3f;
  * hammerstones and Tinkers hammers), a stroke a use. After {@link Dressing#SPALLING}'s strokes the ore spalls into
  * crushed ore ({@link OreDressing#broken}) and a gravel of gangue, the hammer wears by one and the work trains Mining.
  * An empty hand lifts the ore back off. No block entity: the ore is a {@link Worktop} item, its stroke count the
- * worktop's work counter. A townsperson spalls through {@link #WORK}.
+ * worktop's work counter. A townsperson spalls through {@link #WORK}. The same face beats a cold ingot flat into a
+ * plate under the hammer ({@link Beating}, the metal stock ladder's hand rung, #2337); one piece lies on it at a time.
  */
 public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Tell.Source {
     public static final MapCodec<SpallingStoneBlock> CODEC = simpleCodec(SpallingStoneBlock::new);
@@ -83,13 +86,16 @@ public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Te
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
         boolean hammer = held.is(FormRegistry.FORMING_HAMMERS);
-        if (!hammer && !OreDressing.isRaw(held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        boolean ingot = !hammer && held.is(Tags.Items.INGOTS);   // a cold ingot beats to a plate here (#2337)
+        if (!hammer && !ingot && !OreDressing.isRaw(held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) return ItemInteractionResult.SUCCESS;
         Worker who = Worker.of(sp);
         if (hammer) {
-            if (!strike(sl, pos, held, who)) Cue.want(sp, pos, new ItemStack(Items.RAW_IRON));
-        } else if (!Worktop.get(sl, pos, ORE).isEmpty()) {
+            if (!strike(sl, pos, held, who) && !Beating.strike(sl, pos, held, who)) Cue.want(sp, pos, new ItemStack(Items.RAW_IRON));
+        } else if (!Worktop.items(sl, pos).isEmpty()) {
             Cue.no(sp, pos, Why.FULL);
+        } else if (ingot) {
+            if (!Beating.lay(sl, pos, held, who)) Cue.no(sp, pos, Why.WRONG_TOOL);   // an ingot no press takes
         } else if (!lay(sl, pos, held, who)) {
             Cue.no(sp, pos, Why.WRONG_TOOL);   // a raw material Create doesn't crush
         }
@@ -100,6 +106,7 @@ public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Te
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel sl)) return InteractionResult.SUCCESS;
         ItemStack ore = Worktop.take(sl, pos, ORE);
+        if (ore.isEmpty()) ore = Beating.take(sl, pos);
         if (ore.isEmpty()) return InteractionResult.PASS;
         if (!player.getInventory().add(ore)) player.drop(ore, false);
         Cue.took(sl, pos);
@@ -108,7 +115,7 @@ public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Te
 
     /** Lays one raw ore from {@code held} on the anvil; false when one is there already or it doesn't break. */
     static boolean lay(ServerLevel level, BlockPos pos, ItemStack held, Worker who) {
-        if (!Worktop.get(level, pos, ORE).isEmpty() || !OreDressing.breaks(level, held)) return false;
+        if (!Worktop.items(level, pos).isEmpty() || !OreDressing.breaks(level, held)) return false;
         ItemStack one = held.copyWithCount(1);
         if (who.spends()) held.shrink(1);
         Worktop.place(level, pos, ORE, one, ON_FACE, Worktop.flat(), 0.5f);
@@ -159,7 +166,7 @@ public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Te
     public static final Workable WORK = new Workable() {
         @Override
         public Step next(ServerLevel level, BlockPos pos) {
-            if (Worktop.get(level, pos, ORE).isEmpty()) return Step.Load.of("raw ore", OreDressing::isRaw, new ItemStack(Items.RAW_IRON));
+            if (Worktop.items(level, pos).isEmpty()) return Step.Load.of("raw ore", OreDressing::isRaw, new ItemStack(Items.RAW_IRON));
             return new Step.Stroke(s -> s.is(FormRegistry.FORMING_HAMMERS), List.of());
         }
 
@@ -170,7 +177,7 @@ public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Te
 
         @Override
         public boolean stroke(ServerLevel level, BlockPos pos, ItemStack tool, Worker who) {
-            return tool.is(FormRegistry.FORMING_HAMMERS) && strike(level, pos, tool, who);
+            return tool.is(FormRegistry.FORMING_HAMMERS) && (strike(level, pos, tool, who) || Beating.strike(level, pos, tool, who));
         }
 
         @Override
@@ -193,7 +200,7 @@ public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Te
     @Override
     public Tell tellAt(ServerLevel level, BlockPos pos) {
         ItemStack ore = Worktop.get(level, pos, ORE);
-        if (ore.isEmpty()) return null;
+        if (ore.isEmpty()) return Beating.tell(level, pos);
         int done = Worktop.worked(level, pos, ORE);
         return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, Dressing.SPALLING.progress(done), OreDressing.broken(level, ore, Dressing.SPALLING)));
     }

@@ -36,6 +36,7 @@
       "required": false
     },
     "exile_core:barbed_coping",
-    "exile_core:spalling_stone"
+    "exile_core:spalling_stone",
+    "exile_core:bench_vise"
   ]
 }

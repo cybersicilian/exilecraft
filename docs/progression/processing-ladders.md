@@ -201,10 +201,16 @@ The parts of the built dressing rungs (`exile_core` `dressing/`, #2336):
 
 | Rung | Act | Power | Setup | Verb | State |
 | --- | --- | --- | --- | --- | --- |
-| Hand stock | 0-1 | Hand, hammer, file, wire cutters | Hammer an ingot to a plate on the anvil; draw wire through a draw plate; file a rod into screws in the vise | Beat, draw, file | [#2337](https://github.com/cybersicilian/exilecraft/issues/2337) (with the file and wire cutters, [#2333](https://github.com/cybersicilian/exilecraft/issues/2333)) |
-| Crank bench | 1 | Crank | A drawing bench and hand rolls: a stack of ingots to plates or wire by crank | Crank | [#2337](https://github.com/cybersicilian/exilecraft/issues/2337) |
+| Hand stock | 0-1 | Hand, hammer, file, wire cutters | Beat a cold ingot to the press's plate with a hammer on the stone anvil (`stock/Beating`, six blows); clamp an ingot or plate at the bench vise's draw plate and pull it through, five pulls, to the rolling mill's rods or wire; clamp a metal rod in its jaws and file it, four strokes, into four screws (`#c:screws`) | Beat, draw, file | Built, unbooted ([#2337](https://github.com/cybersicilian/exilecraft/issues/2337), `stock/`, rungs in `rules/work/Stock`); filing waits on the file ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333), `#exile_core:tools/files` is empty until then) |
+| Crank bench | 1 | Crank | The crank drawing bench: a stack of ingots through the hand rolls to plates, or of plates through the die to wire, three turns a piece; hoppers, funnels, a deployer and townsfolk work it | Crank | Built, unbooted ([#2337](https://github.com/cybersicilian/exilecraft/issues/2337), `stock/DrawingBench*`) |
 | Press, rolling mill | 1 | Rotation | Create's press (sheets) and Crafts & Additions' rolling mill (rods, wire) | Feed | Create, Additions |
 | Machine shop | 4-7 | Electricity, then beam | A building that makes a bill of parts to a drawing (a plan) in one pass; laser cutting from Act 7 | Plan the parts | [#2337](https://github.com/cybersicilian/exilecraft/issues/2337), with the multiblock call |
+
+Each stock rung reads the recipe of the machine above it, as the ore rungs do: beating gives what `create:pressing`
+makes of the ingot, drawing what `createaddition:rolling` makes of the ingot or plate, so a metal the machines take
+works at every rung and no rung beats them on yield (`rules/work/Stock`). Screws have no machine recipe to follow: a
+rod files into four of the first `#c:screws` item (`satiscraftory:screws`). The bench vise is its own
+block, not the gunsmith's vise: that one fits parts into guns, this one works stock from Act 0.
 
 ### Grain (mostly built)
 
