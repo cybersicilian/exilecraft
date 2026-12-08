@@ -785,6 +785,12 @@
     "Carnivora",
     "Canidae"
   ],
+  "Cantatrix": [
+    "Animalia",
+    "Mammalia",
+    "Sirenia",
+    "Cantatricidae"
+  ],
   "Cantharellus": [
     "Fungi",
     "Agaricomycetes",
@@ -964,6 +970,12 @@
     "Actinopterygii",
     "Perciformes",
     "Channichthyidae"
+  ],
+  "Chalcornis": [
+    "Animalia",
+    "Aves",
+    "Accipitriformes",
+    "Chalcornithidae"
   ],
   "Chelanthropus": [
     "Animalia",
@@ -1985,6 +1997,12 @@
     "Golemiformes",
     "Golemidae"
   ],
+  "Gorgo": [
+    "Animalia",
+    "Draconia",
+    "Draconiformes",
+    "Basiliscidae"
+  ],
   "Gorgonia": [
     "Animalia",
     "Anthozoa",
@@ -2152,6 +2170,12 @@
     "Actinopterygii",
     "Syngnathiformes",
     "Syngnathidae"
+  ],
+  "Hippogryps": [
+    "Animalia",
+    "Mammalia",
+    "Perissodactyla",
+    "Equidae"
   ],
   "Hippopotamus": [
     "Animalia",
@@ -2903,6 +2927,12 @@
     "Tetraodontiformes",
     "Molidae"
   ],
+  "Monoculus": [
+    "Animalia",
+    "Mammalia",
+    "Primates",
+    "Monoculidae"
+  ],
   "Mordax": [
     "Animalia",
     "Agminata",
@@ -3070,6 +3100,18 @@
     "Cephalopoda",
     "Nautilida",
     "Nautilidae"
+  ],
+  "Necraranea": [
+    "Necrota",
+    "Revenantia",
+    "Ambulatores",
+    "Necraraneidae"
+  ],
+  "Necrolupus": [
+    "Necrota",
+    "Revenantia",
+    "Ambulatores",
+    "Necrolupidae"
   ],
   "Necrosus": [
     "Necrota",
@@ -3814,6 +3856,12 @@
     "Magnoliopsida",
     "Rosales",
     "Rosaceae"
+  ],
+  "Psammovermis": [
+    "Animalia",
+    "Polychaeta",
+    "Phyllodocida",
+    "Psammovermidae"
   ],
   "Pseudolarix": [
     "Plantae",

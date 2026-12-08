@@ -28,6 +28,7 @@ from bestiary_pages import ROOT, Species, Table, cli  # noqa: E402
 TABLE = os.path.join(HERE, "bestiary.json")
 SPAWNS = os.path.join(HERE, "spawns.json")
 LEDGER = os.path.join(ROOT, "docs/progression/ledger/vanilla.csv")
+BOSSES = os.path.join(ROOT, "docs/progression/ledger/bosses.csv")
 PACK_LOOT = os.path.join(ROOT, "datapacks/exile-progression/data/minecraft/loot_table/entities")
 JARS = ["neoformruntime/artifacts/minecraft_1.21.1_client.jar", "fabric-loom/1.21.1/minecraft-extracted_server.jar",
         "modules-2/files-2.1/net.minecraft/client/1.21.1/*/*client-extra*.jar", "**/*1.21.1*client-extra*.jar"]
@@ -107,9 +108,14 @@ def has_loot(spawns: dict):
 
 
 def ledger_acts() -> dict[str, tuple[int, str]]:
-    with open(LEDGER, encoding="utf-8") as f:
-        return {r["item"][len("mob:"):]: (int(r["act"]), r["kind"]) for r in csv.DictReader(f)
-                if r["kind"] in ("mob", "boss")}
+    """Vanilla's mob and boss rows: the vanilla ledger's, and the bosses ledger's minecraft: rows (the Warden, the
+    Wither and the Ender Dragon moved there with the boss ladder)."""
+    out = {}
+    for path in (LEDGER, BOSSES):
+        with open(path, encoding="utf-8") as f:
+            out |= {r["item"][len("mob:"):]: (int(r["act"]), r["kind"]) for r in csv.DictReader(f)
+                    if r["kind"] in ("mob", "boss") and r["item"].startswith("mob:minecraft:")}
+    return out
 
 
 def load(path: str) -> dict:

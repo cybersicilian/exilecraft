@@ -1,0 +1,11 @@
+{
+  "entity": "iceandfire:cockatrice",
+  "kind": "monster",
+  "act": 3,
+  "habitat": [
+    "#iceandfire:entity_gen/cockatrice"
+  ],
+  "drops": "iceandfire:entities/cockatrice",
+  "lore": "exile_core.bestiary.iceandfire.cockatrice.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.cockatrice.behaviour"
+}

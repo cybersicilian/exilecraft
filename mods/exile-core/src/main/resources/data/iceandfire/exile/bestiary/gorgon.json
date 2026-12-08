@@ -1,0 +1,11 @@
+{
+  "entity": "iceandfire:gorgon",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "iceandfire:gorgon_temple"
+  ],
+  "drops": "iceandfire:entities/gorgon",
+  "lore": "exile_core.bestiary.iceandfire.gorgon.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.gorgon.behaviour"
+}

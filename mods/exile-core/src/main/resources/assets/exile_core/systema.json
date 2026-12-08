@@ -499,6 +499,12 @@
       "Carnivora",
       "Canidae"
     ],
+    "Cantatrix": [
+      "Animalia",
+      "Mammalia",
+      "Sirenia",
+      "Cantatricidae"
+    ],
     "Cantor": [
       "Sidera",
       "Astrozoa",
@@ -618,6 +624,12 @@
       "Actinopterygii",
       "Perciformes",
       "Channichthyidae"
+    ],
+    "Chalcornis": [
+      "Animalia",
+      "Aves",
+      "Accipitriformes",
+      "Chalcornithidae"
     ],
     "Chelanthropus": [
       "Animalia",
@@ -1267,6 +1279,12 @@
       "Golemiformes",
       "Golemidae"
     ],
+    "Gorgo": [
+      "Animalia",
+      "Draconia",
+      "Draconiformes",
+      "Basiliscidae"
+    ],
     "Gorilla": [
       "Animalia",
       "Mammalia",
@@ -1386,6 +1404,12 @@
       "Actinopterygii",
       "Syngnathiformes",
       "Syngnathidae"
+    ],
+    "Hippogryps": [
+      "Animalia",
+      "Mammalia",
+      "Perissodactyla",
+      "Equidae"
     ],
     "Hippopotamus": [
       "Animalia",
@@ -1819,6 +1843,12 @@
       "Tetraodontiformes",
       "Molidae"
     ],
+    "Monoculus": [
+      "Animalia",
+      "Mammalia",
+      "Primates",
+      "Monoculidae"
+    ],
     "Mordax": [
       "Animalia",
       "Agminata",
@@ -1920,6 +1950,18 @@
       "Cephalopoda",
       "Nautilida",
       "Nautilidae"
+    ],
+    "Necraranea": [
+      "Necrota",
+      "Revenantia",
+      "Ambulatores",
+      "Necraraneidae"
+    ],
+    "Necrolupus": [
+      "Necrota",
+      "Revenantia",
+      "Ambulatores",
+      "Necrolupidae"
     ],
     "Necrosus": [
       "Necrota",
@@ -2370,6 +2412,12 @@
       "Actinopterygii",
       "Osteoglossiformes",
       "Protopiscidae"
+    ],
+    "Psammovermis": [
+      "Animalia",
+      "Polychaeta",
+      "Phyllodocida",
+      "Psammovermidae"
     ],
     "Psychrolutes": [
       "Animalia",
@@ -3250,6 +3298,8 @@
     "ars_nouveau:familiar_wixie": "Wixia saga",
     "ars_nouveau:flourishing_weald_walker": "Silvambulus vigilans florens",
     "ars_nouveau:gift_starby": "Aurivulpes stellata",
+    "ars_nouveau:lily": "Canis lupus familiaris",
+    "ars_nouveau:nook": "Canis lupus familiaris",
     "ars_nouveau:starbuncle": "Aurivulpes stellata",
     "ars_nouveau:summon_horse": "Equus ferus caballus",
     "ars_nouveau:summon_skeleton": "Ossarius sagittarius",
@@ -3680,21 +3730,30 @@
     "exile_frontier:dustskipper": "Saltiregolus pulverulentus",
     "exile_frontier:foundry_keeper": "Fusor custos",
     "exile_frontier:gale_orrery": "Orrerium procellarum",
+    "exile_frontier:gel_cork": "Gelatinosus obturans",
+    "exile_frontier:guard_drone": "Apis horrisona",
     "exile_frontier:kaplan": "Homo carbonarius",
     "exile_frontier:mare_lurker": "Fossorimare insidians",
     "exile_frontier:moonram": "Selenaries vulgaris",
+    "exile_frontier:mossback_engine": "Armadillidium machinatum",
+    "exile_frontier:ooze_regent": "Gelatinosus regnans",
     "exile_frontier:orrery_planet": "Planetula errans",
     "exile_frontier:resident": "Homo sapiens",
     "exile_frontier:ringhorn": "Selenaries anulicornis",
+    "exile_frontier:selenarch": "Selenaries colossus",
     "exile_frontier:shardskipper": "Saltiregolus caecans",
     "exile_frontier:slag_regent": "Fusor regens",
     "exile_frontier:splinter_matriarch": "Vitraranea dissona",
     "exile_frontier:splinterling": "Vitraranea minuta",
+    "exile_frontier:thrummother": "Apis horrisona",
     "exile_frontier:tidewraith": "Hirudovacuus aestuans",
     "exile_frontier:tolling_bell": "Campana fugitiva",
     "exile_frontier:tolling_ring": "Campana coronata",
+    "exile_frontier:vohr_ym_terat": "Phantasma larvatum",
+    "exile_legends:bounty_hunter": "Homo sapiens",
     "exile_legends:peddler": "Homo sapiens",
     "exile_legends:rat": "Rattus rattus",
+    "exile_legends:rhev_boul": "Gobelinus nundinarius",
     "exile_legends:shade": "Phantasma civis",
     "exile_legends:wanderer": "Errator profundus",
     "exile_legends:wayfarer": "Homo sapiens",
@@ -3930,6 +3989,7 @@
     "goetydelight:soul_lich": "Mortimagus animarum",
     "gravestone:player_ghost": "Phantasma sepulcrale",
     "hexalia:cacofey": "Cacofatua susurrans",
+    "hexalia:silk_moth": "Bombyx mori",
     "hybrid_birds:albatross": "Diomedea exulans",
     "hybrid_birds:duck": "Anas platyrhynchos",
     "hybrid_birds:goose": "Anser anser domesticus",
@@ -3941,6 +4001,32 @@
     "hybrid_birds:seagull": "Larus argentatus",
     "hybrid_birds:swan": "Cygnus olor",
     "hybrid_birds:turkey": "Meleagris gallopavo",
+    "iceandfire:amphithere": "Ophidrakon pennatus",
+    "iceandfire:black_frost_dragon": "Drakon gelivomus",
+    "iceandfire:cockatrice": "Petrophthalmus gallinaceus",
+    "iceandfire:cyclops": "Monoculus ovivorus",
+    "iceandfire:deathworm": "Psammovermis letalis",
+    "iceandfire:dread_beast": "Necrolupus horrendus",
+    "iceandfire:dread_ghoul": "Ghula horrenda",
+    "iceandfire:dread_horse": "Ossarius equinus horrendus",
+    "iceandfire:dread_knight": "Ossarius eques horrendus",
+    "iceandfire:dread_lich": "Mortimagus horrendus",
+    "iceandfire:dread_queen": "Mortimagus regina",
+    "iceandfire:dread_scuttler": "Necraranea horrenda",
+    "iceandfire:dread_thrall": "Necrosus horrendus",
+    "iceandfire:fire_dragon": "Drakon ignivomus",
+    "iceandfire:ghost": "Phantasma lamentans",
+    "iceandfire:gorgon": "Gorgo petrifica",
+    "iceandfire:hippocampus": "Hippocampus equinus",
+    "iceandfire:hippogryph": "Hippogryps aquilinus",
+    "iceandfire:hydra": "Polycephalus regenerans",
+    "iceandfire:ice_dragon": "Drakon gelivomus",
+    "iceandfire:lightning_dragon": "Drakon fulgurivomus",
+    "iceandfire:pixie": "Pixia domestica",
+    "iceandfire:sea_serpent": "Ophidrakon pelagicus",
+    "iceandfire:siren": "Cantatrix illiciens",
+    "iceandfire:stymphalian_bird": "Chalcornis stymphalius",
+    "iceandfire:troll": "Trollus clavifer",
     "immersiveengineering:bulwark": "Exsulus propugnator",
     "immersiveengineering:commando": "Exsulus sclopetarius",
     "immersiveengineering:fusilier": "Exsulus ballistarius",
@@ -4132,11 +4218,21 @@
     "modulargolems:metal_golem": "Golemus compositus",
     "monsterexpansion:arborix": "Cursoravis equestris",
     "monsterexpansion:ignathos": "Pyrornis xylophagus",
+    "monsterexpansion:ignathos_part": "Pyrornis xylophagus",
+    "monsterexpansion:ignathos_tail": "Pyrornis xylophagus",
     "monsterexpansion:kobeko": "Venatorculus fidus",
     "monsterexpansion:leivekilth": "Cryodobenus alatus",
+    "monsterexpansion:leivekilth_part": "Cryodobenus alatus",
+    "monsterexpansion:leivekilth_tail": "Cryodobenus alatus",
     "monsterexpansion:rakoth": "Petroceras fodiens",
+    "monsterexpansion:rakoth_part": "Petroceras fodiens",
+    "monsterexpansion:rakoth_tail": "Petroceras fodiens",
     "monsterexpansion:rhyza": "Chimaerofelis velata",
+    "monsterexpansion:rhyza_part": "Chimaerofelis velata",
+    "monsterexpansion:rhyza_tail": "Chimaerofelis velata",
     "monsterexpansion:skrythe": "Sonodrakon fremens",
+    "monsterexpansion:skrythe_part": "Sonodrakon fremens",
+    "monsterexpansion:skrythe_tail": "Sonodrakon fremens",
     "mowziesmobs:baby_foliaath": "Foliophagus vorax",
     "mowziesmobs:bluff": "Lapillus ferox",
     "mowziesmobs:elokosa_follower_howler": "Lunopithecus mutabilis",

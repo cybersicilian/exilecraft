@@ -1,0 +1,12 @@
+{
+  "entity": "iceandfire:dread_thrall",
+  "kind": "monster",
+  "act": 6,
+  "habitat": [
+    "iceandfire:mausoleum",
+    "minecraft:overworld"
+  ],
+  "drops": "iceandfire:entities/dread_thrall",
+  "lore": "exile_core.bestiary.iceandfire.dread_thrall.lore",
+  "behaviour": "exile_core.bestiary.iceandfire.dread_thrall.behaviour"
+}

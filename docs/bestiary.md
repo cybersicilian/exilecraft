@@ -97,7 +97,12 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
   (entity, taxon, forms). `forms` lists suffixes of entities that share the taxon: a butterfly's caterpillar,
   chrysalis and egg.
 - **Generated:** `python3 tools/bestiary/gen_systema.py` writes Exile Core's
-  `data/exile_core/exile/taxonomy/genera.json` and `species/<namespace>.json`. `--check` fails when they are stale.
+  `data/exile_core/exile/taxonomy/genera.json` and `species/<namespace>.json`. `--check` fails when they are stale,
+  and also when a ledger keeps a creature (a `mob:` row of kind mob, boss or miniboss, not cut or hidden) that has no
+  name, or no page of its own or of a named kin, or when a page has no name (2026-12-07: Ice and Fire was pinned with
+  none). A ledger row that is not a creature of its own (a projectile, a named Bogged) goes in `NOT_MOBS`, a creature
+  left without a page on purpose in `PAGELESS`, each with a reason; our own mods' rows count once the entity is
+  registered.
   `--coverage <mods dir or jars> --log <a pack boot's latest.log>` lists every creature that has no name: entities
   with a spawn egg or a bestiary page in the jars, plus every non-MISC entity type the boot logged (Core's "living
   entity types have no page" line), which catches creatures with no spawn egg. Every creature is named, not every
