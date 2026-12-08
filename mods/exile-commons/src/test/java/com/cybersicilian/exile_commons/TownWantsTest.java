@@ -78,6 +78,18 @@ class TownWantsTest {
     }
 
     @Test
+    void aTownOfDeepOnesPricesTheirBasketHigher() {
+        TownWants.setTable(new Appetites(List.of(new Appetites.Basket("species:deep_one", new Appetite(Map.of("drink",
+                new Appetite.Portion(0.1, Appetite.Kind.WANT)))))), Set.of());
+        Settlement s = village(4);
+        s.market.setStock("drink", 3);
+        long before = s.market.price(DRINK, s.target(DRINK));
+        for (Townsperson p : s.people) p.species = "deep_one";
+        assertEquals((4 * 0.1 + 4 * 0.1) * 4, s.target(DRINK), 1e-9, "each Deep One wants a drink from their basket on top");
+        assertTrue(s.market.price(DRINK, s.target(DRINK)) > before, "and the town prices it higher");
+    }
+
+    @Test
     void theShopKeepsADayOfFuelBackButSellsDrinkToTheLast() {
         Settlement s = village(6); // 1.2 fuel a day
         s.market.setStock("fuel", 1.5);

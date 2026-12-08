@@ -99,6 +99,7 @@ public final class TownWants {
         if (p.profession != null) t.add("trade:" + p.profession);
         if (p.specialist != null) t.add("specialist:" + p.specialist);
         if (p.isChild(s.day)) t.add("child");
+        if (!p.species.isEmpty()) t.add("species:" + p.species); // their species' basket (appetites.json, #2128)
         t.addAll(climate(s.biomes));
         for (String f : s.features) if (f.startsWith("site:")) t.add(f); // the town's site kind (site:cavern, #2663)
         for (var source : TRAITS) t.addAll(source.apply(s, p));
