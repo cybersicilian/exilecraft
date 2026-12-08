@@ -1,0 +1,11 @@
+{
+  "_comment": "The generated settlements count as villages (#2698): with vanilla's and Terralith's village sets switched off, Places names them (villageAnchor, so a founded town and the discovery share the name), PlaceDiscovery announces and records them, and the world map lays them on its settlement layer.",
+  "replace": false,
+  "values": [
+    {"id": "exile_command:settlement_steading", "required": false},
+    {"id": "exile_command:settlement_hamlet", "required": false},
+    {"id": "exile_command:settlement_hub", "required": false},
+    {"id": "exile_command:settlement_cavern_steading", "required": false},
+    {"id": "exile_command:settlement_cavern_hamlet", "required": false}
+  ]
+}

@@ -600,7 +600,12 @@ Villages use the landmark machinery instead of jigsaw templates. That gives them
 variety, generated names and discovery record as landmarks:
 
 - **Placement.** `LandmarkPlacement` with copies per ring by size (see "Settlement pattern"). Nothing generates past
-  the world border. Vanilla's `minecraft:villages` set is switched off once ours generate.
+  the world border. Vanilla's `minecraft:villages` set and Terralith's `rare_village` are switched off (#2698):
+  `tools/worldgen/structure_spread.py` writes them at frequency 0 from its `SWITCHED_OFF` table (Nova's village sets
+  were already cut). The settlement structures join `#minecraft:village`
+  (`datapacks/exile-world/data/minecraft/tags/worldgen/structure/village.json`), so discovery names them, the map
+  lays them on its settlement layer and a founded town takes the same name. To bring vanilla villages back, drop
+  the sets from `SWITCHED_OFF` and rerun the script.
 - **Freeform layout.** A well or market square at the heart, then short lanes that follow the slope, with houses set
   along them at irregular angles and gaps. No grid and no two the same. Each house is built from the kit (walls,
   roofs, door, bed, light, furniture rows), so it passes Core's `HomeScore` on day one. The town hall holds the Town

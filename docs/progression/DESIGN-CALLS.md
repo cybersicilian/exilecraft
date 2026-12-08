@@ -8223,3 +8223,14 @@ docs/windmills.md).
 3. **Three minutes, Act 4**, like the moonstep draught beside it.
 4. **The generator is the source again**: starmoss's item (`exile_wilderness:starmoss`) and stormbloom's path were
    hand-edited into the ingredient roster; both are now in `gen_alchemy.py`, so a rerun keeps them.
+
+## Vanilla villages off for the generated settlements (2026-12-08, agent defaults, docs/worldgen.md § Villages, #2698)
+
+1. **Switched off now, before the settlement boot check (#2697) is seen.** The ticket was taken as the go-ahead. The
+   switch is one table in `tools/worldgen/structure_spread.py` (`SWITCHED_OFF`): if #2697 finds settlements too thin
+   or not generating, drop the two entries and rerun the script, and vanilla villages are back as they were.
+2. **Terralith's fortified villages go too** (`terralith:rare_village`), not only vanilla's: they are villages of the
+   same kind and would be the only unconverted towns left. Nova Structures' village sets were already cut (#569).
+3. **Settlements are villages to the game's tag** (`#minecraft:village`), so discovery, the map's settlement layer
+   and the town's name work as they did for vanilla villages. Anything else that reads the tag (a mod avoiding
+   villages, a village loot or advancement check) now sees settlements as well.
