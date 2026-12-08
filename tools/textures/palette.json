@@ -130,6 +130,13 @@
     "bee_chitin": ["120c08", "1f1610", "2e2118", "3b2a1e", "4f3a2a", "66503c"],
     "honey": ["5a3008", "8a4f0e", "b06d18", "d9932b", "eeb54e", "f8d77e"],
     "beeswax": ["6b5420", "967a36", "c8a24a", "dcc078", "ebd9a0", "f6edcc"],
-    "bee_fuzz": ["4a3010", "7a5418", "a8781e", "cf9e34", "e6be5c", "f4dc94"]
+    "bee_fuzz": ["4a3010", "7a5418", "a8781e", "cf9e34", "e6be5c", "f4dc94"],
+    "rat_fur": ["341f18", "41271e", "502e23", "5f3629", "703f30", "7f4937", "9c6347"],
+    "rat_fur_black": ["0e0c0c", "181515", "221e1d", "2e2927", "3d3734", "4e4743"],
+    "rat_fur_white": ["8f8a84", "aca69e", "c6c0b6", "dad5cb", "e9e5dc", "f6f3ec"],
+    "rat_belly": ["7d6a5d", "978373", "ad9886", "c1ac99", "d6c1ae", "e6d2c2"],
+    "rat_skin": ["6e3a3e", "954f52", "b16064", "c16d71", "d17b7f", "db8589", "ef9c9e"],
+    "rat_tooth": ["9c6a1a", "d99a2b", "f0c35a"],
+    "rat_eye_albino": ["3a0a0e", "7a1820", "b8323a"]
   }
 }

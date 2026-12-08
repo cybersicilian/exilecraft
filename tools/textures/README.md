@@ -96,3 +96,6 @@ timeline; serve the repository with the `geo-viewer` entry in `.claude/launch.js
 Drafts and rig scripts live in `boss_drafts/`. The whole pipeline is in `docs/bosses/README.md` § Building a boss's
 look.
 
+Other mods' mobs drawn on models of ours (the rat first) use the same painter at one texel a pixel: drafts in
+`creature_drafts/`, written into Exile Core by `creatures.py` (`docs/creatures.md`).
+

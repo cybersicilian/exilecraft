@@ -79,6 +79,15 @@ ${mod_name}, made in Modlab.
     ordering="AFTER"
     side="BOTH"
 
+# Exile Core draws Naturalist's rat on its own model (remodel/, docs/creatures.md). Loading after it makes our renderer
+# the one kept for its mobs, besides the lowest-priority listener. Naturalist orders itself only after LambDynLights: no cycle.
+[[dependencies.${mod_id}]]
+    modId="naturalist"
+    type="optional"
+    versionRange="[2.0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
 # No ordering against Paragliders: ParCool loads before it and Core before ParCool, so "after Paragliders" was a cycle
 # that stopped the pack at load. Core's renames of its Zelda names are a top pack instead (compat/TopPacks).
 
