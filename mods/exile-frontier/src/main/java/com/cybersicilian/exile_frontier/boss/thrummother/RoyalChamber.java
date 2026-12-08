@@ -84,6 +84,20 @@ public final class RoyalChamber {
         return out;
     }
 
+    /**
+     * Whether a lit pot's smoke column fills {@code at}, in the chamber round {@code c}: the queen's rule and the curtain's
+     * drawing alike (the pots' state is in their blocks, so a client reads it too).
+     */
+    public static boolean smokeAt(net.minecraft.world.level.Level level, BlockPos c, Vec3 at) {
+        if (at.y < c.getY() - 1.0 || at.y > c.getY() + DOME) return false;
+        for (int spoke : POT_SPOKES) {
+            BlockPos pot = pot(c, spoke);
+            if (!ThrumChamberBlocks.SmokePot.lit(level.getBlockState(pot))) continue;
+            if (Math.hypot(at.x - (pot.getX() + 0.5), at.z - (pot.getZ() + 0.5)) <= ThrumChamber.SMOKE) return true;
+        }
+        return false;
+    }
+
     /** Whether {@code (dx, dz)} lies on the dial's lines: a ring at 4, 8 or 12, or a spoke from 4 out. */
     static boolean line(int dx, int dz) {
         double r = Math.hypot(dx, dz);
@@ -131,6 +145,35 @@ public final class RoyalChamber {
                 set(level, c.offset(dx, -1, dz), wall);
                 for (int dy = 0; dy < TUNNEL_H; dy++) set(level, c.offset(dx, dy, dz), air);
             }
+        }
+    }
+
+    /**
+     * The arena back to how it was built (#2657): honeyed wax on the dial turns back to royal wax, the pots stand unlit
+     * with their wicks grown, the door's soft wax goes and the dome's lights uncover. Her leash reset waits 2400 ticks
+     * with nobody in the chamber for it; a new uncapping runs it at once.
+     */
+    static void resetArena(ServerLevel level, BlockPos c) {
+        BlockState wax = ThrumRegistry.ROYAL_WAX.get().defaultBlockState();
+        for (int dx = -R; dx <= R; dx++) {
+            for (int dz = -R; dz <= R; dz++) {
+                if (Math.hypot(dx, dz) > R + 0.5) continue;
+                BlockPos p = c.offset(dx, -1, dz);
+                if (level.getBlockState(p).is(ThrumRegistry.HONEYED_WAX.get())) level.setBlock(p, wax, Block.UPDATE_ALL);
+            }
+        }
+        for (int spoke : POT_SPOKES) {
+            BlockPos p = pot(c, spoke);
+            if (level.getBlockState(p).getBlock() instanceof ThrumChamberBlocks.SmokePot) {
+                level.setBlock(p, ThrumRegistry.SMOKE_POT.get().defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        for (BlockPos p : door(c)) {
+            if (level.getBlockState(p).is(ThrumRegistry.SOFT_WAX.get())) level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        for (BlockPos p : lights(level, c)) {
+            BlockState s = level.getBlockState(p);
+            if (s.getValue(ThrumChamberBlocks.CombLight.COVERED)) level.setBlock(p, s.setValue(ThrumChamberBlocks.CombLight.COVERED, false), Block.UPDATE_ALL);
         }
     }
 

@@ -58,14 +58,24 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
         addRenderLayer(new HeatSheet.Layer<>(this)); // metal that heats, over its intact skin (#2082)
     }
 
-    /** Each bone's glow from {@code strength}, in its alpha, handed down to its children: the glowmask, the heat sheet. */
+    /**
+     * Each bone's glow from {@code strength}, in its alpha, handed down to its children: the glowmask, the heat sheet.
+     * A {@link GlowTint} also shifts its colour.
+     */
     static BonePass glowing(GlowStrength strength) {
         return (bone, inherited) -> {
             float glow = strength.glow(bone);
             if (glow < 0) return inherited;
             int alpha = Math.round(Math.min(glow, 1.0F) * (inherited >>> 24)); // the glow blends by alpha
-            return alpha << 24 | inherited & 0xFFFFFF;
+            int rgb = inherited & 0xFFFFFF;
+            if (strength instanceof GlowTint tint && tint.tint(bone) >= 0) rgb = multiply(rgb, tint.tint(bone));
+            return alpha << 24 | rgb;
         };
+    }
+
+    private static int multiply(int a, int b) {
+        int r = (a >> 16 & 0xFF) * (b >> 16 & 0xFF) / 255, g = (a >> 8 & 0xFF) * (b >> 8 & 0xFF) / 255;
+        return r << 16 | g << 8 | (a & 0xFF) * (b & 0xFF) / 255;
     }
 
     /**
@@ -75,6 +85,14 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
     public interface GlowStrength {
         /** This frame's glow on {@code bone}, 0 (unlit) to 1 (full bright), or negative to keep its parent's. */
         float glow(GeoBone bone);
+    }
+
+    /**
+     * A glowing model whose glow also changes colour (the Thrummother's stripes orange in a heat dance, #2652): an RGB
+     * the glow is multiplied by on {@code bone} this frame, or negative to leave it as the glowmask draws it.
+     */
+    public interface GlowTint {
+        int tint(GeoBone bone);
     }
 
     /**

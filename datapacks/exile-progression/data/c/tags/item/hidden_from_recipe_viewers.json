@@ -24274,6 +24274,14 @@
       "required": false
     },
     {
+      "id": "exile_frontier:comb_light",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:comb_wall",
+      "required": false
+    },
+    {
       "id": "exile_frontier:cryopod",
       "required": false
     },
@@ -24294,7 +24302,15 @@
       "required": false
     },
     {
+      "id": "exile_frontier:glow_propolis",
+      "required": false
+    },
+    {
       "id": "exile_frontier:glyph_tile",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:honeyed_wax",
       "required": false
     },
     {
@@ -24318,6 +24334,14 @@
       "required": false
     },
     {
+      "id": "exile_frontier:royal_wax",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sealed_royal_comb",
+      "required": false
+    },
+    {
       "id": "exile_frontier:selenarch_spawn_egg",
       "required": false
     },
@@ -24327,6 +24351,14 @@
     },
     {
       "id": "exile_frontier:slag_regent_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:smoke_pot",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:soft_wax",
       "required": false
     },
     {

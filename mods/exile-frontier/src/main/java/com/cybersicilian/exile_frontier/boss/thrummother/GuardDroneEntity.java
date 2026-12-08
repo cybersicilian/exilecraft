@@ -34,6 +34,11 @@ public class GuardDroneEntity extends Monster implements GeoEntity {
     static final int WINDUP = 12, DART_TICKS = 8, OPEN = 30;
     static final double CHASE = 0.3, DART_LENGTH = 5.0, HOVER = 1.6, REACH = 5.5;
     private static final byte WIND = 70, DART = 71;
+    /** Its own sounds (sounds.json; vanilla stand-ins there, #2652). */
+    private static final SoundEvent BUZZ = SoundEvent.createVariableRangeEvent(
+            com.cybersicilian.exile_frontier.ExileFrontier.id("entity.guard_drone.buzz"));
+    private static final SoundEvent DART_WINDUP = SoundEvent.createVariableRangeEvent(
+            com.cybersicilian.exile_frontier.ExileFrontier.id("entity.guard_drone.dart_windup"));
     private static final RawAnimation FLY = RawAnimation.begin().thenLoop("animation.thrummother_drone.idle");
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -104,7 +109,7 @@ public class GuardDroneEntity extends Monster implements GeoEntity {
             dartDir = aim.lengthSqr() < 1.0E-4 ? Vec3.ZERO : aim.normalize();
             landed = false;
             level.broadcastEntityEvent(this, WIND);
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.BEE_LOOP_AGGRESSIVE, SoundSource.HOSTILE, 1.0F, 1.6F);
+            level.playSound(null, getX(), getY(), getZ(), DART_WINDUP, SoundSource.HOSTILE, 1.0F, 1.6F);
             setDeltaMovement(Vec3.ZERO);
             return;
         }
@@ -152,7 +157,7 @@ public class GuardDroneEntity extends Monster implements GeoEntity {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.BEE_LOOP;
+        return BUZZ;
     }
 
     @Override

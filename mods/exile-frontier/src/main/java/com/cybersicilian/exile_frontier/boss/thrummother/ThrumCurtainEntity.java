@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.thrummother;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -16,7 +17,8 @@ import net.minecraft.world.phys.Vec3;
  * arm's angle, gap, next gap, peels and stand synced, so every client draws the same wall of bees from the dance
  * floor's edge to the wall, its gap glowing gold and the gap's next place glowing before it moves. The queen keeps the
  * state and moves it; this only carries it. Its render box is the whole arena, so the wall is drawn when she is off
- * screen. Drawn as the swarm's particles until its own renderer (stacked translucent boxes and instanced bees) comes.
+ * screen. Drawn twice over: its body by {@code client/ThrumCurtainRenderer} (#2652), a translucent wall of moving
+ * bees with its gap glowing gold, and its loose bees as the swarm's particles; a lit pot's smoke parts both.
  */
 public class ThrumCurtainEntity extends Entity {
     private static final EntityDataAccessor<Float> ANGLE = SynchedEntityData.defineId(ThrumCurtainEntity.class,
@@ -64,6 +66,37 @@ public class ThrumCurtainEntity extends Entity {
         if (level().isClientSide) draw();
     }
 
+    // ---- its shape, for the renderer (client/ThrumCurtainRenderer, #2652) ----
+
+    /** What a slice of the arm at a radius is: bees, its glowing gap, the gap's next place (warned), or open. */
+    public enum Slice { BEES, GAP, WARNED, OPEN }
+
+    /** From the dance floor's edge to the wall, blocks from the centre. */
+    public static final double FROM = ThrumCurtains.INNER, TO = ThrummotherEntity.WALL, THICK = ThrumCurtains.THICK;
+
+    /** The wall's height {@code r} out: floor to dome, lower toward the wall as the dome is. */
+    public static double height(double r) {
+        return ThrumCurtains.HEIGHT * (1.0 - 0.4 * r / ThrummotherEntity.WALL);
+    }
+
+    /** The unit vector along its arm, and across it. */
+    public Vec3 arm() {
+        return ThrumDance.alongDegrees(angle());
+    }
+
+    /** The slice {@code r} out: a peel opens it, its gap glows, the gap's next place glows before it moves. */
+    public Slice slice(double r) {
+        if (peeled(ThrumDance.bandOf(Vec3.ZERO, new Vec3(r, 0.0, 0.0)))) return Slice.OPEN;
+        if (Math.abs(r - ThrumCurtains.mid(gapBand())) <= 1.5) return Slice.GAP;
+        if (nextGap() != 0 && Math.abs(r - ThrumCurtains.mid(nextGap())) <= 1.5) return Slice.WARNED;
+        return Slice.BEES;
+    }
+
+    /** Whether a lit smoke pot parts it at {@code at} (#2580): its pots' blocks say, on a client too. */
+    public boolean smoked(Vec3 at) {
+        return RoyalChamber.smokeAt(level(), BlockPos.containing(position()), at);
+    }
+
     /** Client: the wall as a cloud of bees, thick where it is whole, gold glints in its gap and where it will open. */
     private void draw() {
         RandomSource random = level().getRandom();
@@ -73,14 +106,13 @@ public class ThrumCurtainEntity extends Entity {
         int bees = standing() ? 50 : 36;
         for (int i = 0; i < bees; i++) {
             double r = ThrumCurtains.INNER + random.nextDouble() * (ThrummotherEntity.WALL - ThrumCurtains.INNER);
-            int band = ThrumDance.bandOf(Vec3.ZERO, new Vec3(r, 0.0, 0.0));
-            if (peeled(band)) continue;
-            boolean gap = Math.abs(r - ThrumCurtains.mid(gapBand())) <= 1.5;
+            Slice slice = slice(r);
+            if (slice == Slice.OPEN) continue;
             double across = (random.nextDouble() - 0.5) * ThrumCurtains.THICK;
-            double up = random.nextDouble() * ThrumCurtains.HEIGHT * (1.0 - 0.4 * r / ThrummotherEntity.WALL);
+            double up = random.nextDouble() * height(r);
             Vec3 at = centre.add(arm.scale(r)).add(side.scale(across)).add(0.0, up, 0.0);
-            boolean warned = nextGap() != 0 && Math.abs(r - ThrumCurtains.mid(nextGap())) <= 1.5;
-            if (gap || warned) {
+            if (smoked(at)) continue; // smoke parts it
+            if (slice != Slice.BEES) {
                 if (random.nextInt(3) == 0) level().addParticle(ThrumRig.SHIMMER, at.x, at.y, at.z, 0.0, 0.0, 0.0);
             } else {
                 level().addParticle(ThrumRig.fx(ThrumRig.P_SWARM), at.x, at.y, at.z,

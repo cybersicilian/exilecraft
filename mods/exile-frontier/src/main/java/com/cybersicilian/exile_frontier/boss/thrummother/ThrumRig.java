@@ -79,28 +79,20 @@ final class ThrumRig {
         }
     }
 
-    // ---- sounds: vanilla stand-ins until her own (§ Sound) ----
+    // ---- sounds: her own events, exile_frontier:boss.thrummother.<name> (sounds.json; vanilla stand-ins there, #2652) ----
 
-    private static final Map<String, SoundEvent> SOUND = Map.ofEntries(
-            Map.entry("turn", SoundEvents.BEE_POLLINATE), Map.entry("buzz", SoundEvents.BEE_LOOP_AGGRESSIVE),
-            Map.entry("launch", SoundEvents.BEEHIVE_EXIT), Map.entry("land", SoundEvents.BEEHIVE_ENTER),
-            Map.entry("charge_windup", SoundEvents.BEE_LOOP), Map.entry("charge", SoundEvents.BEE_LOOP_AGGRESSIVE),
-            Map.entry("charge_turn", SoundEvents.HONEY_BLOCK_SLIDE), Map.entry("thrum_charge", SoundEvents.BEACON_AMBIENT),
-            Map.entry("thrum", SoundEvents.BEACON_DEACTIVATE), Map.entry("pipe", SoundEvents.NOTE_BLOCK_FLUTE.value()),
-            Map.entry("fan", SoundEvents.ELYTRA_FLYING), Map.entry("swarming", SoundEvents.BEEHIVE_DRIP),
-            Map.entry("wake", SoundEvents.BEEHIVE_WORK), Map.entry("death", SoundEvents.BEE_DEATH),
-            Map.entry("curtain", SoundEvents.BEE_LOOP_AGGRESSIVE), Map.entry("honey", SoundEvents.HONEY_BLOCK_SLIDE),
-            Map.entry("uncap", SoundEvents.HONEYCOMB_WAX_ON), Map.entry("royal_comb_wake", SoundEvents.BEEHIVE_WORK),
-            Map.entry("heat_ball", SoundEvents.FIRE_EXTINGUISH));
+    private static final Map<String, SoundEvent> SOUND = new ConcurrentHashMap<>();
 
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {
-        SoundEvent sound = SOUND.get(name);
-        if (sound != null) level.playSound(null, at.x, at.y, at.z, sound, SoundSource.HOSTILE, volume, pitch);
+        SoundEvent sound = SOUND.computeIfAbsent(name,
+                n -> SoundEvent.createVariableRangeEvent(ExileFrontier.id("boss.thrummother." + n)));
+        level.playSound(null, at.x, at.y, at.z, sound, SoundSource.HOSTILE, volume, pitch);
     }
 
-    // ---- particles (boss_particles/thrummother.json once drawn; dust until then) ----
+    // ---- particles (boss_particles/thrummother.json, #2652/#2657; dust if the set is missing) ----
 
-    static final String P_SWARM = "swarm", P_WAX = "wax", P_GLINT = "glint";
+    static final String P_SWARM = "swarm", P_WAX = "wax", P_GLINT = "glint", P_WORKER = "worker", P_HEAT = "heat",
+            P_HONEY = "honey";
     /** Tells on the floor: the gold shimmer of a landing, the wax dust of a lane, the Thrum's ring. */
     static final DustParticleOptions SHIMMER = new DustParticleOptions(new Vector3f(0.95F, 0.75F, 0.25F), 1.4F);
     /** A heat dance (#2651): her stripes, its landing and the ball glow orange. */
@@ -117,7 +109,13 @@ final class ThrumRig {
             try {
                 return BossParticles.of(MODEL).get(n);
             } catch (IllegalStateException missing) {
-                return n.equals(P_WAX) ? WAX_DUST : n.equals(P_GLINT) ? SHIMMER : SWARM_DOT;
+                return switch (n) {
+                    case P_WAX, P_WORKER -> WAX_DUST;
+                    case P_GLINT -> SHIMMER;
+                    case P_HEAT -> HEAT;
+                    case P_HONEY -> HONEY;
+                    default -> SWARM_DOT;
+                };
             }
         });
     }

@@ -64,6 +64,10 @@ public final class ThrumChamberBlocks {
      * The Sealed Royal Comb, 3 x 5 cells in the chamber's north wall. Only the knife opens it ({@link #uncap}): it hums
      * for {@link #HUM_TICKS}, rising, and then she crawls out (her reveal, 40 ticks). She climbs back in on a reset or
      * when she falls, and it seals again ({@link #seal}). It can't be broken any other way.
+     *
+     * <p>Its cells keep the chamber's clocks as scheduled ticks, so nothing outlives her in saved data: the hum runs on
+     * the lowest middle cell, and the arena's reset ({@link #ARENA_RESET} ticks after she climbed back in with nobody
+     * in the chamber: honey, pots, #2657) on the highest middle one.
      */
     public static final class SealedComb extends Block {
         public static final MapCodec<SealedComb> CODEC = simpleCodec(SealedComb::new);
@@ -72,6 +76,8 @@ public final class ThrumChamberBlocks {
         /** The hum's step, 0-6, on the cell the knife opened: ten ticks a step. */
         public static final IntegerProperty HUM = IntegerProperty.create("hum", 0, 6);
         static final int HUM_STEP = 10, HUM_TICKS = HUM_STEP * 6;
+        /** The arena resets this long after she climbs back in, counted from her leash's own 200 ticks (2400 in all). */
+        static final int ARENA_RESET = 2400 - 200, RECHECK = 200;
 
         public SealedComb(Properties properties) {
             super(properties);
@@ -97,13 +103,22 @@ public final class ThrumChamberBlocks {
             return out;
         }
 
+        /** The comb's middle cell at its foot ({@code low}) or its top. */
+        static BlockPos middle(List<BlockPos> cells, boolean low) {
+            BlockPos foot = RoyalChamber.comb(RoyalChamber.centreFromComb(cells));
+            int y = foot.getY();
+            for (BlockPos p : cells) if (!low && p.getX() == foot.getX()) y = Math.max(y, p.getY());
+            return low ? foot : new BlockPos(foot.getX(), y, foot.getZ());
+        }
+
         /** The knife's work done: the comb hums. False if it isn't sealed (she is out, or it hums already). */
         static boolean uncap(ServerLevel level, BlockPos pos) {
             BlockState state = level.getBlockState(pos);
             if (!(state.getBlock() instanceof SealedComb) || state.getValue(STAGE) != 0) return false;
-            for (BlockPos p : cells(level, pos)) level.setBlock(p, level.getBlockState(p).setValue(STAGE, 1), UPDATE_ALL);
-            level.setBlock(pos, level.getBlockState(pos).setValue(HUM, 0), UPDATE_ALL);
-            level.scheduleTick(pos, state.getBlock(), HUM_STEP);
+            List<BlockPos> cells = cells(level, pos);
+            RoyalChamber.resetArena(level, RoyalChamber.centreFromComb(cells)); // a new fight starts on a clean dial
+            for (BlockPos p : cells) level.setBlock(p, level.getBlockState(p).setValue(STAGE, 1).setValue(HUM, 0), UPDATE_ALL);
+            level.scheduleTick(middle(cells, true), state.getBlock(), HUM_STEP);
             ThrumRig.sound(level, Vec3.atCenterOf(pos), "uncap", 1.5F, 1.0F);
             return true;
         }
@@ -115,9 +130,27 @@ public final class ThrumChamberBlocks {
             }
         }
 
+        /** She climbed back in: in {@link #ARENA_RESET} ticks with nobody in the chamber, its honey and pots reset. */
+        static void resetLater(ServerLevel level, BlockPos pos) {
+            List<BlockPos> cells = cells(level, pos);
+            if (!cells.isEmpty()) level.scheduleTick(middle(cells, false), level.getBlockState(pos).getBlock(), ARENA_RESET);
+        }
+
         @Override
         protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-            if (state.getValue(STAGE) != 1) return;
+            List<BlockPos> all = cells(level, pos);
+            if (all.isEmpty()) return;
+            if (state.getValue(STAGE) == 0 && pos.equals(middle(all, false))) { // the arena's reset
+                BlockPos c = RoyalChamber.centreFromComb(all);
+                Vec3 mid = Vec3.atBottomCenterOf(c);
+                if (level.getNearestPlayer(mid.x, mid.y, mid.z, ThrummotherEntity.PRESENT, p -> !p.isSpectator()) != null) {
+                    level.scheduleTick(pos, this, RECHECK); // someone is in: wait until they leave
+                } else {
+                    RoyalChamber.resetArena(level, c);
+                }
+                return;
+            }
+            if (state.getValue(STAGE) != 1 || !pos.equals(middle(all, true))) return;
             int hum = state.getValue(HUM) + 1;
             ThrumRig.sound(level, Vec3.atCenterOf(pos), "royal_comb_wake", 2.0F, 0.6F + 0.15F * hum);
             level.sendParticles(ThrumRig.WAX_DUST, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 1.0, 6 * hum,

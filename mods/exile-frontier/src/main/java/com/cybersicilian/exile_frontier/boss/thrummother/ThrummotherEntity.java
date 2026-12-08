@@ -71,6 +71,8 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
             SynchedEntityData.defineId(ThrummotherEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> GLOW =
             SynchedEntityData.defineId(ThrummotherEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Boolean> HOT =
+            SynchedEntityData.defineId(ThrummotherEntity.class, EntityDataSerializers.BOOLEAN);
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final BossArena arena = new BossArena(LEASH);
@@ -124,6 +126,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         super.defineSynchedData(builder);
         builder.define(FLYING, false);
         builder.define(GLOW, 0.35F);
+        builder.define(HOT, false);
     }
 
     // ---- what her parts ask ----
@@ -196,6 +199,11 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
     void chargeGlow(float share) {
         entityData.set(GLOW, Mth.clamp(0.35F + 0.65F * share, 0.35F, 1.0F));
         glowFor = 2;
+    }
+
+    /** A heat dance runs or a heat ball is up (#2651): her glow turns orange. */
+    public boolean hot() {
+        return entityData.get(HOT);
     }
 
     public boolean swarmingNow() {
@@ -329,6 +337,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         flood.tick(level);
         chamber.tick(level);
         heat.tick(level);
+        entityData.set(HOT, heat.up() || dance.running() && dance.heat());
         if (swarming >= 0) {
             tickSwarming(level);
             return;
@@ -470,7 +479,8 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         attacks.restart();
         level.getEntitiesOfClass(GuardDroneEntity.class, getBoundingBox().inflate(PRESENT * 2), d -> d.serves(this))
                 .forEach(GuardDroneEntity::discard);
-        if (chamber.on()) { // she climbs back into the royal comb, and it seals behind her
+        if (chamber.on()) { // she climbs back into the royal comb, and it seals behind her; the arena resets later
+            chamber.retreat(level);
             discard();
             return true;
         }

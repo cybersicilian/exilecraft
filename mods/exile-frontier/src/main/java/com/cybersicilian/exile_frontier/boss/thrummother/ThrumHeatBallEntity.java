@@ -2,8 +2,6 @@ package com.cybersicilian.exile_frontier.boss.thrummother;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -42,8 +40,7 @@ public class ThrumHeatBallEntity extends Entity {
     public boolean hurt(DamageSource source, float amount) {
         if (level().isClientSide || isRemoved() || !(source.getEntity() instanceof Player)) return false;
         hits++;
-        level().playSound(null, getX(), getY() + RADIUS, getZ(), SoundEvents.BEEHIVE_SHEAR, SoundSource.HOSTILE, 1.0F,
-                0.8F + 0.15F * hits);
+        ThrumRig.sound(level(), position().add(0.0, RADIUS, 0.0), "heat_ball_hit", 1.0F, 0.8F + 0.15F * hits);
         return true;
     }
 
@@ -59,7 +56,7 @@ public class ThrumHeatBallEntity extends Entity {
         for (int i = 0; i < 3; i++) {
             double a = random.nextDouble() * Math.PI * 2.0, b = Math.acos(random.nextDouble() * 2.0 - 1.0);
             double x = Math.sin(b) * Math.cos(a) * RADIUS, y = Math.cos(b) * RADIUS, z = Math.sin(b) * Math.sin(a) * RADIUS;
-            level().addParticle(ThrumRig.HEAT, getX() + x, getY() + RADIUS + y, getZ() + z, 0.0, 0.0, 0.0);
+            level().addParticle(ThrumRig.fx(ThrumRig.P_HEAT), getX() + x, getY() + RADIUS + y, getZ() + z, 0.0, 0.0, 0.0);
         }
     }
 

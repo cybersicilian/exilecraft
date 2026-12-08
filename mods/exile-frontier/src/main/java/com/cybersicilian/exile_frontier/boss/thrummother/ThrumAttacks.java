@@ -36,6 +36,8 @@ final class ThrumAttacks {
     static final int THRUM_TELL = 30, THRUM_HUG = 40, THRUM_COOLDOWN = 160;
     static final int FAN_TELL = 40, FAN_BLOW = 60;
     static final double FAN_REACH = 14.0, FAN_PUSH = 0.15, FAN_HALF = 45.0;
+    /** How far behind the curtain (spokes) the Fan may aim: 3 first, so a tie keeps the middle. */
+    private static final double[] FAN_BACK = {3.0, 2.5, 3.5};
     /** Weights of a charge's damage: the Thrum 15% (18% in phase two). */
     static final float THRUM = 0.5F, THRUM_TWO = 0.6F;
 
@@ -158,6 +160,7 @@ final class ThrumAttacks {
         sincePipe = 0;
         pipeT = 0;
         queen.curtains().reverse(); // stalls 20 ticks, then turns the other way: re-plan at the toot
+        if (queen.curtains().up()) ThrumRig.sound(level, queen.centre(), "curtain_reverse", 3.0F, 0.7F);
         queen.act(Act.PIPE);
         ThrumRig.sound(level, queen.position(), "pipe", 3.0F, 1.6F);
     }
@@ -181,8 +184,7 @@ final class ThrumAttacks {
             drone.serve(queen);
             level.addFreshEntity(drone);
             level.sendParticles(ThrumRig.fx(ThrumRig.P_WAX), at.x, at.y, at.z, 16, 0.5, 0.5, 0.5, 0.1);
-            level.playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.HONEYCOMB_WAX_ON,
-                    net.minecraft.sounds.SoundSource.HOSTILE, 1.5F, 0.8F);
+            ThrumRig.sound(level, at, "wall_crack", 1.5F, 0.8F);
         }
     }
 
@@ -190,15 +192,38 @@ final class ThrumAttacks {
 
     /**
      * She plants and spreads her wings flat; dust blows out in a 90-degree cone at {@code target}'s side, or, under the
-     * curtain, at the spokes it has just left, so nothing can blow you into it.
+     * curtain, at the spokes it has just left, so nothing can blow you into it. Among those (2.5, 3 or 3.5 spokes
+     * behind the curtain, all clear of it) she prefers the cone with the most lit pots in it (#2657), so a group puts
+     * its pots where she won't fan.
      */
     void fan(ServerLevel level, Vec3 aim) {
         fanT = 0;
-        Vec3 at = queen.curtains().up() ? queen.centre().add(ThrumDance.along(queen.curtains().behind()).scale(8.0)) : aim;
-        fanYaw = Math.toDegrees(Math.atan2(at.z - queen.getZ(), at.x - queen.getX())) - 90.0;
+        Vec3 at = queen.curtains().up() ? behindCurtain() : aim;
+        fanYaw = yawTo(at);
         queen.face(at);
         queen.act(Act.FAN);
         ThrumRig.sound(level, queen.position(), "fan", 2.0F, 0.6F);
+    }
+
+    private double yawTo(Vec3 at) {
+        return Math.toDegrees(Math.atan2(at.z - queen.getZ(), at.x - queen.getX())) - 90.0;
+    }
+
+    /** Where she fans under the curtain: three spokes behind it, or half a spoke either way for more lit pots. */
+    private Vec3 behindCurtain() {
+        ThrumCurtains.Curtain first = queen.curtains().all().get(0);
+        Vec3 best = null;
+        int most = -1;
+        for (double back : FAN_BACK) {
+            Vec3 at = queen.centre().add(ThrumDance.alongDegrees(first.angle - first.dir * 30.0 * back).scale(8.0));
+            int lit = queen.chamber().litIn(new GroundArc(queen.position(), (float) yawTo(at), 1.0, FAN_REACH, FAN_HALF,
+                    ThrumRig.WAX_DUST));
+            if (lit > most) {
+                most = lit;
+                best = at;
+            }
+        }
+        return best;
     }
 
     /** The Fan's cone while it runs, else null. */

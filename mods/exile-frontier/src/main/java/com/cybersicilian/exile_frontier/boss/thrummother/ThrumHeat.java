@@ -106,7 +106,7 @@ final class ThrumHeat {
         Player p = victim == null ? null : level.getPlayerByUUID(victim);
         if (p != null) slow(p, false);
         if (ball != null && !ball.isRemoved()) {
-            level.sendParticles(ThrumRig.HEAT, ball.getX(), ball.getY() + ThrumHeatBallEntity.RADIUS, ball.getZ(), 30,
+            level.sendParticles(ThrumRig.fx(ThrumRig.P_HEAT), ball.getX(), ball.getY() + ThrumHeatBallEntity.RADIUS, ball.getZ(), 30,
                     1.0, 1.0, 1.0, 0.1);
             ball.discard();
         }

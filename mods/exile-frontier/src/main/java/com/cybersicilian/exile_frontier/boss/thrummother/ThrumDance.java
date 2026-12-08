@@ -193,7 +193,7 @@ final class ThrumDance {
             queen.pulseGlow();
             ThrumRig.sound(level, queen.position(), "buzz", 2.0F, 1.0F); // the same pitch each time: count them
             if (heat) { // the stripes glow orange, and a low sizzle under the buzz
-                level.sendParticles(ThrumRig.HEAT, queen.getX(), queen.getY() + 1.4, queen.getZ(), 12, 0.9, 0.5, 0.9, 0.0);
+                level.sendParticles(ThrumRig.fx(ThrumRig.P_HEAT), queen.getX(), queen.getY() + 1.4, queen.getZ(), 12, 0.9, 0.5, 0.9, 0.0);
                 ThrumRig.sound(level, queen.position(), "heat_ball", 1.2F, 0.5F);
             }
         } else if (t == launch - back() / 2) {

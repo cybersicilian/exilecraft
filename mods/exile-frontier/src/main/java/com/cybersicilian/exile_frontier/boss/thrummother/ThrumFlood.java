@@ -92,7 +92,7 @@ final class ThrumFlood {
                 if (!flooded(band, s)) continue;
                 double r = band == 3 ? 11.0 : 14.0;
                 Vec3 at = c.add(ThrumDance.along(s).scale(r));
-                level.sendParticles(ThrumRig.HONEY, at.x, at.y + 0.1, at.z, 3, 1.5, 0.0, 1.5, 0.0);
+                level.sendParticles(ThrumRig.fx(ThrumRig.P_HONEY), at.x, at.y + 0.1, at.z, 3, 1.5, 0.0, 1.5, 0.0);
             }
         }
     }

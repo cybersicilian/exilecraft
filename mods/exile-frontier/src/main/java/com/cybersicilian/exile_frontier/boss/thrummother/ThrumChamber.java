@@ -77,15 +77,7 @@ final class ThrumChamber {
 
     /** Whether a lit pot's smoke column fills {@code at}: no bee but her strikes there, guards don't dart, the curtain parts. */
     boolean smoke(Vec3 at) {
-        if (!on) return false;
-        BlockPos c = centre();
-        if (at.y < c.getY() - 1.0 || at.y > c.getY() + RoyalChamber.DOME) return false;
-        for (int spoke : RoyalChamber.POT_SPOKES) {
-            BlockPos pot = RoyalChamber.pot(c, spoke);
-            if (!ThrumChamberBlocks.SmokePot.lit(queen.level().getBlockState(pot))) continue;
-            if (Math.hypot(at.x - (pot.getX() + 0.5), at.z - (pot.getZ() + 0.5)) <= SMOKE) return true;
-        }
-        return false;
+        return on && RoyalChamber.smokeAt(queen.level(), centre(), at);
     }
 
     /** The Fan's wind puts out every lit pot in its cone. */
@@ -96,6 +88,18 @@ final class ThrumChamber {
             BlockPos pot = RoyalChamber.pot(c, spoke);
             if (cone.contains(Vec3.atBottomCenterOf(pot))) ThrumChamberBlocks.SmokePot.douse(level, pot);
         }
+    }
+
+    /** How many lit pots stand in {@code cone}: the Fan prefers the cone with the most. */
+    int litIn(GroundArc cone) {
+        if (!on) return 0;
+        BlockPos c = centre();
+        int n = 0;
+        for (int spoke : RoyalChamber.POT_SPOKES) {
+            BlockPos pot = RoyalChamber.pot(c, spoke);
+            if (ThrumChamberBlocks.SmokePot.lit(queen.level().getBlockState(pot)) && cone.contains(Vec3.atBottomCenterOf(pot))) n++;
+        }
+        return n;
     }
 
     // ---- the dome's lights ----
@@ -191,20 +195,51 @@ final class ThrumChamber {
     void tick(ServerLevel level) {
         crack.tick(level);
         wax.tick(level);
-        if (!wax.isEmpty() && queen.tickCount % 10 == 0) { // the workers crawl over what's being waxed
-            for (BlockPos p : wax.positions()) {
-                level.sendParticles(ThrumRig.WAX_DUST, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 4, 0.4, 0.4, 0.4, 0.0);
+        if (!wax.isEmpty() && queen.tickCount % 5 == 0) workers(level);
+    }
+
+    /** The workers crawl over what's being waxed: two to four at a time on its top and sides (#2657). */
+    private void workers(ServerLevel level) {
+        var worker = ThrumRig.fx(ThrumRig.P_WORKER);
+        var random = queen.getRandom();
+        for (BlockPos p : wax.positions()) {
+            int n = 2 + random.nextInt(3);
+            for (int i = 0; i < n; i++) {
+                int face = random.nextInt(5); // 0 top, 1-4 the sides
+                double u = random.nextDouble(), v = random.nextDouble(), x, y, z;
+                if (face == 0) { x = u; y = 1.02; z = v; }
+                else if (face == 1) { x = u; y = v; z = -0.02; }
+                else if (face == 2) { x = u; y = v; z = 1.02; }
+                else if (face == 3) { x = -0.02; y = v; z = u; }
+                else { x = 1.02; y = v; z = u; }
+                level.sendParticles(worker, p.getX() + x, p.getY() + y, p.getZ() + z, 1, 0.0, 0.0, 0.0, 0.0);
             }
         }
     }
 
     /**
-     * The fight is over (she fell, reset, or was discarded): the honey turns back to royal wax, the door opens, the
-     * lights uncover, the workers stop, and the comb seals again so the knife can wake her another day.
+     * The fight is over (she fell, or was discarded): the honey turns back to royal wax, the door opens, the lights
+     * uncover, the workers stop, and the comb seals again so the knife can wake her another day.
      */
     void end(ServerLevel level) {
         if (!on) return;
         honey.undoAll(level);
+        close(level);
+    }
+
+    /**
+     * Her leash ran out and she climbs back into the comb (#2657): the door opens, the lights uncover and the workers
+     * stop now, but her honey and the pots stay as they are until the comb's {@code 2400}-tick reset finds the chamber
+     * empty ({@link ThrumChamberBlocks.SealedComb#resetLater}). Ends her chamber: her discard after this does nothing.
+     */
+    void retreat(ServerLevel level) {
+        if (!on) return;
+        close(level);
+        ThrumChamberBlocks.SealedComb.resetLater(level, RoyalChamber.comb(centre()));
+        on = false;
+    }
+
+    private void close(ServerLevel level) {
         crack.undoAll(level);
         wax.undoAll(level);
         door(level, false);

@@ -128,12 +128,6 @@ final class ThrumCurtains {
         return false;
     }
 
-    /** The spoke the Fan aims at: three behind the first curtain, among those it has just left. */
-    int behind() {
-        Curtain c = curtains.get(0);
-        return Math.floorMod((int) Math.round(c.angle / 30.0) - 3 * c.dir, ThrumDance.SPOKES);
-    }
-
     /** Server, every tick: they turn, their gaps move, and whoever is in one is pushed out. */
     void tick(ServerLevel level) {
         for (Curtain c : curtains) {

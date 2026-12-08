@@ -87,5 +87,125 @@
     "_doc": "Vanilla stand-in until the Ring's own sound (#2592 follow-up).",
     "subtitle": "subtitles.exile_frontier.boss.tolling_ring.peal",
     "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 1.4, "volume": 1.0}]
+  },
+  "boss.thrummother.turn": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.turn",
+    "sounds": [{"name": "minecraft:entity.bee.pollinate", "type": "event"}]
+  },
+  "boss.thrummother.buzz": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.buzz",
+    "sounds": [{"name": "minecraft:entity.bee.loop_aggressive", "type": "event"}]
+  },
+  "boss.thrummother.launch": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.launch",
+    "sounds": [{"name": "minecraft:block.beehive.exit", "type": "event"}]
+  },
+  "boss.thrummother.land": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.land",
+    "sounds": [{"name": "minecraft:block.beehive.enter", "type": "event"}]
+  },
+  "boss.thrummother.charge_windup": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.charge_windup",
+    "sounds": [{"name": "minecraft:entity.bee.loop", "type": "event"}]
+  },
+  "boss.thrummother.charge": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.charge",
+    "sounds": [{"name": "minecraft:entity.bee.loop_aggressive", "type": "event"}]
+  },
+  "boss.thrummother.charge_turn": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.charge_turn",
+    "sounds": [{"name": "minecraft:block.honey_block.slide", "type": "event"}]
+  },
+  "boss.thrummother.thrum_charge": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.thrum_charge",
+    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event"}]
+  },
+  "boss.thrummother.thrum": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.thrum",
+    "sounds": [{"name": "minecraft:block.beacon.deactivate", "type": "event"}]
+  },
+  "boss.thrummother.pipe": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.pipe",
+    "sounds": [{"name": "minecraft:block.note_block.flute", "type": "event"}]
+  },
+  "boss.thrummother.fan": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.fan",
+    "sounds": [{"name": "minecraft:item.elytra.flying", "type": "event"}]
+  },
+  "boss.thrummother.swarming": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.swarming",
+    "sounds": [{"name": "minecraft:block.beehive.drip", "type": "event"}]
+  },
+  "boss.thrummother.wake": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.wake",
+    "sounds": [{"name": "minecraft:block.beehive.work", "type": "event"}]
+  },
+  "boss.thrummother.death": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.death",
+    "sounds": [{"name": "minecraft:entity.bee.death", "type": "event"}]
+  },
+  "boss.thrummother.curtain": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.curtain",
+    "sounds": [{"name": "minecraft:entity.bee.loop_aggressive", "type": "event"}]
+  },
+  "boss.thrummother.curtain_reverse": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.curtain_reverse",
+    "sounds": [{"name": "minecraft:entity.bee.loop", "type": "event"}]
+  },
+  "boss.thrummother.honey": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.honey",
+    "sounds": [{"name": "minecraft:block.honey_block.slide", "type": "event"}]
+  },
+  "boss.thrummother.uncap": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.uncap",
+    "sounds": [{"name": "minecraft:item.honeycomb.wax_on", "type": "event"}]
+  },
+  "boss.thrummother.royal_comb_wake": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.royal_comb_wake",
+    "sounds": [{"name": "minecraft:block.beehive.work", "type": "event"}]
+  },
+  "boss.thrummother.heat_ball": {
+    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.heat_ball",
+    "sounds": [{"name": "minecraft:block.fire.extinguish", "type": "event"}]
+  },
+  "boss.thrummother.wall_crack": {
+    "_doc": "Vanilla stand-in until its own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.wall_crack",
+    "sounds": [{"name": "minecraft:item.honeycomb.wax_on", "type": "event"}]
+  },
+  "boss.thrummother.heat_ball_hit": {
+    "_doc": "Vanilla stand-in until its own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.boss.thrummother.heat_ball_hit",
+    "sounds": [{"name": "minecraft:block.beehive.shear", "type": "event"}]
+  },
+  "entity.guard_drone.buzz": {
+    "_doc": "Vanilla stand-in until its own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.entity.guard_drone.buzz",
+    "sounds": [{"name": "minecraft:entity.bee.loop", "type": "event"}]
+  },
+  "entity.guard_drone.dart_windup": {
+    "_doc": "Vanilla stand-in until its own sound (#2652): the pitch is set where it plays.",
+    "subtitle": "subtitles.exile_frontier.entity.guard_drone.dart_windup",
+    "sounds": [{"name": "minecraft:entity.bee.loop_aggressive", "type": "event"}]
   }
 }
