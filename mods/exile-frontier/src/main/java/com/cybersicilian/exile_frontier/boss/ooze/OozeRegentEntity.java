@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.ooze;
 import com.cybersicilian.exile_frontier.boss.ArenaSeal;
 import com.cybersicilian.exile_frontier.boss.BossArena;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
+import com.cybersicilian.exile_frontier.boss.BossLoot;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Leap;
@@ -58,7 +59,7 @@ import net.saksolm.monsterexpansion.entity.custom.MonsterPartEntity;
  * drains the pool and leaves a crater ({@link OozeTerrain}); placed blocks soften, a dug hole Seeps full of gel, and
  * Hollow's curtain stands at rim + 1 ({@link OozeGround}). Still to come: its own sounds.
  */
-public class OozeRegentEntity extends PartedBoss implements GeoEntity {
+public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.Fight {
     public static final String FLAG = "boss/ooze_regent";
     static final float DRINK_AT = 0.5F, WAKE_AT = 0.25F;
     /** The pool's rim (its hops stay inside it), its leash, how far players count, and the Hollow seal. */
@@ -295,6 +296,10 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity {
         double r = Math.max(PRESENT, rim + LEASH_PAST);
         return level().getEntitiesOfClass(Player.class, new AABB(c, c).inflate(r, 12.0, r), this::inPlay);
     }
+
+    /** Its loot's "per player" counts the fight from the pool, as {@link #present} does (#2730). */
+    @Override
+    public int fighters() { return present().size(); }
 
     List<Player> players(double radius) {
         return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(radius, 8.0, radius),

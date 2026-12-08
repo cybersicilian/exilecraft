@@ -46,6 +46,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.StarStreak.register(modBus);
         com.cybersicilian.exile_frontier.boss.thrummother.ThrumRegistry.register(modBus); // her curtain of bees
         com.cybersicilian.exile_frontier.foundry.BreakerLoot.register(modBus);
+        com.cybersicilian.exile_frontier.boss.BossLoot.register(modBus); // first-kill and per-player boss loot (#2730)
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
         com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.register(modBus);
         com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)

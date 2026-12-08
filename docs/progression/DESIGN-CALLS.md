@@ -8159,3 +8159,14 @@ docs/windmills.md).
    follow-up, since the loot tables have no first-kill condition yet.
 6. **Corks go in a jar** through the critter table (Supplementaries' `jar_catchable`). The tag cannot tell a live
    cork from a quiet one, so a cork can be jarred mid-fight too; the bestiary line points at a fallen Regent's pool.
+
+## Boss loot by kill (2026-12-08, agent defaults, boss/BossLoot.java, #2730)
+
+1. **"First kill" is the world's first**, read from the boss's own flag (`boss/<id>` in FoundryData), which a boss sets
+   after its loot drops. No boss had a first-kill table yet (the Splinter Matriarch drops repeat amounts for now), so
+   this is the shared way: `exile_frontier:first_kill` for any boss's table.
+2. **"Per player" means each player in the fight**: a pool rolled once per player (`exile_frontier:fighters`); a boss
+   with an arena counts it from the arena's centre (`BossLoot.Fight`), others count players within 32 blocks. The
+   drops land at the boss for the group to share out, not in each player's own loot. This answers the Tolling Ring's
+   open question 3 as (a) for the Ooze Regent only; other bosses take it up as their drops are built.
+3. **Apotheosis "uncommon" is chipped, "common" is cracked** (the purities in rarity order).

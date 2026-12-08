@@ -20,9 +20,9 @@ particles over the shared seal, not built of blocks. Slice 4 written, not compil
 fight and whom it targets are measured from the pool's centre out to the leash (`present()`, `inPlay`), so the far rim
 counts, and the Hollow curtain seals round the pool (`ArenaSeal.anchorAt`); a Spit glob's blow goes to the legs, split
 between them (`ExileBody.hurt`), or is a plain hit without Exile Core's body; the weight is made at the engineering
-bench (its station file names the recipe); the loot adds a chipped Apotheosis gem and 30-40 copper; a fallen Regent's
+bench (its station file names the recipe); the loot adds a chipped Apotheosis gem and 30-40 copper (by kill since #2730, below); a fallen Regent's
 quiet corks go in a jar (`tools/guides/critters.json`); GameTest `theFarRimIsInTheFight`. Left: its own sounds, the
-film's and the Seep gel's own textures, and the first-kill and repeat drop rates (#2730). Modelled and
+film's and the Seep gel's own textures, and the slime binding and Gummed drops (#2732). Modelled and
 animated on GeckoLib (2026-12-03).
 **Signature verb:** go inside. Its heart can only be struck from within its gel, so the group chooses who dives in
 through the opening, and gets them out again before it clenches.
@@ -350,6 +350,11 @@ shadows close. The 40% film cap leaves at least 200 clear blocks at R = 12.
 | Apotheosis gems | 1 uncommon | 1 common |
 | Exile Core copper coins | 30-40 | 20-30 |
 | Dissonant: Gummed modifier | 1 | 10% |
+
+Built (#2730): the table reads first and repeat kills from the world's `boss/ooze_regent` flag (the shared
+`exile_frontier:first_kill` condition, `boss/BossLoot`), and "per player" is a pool rolled once for each player in the
+fight, counted from the pool's centre (`exile_frontier:fighters`). The earth skin is read from the Regent's `Variant`.
+Uncommon gems are chipped and common ones cracked. The slime binding and Gummed wait on Exile Tinkers (#2732).
 
 Its death sets `boss/ooze_regent` and calls `Resonance.bossFell`. Items from softened placed blocks are returned to
 whoever placed them.
