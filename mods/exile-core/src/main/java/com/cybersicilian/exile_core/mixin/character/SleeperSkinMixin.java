@@ -10,7 +10,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** A sleeper with a built look wears it instead of the account skin, on every client (docs/characters.md). */
+/**
+ * A sleeper with a built look wears it instead of the account skin, on every client (docs/characters.md), and no
+ * player shows the account cape or its elytra (Ian, 7 Dec 2026).
+ */
 @Mixin(AbstractClientPlayer.class)
 public abstract class SleeperSkinMixin {
     @Inject(method = "<init>", at = @At("TAIL"))
@@ -19,6 +22,6 @@ public abstract class SleeperSkinMixin {
     @Inject(method = "getSkin", at = @At("RETURN"), cancellable = true)
     private void exile$sleeperLook(CallbackInfoReturnable<PlayerSkin> cir) {
         PlayerSkin look = SleeperSkins.skin((AbstractClientPlayer) (Object) this, cir.getReturnValue());
-        if (look != null) cir.setReturnValue(look);
+        cir.setReturnValue(look != null ? look : SleeperSkins.capeless(cir.getReturnValue()));
     }
 }

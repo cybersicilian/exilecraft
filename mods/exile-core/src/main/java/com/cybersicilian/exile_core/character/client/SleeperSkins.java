@@ -19,9 +19,10 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * A sleeper's built look worn in place of the account skin (docs/characters.md, The Look page; Ian, 1 Dec 2026, by
- * card): every client draws a player whose character has a built look with that look's baked texture and arms, and the
- * account's cape and elytra. Called from {@code AbstractClientPlayer#getSkin}, so the body, the first-person hand and
- * the wide or slim model all follow. A character wearing its own skin, or a look the kit can't draw, is left alone.
+ * card): every client draws a player whose character has a built look with that look's baked texture and arms. Called
+ * from {@code AbstractClientPlayer#getSkin}, so the body, the first-person hand and the wide or slim model all follow. A
+ * character wearing its own skin, or a look the kit can't draw, keeps the account skin. No player shows the account's
+ * cape or the elytra drawn from it ({@link #capeless}; Ian, 7 Dec 2026): a cloak is worn in the cape slot instead.
  */
 public final class SleeperSkins {
     /** Each look's layers, once per kit (cleared when the kit reloads). */
@@ -38,8 +39,14 @@ public final class SleeperSkins {
         if (!RenderSystem.isOnRenderThread() || !player.hasData(Characters.DATA.get())) return null;
         CharacterData d = player.getData(Characters.DATA);
         Optional<ResourceLocation> texture = texture(d.look(), account.texture());
-        return texture.map(t -> new PlayerSkin(t, null, account.capeTexture(), account.elytraTexture(),
+        return texture.map(t -> new PlayerSkin(t, null, null, null,
                 d.look().slender() ? PlayerSkin.Model.SLIM : PlayerSkin.Model.WIDE, true)).orElse(null);
+    }
+
+    /** {@code skin} without the account cape and the elytra drawn from it, so neither layer shows them. */
+    public static PlayerSkin capeless(PlayerSkin skin) {
+        if (skin.capeTexture() == null && skin.elytraTexture() == null) return skin;
+        return new PlayerSkin(skin.texture(), skin.textureUrl(), null, null, skin.model(), skin.secure());
     }
 
     /** A built look's baked texture, or empty for the own skin or a look the kit can't draw; render thread only. */
