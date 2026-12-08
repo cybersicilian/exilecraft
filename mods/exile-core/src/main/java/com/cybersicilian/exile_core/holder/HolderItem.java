@@ -127,6 +127,15 @@ public class HolderItem extends Item {
     }
 
     /**
+     * How many of {@code stack} {@link #foldBack} would take, read only: none when it is no holder or holds no line of
+     * it, else what the holder's capacity leaves, at most the stack (#2799, {@code HubStores.foldingRoom}).
+     */
+    public static int foldRoom(Level level, ItemStack holder, ItemStack stack) {
+        if (stack.isEmpty() || !is(holder) || lines(holder).lines().stream().noneMatch(l -> l.matches(stack))) return 0;
+        return type(level, holder).map(t -> Math.min(stack.getCount(), edit(t, holder).room(stack, t.kindOf(stack)))).orElse(0);
+    }
+
+    /**
      * Runs {@code use} with one of the selected item in {@code hand}, then puts the holder back: the item is drawn
      * from the line if the use spent it, and whatever the use left behind (a bottle, a letter's reply) goes to the
      * inventory.

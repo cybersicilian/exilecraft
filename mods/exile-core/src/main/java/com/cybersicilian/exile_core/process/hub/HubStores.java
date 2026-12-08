@@ -137,6 +137,38 @@ public final class HubStores {
         store(level, bins, first, rest);
     }
 
+    /**
+     * How many of {@code stack} the bins take as {@link #storeFolding} puts it away, read only: room on the holders
+     * holding a line of it, plus loose room, at most the stack (#2799).
+     */
+    public static int foldingRoom(ServerLevel level, List<Bin> bins, ItemStack stack) {
+        int n = 0;
+        for (Bin b : bins) n += foldRoom(level, b, stack) + looseRoom(b, stack);
+        return Math.min(n, stack.getCount());
+    }
+
+    /**
+     * The bin to carry {@code stack} to when the bins take all of it as {@link #storeFolding} would: the first with a
+     * holder line of it that has room, else the first with loose room; empty when they fall short (#2799).
+     */
+    public static Optional<Bin> roomForFolding(ServerLevel level, List<Bin> bins, ItemStack stack) {
+        if (stack.isEmpty() || foldingRoom(level, bins, stack) < stack.getCount()) return Optional.empty();
+        return bins.stream().filter(b -> foldRoom(level, b, stack) > 0).findFirst()
+                .or(() -> bins.stream().filter(b -> looseRoom(b, stack) > 0).findFirst());
+    }
+
+    /** Room for {@code stack} on the holders in {@code b} holding its line. */
+    private static int foldRoom(ServerLevel level, Bin b, ItemStack stack) {
+        int n = 0;
+        for (int i = 0; i < b.items().getSlots(); i++) n += HolderItem.foldRoom(level, b.items().getStackInSlot(i), stack);
+        return n;
+    }
+
+    /** Room for {@code stack} loose in {@code b}, at most the stack. */
+    private static int looseRoom(Bin b, ItemStack stack) {
+        return stack.getCount() - ItemHandlerHelper.insertItem(b.items(), stack.copy(), true).getCount();
+    }
+
     /** Folds what fits of {@code rest} into the holders in {@code b} with a line it matches, shrinking it. */
     private static void foldInto(ServerLevel level, List<Bin> bins, Bin b, ItemStack rest) {
         for (int i = 0; i < b.items().getSlots() && !rest.isEmpty(); i++) {

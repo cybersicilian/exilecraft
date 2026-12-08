@@ -91,7 +91,9 @@ stack, so a few harvests used to fill the inventory with one kind of seed.
   seed, and the courier takes one seed of a picked line out of the packet (loose seed first), leaving the packet in
   its slot. What the hub sets back in a chest (a parent it could not plant, the harvest) goes back onto its line in a
   packet that already holds that line, as far as the packet has room (#2795); a seed of a line no packet holds goes in
-  loose, and the hub never opens a new line in a packet for it.
+  loose, and the hub never opens a new line in a packet for it. Before it carries the harvest away, the hub counts that
+  packet room as well as loose room (#2799, `HubStores.roomForFolding`), so chests with every slot taken still take a
+  harvest whose line a packet holds; it waits with "chests full" only when packet and loose room together fall short.
 
 The seed packet is the first holder: the same core gives the bee box (one bee species, read with the loupe), the
 creel, brew bandolier, critter jar, specimen tray and letter bundle, and hangs carried holders at the belt

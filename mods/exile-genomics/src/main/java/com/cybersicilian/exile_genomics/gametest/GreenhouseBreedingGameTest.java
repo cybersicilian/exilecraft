@@ -32,6 +32,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -51,7 +52,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * never ages them: here the test stands in for the random ticks); ripe, they are harvested, the seed read through a
  * loupe in the chest, the best line (their hybrid) replanted and the rest stored; the board shows each step. The
  * machine is a stand-in for the master block entity, as in Core's GreenhouseGameTest. Lines kept in a seed packet are
- * offered and unpacked one seed at a time (#2751), and a returned seed folds back into its packet's line (#2795).
+ * offered and unpacked one seed at a time (#2751), a returned seed folds back into its packet's line (#2795), and the
+ * store step counts that packet room (#2799).
  */
 @GameTestHolder(ExileGenomics.MODID)
 @PrefixGameTestTemplate(false)
@@ -226,6 +228,69 @@ public final class GreenhouseBreedingGameTest {
         } finally {
             level.removeBlock(chestAt, false);
         }
+    }
+
+    /**
+     * #2799: with every chest slot taken, the STORE step still carries a harvest that a packet in the chests holds the
+     * line of, folds it in and finishes; a harvest of a line no packet holds waits with "chests full".
+     */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "greenhouse_breeding", timeoutTicks = 100)
+    public static void aFullChestStillStoresIntoItsPacketsLine(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        CropGenomicsGameTest.set(h);
+        MultiblockPattern pattern = MultiblockTable.INSTANCE.get(SMALL).orElseThrow(() -> new AssertionError("no " + SMALL)).pattern();
+        FormSpec spec = FormTable.INSTANCE.get(SMALL).orElseThrow(() -> new AssertionError(SMALL + " has no form block"));
+        h.assertTrue(GreenhouseHub.get() instanceof GreenhouseBreeding, "Genomics installs the greenhouse's breeding hub");
+        BlockPos stove = h.absolutePos(STOVE);
+        BlockPos chestAt = stove.offset(0, 0, 2);
+        try {
+            Genome gold = CropGenomicsGameTest.line("minecraft:wheat", "bountiful", "steady", "tender");
+            Genome hardy = CropGenomicsGameTest.line("minecraft:wheat", "fair", "brisk", "frost_hardy");
+            HolderType type = HolderType.of(level.registryAccess(), ExileGenomics.SEED_PACKET.get())
+                    .orElseThrow(() -> new AssertionError("the seed packet has no holder type"));
+            level.setBlockAndUpdate(chestAt, Blocks.CHEST.defaultBlockState());
+            ChestBlockEntity chest = (ChestBlockEntity) level.getBlockEntity(chestAt);
+            chest.setItem(0, HolderItem.of(ExileGenomics.SEED_PACKET.get(), type, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 2), gold)));
+            for (int i = 1; i < chest.getContainerSize(); i++) chest.setItem(i, new ItemStack(Items.COBBLESTONE, 64));
+            ItemStack goldSeed = CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 3), gold);
+            ItemStack hardySeed = CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 1), hardy);
+            List<HubStores.Bin> bins = HubStores.around(level, chestAt, 1, 1, 1, be -> false);
+            h.assertTrue(HubStores.foldingRoom(level, bins, goldSeed) == 3 && HubStores.roomFor(bins, goldSeed).isEmpty(),
+                    "the full chest has no loose room, but its packet has room for the gold line");
+            h.assertTrue(HubStores.foldingRoom(level, bins, hardySeed) == 0, "no packet holds the hardy line");
+
+            StandIn house = new StandIn(SMALL, spec, 0, new FormLayout(pattern, 0, spec), level, stove, new CompoundTag());
+            storing(level, house, goldSeed);
+            runUntil(level, house, GreenhouseCross.Step.DONE, 600);
+            HolderLines lines = HolderItem.lines(chest.getItem(0));
+            h.assertTrue(lines.lines().size() == 1 && lines.lines().getFirst().count() == 5, "the harvest folded into its packet's line: " + lines);
+
+            StandIn other = new StandIn(SMALL, spec, 0, new FormLayout(pattern, 0, spec), level, stove, new CompoundTag());
+            storing(level, other, hardySeed);
+            for (int i = 0; i < 60; i++) GreenhouseHub.get().tick(other, level);
+            h.assertTrue(step(level, other) == GreenhouseCross.Step.STORE
+                    && "chests_full".equals(other.data().getList("crosses", 10).getCompound(0).getString("why")),
+                    "a line no packet holds waits for loose room");
+            h.succeed();
+        } finally {
+            level.removeBlock(chestAt, false);
+        }
+    }
+
+    /** A cross at its STORE step with {@code harvest} left to put away, as the hub saves it. */
+    private static void storing(ServerLevel level, FormedMachine house, ItemStack harvest) {
+        CompoundTag t = new CompoundTag();
+        t.putInt("id", 0);
+        t.putUUID("picker", PICKER);
+        t.put("a", harvest.copyWithCount(1).save(level.registryAccess()));
+        t.put("b", harvest.copyWithCount(1).save(level.registryAccess()));
+        t.putString("step", GreenhouseCross.Step.STORE.name());
+        ListTag stored = new ListTag();
+        stored.add(harvest.save(level.registryAccess()));
+        t.put("harvest", stored);
+        ListTag crosses = new ListTag();
+        crosses.add(t);
+        house.data().put("crosses", crosses);
     }
 
     /** Ticks the hub until the only cross reaches {@code want}, failing after {@code most} ticks. */

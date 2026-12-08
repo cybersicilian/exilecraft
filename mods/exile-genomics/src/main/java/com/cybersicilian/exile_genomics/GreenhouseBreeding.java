@@ -235,7 +235,7 @@ public final class GreenhouseBreeding implements GreenhouseHub {
             case STORE -> {
                 c.harvest.removeIf(ItemStack::isEmpty);
                 if (c.harvest.isEmpty()) { c.step = GreenhouseCross.Step.DONE; return null; }
-                Optional<HubStores.Bin> to = HubStores.roomFor(bins, c.harvest.get(0));
+                Optional<HubStores.Bin> to = HubStores.roomForFolding(level, bins, c.harvest.get(0));   // packet room counts (#2799)
                 if (to.isEmpty()) { c.why = CHESTS_FULL; return null; }
                 return Carry.start(kind, c.harvest.get(0).copy(), plate, to.get().at());
             }
@@ -245,7 +245,8 @@ public final class GreenhouseBreeding implements GreenhouseHub {
 
     /**
      * The carry is set down: a parent planted, the seed at the plate, the best replanted, the rest in a chest. What goes
-     * back to the chests folds into a seed packet holding its line, else lies loose (#2795).
+     * back to the chests folds into a seed packet holding its line, else lies loose (#2795); STORE counts that packet
+     * room as well as loose room before it carries (#2799).
      */
     private static void arrive(ServerLevel level, FormedMachine house, List<GreenhouseCross> crosses, Carry carry) {
         int colon = carry.kind().indexOf(':');

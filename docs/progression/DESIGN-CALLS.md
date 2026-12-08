@@ -9332,3 +9332,16 @@ Agent defaults, 2026-12-08 (follow-up of #2755 item 5; `food/larder/KegWork`, `K
    ghost the stores hold, not only the sample) is the general fix, left for a follow-up.
 5. **Not built or run.** Type-checked with javac against the last build's classes; the WorkshopGameTest cases (raised
    and generated brewery) pass without Brewin' and Chewin' on the GameTest classpath, so they need it there to bite.
+
+## Packet room counts for the store (#2799)
+
+1. **Whole harvest stack or wait.** The greenhouse STORE step carries a harvest stack only when the room on seed
+   packets holding its line plus the loose room in the chests takes all of it (`HubStores.foldingRoom`); a part-fit
+   still waits with "chests full", so nothing the courier sets down spills onto the floor.
+2. **Aim at the packet.** The carry goes to the first chest whose packet holds the line with room, else the first
+   with loose room; `storeFolding` folds that chest first, then the others, then lays the rest loose.
+3. **Read only, one rule.** `HolderItem.foldRoom` reads the same room `foldBack` fills (matching line, the holder's
+   capacity), so the count and the fold cannot drift. Only the greenhouse uses it; the kiln yard, cellar and
+   apothecary keep plain `roomFor`.
+4. **Not built or run.** Type-checked with javac against the sources; the GameTest
+   `aFullChestStillStoresIntoItsPacketsLine` needs a GameTest run.
