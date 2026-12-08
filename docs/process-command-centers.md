@@ -77,7 +77,7 @@ moving items with `Courier`. Batches saved before the core load at their work st
 | Kitchen | Cook's Table | 1 | prep table, cooking pot, stove, tea kettle, cook's table | Moves, timing, stages: cook at the real appliances, several dishes | [#2671](https://github.com/cybersicilian/exilecraft/issues/2671) |
 | Cellar | Larder | 1 | keg, fermentation barrel, pickling, larder | No hub: pick, fill, list days left | [#2672](https://github.com/cybersicilian/exilecraft/issues/2672) |
 | Kiln yard | Built kiln, formed | 1 | clay forming, pit kiln, charcoal pit, kiln | Meets it in code (not compiled; see below) | [#2673](https://github.com/cybersicilian/exilecraft/issues/2673) |
-| Smithy | Trip-hammer forge, formed | 7 | crucible, blast furnace, forge, assembly, salvage, vise | No carrying between bloomery, hearth, arm, quench, bench | [#2674](https://github.com/cybersicilian/exilecraft/issues/2674) |
+| Smithy | Trip-hammer forge, formed | 7 | crucible, blast furnace, forge, assembly, salvage, vise | Meets it in code (not compiled; see below) | [#2674](https://github.com/cybersicilian/exilecraft/issues/2674) |
 | Apothecary | Alchemy bench | 0 | cauldron, apothecary | Water, heat, draught, bottling by hand; no board | [#2675](https://github.com/cybersicilian/exilecraft/issues/2675) |
 | Textile | Loom table | 1 | tanning, textile | Racks outside the room; no drying rate | [#2676](https://github.com/cybersicilian/exilecraft/issues/2676) |
 | Greenhouse | Greenhouse, formed | 3 | genomics | No hub: cross, grow, read, replant | [#2678](https://github.com/cybersicilian/exilecraft/issues/2678) |
@@ -110,6 +110,39 @@ Calls made by default (Ian may overrule):
   carry out stands in for cooling. A drying mechanic would be its own issue.
 - **Coke stays the coke oven's** (one mod per job): [#2729](https://github.com/cybersicilian/exilecraft/issues/2729).
 - The pit kiln stays Act 0's hand road; forming stays by hand.
+
+### The smithy, as built (#2674)
+
+Written 2026-12-08, **not compiled or played**. `exile_tinkers forge/trip/SmithyHub` (picks, jobs, board),
+`SmithyRun` (one tick of a job), `SmithyRoom` (the room), `SmithyJob` (the saved job), ticked by `TripHammerForge`
+while the forge is formed. The room is everything within 6 blocks of the shaft (3 up and down): the nearest bloomery
+hearth (a blast furnace taphole, formed or not), quench bath and assembly bench, and every chest and barrel as a
+store. The forge's panel lists, on its Recipe band, every part the room's metal makes, from plain ingots in the stores
+or from ore when a bloomery stands there; a click starts a job. The courier carries the piece: ore into the bloomery
+(its own clock; the job waits for the metal it taps), the metal to the hearth (heated tick by tick on the hand's rule,
+`ForgeEvents.heat`), onto the anvil in front (`WorkpieceBlockEntity.layForHub`, the part's outline chalked as the part
+wheel would), where the arm strikes the hand's best blow per cam turn and each blow is a stroke off the stage; a piece
+that cools below working heat is lifted back to the hearth; the finished part comes back to the hub, not the smith's
+pack, goes through the quench for a metal that takes one, and is set on the bench (`AssemblyBlockEntity.layFromHub`),
+where it waits to be seated. Each job is a row on the Jobs band (carry, bloomery, carry, hearth, carry, anvil, carry,
+quench, carry, collect); stopped rows say why (`missing`, `busy`, `bloomery_cold`, `lifted`, `forge_held`,
+`arm_still`, `no_smith`). The plate's third gauge counts jobs. GameTest
+`SmithyHubGameTest.twoJobsShowAsRowsAndOneHeadTakesTheHandsHeatsAndBlows`.
+
+Calls made by default (Ian may overrule):
+
+- **A pick is one part.** A whole tool is its parts picked one by one; seating at the bench stays the hand's (or the
+  grand assembly table's, #2301).
+- **The hearth takes a piece to halfway between working heat and the fire** (`SmithyRun.target`), the heat a smith
+  takes it at by eye, so it is still workable after the walk to the anvil; the time is the heat rule's for that heat.
+- **The quench is at once on arrival**: the temper is the one the piece's heat after the carry gives. Waiting for a
+  chosen colour stays the hand's.
+- **The arm still needs a smith within 5 blocks**, and the blows, grade and XP are that smith's; the smith who picked a
+  job must be on line in the room to quench it. Without one the job stops with why, in place.
+- **Ore goes through the bloomery only when no plain ingot of that metal is in the stores**; the crucible stays Act 0's
+  hand road and is not part of the hub.
+- **One piece on the anvil at a time**: a job that has begun its part keeps the anvil while it reheats; the others wait
+  hot in the hearth.
 
 ## Order of work
 

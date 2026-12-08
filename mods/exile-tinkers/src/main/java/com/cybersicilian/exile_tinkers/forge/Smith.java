@@ -61,7 +61,7 @@ public final class Smith {
     }
 
     /** The ingots this smith lays out for a part: one fewer for a long part under Draw Out. */
-    static int ingots(ServerPlayer player, ForgeTable.Part part) {
+    public static int ingots(ServerPlayer player, ForgeTable.Part part) {
         int n = part.ingots();
         return n >= 2 && ExileSkills.has(player, DRAW_OUT) ? n - 1 : n;
     }

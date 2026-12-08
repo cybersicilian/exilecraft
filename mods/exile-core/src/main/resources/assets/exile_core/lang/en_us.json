@@ -7071,5 +7071,12 @@
   "exile_core.hub.why.igniter": "No igniter in the yard's chests",
   "exile_core.hub.why.chests_full": "The yard's chests are full",
   "exile_core.hub.why.held": "Held: the damper is shut",
-  "exile_core.hub.why.by_hand": "By hand: the yard doesn't carry"
+  "exile_core.hub.why.by_hand": "By hand: the yard doesn't carry",
+  "exile_core.hub.why.missing": "A station it needs is missing from the room",
+  "exile_core.hub.why.busy": "The next station is full or in use: it waits",
+  "exile_core.hub.why.bloomery_cold": "The bloomery is too cold to smelt: work its bellows",
+  "exile_core.hub.why.lifted": "The piece was lifted off the anvil",
+  "exile_core.hub.why.forge_held": "Held: the forge is set to Hold or stopped by redstone",
+  "exile_core.hub.why.arm_still": "The hammer is still: turn the shaft",
+  "exile_core.hub.why.no_smith": "No smith at the anvil: the hammer needs one within 5 blocks"
 }

@@ -47,7 +47,8 @@ final class TripHammerPanel {
                 new MachinePanel.Gauge(Cue.Gauge.HEAT, Items.BLAZE_POWDER, (float) (celsius / HeatLevel.BLAZING.celsius()),
                         Long.toString(Math.round(celsius)), "exile_core.machine.unit.celsius", KEY + "gauge.heat"),
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, cog, Math.min(1f, rpm / TOP_RPM), Integer.toString(Math.round(rpm)),
-                        "exile_core.machine.unit.rpm", KEY + "gauge.speed"));
+                        "exile_core.machine.unit.rpm", KEY + "gauge.speed"),
+                SmithyHub.gauge(machine));   // the hub's jobs running of all, stopped marked (#2674)
     }
 
     static MachinePanel.State state(FormedMachine machine) {
@@ -56,6 +57,10 @@ final class TripHammerPanel {
         if (!MachineSettings.running(machine)) {
             String why = MachineSettings.get(machine, MachineSettings.RUN) == 1 ? "held" : "signal";
             return MachinePanel.State.of(MachinePanel.Kind.IDLE, why(why));
+        }
+        Optional<MachinePanel.State> stopped = SmithyHub.stopped(machine);   // a hub job that needs a hand (#2674)
+        if (stopped.isPresent()) {
+            return stopped.get();
         }
         if (TripHammerForge.speed(machine) <= 0f) {
             return MachinePanel.State.of(MachinePanel.Kind.IDLE, why("still")).pointing(TripHammerForge.drive(machine), ItemStack.EMPTY);
@@ -103,14 +108,6 @@ final class TripHammerPanel {
         float drawn = Math.min(1f, work.draw().metal().count() / (float) whole);
         MachinePanel.Buffer out = new MachinePanel.Buffer(part(work), 0f, 0, false, Component.translatable(KEY + "flow.part"));
         return new MachinePanel.Flow(List.of(in), drawn, List.of(out));
-    }
-
-    static MachinePanel.Recipe recipe(FormedMachine machine) {
-        if (!(machine.level().getBlockEntity(TripHammerForge.anvil(machine)) instanceof WorkpieceBlockEntity piece)) return MachinePanel.Recipe.NONE;
-        Work work = piece.piece().get(Forge.WORK.get());
-        if (work == null) return MachinePanel.Recipe.NONE;
-        ItemStack part = part(work);
-        return part.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(List.of(part), false);
     }
 
     private static ItemStack part(Work work) {

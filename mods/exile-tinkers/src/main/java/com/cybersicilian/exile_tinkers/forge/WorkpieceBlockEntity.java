@@ -16,10 +16,12 @@ import com.cybersicilian.exile_tinkers.gunsmith.GunForms;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -55,6 +57,8 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
     private @Nullable Work shownFor;
     private ItemStack target = ItemStack.EMPTY;
     private @Nullable Work targetFor;
+    /** The smithy hub that laid this piece (#2674): the finished part goes back to it, not to the smith's pack. */
+    private @Nullable BlockPos hub;
 
     public WorkpieceBlockEntity(BlockPos pos, BlockState state) {
         super(Forge.WORKPIECE_ENTITY.get(), pos, state);
@@ -125,6 +129,36 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         begin(parts.get((at + 1) % parts.size()), metal.get(), now);
         glance(player, now);
         level.playSound(null, worldPosition, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.6F, 1.3F);
+    }
+
+    /**
+     * A smithy hub lays {@code metal} here for {@code part} (#2674): the block set as a hand lays it, the part's outline
+     * chalked as the part wheel would (a piece already under way keeps its work), and the finished part caught by the
+     * hub at {@code hub} ({@link com.cybersicilian.exile_tinkers.forge.trip.SmithyHub#caught}). False when the cell is
+     * taken or the stack is no forgeable metal.
+     */
+    public static boolean layForHub(ServerLevel level, BlockPos at, Direction facing, ItemStack metal, ForgeTable.Part part,
+                                    BlockPos hub, long now) {
+        Optional<ForgeTable.Metal> kind = ForgeTable.metalFor(metal);
+        if (kind.isEmpty() || !level.getBlockState(at).canBeReplaced()) {
+            return false;
+        }
+        level.setBlock(at, Forge.WORKPIECE.get().defaultBlockState().setValue(WorkpieceBlock.FACING, facing), Block.UPDATE_ALL);
+        if (!(level.getBlockEntity(at) instanceof WorkpieceBlockEntity entity)) {
+            return false;
+        }
+        entity.hub = hub.immutable();
+        entity.lay(metal, now);
+        if (!metal.has(Forge.WORK.get())) {
+            entity.begin(part, kind.get(), now);
+        }
+        level.playSound(null, at, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.9F, 0.9F);
+        return true;
+    }
+
+    /** The hub that laid this piece, or null for a hand-laid one. */
+    public @Nullable BlockPos hub() {
+        return hub;
     }
 
     /** Starts (or restarts, before the first blow) the work on a part: its outline chalked, the lump at its root. */
@@ -262,9 +296,12 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         ItemStack rest = piece.copyWithCount(piece.getCount() - Smith.ingots(player, part));
         rest.remove(Forge.WORK.get());
         piece = ItemStack.EMPTY;
-        give(player, made);
-        if (!rest.isEmpty()) {
-            give(player, rest);
+        // A hub-laid piece goes back to its hub (#2674), which carries it on; otherwise into the smith's pack.
+        if (hub == null || !com.cybersicilian.exile_tinkers.forge.trip.SmithyHub.caught(level, hub, made, rest)) {
+            give(player, made);
+            if (!rest.isEmpty()) {
+                give(player, rest);
+            }
         }
         Smith.train(player, part.id() + "/" + metal.id(), part.ingots(), grade.ordinal());
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.9F, 1.4F);
@@ -396,6 +433,9 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         if (!piece.isEmpty()) {
             tag.put("Piece", piece.save(registries));
         }
+        if (hub != null) {
+            tag.put("Hub", NbtUtils.writeBlockPos(hub));
+        }
     }
 
     @Override
@@ -403,6 +443,7 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
         super.loadAdditional(tag, registries);
         piece = tag.contains("Piece") ? ItemStack.parse(registries, tag.getCompound("Piece")).orElse(ItemStack.EMPTY)
                 : ItemStack.EMPTY;
+        hub = NbtUtils.readBlockPos(tag, "Hub").orElse(null);
     }
 
     @Override

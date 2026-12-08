@@ -59,6 +59,10 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * hand on it opens the panel ({@link TripHammerPanel}). Its settings drive the hammer: Hold, or the redstone rule, stops
  * it; pace strikes every cam turn or every second one. Speed upgrades against the frame shorten the cam's period (read
  * every {@link #UPGRADE_TICKS} into {@code work_time}). The Record counts blows struck.
+ *
+ * <p>Hub (#2674): the forge is also the smithy's process hub ({@link SmithyHub}). Its Recipe band lists the parts the
+ * room's metal makes; a pick starts a job the hub's courier carries through the bloomery, the hearth, this anvil, the
+ * quench and the assembly bench, each a row on the Jobs band. The arm's blows on a hub-laid piece count off its job.
  */
 @EventBusSubscriber(modid = ExileTinkers.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class TripHammerForge implements FormedBehaviour, MachinePanelSource {
@@ -122,7 +126,13 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
     }
 
     @Override
+    public void unforming(FormedMachine machine) {
+        SmithyHub.unforming(machine);
+    }
+
+    @Override
     public void serverTick(FormedMachine machine) {
+        SmithyHub.tick(machine);
         CompoundTag data = machine.data();
         long now = machine.level().getGameTime();
         if (Math.floorMod(now, UPGRADE_TICKS) == 0) data.putDouble(WORK_TIME, MachinePanels.upgrades(machine).stats().workTime());
@@ -159,7 +169,7 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
     }
 
     /** One blow on the piece lying on the anvil in front of the hearth, if a smith is there to guide it. */
-    private static void strike(FormedMachine machine, long now) {
+    static void strike(FormedMachine machine, long now) {
         Level level = machine.level();
         BlockPos at = anvil(machine);
         if (!(level.getBlockEntity(at) instanceof WorkpieceBlockEntity piece)) {
@@ -177,6 +187,7 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
         if (pixel != null && near instanceof ServerPlayer smith
                 && piece.blow(smith, pixel[0], pixel[1], now) != WorkpieceBlockEntity.Strike.NONE) {
             MachineRecord.add(machine, 1);
+            SmithyHub.struck(machine);   // a blow off the hub job's anvil stage (#2674)
         }
     }
 
@@ -242,8 +253,17 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
     @Override
     public MachinePanel.Flow flow(FormedMachine machine) { return TripHammerPanel.flow(machine); }
 
+    /** The hub's picks (#2674): every part the room's metal makes; the part on the anvil shows in Flow. */
     @Override
-    public MachinePanel.Recipe recipe(FormedMachine machine) { return TripHammerPanel.recipe(machine); }
+    public MachinePanel.Recipe recipe(FormedMachine machine) { return SmithyHub.recipe(machine); }
+
+    @Override
+    public List<MachinePanel.Job> jobs(FormedMachine machine) { return SmithyHub.board(machine); }
+
+    @Override
+    public boolean act(FormedMachine machine, ServerPlayer player, String action, String arg, int value) {
+        return MachinePanels.PICK.equals(action) && SmithyHub.pick(machine, player, value);
+    }
 
     @Override
     public List<MachineSettings.Def> settings() { return TripHammerPanel.SETTINGS; }

@@ -20,9 +20,9 @@
       "issue": 2673
     },
     "smithy": {
-      "host": "trip-hammer forge (formed, #2299)", "act": 7, "status": "partial",
-      "checks": { "manual": "yes", "pick": "no", "moves": "no", "timing": "yes", "stages": "part" },
-      "gap": "SmithyPanel reads one anvil's piece; nothing carries charge, bloom, hot piece or part between bloomery, hearth, arm, quench and assembly bench.",
+      "host": "trip-hammer forge (formed, #2299)", "act": 7, "status": "built",
+      "checks": { "manual": "yes", "pick": "yes", "moves": "yes", "timing": "yes", "stages": "yes" },
+      "gap": "Meets the bar in code (#2674, not compiled or played): the forge's Recipe band picks a part from the room's ingots or ore; the courier carries ore to the bloomery, the metal to the hearth, the hot piece to the anvil under the arm (each blow a stroke; a cooled piece goes back to the hearth), the part through the quench to the assembly bench, where seating stays the hand's. Each job is a row on the Jobs band.",
       "issue": 2674
     },
     "lab": {

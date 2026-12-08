@@ -87,6 +87,20 @@ public class AssemblyBlockEntity extends BlockEntity {
         return true;
     }
 
+    /**
+     * A smithy hub's courier sets a part down here (#2674), as a hand lays it: false when the bench won't take it (full,
+     * the head already seated, or a part no plan here uses). Seating stays the hand's (or the grand assembly table's).
+     */
+    public boolean layFromHub(ItemStack stack) {
+        if (stack.isEmpty() || joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack, parts)) {
+            return false;
+        }
+        parts.add(stack.copyWithCount(1));
+        level.playSound(null, worldPosition, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.3F);
+        replan(Optional.empty());
+        return true;
+    }
+
     /** An empty-hand use: turn to the next tool these parts make, and show its ghost. */
     void cycle(ServerPlayer player) {
         List<Plan> plans = ToolPlans.plans(level, parts);
