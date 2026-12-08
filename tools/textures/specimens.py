@@ -10,6 +10,8 @@ it by, not by colour alone:
 - geode_nodule: a knobbly grey-brown rind of bumps and pits (the nodule uncracked: what you find is the rock).
 - fossil: an ammonite in bone, its coil a spiral groove and its outer whorl ribbed, set in bedded sandstone.
 - beryl_crystal: green hexagonal prism faces striated lengthwise, the faces' edges bright.
+- rough_opal: wood opal from a petrified heart (#2063): grey-brown wood grain gone to stone, threaded with milky opal
+  seams along the grain, and in the seams the opal's play of colour, a green, a blue and a fire fleck.
 
     python3 tools/textures/specimens.py                  # write the textures
     python3 tools/textures/specimens.py --sheet <png>    # also a sheet: each at 8x, tiled 3x3, and on its lump
@@ -120,9 +122,25 @@ def beryl_crystal() -> Canvas:
     return c
 
 
+def rough_opal() -> Canvas:
+    c = Canvas("wood", 2)
+    c.set(np.ones((N, N), bool), streaks(8901, 0, [1, 2, 3], [2, 5, 2], run=(4, 12)))  # the grain, gone to stone
+    c.shift((XX % 5) == 0, -1, 1)  # growth lines down the grain
+    sway = np.round(np.sin(YY / 2.6 + 1.0) * 1.2).astype(int)
+    seam = (((XX - sway) % 7 == 3) | ((XX - sway) % 7 == 4)) & (rng(8902).random((N, N)) < 0.85)
+    c.set(seam, np.where(XX + YY < 16, 5, 4), "quartz")  # milky opal along the grain, lit from the top left
+    c.set(np.roll(seam, 1, 1) & ~seam, 1, "wood")  # each seam sits in its crack
+    fire = rng(8903).random((N, N))
+    c.set(seam & (fire < 0.10), 5, "beryl")
+    c.set(seam & (fire >= 0.10) & (fire < 0.18), 5, "sapphire")
+    c.set(seam & (fire >= 0.18) & (fire < 0.23), 3, "ember")
+    return c
+
+
 DESIGNS: dict[str, Callable[[], Canvas]] = {
     "specimen_pyrite_cube": pyrite_cube, "specimen_quartz_point": quartz_point, "specimen_malachite": malachite,
     "specimen_geode_nodule": geode_nodule, "specimen_fossil": fossil, "specimen_beryl_crystal": beryl_crystal,
+    "specimen_rough_opal": rough_opal,
 }
 
 

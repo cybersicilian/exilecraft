@@ -35,7 +35,8 @@ public final class Specimens {
     private Specimens() {}
 
     /** The first specimens, a handful (not a catalogue). */
-    public static final List<String> IDS = List.of("pyrite_cube", "quartz_point", "malachite", "geode_nodule", "fossil", "beryl_crystal");
+    public static final List<String> IDS = List.of("pyrite_cube", "quartz_point", "malachite", "geode_nodule", "fossil", "beryl_crystal",
+            "rough_opal");   // wood opal from a petrified heart (#2063)
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);

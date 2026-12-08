@@ -39,7 +39,7 @@
   {"id": "exile_lapidary:jasper", "kind": "gem", "latin": "SiO₂ (Fe₂O₃)", "act": 3, "lineage": ["Lapideum", "Silicates", "Quartz", "Jasper"], "hardness": 7, "items": ["quark:jasper"], "gem": "exile_tinkers:spell/jasper"},
   {"id": "exile_lapidary:aventurine", "kind": "gem", "latin": "SiO₂ (fuchsite)", "act": 3, "lineage": ["Lapideum", "Silicates", "Quartz", "Aventurine"], "hardness": 7, "gem": "exile_tinkers:spell/aventurine"},
   {"id": "exile_lapidary:onyx", "kind": "gem", "latin": "SiO₂", "act": 3, "lineage": ["Lapideum", "Silicates", "Quartz", "Onyx"], "hardness": 7, "gem": "exile_tinkers:spell/onyx"},
-  {"id": "exile_lapidary:opal", "kind": "gem", "latin": "SiO₂·nH₂O", "act": 7, "lineage": ["Lapideum", "Mineraloids", "Opal"], "hardness": 6, "gem": "apotheosis:core/splendor"},
+  {"id": "exile_lapidary:opal", "kind": "gem", "latin": "SiO₂·nH₂O", "act": 7, "lineage": ["Lapideum", "Mineraloids", "Opal"], "hardness": 6, "items": ["exile_core:rough_opal"], "gem": "apotheosis:core/splendor"},
   {"id": "exile_lapidary:fire_opal", "kind": "gem", "latin": "SiO₂·nH₂O (Fe)", "act": 4, "lineage": ["Lapideum", "Mineraloids", "Opal", "Fire opal"], "hardness": 6, "gem": "apotheosis:the_nether/inferno"},
   {"id": "exile_lapidary:black_opal", "kind": "gem", "latin": "SiO₂·nH₂O (C)", "act": 8, "lineage": ["Lapideum", "Mineraloids", "Opal", "Black opal"], "hardness": 6, "gem": "exile_tinkers:opal/black_opal"},
   {"id": "exile_lapidary:diamond", "kind": "gem", "latin": "C", "act": 6, "lineage": ["Lapideum", "Native elements", "Carbon", "Diamond"], "hardness": 10, "items": ["minecraft:deepslate_diamond_ore", "minecraft:diamond_ore", "minecraft:diamond"], "gem": "apotheosis:core/breach"},

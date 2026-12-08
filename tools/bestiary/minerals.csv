@@ -38,7 +38,7 @@ agate,gem,,,silicate,,7,,exile_core:geode_nodule,
 jasper,gem,,,silicate,,7,,quark:jasper,"Badlands stone, y 32-128; the Banded Scarps"
 aventurine,gem,,,silicate,,7,,,
 onyx,gem,,,silicate,,7,,,
-opal,gem,,,mineraloid,,6,,,
+opal,gem,,,mineraloid,,6,,exile_core:rough_opal,
 fire_opal,gem,,,mineraloid,,6,,,
 black_opal,gem,,,mineraloid,,6,,,
 diamond,gem,,,native,,10,,minecraft:deepslate_diamond_ore minecraft:diamond_ore minecraft:diamond,

@@ -34,5 +34,11 @@
     "value": 3,
     "room": "any",
     "act": 1
+  },
+  "exile_core:rough_opal": {
+    "category": "decor",
+    "value": 3,
+    "room": "any",
+    "act": 1
   }
 }
