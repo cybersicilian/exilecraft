@@ -5,13 +5,18 @@ import com.cybersicilian.exile_command.compat.CavernStaples;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.role.growth.SiteScore;
 import com.cybersicilian.exile_command.role.growth.TownBuilds;
+import com.cybersicilian.exile.rules.work.Escort;
 import com.cybersicilian.exile_commons.economy.Commodity;
+import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Migration;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
+import com.cybersicilian.exile_commons.world.Escorts;
 import com.cybersicilian.exile_commons.world.Resettle;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.world.structure.Descents;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -19,7 +24,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -28,7 +35,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Cavern towns 3, delve (#2663), what can be checked without a generated cavern town: the market leans the other way
  * (the same timber dearer below, the cave's own produce cheaper), a route slip names a real way and fades when it is
  * reached, the way down from a seamed layer is straight under the town and none is made up on the overworld, and freed
- * Runehands go to a cavern town with a free bed. Registered only with Exile Commons loaded.
+ * Runehands go to a cavern town with a free bed. #2764: a way another mod placed (through Core's {@code Descents}) is
+ * sold, and a hired guide stops at the way with you, waits when you fall behind, and walks home. Registered only with
+ * Exile Commons loaded.
  */
 @GameTestHolder(ExileCommand.MODID)
 @PrefixGameTestTemplate(false)
@@ -125,5 +134,62 @@ public final class DelveGameTest {
                 "the old cavern town lacks its features: " + old.settlement.features);
         h.assertFalse(CommonsTowns.cavern(h.getLevel(), old.settlement.id, book.cavernSite), "a second backfill changed the town again");
         h.succeed();
+    }
+
+    /** #2764: a way down another mod placed reaches the guide through Exile Core's {@code Descents}. */
+    @GameTest(template = "field", timeoutTicks = 20)
+    public static void aPlacedWayDownIsSoldThroughCore(GameTestHelper h) {
+        int marker = -4_000 + h.getLevel().getRandom().nextInt(1_000); // answers only this test's asks
+        ResourceLocation dim = h.getLevel().dimension().location();
+        Descents.register((level, from) -> from.getY() == marker
+                ? List.of(new Descents.Way("test_near", dim, from.offset(300, 0, 0)), new Descents.Way("test_far", dim, from.offset(900, 0, 0)))
+                : List.of());
+        // Far off the globe, so no real burrow or the Descent is nearer than the test's ways.
+        Optional<WaysDown.Way> way = WaysDown.nearest(h.getLevel(), new BlockPos(40_000, marker, 40_000));
+        h.assertTrue(way.map(WaysDown.Way::kind).equals(Optional.of("test_near")), "the nearest placed way was not sold: " + way);
+        Optional<String> other = WaysDown.nearest(h.getLevel(), new BlockPos(40_000, marker + 1, 40_000)).map(WaysDown.Way::kind);
+        h.assertFalse(other.filter(k -> k.startsWith("test_")).isPresent(), "a source answered where it places nothing: " + other);
+        h.succeed();
+    }
+
+    /** #2764: a hired guide stops at the way with you, then goes home after the pause. */
+    @GameTest(template = "field", timeoutTicks = 40)
+    public static void aHiredGuideStopsAtTheWayThenGoesHome(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos at = h.absolutePos(new BlockPos(2, 1, 2));
+        TownspersonEntity guide = CommonsRegistries.TOWNSPERSON.get().spawn(level, at, MobSpawnType.COMMAND);
+        ServerPlayer p = h.makeMockServerPlayerInLevel();
+        p.moveTo(at.getX() + 1.5, at.getY(), at.getZ() + 0.5);
+        BlockPos way = at.east(2);
+        h.assertTrue(Escorts.start(p, guide, way, "exile_command.way.burrow"), "the guide would not set off");
+        h.assertFalse(Escorts.start(p, guide, way, "exile_command.way.burrow"), "a guide took a second walk at once");
+        Escorts.tick(level.getServer());
+        h.assertTrue(state(h, guide).equals(Optional.of(Escort.State.THERE)), "standing at the way is not there: " + state(h, guide));
+        for (int i = 0; i < Escort.PAUSE; i++) Escorts.tick(level.getServer());
+        h.assertTrue(state(h, guide).isEmpty(), "the guide did not go home after the pause");
+        h.succeed();
+    }
+
+    /** #2764: fall behind and the guide waits; catch up and they lead on; send them home and the walk ends. */
+    @GameTest(template = "field", timeoutTicks = 40)
+    public static void aHiredGuideWaitsWhenYouFallBehind(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos at = h.absolutePos(new BlockPos(2, 1, 2));
+        TownspersonEntity guide = CommonsRegistries.TOWNSPERSON.get().spawn(level, at, MobSpawnType.COMMAND);
+        ServerPlayer p = h.makeMockServerPlayerInLevel();
+        p.moveTo(at.getX() + 30.5, at.getY(), at.getZ() + 0.5);
+        h.assertTrue(Escorts.start(p, guide, at.east(60), "exile_command.way.burrow"), "the guide would not set off");
+        Escorts.tick(level.getServer());
+        h.assertTrue(state(h, guide).equals(Optional.of(Escort.State.WAIT)), "30 blocks behind, the guide did not wait: " + state(h, guide));
+        p.moveTo(guide.getX() + 1, guide.getY(), guide.getZ());
+        Escorts.tick(level.getServer());
+        h.assertTrue(state(h, guide).equals(Optional.of(Escort.State.LEAD)), "caught up, the guide did not lead on: " + state(h, guide));
+        h.assertTrue(Escorts.release(p, guide) && state(h, guide).isEmpty(), "sending the guide home did not end the walk");
+        guide.discard();
+        h.succeed();
+    }
+
+    private static Optional<Escort.State> state(GameTestHelper h, TownspersonEntity guide) {
+        return Escorts.of(h.getLevel().getServer(), guide.getUUID()).map(j -> j.walk().state());
     }
 }

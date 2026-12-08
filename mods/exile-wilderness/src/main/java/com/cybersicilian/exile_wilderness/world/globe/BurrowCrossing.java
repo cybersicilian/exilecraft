@@ -56,6 +56,8 @@ final class BurrowCrossing {
         }
         int[] column = farColumn(Burrows.centreOf(from, mouth), toKey.equals(GlobeLayers.HIVE));
         BlockPos far = Burrows.findOrDig(to, column[0], column[1]);
+        // The overworld's side of the burrow is written down for the guides (#2764), old burrows too.
+        BurrowIndex.dug(Burrows.top(toKey.equals(Level.OVERWORLD) ? far : Burrows.centreOf(from, mouth)));
         player.stopRiding();
         LayerCrossing.send(player, new LayerCrossing.Arrival(to, Burrows.landing(to, far), player.getYRot()));
     }

@@ -179,9 +179,9 @@ def _wears(person: dict) -> list[tuple[str, dict]]:
 
 
 def _specialists(f: Files):
-    from folk import PEOPLE
-    for k, p in PEOPLE.items():
-        yield k, f.looks["people"][f"exile_frontier:{k}"], p.female
+    from folk import everyone
+    for k, p in everyone().items():
+        yield k, f.looks["people"][k], p.female
 
 
 def faces(files: dict[Path, bytes]) -> dict[Path, bytes]:
@@ -192,7 +192,7 @@ def faces(files: dict[Path, bytes]) -> dict[Path, bytes]:
         skin = f.skin(person["look"], female)
         for img in head:
             skin.alpha_composite(img, (0, 0))
-        out[WIKI_FACES / f"exile_frontier/{k}.png"] = png(skin)
+        out[WIKI_FACES / f"{k.replace(':', '/')}.png"] = png(skin)
     return out
 
 
@@ -209,7 +209,7 @@ def review(path: Path, files: dict[Path, bytes]):
         for slim in (True, False):
             items.append((village, *f.dressed(rng, "smith" if village in ("snow", "taiga") else "tailor", slim, village), slim))
     for k, person, female in _specialists(f):
-        items.append((k, person["look"], _wears(person), female))
+        items.append((k.split(":")[-1], person["look"], _wears(person), female))
     cols, w, h = 12, 98, 174
     sheet = Image.new("RGBA", (cols * w, (len(items) + cols - 1) // cols * h), (92, 96, 102, 255))
     d = ImageDraw.Draw(sheet)

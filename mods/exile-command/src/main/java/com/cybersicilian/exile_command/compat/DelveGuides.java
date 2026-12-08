@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemStack;
  * ({@code data/exile_command/exile/townsfolk/delve_guide.json}) comes to cavern hamlets and hubs (the arrival kind
  * {@value #ARRIVAL}) and their verb ({@value #VERB}) sells a route slip to the nearest way down they know
  * ({@link WaysDown}): the fee in coins on the button, the slip into your pack, the coins to the town. Nothing to sell
- * where no way is known.
+ * where no way is known. Their talk box also hires them to walk you there ({@link GuideWalk}, #2764).
  */
 public final class DelveGuides {
     public static final String ARRIVAL = "cavern_town", VERB = "exile_command:route";
@@ -39,6 +39,7 @@ public final class DelveGuides {
     public static void install() {
         SpecialistArrivals.registerKind(ARRIVAL, DelveGuides::need);
         Verbs.register(VERB, new Route());
+        com.cybersicilian.exile_commons.world.TownTopics.register(new GuideWalk()); // hire them to walk you there (#2764)
     }
 
     /** A cavern hamlet or hub: a guide's town. */

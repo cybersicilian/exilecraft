@@ -189,6 +189,24 @@ PEOPLE: dict[str, Person] = {
     "delver": Person(False, "porcelain", "grey", ("cropped", "grey"), {"beard": "full", "scar": "brow"}, dress="miner"),
 }
 
+# specialists of other mods, by their full id, each written to that mod's exile_looks/residents.json; they wear a
+# townsfolk outfit (dress), having none of their own
+COMMAND = ROOT / "mods/exile-command/src/main/resources/assets/exile_command"
+OTHERS: dict[str, tuple[Path, Person]] = {
+    # a cavern town's Delve Guide (#2764): the miner's outfit under a lamp helmet, a madder scarf to tell them from miners
+    "exile_command:delve_guide": (COMMAND, Person(False, "deep", "amber", ("tied", "black"), {"beard": "short", "hide": "weathered", "scar": "brow"},
+                                                  (W("lamp_helmet"), W("scarf", "madder")), dress="miner")),
+}
+
+
+def everyone() -> dict[str, Person]:
+    """Every specialist with a look of their own, by full id."""
+    return {**{f"exile_frontier:{k}": p for k, p in PEOPLE.items()}, **{k: p for k, (_, p) in OTHERS.items()}}
+
+
+def person_entry(p: Person, dress: str) -> dict:
+    return {"look": look(p, dress), **({"wears": wears(*p.wears)} if p.wears else {})}
+
 
 def look(p: Person, dress: str) -> dict:
     def pick(v) -> dict:
@@ -258,6 +276,8 @@ def folk() -> dict[Path, bytes]:
     out[FRONTIER / "exile_appearance/residents.json"] = js({
         "parts": [local(f.__name__, "exile_frontier") for f in D.SPECIALISTS.values()]})
     out[FRONTIER / "exile_looks/residents.json"] = js({"people": {
-        f"exile_frontier:{k}": {"look": look(p, p.dress or D.SPECIALISTS[k].__name__), **({"wears": wears(*p.wears)} if p.wears else {})}
-        for k, p in PEOPLE.items()}})
+        f"exile_frontier:{k}": person_entry(p, p.dress or D.SPECIALISTS[k].__name__) for k, p in PEOPLE.items()}})
+    for base in {b for b, _ in OTHERS.values()}:
+        out[base / "exile_looks/residents.json"] = js({"people": {
+            k: person_entry(p, p.dress) for k, (b, p) in OTHERS.items() if b == base}})
     return out

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.delve;
 
+import com.cybersicilian.exile_core.world.structure.Descents;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -15,8 +16,10 @@ import net.minecraft.server.level.ServerLevel;
  * The ways down a cavern town's guide knows (#2663, docs/cavern-towns.md § Delve; docs/globe.md § Going down): a seam
  * to dig through a layer's floor, a burrow, Thanok's lift, the Nether's roof. Each comes from a {@link Source}; the
  * guide sells a route slip ({@link RouteSlip}) to the nearest one. Built in: {@link #FLOORS}, the layers whose floor is
- * seam rock opening onto the layer below, so the way down from a town there is straight under it. Other ways (the
- * burrows, the poles' shafts, Thanok's lift) join by {@link #register} from the systems that place them.
+ * seam rock opening onto the layer below, so the way down from a town there is straight under it. Ways placed by other
+ * mods come through Exile Core's {@link Descents} (#2764): the Outlands' burrows (Exile Wilderness) and the Descent
+ * under the Foundry (Exile Frontier). Others join by {@link #register}. Thanok's lift registers when the Mines are
+ * built (#2267); the Rising's hatch when its crossing is (#1576).
  */
 public final class WaysDown {
     /** One way down: what kind it is ({@code exile_command.way.<kind>} names it) and where it opens. */
@@ -49,7 +52,7 @@ public final class WaysDown {
     /** Rows of a seamed floor over the layer's bottom: the way is dug through these (LayerSeamFeature's six). */
     static final int SEAM_ROWS = 6;
 
-    private static final List<Source> SOURCES = new CopyOnWriteArrayList<>(List.of(WaysDown::floor));
+    private static final List<Source> SOURCES = new CopyOnWriteArrayList<>(List.of(WaysDown::floor, WaysDown::placed));
 
     private WaysDown() {
     }
@@ -68,6 +71,11 @@ public final class WaysDown {
     /** The nearest of {@code ways} in {@code dimension}. */
     static Optional<Way> nearest(List<Way> ways, ResourceLocation dimension, BlockPos from) {
         return ways.stream().filter(w -> w.dimension().equals(dimension)).min(Comparator.comparingDouble(w -> w.across(from)));
+    }
+
+    /** The ways other mods placed and told Exile Core of (#2764). */
+    static List<Way> placed(ServerLevel level, BlockPos from) {
+        return Descents.near(level, from).stream().map(d -> new Way(d.kind(), d.dimension(), d.at())).toList();
     }
 
     /** A seamed floor straight under {@code from}, where the layer's floor opens onto the one below. */

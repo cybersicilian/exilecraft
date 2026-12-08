@@ -29,6 +29,7 @@ public final class BurrowFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
         Burrows.dig(level, top, true, Heightmap.Types.WORLD_SURFACE_WG, Block.UPDATE_CLIENTS);
+        BurrowIndex.dug(top); // a guide can sell the way to it (#2764)
         return true;
     }
 }

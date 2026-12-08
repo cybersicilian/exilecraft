@@ -224,6 +224,9 @@ gate is cut ([#1952](https://github.com/cybersicilian/exilecraft/issues/1952)).
   onto it and you come out on the rim of the matching burrow in the hive at (x/2, z/2), dug the first time anyone
   comes through (unguarded: the hive has nests enough). That one leads back up to (2x, 2z), by the burrow you went
   down. Players only; biters and items stay at the foot. `Burrows`, `BurrowCrossing`.
+- **Known to the guides (#2764).** A burrow is a placed feature, so nothing can locate one later: each is written
+  down as it is dug (`BurrowIndex`, saved with the overworld) or when a player first drops through one, and cavern
+  towns' guides sell the way to one within 3,000 blocks (`BurrowWays`, through Core's `Descents`).
 - **On to the Undergarden.** The hive's floor is mantle seam (iron pick, Act 4), and digging through it lands at
   (x/2, z/2) under the Undergarden's roof, as any floor does (§ Going down). It opens **one way**: the Undergarden's
   roof stays bedrock, so nobody climbs from the Undergarden (Act 4) into the hive (Act 7). Back up is the Ascent or

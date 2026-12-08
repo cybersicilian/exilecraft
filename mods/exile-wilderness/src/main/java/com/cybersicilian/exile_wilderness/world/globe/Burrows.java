@@ -195,6 +195,16 @@ public final class Burrows {
         return null;
     }
 
+    /** The block over the centre of the ground a burrow was dug from (its feature's origin), from its mouth's centre. */
+    static BlockPos top(BlockPos mouth) {
+        return mouth.above(DEPTH + 1);
+    }
+
+    /** Where to stand beside a burrow dug from {@code top}: on the mound's rim, east of the hole (#2764). */
+    static BlockPos rim(BlockPos top) {
+        return top.offset(MOUND, 0, 0);
+    }
+
     /** Where an arrival stands: on the mound beside the hole, east of the mouth's centre. */
     static Vec3 landing(ServerLevel level, BlockPos mouth) {
         int x = mouth.getX() + MOUND;

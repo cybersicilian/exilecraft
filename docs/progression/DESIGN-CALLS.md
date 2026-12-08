@@ -8647,3 +8647,26 @@ Defaults for the first slice of the HBM's Nuclear Tech port (`mods/hbm-ntm`, mod
    in four.
 6. **Art is placeholder** (tools/textures/orchard_placeholders.py; the new woods copy fig, durian, mango and lychee)
    until #2770.
+
+## Delve guide's walk and overworld ways down (2026-12-08, agent defaults, docs/cavern-towns.md, #2764)
+
+1. **The walk is the guide's own line, not a day hire.** Specialists are not hireable for a day (`Payroll.hireable`),
+   and a guide leads rather than follows, so *Walk me down* sits in their talk box beside *Route down* and runs on a
+   new general mechanism, Commons `Escorts` (rule `work/Escort`), which any mod can use to send a townsperson ahead of
+   a player. Verb: lead.
+2. **Fee: 80 copper, twice the slip, slip included**, before the price level and the guide's mood; to the town's
+   treasury as the slip's fee is. Offered only for a way more than 16 blocks off.
+3. **States and numbers:** lead at a walk (speed 0.6); wait when you are 12 blocks behind, go on within 6; there when
+   the guide is within 4 of the way and you within 8; stop after 20 seconds without a block of headway; home 10
+   seconds after either, or after a minute with you over 64 blocks off or offline. One plain line per state with the
+   blocks to go. No teleport catch-up (hired hands have one; a guide waiting for you is the readable version).
+4. **Burrows are written down, not predicted.** A burrow is a placed feature with no locator, so `BurrowIndex` files
+   each as it is dug (worldgen queues it, the server files it) or the first time someone drops through it; burrows in
+   land generated before this join on first use. A guide knows those within 3,000 blocks.
+5. **The Descent is sold before the Keeper falls**, named "shut until its Keeper falls": a soft gate, the slip only
+   says where. The south pole's hatch and Thanok's lift register nothing: the Rising's crossing (#1576) and the Mines
+   (#2267) are not built.
+6. **The registry moved to Core** as `world/structure/Descents` (Exile Command's `WaysDown` reads it), as `WayIn` did,
+   so Wilderness and Frontier never compile against Command.
+7. **The guide's look** is a person entry by full id, generated from `tools/skins/folk.py` `OTHERS` into the owning
+   mod's `exile_looks/residents.json`: the miner's outfit, lamp helmet, madder scarf; no new art.

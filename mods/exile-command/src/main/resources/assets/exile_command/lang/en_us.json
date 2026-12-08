@@ -260,5 +260,15 @@
   "exile_command.verb.route.short": "Not without beads.",
   "exile_command.arrival.cavern_town": "A cavern hamlet or hub",
   "exile_command.delve_guide.greet.1": "Going down? I sell the way.",
-  "exile_command.delve_guide.greet.2": "Every seam and shaft near here, I've walked it."
+  "exile_command.delve_guide.greet.2": "Every seam and shaft near here, I've walked it.",
+  "exile_command.way.burrow": "A burrow down into the hive",
+  "exile_command.way.descent": "The Descent, under the Foundry",
+  "exile_command.way.descent_sealed": "The Descent, under the Foundry (shut until its Keeper falls)",
+  "exile_command.talk.walk": "Walk me down",
+  "exile_command.talk.walk.where": "How far?",
+  "exile_command.talk.walk.stop": "Stop here",
+  "exile_command.walk.yes": "Follow me. %s, %s blocks. The slip has it too.",
+  "exile_command.walk.busy": "I'm walking someone else down.",
+  "exile_command.walk.stopped": "Right. I'll head home.",
+  "exile_command.walk.none": "I'm not walking you anywhere."
 }

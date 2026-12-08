@@ -627,5 +627,10 @@
   "exile_commons.errand.fetch_from": "from %s",
   "command.exile_commons.info.below": "Below ground: %s blocks down. Way in at %s, %s.",
   "exile_commons.talk.bunk": "Rent a bunk, %s days",
-  "exile_commons.talk.bunk_more": "Keep my bunk %s more days"
+  "exile_commons.talk.bunk_more": "Keep my bunk %s more days",
+  "exile_commons.escort.lead": "This way: %s, %s blocks.",
+  "exile_commons.escort.wait": "I'll wait. %s is %s blocks on.",
+  "exile_commons.escort.there": "Here it is: %s.",
+  "exile_commons.escort.stopped": "No way through here. %s is %s blocks on.",
+  "exile_commons.escort.home": "I'm heading home."
 }

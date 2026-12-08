@@ -149,8 +149,22 @@ Three things, each built from what towns already have:
   (`delve/WaysDown`), reckoned from the town's mouth. Known today: a seamed floor straight under the town (the
   Undergarden's onto the Nether's roof, the hive's onto the Undergarden, the Nether's onto the Core); other ways join
   by `WaysDown.register`. The slip (paper carrying the way, `delve/RouteSlip`) marks the spot on the map while carried
-  (`RouteSlipLayer` over Core's map layers) and crumbles once you stand within 8 blocks of it. Hiring the guide to walk
-  you there, and the overworld's ways (burrows, the poles, Thanok's lift): #2764.
+  (`RouteSlipLayer` over Core's map layers) and crumbles once you stand within 8 blocks of it.
+- **The guide's walk and the overworld's ways (2026-12-08, #2764; not compiled).** *Walk me down* in the guide's talk
+  box, with the fee in coins (80 copper, twice the slip, before the price level and their mood; slip included; to the
+  town), sends them ahead of you to the way (`compat/GuideWalk`, Commons `world/Escorts`, rule `exile-rules`
+  `work/Escort`). They lead at a walk, wait when you are 12 blocks behind and go on when you are within 6, stop at the
+  way (within 4, you within 8) and say so, then walk home after 10 seconds. Twenty seconds without a block of headway
+  and they stop where they are ("No way through here"); a minute with you more than 64 blocks off or gone, and they go
+  home. Each state is one plain line with the blocks to go; while they walk you the box asks *How far?* or *Stop here*.
+  Only for a way more than 16 blocks off: a seam under the town needs only the slip. The ways other mods place reach
+  `WaysDown` through Exile Core's `world/structure/Descents`: the Outlands' burrows (Exile Wilderness `BurrowIndex`,
+  written down as each is dug or first dropped through, offered within 3,000 blocks at the rim beside the hole) and the
+  Descent under the Foundry (Exile Frontier `foundry/DescentWay`, "shut until its Keeper falls" before then). The south
+  pole's hatch registers when the Rising's crossing is built (#1576); Thanok's lift when the Mines are (#2267): neither
+  exists yet. The guide's look: the miner's outfit under a lamp helmet with a madder scarf, deep tone, amber eyes,
+  black hair tied back, a short beard (`exile_command/exile_looks/residents.json`, from `tools/skins/folk.py`
+  `OTHERS`).
 - **The bunkhouse.** In a cavern town any building of the town's with a free bed lets it without a tavern: *Rent a
   bunk, 3 days* for 12 copper (before the usual factors), through the inns' `Lettings` and Core's `Leases`. Sleep in it
   and it is your home and your spawn, as an inn room is. *Loose ends (2026-12-08, #2765, uncompiled):* towns founded
