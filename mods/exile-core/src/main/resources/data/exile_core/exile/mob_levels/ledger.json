@@ -1304,6 +1304,13 @@
       ]
     },
     {
+      "entity": "exile_frontier:gale_rider",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
       "entity": "goety:apostle",
       "levels": [
         550,

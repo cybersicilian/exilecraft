@@ -2401,6 +2401,12 @@
       "Artiodactyla",
       "Suidae"
     ],
+    "Procellavis": [
+      "Animalia",
+      "Aves",
+      "Accipitriformes",
+      "Procellavidae"
+    ],
     "Procellichthys": [
       "Animalia",
       "Actinopterygii",
@@ -3742,6 +3748,7 @@
     "exile_frontier:dustskipper": "Saltiregolus pulverulentus",
     "exile_frontier:foundry_keeper": "Fusor custos",
     "exile_frontier:gale_orrery": "Orrerium procellarum",
+    "exile_frontier:gale_rider": "Procellavis praeceps",
     "exile_frontier:gel_cork": "Gelatinosus obturans",
     "exile_frontier:guard_drone": "Apis horrisona",
     "exile_frontier:kaplan": "Homo carbonarius",
