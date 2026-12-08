@@ -7307,5 +7307,11 @@
   "exile_core.creation.tag_from": "From %s",
   "exile_core.creation.tag_text": "Some replies in talk open only to those who carry it.",
   "exile_core.ledger.self.tag_from": "From %s",
-  "exile_core.ledger.self.tag_text": "Some replies in talk open only to those who carry it."
+  "exile_core.ledger.self.tag_text": "Some replies in talk open only to those who carry it.",
+  "exile_core.creation.clothes.cut": "Cut",
+  "exile_core.creation.clothes.cut.cape": "Cape",
+  "exile_core.creation.clothes.cut.short": "Short cape",
+  "exile_core.creation.clothes.cut.long": "Long cloak",
+  "exile_core.creation.clothes.cut.mantle": "Mantle",
+  "exile_core.creation.clothes.cut.wide": "Wide cloak"
 }

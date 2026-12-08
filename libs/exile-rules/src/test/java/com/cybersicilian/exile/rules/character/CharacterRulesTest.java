@@ -74,6 +74,8 @@ class CharacterRulesTest {
         assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "hand", new Garment("exile_core:clothes/cap", "", "")), catalog()));
         assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "head", new Garment("a cap", "", "")), catalog()));
         assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "head", new Garment("exile_core:cap", "Red!", "")), catalog()));
+        assertEquals(Optional.empty(), Creation.problem(clothed(plain, "cape", new Garment("exile_core:cloak", "", "", "", "long")), catalog()));
+        assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "cape", new Garment("exile_core:cloak", "", "", "", "Long!")), catalog()));
     }
 
     private static Sheet clothed(Sheet s, String place, Garment g) {

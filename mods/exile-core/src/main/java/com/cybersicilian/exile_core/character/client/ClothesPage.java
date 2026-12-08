@@ -24,10 +24,12 @@ import net.minecraft.world.level.block.entity.BannerPattern;
 
 /**
  * The Clothes page of the creation sheet (docs/characters.md): what the sleeper wakes wearing in its vanity places, a
- * place at a time, with its colour and, for a cloak, its design. The background fills it in first.
+ * place at a time, with its colour and, for a cloak, its cut (#2151) and design. The background fills it in first.
  */
 final class ClothesPage {
     private static final int CELL = 22, DESIGN_W = 18, DESIGN_H = 30;
+    /** The widest and longest cloth any cut hangs, which a cut's picture is drawn against. */
+    private static final float WIDEST = max(c -> c.width), LONGEST = max(c -> c.length);
     private final Draft draft;
     final ChoiceRows rows = new ChoiceRows();
     private Place open = Place.HEAD;
@@ -51,7 +53,10 @@ final class ClothesPage {
         items(now, worn);
         if (Wardrobe.dyeable(worn.getItem())) colours(now, worn);
         if (worn.getItem() instanceof ClothesItem c && c.piece().second()) seconds(now, c.piece());
-        if (worn.getItem() instanceof CloakItem) designs(now, worn);
+        if (worn.getItem() instanceof CloakItem) {
+            cuts(now, worn);
+            designs(now, worn);
+        }
         rows.end();
     }
 
@@ -90,6 +95,28 @@ final class ClothesPage {
         }
         rows.label(tr("second"), colours.stream().filter(c -> c.choice().on()).map(c -> c.choice().name()).findFirst().orElse(Component.empty()));
         rows.colours(colours);
+    }
+
+    /** A cloak's cut (#2151), the plain cape first: each drawn as the shape its cloth hangs in, in the cloak's colour. */
+    private void cuts(Garment now, ItemStack worn) {
+        List<Picture> cells = new ArrayList<>();
+        int colour = 0xFF000000 | CloakItem.color(worn).getTextureDiffuseColor();
+        CloakItem.Cut picked = Wardrobe.cut(now).orElse(CloakItem.Cut.CAPE);
+        for (CloakItem.Cut c : CloakItem.Cut.values()) {
+            Garment g0 = now.withCut(c == CloakItem.Cut.CAPE ? "" : c.getSerializedName());
+            cells.add(new Picture(pick(tr("cut." + c.getSerializedName()), c == picked, g0), (g, x, y, w, h) -> {
+                int cw = Math.max(3, Math.round((w - 2) * c.width / WIDEST)), ch = Math.max(3, Math.round((h - 4) * c.length / LONGEST));
+                int left = x + (w - cw) / 2, top = y + 2;
+                g.fill(left, top, left + cw, top + ch, 0xFF3A2A1A);
+                g.fill(left + 1, top + 1, left + cw - 1, top + ch - 1, colour);
+            }));
+        }
+        rows.label(tr("cut"), tr("cut." + picked.getSerializedName()));
+        rows.pictures(DESIGN_W, DESIGN_H, cells);
+    }
+
+    private static float max(java.util.function.ToDoubleFunction<CloakItem.Cut> of) {
+        return (float) java.util.Arrays.stream(CloakItem.Cut.values()).mapToDouble(of).max().orElse(1);
     }
 
     private void designs(Garment now, ItemStack worn) {

@@ -35,8 +35,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * ({@code {"species": [...]}}), {@code flaws.json} ({@code {"flaws": [...]}}, a flaw's {@code spares} the species that
  * can't take it) and {@code feats.json}
  * ({@code {"feats": {"<feat id>": <effects>}}}, the levers of feats from the feats table) and {@code clothes.json}
- * ({@code {"clothes": {"<background>": {"<vanity place>": {"item", "colour", "design"}}}}}, what the sheet starts each
- * background's character in) and {@code dialogue_tags.json} ({@code {"tags": [{"id", "name", "species": [...], "group",
+ * ({@code {"clothes": {"<background>": {"<vanity place>": {"item", "colour", "design", "second", "cut"}}}}}, what the
+ * sheet starts each background's character in) and {@code dialogue_tags.json} ({@code {"tags": [{"id", "name", "species": [...], "group",
  * "background", "boon", "flaw"}]}}, {@link DialogueTags}) and {@code trait_groups.json} ({@code {"trait_groups": [{"id",
  * "boons": [...], "flaws": [...]}]}}, how the creation sheet sorts boons and flaws). Exile Core's files load
  * first; a data pack's entries join ours or replace them by id. Effects are written as:
@@ -192,7 +192,7 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         o.entrySet().forEach(e -> {
             if (!Garment.PLACES.contains(e.getKey())) throw new IllegalArgumentException("no vanity place " + e.getKey());
             JsonObject g = e.getValue().getAsJsonObject();
-            out.put(e.getKey(), new Garment(str(g, "item"), str(g, "colour"), str(g, "design"), str(g, "second")));
+            out.put(e.getKey(), new Garment(str(g, "item"), str(g, "colour"), str(g, "design"), str(g, "second"), str(g, "cut")));
         });
         return Map.copyOf(out);
     }
