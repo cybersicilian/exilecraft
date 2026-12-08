@@ -230,6 +230,11 @@ Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`tak
   *in* crates already hold (`StationWork.shortOf`, read through `CoreWork.wants`). That is one batch at most, so
   nothing is hoarded; the next step's wants come once the worker lays these in. Test:
   `CrateHaulGameTest.aHaulerStocksAStationsInCrateWithEveryInputOfOneBatch` (mushroom stew at the prep table).
+- **Counts and ghosts (#2813).** A want carries a count, and the hauler takes all of it from the stores in one trip.
+  A stroke that spends its tool names how many it will spend (`Step.Stroke.uses`: a keg's pour, one tankard a
+  serving still in the tank); a single-input load names its batch size with `Step.Load.batchOf` (the kiln hatch's
+  and the pit kiln's free places). As the hauler sets off, players near it see a ghost of the want over the station
+  (`CoreWork.showWant`, `Cue.show`).
 - An *out* crate is emptied a stack per trip, into the stores round home (else the town's centre). An *in* crate gets
   up to the stack it is short of, as much as the stores have, matched by item. A coin works as a sample like
   anything else, so a crate sampled with copper keeps a worker's wages stocked.

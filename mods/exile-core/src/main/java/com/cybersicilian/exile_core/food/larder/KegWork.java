@@ -39,7 +39,8 @@ import net.neoforged.neoforge.items.IItemHandler;
  * batch; with neither it waits for one. A worker lays the batch's inputs in one at a time through the top and fills
  * its base from a bucket (the empty bucket goes to the out crate), as a player does by hand ({@code HandFed}); the keg
  * ferments on its own; then the worker pours the drink, one serving a stroke, by setting the drink's container
- * ({@link Beverages}: a tankard for beer) in the keg's tap, and takes what the keg pours to the out crate. The pour is
+ * ({@link Beverages}: a tankard for beer) in the keg's tap, and takes what the keg pours to the out crate; the pour
+ * names every cup the tank still fills, so a hauler brings them in one trip (#2813). The pour is
  * the hand work: it trains Fermentation and is paced by it. A ferment that ends as an item is taken as it lands.
  *
  * <p>Everything goes through the keg's own sided capabilities (the top its four inputs; any other face its container
@@ -100,7 +101,8 @@ public final class KegWork implements Workable {
         if (drink.isPresent()) {            // a finished drink in the tank: pour it, a serving a stroke
             if (tank.getAmount() < drink.get().mb()) return Plan.of(new Step.Blocked(List.of(pos)));
             Item cup = drink.get().container();
-            return Plan.of(new Step.Stroke("pour", s -> s.is(cup), List.of(new ItemStack(cup))));
+            int servings = tank.getAmount() / drink.get().mb();   // a cup a serving: the whole pour in one haul (#2813)
+            return Plan.of(new Step.Stroke("pour", s -> s.is(cup), List.of(new ItemStack(cup)), servings));
         }
         if (brew.isEmpty()) return Plan.of(new Step.Blocked(List.of(pos)));   // nothing ordered, nothing brewed before
 

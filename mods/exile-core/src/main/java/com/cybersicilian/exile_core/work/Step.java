@@ -23,9 +23,9 @@ public sealed interface Step {
         }
     }
 
-    /** What this step needs in the supply: a load's inputs, a stroke's tool; nothing for the rest. */
+    /** What this step needs in the supply: a load's inputs, a stroke's tool (as many as it spends, #2813); nothing for the rest. */
     default List<Need> needs() {
-        return this instanceof Stroke s && !s.needsNoTool() ? List.of(new Need(s.tool(), first(s.ghosts()), 1)) : List.of();
+        return this instanceof Stroke s && !s.needsNoTool() ? List.of(new Need(s.tool(), first(s.ghosts()), s.uses())) : List.of();
     }
 
     private static ItemStack first(List<ItemStack> ghosts) {
@@ -52,6 +52,15 @@ public sealed interface Step {
             return new Load(what, takes, List.of(ghosts), Optional.empty());
         }
 
+        /**
+         * A single-input load that names its batch size (#2813): {@code count} of what {@code takes} accepts fills it
+         * (a kiln's free places), so a hauler brings them in one trip rather than one a trip.
+         */
+        public static Load batchOf(String what, Predicate<ItemStack> takes, int count, ItemStack... ghosts) {
+            List<ItemStack> shown = List.of(ghosts);
+            return new Load(what, takes, shown, Optional.empty(), List.of(new Need(takes, first(shown), Math.max(1, count))));
+        }
+
         public Load orElse(Step next) {
             return new Load(what, takes, ghosts, Optional.of(next), batch);
         }
@@ -69,10 +78,18 @@ public sealed interface Step {
      * A stroke of hand work with a tool {@code tool} accepts; one that accepts an empty stack is bare-handed.
      * {@code what} names the stroke when a station has more than one kind ({@code "bellows"} beside the paddle), so a
      * process card can light its own step for it ({@code stroke:<what>}, #2627); empty for the plain stroke.
+     * {@code uses} is how many of its tool the strokes still to come spend (a keg's pour sets one tankard in the tap a
+     * serving, #2813), so a hauler brings them all at once; 1 for a tool the worker keeps.
      */
-    record Stroke(String what, Predicate<ItemStack> tool, List<ItemStack> ghosts) implements Step {
+    record Stroke(String what, Predicate<ItemStack> tool, List<ItemStack> ghosts, int uses) implements Step {
         public Stroke {
             ghosts = List.copyOf(ghosts);
+            uses = Math.max(1, uses);
+        }
+
+        /** A stroke whose tool is kept (or spent one at a time with nothing more to come). */
+        public Stroke(String what, Predicate<ItemStack> tool, List<ItemStack> ghosts) {
+            this(what, tool, ghosts, 1);
         }
 
         /** The plain, unnamed stroke. */

@@ -322,7 +322,8 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
                         kindling < min && energy >= need ? Cue.of(PotteryRegistry.KINDLING) : new ItemStack[] {new ItemStack(Items.CHARCOAL)});
         boolean loading = energy == 0 && kindling == 0 && count() < capacity();
         if (!loading) return fuelOrLight;
-        Step.Load pieceStep = Step.Load.of("piece", st -> KilnRecipes.firing(level, st, true) != null, Cue.of(PotteryRegistry.FIRABLE));
+        Step.Load pieceStep = Step.Load.batchOf("piece", st -> KilnRecipes.firing(level, st, true) != null,   // a kiln-load a haul (#2813)
+                capacity() - count(), Cue.of(PotteryRegistry.FIRABLE));
         return pieces.isEmpty() ? pieceStep : pieceStep.orElse(fuelOrLight);
     }
 

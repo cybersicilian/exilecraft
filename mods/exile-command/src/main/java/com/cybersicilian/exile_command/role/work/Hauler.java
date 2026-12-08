@@ -24,7 +24,8 @@ import net.neoforged.fml.ModList;
  * Keeps the town's things where they belong, in this order: what lies loose about the town (a fight's drops, a
  * blast's rubble) goes home into the stores; what a station's out crate holds goes there too; and an in crate with a
  * lid sample gets topped up to a stack of it from the stores (docs/station-work.md, #691), after whatever its station's
- * next step is short of: the rest of one batch, every input of a multi-input order (#2809). A coin as the sample keeps
+ * next step is short of: the rest of one batch, every input of a multi-input order (#2809), each want's whole count in
+ * one trip with its ghost shown over the station as the hauler sets off (#2813). A coin as the sample keeps
  * a worker's wages stocked. A turret whose card says "fed" (#1924) has the container touching it kept in rounds, before
  * any crate. What doesn't fit is set down and marked, so no hauler picks it up again.
  */
@@ -115,7 +116,10 @@ public final class Hauler extends Work {
             }
             if (stock == null && c.missing() > 0 && CoreStores.count(level, drop, STORES, c.sample().getItem()) > 0) stock = c;
         }
-        if (want != null) return claim(Trip.STOCK, wantAt.pos(), want.takes(), want.count());
+        if (want != null) {
+            CoreWork.showWant(level, wantAt.pos(), mob, want);   // its ghost over the station (#2813)
+            return claim(Trip.STOCK, wantAt.pos(), want.takes(), want.count());
+        }
         if (stock == null) return false;
         ItemStack sample = stock.sample().copy();
         return claim(Trip.STOCK, stock.pos(), s -> ItemStack.isSameItem(s, sample), stock.missing());

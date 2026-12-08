@@ -323,11 +323,12 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station,
         if (stage >= BURNING) return new Step.Wait(burnLeft);
         restage();
         int need = need(), min = FuelTable.kilnMinKindling();
-        Step.Load piece = Step.Load.of("piece",
-                st -> !FuelTable.burnable(st) && KilnRecipes.firing(level, st, false) != null, Cue.of(PotteryRegistry.FIRABLE));
+        int free = 0;
+        for (ItemStack s : pieces) if (s.isEmpty()) free++;
+        Step.Load piece = Step.Load.batchOf("piece",   // every free place in one haul (#2813)
+                st -> !FuelTable.burnable(st) && KilnRecipes.firing(level, st, false) != null, free, Cue.of(PotteryRegistry.FIRABLE));
         if (isEmpty()) return piece;
-        boolean room = false;
-        for (ItemStack s : pieces) room |= s.isEmpty();
+        boolean room = free > 0;
         Step fuelOrLight = FireRules.kilnReady(energy, need, kindling, min) ? lightStep()
                 : Step.Load.of("fuel", st -> takesFuel(st, need, min),
                         energy >= need ? Cue.of(PotteryRegistry.KINDLING) : new ItemStack[] {new ItemStack(net.minecraft.world.item.Items.STICK)});

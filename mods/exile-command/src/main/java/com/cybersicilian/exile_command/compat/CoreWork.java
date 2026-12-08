@@ -124,8 +124,8 @@ public final class CoreWork {
     }
 
     /**
-     * One thing a station is short of for its next step (#2809): what takes it, a ghost of it, and how many of it to
-     * bring (the rest of one batch).
+     * One thing a station is short of for its next step (#2809): what takes it, a ghost of it ({@link #showWant}), and
+     * how many of it to bring in one trip (the rest of one batch, a keg's whole pour, a kiln's free places, #2813).
      */
     public record Want(Predicate<ItemStack> takes, ItemStack ghost, int count) {
     }
@@ -139,6 +139,15 @@ public final class CoreWork {
         Optional<BlockPos> station = WorkCrates.station(level, inCrate);
         if (station.isEmpty() || !crate(level, station.get(), WorkMark.IN).filter(inCrate::equals).isPresent()) return List.of();
         return StationWork.shortOf(level, station.get()).stream().map(n -> new Want(n.takes(), n.ghost(), n.count())).toList();
+    }
+
+    /**
+     * Shows the players near {@code hauler} what it is going to the stores for (#2813): a ghost of {@code want} over the
+     * station whose in crate {@code inCrate} is, the moment it sets off. Nothing when no station stands by the crate.
+     */
+    public static void showWant(ServerLevel level, BlockPos inCrate, PathfinderMob hauler, Want want) {
+        WorkCrates.station(level, inCrate).ifPresent(station ->
+                worker(level, station, hauler, Optional.empty(), 1).cue(p -> Cue.show(p, station, want.ghost())));
     }
 
     /** The Work Crates within {@code range} of {@code center}, nearest first. */

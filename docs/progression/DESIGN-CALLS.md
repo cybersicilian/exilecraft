@@ -9528,3 +9528,15 @@ Agent defaults, 2026-12-08 (follow-up of #2798).
    any non-food item that differ only by load, averaged by count; a clean stack never joins a loaded one, since
    averaging hot soil into 63 clean blocks would round each under the 0.01 floor and launder the load away. Food keeps
    #2798's rule (clean joins loaded).
+
+## Want counts and ghosts on the station (#2813)
+
+1. **A stroke names how many tools it spends.** `Step.Stroke` gained `uses` (default 1, kept tools). The keg's pour
+   sets it to the servings left in the tank, so one haul brings every tankard the pour needs, not one a trip. A count
+   on the stroke, not a separate batch list, since a stroke has one tool.
+2. **Single-input stations name a batch with `Step.Load.batchOf`.** It reuses #2809's `batch` list (one `Need` with
+   a count) rather than a new field. First users are the kiln hatch (capacity less what it holds) and the pit kiln
+   (its free places); other single-input stations keep one a trip until they name a size.
+3. **The ghost shows as the hauler sets off.** `CoreWork.showWant` shows the want's ghost over the station (no knock,
+   `Cue.show`) to players near the hauler when it claims the want, once a trip. Not repeated every tick and not shown
+   as a refusal, since nothing was refused.
