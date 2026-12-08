@@ -256,6 +256,36 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   under its top gets no name (`Watercourses.CARVED_NODES`, #1620), and a planned body is only announced where there
   is water at hand.
 
+## Lava
+
+Ian, 2026-12-07: "I'd love it if you added lava streams for volcanoes or other accents as you need". Lava streams ride
+the water's plan (`geo/drainage/LavaPlan`, `LavaChannel`, `world/drainage/Lava`, `LavaCarve`; data in
+`data/exile_wilderness/drainage/lava.json`; JUnit `LavaPlanTest`).
+
+- **Vents.** A cell of the drainage grid that no neighbour stands over, at least `vent_rise` (40) blocks above the sea,
+  whose ground is in a `#exile_wilderness:lava_vents` biome (Terralith's volcanic peaks, volcanic crater and caldera,
+  all in the Outlands), holds a vent `vent_chance` (0.7) of the time, highest first, no two within `vent_spacing` (4)
+  cells. The tag is the hook for other accents: a biome added to it grows vents on its summits.
+- **Flows.** Each vent sends up to `flows` (3) flows down its steepest flanks, each at least two of the eight headings
+  from the others, then down the water's own way to the sea. Lava never climbs. A flow ends **quenched** where the
+  next cell holds water (a stream, lake or the sea), **joined** where it runs into another flow no higher than it, or
+  **cooled** after `min_cells` to `max_cells` (4 to 12) cells or where the way ahead climbs.
+- **Course.** Node to node through its cells as the streams' `Reach`es (low ground, winding at `wind` 0.5 of a
+  stream's swing, stepping down with the land), `min_half_width` 1.2 at the vent widening to 3.2 over `spread` 6 cells,
+  at most `depth` 2 deep on a basalt bed with magma in patches. More than `tunnel_cover` of ground over it makes a lava
+  tube with the streams' headroom. It is running lava (`StreamLavaBlock`: plain lava with the streams' sixteen
+  headings, drawn flowing downhill by `StreamFlowMixin`); where it steps down a block it spills as sheets of 6, 4 and
+  2 (lava thins two a block; `SpillPlan.of(cols, 2)`), and a taller step falls as a curtain, so nothing moves when the
+  chunk wakes. Finite, as every fluid here: a bucket empties it for good.
+- **Front.** Past its last node a flow's front is a tongue (most of the way toward the water that quenched it, half way
+  toward the cell it cooled short of) or a lobe running straight on: two blocks of crust, basalt with blackstone and
+  smooth basalt in patches, obsidian toward water, lumpy. Lava never touches water: a lava column with planned water
+  in it or beside it is crust instead, and any water or air beside the lava is sealed (obsidian against water).
+- **Scorch.** Within `scorch` (4) blocks of the lava, trees and plants are burnt off (lava sets fire to what grows
+  near it), snow melts, the brink is basalt and dirt past it coarse dirt.
+- **Not yet** ([#2728](https://github.com/cybersicilian/exilecraft/issues/2728)): no boot has looked at it; the log line "Lava: N vents send N flows" says how many there are.
+
+
 ## Ores: one table, keyed to the acts
 
 This table and `datapacks/exile-ores` are the one source for ore placement (the pack plan points here, #49).

@@ -1,0 +1,19 @@
+{
+  "_doc": "The overworld's lava streams (docs/worldgen.md, 'Lava'). Vents stand on summits of #exile_wilderness:lava_vents biomes; flows run down the water's routes and cool short of water. Every key is optional; these are the defaults.",
+  "enabled": true,
+  "_vents": "A vent's cell is a summit (no neighbour higher) at least 'vent_rise' blocks over the sea; 'vent_chance' of them hold one, no two within 'vent_spacing' cells. Each sends up to 'flows' flows down different sides.",
+  "vent_rise": 40,
+  "vent_chance": 0.7,
+  "vent_spacing": 4,
+  "flows": 3,
+  "_length": "A flow runs 'min_cells' to 'max_cells' cells of the drainage grid (32 blocks each) before its front cools.",
+  "min_cells": 4,
+  "max_cells": 12,
+  "_shape": "Half-widths in blocks, widening from the vent over 'spread' cells; lava stands at most 'depth' deep; plants burn and the ground scorches 'scorch' blocks out; 'wind' is how much it winds against a stream.",
+  "min_half_width": 1.2,
+  "max_half_width": 3.2,
+  "spread": 6,
+  "depth": 2,
+  "scorch": 4,
+  "wind": 0.5
+}

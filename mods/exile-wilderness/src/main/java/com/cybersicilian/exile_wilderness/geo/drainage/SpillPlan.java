@@ -22,6 +22,14 @@ public record SpillPlan(byte[] amount, int[] from) {
     private static final int[] DZ = {0, 0, 1, -1};
 
     public static SpillPlan of(Channel.Columns cols) {
+        return of(cols, 1);
+    }
+
+    /**
+     * The same for a fluid that thins drop levels a block as it spreads: 1 for water, 2 for lava in the overworld
+     * (sheets of 6, 4 and 2 below a one-block step).
+     */
+    public static SpillPlan of(Channel.Columns cols, int drop) {
         int n = cols.w * cols.h;
         byte[] amount = new byte[n];
         int[] from = new int[n];
@@ -39,12 +47,12 @@ public record SpillPlan(byte[] amount, int[] from) {
                 }
             }
             if (up != Integer.MIN_VALUE) {
-                amount[k] = up - cols.level[k] >= 2 ? FALL : 7;
+                amount[k] = (byte) (up - cols.level[k] >= 2 ? FALL : 8 - drop);
                 from[k] = up;
                 queue[amount[k]][size[amount[k]]++] = k;
             }
         }
-        for (int a = FALL; a >= 2; a--) { // fullest first, so each column keeps its fullest neighbour's amount less one
+        for (int a = FALL; a > drop; a--) { // fullest first, so each column keeps its fullest neighbour's amount less drop
             for (int q = 0; q < size[a]; q++) {
                 int k = queue[a][q];
                 if (amount[k] != a) {
@@ -52,9 +60,9 @@ public record SpillPlan(byte[] amount, int[] from) {
                 }
                 for (int d = 0; d < 4; d++) {
                     int nk = beside(cols, k, d);
-                    if (nk >= 0 && stream(cols, nk) && cols.level[nk] == cols.level[k] && amount[nk] < a - 1) {
-                        amount[nk] = (byte) (a - 1);
-                        queue[a - 1][size[a - 1]++] = nk;
+                    if (nk >= 0 && stream(cols, nk) && cols.level[nk] == cols.level[k] && amount[nk] < a - drop) {
+                        amount[nk] = (byte) (a - drop);
+                        queue[a - drop][size[a - drop]++] = nk;
                     }
                 }
             }

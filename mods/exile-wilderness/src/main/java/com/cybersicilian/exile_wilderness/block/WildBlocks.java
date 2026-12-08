@@ -66,6 +66,10 @@ public final class WildBlocks {
     public static final DeferredBlock<StreamWaterBlock> STREAM_WATER = BLOCKS.register("stream_water",
             () -> new StreamWaterBlock(copy(Blocks.WATER).noLootTable()));
 
+    /** Running lava: plain lava that keeps its flow's heading, laid by the lava carving (no item, no drops). */
+    public static final DeferredBlock<StreamLavaBlock> STREAM_LAVA = BLOCKS.register("stream_lava",
+            () -> new StreamLavaBlock(copy(Blocks.LAVA).noLootTable()));
+
     private static BlockBehaviour.Properties copy(Block b) {
         return BlockBehaviour.Properties.ofFullCopy(b);
     }

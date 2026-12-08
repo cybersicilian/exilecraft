@@ -8,6 +8,7 @@ import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageGrid;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
+import com.cybersicilian.exile_wilderness.geo.drainage.LavaChannel;
 import com.cybersicilian.exile_wilderness.geo.drainage.Watercourses;
 import com.cybersicilian.exile_wilderness.world.globe.Globes;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
@@ -62,7 +63,8 @@ public final class Drainage {
     public static final DeferredHolder<Feature<?>, DrainageFeature> FEATURE = FEATURES.register("drainage", DrainageFeature::new);
 
     /** The overworld's plan drawn at block scale, with how it was had. */
-    public record Planned(Channel channel, Watercourses courses, DrainageConfig config, long millis, boolean cached) {
+    public record Planned(Channel channel, Watercourses courses, DrainageConfig config, long millis, boolean cached,
+                          LavaChannel lava) {
         public DrainagePlan plan() {
             return channel.plan();
         }
@@ -234,7 +236,8 @@ public final class Drainage {
             Watercourses courses = Watercourses.of(channel, config.riverArea());
             ExileWilderness.LOGGER.info("Drainage: {} of the plan's {} lakes carve deep enough to be named.",
                     courses.lakeCount(), s.lakes());
-            return Optional.of(new Planned(channel, courses, config, ms, cached));
+            LavaChannel lava = Lava.plan(server, generator, random, channel, land, seed);
+            return Optional.of(new Planned(channel, courses, config, ms, cached, lava));
         } catch (RuntimeException ex) {
             READ.end();
             ExileWilderness.LOGGER.error("Drainage: the plan failed; the overworld keeps the terrain's own water.", ex);
