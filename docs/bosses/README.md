@@ -75,7 +75,7 @@ a tag or share naming an unregistered entity or item would fail to load):
 | Data | Lists now | Waits on |
 | --- | --- | --- |
 | `exile/boss_ladder/frontier.json` (Reckoning Board) | every ladder boss through Act 10, with the Act 9 trio as Sapper Leviathan, Crane Foreman, Iron Harrier (#2080) | nothing; unregistered rungs stay off the board |
-| `#exile_core:boss_fights` | Ring, Keeper, Regent, Orrery, Matriarch, Vohr | Kaplan, Wither and Dragon (#2078); the Selenarch, once its fight entity opts in; the trio and the rest as built |
+| `#exile_core:boss_fights` | Ring, Keeper, Regent, Orrery, Matriarch, Vohr, Kaplan (wipe resets him, `boss_fights_reset`, #2078) | Wither and Dragon (kept out, DESIGN-CALLS #2078); the Selenarch, once its fight entity opts in; the trio and the rest as built |
 | `exile/boss_shares/` | Ring, Keeper, Regent, Orrery, Selenarch (Frontier); Slider, Sun Spirit, Valkyrie Queen (Aether pack) | Matriarch (her Splinter Core item is unbuilt), Mossback, Vohr, Kaplan and the trio (cores renamed `leviathan_core`, `foreman_core`, `harrier_core`, unbuilt) |
 
 ## Cross-boss review
@@ -456,8 +456,10 @@ this fight) second timer to respawn. If all players are dead, then the boss desp
   reads "Everyone fell. <boss> is gone." Its summon is spent; it is called again as it was first (a new summon item,
   the Archivist, an egg). Each boss clears what it built in its own `remove` (the Regent's fires and flues, the
   Matriarch's web). Fighting alone, a death is a wipe.
-- **A boss joins the tag** once a wipe can't strand it: its call must bring it back after a despawn. Kaplan waits on
-  his kneeling spawn, the Wither and the Ender Dragon on their reworks ([#2078](https://github.com/cybersicilian/exilecraft/issues/2078)).
+- **A boss joins the tag** once a wipe can't strand it: its call must bring it back after a despawn, or it is also in
+  `#exile_core:boss_fights_reset` and answers a wipe with its own reset instead of despawning. Kaplan is the first: a
+  wipe ends his fight and lifts its waits, and with nobody on the fight floor he kneels again, healed, his Span whole.
+  The Wither and the Ender Dragon stay out ([#2078](https://github.com/cybersicilian/exilecraft/issues/2078), DESIGN-CALLS).
 
 ## Build order
 

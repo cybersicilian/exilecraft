@@ -10139,3 +10139,40 @@ pattern providers) do not ask `allows` and are not covered.
 - **Two real losses stay open** as their own follow-ups: the Tinkers smeltery and foundry controllers lose their
   molten tank and melting slots, and Create's fluid tanks lose their fluid. Each needs code (a structure-free load, a
   per-block share of a connected tank), not a table row.
+
+## Kaplan, the Wither and the Dragon in the boss-fight wipe rule (#2078)
+
+Ian's rule (#2078, 2026-12-03): respawn waits in a boss fight, and a wipe despawns the boss. Three bosses were left
+out because a despawn would strand them. Defaults taken:
+
+1. **Kaplan joins, and a wipe resets him instead of despawning him.** Nothing places a new Kaplan (his seven-day
+   return is not built, and the boss call only wakes one already kneeling within 256 blocks), so a despawn would leave
+   the Core with no boss. A new tag, `#exile_core:boss_fights_reset`, marks a listed boss that answers a wipe with its
+   own reset: the fight ends and its waits lift, but the boss stays. Kaplan's reset already exists: with nobody on the
+   fight floor for 30 s he kneels again, healed to his phase's top, and the Span's bays are restored. So players get
+   the respawn waits in his fight, and a wipe leaves the keep whole and him there to try again.
+2. **The Wither stays out.** Its summon costs three wither skeleton skulls; a despawn on a wipe would burn them, and
+   Wither: Reincarnated owns the fight (docs/bosses/10-wither.md). Revisit with its rework.
+3. **The Ender Dragon stays out.** Its plan (docs/bosses/11-ender-dragon.md) answers a wipe with its own reset
+   (re-coils, heals, rebuilds the arena), and vanilla would make a new dragon anyway; until that rework lands, a
+   despawn adds nothing. When the rework is built it can join through `boss_fights_reset`, as Kaplan does.
+
+## Turned away at the market, and the raid remembered (#1905)
+
+- **"Refused at the market" is a thin market day.** Townsfolk buy their wants at the town's market each day (Commons
+  `TownWants.use`); needs are covered by the town when they can't pay, so only wants can be refused. Someone who had
+  wants and got under a third of them (`FolkRules.REFUSED_BELOW`), priced out or the stalls empty, takes a
+  `refused_market` memory (-4, fades in 4 days), read in Legends' daily step. No new refusal glue in Commons.
+- **A raid is remembered by the whole town when it ends**, however it ends (leader slain, escaped, band faded): `raid`
+  at -6, fading over 10 days, from `RaidManager.finish`.
+
+## What burns where, and sinks as water (#2187)
+
+- **Sinks:** `exile_core:water_sources` holds Macaw's kitchen sinks (its own tag and each wood's sink, all optional);
+  the workshop scanner reads a block in it as `@water`. Handcrafted has no sink block in this version, so nothing of
+  it joins; a mod's sink joins by the tag alone.
+- **Flames drown in water, not in the Deep's air.** A light in `exile_core:drowning_lights` (vanilla torches and
+  lanterns) set waterlogged or in water fizzes out and stays in the hand, with the wet mark and a sea lantern's ghost
+  (`world/DrowningLights`). The Deep is water, so this is the Deep's rule too; a sealed room at depth (the diving
+  bell road) keeps a flame lit, since building the air pocket is that road's point. `exile_core:wet_lights` (sea
+  lantern, glowstone, shroomlight, ambrosium torches) names the answers and is never drowned. No biome torches.

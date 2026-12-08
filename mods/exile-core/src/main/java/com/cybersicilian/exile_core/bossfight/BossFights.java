@@ -55,13 +55,20 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *       ({@link RespawnHoldClient}). A press during the hold is kept: the player respawns as it lifts. Every hold of a
  *       fight lifts at once when the fight ends.</li>
  *   <li><b>The wipe</b>: nobody on the roster is standing (online, alive and fighting). The boss goes, with a puff, and
- *       its own {@code remove} clears what it built, as on any discard. Fighting alone, a death is a wipe.</li>
+ *       its own {@code remove} clears what it built, as on any discard; a boss in {@link #RESETS} stays and resets
+ *       itself instead. Fighting alone, a death is a wipe.</li>
  * </ul>
  * Nothing is saved: a restart ends every fight and hold.
  */
 public final class BossFights {
     public static final TagKey<EntityType<?>> BOSSES =
             TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "boss_fights"));
+    /**
+     * Listed bosses that answer a wipe with their own reset instead of a despawn, because nothing could call them back
+     * (Kaplan kneels again, healed, his Span whole, #2078): the fight still ends and its waits lift, but the boss stays.
+     */
+    public static final TagKey<EntityType<?>> RESETS =
+            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "boss_fights_reset"));
     /** The first death's wait, in seconds. */
     static final int FIRST_WAIT = 15;
     /** Seconds added for each earlier death in the same fight. */
@@ -232,11 +239,16 @@ public final class BossFights {
         due.forEach(id -> lift(server, id));
     }
 
-    /** Nobody on the roster stands: the boss goes in a puff of smoke (no chat line, docs/feedback.md), and its fight ends. */
+    /**
+     * Nobody on the roster stands: the boss goes in a puff of smoke (no chat line, docs/feedback.md), and its fight ends.
+     * A boss in {@link #RESETS} stays and resets itself.
+     */
     private static void wipe(MinecraftServer server, BossFight f) {
         LivingEntity boss = f.boss;
-        boss.level().broadcastEntityEvent(boss, EntityEvent.POOF);
-        boss.discard();
+        if (!boss.getType().is(RESETS)) {
+            boss.level().broadcastEntityEvent(boss, EntityEvent.POOF);
+            boss.discard();
+        }
         end(server, f);
     }
 
