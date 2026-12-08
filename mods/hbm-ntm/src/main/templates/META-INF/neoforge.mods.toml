@@ -1,0 +1,39 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/cybersicilian/exilecraft/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+credits="HBM's Nuclear Tech Mod by HbMinecraft and contributors (LGPL-3.0, https://github.com/HbmMods/Hbm-s-Nuclear-Tech-GIT). Modified 2026-12: ported to NeoForge 1.21.1 and trimmed for Exilecraft by cybersicilian; see FORK.md."
+# LGPL-3.0: the modified source is public here (plan § 3, point 3).
+displayURL="https://github.com/cybersicilian/exilecraft/tree/main/mods/hbm-ntm"
+description='''
+The uranium fuel cycle from HBM's Nuclear Tech, on NeoForge 1.21.1: yellowcake, hydrogen fluoride, uranium
+hexafluoride, and reactor-grade, weapons-grade and depleted uranium.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Data only: the enrichment cascade is a recipe for Oritech's centrifuge, and fluorspar is crushed by Create.
+[[dependencies.${mod_id}]]
+    modId="oritech"
+    type="optional"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"

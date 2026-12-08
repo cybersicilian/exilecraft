@@ -8461,6 +8461,40 @@ Defaults for the Undergarden's towns; tune on the boot tour (#2697).
    roof every 16 blocks. A visible lamp fixture, a lamplighter acting it out and schedules on the lamp-day are #2758.
 8. **Split out:** the hub's chain lift (#2757), the cavern kit (#2759).
 
+## HBM slice 1: the module, enrichment and Oritech's fuel (2026-12-08, agent defaults, docs/plans/hbm-port.md, #2523)
+
+Defaults for the first slice of the HBM's Nuclear Tech port (`mods/hbm-ntm`, mod id `hbm`). Code uncompiled
+(javac type-checked against NeoForge 21.1.267); sprites are placeholders (#2761).
+
+1. **The cascade runs in Oritech's centrifuge, not CelesTech's** (Ian's call to confirm). The plan merged NTM's gas
+   centrifuge into CelesTech's. CelesTech is All Rights Reserved, has no fork in the repo, and its separations are
+   code-made into three fixed tanks (hydrogen, helium, deuterium), so a UF6 recipe there means an unasked fork or a
+   mixin into a closed mod. Oritech's centrifuge does the same verb (separate by mass), is our CC0 fork, opens at Act
+   7 and takes fluid recipes as data. Each pass is a `oritech:centrifuge_fluid` recipe in the port's jar behind a
+   `mod_loaded` condition; a cascade is centrifuges with the fluid addon piped in a row. #2762 holds the CelesTech
+   road if Ian wants it.
+2. **Two passes, not three.** The grades are natural, reactor and weapons (plus depleted tails), one per pass, so
+   natural reaches weapons grade in two passes. The issue's "three passes" would need an intermediate grade with no
+   verb of its own (rule 2). The GameTest checks the pass count against the grade ladder.
+3. **Grades are fluids while they spin, items once deconverted.** UF6 is three fluids (natural, reactor, weapons) so a
+   centrifuge pipes into the next. Deconversion at the Chemist's lab (enriched UF6 and hydrogen in the retort) gives
+   the solid and the HF back. Natural uranium is ChemLib's (one item per element); only the other grades are new.
+4. **Yields:** 2 uranium dust and a bucket of sulfuric acid leach to 2 yellowcake; 2 fluorspar and acid to a bucket of
+   HF; yellowcake and 2 HF to a bucket of UF6; a pass is 1000 mB in, 250 mB of reactor grade (or 100 mB of weapons
+   grade from reactor grade) out with depleted uranium. Two pellets now cost 8 uranium dust instead of 4. Ring 6 and
+   Chemistry 55 at the lab (Act 8).
+5. **Fluorspar is crushed from the fluorite gem** (any purity, Create's crushing wheels, 4 to 6). The pack has no other
+   fluorite item; the gem is Act 1, so fluorspar is easy by Act 8. A lead-ore byproduct (fluorite is the gangue of lead
+   veins) is the other road if gems prove too scarce.
+6. **Oritech's uranium gem is cut.** Its only job was pellet feed; the three pellet recipes take two reactor-grade
+   uranium where they took two gems, and the atomic forge's gem recipes are removed (`recipe_rules/nuclear.json`).
+7. **Carried radiation is a new exposure trigger** (`carried`, Exile Core `body/ExposureTable`): reactor-grade
+   uranium and natural or reactor-grade UF6 at 0.0002 a second each, weapons grade at 0.001, counted to a stack; lead
+   lining cuts it. Depleted uranium carries none. HF's lung hazard waits for spills (slice 2, #2524).
+8. **Buckets are sealed.** HF and UF6 have no world block; their buckets fill and empty tanks and machines only.
+9. **Depleted uranium has no use yet** (material-roles: open, #2763). Candidates for later slices: dense plate, shielding,
+   penetrators.
+
 ## Shared site score (2026-12-08, agent defaults, role/growth/SiteScore, #2756)
 
 1. **One scorer, two readers.** `role/growth/SiteScore` holds what both site kinds share: the five spots (the

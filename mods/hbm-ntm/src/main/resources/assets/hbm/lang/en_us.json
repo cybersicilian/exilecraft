@@ -1,0 +1,16 @@
+{
+  "itemGroup.hbm.nuclear": "Nuclear",
+  "item.hbm.yellowcake": "Yellowcake",
+  "item.hbm.fluorspar": "Fluorspar",
+  "item.hbm.reactor_grade_uranium": "Reactor-Grade Uranium",
+  "item.hbm.weapons_grade_uranium": "Weapons-Grade Uranium",
+  "item.hbm.depleted_uranium": "Depleted Uranium",
+  "fluid_type.hbm.hydrogen_fluoride": "Hydrogen Fluoride",
+  "fluid_type.hbm.uranium_hexafluoride": "Uranium Hexafluoride",
+  "fluid_type.hbm.reactor_grade_uranium_hexafluoride": "Reactor-Grade Uranium Hexafluoride",
+  "fluid_type.hbm.weapons_grade_uranium_hexafluoride": "Weapons-Grade Uranium Hexafluoride",
+  "item.hbm.hydrogen_fluoride_bucket": "Hydrogen Fluoride Bucket",
+  "item.hbm.uranium_hexafluoride_bucket": "Uranium Hexafluoride Bucket",
+  "item.hbm.reactor_grade_uranium_hexafluoride_bucket": "Reactor-Grade Uranium Hexafluoride Bucket",
+  "item.hbm.weapons_grade_uranium_hexafluoride_bucket": "Weapons-Grade Uranium Hexafluoride Bucket"
+}

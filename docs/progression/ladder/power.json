@@ -155,6 +155,16 @@
       "notes": "The reactor works; the radiation hazard that lead blocks is owed.",
       "also": [
         {
+          "verb": "Enrich the fuel: uranium leached to yellowcake, fluorinated to UF6 with hydrogen fluoride distilled off fluorite, and spun a grade a pass through centrifuges piped in a row, to reactor grade for the reactor's pellets.",
+          "materials": [
+            "fluorite"
+          ],
+          "gate": "Act 8; Chemistry 55 at the Chemist's lab, Oritech's centrifuge with its fluid addon",
+          "status": "wired",
+          "issue": "#2523",
+          "notes": "HBM's Nuclear Tech port, slice 1 (mods/hbm-ntm, docs/plans/hbm-port.md keep rows 1-3). Code uncompiled, sprites placeholders."
+        },
+        {
           "verb": "Carry power off the grid: the advanced battery is a lithium cell, light enough to ride in a vehicle, a jetpack or a backtank.",
           "materials": [
             "lithium"

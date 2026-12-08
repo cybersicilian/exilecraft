@@ -137,6 +137,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Oritech | `oritech` | 1.2.14 | CC-BY-4.0 | Upstream 1.2.15 for compat; our fork in mods/oritech replaces it (#8) |
+| HBM's Nuclear Tech (our port) | — (built from `mods/hbm-ntm`) | 0.1.0 (upstream d45f587, Forge 1.7.10) | LGPL-3.0-only | Both sides. Ported to 1.21.1 and trimmed to the plan's keep list (docs/plans/hbm-port.md, #2492); its source is public in this repository, as the LGPL asks. Slice 1 (#2523): yellowcake, HF, UF6 by grade, enriched and depleted uranium; enrichment in Oritech's centrifuge; FORK.md |
 | Create Cosmonautics | `create-cosmonatics` | 26.08.307 (beta) | GPL-3.0-or-later | Rockets on Sable; its titanium ore is the pack's titanium (Act 8). Back 2026-11-29 (Ian) |
 | CC: Tweaked | `cc-tweaked` | 1.122.0 (beta) | CCPL / MPL-2.0 | Lua computers at Act 3, turtles and the colour tier at Act 4; reads and drives Create through Create's own peripherals; redstone output needs power (`computers` family, #534) |
 | CC:C Bridge | `cccbridge` | 1.7.3 | Apache-2.0 | Ian, 2026-11-29: the Animatronic (Lua poses a puppet) and the Target block (Lua reads a Display Link). Source block (Create 6 does it), RedRouter (redstone without power, #534) and Scroller Pane cut. Act 3 |

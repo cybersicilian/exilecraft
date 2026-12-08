@@ -1,0 +1,14 @@
+{
+  "_comment": "Carried items that dose at the high rate (exile/exposure/nuclear.json, #2523).",
+  "replace": false,
+  "values": [
+    {
+      "id": "hbm:weapons_grade_uranium_hexafluoride_bucket",
+      "required": false
+    },
+    {
+      "id": "hbm:weapons_grade_uranium",
+      "required": false
+    }
+  ]
+}

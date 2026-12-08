@@ -111,7 +111,24 @@ public final class SicknessSources {
             AreaExposure.breathe(player, s, bands);
             topped.add(s.sickness());
         }
+        for (Source s : ExposureTable.INSTANCE.sources(Trigger.CARRIED)) {
+            int n = carried(player, s.items());
+            if (n == 0) continue;
+            expose(player, s, s.amount() * n);
+            topped.add(s.sickness());
+        }
         ExileBody.data(player).sicknesses.airOut(1, ExileBody.cfg(), topped);
+    }
+
+    /** How many items of {@code tag} the player carries (inventory, armour and offhand), counted to a stack (#2523). */
+    static int carried(ServerPlayer player, TagKey<Item> tag) {
+        var inv = player.getInventory();
+        int n = 0;
+        for (int i = 0; i < inv.getContainerSize() && n < 64; i++) {
+            var stack = inv.getItem(i);
+            if (stack.is(tag)) n += stack.getCount();
+        }
+        return Math.min(n, 64);
     }
 
     /** The {@code near} sources with a matching block entity in reach (each counts once a second, however many). */

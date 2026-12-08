@@ -31,16 +31,22 @@ import net.minecraft.world.level.block.Block;
  * halves through every block between (three times through {@code #exile_core:radiation_shielding} blocks; rule
  * {@code Radiation}, #875); {@code area} adds it each second while the player stands in a place, matched by biome tag,
  * dimension, depth band, light, pollution, the open sky under a storm and a roof overhead ({@link AreaExposure}, #1169;
- * it names no {@code blocks}). Worn armour in {@code protected_by} cuts it by {@code protection}.
+ * it names no {@code blocks}); {@code carried} adds it each second for every item of the {@code items} tag the player
+ * carries, counted to a stack (64), so a pocket of enriched uranium doses its bearer (#2523; it names no {@code blocks}).
+ * Worn armour in {@code protected_by} cuts it by {@code protection}.
  */
 public final class ExposureTable extends SimpleJsonResourceReloadListener {
     public static final ExposureTable INSTANCE = new ExposureTable();
 
-    public enum Trigger { NEAR, BREAKING, USING, RADIATING, AREA }
+    public enum Trigger { NEAR, BREAKING, USING, RADIATING, AREA, CARRIED }
 
-    /** One exposure source; {@code blocks} is null for an {@code area} source and {@code where} for every other. */
+    /**
+     * One exposure source; {@code blocks} is null for an {@code area} or {@code carried} source, {@code where} for every
+     * source but {@code area}, and {@code items} for every source but {@code carried}.
+     */
     public record Source(Sickness sickness, Trigger trigger, TagKey<Block> blocks, int radius, double amount,
-                         boolean underground, TagKey<Item> protectedBy, double protection, AreaExposure.Where where) {}
+                         boolean underground, TagKey<Item> protectedBy, double protection, AreaExposure.Where where,
+                         TagKey<Item> items) {}
 
     private final List<Source> sources = new ArrayList<>();
 
@@ -67,10 +73,12 @@ public final class ExposureTable extends SimpleJsonResourceReloadListener {
         Trigger t = Trigger.valueOf(GsonHelper.getAsString(o, "trigger").toUpperCase(Locale.ROOT));
         TagKey<Item> shield = o.has("protected_by") ? TagKey.create(Registries.ITEM, tagId(GsonHelper.getAsString(o, "protected_by"))) : null;
         boolean area = t == Trigger.AREA;
-        TagKey<Block> blocks = area ? null : TagKey.create(Registries.BLOCK, tagId(GsonHelper.getAsString(o, "blocks")));
+        boolean carried = t == Trigger.CARRIED;
+        TagKey<Block> blocks = area || carried ? null : TagKey.create(Registries.BLOCK, tagId(GsonHelper.getAsString(o, "blocks")));
+        TagKey<Item> items = carried ? TagKey.create(Registries.ITEM, tagId(GsonHelper.getAsString(o, "items"))) : null;
         return new Source(s, t, blocks, GsonHelper.getAsInt(o, "radius", 0), GsonHelper.getAsDouble(o, "amount"),
                 GsonHelper.getAsBoolean(o, "underground", false), shield, GsonHelper.getAsDouble(o, "protection", 0),
-                area ? AreaExposure.parse(o) : null);
+                area ? AreaExposure.parse(o) : null, items);
     }
 
     static ResourceLocation tagId(String s) {

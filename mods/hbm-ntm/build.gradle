@@ -1,0 +1,100 @@
+// HBM's Nuclear Tech, ported and trimmed for Exilecraft (docs/plans/hbm-port.md, #2492). LGPL-3.0-only: its own mod
+// and its own jar, so the licence boundary is also a build boundary (plan § 3). The house pattern of mods/clay-soldiers.
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    // The port talks to Oritech (CC0) and Create through data only (recipes behind mod_loaded conditions), so neither
+    // is on the compile classpath. `-PwithOritech=<jar>` puts our Oritech fork's NeoForge jar in the GameTest server,
+    // so EnrichmentGameTest finds the centrifuge cascade (mods/oritech: `./gradlew :neoforge:build`).
+    if (project.hasProperty('withOritech')) localRuntime files(project.withOritech)
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// pack/tools/export.sh bundles dist/<mod_id>.jar (a stable name) with the pack's other own jars.
+def distName = "${mod_id}.jar"
+var copyToDist = tasks.register('copyToDist', Copy) {
+    from tasks.named('jar')
+    into 'dist'
+    rename { distName }
+}
+tasks.named('build') { finalizedBy copyToDist }
+
+// The licence texts travel inside the jar too (LGPL-3.0 § 4: the combined work's recipient gets the notices).
+tasks.named('jar', Jar) {
+    from('LICENSE') { rename { 'LICENSE_hbm' } }
+    from('LICENSE.LESSER') { rename { 'LICENSE.LESSER_hbm' } }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

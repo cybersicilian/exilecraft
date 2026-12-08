@@ -1,0 +1,23 @@
+{
+  "_comment": "Carried radiation from the fuel cycle (#2523; docs/plans/hbm-port.md \u00a7 2): uranium enriched past natural, and UF6 by the bucket, dose whoever carries them, by count, to a stack (trigger carried, body/ExposureTable). Lead-lined armour cuts it as it cuts the reactor's. Land contamination is slice 2 (#2524).",
+  "sources": [
+    {
+      "_comment": "Natural and reactor-grade UF6, reactor-grade uranium: about 80 minutes with one in a pocket sets radiation sickness in, about 80 seconds with a stack.",
+      "sickness": "radiation_sickness",
+      "trigger": "carried",
+      "items": "#exile_core:exposure/enriched_uranium",
+      "amount": 0.0002,
+      "protected_by": "#exile_core:radiation_shielding",
+      "protection": 0.9
+    },
+    {
+      "_comment": "Weapons-grade uranium and its UF6: five times as hot, about 17 minutes for one, a minute for a full stack of 16.",
+      "sickness": "radiation_sickness",
+      "trigger": "carried",
+      "items": "#exile_core:exposure/weapons_grade_uranium",
+      "amount": 0.001,
+      "protected_by": "#exile_core:radiation_shielding",
+      "protection": 0.9
+    }
+  ]
+}

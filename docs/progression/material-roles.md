@@ -151,6 +151,8 @@ have a row here.
 | Platinum | 8 | Catalysts: the surface a reaction runs on and is not used up (electrolyzer cells, condensers, the atomic forge), and so the one metal a body tolerates (implants). Contacts that wear are graphite's (C13) | machine, alchemy | ok (C13 applied; its coin role is gone) |
 | Osmium | 8 | Open (#1507). Ingots since 2026-12-01 (Ian, #1494): washed out of crushed raw platinum, 1 in 4; melts and casts as Tinkers' molten osmium | - | open: needs its verb |
 | Uranium | 8 | Fission fuel | world | ok |
+| Fluorite | 1, 8 | Its gem (Act 1) fluoresces; crushed to fluorspar (CaF2) it is the one fluorine reagent: distilled with sulfuric acid to hydrogen fluoride, which fluorinates yellowcake to UF6 (#2523, docs/plans/hbm-port.md keep row 2) | alchemy (reagent) | ok |
+| Depleted uranium | 8 | Open (#2763): the enrichment cascade's tails (#2523). Dense; plate, shielding or penetrators are candidates for a later slice | - | open: needs its verb |
 | Duratium | 8 | Late machine frames only: no armor, no Tinkers row | machine | ok (C2 applied) |
 | Overcharged crystal (Oritech) | 8 | The overcharge: more charge than a cell holds, in one crystal, spent whole to force a change (two make Prometheum at the atomic forge; one seeds a budding amethyst in the assembler; two crown the Ultimate addon). Collided from fluix and energite dust, or built from an advanced battery, amethyst and superconductor | machine | C18: 18 tier I implants and the Bedrock Extractor take it as Act 8's gate |
 | Lithium | 5-9 | The light cell, power that is carried or worn: the advanced battery, the vehicles' battery pack, the holotablet, the robots (C15) | machine | ok (C6, C15 applied) |

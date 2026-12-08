@@ -1,0 +1,18 @@
+{
+  "_comment": "Carried items that dose at the low rate (exile/exposure/nuclear.json, #2523). Depleted uranium stays out: it is barely active.",
+  "replace": false,
+  "values": [
+    {
+      "id": "hbm:uranium_hexafluoride_bucket",
+      "required": false
+    },
+    {
+      "id": "hbm:reactor_grade_uranium_hexafluoride_bucket",
+      "required": false
+    },
+    {
+      "id": "hbm:reactor_grade_uranium",
+      "required": false
+    }
+  ]
+}

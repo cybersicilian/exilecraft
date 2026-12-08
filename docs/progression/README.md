@@ -345,6 +345,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, parcoolxsable, gravestone, ftbultimine, immersive_armors, distractingtrims; and every tool, weapon and armor item in every other mod |
 | `automata` | modulargolems, clay; Summoning's constructs: Modular Golems and the Clay Soldiers port (`docs/automata.md`); Friends and Foes' tuff golem rides in its file |
 | `late-tech` | oritech, celestech, rocketnautics, cyberspace; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
+| `nuclear` | hbm; HBM's Nuclear Tech, our LGPL-3.0 port in mods/hbm-ntm, trimmed to the fuel cycle, the RBMK, nukes and missiles (docs/plans/hbm-port.md, #2492) |
 | `frameworks` | frameworks, ftblibrary; the shared frameworks every family builds on: fluids, gases, colour (#139) |
 | `magic` | irons_spellbooks, irons_lib, create_enchantment_industry, patchouli, guideme, irons_patreon_lib, hexalia; Hexalia's herbcraft rows ride in magic.csv, written by its wave script (#1497) |
 | `ars` | ars_nouveau, nuggets, infiniverse, ars_creo, createarscompact, not_enough_glyphs, ars_additions, sauce, starbunclemania, ars_elemental; one of the Resonant Art's four mods (`magic-roots.md`) |
