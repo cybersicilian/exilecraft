@@ -96,7 +96,7 @@ Act, power and the rung's verb. **Built** marks code in the tree. Each open rung
 | **Sawhorse** | 0 | Hand, saw | Lay a log across the horse; a stroke of the saw a use, five a log; the saw wears by one | Saw | 6 planks | **Built** |
 | **Crank sawmill** | 0 | Crank (hand, townsperson, Create deployer) | Load up to a stack on the carriage; four turns of the crank a log; take the tray, or let a funnel empty it | Crank | 6 planks + 1 sawdust | **Built** |
 | Mechanical saw | 1 | Rotation | Over a belt, unattended; fells trees on a contraption | Feed | Create's cutting recipes | Create |
-| Lumber mill | 4 | Electricity | A formed factory: log deck, debarker, gang saw, sorting table. One log comes out as every product of a cutting plan in one pass (planks, slabs, beams, sticks, bark and sawdust), graded and sorted by species, offcuts into parts | Plan the cut | the plan's products | [#2332](https://github.com/cybersicilian/exilecraft/issues/2332); the multiblock call is the multiblocks session's |
+| **Lumber mill** | 4 | Electricity | A formed factory: log deck, gang saw, sorting tables, a power block on any FE wire. One log comes out as every product of its cutting plan in one pass (planks, slabs and sticks, with sawdust), stacked on the tables by species | Plan the cut | 6 planks' worth, shared by the plan, + 1 sawdust | **Built** ([#2332](https://github.com/cybersicilian/exilecraft/issues/2332)); beams, bark, grading and offcuts into parts are not in yet |
 
 No laser rung: a beam that fells trees is the laser arm's separate road ([design-calls-power-tiers.md](design-calls-power-tiers.md)).
 
@@ -121,15 +121,37 @@ The parts of each built rung:
 - **Tests:** `lumber/LumberGameTest` (a log saws into six planks and the saw wears by one; two logs fed through the
   handler come out as twelve planks) and `LumberTest` (the yields).
 
+- **Lumber mill** (`exile/multiblocks/lumber_factory.json`, #2332): two sawhorses as the log deck, a stonecutter or
+  Create saw as the gang saw (the controller), two sorting tables (crafting tables or barrels), a copper block behind
+  the saw as the power part, on a timber frame; struck with any hammer.
+  - Code: `exile_core` `lumber/LumberMill`, with `Milling` (the cut), `MillPanel` (Plan: boards, slabs, sticks,
+    mixed) and `MillItems` (funnels on the deck and the tables).
+  - It runs on the general `multiblock/form/FormedEnergyFaces` (FE faces on formed cells) and
+    `multiblock/form/FormedStock`.
+  - A cut of up to four logs every five seconds (upgrades: speed, jobs, capacity, draw); each log costs 400 FE.
+  - The plan shares the log's plank-worth (`rules/work/CutPlan`). Slabs and sticks are converted at the pack's own
+    recipe rate for that plank.
+  - Tests: `lumber/LumberMillGameTest` and `CutPlanTest`.
+
 ### Stone
 
 | Rung | Act | Power | Setup | Verb | State |
 | --- | --- | --- | --- | --- | --- |
 | Knapping | 0 | Hand | Flint and stone knapped into blades and heads | Knap | Built (act0) |
-| Mason table | 0 | Hand, chisel | A stone block laid on the mason table (Chipped's, `#exile_core:mason_tables`); chisel strokes dress it into the chosen face: ashlar, brick, or carved. No banker block: the table the pack already has takes the chisel (#2490 M17) | Dress | [#2335](https://github.com/cybersicilian/exilecraft/issues/2335) (the chisel is kept) |
-| Crank stone saw | 1 | Crank | A frame saw fed sand and water; a stack of blocks cut into slabs and tiles; gravel and sand as by-products | Crank | [#2335](https://github.com/cybersicilian/exilecraft/issues/2335) |
+| Mason table | 0 | Hand, chisel | A stone block laid on the mason table (Chipped's, `#exile_core:mason_tables`); chisel strokes dress it into the chosen face: ashlar, brick, or carved. No banker block: the table the pack already has takes the chisel (#2490 M17). Rubble (cobblestone) dresses too, which the cutting menu can't do | Dress | Built, not yet compiled ([#2335](https://github.com/cybersicilian/exilecraft/issues/2335)); the chisel itself is [#2333](https://github.com/cybersicilian/exilecraft/issues/2333) |
+| Crank stone saw | 1 | Crank | A frame saw fed sand and water; a stack of blocks cut into slabs (two a block) or tiles, by its fence; a sand lasts eight blocks, a water bucket sixteen; a gravel of offcuts every eighth block | Crank | Built, not yet compiled ([#2335](https://github.com/cybersicilian/exilecraft/issues/2335)) |
 | Mechanical saw, crushing wheels | 1 | Rotation | Create's saw runs the stonecutting recipes; the wheels make gravel, sand and dust | Feed | Create |
 | Quarry and stone mill | 4 | Electricity | A building that cuts blocks out of a face and dresses them to a plan | Plan the cut | [#2335](https://github.com/cybersicilian/exilecraft/issues/2335), with the multiblock call |
+
+- **Where:** `stoneworks/MasonTable` (the top of every `#exile_core:mason_tables` block: lay, chisel, turn the face,
+  lift off; `Workable` for townsfolk), `stoneworks/CrankStoneSawBlock` and its block entity, `StoneRegistry`; the cut
+  itself is `StoneDressing`'s, shared with the Act 4 stoneworks yard (the stonecutting recipes and the yard's rubble
+  map), so a new palette joins every rung at once. Rungs and feed in `exile.rules.work.Stone`.
+- **Chisels:** `#exile_core:tools/chisels`, empty until the Tinkers chisel (#2333) joins it.
+- **Masonry:** both rungs train it through the stonecutter's niche act (`cut_stone`), as the cutting menu does.
+- **Tests:** `stoneworks/StoneLadderGameTest` (cobblestone dresses to stone bricks in six strokes and the chisel wears;
+  the face turns to carved and the strokes start over; the saw cuts eight stone into sixteen slabs and a gravel with
+  sand and water, and a tile once its fence is set) and `StoneTest` (the rungs and feed).
 
 ### Ore (dressing only; smelting is the materials session's)
 

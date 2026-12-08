@@ -1,0 +1,54 @@
+{
+  "_comment": "The lumber mill (#2332; docs/progression/processing-ladders.md, wood): the wood ladder's factory rung, Act 4, on electricity. Its verb: plan the cut. In a row on a timber frame (F): a log deck of two sawhorses (D), the gang saw (S, the controller) and two sorting tables (T). A copper block behind the saw (E) is the power part: any FE wire or connector feeds it. The frame in front of the saw (P) is the control part: its plate shows deck, tables and charge, and opens the panel (Plan: boards, slabs, sticks, mixed). What it cuts is each log's own planks recipe at the crank sawmill's yield, shared by the plan (lumber/Milling). Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "S",
+  "layers": [
+    [
+      "  E  ",
+      "DDSTT",
+      "FFPFF"
+    ]
+  ],
+  "keys": {
+    "E": [
+      "minecraft:copper_block",
+      "#c:storage_blocks/copper"
+    ],
+    "S": [
+      "minecraft:stonecutter",
+      "create:mechanical_saw"
+    ],
+    "D": [
+      "exile_core:sawhorse"
+    ],
+    "T": [
+      "minecraft:crafting_table",
+      "minecraft:barrel"
+    ],
+    "F": [
+      "minecraft:stripped_spruce_log",
+      "#minecraft:logs"
+    ],
+    "P": [
+      "minecraft:stripped_spruce_log",
+      "#minecraft:logs"
+    ]
+  },
+  "form": {
+    "parts": {
+      "S": "saw",
+      "D": "deck",
+      "T": "tables",
+      "F": "frame",
+      "P": "plate",
+      "E": "power"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 4
+  }
+}

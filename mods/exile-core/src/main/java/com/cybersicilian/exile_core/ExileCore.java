@@ -64,6 +64,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.sky.LocalSky.init();   // the sun where you stand (docs/sky.md)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.geo.client.GeoClient.init();
         com.cybersicilian.exile_core.cue.Cue.init(modBus);
+        com.cybersicilian.exile_core.stoneworks.StoneRegistry.init(modBus);   // the stone ladder's hand and crank rungs (#2335)
         com.cybersicilian.exile_core.house.Houses.init();
         com.cybersicilian.exile_core.house.Buildings.init();   // what building you stand in and whose, for the location tag
         com.cybersicilian.exile_core.house.RoomCards.init();   // the room you stand in, its owner and uses, for the room panel

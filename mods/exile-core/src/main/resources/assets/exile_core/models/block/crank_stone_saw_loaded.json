@@ -1,0 +1,11 @@
+{
+  "parent": "exile_core:block/crank_sawmill_loaded",
+  "textures": {
+    "particle": "minecraft:block/smooth_stone",
+    "bed": "minecraft:block/smooth_stone",
+    "frame": "minecraft:block/stripped_spruce_log",
+    "blade": "minecraft:block/iron_block",
+    "log": "minecraft:block/stone",
+    "log_end": "minecraft:block/stone"
+  }
+}

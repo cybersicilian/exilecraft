@@ -270,5 +270,17 @@
     "match": "exile_core:crank_stamp_mill",
     "text": "exile_core.hint.process.crank_stamp_mill",
     "tooltip": true
+  },
+  "crank_stone_saw": {
+    "trigger": "look",
+    "match": "exile_core:crank_stone_saw",
+    "text": "exile_core.hint.process.crank_stone_saw",
+    "tooltip": true
+  },
+  "mason_table_chisel": {
+    "trigger": "look",
+    "match": "chipped:mason_table",
+    "text": "exile_core.hint.process.mason_table_chisel",
+    "tooltip": true
   }
 }

@@ -10671,6 +10671,11 @@
       "id": "exile_core:spalling_stone",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:crank_stone_saw",
+      "act": 1,
+      "change": "keep"
     }
   ]
 }

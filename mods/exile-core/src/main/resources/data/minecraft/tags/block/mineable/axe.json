@@ -42,6 +42,7 @@
     "exile_core:crank_sawmill",
     "exile_core:larder",
     "exile_core:rocker_box",
-    "exile_core:crank_stamp_mill"
+    "exile_core:crank_stamp_mill",
+    "exile_core:crank_stone_saw"
   ]
 }

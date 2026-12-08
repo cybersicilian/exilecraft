@@ -104,6 +104,14 @@ are recorded under § Ian's answers.
     twice. The gas-wash plant washes with oxygen (×3) at Act 6, and its Act 7 grade takes hydrochloric acid (×4),
     as other multiblocks take per-act grades. The Moon's dissolving plant (#2343) extracts tungsten and aluminium;
     sintering tungsten into carbide stays #1080's. processing-ladders.md § Ore is the one ore-ladder table.
+20. **The stone ladder's lower rungs cut by the stonecutting recipes** ([#2335](https://github.com/cybersicilian/exilecraft/issues/2335), defaults applied). A rung never yields
+    more than the cutting menu: the table and the saw add a verb and a pace, not a better yield.
+    - The chisel's own gain is rubble: cobblestone is dressed straight to stone bricks (by the stoneworks yard's rubble
+      map), which the cutting menu on the table's side can't do. A face is ashlar (polished), brick or carved
+      (chiseled); the block is set to the first it can take, and sneaking with the chisel turns it.
+    - The crank stone saw is Act 1 (iron blade, smooth stone bed). Its sand is the feed, so sand is not also an
+      output: the by-product is a gravel of offcuts every eighth block. Water comes by the bucket (a deployer can pour
+      one); a fluid handler for pipes is left for later.
 
 ## Issues
 
