@@ -858,6 +858,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         if (level() instanceof ServerLevel server) {
             FoundryData town = FoundryData.get(server.getServer());
             town.setFlag(FLAG);
+            com.cybersicilian.exile_frontier.foundry.KeepersHallCools.begin(server.getServer()); // its hall goes cold (#1893)
             Resonance.bossFell(server.getServer());
             // Every Keeper's Seal in the Foundry breaks with it: the Deep level and the lower stair open.
             for (net.minecraft.core.BlockPos seal : town.takeSeals()) {

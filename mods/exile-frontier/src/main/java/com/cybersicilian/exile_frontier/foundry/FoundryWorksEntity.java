@@ -39,10 +39,14 @@ public final class FoundryWorksEntity extends FixtureBlockEntity {
 
     // ---- the ladle -------------------------------------------------------------------------------------------
 
-    /** Whether there is a pit of molten metal {@link #DROP} under the ladle to pour into; looked at again now and then. */
+    /**
+     * Whether there is a pit of molten metal {@link #DROP} under the ladle to pour into, looked at again now and then,
+     * and its own metal is still molten.
+     */
     public boolean pours() {
         Level level = getLevel();
-        if (level == null) {
+        BlockState state = getBlockState();
+        if (level == null || state.hasProperty(FoundryWorks.COLD) && state.getValue(FoundryWorks.COLD)) {
             return false;
         }
         if (level.getGameTime() - checked > 100) {

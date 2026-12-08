@@ -388,11 +388,14 @@ public final class FrontierRegistries {
     public static final DeferredBlock<Block> BELL_MOULD = BLOCKS.registerBlock("bell_mould",
             com.cybersicilian.exile_frontier.foundry.FoundryWorks.BellMould::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5F, 6.0F)
-                    .sound(SoundType.DECORATED_POT).requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 6));
+                    .sound(SoundType.DECORATED_POT).requiresCorrectToolForDrops().noOcclusion()
+                    .lightLevel(s -> s.getValue(com.cybersicilian.exile_frontier.foundry.FoundryWorks.COLD) ? 0 : 6));
     public static final DeferredBlock<Block> CASTING_LADLE = BLOCKS.registerBlock("casting_ladle",
             com.cybersicilian.exile_frontier.foundry.FoundryWorks.CastingLadle::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5F, 6.0F).sound(SoundType.LANTERN)
-                    .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 10).pushReaction(PushReaction.DESTROY));
+                    .requiresCorrectToolForDrops().noOcclusion()
+                    .lightLevel(s -> s.getValue(com.cybersicilian.exile_frontier.foundry.FoundryWorks.COLD) ? 0 : 10)
+                    .pushReaction(PushReaction.DESTROY));
     public static final DeferredBlock<Block> BELL_SPOUT = BLOCKS.registerBlock("bell_spout",
             com.cybersicilian.exile_frontier.foundry.FoundryWorks.BellSpout::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER)

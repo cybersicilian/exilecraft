@@ -37,6 +37,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * The ladle and the jack are its automata, moving on the clock (FoundryWorksEntity).
  */
 public final class FoundryWorks {
+    /**
+     * The metal in a mould or a ladle has set: drawn as cast bell-bronze, unlit, and a cold ladle pours no more. The
+     * Keeper's Hall goes cold when the Keeper falls (KeepersHallCools, #1893).
+     */
+    public static final BooleanProperty COLD = BooleanProperty.create("cold");
+
     private FoundryWorks() {
     }
 
@@ -62,6 +68,12 @@ public final class FoundryWorks {
 
         public BellMould(BlockBehaviour.Properties properties) {
             super(properties);
+            registerDefaultState(stateDefinition.any().setValue(COLD, false));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            builder.add(COLD);
         }
 
         @Override
@@ -80,6 +92,13 @@ public final class FoundryWorks {
 
         public CastingLadle(BlockBehaviour.Properties properties) {
             super(Block.box(2, 2, 2, 14, 16, 14), properties);
+            registerDefaultState(defaultBlockState().setValue(COLD, false));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(COLD);
         }
 
         @Override

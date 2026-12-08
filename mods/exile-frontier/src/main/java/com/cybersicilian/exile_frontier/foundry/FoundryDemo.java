@@ -20,6 +20,7 @@ public final class FoundryDemo {
         FoundryData town = FoundryData.get(p.getServer());
         if (town.hasFlag(FoundryKeeperEntity.FLAG)) return Result.ok("The Foundry Keeper had already fallen in this world.");
         town.setFlag(FoundryKeeperEntity.FLAG);
+        KeepersHallCools.begin(p.getServer()); // its hall goes cold over the next minute, as on its death (#1893)
         return Result.ok("The Foundry Keeper has fallen in this world, for good.");
     }
 

@@ -117,6 +117,20 @@ def used(elements: list[Element]) -> set[str]:
     return {f["texture"][1:] for el in elements for f in el["faces"].values()}
 
 
+def cooled(elements: list[Element], cold: dict[str, str]) -> list[Element]:
+    """The boxes gone cold: each face in `cold` drawn as its cold face, and a box that had any loses its own light."""
+    out: list[Element] = []
+    for el in elements:
+        faces = {k: dict(f) for k, f in el["faces"].items()}
+        hot = False
+        for f in faces.values():
+            key = f["texture"][1:]
+            if key in cold:
+                f["texture"], hot = "#" + cold[key], True
+        out.append({k: v for k, v in {**el, "faces": faces}.items() if not (hot and k == "neoforge_data")})
+    return out
+
+
 def model(elements: list[Element], texture: str, particle: str) -> dict[str, object]:
     """A model JSON; `texture` is a format string from a face's key to its texture path."""
     m: dict[str, object] = {"parent": "minecraft:block/block"}
@@ -128,11 +142,13 @@ def model(elements: list[Element], texture: str, particle: str) -> dict[str, obj
 @dataclass
 class Works:
     """One block: its still boxes, its moving parts by name, boxes only its item shows, its particle texture, the parts
-    its item leaves out (one that only shows while it moves, as a pour), and whether its item keeps a sprite of its own
-    instead of showing the boxes."""
+    its item leaves out (one that only shows while it moves, as a pour), whether its item keeps a sprite of its own
+    instead of showing the boxes, and the faces it trades when it goes cold (a `cold` state: each face named here drawn
+    as the other, its own light gone; empty, it has no such state)."""
     still: list[Element] = field(default_factory=list)
     parts: dict[str, list[Element]] = field(default_factory=dict)
     variants: dict[str, list[Element]] = field(default_factory=dict)
     particle: str = "timber"
     unshown: tuple[str, ...] = ()
     sprite: bool = False
+    cold: dict[str, str] = field(default_factory=dict)

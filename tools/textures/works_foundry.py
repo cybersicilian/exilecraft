@@ -5,7 +5,8 @@ bowl, stream, arm and bell are moving parts (Exile Frontier's FoundryWorksClient
 
 The faces are drawn here from palette.json ramps, not fitted: bell-bronze, the mould's fired loam and molten metal (the
 ember ramp, so the glow means heat). Molten boxes carry NeoForge's full-bright element data, as the kiln hatch's glow
-does. Cast iron reuses the kit's own `plate` and `bar` faces.
+does. Cast iron reuses the kit's own `plate` and `bar` faces. When the Keeper falls the mould and the ladle go cold
+(#1893): their `cold` state draws the metal as set bell-bronze, unlit (COLD).
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ from works_kit import Element, Works, box
 HERE = os.path.dirname(os.path.abspath(__file__))
 PALETTE: dict[str, list[str]] = json.load(open(os.path.join(HERE, "palette.json")))["ramps"]
 GLOW = {"block_light": 15, "sky_light": 15, "ambient_occlusion": False}
+COLD = {"molten": "bronze"}  # gone cold, molten bell-metal sets as bell-bronze
 
 
 def molten(*at: float) -> Element:
@@ -47,7 +49,7 @@ def bell_mould() -> Works:
         box(6, 13.5, 6, 10, 14, 10, "loam"), *ring(6, 14, 6, 10, 15.5, 10, 1, "loam"),  # the pouring cup
         molten(7, 14, 7, 9, 15, 9),
         box(11, 12, 7.5, 12, 14.5, 8.5, "loam"),  # the riser, where air left as the metal went in
-    ], particle="loam")
+    ], particle="loam", cold=COLD)
 
 
 def casting_ladle() -> Works:
@@ -63,7 +65,7 @@ def casting_ladle() -> Works:
                  box(7, 6, 13, 9, 7, 16, "bar")],  # the shank, for the men who tipped it
         "metal": [box(4, 3, 4, 12, 8, 12, "molten")],
         "stream": [box(7.25, -12, 2.75, 8.75, 4, 4.25, "molten")],
-    }, particle="plate", unshown=("stream",))
+    }, particle="plate", unshown=("stream",), cold=COLD)
 
 
 def bell_spout() -> Works:

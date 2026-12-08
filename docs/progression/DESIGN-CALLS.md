@@ -9837,3 +9837,21 @@ Agent defaults, 2026-12-08 (follow-up of #2816).
   round the shaft's cell is whole on every side but the room's.
 - **Decor only, no network**: nothing reads its stress; the shaft ends in stone. Placed by id like the Foundry's other
   mods' blocks, skipped when Create is absent; not through a decor-palette role, since it is one fixed block pair.
+
+## The Keeper's Hall goes cold (#1893)
+
+- **Block states, no particles, no text** (`foundry/KeepersHallCools`, started from `FoundryKeeperEntity.die`). Over a
+  minute from the fall, in four steps each heard once from the hall's middle: at 4 s the campfires under the quench
+  basins go out (`lit=false`); at 15 s every molten source in the hall (channel and casting pits) crusts to magma, so the
+  ladles have nothing to pour into and stop; at 30 s the ladles and bell moulds set (`cold=true`); at 60 s the magma goes
+  to blackstone, so the open pits stop burning feet. The step times are `KeepersHallCools.Step`.
+- **`cold` is a state on the existing ladle and mould, not new blocks** (`FoundryWorks.COLD`): light 0 when cold, a
+  cold ladle never pours (`FoundryWorksEntity.pours`), and its renderer draws the metal part set, unlit, with no stream.
+  No new art: `working_blocks.py` gained a general `Works.cold` face swap (here molten → the kit's own `bronze`, the
+  box's full-bright data dropped), which writes `<block>_cold` models and the `cold=` blockstate keys.
+- **What stays lit**: lanterns, vents and the bell jacks. The hall must stay readable to walk and loot; only the forge's
+  heat goes.
+- **Restart-safe and once only**: the steps run on the overworld clock in memory; a server stopped part way finishes them
+  all on its next start (the Keeper's flag without the hall's `foundry/keepers_hall_cold`). The `keeper_fallen` demo
+  state starts the same cooling, for a client check.
+- **Left to the soundtrack session**: the music director's Keeper cue following the cold hall (FoundryMusic).

@@ -68,7 +68,7 @@ public final class FoundryGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 1400)
     public static void archivistWakesKeeperWhoseDeathOpensDescent(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         FoundryData town = FoundryData.get(level.getServer());
@@ -110,6 +110,17 @@ public final class FoundryGameTest {
             helper.assertTrue(player.lastTeleport != null && player.lastTeleport.dimension() == below,
                     "the Descent did not send the player to " + below.location() + " after the Keeper fell");
             TestPlayers.remove(player);
+            KeepersHallCools.Census hot = KeepersHallCools.census(level, town);
+            helper.assertTrue(hot.warmWorks() > 0 && hot.litFires() > 0 && hot.molten() > 0,
+                    "the Keeper's Hall was not lit as a working forge before it cooled: " + hot);
+        });
+        // The hall goes cold over a minute from the fall (#1893): ladles and moulds set, fires out, no molten metal.
+        helper.runAtTickTime(3 + KeepersHallCools.Step.BLACKENS.at + 20, () -> {
+            KeepersHallCools.Census cold = KeepersHallCools.census(level, town);
+            helper.assertTrue(cold.works() > 0 && cold.warmWorks() == 0, "the ladles and moulds did not go cold: " + cold);
+            helper.assertTrue(cold.fires() > 0 && cold.litFires() == 0, "the campfires did not go out: " + cold);
+            helper.assertTrue(cold.molten() == 0, "molten metal is left in the Keeper's Hall: " + cold);
+            helper.assertTrue(town.hasFlag(KeepersHallCools.FLAG), "the hall's cold flag was not set");
             helper.succeed();
         });
     }

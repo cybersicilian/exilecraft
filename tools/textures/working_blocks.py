@@ -34,7 +34,7 @@ import works_foundry  # noqa: E402
 import works_models  # noqa: E402
 import works_models_arms  # noqa: E402
 import works_pottery  # noqa: E402
-from works_kit import Element, Works, culled, model, used  # noqa: E402
+from works_kit import Element, Works, cooled, culled, model, used  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 TEXTURE = "exile_core:block/works/{}"
@@ -62,8 +62,13 @@ def space(block: str) -> str:
 def states(block: str, w: Works) -> dict[str, object]:
     def at(name: str, turn: int) -> dict[str, object]:
         return {"model": f"{space(block)}:block/{name}", **({"y": turn} if turn else {})}
+    if block in STILL and w.cold:
+        return {"variants": {f"cold={str(cold).lower()}": at(block + ("_cold" if cold else ""), 0) for cold in (False, True)}}
     if block in STILL:
         return {"variants": {"": at(block, 0)}}
+    if w.cold:
+        return {"variants": {f"cold={str(cold).lower()},facing={f}": at(block + ("_cold" if cold else ""), t)
+                             for cold in (False, True) for f, t in TURNS.items()}}
     if "formed" in w.variants:
         return {"variants": {f"facing={f},formed={str(formed).lower()}": at(block + ("_formed" if formed else ""), t)
                              for formed in (False, True) for f, t in TURNS.items()}}
@@ -116,6 +121,13 @@ def files() -> dict[Path, bytes]:
             wanted |= used(extra)
         for name, boxes in w.parts.items():
             put(base / f"models/block/works/{block}_{name}.json", model(boxes, TEXTURE, w.particle))
+        if w.cold:  # its cold state: the still boxes and every part the cold state shows, gone cold
+            put(base / f"models/block/{block}_cold.json", model(cooled(still, w.cold), TEXTURE, w.particle))
+            wanted |= set(w.cold.values())
+            for name, boxes in w.parts.items():
+                if name not in w.unshown and used(boxes) & set(w.cold):
+                    put(base / f"models/block/works/{block}_{name}_cold.json",
+                        model(cooled(boxes, w.cold), TEXTURE, w.particle))
         shown = item(block, w)
         if not w.sprite:
             put(base / f"models/item/{block}.json", shown)
