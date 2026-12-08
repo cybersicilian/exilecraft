@@ -96,7 +96,16 @@ CRITTERS: dict[str, dict] = {
     },
 }
 
-CONCEPT = """Use your built-in image generation tool (image_gen) once to make ONE landscape 1536x1024 PNG, then copy the generated file to ./{name}_raw.png in the current directory. Do not write code to draw it.
+# The butterflies' second sheet, for a draft whose first run stopped before it (2026-12-08: the concept brief then said
+# "once", and Codex asked before drawing a second image).
+WINGS = """Use your built-in image generation tool (image_gen) to make ONE landscape 1536x1024 PNG and copy it to ./butterfly_wings_raw.png in the current directory. Do not write code to draw it.
+
+A sheet of butterfly wings for a Minecraft modpack, flat pixel art in vanilla Minecraft's style (crisp square pixels, few colours, no gradients, no blur, no outline glow). Seven LEFT wings, each the forewing and hindwing together as one shape seen from above, the body's side on the wing's right edge, all the same size, in a row of four and a row of three with wide gaps, in this order: blue morpho (iridescent electric blue, black border), clouded yellow (sulphur yellow, black margin, a dark spot), jade green swallowtail (black with a broad jade-green band and a tail), monarch (orange with black veins and white-dotted black border), purple emperor (dark brown with a white band and a purple sheen), red admiral (black with a red-orange band and white spots near the tip), swallowtail (pale yellow with black veins and bars, blue and red spots, a tail on the hindwing). Each true to the real species' pattern. Flat pure magenta #FF00FF background everywhere; no text, labels or shadow.
+
+Then run python3 butterfly_build.py (no flags): it cuts each wing out of the sheet to ./butterfly_wing_<variant>.png and checks them. If its cutting does not find seven wings in that order, fix its cutting (not the sheet's order) until it does. Edit nothing else.
+"""
+
+CONCEPT = """Use your built-in image generation tool (image_gen) to make ONE landscape 1536x1024 PNG, then copy the generated file to ./{name}_raw.png in the current directory. Do not write code to draw it. (The model brief that follows may ask for one more sheet of its own, such as wing patterns: that one is allowed too.)
 
 Concept sheet for a small Minecraft animal model, built only from axis-aligned boxes in vanilla Minecraft's own style (think of the vanilla fox, bee, frog and rabbit): crisp boxes, flat pixel-art texture at one texel per model pixel, few colours in clean clusters, lit from the top left, no smooth shapes, no gradients, no blur, nothing photoreal. Show the same creature at the same scale, standing on nothing: side view facing left (top left), front view (top right), three-quarter view from above and behind (bottom left), and one characteristic pose (bottom right). Flat pure magenta #FF00FF background everywhere, also between legs; no text, labels, grid, ground or shadow.
 
@@ -143,6 +152,9 @@ def write() -> None:
             f.write(MODEL.format(name=name, size=c["size"], bones=lines(c["bones"], ": "), clips=lines(c["clips"], ": "),
                                  variants=lines(c["variants"], ": "), extra=c["extra"]))
         print("wrote", name)
+    with open(os.path.join(HERE, "butterfly_wings_prompt.txt"), "w") as f:
+        f.write(WINGS)
+    print("wrote butterfly_wings")
 
 
 def status() -> None:

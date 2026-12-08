@@ -59,3 +59,11 @@ the mob it replaces: a tail in four segments, ears, nose and paws that move on t
 
 The rat's clips are Naturalist's states: `idle`, `walk`, `run`, `swim`, `standing` (rears up to beg when you hold its
 food), `sit` (tamed and told to sit), `sleep`.
+
+## Where it stands (2026-12-08)
+
+Built and wired, not yet compiled or seen in game: rat, lizard and its tail, butterfly (seven species by wing decal,
+6×9 wings drawn from above, head up; see `creatures.py` on decals), hedgehog, clam, firefly, mole. Their briefs and
+prompts are written but not drafted: caterpillar, starfish, ant (ChatGPT's usage limit stopped them; it resets
+2026-12-14). Rerun `creature_drafts/draft.sh caterpillar starfish ant`, then `creatures.py`. To look at: the lizard is
+lumpy at a distance and the bearded dragon's beard barely reads.

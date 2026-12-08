@@ -11,9 +11,13 @@ animates it from that sheet (``<model>_model_prompt.txt``, written by ``creature
 - ``<model>.ramps.json``: the ramps it fitted to its own sheet (``{"<model>_fur": ["hex", ...]}``, darkest first), merged
   into ``palette.json`` before painting (``--check`` only reports them missing);
 - ``<model>.variants.json``: ``{variant: {"swap": {ramp: other ramp}, "decals": {bone: {"image": png, "faces":
-  ["top", ...]}}}}``, one skin per variant. A decal is a picture ChatGPT drew (a butterfly's wing), fitted onto the
-  named bone's first cube's faces: area-resampled to the face, its magenta background cut out (the game draws cut-out
-  texels as holes, so a flat wing takes the picture's outline), its colours reduced to a few.
+  ["top", ...], "mirror": bool}}}}``, one skin per variant. A decal is a picture ChatGPT drew (a butterfly's wing),
+  fitted onto the named bone's first cube's top and bottom faces: area-resampled to the face, its magenta background
+  cut out (the game draws cut-out texels as holes, so a flat wing takes the picture's outline), its colours reduced to
+  a few. The picture is drawn as seen from above with the mob's front at the top, so +x is its right; ``mirror``
+  flips it left to right for the other side's bone. Box UV keeps the back at the top of both faces' regions, with u
+  along +x (vanilla ``ModelPart.Cube``), so the picture goes on upside down; seen from below, the underside then shows
+  the same pattern mirrored, as a thin wing does.
 
 This paints every variant with ``geo_paint.paint`` at one texel a model pixel (vanilla mobs' density, so a rat stands
 beside a fox without looking out of place), writes a ``_glowmask`` where any bone glows, stands flush faces apart
@@ -105,8 +109,8 @@ def decal(base: np.ndarray, geo: dict, bone: str, spec: dict) -> None:
     for face in spec.get("faces", ["top", "bottom"]):
         x, y, fw, fh = regions((u, v, w, h, d))[face]
         if fw and fh:
-            pic = fitted(spec["image"], fw, fh)
-            if face == "bottom" or spec.get("mirror"):
+            pic = fitted(spec["image"], fw, fh)[::-1]  # front at the top of the picture, back at the region's
+            if spec.get("mirror"):
                 pic = pic[:, ::-1]
             base[y:y + fh, x:x + fw] = pic
 
