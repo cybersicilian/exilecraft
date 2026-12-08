@@ -41,4 +41,6 @@ searcher. A guard says what it found, or that you're clean. Banned goods the sea
 | Night Market (unlock) | 70 | waits: fence stock |
 | Smuggler's Road (unlock) | 99 | waits: routes run with contraband |
 
+The five that wait are [#2720](https://github.com/cybersicilian/exilecraft/issues/2720).
+
 Going round a toll post laden is [#1939](https://github.com/cybersicilian/exilecraft/issues/1939).
