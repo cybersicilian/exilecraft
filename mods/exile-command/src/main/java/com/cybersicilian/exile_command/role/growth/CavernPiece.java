@@ -58,7 +58,7 @@ public final class CavernPiece extends StructurePiece {
     final Kind kind;
     /** The chamber's floor (the first open block), and for the mouth the first open block over the ground above. */
     final int floor, top;
-    /** The site's score ({@link CavernSite.Score#marks}). */
+    /** The site's score ({@link SiteScore.Score#marks}). */
     final int marks;
     /** Surface blocks per block here, for the lamp-day's sun ({@link CavernSite.Settings#sunScale}). */
     final int sunScale;
@@ -112,7 +112,7 @@ public final class CavernPiece extends StructurePiece {
     /**
      * The chamber round these buildings (their footprints, the margin, air over the tallest), widened to at least
      * {@code span} across ({@link CavernSite#span}: a hamlet's ~40), and its mouth. {@code marks} is the site's score
-     * ({@link CavernSite.Score#marks}), kept on the chamber for the founding. A hub's hall ({@code hall}) is carved
+     * ({@link SiteScore.Score#marks}), kept on the chamber for the founding. A hub's hall ({@code hall}) is carved
      * first, round ({@code x}, {@code z}); under a layer's own roof ({@code site.ceiling()}) there is no mouth.
      */
     static List<CavernPiece> hollow(List<SettlementPiece> buildings, int x, int z, int floor, int span, boolean hall, int marks,

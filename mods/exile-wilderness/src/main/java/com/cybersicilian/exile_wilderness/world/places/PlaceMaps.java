@@ -49,6 +49,8 @@ public final class PlaceMaps {
     /** What a label names; each has its own decoration type, so the client letters it in its own style. */
     public enum Label {
         REGION("label"), SEA("label"), WATER("label"), PEAK("peak"), VILLAGE("village"), LANDMARK("landmark"),
+        /** A town below the ground (#2753), marked at its way in: a cave mouth over a stair, its depth after its name. */
+        CAVERN("cavern"),
         /** An island or land: lettered across it when it is big enough to read at the map's scale. */
         LAND("label"),
         /** A named landform you have found (a tor, a crater lake): small, the name alone. */
@@ -238,7 +240,7 @@ public final class PlaceMaps {
         List<Placed> out = new ArrayList<>();
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
-            Label l = "village".equals(e.getString("kind")) ? Label.VILLAGE : Label.LANDMARK;
+            Label l = !"village".equals(e.getString("kind")) ? Label.LANDMARK : e.getInt("below") > 0 ? Label.CAVERN : Label.VILLAGE;
             add(out, key, l, e, cx, cz, size);
         }
         // Regions, rivers, lakes and peaks are lettered from the geography itself; landforms only once found.
@@ -256,8 +258,13 @@ public final class PlaceMaps {
         int x = e.getInt("x");
         int z = e.getInt("z");
         if (inside(cx, cz, size / 2, x, z)) {
-            out.add(new Placed(ExileWilderness.MODID + ":found/" + key, label, e.getString("name"), x, z));
+            out.add(new Placed(ExileWilderness.MODID + ":found/" + key, label, e.getString("name") + depth(e.getInt("below")), x, z));
         }
+    }
+
+    /** A place below the ground carries its depth after its name, a figure under a down arrow ("Hollowmere ↓54"); "" on the ground. */
+    static String depth(int below) {
+        return below > 0 ? " \u2193" + below : "";
     }
 
     static boolean inside(int cx, int cz, int half, int x, int z) {

@@ -489,5 +489,6 @@
   "screen.exile_wilderness.gazetteer.bans.grave": "blasting and poisons",
   "screen.exile_wilderness.gazetteer.bans.vice": "strong drink",
   "screen.exile_wilderness.gazetteer.bans.line": "Bans %s",
-  "screen.exile_wilderness.gazetteer.bans.line.fence": "Bans %s; its fence pays %s%%"
+  "screen.exile_wilderness.gazetteer.bans.line.fence": "Bans %s; its fence pays %s%%",
+  "screen.exile_wilderness.atlas.kind.cavern": "Town below ground"
 }

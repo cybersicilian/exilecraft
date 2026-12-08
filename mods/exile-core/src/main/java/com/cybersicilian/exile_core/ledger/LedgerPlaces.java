@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * The Ledger's Places (#348): every place the player has found, buildings and land alike. Exile Wilderness writes two
- * records on the player, both key -> {name, kind, x, y, z, day, in?}: {@value #KEY} holds landmarks and villages
+ * records on the player, both key -> {name, kind, x, y, z, day, in?, below?}: {@value #KEY} holds landmarks and villages
  * ({@code LandmarkDiscovery.record}), {@value #LAND} the regions, rivers, lakes, peaks and landform sites
  * ({@code PlaceDiscovery}). Wilderness does not depend on Exile Core, so the Ledger reads those records by their keys,
  * coupled by data alone. Any mod that writes the same shape under either key shows up here too.
@@ -28,9 +28,10 @@ public final class LedgerPlaces {
 
     /**
      * One discovered place as the page draws it. kind: a landmark kind ({@code observatory}), a structure id, or a kind
-     * of land ({@code region/fells}, {@code river}, {@code site/tor}); in: the region it lies in, or "".
+     * of land ({@code region/fells}, {@code river}, {@code site/tor}); in: the region it lies in, or "". below: how many
+     * blocks under the ground a place below it lies (a cavern town, #2753; x, y, z are then its way in), 0 on the ground.
      */
-    public record Place(String name, String kind, String in, int x, int y, int z, long day) {}
+    public record Place(String name, String kind, String in, int x, int y, int z, long day, int below) {}
 
     private LedgerPlaces() {}
 
@@ -42,7 +43,7 @@ public final class LedgerPlaces {
             for (String key : all.getAllKeys()) {
                 CompoundTag e = all.getCompound(key);
                 out.add(new Place(e.getString("name"), e.getString("kind"), e.getString("in"),
-                        e.getInt("x"), e.getInt("y"), e.getInt("z"), e.getLong("day")));
+                        e.getInt("x"), e.getInt("y"), e.getInt("z"), e.getLong("day"), e.getInt("below")));
             }
         }
         out.sort(Comparator.comparingLong(Place::day).reversed().thenComparing(Place::name));
@@ -63,6 +64,7 @@ public final class LedgerPlaces {
             if (!p.in().isEmpty()) e.putString("in", p.in());
             e.putIntArray("at", new int[] {p.x(), p.y(), p.z()});
             e.putLong("day", p.day());
+            if (p.below() > 0) e.putInt("below", p.below());
             list.add(e);
         }
         return list;
@@ -74,7 +76,7 @@ public final class LedgerPlaces {
             CompoundTag e = list.getCompound(i);
             int[] at = e.getIntArray("at");
             if (at.length < 3) at = new int[3];
-            out.add(new Place(e.getString("name"), e.getString("kind"), e.getString("in"), at[0], at[1], at[2], e.getLong("day")));
+            out.add(new Place(e.getString("name"), e.getString("kind"), e.getString("in"), at[0], at[1], at[2], e.getLong("day"), e.getInt("below")));
         }
         return out;
     }

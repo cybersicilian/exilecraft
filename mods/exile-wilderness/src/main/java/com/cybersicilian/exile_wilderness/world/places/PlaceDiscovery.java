@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.places;
 
 import com.cybersicilian.exile_core.house.Buildings;
 import com.cybersicilian.exile_core.scene.Scenes;
+import com.cybersicilian.exile_core.world.structure.WayIn;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.Privileged;
@@ -311,9 +312,12 @@ public final class PlaceDiscovery {
         if (name == null) {
             return; // still working it out; the next check announces it
         }
-        LandmarkDiscovery.record(player, all, key, name, "village", at);
-        LandmarkDiscovery.announce(player, name, Discoveries.credit(player, key, "village", at, Component.literal("Village")));
-        ExileWilderness.LOGGER.info("Places: {} found the village {} at {}", player.getGameProfile().getName(), name, at.toShortString());
+        // A town below the ground is marked at its way in, with how far down it lies (#2753, Core's WayIn).
+        Optional<WayIn.Entry> way = WayIn.of(start);
+        BlockPos mark = way.map(WayIn.Entry::gate).orElse(at);
+        LandmarkDiscovery.record(player, all, key, name, "village", mark, way.map(WayIn.Entry::below).orElse(0));
+        LandmarkDiscovery.announce(player, name, Discoveries.credit(player, key, "village", mark, Component.literal("Village")));
+        ExileWilderness.LOGGER.info("Places: {} found the village {} at {}", player.getGameProfile().getName(), name, mark.toShortString());
     }
 
     /** What a region is and the character levels it is meant for: "Fells, levels 60 to 180". */

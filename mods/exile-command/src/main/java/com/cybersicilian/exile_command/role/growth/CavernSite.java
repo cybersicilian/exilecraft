@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.function.IntBinaryOperator;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
@@ -18,32 +17,24 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
-import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.level.levelgen.structure.StructureSet;
-import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 
 /**
  * Where in the deep a cavern settlement stands (#2661, docs/cavern-towns.md § The site). The builder's three needs read
  * underground: <b>water</b> (an aquifer, an underground lake, a pool at or near the floor), a <b>crossing</b> (three or
  * more passages meeting at the site, or a chasm with floor again on its far side, narrow enough to span) and
  * <b>shelter</b> (a delve-ruin nearby: any structure set in {@link Settings#shelterFrom}). A steading needs one, a
- * hamlet two, a hub all three. A few spots round the placement point are scored on real cave floors and the best is
- * taken; with no cave floor or too few needs met the start gives up. A site within {@link Settings#clearChunks} of
+ * hamlet two, a hub all three. The spots round the placement point are scored on real cave floors and the best is
+ * taken ({@link SiteScore}, shared with the surface, #2756); with no cave floor or too few needs met the start gives up. A site within {@link Settings#clearChunks} of
  * another settlement's placement ({@link Settings#clearOf}) is refused, so two towns never claim one 96-block column
  * ({@code TownGround}). The scoring reads a {@link Rock}, so it runs on generation noise or on a test's own rock.
  */
 public final class CavernSite {
-    /** Spots tried round the placement point, the middle first: ties go to the nearer. */
-    static final int SPREAD = 32;
-    static final int[][] SPOTS = {{0, 0}, {SPREAD, 0}, {-SPREAD, 0}, {0, SPREAD}, {0, -SPREAD}};
     /** The ring a crossing is read on: this many spokes this far out, and three passages make a crossing. */
     static final int RING = 12, SPOKES = 16, PASSAGES = 3;
     /** A spoke whose floor falls this far is a chasm; it is spannable when floor comes back as far again beyond it. */
     static final int DROP = 8;
     /** Water this far under or over the floor counts. */
     static final int WATER_BELOW = 6, WATER_ABOVE = 10;
-    /** A delve-ruin within this many chunks shelters the site. */
-    static final int SHELTER_CHUNKS = 4;
 
     enum Cell { OPEN, WATER, LAVA, SOLID }
 
@@ -83,43 +74,7 @@ public final class CavernSite {
 
     static final BlockState DEFAULT_WALL = Blocks.DEEPSLATE.defaultBlockState(), DEFAULT_PAVING = Blocks.COBBLED_DEEPSLATE.defaultBlockState();
 
-    /**
-     * Which needs a site meets, and whether lava or magma lies near its floor ({@code heat}: not a need, a draw for the
-     * Runehands and kobolds, #2662). {@link #marks} packs them for the town's book; {@link DeepPeoples} weighs by them.
-     */
-    public record Score(boolean water, boolean crossing, boolean shelter, boolean heat) {
-        public static final int WATER = 1, CROSSING = 2, SHELTER = 4, HEAT = 8;
-
-        public Score(boolean water, boolean crossing, boolean shelter) {
-            this(water, crossing, shelter, false);
-        }
-
-        int count() {
-            return (water ? 1 : 0) + (crossing ? 1 : 0) + (shelter ? 1 : 0);
-        }
-
-        boolean enough(Settlements.Size size) {
-            return count() >= needs(size) && (size != Settlements.Size.HUB || shelter);
-        }
-
-        public int marks() {
-            return (water ? WATER : 0) | (crossing ? CROSSING : 0) | (shelter ? SHELTER : 0) | (heat ? HEAT : 0);
-        }
-    }
-
-    /** The spot taken: where the settlement stands, the floor it stands on and what it scored. */
-    public record Pick(int x, int z, int floor, Score score) {
-    }
-
     private CavernSite() {
-    }
-
-    static int needs(Settlements.Size size) {
-        return switch (size) {
-            case STEADING -> 1;
-            case HAMLET -> 2;
-            case HUB -> 3;
-        };
     }
 
     /**
@@ -134,16 +89,11 @@ public final class CavernSite {
      * The best spot round ({@code x}, {@code z}) meeting enough needs, or empty. {@code top} gives the highest floor a
      * column may have (under its roof of rock); {@code lo} is the lowest.
      */
-    static Optional<Pick> choose(Rock rock, int x, int z, int lo, IntBinaryOperator top, Settlements.Size size, boolean shelter) {
-        Pick best = null;
-        for (int[] d : SPOTS) {
-            int sx = x + d[0], sz = z + d[1];
+    static Optional<SiteScore.Pick> choose(Rock rock, int x, int z, int lo, IntBinaryOperator top, Settlements.Size size, boolean shelter) {
+        return SiteScore.choose(x, z, size, (sx, sz) -> {
             OptionalInt floor = floor(rock, sx, sz, lo, top.applyAsInt(sx, sz));
-            if (floor.isEmpty()) continue;
-            Score s = score(rock, sx, floor.getAsInt(), sz, shelter);
-            if (s.enough(size) && (best == null || s.count() > best.score().count())) best = new Pick(sx, sz, floor.getAsInt(), s);
-        }
-        return Optional.ofNullable(best);
+            return floor.isEmpty() ? null : new SiteScore.Pick(sx, sz, floor.getAsInt(), score(rock, sx, floor.getAsInt(), sz, shelter));
+        });
     }
 
     /** The first cave floor going down the column from {@code hi} to {@code lo}: two open blocks over solid rock. */
@@ -154,7 +104,7 @@ public final class CavernSite {
         return OptionalInt.empty();
     }
 
-    static Score score(Rock rock, int x, int floor, int z, boolean shelter) {
+    static SiteScore.Score score(Rock rock, int x, int floor, int z, boolean shelter) {
         int[] spokes = new int[SPOKES];
         boolean water = wet(rock, x, floor, z) || wet(rock, x + RING / 2, floor, z) || wet(rock, x - RING / 2, floor, z)
                 || wet(rock, x, floor, z + RING / 2) || wet(rock, x, floor, z - RING / 2);
@@ -171,7 +121,7 @@ public final class CavernSite {
                 chasm |= spoke(rock, fx, floor, fz) == 1;
             }
         }
-        return new Score(water, chasm || passages(spokes) >= PASSAGES, shelter, heat);
+        return new SiteScore.Score(water, chasm || SiteScore.passages(spokes) >= PASSAGES, shelter, heat);
     }
 
     /** What a spoke finds near the floor's height: 1, a floor to walk on; {@link #DROP}, a fall; 0, rock. */
@@ -185,15 +135,6 @@ public final class CavernSite {
             if (falls) return DROP;
         }
         return 0;
-    }
-
-    /** Runs of walkable spokes round the ring, each a passage leaving the site; a ring all open is one cavern, not a crossing. */
-    static int passages(int[] spokes) {
-        int runs = 0;
-        for (int i = 0; i < spokes.length; i++) {
-            if (spokes[i] == 1 && spokes[(i + spokes.length - 1) % spokes.length] != 1) runs++;
-        }
-        return runs == 0 && spokes.length > 0 && spokes[0] == 1 ? 1 : runs;
     }
 
     static boolean wet(Rock rock, int x, int floor, int z) {
@@ -217,30 +158,5 @@ public final class CavernSite {
             if (s.getFluidState().is(FluidTags.LAVA)) return Cell.LAVA;
             return Cell.SOLID;
         };
-    }
-
-    /**
-     * Whether any of these structure sets may place a structure within {@code chunks} of the start's chunk. Read from
-     * the sets' random spreads by the seed alone (no chunk is generated): their potential chunk and their frequency, not
-     * the ground checks of the structure itself, so it errs toward "yes". Sets that are not random spreads, or not
-     * installed, are passed over.
-     */
-    static boolean near(Structure.GenerationContext ctx, List<ResourceLocation> sets, int chunks) {
-        if (sets.isEmpty()) return false;
-        var registry = ctx.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
-        ChunkPos c = ctx.chunkPos();
-        for (ResourceLocation id : sets) {
-            StructureSet set = registry.get(id);
-            if (set == null || !(set.placement() instanceof RandomSpreadStructurePlacement p) || p.spacing() <= 0) continue;
-            int s = p.spacing();
-            for (int rx = Math.floorDiv(c.x - chunks, s); rx <= Math.floorDiv(c.x + chunks, s); rx++) {
-                for (int rz = Math.floorDiv(c.z - chunks, s); rz <= Math.floorDiv(c.z + chunks, s); rz++) {
-                    ChunkPos at = p.getPotentialStructureChunk(ctx.seed(), rx * s, rz * s);
-                    if (Math.abs(at.x - c.x) <= chunks && Math.abs(at.z - c.z) <= chunks
-                            && p.applyAdditionalChunkRestrictions(at.x, at.z, ctx.seed())) return true;
-                }
-            }
-        }
-        return false;
     }
 }

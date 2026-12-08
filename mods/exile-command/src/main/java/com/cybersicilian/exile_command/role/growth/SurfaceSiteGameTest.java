@@ -37,10 +37,10 @@ public final class SurfaceSiteGameTest {
 
     @GameTest(template = "field", timeoutTicks = 20)
     public static void aPlainMeetsNoNeedUnlessARuinShelters(GameTestHelper h) {
-        CavernSite.Score bare = SurfaceSite.score(plain(), 0, 0, false);
+        SiteScore.Score bare = SurfaceSite.score(plain(), 0, 0, false);
         h.assertFalse(bare.water() || bare.crossing(), "a dry plain met a need");
         h.assertTrue(SurfaceSite.choose(plain(), 0, 0, Settlements.Size.STEADING, false).isEmpty(), "a steading was sited with no need met");
-        Optional<CavernSite.Pick> steading = SurfaceSite.choose(plain(), 0, 0, Settlements.Size.STEADING, true);
+        Optional<SiteScore.Pick> steading = SurfaceSite.choose(plain(), 0, 0, Settlements.Size.STEADING, true);
         h.assertTrue(steading.isPresent() && steading.get().floor() == GROUND + 1 && steading.get().x() == 0,
                 "a ruin near should shelter a steading on the middle spot, standing on the ground");
         h.assertTrue(SurfaceSite.choose(plain(), 0, 0, Settlements.Size.HAMLET, true).isEmpty(), "a hamlet needs two needs met");
@@ -52,7 +52,7 @@ public final class SurfaceSiteGameTest {
     @GameTest(template = "field", timeoutTicks = 20)
     public static void aStreamIsWaterAndAFordSoAHamletAndWithARuinAHub(GameTestHelper h) {
         SurfaceSite.Land stream = band(SurfaceSite.Water.STREAM, 8, 12);
-        CavernSite.Score s = SurfaceSite.score(stream, 0, 0, false);
+        SiteScore.Score s = SurfaceSite.score(stream, 0, 0, false);
         h.assertTrue(s.water() && s.crossing(), "a stream beside the spot should be water and a ford");
         h.assertTrue(s.enough(Settlements.Size.HAMLET), "water and a crossing should site a hamlet");
         h.assertFalse(s.enough(Settlements.Size.HUB), "a hub needs its ruin too");
@@ -63,20 +63,20 @@ public final class SurfaceSiteGameTest {
 
     @GameTest(template = "field", timeoutTicks = 20)
     public static void aRiverIsACrossingOnlyWhereItNarrows(GameTestHelper h) {
-        CavernSite.Score narrows = SurfaceSite.score(band(SurfaceSite.Water.RIVER, 15, 25), 0, 0, false);
+        SiteScore.Score narrows = SurfaceSite.score(band(SurfaceSite.Water.RIVER, 15, 25), 0, 0, false);
         h.assertTrue(narrows.water() && narrows.crossing(), "a river with its far bank in reach should be a crossing");
-        CavernSite.Score wide = SurfaceSite.score(band(SurfaceSite.Water.RIVER, 15, 200), 0, 0, false);
+        SiteScore.Score wide = SurfaceSite.score(band(SurfaceSite.Water.RIVER, 15, 200), 0, 0, false);
         h.assertTrue(wide.water() && !wide.crossing(), "a river too wide to span was read as a crossing");
-        CavernSite.Score lake = SurfaceSite.score(band(SurfaceSite.Water.LAKE, 15, 25), 0, 0, false);
+        SiteScore.Score lake = SurfaceSite.score(band(SurfaceSite.Water.LAKE, 15, 25), 0, 0, false);
         h.assertTrue(lake.water() && !lake.crossing(), "a lake shore is water, not a crossing");
-        CavernSite.Score coast = SurfaceSite.score(band(SurfaceSite.Water.SHORE, 15, 200), 0, 0, false);
+        SiteScore.Score coast = SurfaceSite.score(band(SurfaceSite.Water.SHORE, 15, 200), 0, 0, false);
         h.assertTrue(coast.water(), "a shore near should count as water (the coast)");
         h.succeed();
     }
 
     @GameTest(template = "field", timeoutTicks = 20)
     public static void aValleyBetweenHeightsIsAPass(GameTestHelper h) {
-        CavernSite.Score s = SurfaceSite.score(valley(), 0, 0, false);
+        SiteScore.Score s = SurfaceSite.score(valley(), 0, 0, false);
         h.assertTrue(s.crossing() && !s.water(), "a dry valley between heights should be a pass and nothing else");
         h.assertTrue(SurfaceSite.choose(valley(), 0, 0, Settlements.Size.STEADING, false).isPresent(), "a pass alone should site a steading");
         h.succeed();
@@ -87,7 +87,7 @@ public final class SurfaceSiteGameTest {
         // Water over the middle spot and the north and south ones: the spots 32 blocks east and west are dry, with the
         // water's edge on their ring (12 blocks out from the middle).
         SurfaceSite.Land stream = band(SurfaceSite.Water.STREAM, -14, 14);
-        Optional<CavernSite.Pick> p = SurfaceSite.choose(stream, 0, 0, Settlements.Size.HAMLET, false);
+        Optional<SiteScore.Pick> p = SurfaceSite.choose(stream, 0, 0, Settlements.Size.HAMLET, false);
         h.assertTrue(p.isPresent() && p.get().x() != 0, "the hamlet should stand on the bank, not in the stream");
         h.assertTrue(SurfaceSite.choose(band(SurfaceSite.Water.SEA, -1000, 1000), 0, 0, Settlements.Size.STEADING, true).isEmpty(),
                 "a settlement was sited in the sea");

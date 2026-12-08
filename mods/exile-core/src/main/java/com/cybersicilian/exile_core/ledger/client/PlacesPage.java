@@ -45,11 +45,18 @@ final class PlacesPage {
         LAKE(".###.", "#...#", ".###."),
         SITE(".#.", "#.#", ".#."),
         REGION("#.#.#"),
-        BUILDING(".#.", "###", "#.#");
+        BUILDING(".#.", "###", "#.#"),
+        /** A place below the ground (#2753): a cave mouth over its steps. */
+        CAVERN(".###.", "#...#", "#.#.#", "###.#");
 
         final String[] rows;
 
         Mark(String... rows) { this.rows = rows; }
+
+        /** A place's mark: a cave mouth for one below the ground, else its kind's. */
+        static Mark of(Place p) {
+            return p.below() > 0 ? CAVERN : of(p.kind());
+        }
 
         static Mark of(String kind) {
             if (kind.startsWith("region/")) return REGION;
@@ -103,13 +110,13 @@ final class PlacesPage {
             boolean over = c.mouseX() >= x && c.mouseX() < x + w() && c.mouseY() >= y && c.mouseY() < y + PLACE;
             if (over) lit = p;
             boolean marked = WorksBeam.marked(at(p));
-            LedgerInk.glyph(c.g(), Mark.of(p.kind()).rows, x + 4, y + 5, marked ? GOLD : over ? RED_INK : INK);
+            LedgerInk.glyph(c.g(), Mark.of(p).rows, x + 4, y + 5, marked ? GOLD : over ? RED_INK : INK);
             String way = where(p).getString();
             int wayW = c.font().width(way);
             c.right(way, x + w(), y + 1, FADED);
             String name = c.font().plainSubstrByWidth(p.name(), w() - MARGIN - wayW - 4);
             c.text(Component.literal(name), x + MARGIN, y + 1, over ? RED_INK : INK);
-            String line = (p.in().isEmpty() ? tr("place_line", kind(p.kind()), found(p)) : tr("place_line_in", kind(p.kind()), p.in(), found(p))).getString();
+            String line = depth(p) + (p.in().isEmpty() ? tr("place_line", kind(p.kind()), found(p)) : tr("place_line_in", kind(p.kind()), p.in(), found(p))).getString();
             c.text(Component.literal(c.font().plainSubstrByWidth(line, w() - MARGIN - 4)), x + MARGIN + 4, y + LINE + 1, FADED);
             c.hot().add(x, y, w(), PLACE - 1, () -> WorksBeam.toggle(at(p)), tip(p, marked));
             y += PLACE;
@@ -123,12 +130,16 @@ final class PlacesPage {
     private static List<Component> tip(Place p, boolean marked) {
         List<Component> tip = new ArrayList<>(List.of(Component.literal(p.name()), kind(p.kind()).copy().withStyle(ChatFormatting.GRAY)));
         if (!p.in().isEmpty()) tip.add(tr("place_in", p.in()).copy().withStyle(ChatFormatting.GRAY));
+        if (p.below() > 0) tip.add(tr("place_below", num(p.below())).copy().withStyle(ChatFormatting.GRAY));
         tip.add(tr("place_at", GeoText.clientPlace(Level.OVERWORLD.location(), p.x(), p.y(), p.z())).copy().withStyle(ChatFormatting.GRAY));
         tip.add(tr(marked ? "places.unmark" : "places.mark"));
         return tip;
     }
 
-    /** Where a place's beam stands: places are in the overworld. */
+    /** A place below the ground leads its line with its depth, a figure under a down arrow ("↓54 "); "" on the ground. */
+    private static String depth(Place p) { return p.below() > 0 ? "\u2193" + p.below() + " " : ""; }
+
+    /** Where a place's beam stands (a place below the ground: its way in): places are in the overworld. */
     private static GlobalPos at(Place p) { return GlobalPos.of(Level.OVERWORLD, new BlockPos(p.x(), p.y(), p.z())); }
 
     // ---- The sketch map ------------------------------------------------------------------------------------------
@@ -167,7 +178,7 @@ final class PlacesPage {
         int[] litAt = null;
         for (Place p : kept) {
             int px = mx + (int) Math.round((p.x() - cx) * scale), py = my + (int) Math.round((p.z() - cz) * scale);
-            Mark mark = Mark.of(p.kind());
+            Mark mark = Mark.of(p);
             boolean marked = WorksBeam.marked(at(p));
             if (p == lit) litAt = new int[] {px, py};
             if (mark == Mark.REGION) {   // a region is its name, lettered faint across where it lies
@@ -181,7 +192,7 @@ final class PlacesPage {
             c.hot().add(px - 3, py - 3, MAP_SPOT, MAP_SPOT, () -> WorksBeam.toggle(at(p)), tip(p, marked));
         }
         for (Place p : kept) {   // then the names, where there is room
-            if (p == lit || Mark.of(p.kind()) == Mark.REGION) continue;
+            if (p == lit || Mark.of(p) == Mark.REGION) continue;
             int px = mx + (int) Math.round((p.x() - cx) * scale), py = my + (int) Math.round((p.z() - cz) * scale);
             String name = p.name();
             int nw = c.font().width(name);

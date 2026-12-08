@@ -8460,3 +8460,39 @@ Defaults for the Undergarden's towns; tune on the boot tour (#2697).
    surface sun, every 5 seconds in loaded chunks; on a deepslate post at the chamber's edge, on a chain under a hub's
    roof every 16 blocks. A visible lamp fixture, a lamplighter acting it out and schedules on the lamp-day are #2758.
 8. **Split out:** the hub's chain lift (#2757), the cavern kit (#2759).
+
+## Shared site score (2026-12-08, agent defaults, role/growth/SiteScore, #2756)
+
+1. **One scorer, two readers.** `role/growth/SiteScore` holds what both site kinds share: the five spots (the
+   placement point and four 32 blocks out), `Score` with its `heat` mark and `marks()`, `Pick`, the needs per size
+   (`needs`, `enough`, `count`), the pick itself (`choose`: the best spot meeting enough, ties to the nearer), the
+   ring's `passages` and the ruin check `near`. `CavernSite` reads cave floors and `SurfaceSite` dry ground, and each
+   hands `SiteScore.choose` a spot reader; neither reaches into the other. Behaviour is unchanged.
+2. **`heat` stays on the shared `Score`.** It is a cavern draw (#2662) the surface never sets; one record with an unset
+   mark is simpler than two score types for one packed `marks` field.
+3. **`SHELTER_CHUNKS` (4) moves with the ruin check.** Caverns use it as before; a surface structure still overrides it
+   with `surface.shelter_chunks`.
+4. **Hub frequency on the tour stays open** (#2756 part 1): it needs a booted test world to count hubs per ring.
+
+## Cavern towns on the map and Ledger (2026-12-08, agent defaults, docs/cavern-towns.md § Ties, #2753)
+
+1. **Core asks where a place is entered; the builder answers.** `exile_core/world/structure/WayIn` (a list of answers,
+   like `StructureVetoes`): Exile Command answers from a start's mouth piece (`CavernWayIn`: the gate by the top of the
+   stair where the paths end, and `top - floor` blocks down). Wilderness's village discovery records the found town at
+   that gate with `below`, so the map, the compass bar, the Ledger and its beam all point at the stair, not at rock.
+2. **The record keeps its kind.** A cavern town is still `kind: "village"` with an extra `below`; everything that reads
+   villages (the gazetteer, charting, homes, the compass bar) goes on working, and only the marks read `below`.
+3. **Icons before words.** The map: a cave-mouth icon (8 px, hand-pixelled like the other map icons, the village
+   icon's outline green) and the depth after the name, "Hollowmere ↓54". The atlas's Landmarks: one Villages filter
+   holds towns on and below the ground (no extra chip); "Town below ground" on hover. The Ledger's Places: a cave-mouth
+   glyph, the line led by "↓54", and "54 blocks below the ground, marked at its way in" on hover. The Town Ledger desk:
+   a second line, "Below ground: 54 blocks down. Way in at x, z".
+4. **The desk reads the town, not the structure.** Commons `SettlementData.Town.gate()` is `RoadWorks.gate` (the mouth
+   Exile Command already gives the roads) and `below()` is the gate's height over the hall; a town on the ground reads 0
+   and shows nothing new.
+5. **Undergarden towns have no mouth: marked at their hall, no depth figure.** The whole layer is below ground, so a
+   depth under its roof says nothing a player can use; the layer is reached the way the Undergarden is. They are not
+   yet found or marked at all (the Places and the map are overworld-only): #2760.
+6. **The world-map forecast keeps the hall.** `WorldMapPlaces` forecasts starts without assembling pieces, so the mouth
+   (within a chamber's width of the hall, a pixel or two at the forecast's scale) is not known there; its settlement
+   layer already names the cavern ids.

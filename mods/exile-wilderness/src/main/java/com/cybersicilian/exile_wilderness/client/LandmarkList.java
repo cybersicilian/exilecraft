@@ -186,8 +186,8 @@ final class LandmarkList {
     private static List<Filter<Place>> filters() {
         List<Filter<Place>> out = new ArrayList<>();
         for (Label l : Label.values()) {
-            if (AtlasPlaces.listed(l)) {
-                out.add(new Filter<>("kind", l.name(), icon(l), kind(l), p -> p.label() == l));
+            if (AtlasPlaces.listed(l) && l != Label.CAVERN) { // towns below the ground stay under Villages: one filter for towns
+                out.add(new Filter<>("kind", l.name(), icon(l), kind(l), p -> p.label() == l || l == Label.VILLAGE && p.label() == Label.CAVERN));
             }
         }
         return out;
@@ -200,7 +200,7 @@ final class LandmarkList {
     private static ItemLike icon(Label l) {
         return switch (l) {
             case PEAK -> Items.STONE;
-            case VILLAGE -> Items.BELL;
+            case VILLAGE, CAVERN -> Items.BELL;
             case SITE -> Items.GRASS_BLOCK;
             default -> Items.BRICKS;
         };

@@ -5,7 +5,7 @@ import java.util.Map;
 
 /**
  * Who settles a cavern town, by its site (#2662, docs/cavern-towns.md § The deep peoples): the six deep species of the
- * creation sheet, each weighted by what its site scored ({@link CavernSite.Score#marks}). The town's mix is drawn from
+ * creation sheet, each weighted by what its site scored ({@link SiteScore.Score#marks}). The town's mix is drawn from
  * these weights ({@code Folk.weighted}, through {@code CommonsTowns.people}); townsfolk then take the kind their town is
  * furthest short of, and Peoples names them as it names anyone. No new species.
  *
@@ -30,8 +30,8 @@ public final class DeepPeoples {
 
     /** Each deep species' weight at a site of these marks, for a settlement of this size. */
     public static Map<String, Integer> weights(int marks, Settlements.Size size) {
-        boolean water = (marks & CavernSite.Score.WATER) != 0, crossing = (marks & CavernSite.Score.CROSSING) != 0,
-                shelter = (marks & CavernSite.Score.SHELTER) != 0, heat = (marks & CavernSite.Score.HEAT) != 0;
+        boolean water = (marks & SiteScore.Score.WATER) != 0, crossing = (marks & SiteScore.Score.CROSSING) != 0,
+                shelter = (marks & SiteScore.Score.SHELTER) != 0, heat = (marks & SiteScore.Score.HEAT) != 0;
         Map<String, Integer> w = new LinkedHashMap<>();
         w.put(RUNEHAND, 1 + (heat ? DRAW : 0));
         w.put(MYRMID, 1 + (crossing ? DRAW : 0));

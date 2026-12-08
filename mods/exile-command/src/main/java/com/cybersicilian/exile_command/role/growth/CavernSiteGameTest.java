@@ -50,7 +50,7 @@ public final class CavernSiteGameTest {
         CavernSite.Rock rock = rock(0, 6, 10);
         h.assertTrue(CavernSite.floor(rock, 0, 0, -48, -8).isEmpty(), "a floor was found above the band's top");
         h.assertTrue(CavernSite.floor(rock, 0, 0, -10, 10).equals(java.util.OptionalInt.of(0)), "the room's floor is y 0");
-        CavernSite.Score s = CavernSite.score(rock, 0, 0, 0, false);
+        SiteScore.Score s = CavernSite.score(rock, 0, 0, 0, false);
         h.assertTrue(s.water(), "the pool in the room was not read as water");
         h.assertTrue(s.crossing(), "three passages meeting were not read as a crossing");
         h.assertTrue(s.enough(Settlements.Size.HAMLET), "water and a crossing should site a hamlet");
@@ -61,11 +61,11 @@ public final class CavernSiteGameTest {
     @GameTest(template = "field", timeoutTicks = 20)
     public static void aDryDeadEndSitesNothingUnlessARuinShelters(GameTestHelper h) {
         CavernSite.Rock end = dry(rock(0));
-        CavernSite.Score bare = CavernSite.score(end, 0, 0, 0, false);
+        SiteScore.Score bare = CavernSite.score(end, 0, 0, 0, false);
         h.assertFalse(bare.water() || bare.crossing(), "a dry dead end met a need");
         h.assertTrue(CavernSite.choose(end, 0, 0, -10, (x, z) -> 10, Settlements.Size.STEADING, false).isEmpty(),
                 "a steading was sited with no need met");
-        Optional<CavernSite.Pick> sheltered = CavernSite.choose(end, 0, 0, -10, (x, z) -> 10, Settlements.Size.STEADING, true);
+        Optional<SiteScore.Pick> sheltered = CavernSite.choose(end, 0, 0, -10, (x, z) -> 10, Settlements.Size.STEADING, true);
         h.assertTrue(sheltered.isPresent() && sheltered.get().floor() == 0, "a delve-ruin near should shelter a steading on the room's floor");
         h.assertTrue(CavernSite.choose(end, 0, 0, -10, (x, z) -> 10, Settlements.Size.HAMLET, true).isEmpty(),
                 "a hamlet needs two needs met");

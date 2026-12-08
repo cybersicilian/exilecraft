@@ -78,12 +78,12 @@ public final class SettlementStructure extends Structure {
         long seed = ctx.seed() ^ chunk.toLong() * 0x9E3779B97F4A7C15L;
         boolean cavern = site == Settlements.Site.CAVERN;
         // A cavern site: clear of every other settlement's column, on the best-scoring cave floor near the chunk's middle.
-        Optional<CavernSite.Pick> pick = Optional.empty();
+        Optional<SiteScore.Pick> pick = Optional.empty();
         if (cavern) {
-            if (CavernSite.near(ctx, this.cavern.clearOf(), this.cavern.clearChunks())) return Optional.empty();
+            if (SiteScore.near(ctx, this.cavern.clearOf(), this.cavern.clearChunks())) return Optional.empty();
             // A hub that carves its own ruin hall is sheltered by it (#2662); under a layer's own roof the band is read as it is.
             boolean shelter = (size == Settlements.Size.HUB && this.cavern.ruinHall())
-                    || CavernSite.near(ctx, this.cavern.shelterFrom(), CavernSite.SHELTER_CHUNKS);
+                    || SiteScore.near(ctx, this.cavern.shelterFrom(), SiteScore.SHELTER_CHUNKS);
             pick = CavernSite.choose(CavernSite.noise(gen, height, noise), mx, mz, Math.max(height.getMinBuildHeight() + 8, this.cavern.minFloor()),
                     (gx, gz) -> this.cavern.ceiling() ? Math.min(this.cavern.maxFloor(), height.getMaxBuildHeight() - 8)
                             : Math.min(this.cavern.maxFloor(), gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise) - CavernPiece.ROOF),
@@ -92,11 +92,11 @@ public final class SettlementStructure extends Structure {
         } else {
             // A surface site: the best-scoring dry spot near the chunk's middle for water, a crossing and a ruin (#2752).
             pick = SurfaceSite.choose(SurfaceSite.noise(gen, height, noise, ctx.biomeSource()), mx, mz, size,
-                    CavernSite.near(ctx, this.surface.shelterFrom(), this.surface.shelterChunks()));
+                    SiteScore.near(ctx, this.surface.shelterFrom(), this.surface.shelterChunks()));
             if (pick.isEmpty()) return Optional.empty();
         }
-        int floor = pick.map(CavernSite.Pick::floor).orElse(0);
-        int x = pick.map(CavernSite.Pick::x).orElse(mx), z = pick.map(CavernSite.Pick::z).orElse(mz);
+        int floor = pick.map(SiteScore.Pick::floor).orElse(0);
+        int x = pick.map(SiteScore.Pick::x).orElse(mx), z = pick.map(SiteScore.Pick::z).orElse(mz);
         // A cavern town's layout suits the cave's own biome (dripstone, lush caves), a surface town's the ground's.
         Holder<Biome> biome = cavern ? ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(floor),
                 QuartPos.fromBlock(z), noise.sampler()) : ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x),

@@ -93,6 +93,16 @@ public final class SettlementData extends SavedData {
             }).orElse(center);
         }
 
+        /** Where the town is entered: its centre, or a cavern town's mouth ({@link RoadWorks#gate}, #2661). */
+        public BlockPos gate() {
+            return RoadWorks.gate.apply(this);
+        }
+
+        /** How many blocks under its way in the town's hall stands: a cavern town's depth (#2753); 0 on the ground. */
+        public int below() {
+            return Math.max(0, gate().getY() - center.getY());
+        }
+
         /** Restocks every specialist's wares on a new settlement day. */
         public void rollWares(long day) {
             if (waresDay == day) return;

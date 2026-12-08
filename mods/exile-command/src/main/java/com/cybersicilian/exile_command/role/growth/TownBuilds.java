@@ -80,7 +80,7 @@ public final class TownBuilds extends SavedData {
         @Nullable public ResourceLocation layout;
         /** The largest settlement founded into it at generation (#2699); null for a town that was never one. */
         @Nullable public Settlements.Size size;
-        /** A cavern town's mouth, where its paths end, and its site's score ({@link CavernSite.Score#marks}); #2661. */
+        /** A cavern town's mouth, where its paths end, and its site's score ({@link SiteScore.Score#marks}); #2661. */
         @Nullable public BlockPos mouth;
         public int cavernSite;
         /** A cavern town's lamps (their light blocks) and how many surface blocks one here stands under; #2662, {@link LampDay}. */

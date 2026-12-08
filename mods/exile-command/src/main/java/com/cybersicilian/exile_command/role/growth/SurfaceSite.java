@@ -23,11 +23,11 @@ import net.minecraft.world.level.levelgen.RandomState;
 
 /**
  * Where on the ground a surface settlement stands (#2752, docs/worldgen.md § Settlement pattern, "Sited for a reason").
- * The cavern site's three needs ({@link CavernSite}) read on open ground, scored and picked the same way, with the
- * same {@link CavernSite.Score}, {@link CavernSite.Pick}, spots and needs: <b>water</b> (a stream, river, lake or the
+ * The cavern site's three needs ({@link CavernSite}) read on open ground, scored and picked the same way, by the
+ * shared {@link SiteScore} (#2756): <b>water</b> (a stream, river, lake or the
  * sea's shore within {@link #RING} blocks), a <b>crossing</b> (a stream to ford, a river narrow enough to bridge, or a
  * pass: level ground two ways through and high ground on two sides) and <b>shelter</b> (a ruin nearby: any structure
- * set in {@link Settings#shelterFrom}, read by {@link CavernSite#near}). A steading needs one, a hamlet two, a hub all
+ * set in {@link Settings#shelterFrom}, read by {@link SiteScore#near}). A steading needs one, a hamlet two, a hub all
  * three and always the ruin. The spot itself must be dry land. The scoring reads a {@link Land}, so it runs on
  * generation noise (with the drainage plan's water, {@link WaterPlan}) or on a test's own ground.
  */
@@ -60,10 +60,10 @@ public final class SurfaceSite {
 
     /** A surface structure's site settings: the ruin sets that shelter it and how near one must be, in chunks. */
     public record Settings(List<ResourceLocation> shelterFrom, int shelterChunks) {
-        public static final Settings DEFAULT = new Settings(List.of(), CavernSite.SHELTER_CHUNKS);
+        public static final Settings DEFAULT = new Settings(List.of(), SiteScore.SHELTER_CHUNKS);
         public static final Codec<Settings> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.listOf().optionalFieldOf("shelter_from", List.of()).forGetter(Settings::shelterFrom),
-                Codec.INT.optionalFieldOf("shelter_chunks", CavernSite.SHELTER_CHUNKS).forGetter(Settings::shelterChunks)
+                Codec.INT.optionalFieldOf("shelter_chunks", SiteScore.SHELTER_CHUNKS).forGetter(Settings::shelterChunks)
         ).apply(i, Settings::new));
     }
 
@@ -71,19 +71,14 @@ public final class SurfaceSite {
     }
 
     /** The best dry spot round ({@code x}, {@code z}) meeting enough needs, or empty; ties go to the nearer, as in caverns. */
-    static Optional<CavernSite.Pick> choose(Land land, int x, int z, Settlements.Size size, boolean shelter) {
-        CavernSite.Pick best = null;
-        for (int[] d : CavernSite.SPOTS) {
-            int sx = x + d[0], sz = z + d[1];
+    static Optional<SiteScore.Pick> choose(Land land, int x, int z, Settlements.Size size, boolean shelter) {
+        return SiteScore.choose(x, z, size, (sx, sz) -> {
             Column here = land.at(sx, sz);
-            if (here.water() != Water.NONE) continue;
-            CavernSite.Score s = score(land, sx, sz, shelter);
-            if (s.enough(size) && (best == null || s.count() > best.score().count())) best = new CavernSite.Pick(sx, sz, here.top() + 1, s);
-        }
-        return Optional.ofNullable(best);
+            return here.water() != Water.NONE ? null : new SiteScore.Pick(sx, sz, here.top() + 1, score(land, sx, sz, shelter));
+        });
     }
 
-    static CavernSite.Score score(Land land, int x, int z, boolean shelter) {
+    static SiteScore.Score score(Land land, int x, int z, boolean shelter) {
         int top = land.at(x, z).top();
         int[] level = new int[SPOKES], high = new int[SPOKES];
         boolean water = false, ford = false;
@@ -103,12 +98,12 @@ public final class SurfaceSite {
             level[i] = Math.abs(c.top() - top) <= STEP ? 1 : 0;
             high[i] = c.top() - top >= RISE ? 1 : 0;
         }
-        return new CavernSite.Score(water, ford || pass(level, high), shelter);
+        return new SiteScore.Score(water, ford || pass(level, high), shelter);
     }
 
     /** Level ground at least two ways out and high ground on at least two sides between them: a pass or a defile. */
     static boolean pass(int[] level, int[] high) {
-        return CavernSite.passages(level) >= PASS && CavernSite.passages(high) >= PASS;
+        return SiteScore.passages(level) >= PASS && SiteScore.passages(high) >= PASS;
     }
 
     /**

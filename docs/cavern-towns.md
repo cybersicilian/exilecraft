@@ -2,7 +2,7 @@
 
 Ian, 2026-12-07: "let's also maybe have underground / cavern cities too?" Then, by card, the four calls below.
 
-Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts). Built, uncompiled (2026-12-08, #2661): the site scoring, the column refusal and the paths ending at the mouth (`role/growth/CavernSite`, § The site below). Built, uncompiled (2026-12-08, #2662): the Undergarden's towns, the hub's hall, the deep peoples by site and the lamp-day's lamps (§ Undergarden towns as built below). Left: the hub's chain lift [#2757](https://github.com/cybersicilian/exilecraft/issues/2757), the lamplighter and schedules on the lamp-day [#2758](https://github.com/cybersicilian/exilecraft/issues/2758), the cavern kit [#2759](https://github.com/cybersicilian/exilecraft/issues/2759), the Artificer delve-ruins ([#43](https://github.com/cybersicilian/exilecraft/issues/43)); the map and Ledger marks at the mouth are [#2753](https://github.com/cybersicilian/exilecraft/issues/2753). Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
+Status: designed 2026-12-07. Built, uncompiled (2026-12-07): the `cavern` site kind on the settlement builder with its chamber and mouth (`role/growth/CavernPiece`, docs/worldgen.md § Settlements on the town layouts). Built, uncompiled (2026-12-08, #2661): the site scoring, the column refusal and the paths ending at the mouth (`role/growth/CavernSite`, § The site below). Built, uncompiled (2026-12-08, #2662): the Undergarden's towns, the hub's hall, the deep peoples by site and the lamp-day's lamps (§ Undergarden towns as built below). Left: the hub's chain lift [#2757](https://github.com/cybersicilian/exilecraft/issues/2757), the lamplighter and schedules on the lamp-day [#2758](https://github.com/cybersicilian/exilecraft/issues/2758), the cavern kit [#2759](https://github.com/cybersicilian/exilecraft/issues/2759), the Artificer delve-ruins ([#43](https://github.com/cybersicilian/exilecraft/issues/43)); the map and Ledger marks at the mouth are built, uncompiled (2026-12-08, [#2753](https://github.com/cybersicilian/exilecraft/issues/2753), § Ties). Issues: [#2661](https://github.com/cybersicilian/exilecraft/issues/2661) (the cavern site kind and the
 overworld holdouts), [#2662](https://github.com/cybersicilian/exilecraft/issues/2662) (the Undergarden's towns),
 [#2663](https://github.com/cybersicilian/exilecraft/issues/2663) (the delve trade and the route-sellers).
 
@@ -151,6 +151,16 @@ Three things, each built from what towns already have:
   already moves people to happier towns), so the uprising visibly fills the deep.
 - **Realms.** A cavern town is a holding like any other; a hub can be a barony seat.
 - **The map and the Ledger.** Cavern towns show on the map at their mouth, marked as below ground with their depth.
+  *As built (2026-12-08, #2753, uncompiled):* Exile Command answers Core's `world/structure/WayIn` from a start's
+  mouth piece (`role/growth/CavernWayIn`: the gate by the top of the stair, and the floor's depth under it), so
+  Wilderness's discovery records a found cavern town at its mouth with `below` (blocks down). The map letters it with
+  a cave-mouth icon (`textures/map/decorations/cavern.png`, label `CAVERN`) and its depth after its name
+  ("Hollowmere ↓54"); the atlas's Landmarks list it under Villages, "Town below ground" on hover. The Ledger's Places
+  draw a cave mouth for it, lead its line with the depth figure and say "54 blocks below the ground" on hover; its
+  beam stands at the mouth. The Town Ledger desk adds "Below ground: 54 blocks down. Way in at x, z" (Commons
+  `SettlementData.Town.gate()` and `below()`, through `RoadWorks.gate`). Undergarden towns have no mouth: they are
+  marked at their hall with no depth figure (the whole layer is below ground), and joining the overworld-only Places
+  and map is a follow-up.
 
 ## Phases
 

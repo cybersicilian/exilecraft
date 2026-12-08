@@ -38,6 +38,7 @@ public final class ExileCommand {
             e.register(com.cybersicilian.exile_command.post.AlarmGameTest.class);
             if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.post.ZoningGameTest.class);
             if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.post.TownReadoutGameTest.class);
+            if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.delve.DelveGameTest.class);
         });
         NeoForge.EVENT_BUS.addListener(OrderGoal::onJoin);
         NeoForge.EVENT_BUS.addListener(OrderGoal::onShieldBlock);
@@ -50,10 +51,17 @@ public final class ExileCommand {
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.CommonsTowns.installStalls();
         // The generated settlements' road tree: hamlets and steadings to their hub, hubs toward the Foundry (#2699).
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.SettlementHubs.install();
+        // Cavern towns' delve (#2663): the cave's staples for the inverted market, and the guide who sells route slips.
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
+            com.cybersicilian.exile_command.compat.CavernStaples.install();
+            com.cybersicilian.exile_command.compat.DelveGuides.install();
+        }
         // A worker's current work goal on its look-at card (#2517), through Core's LookLines.
         if (net.neoforged.fml.ModList.get().isLoaded("exile_core")) com.cybersicilian.exile_command.compat.CoreLook.register();
         // A machine panel's Crew band assigns and releases townsfolk through the post's WORK path (#2583).
         if (net.neoforged.fml.ModList.get().isLoaded("exile_core")) com.cybersicilian.exile_command.compat.CoreCrews.register();
+        // A cavern town is marked on maps and in the Ledger at its mouth, with its depth (#2753), through Core's WayIn.
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_core")) com.cybersicilian.exile_command.role.growth.CavernWayIn.register();
     }
 
     public static ResourceLocation id(String path) {

@@ -69,10 +69,15 @@ public final class TownLedgerBlock extends FacingEntityBlock implements Part.Par
             move(level, pos, PAGE);
             SettlementData.get(serverLevel.getServer()).townAt(serverLevel, pos).ifPresentOrElse(town -> {
                 var s = town.settlement;
-                if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.read(sp, java.util.List.of(
+                java.util.List<Component> page = new java.util.ArrayList<>(java.util.List.of(
                         Component.translatable("command.exile_commons.info.head", s.name,
                         s.tier.name().toLowerCase(java.util.Locale.ROOT), s.population(), Math.round(s.averageMood()),
                         Coins.format(s.market.treasury()), s.freeBedrooms)));
+                // A cavern town says how deep it lies and where its way in is (#2753), as the map marks it.
+                int below = town.below();
+                if (below > 0) page.add(Component.translatable("command.exile_commons.info.below", below,
+                        town.gate().getX(), town.gate().getZ()));
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.read(sp, page);
             }, () -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos, Why.PLACE); });
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

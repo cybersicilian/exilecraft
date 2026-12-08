@@ -7131,5 +7131,6 @@
   "exile_core.hub.why.no_vat": "No vat holds this dye",
   "exile_core.hub.why.no_bed": "No free beds side by side: clear two beds of farmland in the greenhouse",
   "exile_core.hub.why.loupe": "No Breeder's Loupe in the chests to read the seed",
-  "exile_core.hub.why.lost": "A parent was taken from its bed: starting again"
+  "exile_core.hub.why.lost": "A parent was taken from its bed: starting again",
+  "exile_core.ledger.place_below": "%s blocks below the ground, marked at its way in"
 }

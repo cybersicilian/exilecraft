@@ -44,9 +44,9 @@ public final class CavernTownsGameTest {
     public static void lavaByTheFloorIsHeatNotANeed(GameTestHelper h) {
         CavernSite.Rock base = CavernSiteGameTest.dry(CavernSiteGameTest.rock(0));
         CavernSite.Rock hot = (x, y, z) -> x == 0 && z == 0 && y == -2 ? CavernSite.Cell.LAVA : base.at(x, y, z);
-        CavernSite.Score s = CavernSite.score(hot, 0, 0, 0, false);
+        SiteScore.Score s = CavernSite.score(hot, 0, 0, 0, false);
         h.assertTrue(s.heat(), "lava under the floor was not read as heat");
-        h.assertTrue((s.marks() & CavernSite.Score.HEAT) != 0, "heat is not in the marks");
+        h.assertTrue((s.marks() & SiteScore.Score.HEAT) != 0, "heat is not in the marks");
         h.assertFalse(s.enough(Settlements.Size.STEADING), "heat alone sited a steading: it is a draw, not a need");
         h.assertFalse(CavernSite.score(base, 0, 0, 0, false).heat(), "a cold room was read as hot");
         h.succeed();
@@ -76,12 +76,12 @@ public final class CavernTownsGameTest {
 
     @GameTest(template = "field", timeoutTicks = 20)
     public static void theDeepPeoplesFollowTheSite(GameTestHelper h) {
-        Map<String, Integer> forge = DeepPeoples.weights(CavernSite.Score.HEAT, Settlements.Size.HAMLET);
+        Map<String, Integer> forge = DeepPeoples.weights(SiteScore.Score.HEAT, Settlements.Size.HAMLET);
         h.assertTrue(forge.get(DeepPeoples.RUNEHAND) > forge.get(DeepPeoples.MYRMID), "heat should draw the Runehands");
         h.assertTrue(forge.get(DeepPeoples.SPORELING) == 0, "a hot, dry site should not draw the Myconi: they dry out");
-        Map<String, Integer> damp = DeepPeoples.weights(CavernSite.Score.WATER | CavernSite.Score.HEAT, Settlements.Size.HAMLET);
+        Map<String, Integer> damp = DeepPeoples.weights(SiteScore.Score.WATER | SiteScore.Score.HEAT, Settlements.Size.HAMLET);
         h.assertTrue(damp.get(DeepPeoples.SPORELING) > damp.get(DeepPeoples.GRAVEN), "water should draw the Myconi");
-        Map<String, Integer> ruin = DeepPeoples.weights(CavernSite.Score.SHELTER | CavernSite.Score.CROSSING, Settlements.Size.HUB);
+        Map<String, Integer> ruin = DeepPeoples.weights(SiteScore.Score.SHELTER | SiteScore.Score.CROSSING, Settlements.Size.HUB);
         h.assertTrue(ruin.get(DeepPeoples.GRAVEN) > ruin.get(DeepPeoples.RUNEHAND), "a ruin should draw the Lithari");
         h.assertTrue(ruin.get(DeepPeoples.MYRMID) > ruin.get(DeepPeoples.SPORELING), "a crossing should draw the Formici");
         h.assertTrue(ruin.get(DeepPeoples.GNAWLING) > DeepPeoples.weights(0, Settlements.Size.STEADING).get(DeepPeoples.GNAWLING),

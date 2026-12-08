@@ -30,7 +30,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Walking into a landmark (ours, or another mod's structure on the adopted list) for the first time rings a low
  * bell, and records it on the player
- * (persistent data "exile_wilderness:landmarks": origin -> {name, kind, x, y, z}), which is what the map and the
+ * (persistent data "exile_wilderness:landmarks": origin -> {name, kind, x, y, z, below?}), which is what the map and the
  * Ledger read to mark discovered places.
  */
 public final class LandmarkDiscovery {
@@ -110,6 +110,14 @@ public final class LandmarkDiscovery {
 
     /** Records a place on the player under all's key (the map's record): name, kind, position, day. */
     public static void record(ServerPlayer player, CompoundTag all, String key, String name, String kind, BlockPos at) {
+        record(player, all, key, name, kind, at, 0);
+    }
+
+    /**
+     * As {@link #record}, for a place below the ground: {@code at} is its way in and {@code below} how many blocks
+     * under it the place lies ("below", read by the map's mark and the Ledger, #2753); 0 for a place on the ground.
+     */
+    public static void record(ServerPlayer player, CompoundTag all, String key, String name, String kind, BlockPos at, int below) {
         CompoundTag entry = new CompoundTag();
         entry.putString("name", name);
         String in = regionOf(player, at);
@@ -120,6 +128,9 @@ public final class LandmarkDiscovery {
         entry.putInt("x", at.getX());
         entry.putInt("y", at.getY());
         entry.putInt("z", at.getZ());
+        if (below > 0) {
+            entry.putInt("below", below);
+        }
         entry.putLong("day", player.level().getDayTime() / 24000L);
         all.put(key, entry);
         player.getPersistentData().put(KEY, all);
