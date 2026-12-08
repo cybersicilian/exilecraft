@@ -104,7 +104,10 @@ public final class FormedBodyRenderer {
             case Y -> Axis.YP.rotationDegrees(angle);
             case Z -> Axis.ZP.rotationDegrees(angle);
         });
-        pose.translate(-s.px() / 16f, -s.py() / 16f, -s.pz() / 16f);
+        if (s.scale() > 0) {   // a model authored about its own centre, set on the pivot and scaled
+            pose.scale(s.scale(), s.scale(), s.scale());
+            pose.translate(-0.5f, -0.5f, -0.5f);
+        } else pose.translate(-s.px() / 16f, -s.py() / 16f, -s.pz() / 16f);
         blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
                 1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
         pose.popPose();

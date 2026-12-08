@@ -147,7 +147,7 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | salt | clay | | task | no | place a salt pan |
 | chemist | clay | | task | no | place a Chemist's bench |
 | flour | turning | | task | no | wheat flour |
-| windmill | turning | | task | no | place a windmill bearing |
+| windmill | turning | | task | no | place a windmill bearing, the first step of a tower mill (docs/windmills.md) |
 
 22 required, 19 optional: every stage has at least one (#1331). Acts 0-3 got a node in every pillar on 2026-12-01: [acts-1-3.md](acts-1-3.md). `blood_moon` counts surviving a blood moon (`exile_core:event_survived`).
 

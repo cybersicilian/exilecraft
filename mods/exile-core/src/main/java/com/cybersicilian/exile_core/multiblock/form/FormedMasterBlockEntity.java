@@ -173,7 +173,8 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         if (box == null) {
             AABB b = new AABB(worldPosition);
             for (BlockPos o : originals.keySet()) b = b.minmax(new AABB(worldPosition.offset(o)));
-            box = b.inflate(1);
+            float reach = body().look().signature().map(s -> 1.5f * s.scale()).orElse(0f);   // a scaled part's sweep
+            box = b.inflate(1 + Math.ceil(reach));
         }
         return box;
     }

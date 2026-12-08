@@ -8116,3 +8116,15 @@ and catchable critters; rim updrafts, more island biomes, wild patches with a se
    on them.
 9. **Wild sky crops stand ripe on bare soil**; a sown seed still wants farmland.
 10. **Art is stand-in** until #2701.
+
+## Windmills (2026-12-07)
+
+Ian, of a windmill bearing with wool glued on a stick: "ahem, actual windmills?" By card: **formed mill** (#2700;
+docs/windmills.md).
+
+1. **Wind is a formed tower mill.** Walls 3 by 3 and five high with a door, a timber cap, a ridge; Create's
+   windmill bearing is kept in the cap as the windshaft. Act 0 materials, any hammer forms it.
+2. **One verb: set the cloth to the wind.** Reefed 4 rpm, full 8, furled 0; rain x1.5, storm x2; a storm in full
+   cloth tears it back to reefed. Open sky and a clear sail disc are the conditions, shown on the panel.
+3. **Glued sails are cut.** A windmill bearing turns only in a formed mill and never assembles blocks as sails, so
+   rule 1 holds: one way to make wind power. Create's water wheels are untouched.

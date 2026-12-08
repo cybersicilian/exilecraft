@@ -104,6 +104,8 @@
     "dynamictrees.RootySoilNutrientsMixin",
     "dieselgenerators.EngineBurnRateMixin",
     "create.GeneratorPowerReadoutMixin",
+    "create.WindshaftSpeedMixin",
+    "create.WindshaftAssembleMixin",
     "offroad.BoreheadMiningMixin",
     "create.BeltDriveMixin",
     "create.BeltDriveDropMixin"

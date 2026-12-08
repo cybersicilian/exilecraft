@@ -20,8 +20,9 @@ import net.minecraft.util.Mth;
  *   "axis": "x",                                       // x, y or z, as the pattern is written
  *   "motion": "lift",                                  // lift: up over a beat, down on it; spin: round; rock: to and fro
  *   "swing": -20,                                      // degrees at the top of a lift or rock; a spin ignores it
- *   "cycle": "period", "beat": "struck"               // keys of the machine's data: ticks per beat, game time of the last
- * },
+ *   "cycle": "period", "beat": "struck",              // keys of the machine's data: ticks per beat, game time of the last
+ *   "scale": 3                                         // optional: the model is drawn about its own centre (8, 8, 8),
+ * },                                                   // set on the pivot and scaled, so a part can reach past one block
  * "working": { "sound": "exile_core:machine.trip_hammer", "particle": "exile_core:forge_spark", "every": 20 }</pre>
  * Both are optional. The part moves only while the machine works ({@link FormedBody#state}); stopped, it stands still.
  * A cycle key that is missing or 0 means one beat a second. The sound and particle must be the machine's own, never a
@@ -40,9 +41,13 @@ public record FormLook(Optional<Signature> signature, Optional<Working> working)
         static Motion of(String s) { return valueOf(s.toUpperCase(Locale.ROOT)); }
     }
 
-    /** The moving part: its model, the pin it turns on and how. */
+    /**
+     * The moving part: its model, the pin it turns on and how. A {@code scale} of 0 draws the model where it was
+     * authored, in the controller cell's frame; above 0 the model is authored about its own centre and drawn on the
+     * pivot at that scale (a windmill's sails, many blocks across, from a model that must fit -16 to 32 pixels).
+     */
     public record Signature(String part, String model, float px, float py, float pz, Direction.Axis axis, Motion motion,
-                            float swing, String cycle, String beat) {
+                            float swing, String cycle, String beat, float scale) {
         /**
          * Degrees the part stands turned at {@code time} (game ticks and the partial tick), working with {@code cycle}
          * ticks per beat and the last beat at {@code beat}.
@@ -76,7 +81,8 @@ public record FormLook(Optional<Signature> signature, Optional<Working> working)
             if (axis == null) throw new IllegalArgumentException("signature axis must be x, y or z");
             sig = Optional.of(new Signature(GsonHelper.getAsString(s, "part", ""), GsonHelper.getAsString(s, "model"),
                     p[0], p[1], p[2], axis, Motion.of(GsonHelper.getAsString(s, "motion", "spin")),
-                    GsonHelper.getAsFloat(s, "swing", 0f), GsonHelper.getAsString(s, "cycle", ""), GsonHelper.getAsString(s, "beat", "")));
+                    GsonHelper.getAsFloat(s, "swing", 0f), GsonHelper.getAsString(s, "cycle", ""), GsonHelper.getAsString(s, "beat", ""),
+                    GsonHelper.getAsFloat(s, "scale", 0f)));
         }
         Optional<Working> work = Optional.empty();
         if (form.has("working")) {
@@ -101,6 +107,7 @@ public record FormLook(Optional<Signature> signature, Optional<Working> working)
             c.putFloat("swing", s.swing());
             c.putString("cycle", s.cycle());
             c.putString("beat", s.beat());
+            if (s.scale() > 0) c.putFloat("scale", s.scale());
             t.put("signature", c);
         });
         working.ifPresent(w -> {
@@ -125,7 +132,7 @@ public record FormLook(Optional<Signature> signature, Optional<Working> working)
                 motion = Motion.SPIN;
             }
             sig = Optional.of(new Signature(c.getString("part"), c.getString("model"), c.getFloat("px"), c.getFloat("py"),
-                    c.getFloat("pz"), axis == null ? Direction.Axis.X : axis, motion, c.getFloat("swing"), c.getString("cycle"), c.getString("beat")));
+                    c.getFloat("pz"), axis == null ? Direction.Axis.X : axis, motion, c.getFloat("swing"), c.getString("cycle"), c.getString("beat"), c.getFloat("scale")));
         }
         Optional<Working> work = Optional.empty();
         if (t.contains("working")) {
