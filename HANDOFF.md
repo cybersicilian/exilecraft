@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-08 03:50 MST, by local-agent-mode (ticket sweep): 24 issues landed unbuilt, see Current state. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-08 06:14 MST, by local-agent-mode-eng-journal: exile-core compiles (:exile-core:compileJava passes) with the Ledger Diary/History/Places journal pages (d34477fd). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -226,6 +226,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-08 06:14 MST** · local-agent-mode-eng-journal · `h-109146` — exile-core compiles (:exile-core:compileJava passes) with the Ledger Diary/History/Places journal pages (d34477fd). **Next:** Ian: look at Diary, History and Places in game.
 - **2026-12-08 06:04 MST** · local-agent-mode-eng-journal · `h-e2ea2e` — Natural movement for every mob (acff3f36: turn rates by size, easing pace, straight paths, herds, rest by local sun, herd flight) and, by Ian's "Yes, use stealth", hostiles noticing players through the stealth senses (b0851b50: motion/Wariness, TargetingNotic… **Next:** Ian builds Core and checks in a client per #2722: cow on a diagonal, struck herd flees, herd rests at night; zombie at night misses a crouched player in the dark, looks toward one walking near, spots…
 - **2026-12-08 01:38 MST** · local-agent-mode-eng-journal · `h-081368` — Lost legs change how bosses move (#2735), uncompiled but javac type-checked. **Next:** Build Frontier and boot one client (#2738): break the Regent's shins one at a time and confirm the hobble, topple, crawl and strike from the floor; same for the Keeper. **Issues:** opened #2735, #2736, #2737, #2738.
 - **2026-12-07 22:41 MST** · local-agent-mode-eng-journal · `h-713d17` — Backfilled missing item graphics with ChatGPT (8125c9cc): nine 16 px sprites from the standins_03 draft (seed packet, gene swab, Breaching the Edge tablet, queen's pipe, and five Dynamic Trees seeds that had no model or texture); the uncapping knife pointed a… **Next:** Highway to Hell: run tools/textures/item_drafts/standins_04_prompt.txt and fit it (#2572).
