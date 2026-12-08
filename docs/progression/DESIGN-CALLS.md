@@ -9449,3 +9449,29 @@ The Geiger counter shows its reading on a needle (follow-up of #2524), so the fi
 - **Stockpot servings share the batch.** Kaleidoscope's stockpot stamps the settled result with its inputs' loads over its servings, botched (suspicious stew) or not; every bowl taken is a copy.
 - **Grill and stump workers.** The stove's grill keeps the raw item's loads on the cooked one; a townsperson's craft at the stump carries both loads as a player's does.
 - **Not yet:** Brewin' and Chewin' kegs (the drink is a fluid; the load must ride on the keg and stamp each pour) and the Twilight Forest drying rack stay open as follow-ups.
+
+## Hydroactive alkali metals: storage, rubidium and caesium, rain, sodium and potassium (#2801)
+
+Agent defaults, 2026-12-08 (follow-up of #2768; the four points of #2801 against § Hydroactive alkali metals above).
+
+1. **No kerosene jar: a backpack is the storage under oil.** The rule reads only loose stacks in the pocket, so metal
+   packed in a backpack (Act 1, worn or carried) is already safe in water, and a dropped backpack is not hydroactive.
+   A jar would add an item, a recipe and a sprite with the same verb ("carry it wet"), and its oil has no home: TFMG's
+   kerosene and oils are cut. Declined; problems.json `hydroactive-metals` now names the backpack. Reopen only if
+   backpacks stop being sealed, or a pre-backpack metal appears.
+2. **Rubidium 4 and caesium 5 have rows.** ChemLib has both (`chemlib:rubidium*`, `chemlib:cesium*`): tags
+   `#exile_core:hydroactive/rubidium` and `#exile_core:hydroactive/caesium` (the pack's spelling; ChemLib's ids say
+   cesium) list every metallic form, and `exile/hydroactive/alkali.json` gives them vigour 4 and 5. No `element`:
+   neither is on the Chemist's Chart, so they burn with a plain flame until they join it. Both stay hidden with no
+   source; the rows only make sure that whatever makes them later inherits the hazard.
+3. **The rain case is a GameTest.** `HydroactiveGameTest.caesiumRainedOnGoesOffButAPocketStaysDry`: caesium (vigour 5,
+   certain each second in rain) under open sky goes off, and a player in the same rain with caesium in a pocket is not
+   burnt. Rain is set and cleared inside the one tick, as the salt line's test does, so no other test sees it; the
+   stack's polls are run back to back rather than waiting out the weather. Without ChemLib a knowledge book stands in.
+4. **Metallic sodium and potassium stay unmade for now.** The real route is plain (Castner: molten lye split at the
+   electrolysis cell over a fire, 2 NaOH to 1 Na with the other half back as lye; Davy: the same with potash lye for
+   potassium), and the cell, the heat need and both lyes exist. But README rule 11 says every material brings its
+   own verb, and nothing in the pack consumes either metal: making them only to carry a hazard would add two
+   purposeless items. Declined until a consumer is chosen (a reducing agent, e.g. Deville's sodium route to
+   aluminium; NaK coolant for the HBM reactors), which is Ian's call; the source recipe lands with it. Until then the
+   hazard in play is lithium's (Act 5).

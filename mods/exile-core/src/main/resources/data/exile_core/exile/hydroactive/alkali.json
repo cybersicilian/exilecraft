@@ -1,5 +1,5 @@
 {
-  "_comment": "Hydroactive metals (#2768, docs/plans/hbm-port.md keep row 14; Java chemistry/HydroactiveMetals, rules chemistry/Hydroactive). items: ids or #tags; vigour 1 to 5, the place down the alkali column (lithium 1 only burns; sodium 2 and potassium 3 burst, harder down the column); element: the Chart symbol whose flame colours the reaction. No act gate: a metal reacts whenever it exists. Per-element acts (exile/progression/materials.json): potassium Act 1, sodium Act 3, lithium Act 3 (its dust and ingot kept from Act 5). Rubidium and caesium would join at 4 and 5.",
+  "_comment": "Hydroactive metals (#2768, docs/plans/hbm-port.md keep row 14; Java chemistry/HydroactiveMetals, rules chemistry/Hydroactive). items: ids or #tags; vigour 1 to 5, the place down the alkali column (lithium 1 only burns; sodium 2 and potassium 3 burst, harder down the column); element: the Chart symbol whose flame colours the reaction. No act gate: a metal reacts whenever it exists. Per-element acts (exile/progression/materials.json): potassium Act 1, sodium Act 3, lithium Act 3 (its dust and ingot kept from Act 5). Rubidium (4) and caesium (5) have rows (#2801) but no element: neither is on the Chemist's Chart, so they burn with a plain flame until they join it; both are hidden with no source today.",
   "metals": [
     {
       "items": "#exile_core:hydroactive/lithium",
@@ -14,6 +14,14 @@
       "items": "#exile_core:hydroactive/potassium",
       "vigour": 3,
       "element": "K"
+    },
+    {
+      "items": "#exile_core:hydroactive/rubidium",
+      "vigour": 4
+    },
+    {
+      "items": "#exile_core:hydroactive/caesium",
+      "vigour": 5
     }
   ]
 }

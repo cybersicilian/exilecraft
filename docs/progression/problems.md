@@ -56,13 +56,13 @@ not the answers: anything that meets a problem's test solves it.
 
 Handle the alkali metals, which burn or burst when wet.
 
-**Test:** a hydroactive item (#exile_core:hydroactive/*, exile/hydroactive) wet: a dropped stack in water or rained on goes off, a carried one burns its carrier in water
+**Test:** a hydroactive item (#exile_core:hydroactive/*, exile/hydroactive) wet: a dropped stack in water or rained on goes off, a loose one in the pocket burns its carrier in water
 
 _No act gate: the rule holds from Act 0 whenever a metal exists. Per element (exile/progression/materials.json): potassium Act 1, sodium Act 3, lithium Act 3 (dust and ingot kept from Act 5, the first a player can make). Lithium only burns; sodium and potassium burst, harder with the stack (rules chemistry/Hydroactive)._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| build | keep it dry | Keep it in a chest or under a roof and carry it over water by boat or bridge: rain never reaches a pocket, and dry metal is safe in any amount. | `exile_core:chemistry` | ◐ wired #2768 |
+| build | keep it dry | Keep it in a chest or under a roof, and pack it in a backpack to carry it over water: rain never reaches a pocket, only loose stacks in the pocket burn in water, and dry metal is safe in any amount. | `exile_core:chemistry` | ◐ wired #2768 |
 
 ## Act 2: thin-air
 
