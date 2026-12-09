@@ -27,6 +27,7 @@
     "accessories.PlayerSlotsMixin",
     "iris.ResourceLocationPathMixin",
     "unload.RegisterEventUnloadMixin",
+    "unload.DeferredHolderAuditMixin",
     "electricity.BlockTexturesMixin",
     "butterflies.MoveToBlockGoalAccess",
     "butterflies.RestSearchDelayMixin",

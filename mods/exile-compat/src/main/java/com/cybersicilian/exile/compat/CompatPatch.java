@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.compat;
 
+import com.cybersicilian.exile.compat.unload.CutAudit;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.Set;
@@ -215,6 +216,11 @@ public enum CompatPatch {
      */
     UNLOAD_CUT_IDS("RegisterEventUnloadMixin", null),
     /**
+     * Audit for {@link #UNLOAD_CUT_IDS}: reports the cut ids mods' own code reaches ({@code unload.CutAudit}, #1297).
+     * Only under {@code -Dexile.unload.audit=true}.
+     */
+    UNLOAD_AUDIT("DeferredHolderAuditMixin", null),
+    /**
      * Mystical Agriculture's cut crops are taken out of its crop map before it registers their blocks, essences and
      * seeds ({@code unload.CutCropsPlugin}, #1231). No mixin: MA calls the plugin.
      */
@@ -296,6 +302,7 @@ public enum CompatPatch {
     }
 
     public boolean active() {
+        if (this == UNLOAD_AUDIT && !Boolean.getBoolean(CutAudit.PROPERTY)) return false;
         LoadingModList mods = LoadingModList.get();
         return mods != null && requiredMods.stream().allMatch(id -> mods.getModFileById(id) != null);
     }
