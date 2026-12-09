@@ -2120,8 +2120,9 @@ build them, and cuts the rest by data once the jar is in (`immersiveengineering`
 
 Defaults applied 2026-11-29 (rule 2, verbs not numbers):
 
-1. **Fury** is "your swings don't tire you": no stamina spent on melee while it lasts (`Stamina.freeSwings`). Nothing
-   in the pack interrupts an attack, so "attacks can't be interrupted" had nothing to act on; the +10% damage row is gone.
+1. **Fury** is "your swings don't tire you": no stamina spent on melee while it lasts (`Stamina.freeSwings`). The only
+   thing in the pack that interrupts a swing is a hit's knockback, so Fury also cancels knockback (2026-12-09, #97
+   follow-up); the +10% damage row is gone.
 2. **Taut line** is "a bite never gets away": the hook's bite holds until you reel. Vanilla's line never snaps and the
    pack has no fishing mod that breaks lines.
 3. **Keen nose** shows forage (block tag `exile_core:scents`: mushrooms, wild crops, ripe berries) within ten blocks

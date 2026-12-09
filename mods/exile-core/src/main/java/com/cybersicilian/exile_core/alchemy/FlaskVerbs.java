@@ -24,8 +24,8 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  *   <li>heft: a foe you knock into a wall slams into it, taking wall damage by the flask's grade</li>
  *   <li>keen: a swing that wasn't critical becomes one, 10% a grade (#86)</li>
  *   <li>thrift: one arrow in five comes back to the quiver as it leaves the bow; that arrow can't be picked up (#86)</li>
- *   <li>fury: your swings don't tire you (no stamina spent on melee while it lasts; nothing in the pack interrupts
- *       an attack, so stamina is what a fight wears down, DESIGN-CALLS 2026-11-29)</li>
+ *   <li>fury: your attacks can't be interrupted: hits don't knock you off your swing (no knockback, as steadfast), and
+ *       swings don't tire you (no stamina spent on melee while it lasts)</li>
  * </ul>
  */
 public final class FlaskVerbs {
@@ -45,7 +45,8 @@ public final class FlaskVerbs {
 
     @SubscribeEvent
     public void onKnockBack(LivingKnockBackEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && AlchemyEffects.level(p, STEADFAST) > 0) e.setCanceled(true);
+        if (e.getEntity() instanceof ServerPlayer p
+                && (AlchemyEffects.level(p, STEADFAST) > 0 || AlchemyEffects.level(p, FURY) > 0)) e.setCanceled(true);
     }
 
     @SubscribeEvent
