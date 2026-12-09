@@ -104,6 +104,19 @@ class ErrandTest {
     }
 
     @Test
+    void aCarryGoesToANamedPersonInAnotherTown() {
+        Errand.Template carry = new Errand.Template("carry", Ask.Kind.DELIVERY, Errand.Binding.PERSON, 5, 2.0, 0.6, 0, 1.2,
+                5, 3, List.of(), List.of(), List.of(), List.of(), null);
+        UUID baker = new UUID(9, 9);
+        Errand e = Errand.compileCarry(carry, GRAIN, GIVER, TOWN, NEAR, baker, 600, 1000, 7, Set.of(), 0, STARS).orElseThrow();
+        assertEquals(NEAR, e.from());
+        assertEquals(baker, e.to());
+        assertEquals(2, e.stars(), "a delivery past 256 blocks");
+        assertTrue(Errand.compile(carry, GRAIN, GIVER, TOWN, NEAR, 600, 1000, 7, Set.of(), 0, STARS).isEmpty(),
+                "a carry form makes no plain delivery");
+    }
+
+    @Test
     void onlyDeliveriesErrandsAndHunts() {
         assertThrows(IllegalArgumentException.class, () -> template(Ask.Kind.BOUNTY, Errand.Binding.GIVER, 0, List.of()));
     }
