@@ -56,12 +56,11 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Monster Expansion (our private port) | — (built from `mods/monster-expansion`) | 1.20.1-v0.7.6, ported to NeoForge 1.21.1 | All Rights Reserved (Saksolm): decompiled and ported for this pack only, never published (Ian, 2026-12-01) | Monster Hunter-style large monsters with hitzones, part breaks and tail severs, per-part weaknesses, ice and fire, stagger, a roll; Skrythe (2), Ignathos (3), Rakoth (4), Leivekilth (5), Rhyza (8), held to the rings; Kobeko companion and Arborix mount. Gear becomes Tinkers prefabs (#1470); hunt family, `docs/progression/families/hunt.md`; port notes `mods/monster-expansion/FORK.md`; boot #1469 |
 | Mowzie's Mobs | `mowzies-mobs` | 1.8.2 | LicenseRef-Mowzies-Mobs-License |  |
 | Legendary Monsters | `legendary-monsters` | 2.2.4 | ARR | Sixteen side bosses in thirteen structures (Ian, 2026-11-29), placed on Acts 2 to 8 in their rings and found with locator eyes that need the previous act's metal; drops are the act's materials, coins and discs. All gear, the summoners, warpers and Enderitium are cut; projectile immunity off so archers can fight them. Bosses family (`docs/progression/families/bosses.md`); leftovers #642, #643 |
+| YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses |
 | YUNG's Better Dungeons | `yungs-better-dungeons` | 1.21.1-NeoForge-5.1.4 | LGPL-3.0-only |  |
 | YUNG's Better Mineshafts | `yungs-better-mineshafts` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
 | YUNG's Better Ocean Monuments | `yungs-better-ocean-monuments` | 1.21.1-NeoForge-4.1.2 | LGPL-3.0-only |  |
-| YUNG's Better Desert Temples | `yungs-better-desert-temples` | 1.21.1-NeoForge-4.1.5 | LGPL-3.0-only |  |
 | YUNG's Better Jungle Temples | `yungs-better-jungle-temples` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only |  |
-| YUNG's Better Witch Huts | `yungs-better-witch-huts` | 1.21.1-NeoForge-4.1.1 | LGPL-3.0-only |  |
 | YUNG's Better Nether Fortresses | `yungs-better-nether-fortresses` | 1.21.1-NeoForge-3.1.5 | LGPL-3.0-only |  |
 | YUNG's Better End Island | `yungs-better-end-island` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only | Kept as the base of our Act 8 Ender Dragon rework (Ian, 2026-12-05, #2295) |
 | Abridged | `abridged` | 2.0.2-neoforge-21.1 | MIT | Eleven bridges over creeks, rivers and canyons; replaced YUNG's Bridges (Ian, 2026-11-29). Needs Lithostitched. The pillager and badlands mining bridges keep chests, rewritten to Acts 1 and 3; its page warns of odd placement on Tectonic terrain (checked in the #632 boot) |
@@ -555,7 +554,6 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | CodxLib | `codxlib` | 1.6.1-neoforge+1.21.1 | CC-BY-NC-ND-4.0 | alexs-mobs-continued, alexs-caves-continued, both Alex's Delight bridges |
 | Ritchie's Projectile Library | `rpl` | 2.1.2 | MIT | create-big-cannons |
 | Strut Your Stuff (Struts) | `strut-your-stuff` | 1.3.1 | MIT | create-bits-n-bobs |
-| YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-witch-huts, yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses |
 | Zeta | `zeta` | 1.1-41 | CC-BY-NC-SA-3.0 | quark |
 | Bookshelf | `bookshelf-lib` | 21.1.81 | LGPL-2.1-only | distracting-trims |
 | Prickle | `prickle` | 21.1.11 | LGPL-2.1-only | distracting-trims (Bookshelf's config library) |
