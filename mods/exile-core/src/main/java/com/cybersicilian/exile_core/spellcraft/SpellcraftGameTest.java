@@ -161,4 +161,20 @@ public final class SpellcraftGameTest {
     public static void aSecondSigilEndsTheFirst(GameTestHelper helper) {
         if (!skipped(helper, VITAE)) SigilConcentrationChecks.aSecondSigilEndsTheFirst(helper);
     }
+
+    /** #874: the held sigils borrowed from Animus. */
+    @GameTest(template = "empty")
+    public static void theHeldSigilsAreToggles(GameTestHelper helper) {
+        if (!skipped(helper, VITAE)) com.cybersicilian.exile_core.compat.vitae.HeldSigilChecks.theHeldSigilsAreToggles(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void aCleansingSigilLiftsPoison(GameTestHelper helper) {
+        if (!skipped(helper, VITAE)) com.cybersicilian.exile_core.compat.vitae.HeldSigilChecks.cleansingLiftsPoison(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void aMendingSigilMendsTheMostWorn(GameTestHelper helper) {
+        if (!skipped(helper, VITAE)) com.cybersicilian.exile_core.compat.vitae.HeldSigilChecks.mendingMendsTheMostWorn(helper);
+    }
 }

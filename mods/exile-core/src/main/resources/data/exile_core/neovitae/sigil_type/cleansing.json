@@ -1,0 +1,7 @@
+{
+  "effect": {
+    "type": "exile_core:cleansing",
+    "every": 20
+  },
+  "lp_cost_active": 100
+}

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "ars_nouveau:glyph_dispel"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "tag": "irons_spellbooks:blood_focus"
+    }
+  ],
+  "reagent": {
+    "item": "neovitae:tabula_animata"
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_core:sigil_cleansing"
+  },
+  "sourceCost": 5000
+}

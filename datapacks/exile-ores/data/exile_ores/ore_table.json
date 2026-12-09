@@ -332,6 +332,17 @@
       "requires_mod": "quark"
     },
     {
+      "name": "wet_stone_wet",
+      "act": 0,
+      "block": "exile_legends:wet_stone",
+      "min_y": 8,
+      "max_y": 56,
+      "size": 24,
+      "count": 4,
+      "biomes": "#exile_core:floods",
+      "requires_mod": "exile_legends"
+    },
+    {
       "name": "red_corundum",
       "act": 2,
       "block": "quark:red_corundum",

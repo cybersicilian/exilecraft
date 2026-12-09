@@ -135,6 +135,7 @@ public final class ExileCompat {
         if (resonance && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.ars.SourceJars.init(modBus);
         if (resonance && mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarFaces.init(modBus);
         if (mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarActs.init();   // blood altar trains Arcana (#1030)
+        if (mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.HeldSigils.init(modBus);   // Animus' cleansing and mending sigils (#874)
         if (mods.isLoaded(VITAE) && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.vitae.DemonRealmRites.init();   // Demon Realm from the brazier (#2505)
     }
 }
