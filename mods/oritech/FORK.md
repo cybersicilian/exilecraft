@@ -25,16 +25,23 @@ over this folder on a branch, keep this file, and re-apply the pack commits (`gi
 ## Pack changes so far
 
 Recipe cuts and rewrites (electrum from gold and silver, fluxite to fluix, the cut gear, augments, pipes and stations,
-worldgen) are not in the fork. They live in the progression data pack on `user/Ian`
-(`datapacks/exile-progression/data/oritech/`, from the ledger `docs/progression/ledger/late-tech.csv`). The fork only
-changes what data cannot:
+worldgen) are not in the fork. They live in the progression data pack (`datapacks/exile-progression/data/oritech/`
+for rewrites, Exile Core recipe rules in `data/exile_core/exile/recipe_rules/progression/oritech.json` for removals),
+written by `tools/progression/generators/late-tech/gen.py` with the ledger `docs/progression/ledger/late-tech.csv`.
+
+**Not shipped yet (#267).** The pack still pins upstream Oritech 1.2.14 (`pack/mods/oritech.pw.toml`;
+`pack/tools/export.sh` bundles Tide but not this fork), so none of the changes below reach a player until it ships.
+
+The fork only changes what data cannot:
 
 1. **Ingredient counts (#8).** A recipe asks for N of an item by listing it N times. Matching and crafting already
    took one item per entry, but the EMI, JEI and REI displays put each entry in its own GUI slot, so a foundry recipe
    with more than two entries ran past the foundry's slots. `OritechRecipe.getCountedInputs()` merges equal
    ingredients for the viewers (4 scrap and 4 gold show as two slots). The foundry's netherite is now the pack's one
    recipe, 4 netherite scrap + 4 gold (`OritechRecipeGenerator`, generated `foundry/alloy/netherite.json`).
-   The progression pack still switches `oritech:foundry/alloy/netherite` off; drop that file once this fork ships.
+   The progression pack still removes `oritech:foundry/alloy/netherite` (upstream's 1 scrap + 1 gold) through
+   `ORI_OFF_IDS` in the late-tech generator and the folded recipe rule; once this fork ships, drop that id, refold,
+   and set the ledger row `mechanic:oritech:netherite_foundry` from `hook` to done (#267).
 2. **Units (#35).** Every energy number a player sees is in joules and watts: 1 FE = 100 J, 1 FE/t = 2000 W
    (`util/EnergyUnits`, the one place the conversion lives). Stored values, configs and maths stay in FE.
 3. **Cables carry any FE (late-tech hook 12).** Cables pull from pure sources (storages that can be drained but not
