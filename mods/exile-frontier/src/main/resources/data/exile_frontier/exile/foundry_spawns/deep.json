@@ -1,9 +1,10 @@
 {
   "guardians": [
-    {"entity": "minecraft:wither_skeleton", "weight": 35},
-    {"entity": "minecraft:stray", "weight": 30},
-    {"entity": "minecraft:cave_spider", "weight": 20},
-    {"entity": "minecraft:blaze", "weight": 15}
+    {"entity": "enderzoology:fallen_knight", "weight": 36},
+    {"entity": "goety:haunted_armor", "weight": 24},
+    {"entity": "irons_spellbooks:necromancer", "weight": 16},
+    {"entity": "irons_spellbooks:pyromancer", "weight": 16},
+    {"entity": "minecraft:drowned", "weight": 4, "hand": "exile_frontier:cast_key"}
   ],
   "dwellers": [
     {"entity": "minecraft:bat", "weight": 2},

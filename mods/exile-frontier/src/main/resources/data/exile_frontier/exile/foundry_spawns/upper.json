@@ -1,9 +1,9 @@
 {
   "guardians": [
-    {"entity": "minecraft:skeleton", "weight": 40},
-    {"entity": "minecraft:zombie", "weight": 35},
-    {"entity": "minecraft:spider", "weight": 15},
-    {"entity": "minecraft:silverfish", "weight": 10}
+    {"entity": "quark:forgotten", "weight": 40},
+    {"entity": "minecraft:vex", "weight": 20},
+    {"entity": "friendsandfoes:illusioner", "weight": 16},
+    {"entity": "minecraft:drowned", "weight": 4, "hand": "exile_frontier:cast_key"}
   ],
   "dwellers": [
     {"entity": "minecraft:bat", "weight": 3},

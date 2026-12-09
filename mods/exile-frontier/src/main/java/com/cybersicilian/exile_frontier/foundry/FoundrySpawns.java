@@ -4,11 +4,9 @@ import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
@@ -21,8 +19,9 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * bounds, it tops the area up to a handful of guardians, deeper levels sending harder ones, and to a few dwellers,
  * the small life that makes it a lived-in place (DESIGN-CALLS § The Foundry, vibrant at every level).
  *
- * <p>Who comes is data: {@link FoundrySpawnTable}, by level. The shipped guardians are vanilla stand-ins until the
- * Foundry's own land (#56). Guardians carry the {@code exile_frontier.foundry} tag, dwellers
+ * <p>Who comes is data: {@link FoundrySpawnTable}, by level. The guardians are chosen by verb from mobs the pack has
+ * (#56): upper halls a walker, a wall-phaser, a blinking caster and a key carrier with a Cast Key in hand; deep halls
+ * armoured dead and casters. Guardians carry the {@code exile_frontier.foundry} tag, dwellers
  * {@code exile_frontier.foundry_dweller}.
  */
 public final class FoundrySpawns {
@@ -54,7 +53,8 @@ public final class FoundrySpawns {
                     || at.getY() > town.foundryTop() || at.getY() < town.foundryBottom()) {
                 continue;
             }
-            int near = level.getEntitiesOfClass(Monster.class, player.getBoundingBox().inflate(32.0),
+            // Any Mob: Iron's casters are pathfinders, and the tag already picks out the guardians.
+            int near = level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(32.0),
                     m -> m.getTags().contains(TAG)).size();
             if (near < CAP) {
                 trySpawn(level, player, at, town, false);
@@ -81,14 +81,15 @@ public final class FoundrySpawns {
                 continue;
             }
             String depth = deep ? FoundrySpawnTable.DEEP : FoundrySpawnTable.UPPER;
-            EntityType<?> type = dweller ? FoundrySpawnTable.dweller(depth, level.random)
+            FoundrySpawnTable.Entry entry = dweller ? FoundrySpawnTable.dweller(depth, level.random)
                     : FoundrySpawnTable.pick(depth, level.random);
-            if (type == null) {
+            if (entry == null) {
                 return;
             }
-            Entity mob = type.spawn(level, p, MobSpawnType.STRUCTURE);
+            Entity mob = entry.type().spawn(level, p, MobSpawnType.STRUCTURE);
             if (mob != null) {
                 mob.addTag(dweller ? DWELLER_TAG : TAG);
+                entry.arm(mob);
             }
             return;
         }

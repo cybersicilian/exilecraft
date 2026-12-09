@@ -11302,3 +11302,9 @@ Agent defaults (rule 10), rows in `exile_core/exile/act_xp/niche.json`:
 1. **Two mutations to start, both grains the design names for genetics:** wheat beside millet, hot and dry, gives sorghum; wheat beside rye, cold, gives quinoa; each 10% a harvest with the bad-luck floor (by the tenth). Sorghum and quinoa stay Act 3 wild-garden crops; the cross is a second road for a farmer who brings Act 1 grains into a hot, dry or cold place (or a glass room set that way), not a way around the act.
 2. **Conditions are climate band and soil only.** Resonance is left out until a crop reads it; a condition the game can't read is simply unmet.
 3. **Tries count per field (the chunk) and per mutation,** not per player, so a shared farm shares its luck; a hit sets the count back to zero. One mutant seed a harvest at most, carrying the parents' offspring genes.
+
+## The Foundry's guardians by verb (2026-12-09, agent defaults, #56)
+
+1. **The rosters are pack mobs chosen by verb, not the five named guardians.** Upper halls: Quark's forgotten walks, the vex phases through walls, Friends&Foes' illusioner blinks and casts, a drowned carries a Cast Key. Deep halls: Ender Zoology's fallen knight and Goety's haunted armor in plate, Iron's necromancer and pyromancer casting, and the same key carrier. The Slag Thrall and the rest stay in #56 until they have art; each would replace the pack mob that holds its verb.
+2. **The key carrier is 1 guardian in 20, and its key always drops.** It holds the Cast Key in plain sight, so the player knows which one to chase. Tune the weight in `foundry_spawns/*.json` if vaults open too easily.
+3. **No harder roster after the Second Starfall yet.** The world doesn't record that event; `deep_act8` waits on #1198.

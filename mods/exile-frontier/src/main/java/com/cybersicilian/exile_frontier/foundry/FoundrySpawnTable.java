@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -18,7 +19,11 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -26,17 +31,35 @@ import org.jetbrains.annotations.Nullable;
  * the weighted hostiles that keep its halls dangerous, and {@code dwellers}, the small life that lives in them (bats,
  * roaches, salamanders); either list may be left out. Files for the same level from several packs add up. The levels
  * the Foundry asks for are {@link #UPPER} (the Archive down to the Keeper) and {@link #DEEP} (the Keeper's level and
- * the labyrinth under it).
+ * the labyrinth under it). An entry may name a {@code hand} item the mob carries and always drops.
  */
 public final class FoundrySpawnTable extends SimpleJsonResourceReloadListener {
     public static final String UPPER = "upper";
     public static final String DEEP = "deep";
 
-    record Entry(ResourceLocation entity, int weight) {
+    /**
+     * One roster line. {@code hand} is an item the mob carries in its main hand, in plain sight, and always drops: the
+     * Foundry's key carriers hold a Cast Key (#56).
+     */
+    record Entry(ResourceLocation entity, int weight, Optional<ResourceLocation> hand) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("entity").forGetter(Entry::entity),
-                ExtraCodecs.POSITIVE_INT.optionalFieldOf("weight", 1).forGetter(Entry::weight)
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("weight", 1).forGetter(Entry::weight),
+                ResourceLocation.CODEC.optionalFieldOf("hand").forGetter(Entry::hand)
         ).apply(i, Entry::new));
+
+        EntityType<?> type() {
+            return BuiltInRegistries.ENTITY_TYPE.get(entity);
+        }
+
+        /** Puts the entry's hand item in a freshly spawned mob's main hand, sure to drop. */
+        void arm(Entity spawned) {
+            if (hand.isEmpty() || !(spawned instanceof Mob mob) || !BuiltInRegistries.ITEM.containsKey(hand.get())) {
+                return;
+            }
+            mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(BuiltInRegistries.ITEM.get(hand.get())));
+            mob.setDropChance(EquipmentSlot.MAINHAND, 2.0F);   // above 1: always drops, undamaged
+        }
     }
 
     /** One file: its guardians and its dwellers. */
@@ -84,18 +107,18 @@ public final class FoundrySpawnTable extends SimpleJsonResourceReloadListener {
 
     /** A weighted pick from a level's guardians, or null if the level has none. */
     @Nullable
-    static EntityType<?> pick(String level, RandomSource random) {
+    static Entry pick(String level, RandomSource random) {
         return weighted(levels.getOrDefault(level, List.of()), random);
     }
 
     /** A weighted pick from a level's dwellers, or null if the level has none. */
     @Nullable
-    static EntityType<?> dweller(String level, RandomSource random) {
+    static Entry dweller(String level, RandomSource random) {
         return weighted(dwellers.getOrDefault(level, List.of()), random);
     }
 
     @Nullable
-    private static EntityType<?> weighted(List<Entry> roster, RandomSource random) {
+    private static Entry weighted(List<Entry> roster, RandomSource random) {
         int total = 0;
         for (Entry e : roster) {
             total += e.weight();
@@ -107,7 +130,7 @@ public final class FoundrySpawnTable extends SimpleJsonResourceReloadListener {
         for (Entry e : roster) {
             roll -= e.weight();
             if (roll < 0) {
-                return BuiltInRegistries.ENTITY_TYPE.get(e.entity());
+                return e;
             }
         }
         return null;
