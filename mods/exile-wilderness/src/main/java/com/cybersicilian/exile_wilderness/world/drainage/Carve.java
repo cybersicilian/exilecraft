@@ -137,6 +137,7 @@ final class Carve {
             }
         }
         seal(level, cols, work, m);
+        stepDown(level, cols, work, m);
         lay(level, work, m);
         freeze(level, work, m);
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
@@ -327,6 +328,62 @@ final class Carve {
                 }
             }
         }
+    }
+
+    /**
+     * A lake beside lower planned water (another lake, or a stream's reach below it) gets a levee of local ground
+     * where the lower water leaves its side open, so its still water never stands as a bare wall over the lower one
+     * (#2218). {@link #seal} trusts a planned neighbour to hold water as high, which holds for a lake's own columns and
+     * its outlet but not for lower water. Both orders of carving are covered: this chunk's lake against open air in
+     * lower water's column, and this chunk's cut above lower water against a lake carved before it.
+     */
+    private static void stepDown(WorldGenLevel level, Channel.Columns cols, Work work, BlockPos.MutableBlockPos m) {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        BlockPos.MutableBlockPos n = new BlockPos.MutableBlockPos();
+        for (long p : work.water) {
+            int x = BlockPos.getX(p), y = BlockPos.getY(p), z = BlockPos.getZ(p);
+            if (work.headings.containsKey(p) || y > lakeTop(cols, x, z)) {
+                continue; // a stream steps down by Spill and fall; only a lake's still water is walled
+            }
+            for (Direction d : SIDES) {
+                n.set(x + d.getStepX(), y, z + d.getStepZ());
+                if (planned(cols, n.getX(), n.getZ()) && waterTop(cols, n.getX(), n.getZ()) < y
+                        && open(level.getBlockState(n))) {
+                    levee(level, m.set(n), at, 64);
+                }
+            }
+        }
+        for (LongOpenHashSet set : new LongOpenHashSet[] {work.open, work.buried}) {
+            for (long p : set) {
+                int x = BlockPos.getX(p), y = BlockPos.getY(p), z = BlockPos.getZ(p);
+                if (waterTop(cols, x, z) >= y || !open(level.getBlockState(m.set(x, y, z)))) {
+                    continue;
+                }
+                for (Direction d : SIDES) {
+                    int nx = x + d.getStepX(), nz = z + d.getStepZ();
+                    if (y <= lakeTop(cols, nx, nz) && level.getFluidState(n.set(nx, y, nz)).is(FluidTags.WATER)) {
+                        levee(level, m.set(x, y, z), at, 64);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    /** A planned lake's water top at a column, or below the world where none is planned. */
+    private static int lakeTop(Channel.Columns cols, int x, int z) {
+        int k = cols.index(x, z);
+        return k < 0 || cols.lake[k] == DrainagePlan.DRY ? Integer.MIN_VALUE : cols.lake[k];
+    }
+
+    /** The highest water the plan puts in a column (its lake or its stream), or below the world where none. */
+    private static int waterTop(Channel.Columns cols, int x, int z) {
+        int k = cols.index(x, z);
+        if (k < 0) {
+            return Integer.MIN_VALUE;
+        }
+        int lvl = cols.level[k] == DrainagePlan.DRY ? Integer.MIN_VALUE : cols.level[k];
+        return Math.max(lvl, lakeTop(cols, x, z));
     }
 
     /** Fills an open block beside water with the local ground, and up to deepest open blocks under it down to the ground. */

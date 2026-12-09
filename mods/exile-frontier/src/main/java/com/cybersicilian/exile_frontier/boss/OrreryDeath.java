@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
  * its gears jam and grind, the ring stuttering open and shut in jolts, each harder; it sags still in the air while its
  * planets fall out of orbit one by one and thud into the ground; at 2.5 s it drops, tipping onto its side, and crashes
  * at 3.75 s, its slabs torn off and thrown about the wreck; and then the storm breaks and the rain stops
- * ({@link Sky#clearStorms}). Server side, from its death beats.
+ * over the wreck ({@link Sky#clearStorms}, where weather is local). Server side, from its death beats.
  */
 final class OrreryDeath {
     /** The Orrery's own particles (boss_particles/gale_orrery.json). */
@@ -84,7 +84,11 @@ final class OrreryDeath {
         level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 3.0F, 0.7F);
     }
 
-    /** The storm breaks: a last roll of thunder, the clouds of its glass blown up and away, and the rain stops. */
+    /**
+     * The storm breaks: a last roll of thunder, the clouds of its glass blown up and away, and the rain stops over the
+     * wreck. Only where weather is local (Weather2, a level's own): vanilla's one storm covers the whole world, and its
+     * death is no reason to stop everyone's rain, so there the storm only breaks in its clouds and thunder (#2167).
+     */
     private void breakStorm(ServerLevel level) {
         Vec3 at = orrery.position().add(0.0, 1.0, 0.0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 6.0F, 0.5F);
@@ -92,7 +96,7 @@ final class OrreryDeath {
             double a = i * Mth.TWO_PI / 16;
             level.sendParticles(FX.get("stormcloud"), at.x, at.y, at.z, 0, Math.cos(a) * 0.4, 0.5, Math.sin(a) * 0.4, 0.6);
         }
-        Sky.clearStorms(level, orrery.blockPosition());
+        if (Sky.local(level)) Sky.clearStorms(level, orrery.blockPosition());
     }
 
     /** Its end: what is left of the wreck goes, in a last spill of filings. */

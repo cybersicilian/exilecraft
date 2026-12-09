@@ -232,7 +232,9 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             tree.over(s).ifPresent(over -> k.putString("over", over.id()));
             tree.group(s).ifPresent(g -> k.putString("group", g.name()));
             k.putInt("level", lvl);
-            k.putLong("xp", p.xp(s));
+            // at 99 the XP past it shows only with Overachiever's Show-Off (#2104)
+            k.putLong("xp", lvl >= XpCurve.MAX_LEVEL && !com.cybersicilian.exile_core.skills.Overachiever.showsOff(player)
+                    ? XpCurve.xpForLevel(lvl) : p.xp(s));
             k.putLong("from", XpCurve.xpForLevel(lvl));
             k.putLong("to", lvl >= XpCurve.MAX_LEVEL ? XpCurve.xpForLevel(lvl) : XpCurve.xpForLevel(lvl + 1));
             k.putInt("legendary", p.legendary(s));

@@ -9,7 +9,8 @@
 //! the day's value from the treasury, as far as it reaches. At the market hour they eat from the town's stores (meals
 //! first) and buy their own needs and wants from their purse, first come first served: needs along the demand curve
 //! and covered by the town when the purse is short (alms), wants only as far as the purse goes. At dawn food spoils,
-//! the land's staples come in, and each open road sends caravans, which arrive after the road's length at its pace.
+//! the land's staples come in, and each open road sends caravans, which arrive after the road's length at its pace,
+//! slowed by hard ground and winter (a frozen river or a snowed-in pass sends none).
 //! Pure and deterministic: [`advance`] runs whole slices, so the same world advanced in one call or many ends the same.
 
 use super::season;
@@ -219,6 +220,8 @@ pub struct Place {
 }
 
 /// A road as the clock sees it: the trade rules' road, its length in blocks and a caravan's pace in blocks a tick.
+/// `terrain` is how much longer its ground makes the way than the flat (1 on the flat, more over hills; the game
+/// reads it from the route's heights, #2206); `way` is how it carries, and `pass` marks a route over the snow line.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Route {
     pub road: Road,
@@ -226,11 +229,34 @@ pub struct Route {
     pub pace: f64,
     #[serde(default)]
     pub owed: [i64; 2],
+    #[serde(default = "flat")]
+    pub terrain: f64,
+    #[serde(default)]
+    pub way: season::Way,
+    #[serde(default)]
+    pub pass: bool,
+}
+
+fn flat() -> f64 {
+    1.0
 }
 
 impl Route {
+    /// Ticks from leaving to arriving out of winter: the length at the pace, longer over hard ground.
     pub fn travel(&self) -> i64 {
-        (self.length.max(0.0) / self.pace.max(1e-6)).ceil() as i64
+        self.travel_at(1.0)
+    }
+
+    /// Ticks from leaving to arriving between two towns in their seasons, or none while the way is shut (N4): the
+    /// slower of the two ends' winters sets the pace.
+    pub fn travel_between(&self, a: &Town, b: &Town) -> Option<i64> {
+        let at = |t: &Town| season::road_pace(self.way, self.pass, season::season_of(t.month), t.swing);
+        Some(self.travel_at(at(a)?.min(at(b)?)))
+    }
+
+    fn travel_at(&self, slow: f64) -> i64 {
+        let ground = if self.way.over_ground() { self.terrain.max(1.0) } else { 1.0 };
+        (self.length.max(0.0) * ground / (self.pace * slow).max(1e-6)).ceil() as i64
     }
 }
 
@@ -343,11 +369,14 @@ fn dawn(w: &mut World, t: i64, r: &mut Report) {
         if !road.open || a == b {
             continue;
         }
+        let Some(travel) = w.routes[ri].travel_between(&w.places[a].town, &w.places[b].town) else {
+            continue; // snowed in or frozen: the towns live on their stores
+        };
         let mut towns = [w.places[a].town.clone(), w.places[b].town.clone()];
         let sent = dispatch(&mut towns, 0, 1, &road, &goods, &mut w.routes[ri].owed);
         let [ta, tb] = towns;
         (w.places[a].town, w.places[b].town) = (ta, tb);
-        let arrives = t + w.routes[ri].travel();
+        let arrives = t + travel;
         for (s, cargo) in sent {
             r.tolls += s.toll;
             let c = Caravan { from: s.from, to: s.to, good: s.good, cargo, paid: s.paid, toll: s.toll, left: t, arrives };

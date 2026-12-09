@@ -91,12 +91,13 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         var town = TownShop.townOf(server, merchant.getUUID()).orElse(null);
         if (commodity == null || town == null) return InteractionResult.SUCCESS;
         double factor = factor(town, merchant, player);
-        long price = Math.max(1, Math.round(town.settlement.market.price(commodity, town.settlement.target(commodity)) * factor));
+        boolean exact = com.cybersicilian.exile_core.skills.Precision.exactChange(player);   // Exact Change (#2141)
+        long price = Market.charged(town.settlement.market.price(commodity, town.settlement.target(commodity)) * factor, exact);
         quote(merchant, player, pos, commodity, price, (int) town.settlement.market.stock(commodity.id()));
         BlockState pile = level.getBlockState(pos.above());
         if (!(pile.getBlock() instanceof CoinPileBlock coins)) return InteractionResult.SUCCESS;
         long offered = (long) pile.getValue(CoinPileBlock.COINS) * coins.kind.value;
-        Market.Trade trade = town.settlement.market.buyFromTown(commodity, 1, town.settlement.target(commodity), factor, offered);
+        Market.Trade trade = town.settlement.market.buyFromTown(commodity, 1, town.settlement.target(commodity), factor, offered, exact);
         if (trade.units() == 0) {
             // sold out, or too few beads on the counter: the bead it wants more of shows over the pile (#2549)
             if (town.settlement.market.stock(commodity.id()) < 1) return no(player, pos, Why.EMPTY);
@@ -138,7 +139,8 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         // a good above the town's tier: this place doesn't trade in it yet (#2549)
         if (commodity.get().minTier().ordinal() > town.settlement.tier.ordinal()) return itemNo(player, pos, Why.PLACE);
         Market.Trade trade = town.settlement.market.sellToTown(commodity.get(), stack.getCount(),
-                town.settlement.target(commodity.get()), factor(town, merchant, player));
+                town.settlement.target(commodity.get()), factor(town, merchant, player),
+                com.cybersicilian.exile_core.skills.Precision.exactChange(player));   // Exact Change (#2141)
         if (trade.units() == 0) return itemNo(player, pos, Why.EMPTY);   // the town's purse can't pay for one
         stack.shrink(trade.units());
         change(level, pos, trade.coins());

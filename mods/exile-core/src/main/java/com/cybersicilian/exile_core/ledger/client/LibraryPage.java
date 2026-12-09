@@ -25,6 +25,7 @@ final class LibraryPage {
         KINDS.put("letter", Items.PAPER);
         KINDS.put("field_notes", Items.WRITABLE_BOOK);
         KINDS.put("treatise", Items.ENCHANTED_BOOK);
+        KINDS.put("written", Items.WRITTEN_BOOK);   // books kept by Reading's Photographic Memory (#2140)
     }
 
     private String selected;

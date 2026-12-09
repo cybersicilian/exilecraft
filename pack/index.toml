@@ -97,10 +97,6 @@ file = "config/apotheosis/apotheosis.cfg"
 hash = "5108926f12383eda9a1bfb05af62e0413e5531712be22187f92daf1d7e7816ba"
 
 [[files]]
-file = "config/apothic_spawners.cfg"
-hash = "89c7d8a0931ba344eefb4f464d2910bcf79e8a13cdc1323cb96d649b28076687"
-
-[[files]]
 file = "config/appleskin-client.toml"
 hash = "74460eed2dc33a2eebad8f8ac2ffbe6996bdcffe356348a4f60cc59ef8eaef6d"
 
@@ -306,11 +302,11 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "fca80cad95da71f26aa650bba07c4a20eff45c49a1cb913254f4156d9b5eb12a"
+hash = "f0e7bc139d6afc568692f5947c2054d2dd89fe8f854ec5273ec270713ddc3cb7"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "c402465b389607f17ecd45b44d5aef66a3750cef2d1c435189aaf81b667715b8"
+hash = "34672d78e03cd11c7093dd6a7660bafadbb578de2ac8cde33aa834b61ee2254c"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -443,6 +439,10 @@ hash = "6337667adf742191a1a8f4d8f97351eaf8fc30c710e650f46273fdac408360af"
 [[files]]
 file = "config/firstaid-server.toml"
 hash = "7040c4de8fd7a143f338247721a0a598a0fc04224c8d11ab1e769f4eb52398fe"
+
+[[files]]
+file = "config/fml.toml"
+hash = "a632e524fd286dfb55a45bd7a98b6368b513ab3578a0dbaee43e46a25b1581a2"
 
 [[files]]
 file = "config/ftbultimine-server.snbt"
@@ -686,7 +686,7 @@ hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
 
 [[files]]
 file = "config/via_romana.json"
-hash = "aa1f630c8b968d95dd256aaa164c837b4b6252dad68c0053e28f245ba63149a0"
+hash = "c09af36ec7378a0eed9627fb43be7e1276cfbb747312303d807ca020d30152c3"
 
 [[files]]
 file = "config/vinery-common.toml"
@@ -813,11 +813,6 @@ metafile = true
 [[files]]
 file = "mods/apothic-enchanting.pw.toml"
 hash = "0d3ca07f510b7674932be8e109f394ab23aa4cd1aee04020ea0d509a0d1dd619"
-metafile = true
-
-[[files]]
-file = "mods/apothic-spawners.pw.toml"
-hash = "e3cf8a1207e85580723e384bf59688be26b80373b49c1d64972528cdc0dcac6d"
 metafile = true
 
 [[files]]
@@ -2748,3 +2743,77 @@ metafile = true
 [[files]]
 file = "shaderpacks/ExileLantern.zip"
 hash = "d60061d602083bc60581dd0323e5a20a436c5b7e8e892544394c1ceec0e3262d"
+
+[[files]]
+file = "config/DistantHorizons.toml"
+hash = "1493bfc64ea5a6204f76f8cb8b2715ca27a09e4e09b4a75f55c932d116d0d577"
+
+[[files]]
+file = "mods/burnt-basic.pw.toml"
+hash = "a8621a014d410e07a69a99e2a27570c0f48438cd7c6c5a0d666134f4fbea8b4f"
+metafile = true
+
+[[files]]
+file = "mods/confluence.pw.toml"
+hash = "92a386185d98a3425a02acf3cbc1740f4f38f53a06de3032d684071951970419"
+metafile = true
+
+[[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "891ba2b03af05a2d03a969edea12c3c868f177dc2deff8ea322dc0ce66345ae3"
+metafile = true
+
+[[files]]
+file = "mods/mielons-the-sift.pw.toml"
+hash = "1875a28f3eacac18546973d081e0ce0c0e6ce20cb81f75744916aa793ccd0d9e"
+metafile = true
+
+[[files]]
+file = "mods/punchy-fpa.pw.toml"
+hash = "0c6ddeecfb1073bef5dd81477f4162928e1a528511a8dc31f4d63d0a36b9a512"
+metafile = true
+
+[[files]]
+file = "mods/punchymoves.pw.toml"
+hash = "ef25cc966ce6a0a94be0554f88f0b0a29f8922903bc44503174aed613a41739f"
+metafile = true
+
+[[files]]
+file = "mods/seamless-ores.pw.toml"
+hash = "cfe211a9864dd5009274fc97bb38a06720f8de25183066a385b49e4f0aa41b67"
+metafile = true
+
+[[files]]
+file = "mods/vampirism.pw.toml"
+hash = "2561e6b42014863c3576a63022977b2a1de408f98ee6ec1c7bf9ab11321430fa"
+metafile = true
+
+[[files]]
+file = "mods/werewolves.pw.toml"
+hash = "e60cb37ec5b9d07ec09e2963d57cc7b50627968456fdbf0fc4cd5ec3cf72712b"
+metafile = true
+
+[[files]]
+file = "mods/the-roads-more-travelled.pw.toml"
+hash = "f65b4e90302b592586700eb2b2aa23026f1a785b22f1835b1457593f2d020a4f"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fluid-foolish.pw.toml"
+hash = "34310e2f6a23826bbfd594f157ba8dfa2d9b2baeb1c1e85bf1f959ad0f559b7b"
+metafile = true
+
+[[files]]
+file = "mods/electrodynamics.pw.toml"
+hash = "2453863dd789ca832b6c13cfb72d06a78acf90aafc72a76868054a76f5bcaca4"
+metafile = true
+
+[[files]]
+file = "mods/nuclear-science.pw.toml"
+hash = "4e264c4458ca5fae86158d104ebc3cfe11b5d060b3babaf127cb34fcf4dc5cf3"
+metafile = true
+
+[[files]]
+file = "mods/voltaic.pw.toml"
+hash = "c53530f7b5d08bc99c2399898456bd254e92aa6f4f7cbedc8f287ebd821beb77"
+metafile = true

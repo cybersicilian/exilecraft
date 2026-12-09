@@ -7,7 +7,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Where a wound-up blow will land, marked on the ground for everyone while it winds up: the edge of what it hits, and
  * a second ring filling out from the spot that meets the edge as the blow lands, so a player reads both where to step
- * and how long they have. Server particles, so it shows whether or not the boss is on a player's screen.
+ * and how long they have. Server particles, so it shows whether or not the boss is on a player's screen, each on the
+ * ground under it ({@link GroundTell#surface}).
  *
  * @param at the spot, on the ground
  * @param radius how far from the spot the blow hits, in blocks
@@ -32,7 +33,7 @@ public record GroundMark(Vec3 at, double radius, ParticleOptions particle) imple
             double a = turn + i * Math.PI * 2.0 / points;
             double x = at.x + Math.cos(a) * r;
             double z = at.z + Math.sin(a) * r;
-            level.sendParticles(particle, x, at.y + 0.1, z, 1, 0.0, 0.0, 0.0, 0.0);
+            level.sendParticles(particle, x, GroundTell.surface(level, x, at.y, z) + 0.1, z, 1, 0.0, 0.0, 0.0, 0.0);
         }
     }
 }

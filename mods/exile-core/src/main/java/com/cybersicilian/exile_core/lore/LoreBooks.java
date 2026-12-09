@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.HolderLookup;
@@ -23,6 +24,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,6 +37,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -96,6 +99,14 @@ public final class LoreBooks {
             at.putInt("x", player.blockPosition().getX()); at.putInt("y", player.blockPosition().getY()); at.putInt("z", player.blockPosition().getZ());
             entries.put(id, at); return true;
         }
+        /** A written book, kept whole: its title, author and pages with where it was first read. */
+        boolean recordWritten(String id, ServerPlayer player, String title, String author, List<String> pages) {
+            if (!record(id, player)) return false;
+            CompoundTag at = entries.getCompound(id);
+            at.putString("title", title); at.putString("author", author);
+            ListTag text = new ListTag(); for (String page : pages) text.add(StringTag.valueOf(page)); at.put("text", text);
+            return true;
+        }
         @Override public CompoundTag serializeNBT(HolderLookup.Provider provider) { return entries.copy(); }
         @Override public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag) { entries = tag.copy(); }
     }
@@ -116,8 +127,34 @@ public final class LoreBooks {
         return true;
     }
 
+    /** Photographic Memory (Reading, #2140): a written book's library id starts so, then a hash of what it says. */
+    public static final String WRITTEN = "written/";
+
+    /** Photographic Memory: keeps a written book this player reads, so the Ledger's library can open it again. */
+    public static void remember(ServerPlayer player, WrittenBookContent book) {
+        String title = book.title().raw(), author = book.author();
+        List<String> pages = book.pages().stream().map(page -> page.raw().getString()).toList();
+        String id = WRITTEN + Integer.toHexString(Objects.hash(title, author, pages));
+        if (player.getData(LIBRARY).recordWritten(id, player, title, author, pages)) Ledger.noted(player);
+    }
+
+    /** A remembered written book reopened from the Ledger, while the reader still has Photographic Memory. */
+    private static boolean openWritten(ServerPlayer player, String id) {
+        Library library = player.getData(LIBRARY);
+        if (!library.has(id) || !com.cybersicilian.exile_core.skills.ExileSkills.has(player,
+                com.cybersicilian.exile_core.reading.ReadingPerks.PHOTOGRAPHIC_MEMORY)) return false;
+        CompoundTag e = library.entries.getCompound(id);
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.literal(e.getString("title"))); lines.add(Component.literal("by " + e.getString("author")));
+        ListTag text = e.getList("text", Tag.TAG_STRING);
+        for (int i = 0; i < text.size(); i++) lines.add(Component.literal(text.getString(i)));
+        Words.read(player, lines);
+        return true;
+    }
+
     /** Reopening is restricted to books this player has actually read. */
     public static boolean open(ServerPlayer player, String id) {
+        if (id.startsWith(WRITTEN)) return openWritten(player, id);
         ResourceLocation key = ResourceLocation.tryParse(id);
         Definition def = key == null ? null : DEFINITIONS.get(key);
         if (def == null || !player.getData(LIBRARY).has(key.toString())) return false;
@@ -140,6 +177,13 @@ public final class LoreBooks {
         ListTag result = new ListTag();
         Library library = player.getData(LIBRARY);
         for (String id : library.entries.getAllKeys()) {
+            if (id.startsWith(WRITTEN)) {   // a remembered written book: its own title and author, the pages left home
+                CompoundTag row = library.entries.getCompound(id).copy();
+                row.remove("text");
+                row.putString("id", id); row.putString("kind", "written");
+                result.add(row);
+                continue;
+            }
             ResourceLocation key = ResourceLocation.tryParse(id);
             Definition def = key == null ? null : DEFINITIONS.get(key);
             if (def == null) continue;

@@ -6,6 +6,7 @@ use crate::econ::seed::road_kind;
 use exile_sim_rules::econ::Kind;
 use exile_sim_rules::econ::life::{self, Caravan, Person, Phase, Place, Portion, Recipe, Report, Route, Step, Task};
 use exile_sim_rules::econ::price_multiplier;
+use exile_sim_rules::econ::season::Way;
 use exile_sim_rules::econ::steps::Act;
 use exile_sim_rules::econ::trade::{Good, Road, Town};
 use spacetimedb::{ReducerContext, Table};
@@ -72,6 +73,7 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
         Some(Route {
             road: Road { a, b, cargo_per_day: r.cargo_per_day, loss, open: r.carries, toll_permille: 0 },
             length: r.length, pace: if r.pace > 0.0 { r.pace } else { pace }, owed: [r.owed_ab, r.owed_ba],
+            terrain: r.terrain, way: Way::of(&r.kind, r.sea), pass: r.pass,
         })
     }).collect();
     let caravans = ctx.db.econ_caravan().world().filter(w.id).filter(|c| !c.arrived).filter_map(|c| Some(Caravan {

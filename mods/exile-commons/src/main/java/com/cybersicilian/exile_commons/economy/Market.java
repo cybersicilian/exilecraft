@@ -66,10 +66,15 @@ public final class Market implements Treasury {
      * treasury can't cover the next unit.
      */
     public Trade sellToTown(Commodity c, int units, double target, double factor) {
+        return sellToTown(c, units, target, factor, false);
+    }
+
+    /** As {@link #sellToTown(Commodity, int, double, double)}; {@code exact} (Precision's Exact Change) rounds each unit up. */
+    public Trade sellToTown(Commodity c, int units, double target, double factor, boolean exact) {
         int done = 0;
         long paid = 0;
         for (int i = 0; i < units; i++) {
-            long unit = Math.max(1, Math.round(price(c, target) / Math.max(0.01, factor)));
+            long unit = paid(price(c, target) / Math.max(0.01, factor), exact);
             if (unit > treasury) {
                 break;
             }
@@ -86,13 +91,18 @@ public final class Market implements Treasury {
      * limited by whole units in stock and the coins the player offers.
      */
     public Trade buyFromTown(Commodity c, int units, double target, double factor, long budget) {
+        return buyFromTown(c, units, target, factor, budget, false);
+    }
+
+    /** As {@link #buyFromTown(Commodity, int, double, double, long)}; {@code exact} rounds each unit down. */
+    public Trade buyFromTown(Commodity c, int units, double target, double factor, long budget, boolean exact) {
         int done = 0;
         long cost = 0;
         for (int i = 0; i < units; i++) {
             if (stock(c.id()) < 1) {
                 break;
             }
-            long unit = Math.max(1, Math.round(price(c, target) * factor));
+            long unit = charged(price(c, target) * factor, exact);
             if (cost + unit > budget) {
                 break;
             }
@@ -102,6 +112,19 @@ public final class Market implements Treasury {
         }
         treasury += cost;
         return new Trade(done, cost);
+    }
+
+    /**
+     * What the town pays the player for one unit worth {@code copper}: to the nearest copper, or rounded up for a
+     * customer with Exact Change (Precision), so the rounding never goes the merchant's way. Never under one copper.
+     */
+    public static long paid(double copper, boolean exact) {
+        return Math.max(1, exact ? (long) Math.ceil(copper) : Math.round(copper));
+    }
+
+    /** What the player is charged for one unit worth {@code copper}: to the nearest copper, or rounded down when exact. */
+    public static long charged(double copper, boolean exact) {
+        return Math.max(1, exact ? (long) Math.floor(copper) : Math.round(copper));
     }
 
     /** Units moved and coins (copper) that changed hands. */

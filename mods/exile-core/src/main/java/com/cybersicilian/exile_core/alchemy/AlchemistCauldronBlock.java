@@ -217,8 +217,8 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             if (salt == null && ing == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             msg = salt != null ? be.salt(sp, salt) : be.addIngredient(sp, ing, MortarItem.grind(stack));
             if (msg == null) {
-                // in it goes: the splash, and the chart moves
-                if (!player.getAbilities().instabuild) stack.shrink(1);
+                // in it goes: the splash, and the chart moves; Measure Twice (Precision) may spare it
+                if (!player.getAbilities().instabuild && !com.cybersicilian.exile_core.skills.Precision.spares(sp)) stack.shrink(1);
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
             }
         }
@@ -267,8 +267,11 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         if (!be.takeDrop(level.getGameTime())) return;
         Component msg = salt != null ? be.salt(player, salt) : be.addIngredient(player, ing, MortarItem.grind(stack));
         if (msg == null) {
+            ItemStack one = stack.copyWithCount(1);
             stack.shrink(1);
             item.setItem(stack);
+            // Measure Twice (Precision): a spared ingredient comes back to the hand that dropped it, not into the pot
+            if (com.cybersicilian.exile_core.skills.Precision.spares(player)) give(player, one);
             level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
         } else {
             react(player, pos, msg);

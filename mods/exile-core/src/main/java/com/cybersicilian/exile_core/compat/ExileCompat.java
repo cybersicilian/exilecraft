@@ -72,7 +72,10 @@ public final class ExileCompat {
             CuriosAccessories.init();
             CuriosPool.init();
             com.cybersicilian.exile_core.compat.curios.CuriosShield.init(modBus);
+            com.cybersicilian.exile_core.compat.curios.CuriosKit.init();   // kit swap at an armour stand, #2192
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(CuriosAccessoryGameTest.class));
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile_core.gear.KitSwapGameTest.class));
         }
         if (mods.isLoaded("mysticalagriculture")) {   // the crops register through MA's plugin scan (compat/mysticalagriculture)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->

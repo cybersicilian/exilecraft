@@ -7,7 +7,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Where a wound-up thrust will run, marked on the ground for everyone while it winds up: the lane's two edges from
  * {@code from} to {@code to}, and a bar across it that runs from the boss and meets the far end as the blow lands, so
- * a player reads both which way to step and how long they have. Server particles, drawn at {@code from}'s height.
+ * a player reads both which way to step and how long they have. Server particles, each on the ground under it near
+ * {@code from}'s height.
  *
  * @param from where the thrust starts, on the ground
  * @param to where it stops (short of a wall it would hit)
@@ -36,6 +37,7 @@ public record GroundLane(Vec3 from, Vec3 to, double halfWidth, ParticleOptions p
     }
 
     private void point(ServerLevel level, Vec3 offset) {
-        level.sendParticles(particle, from.x + offset.x, from.y + 0.1, from.z + offset.z, 1, 0.0, 0.0, 0.0, 0.0);
+        double x = from.x + offset.x, z = from.z + offset.z;
+        level.sendParticles(particle, x, GroundTell.surface(level, x, from.y, z) + 0.1, z, 1, 0.0, 0.0, 0.0, 0.0);
     }
 }

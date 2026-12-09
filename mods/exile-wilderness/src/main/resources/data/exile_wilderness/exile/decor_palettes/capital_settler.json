@@ -59,7 +59,7 @@
     "coffin": ["exile_legends:coffin", {"block": "minecraft:stone_brick_slab", "fallback": true}],
     "headstone": ["exile_legends:headstone", {"block": "minecraft:stone_brick_wall", "fallback": true}],
     "safe": ["decocraft:safe", {"block": "minecraft:chest", "fallback": true}],
-    "notice_board": ["supplementaries:notice_board", {"block": "minecraft:lectern", "fallback": true}],
+    "notice_board": ["exile_legends:notice_board", {"block": "minecraft:lectern", "fallback": true}],
     "instrument": ["dustydecorations:globe", {"block": "supplementaries:hourglass", "state": {"facing": "up"}}, {"block": "minecraft:cartography_table", "fallback": true}]
   }
 }

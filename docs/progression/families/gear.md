@@ -48,7 +48,7 @@ Data pack (`datapacks/exile-progression/data/`, 717 files):
   weapon attributes for 14 Tinkers weapons (`tconstruct/weapon_attributes/`).
 - **minecraft**: 61 vanilla gear recipes removed (every tool, weapon and armor, netherite smithing, bow, crossbow,
   shield and its decoration, mace, fishing rod, shears, flint and steel, arrow, spectral and tipped arrows, turtle shell).
-- **apotheosis / apothic_spawners**: vanilla-gear smithing upgrades and salvaging, potion charms, the book, every spawner
+- **apotheosis / apothic_spawners** (Apothic Spawners dropped 2026-12-08: structures place no spawners): vanilla-gear smithing upgrades and salvaging, potion charms, the book, every spawner
   rune and spawner modifier removed; 96 affix loot entries and 36 wanderer trades disabled (vanilla and Twilight gear,
   emerald trades); boss dungeon, rogue spawner and tome tower chests rewritten (no gear, diamonds or emeralds; coins,
   iron, gold, gem dust, rarity materials, books); the unstable spawner gives nothing.
@@ -64,7 +64,7 @@ Data pack (`datapacks/exile-progression/data/`, 717 files):
 
 Configs: `pack/config/tconstruct-common.toml` (no starting book, no gravel-to-flint, no cheap netherite, no trader ancient
 tools, no ingotless alloys), `pack/config/apotheosis/apotheosis.cfg` (manual world tiers off),
-`pack/config/apothic_spawners.cfg` (silk level -1), `pack/config/create-stuff-additions.toml` (its enchantments and drone
+`pack/config/create-stuff-additions.toml` (its enchantments and drone
 modules off), `pack/config/ftbultimine-server.snbt` (3 blocks until the Mining hook, tool required, no log stripping or
 crop harvesting), `pack/config/firstaid-server.toml` (#80: head not fatal, no sleep heal, max health unscaled and
 uncapped, injury debuffs off).

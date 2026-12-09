@@ -40,6 +40,12 @@ public final class Sky {
 
         /** Clears the storms over {@code pos} (a boss fight's end). */
         void clearStorms(ServerLevel level, BlockPos pos);
+
+        /**
+         * Whether its weather is local, so clearing the storms over a spot leaves the rest of the world's alone. Vanilla's
+         * is not: one storm covers the whole world, and clearing it clears the rain everywhere (#2167).
+         */
+        default boolean local() { return true; }
     }
 
     private static Source source = VanillaSky.INSTANCE;

@@ -1,7 +1,9 @@
 """Exercise deterministic capture, exact-input export, and locally seeded cache."""
 import hashlib
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -74,10 +76,44 @@ class EveryCompatCacheTest(unittest.TestCase):
         self.cli(*args, "--side", "client", expected=1)
 
     def test_capture_refuses_failure(self):
-        with (self.game / "logs/latest.log").open("ab") as log:
-            log.write(b"[Every Compat/]: Failed to generate palette\n")
-        self.cli("capture", self.game, self.out, "--side", "client", "--inputs", self.game, expected=1)
-        self.assertFalse(self.out.exists())
+        log = self.game / "logs/latest.log"
+        original = log.read_bytes()
+        for failure in (b"Failed to generate palette", b"Failed to get the extraMask texture @ everycomp:example"):
+            with self.subTest(failure=failure):
+                log.write_bytes(original + b"[Every Compat/]: " + failure + b"\n")
+                self.cli("capture", self.game, self.out, "--side", "client", "--inputs", self.game, expected=1)
+                self.assertFalse(self.out.exists())
+
+    def test_cold_receipt_keeps_release_bytes_after_config_expansion(self):
+        releases = self.work / "release"
+        config = "config/everycomp-client.toml"
+        datapack = "moonlight-global-datapacks/example/pack.mcmeta"
+        for root in (self.game, releases):
+            self.write(root / config, b"example = true\n")
+            self.write(root / datapack, b'{}')
+        shutil.rmtree(self.game / CACHE)
+        receipt = self.work / "cold.json"
+        options = ("--side", "client", "--inputs", releases)
+        self.cli("prepare", self.game, receipt, *options)
+        self.write(self.game / config, b"example = true\nextra_default = true\n")
+        self.write(self.game / ASSET, b'{"variants": {}}')
+        fingerprint = self.game / CACHE / "hash.txt"
+        self.write(fingerprint, b"0" * 64)
+        log = self.game / "logs/latest.log"
+        self.write(log, b"Generated runtime CLIENT_RESOURCES for pack everycomp:dynamic_resources\n")
+        command = ("capture", self.game, self.out, *options, "--receipt", receipt)
+        self.cli(*command)
+        with ZipFile(self.out) as archive:
+            manifest = json.loads(archive.read("exile-everycompat-snapshot.json"))
+        self.assertEqual(hashlib.sha256(b"example = true\n").hexdigest(), manifest["inputs"][config])
+        self.write(self.game / datapack, b'{"changed":true}')
+        self.assertIn(datapack, self.cli(*command, expected=1).stderr)
+        self.write(self.game / datapack, b'{}')
+        self.write(releases / config, b"example = false\n")
+        self.assertIn("receipt does not match", self.cli(*command, expected=1).stderr)
+        self.write(releases / config, b"example = true\n")
+        os.utime(fingerprint, (1, 1))
+        self.assertIn("outside the capture run", self.cli(*command, expected=1).stderr)
 
 
 if __name__ == "__main__":

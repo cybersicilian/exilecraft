@@ -104,7 +104,7 @@ same). One-shots are entity events from 70, on the action controller with transi
 | `two_hand` | event 74 | 30 + 10 | The lamp flashes twice, two booms draw back together |
 | `knot` | event 75 | 70 (P1) / 50 (P2) | Two booms locked at the crossing: they shudder, rams strain, hoses swell and bare |
 | `wrench` | event 76 | 16 | The knot tears apart with a shriek and the booms whip back |
-| `limp_bucket` / `_torch` / `_hook` / `_ball` | event 77 (+ the head) | 30, held | A head's hoses split; its boom drops and drags (one clip a head, since a clip can't choose its bones) |
+| `limp_bucket` / `_torch` / `_hook` / `_ball` | event 77 (+ the head) | 30, held | A head's hoses split; its boom drops and drags (one clip a head, since a clip can't choose its bones). The rear heads, hook and ball, sag only till what hangs from them rests between the rear legs, never onto a leg (#2160) |
 | `stand` | event 78 | 160 | The set piece (below) |
 | `ram` | event 79 | 30 + 8, then 22 rising | Phase two: the mast drives the helm down like a pile driver |
 | `stride` | synced speed | 50 cycle | Phase two: long steps on the telescoped legs |

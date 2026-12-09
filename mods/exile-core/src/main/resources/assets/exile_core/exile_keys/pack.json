@@ -35,6 +35,9 @@
     {"bindings": ["key.monsterexpansion.arborix_jump"],
      "priority": 7, "when": {"riding": ["monsterexpansion:*"]},
      "why": "X makes a ridden Arborix jump; on foot X dodges."},
+    {"bindings": ["key.dragon_change_view", "key.dragon_down", "key.dragon_fireAttack", "key.dragon_strike"],
+     "priority": 7, "when": {"riding": ["iceandfire:*"]},
+     "why": "Ice and Fire's riding keys apply only on its mounts: X descends, R breathes, G strikes, F7 swings the view. On foot X dodges, R is the spell wheel, G Curios and F7 the shader list."},
 
     {"bindings": ["ftbultimine.change_shape.next", "ftbultimine.change_shape.prev"],
      "priority": 6, "when": {"held": "key.ftbultimine"},

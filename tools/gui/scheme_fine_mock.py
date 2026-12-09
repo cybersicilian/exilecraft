@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
-from scheme_mock import ART, EMBER, H, INK, W, Canvas, background, rgba, sample_map  # noqa: E402
+from scheme_mock import ART, EMBER, H, INK, PAPER, W, Canvas, background, rgba, sample_map  # noqa: E402
 from mcfont import Font  # noqa: E402
 
 SCHEME = ART / "scheme"
@@ -158,8 +158,16 @@ def chart(cv, font, m, right, top, radius):
         cv.line(px, py, qx, qy, rgba(INK, 150), dash=2)
         px, py, gx, gy = qx, qy, gx + dx, gy + dy
     cv.circle(px, py, 2, rgba(INK, 150))
-    known.sort(key=lambda e: -math.hypot(m["nodes"][e[0]]["x"] - mx, m["nodes"][e[0]]["y"] - my))
+    # as SchemeOverlay.icons (#2109): nearest the bottle (the steered one first) get icons, the ones they'd hide dots
+    known.sort(key=lambda e: (e[0] != m["label"], math.hypot(m["nodes"][e[0]]["x"] - mx, m["nodes"][e[0]]["y"] - my)))
+    placed = []
     for (i, px, py) in known:
+        if all(max(abs(px - qx), abs(py - qy)) >= 13 for (_, qx, qy) in placed):
+            placed.append((i, px, py))
+        else:
+            cv.fill(px - 2, py - 2, px + 2, py + 2, rgba(PAPER))
+            cv.fill(px - 1, py - 1, px + 1, py + 1, rgba(INK))
+    for (i, px, py) in reversed(placed):
         cv.blit(icon(m["nodes"][i]["effect"]), px - 8, py - 8)
         if i == m["brewed"]:
             cv.blit(ART / "seal_small.png", px + 2, py + 2, 8)

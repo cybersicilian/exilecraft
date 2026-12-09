@@ -2,7 +2,6 @@ package com.cybersicilian.exile_legends.reeve;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
@@ -34,8 +33,8 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The reeve glue (Living world, idea 9): after Commons' daily step, the town picks its reeve and the reeve posts
- * and lapses asks; the Notice Board reads them and takes deliveries. Goods count toward an ask by the item tag
- * {@code exile_legends:commodity/<commodity>}.
+ * and lapses asks; the Notice Board stands them up as a world board ({@link NoticeBoard}) and takes deliveries. Goods
+ * count toward an ask by the item tag {@code exile_legends:commodity/<commodity>}.
  */
 public final class ReeveHooks implements TownEvents.Listener {
     public static final ReeveHooks INSTANCE = new ReeveHooks();
@@ -107,45 +106,6 @@ public final class ReeveHooks implements TownEvents.Listener {
         return out;
     }
 
-    /** Right-click on the board with nothing it wants: read the asks. */
-    public static void read(ServerLevel level, BlockPos pos, Player player) {
-        MinecraftServer server = level.getServer();
-        Optional<SettlementData.Town> town = SettlementData.get(server).townAt(level, pos);
-        if (!(player instanceof ServerPlayer sp)) return;
-        if (town.isEmpty()) {
-            Cue.no(sp, pos, Why.PLACE);
-            return;
-        }
-        Settlement s = town.get().settlement;
-        ReeveData data = ReeveData.get(server);
-        long today = Towns.day(server);
-        long shift = com.cybersicilian.exile_core.calendar.WorldCalendar.today(server) - today;
-        List<Component> page = new java.util.ArrayList<>();
-        // Relief first: a struck town posts it even without a reeve.
-        List<Ask> relief = data.relief(s.id);
-        if (!relief.isEmpty()) {
-            page.add(Component.translatable("exile_legends.relief.head", s.name));
-            for (Ask a : relief) page.add(Component.literal("- ").append(line(a, today, shift)));
-        }
-        // The watch's wanted notices, the town's own and its courts' warrants (docs/crime/realm.md): posted with or without a reeve.
-        page.addAll(com.cybersicilian.exile_commons.law.watch.WantedNotices.lines(level, s.id));
-        if (!ReeveRules.hasReeve(s)) {
-            if (page.isEmpty()) Cue.no(sp, pos, Why.EMPTY);
-            else Cue.read(sp, page);
-            return;
-        }
-        UUID reeve = data.reeve(s.id);
-        String reeveName = reeve == null ? "?" : FolkData.get(server).name(reeve);
-        List<Ask> open = data.ordinary(s.id);
-        if (open.isEmpty()) {
-            page.add(Component.translatable("exile_legends.reeve.bare", s.name, reeveName));
-        } else {
-            page.add(Component.translatable("exile_legends.reeve.head", s.name, reeveName));
-            for (Ask a : open) page.add(Component.literal("- ").append(line(a, today, shift)));
-        }
-        Cue.read(sp, page);
-    }
-
     /** Right-click on the board holding goods: they go toward the first open ask they count for. False if none. */
     public static boolean deliver(ServerLevel level, BlockPos pos, Player player, ItemStack stack) {
         MinecraftServer server = level.getServer();
@@ -156,9 +116,18 @@ public final class ReeveHooks implements TownEvents.Listener {
         // Relief first: a town that has just been struck needs it more than its everyday asks.
         Ask ask = data.relief(s.id).stream().filter(a -> stack.is(tag(a.commodity))).findFirst()
                 .or(() -> data.ordinary(s.id).stream().filter(a -> stack.is(tag(a.commodity))).findFirst()).orElse(null);
-        if (ask == null) return false;
+        return ask != null && hand(level, pos, player, town.get(), ask, stack);
+    }
+
+    /** Goods from {@code stack} go toward {@code ask}, posted on the board at {@code pos}; false when none went in. */
+    static boolean hand(ServerLevel level, BlockPos pos, Player player, SettlementData.Town town, Ask ask, ItemStack stack) {
+        if (!stack.is(tag(ask.commodity))) return false;
+        MinecraftServer server = level.getServer();
+        Settlement s = town.settlement;
+        ReeveData data = ReeveData.get(server);
         int took = ReeveRules.deliver(ask, stack.getCount());
         if (took <= 0) return false;
+        ItemStack shown = stack.copyWithCount(1);
         ask.givers.merge(Characters.id(player), took, Integer::sum);   // thanked by character (ReliefHooks#closed)
         if (!player.getAbilities().instabuild) stack.shrink(took);
         s.market.addStock(ask.commodity, took);
@@ -168,13 +137,13 @@ public final class ReeveHooks implements TownEvents.Listener {
         Cue.took(level, pos);
         if (!ask.met()) {
             if (player instanceof ServerPlayer sp) Cue.glance(sp, pos, Cue.Gauge.FILL,
-                    ask.delivered / (double) Math.max(1, ask.amount), stack.copyWithCount(1));
+                    ask.delivered / (double) Math.max(1, ask.amount), shown);
             return true;
         }
         data.asks.remove(ask);
         data.met.add(ask.objective());
         if (ask.isRelief()) {
-            com.cybersicilian.exile_legends.relief.ReliefHooks.closed(server, town.get(), ask, true);
+            com.cybersicilian.exile_legends.relief.ReliefHooks.closed(server, town, ask, true);
             Cue.done(level, pos);
             if (player instanceof ServerPlayer sp) Cue.read(sp, List.of(Component.translatable("exile_legends.relief.met", s.name)));
             return true;
@@ -184,7 +153,7 @@ public final class ReeveHooks implements TownEvents.Listener {
         FolkData folk = FolkData.get(server);
         for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("ask_met", 4, day, 6, Characters.id(player), what), day);
         folk.setDirty();
-        Towns.chronicle(server, town.get(), "ask_met",
+        Towns.chronicle(server, town, "ask_met",
                 Map.of("who", Characters.name(player), "town", s.name, "what", what),
                 List.of(player.getUUID()), false);
         Cue.done(level, pos);

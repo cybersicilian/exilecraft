@@ -123,10 +123,14 @@ def hook_cast(t):
 
 
 def ball_swing(t):
+    """The ball drawn back, then swung round the rear on its boom alone (the slew stays, so the other heads keep
+    clear of the legs), the boom raised and reached out as it winds, so the ball crosses the rear outriggers above and
+    outside their knees (#2160) and comes home past them before it sinks to rest."""
     wind, swing = ramp(t, 0.05, 1.05), ramp(t, 1.1, 1.45) ** 1.3
-    b = boom("ball", 18 * wind - 22 * swing, -10 * wind - 34 * swing, 70 * wind - 150 * swing + 80 * ramp(t, 1.5, 1.75))
-    return layer(b, lamp(-30 * wind + 50 * swing, -8, 1 + 0.4 * blip(t, 0.2, 0.06)),
-                 {"slew": turn(0, 18 * wind - 36 * swing)})
+    high = ramp(t, 0.4, 1.1) * (1 - ramp(t, 1.6, 1.75))
+    b = boom("ball", 18 * wind - 22 * swing + 15 * high, -10 * wind - 34 * swing - 30 * high,
+             35 * ramp(t, 0.05, 0.65) - 155 * swing + 120 * ramp(t, 1.5, 1.68))
+    return layer(b, lamp(-30 * wind + 50 * swing, -8, 1 + 0.4 * blip(t, 0.2, 0.06)))
 
 
 def two_hand(t):
@@ -160,11 +164,22 @@ def wrench(t):
     return layer(out, boom("bucket", 30 * whip, 0, -50 * whip), boom("torch", 30 * whip, 0, 50 * whip), jaws(0.6 * u))
 
 
+# head: how far its boom sags (down at the shoulder, unfolded at the elbow, swung) when its hoses split. The rear
+# heads, ball and hook, sag only till what hangs from them rests on the ground between the rear legs, and slowly, so
+# their chain and cable hang about plumb: dropped as far and fast as the front heads, they swung into a leg (#2160).
+SAG = {"ball": (20, 22, 22), "hook": (20, 0, -8)}
+# head: how far its boom swings in toward the rear's middle as the Foreman dies, before the hull keels over.
+KEEL = {"ball": 35}
+
+
 def limp(name: str):
+    lift, fold, yaw = SAG.get(name, (62, 55, 14))
+
     def pose(t):
-        drop = ramp(t, 0.1, 0.6) ** 2
+        drop = ramp(t, 0.1, 1.0) if name in SAG else ramp(t, 0.1, 0.6) ** 2
         drag = 3 * blip(t, 0.62, 0.06)
-        return layer(boom(name, -62 * drop - drag, -55 * drop, 14 * drop), lamp(0, 0, 1 + 0.5 * blip(t, 0.1, 0.05)))
+        return layer(boom(name, -lift * drop - drag, -fold * drop, yaw * drop),
+                     lamp(0, 0, 1 + 0.5 * blip(t, 0.1, 0.05)))
     return pose
 
 
@@ -235,6 +250,10 @@ def death(t):
     out = layer(out, {"chassis": turn(4 * topple, 0, -16 * topple), "root": turn(move=(0, -8 * topple, 0))})
     for k, name in enumerate(HEADS):
         d = ramp(t, 2.2 + 0.3 * k, 2.8 + 0.3 * k)
+        if name in KEEL:  # swung in between the rear legs before the hull keels over onto them, then sags (#2160)
+            lift, fold, _ = SAG[name]
+            out = layer(out, boom(name, -lift * d, -fold * d, KEEL[name] * ramp(t, 0.6, 1.6)))
+            continue
         out = layer(out, boom(name, -64 * d, -50 * d, 10 * d * (k - 1.5)))
     return layer(out, {"mast": turn(12 * ramp(t, 2.0, 3.2), 0, -20 * ramp(t, 2.0, 3.2))},
                  lamp(0, 30 * ramp(t, 3.0, 3.6), 1 - 0.95 * ramp(t, 5.2, 5.8)), flame(1 - 0.99 * ramp(t, 2.4, 2.6)))

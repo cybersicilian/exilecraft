@@ -39,5 +39,6 @@ Each piece of writing has a **clarity**, the share of its words you make out, ha
 - Core: `reading/Reading` (tells the client its level, pays for signs), `reading/client/LegibleText` (writes sign lines
   and book pages as read, cached per sign side), `mixin/reading/SignLegibleMixin` (signs and hanging signs),
   `mixin/reading/BookLegibleMixin` (a book opened from an item or a lectern).
-- Design rows: docs/progression/skills-niche-3.md § Reading. The Bookworm branch is drawn and waits for its verbs.
+- Design rows: docs/progression/skills-niche-3.md § Reading. The Bookworm branch acts (`reading/ReadingPerks`): Photographic Memory keeps a written book you read in the Ledger's
+  library, which opens it again without the book (#2140).
 - Other modded writing in the world (notice boards, display boards) can join by calling `LegibleText` the same way.
