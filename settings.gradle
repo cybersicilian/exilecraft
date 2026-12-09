@@ -40,6 +40,7 @@ mod('exile-genomics')     // Exile Genomics: the one genome for everything you b
 mod('manifold')           // Manifold, the factory simulation engine (Satiscraftory's engine, MIT), ported to 1.21.1 (#1140)
 mod('satiscraftory')      // Satiscraftory, factory content on Manifold (GPLv3), ported to 1.21.1 (#1141)
 mod('hbm-ntm')            // HBM's Nuclear Tech (LGPL-3.0-only), ported to 1.21.1 and trimmed: the fuel cycle first (#2492, #2523)
+mod('exile-earlywindow')  // the startup window: animated logo and bars while NeoForge loads; a service jar, not a mod (#2869)
 
 // The pack's pure game rules, plain Java with JUnit (`./gradlew :exile-rules:test`). Exile Core compiles these sources
 // into its own jar; Legends and Wilderness test against them.

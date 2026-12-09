@@ -441,6 +441,10 @@ file = "config/firstaid-server.toml"
 hash = "7040c4de8fd7a143f338247721a0a598a0fc04224c8d11ab1e769f4eb52398fe"
 
 [[files]]
+file = "config/fml.toml"
+hash = "a632e524fd286dfb55a45bd7a98b6368b513ab3578a0dbaee43e46a25b1581a2"
+
+[[files]]
 file = "config/ftbultimine-server.snbt"
 hash = "4e41c1380edfe4de306b1157b6cb34f68bb7bd74da4dc19fe252e5a1d56f7a6c"
 
