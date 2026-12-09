@@ -151,6 +151,7 @@ public final class ExileFood {
         game.register(new FoodEvents());
         game.register(new KeenNose());
         game.register(new TautLine());
+        game.register(new TableVerbs());   // the cuisine table effects (#2191)
         game.register(new Vessels());
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(KitchenRecipes.INSTANCE);

@@ -59,6 +59,8 @@ final class Draft {
     String name;
     /** The key of the home picked among the species' offered ones ({@code CharacterNet.HomeLine}); "" when none is offered. */
     String home = "";
+    /** One pattern only: the sleeper's first death is final (docs/characters.md § One-pattern sleepers). Off by default. */
+    boolean onePattern;
     /** The last rolled name: while the sheet still holds it, a new species or body rolls one to match. */
     private String lastRoll = "";
     /** The dialogue tags table the view carries. */
@@ -285,7 +287,7 @@ final class Draft {
 
     Sheet sheet() {
         return new Sheet(name, species.id(), background.id(), origin == null ? "" : origin.id(), List.copyOf(boons),
-                List.copyOf(flaws), look, clothes);
+                List.copyOf(flaws), look, clothes, onePattern);
     }
 
     /**

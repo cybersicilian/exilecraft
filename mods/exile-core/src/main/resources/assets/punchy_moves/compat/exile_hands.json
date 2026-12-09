@@ -1,0 +1,76 @@
+{
+  "format_version": 2,
+  "items": {
+    "tconstruct:pickaxe": {
+      "animations": {
+        "mining": "exile.hands.pick_mine"
+      }
+    },
+    "tconstruct:sledge_hammer": {
+      "animations": {
+        "mining": "exile.hands.pick_mine"
+      }
+    },
+    "tconstruct:vein_hammer": {
+      "animations": {
+        "mining": "exile.hands.pick_mine"
+      }
+    },
+    "tconstruct:pickadze": {
+      "animations": {
+        "mining": "exile.hands.pick_mine"
+      }
+    },
+    "tconstruct:war_pick": {
+      "animations": {
+        "mining": "exile.hands.pick_mine"
+      }
+    },
+    "tconstruct:hand_axe": {
+      "animations": {
+        "mining": "exile.hands.axe_fell"
+      }
+    },
+    "tconstruct:broad_axe": {
+      "animations": {
+        "mining": "exile.hands.axe_fell"
+      }
+    },
+    "tconstruct:minotaur_axe": {
+      "animations": {
+        "mining": "exile.hands.axe_fell"
+      }
+    },
+    "tconstruct:mattock": {
+      "animations": {
+        "mining": "exile.hands.shovel_dig"
+      }
+    },
+    "tconstruct:excavator": {
+      "animations": {
+        "mining": "exile.hands.shovel_dig"
+      }
+    },
+    "tconstruct:melting_pan": {
+      "animations": {
+        "mining": "exile.hands.shovel_dig"
+      }
+    },
+    "exile_core:flask": {
+      "static_when_using": true,
+      "animations": {
+        "drinking": {
+          "clip": "exile.hands.flask_swig"
+        }
+      }
+    },
+    "exile_core:draught": {
+      "static_when_using": true,
+      "animations": {
+        "drinking": {
+          "clip": "exile.hands.flask_swig"
+        }
+      }
+    }
+  }
+}

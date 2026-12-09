@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.economy;
 
+import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownShop;
@@ -22,7 +23,7 @@ import net.minecraft.world.item.Items;
  * Copying a town's prices onto paper (#2125): with a book and quill in hand at the town's market, a sheet of plain paper
  * from the pack becomes a {@link PriceSlip}: the town's name, today, and each good the town deals in at today's price
  * ({@link Market#price} at its {@code target}). Read on the Ledger's Plan page in another town. The market stall calls
- * it now; the market board (#2123) calls the same when it stands.
+ * it, and so does the market board (#2123, {@code world/MarketBoard}), which lists the same goods.
  */
 public final class PriceSlips {
     private PriceSlips() {}
@@ -49,11 +50,22 @@ public final class PriceSlips {
     /** Today's slip for {@code town}: each good its tier deals in that has an item, at today's price. */
     public static PriceSlip slip(ServerLevel level, SettlementData.Town town) {
         List<PriceSlip.Price> prices = new ArrayList<>();
-        DailyTick.goods.all().stream()
-                .filter(c -> c.minTier().ordinal() <= town.settlement.tier.ordinal())
-                .sorted(Comparator.comparing(Commodity::id))
-                .forEach(c -> TownShop.goods(c.id()).ifPresent(item -> prices.add(new PriceSlip.Price(item,
-                        town.settlement.market.price(c, town.settlement.target(c))))));
+        for (Commodity c : dealt(town.settlement)) {
+            TownShop.goods(c.id()).ifPresent(item -> prices.add(new PriceSlip.Price(item, now(town.settlement, c))));
+        }
         return new PriceSlip(town.settlement.name, FoodStacks.today(level), prices);
+    }
+
+    /** The goods {@code s} deals in at its tier and that have an item to show, by id: a slip's and the market board's. */
+    public static List<Commodity> dealt(Settlement s) {
+        return DailyTick.goods.all().stream()
+                .filter(c -> c.minTier().ordinal() <= s.tier.ordinal() && TownShop.goods(c.id()).isPresent())
+                .sorted(Comparator.comparing(Commodity::id))
+                .toList();
+    }
+
+    /** One good's price in {@code s} now, at its stock against what the town wants of it. */
+    public static long now(Settlement s, Commodity c) {
+        return s.market.price(c, s.target(c));
     }
 }

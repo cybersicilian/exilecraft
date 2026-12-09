@@ -350,7 +350,7 @@ hash = "a6235607beb343b96c1f72b646b867142964f09b18199ead0f7bd9a49b198cb6"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "676fd516f8f8f9d0f3067acb226d04b18a820b495b45c030e424a915fe2e5188"
+hash = "1da49c718973cc01947a9bad05111d7ba64830fa6839c901d4f0657b78b94ed4"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -442,7 +442,7 @@ hash = "7040c4de8fd7a143f338247721a0a598a0fc04224c8d11ab1e769f4eb52398fe"
 
 [[files]]
 file = "config/fml.toml"
-hash = "a632e524fd286dfb55a45bd7a98b6368b513ab3578a0dbaee43e46a25b1581a2"
+hash = "94898d6cefb129a5418f7825edbbee53ef9bb5dd3f75b0b0b2a9f4a9b7300fcb"
 
 [[files]]
 file = "config/ftbultimine-server.snbt"
@@ -2238,11 +2238,6 @@ metafile = true
 [[files]]
 file = "mods/noisium.pw.toml"
 hash = "b3e831b3e4d6ddbf23806b0fec6087eca264af1ebc04e747c89024972aaa8607"
-metafile = true
-
-[[files]]
-file = "mods/not-enough-animations.pw.toml"
-hash = "fd84fcf376910b659fdfbcc2401aa545400b0d7c65834eb2fe22bae3a3c921c2"
 metafile = true
 
 [[files]]

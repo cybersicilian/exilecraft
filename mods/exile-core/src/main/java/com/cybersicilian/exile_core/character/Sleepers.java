@@ -188,6 +188,34 @@ public final class Sleepers {
         CharacterNet.sendSlots(p);
     }
 
+    /**
+     * A one-pattern sleeper's death was final ({@link OnePattern}): it leaves the register for good (its grave and the
+     * Chronicle's line stay), and the respawned body is emptied to a newborn's and waits in the pod for a new sleeper.
+     */
+    static void patternLost(ServerPlayer p) {
+        UUID lost = Characters.id(p), made = UUID.randomUUID();
+        Roster roster = roster(p);
+        try {
+            SleeperSwap.newborn(p);
+        } catch (IOException e) {
+            ExileCore.LOGGER.error("Lost pattern {} of {} left its advancements: {}", lost, p.getGameProfile().getName(), e.getMessage());
+        }
+        roster.bury(lost);
+        SleeperStore.delete(p.getServer(), p.getUUID(), lost);
+        CharacterData d = p.getData(Characters.DATA);   // a fresh attachment: the newborn() emptied the old one
+        d.id = made;
+        d.created = false;
+        StarterKits.INSTANCE.give(p);
+        roster.put(Characters.summary(p, System.currentTimeMillis()));
+        roster.wake(made);
+        SleeperRegister.get(p.getServer()).setDirty();
+        AWAITING.add(p.getUUID());
+        p.syncData(Characters.DATA);
+        Characters.reapply(p);
+        CharacterNet.openCreation(p, true);
+        CharacterNet.sendSlots(p);
+    }
+
     /** Writes the sheet onto a newborn body: who it is, how it looks and dresses, its background's head start and kit, and its boons. */
     private static void fill(ServerPlayer p, Sheet sheet, UUID id) {
         CharacterData d = p.getData(Characters.DATA);
@@ -200,6 +228,8 @@ public final class Sleepers {
         d.dryTicks = 0;
         d.livesSpent = 0;
         d.turnings = 0;
+        d.onePattern = sheet.onePattern();
+        d.patternLost = false;
         d.look = sheet.look();
         Characters.reapply(p);   // the new species' verbs, so dress leaves out the places its body is bare in
         Wardrobe.dress(p, sheet.clothes());

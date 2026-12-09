@@ -97,8 +97,11 @@ public final class RaidLairs {
         return rl == null ? Optional.empty() : BuiltInRegistries.BLOCK.getOptional(rl);
     }
 
-    /** A small camp: a ring of trodden earth, a fire, two log seats and a hide lean-to. Only replaces air and plants. */
-    private static void camp(ServerLevel level, BlockPos at) {
+    /**
+     * A small camp: a ring of trodden earth, a fire, two log seats and a hide lean-to. Only replaces air and plants. Also
+     * an outrider's camp, once it is tailed home (#2185).
+     */
+    public static void camp(ServerLevel level, BlockPos at) {
         for (int dx = -3; dx <= 3; dx++) {
             for (int dz = -3; dz <= 3; dz++) {
                 if (dx * dx + dz * dz > 10) continue;

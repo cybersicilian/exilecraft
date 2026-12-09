@@ -112,6 +112,7 @@ public final class DailyTick {
         RoadWorks.tend(server, data);
         upkeep(server, data);
         economyDay(server, data, day);
+        com.cybersicilian.exile_commons.economy.PriceBook.post(server, data);   // the market boards' prices for today (#2123)
         data.setDirty();
     }
 
