@@ -20,6 +20,7 @@ import net.minecraft.nbt.LongArrayTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.phys.AABB;
 
 /**
  * Each town's alarm (#1922), saved with the dimension: its state, whether a herald's word stands, the rally flag, the
@@ -41,6 +42,8 @@ public final class AlarmBook extends SavedData {
         @Nullable Battles.Report last;
         /** Guard posts the commander set, in the order set (#1923). */
         final List<GuardPosts.Post> posts = new ArrayList<>();
+        /** Derived search bounds. Post and beat edits clear it in Posts.changed. */
+        @Nullable AABB postSpread;
         /** Who stands which post, as {@link Posts} last worked it out. Not saved: worked out again as guards are seen. */
         Map<Integer, UUID> held = Map.of();
 

@@ -109,28 +109,39 @@ public final class StockpileWatcher {
         StockpileData data = StockpileData.get(level);
         int cap = Math.max(1, data.cap(area));
         int w = area.maxX() - area.minX() + 1, d = area.maxZ() - area.minZ() + 1;
-        boolean[][] columns = new boolean[w * d][cap];
+        int columns = w * d;
+        BlockState[] sampled = new BlockState[cap * columns];
+        boolean[] occupied = new boolean[cap];
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < w * d; i++) {
+        int h = cap;
+        int highestStored = 0;
+        for (int i = 0; i < columns; i++) {
             int x = area.minX() + i % w, z = area.minZ() + i / w;
             for (int dy = 0; dy < cap; dy++) {
                 m.set(x, area.y() + dy, z);
                 if (!level.isLoaded(m)) return area;   // half-loaded: measure once it is all here
-                columns[i][dy] = StockpileService.occupied(level.getBlockState(m));
+                BlockState state = level.getBlockState(m);
+                sampled[i * cap + dy] = state;
+                occupied[dy] = StockpileService.occupied(state);
             }
+            h = Math.min(h, Stockpiles.clearance(occupied, cap));
+            highestStored = Math.max(highestStored, Stockpiles.storedRun(occupied));
         }
-        int h = Stockpiles.liveHeight(cap, columns);
+        h = Math.max(1, h);
         Stockpiles.Area now = area;
         if (h != area.height()) {
             now = area.withHeight(h);
             if (!data.replace(area, now)) return area;
-            if (h < area.height()) {
-                int left = Stockpiles.orphaned(columns, area.height(), h);
-                if (left > 0) creak(level, now);   // the piles above the new ceiling tumble off; the tally slate shows the new height
-            }
         }
 
-        Map<ResourceLocation, Long> counts = StockpileService.INSTANCE.stockpileContents(level, now);
+        Map<ResourceLocation, Long> counts;
+        if (Math.min(highestStored, area.height()) > h) {
+            creak(level, now);
+            // Playing the sound posts a synchronous NeoForge event. Keep the tally fresh after its listeners.
+            counts = StockpileService.INSTANCE.stockpileContents(level, now);
+        } else {
+            counts = sampledContents(level, now, sampled, cap, w);
+        }
         int used = 0;
         List<StickPostBlockEntity.TallyLine> lines = new ArrayList<>();
         for (Map.Entry<ResourceLocation, Long> c : counts.entrySet()) {
@@ -148,6 +159,24 @@ public final class StockpileWatcher {
             store.tally(used, now.capacity() * data.perCell(now));   // a storehouse's stockpile is owned by its controller
         }
         return now;
+    }
+
+    /** Counts only the live layers. Pile entities are read when their sampled block is tallied. */
+    private static Map<ResourceLocation, Long> sampledContents(ServerLevel level, Stockpiles.Area area,
+                                                               BlockState[] sampled, int cap, int width) {
+        Map<ResourceLocation, Long> counts = new HashMap<>();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int y = area.y(); y <= area.topY(); y++) {
+            for (int z = area.minZ(); z <= area.maxZ(); z++) {
+                for (int x = area.minX(); x <= area.maxX(); x++) {
+                    if (area.isStake(x, y, z)) continue;
+                    int column = (z - area.minZ()) * width + x - area.minX();
+                    StockpileService.countHeld(counts, level, pos.set(x, y, z),
+                            sampled[column * cap + y - area.y()]);
+                }
+            }
+        }
+        return counts;
     }
 
     private static void creak(ServerLevel level, Stockpiles.Area a) {

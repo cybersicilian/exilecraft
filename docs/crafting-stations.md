@@ -148,7 +148,13 @@ by hand already (Exile Tinkers). The ladder sets what each tier adds.
 | 3 | With a quench trough | 5 | Smithing 50 | n/a | Superior | a quench trough | Quench as a step; the grade cap rises |
 | 4 | Trip-hammer forge (multiblock) | 7 | Smithing 75 | n/a | Masterwork | a Create trip hammer, a blast-furnace feed | Rotation strikes for you |
 
-The ladder is `exile/station_ladders/smithy.json` (#2396): tiers 1-3 on the Anvil (`tconstruct:tinkers_anvil`, #2558), which reaches tier 2 and up only when its metal is steel-grade (the forge caps it by its metal when it asks, #2132; the forge's stone anvils are a tag of plain stone), tier 4 formed beside it, tier 3 with a quench trough beside it (`exile_core:workshop/smithy/quench`, a water cauldron for now), tier 4 with the trip-hammer forge formed beside it. A ladder tier written `"formed": "<multiblock>"` stands when that machine is formed touching the station (`StationTiers.formedBeside`, part kind `formed:<id>`); unformed, the station falls back a tier. The forge doesn't read the ladder yet (#2132).
+The ladder is `exile/station_ladders/smithy.json` (#2396): tiers 1-3 on the Anvil (`tconstruct:tinkers_anvil`, #2558), which reaches tier 2 and up only when its metal is steel-grade (the forge caps it by its metal; the forge's stone anvils are a tag of plain stone), tier 4 formed beside it, tier 3 with a quench trough beside it (`exile_core:workshop/smithy/quench`, a water cauldron for now), tier 4 with the trip-hammer forge formed beside it. A ladder tier written `"formed": "<multiblock>"` stands when that machine is formed touching the station (`StationTiers.formedBeside`, part kind `formed:<id>`); unformed, the station falls back a tier.
+
+The forge reads the ladder (#2132, Exile Tinkers `forge/SmithyTier`): a part comes off the Anvil no finer than the grade
+of the tier the smith works it at (Plain, Fine, Superior, Masterwork; no higher than their act allows) and the anvil's
+own cap. An Anvil softer than steel stays at tier 1 in any room, and the smithy panel reads it so. The stone anvils and
+the old Iron and Steel Anvil blocks are off the ladder and keep only their own cap. Not read yet: bellows at tier 2
+(no bellows block is tagged). Tested by `forge/SmithyTierGameTest`.
 
 ### Lab: Chemist's bench ([#2133](https://github.com/cybersicilian/exilecraft/issues/2133))
 
@@ -157,10 +163,16 @@ and the appliances an order of arrival.
 
 | Tier | Station | Act | Skill | Grade | Parts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Chemist's bench | 0 | Chemistry 0 | Plain | a leaching tub, a roasting hearth |
+| 1 | Chemist's bench | 0 | Chemistry 0 | Plain | none (its first recipes ask for a leaching tub or roasting hearth) |
 | 2 | Bench in its lab | 2 | Chemistry 20 | Fine | a retort and a cupel hearth, the workroom |
-| 3 | Vented lab | 4 | Chemistry 45 | Superior | a fume hood or chimney |
-| 4 | The full lab (multiblock) | 6 | Chemistry 70 | Masterwork | an electrolysis cell and glassware rack (ChemLib's by tag) |
+| 3 | Vented lab | 4 | Chemistry 45 | Superior | those and a fume hood or chimney (`workshop/vent`), the workroom |
+| 4 | The full lab (multiblock) | 6 | Chemistry 70 | Masterwork | those and an electrolysis cell, the workroom |
+
+Built: `exile/station_ladders/lab.json` (#2133), every tier the same Chemist's bench, the room around it the machine.
+A batch a player works is graded by the tier they work it at, one grade lower per 10 Chemistry levels short, and that
+grade is its chance of one more product (`workshop/Batch.grade`): Fine 10%, Superior 20%, Masterwork 30%, on top of
+Chemistry's recovery bonus. A townsperson's batch takes no share, as before. ChemLib has no glassware block, so the
+electrolysis cell alone is the full lab's part. Tested by `workshop/LabTierGameTest`.
 
 ### Apothecary: Alchemy bench ([#2134](https://github.com/cybersicilian/exilecraft/issues/2134))
 
@@ -214,7 +226,7 @@ doors) and none of its stations belong to another family. Tags under `exile_core
 | smithy | Smithy | the Anvil (any metal), the gunsmith's vise, the assembly bench |
 | textile | Textile room | the loom, Chipped's loom table |
 
-The joinery, kitchen, Arcana and smithy ladders read their workrooms; the others' tags are in place so a joinery shared with a kitchen
+The joinery, kitchen, Arcana, smithy and lab ladders read their workrooms; the others' tags are in place so a joinery shared with a kitchen
 already counts as not dedicated.
 
 ## Steps a player or an NPC drives

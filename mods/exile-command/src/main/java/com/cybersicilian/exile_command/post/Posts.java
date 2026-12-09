@@ -89,7 +89,9 @@ public final class Posts {
 
     private static boolean changed(ServerLevel level, AlarmBook book, UUID town) {
         book.setDirty();
-        assign(level, town, book.entry(town));
+        AlarmBook.Entry e = book.entry(town);
+        e.postSpread = null;
+        assign(level, town, e);
         Readout.changed(level, town);
         return true;
     }
@@ -118,7 +120,7 @@ public final class Posts {
     static void assign(ServerLevel level, UUID town, AlarmBook.Entry e) {
         Map<UUID, GuardPosts.Spot> guards = new HashMap<>();
         if (!e.posts.isEmpty()) {
-            for (PathfinderMob m : level.getEntitiesOfClass(PathfinderMob.class, spread(e.posts),
+            for (PathfinderMob m : level.getEntitiesOfClass(PathfinderMob.class, spread(e),
                     m -> m.isAlive() && Roles.role(m) == RoleKind.GUARD && !m.hasData(CommandRegistries.ORDER)
                             && Alarms.town(level, m).equals(town))) {
                 guards.put(m.getUUID(), spot(m.blockPosition()));
@@ -133,11 +135,13 @@ public final class Posts {
     }
 
     /** The box round every post and beat, {@link #REACH} wider. */
-    private static AABB spread(List<GuardPosts.Post> posts) {
+    static AABB spread(AlarmBook.Entry entry) {
+        if (entry.postSpread != null) return entry.postSpread;
         List<BlockPos> all = new ArrayList<>();
-        for (GuardPosts.Post p : posts) for (GuardPosts.Spot s : p.walk()) all.add(pos(s));
+        for (GuardPosts.Post p : entry.posts) for (GuardPosts.Spot s : p.walk()) all.add(pos(s));
         AABB box = new AABB(all.get(0));
         for (BlockPos p : all) box = box.minmax(new AABB(p));
-        return box.inflate(REACH, 16, REACH);
+        entry.postSpread = box.inflate(REACH, 16, REACH);
+        return entry.postSpread;
     }
 }

@@ -113,6 +113,8 @@ public enum CompatPatch {
      * ({@code moreculling.LazyCullShapesMixin}, #1047).
      */
     MORE_CULLING_LAZY_SHAPES("LazyCullShapesMixin", null, Mods.MORE_CULLING),
+    /** Cosy Critters skips the moth biome lookup during the existing daytime exclusion (#2870). */
+    COSY_CRITTERS_DAYTIME_MOTHS("DaytimeMothGateMixin", null, Mods.COSY_CRITTERS),
     /**
      * Seamless Loading Screen skips its leave screenshot when the world has no screenshot folder instead of crashing the
      * client on leaving the world ({@code seamless.LeaveScreenshotMixin}, #1319).
@@ -350,6 +352,7 @@ public enum CompatPatch {
         public static final String MYSTICAL_AGRICULTURE = "mysticalagriculture";
         public static final String QUARK = "quark";
         public static final String MORE_CULLING = "moreculling";
+        public static final String COSY_CRITTERS = "cosycritters";
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
         public static final String COSMONAUTICS = "rocketnautics";
         public static final String ARS_NOUVEAU = "ars_nouveau";

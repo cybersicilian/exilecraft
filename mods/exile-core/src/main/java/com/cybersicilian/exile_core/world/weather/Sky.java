@@ -137,7 +137,7 @@ public final class Sky {
      * else vanilla's flag.
      */
     public static boolean rainingNear(Level level, BlockPos pos) {
-        return local(level) ? source(level).precipitating(level, pos) : level.isRaining();
+        return source(level).precipitating(level, pos);
     }
 
     /** As {@link #rainingNear}, for {@code level.isThundering()}. */

@@ -71,6 +71,7 @@
     "benches.BenchModelsMixin",
     "weather2.LeafColorMixin",
     "moreculling.LazyCullShapesMixin",
+    "cosycritters.DaytimeMothGateMixin",
     "seamless.LeaveScreenshotMixin",
     "electricity.BlockTextureSamplerMixin",
     "electricity.BlockTextureSamplerAccess",
