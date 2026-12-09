@@ -186,7 +186,13 @@ public final class StorageRegistry {
         container.registerConfig(ModConfig.Type.COMMON, StorageConfig.SPEC, "exile_core-storage.toml");
 
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
-                .playToClient(InventoryRowsSync.TYPE, InventoryRowsSync.CODEC, (msg, ctx) -> ctx.enqueueWork(msg::apply)));
+                .playToClient(InventoryRowsSync.TYPE, InventoryRowsSync.CODEC, (msg, ctx) -> ctx.enqueueWork(msg::apply))
+                .playToClient(BoxTray.View.TYPE, BoxTray.View.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.storage.client.TrayBoard.accept(msg)))
+                .playToServer(BoxTray.Take.TYPE, BoxTray.Take.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> {
+                            if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sp) BoxTray.take(sp, msg);
+                        })));
         modBus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STORAGE_BOX_BE.get(), (be, side) -> new InvWrapper(be)));
         modBus.addListener(StorageRegistry::creativeTabs);

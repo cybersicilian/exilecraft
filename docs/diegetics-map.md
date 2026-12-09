@@ -95,7 +95,7 @@ Act is where the system first appears; skill is what its verbs train (`exile/ski
 | Stockpile and tally board | Plants stick posts, ropes them with cordage, stacks blocks; picks counts on the corner post's board | `stick_post`, `stockpile_pile`, `TallyBoard` | 0 | blocks-only storage | Built; client look #1737 | Core `storage/`; feedback.md:161 |
 | Recipe card rack | Stands from a bench side; picks a recipe, it is laid out from storage within 4 blocks (8-16 with a Drawers controller) | `CardRack` | 0 | recipe → laid-out cells | Built; look #1737, #1874 | feedback.md:136 |
 | Racks and shelves | Points and puts; empty hand takes | `weapon_rack`, `armour_rack`, bench shelves (six places) | 0-1 | — | Built (#1862); more tables #1863 | Core `GearRackBlock` |
-| Crates, baskets, hide sack | Opens it | `<wood>_crate`, `basket`, `hide_sack` | 0-1 | items-only storage | **Part:** chest screen "for now" (`StorageBoxBlock.java:35`); trays in #167 | Core `storage/StorageBoxBlock` |
+| Crates, baskets, hide sack | Empty hand stands its tray up (take a picture, sneak for the stack); use with something in hand puts it in | `<wood>_crate`, `basket`, `hide_sack`, `bound_chest` | 0-1 | items-only storage | Built (#167) | Core `storage/BoxTray`, `client/TrayBoard` |
 | Ammo stores | Refills worn ammo with an empty hand; turrets draw from neighbours | `arrow_rack`, `ammo_crate`, `munitions_rack` | 0-3 · Archery, Gunnery | → ammo | Built | ammo-and-turrets.md |
 | Storehouse | Rings the desk to recount | `storehouse_controller` | 2+ · Logistics | — | Built | Core `multiblock/storehouse/` |
 | Station work and Work Crates | Assigns a worker at the Command Post, chalks crates in/out, sets the lid sample | `work_crate` | 1 · worker's trade | crates ↔ station | Built (#687-#693) | station-work.md |
@@ -293,7 +293,6 @@ These systems feed nothing or are fed by nothing, which is where new links pay m
 | Wires, factory buildings | Pay no skill though Engineering says they train it | Skill hooks (new, § 5) |
 | Market stall, trade post, Town Ledger | Pay no skill though Trade says buying and selling train it | Skill hooks (new, § 5) |
 | Notice and census boards | Plain right-click reads beside a built WorldBoard | WorldBoard notice board (new, § 5) |
-| Crates and baskets | Chest screen in an otherwise menu-free Act 0 | In-world trays (#167) |
 | Shops | The one trade surface that is still a screen | Counters (#26), market board (#2123) |
 | Wearable dyes | Dye slots live in the inventory screen | A mirror or dresser (#240), the vat |
 
@@ -315,7 +314,7 @@ with this map.
 | Lab | Shard bath; glass batches; corrosion; soil chemistry | Arcana, kiln glass, field water, dyes | #1123, #984, #982, #979 |
 | Alchemy | Hand-made reagents for the stand-ins; keystone herbs everywhere; vertical moves in the brew | Lab, herbs | #1127, #1310, #1219 |
 | Arcana | Edit a wand's deck on the worktop; lectern, inkwell, moon phase | Lab ink | #1518, #2130 |
-| Storage | Trays for crates and baskets; shelves under more tables; the storehouse's Act 6 verb | Card rack reads trays | #167, #1863, #1589 |
+| Storage | Shelves under more tables; the storehouse's Act 6 verb | — | #1863, #1589 |
 | WorldBoard | Market board; notice board; plan-table cards | Town, Command Post | #2123, #2146, #1930 |
 | Process cards | The processes still without a card (forge, quench, blast furnace, charcoal pit, pot, keg, crime) | — | #1885 |
 | Field water | Ditch, olla, drip line, cistern, dew cairn, well; Hydrology pays | Kiln (olla), bronze, soil | #475, #2145 |
@@ -360,7 +359,7 @@ blocks). Ranked by value over cost.
 |---|---|---|---|---|---|
 | 1 | Skill hooks for unpaid hand verbs | High | S | Five built systems train nothing the skill files promise; one line each plus act rows | #2145 |
 | 2 | Lapidary wheel | High | M | The one hole in the gem chain: every gem counts as cut; joins specimens, vise, jewels | #683 |
-| 3 | Crate and basket trays | High | M | The last chest screen in Act 0; the card rack would read the tray | #167 |
+| 3 | ~~Crate and basket trays~~ | — | — | Built: `BoxTray` (#167); the card rack already reads boxes as item handlers | #167 |
 | 4 | Shop counters for townsfolk | High | M | The last trade screen; the market stall already does it by hand | #26 |
 | 5 | Process cards for the rest | High | S | Forge, quench, furnace, charcoal pit, pot, keg teach by words today | #1885 |
 | 6 | Irrigation hand verbs | High | M | Field water is a rule with no verb; joins kiln (olla), Hydrology | #475 |

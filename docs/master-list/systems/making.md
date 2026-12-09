@@ -250,7 +250,7 @@ stroke, stops after 120 a day; lessons 25 XP for 2 copper per teacher level; cra
 `CreateStoresGameTest`, `GearRackGameTest`, `AmmoStoreGameTest`, `PackAnimalGameTest`, `StorehouseGameTest` (9),
 `StorageRulesTest`. 8 blocks per cell; one cordage per 4 rope blocks; size by Construction 0 → 8 wide 2 high, 5 → 12/2,
 15 → 16/3, 30 → 24/3; each post takes 2 ropes. **Discrepancy:** `RULES/Stockpiles.java` L23-30 still holds the old
-staked sizes (5x5x2 to 11x11x4). Crates and baskets open a chest screen (#167); tally board look #1737; roping guide
+staked sizes (5x5x2 to 11x11x4). Crates and baskets stand a tray up over themselves, no chest screen (`BoxTray`, #167); tally board look #1737; roping guide
 5acbf062.
 
 ## 23. Automation mods

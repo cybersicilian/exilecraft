@@ -164,17 +164,31 @@ public final class WorkshopScanner {
 
     /**
      * Where ingredients come from: the worker's inventory first, then the <i>in</i> Work Crates touching the table
-     * ({@code table}, #1160), then the workshop's storage, then the parts pouches lying in any of those.
+     * ({@code table}, #1160), then the workshop's storage, then the stockpiles in the workshop's span, top layer first
+     * (a kitchen's pumpkins and melons, a lab's stone; the same stockpile reading as the stump's, #167), then the parts
+     * pouches lying in any of those.
      */
     public static List<IItemHandler> sources(Level level, Workshop.Layout workshop, @Nullable Player worker, @Nullable BlockPos table) {
         List<IItemHandler> out = new ArrayList<>();
         if (worker != null) out.add(new PlayerInvWrapper(worker.getInventory()));
         if (table != null && level instanceof ServerLevel sl) out.add(WorkCrates.supply(sl, table));
+        int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE;
+        int x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
         for (Map.Entry<Pos, Set<String>> e : workshop.blocks().entrySet()) {
-            if (!e.getValue().contains(STORAGE)) continue;
             Pos p = e.getKey();
+            x0 = Math.min(x0, p.x()); y0 = Math.min(y0, p.y()); z0 = Math.min(z0, p.z());
+            x1 = Math.max(x1, p.x()); y1 = Math.max(y1, p.y()); z1 = Math.max(z1, p.z());
+            if (!e.getValue().contains(STORAGE)) continue;
             IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, new BlockPos(p.x(), p.y(), p.z()), null);
             if (h != null) out.add(h);
+        }
+        if (table != null) {
+            x0 = Math.min(x0, table.getX()); y0 = Math.min(y0, table.getY()); z0 = Math.min(z0, table.getZ());
+            x1 = Math.max(x1, table.getX()); y1 = Math.max(y1, table.getY()); z1 = Math.max(z1, table.getZ());
+        }
+        if (x0 <= x1) {   // the workshop's span, a block wider each way so a stockpile against its wall counts
+            out.add(com.cybersicilian.exile_core.storage.StockpileCells.in(level,
+                    new BlockPos(x0 - 1, y0 - 1, z0 - 1), new BlockPos(x1 + 1, y1 + 1, z1 + 1)));
         }
         return com.cybersicilian.exile_core.storage.pouch.Pouches.withPouches(out);   // and the parts pouches in any of them
     }

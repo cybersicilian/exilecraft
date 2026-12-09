@@ -60,6 +60,7 @@
     "storage.ChestItemsOnlyMixin",
     "storage.BarrelItemsOnlyMixin",
     "storage.ShulkerBoxItemsOnlyMixin",
+    "storage.ContainerItemsOnlyMixin",
     "world.TrialSpawnerCountMixin",
     "world.TrialSpawnerSpentMixin",
     "CraftingMenuStationMixin",

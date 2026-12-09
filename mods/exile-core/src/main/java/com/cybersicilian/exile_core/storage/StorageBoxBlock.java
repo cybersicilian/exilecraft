@@ -13,10 +13,11 @@ import net.minecraft.tags.TagKey;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.BlockGetter;
@@ -32,8 +33,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Act 0 item storage (design bible: Storage): the woven basket (one row, 9 slots) and the wooden crate (two rows,
- * 18 slots; one per wood). Both hold only items you can't place. They open the plain chest screen for now; the
- * in-world tray the bible asks for comes with the surfaces framework. The hide sack (one row) is picked up with its
+ * 18 slots; one per wood). Both hold only items you can't place. No screen: an empty hand stands its tray up over it,
+ * and use with something in hand puts that in ({@link BoxTray}, #167). The hide sack (one row) is picked up with its
  * contents inside: the first container you can move full.
  */
 public class StorageBoxBlock extends BaseEntityBlock {
@@ -105,11 +106,21 @@ public class StorageBoxBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box) {
-            player.openMenu(box);
-            level.playSound(null, pos, crate() ? SoundEvents.BARREL_OPEN : SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS, 0.6f, 1f);
-        }
+        if (level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box && player instanceof ServerPlayer sp) BoxTray.open(sp, box);
         return InteractionResult.CONSUME;
+    }
+
+    /** Use with something in hand puts it in; what the box refuses (a placeable block) is used as usual, set down beside it. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hit) {
+        if (held.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box) || !BoxTray.takes(box, held)) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+        if (player instanceof ServerPlayer sp) BoxTray.put(sp, box, held);
+        return ItemInteractionResult.CONSUME;
     }
 
     @Override
