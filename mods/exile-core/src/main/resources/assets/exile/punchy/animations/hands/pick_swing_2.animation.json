@@ -1,7 +1,7 @@
 {
  "format_version": "1.8.0",
  "animations": {
-  "exile.hands.pick_swing_2": {
+  "exile_hands_pick_swing_2": {
    "animation_length": 0.55,
    "bones": {
     "right_arm": {

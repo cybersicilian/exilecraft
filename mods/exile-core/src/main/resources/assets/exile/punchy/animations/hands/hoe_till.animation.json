@@ -1,7 +1,7 @@
 {
  "format_version": "1.8.0",
  "animations": {
-  "exile.hands.hoe_till": {
+  "exile_hands_hoe_till": {
    "animation_length": 0.5,
    "bones": {
     "right_arm": {

@@ -1,7 +1,7 @@
 {
  "format_version": "1.8.0",
  "animations": {
-  "exile.hands.flask_raise": {
+  "exile_hands_flask_raise": {
    "animation_length": 0.25,
    "bones": {
     "right_arm": {

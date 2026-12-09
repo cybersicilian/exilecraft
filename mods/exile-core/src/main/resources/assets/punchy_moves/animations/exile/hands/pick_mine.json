@@ -1,7 +1,7 @@
 {
  "format_version": "1.8.0",
  "animations": {
-  "exile.hands.pick_mine": {
+  "exile_hands_pick_mine": {
    "animation_length": 0.55,
    "bones": {
     "right_arm": {

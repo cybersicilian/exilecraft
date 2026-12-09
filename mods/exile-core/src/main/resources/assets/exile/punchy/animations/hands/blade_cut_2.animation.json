@@ -1,7 +1,7 @@
 {
  "format_version": "1.8.0",
  "animations": {
-  "exile.hands.blade_cut_2": {
+  "exile_hands_blade_cut_2": {
    "animation_length": 0.45,
    "bones": {
     "right_arm": {
