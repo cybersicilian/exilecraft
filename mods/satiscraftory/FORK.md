@@ -117,11 +117,9 @@ Client side:
 
 ## Stubbed (TODO)
 
-- **Resource scanner pulse.** `ScanEffectRenderer` drew a full-screen pass with a 26.1 `RenderPipeline`, GPU
-  buffers and `shaders/core/scan_effect.fsh`; none of that exists in 1.21.1. The ping keeps its timing and the HUD
-  still lists results, but no pulse is drawn. To do: a `ShaderInstance` from `RegisterShadersEvent` (as Scannable's
-  own 1.21.1 branch does) with the uniforms set directly, and the `.fsh` rewritten for 1.21.1's GLSL 150 core
-  shaders. `ScanEffectPipeline` was removed.
+- **Resource scanner pulse** (#1224, written unbuilt): `ScanEffectShaders` registers a core `ShaderInstance`
+  (`shaders/core/scan_effect.{json,vsh,fsh}`, GLSL 150); `ScanEffectRenderer` copies the main depth into a private
+  target and draws a full-screen quad with the uniforms set directly. Not compiled or seen in a client yet.
 
 ## Known gaps (to check in a dev client)
 
