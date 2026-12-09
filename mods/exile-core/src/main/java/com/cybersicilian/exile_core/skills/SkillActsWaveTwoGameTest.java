@@ -3,8 +3,22 @@ package com.cybersicilian.exile_core.skills;
 import static com.cybersicilian.exile_core.skills.SkillsGameTest.gains;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile.rules.body.HitLocator;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.body.BodyInit;
+import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.body.Grime;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.event.NicheMods;
+import com.cybersicilian.exile_core.event.SkillActs;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
+import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.item.Item;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -26,7 +40,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The second wave of 30-skill XP sources (#915): milking, mounting a trophy (an Iron's heal on another player is in
+ * The second wave of 30-skill XP sources (#915): milking, mounting a trophy, field-dressing a kill (which also leaves
+ * you grimy, #910), dressing a wound, a song in a fight (an Iron's heal on another player is in
  * {@code compat.irons.WardingHealGameTest}); and a
  * machine driven 60 m (a minecart here, as a train or Offroad car would be) training Exploration and Engineering (#956).
  */
@@ -80,5 +95,65 @@ public final class SkillActsWaveTwoGameTest {
     @GameTest(template = "empty")
     public static void drivingAMachineTrainsEngineering(GameTestHelper helper) {
         gains(helper, "sk_engineer", Skill.ENGINEERING, 1, p -> drive(helper, p));
+    }
+
+    /** A knife kill is dressed where it falls: Hunting, and the hunter is grimy; a bare-handed kill leaves them clean. */
+    @GameTest(template = "empty")
+    public static void fieldDressingSoilsAndTrainsHunting(GameTestHelper helper) {
+        Cow dressed = helper.spawn(EntityType.COW, new BlockPos(1, 2, 1));
+        Cow plain = helper.spawn(EntityType.COW, new BlockPos(3, 2, 3));
+        dressed.setNoAi(true);
+        plain.setNoAi(true);
+        ServerPlayer hunter = MockPlayers.join(helper, "sk_dresser");
+        ServerPlayer brute = MockPlayers.join(helper, "sk_brute");
+        try {
+            long before = ExileXp.of(hunter).xp(Skill.HUNTING);
+            Optional<Item> knife = BuiltInRegistries.ITEM.getTag(HuntingPerks.KNIVES).flatMap(t -> t.stream().map(Holder::value).findFirst());
+            if (knife.isPresent()) {
+                hunter.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(knife.get()));
+                dressed.hurt(hunter.damageSources().playerAttack(hunter), 1000);
+            } else {
+                SkillActs.fieldDressed(hunter, dressed);   // no knife mod in this run: the dressing itself
+            }
+            plain.hurt(brute.damageSources().playerAttack(brute), 1000);
+            helper.assertTrue(Grime.grimy(hunter), "field-dressing a kill leaves the hunter grimy");
+            helper.assertFalse(Grime.grimy(brute), "a kill without a knife is not dressed: the killer stays clean");
+            helper.assertTrue(ExileXp.of(hunter).xp(Skill.HUNTING) > before, "field-dressing trains Hunting");
+            helper.succeed();
+        } finally {
+            MockPlayers.leave(hunter);
+            MockPlayers.leave(brute);
+        }
+    }
+
+    /** A bandage on a hurt arm trains Warding (with First Aid's part health; without it there is nothing to dress). */
+    @GameTest(template = "empty")
+    public static void dressingAWoundTrainsWarding(GameTestHelper helper) {
+        ServerPlayer p = MockPlayers.join(helper, "sk_medic");
+        try {
+            if (!ExileBody.present()) {
+                helper.succeed();
+                return;
+            }
+            ExileBody.hurt(p, BodyPart.LEFT_ARM, 2f, HitLocator.Kind.DIRECTIONAL);
+            long before = ExileXp.of(p).xp(Skill.WARDING);
+            ItemStack bandage = new ItemStack(BodyInit.BANDAGE.get());
+            bandage.getItem().finishUsingItem(bandage, helper.getLevel(), p);
+            helper.assertTrue(ExileXp.of(p).xp(Skill.WARDING) > before, "dressing your own wound trains Warding");
+            helper.succeed();
+        } finally {
+            MockPlayers.leave(p);
+        }
+    }
+
+    /** A song struck up with a hostile near and a fresh hurt from it is a fight song: Performance, not Musicianship. */
+    @GameTest(template = "empty")
+    public static void aSongInAFightTrainsPerformance(GameTestHelper helper) {
+        Zombie foe = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+        foe.setNoAi(true);
+        gains(helper, "sk_bard", Skill.PERFORMANCE, 1, p -> {
+            p.setLastHurtByMob(foe);
+            NicheMods.songStarted(p, ResourceLocation.fromNamespaceAndPath("immersive_melodies", "test_song"));
+        });
     }
 }

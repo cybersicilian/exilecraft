@@ -18,15 +18,19 @@ import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.InstrumentItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import com.cybersicilian.exile_core.body.Grime;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
+import com.cybersicilian.exile_core.skills.HuntingPerks;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
@@ -51,6 +55,18 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
  *       {@code mixin.EnchantActMixin}.</li>
  *   <li>{@code exile_core:milk}: milking a cow or goat with a bucket, at most every 10 s (Husbandry, #915).</li>
  *   <li>{@code exile_core:mount_trophy}: mounting a hunt trophy, the first of each species (Hunting, #915).</li>
+ *   <li>{@code exile_core:field_dress}: a wild animal killed by your own blow with a knife in hand ({@code c:tools/knife}),
+ *       dressed where it fell: Hunting, and it leaves you grimy (#910, #915).</li>
+ *   <li>{@code exile_core:net_critter}: a critter caught in a net (Foraging); level 1 for the first of its kind.</li>
+ *   <li>{@code exile_core:scoop_bee}: a wild bee scooped for the apiary (Husbandry).</li>
+ *   <li>{@code exile_core:treat}: a bandage or splint put on a hurt part (Warding); level 1 when it is someone else's.</li>
+ *   <li>{@code exile_core:fight_song}: an instrument struck up in a fight (Performance); level is the hostiles within
+ *       16 blocks, up to 4, so a song with no foe near pays nothing. Out of a fight a song is Musicianship's.</li>
+ *   <li>{@code exile_core:enchant_bridge}: an enchanted book read into Tinkers modifier crystals at the worktable
+ *       (Enchanting).</li>
+ *   <li>{@code exile_core:fire_cannon}, {@code exile_core:load_cannon}: a Create Big Cannons round leaving a cannon you
+ *       crew from its seat, and a round or charge you load by hand (ram rod, breech) (Siegecraft). A cannon fired by
+ *       redstone or fire control pays nobody.</li>
  *   <li>{@code exile_core:minion_kill}: a hostile killed by a minion you own, any mob in {@code #exile_core:minions}
  *       (a clay soldier, a construct) that is an {@link OwnableEntity} (Summoning). A wolf or a cat is no minion.</li>
  * </ul>
@@ -58,7 +74,15 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 public final class SkillActs {
     public static final ResourceLocation HUNT = act("hunt"), BREED = act("breed"), SHEAR = act("shear"),
             MEND = act("mend"), HORN = act("horn"), CHARGE = act("charge"), ENCHANT = act("enchant"),
-            MINION_KILL = act("minion_kill"), MILK = act("milk"), MOUNT_TROPHY = act("mount_trophy");
+            MINION_KILL = act("minion_kill"), MILK = act("milk"), MOUNT_TROPHY = act("mount_trophy"),
+            FIELD_DRESS = act("field_dress"), NET_CRITTER = act("net_critter"), SCOOP_BEE = act("scoop_bee"), TREAT = act("treat"),
+            FIGHT_SONG = act("fight_song"), ENCHANT_BRIDGE = act("enchant_bridge"), FIRE_CANNON = act("fire_cannon"),
+            LOAD_CANNON = act("load_cannon");
+    /** A cannon pays its crew at most this often (ticks): an autocannon fires many rounds a second. */
+    static final long CANNON_GAP = 20;
+    /** How far from a round its cannon's seat may be: the round leaves at the muzzle, a long barrel away. */
+    static final double CANNON_REACH = 24;
+    static final String CBC = "createbigcannons";
     /** Milking pays at most this often (ticks): a cow gives milk without end. */
     static final long MILK_GAP = 200;
     public static final TagKey<EntityType<?>> MINIONS = TagKey.create(Registries.ENTITY_TYPE, act("minions"));
@@ -76,7 +100,68 @@ public final class SkillActs {
     public void onKill(LivingDeathEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof Animal animal) || !real(e.getSource().getEntity())) return;
         if (animal instanceof OwnableEntity pet && pet.getOwnerUUID() != null) return;   // a pet is no game
-        ActXpTable.award((ServerPlayer) e.getSource().getEntity(), HUNT, type(animal), 0);
+        ServerPlayer hunter = (ServerPlayer) e.getSource().getEntity();
+        ActXpTable.award(hunter, HUNT, type(animal), 0);
+        if (e.getSource().getDirectEntity() == hunter && hunter.getMainHandItem().is(HuntingPerks.KNIVES)) fieldDressed(hunter, animal);
+    }
+
+    /** A kill dressed where it fell: Hunting, and the work leaves the hunter grimy (squelch, motes, a brown skin). */
+    public static void fieldDressed(ServerPlayer hunter, Entity carcass) {
+        if (!real(hunter)) return;
+        Grime.soil(hunter);
+        ActXpTable.award(hunter, FIELD_DRESS, type(carcass), 0);
+    }
+
+    /** A critter caught in a net (Core's or the Butterflies mod's own); the first of its kind pays more. */
+    public static void netted(Player player, Entity critter) {
+        if (!real(player)) return;
+        boolean fresh = NicheMakes.firstTime(player, "netted", type(critter).toString());
+        ActXpTable.award((ServerPlayer) player, NET_CRITTER, type(critter), fresh ? 1 : 0);
+    }
+
+    /** A wild bee scooped whole, a princess and a drone for the apiary. */
+    public static void scooped(Player player, Entity bee) {
+        if (real(player)) ActXpTable.award((ServerPlayer) player, SCOOP_BEE, type(bee), 0);
+    }
+
+    /** A bandage or splint put on: the healer trains, more for a patient who is someone else. */
+    public static void treated(ServerPlayer healer, ServerPlayer patient, ItemStack dressing) {
+        if (real(healer)) ActXpTable.award(healer, TREAT, BuiltInRegistries.ITEM.getKey(dressing.getItem()), healer == patient ? 0 : 1);
+    }
+
+    /** A song struck up in a fight (Immersive Melodies, {@code NicheMods.songStarted}): paid by the foes in earshot. */
+    public static void foughtSong(Player musician, @Nullable ResourceLocation melody) {
+        if (!real(musician) || !NicheActs.rationed(musician, "fight_song", NicheMods.SONG_GAP)) return;
+        ActXpTable.award((ServerPlayer) musician, FIGHT_SONG, melody, Math.min(HORN_MAX_FOES, foes(musician)));
+    }
+
+    /** An enchanted book read into modifier crystals at the Tinkers worktable (Exile Tinkers' vise). */
+    public static void bridged(Player player, ItemStack book) {
+        if (real(player)) ActXpTable.award((ServerPlayer) player, ENCHANT_BRIDGE, BuiltInRegistries.ITEM.getKey(book.getItem()), 0);
+    }
+
+    /** A round or charge loaded into a cannon by hand ({@code mixin.CannonLoadMixin}); {@code held} is what loaded it. */
+    public static void loadedCannon(Player player, ItemStack held) {
+        if (!real(player) || held.isEmpty() || !NicheActs.rationed(player, "cannon_load", 10)) return;
+        ActXpTable.award((ServerPlayer) player, LOAD_CANNON, BuiltInRegistries.ITEM.getKey(held.getItem()), 0);
+    }
+
+    /**
+     * A Create Big Cannons round entering the world: its crew is the player in the seat of a cannon (mount or carriage)
+     * within reach. CBC's rounds carry no owner, so the seat says who fired; checked only as a CBC round spawns.
+     */
+    @SubscribeEvent
+    public void onRound(EntityJoinLevelEvent e) {
+        if (e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof Projectile round)) return;
+        if (!CBC.equals(type(round).getNamespace())) return;
+        ServerPlayer gunner = null;
+        double best = Double.MAX_VALUE;
+        for (Entity cannon : e.getLevel().getEntities(round, round.getBoundingBox().inflate(CANNON_REACH),
+                x -> CBC.equals(type(x).getNamespace()) && real(x.getControllingPassenger()))) {
+            double d = cannon.distanceToSqr(round);
+            if (d < best) { best = d; gunner = (ServerPlayer) cannon.getControllingPassenger(); }
+        }
+        if (gunner != null && NicheActs.rationed(gunner, "cannon_fire", CANNON_GAP)) ActXpTable.award(gunner, FIRE_CANNON, type(round), 0);
     }
 
     /**
@@ -162,9 +247,12 @@ public final class SkillActs {
         ItemStack held = e.getItemStack();
         if (!(held.getItem() instanceof InstrumentItem) || e.getEntity().getCooldowns().isOnCooldown(held.getItem())) return;
         ServerPlayer p = (ServerPlayer) e.getEntity();
-        int foes = p.level().getEntitiesOfClass(Entity.class, p.getBoundingBox().inflate(HORN_RANGE),
-                x -> x instanceof Enemy && x.isAlive()).size();
-        ActXpTable.award(p, HORN, BuiltInRegistries.ITEM.getKey(held.getItem()), Math.min(HORN_MAX_FOES, foes));
+        ActXpTable.award(p, HORN, BuiltInRegistries.ITEM.getKey(held.getItem()), Math.min(HORN_MAX_FOES, foes(p)));
+    }
+
+    /** Living hostiles within a horn's earshot of {@code p}. */
+    private static int foes(Entity p) {
+        return p.level().getEntitiesOfClass(Entity.class, p.getBoundingBox().inflate(HORN_RANGE), x -> x instanceof Enemy && x.isAlive()).size();
     }
 
     /** A charge you lit (TNT, a thrown charge, a bomb rabbit you strapped) going off. */

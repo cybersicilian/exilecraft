@@ -22,6 +22,8 @@
     "RecipeCraftedActMixin",
     "PiglinBarterMixin",
     "MelodyPlayMixin",
+    "CannonLoadMixin",
+    "CannonHandLoadMixin",
     "CreateTrainStopMixin",
     "CampfireColdMixin",
     "CampfireRainMixin",
