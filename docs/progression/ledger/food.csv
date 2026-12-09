@@ -56,7 +56,7 @@ createcafe,createcafe:blood_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,n
 createcafe,createcafe:blood_orange_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:cherry_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:citron_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
-createcafe,createcafe:coconut_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:coconut_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,"Coconut tea: heated mixing of a coconut, milk and caramel. Crabber's coconut (beach palms) and Fish of Thieves' coconut (coconut palms), both in c:fruits/coconut and c:crops/coconut (#667)"
 createcafe,createcafe:dragonfruit_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:durian_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/durian and c:foods/durian hold fruitsdelight:durian_flesh
 createcafe,createcafe:fig_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/fig and c:foods/fig hold fruitsdelight:fig
@@ -315,7 +315,7 @@ createcafe,createcafe:blood_milk_tea,,item,3,Milk tea of a fruit the pack lacks,
 createcafe,createcafe:blood_orange_milk_tea,Blood Orange Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:cherry_milk_tea,Cherry Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:citron_milk_tea,Citron Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
-createcafe,createcafe:coconut_milk_tea,Coconut Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:coconut_milk_tea,Coconut Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Coconut tea spouted into a boba cup (#667). Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
 createcafe,createcafe:dragonfruit_milk_tea,Dragonfruit Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:durian_milk_tea,Durian Milk Tea,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/durian and c:foods/durian hold fruitsdelight:durian_flesh
 createcafe,createcafe:fig_milk_tea,Fig Milk Tea,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/fig and c:foods/fig hold fruitsdelight:fig
@@ -345,9 +345,9 @@ createcafe,createcafe:redlove_milk_tea,Redlove Milk Tea,item,3,Milk tea of a fru
 createcafe,createcafe:starfruit_milk_tea,Starfruit Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:tamarind_milk_tea,Tamarind Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:yucca_milk_tea,Yucca Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
-createcafe,createcafe:coconut_syrup,Coconut Syrup,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
-createcafe,createcafe:coconut_syrup_bucket,Coconut Syrup Bucket,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
-createcafe,createcafe:coconut_iced_coffee,Coconut Iced Coffee,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
+createcafe,createcafe:coconut_syrup,Coconut Syrup,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,"Heated mixing of a coconut (neoforge:crops/coconut holds #c:crops/coconut), water and caramel (#667)"
+createcafe,createcafe:coconut_syrup_bucket,Coconut Syrup Bucket,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,The syrup's bucket (#667)
+createcafe,createcafe:coconut_iced_coffee,Coconut Iced Coffee,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Iced coffee spouted with coconut syrup (#667). Food row: 150 kcal, tier cooked, variety iced_coffee"
 createcafe,createcafe:mint_syrup,Mint Syrup,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
 createcafe,createcafe:mint_syrup_bucket,Mint Syrup Bucket,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
 createcafe,createcafe:mint_iced_coffee,Mint Iced Coffee,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
@@ -1026,12 +1026,12 @@ crabbersdelight,crabbersdelight:cooked_frog_leg,Cooked Frog Leg,item,0,"A frog l
 crabbersdelight,crabbersdelight:tropical_fish_slice,Raw Tropical Fish Slice,item,0,Tropical fish on the cutting board,farmersdelight:cutting_board,cooking,1,keep,none,,"Food row: 60 kcal, tier raw"
 crabbersdelight,crabbersdelight:cooked_tropical_fish,Cooked Tropical Fish,item,0,A tropical fish over a fire,exile:kitchen,cooking,1,keep,none,,"Kept: the only way to cook vanilla tropical fish (Tide's cookable tags hold only Tide's fish). Food row: 200 kcal, tier campfire"
 crabbersdelight,crabbersdelight:cooked_tropical_fish_slice,Cooked Tropical Fish Slice,item,0,"A slice over a fire, or a cooked tropical fish on the board",exile:kitchen,cooking,1,keep,none,,"Food row: 100 kcal, tier campfire"
-crabbersdelight,crabbersdelight:coconut,Coconut,block,0,Palm trees on beaches; an axe takes it (falling ones hurt),,logging,1,keep,none,,Cut on the board into halves; bottled or Create-pressed into coconut milk. Create Cafe's coconut tea and syrup are hidden for want of a coconut: the food family can revisit them
+crabbersdelight,crabbersdelight:coconut,Coconut,block,0,Palm trees on beaches; an axe takes it (falling ones hurt),,logging,1,keep,none,,"Cut on the board into halves; bottled or Create-pressed into coconut milk. In c:fruits/coconut and c:crops/coconut, so Create Cafe's coconut tea, milk tea, syrup and iced coffee take it (#667)"
 crabbersdelight,crabbersdelight:coconut_halve,Coconut Halve,item,0,A coconut on the cutting board,farmersdelight:cutting_board,cooking,1,keep,none,,"Food row: 140 kcal, tier raw"
-crabbersdelight,crabbersdelight:coconut_milk,Coconut Milk,item,0,A coconut and a glass bottle,exile:workbench,cooking,1,keep,none,,"In #c:drinks/milk; clears one effect like milk. Its fluid needs a beverages row (exile/beverages). Food row: 150 kcal, tier raw"
+crabbersdelight,crabbersdelight:coconut_milk,Coconut Milk,item,0,A coconut and a glass bottle,exile:workbench,cooking,1,keep,none,,"In #c:drinks/milk; clears one effect like milk. Its fluid is a beverages row (exile/beverages/crabbersdelight.json: drain and keg, #667). Food row: 150 kcal, tier raw"
 crabbersdelight,crabbersdelight:coconut_pudding,Coconut Pudding,item,2,One technique at a kitchen station,exile:kitchen,cooking,10,keep,none,,"Food row: 450 kcal, tier cooked; paced: travel-cuisines"
 crabbersdelight,crabbersdelight:kelp_shake,Kelp Shake,item,2,One technique at a kitchen station,exile:kitchen,cooking,10,keep,none,,"Food row: 150 kcal, tier cooked; paced: travel-cuisines"
-crabbersdelight,crabbersdelight:sea_pickle_juice,Sea Pickle Juice,item,0,"Sea pickle, sugar and a bottle",exile:workbench,cooking,1,keep,none,,"Its fluid needs a beverages row (exile/beverages). Food row: 100 kcal, tier raw"
+crabbersdelight,crabbersdelight:sea_pickle_juice,Sea Pickle Juice,item,0,"Sea pickle, sugar and a bottle",exile:workbench,cooking,1,keep,none,,"Its fluid is a beverages row (exile/beverages/crabbersdelight.json: drain and keg, #667). Food row: 100 kcal, tier raw"
 crabbersdelight,crabbersdelight:jar_of_pickles,Jar of Pickles,item,2,One technique at a kitchen station,exile:kitchen,cooking,10,keep,none,,"Preserved: keeps like preserves. Food row: 150 kcal, tier cooked; paced: travel-cuisines"
 crabbersdelight,crabbersdelight:fried_fish,Fried Fish,item,2,One technique at a kitchen station,exile:kitchen,cooking,10,recipe,datapack,,"Takes #c:foods/dough (Create's dough; Farmer's wheat dough is merged). Food row: 300 kcal, tier cooked; paced: travel-cuisines"
 crabbersdelight,crabbersdelight:fish_sandwich,Fish Sandwich,item,2,One technique at a kitchen station,exile:kitchen,cooking,10,keep,none,,"Food row: 850 kcal, tier cooked; paced: travel-cuisines"

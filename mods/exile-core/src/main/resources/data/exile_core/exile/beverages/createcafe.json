@@ -19,6 +19,11 @@
     "mb": 250,
     "container": "createcafe:boba_cup"
   },
+  "createcafe:coconut_milk_tea": {
+    "fluid": "createcafe:coconut_tea",
+    "mb": 250,
+    "container": "createcafe:boba_cup"
+  },
   "createcafe:mango_milk_tea": {
     "fluid": "createcafe:mango_tea",
     "mb": 250,

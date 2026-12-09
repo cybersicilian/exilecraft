@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createcafe"
+    }
+  ],
+  "type": "brewinandchewin:keg_pouring",
+  "fluid": {
+    "amount": 250,
+    "id": "createcafe:coconut_tea"
+  },
+  "container": {
+    "count": 1,
+    "id": "createcafe:boba_cup"
+  },
+  "output": {
+    "count": 1,
+    "id": "createcafe:coconut_milk_tea"
+  },
+  "strict": false,
+  "unit": "millibuckets"
+}

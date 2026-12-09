@@ -15870,30 +15870,6 @@
       "required": false
     },
     {
-      "id": "createcafe:coconut_iced_coffee",
-      "required": false
-    },
-    {
-      "id": "createcafe:coconut_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:coconut_syrup",
-      "required": false
-    },
-    {
-      "id": "createcafe:coconut_syrup_bucket",
-      "required": false
-    },
-    {
-      "id": "createcafe:coconut_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:coconut_tea_bucket",
-      "required": false
-    },
-    {
       "id": "createcafe:dragonfruit_milk_tea",
       "required": false
     },
