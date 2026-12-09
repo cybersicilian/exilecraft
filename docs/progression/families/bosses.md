@@ -111,8 +111,10 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
    items (Frontier or Exile Tinkers), then `data/mowziesmobs/loot_table/entities/*.json` and magic's
    `data/irons_spellbooks/loot_table/entities/{dead_king,fire_boss}.json`. Done when each drops its core and a recipe of
    its act needs it.
-   **Still open (2026-12-09 sweep of #114):** no core items exist; Mowzie's four tables drop act materials and coins, Iron's
-   two drop Tinkers bones and essence. Moves to its own issue (core items, art, share files under `exile/boss_shares/`).
+   **Landed, unbuilt (2026-12-09, #114):** six Frontier items (`frostmaw_core`, `umvuthi_core`, `sculptor_core`,
+   `wroughtnaut_core`, `dead_king_core`, `tyros_core`) and share files in `exile-progression` (`data/{mowziesmobs,irons_spellbooks}/exile/boss_shares`),
+   so Core's BossShares pays each core once per player. Left: real art (textures are copies of the Ember), the Dead King's
+   Tinkers trophy part, and recipes of each act that need its core.
 2. **Structure starts follow the rings.**
    What: `data/exile_wilderness/rings/structures.json`, a minimum ring per structure, checked in the structure-start hook
    Frontier uses for the Foundry exclusion. Why: oceans and caves pass the ring filter, so the Sunken City (Act 8),

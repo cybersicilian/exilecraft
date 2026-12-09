@@ -494,6 +494,20 @@ public final class FrontierRegistries {
      */
     public static final DeferredItem<Item> REGENTS_EMBER = ITEMS.registerSimpleItem("regents_ember",
             new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    // Cores for the bosses of other mods (#114): paid once per player by Core's BossShares (data/<ns>/exile/boss_shares).
+    public static final DeferredItem<Item> FROSTMAW_CORE = ITEMS.registerSimpleItem("frostmaw_core",
+            new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<Item> UMVUTHI_CORE = ITEMS.registerSimpleItem("umvuthi_core",
+            new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<Item> SCULPTOR_CORE = ITEMS.registerSimpleItem("sculptor_core",
+            new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<Item> WROUGHTNAUT_CORE = ITEMS.registerSimpleItem("wroughtnaut_core",
+            new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<Item> DEAD_KING_CORE = ITEMS.registerSimpleItem("dead_king_core",
+            new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<Item> TYROS_CORE = ITEMS.registerSimpleItem("tyros_core",
+            new Item.Properties().rarity(Rarity.RARE));
+
     /**
      * Cinderite: the first Nether-side Tinkers metal, the one that cuts Foundry stone (#65). Exile Tinkers makes it a
      * head material in {@code #exile_tinkers:foundry_breakers} whose trait, Slagcutter, cuts that stone fastest (#1337).
@@ -605,6 +619,7 @@ public final class FrontierRegistries {
                 // The Slag Regent's items.
                 List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, SLAG_REGENT_SPAWN_EGG)
                         .forEach(i -> out.accept(i.get()));
+                List.of(FROSTMAW_CORE, UMVUTHI_CORE, SCULPTOR_CORE, WROUGHTNAUT_CORE, DEAD_KING_CORE, TYROS_CORE).forEach(i -> out.accept(i.get()));
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 List.of(REGENTS_NUCLEUS, CRYSTAL_CROWN, OOZE_REGENT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 List.of(SPLINTER_CORE, SHARDGLASS, SPLINTER_FANG, SPLINTER_MATRIARCH_SPAWN_EGG).forEach(i -> out.accept(i.get()));
