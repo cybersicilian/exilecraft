@@ -10359,6 +10359,28 @@ maybe?)".
   block), boss altars, mods' own spawner blocks, Oritech's Act 7 spawner. `DrySpawners` (#778) stays as a backstop
   for a spawner some mod's own feature code still places.
 
+## Transmission towers; MineTorio circuits ride the poles; circuits never touch rotation (#1351, Ian, 2026-11-30)
+
+Ian: "I would like powerpoles for long range electrical connections to help serve the satisfactory and factorio
+components", "can they also support factorio-esque circuits?", and "circuits should not directly work with
+rotational, absent things that take an electrical signal".
+
+- **Steel transmission tower** (`satiscraftory:power_tower`, Act 6, Engineering 38 at the engineering bench: steel
+  rods and plates, screws, copper wire). Eight blocks tall, two connections. A cable may run as far as the shorter of
+  its two ends' spans (`PowerLinkable.getMaxCableSpan` in Manifold, default 32): 128 blocks tower to tower, 32 for any
+  other span (tower to pole, tower to machine). Steel is the pylon material (design-calls-big-grids.md). The grid
+  interface at the far end still feeds MineTorio's FE machines (radar, roboport, laser turret) on their own sides.
+- **MineTorio's circuit wires ride the poles.** A block in `#exile_core:circuit_relays` (the Satiscraftory power pole
+  and the tower) takes a red or green wire the way MineTorio's cut electric poles did: a relay (kind -1) that carries a
+  net's signals and gives none, with no settings screen. A wire's reach from it is its power span (pole 32, tower 128),
+  so a circuit runs along the power line. Exile Compat `minetorio.CircuitRelaysMixin` on MineTorio's `Circuit`; only
+  with MineTorio and Manifold loaded. Breaking a pole cuts its wires (MineTorio drops a wire whose end stops being
+  connectable).
+- **Circuits never read or drive rotation directly.** No Create block is circuit-connectable: `CircuitRelays.is`
+  refuses a `create:` block even if someone tags it. The bridge to rotation is a block that takes an electrical signal
+  (MineTorio's power switch or an FE breaker feeding an electric motor; redstone on electricity, #405).
+- **Defaults taken:** the tower reuses the pole's texture and item icon until it has its own sprite; MineTorio draws a
+  circuit wire to the pole's base cell, not its head.
 ## Caravans feel the ground and the winter (#2206, seasons N4)
 
 - **The ground's toll is the route's climb.** `Transport.relief` sums the height gained and lost along the route's
