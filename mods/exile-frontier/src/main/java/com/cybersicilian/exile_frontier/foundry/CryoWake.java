@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.HandOverPlace;
 import com.cybersicilian.exile_core.character.SleeperWokeEvent;
@@ -100,6 +101,7 @@ public final class CryoWake {
         CryoData cryo = CryoData.get(server);
         CryoData.Pod pod = cryo.podFor(Characters.id(player));
         if (pod == null) {
+            ExileFrontier.LOG.warn("No wake for {}: no pods are on record (Wake Hall not built?)", player.getGameProfile().getName());
             return;
         }
         ServerLevel overworld = server.overworld();
@@ -114,10 +116,13 @@ public final class CryoWake {
             }
         }
         if (be == null) {
+            ExileFrontier.LOG.warn("No wake for {}: no free cryopod at {} or any of the {} on record",
+                    player.getGameProfile().getName(), pod.at(), cryo.pods().size());
             return;
         }
         int iteration = cryo.nextIteration(Characters.id(player));
         be.wake(player, iteration);
+        ExileFrontier.LOG.info("{} wakes in the pod at {} as Iteration {}", player.getGameProfile().getName(), be.getBlockPos(), iteration);
         if (iteration == 1) {
             // The first wake is a scene (W1, docs/score-and-scenes.md): out of the pod and down the row of eleven.
             BlockPos at = be.getBlockPos();
