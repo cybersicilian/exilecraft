@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "bloomingnature:laterit",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:laterit_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:chiseled_laterit",
+      "required": false
+    }
+  ]
+}

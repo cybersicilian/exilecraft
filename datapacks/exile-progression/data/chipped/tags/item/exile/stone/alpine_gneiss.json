@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "alpinewhispers:alpine_gneiss",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:alpine_gneiss_bricks",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:layered_alpine_gneiss_bricks",
+      "required": false
+    }
+  ]
+}

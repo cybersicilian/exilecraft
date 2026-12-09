@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "bloomingnature:cragstone",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:polished_cragstone",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cragstone_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:chiseled_cragstone",
+      "required": false
+    }
+  ]
+}

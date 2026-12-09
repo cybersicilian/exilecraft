@@ -8,10 +8,16 @@
   "type": "chipped:workbench",
   "ingredients": [
     {
+      "tag": "chipped:exile/stone/alpine_gneiss"
+    },
+    {
       "tag": "chipped:exile/stone/asurine"
     },
     {
       "tag": "chipped:exile/stone/breccia"
+    },
+    {
+      "tag": "chipped:exile/stone/cragstone"
     },
     {
       "tag": "chipped:exile/stone/crimsite"
@@ -23,7 +29,13 @@
       "tag": "chipped:exile/stone/gabbro"
     },
     {
+      "tag": "chipped:exile/stone/laterit"
+    },
+    {
       "tag": "chipped:exile/stone/limestone"
+    },
+    {
+      "tag": "chipped:exile/stone/marlstone"
     },
     {
       "tag": "chipped:exile/stone/ochrum"
@@ -33,6 +45,12 @@
     },
     {
       "tag": "chipped:exile/stone/scoria"
+    },
+    {
+      "tag": "chipped:exile/stone/slate"
+    },
+    {
+      "tag": "chipped:exile/stone/travertin"
     },
     {
       "tag": "chipped:exile/stone/veridium"

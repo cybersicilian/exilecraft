@@ -534,7 +534,7 @@ settled in `ledger/bosses.csv`:
 - **Scenery on purpose** (`verb:` on the row): Moog's log piles, lantern posts, boulders, statues and follies (35),
   Explorify's two guide posts, six common Trek scraps, three D&T remnants, Create LTAB's cave rig and jungle well
   (salvage sites: their Create parts are Act 0 to 1), four of Moog's End landmarks, and Additional Structures as a
-  whole on its glob row (124 of its 198 hold no chest; the hook #589 stays). `docs/worldgen.md` "Storytelling through
+  whole on its glob row (124 of its 198 hold no chest; fitted in #589: chests by ring, sets thinned, 28 sites adopted). `docs/worldgen.md` "Storytelling through
   the world" wants this set dressing.
 - **Additional Structures duplicates cut** (rule 1, one structure per job, as the 29 Nov pass cut the same kinds
   from Moog's, Trek, Explorify and D&T): its wells (to our Old Well), camps (Cold Camp), the two small pyramids (the
@@ -551,4 +551,5 @@ Open, for an issue each: fixed chest contents that the loot rules can't reach (G
 `minecraft:diamond_hoe`; Moog's lamp chest holds bread and charcoal), Moog's End Manuscript Shrine and Astral
 Hideaway with empty chests and bare lecterns, and the same-kind pairs still standing (Additional Structures' villager
 statues, rocks, fossils, log scraps and Nether pillars beside Moog's and Trek's; its `meteor` beside Frontier's
-craters): #589's tour decides those.
+craters) stay as set dressing by default: Ian's look at them in game (#589's play-check) is the only thing that would
+cut one, as a frequency-0 set like the wells.

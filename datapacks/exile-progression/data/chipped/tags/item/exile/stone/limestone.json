@@ -31,6 +31,22 @@
     {
       "id": "bits_n_bobs:limestone_tiles",
       "required": false
+    },
+    {
+      "id": "meadow:limestone",
+      "required": false
+    },
+    {
+      "id": "meadow:polished_limestone",
+      "required": false
+    },
+    {
+      "id": "meadow:limestone_bricks",
+      "required": false
+    },
+    {
+      "id": "meadow:chiseled_limestone",
+      "required": false
     }
   ]
 }

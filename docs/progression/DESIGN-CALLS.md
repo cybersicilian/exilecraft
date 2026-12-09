@@ -11108,3 +11108,19 @@ Ian: "get rid of all the popups when a character spawns in". Applied:
    players to dress a Market Hall; towns don't place them.
 4. **The MA rubber crop reads `c:rubber`, not `c:rubbers`.** The tag (holding `#c:ingots/rubber`, TFMG's sheet from
    latex) was recorded as applied on 30 Nov but never landed; it is in `datapacks/exile-progression` now.
+
+## Let's Do stones and Additional Structures fitted (#581, #589, 2026-12-09)
+
+1. **Let's Do stones get Chipped groups, clean looks only.** Blooming Nature's cragstone, laterit, marlstone, slate and
+   travertin and Alpine Whispers' gneiss each get `chipped:exile/stone/<stone>` (raw, polished, bricks, chiseled,
+   layered bricks where they exist), written by `gen_chipped_stones.py` (`EXTRA`). Cobbled, cracked and mossy forms stay
+   out: smelting, weathering and moss make them, and a bench must not undo them for free.
+2. **Meadow's limestone joins Create's limestone group.** One stone, one group: the limestone family already takes
+   Meadow's chiseled limestone as its chiseled member.
+3. **Their woods are #2853's.** Let's Do woods' furniture into Chipped groups waits on the runtime registry dump there.
+4. **Additional Structures: 28 sites adopted, scenery not.** Buildings, tombs, temples, dungeons, dugouts, oases, towers
+   and stone circles take our names and titles; rocks, bushes, logs, flotsam, snowmen, totems, statues, altars, pillar
+   and wall ruins and the End and Nether pieces stay unnamed set dressing. Its chests all name vanilla tables, which
+   structure_loot.py already rolls by ring, so it needs no loot of its own.
+5. **Its same-kind scenery stays by default** (statues, rocks, fossils, log scraps, Nether pillars, meteor): set
+   dressing is not cut unseen; Ian's in-game look is the only thing that would turn one off.

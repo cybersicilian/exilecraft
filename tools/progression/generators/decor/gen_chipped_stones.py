@@ -41,6 +41,20 @@ STONES = {
     "gabbro": ("dndecor", False), "dolomite": ("dndecor", False),   # Design n' Decor's palette stones
     "breccia": ("dndesires", False),                                # Create: Dreams & Desires'
 }
+# Stones whose mods name their looks their own way (#581): the clean full-block looks only. Cobbled, cracked and
+# mossy forms stay out (smelting, weathering and moss make them). Meadow's limestone joins Create's group: one stone.
+EXTRA = {
+    "cragstone": ["bloomingnature:cragstone", "bloomingnature:polished_cragstone", "bloomingnature:cragstone_bricks",
+                  "bloomingnature:chiseled_cragstone"],
+    "laterit": ["bloomingnature:laterit", "bloomingnature:laterit_bricks", "bloomingnature:chiseled_laterit"],
+    "marlstone": ["bloomingnature:marlstone", "bloomingnature:marlstone_bricks", "bloomingnature:chiseled_marlstone"],
+    "slate": ["bloomingnature:slate", "bloomingnature:slate_bricks", "bloomingnature:chiseled_slate"],
+    "travertin": ["bloomingnature:travertin", "bloomingnature:travertin_bricks", "bloomingnature:chiseled_travertin"],
+    "alpine_gneiss": ["alpinewhispers:alpine_gneiss", "alpinewhispers:alpine_gneiss_bricks",
+                      "alpinewhispers:layered_alpine_gneiss_bricks"],
+    "limestone": ["meadow:limestone", "meadow:polished_limestone", "meadow:limestone_bricks",
+                  "meadow:chiseled_limestone"],
+}
 
 
 def known_items() -> set[str] | None:
@@ -65,8 +79,12 @@ def hidden() -> set[str]:
 def groups() -> dict[str, list[str]]:
     have, gone = known_items(), hidden()
     out = {}
-    for stone, (ns, tiles) in STONES.items():
-        ids = [p.format(ns=ns, s=stone) for p in PALETTE] + ([f"bits_n_bobs:{stone}_tiles"] if tiles else [])
+    for stone in {**STONES, **EXTRA}:
+        ids = []
+        if stone in STONES:
+            ns, tiles = STONES[stone]
+            ids = [p.format(ns=ns, s=stone) for p in PALETTE] + ([f"bits_n_bobs:{stone}_tiles"] if tiles else [])
+        ids += EXTRA.get(stone, [])
         out[stone] = [i for i in ids if i not in gone and (have is None or i in have)]
     return out
 
@@ -94,7 +112,7 @@ def main() -> int:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
     n = sum(len(v) for v in groups().values())
-    print(f"{len(STONES)} stones, {n} looks; {len(stale)} stale")
+    print(f"{len(groups())} stones, {n} looks; {len(stale)} stale")
     for s in stale:
         print("  stale:", s)
     return 1 if stale else 0
