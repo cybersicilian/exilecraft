@@ -31,6 +31,9 @@ public enum LandmarkKind {
     /** Replaces the desert pyramid: an Artificer reliquary half drowned in sand, its vault sealed with a trap. */
     RELIQUARY("reliquary", LandmarkNames.Culture.ARTIFICER, List.of("Reliquary of %s", "Sand Reliquary at %s", "%s Tomb"),
             13, 16, 14, 0, ReliquaryBuilder::build),
+    /** A settlers' bell tower half-drowned in swamp shallows, its bell still hung (the Tolling Ring). */
+    BELL_TOWER("bell_tower", LandmarkNames.Culture.SETTLER, List.of("%s Bell Tower", "Drowned Bell of %s", "Belfry at %s"),
+            6, 14, 14, 6, BellTowerBuilder::build),
     /** Replaces the igloo: a trapper's lodge sunk in the snow, with a cold cellar under the floor. */
     TRAPPER_LODGE("trapper_lodge", LandmarkNames.Culture.SETTLER, List.of("%s Lodge", "Trapper's Lodge at %s", "%s Fur Post"),
             9, 10, 10, 0, TrapperLodgeBuilder::build),

@@ -987,7 +987,7 @@ Ledger mark (#130).
 | Relay pylon line (built, wayside) | Wake to Settling (0 to 2) | Ridges | Artificer | Toppled pylons pointing home (#43). Scrap brass |
 | Survey post (built, wayside) | Wake to Settling (0 to 2) | Plains, forest | Artificer | The survey note: bearing and distance to the Foundry (#43) |
 | Old well (built, wayside) | Wake to Frontier | Dry land | Settler | A shaft that already reaches water (finite fluids) |
-| Drowned bell tower | Settling (2) | Swamps | Settler | The Tolling Ring's lore; the bell still rings in storms |
+| **Drowned bell tower** (built, not compiled) | Settling (2) | Swamps | Settler | The Tolling Ring's lore; the bell still rings in storms |
 | Toll bridge | Settling (2) | Rivers | Settler | A broken crossing and the toll keeper's ledger |
 | Glasshouse | Frontier (3) | Jungle, lush | Artificer | A ruined conservatory of alchemy plants: rare ingredients and an alchemist's treatise |
 | Smeltery outworks | Frontier (3 to 4) | Mountains, badlands | Artificer | Where the Foundry's ore came in. Ore hints, Create parts |
