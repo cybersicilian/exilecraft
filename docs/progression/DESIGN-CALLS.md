@@ -10359,6 +10359,58 @@ maybe?)".
   block), boss altars, mods' own spawner blocks, Oritech's Act 7 spawner. `DrySpawners` (#778) stays as a backstop
   for a spawner some mod's own feature code still places.
 
+## Caravans feel the ground and the winter (#2206, seasons N4)
+
+- **The ground's toll is the route's climb.** `Transport.relief` sums the height gained and lost along the route's
+  points per block walked; travel is `1 + 4 x` that, at most 3x (a road rising one block in eight takes half as long
+  again). Read from the terrain generator's heights when the route is surveyed (`RoadWorks.plan`), and from the laid
+  road's own heights once it is charted. A river bed under a ford counts as a dip, so fords cost a little too; swamps
+  are not read on their own (no second survey).
+- **Only feet climb.** Trails and roads pay the ground; boats, sea lanes and rails don't (graded, or on water).
+- **Winter flattens by swing, as the yields do.** In a town's winter (Frost to Hunger) a trail goes at `1 - 0.5 x
+  swing` of its pace and a road at `1 - 0.25 x swing`; the slower end of the two sets the pace. A river freezes
+  above swing 0.5 and sends no caravan; a sea lane never freezes; rails run all year.
+- **A pass is any route with a point at or above the snow line (y 256, the cloud line, #1888).** It is shut all
+  winter, whatever the swing: above the cloud line it snows everywhere.
+
+## The notice board is a world board (#2146, #1365)
+
+- **The Legends board is the one notice board.** `supplementaries:notice_board` was decor only (no code read it);
+  it is cut with `replaced_by exile_legends:notice_board`, and the settler and Starwatch capital palettes place
+  Legends' board.
+- **Cards, not a page.** Using the board stands the town's asks up on it (the card rack's look): relief first, then
+  the reeve's asks while the town has a reeve, then the watch's wanted notices (a paper card each, read only). A card
+  is the goods' picture and how many are still wanted, lit while you carry some.
+- **Pick takes, sneak-pick hands in.** Taking an ask puts it in the quest tracker (`Asks.Held`) until it is met or
+  lapses; sneak-picking hands in everything you carry for that ask, stack by stack. Using the board with the goods in
+  hand still delivers at once, as before (fewer clicks).
+- **Not yet:** the census board stays a plain read; it becomes the fourth board once a townsperson has a picture
+  (their trade's tool) to hang.
+
+## Kit swap at an armour stand (#2192)
+
+- **What swaps:** the four armour pieces (worn on the stand, where they show), every Curios slot but the hidden
+  `fused` mirrors (pool, shield, back, ammo, spellbook, perk slots), and all vanity rows with their dyes. Hands and the
+  bag stay yours.
+- **The stand keeps its accessories and looks in its own data** (`exile_kit`), one kit per stand. A broken stand
+  drops them with its armour; an unloaded one keeps them.
+- **Nothing lost, nothing doubled.** A piece you can't wear where the stand keeps it (a barred vanity place, a pool
+  slot you haven't opened, a cursed-on helmet of yours) stays where it is on both sides.
+- **Any armour stand**, vanilla's or Tinkers' (if theirs is a vanilla stand underneath), but never the mirage brew's
+  double.
+
+## Verbs for Social, Overachiever, Precision and Photographic Memory (#2104, #2140, #2141)
+
+- **Encore** keeps the highest-level branch perk you hold in the skill made Legendary (the first in table order on a
+  tie); it is not refunded as an offer. No picker: one fewer click, and the perk worth most is the one you'd keep.
+- **Warm Welcome** shares the host's map places (Exile Wilderness's landmark record) as *charted* entries, so the
+  joiner still finds each place, with its bell and credit, when they walk in.
+- **Measure Twice** reads "wastes 10% less" as a 10% chance each ingredient in a brew, or each unit a chemist's batch
+  takes, is not used up; a dropped ingredient spared comes back to the hand, not into the pot.
+- **Exact Change** rounds each copper, and each coin step, the customer's way at market stalls and shops.
+- **Photographic Memory** keeps only books read after taking it, in the Ledger's library as kind "written"; the
+  pages open as plain text there (the Ledger is UI, outside Reading's legibility).
+
 ## Mods asked for 2026-12-08 (Ian)
 
 1. **Distant Horizons back, budgeted** (card: "budgeted client only but make it an option that can be configured").

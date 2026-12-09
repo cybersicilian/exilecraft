@@ -129,6 +129,12 @@ pub struct Link {
     pub carries: bool,
     pub cargo_per_day: f64,
     pub owed: i64,
+    /// How much longer the route's ground makes the way than the flat, 1 or more (`Transport.Link.terrain`, #2206);
+    /// 0 when the game didn't send one.
+    pub terrain: f64,
+    /// The route crosses open sea (a sea lane, which never freezes), or climbs over the snow line (a pass).
+    pub sea: bool,
+    pub pass: bool,
 }
 
 #[derive(Deserialize, Default)]

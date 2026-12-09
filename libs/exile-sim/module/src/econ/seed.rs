@@ -97,6 +97,7 @@ fn shape(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
         ctx.db.econ_road().insert(EconRoad {
             id: 0, world: w, a: l.a.clone(), b: l.b.clone(), kind: l.kind.clone(), length: l.length, carries: l.carries,
             cargo_per_day: l.cargo_per_day, owed: l.owed, pace: road_kind(&l.kind).0, owed_ab: ab, owed_ba: ba,
+            terrain: if l.terrain >= 1.0 { l.terrain } else { 1.0 }, sea: l.sea, pass: l.pass,
         });
     }
 }

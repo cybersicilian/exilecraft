@@ -213,6 +213,13 @@ pub struct EconRoad {
     pub pace: f64,
     pub owed_ab: i64,
     pub owed_ba: i64,
+    /// The ground's toll on the way (1 on the flat), and whether it is a sea lane or a pass over the snow line (#2206).
+    #[default(1.0)]
+    pub terrain: f64,
+    #[default(false)]
+    pub sea: bool,
+    #[default(false)]
+    pub pass: bool,
 }
 
 /// Goods bought in one town on their way to another: paid for when they left, in the buyer's stores when they arrive.

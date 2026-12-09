@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.Tier;
+import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.town.Transport.Kind;
 import java.util.Set;
@@ -185,4 +186,26 @@ class TransportTest {
     }
 
     // Trade along links (cargo shared, losses, prices, tolls) is tested in TownTradeTest (#1422).
+
+    /** #2206: the ground's climbs lengthen the way, unread heights are skipped, and a route over the snow line is a pass. */
+    @Test
+    void reliefCountsTheClimbsAndTheSnowLine() {
+        Route route = Route.straight(0, 0, 48, 0); // nine points, six blocks apart
+        int[] flat = new int[route.size()];
+        java.util.Arrays.fill(flat, 70);
+        assertEquals(Transport.Relief.FLAT, Transport.relief(route, flat));
+        int[] hills = new int[route.size()];
+        for (int i = 0; i < hills.length; i++) hills[i] = i % 2 == 0 ? 70 : 71; // one up or down every six blocks
+        Transport.Relief hilly = Transport.relief(route, hills);
+        assertEquals(1 + Transport.CLIMB_COST / 6, hilly.terrain(), 1e-9);
+        assertFalse(hilly.pass());
+        hills[4] = Transport.Link.NO_HEIGHT;
+        assertEquals(1 + Transport.CLIMB_COST / 6, Transport.relief(route, hills).terrain(), 1e-9, "unread skipped");
+        int[] cliff = flat.clone();
+        cliff[4] = Transport.SNOW_LINE + 40;
+        Transport.Relief alp = Transport.relief(route, cliff);
+        assertEquals(Transport.TERRAIN_MAX, alp.terrain(), 1e-9);
+        assertTrue(alp.pass());
+        assertEquals(Transport.Relief.FLAT, Transport.relief(route, new int[2]), "heights for another route");
+    }
 }
